@@ -1,0 +1,7 @@
+# amplify
+node_modules
+.amplify
+amplifyconfiguration*
+
+.idea
+.vscode
