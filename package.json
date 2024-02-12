@@ -9,22 +9,24 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "aws-amplify": "^6.0.15",
+    "aws-lambda": "^1.0.7",
     "next": "14.1.0",
-    "aws-amplify": "^6.0.15"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@aws-amplify/backend": "^0.12.1",
     "@aws-amplify/backend-cli": "^0.11.1",
-    "aws-cdk": "^2.126.0",
-    "aws-cdk-lib": "^2.126.0",
-    "constructs": "^10.3.0",
-    "typescript": "^5.3.3",
+    "@types/aws-lambda": "^8.10.133",
     "@types/node": "^20.11.17",
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
+    "aws-cdk": "^2.126.0",
+    "aws-cdk-lib": "^2.126.0",
+    "constructs": "^10.3.0",
     "eslint": "^8.56.0",
-    "eslint-config-next": "^14.1.0"
+    "eslint-config-next": "^14.1.0",
+    "typescript": "^5.3.3"
   }
 }
