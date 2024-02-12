@@ -2,9 +2,9 @@
   "name": "client",
   "private": true,
   "scripts": {
-    "dev": "pnpm nx build dev",
+    "dev": "pnpm nx dev web",
     "build": "pnpm nx build web",
-    "start": "pnpm nx build start"
+    "start": "pnpm nx start web"
   },
   "devDependencies": {
     "nx": "^18.0.4",
