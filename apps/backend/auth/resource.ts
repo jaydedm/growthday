@@ -1,5 +1,4 @@
-import { defineAuth } from "@aws-amplify/backend";
-import { defineFunction } from '@aws-amplify/backend';
+import { defineAuth } from '@aws-amplify/backend';
 
 /**
  * Define and configure your auth resource
@@ -25,11 +24,6 @@ export const auth = defineAuth({
     // logoutUrls: ['http://localhost:3000'],
     // },
   },
-  triggers: {
-    preSignUp: defineFunction({
-      entry: './pre-sign-up-handler.ts'
-    }),
-  },
   /**
    * enable multifactor authentication
    * @see https://docs.amplify.aws/gen2/build-a-backend/auth/manage-mfa
@@ -46,5 +40,5 @@ export const auth = defineAuth({
     //   mutable: true,
     //   required: false,
     // },
-  }
+  },
 });
