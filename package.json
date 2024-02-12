@@ -5,7 +5,7 @@
     "dev": "pnpm nx dev web",
     "build": "pnpm nx build web",
     "build:backend": "pnpm nx build backend",
-    "start": "pnpm nx start web"
+    "start": "pnpm nx serve web --configuration production"
   },
   "devDependencies": {
     "nx": "^18.0.4",
