@@ -10,6 +10,13 @@
         "cwd": "apps/backend",
         "command": "npx amplify sandbox"
       }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/backend",
+        "command": "npx amplify pipeline-deploy"
+      }
     }
   },
   "tags": []

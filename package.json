@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "pnpm nx dev web",
     "build": "pnpm nx build web",
-    "start": "pnpm nx start web"
+    "build:backend": "pnpm nx build backend",
+    "start": "pnpm nx serve web --configuration production"
   },
   "devDependencies": {
     "nx": "^18.0.4",
