@@ -21,6 +21,7 @@ brew install granted
 ```
 After installation, assume the elrond role established by your admin:
 ```
+granted sso populate --sso-region us-east-1 https://growthday.awsapps.com/start
 assume elrond-dev/gd-elrond
 ```
 
