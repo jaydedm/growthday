@@ -1,0 +1,46 @@
+{
+  "configurations" : [
+    {
+      "id" : "B9F5EF64-62CA-4C37-805F-0524720F6FA0",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "commandLineArgumentEntries" : [
+
+    ],
+    "environmentVariableEntries" : [
+      {
+        "key" : "--testing",
+        "value" : "1"
+      }
+    ],
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:GrowthDay.xcodeproj",
+      "identifier" : "5229A6A32B3B35DF005FE8B4",
+      "name" : "GrowthDayUITests"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GrowthDay.xcodeproj",
+        "identifier" : "5229A6992B3B35DF005FE8B4",
+        "name" : "GrowthDayTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GrowthDay.xcodeproj",
+        "identifier" : "5229A6A32B3B35DF005FE8B4",
+        "name" : "GrowthDayUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

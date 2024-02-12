@@ -1,0 +1,61 @@
+import SwiftUI
+
+struct PlayerControls: View {
+    @Environment(MediaPlayerModel.self) private var player
+    
+    var body: some View {
+        VStack {
+        
+            // Current Time / Duration
+            HStack {
+                Text(player.currentPosition).font(.caption)
+                Spacer()
+                Text(formatTime(seconds: player.duration)).font(.caption)
+            }
+            
+            // Progress Slider
+            Slider(value: player.sliderPosition, in: 0...player.duration)
+            
+            // Playback & Share Actions
+            HStack {
+                Button(action: player.changePlaybackSpeed) {
+                    let speed = String(format: "%.2f", player.playbackSpeed)
+                    Text(speed).font(.caption).tint(.iconPrimary)
+                }
+                Spacer()
+                Button(action: { player.seekBackward() }) {
+                    Image(systemName: "gobackward.15")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .tint(.iconPrimary)
+                }
+                Spacer()
+                Button(action: player.togglePlayPause) {
+                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .tint(.iconPrimary)
+                }
+                Spacer()
+                Button(action: { player.seekForward() }) {
+                    Image(systemName: "goforward.15")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .tint(.iconPrimary)
+                }
+                Spacer()
+                Image(systemName: "square.and.arrow.up")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+                    .onTapGesture {
+                        print("Share this video")
+                    }
+            }
+
+        }.padding([.leading, .trailing], 16)
+    }
+}

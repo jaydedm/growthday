@@ -40,6 +40,15 @@ apps/android/local.properties
 apps/android/app/.gitignore
 apps/android/app/src/main/java/com/amplifyframework/*
 
+# iOS
+ios/GrowthDay.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+ios/GrowthDay.xcodeproj/project.xcworkspace/xcuserdata/*
+ios/GrowthDay.xcodeproj/xcuserdata/*
+ios/amplify/*
+ios/amplifyconfiguration.json
+ios/awsconfiguration.json
+ios/.gitignore
+
 # dependencies
 node_modules
 **/node_modules
@@ -72,7 +81,7 @@ testem.log
 /typings
 
 # System Files
-.DS_Store
+**/.DS_Store
 Thumbs.db
 
 .nx/cache
