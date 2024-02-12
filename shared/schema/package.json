@@ -1,0 +1,10 @@
+{
+  "name": "schema",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "@aws-amplify/backend": "^0.12.1"
+  },
+  "devDependencies": {}
+}

@@ -1,4 +1,5 @@
-import { defineAuth } from '@aws-amplify/backend';
+import { defineAuth } from "@aws-amplify/backend";
+import { preSignUpLambda } from "@shared/lambda";
 
 /**
  * Define and configure your auth resource
@@ -40,5 +41,8 @@ export const auth = defineAuth({
     //   mutable: true,
     //   required: false,
     // },
+  },
+  triggers: {
+    preSignUp: preSignUpLambda,
   },
 });
