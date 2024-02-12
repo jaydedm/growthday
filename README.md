@@ -37,8 +37,17 @@ pnpm i
 ```
 
 ## Start Amplify Sandbox
+### Web:
 ```
 pnpm nx sandbox backend --profile elrond-dev/gd-elrond
+```
+### Mobile - Android: 
+```
+pnpm nx sandbox backend --config-format=json-mobile --config-out-dir=../android/app/src/main/res/raw
+```
+### Mobile - iOS:
+```
+pnpm nx sandbox backend --config-format=json-mobile --config-out-dir=../ios
 ```
 This process may take several minutes:
 ```
@@ -49,3 +58,22 @@ This process may take several minutes:
 ```
 pnpm dev
 ```
+
+## Additional Mobile setup
+
+### iOS:
+Before starting the app, you'll need to add the generated ios/amplifyconfiguration.json file to your project via Xcode. 
+
+Next, generate models (Like amplifyconfiguration.json, these will also need to be manually added to your project via Xcode after they're generated):
+```
+npx amplify generate graphql-client-code --format=modelgen --model-target=swift --out=apps/ios
+```
+
+### Android
+Generate models:
+```
+npx amplify generate graphql-client-code --format=modelgen --model-target=java --out=apps/android/app/src/main/java
+```
+
+
+
