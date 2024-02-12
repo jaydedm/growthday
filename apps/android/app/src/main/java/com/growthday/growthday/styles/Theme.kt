@@ -1,0 +1,46 @@
+package com.growthday.growthday.styles
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+
+private val LightColorScheme = lightColorScheme(
+    primary = DayBreak,
+    onPrimary = White,
+    background = BackGround,
+    surface = White,
+    onSurface = Grey70,
+    tertiary = DeepBlue,
+    onTertiary = White
+)
+
+@Composable
+fun GrowthDayTheme(
+    // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true, //TODO: Dynamic color support
+    content: @Composable () -> Unit
+) {
+
+    //TODO: Light/Dark mode support
+//    val colorScheme = when {
+//        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+//            val context = LocalContext.current
+//            dynamicLightColorScheme(context)
+//        }
+//        else -> LightColorScheme
+//    }
+//    val view = LocalView.current
+//    if (!view.isInEditMode) {
+//        SideEffect {
+//            val window = (view.context as Activity).window
+//            window.statusBarColor = colorScheme.primary.toArgb()
+//            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
+//        }
+//    }
+
+    MaterialTheme(
+        colorScheme = LightColorScheme,
+        typography = Typography,
+        content = content
+    )
+}
