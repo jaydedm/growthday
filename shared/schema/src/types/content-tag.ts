@@ -1,5 +1,5 @@
 import { a } from "@aws-amplify/backend";
 
-export const ContentTagModel = a.model({
+export const ContentTagType = a.customType({
   name: a.string().required(),
 });

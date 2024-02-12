@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const UpsellContentModel = a.model({
+export const UpsellContentType = a.customType({
   buttonText: a.string(),
   description: a.string(),
   linkText: a.string(),

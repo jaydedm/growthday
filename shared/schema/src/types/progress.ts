@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const ProgressModel = a.model({
+export const ProgressType = a.customType({
   complete: a.boolean(),
   completedDate: a.date(),
   percentage: a.float(),
