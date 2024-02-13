@@ -1,0 +1,22 @@
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - nvm use 20
+        - corepack enable
+        - pnpm install
+        - pnpm build:backend --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  buildPath: /
+  phases:
+    build:
+      commands:
+        - pnpm build
+  cache:
+    paths:
+      - "node_modules/**/*"
+  artifacts:
+    baseDirectory: dist/apps/web/.next
+    files:
+      - "**/*"
