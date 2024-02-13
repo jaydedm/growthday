@@ -22,7 +22,7 @@ export const DailyFireModel = a
     a.allow.private().to(["read"]),
   ]);
 
-  export const DailyFireProgressModel = a
+export const DailyFireProgressModel = a
   .model({
     dailyFire: a.hasOne("DailyFire"),
     isComplete: a.boolean().required().default(false),
