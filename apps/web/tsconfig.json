@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@data-resource": ["../backend/amplify/data/resource"],
+      "@schema": ["../backend/amplify/data/schema"],
       "@amplify-config": ["../backend/amplifyconfiguration.json"],
     },
     "jsx": "preserve",
