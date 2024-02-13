@@ -4,7 +4,7 @@ export const AssetModel = a
   .model({
     locator: a.string().required(),
     title: a.string(),
-    type: a.enum([
+    assetType: a.enum([
       "AUDIO_URL",
       "PDF_URL",
       "VIDEO_URL",

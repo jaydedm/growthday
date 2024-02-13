@@ -3,7 +3,7 @@ import { a } from "@aws-amplify/backend";
 export const ImageModel = a
   .model({
     height: a.integer(),
-    type: a.enum([
+    imageType: a.enum([
       "BACKGROUND",
       "BANNER",
       "LANDSCAPE",
