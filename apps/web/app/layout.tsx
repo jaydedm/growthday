@@ -2,6 +2,7 @@ import './global.css';
 import { ReactNode } from 'react';
 import ConfigureAmplifyClientSide from '../components/ConfigureAmplify';
 import { Providers } from './providers';
+import '@aws-amplify/ui-react/styles.css';
 
 export const metadata = {
   title: 'Welcome to web',
