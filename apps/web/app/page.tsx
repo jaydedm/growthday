@@ -1,13 +1,9 @@
-import { secret } from '@aws-amplify/backend';
-
 export default async function Index() {
   /*
    * Replace the elements below with your own.
    *
    * Note: The corresponding styles are in the ./index.@emotion/styled file.
    */
-
-  console.log(secret("test"))
   return (
     <div className="wrapper">
       <div className="container">
