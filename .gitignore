@@ -41,13 +41,13 @@ apps/android/app/.gitignore
 apps/android/app/src/main/java/com/amplifyframework/*
 
 # iOS
-ios/GrowthDay.xcodeproj/project.xcworkspace/contents.xcworkspacedata
-ios/GrowthDay.xcodeproj/project.xcworkspace/xcuserdata/*
-ios/GrowthDay.xcodeproj/xcuserdata/*
-ios/amplify/*
-ios/amplifyconfiguration.json
-ios/awsconfiguration.json
-ios/.gitignore
+apps/ios/GrowthDay.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+apps/ios/GrowthDay.xcodeproj/project.xcworkspace/xcuserdata/*
+apps/ios/GrowthDay.xcodeproj/xcuserdata/*
+apps/ios/amplify/*
+apps/ios/amplifyconfiguration.json
+apps/ios/awsconfiguration.json
+apps/ios/.gitignore
 
 # dependencies
 node_modules
