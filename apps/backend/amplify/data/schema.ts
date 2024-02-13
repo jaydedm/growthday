@@ -1,13 +1,17 @@
 import { a, type ClientSchema } from "@aws-amplify/backend";
-import * as Models from './models';
+import { AssetModel } from "./models/asset";
+import { ContentTagModel } from "./models/content-tag";
+import { DailyFireModel, DailyFireProgressModel } from "./models/daily-fire";
+import { ImageModel } from "./models/image";
+import { ShareModel } from "./models/share";
 
 export const schema = a.schema({
-  Asset: Models.AssetModel,
-  ContentTag: Models.ContentTagModel,
-  DailyFire: Models.DailyFireModel,
-  Image: Models.ImageModel,
-  DailyFireProgress: Models.DailyFireProgressModel,
-  Share: Models.ShareModel,
+  Asset: AssetModel,
+  ContentTag: ContentTagModel,
+  DailyFire: DailyFireModel,
+  Image: ImageModel,
+  DailyFireProgress: DailyFireProgressModel,
+  Share: ShareModel,
 });
 
 export type Schema = ClientSchema<typeof schema>;
