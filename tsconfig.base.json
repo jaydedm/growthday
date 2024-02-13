@@ -13,13 +13,7 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
-    "paths": {
-      "@shared/lambda": ["shared/lambda/src/index.ts"],
-      "@shared/lambda/*": ["shared/lambda/src/*"],
-      "@shared/schema": ["shared/schema/src/index.ts"],
-      "@shared/schema/*": ["shared/schema/src/*"]
-    }
+    "baseUrl": "."
   },
   "exclude": ["node_modules", "tmp"]
 }
