@@ -21,6 +21,8 @@
 		5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */; };
 		5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5229A6902B3B35DF005FE8B4 /* Assets.xcassets */; };
 		5229A6A92B3B35DF005FE8B4 /* GrowthDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */; };
+		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
+		522C2E322B7BEFE900AC501F /* Inter-VariableFont.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 522C2E312B7BEFE900AC501F /* Inter-VariableFont.ttf */; };
 		5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439A2B4F077900F83856 /* AuthenticatedStack.swift */; };
 		5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */; };
 		5269439F2B4F09C900F83856 /* UnauthenticatedHomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439E2B4F09C900F83856 /* UnauthenticatedHomeScreen.swift */; };
@@ -78,6 +80,8 @@
 		5229A69A2B3B35DF005FE8B4 /* GrowthDayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayUITests.swift; sourceTree = "<group>"; };
+		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
+		522C2E312B7BEFE900AC501F /* Inter-VariableFont.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-VariableFont.ttf"; sourceTree = "<group>"; };
 		5269439A2B4F077900F83856 /* AuthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnauthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439E2B4F09C900F83856 /* UnauthenticatedHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnauthenticatedHomeScreen.swift; sourceTree = "<group>"; };
@@ -128,20 +132,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		4C4942502B7AD9C10091FE34 /* AmplifyGenerated */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = AmplifyGenerated;
-			sourceTree = "<group>";
-		};
-		4CAC10C02B6465F9002403B2 /* Protocols */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Protocols;
-			sourceTree = "<group>";
-		};
 		4CAC10C52B6466E9002403B2 /* Mocks */ = {
 			isa = PBXGroup;
 			children = (
@@ -174,7 +164,6 @@
 		5229A6802B3B35DE005FE8B4 = {
 			isa = PBXGroup;
 			children = (
-				4C4942502B7AD9C10091FE34 /* AmplifyGenerated */,
 				4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */,
 				4C2F3B3D2B69B4F100B34956 /* GrowthDay.xctestplan */,
 				5229A68B2B3B35DE005FE8B4 /* GrowthDay */,
@@ -199,13 +188,12 @@
 			isa = PBXGroup;
 			children = (
 				4CAC10D02B66F90D002403B2 /* TestUtils */,
-				4CAC10C02B6465F9002403B2 /* Protocols */,
 				526943992B4F074300F83856 /* Navigation */,
-				52B1D2A12B4765700021E93F /* Services */,
 				52B1D28D2B46F4400021E93F /* Screens */,
 				52B1D28C2B46F4360021E93F /* Models */,
 				52B1D28A2B46F41C0021E93F /* Views */,
 				5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */,
+				522C2E312B7BEFE900AC501F /* Inter-VariableFont.ttf */,
 				5229A6902B3B35DF005FE8B4 /* Assets.xcassets */,
 				5229A6922B3B35DF005FE8B4 /* GrowthDay.entitlements */,
 			);
@@ -272,17 +260,11 @@
 			path = Screens;
 			sourceTree = "<group>";
 		};
-		52B1D2A12B4765700021E93F /* Services */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Services;
-			sourceTree = "<group>";
-		};
 		52CC8B992B62F9D100530B76 /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
 				52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */,
+				522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -409,6 +391,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				522C2E322B7BEFE900AC501F /* Inter-VariableFont.ttf in Resources */,
 				5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */,
 				4C49425A2B7ADC550091FE34 /* amplifyconfiguration.json in Resources */,
 				4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */,
@@ -453,6 +436,7 @@
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
+				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				5269439F2B4F09C900F83856 /* UnauthenticatedHomeScreen.swift in Sources */,
 				52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */,
