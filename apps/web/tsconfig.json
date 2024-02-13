@@ -1,6 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@data-resource": ["../backend/amplify/data/resource"],
+      "@amplify-config": ["../backend/amplifyconfiguration.json"],
+    },
     "jsx": "preserve",
     "allowJs": true,
     "esModuleInterop": true,
