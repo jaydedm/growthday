@@ -1,6 +1,5 @@
 import { a } from "@aws-amplify/backend";
 import { ContentTagType } from "../types/content-tag";
-import { ProgressModel } from "./progress";
 
 export const DailyFireModel = a.model({
   assets: a.hasMany("Asset"),

@@ -3,6 +3,21 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/backend",
   "projectType": "application",
-  "targets": {},
+  "targets": {
+    "sandbox": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/backend",
+        "command": "npx amplify sandbox"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/backend",
+        "command": "npx amplify pipeline-deploy"
+      }
+    }
+  },
   "tags": []
 }
