@@ -1,7 +1,7 @@
 import './global.css';
 import { ReactNode } from 'react';
-import ConfigureAmplifyClientSide from "../components/ConfigureAmplify";
-
+import ConfigureAmplifyClientSide from '../components/ConfigureAmplify';
+import { Providers } from './providers';
 
 export const metadata = {
   title: 'Welcome to web',
@@ -12,7 +12,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <ConfigureAmplifyClientSide />
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

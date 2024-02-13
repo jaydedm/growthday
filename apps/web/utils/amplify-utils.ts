@@ -1,3 +1,4 @@
+import 'server-only'
 // utils/amplify-utils.ts
 import { cookies } from "next/headers";
 
