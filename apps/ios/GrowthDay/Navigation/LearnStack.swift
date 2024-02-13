@@ -7,7 +7,10 @@ struct LearnStack: View {
     
     var body: some View {
         VStack {
+            Text("Test Text")
+                .typography(textVariant: .overline)
             Text("Learn")
+                .typography(textVariant: .heading2)
                     .accessibilityIdentifier(TestID.learnScreen)
             Button("Play HPX") {
                 withAnimation {
