@@ -1,4 +1,4 @@
-import { defineAuth } from '@aws-amplify/backend';
+import { defineAuth, defineFunction } from "@aws-amplify/backend";
 
 /**
  * Define and configure your auth resource
@@ -40,5 +40,10 @@ export const auth = defineAuth({
     //   mutable: true,
     //   required: false,
     // },
+  },
+  triggers: {
+    preSignUp: defineFunction({
+      entry: './pre-sign-up-handler.ts',
+    }),
   },
 });
