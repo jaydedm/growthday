@@ -4,7 +4,6 @@
   "scripts": {
     "dev": "pnpm nx dev web",
     "build": "pnpm nx build web",
-    "pipeline-deploy": "pnpm nx pipeline-deploy backend",
     "start": "pnpm nx serve web --configuration production"
   },
   "dependencies": {
