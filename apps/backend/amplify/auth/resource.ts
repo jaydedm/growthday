@@ -43,7 +43,7 @@ export const auth = defineAuth({
   },
   triggers: {
     preSignUp: defineFunction({
-      entry: './pre-sign-up-handler.ts',
+      entry: '../functions/pre-sign-up-handler.ts',
     }),
   },
 });
