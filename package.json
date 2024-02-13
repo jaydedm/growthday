@@ -18,7 +18,6 @@
   },
   "workspaces": [
     "apps/*",
-    "packages/*",
-    "shared/*"
+    "packages/*"
   ]
 }
