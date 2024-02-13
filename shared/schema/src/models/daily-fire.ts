@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 import { ContentTagType } from "../types/content-tag";
-import { ProgressType } from "../types/progress";
+import { ProgressModel } from "./progress";
 
 export const DailyFireModel = a.model({
   assets: a.hasMany("Asset"),
@@ -11,7 +11,7 @@ export const DailyFireModel = a.model({
   images: a.hasMany("Image"),
   parentId: a.id(),
   playbackContent: a.hasMany("Asset"),
-  progress: ProgressType,
+  progress: a.hasOne("Progress"),
   publishedAt: a.date(),
   rewardCoinsCount: a.integer(),
   shareContent: a.hasOne("Share"),

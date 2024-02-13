@@ -3,6 +3,7 @@ import { AssetModel } from "./models/asset";
 import { DailyFireModel } from "./models/daily-fire";
 import { EligibilityModel } from "./models/eligibility";
 import { ImageModel } from "./models/image";
+import { ProgressModel } from "./models/progress";
 import { ShareModel } from "./models/share";
 import { UpsellModel } from "./models/upsell";
 
@@ -12,6 +13,7 @@ export const schema = a
     DailyFire: DailyFireModel,
     Eligibility: EligibilityModel,
     Image: ImageModel,
+    Progress: ProgressModel,
     Share: ShareModel,
     Upsell: UpsellModel,
   })
