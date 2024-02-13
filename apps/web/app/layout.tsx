@@ -1,5 +1,7 @@
 import './global.css';
 import { ReactNode } from 'react';
+import ConfigureAmplifyClientSide from "../components/ConfigureAmplify";
+
 
 export const metadata = {
   title: 'Welcome to web',
@@ -9,6 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <ConfigureAmplifyClientSide />
       <body>{children}</body>
     </html>
   );
