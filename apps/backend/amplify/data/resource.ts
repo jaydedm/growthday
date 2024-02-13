@@ -11,6 +11,7 @@ const schema = a.schema({
   Todo: a
     .model({
       content: a.string(),
+      timestamp: a.date(),
     })
     .authorization([a.allow.owner(), a.allow.public().to(['read'])]),
 });
