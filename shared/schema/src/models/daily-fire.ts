@@ -1,24 +1,23 @@
 import { a } from "@aws-amplify/backend";
-import { ContentTagType } from "../types/content-tag";
 
-export const DailyFireModel = a.model({
-  assets: a.hasMany("Asset"),
-  category: a.string(),
-  description: a.string(),
-  duration: a.integer(),
-  eligibility: a.hasOne("Eligibility"),
-  images: a.hasMany("Image"),
-  parentId: a.id(),
-  playbackContent: a.hasMany("Asset"),
-  progress: a.hasOne("Progress"),
-  publishedAt: a.date(),
-  rewardCoinsCount: a.integer(),
-  shareContent: a.hasOne("Share"),
-  sortTitle: a.string().required(),
-  subtitle: a.string(),
-  // This cannot be array
-  tags: ContentTagType,
-  title: a.string().required(),
-  validUntil: a.date(),
-  visibility: a.enum(["HIDDEN", "PRIVATE", "PUBLIC"]),
-});
+export const DailyFireModel = a
+  .model({
+    category: a.string(),
+    description: a.string(),
+    duration: a.integer(),
+    eligibility: a.hasOne("Eligibility"),
+    images: a.hasMany("Image"),
+    playbackContent: a.hasMany("Asset"),
+    publishAt: a.date().required(),
+    rewardCoinCount: a.integer().default(0),
+    shareContent: a.hasOne("Share"),
+    subtitle: a.string(),
+    tags: a.hasMany("ContentTag"),
+    title: a.string().required(),
+    validUntil: a.date(),
+    visibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
+  })
+  .authorization([
+    a.allow.specificGroups(["content"]),
+    a.allow.private().to(["read"]),
+  ]);
