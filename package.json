@@ -4,8 +4,12 @@
   "scripts": {
     "dev": "pnpm nx dev web",
     "build": "pnpm nx build web",
-    "build:backend": "pnpm nx build backend",
     "start": "pnpm nx serve web --configuration production"
+  },
+  "dependencies": {
+    "next": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "nx": "^18.0.4",

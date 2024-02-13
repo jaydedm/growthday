@@ -13,6 +13,42 @@ tmp
 amplifyconfiguration*
 **/amplifyconfiguration*
 
+# Android
+apps/android/.cxx
+apps/android/.externalNativeBuild
+apps/android/.gitignore
+apps/android/.gradle
+apps/android/*.iml
+apps/android/.idea/androidTestResultsUserPreferences.xml
+apps/android/.idea/.gitignore
+apps/android/.idea/caches
+apps/android/.idea/libraries
+apps/android/.idea/modules.xml
+apps/android/.idea/workspace.xml
+apps/android/.idea/navEditor.xml
+apps/android/.idea/assetWizardSettings.xml
+apps/android/.idea/deploymentTargetDropDown.xml
+apps/android/.idea/shelf/
+apps/android/.idea/aws.xml
+apps/android/.idea/appInsightsSettings.xml
+apps/android/.idea/codeStyles/codeStyleConfig.xml
+apps/android/amplify/*
+apps/android/app/build/*
+apps/android/build
+apps/android/captures
+apps/android/local.properties
+apps/android/app/.gitignore
+apps/android/app/src/main/java/com/amplifyframework/*
+
+# iOS
+apps/ios/GrowthDay.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+apps/ios/GrowthDay.xcodeproj/project.xcworkspace/xcuserdata/*
+apps/ios/GrowthDay.xcodeproj/xcuserdata/*
+apps/ios/amplify/*
+apps/ios/amplifyconfiguration.json
+apps/ios/awsconfiguration.json
+apps/ios/.gitignore
+
 # dependencies
 node_modules
 **/node_modules
@@ -32,6 +68,7 @@ node_modules
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+apps/web-client/.vscode/extensions.json
 
 # misc
 /.sass-cache
@@ -44,10 +81,8 @@ testem.log
 /typings
 
 # System Files
-.DS_Store
+**/.DS_Store
 Thumbs.db
 
 .nx/cache
-
-# Next.js
 .next
