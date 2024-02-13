@@ -1,6 +1,8 @@
 import { a } from "@aws-amplify/backend";
 import * as SchemaTypes from './types'
 
+// TODO: DELETE STACK -> CHANGE DAILY FIRE IDENTIFIER -> RECREATE STACK
+
 export const AssetModel = a
   .model({
     locator: a.string().required(),
@@ -44,7 +46,7 @@ export const DailyFireModel = a
     validUntil: a.date(),
     visibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
   })
-  // .identifier(['publishAt'])
+  .identifier(['publishAt'])
   .authorization([
     a.allow.specificGroups(["content"]),
     a.allow.private().to(["read"]),
