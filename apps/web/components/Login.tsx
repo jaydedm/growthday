@@ -7,7 +7,6 @@ import { useEffect } from "react";
 function Login({ user }: { user?: AuthUser }) {
   useEffect(() => {
     if (user) {
-        console.log(user);
       redirect("/");
     }
   }, [user]);
