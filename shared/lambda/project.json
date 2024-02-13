@@ -1,8 +1,0 @@
-{
-  "name": "lambda",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "shared/lambda",
-  "projectType": "library",
-  "targets": {},
-  "tags": []
-}

@@ -1,8 +1,0 @@
-{
-  "name": "schema",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "shared/schema",
-  "projectType": "library",
-  "targets": {},
-  "tags": []
-}
