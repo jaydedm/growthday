@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("com.apollographql.apollo3")
 }
 
 android {
@@ -53,12 +52,6 @@ android {
             useLegacyPackaging = true
         }
     }
-
-    apollo {
-        service("service") {
-            packageName.set("com.growthday.growthday")
-        }
-    }
 }
 
 dependencies {
@@ -74,9 +67,6 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-
-    // Apollo
-    implementation("com.apollographql.apollo3:apollo-runtime:4.0.0-beta.4")
 
     // Amplify deps
     implementation("com.amplifyframework:aws-api:2.14.9")
