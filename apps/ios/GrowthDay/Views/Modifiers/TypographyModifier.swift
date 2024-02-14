@@ -3,19 +3,19 @@ import SwiftUI
 
 struct ApplyTypography: ViewModifier {
     let textVariant: textVariant
-    let defaultTextConfiguration = TextConfiguration(size: 16, fontWeight: .regular, lineSpacing: 20)
-    var textConfiguration: TextConfiguration {
-        textVariantConfigurations[textVariant] ?? defaultTextConfiguration
+    let defaultTextStyle = TextStyle(size: 16, fontWeight: .regular, lineSpacing: 20)
+    var textStyle: TextStyle {
+        textVariantStyles[textVariant] ?? defaultTextStyle
     }
     
     func body(content: Content) -> some View {
-        let InterFont = Font.custom("Inter-Regular", size: textConfiguration.size)
+        let InterFont = Font.custom("Inter-Regular", size: textStyle.size)
         
         return AnyView(
             content.font(InterFont)
-                .textCase(textConfiguration.textCase)
-                .fontWeight(textConfiguration.fontWeight)
-                .lineSpacing(textConfiguration.lineSpacing)
+                .textCase(textStyle.textCase)
+                .fontWeight(textStyle.fontWeight)
+                .lineSpacing(textStyle.lineSpacing)
         )
     }
 }
@@ -44,28 +44,28 @@ enum textVariant {
     case heading6
 }
 
-struct TextConfiguration {
+// Design System Typography Reference: https://www.figma.com/file/nzYXr5nyR7wJbcq3QWIGHy/00---Web-%7C-Foundation?type=design&node-id=86%3A82&mode=design&t=Dph2q4onwfE9MH49-1
+let textVariantStyles: [textVariant: TextStyle] = [
+    .body: TextStyle(size: 16, fontWeight: .regular, lineSpacing: 20),
+    .bodySmall: TextStyle(size: 14, fontWeight: .regular, lineSpacing: 18),
+    .button: TextStyle(size: 16, fontWeight: .medium, lineSpacing: 20),
+    .buttonSmall: TextStyle(size: 14, fontWeight: .medium, lineSpacing: 18),
+    .caption: TextStyle(size: 12, fontWeight: .regular, lineSpacing: 16),
+    .captionSemibold: TextStyle(size: 12, fontWeight: .semibold, lineSpacing: 16),
+    .overline: TextStyle(size: 10, fontWeight: .medium, lineSpacing: 12, textCase: .uppercase),
+    .subHeading1: TextStyle(size: 16, fontWeight: .semibold, lineSpacing: 30),
+    .subHeading2: TextStyle(size: 14, fontWeight: .semibold, lineSpacing: 25),
+    .heading1: TextStyle(size: 32, fontWeight: .heavy, lineSpacing: 40),
+    .heading2: TextStyle(size: 24, fontWeight: .bold, lineSpacing: 32),
+    .heading3: TextStyle(size: 20, fontWeight: .bold, lineSpacing: 26),
+    .heading4: TextStyle(size: 18, fontWeight: .bold, lineSpacing: 26),
+    .heading5: TextStyle(size: 16, fontWeight: .heavy, lineSpacing: 24),
+    .heading6: TextStyle(size: 14, fontWeight: .heavy, lineSpacing: 20),
+]
+
+struct TextStyle {
     var size: CGFloat
     var fontWeight: Font.Weight
     var lineSpacing: CGFloat
     var textCase: Text.Case?
 }
-
-// Design System Typography Reference: https://www.figma.com/file/nzYXr5nyR7wJbcq3QWIGHy/00---Web-%7C-Foundation?type=design&node-id=86%3A82&mode=design&t=Dph2q4onwfE9MH49-1
-let textVariantConfigurations: [textVariant: TextConfiguration] = [
-    .body: TextConfiguration(size: 16, fontWeight: .regular, lineSpacing: 20),
-    .bodySmall: TextConfiguration(size: 14, fontWeight: .regular, lineSpacing: 18),
-    .button: TextConfiguration(size: 16, fontWeight: .medium, lineSpacing: 20),
-    .buttonSmall: TextConfiguration(size: 14, fontWeight: .medium, lineSpacing: 18),
-    .caption: TextConfiguration(size: 12, fontWeight: .regular, lineSpacing: 16),
-    .captionSemibold: TextConfiguration(size: 12, fontWeight: .semibold, lineSpacing: 16),
-    .overline: TextConfiguration(size: 10, fontWeight: .medium, lineSpacing: 12, textCase: .uppercase),
-    .subHeading1: TextConfiguration(size: 16, fontWeight: .semibold, lineSpacing: 30),
-    .subHeading2: TextConfiguration(size: 14, fontWeight: .semibold, lineSpacing: 25),
-    .heading1: TextConfiguration(size: 32, fontWeight: .heavy, lineSpacing: 40),
-    .heading2: TextConfiguration(size: 24, fontWeight: .bold, lineSpacing: 32),
-    .heading3: TextConfiguration(size: 20, fontWeight: .bold, lineSpacing: 26),
-    .heading4: TextConfiguration(size: 18, fontWeight: .bold, lineSpacing: 26),
-    .heading5: TextConfiguration(size: 16, fontWeight: .heavy, lineSpacing: 24),
-    .heading6: TextConfiguration(size: 14, fontWeight: .heavy, lineSpacing: 20),
-]

@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.growthday.R
+import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
 
 @Preview
@@ -23,6 +25,6 @@ fun LearnScreen() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = stringResource(R.string.learn_label))
+        Text(text = stringResource(R.string.learn_label), style = typography(TextVariant.CaptionSemiBold))
     }
 }
