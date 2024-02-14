@@ -12,8 +12,8 @@ export const MediaModel = a
     duration: a.integer(),
     images: a.hasMany("Image"),
     playbackContent: a.hasMany("Asset"),
-    publishAt: a.date().required(),
-    rewardCoinCount: a.integer().default(0),
+    publishAt: a.date(),
+    rewardCoinCount: a.integer(),
     shareContent: a.hasOne("Share"),
     subtitle: a.string(),
     tags: a.manyToMany("ContentTag", { relationName: "MediaTags" }),
@@ -27,7 +27,7 @@ export const MediaModel = a
     a.allow.specificGroups(["content"]),
     a.allow.private().to(["read"])
   ]);
-
+/*
 export const MediaUserModel = a
   .model({
     media: a.hasOne("Media"),
@@ -39,3 +39,4 @@ export const MediaUserModel = a
     })
   })
   .authorization([a.allow.owner()]);
+*/
