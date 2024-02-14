@@ -1,49 +1,54 @@
-import { defineAuth, defineFunction } from "@aws-amplify/backend";
+import { defineAuth, defineFunction, secret } from "@aws-amplify/backend";
 
-/**
- * Define and configure your auth resource
- * When used alongside data, it is automatically configured as an auth provider for data
- * @see https://docs.amplify.aws/gen2/build-a-backend/auth
- */
 export const auth = defineAuth({
   loginWith: {
     email: true,
-    // add social providers
-    // externalProviders: {
-    /**
-     * first, create your secrets using `amplify sandbox secret`
-     * then, import `secret` from `@aws-amplify/backend`
-     * @see https://docs.amplify.aws/gen2/deploy-and-host/sandbox-environments/features/#setting-secrets
-     */
-    // loginWithAmazon: {
-    //   clientId: secret('LOGINWITHAMAZON_CLIENT_ID'),
-    //   clientSecret: secret('LOGINWITHAMAZON_CLIENT_SECRET'),
-    // }
-    // configure callback and logout URLs
-    // callbackUrls: ['http://localhost:3000'],
-    // logoutUrls: ['http://localhost:3000'],
-    // },
   },
-  /**
-   * enable multifactor authentication
-   * @see https://docs.amplify.aws/gen2/build-a-backend/auth/manage-mfa
-   */
-  // multifactor: {
-  //   mode: 'OPTIONAL',
-  //   sms: {
-  //     smsMessage: (code) => `Your verification code is ${code}`,
-  //   },
-  // },
   userAttributes: {
-    /** request additional attributes for your app's users */
-    // profilePicture: {
-    //   mutable: true,
-    //   required: false,
-    // },
+    profilePicture: {
+      mutable: true,
+      required: false,
+    },
+    fullname: {
+      mutable: true,
+      required: false,
+    },
+    phoneNumber: {
+      mutable: true,
+      required: false,
+    },
+    email: {
+      mutable: false,
+      required: true,
+    },
+    timezone: {
+      mutable: true,
+      required: false,
+    },
+    locale: {
+      mutable: true,
+      required: false,
+    },
+    address: {
+      mutable: true,
+      required: false,
+    },
   },
   triggers: {
     preSignUp: defineFunction({
-      entry: '../functions/pre-sign-up-handler.ts',
+      entry: "./functions/pre-sign-up-handler.ts",
+    }),
+    userMigration: defineFunction({
+      entry: "./functions/user-migration-handler.ts",
+      timeoutSeconds: 10,
+      environment: {
+        KEYCLOAK_URL: secret("keycloak-url"),
+        KEYCLOAK_REALM: secret("keycloak-realm"),
+        KEYCLOAK_CLIENT_ID: secret("keycloak-client-id"),
+        KEYCLOAK_CLIENT_SECRET: secret("keycloak-client-secret"),
+        KEYCLOAK_ADMIN_CLIENT_ID: secret("keycloak-admin-client-id"),
+        KEYCLOAK_ADMIN_CLIENT_SECRET: secret("keycloak-admin-client-secret"),
+      },
     }),
   },
 });
