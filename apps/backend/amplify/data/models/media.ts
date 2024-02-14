@@ -27,6 +27,7 @@ export const MediaModel = a
     a.allow.specificGroups(["content"]),
     a.allow.private().to(["read"])
   ]);
+
 /*
 export const MediaUserModel = a
   .model({

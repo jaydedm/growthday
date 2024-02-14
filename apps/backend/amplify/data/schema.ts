@@ -12,7 +12,6 @@ export const schema = a.schema({
   Asset: AssetModel,
   ContentTag: ContentTagModel,
   Media: MediaModel,
-  //MediaUser: MediaUserModel,
   Image: ImageModel,
   Share: ShareModel,
   Comment: CommentModel,
