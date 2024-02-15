@@ -27,17 +27,3 @@ export const MediaModel = a
     a.allow.specificGroups(["content"]),
     a.allow.private().to(["read"])
   ]);
-
-/*
-export const MediaUserModel = a
-  .model({
-    media: a.hasOne("Media"),
-    notes: a.hasOne("Note"),
-    progress: a.customType({
-      isComplete: a.boolean(),
-      completeDate: a.date(),
-      percentage: a.float()
-    })
-  })
-  .authorization([a.allow.owner()]);
-*/

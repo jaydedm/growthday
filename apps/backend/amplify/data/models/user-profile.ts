@@ -8,6 +8,7 @@ export const UserProfileModel = a
       twitter: a.url(),
       linkedin: a.url(),
       facebook: a.url()
-    })
+    }),
+    comments: a.hasMany("Comment")
   })
   .authorization([a.allow.owner(), a.allow.private().to(["read"])]);
