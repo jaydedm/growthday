@@ -6,7 +6,7 @@ import { ImageModel } from "./models/image";
 import { ShareModel } from "./models/share";
 import { CommentModel } from "./models/comment";
 import { UserProfileModel } from "./models/user-profile";
-import { NotesModel } from "./models/notes";
+import { NoteModel } from "./models/note";
 
 export const schema = a.schema({
   Asset: AssetModel,
@@ -16,7 +16,7 @@ export const schema = a.schema({
   Share: ShareModel,
   Comment: CommentModel,
   UserProfile: UserProfileModel,
-  Notes: NotesModel,
+  Note: NoteModel,
 });
 
 export type Schema = ClientSchema<typeof schema>;
