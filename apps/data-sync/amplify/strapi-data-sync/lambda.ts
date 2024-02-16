@@ -2,7 +2,7 @@ import type { SQSHandler } from "aws-lambda";
 import { handlers } from "./handlers";
 import { StrapiEventData, StrapiEventEnum } from "./types";
 
-async function syncToStrapi(message: StrapiEventData) {
+export async function syncToStrapi(message: StrapiEventData) {
   const handler = handlers[message.model];
 
   if (!handler) {

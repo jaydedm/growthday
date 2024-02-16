@@ -18,7 +18,25 @@ export class DailyFireHandler extends SyncHandler {
     });
   }
 
-  // TODO: Asset handler for audio content
+  async processManyRelationShips(entry: any, response: any) {
+    const asset =
+      entry.audioContent ||
+      (entry.audioLink ? { url: entry.audioLink } : undefined);
+
+    if (asset) {
+      const assetHandler = new AssetHandler();
+      asset["mediaType"] = response.mediaType;
+      asset["slugId"] = response.slugId;
+      await assetHandler.handleUpsert(asset);
+    }
+  }
+
+  async afterUpsert(entry: any, finalEntry: any, response: any): Promise<void> {
+    await super.afterUpsert(entry, finalEntry, response);
+    await this.processManyRelationShips(entry, response);
+  }
+
+  // TODO: Asset handler deletion
 
   transformEntry(entry: any): any {
     super.transformEntry(entry);

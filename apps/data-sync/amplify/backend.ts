@@ -1,5 +1,5 @@
 import { defineBackend } from "@aws-amplify/backend";
-import { StrapiDataSync } from "./custom/StrapiDataSync/resource";
+import { StrapiDataSync } from "./strapi-data-sync/resource";
 
 const backend = defineBackend({});
 

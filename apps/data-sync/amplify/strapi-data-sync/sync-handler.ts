@@ -88,6 +88,7 @@ export class SyncHandler {
         `[processEntryRelationships] Processing relationship ${relationKey} for ${this.modelName}`,
         { targetKey, relationEntry },
       );
+
       if (relationEntry) {
         const relatedEntryResult = await relatedHandler.handleUpsert(
           relationEntry,
@@ -101,13 +102,40 @@ export class SyncHandler {
         transformedEntry[targetKey] =
           relatedEntryResult[relatedHandler.primaryKeyDef as string];
       } else if (operationType === "update") {
-        await relatedHandler.handleDelete(undefined, {
-          [relatedHandler.primaryKeyDef as string]: existingEntry[targetKey],
-        });
+        if (existingEntry[targetKey]) {
+          await relatedHandler.handleDelete(undefined, {
+            [relatedHandler.primaryKeyDef as string]: existingEntry[targetKey],
+          });
+        }
         transformedEntry[targetKey] = null;
       }
     }
     return transformedEntry;
+  }
+
+  async beforeUpdate(entry: any, existingEntry: any, finalEntry: any) {
+    console.log(
+      `[beforeUpdate] Preparing to update entry for ${this.modelName}`,
+      {
+        entry,
+        existingEntry,
+        finalEntry,
+      },
+    );
+  }
+
+  async afterUpdate(
+    entry: any,
+    existingEntry: any,
+    finalEntry: any,
+    response: any,
+  ) {
+    console.log(`[afterUpdate] Entry updated for ${this.modelName}`, {
+      entry,
+      existingEntry,
+      finalEntry,
+      response,
+    });
   }
 
   async handleUpdate(entry: any, existingEntry: any) {
@@ -115,7 +143,7 @@ export class SyncHandler {
       entry,
       existingEntry,
     });
-    const finalEntry = await this.processEntryRelationships(
+    let finalEntry = await this.processEntryRelationships(
       entry,
       existingEntry,
       "update",
@@ -124,11 +152,31 @@ export class SyncHandler {
       `[handleUpdate] Final input for updating ${this.modelName}:`,
       finalEntry,
     );
+    await this.beforeUpdate(entry, existingEntry, finalEntry);
     const response = (
       await runGraphqlQuery(this.queryForUpdate, { input: finalEntry })
     )[`update${this.modelName}`];
+    await this.afterUpdate(entry, existingEntry, finalEntry, response);
     console.log(`[handleUpdate] Updated ${this.modelName}`, response);
     return response;
+  }
+
+  async beforeCreate(entry: any, finalEntry: any) {
+    console.log(
+      `[beforeCreate] Preparing to create entry for ${this.modelName}`,
+      {
+        entry,
+        finalEntry,
+      },
+    );
+  }
+
+  async afterCreate(entry: any, finalEntry: any, response: any) {
+    console.log(`[afterCreate] Entry created for ${this.modelName}`, {
+      entry,
+      finalEntry,
+      response,
+    });
   }
 
   async handleCreate(entry: any) {
@@ -142,11 +190,31 @@ export class SyncHandler {
       `[handleCreate] Final input for creating ${this.modelName}:`,
       finalEntry,
     );
+    await this.beforeCreate(entry, finalEntry);
     const response = (
       await runGraphqlQuery(this.queryForCreate, { input: finalEntry })
     )[`create${this.modelName}`];
+    await this.afterCreate(entry, finalEntry, response);
     console.log(`[handleCreate] Created ${this.modelName}`, response);
     return response;
+  }
+
+  async beforeUpsert(entry: any, finalEntry: any) {
+    console.log(
+      `[beforeUpsert] Preparing to upsert entry for ${this.modelName}`,
+      {
+        entry,
+        finalEntry,
+      },
+    );
+  }
+
+  async afterUpsert(entry: any, finalEntry: any, response: any) {
+    console.log(`[afterUpsert] Entry upserted for ${this.modelName}`, {
+      entry,
+      finalEntry,
+      response,
+    });
   }
 
   async handleUpsert(entry: any, existingId?: Record<string, string>) {
@@ -157,9 +225,32 @@ export class SyncHandler {
     const existingEntry = await (existingId
       ? this.fetchModelById(existingId)
       : this.fetchModelByEntry(entry));
-    return existingEntry
+
+    await this.beforeUpsert(entry, existingEntry);
+
+    const response = await (existingEntry
       ? this.handleUpdate(entry, existingEntry)
-      : this.handleCreate(entry);
+      : this.handleCreate(entry));
+
+    await this.afterUpsert(entry, existingEntry, response);
+
+    return response;
+  }
+
+  async beforeDelete(entry: any) {
+    console.log(
+      `[beforeDelete] Preparing to delete entry for ${this.modelName}`,
+      {
+        entry,
+      },
+    );
+  }
+
+  async afterDelete(entry: any, response: any) {
+    console.log(`[afterDelete] Entry deleted for ${this.modelName}`, {
+      entry,
+      response,
+    });
   }
 
   async handleDelete(entry?: any, inputId?: Record<string, string>) {
@@ -170,13 +261,16 @@ export class SyncHandler {
       input,
     );
     try {
+      await this.beforeDelete(input);
       const deletedEntry = (
         await runGraphqlQuery(this.queryForDelete, { input })
       )[`delete${this.modelName}`];
+      await this.afterDelete(input, deletedEntry);
       console.log(
         `[handleDelete] Deleted entry for model: ${this.modelName}, Input:`,
         input,
       );
+      // Should we even the relations? (Media)
       for (let relationKey of Object.keys(this.relationships)) {
         const { targetKey } = this.relationships[relationKey];
         if (deletedEntry && deletedEntry[targetKey]) {
@@ -202,6 +296,7 @@ export class SyncHandler {
   }
 
   transformEntry(entry: any): any {
+    // strapi entry -> dynamo one
     console.log(
       `[transformEntry] Transforming entry for model: ${this.modelName}`,
     );

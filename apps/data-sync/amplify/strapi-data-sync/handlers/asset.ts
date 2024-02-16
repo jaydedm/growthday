@@ -16,24 +16,13 @@ export class AssetHandler extends SyncHandler {
   transformEntry(entry: any): any {
     super.transformEntry(entry);
 
-    if (typeof entry === "string") {
-      const { locator, assetType } = getAssetTypeFromUrl(entry);
-      return {
-        id: this.toBase64(entry),
-        locator,
-        assetType,
-      };
-    }
-
-    let assetType = getAssetTypeFromType(
-      (entry.mime || entry.type)?.toLowerCase(),
-    );
-
     const locator = entry.locator || entry.url;
 
-    if (assetType === "UNKNOWN") {
-      assetType = getAssetTypeFromUrl(locator).assetType;
-    }
+    const entryType = entry.mime || entry.type;
+
+    const assetType = entryType
+      ? getAssetTypeFromType(entryType.toLowerCase())
+      : getAssetTypeFromUrl(locator).assetType;
 
     const id = entry.id?.toString() || this.toBase64(locator);
     const title = entry.title || entry.name || "";
@@ -43,6 +32,17 @@ export class AssetHandler extends SyncHandler {
       locator,
       title,
       assetType,
+      mediaPlaybackContentMediaType: entry.mediaType,
+      mediaPlaybackContentSlugId: entry.slugId,
     };
+  }
+
+  get querySelectionSet() {
+    const selectionSet = super.querySelectionSet;
+    return [
+      selectionSet,
+      "mediaPlaybackContentMediaType",
+      "mediaPlaybackContentSlugId",
+    ].join("\n");
   }
 }

@@ -52,6 +52,13 @@ export class StrapiDataSync extends construct.Construct {
       roleName: lambdaStrapiSyncRole,
     });
 
+    // Add basic lambda execution policy statement to lambda role
+    nodeLambdaRole.addManagedPolicy(
+      iam.ManagedPolicy.fromAwsManagedPolicyName(
+        "service-role/AWSLambdaBasicExecutionRole",
+      ),
+    );
+
     // Define the policy statement for appsync
     const appsyncPolicyStatement = new iam.PolicyStatement({
       actions: ["appsync:GraphQL"],
@@ -62,21 +69,6 @@ export class StrapiDataSync extends construct.Construct {
 
     // Add appsync policy statement to lambda role
     nodeLambdaRole.addToPolicy(appsyncPolicyStatement);
-
-    // Define the policy statement for cloudwatch
-    const cloudwatchPolicyStatement = new iam.PolicyStatement({
-      actions: [
-        "logs:CreateLogGroup",
-        "logs:CreateLogStream",
-        "logs:PutLogEvents",
-      ],
-      resources: [
-        `arn:aws:logs:${process.env.AWS_REGION}:${process.env.CDK_DEFAULT_ACCOUNT}:*`,
-      ],
-    });
-
-    // Add cloudwatch policy statement to lambda role
-    nodeLambdaRole.addToPolicy(cloudwatchPolicyStatement);
 
     // Define the Lambda function
     const nodeLambda = new nodeJsLambda.NodejsFunction(this, id + "Lambda", {
