@@ -102,8 +102,9 @@ npx amplify generate graphql-client-code --format=modelgen --model-target=java -
 
 To configure secrets within your sandbox environment, follow these steps:
 
-1. Visit the [AWS Systems Manager Parameter Store](https://us-east-1.console.aws.amazon.com/systems-manager/parameters/?region=us-east-1&tab=Table#list_parameter_filters=Name:Contains:%2Famplify%2Fshared%2Fd20dohfzmxnlzm%2F) to view available parameters.
-2. Execute the below setup script for each secret.
+1. Visit the [AWS Systems Manager Parameter Store](https://us-east-1.console.aws.amazon.com/systems-manager/parameters/?region=us-east-1&tab=Table) to view available parameters.
+2. Search for the deployed stack id whose secrets you want to copy
+   3Execute the below setup script for each secret.
 
 For example, to set up a secret key `/amplify/shared/xxxxxx/foo` with the value `bar`, use the following command:
 
@@ -114,3 +115,55 @@ pnpm nx sandbox backend secret set foo --profile elrond-dev/gd-elrond
 When prompted, enter `foo`
 
 _Repeat this process for each secret listed for the amplify stack_
+
+### Managing Environment Variable
+
+To configure env variables within your sandbox environment, just create and use them from `.env.local` file.
+
+Eg:
+
+In `.env.local` file
+
+```
+FOO=bar
+```
+
+In code
+
+```typescript
+const foo = process.env["FOO"];
+```
+
+### For `apps/backend` stack
+
+#### Secrets used
+
+```
+keycloak-url
+keycloak-realm
+keycloak-client-id
+keycloak-client-secret
+keycloak-admin-client-id
+keycloak-admin-client-secret
+```
+
+#### Env variables used
+
+```
+STRAPI_SYNC_LAMBDA_ROLE // keep it same as `apps/data-sync` stack
+```
+
+### For `apps/data-sync` stack
+
+#### Secrets used
+
+```
+appsync-app-id // from `apps/backend` stack
+appsync-endpoint // from `apps/backend` stack
+```
+
+#### Env variables used
+
+```
+STRAPI_SYNC_LAMBDA_ROLE // keep it same as `apps/backend` stack
+```

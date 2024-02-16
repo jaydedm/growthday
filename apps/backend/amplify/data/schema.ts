@@ -8,15 +8,17 @@ import { CommentModel } from "./models/comment";
 import { UserProfileModel } from "./models/user-profile";
 import { NoteModel } from "./models/note";
 
-export const schema = a.schema({
-  Asset: AssetModel,
-  ContentTag: ContentTagModel,
-  Media: MediaModel,
-  Image: ImageModel,
-  Share: ShareModel,
-  Comment: CommentModel,
-  UserProfile: UserProfileModel,
-  Note: NoteModel,
-});
+export const schema = a
+  .schema({
+    Asset: AssetModel,
+    ContentTag: ContentTagModel,
+    Media: MediaModel,
+    Image: ImageModel,
+    Share: ShareModel,
+    Comment: CommentModel,
+    UserProfile: UserProfileModel,
+    Note: NoteModel,
+  })
+  .authorization([a.allow.private("iam")]);
 
 export type Schema = ClientSchema<typeof schema>;

@@ -1,0 +1,16 @@
+{
+  "name": "data-sync",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/data-sync",
+  "projectType": "application",
+  "targets": {
+    "sandbox": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/data-sync",
+        "command": "npx amplify sandbox"
+      }
+    }
+  },
+  "tags": []
+}

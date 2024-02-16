@@ -88,3 +88,5 @@ Thumbs.db
 .next
 
 .env*
+schema.graphql
+schema.json
