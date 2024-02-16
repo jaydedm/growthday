@@ -1,0 +1,74 @@
+import Foundation
+import SwiftUI
+
+extension Button {
+    func buttonStyle(_ buttonVariant: ButtonVariant) -> some View {
+        switch buttonVariant {
+        case .primary:
+            return AnyView(self.buttonStyle(PrimaryButtonStyle()))
+        case .secondary:
+            return AnyView(self.buttonStyle(SecondaryButtonStyle()))
+        case .ghost:
+            return AnyView(self.buttonStyle(GhostButtonStyle()))
+        }
+    }
+}
+
+struct PrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration
+            .label
+            .typography(.buttonSmall)
+            .foregroundStyle(Color.white)
+            .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
+            .padding([.leading, .trailing], 24)
+            .padding([.top, .bottom], 12)
+            .background(Color.blue)
+            .clipShape(RoundedRectangle(cornerRadius: 50))
+            .scaleEffect(withAnimation {
+                configuration.isPressed ? 0.98 : 1.0
+            })
+    }
+}
+
+struct SecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration
+           .label
+           .typography(.bodySmall)
+           .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
+           .padding([.leading, .trailing], 24)
+           .padding([.top, .bottom], 12)
+           .clipShape(RoundedRectangle(cornerRadius: 50))
+           .scaleEffect(withAnimation {
+               configuration.isPressed ? 0.98 : 1.0
+           })
+           .background(
+               RoundedRectangle(cornerRadius: 50)
+               .stroke(Color.black, lineWidth: 1)
+               .opacity(0.24)
+           )
+    }
+}
+
+struct GhostButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration
+            .label
+            .typography(.bodySmall)
+            .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
+            .padding([.leading, .trailing], 24)
+            .padding([.top, .bottom], 12)
+            .clipShape(RoundedRectangle(cornerRadius: 50))
+            .scaleEffect(withAnimation {
+                configuration.isPressed ? 0.98 : 1.0
+            })
+            .foregroundStyle(Color.blue)
+    }
+}
+
+enum ButtonVariant {
+    case primary
+    case secondary
+    case ghost
+}

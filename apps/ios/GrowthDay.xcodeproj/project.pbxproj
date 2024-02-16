@@ -45,6 +45,7 @@
 		52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */; };
 		52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */; };
 		52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B9C2B63129900530B76 /* AVPlayerView.swift */; };
+		52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -100,6 +101,7 @@
 		52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoPlayerView.swift; path = GrowthDay/Views/Player/VideoPlayerView.swift; sourceTree = SOURCE_ROOT; };
 		52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRotationModifier.swift; sourceTree = "<group>"; };
 		52CC8B9C2B63129900530B76 /* AVPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVPlayerView.swift; sourceTree = "<group>"; };
+		52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonModifier.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -265,6 +267,7 @@
 			children = (
 				52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */,
 				522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */,
+				52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -433,6 +436,7 @@
 				52CC8B922B5F040600530B76 /* SearchStack.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* PlayerControls.swift in Sources */,
 				52CC8B902B5F02A000530B76 /* TabNavigatorModel.swift in Sources */,
+				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,

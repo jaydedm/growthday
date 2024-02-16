@@ -21,7 +21,7 @@ struct ApplyTypography: ViewModifier {
 }
 
 extension View {
-    func typography(textVariant: textVariant) -> some View {
+    func typography(_ textVariant: textVariant) -> some View {
         return self.modifier(ApplyTypography(textVariant: textVariant))
     }
 }
