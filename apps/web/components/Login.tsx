@@ -1,4 +1,5 @@
 'use client';
+
 import { SignInInput } from '@aws-amplify/auth';
 import { signIn, AuthUser } from '@aws-amplify/auth';
 import { withAuthenticator } from '@aws-amplify/ui-react';
