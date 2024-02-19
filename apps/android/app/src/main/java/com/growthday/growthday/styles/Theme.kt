@@ -8,13 +8,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 private val LightColorScheme = lightColorScheme(
-    primary = DayBreak,
+    primary = DeepBlue,
+    secondary = DayBreak,
     onPrimary = White,
     background = BackGround,
     surface = White,
     onSurface = Grey70,
-    tertiary = DeepBlue,
-    onTertiary = White
+    tertiary = DayBreak,
+    onTertiary = White,
+    secondaryContainer = Neutral300,
 )
 
 @Composable
@@ -49,5 +51,9 @@ fun GrowthDayTheme(
 
 @Composable
 fun typography(textVariant: TextVariant): TextStyle {
-    return textVariantStyles[textVariant] ?: TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp)
+    return textVariantStyles[textVariant] ?: TextStyle(
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal,
+        lineHeight = 20.sp
+    )
 }

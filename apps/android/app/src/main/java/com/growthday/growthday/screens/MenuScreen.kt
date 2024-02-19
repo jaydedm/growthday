@@ -32,7 +32,7 @@ fun MenuScreen() {
         Button(
             modifier = Modifier.testTag(TestTags.Buttons.SIGN_OUT_BUTTON),
             onClick = { scope.launch { authSession.signOut() } }) {
-            Text(text = stringResource(R.string.auth_sign_out))
+            Text(text = stringResource(R.string.sign_out))
         }
     }
 }

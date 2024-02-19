@@ -25,6 +25,9 @@ fun LearnScreen() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = stringResource(R.string.learn_label), style = typography(TextVariant.CaptionSemiBold))
+        Text(
+            text = stringResource(R.string.learn_label),
+            style = typography(TextVariant.CaptionSemiBold)
+        )
     }
 }

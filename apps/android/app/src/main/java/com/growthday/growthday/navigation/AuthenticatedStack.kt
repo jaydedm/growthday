@@ -72,8 +72,8 @@ fun TopBar() {
     TopAppBar(
         modifier = Modifier.testTag(TestTags.Nav.TOP_APP_BAR),
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = MaterialTheme.colorScheme.secondary,
+            titleContentColor = MaterialTheme.colorScheme.secondary,
         ),
         title = {
             Text("") //TODO: Probably a better way to remove this title
@@ -99,15 +99,16 @@ fun BottomBar(
     ) {
         NavigationBar(
             containerColor = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.primary
+            contentColor = MaterialTheme.colorScheme.secondary,
+            tonalElevation = 0.dp
         ) {
             bottomNavDestinations.forEach { screen ->
                 NavigationBarItem(
                     modifier = Modifier.testTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${screen.route}"),
                     colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                        selectedIconColor = MaterialTheme.colorScheme.secondary,
                         unselectedIconColor = MaterialTheme.colorScheme.onSurface,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.secondary,
                         unselectedTextColor = MaterialTheme.colorScheme.onSurface,
                         indicatorColor = MaterialTheme.colorScheme.background
                     ),

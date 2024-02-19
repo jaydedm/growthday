@@ -1,0 +1,150 @@
+package com.growthday.growthday.views.modifiers
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
+import com.growthday.growthday.R
+import com.growthday.growthday.utils.TestTags
+
+@Composable
+fun TextField(
+    modifier: Modifier,
+    type: TextFieldType,
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: @Composable () -> Unit,
+) {
+    val style = when (type) {
+        TextFieldType.Numeric -> TextFieldStyles.numeric()
+        TextFieldType.Password -> TextFieldStyles.password()
+        else -> TextFieldStyles.default()
+    }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        visualTransformation = style.visualTransformation,
+        modifier = modifier,
+        shape = style.shape,
+        singleLine = style.singleLine,
+        colors = style.colors,
+        keyboardOptions = style.keyboardOptions,
+        label = label,
+        trailingIcon = style.trailingIcon,
+    )
+}
+
+enum class TextFieldType {
+    Password,
+    Numeric,
+    Default
+}
+
+private object TextFieldStyles {
+
+    data class TextFieldStyle(
+        val colors: TextFieldColors,
+        val shape: Shape,
+        val singleLine: Boolean = false,
+        val trailingIcon: @Composable () -> Unit = {},
+        val visualTransformation: VisualTransformation = VisualTransformation.None,
+        val keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+    )
+
+    @Composable
+    fun default(): TextFieldStyle {
+        return TextFieldStyle(
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                unfocusedBorderColor = Color.LightGray,
+                focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                cursorColor = MaterialTheme.colorScheme.onSurface
+            ),
+            singleLine = true,
+            shape = RoundedCornerShape(8.dp),
+        )
+    }
+
+    @Composable
+    fun password(): TextFieldStyle {
+        var passwordVisible by remember { mutableStateOf(false) }
+        return TextFieldStyle(
+            colors = default().colors,
+            shape = default().shape,
+            singleLine = default().singleLine,
+            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            trailingIcon = {
+                IconButton(
+                    onClick = { passwordVisible = !passwordVisible },
+                    modifier = Modifier.testTag(TestTags.Buttons.TOGGLE_VISIBILITY)
+                ) {
+                    if (passwordVisible) {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(R.drawable.ic_show),
+                            contentDescription = stringResource(R.string.hide_password),
+                            tint = Color.Unspecified,
+                            modifier = Modifier
+                                .size(24.dp)
+                                .testTag(TestTags.Icons.HIDE_PASSORD)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(R.drawable.ic_hide),
+                            contentDescription = stringResource(R.string.show_password),
+                            tint = Color.Unspecified,
+                            modifier = Modifier
+                                .size(24.dp)
+                                .testTag((TestTags.Icons.SHOW_PASSWORD))
+                        )
+                    }
+                }
+            }
+        )
+    }
+
+    @Composable
+    fun numeric(): TextFieldStyle {
+        return TextFieldStyle(
+            colors = default().colors,
+            shape = default().shape,
+            singleLine = default().singleLine,
+            keyboardOptions = KeyboardOptions.Default.copy(
+                keyboardType = KeyboardType.Number
+            )
+        )
+    }
+}
+
+object TextFieldModifiers {
+    fun Modifier.textFieldDefault(): Modifier = this.then(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+    )
+}

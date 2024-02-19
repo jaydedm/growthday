@@ -8,7 +8,7 @@ object TestTags {
         const val BOTTOM_NAV_ITEM = "bottomNavItem_"
         const val BOTTOM_NAV = "bottomNavBar"
         const val TOP_APP_BAR = "topAppBar"
-        const val BACK_TO_SIGN_IN = "backToSignInButton"
+        const val BACK_NAV = "backNav"
         const val REGISTER_BUTTON = "registerButton"
     }
 
@@ -26,6 +26,13 @@ object TestTags {
         const val SIGN_UP_SUBMIT = "signUpButton"
         const val SIGN_IN_BUTTON = "signInButton"
         const val SIGN_OUT_BUTTON = "signOutButton"
+        const val FREE_TRIAL_BUTTON = "freeTrialButton"
+        const val TOGGLE_VISIBILITY = "toggleVisibility"
+    }
+
+    object Icons {
+        const val SHOW_PASSWORD = "showPassword"
+        const val HIDE_PASSORD = "hidePassword"
     }
 
     object Inputs {

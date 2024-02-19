@@ -1,17 +1,12 @@
 package com.growthday.growthday.screens
 
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,18 +19,23 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.navigation.Destination
+import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.views.modifiers.Button
+import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
+import com.growthday.growthday.views.modifiers.ButtonType
+import com.growthday.growthday.views.modifiers.TextField
+import com.growthday.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
+import com.growthday.growthday.views.modifiers.TextFieldType
 import kotlinx.coroutines.launch
 
 @Composable
-fun SignUpScreen(navController: NavHostController) {
+fun SignUpScreen() {
     val focusManager = LocalFocusManager.current
 
     Box(
@@ -48,12 +48,12 @@ fun SignUpScreen(navController: NavHostController) {
 
         contentAlignment = Alignment.Center
     ) {
-        SignUpForm(navController)
+        SignUpForm()
     }
 }
 
 @Composable
-fun SignUpForm(navController: NavHostController) {
+fun SignUpForm() {
     // TODO: Validate all fields
     // TODO: Error messages
     // TODO: Combine signIn/signUp form
@@ -68,7 +68,7 @@ fun SignUpForm(navController: NavHostController) {
     ) {
         EmailField(email) { email = it }
         PasswordField(password) { password = it }
-        SignUpButtons(email, password, navController)
+        SignUpButton(email, password)
     }
 }
 
@@ -76,40 +76,33 @@ fun SignUpForm(navController: NavHostController) {
 private fun EmailField(email: String, onValueChange: (String) -> Unit) {
     TextField(
         value = email,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-        onValueChange = { onValueChange(it) },
-        label = { Text(stringResource(R.string.auth_sign_up_email_label)) },
+        onValueChange = onValueChange,
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-            .testTag(TestTags.Inputs.SIGN_UP_EMAIL)
-    )
+            .textFieldDefault()
+            .testTag(TestTags.Inputs.SIGN_UP_EMAIL),
+        type = TextFieldType.Default
+    ) {
+        Text(
+            stringResource(R.string.email_label),
+            style = typography(TextVariant.Body)
+        )
+    }
 }
 
 @Composable
 private fun PasswordField(password: String, onValueChange: (String) -> Unit) {
     TextField(
+        modifier = Modifier
+            .textFieldDefault()
+            .testTag(TestTags.Inputs.SIGN_UP_PASSWORD),
+        type = TextFieldType.Password,
         value = password,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        onValueChange = { onValueChange(it) },
-        label = { Text(stringResource(R.string.auth_sign_up_password_label)) },
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-            .testTag(TestTags.Inputs.SIGN_UP_PASSWORD)
-    )
-}
-
-@Composable
-fun SignUpButtons(email: String, password: String, navController: NavHostController) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.Center
+        onValueChange = onValueChange
     ) {
-        SignUpButton(email, password)
-        BackToSignInButton(navController)
+        Text(
+            stringResource(R.string.password_label),
+            style = typography(TextVariant.Body)
+        )
     }
 }
 
@@ -120,21 +113,13 @@ fun SignUpButton(email: String, password: String) {
     Button(
         onClick = { scope.launch { authSessionModel.signUp(email, password) } },
         modifier = Modifier
-            .padding(end = 8.dp)
-            .testTag(TestTags.Buttons.SIGN_UP_SUBMIT)
+            .buttonDefault()
+            .fillMaxWidth(),
+        type = ButtonType.Primary
     ) {
-        Text(stringResource(R.string.auth_sign_up_submit))
-    }
-}
-
-@Composable
-fun BackToSignInButton(navController: NavHostController) {
-    Button(
-        onClick = { navController.navigate(Destination.SignIn.route) },
-        modifier = Modifier
-            .padding(start = 8.dp)
-            .testTag(TestTags.Nav.BACK_TO_SIGN_IN)
-    ) {
-        Text(stringResource(R.string.auth_back_to_sign_in))
+        Text(
+            stringResource(R.string.sign_up),
+            style = typography(TextVariant.ButtonSmall)
+        )
     }
 }

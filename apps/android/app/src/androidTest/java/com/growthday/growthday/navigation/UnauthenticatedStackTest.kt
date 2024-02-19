@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.models.AuthSessionModel
@@ -45,10 +46,12 @@ class UnauthenticatedStackTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Nav.REGISTER_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL_BUTTON).performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_UP).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 
     @Test
@@ -57,14 +60,32 @@ class UnauthenticatedStackTest {
         composeTestRule.setContent {
             MockUnauthenticatedNavigator()
         }
-        composeTestRule.onNodeWithTag(TestTags.Nav.REGISTER_BUTTON).performClick()
-
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_TO_SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true).performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true)
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun shouldShowAndHidePassword() {
+        // Arrange
+        composeTestRule.setContent {
+            MockUnauthenticatedNavigator()
+        }
+
+        // Act & Assert
+        composeTestRule.onNodeWithTag(TestTags.Inputs.SIGN_IN_PASSWORD)
+            .performTextInput("Testing1234!")
+        composeTestRule.onNodeWithTag(TestTags.Icons.SHOW_PASSWORD, useUnmergedTree = true)
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TestTags.Buttons.TOGGLE_VISIBILITY).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Icons.HIDE_PASSORD, useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 
     @Composable

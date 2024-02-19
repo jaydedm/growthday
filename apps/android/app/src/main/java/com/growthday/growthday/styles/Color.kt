@@ -7,7 +7,8 @@ import androidx.compose.ui.graphics.Color
 // Light colors
 val DayBreak = Color(0xFFFF770E)
 val White = Color.White
-val BackGround = Color(0xFFF0F3F5)
+val BackGround = Color(0xFFFFFFFF)
 val Grey70 = Color(0xFF83878A)
 val DeepBlue = Color(0xFF0076F7)
-
+val Neutral300 = Color(0xFFF0F3F5)
+val Neutral50 = Color(0xFFF8F9FB)

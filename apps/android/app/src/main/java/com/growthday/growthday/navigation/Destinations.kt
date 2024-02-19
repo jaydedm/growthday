@@ -9,12 +9,12 @@ sealed class Destination(
 ) {
     data object SignIn : Destination(
         "signIn",
-        R.string.auth_sign_in_submit,
+        R.string.sign_in,
     )
 
     data object SignUp : Destination(
         "signUp",
-        R.string.auth_sign_up_submit,
+        R.string.sign_up,
     )
 
     data object Dashboard : Destination(

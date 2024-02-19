@@ -42,7 +42,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun appNavigator_WhenInitializing_ShowsLoadingIndicator() {
+    fun whenInitializing_ShowsLoadingIndicator() {
         // Arrange
         composeTestRule.setContent {
             MockAppNavigator()
@@ -53,7 +53,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun appNavigator_WhenSignOut_ShowsSignIn() {
+    fun onSignOut_ShowsSignIn() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_OUT)
         composeTestRule.setContent {
@@ -65,7 +65,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun appNavigator_WhenSignedIn_ShowsMainAppNavigator() {
+    fun whenSignedIn_ShowsMainAppNavigator() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
         composeTestRule.setContent {
@@ -77,7 +77,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun appNavigator_OnSignInSuccess_GoToDashboard() {
+    fun onSignInSuccess_GoToDashboard() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_OUT)
 
@@ -103,7 +103,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun appNavigator_OnSignOut_GoToSignIn() {
+    fun onSignOut_GoToSignIn() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
 
