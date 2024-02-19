@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import ConfigureAmplifyClientSide from '../components/ConfigureAmplify';
 import { Providers } from './providers';
 import '@aws-amplify/ui-react/styles.css';
+import TopNav from "components/TopNav";
 
 export const metadata = {
   title: 'GrowthDay Personal Development',
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <ConfigureAmplifyClientSide />
       <body>
         <Providers>
+          <TopNav />
           {children}
         </Providers>
       </body>
