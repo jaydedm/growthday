@@ -30,9 +30,9 @@ const adminGroup = new cognito.CfnUserPoolGroup(
 );
 
 // Make the Content group for content managers.
-const conentGroup = new cognito.CfnUserPoolGroup(
+const contentGroup = new cognito.CfnUserPoolGroup(
   backend.auth,
-  "AuthConentGroup",
+  "AuthContentGroup",
   {
     userPoolId: cfnUserPool.attrUserPoolId,
 
