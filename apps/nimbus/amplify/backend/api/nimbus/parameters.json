@@ -1,0 +1,11 @@
+{
+  "AppSyncApiName": "nimbus",
+  "DynamoDBBillingMode": "PAY_PER_REQUEST",
+  "DynamoDBEnableServerSideEncryption": false,
+  "AuthCognitoUserPoolId": {
+    "Fn::GetAtt": [
+      "authnimbus62bd805062bd8050",
+      "Outputs.UserPoolId"
+    ]
+  }
+}
