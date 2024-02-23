@@ -11,9 +11,8 @@ REACTCONFIG="{\
 AWSCLOUDFORMATIONCONFIG="{\
 \"configLevel\":\"project\",\
 \"useProfile\":false,\
-\"profileName\":\"default\",\
-\"accessKeyId\":\"AKIA4MTWJYLXJ7HDJSWH\",\
-\"secretAccessKey\":\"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\",\
+\"accessKeyId\":$ACCESS_KEY_ID,\
+\"secretAccessKey\":$SECRET_ACCESS_KEY,\
 \"region\":\"us-east-1\"\
 }"
 AMPLIFY="{\
