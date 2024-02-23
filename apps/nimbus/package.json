@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@aws-amplify/adapter-nextjs": "^1.0.17",
     "aws-amplify": "^6.0.17",
     "next": "14.1.0",
     "react": "^18",
