@@ -1,4 +1,3 @@
-import Image from "next/image";
 import styles from "./page.module.css";
 import { Amplify } from 'aws-amplify';
 import { listNotes } from "@/graphql/queries"
