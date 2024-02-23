@@ -1,9 +1,7 @@
 import styles from "./page.module.css";
-import { Amplify } from 'aws-amplify';
 import { listNotes } from "@/graphql/queries"
 import { generateClient } from 'aws-amplify/api';
-import config from '../amplifyconfiguration.json';
-Amplify.configure(config);
+import App from "./App";
 
 export default async function Home() {
 
@@ -12,6 +10,7 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
+      <App/>
       <h2>{JSON.stringify(result)}</h2>
     </main>
   );
