@@ -12,8 +12,8 @@ AWSCLOUDFORMATIONCONFIG="{\
 \"configLevel\":\"project\",\
 \"useProfile\":false,\
 \"profileName\":\"default\",\
-\"accessKeyId\":$ACCESS_KEY_ID,\
-\"secretAccessKey\":$SECRET_ACCESS_KEY,\
+\"accessKeyId\":\"$ACCESS_KEY_ID\",\
+\"secretAccessKey\":\"$SECRET_ACCESS_KEY\",\
 \"region\":\"us-east-1\"\
 }"
 AMPLIFY="{\
