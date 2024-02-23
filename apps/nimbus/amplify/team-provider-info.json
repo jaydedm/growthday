@@ -18,6 +18,9 @@
       },
       "api": {
         "nimbus": {}
+      },
+      "function": {
+        "nimbus62bd805062bd8050PreSignup": {}
       }
     }
   }
