@@ -9,7 +9,8 @@
       "UnauthRoleName": "amplify-nimbus-dev-113625-unauthRole",
       "StackName": "amplify-nimbus-dev-113625",
       "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-dev-113625/b0885db0-d269-11ee-b7f5-1275d00e9247",
-      "AmplifyAppId": "d36if3snfitqwc"
+      "AmplifyAppId": "d36if3snfitqwc",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-dev-113625-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
     },
     "categories": {
       "auth": {
@@ -20,7 +21,10 @@
         "nimbus": {}
       },
       "function": {
-        "nimbus62bd805062bd8050PreSignup": {}
+        "nimbus62bd805062bd8050PreSignup": {
+          "deploymentBucketName": "amplify-nimbus-dev-113625-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip"
+        }
       }
     }
   }

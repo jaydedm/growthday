@@ -20,5 +20,14 @@ export type AmplifyDependentResourcesAttributes = {
       "adminGroupRole": "string",
       "contentGroupRole": "string"
     }
+  },
+  "function": {
+    "nimbus62bd805062bd8050PreSignup": {
+      "Arn": "string",
+      "LambdaExecutionRole": "string",
+      "LambdaExecutionRoleArn": "string",
+      "Name": "string",
+      "Region": "string"
+    }
   }
 }

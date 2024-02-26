@@ -1,3 +1,12 @@
+type PreviewItem @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  modelType: String!
+  title: String
+  description: String
+  modelID: String
+  Image: Image @hasOne
+}
+
 type Note @model @auth(rules: [{allow: owner}]) {
   id: ID!
   content: String!

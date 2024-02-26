@@ -31,9 +31,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# IDE
+.vscode/*
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated amplify models
+src/ui-components/*
 
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend

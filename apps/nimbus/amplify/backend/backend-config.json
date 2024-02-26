@@ -92,5 +92,23 @@
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     }
+  },
+  "parameters": {
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    }
   }
 }
