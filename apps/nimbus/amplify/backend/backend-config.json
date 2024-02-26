@@ -110,5 +110,12 @@
         }
       ]
     }
+  },
+  "storage": {
+    "appAssets": {
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "S3"
+    }
   }
 }

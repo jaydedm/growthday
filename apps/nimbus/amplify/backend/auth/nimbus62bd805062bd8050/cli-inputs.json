@@ -2,7 +2,7 @@
   "version": "1",
   "cognitoConfig": {
     "identityPoolName": "nimbus62bd8050_identitypool_62bd8050",
-    "allowUnauthenticatedIdentities": false,
+    "allowUnauthenticatedIdentities": true,
     "resourceNameTruncated": "nimbus62bd8050",
     "userPoolName": "nimbus62bd8050_userpool_62bd8050",
     "autoVerifiedAttributes": [
@@ -84,7 +84,9 @@
     "parentStack": {
       "Ref": "AWS::StackId"
     },
-    "authTriggerConnections": "[\n  {\n    \"triggerType\": \"PreSignUp\",\n    \"lambdaFunctionName\": \"nimbus62bd805062bd8050PreSignup\"\n  }\n]",
+    "authTriggerConnections": [
+      "{\"triggerType\":\"PreSignUp\",\"lambdaFunctionName\":\"nimbus62bd805062bd8050PreSignup\"}"
+    ],
     "permissions": []
   }
 }
