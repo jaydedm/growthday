@@ -25,6 +25,12 @@
           "deploymentBucketName": "amplify-nimbus-dev-113625-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip"
         }
+      },
+      "storage": {
+        "nimbus089fd824": {
+          "bucketName": "cdn-cdnbucket-zcvf5a66e9ej",
+          "region": "us-east-1"
+        }
       }
     }
   }
