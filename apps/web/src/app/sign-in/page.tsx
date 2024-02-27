@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link'
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -102,6 +103,9 @@ export default function SignIn() {
               <Button variant="contained" onClick={handleSignIn}>
                 Log in
               </Button>
+              <Link href="/password-reset" passHref>
+                <Typography variant="body1">I Forgot My Password</Typography>
+              </Link>
             </Stack>
           </Paper>
         </Box>
