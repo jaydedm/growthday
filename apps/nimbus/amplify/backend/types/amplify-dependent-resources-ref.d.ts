@@ -29,11 +29,5 @@ export type AmplifyDependentResourcesAttributes = {
       "Name": "string",
       "Region": "string"
     }
-  },
-  "storage": {
-    "appAssets": {
-      "BucketName": "string",
-      "Region": "string"
-    }
   }
 }
