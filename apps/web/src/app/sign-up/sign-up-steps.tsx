@@ -1,0 +1,302 @@
+'use client';
+
+import { useEffect, useState, ReactNode } from 'react';
+import { fetchAuthSession, signUp } from 'aws-amplify/auth';
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import Step from '@mui/material/Step';
+import Stepper from '@mui/material/Stepper';
+import StepLabel from '@mui/material/StepLabel';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import navigate from '../actions/navigate';
+
+const steps = ["What's your email?", "Select Plan", "Special Offer", "Create Account"];
+
+export default function SignUpSteps() {
+  const [ready, setReady] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+  const [skipped, setSkipped] = useState(new Set<number>());
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [phoneNo, setPhoneNo] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const isStepOptional = (step: number) => {
+    switch (step) {
+      case 1:
+        return true;
+      case 2:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  const isStepSkipped = (step: number) => {
+    return skipped.has(step);
+  };
+
+  const handleNext = () => {
+    let newSkipped = skipped;
+    if (isStepSkipped(activeStep)) {
+      newSkipped = new Set(newSkipped.values());
+      newSkipped.delete(activeStep);
+    }
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    setSkipped(newSkipped);
+    setError(null);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    setError(null);
+  }
+
+  const handleSkip = () => {
+    if (!isStepOptional(activeStep)) {
+      throw new Error("You can't skip a step that isn't optional.");
+    }
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    setSkipped((prevSkipped) => {
+      const newSkipped = new Set(prevSkipped.values());
+      newSkipped.add(activeStep);
+      return newSkipped;
+    });
+  };
+
+  const handleCreateNewUser = async () => {
+    try {
+      const { isSignUpComplete } = await signUp({
+        username: email,
+        password,
+        options: {
+          userAttributes: {
+            email,
+            phone_number: `+${phoneNo}` // E.164 number convention
+          },
+          // optional
+          autoSignIn: true // or SignInOptions e.g { authFlowType: "USER_SRP_AUTH" }
+        }
+      });
+      if (isSignUpComplete) {
+        setError(null);
+        handleNext();
+      }
+    } catch (e: any) {
+      console.log('error: ', e.message);
+      setError(e.message);
+    }
+  }
+
+  // redirect if the user is already logged in
+  const fetchDataOnMount = async () => {
+    const authSession = await fetchAuthSession().catch(() => null);
+    const isLoggedIn = authSession?.tokens;
+    if (isLoggedIn) {
+      console.info('user is already logged in.  Redirecting to /...');
+      navigate('/');
+    } else {
+      setReady(true);
+    }
+  }
+
+  useEffect(() => {
+    fetchDataOnMount();
+  }, []);
+
+  if (!ready) {
+    return <Typography variant="h5" component="h1">Loading...</Typography>
+  }
+
+  const stepper = steps.map((label, idx) => {
+    const stepProps: { completed?: boolean } = {};
+    const labelProps: {
+      optional?: ReactNode;
+    } = {};
+    if (isStepOptional(idx)) {
+      labelProps.optional = (
+        <Typography variant="caption">Optional</Typography>
+      );
+    }
+    if (isStepSkipped(idx)) {
+      stepProps.completed = false;
+    }
+    return (
+      <Step key={label} {...stepProps}>
+        <StepLabel {...labelProps}>{label}</StepLabel>
+      </Step>
+    );
+  });
+
+  const hasCompletedSteps = activeStep === steps.length;
+
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        height: '100vh',
+        flexDirection: 'column',
+      }}
+    >
+      {/* Desktop Width Stepper */}
+      <Paper
+        sx={{
+          p: 3,
+          width: '100%',
+          display: {
+            xs: 'none',
+            md: 'block'
+          },
+        }}
+      >
+        <Stepper activeStep={activeStep}>
+          {stepper}
+        </Stepper>
+      </Paper>
+
+      {/** 
+       * Step Content Tile
+       * Will display as a centered tile in medium screen width and larger.
+       * Will display as a full width tile positioned at flex start if in xs or small screen width. 
+      */}
+      <Box
+        sx={{
+          display: 'flex',
+          flexGrow: 1,
+          flexDirection: 'column',
+          justifyContent: {
+            xs: 'start',
+            md: 'center'
+          },
+          alignItems: {
+            xs: 'start',
+            md: 'center'
+          }
+        }}
+      >
+        <Paper
+          sx={{
+            p: 3,
+            width: {
+              xs: '100%',
+              md: '500px'
+            },
+            flexGrow: {
+              xs: 1,
+              md: 0
+            }
+          }}
+        >
+          {/* Step Title */}
+
+          {!hasCompletedSteps && (
+            <Typography
+              variant="h6"
+              component="h1"
+            >
+              Step {activeStep + 1}/{steps.length} - {steps[activeStep]}&nbsp;
+              {isStepOptional(activeStep) && "(Optional)"}
+            </Typography>
+          )}
+
+          {hasCompletedSteps && (
+            <Typography
+              variant="h6"
+              component="h1"
+            >
+              Welcome Striver!
+            </Typography>
+          )}
+
+          {/* Step Error */}
+          { error && (
+            <Alert sx={{ mt: 2 }} severity="error">{error}.</Alert>
+          )}
+
+          {/* Step Content */}
+
+          {activeStep === 0 && (
+            <Box sx={{ pt: 2 }}>
+              <Typography sx={{ mb: 1 }}>Email</Typography>
+              <TextField
+                sx={{ width: '100%' }}
+                type="email"
+                name="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Enter Email"
+              />
+            </Box>
+          )}
+          {activeStep === 1 && (
+            <Box sx={{ py: 2 }}>
+              <Typography>TBD</Typography>
+            </Box>
+          )}
+          {activeStep === 2 && (
+            <Box sx={{ py: 2 }}>
+              <Typography>TBD</Typography>
+            </Box>
+          )}
+          {activeStep === 3 && (
+            <Box>
+              <Typography sx={{ mt: 2, mb: 1 }}>Password</Typography>
+              <TextField
+                sx={{ width: '100%' }}
+                type="password"
+                name="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="my password"
+              />
+              <Typography sx={{ mt: 2, mb: 1 }}>Phone No.</Typography>
+              <TextField
+                sx={{ width: '100%' }}
+                type="tel"
+                name="phone"
+                value={phoneNo}
+                onChange={e => setPhoneNo(e.target.value)}
+                placeholder="9876543210"
+              />
+            </Box>
+          )}
+
+          {/* Step Navigation */}
+          {!hasCompletedSteps && (
+            <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+              <Button
+                color="inherit"
+                disabled={activeStep === 0}
+                onClick={handleBack}
+                sx={{ mr: 1 }}
+              >
+                Back
+              </Button>
+              <Box sx={{ flex: '1 1 auto' }} />
+              {isStepOptional(activeStep) && (
+                <Button color="inherit" onClick={handleSkip} sx={{ mr: 1 }}>
+                  Skip
+                </Button>
+              )}
+              {activeStep === steps.length - 1 && (
+                <Button onClick={handleCreateNewUser}>Complete Sign Up</Button>
+              )}
+              {activeStep !== steps.length - 1 && (
+                <Button onClick={handleNext}>Next</Button>
+              )}
+            </Box>
+          )}
+          {hasCompletedSteps && ( 
+            <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+              <Box sx={{ flex: '1 1 auto' }} />
+              <Button onClick={() => navigate('/')}>Home</Button>
+            </Box>
+          )}
+        </Paper>
+      </Box>
+    </Box>
+  )
+}

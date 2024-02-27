@@ -10,7 +10,7 @@ export default function SignOut() {
   useEffect(() => {
     (async () => {
       try {
-        await signOut();
+        await signOut({ global: true });
         console.log("user signed out.");
         navigate("/sign-in");
       } catch (error) {

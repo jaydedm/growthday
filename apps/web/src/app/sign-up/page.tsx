@@ -1,9 +1,9 @@
-import Typography from '@mui/material/Typography';
+import SignUpSteps from './sign-up-steps';
 
 export default async function SignUp() {
   return (
     <main>
-      <Typography variant="h5" component="h1">Sign Up</Typography>
+      <SignUpSteps />
     </main>
   )
 }
