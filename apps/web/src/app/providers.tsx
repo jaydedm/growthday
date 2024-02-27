@@ -5,7 +5,17 @@ import { ThemeProvider } from '@mui/material/styles';
 import theme from '../theme';
 import { Amplify } from 'aws-amplify';
 import config from '@/amplifyconfiguration.json';
+
 Amplify.configure(config);
+Amplify.configure({
+  ...Amplify.getConfig(),
+  Storage: {
+    S3: {
+      region: process.env.AWS_REGION,
+      bucket: process.env.STORAGE_BUCKET_NAME
+    }
+  }
+});
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
