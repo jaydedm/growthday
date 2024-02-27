@@ -3,11 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
-import { Amplify } from 'aws-amplify';
-import config from '@/amplifyconfiguration.json';
-
-Amplify.configure(config);
-
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
