@@ -42,70 +42,73 @@ export default function SignIn() {
   }
 
   return (
-    <main>
-      <Grid container>
-        <Grid item xs={12} md={5}>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              height: '100vh',
-              alignItems: 'center',
-            }}
-          >
-            <Paper sx={{ p: 3 }}>
-              <Stack direction="column" spacing={2}>
-                <Typography variant="h5" component="h1">
-                  Log into your account
-                </Typography>
-                
-                {error && (
-                  <Alert sx={{ mt: 2 }} severity="error">{error}.</Alert>
-                )}
-
-                <TextField
-                  name="email"
-                  placeholder="Email Address"
-                  onChange={(e) => setEmail(e.target.value)}
-                  value={email}
-                />
-                <TextField
-                  type={passwordVisible ? 'text' : 'password'}
-                  name="password"
-                  placeholder="Password"
-                  onChange={(e) => setPassword(e.target.value)}
-                  value={password}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          aria-label="toggle password visibility"
-                          onClick={() => setPasswordVisible(!passwordVisible)}
-                          onMouseDown={handleMouseDownPassword}
-                          edge="end"
-                        >
-                          {passwordVisible ? (
-                            <VisibilityOffIcon />
-                          ) : (
-                            <VisibilityIcon />
-                          )}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-                <Button variant="contained" onClick={handleSignIn}>
-                  Log in
-                </Button>
-              </Stack>
-            </Paper>
-          </Box>
-        </Grid>
-        <Grid item xs={12} md={7}>
-          Image
-        </Grid>
+    <Grid container spacing={0}>
+      <Grid
+        item
+        xs={12}
+        md={4}
+        sx={{
+          order: { xs: 2, md: 1 }
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            height: { xs: 'auto', sm: 'calc(100vh - 64px)' },
+            mt: { xs: 3, sm: 0 },
+            alignItems: "center",
+            flexGrow: 1
+          }}
+        >
+          <Paper sx={{ p: 3 }}>
+            <Stack direction="column" spacing={2}>
+              <Typography variant="h5" component="h1">
+                Log into your account
+              </Typography>
+              { error && (
+                <Alert sx={{ mt: 2 }} severity="error">{error}.</Alert>
+              )}
+              <TextField
+                placeholder="Email Address"
+                onChange={(e) => setEmail(e.target.value)}
+                value={email}
+              />
+              <TextField
+                type={passwordVisible ? "text" : "password"}
+                placeholder="Password"
+                onChange={(e) => setPassword(e.target.value)}
+                value={password}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle password visibility"
+                        onClick={() => setPasswordVisible(!passwordVisible)}
+                        onMouseDown={handleMouseDownPassword}
+                        edge="end"
+                      >
+                        {passwordVisible ? (
+                          <VisibilityOffIcon />
+                        ) : (
+                          <VisibilityIcon />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              <Button variant="contained" onClick={handleSignIn}>
+                Log in
+              </Button>
+            </Stack>
+          </Paper>
+        </Box>
       </Grid>
-    </main>
+      <Grid item xs={12} md={8} sx={{ order: { xs: 1, md: 2 } }}>
+        {/* Image */}
+      </Grid>
+    </Grid>
   );
 }

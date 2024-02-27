@@ -137,19 +137,21 @@ export default function SignUpSteps() {
     <Box
       sx={{
         display: 'flex',
-        height: '100vh',
+        height: { xs: 'calc(100vh - 48px)', sm: 'calc(100vh - 64px)' },
         flexDirection: 'column',
       }}
     >
       {/* Desktop Width Stepper */}
       <Paper
+        elevation={0}
         sx={{
-          p: 3,
+          p: 2,
           width: '100%',
           display: {
             xs: 'none',
             md: 'block'
           },
+          borderBottom: '1px solid #DDD'
         }}
       >
         <Stepper activeStep={activeStep}>

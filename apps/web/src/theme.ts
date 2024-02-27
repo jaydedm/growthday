@@ -13,6 +13,15 @@ const theme = createTheme({
   typography: {
     fontFamily: roboto.style.fontFamily,
   },
+  components: {
+    MuiAppBar: {
+      styleOverrides: {
+        colorPrimary: {
+          backgroundColor: "#FF770D"
+        }
+      }
+    }
+  }
 });
 
 export default theme;
