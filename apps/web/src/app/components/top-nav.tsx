@@ -1,10 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { fetchAuthSession } from 'aws-amplify/auth';
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
@@ -35,24 +33,22 @@ export default function TopNav() {
   }, []);
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="fixed" elevation={0}>
-        <Toolbar>
-          <Typography component="div" sx={{ flexGrow: 1 }}>
-            GrowthDay
-          </Typography>
-          {isLoading && <Typography>Loading...</Typography>}
-          {!isLoading && isLoggedIn && (
-            <Button color="inherit" onClick={() => navigate('/sign-out')}>Sign Out</Button>
-          )}
-          {!isLoading && !isLoggedIn && (
-            <>
-              <Button color="inherit" onClick={() => navigate('/sign-in')}>Sign In</Button>
-              <Button color="inherit" onClick={() => navigate('/sign-up')}>Sign Up</Button>
-            </>
-          )}
-        </Toolbar>
-      </AppBar>
-    </Box>
+    <AppBar position="sticky" elevation={0}>
+      <Toolbar>
+        <Typography component="div" sx={{ flexGrow: 1 }}>
+          GrowthDay
+        </Typography>
+        {isLoading && <Typography>Loading...</Typography>}
+        {!isLoading && isLoggedIn && (
+          <Button color="inherit" onClick={() => navigate('/sign-out')}>Sign Out</Button>
+        )}
+        {!isLoading && !isLoggedIn && (
+          <>
+            <Button color="inherit" onClick={() => navigate('/sign-in')}>Sign In</Button>
+            <Button color="inherit" onClick={() => navigate('/sign-up')}>Sign Up</Button>
+          </>
+        )}
+      </Toolbar>
+    </AppBar>
   )
 }

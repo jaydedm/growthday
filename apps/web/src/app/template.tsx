@@ -6,7 +6,7 @@ import TopNav from './components/top-nav';
 
 export default function RootTemplate({children}: { children: ReactNode }) {
   return (
-    <Box sx={{ pt: { xs: '48px', sm: '64px' } }}>
+    <Box>
       <TopNav />
       {children}
     </Box>
