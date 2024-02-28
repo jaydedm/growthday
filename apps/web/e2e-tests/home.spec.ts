@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('example', () => {
+test.describe('home page', () => {
 
-test('has title', async ({ page }) => {
-  await page.goto('/');
-  await expect(page).toHaveTitle(/Create Next App/);
-});
+  test('has title', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/GrowthDay Personal Development/);
+  });
 
 });
