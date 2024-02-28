@@ -8,127 +8,6 @@ type GeneratedQuery<InputType, OutputType> = string & {
   __generatedQueryOutput: OutputType;
 };
 
-export const getNote = /* GraphQL */ `query GetNote($id: ID!) {
-  getNote(id: $id) {
-    id
-    content
-    mediaTime
-    Media {
-      id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
-      createdAt
-      updatedAt
-      mediaShareContentId
-      __typename
-    }
-    createdAt
-    updatedAt
-    noteMediaId
-    owner
-    __typename
-  }
-}
-` as GeneratedQuery<APITypes.GetNoteQueryVariables, APITypes.GetNoteQuery>;
-export const listNotes = /* GraphQL */ `query ListNotes(
-  $filter: ModelNoteFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  listNotes(filter: $filter, limit: $limit, nextToken: $nextToken) {
-    items {
-      id
-      content
-      mediaTime
-      createdAt
-      updatedAt
-      noteMediaId
-      owner
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<APITypes.ListNotesQueryVariables, APITypes.ListNotesQuery>;
-export const getAsset = /* GraphQL */ `query GetAsset($id: ID!) {
-  getAsset(id: $id) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedQuery<APITypes.GetAssetQueryVariables, APITypes.GetAssetQuery>;
-export const listAssets = /* GraphQL */ `query ListAssets(
-  $filter: ModelAssetFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  listAssets(filter: $filter, limit: $limit, nextToken: $nextToken) {
-    items {
-      locator
-      title
-      assetType
-      mediaID
-      id
-      createdAt
-      updatedAt
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.ListAssetsQueryVariables,
-  APITypes.ListAssetsQuery
->;
-export const assetsByMediaID = /* GraphQL */ `query AssetsByMediaID(
-  $mediaID: ID!
-  $sortDirection: ModelSortDirection
-  $filter: ModelAssetFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  assetsByMediaID(
-    mediaID: $mediaID
-    sortDirection: $sortDirection
-    filter: $filter
-    limit: $limit
-    nextToken: $nextToken
-  ) {
-    items {
-      locator
-      title
-      assetType
-      mediaID
-      id
-      createdAt
-      updatedAt
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.AssetsByMediaIDQueryVariables,
-  APITypes.AssetsByMediaIDQuery
->;
 export const getComment = /* GraphQL */ `query GetComment($id: ID!) {
   getComment(id: $id) {
     id
@@ -138,10 +17,10 @@ export const getComment = /* GraphQL */ `query GetComment($id: ID!) {
       id
       displayName
       profilePic
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
@@ -154,11 +33,11 @@ export const getComment = /* GraphQL */ `query GetComment($id: ID!) {
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
@@ -178,11 +57,11 @@ export const listComments = /* GraphQL */ `query ListComments(
       authorID
       commentVisibility
       mediaID
+      owner
       createdAt
       updatedAt
       commentRepliesId
       commentAuthorId
-      owner
       __typename
     }
     nextToken
@@ -213,11 +92,11 @@ export const commentsByMediaID = /* GraphQL */ `query CommentsByMediaID(
       authorID
       commentVisibility
       mediaID
+      owner
       createdAt
       updatedAt
       commentRepliesId
       commentAuthorId
-      owner
       __typename
     }
     nextToken
@@ -227,52 +106,6 @@ export const commentsByMediaID = /* GraphQL */ `query CommentsByMediaID(
 ` as GeneratedQuery<
   APITypes.CommentsByMediaIDQueryVariables,
   APITypes.CommentsByMediaIDQuery
->;
-export const getUserProfile = /* GraphQL */ `query GetUserProfile($id: ID!) {
-  getUserProfile(id: $id) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.GetUserProfileQueryVariables,
-  APITypes.GetUserProfileQuery
->;
-export const listUserProfiles = /* GraphQL */ `query ListUserProfiles(
-  $filter: ModelUserProfileFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  listUserProfiles(filter: $filter, limit: $limit, nextToken: $nextToken) {
-    items {
-      id
-      displayName
-      profilePic
-      createdAt
-      updatedAt
-      commentLikesId
-      owner
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.ListUserProfilesQueryVariables,
-  APITypes.ListUserProfilesQuery
 >;
 export const getImage = /* GraphQL */ `query GetImage($id: ID!) {
   getImage(id: $id) {
@@ -386,6 +219,129 @@ export const listShares = /* GraphQL */ `query ListShares(
   APITypes.ListSharesQueryVariables,
   APITypes.ListSharesQuery
 >;
+export const getPreviewItem = /* GraphQL */ `query GetPreviewItem($id: ID!) {
+  getPreviewItem(id: $id) {
+    id
+    modelType
+    title
+    description
+    modelID
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    previewItemImageId
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetPreviewItemQueryVariables,
+  APITypes.GetPreviewItemQuery
+>;
+export const listPreviewItems = /* GraphQL */ `query ListPreviewItems(
+  $filter: ModelPreviewItemFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listPreviewItems(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      modelType
+      title
+      description
+      modelID
+      createdAt
+      updatedAt
+      previewItemImageId
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListPreviewItemsQueryVariables,
+  APITypes.ListPreviewItemsQuery
+>;
+export const getAsset = /* GraphQL */ `query GetAsset($id: ID!) {
+  getAsset(id: $id) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedQuery<APITypes.GetAssetQueryVariables, APITypes.GetAssetQuery>;
+export const listAssets = /* GraphQL */ `query ListAssets(
+  $filter: ModelAssetFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listAssets(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      locator
+      title
+      assetType
+      mediaID
+      id
+      createdAt
+      updatedAt
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListAssetsQueryVariables,
+  APITypes.ListAssetsQuery
+>;
+export const assetsByMediaID = /* GraphQL */ `query AssetsByMediaID(
+  $mediaID: ID!
+  $sortDirection: ModelSortDirection
+  $filter: ModelAssetFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  assetsByMediaID(
+    mediaID: $mediaID
+    sortDirection: $sortDirection
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+  ) {
+    items {
+      locator
+      title
+      assetType
+      mediaID
+      id
+      createdAt
+      updatedAt
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.AssetsByMediaIDQueryVariables,
+  APITypes.AssetsByMediaIDQuery
+>;
 export const getContentTag = /* GraphQL */ `query GetContentTag($id: ID!) {
   getContentTag(id: $id) {
     id
@@ -498,6 +454,104 @@ export const listMedia = /* GraphQL */ `query ListMedia(
   }
 }
 ` as GeneratedQuery<APITypes.ListMediaQueryVariables, APITypes.ListMediaQuery>;
+export const getNote = /* GraphQL */ `query GetNote($id: ID!) {
+  getNote(id: $id) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedQuery<APITypes.GetNoteQueryVariables, APITypes.GetNoteQuery>;
+export const listNotes = /* GraphQL */ `query ListNotes(
+  $filter: ModelNoteFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listNotes(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      content
+      mediaTime
+      owner
+      createdAt
+      updatedAt
+      noteMediaId
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<APITypes.ListNotesQueryVariables, APITypes.ListNotesQuery>;
+export const getUserProfile = /* GraphQL */ `query GetUserProfile($id: ID!) {
+  getUserProfile(id: $id) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetUserProfileQueryVariables,
+  APITypes.GetUserProfileQuery
+>;
+export const listUserProfiles = /* GraphQL */ `query ListUserProfiles(
+  $filter: ModelUserProfileFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listUserProfiles(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListUserProfilesQueryVariables,
+  APITypes.ListUserProfilesQuery
+>;
 export const getMediaContentTag = /* GraphQL */ `query GetMediaContentTag($id: ID!) {
   getMediaContentTag(id: $id) {
     id

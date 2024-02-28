@@ -1,35 +1,12 @@
-type PreviewItem @model @auth(rules: [{allow: public}]) {
-  id: ID!
-  modelType: String!
-  title: String
-  description: String
-  modelID: String
-  Image: Image @hasOne
-}
-
-type Note @model @auth(rules: [{allow: owner}]) {
-  id: ID!
-  content: String!
-  mediaTime: Int
-  Media: Media @hasOne
-}
-
-type Asset @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: public, operations: [read]}]) {
-  locator: String!
-  title: String
-  assetType: AssetType
-  mediaID: ID! @index(name: "byMedia")
-}
-
-enum AssetType {
-  AUDIO_URL
-  PDF_URL
-  VIDEO_URL
-  VIMEO_ID
-  WISTIA_ID
-}
-
-type Comment @model @auth(rules: [{allow: owner}, {allow: groups, groups: ["content"]}, {allow: private, operations: [read]}]) {
+type Comment
+  @model
+  @auth(
+    rules: [
+      { allow: owner }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+    ]
+  ) {
   id: ID!
   content: String
   authorID: ID
@@ -38,6 +15,7 @@ type Comment @model @auth(rules: [{allow: owner}, {allow: groups, groups: ["cont
   replies: [Comment] @hasMany
   commentVisibility: CommentVisibility
   mediaID: ID! @index(name: "byMedia")
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
 }
 
 enum CommentVisibility {
@@ -45,20 +23,18 @@ enum CommentVisibility {
   HIDDEN
 }
 
-type UserProfile @model @auth(rules: [{allow: owner}, {allow: private, operations: [read]}]) {
-  id: ID!
-  displayName: String!
-  profilePic: AWSURL
-  socialMediaLinks: SocialMediaLinks
-}
-
-type SocialMediaLinks {
-  twitter: AWSURL
-  linkedin: AWSURL
-  facebook: AWSURL
-}
-
-type Image @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: public, operations: [read]}]) {
+type Image
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   id: ID!
   height: Int
   imageType: ImageType!
@@ -76,14 +52,63 @@ enum ImageType {
   TITLE
 }
 
-type Share @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: public, operations: [read]}]) {
+type Share
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["content"] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   id: ID!
   title: String!
   description: String!
   images: [Image] @hasMany
 }
 
-type ContentTag @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: private, operations: [read]}]) {
+type PreviewItem @model @auth(rules: [{ allow: public }]) {
+  id: ID!
+  modelType: String!
+  title: String
+  description: String
+  modelID: String
+  Image: Image @hasOne
+}
+
+type Asset
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+    ]
+  ) {
+  locator: String!
+  title: String
+  assetType: AssetType
+  mediaID: ID! @index(name: "byMedia")
+}
+
+enum AssetType {
+  AUDIO_URL
+  PDF_URL
+  VIDEO_URL
+  VIMEO_ID
+  WISTIA_ID
+}
+
+type ContentTag
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   id: ID!
   name: String!
   medias: [Media] @manyToMany(relationName: "MediaContentTag")
@@ -101,7 +126,18 @@ enum MediaVisibility {
   UNLISTED
 }
 
-type Media @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: private, operations: [read]}]) {
+type Media
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   id: ID!
   mediaType: MediaType!
   slugId: String!
@@ -115,8 +151,32 @@ type Media @model @auth(rules: [{allow: groups, groups: ["content"]}, {allow: pr
   validUntil: AWSDate
   mediaVisibility: MediaVisibility
   shareContent: Share @hasOne
-  playbackContents: [Asset] @hasMany(indexName: "byMedia", fields: ["id"])
+  playbackContents: [Image] @hasMany(indexName: "byMedia", fields: ["id"])
   images: [Image] @hasMany(indexName: "byMedia", fields: ["id"])
   tags: [ContentTag] @manyToMany(relationName: "MediaContentTag")
   comments: [Comment] @hasMany(indexName: "byMedia", fields: ["id"])
+}
+
+type Note @model @auth(rules: [{ allow: owner }]) {
+  id: ID!
+  content: String!
+  mediaTime: Int
+  Media: Media @hasOne
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+}
+
+type UserProfile
+  @model
+  @auth(rules: [{ allow: owner }, { allow: public, operations: [read] }]) {
+  id: ID!
+  displayName: String!
+  profilePic: AWSURL
+  socialMediaLinks: SocialMediaLinks
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+}
+
+type SocialMediaLinks {
+  twitter: AWSURL
+  linkedin: AWSURL
+  facebook: AWSURL
 }

@@ -1,4 +1,39 @@
 {
+  "nealdev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-nimbus-nealdev-34813-authRole",
+      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-nealdev-34813-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-nealdev-34813-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-nimbus-nealdev-34813-deployment",
+      "UnauthRoleName": "amplify-nimbus-nealdev-34813-unauthRole",
+      "StackName": "amplify-nimbus-nealdev-34813",
+      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-nealdev-34813/32eac970-d5ec-11ee-82fc-0ed2b3660d37",
+      "AmplifyAppId": "d36if3snfitqwc",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-nealdev-34813-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
+    },
+    "categories": {
+      "auth": {
+        "nimbus62bd805062bd8050": {},
+        "userPoolGroups": {}
+      },
+      "function": {
+        "nimbus62bd805062bd8050PreSignup": {
+          "deploymentBucketName": "amplify-nimbus-nealdev-34813-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip"
+        }
+      },
+      "storage": {
+        "nimbus089fd824": {
+          "bucketName": "amplify-nimbus-nealdev-34813-deployment",
+          "region": "us-east-1"
+        }
+      },
+      "api": {
+        "nimbus": {}
+      }
+    }
+  },
   "dev": {
     "awscloudformation": {
       "AuthRoleName": "amplify-nimbus-dev-113625-authRole",

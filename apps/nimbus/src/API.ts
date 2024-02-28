@@ -2,20 +2,34 @@
 /* eslint-disable */
 //  This file was automatically generated and should not be edited.
 
-export type CreateNoteInput = {
+export type CreateCommentInput = {
   id?: string | null,
-  content: string,
-  mediaTime?: number | null,
-  noteMediaId?: string | null,
+  content?: string | null,
+  authorID?: string | null,
+  commentVisibility?: CommentVisibility | null,
+  mediaID: string,
+  owner?: string | null,
+  commentRepliesId?: string | null,
+  commentAuthorId?: string | null,
 };
 
-export type ModelNoteConditionInput = {
+export enum CommentVisibility {
+  VISIBLE = "VISIBLE",
+  HIDDEN = "HIDDEN",
+}
+
+
+export type ModelCommentConditionInput = {
   content?: ModelStringInput | null,
-  mediaTime?: ModelIntInput | null,
-  and?: Array< ModelNoteConditionInput | null > | null,
-  or?: Array< ModelNoteConditionInput | null > | null,
-  not?: ModelNoteConditionInput | null,
-  noteMediaId?: ModelIDInput | null,
+  authorID?: ModelIDInput | null,
+  commentVisibility?: ModelCommentVisibilityInput | null,
+  mediaID?: ModelIDInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelCommentConditionInput | null > | null,
+  or?: Array< ModelCommentConditionInput | null > | null,
+  not?: ModelCommentConditionInput | null,
+  commentRepliesId?: ModelIDInput | null,
+  commentAuthorId?: ModelIDInput | null,
 };
 
 export type ModelStringInput = {
@@ -58,18 +72,6 @@ export type ModelSizeInput = {
   between?: Array< number | null > | null,
 };
 
-export type ModelIntInput = {
-  ne?: number | null,
-  eq?: number | null,
-  le?: number | null,
-  lt?: number | null,
-  ge?: number | null,
-  gt?: number | null,
-  between?: Array< number | null > | null,
-  attributeExists?: boolean | null,
-  attributeType?: ModelAttributeTypes | null,
-};
-
 export type ModelIDInput = {
   ne?: string | null,
   eq?: string | null,
@@ -86,151 +88,9 @@ export type ModelIDInput = {
   size?: ModelSizeInput | null,
 };
 
-export type Note = {
-  __typename: "Note",
-  id: string,
-  content: string,
-  mediaTime?: number | null,
-  Media?: Media | null,
-  createdAt: string,
-  updatedAt: string,
-  noteMediaId?: string | null,
-  owner?: string | null,
-};
-
-export type Media = {
-  __typename: "Media",
-  id: string,
-  mediaType: MediaType,
-  slugId: string,
-  title: string,
-  parentId?: string | null,
-  category?: string | null,
-  description?: string | null,
-  duration?: number | null,
-  publishAt?: string | null,
-  subtitle?: string | null,
-  validUntil?: string | null,
-  mediaVisibility?: MediaVisibility | null,
-  shareContent?: Share | null,
-  playbackContents?: ModelAssetConnection | null,
-  images?: ModelImageConnection | null,
-  tags?: ModelMediaContentTagConnection | null,
-  comments?: ModelCommentConnection | null,
-  createdAt: string,
-  updatedAt: string,
-  mediaShareContentId?: string | null,
-};
-
-export enum MediaType {
-  DAILYFIRE = "DAILYFIRE",
-  REPLAY = "REPLAY",
-  FEATURED_VIDEO = "FEATURED_VIDEO",
-}
-
-
-export enum MediaVisibility {
-  PUBLIC = "PUBLIC",
-  PRIVATE = "PRIVATE",
-  UNLISTED = "UNLISTED",
-}
-
-
-export type Share = {
-  __typename: "Share",
-  id: string,
-  title: string,
-  description: string,
-  images?: ModelImageConnection | null,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ModelImageConnection = {
-  __typename: "ModelImageConnection",
-  items:  Array<Image | null >,
-  nextToken?: string | null,
-};
-
-export type Image = {
-  __typename: "Image",
-  id: string,
-  height?: number | null,
-  imageType: ImageType,
-  url: string,
-  width?: number | null,
-  mediaID: string,
-  createdAt: string,
-  updatedAt: string,
-  shareImagesId?: string | null,
-};
-
-export enum ImageType {
-  BACKGROUND = "BACKGROUND",
-  BANNER = "BANNER",
-  LANDSCAPE = "LANDSCAPE",
-  PORTRAIT = "PORTRAIT",
-  THUMBNAIL = "THUMBNAIL",
-  TITLE = "TITLE",
-}
-
-
-export type ModelAssetConnection = {
-  __typename: "ModelAssetConnection",
-  items:  Array<Asset | null >,
-  nextToken?: string | null,
-};
-
-export type Asset = {
-  __typename: "Asset",
-  locator: string,
-  title?: string | null,
-  assetType?: AssetType | null,
-  mediaID: string,
-  id: string,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export enum AssetType {
-  AUDIO_URL = "AUDIO_URL",
-  PDF_URL = "PDF_URL",
-  VIDEO_URL = "VIDEO_URL",
-  VIMEO_ID = "VIMEO_ID",
-  WISTIA_ID = "WISTIA_ID",
-}
-
-
-export type ModelMediaContentTagConnection = {
-  __typename: "ModelMediaContentTagConnection",
-  items:  Array<MediaContentTag | null >,
-  nextToken?: string | null,
-};
-
-export type MediaContentTag = {
-  __typename: "MediaContentTag",
-  id: string,
-  contentTagId: string,
-  mediaId: string,
-  contentTag: ContentTag,
-  media: Media,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ContentTag = {
-  __typename: "ContentTag",
-  id: string,
-  name: string,
-  medias?: ModelMediaContentTagConnection | null,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ModelCommentConnection = {
-  __typename: "ModelCommentConnection",
-  items:  Array<Comment | null >,
-  nextToken?: string | null,
+export type ModelCommentVisibilityInput = {
+  eq?: CommentVisibility | null,
+  ne?: CommentVisibility | null,
 };
 
 export type Comment = {
@@ -243,11 +103,11 @@ export type Comment = {
   replies?: ModelCommentConnection | null,
   commentVisibility?: CommentVisibility | null,
   mediaID: string,
+  owner?: string | null,
   createdAt: string,
   updatedAt: string,
   commentRepliesId?: string | null,
   commentAuthorId?: string | null,
-  owner?: string | null,
 };
 
 export type UserProfile = {
@@ -256,10 +116,10 @@ export type UserProfile = {
   displayName: string,
   profilePic?: string | null,
   socialMediaLinks?: SocialMediaLinks | null,
+  owner?: string | null,
   createdAt: string,
   updatedAt: string,
   commentLikesId?: string | null,
-  owner?: string | null,
 };
 
 export type SocialMediaLinks = {
@@ -275,83 +135,10 @@ export type ModelUserProfileConnection = {
   nextToken?: string | null,
 };
 
-export enum CommentVisibility {
-  VISIBLE = "VISIBLE",
-  HIDDEN = "HIDDEN",
-}
-
-
-export type UpdateNoteInput = {
-  id: string,
-  content?: string | null,
-  mediaTime?: number | null,
-  noteMediaId?: string | null,
-};
-
-export type DeleteNoteInput = {
-  id: string,
-};
-
-export type CreateAssetInput = {
-  locator: string,
-  title?: string | null,
-  assetType?: AssetType | null,
-  mediaID: string,
-  id?: string | null,
-};
-
-export type ModelAssetConditionInput = {
-  locator?: ModelStringInput | null,
-  title?: ModelStringInput | null,
-  assetType?: ModelAssetTypeInput | null,
-  mediaID?: ModelIDInput | null,
-  and?: Array< ModelAssetConditionInput | null > | null,
-  or?: Array< ModelAssetConditionInput | null > | null,
-  not?: ModelAssetConditionInput | null,
-};
-
-export type ModelAssetTypeInput = {
-  eq?: AssetType | null,
-  ne?: AssetType | null,
-};
-
-export type UpdateAssetInput = {
-  locator?: string | null,
-  title?: string | null,
-  assetType?: AssetType | null,
-  mediaID?: string | null,
-  id: string,
-};
-
-export type DeleteAssetInput = {
-  id: string,
-};
-
-export type CreateCommentInput = {
-  id?: string | null,
-  content?: string | null,
-  authorID?: string | null,
-  commentVisibility?: CommentVisibility | null,
-  mediaID: string,
-  commentRepliesId?: string | null,
-  commentAuthorId?: string | null,
-};
-
-export type ModelCommentConditionInput = {
-  content?: ModelStringInput | null,
-  authorID?: ModelIDInput | null,
-  commentVisibility?: ModelCommentVisibilityInput | null,
-  mediaID?: ModelIDInput | null,
-  and?: Array< ModelCommentConditionInput | null > | null,
-  or?: Array< ModelCommentConditionInput | null > | null,
-  not?: ModelCommentConditionInput | null,
-  commentRepliesId?: ModelIDInput | null,
-  commentAuthorId?: ModelIDInput | null,
-};
-
-export type ModelCommentVisibilityInput = {
-  eq?: CommentVisibility | null,
-  ne?: CommentVisibility | null,
+export type ModelCommentConnection = {
+  __typename: "ModelCommentConnection",
+  items:  Array<Comment | null >,
+  nextToken?: string | null,
 };
 
 export type UpdateCommentInput = {
@@ -360,46 +147,12 @@ export type UpdateCommentInput = {
   authorID?: string | null,
   commentVisibility?: CommentVisibility | null,
   mediaID?: string | null,
+  owner?: string | null,
   commentRepliesId?: string | null,
   commentAuthorId?: string | null,
 };
 
 export type DeleteCommentInput = {
-  id: string,
-};
-
-export type CreateUserProfileInput = {
-  id?: string | null,
-  displayName: string,
-  profilePic?: string | null,
-  socialMediaLinks?: SocialMediaLinksInput | null,
-  commentLikesId?: string | null,
-};
-
-export type SocialMediaLinksInput = {
-  twitter?: string | null,
-  linkedin?: string | null,
-  facebook?: string | null,
-};
-
-export type ModelUserProfileConditionInput = {
-  displayName?: ModelStringInput | null,
-  profilePic?: ModelStringInput | null,
-  and?: Array< ModelUserProfileConditionInput | null > | null,
-  or?: Array< ModelUserProfileConditionInput | null > | null,
-  not?: ModelUserProfileConditionInput | null,
-  commentLikesId?: ModelIDInput | null,
-};
-
-export type UpdateUserProfileInput = {
-  id: string,
-  displayName?: string | null,
-  profilePic?: string | null,
-  socialMediaLinks?: SocialMediaLinksInput | null,
-  commentLikesId?: string | null,
-};
-
-export type DeleteUserProfileInput = {
   id: string,
 };
 
@@ -413,6 +166,16 @@ export type CreateImageInput = {
   shareImagesId?: string | null,
 };
 
+export enum ImageType {
+  BACKGROUND = "BACKGROUND",
+  BANNER = "BANNER",
+  LANDSCAPE = "LANDSCAPE",
+  PORTRAIT = "PORTRAIT",
+  THUMBNAIL = "THUMBNAIL",
+  TITLE = "TITLE",
+}
+
+
 export type ModelImageConditionInput = {
   height?: ModelIntInput | null,
   imageType?: ModelImageTypeInput | null,
@@ -425,9 +188,34 @@ export type ModelImageConditionInput = {
   shareImagesId?: ModelIDInput | null,
 };
 
+export type ModelIntInput = {
+  ne?: number | null,
+  eq?: number | null,
+  le?: number | null,
+  lt?: number | null,
+  ge?: number | null,
+  gt?: number | null,
+  between?: Array< number | null > | null,
+  attributeExists?: boolean | null,
+  attributeType?: ModelAttributeTypes | null,
+};
+
 export type ModelImageTypeInput = {
   eq?: ImageType | null,
   ne?: ImageType | null,
+};
+
+export type Image = {
+  __typename: "Image",
+  id: string,
+  height?: number | null,
+  imageType: ImageType,
+  url: string,
+  width?: number | null,
+  mediaID: string,
+  createdAt: string,
+  updatedAt: string,
+  shareImagesId?: string | null,
 };
 
 export type UpdateImageInput = {
@@ -458,6 +246,22 @@ export type ModelShareConditionInput = {
   not?: ModelShareConditionInput | null,
 };
 
+export type Share = {
+  __typename: "Share",
+  id: string,
+  title: string,
+  description: string,
+  images?: ModelImageConnection | null,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type ModelImageConnection = {
+  __typename: "ModelImageConnection",
+  items:  Array<Image | null >,
+  nextToken?: string | null,
+};
+
 export type UpdateShareInput = {
   id: string,
   title?: string | null,
@@ -465,6 +269,107 @@ export type UpdateShareInput = {
 };
 
 export type DeleteShareInput = {
+  id: string,
+};
+
+export type CreatePreviewItemInput = {
+  id?: string | null,
+  modelType: string,
+  title?: string | null,
+  description?: string | null,
+  modelID?: string | null,
+  previewItemImageId?: string | null,
+};
+
+export type ModelPreviewItemConditionInput = {
+  modelType?: ModelStringInput | null,
+  title?: ModelStringInput | null,
+  description?: ModelStringInput | null,
+  modelID?: ModelStringInput | null,
+  and?: Array< ModelPreviewItemConditionInput | null > | null,
+  or?: Array< ModelPreviewItemConditionInput | null > | null,
+  not?: ModelPreviewItemConditionInput | null,
+  previewItemImageId?: ModelIDInput | null,
+};
+
+export type PreviewItem = {
+  __typename: "PreviewItem",
+  id: string,
+  modelType: string,
+  title?: string | null,
+  description?: string | null,
+  modelID?: string | null,
+  Image?: Image | null,
+  createdAt: string,
+  updatedAt: string,
+  previewItemImageId?: string | null,
+};
+
+export type UpdatePreviewItemInput = {
+  id: string,
+  modelType?: string | null,
+  title?: string | null,
+  description?: string | null,
+  modelID?: string | null,
+  previewItemImageId?: string | null,
+};
+
+export type DeletePreviewItemInput = {
+  id: string,
+};
+
+export type CreateAssetInput = {
+  locator: string,
+  title?: string | null,
+  assetType?: AssetType | null,
+  mediaID: string,
+  id?: string | null,
+};
+
+export enum AssetType {
+  AUDIO_URL = "AUDIO_URL",
+  PDF_URL = "PDF_URL",
+  VIDEO_URL = "VIDEO_URL",
+  VIMEO_ID = "VIMEO_ID",
+  WISTIA_ID = "WISTIA_ID",
+}
+
+
+export type ModelAssetConditionInput = {
+  locator?: ModelStringInput | null,
+  title?: ModelStringInput | null,
+  assetType?: ModelAssetTypeInput | null,
+  mediaID?: ModelIDInput | null,
+  and?: Array< ModelAssetConditionInput | null > | null,
+  or?: Array< ModelAssetConditionInput | null > | null,
+  not?: ModelAssetConditionInput | null,
+};
+
+export type ModelAssetTypeInput = {
+  eq?: AssetType | null,
+  ne?: AssetType | null,
+};
+
+export type Asset = {
+  __typename: "Asset",
+  locator: string,
+  title?: string | null,
+  assetType?: AssetType | null,
+  mediaID: string,
+  id: string,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type UpdateAssetInput = {
+  locator?: string | null,
+  title?: string | null,
+  assetType?: AssetType | null,
+  mediaID?: string | null,
+  id: string,
+};
+
+export type DeleteAssetInput = {
   id: string,
 };
 
@@ -479,6 +384,70 @@ export type ModelContentTagConditionInput = {
   or?: Array< ModelContentTagConditionInput | null > | null,
   not?: ModelContentTagConditionInput | null,
 };
+
+export type ContentTag = {
+  __typename: "ContentTag",
+  id: string,
+  name: string,
+  medias?: ModelMediaContentTagConnection | null,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type ModelMediaContentTagConnection = {
+  __typename: "ModelMediaContentTagConnection",
+  items:  Array<MediaContentTag | null >,
+  nextToken?: string | null,
+};
+
+export type MediaContentTag = {
+  __typename: "MediaContentTag",
+  id: string,
+  contentTagId: string,
+  mediaId: string,
+  contentTag: ContentTag,
+  media: Media,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type Media = {
+  __typename: "Media",
+  id: string,
+  mediaType: MediaType,
+  slugId: string,
+  title: string,
+  parentId?: string | null,
+  category?: string | null,
+  description?: string | null,
+  duration?: number | null,
+  publishAt?: string | null,
+  subtitle?: string | null,
+  validUntil?: string | null,
+  mediaVisibility?: MediaVisibility | null,
+  shareContent?: Share | null,
+  playbackContents?: ModelImageConnection | null,
+  images?: ModelImageConnection | null,
+  tags?: ModelMediaContentTagConnection | null,
+  comments?: ModelCommentConnection | null,
+  createdAt: string,
+  updatedAt: string,
+  mediaShareContentId?: string | null,
+};
+
+export enum MediaType {
+  DAILYFIRE = "DAILYFIRE",
+  REPLAY = "REPLAY",
+  FEATURED_VIDEO = "FEATURED_VIDEO",
+}
+
+
+export enum MediaVisibility {
+  PUBLIC = "PUBLIC",
+  PRIVATE = "PRIVATE",
+  UNLISTED = "UNLISTED",
+}
+
 
 export type UpdateContentTagInput = {
   id: string,
@@ -553,6 +522,86 @@ export type DeleteMediaInput = {
   id: string,
 };
 
+export type CreateNoteInput = {
+  id?: string | null,
+  content: string,
+  mediaTime?: number | null,
+  owner?: string | null,
+  noteMediaId?: string | null,
+};
+
+export type ModelNoteConditionInput = {
+  content?: ModelStringInput | null,
+  mediaTime?: ModelIntInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelNoteConditionInput | null > | null,
+  or?: Array< ModelNoteConditionInput | null > | null,
+  not?: ModelNoteConditionInput | null,
+  noteMediaId?: ModelIDInput | null,
+};
+
+export type Note = {
+  __typename: "Note",
+  id: string,
+  content: string,
+  mediaTime?: number | null,
+  Media?: Media | null,
+  owner?: string | null,
+  createdAt: string,
+  updatedAt: string,
+  noteMediaId?: string | null,
+};
+
+export type UpdateNoteInput = {
+  id: string,
+  content?: string | null,
+  mediaTime?: number | null,
+  owner?: string | null,
+  noteMediaId?: string | null,
+};
+
+export type DeleteNoteInput = {
+  id: string,
+};
+
+export type CreateUserProfileInput = {
+  id?: string | null,
+  displayName: string,
+  profilePic?: string | null,
+  socialMediaLinks?: SocialMediaLinksInput | null,
+  owner?: string | null,
+  commentLikesId?: string | null,
+};
+
+export type SocialMediaLinksInput = {
+  twitter?: string | null,
+  linkedin?: string | null,
+  facebook?: string | null,
+};
+
+export type ModelUserProfileConditionInput = {
+  displayName?: ModelStringInput | null,
+  profilePic?: ModelStringInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelUserProfileConditionInput | null > | null,
+  or?: Array< ModelUserProfileConditionInput | null > | null,
+  not?: ModelUserProfileConditionInput | null,
+  commentLikesId?: ModelIDInput | null,
+};
+
+export type UpdateUserProfileInput = {
+  id: string,
+  displayName?: string | null,
+  profilePic?: string | null,
+  socialMediaLinks?: SocialMediaLinksInput | null,
+  owner?: string | null,
+  commentLikesId?: string | null,
+};
+
+export type DeleteUserProfileInput = {
+  id: string,
+};
+
 export type CreateMediaContentTagInput = {
   id?: string | null,
   contentTagId: string,
@@ -577,44 +626,13 @@ export type DeleteMediaContentTagInput = {
   id: string,
 };
 
-export type ModelNoteFilterInput = {
-  id?: ModelIDInput | null,
-  content?: ModelStringInput | null,
-  mediaTime?: ModelIntInput | null,
-  and?: Array< ModelNoteFilterInput | null > | null,
-  or?: Array< ModelNoteFilterInput | null > | null,
-  not?: ModelNoteFilterInput | null,
-  noteMediaId?: ModelIDInput | null,
-};
-
-export type ModelNoteConnection = {
-  __typename: "ModelNoteConnection",
-  items:  Array<Note | null >,
-  nextToken?: string | null,
-};
-
-export type ModelAssetFilterInput = {
-  locator?: ModelStringInput | null,
-  title?: ModelStringInput | null,
-  assetType?: ModelAssetTypeInput | null,
-  mediaID?: ModelIDInput | null,
-  and?: Array< ModelAssetFilterInput | null > | null,
-  or?: Array< ModelAssetFilterInput | null > | null,
-  not?: ModelAssetFilterInput | null,
-};
-
-export enum ModelSortDirection {
-  ASC = "ASC",
-  DESC = "DESC",
-}
-
-
 export type ModelCommentFilterInput = {
   id?: ModelIDInput | null,
   content?: ModelStringInput | null,
   authorID?: ModelIDInput | null,
   commentVisibility?: ModelCommentVisibilityInput | null,
   mediaID?: ModelIDInput | null,
+  owner?: ModelStringInput | null,
   and?: Array< ModelCommentFilterInput | null > | null,
   or?: Array< ModelCommentFilterInput | null > | null,
   not?: ModelCommentFilterInput | null,
@@ -622,15 +640,11 @@ export type ModelCommentFilterInput = {
   commentAuthorId?: ModelIDInput | null,
 };
 
-export type ModelUserProfileFilterInput = {
-  id?: ModelIDInput | null,
-  displayName?: ModelStringInput | null,
-  profilePic?: ModelStringInput | null,
-  and?: Array< ModelUserProfileFilterInput | null > | null,
-  or?: Array< ModelUserProfileFilterInput | null > | null,
-  not?: ModelUserProfileFilterInput | null,
-  commentLikesId?: ModelIDInput | null,
-};
+export enum ModelSortDirection {
+  ASC = "ASC",
+  DESC = "DESC",
+}
+
 
 export type ModelImageFilterInput = {
   id?: ModelIDInput | null,
@@ -657,6 +671,40 @@ export type ModelShareFilterInput = {
 export type ModelShareConnection = {
   __typename: "ModelShareConnection",
   items:  Array<Share | null >,
+  nextToken?: string | null,
+};
+
+export type ModelPreviewItemFilterInput = {
+  id?: ModelIDInput | null,
+  modelType?: ModelStringInput | null,
+  title?: ModelStringInput | null,
+  description?: ModelStringInput | null,
+  modelID?: ModelStringInput | null,
+  and?: Array< ModelPreviewItemFilterInput | null > | null,
+  or?: Array< ModelPreviewItemFilterInput | null > | null,
+  not?: ModelPreviewItemFilterInput | null,
+  previewItemImageId?: ModelIDInput | null,
+};
+
+export type ModelPreviewItemConnection = {
+  __typename: "ModelPreviewItemConnection",
+  items:  Array<PreviewItem | null >,
+  nextToken?: string | null,
+};
+
+export type ModelAssetFilterInput = {
+  locator?: ModelStringInput | null,
+  title?: ModelStringInput | null,
+  assetType?: ModelAssetTypeInput | null,
+  mediaID?: ModelIDInput | null,
+  and?: Array< ModelAssetFilterInput | null > | null,
+  or?: Array< ModelAssetFilterInput | null > | null,
+  not?: ModelAssetFilterInput | null,
+};
+
+export type ModelAssetConnection = {
+  __typename: "ModelAssetConnection",
+  items:  Array<Asset | null >,
   nextToken?: string | null,
 };
 
@@ -699,6 +747,34 @@ export type ModelMediaConnection = {
   nextToken?: string | null,
 };
 
+export type ModelNoteFilterInput = {
+  id?: ModelIDInput | null,
+  content?: ModelStringInput | null,
+  mediaTime?: ModelIntInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelNoteFilterInput | null > | null,
+  or?: Array< ModelNoteFilterInput | null > | null,
+  not?: ModelNoteFilterInput | null,
+  noteMediaId?: ModelIDInput | null,
+};
+
+export type ModelNoteConnection = {
+  __typename: "ModelNoteConnection",
+  items:  Array<Note | null >,
+  nextToken?: string | null,
+};
+
+export type ModelUserProfileFilterInput = {
+  id?: ModelIDInput | null,
+  displayName?: ModelStringInput | null,
+  profilePic?: ModelStringInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelUserProfileFilterInput | null > | null,
+  or?: Array< ModelUserProfileFilterInput | null > | null,
+  not?: ModelUserProfileFilterInput | null,
+  commentLikesId?: ModelIDInput | null,
+};
+
 export type ModelMediaContentTagFilterInput = {
   id?: ModelIDInput | null,
   contentTagId?: ModelIDInput | null,
@@ -708,12 +784,14 @@ export type ModelMediaContentTagFilterInput = {
   not?: ModelMediaContentTagFilterInput | null,
 };
 
-export type ModelSubscriptionNoteFilterInput = {
+export type ModelSubscriptionCommentFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   content?: ModelSubscriptionStringInput | null,
-  mediaTime?: ModelSubscriptionIntInput | null,
-  and?: Array< ModelSubscriptionNoteFilterInput | null > | null,
-  or?: Array< ModelSubscriptionNoteFilterInput | null > | null,
+  authorID?: ModelSubscriptionIDInput | null,
+  commentVisibility?: ModelSubscriptionStringInput | null,
+  mediaID?: ModelSubscriptionIDInput | null,
+  and?: Array< ModelSubscriptionCommentFilterInput | null > | null,
+  or?: Array< ModelSubscriptionCommentFilterInput | null > | null,
 };
 
 export type ModelSubscriptionIDInput = {
@@ -746,6 +824,17 @@ export type ModelSubscriptionStringInput = {
   notIn?: Array< string | null > | null,
 };
 
+export type ModelSubscriptionImageFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  height?: ModelSubscriptionIntInput | null,
+  imageType?: ModelSubscriptionStringInput | null,
+  url?: ModelSubscriptionStringInput | null,
+  width?: ModelSubscriptionIntInput | null,
+  mediaID?: ModelSubscriptionIDInput | null,
+  and?: Array< ModelSubscriptionImageFilterInput | null > | null,
+  or?: Array< ModelSubscriptionImageFilterInput | null > | null,
+};
+
 export type ModelSubscriptionIntInput = {
   ne?: number | null,
   eq?: number | null,
@@ -758,6 +847,24 @@ export type ModelSubscriptionIntInput = {
   notIn?: Array< number | null > | null,
 };
 
+export type ModelSubscriptionShareFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  title?: ModelSubscriptionStringInput | null,
+  description?: ModelSubscriptionStringInput | null,
+  and?: Array< ModelSubscriptionShareFilterInput | null > | null,
+  or?: Array< ModelSubscriptionShareFilterInput | null > | null,
+};
+
+export type ModelSubscriptionPreviewItemFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  modelType?: ModelSubscriptionStringInput | null,
+  title?: ModelSubscriptionStringInput | null,
+  description?: ModelSubscriptionStringInput | null,
+  modelID?: ModelSubscriptionStringInput | null,
+  and?: Array< ModelSubscriptionPreviewItemFilterInput | null > | null,
+  or?: Array< ModelSubscriptionPreviewItemFilterInput | null > | null,
+};
+
 export type ModelSubscriptionAssetFilterInput = {
   locator?: ModelSubscriptionStringInput | null,
   title?: ModelSubscriptionStringInput | null,
@@ -765,43 +872,6 @@ export type ModelSubscriptionAssetFilterInput = {
   mediaID?: ModelSubscriptionIDInput | null,
   and?: Array< ModelSubscriptionAssetFilterInput | null > | null,
   or?: Array< ModelSubscriptionAssetFilterInput | null > | null,
-};
-
-export type ModelSubscriptionCommentFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  content?: ModelSubscriptionStringInput | null,
-  authorID?: ModelSubscriptionIDInput | null,
-  commentVisibility?: ModelSubscriptionStringInput | null,
-  mediaID?: ModelSubscriptionIDInput | null,
-  and?: Array< ModelSubscriptionCommentFilterInput | null > | null,
-  or?: Array< ModelSubscriptionCommentFilterInput | null > | null,
-};
-
-export type ModelSubscriptionUserProfileFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  displayName?: ModelSubscriptionStringInput | null,
-  profilePic?: ModelSubscriptionStringInput | null,
-  and?: Array< ModelSubscriptionUserProfileFilterInput | null > | null,
-  or?: Array< ModelSubscriptionUserProfileFilterInput | null > | null,
-};
-
-export type ModelSubscriptionImageFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  height?: ModelSubscriptionIntInput | null,
-  imageType?: ModelSubscriptionStringInput | null,
-  url?: ModelSubscriptionStringInput | null,
-  width?: ModelSubscriptionIntInput | null,
-  mediaID?: ModelSubscriptionIDInput | null,
-  and?: Array< ModelSubscriptionImageFilterInput | null > | null,
-  or?: Array< ModelSubscriptionImageFilterInput | null > | null,
-};
-
-export type ModelSubscriptionShareFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  title?: ModelSubscriptionStringInput | null,
-  description?: ModelSubscriptionStringInput | null,
-  and?: Array< ModelSubscriptionShareFilterInput | null > | null,
-  or?: Array< ModelSubscriptionShareFilterInput | null > | null,
 };
 
 export type ModelSubscriptionContentTagFilterInput = {
@@ -828,174 +898,28 @@ export type ModelSubscriptionMediaFilterInput = {
   or?: Array< ModelSubscriptionMediaFilterInput | null > | null,
 };
 
+export type ModelSubscriptionNoteFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  content?: ModelSubscriptionStringInput | null,
+  mediaTime?: ModelSubscriptionIntInput | null,
+  and?: Array< ModelSubscriptionNoteFilterInput | null > | null,
+  or?: Array< ModelSubscriptionNoteFilterInput | null > | null,
+};
+
+export type ModelSubscriptionUserProfileFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  displayName?: ModelSubscriptionStringInput | null,
+  profilePic?: ModelSubscriptionStringInput | null,
+  and?: Array< ModelSubscriptionUserProfileFilterInput | null > | null,
+  or?: Array< ModelSubscriptionUserProfileFilterInput | null > | null,
+};
+
 export type ModelSubscriptionMediaContentTagFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   contentTagId?: ModelSubscriptionIDInput | null,
   mediaId?: ModelSubscriptionIDInput | null,
   and?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
   or?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
-};
-
-export type CreateNoteMutationVariables = {
-  input: CreateNoteInput,
-  condition?: ModelNoteConditionInput | null,
-};
-
-export type CreateNoteMutation = {
-  createNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type UpdateNoteMutationVariables = {
-  input: UpdateNoteInput,
-  condition?: ModelNoteConditionInput | null,
-};
-
-export type UpdateNoteMutation = {
-  updateNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type DeleteNoteMutationVariables = {
-  input: DeleteNoteInput,
-  condition?: ModelNoteConditionInput | null,
-};
-
-export type DeleteNoteMutation = {
-  deleteNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type CreateAssetMutationVariables = {
-  input: CreateAssetInput,
-  condition?: ModelAssetConditionInput | null,
-};
-
-export type CreateAssetMutation = {
-  createAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
-export type UpdateAssetMutationVariables = {
-  input: UpdateAssetInput,
-  condition?: ModelAssetConditionInput | null,
-};
-
-export type UpdateAssetMutation = {
-  updateAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
-export type DeleteAssetMutationVariables = {
-  input: DeleteAssetInput,
-  condition?: ModelAssetConditionInput | null,
-};
-
-export type DeleteAssetMutation = {
-  deleteAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
 };
 
 export type CreateCommentMutationVariables = {
@@ -1014,10 +938,10 @@ export type CreateCommentMutation = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -1029,11 +953,11 @@ export type CreateCommentMutation = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -1053,10 +977,10 @@ export type UpdateCommentMutation = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -1068,11 +992,11 @@ export type UpdateCommentMutation = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -1092,10 +1016,10 @@ export type DeleteCommentMutation = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -1107,83 +1031,11 @@ export type DeleteCommentMutation = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type CreateUserProfileMutationVariables = {
-  input: CreateUserProfileInput,
-  condition?: ModelUserProfileConditionInput | null,
-};
-
-export type CreateUserProfileMutation = {
-  createUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type UpdateUserProfileMutationVariables = {
-  input: UpdateUserProfileInput,
-  condition?: ModelUserProfileConditionInput | null,
-};
-
-export type UpdateUserProfileMutation = {
-  updateUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type DeleteUserProfileMutationVariables = {
-  input: DeleteUserProfileInput,
-  condition?: ModelUserProfileConditionInput | null,
-};
-
-export type DeleteUserProfileMutation = {
-  deleteUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -1307,6 +1159,153 @@ export type DeleteShareMutation = {
   } | null,
 };
 
+export type CreatePreviewItemMutationVariables = {
+  input: CreatePreviewItemInput,
+  condition?: ModelPreviewItemConditionInput | null,
+};
+
+export type CreatePreviewItemMutation = {
+  createPreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type UpdatePreviewItemMutationVariables = {
+  input: UpdatePreviewItemInput,
+  condition?: ModelPreviewItemConditionInput | null,
+};
+
+export type UpdatePreviewItemMutation = {
+  updatePreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type DeletePreviewItemMutationVariables = {
+  input: DeletePreviewItemInput,
+  condition?: ModelPreviewItemConditionInput | null,
+};
+
+export type DeletePreviewItemMutation = {
+  deletePreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type CreateAssetMutationVariables = {
+  input: CreateAssetInput,
+  condition?: ModelAssetConditionInput | null,
+};
+
+export type CreateAssetMutation = {
+  createAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type UpdateAssetMutationVariables = {
+  input: UpdateAssetInput,
+  condition?: ModelAssetConditionInput | null,
+};
+
+export type UpdateAssetMutation = {
+  updateAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type DeleteAssetMutationVariables = {
+  input: DeleteAssetInput,
+  condition?: ModelAssetConditionInput | null,
+};
+
+export type DeleteAssetMutation = {
+  deleteAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
 export type CreateContentTagMutationVariables = {
   input: CreateContentTagInput,
   condition?: ModelContentTagConditionInput | null,
@@ -1393,7 +1392,7 @@ export type CreateMediaMutation = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -1443,7 +1442,7 @@ export type UpdateMediaMutation = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -1493,7 +1492,7 @@ export type DeleteMediaMutation = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -1511,6 +1510,186 @@ export type DeleteMediaMutation = {
     createdAt: string,
     updatedAt: string,
     mediaShareContentId?: string | null,
+  } | null,
+};
+
+export type CreateNoteMutationVariables = {
+  input: CreateNoteInput,
+  condition?: ModelNoteConditionInput | null,
+};
+
+export type CreateNoteMutation = {
+  createNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type UpdateNoteMutationVariables = {
+  input: UpdateNoteInput,
+  condition?: ModelNoteConditionInput | null,
+};
+
+export type UpdateNoteMutation = {
+  updateNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type DeleteNoteMutationVariables = {
+  input: DeleteNoteInput,
+  condition?: ModelNoteConditionInput | null,
+};
+
+export type DeleteNoteMutation = {
+  deleteNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type CreateUserProfileMutationVariables = {
+  input: CreateUserProfileInput,
+  condition?: ModelUserProfileConditionInput | null,
+};
+
+export type CreateUserProfileMutation = {
+  createUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
+  } | null,
+};
+
+export type UpdateUserProfileMutationVariables = {
+  input: UpdateUserProfileInput,
+  condition?: ModelUserProfileConditionInput | null,
+};
+
+export type UpdateUserProfileMutation = {
+  updateUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
+  } | null,
+};
+
+export type DeleteUserProfileMutationVariables = {
+  input: DeleteUserProfileInput,
+  condition?: ModelUserProfileConditionInput | null,
+};
+
+export type DeleteUserProfileMutation = {
+  deleteUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
   } | null,
 };
 
@@ -1637,129 +1816,6 @@ export type DeleteMediaContentTagMutation = {
   } | null,
 };
 
-export type GetNoteQueryVariables = {
-  id: string,
-};
-
-export type GetNoteQuery = {
-  getNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type ListNotesQueryVariables = {
-  filter?: ModelNoteFilterInput | null,
-  limit?: number | null,
-  nextToken?: string | null,
-};
-
-export type ListNotesQuery = {
-  listNotes?:  {
-    __typename: "ModelNoteConnection",
-    items:  Array< {
-      __typename: "Note",
-      id: string,
-      content: string,
-      mediaTime?: number | null,
-      createdAt: string,
-      updatedAt: string,
-      noteMediaId?: string | null,
-      owner?: string | null,
-    } | null >,
-    nextToken?: string | null,
-  } | null,
-};
-
-export type GetAssetQueryVariables = {
-  id: string,
-};
-
-export type GetAssetQuery = {
-  getAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
-export type ListAssetsQueryVariables = {
-  filter?: ModelAssetFilterInput | null,
-  limit?: number | null,
-  nextToken?: string | null,
-};
-
-export type ListAssetsQuery = {
-  listAssets?:  {
-    __typename: "ModelAssetConnection",
-    items:  Array< {
-      __typename: "Asset",
-      locator: string,
-      title?: string | null,
-      assetType?: AssetType | null,
-      mediaID: string,
-      id: string,
-      createdAt: string,
-      updatedAt: string,
-    } | null >,
-    nextToken?: string | null,
-  } | null,
-};
-
-export type AssetsByMediaIDQueryVariables = {
-  mediaID: string,
-  sortDirection?: ModelSortDirection | null,
-  filter?: ModelAssetFilterInput | null,
-  limit?: number | null,
-  nextToken?: string | null,
-};
-
-export type AssetsByMediaIDQuery = {
-  assetsByMediaID?:  {
-    __typename: "ModelAssetConnection",
-    items:  Array< {
-      __typename: "Asset",
-      locator: string,
-      title?: string | null,
-      assetType?: AssetType | null,
-      mediaID: string,
-      id: string,
-      createdAt: string,
-      updatedAt: string,
-    } | null >,
-    nextToken?: string | null,
-  } | null,
-};
-
 export type GetCommentQueryVariables = {
   id: string,
 };
@@ -1775,10 +1831,10 @@ export type GetCommentQuery = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -1790,11 +1846,11 @@ export type GetCommentQuery = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -1814,11 +1870,11 @@ export type ListCommentsQuery = {
       authorID?: string | null,
       commentVisibility?: CommentVisibility | null,
       mediaID: string,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentRepliesId?: string | null,
       commentAuthorId?: string | null,
-      owner?: string | null,
     } | null >,
     nextToken?: string | null,
   } | null,
@@ -1842,57 +1898,11 @@ export type CommentsByMediaIDQuery = {
       authorID?: string | null,
       commentVisibility?: CommentVisibility | null,
       mediaID: string,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentRepliesId?: string | null,
       commentAuthorId?: string | null,
-      owner?: string | null,
-    } | null >,
-    nextToken?: string | null,
-  } | null,
-};
-
-export type GetUserProfileQueryVariables = {
-  id: string,
-};
-
-export type GetUserProfileQuery = {
-  getUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type ListUserProfilesQueryVariables = {
-  filter?: ModelUserProfileFilterInput | null,
-  limit?: number | null,
-  nextToken?: string | null,
-};
-
-export type ListUserProfilesQuery = {
-  listUserProfiles?:  {
-    __typename: "ModelUserProfileConnection",
-    items:  Array< {
-      __typename: "UserProfile",
-      id: string,
-      displayName: string,
-      profilePic?: string | null,
-      createdAt: string,
-      updatedAt: string,
-      commentLikesId?: string | null,
-      owner?: string | null,
     } | null >,
     nextToken?: string | null,
   } | null,
@@ -2009,6 +2019,125 @@ export type ListSharesQuery = {
   } | null,
 };
 
+export type GetPreviewItemQueryVariables = {
+  id: string,
+};
+
+export type GetPreviewItemQuery = {
+  getPreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type ListPreviewItemsQueryVariables = {
+  filter?: ModelPreviewItemFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListPreviewItemsQuery = {
+  listPreviewItems?:  {
+    __typename: "ModelPreviewItemConnection",
+    items:  Array< {
+      __typename: "PreviewItem",
+      id: string,
+      modelType: string,
+      title?: string | null,
+      description?: string | null,
+      modelID?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      previewItemImageId?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type GetAssetQueryVariables = {
+  id: string,
+};
+
+export type GetAssetQuery = {
+  getAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type ListAssetsQueryVariables = {
+  filter?: ModelAssetFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListAssetsQuery = {
+  listAssets?:  {
+    __typename: "ModelAssetConnection",
+    items:  Array< {
+      __typename: "Asset",
+      locator: string,
+      title?: string | null,
+      assetType?: AssetType | null,
+      mediaID: string,
+      id: string,
+      createdAt: string,
+      updatedAt: string,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type AssetsByMediaIDQueryVariables = {
+  mediaID: string,
+  sortDirection?: ModelSortDirection | null,
+  filter?: ModelAssetFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type AssetsByMediaIDQuery = {
+  assetsByMediaID?:  {
+    __typename: "ModelAssetConnection",
+    items:  Array< {
+      __typename: "Asset",
+      locator: string,
+      title?: string | null,
+      assetType?: AssetType | null,
+      mediaID: string,
+      id: string,
+      createdAt: string,
+      updatedAt: string,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
 export type GetContentTagQueryVariables = {
   id: string,
 };
@@ -2075,7 +2204,7 @@ export type GetMediaQuery = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -2122,6 +2251,110 @@ export type ListMediaQuery = {
       createdAt: string,
       updatedAt: string,
       mediaShareContentId?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type GetNoteQueryVariables = {
+  id: string,
+};
+
+export type GetNoteQuery = {
+  getNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type ListNotesQueryVariables = {
+  filter?: ModelNoteFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListNotesQuery = {
+  listNotes?:  {
+    __typename: "ModelNoteConnection",
+    items:  Array< {
+      __typename: "Note",
+      id: string,
+      content: string,
+      mediaTime?: number | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      noteMediaId?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type GetUserProfileQueryVariables = {
+  id: string,
+};
+
+export type GetUserProfileQuery = {
+  getUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
+  } | null,
+};
+
+export type ListUserProfilesQueryVariables = {
+  filter?: ModelUserProfileFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListUserProfilesQuery = {
+  listUserProfiles?:  {
+    __typename: "ModelUserProfileConnection",
+    items:  Array< {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
     } | null >,
     nextToken?: string | null,
   } | null,
@@ -2234,165 +2467,6 @@ export type MediaContentTagsByMediaIdQuery = {
   } | null,
 };
 
-export type OnCreateNoteSubscriptionVariables = {
-  filter?: ModelSubscriptionNoteFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnCreateNoteSubscription = {
-  onCreateNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnUpdateNoteSubscriptionVariables = {
-  filter?: ModelSubscriptionNoteFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnUpdateNoteSubscription = {
-  onUpdateNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnDeleteNoteSubscriptionVariables = {
-  filter?: ModelSubscriptionNoteFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnDeleteNoteSubscription = {
-  onDeleteNote?:  {
-    __typename: "Note",
-    id: string,
-    content: string,
-    mediaTime?: number | null,
-    Media?:  {
-      __typename: "Media",
-      id: string,
-      mediaType: MediaType,
-      slugId: string,
-      title: string,
-      parentId?: string | null,
-      category?: string | null,
-      description?: string | null,
-      duration?: number | null,
-      publishAt?: string | null,
-      subtitle?: string | null,
-      validUntil?: string | null,
-      mediaVisibility?: MediaVisibility | null,
-      createdAt: string,
-      updatedAt: string,
-      mediaShareContentId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    noteMediaId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnCreateAssetSubscriptionVariables = {
-  filter?: ModelSubscriptionAssetFilterInput | null,
-};
-
-export type OnCreateAssetSubscription = {
-  onCreateAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
-export type OnUpdateAssetSubscriptionVariables = {
-  filter?: ModelSubscriptionAssetFilterInput | null,
-};
-
-export type OnUpdateAssetSubscription = {
-  onUpdateAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
-export type OnDeleteAssetSubscriptionVariables = {
-  filter?: ModelSubscriptionAssetFilterInput | null,
-};
-
-export type OnDeleteAssetSubscription = {
-  onDeleteAsset?:  {
-    __typename: "Asset",
-    locator: string,
-    title?: string | null,
-    assetType?: AssetType | null,
-    mediaID: string,
-    id: string,
-    createdAt: string,
-    updatedAt: string,
-  } | null,
-};
-
 export type OnCreateCommentSubscriptionVariables = {
   filter?: ModelSubscriptionCommentFilterInput | null,
   owner?: string | null,
@@ -2409,10 +2483,10 @@ export type OnCreateCommentSubscription = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -2424,11 +2498,11 @@ export type OnCreateCommentSubscription = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -2448,10 +2522,10 @@ export type OnUpdateCommentSubscription = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -2463,11 +2537,11 @@ export type OnUpdateCommentSubscription = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -2487,10 +2561,10 @@ export type OnDeleteCommentSubscription = {
       id: string,
       displayName: string,
       profilePic?: string | null,
+      owner?: string | null,
       createdAt: string,
       updatedAt: string,
       commentLikesId?: string | null,
-      owner?: string | null,
     } | null,
     likes?:  {
       __typename: "ModelUserProfileConnection",
@@ -2502,83 +2576,11 @@ export type OnDeleteCommentSubscription = {
     } | null,
     commentVisibility?: CommentVisibility | null,
     mediaID: string,
+    owner?: string | null,
     createdAt: string,
     updatedAt: string,
     commentRepliesId?: string | null,
     commentAuthorId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnCreateUserProfileSubscriptionVariables = {
-  filter?: ModelSubscriptionUserProfileFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnCreateUserProfileSubscription = {
-  onCreateUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnUpdateUserProfileSubscriptionVariables = {
-  filter?: ModelSubscriptionUserProfileFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnUpdateUserProfileSubscription = {
-  onUpdateUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
-  } | null,
-};
-
-export type OnDeleteUserProfileSubscriptionVariables = {
-  filter?: ModelSubscriptionUserProfileFilterInput | null,
-  owner?: string | null,
-};
-
-export type OnDeleteUserProfileSubscription = {
-  onDeleteUserProfile?:  {
-    __typename: "UserProfile",
-    id: string,
-    displayName: string,
-    profilePic?: string | null,
-    socialMediaLinks?:  {
-      __typename: "SocialMediaLinks",
-      twitter?: string | null,
-      linkedin?: string | null,
-      facebook?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    commentLikesId?: string | null,
-    owner?: string | null,
   } | null,
 };
 
@@ -2696,6 +2698,147 @@ export type OnDeleteShareSubscription = {
   } | null,
 };
 
+export type OnCreatePreviewItemSubscriptionVariables = {
+  filter?: ModelSubscriptionPreviewItemFilterInput | null,
+};
+
+export type OnCreatePreviewItemSubscription = {
+  onCreatePreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type OnUpdatePreviewItemSubscriptionVariables = {
+  filter?: ModelSubscriptionPreviewItemFilterInput | null,
+};
+
+export type OnUpdatePreviewItemSubscription = {
+  onUpdatePreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type OnDeletePreviewItemSubscriptionVariables = {
+  filter?: ModelSubscriptionPreviewItemFilterInput | null,
+};
+
+export type OnDeletePreviewItemSubscription = {
+  onDeletePreviewItem?:  {
+    __typename: "PreviewItem",
+    id: string,
+    modelType: string,
+    title?: string | null,
+    description?: string | null,
+    modelID?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    previewItemImageId?: string | null,
+  } | null,
+};
+
+export type OnCreateAssetSubscriptionVariables = {
+  filter?: ModelSubscriptionAssetFilterInput | null,
+};
+
+export type OnCreateAssetSubscription = {
+  onCreateAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type OnUpdateAssetSubscriptionVariables = {
+  filter?: ModelSubscriptionAssetFilterInput | null,
+};
+
+export type OnUpdateAssetSubscription = {
+  onUpdateAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type OnDeleteAssetSubscriptionVariables = {
+  filter?: ModelSubscriptionAssetFilterInput | null,
+};
+
+export type OnDeleteAssetSubscription = {
+  onDeleteAsset?:  {
+    __typename: "Asset",
+    locator: string,
+    title?: string | null,
+    assetType?: AssetType | null,
+    mediaID: string,
+    id: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
 export type OnCreateContentTagSubscriptionVariables = {
   filter?: ModelSubscriptionContentTagFilterInput | null,
 };
@@ -2778,7 +2921,7 @@ export type OnCreateMediaSubscription = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -2827,7 +2970,7 @@ export type OnUpdateMediaSubscription = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -2876,7 +3019,7 @@ export type OnDeleteMediaSubscription = {
       updatedAt: string,
     } | null,
     playbackContents?:  {
-      __typename: "ModelAssetConnection",
+      __typename: "ModelImageConnection",
       nextToken?: string | null,
     } | null,
     images?:  {
@@ -2894,6 +3037,186 @@ export type OnDeleteMediaSubscription = {
     createdAt: string,
     updatedAt: string,
     mediaShareContentId?: string | null,
+  } | null,
+};
+
+export type OnCreateNoteSubscriptionVariables = {
+  filter?: ModelSubscriptionNoteFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnCreateNoteSubscription = {
+  onCreateNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type OnUpdateNoteSubscriptionVariables = {
+  filter?: ModelSubscriptionNoteFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnUpdateNoteSubscription = {
+  onUpdateNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type OnDeleteNoteSubscriptionVariables = {
+  filter?: ModelSubscriptionNoteFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnDeleteNoteSubscription = {
+  onDeleteNote?:  {
+    __typename: "Note",
+    id: string,
+    content: string,
+    mediaTime?: number | null,
+    Media?:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      parentId?: string | null,
+      category?: string | null,
+      description?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaShareContentId?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    noteMediaId?: string | null,
+  } | null,
+};
+
+export type OnCreateUserProfileSubscriptionVariables = {
+  filter?: ModelSubscriptionUserProfileFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnCreateUserProfileSubscription = {
+  onCreateUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
+  } | null,
+};
+
+export type OnUpdateUserProfileSubscriptionVariables = {
+  filter?: ModelSubscriptionUserProfileFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnUpdateUserProfileSubscription = {
+  onUpdateUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
+  } | null,
+};
+
+export type OnDeleteUserProfileSubscriptionVariables = {
+  filter?: ModelSubscriptionUserProfileFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnDeleteUserProfileSubscription = {
+  onDeleteUserProfile?:  {
+    __typename: "UserProfile",
+    id: string,
+    displayName: string,
+    profilePic?: string | null,
+    socialMediaLinks?:  {
+      __typename: "SocialMediaLinks",
+      twitter?: string | null,
+      linkedin?: string | null,
+      facebook?: string | null,
+    } | null,
+    owner?: string | null,
+    createdAt: string,
+    updatedAt: string,
+    commentLikesId?: string | null,
   } | null,
 };
 

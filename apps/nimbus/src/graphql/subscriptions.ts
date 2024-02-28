@@ -8,165 +8,6 @@ type GeneratedSubscription<InputType, OutputType> = string & {
   __generatedSubscriptionOutput: OutputType;
 };
 
-export const onCreateNote = /* GraphQL */ `subscription OnCreateNote(
-  $filter: ModelSubscriptionNoteFilterInput
-  $owner: String
-) {
-  onCreateNote(filter: $filter, owner: $owner) {
-    id
-    content
-    mediaTime
-    Media {
-      id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
-      createdAt
-      updatedAt
-      mediaShareContentId
-      __typename
-    }
-    createdAt
-    updatedAt
-    noteMediaId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnCreateNoteSubscriptionVariables,
-  APITypes.OnCreateNoteSubscription
->;
-export const onUpdateNote = /* GraphQL */ `subscription OnUpdateNote(
-  $filter: ModelSubscriptionNoteFilterInput
-  $owner: String
-) {
-  onUpdateNote(filter: $filter, owner: $owner) {
-    id
-    content
-    mediaTime
-    Media {
-      id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
-      createdAt
-      updatedAt
-      mediaShareContentId
-      __typename
-    }
-    createdAt
-    updatedAt
-    noteMediaId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnUpdateNoteSubscriptionVariables,
-  APITypes.OnUpdateNoteSubscription
->;
-export const onDeleteNote = /* GraphQL */ `subscription OnDeleteNote(
-  $filter: ModelSubscriptionNoteFilterInput
-  $owner: String
-) {
-  onDeleteNote(filter: $filter, owner: $owner) {
-    id
-    content
-    mediaTime
-    Media {
-      id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
-      createdAt
-      updatedAt
-      mediaShareContentId
-      __typename
-    }
-    createdAt
-    updatedAt
-    noteMediaId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnDeleteNoteSubscriptionVariables,
-  APITypes.OnDeleteNoteSubscription
->;
-export const onCreateAsset = /* GraphQL */ `subscription OnCreateAsset($filter: ModelSubscriptionAssetFilterInput) {
-  onCreateAsset(filter: $filter) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnCreateAssetSubscriptionVariables,
-  APITypes.OnCreateAssetSubscription
->;
-export const onUpdateAsset = /* GraphQL */ `subscription OnUpdateAsset($filter: ModelSubscriptionAssetFilterInput) {
-  onUpdateAsset(filter: $filter) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnUpdateAssetSubscriptionVariables,
-  APITypes.OnUpdateAssetSubscription
->;
-export const onDeleteAsset = /* GraphQL */ `subscription OnDeleteAsset($filter: ModelSubscriptionAssetFilterInput) {
-  onDeleteAsset(filter: $filter) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnDeleteAssetSubscriptionVariables,
-  APITypes.OnDeleteAssetSubscription
->;
 export const onCreateComment = /* GraphQL */ `subscription OnCreateComment(
   $filter: ModelSubscriptionCommentFilterInput
   $owner: String
@@ -179,10 +20,10 @@ export const onCreateComment = /* GraphQL */ `subscription OnCreateComment(
       id
       displayName
       profilePic
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
@@ -195,11 +36,11 @@ export const onCreateComment = /* GraphQL */ `subscription OnCreateComment(
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
@@ -219,10 +60,10 @@ export const onUpdateComment = /* GraphQL */ `subscription OnUpdateComment(
       id
       displayName
       profilePic
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
@@ -235,11 +76,11 @@ export const onUpdateComment = /* GraphQL */ `subscription OnUpdateComment(
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
@@ -259,10 +100,10 @@ export const onDeleteComment = /* GraphQL */ `subscription OnDeleteComment(
       id
       displayName
       profilePic
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
@@ -275,92 +116,17 @@ export const onDeleteComment = /* GraphQL */ `subscription OnDeleteComment(
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
 ` as GeneratedSubscription<
   APITypes.OnDeleteCommentSubscriptionVariables,
   APITypes.OnDeleteCommentSubscription
->;
-export const onCreateUserProfile = /* GraphQL */ `subscription OnCreateUserProfile(
-  $filter: ModelSubscriptionUserProfileFilterInput
-  $owner: String
-) {
-  onCreateUserProfile(filter: $filter, owner: $owner) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnCreateUserProfileSubscriptionVariables,
-  APITypes.OnCreateUserProfileSubscription
->;
-export const onUpdateUserProfile = /* GraphQL */ `subscription OnUpdateUserProfile(
-  $filter: ModelSubscriptionUserProfileFilterInput
-  $owner: String
-) {
-  onUpdateUserProfile(filter: $filter, owner: $owner) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnUpdateUserProfileSubscriptionVariables,
-  APITypes.OnUpdateUserProfileSubscription
->;
-export const onDeleteUserProfile = /* GraphQL */ `subscription OnDeleteUserProfile(
-  $filter: ModelSubscriptionUserProfileFilterInput
-  $owner: String
-) {
-  onDeleteUserProfile(filter: $filter, owner: $owner) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnDeleteUserProfileSubscriptionVariables,
-  APITypes.OnDeleteUserProfileSubscription
 >;
 export const onCreateImage = /* GraphQL */ `subscription OnCreateImage($filter: ModelSubscriptionImageFilterInput) {
   onCreateImage(filter: $filter) {
@@ -469,6 +235,147 @@ export const onDeleteShare = /* GraphQL */ `subscription OnDeleteShare($filter: 
 ` as GeneratedSubscription<
   APITypes.OnDeleteShareSubscriptionVariables,
   APITypes.OnDeleteShareSubscription
+>;
+export const onCreatePreviewItem = /* GraphQL */ `subscription OnCreatePreviewItem(
+  $filter: ModelSubscriptionPreviewItemFilterInput
+) {
+  onCreatePreviewItem(filter: $filter) {
+    id
+    modelType
+    title
+    description
+    modelID
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    previewItemImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreatePreviewItemSubscriptionVariables,
+  APITypes.OnCreatePreviewItemSubscription
+>;
+export const onUpdatePreviewItem = /* GraphQL */ `subscription OnUpdatePreviewItem(
+  $filter: ModelSubscriptionPreviewItemFilterInput
+) {
+  onUpdatePreviewItem(filter: $filter) {
+    id
+    modelType
+    title
+    description
+    modelID
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    previewItemImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdatePreviewItemSubscriptionVariables,
+  APITypes.OnUpdatePreviewItemSubscription
+>;
+export const onDeletePreviewItem = /* GraphQL */ `subscription OnDeletePreviewItem(
+  $filter: ModelSubscriptionPreviewItemFilterInput
+) {
+  onDeletePreviewItem(filter: $filter) {
+    id
+    modelType
+    title
+    description
+    modelID
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    previewItemImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeletePreviewItemSubscriptionVariables,
+  APITypes.OnDeletePreviewItemSubscription
+>;
+export const onCreateAsset = /* GraphQL */ `subscription OnCreateAsset($filter: ModelSubscriptionAssetFilterInput) {
+  onCreateAsset(filter: $filter) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateAssetSubscriptionVariables,
+  APITypes.OnCreateAssetSubscription
+>;
+export const onUpdateAsset = /* GraphQL */ `subscription OnUpdateAsset($filter: ModelSubscriptionAssetFilterInput) {
+  onUpdateAsset(filter: $filter) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateAssetSubscriptionVariables,
+  APITypes.OnUpdateAssetSubscription
+>;
+export const onDeleteAsset = /* GraphQL */ `subscription OnDeleteAsset($filter: ModelSubscriptionAssetFilterInput) {
+  onDeleteAsset(filter: $filter) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteAssetSubscriptionVariables,
+  APITypes.OnDeleteAssetSubscription
 >;
 export const onCreateContentTag = /* GraphQL */ `subscription OnCreateContentTag(
   $filter: ModelSubscriptionContentTagFilterInput
@@ -670,6 +577,192 @@ export const onDeleteMedia = /* GraphQL */ `subscription OnDeleteMedia($filter: 
 ` as GeneratedSubscription<
   APITypes.OnDeleteMediaSubscriptionVariables,
   APITypes.OnDeleteMediaSubscription
+>;
+export const onCreateNote = /* GraphQL */ `subscription OnCreateNote(
+  $filter: ModelSubscriptionNoteFilterInput
+  $owner: String
+) {
+  onCreateNote(filter: $filter, owner: $owner) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateNoteSubscriptionVariables,
+  APITypes.OnCreateNoteSubscription
+>;
+export const onUpdateNote = /* GraphQL */ `subscription OnUpdateNote(
+  $filter: ModelSubscriptionNoteFilterInput
+  $owner: String
+) {
+  onUpdateNote(filter: $filter, owner: $owner) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateNoteSubscriptionVariables,
+  APITypes.OnUpdateNoteSubscription
+>;
+export const onDeleteNote = /* GraphQL */ `subscription OnDeleteNote(
+  $filter: ModelSubscriptionNoteFilterInput
+  $owner: String
+) {
+  onDeleteNote(filter: $filter, owner: $owner) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteNoteSubscriptionVariables,
+  APITypes.OnDeleteNoteSubscription
+>;
+export const onCreateUserProfile = /* GraphQL */ `subscription OnCreateUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+  $owner: String
+) {
+  onCreateUserProfile(filter: $filter, owner: $owner) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateUserProfileSubscriptionVariables,
+  APITypes.OnCreateUserProfileSubscription
+>;
+export const onUpdateUserProfile = /* GraphQL */ `subscription OnUpdateUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+  $owner: String
+) {
+  onUpdateUserProfile(filter: $filter, owner: $owner) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateUserProfileSubscriptionVariables,
+  APITypes.OnUpdateUserProfileSubscription
+>;
+export const onDeleteUserProfile = /* GraphQL */ `subscription OnDeleteUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+  $owner: String
+) {
+  onDeleteUserProfile(filter: $filter, owner: $owner) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteUserProfileSubscriptionVariables,
+  APITypes.OnDeleteUserProfileSubscription
 >;
 export const onCreateMediaContentTag = /* GraphQL */ `subscription OnCreateMediaContentTag(
   $filter: ModelSubscriptionMediaContentTagFilterInput
