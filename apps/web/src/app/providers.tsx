@@ -12,7 +12,7 @@ Amplify.configure({
   Storage: {
     S3: {
       region: process.env.AWS_REGION,
-      bucket: process.env.STORAGE_BUCKET_NAME
+      bucket: process.env.AMPLIFY_STORAGE_BUCKET_NAME
     }
   }
 });
