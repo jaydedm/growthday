@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -12,11 +13,13 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import i18n from '@/i18n';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
+  const params = useParams<{ lang: string }>();
+  const t = i18n(params.lang);
   return (
     <main>
       <Grid container>
@@ -58,7 +61,7 @@ export default function SignIn() {
                   fontWeight: 500
                 }}
               >
-                Log into your account
+                {t('sign-in', 'h1')}
               </Typography>
               <Typography
                 variant="body2"
@@ -67,13 +70,13 @@ export default function SignIn() {
                   color: 'rgba(0,0,0,0.6)'
                 }}
               >
-                New to GrowthDay?&nbsp;
-                <Link href="/tbd">Start your free trial</Link>
+                {t('sign-in', 'trial-cta-text')}&nbsp;
+                <Link href="/tbd">{t('sign-in', 'trial-cta-link-text')}</Link>
               </Typography>
 
               <TextField
                 type="email"
-                placeholder="Email Address"
+                placeholder={t('sign-in', 'email-placeholder')}
                 sx={{
                   mb: 2,
                   width: '100%'
@@ -84,7 +87,7 @@ export default function SignIn() {
 
               <TextField
                 type="password"
-                placeholder="Password"
+                placeholder={t('sign-in', 'password-placeholder')}
                 sx={{
                   mb: 2,
                   width: '100%'
@@ -100,7 +103,7 @@ export default function SignIn() {
                 }}
               >
                 <Link href="/foo">
-                  Forgot your password?
+                  {t('sign-in', 'forgot-password-link')}
                 </Link>
               </Typography>
 
@@ -112,7 +115,7 @@ export default function SignIn() {
                   borderRadius: '25px'
                 }}
               >
-                Log In
+                {t('sign-in', 'login-button')}
               </Button>
 
               <Stack direction="row" spacing={1} sx={{ my: 3 }}>
@@ -120,7 +123,9 @@ export default function SignIn() {
                   <Divider />
                 </Box>
 
-                <Typography variant="body2" sx={{ fontWeight: '400' }}>Or</Typography>
+                <Typography variant="body2" sx={{ fontWeight: '400' }}>
+                  {t('sign-in', 'or')}
+                </Typography>
                 <Box sx={{ py: '10px', flexGrow: 1 }}>
                   <Divider />
                 </Box>
@@ -136,7 +141,7 @@ export default function SignIn() {
                 }}
                 startIcon={<GoogleIcon />}
               >
-                Continue with Google
+                {t('sign-in', 'google-button')}
               </Button>
 
               <Button
@@ -149,7 +154,7 @@ export default function SignIn() {
                 }}
                 startIcon={<FacebookIcon />}
               >
-                Continue with Facebook
+                {t('sign-in', 'facebook-button')}
               </Button>
             </Box>
 
@@ -165,7 +170,7 @@ export default function SignIn() {
               <Box sx={{ flexGrow: 1 }} />
               <Box sx={{ p: 1, display: 'flex', flexDirection: 'row' }}>
                 <Typography sx={{ fontWeight: '300', fontSize: '0.7em', justifySelf: 'flex-end' }}>
-                  &copy; 2024 GrowthDay. All Rights Reserved.
+                  &copy; {t('sign-in', 'copyright')}
                 </Typography>
                 <Box sx={{ flexGrow: 1 }} />
               </Box>

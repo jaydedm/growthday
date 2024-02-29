@@ -1,0 +1,15 @@
+{
+  "sign-in": {
+    "h1": "Log into your account",
+    "trial-cta": "New to GrowthDay?",
+    "trial-cta-link": "Start your free trial",
+    "email-placeholder": "Email Address",
+    "password-placeholder": "Password",
+    "forgot-password-link": "Forgot your password?",
+    "login-button": "Log In",
+    "or": "Or",
+    "google-button": "Continue With Google",
+    "facebook-button": "Continue With Facebook",
+    "copyright": "2024 GrowthDay. All Rights Reserved."
+  }
+}
