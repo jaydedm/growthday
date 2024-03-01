@@ -2,13 +2,18 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { signIn, signOut, getCurrentUser } from 'aws-amplify/auth';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import Snackbar from '@mui/material/Snackbar';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import MenuItem from '@mui/material/MenuItem';
@@ -25,13 +30,70 @@ export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [lang, setLang] = useState(params.lang);
-
+  const [snackbarSeverity, setSnackbarSeverity] = useState('success');
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState('');
   const t = i18n(lang);
 
   const handleLangChange = (event: SelectChangeEvent) => {
     setLang(event.target.value);
     navigate(`/${event.target.value}/sign-in`);
   };
+
+  const handleSignIn = async () => {
+    try {
+      setSnackbarOpen(false);
+      setSnackbarMessage('');
+      const { isSignedIn, nextStep } = await signIn({ username: email, password });
+      if (isSignedIn) {
+        const { signInDetails } = await getCurrentUser();
+        const username = signInDetails?.loginId;
+        setSnackbarSeverity('success');
+        setSnackbarMessage(`${username} ${t('sign-in', 'is-signed-in')}`);
+        setSnackbarOpen(true);
+        await signOut();
+      } else {
+        console.log('login not complete error: ', nextStep);
+        throw new Error('login failed');
+      }
+    } catch (e: any) {
+      console.log(e.message);
+      if (e.message === ('password is required to signIn')) {
+        setSnackbarMessage(`${t('sign-in', 'password-required')}`);
+      }
+      if (e.message === 'username is required to signIn') {
+        setSnackbarMessage(t('sign-in', 'username-required'));
+      }
+      if (e.message === 'Incorrect username or password.') {
+        setSnackbarMessage(t('sign-in', 'incorrect-username-password'));
+      }
+      if (e.message === 'There is already a signed in user.') {
+        setSnackbarMessage(t('sign-in', 'already-signed-in'));
+      }
+      setSnackbarSeverity('error');
+      setSnackbarOpen(true);
+    }
+  }
+
+  const handleSnackbarClose = (event: React.SyntheticEvent | Event, reason?: string) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+    setSnackbarOpen(false);
+  };
+
+  const snackbarAction = (
+    <>
+      <IconButton
+        size="small"
+        aria-label="close"
+        color="inherit"
+        onClick={handleSnackbarClose}
+      >
+        <CloseIcon fontSize="small" />
+      </IconButton>
+    </>
+  );
 
   return (
     <main>
@@ -49,8 +111,7 @@ export default function SignIn() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: {
-                xs: 'flex-start',
-                sm: 'center',
+                xs: 'flex-start'
               },
               alignItems: 'center',
               borderRight: '1px solid #999',
@@ -71,7 +132,7 @@ export default function SignIn() {
                 width="171"
                 height="32"
                 alt="GrowthDay logo"
-                style={{ marginTop: '60px', marginBottom: '25px' }}
+                style={{ marginBottom: '25px' }}
               />
 
               <Typography
@@ -84,6 +145,7 @@ export default function SignIn() {
               >
                 {t('sign-in', 'h1')}
               </Typography>
+
               <Typography
                 variant='body2'
                 sx={{
@@ -91,8 +153,8 @@ export default function SignIn() {
                   color: 'rgba(0,0,0,0.6)',
                 }}
               >
-                {t('sign-in', 'trial-cta-text')}&nbsp;
-                <Link href='/tbd'>{t('sign-in', 'trial-cta-link-text')}</Link>
+                {t('sign-in', 'trial-cta')}&nbsp;
+                <Link href='/tbd'>{t('sign-in', 'trial-cta-link')}</Link>
               </Typography>
 
               <TextField
@@ -137,6 +199,7 @@ export default function SignIn() {
                   width: '100%',
                   borderRadius: '25px',
                 }}
+                onClick={handleSignIn}
               >
                 {t('sign-in', 'login-button')}
               </Button>
@@ -267,6 +330,23 @@ export default function SignIn() {
           </Box>
         </Grid>
       </Grid>
+      <Snackbar
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        open={snackbarOpen}
+        autoHideDuration={10000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        action={snackbarAction}
+      >
+        <Alert
+          onClose={handleSnackbarClose}
+          severity={snackbarSeverity as any}
+          variant="filled"
+          sx={{ width: '100%' }}
+        >
+          {snackbarMessage}
+        </Alert>
+      </Snackbar>
     </main>
   );
 }
