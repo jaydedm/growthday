@@ -10,6 +10,8 @@
     "or": "O",
     "google-button": "Continuar con Google",
     "facebook-button": "Continuar con Facebook",
-    "copyright": "2024 GrowthDay. Reservados todos los derechos."
+    "copyright": "2024 GrowthDay. Reservados todos los derechos.",
+    "language-dropdown-en-US": "Inglés (US)",
+    "language-dropdown-es-ES": "Español (ES)"
   }
 }
