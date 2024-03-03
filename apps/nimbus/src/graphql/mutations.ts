@@ -8,6 +8,102 @@ type GeneratedMutation<InputType, OutputType> = string & {
   __generatedMutationOutput: OutputType;
 };
 
+export const createCarouselCard = /* GraphQL */ `mutation CreateCarouselCard(
+  $input: CreateCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
+) {
+  createCarouselCard(input: $input, condition: $condition) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateCarouselCardMutationVariables,
+  APITypes.CreateCarouselCardMutation
+>;
+export const updateCarouselCard = /* GraphQL */ `mutation UpdateCarouselCard(
+  $input: UpdateCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
+) {
+  updateCarouselCard(input: $input, condition: $condition) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateCarouselCardMutationVariables,
+  APITypes.UpdateCarouselCardMutation
+>;
+export const deleteCarouselCard = /* GraphQL */ `mutation DeleteCarouselCard(
+  $input: DeleteCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
+) {
+  deleteCarouselCard(input: $input, condition: $condition) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteCarouselCardMutationVariables,
+  APITypes.DeleteCarouselCardMutation
+>;
 export const createComment = /* GraphQL */ `mutation CreateComment(
   $input: CreateCommentInput!
   $condition: ModelCommentConditionInput
@@ -253,102 +349,6 @@ export const deleteShare = /* GraphQL */ `mutation DeleteShare(
 ` as GeneratedMutation<
   APITypes.DeleteShareMutationVariables,
   APITypes.DeleteShareMutation
->;
-export const createPreviewItem = /* GraphQL */ `mutation CreatePreviewItem(
-  $input: CreatePreviewItemInput!
-  $condition: ModelPreviewItemConditionInput
-) {
-  createPreviewItem(input: $input, condition: $condition) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.CreatePreviewItemMutationVariables,
-  APITypes.CreatePreviewItemMutation
->;
-export const updatePreviewItem = /* GraphQL */ `mutation UpdatePreviewItem(
-  $input: UpdatePreviewItemInput!
-  $condition: ModelPreviewItemConditionInput
-) {
-  updatePreviewItem(input: $input, condition: $condition) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.UpdatePreviewItemMutationVariables,
-  APITypes.UpdatePreviewItemMutation
->;
-export const deletePreviewItem = /* GraphQL */ `mutation DeletePreviewItem(
-  $input: DeletePreviewItemInput!
-  $condition: ModelPreviewItemConditionInput
-) {
-  deletePreviewItem(input: $input, condition: $condition) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.DeletePreviewItemMutationVariables,
-  APITypes.DeletePreviewItemMutation
 >;
 export const createAsset = /* GraphQL */ `mutation CreateAsset(
   $input: CreateAssetInput!

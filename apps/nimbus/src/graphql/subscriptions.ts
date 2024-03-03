@@ -8,6 +8,99 @@ type GeneratedSubscription<InputType, OutputType> = string & {
   __generatedSubscriptionOutput: OutputType;
 };
 
+export const onCreateCarouselCard = /* GraphQL */ `subscription OnCreateCarouselCard(
+  $filter: ModelSubscriptionCarouselCardFilterInput
+) {
+  onCreateCarouselCard(filter: $filter) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateCarouselCardSubscriptionVariables,
+  APITypes.OnCreateCarouselCardSubscription
+>;
+export const onUpdateCarouselCard = /* GraphQL */ `subscription OnUpdateCarouselCard(
+  $filter: ModelSubscriptionCarouselCardFilterInput
+) {
+  onUpdateCarouselCard(filter: $filter) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateCarouselCardSubscriptionVariables,
+  APITypes.OnUpdateCarouselCardSubscription
+>;
+export const onDeleteCarouselCard = /* GraphQL */ `subscription OnDeleteCarouselCard(
+  $filter: ModelSubscriptionCarouselCardFilterInput
+) {
+  onDeleteCarouselCard(filter: $filter) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteCarouselCardSubscriptionVariables,
+  APITypes.OnDeleteCarouselCardSubscription
+>;
 export const onCreateComment = /* GraphQL */ `subscription OnCreateComment(
   $filter: ModelSubscriptionCommentFilterInput
   $owner: String
@@ -235,99 +328,6 @@ export const onDeleteShare = /* GraphQL */ `subscription OnDeleteShare($filter: 
 ` as GeneratedSubscription<
   APITypes.OnDeleteShareSubscriptionVariables,
   APITypes.OnDeleteShareSubscription
->;
-export const onCreatePreviewItem = /* GraphQL */ `subscription OnCreatePreviewItem(
-  $filter: ModelSubscriptionPreviewItemFilterInput
-) {
-  onCreatePreviewItem(filter: $filter) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnCreatePreviewItemSubscriptionVariables,
-  APITypes.OnCreatePreviewItemSubscription
->;
-export const onUpdatePreviewItem = /* GraphQL */ `subscription OnUpdatePreviewItem(
-  $filter: ModelSubscriptionPreviewItemFilterInput
-) {
-  onUpdatePreviewItem(filter: $filter) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnUpdatePreviewItemSubscriptionVariables,
-  APITypes.OnUpdatePreviewItemSubscription
->;
-export const onDeletePreviewItem = /* GraphQL */ `subscription OnDeletePreviewItem(
-  $filter: ModelSubscriptionPreviewItemFilterInput
-) {
-  onDeletePreviewItem(filter: $filter) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedSubscription<
-  APITypes.OnDeletePreviewItemSubscriptionVariables,
-  APITypes.OnDeletePreviewItemSubscription
 >;
 export const onCreateAsset = /* GraphQL */ `subscription OnCreateAsset($filter: ModelSubscriptionAssetFilterInput) {
   onCreateAsset(filter: $filter) {

@@ -8,6 +8,70 @@ type GeneratedQuery<InputType, OutputType> = string & {
   __generatedQueryOutput: OutputType;
 };
 
+export const getCarouselCard = /* GraphQL */ `query GetCarouselCard($type: CarouselCardType!, $order: Int!) {
+  getCarouselCard(type: $type, order: $order) {
+    id
+    type
+    title
+    order
+    description
+    Image {
+      id
+      height
+      imageType
+      url
+      width
+      mediaID
+      createdAt
+      updatedAt
+      shareImagesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    carouselCardImageId
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetCarouselCardQueryVariables,
+  APITypes.GetCarouselCardQuery
+>;
+export const listCarouselCards = /* GraphQL */ `query ListCarouselCards(
+  $type: CarouselCardType
+  $order: ModelIntKeyConditionInput
+  $filter: ModelCarouselCardFilterInput
+  $limit: Int
+  $nextToken: String
+  $sortDirection: ModelSortDirection
+) {
+  listCarouselCards(
+    type: $type
+    order: $order
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+    sortDirection: $sortDirection
+  ) {
+    items {
+      id
+      type
+      title
+      order
+      description
+      createdAt
+      updatedAt
+      carouselCardImageId
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListCarouselCardsQueryVariables,
+  APITypes.ListCarouselCardsQuery
+>;
 export const getComment = /* GraphQL */ `query GetComment($id: ID!) {
   getComment(id: $id) {
     id
@@ -218,60 +282,6 @@ export const listShares = /* GraphQL */ `query ListShares(
 ` as GeneratedQuery<
   APITypes.ListSharesQueryVariables,
   APITypes.ListSharesQuery
->;
-export const getPreviewItem = /* GraphQL */ `query GetPreviewItem($id: ID!) {
-  getPreviewItem(id: $id) {
-    id
-    modelType
-    title
-    description
-    modelID
-    Image {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    createdAt
-    updatedAt
-    previewItemImageId
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.GetPreviewItemQueryVariables,
-  APITypes.GetPreviewItemQuery
->;
-export const listPreviewItems = /* GraphQL */ `query ListPreviewItems(
-  $filter: ModelPreviewItemFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  listPreviewItems(filter: $filter, limit: $limit, nextToken: $nextToken) {
-    items {
-      id
-      modelType
-      title
-      description
-      modelID
-      createdAt
-      updatedAt
-      previewItemImageId
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.ListPreviewItemsQueryVariables,
-  APITypes.ListPreviewItemsQuery
 >;
 export const getAsset = /* GraphQL */ `query GetAsset($id: ID!) {
   getAsset(id: $id) {

@@ -2,34 +2,28 @@
 /* eslint-disable */
 //  This file was automatically generated and should not be edited.
 
-export type CreateCommentInput = {
+export type CreateCarouselCardInput = {
   id?: string | null,
-  content?: string | null,
-  authorID?: string | null,
-  commentVisibility?: CommentVisibility | null,
-  mediaID: string,
-  owner?: string | null,
-  commentRepliesId?: string | null,
-  commentAuthorId?: string | null,
+  type: CarouselCardType,
+  title?: string | null,
+  order: number,
+  description?: string | null,
+  carouselCardImageId?: string | null,
 };
 
-export enum CommentVisibility {
-  VISIBLE = "VISIBLE",
-  HIDDEN = "HIDDEN",
+export enum CarouselCardType {
+  WELCOME = "WELCOME",
+  SIGNIN = "SIGNIN",
 }
 
 
-export type ModelCommentConditionInput = {
-  content?: ModelStringInput | null,
-  authorID?: ModelIDInput | null,
-  commentVisibility?: ModelCommentVisibilityInput | null,
-  mediaID?: ModelIDInput | null,
-  owner?: ModelStringInput | null,
-  and?: Array< ModelCommentConditionInput | null > | null,
-  or?: Array< ModelCommentConditionInput | null > | null,
-  not?: ModelCommentConditionInput | null,
-  commentRepliesId?: ModelIDInput | null,
-  commentAuthorId?: ModelIDInput | null,
+export type ModelCarouselCardConditionInput = {
+  title?: ModelStringInput | null,
+  description?: ModelStringInput | null,
+  and?: Array< ModelCarouselCardConditionInput | null > | null,
+  or?: Array< ModelCarouselCardConditionInput | null > | null,
+  not?: ModelCarouselCardConditionInput | null,
+  carouselCardImageId?: ModelIDInput | null,
 };
 
 export type ModelStringInput = {
@@ -86,6 +80,86 @@ export type ModelIDInput = {
   attributeExists?: boolean | null,
   attributeType?: ModelAttributeTypes | null,
   size?: ModelSizeInput | null,
+};
+
+export type CarouselCard = {
+  __typename: "CarouselCard",
+  id: string,
+  type: CarouselCardType,
+  title?: string | null,
+  order: number,
+  description?: string | null,
+  Image?: Image | null,
+  createdAt: string,
+  updatedAt: string,
+  carouselCardImageId?: string | null,
+};
+
+export type Image = {
+  __typename: "Image",
+  id: string,
+  height?: number | null,
+  imageType: ImageType,
+  url: string,
+  width?: number | null,
+  mediaID: string,
+  createdAt: string,
+  updatedAt: string,
+  shareImagesId?: string | null,
+};
+
+export enum ImageType {
+  BACKGROUND = "BACKGROUND",
+  BANNER = "BANNER",
+  LANDSCAPE = "LANDSCAPE",
+  PORTRAIT = "PORTRAIT",
+  THUMBNAIL = "THUMBNAIL",
+  TITLE = "TITLE",
+}
+
+
+export type UpdateCarouselCardInput = {
+  id?: string | null,
+  type: CarouselCardType,
+  title?: string | null,
+  order: number,
+  description?: string | null,
+  carouselCardImageId?: string | null,
+};
+
+export type DeleteCarouselCardInput = {
+  type: CarouselCardType,
+  order: number,
+};
+
+export type CreateCommentInput = {
+  id?: string | null,
+  content?: string | null,
+  authorID?: string | null,
+  commentVisibility?: CommentVisibility | null,
+  mediaID: string,
+  owner?: string | null,
+  commentRepliesId?: string | null,
+  commentAuthorId?: string | null,
+};
+
+export enum CommentVisibility {
+  VISIBLE = "VISIBLE",
+  HIDDEN = "HIDDEN",
+}
+
+
+export type ModelCommentConditionInput = {
+  content?: ModelStringInput | null,
+  authorID?: ModelIDInput | null,
+  commentVisibility?: ModelCommentVisibilityInput | null,
+  mediaID?: ModelIDInput | null,
+  owner?: ModelStringInput | null,
+  and?: Array< ModelCommentConditionInput | null > | null,
+  or?: Array< ModelCommentConditionInput | null > | null,
+  not?: ModelCommentConditionInput | null,
+  commentRepliesId?: ModelIDInput | null,
+  commentAuthorId?: ModelIDInput | null,
 };
 
 export type ModelCommentVisibilityInput = {
@@ -166,16 +240,6 @@ export type CreateImageInput = {
   shareImagesId?: string | null,
 };
 
-export enum ImageType {
-  BACKGROUND = "BACKGROUND",
-  BANNER = "BANNER",
-  LANDSCAPE = "LANDSCAPE",
-  PORTRAIT = "PORTRAIT",
-  THUMBNAIL = "THUMBNAIL",
-  TITLE = "TITLE",
-}
-
-
 export type ModelImageConditionInput = {
   height?: ModelIntInput | null,
   imageType?: ModelImageTypeInput | null,
@@ -203,19 +267,6 @@ export type ModelIntInput = {
 export type ModelImageTypeInput = {
   eq?: ImageType | null,
   ne?: ImageType | null,
-};
-
-export type Image = {
-  __typename: "Image",
-  id: string,
-  height?: number | null,
-  imageType: ImageType,
-  url: string,
-  width?: number | null,
-  mediaID: string,
-  createdAt: string,
-  updatedAt: string,
-  shareImagesId?: string | null,
 };
 
 export type UpdateImageInput = {
@@ -269,52 +320,6 @@ export type UpdateShareInput = {
 };
 
 export type DeleteShareInput = {
-  id: string,
-};
-
-export type CreatePreviewItemInput = {
-  id?: string | null,
-  modelType: string,
-  title?: string | null,
-  description?: string | null,
-  modelID?: string | null,
-  previewItemImageId?: string | null,
-};
-
-export type ModelPreviewItemConditionInput = {
-  modelType?: ModelStringInput | null,
-  title?: ModelStringInput | null,
-  description?: ModelStringInput | null,
-  modelID?: ModelStringInput | null,
-  and?: Array< ModelPreviewItemConditionInput | null > | null,
-  or?: Array< ModelPreviewItemConditionInput | null > | null,
-  not?: ModelPreviewItemConditionInput | null,
-  previewItemImageId?: ModelIDInput | null,
-};
-
-export type PreviewItem = {
-  __typename: "PreviewItem",
-  id: string,
-  modelType: string,
-  title?: string | null,
-  description?: string | null,
-  modelID?: string | null,
-  Image?: Image | null,
-  createdAt: string,
-  updatedAt: string,
-  previewItemImageId?: string | null,
-};
-
-export type UpdatePreviewItemInput = {
-  id: string,
-  modelType?: string | null,
-  title?: string | null,
-  description?: string | null,
-  modelID?: string | null,
-  previewItemImageId?: string | null,
-};
-
-export type DeletePreviewItemInput = {
   id: string,
 };
 
@@ -626,6 +631,44 @@ export type DeleteMediaContentTagInput = {
   id: string,
 };
 
+export type ModelIntKeyConditionInput = {
+  eq?: number | null,
+  le?: number | null,
+  lt?: number | null,
+  ge?: number | null,
+  gt?: number | null,
+  between?: Array< number | null > | null,
+};
+
+export type ModelCarouselCardFilterInput = {
+  id?: ModelIDInput | null,
+  type?: ModelCarouselCardTypeInput | null,
+  title?: ModelStringInput | null,
+  order?: ModelIntInput | null,
+  description?: ModelStringInput | null,
+  and?: Array< ModelCarouselCardFilterInput | null > | null,
+  or?: Array< ModelCarouselCardFilterInput | null > | null,
+  not?: ModelCarouselCardFilterInput | null,
+  carouselCardImageId?: ModelIDInput | null,
+};
+
+export type ModelCarouselCardTypeInput = {
+  eq?: CarouselCardType | null,
+  ne?: CarouselCardType | null,
+};
+
+export enum ModelSortDirection {
+  ASC = "ASC",
+  DESC = "DESC",
+}
+
+
+export type ModelCarouselCardConnection = {
+  __typename: "ModelCarouselCardConnection",
+  items:  Array<CarouselCard | null >,
+  nextToken?: string | null,
+};
+
 export type ModelCommentFilterInput = {
   id?: ModelIDInput | null,
   content?: ModelStringInput | null,
@@ -639,12 +682,6 @@ export type ModelCommentFilterInput = {
   commentRepliesId?: ModelIDInput | null,
   commentAuthorId?: ModelIDInput | null,
 };
-
-export enum ModelSortDirection {
-  ASC = "ASC",
-  DESC = "DESC",
-}
-
 
 export type ModelImageFilterInput = {
   id?: ModelIDInput | null,
@@ -671,24 +708,6 @@ export type ModelShareFilterInput = {
 export type ModelShareConnection = {
   __typename: "ModelShareConnection",
   items:  Array<Share | null >,
-  nextToken?: string | null,
-};
-
-export type ModelPreviewItemFilterInput = {
-  id?: ModelIDInput | null,
-  modelType?: ModelStringInput | null,
-  title?: ModelStringInput | null,
-  description?: ModelStringInput | null,
-  modelID?: ModelStringInput | null,
-  and?: Array< ModelPreviewItemFilterInput | null > | null,
-  or?: Array< ModelPreviewItemFilterInput | null > | null,
-  not?: ModelPreviewItemFilterInput | null,
-  previewItemImageId?: ModelIDInput | null,
-};
-
-export type ModelPreviewItemConnection = {
-  __typename: "ModelPreviewItemConnection",
-  items:  Array<PreviewItem | null >,
   nextToken?: string | null,
 };
 
@@ -784,14 +803,14 @@ export type ModelMediaContentTagFilterInput = {
   not?: ModelMediaContentTagFilterInput | null,
 };
 
-export type ModelSubscriptionCommentFilterInput = {
+export type ModelSubscriptionCarouselCardFilterInput = {
   id?: ModelSubscriptionIDInput | null,
-  content?: ModelSubscriptionStringInput | null,
-  authorID?: ModelSubscriptionIDInput | null,
-  commentVisibility?: ModelSubscriptionStringInput | null,
-  mediaID?: ModelSubscriptionIDInput | null,
-  and?: Array< ModelSubscriptionCommentFilterInput | null > | null,
-  or?: Array< ModelSubscriptionCommentFilterInput | null > | null,
+  type?: ModelSubscriptionStringInput | null,
+  title?: ModelSubscriptionStringInput | null,
+  order?: ModelSubscriptionIntInput | null,
+  description?: ModelSubscriptionStringInput | null,
+  and?: Array< ModelSubscriptionCarouselCardFilterInput | null > | null,
+  or?: Array< ModelSubscriptionCarouselCardFilterInput | null > | null,
 };
 
 export type ModelSubscriptionIDInput = {
@@ -824,17 +843,6 @@ export type ModelSubscriptionStringInput = {
   notIn?: Array< string | null > | null,
 };
 
-export type ModelSubscriptionImageFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  height?: ModelSubscriptionIntInput | null,
-  imageType?: ModelSubscriptionStringInput | null,
-  url?: ModelSubscriptionStringInput | null,
-  width?: ModelSubscriptionIntInput | null,
-  mediaID?: ModelSubscriptionIDInput | null,
-  and?: Array< ModelSubscriptionImageFilterInput | null > | null,
-  or?: Array< ModelSubscriptionImageFilterInput | null > | null,
-};
-
 export type ModelSubscriptionIntInput = {
   ne?: number | null,
   eq?: number | null,
@@ -847,22 +855,33 @@ export type ModelSubscriptionIntInput = {
   notIn?: Array< number | null > | null,
 };
 
+export type ModelSubscriptionCommentFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  content?: ModelSubscriptionStringInput | null,
+  authorID?: ModelSubscriptionIDInput | null,
+  commentVisibility?: ModelSubscriptionStringInput | null,
+  mediaID?: ModelSubscriptionIDInput | null,
+  and?: Array< ModelSubscriptionCommentFilterInput | null > | null,
+  or?: Array< ModelSubscriptionCommentFilterInput | null > | null,
+};
+
+export type ModelSubscriptionImageFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  height?: ModelSubscriptionIntInput | null,
+  imageType?: ModelSubscriptionStringInput | null,
+  url?: ModelSubscriptionStringInput | null,
+  width?: ModelSubscriptionIntInput | null,
+  mediaID?: ModelSubscriptionIDInput | null,
+  and?: Array< ModelSubscriptionImageFilterInput | null > | null,
+  or?: Array< ModelSubscriptionImageFilterInput | null > | null,
+};
+
 export type ModelSubscriptionShareFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   title?: ModelSubscriptionStringInput | null,
   description?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionShareFilterInput | null > | null,
   or?: Array< ModelSubscriptionShareFilterInput | null > | null,
-};
-
-export type ModelSubscriptionPreviewItemFilterInput = {
-  id?: ModelSubscriptionIDInput | null,
-  modelType?: ModelSubscriptionStringInput | null,
-  title?: ModelSubscriptionStringInput | null,
-  description?: ModelSubscriptionStringInput | null,
-  modelID?: ModelSubscriptionStringInput | null,
-  and?: Array< ModelSubscriptionPreviewItemFilterInput | null > | null,
-  or?: Array< ModelSubscriptionPreviewItemFilterInput | null > | null,
 };
 
 export type ModelSubscriptionAssetFilterInput = {
@@ -920,6 +939,99 @@ export type ModelSubscriptionMediaContentTagFilterInput = {
   mediaId?: ModelSubscriptionIDInput | null,
   and?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
   or?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
+};
+
+export type CreateCarouselCardMutationVariables = {
+  input: CreateCarouselCardInput,
+  condition?: ModelCarouselCardConditionInput | null,
+};
+
+export type CreateCarouselCardMutation = {
+  createCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
+export type UpdateCarouselCardMutationVariables = {
+  input: UpdateCarouselCardInput,
+  condition?: ModelCarouselCardConditionInput | null,
+};
+
+export type UpdateCarouselCardMutation = {
+  updateCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
+export type DeleteCarouselCardMutationVariables = {
+  input: DeleteCarouselCardInput,
+  condition?: ModelCarouselCardConditionInput | null,
+};
+
+export type DeleteCarouselCardMutation = {
+  deleteCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
 };
 
 export type CreateCommentMutationVariables = {
@@ -1156,99 +1268,6 @@ export type DeleteShareMutation = {
     } | null,
     createdAt: string,
     updatedAt: string,
-  } | null,
-};
-
-export type CreatePreviewItemMutationVariables = {
-  input: CreatePreviewItemInput,
-  condition?: ModelPreviewItemConditionInput | null,
-};
-
-export type CreatePreviewItemMutation = {
-  createPreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
-  } | null,
-};
-
-export type UpdatePreviewItemMutationVariables = {
-  input: UpdatePreviewItemInput,
-  condition?: ModelPreviewItemConditionInput | null,
-};
-
-export type UpdatePreviewItemMutation = {
-  updatePreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
-  } | null,
-};
-
-export type DeletePreviewItemMutationVariables = {
-  input: DeletePreviewItemInput,
-  condition?: ModelPreviewItemConditionInput | null,
-};
-
-export type DeletePreviewItemMutation = {
-  deletePreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
   } | null,
 };
 
@@ -1816,6 +1835,64 @@ export type DeleteMediaContentTagMutation = {
   } | null,
 };
 
+export type GetCarouselCardQueryVariables = {
+  type: CarouselCardType,
+  order: number,
+};
+
+export type GetCarouselCardQuery = {
+  getCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
+export type ListCarouselCardsQueryVariables = {
+  type?: CarouselCardType | null,
+  order?: ModelIntKeyConditionInput | null,
+  filter?: ModelCarouselCardFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+  sortDirection?: ModelSortDirection | null,
+};
+
+export type ListCarouselCardsQuery = {
+  listCarouselCards?:  {
+    __typename: "ModelCarouselCardConnection",
+    items:  Array< {
+      __typename: "CarouselCard",
+      id: string,
+      type: CarouselCardType,
+      title?: string | null,
+      order: number,
+      description?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      carouselCardImageId?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
 export type GetCommentQueryVariables = {
   id: string,
 };
@@ -2014,60 +2091,6 @@ export type ListSharesQuery = {
       description: string,
       createdAt: string,
       updatedAt: string,
-    } | null >,
-    nextToken?: string | null,
-  } | null,
-};
-
-export type GetPreviewItemQueryVariables = {
-  id: string,
-};
-
-export type GetPreviewItemQuery = {
-  getPreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
-  } | null,
-};
-
-export type ListPreviewItemsQueryVariables = {
-  filter?: ModelPreviewItemFilterInput | null,
-  limit?: number | null,
-  nextToken?: string | null,
-};
-
-export type ListPreviewItemsQuery = {
-  listPreviewItems?:  {
-    __typename: "ModelPreviewItemConnection",
-    items:  Array< {
-      __typename: "PreviewItem",
-      id: string,
-      modelType: string,
-      title?: string | null,
-      description?: string | null,
-      modelID?: string | null,
-      createdAt: string,
-      updatedAt: string,
-      previewItemImageId?: string | null,
     } | null >,
     nextToken?: string | null,
   } | null,
@@ -2467,6 +2490,96 @@ export type MediaContentTagsByMediaIdQuery = {
   } | null,
 };
 
+export type OnCreateCarouselCardSubscriptionVariables = {
+  filter?: ModelSubscriptionCarouselCardFilterInput | null,
+};
+
+export type OnCreateCarouselCardSubscription = {
+  onCreateCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
+export type OnUpdateCarouselCardSubscriptionVariables = {
+  filter?: ModelSubscriptionCarouselCardFilterInput | null,
+};
+
+export type OnUpdateCarouselCardSubscription = {
+  onUpdateCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
+export type OnDeleteCarouselCardSubscriptionVariables = {
+  filter?: ModelSubscriptionCarouselCardFilterInput | null,
+};
+
+export type OnDeleteCarouselCardSubscription = {
+  onDeleteCarouselCard?:  {
+    __typename: "CarouselCard",
+    id: string,
+    type: CarouselCardType,
+    title?: string | null,
+    order: number,
+    description?: string | null,
+    Image?:  {
+      __typename: "Image",
+      id: string,
+      height?: number | null,
+      imageType: ImageType,
+      url: string,
+      width?: number | null,
+      mediaID: string,
+      createdAt: string,
+      updatedAt: string,
+      shareImagesId?: string | null,
+    } | null,
+    createdAt: string,
+    updatedAt: string,
+    carouselCardImageId?: string | null,
+  } | null,
+};
+
 export type OnCreateCommentSubscriptionVariables = {
   filter?: ModelSubscriptionCommentFilterInput | null,
   owner?: string | null,
@@ -2695,96 +2808,6 @@ export type OnDeleteShareSubscription = {
     } | null,
     createdAt: string,
     updatedAt: string,
-  } | null,
-};
-
-export type OnCreatePreviewItemSubscriptionVariables = {
-  filter?: ModelSubscriptionPreviewItemFilterInput | null,
-};
-
-export type OnCreatePreviewItemSubscription = {
-  onCreatePreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
-  } | null,
-};
-
-export type OnUpdatePreviewItemSubscriptionVariables = {
-  filter?: ModelSubscriptionPreviewItemFilterInput | null,
-};
-
-export type OnUpdatePreviewItemSubscription = {
-  onUpdatePreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
-  } | null,
-};
-
-export type OnDeletePreviewItemSubscriptionVariables = {
-  filter?: ModelSubscriptionPreviewItemFilterInput | null,
-};
-
-export type OnDeletePreviewItemSubscription = {
-  onDeletePreviewItem?:  {
-    __typename: "PreviewItem",
-    id: string,
-    modelType: string,
-    title?: string | null,
-    description?: string | null,
-    modelID?: string | null,
-    Image?:  {
-      __typename: "Image",
-      id: string,
-      height?: number | null,
-      imageType: ImageType,
-      url: string,
-      width?: number | null,
-      mediaID: string,
-      createdAt: string,
-      updatedAt: string,
-      shareImagesId?: string | null,
-    } | null,
-    createdAt: string,
-    updatedAt: string,
-    previewItemImageId?: string | null,
   } | null,
 };
 
