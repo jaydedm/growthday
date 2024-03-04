@@ -5,7 +5,7 @@ export default async function Home({ params: { lang }}: { params: { lang: string
   return (
     <main>
       <Box>
-        <Typography variant="h5" component="h1">Home</Typography>
+        <Typography data-testid="home-title" variant="h5" component="h1">Home</Typography>
       </Box>
     </main>
   );

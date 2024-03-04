@@ -63,7 +63,7 @@ export default function SignIn() {
         setSnackbarSeverity('success');
         setSnackbarMessage(`${username} ${t('sign-in', 'is-signed-in')}`);
         setSnackbarOpen(true);
-        await signOut();
+        navigate('/');
       } else {
         console.log('login not complete error: ', nextStep);
         if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
@@ -182,6 +182,7 @@ export default function SignIn() {
               </Typography>
 
               <TextField
+                data-testid="email-input"
                 type='email'
                 placeholder={t('sign-in', 'email-placeholder')}
                 sx={{
@@ -193,6 +194,7 @@ export default function SignIn() {
               />
 
               <TextField
+                data-testid="password-input"
                 type='password'
                 placeholder={t('sign-in', 'password-placeholder')}
                 sx={{
@@ -215,6 +217,7 @@ export default function SignIn() {
               </Typography>
 
               <Button
+                data-testid="sign-in-button"
                 variant='contained'
                 size='large'
                 sx={{
@@ -429,6 +432,7 @@ export default function SignIn() {
         action={snackbarAction}
       >
         <Alert
+          data-testid="alert"
           onClose={handleSnackbarClose}
           severity={snackbarSeverity as any}
           variant='filled'
