@@ -54,7 +54,11 @@ export default function SignIn() {
         await signOut();
       } else {
         console.log('login not complete error: ', nextStep);
-        throw new Error('login failed');
+        if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
+          throw new Error('password reset is required to signIn')
+        } else {
+          throw new Error('login failed');
+        }
       }
     } catch (e: any) {
       console.log(e.message);
@@ -69,6 +73,9 @@ export default function SignIn() {
       }
       if (e.message === 'There is already a signed in user.') {
         setSnackbarMessage(t('sign-in', 'already-signed-in'));
+      }
+      if (e.message === ('password reset is required to signIn')) {
+        setSnackbarMessage(`${t('sign-in', 'password-reset-required')}`);
       }
       setSnackbarSeverity('error');
       setSnackbarOpen(true);

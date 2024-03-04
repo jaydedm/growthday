@@ -16,6 +16,7 @@
     "is-signed-in": "está registrado.",
     "username-required": "Nombre de usuario requerido para iniciar sesión.",
     "password-required": "Se requiere contraseña para iniciar sesión.",
+    "password-reset-required": "Es necesario restablecer la contraseña para iniciar sesión.",
     "incorrect-username-password": "Nombre de usuario o contraseña incorrecta.",
     "already-signed-in": "Ya hay un usuario registrado."
   }
