@@ -18,6 +18,8 @@
     "password-required": "Password required to sign in.",
     "password-reset-required": "Password reset required to sign in.",
     "incorrect-username-password": "Incorrect username or password.",
-    "already-signed-in": "There is already a signed in user."
+    "already-signed-in": "There is already a signed in user.",
+    "caption-placeholder": "We learn that the more we are true to ourselves, the more we can connect with and contribute to the world.",
+    "caption-author-placeholder": "Founder & Performance Coach at GrowthDay"
   }
 }

@@ -18,6 +18,8 @@
     "password-required": "Se requiere contraseña para iniciar sesión.",
     "password-reset-required": "Es necesario restablecer la contraseña para iniciar sesión.",
     "incorrect-username-password": "Nombre de usuario o contraseña incorrecta.",
-    "already-signed-in": "Ya hay un usuario registrado."
+    "already-signed-in": "Ya hay un usuario registrado.",
+    "caption-placeholder": "Aprendemos que cuanto más fieles somos a nosotros mismos, más podemos conectar con el mundo y contribuir a él.",
+    "caption-author-placeholder": "Fundador y Entrenador de Rendimiento en GrowthDay"
   }
 }

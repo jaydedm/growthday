@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { signIn, signOut, getCurrentUser } from 'aws-amplify/auth';
+import Fab from '@mui/material/Fab';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -30,6 +33,12 @@ export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [lang, setLang] = useState(params.lang);
+  const images = [
+    'https://s3-alpha-sig.figma.com/img/5077/b0a9/f2a5c92e20501ed74773f26d0c7bc9dd?Expires=1710115200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=kpvdCS9hfTZkNuNNOGotTWsOmWcxaYr3GGo0yAjcH3rjSl~LPddDbsqkRV6nThgJLQrD93CnX2vtyKotdLj5D176-AwdUljYUynnDu2OCJ0A3ELrPqAk0XQOxBh7VbgDkIXYTw1IP6tJjYAzqCHB5ZyD0c74H3O-pl1klcp~rvtRTqlE6LBcTKOvVzIY6B5AFk8MsNXnNrfzZM~Alzfy5DfjU1JzeLtxnYB-n57EjW3rncphCaG6w5IOln-0Ih6afCV4dLSGdvp6rUqgC8tLAFXnLxhzZ6HrRPe0IkYRd8hB32ni9eI7fUuC9YX1JOPwE90rn37rkQ7pxw4ltnSo7g__',
+    'https://s3-alpha-sig.figma.com/img/4a92/e2fe/83a84c3aaaacba58b59ebfd028b7bae0?Expires=1710115200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=KglGpkBCwNNaFvalzaNabZeQDpMT2a78IXVuCRCr8nFMi7KOiixIVfU8z2T9Anb~~4kUs6iWvM5YGJnmAtgMVmBVJ9Ujw~PehQD9RL1u~yj0FYrtUfe9qfPOGUBXcHja1tlhh5uGVQlEe5Kshx~aHI6oLyNfKmnqKLrsqaqlOXCTIuPMPKh2ID9IOJbRPoJ5O0E1Nj0QD4rKzFRdqN0OicMD6K2osZi1KLM22U4ZXfKl9~vLbpb4AHefYGE2Iz4wkxSOkfzta-p6BR3GiSQEymXGXdgZkl~uLTUFKTuvfDJcs2nMqXk2wMQj~ic6RcNV7t~fUj-sRLG1YTemOH5Zrg__',
+    'https://img1.beachbodyimages.com/teambeachbody/image/upload/f_auto,q_auto:eco,w_auto/Teambeachbody/shared_assets/Shop/GrowthDay/Products/grow-pdp-930-960-en-us-092923.png',
+  ];
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
@@ -44,7 +53,10 @@ export default function SignIn() {
     try {
       setSnackbarOpen(false);
       setSnackbarMessage('');
-      const { isSignedIn, nextStep } = await signIn({ username: email, password });
+      const { isSignedIn, nextStep } = await signIn({
+        username: email,
+        password,
+      });
       if (isSignedIn) {
         const { signInDetails } = await getCurrentUser();
         const username = signInDetails?.loginId;
@@ -62,7 +74,7 @@ export default function SignIn() {
       }
     } catch (e: any) {
       console.log(e.message);
-      if (e.message === ('password is required to signIn')) {
+      if (e.message === 'password is required to signIn') {
         setSnackbarMessage(`${t('sign-in', 'password-required')}`);
       }
       if (e.message === 'username is required to signIn') {
@@ -80,9 +92,12 @@ export default function SignIn() {
       setSnackbarSeverity('error');
       setSnackbarOpen(true);
     }
-  }
+  };
 
-  const handleSnackbarClose = (event: React.SyntheticEvent | Event, reason?: string) => {
+  const handleSnackbarClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
     if (reason === 'clickaway') {
       return;
     }
@@ -92,12 +107,12 @@ export default function SignIn() {
   const snackbarAction = (
     <>
       <IconButton
-        size="small"
-        aria-label="close"
-        color="inherit"
+        size='small'
+        aria-label='close'
+        color='inherit'
         onClick={handleSnackbarClose}
       >
-        <CloseIcon fontSize="small" />
+        <CloseIcon fontSize='small' />
       </IconButton>
     </>
   );
@@ -109,36 +124,38 @@ export default function SignIn() {
           item
           xs={12}
           md={5}
-          lg={4}
           sx={{ height: { xs: '75vh', md: '100vh' }, order: { xs: 2, md: 1 } }}
         >
           <Box
             sx={{
-              height: { xs: '75vh', md: '100vh' },
               display: 'flex',
+              p: 2,
+              pb: 0,
+              height: { xs: '75vh', md: '100vh' },
               flexDirection: 'column',
               justifyContent: {
-                xs: 'flex-start'
+                xs: 'flex-start',
               },
               alignItems: 'center',
-              borderRight: '1px solid #999',
             }}
           >
             <Box
               sx={{
-                p: 2,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                flexGrow: 1,
                 width: {
                   xs: '100%',
                   sm: '350px',
                 },
               }}
             >
-
               <Image
                 src={logoWithText}
-                width="171"
-                height="32"
-                alt="GrowthDay logo"
+                width='171'
+                height='32'
+                alt='GrowthDay logo'
                 style={{ marginBottom: '25px' }}
               />
 
@@ -256,8 +273,6 @@ export default function SignIn() {
                 {t('sign-in', 'facebook-button')}
               </Button>
             </Box>
-
-            <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'block' } }} />
             <Box
               sx={{
                 display: 'flex',
@@ -300,40 +315,108 @@ export default function SignIn() {
             </Box>
           </Box>
         </Grid>
-        <Grid
-          item
-          xs={12}
-          md={7}
-          lg={8}
-          sx={{ height: { xs: '50vh', md: '100vh' }, order: { xs: 1, md: 2 } }}
-        >
+        <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
           <Box
             sx={{
+              height: {
+                xs: '400px',
+                md: '100vh',
+              },
               position: 'relative',
-              height: { xs: '50vh', md: '100vh' },
               display: 'flex',
+              p: '1em',
+              pl: { xs: '1em', md: '0em' },
               flexDirection: 'column',
               justifyContent: 'center',
               alignItems: 'center',
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                backgroundImage:
-                  'linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))',
-                zIndex: 1,
-              },
             }}
           >
-            <Image
-              priority
-              fill
-              alt='GrowthDay Sign In Image'
-              src='https://img1.beachbodyimages.com/teambeachbody/image/upload/f_auto,q_auto:eco,w_auto/Teambeachbody/shared_assets/Shop/GrowthDay/Products/grow-pdp-930-960-en-us-092923.png'
-            />
+            <Fab
+              sx={{
+                display: { xs: 'none', md: 'flex' },
+                color: 'white',
+                '&:hover': {
+                  color: 'black',
+                },
+                border: '0.5px solid white',
+                backgroundColor: 'transparent',
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                mt: 6,
+                mr: 5,
+              }}
+              aria-label='add'
+              onClick={() => {
+                setCurrentImageIndex((prevIndex) => {
+                  return (prevIndex + 1) % images.length;
+                });
+              }}
+            >
+              <ArrowForwardIcon />
+            </Fab>
+            <Fab
+              sx={{
+                display: { xs: 'none', md: 'flex' },
+                color: 'white',
+                '&:hover': {
+                  color: 'black',
+                },
+                border: '0.5px solid white',
+                backgroundColor: 'transparent',
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                mt: 6,
+                mr: 14,
+              }}
+              aria-label='add'
+              onClick={() => {
+                setCurrentImageIndex((prevIndex) => {
+                  return (prevIndex - 1 + images.length) % images.length;
+                });
+              }}
+            >
+              <ArrowBackIcon />
+            </Fab>
+            <Box
+              sx={{
+                display: 'flex',
+                p: 4,
+                flexDirection: 'column',
+                justifyContent: 'flex-end',
+                color: 'white',
+                minHeight: '100%',
+                minWidth: '100%',
+                borderRadius: '25px',
+                background: `url(${images[currentImageIndex]}) no-repeat center top`,
+                backgroundSize: 'cover',
+              }}
+            >
+              <Box
+                sx={{
+                  display: { xs: 'none', md: 'flex' },
+                  flexDirection: 'column',
+                  gap: 4,
+                }}
+              >
+                <Typography variant='h5' sx={{ fontWeight: 'light' }}>
+                  {t('sign-in', 'caption-placeholder')}
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <Typography color='#FF770E'>Brendon Burchard</Typography>
+                  <Divider sx={{ border: '0.01em solid grey', my: 0.5 }} />
+                  <Typography
+                    sx={{
+                      color: 'rgba(255, 255, 255, 0.5)',
+                      fontStyle: 'italic',
+                    }}
+                  >
+                    {t('sign-in', 'caption-author-placeholder')}
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
           </Box>
         </Grid>
       </Grid>
@@ -348,7 +431,7 @@ export default function SignIn() {
         <Alert
           onClose={handleSnackbarClose}
           severity={snackbarSeverity as any}
-          variant="filled"
+          variant='filled'
           sx={{ width: '100%' }}
         >
           {snackbarMessage}
