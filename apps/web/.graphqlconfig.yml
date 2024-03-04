@@ -12,10 +12,10 @@ projects:
         generatedFileName: src/API.ts
         docsFilePath: src/graphql
         region: us-east-1
-        apiId: 6j5qhrs5gvbr7m52xi6sjpy6re
+        apiId: uc4vlqrlize3flt7fjhicw3urm
         frontend: javascript
         framework: react
-        maxDepth: 2
+        maxDepth: 3
 extensions:
   amplify:
     version: 3
