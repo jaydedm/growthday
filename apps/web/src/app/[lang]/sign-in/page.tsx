@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { signIn, signOut, getCurrentUser } from 'aws-amplify/auth';
+import { useRouter } from 'next/navigation';
+import { signIn, getCurrentUser } from 'aws-amplify/auth';
 import Fab from '@mui/material/Fab';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -26,9 +27,9 @@ import i18n from '@/i18n';
 import logoWithText from './logoWithText.svg';
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
-import navigate from '@/app/actions/navigate';
 
 export default function SignIn() {
+  const router = useRouter();
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,7 +47,7 @@ export default function SignIn() {
 
   const handleLangChange = (event: SelectChangeEvent) => {
     setLang(event.target.value);
-    navigate(`/${event.target.value}/sign-in`);
+    router.push(`/${event.target.value}/sign-in`);
   };
 
   const handleSignIn = async () => {
@@ -63,7 +64,7 @@ export default function SignIn() {
         setSnackbarSeverity('success');
         setSnackbarMessage(`${username} ${t('sign-in', 'is-signed-in')}`);
         setSnackbarOpen(true);
-        navigate('/');
+        router.push('/');
       } else {
         console.log('login not complete error: ', nextStep);
         if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
