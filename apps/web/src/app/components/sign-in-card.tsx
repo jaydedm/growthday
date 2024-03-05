@@ -130,7 +130,10 @@ export default function SignInCard() {
             width='171'
             height='32'
             alt='GrowthDay logo'
-            style={{ marginBottom: '25px' }}
+            style={{
+              marginBottom: '25px',
+              marginTop: '35px'
+            }}
           />
 
           <Typography
