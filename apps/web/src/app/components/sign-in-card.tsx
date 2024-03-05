@@ -1,0 +1,314 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { useRouter, useParams } from 'next/navigation';
+import Link from 'next/link';
+import { signIn, getCurrentUser } from 'aws-amplify/auth';
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
+import FormControl from '@mui/material/FormControl';
+import IconButton from '@mui/material/IconButton';
+import MenuItem from '@mui/material/MenuItem';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
+import Snackbar from '@mui/material/Snackbar';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import GoogleIcon from '@mui/icons-material/Google';
+import logoWithText from '@/app/images/logoWithText.svg';
+import i18n from '@/i18n';
+
+export default function SignInCard() {
+  const router = useRouter();
+  const params = useParams<{ lang: string }>();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [lang, setLang] = useState(params.lang);
+  const [snackbarSeverity, setSnackbarSeverity] = useState('success');
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const t = i18n(lang);
+
+  const handleLangChange = (event: SelectChangeEvent) => {
+    setLang(event.target.value);
+    router.push(`/${event.target.value}/sign-in`);
+  };
+
+  const handleSignIn = async () => {
+    try {
+      setSnackbarOpen(false);
+      setSnackbarMessage('');
+      const { isSignedIn } = await signIn({
+        username: email,
+        password,
+      });
+      if (isSignedIn) {
+        const { signInDetails } = await getCurrentUser();
+        const username = signInDetails?.loginId;
+        setSnackbarSeverity('success');
+        setSnackbarMessage(`${username} ${t('sign-in', 'is-signed-in')}`);
+        setSnackbarOpen(true);
+        router.push('/');
+      } else {
+        throw new Error('login failed');
+      }
+    } catch (e: any) {
+      if (e.message === 'password is required to signIn') {
+        setSnackbarMessage(`${t('sign-in', 'password-required')}`);
+      }
+      if (e.message === 'username is required to signIn') {
+        setSnackbarMessage(t('sign-in', 'username-required'));
+      }
+      if (e.message === 'Incorrect username or password.') {
+        setSnackbarMessage(t('sign-in', 'incorrect-username-password'));
+      }
+      if (e.message === 'There is already a signed in user.') {
+        setSnackbarMessage(t('sign-in', 'already-signed-in'));
+      }
+      setSnackbarSeverity('error');
+      setSnackbarOpen(true);
+    }
+  };
+
+  const handleSnackbarClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+    setSnackbarOpen(false);
+  };
+
+  const snackbarAction = (
+    <>
+      <IconButton
+        size='small'
+        aria-label='close'
+        color='inherit'
+        onClick={handleSnackbarClose}
+      >
+        <CloseIcon fontSize='small' />
+      </IconButton>
+    </>
+  );
+
+  return (
+    <>
+      <Box
+        sx={{
+          display: 'flex',
+          p: 2,
+          pb: 0,
+          height: { xs: '75vh', md: '100vh' },
+          flexDirection: 'column',
+          justifyContent: {
+            xs: 'flex-start',
+          },
+          alignItems: 'center',
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            flexGrow: 1,
+            width: {
+              xs: '100%',
+              sm: '350px',
+            },
+          }}
+        >
+          <Image
+            src={logoWithText}
+            width='171'
+            height='32'
+            alt='GrowthDay logo'
+            style={{ marginBottom: '25px' }}
+          />
+
+          <Typography
+            variant='h5'
+            component='h1'
+            sx={{
+              mb: 1,
+              fontWeight: 500,
+            }}
+          >
+            {t('sign-in', 'h1')}
+          </Typography>
+
+          <Typography
+            variant='body2'
+            sx={{
+              mb: 3,
+              color: 'rgba(0,0,0,0.6)',
+            }}
+          >
+            {t('sign-in', 'trial-cta')}&nbsp;
+            <Link href='/tbd'>{t('sign-in', 'trial-cta-link')}</Link>
+          </Typography>
+
+          <TextField
+            data-testid="email-input"
+            type='email'
+            placeholder={t('sign-in', 'email-placeholder')}
+            sx={{
+              mb: 2,
+              width: '100%',
+            }}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <TextField
+            data-testid="password-input"
+            type='password'
+            placeholder={t('sign-in', 'password-placeholder')}
+            sx={{
+              mb: 2,
+              width: '100%',
+            }}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <Typography
+            variant='body2'
+            sx={{
+              mb: 4,
+            }}
+          >
+            <Link style={{ color: 'black', fontWeight: '100' }} href='/foo'>
+              {t('sign-in', 'forgot-password-link')}
+            </Link>
+          </Typography>
+
+          <Button
+            data-testid="sign-in-button"
+            variant='contained'
+            size='large'
+            sx={{
+              textTransform: 'none',
+              fontWeight: '400',
+              width: '100%',
+              borderRadius: '25px',
+            }}
+            onClick={handleSignIn}
+          >
+            {t('sign-in', 'login-button')}
+          </Button>
+
+          <Stack direction='row' spacing={1} sx={{ my: 3 }}>
+            <Box sx={{ py: '10px', flexGrow: 1 }}>
+              <Divider />
+            </Box>
+
+            <Typography variant='body2' sx={{ fontWeight: '400' }}>
+              {t('sign-in', 'or')}
+            </Typography>
+            <Box sx={{ py: '10px', flexGrow: 1 }}>
+              <Divider />
+            </Box>
+          </Stack>
+
+          <Button
+            variant='outlined'
+            size='large'
+            sx={{
+              textTransform: 'none',
+              fontWeight: '400',
+              color: 'black',
+              mb: 2,
+              width: '100%',
+              borderRadius: '25px',
+            }}
+            startIcon={<GoogleIcon color='primary' />}
+          >
+            {t('sign-in', 'google-button')}
+          </Button>
+
+          <Button
+            variant='outlined'
+            size='large'
+            sx={{
+              textTransform: 'none',
+              fontWeight: '400',
+              color: 'black',
+              mb: 2,
+              width: '100%',
+              borderRadius: '25px',
+            }}
+            startIcon={<FacebookIcon color='primary' />}
+          >
+            {t('sign-in', 'facebook-button')}
+          </Button>
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            width: '100%',
+            padding: '12px',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <Typography
+            sx={{
+              fontWeight: '300',
+              fontSize: '0.7em',
+              justifySelf: 'flex-end',
+            }}
+          >
+            &copy; {t('sign-in', 'copyright')}
+          </Typography>
+          <FormControl variant='standard' sx={{ m: 1 }}>
+            <Select
+              sx={{
+                fontWeight: '300',
+                fontSize: '0.7em',
+              }}
+              disableUnderline
+              id='lang-select'
+              value={lang}
+              label='lang'
+              onChange={handleLangChange}
+            >
+              <MenuItem value={'en-US'}>
+                {t('sign-in', 'language-dropdown-en-US')}
+              </MenuItem>
+              <MenuItem value={'es-ES'}>
+                {t('sign-in', 'language-dropdown-es-ES')}
+              </MenuItem>
+            </Select>
+          </FormControl>
+        </Box>
+      </Box>
+      <Snackbar
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        open={snackbarOpen}
+        autoHideDuration={10000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        action={snackbarAction}
+      >
+        <Alert
+          data-testid="alert"
+          onClose={handleSnackbarClose}
+          severity={snackbarSeverity as any}
+          variant='filled'
+          sx={{ width: '100%' }}
+        >
+          {snackbarMessage}
+        </Alert>
+      </Snackbar>
+    </>
+  )
+}

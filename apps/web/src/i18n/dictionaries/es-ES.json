@@ -20,6 +20,12 @@
     "incorrect-username-password": "Nombre de usuario o contraseña incorrecta.",
     "already-signed-in": "Ya hay un usuario registrado.",
     "caption-placeholder": "Aprendemos que cuanto más fieles somos a nosotros mismos, más podemos conectar con el mundo y contribuir a él.",
-    "caption-author-placeholder": "Fundador y Entrenador de Rendimiento en GrowthDay"
+    "caption-author-placeholder": "Fundador y Entrenador de Rendimiento en GrowthDay",
+    "slide-0-caption": "Aprendemos que cuanto más fieles somos a nosotros mismos, más podemos conectar con el mundo y contribuir a él.",
+    "slide-0-author": "Brendon Burchard",
+    "slide-0-description": "Fundador y Entrenador de Rendimiento en GrowthDay",
+    "slide-1-caption": "Cuando tienes el hábito de cumplir las promesas que te haces a ti mismo, estás en el camino hacia la confianza en ti mismo.",
+    "slide-1-author": "Ed Mylett",
+    "slide-1-description": "Entrenador en GrowthDay"
   }
 }

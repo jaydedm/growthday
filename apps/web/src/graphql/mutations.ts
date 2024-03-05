@@ -8,173 +8,101 @@ type GeneratedMutation<InputType, OutputType> = string & {
   __generatedMutationOutput: OutputType;
 };
 
-export const createNote = /* GraphQL */ `mutation CreateNote(
-  $input: CreateNoteInput!
-  $condition: ModelNoteConditionInput
+export const createCarouselCard = /* GraphQL */ `mutation CreateCarouselCard(
+  $input: CreateCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
 ) {
-  createNote(input: $input, condition: $condition) {
+  createCarouselCard(input: $input, condition: $condition) {
     id
-    content
-    mediaTime
-    Media {
+    type
+    title
+    order
+    description
+    Image {
       id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
+      height
+      imageType
+      url
+      width
+      mediaID
       createdAt
       updatedAt
-      mediaShareContentId
+      shareImagesId
       __typename
     }
     createdAt
     updatedAt
-    noteMediaId
-    owner
+    carouselCardImageId
     __typename
   }
 }
 ` as GeneratedMutation<
-  APITypes.CreateNoteMutationVariables,
-  APITypes.CreateNoteMutation
+  APITypes.CreateCarouselCardMutationVariables,
+  APITypes.CreateCarouselCardMutation
 >;
-export const updateNote = /* GraphQL */ `mutation UpdateNote(
-  $input: UpdateNoteInput!
-  $condition: ModelNoteConditionInput
+export const updateCarouselCard = /* GraphQL */ `mutation UpdateCarouselCard(
+  $input: UpdateCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
 ) {
-  updateNote(input: $input, condition: $condition) {
+  updateCarouselCard(input: $input, condition: $condition) {
     id
-    content
-    mediaTime
-    Media {
+    type
+    title
+    order
+    description
+    Image {
       id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
+      height
+      imageType
+      url
+      width
+      mediaID
       createdAt
       updatedAt
-      mediaShareContentId
+      shareImagesId
       __typename
     }
     createdAt
     updatedAt
-    noteMediaId
-    owner
+    carouselCardImageId
     __typename
   }
 }
 ` as GeneratedMutation<
-  APITypes.UpdateNoteMutationVariables,
-  APITypes.UpdateNoteMutation
+  APITypes.UpdateCarouselCardMutationVariables,
+  APITypes.UpdateCarouselCardMutation
 >;
-export const deleteNote = /* GraphQL */ `mutation DeleteNote(
-  $input: DeleteNoteInput!
-  $condition: ModelNoteConditionInput
+export const deleteCarouselCard = /* GraphQL */ `mutation DeleteCarouselCard(
+  $input: DeleteCarouselCardInput!
+  $condition: ModelCarouselCardConditionInput
 ) {
-  deleteNote(input: $input, condition: $condition) {
+  deleteCarouselCard(input: $input, condition: $condition) {
     id
-    content
-    mediaTime
-    Media {
+    type
+    title
+    order
+    description
+    Image {
       id
-      mediaType
-      slugId
-      title
-      parentId
-      category
-      description
-      duration
-      publishAt
-      subtitle
-      validUntil
-      mediaVisibility
+      height
+      imageType
+      url
+      width
+      mediaID
       createdAt
       updatedAt
-      mediaShareContentId
+      shareImagesId
       __typename
     }
     createdAt
     updatedAt
-    noteMediaId
-    owner
+    carouselCardImageId
     __typename
   }
 }
 ` as GeneratedMutation<
-  APITypes.DeleteNoteMutationVariables,
-  APITypes.DeleteNoteMutation
->;
-export const createAsset = /* GraphQL */ `mutation CreateAsset(
-  $input: CreateAssetInput!
-  $condition: ModelAssetConditionInput
-) {
-  createAsset(input: $input, condition: $condition) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.CreateAssetMutationVariables,
-  APITypes.CreateAssetMutation
->;
-export const updateAsset = /* GraphQL */ `mutation UpdateAsset(
-  $input: UpdateAssetInput!
-  $condition: ModelAssetConditionInput
-) {
-  updateAsset(input: $input, condition: $condition) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.UpdateAssetMutationVariables,
-  APITypes.UpdateAssetMutation
->;
-export const deleteAsset = /* GraphQL */ `mutation DeleteAsset(
-  $input: DeleteAssetInput!
-  $condition: ModelAssetConditionInput
-) {
-  deleteAsset(input: $input, condition: $condition) {
-    locator
-    title
-    assetType
-    mediaID
-    id
-    createdAt
-    updatedAt
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.DeleteAssetMutationVariables,
-  APITypes.DeleteAssetMutation
+  APITypes.DeleteCarouselCardMutationVariables,
+  APITypes.DeleteCarouselCardMutation
 >;
 export const createComment = /* GraphQL */ `mutation CreateComment(
   $input: CreateCommentInput!
@@ -188,27 +116,56 @@ export const createComment = /* GraphQL */ `mutation CreateComment(
       id
       displayName
       profilePic
+      socialMediaLinks {
+        twitter
+        linkedin
+        facebook
+        __typename
+      }
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
+      items {
+        id
+        displayName
+        profilePic
+        owner
+        createdAt
+        updatedAt
+        commentLikesId
+        __typename
+      }
       nextToken
       __typename
     }
     replies {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
@@ -228,27 +185,56 @@ export const updateComment = /* GraphQL */ `mutation UpdateComment(
       id
       displayName
       profilePic
+      socialMediaLinks {
+        twitter
+        linkedin
+        facebook
+        __typename
+      }
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
+      items {
+        id
+        displayName
+        profilePic
+        owner
+        createdAt
+        updatedAt
+        commentLikesId
+        __typename
+      }
       nextToken
       __typename
     }
     replies {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
@@ -268,108 +254,62 @@ export const deleteComment = /* GraphQL */ `mutation DeleteComment(
       id
       displayName
       profilePic
+      socialMediaLinks {
+        twitter
+        linkedin
+        facebook
+        __typename
+      }
+      owner
       createdAt
       updatedAt
       commentLikesId
-      owner
       __typename
     }
     likes {
+      items {
+        id
+        displayName
+        profilePic
+        owner
+        createdAt
+        updatedAt
+        commentLikesId
+        __typename
+      }
       nextToken
       __typename
     }
     replies {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
     commentVisibility
     mediaID
+    owner
     createdAt
     updatedAt
     commentRepliesId
     commentAuthorId
-    owner
     __typename
   }
 }
 ` as GeneratedMutation<
   APITypes.DeleteCommentMutationVariables,
   APITypes.DeleteCommentMutation
->;
-export const createUserProfile = /* GraphQL */ `mutation CreateUserProfile(
-  $input: CreateUserProfileInput!
-  $condition: ModelUserProfileConditionInput
-) {
-  createUserProfile(input: $input, condition: $condition) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.CreateUserProfileMutationVariables,
-  APITypes.CreateUserProfileMutation
->;
-export const updateUserProfile = /* GraphQL */ `mutation UpdateUserProfile(
-  $input: UpdateUserProfileInput!
-  $condition: ModelUserProfileConditionInput
-) {
-  updateUserProfile(input: $input, condition: $condition) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.UpdateUserProfileMutationVariables,
-  APITypes.UpdateUserProfileMutation
->;
-export const deleteUserProfile = /* GraphQL */ `mutation DeleteUserProfile(
-  $input: DeleteUserProfileInput!
-  $condition: ModelUserProfileConditionInput
-) {
-  deleteUserProfile(input: $input, condition: $condition) {
-    id
-    displayName
-    profilePic
-    socialMediaLinks {
-      twitter
-      linkedin
-      facebook
-      __typename
-    }
-    createdAt
-    updatedAt
-    commentLikesId
-    owner
-    __typename
-  }
-}
-` as GeneratedMutation<
-  APITypes.DeleteUserProfileMutationVariables,
-  APITypes.DeleteUserProfileMutation
 >;
 export const createImage = /* GraphQL */ `mutation CreateImage(
   $input: CreateImageInput!
@@ -443,6 +383,18 @@ export const createShare = /* GraphQL */ `mutation CreateShare(
     title
     description
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -464,6 +416,18 @@ export const updateShare = /* GraphQL */ `mutation UpdateShare(
     title
     description
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -485,6 +449,18 @@ export const deleteShare = /* GraphQL */ `mutation DeleteShare(
     title
     description
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -497,6 +473,63 @@ export const deleteShare = /* GraphQL */ `mutation DeleteShare(
   APITypes.DeleteShareMutationVariables,
   APITypes.DeleteShareMutation
 >;
+export const createAsset = /* GraphQL */ `mutation CreateAsset(
+  $input: CreateAssetInput!
+  $condition: ModelAssetConditionInput
+) {
+  createAsset(input: $input, condition: $condition) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateAssetMutationVariables,
+  APITypes.CreateAssetMutation
+>;
+export const updateAsset = /* GraphQL */ `mutation UpdateAsset(
+  $input: UpdateAssetInput!
+  $condition: ModelAssetConditionInput
+) {
+  updateAsset(input: $input, condition: $condition) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateAssetMutationVariables,
+  APITypes.UpdateAssetMutation
+>;
+export const deleteAsset = /* GraphQL */ `mutation DeleteAsset(
+  $input: DeleteAssetInput!
+  $condition: ModelAssetConditionInput
+) {
+  deleteAsset(input: $input, condition: $condition) {
+    locator
+    title
+    assetType
+    mediaID
+    id
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteAssetMutationVariables,
+  APITypes.DeleteAssetMutation
+>;
 export const createContentTag = /* GraphQL */ `mutation CreateContentTag(
   $input: CreateContentTagInput!
   $condition: ModelContentTagConditionInput
@@ -505,6 +538,14 @@ export const createContentTag = /* GraphQL */ `mutation CreateContentTag(
     id
     name
     medias {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
@@ -525,6 +566,14 @@ export const updateContentTag = /* GraphQL */ `mutation UpdateContentTag(
     id
     name
     medias {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
@@ -545,6 +594,14 @@ export const deleteContentTag = /* GraphQL */ `mutation DeleteContentTag(
     id
     name
     medias {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
@@ -578,23 +635,72 @@ export const createMedia = /* GraphQL */ `mutation CreateMedia(
       id
       title
       description
+      images {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
     }
     playbackContents {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     tags {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
     comments {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -629,23 +735,72 @@ export const updateMedia = /* GraphQL */ `mutation UpdateMedia(
       id
       title
       description
+      images {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
     }
     playbackContents {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     tags {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
     comments {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -680,23 +835,72 @@ export const deleteMedia = /* GraphQL */ `mutation DeleteMedia(
       id
       title
       description
+      images {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
     }
     playbackContents {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     images {
+      items {
+        id
+        height
+        imageType
+        url
+        width
+        mediaID
+        createdAt
+        updatedAt
+        shareImagesId
+        __typename
+      }
       nextToken
       __typename
     }
     tags {
+      items {
+        id
+        contentTagId
+        mediaId
+        createdAt
+        updatedAt
+        __typename
+      }
       nextToken
       __typename
     }
     comments {
+      items {
+        id
+        content
+        authorID
+        commentVisibility
+        mediaID
+        owner
+        createdAt
+        updatedAt
+        commentRepliesId
+        commentAuthorId
+        __typename
+      }
       nextToken
       __typename
     }
@@ -710,6 +914,264 @@ export const deleteMedia = /* GraphQL */ `mutation DeleteMedia(
   APITypes.DeleteMediaMutationVariables,
   APITypes.DeleteMediaMutation
 >;
+export const createNote = /* GraphQL */ `mutation CreateNote(
+  $input: CreateNoteInput!
+  $condition: ModelNoteConditionInput
+) {
+  createNote(input: $input, condition: $condition) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateNoteMutationVariables,
+  APITypes.CreateNoteMutation
+>;
+export const updateNote = /* GraphQL */ `mutation UpdateNote(
+  $input: UpdateNoteInput!
+  $condition: ModelNoteConditionInput
+) {
+  updateNote(input: $input, condition: $condition) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateNoteMutationVariables,
+  APITypes.UpdateNoteMutation
+>;
+export const deleteNote = /* GraphQL */ `mutation DeleteNote(
+  $input: DeleteNoteInput!
+  $condition: ModelNoteConditionInput
+) {
+  deleteNote(input: $input, condition: $condition) {
+    id
+    content
+    mediaTime
+    Media {
+      id
+      mediaType
+      slugId
+      title
+      parentId
+      category
+      description
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      mediaShareContentId
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    noteMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteNoteMutationVariables,
+  APITypes.DeleteNoteMutation
+>;
+export const createUserProfile = /* GraphQL */ `mutation CreateUserProfile(
+  $input: CreateUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  createUserProfile(input: $input, condition: $condition) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateUserProfileMutationVariables,
+  APITypes.CreateUserProfileMutation
+>;
+export const updateUserProfile = /* GraphQL */ `mutation UpdateUserProfile(
+  $input: UpdateUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  updateUserProfile(input: $input, condition: $condition) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateUserProfileMutationVariables,
+  APITypes.UpdateUserProfileMutation
+>;
+export const deleteUserProfile = /* GraphQL */ `mutation DeleteUserProfile(
+  $input: DeleteUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  deleteUserProfile(input: $input, condition: $condition) {
+    id
+    displayName
+    profilePic
+    socialMediaLinks {
+      twitter
+      linkedin
+      facebook
+      __typename
+    }
+    owner
+    createdAt
+    updatedAt
+    commentLikesId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteUserProfileMutationVariables,
+  APITypes.DeleteUserProfileMutation
+>;
 export const createMediaContentTag = /* GraphQL */ `mutation CreateMediaContentTag(
   $input: CreateMediaContentTagInput!
   $condition: ModelMediaContentTagConditionInput
@@ -721,6 +1183,10 @@ export const createMediaContentTag = /* GraphQL */ `mutation CreateMediaContentT
     contentTag {
       id
       name
+      medias {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -738,6 +1204,30 @@ export const createMediaContentTag = /* GraphQL */ `mutation CreateMediaContentT
       subtitle
       validUntil
       mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       mediaShareContentId
@@ -763,6 +1253,10 @@ export const updateMediaContentTag = /* GraphQL */ `mutation UpdateMediaContentT
     contentTag {
       id
       name
+      medias {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -780,6 +1274,30 @@ export const updateMediaContentTag = /* GraphQL */ `mutation UpdateMediaContentT
       subtitle
       validUntil
       mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       mediaShareContentId
@@ -805,6 +1323,10 @@ export const deleteMediaContentTag = /* GraphQL */ `mutation DeleteMediaContentT
     contentTag {
       id
       name
+      medias {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -822,6 +1344,30 @@ export const deleteMediaContentTag = /* GraphQL */ `mutation DeleteMediaContentT
       subtitle
       validUntil
       mediaVisibility
+      shareContent {
+        id
+        title
+        description
+        createdAt
+        updatedAt
+        __typename
+      }
+      playbackContents {
+        nextToken
+        __typename
+      }
+      images {
+        nextToken
+        __typename
+      }
+      tags {
+        nextToken
+        __typename
+      }
+      comments {
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
       mediaShareContentId

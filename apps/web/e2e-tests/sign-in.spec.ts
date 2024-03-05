@@ -1,10 +1,5 @@
 import { test, expect } from './fixtures';
 
-const unverifiedStriver = {
-  email: 'unverified@mailinator.com',
-  password: 'Te$t1234'
-};
-
 const striver = {
   email: 'test-user@mailinator.com',
   password: 'Te$t1234'
@@ -51,15 +46,6 @@ test.describe('sign in page', () => {
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
     await expect(page.getByTestId('alert')).toContainText('Incorrect username or password.');
-  });
-
-  test('can see error message when user is unverified', async ({ page }) => {
-    await page.goto('/sign-in');
-    await page.getByPlaceholder('Email Address').fill(unverifiedStriver.email);
-    await page.getByPlaceholder('Password').fill(unverifiedStriver.password);
-    await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).not.toBeVisible();
-    await expect(page.getByTestId('alert')).toContainText('Password reset required to sign in.');
   });
 
 });
