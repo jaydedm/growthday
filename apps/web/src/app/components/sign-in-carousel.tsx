@@ -19,8 +19,25 @@ export default function SignInCarousel() {
   const params = useParams<{ lang: string }>();
   const [carouselCardItems, setCarouselCardItems] = useState<any[]>([]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [imageFading, setImageFading] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const t = i18n(params.lang);
+
+  const handleNext = () => {
+    setImageFading(true); //fade out
+    setTimeout(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % carouselCardItems.length);
+      setImageFading(false); //fade in
+    }, 300); //fade duration
+  };
+
+  const handlePrev = () => {
+    setImageFading(true); 
+    setTimeout(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex - 1 + carouselCardItems.length) % carouselCardItems.length);
+      setImageFading(false); 
+    }, 300);
+  };
 
   const getCarouselCards = async () => {
     try {
@@ -68,12 +85,15 @@ export default function SignInCarousel() {
   return (
     <Box
       sx={{
+        display: {
+          xs: 'none',
+          sm: 'flex',
+        },
         height: {
           xs: '400px',
           md: '100vh',
         },
         position: 'relative',
-        display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
@@ -97,11 +117,7 @@ export default function SignInCarousel() {
               width: '44px'
             }}
             aria-label='add'
-            onClick={() => {
-              setCurrentImageIndex((prevIndex) => {
-                return (prevIndex + 1) % carouselCardItems.length;
-              });
-            }}
+            onClick={handleNext}
           >
             <ArrowForwardIcon />
           </Fab>
@@ -121,19 +137,14 @@ export default function SignInCarousel() {
               width: '44px'
             }}
             aria-label='add'
-            onClick={() => {
-              setCurrentImageIndex((prevIndex) => {
-                return (
-                  (prevIndex - 1 + carouselCardItems.length) %
-                  carouselCardItems.length
-                );
-              });
-            }}
+            onClick={handlePrev}
           >
             <ArrowBackIcon />
           </Fab>
           <Box
             sx={{
+              opacity: imageFading ? 0.2 : 1,
+              transition: 'opacity .6s ease-in-out',
               display: 'flex',
               p: 4,
               flexDirection: 'column',
