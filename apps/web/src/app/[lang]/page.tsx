@@ -1,12 +1,9 @@
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
+import HomePage from "@/app/components/home-page";
 
 export default async function Home({ params: { lang }}: { params: { lang: string }}) {
   return (
     <main>
-      <Box>
-        <Typography data-testid="home-title" variant="h5" component="h1">Home</Typography>
-      </Box>
+      <HomePage />
     </main>
   );
 }

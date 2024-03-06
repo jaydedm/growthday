@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -22,6 +22,7 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import GoogleIcon from '@mui/icons-material/Google';
 import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
+import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
 
 export default function SignInCard() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export default function SignInCard() {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
   const t = i18n(lang);
+  const analytics = useRudderStackAnalytics();
 
   const handleLangChange = (event: SelectChangeEvent) => {
     setLang(event.target.value);
@@ -48,11 +50,14 @@ export default function SignInCard() {
         password,
       });
       if (isSignedIn) {
-        const { signInDetails } = await getCurrentUser();
-        const username = signInDetails?.loginId;
-        setSnackbarSeverity('success');
-        setSnackbarMessage(`${username} ${t('sign-in', 'is-signed-in')}`);
-        setSnackbarOpen(true);
+        const { signInDetails, userId } = await getCurrentUser();
+        analytics?.track('Sign In', { userId });
+        analytics?.identify(userId,
+          {
+            email: signInDetails?.loginId
+          },
+          { anonymousId: analytics.getAnonymousId() }
+        );
         router.push('/');
       } else {
         throw new Error('login failed');
@@ -97,6 +102,17 @@ export default function SignInCard() {
       </IconButton>
     </>
   );
+
+  useEffect(() => {
+    if(analytics) {
+      console.log('sending sign in')
+      try {
+        analytics.page('Sign In');
+      } catch (e) {
+        console.log(e);
+      } 
+    }
+  }, [analytics]);
 
   return (
     <>

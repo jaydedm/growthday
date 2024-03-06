@@ -24,6 +24,7 @@ export default function SignInCarousel() {
 
   const getCarouselCards = async () => {
     try {
+      console.log('fetching carousel cards')
       const filter = {
         type: { eq: CarouselCardType.SIGNIN },
       };
@@ -31,6 +32,7 @@ export default function SignInCarousel() {
         query: queries.listCarouselCards,
         variables: { filter: filter },
       });
+      console.log('res: ', res);
       const captions = [
         {
           caption: t('sign-in', 'slide-0-caption'),

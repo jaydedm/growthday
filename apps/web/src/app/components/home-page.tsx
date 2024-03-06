@@ -1,0 +1,22 @@
+'use client';
+
+import { useEffect } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
+
+export default function HomePage() {
+  const analytics = useRudderStackAnalytics();
+
+  useEffect(() => {
+    if(analytics) {
+      analytics.page('Home');
+    }
+  }, [analytics]);
+
+  return (
+    <Box>
+      <Typography data-testid="home-title" variant="h5" component="h1">Home</Typography>
+    </Box>
+  )
+}
