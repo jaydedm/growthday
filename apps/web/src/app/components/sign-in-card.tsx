@@ -29,15 +29,15 @@ export default function SignInCard() {
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [lang, setLang] = useState(params.lang);
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
+  const lang = params.lang
   const t = i18n(lang);
   const analytics = useRudderStackAnalytics();
 
   const handleLangChange = (event: SelectChangeEvent) => {
-    setLang(event.target.value);
+    analytics?.track('Language Changed');
     router.push(`/${event.target.value}/sign-in`);
   };
 
