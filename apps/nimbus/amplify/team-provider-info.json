@@ -97,5 +97,40 @@
         "nimbus": {}
       }
     }
+  },
+  "prod": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-nimbus-prod-151252-authRole",
+      "UnauthRoleArn": "arn:aws:iam::533267129983:role/amplify-nimbus-prod-151252-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::533267129983:role/amplify-nimbus-prod-151252-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-nimbus-prod-151252-deployment",
+      "UnauthRoleName": "amplify-nimbus-prod-151252-unauthRole",
+      "StackName": "amplify-nimbus-prod-151252",
+      "StackId": "arn:aws:cloudformation:us-east-1:533267129983:stack/amplify-nimbus-prod-151252/14a8dfe0-dcbf-11ee-bf9a-12dd4339f893",
+      "AmplifyAppId": "d3lprqa1s85y44",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-prod-151252-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
+    },
+    "categories": {
+      "auth": {
+        "nimbus62bd805062bd8050": {},
+        "userPoolGroups": {}
+      },
+      "function": {
+        "nimbus62bd805062bd8050PreSignup": {
+          "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+        }
+      },
+      "storage": {
+        "nimbus089fd824": {
+          "bucketName": "cdn-cdnbucket-dkkvl0eaqha1",
+          "region": "us-east-1"
+        }
+      },
+      "api": {
+        "nimbus": {}
+      }
+    }
   }
 }
