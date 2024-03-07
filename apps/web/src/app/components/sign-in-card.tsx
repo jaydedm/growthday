@@ -204,7 +204,7 @@ export default function SignInCard() {
               mb: 4,
             }}
           >
-            <Link style={{ color: 'black', fontWeight: '100' }} href='/foo'>
+            <Link style={{ color: 'black', fontWeight: '100' }} href='/forgot-password'>
               {t('sign-in', 'forgot-password-link')}
             </Link>
           </Typography>

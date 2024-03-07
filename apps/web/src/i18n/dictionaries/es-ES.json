@@ -27,5 +27,18 @@
     "slide-1-caption": "Cuando tienes el hábito de cumplir las promesas que te haces a ti mismo, estás en el camino hacia la confianza en ti mismo.",
     "slide-1-author": "Ed Mylett",
     "slide-1-description": "Entrenador en GrowthDay"
+  },
+  "forgot-password": {
+    "forgot-password-header": "¿Olvidaste tu contraseña?",
+    "forgot-password-text": "No te preocupes, sucede. Solo dinos tu dirección de correo electrónico y te enviaremos un código de verificación a la misma.",
+    "forgot-password-button": "Siguiente",
+    "forgot-password-back-button": "Atrás",
+    "enter-code": "Ingresa el código de 6 dígitos",
+    "code-placeholder": "código de 6 dígitos",
+    "resend-code": "Reenviar código",
+    "new-password-placeholder": "Nueva contraseña",
+    "confirm-password-placeholder": "Confirmar contraseña",
+    "submit-code-button": "Enviar",
+    "spam-warning": "También es posible que el correo llegue a tu carpeta de spam. Si aún tienes problemas para acceder a tu cuenta, por favor contacta con "
   }
 }

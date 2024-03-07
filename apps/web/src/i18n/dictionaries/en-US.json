@@ -25,5 +25,18 @@
     "slide-1-caption": "When you're in the habit of keeping promises you make with yourself, you're on the pathway to self-confidence.",
     "slide-1-author": "Ed Mylett",
     "slide-1-description": "Coach at GrowthDay"
+  },
+  "forgot-password": {
+    "forgot-password-header": "Forgot your password?",
+    "forgot-password-text": "Don't worry, it happens. Just tell us your email address and we'll send a verification code to it.",
+    "forgot-password-button": "Next",
+    "forgot-password-back-button": "Back",
+    "enter-code": "Enter the 6-digit code", 
+    "code-placeholder": "6-digit code",
+    "resend-code": "Resend code",
+    "new-password-placeholder" : "New password",
+    "confirm-password-placeholder": "Confirm password",
+    "submit-code-button": "Submit",
+    "spam-warning": "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to "
   }
 }
