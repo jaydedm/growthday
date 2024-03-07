@@ -2,6 +2,34 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+### Pull the amplify environment for nimbus from Dev
+
+```bash
+amplify pull --appId d36if3snfitqwc --envName dev
+```
+
+### Make your dev sandbox env
+
+```bash
+amplify add env `<yourname>`dev
+```
+
+### Workflow
+
+Once you have your dev setup then you can use the standard Amplify workflow to either modify the backend and frontend locally and then use `amplify push` to update the running environment or modify in AmplifyStudio and then do an `amplify pull` to sync those changes locally.
+
+The general workflow is:
+*  Before any work on an amplify change in a feature branch, `amplify pull`  whichever env you intend to push into when finished (dev, main, etc)
+*  `amplify env checkout <your env>`
+*  `amplify push`
+*  Make all of your changes, test as needed in your dev environment
+*  amplify env checkout <whichever branch you intend to merge into>  (This might not be necessary)
+*  Open PR
+
+See Amplify docs for specific examples: https://docs.amplify.aws/javascript/tools/console/data/data-model/#pageMain
+
+## Frontend development
+
 First, run the development server:
 
 ```bash
