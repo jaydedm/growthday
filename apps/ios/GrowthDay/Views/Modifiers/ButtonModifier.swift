@@ -14,6 +14,19 @@ extension Button {
     }
 }
 
+extension NavigationLink {
+    func buttonStyle(_ buttonVariant: ButtonVariant) -> some View {
+        switch buttonVariant {
+        case .primary:
+            return AnyView(self.buttonStyle(PrimaryButtonStyle()))
+        case .secondary:
+            return AnyView(self.buttonStyle(SecondaryButtonStyle()))
+        case .ghost:
+            return AnyView(self.buttonStyle(GhostButtonStyle()))
+        }
+    }
+}
+
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration

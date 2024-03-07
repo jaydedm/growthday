@@ -12,8 +12,6 @@ import AWSCognitoAuthPlugin
     
     init() {
         Task {
-            try Amplify.add(plugin: AWSCognitoAuthPlugin())
-            try Amplify.configure()
             let session = try await authService.fetchAuthSession(options: nil)
             if (session.isSignedIn) {
                 let user = try await authService.getCurrentUser()

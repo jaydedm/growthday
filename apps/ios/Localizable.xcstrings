@@ -2,7 +2,116 @@
   "sourceLanguage" : "en",
   "strings" : {
     "About GrowthDay LA Every 1st of the month, GrowthDay hosts a day-long seminar in Los Angeles." : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About GrowthDay LA Every 1st of the month, GrowthDay hosts a day-long seminar in Los Angeles."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de GrowthDay LA Cada primero de mes, GrowthDay organiza un seminario de un día de duración en Los Ángeles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de GrowthDay LA Chaque 1er du mois, GrowthDay organise un séminaire d'une journée à Los Angeles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre o GrowthDay LA Todo primeiro dia do mês, o GrowthDay organiza um seminário de um dia inteiro em Los Angeles."
+          }
+        }
+      }
+    },
+    "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins y los mejores entrenadores de mentalidad y rendimiento del mundo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins et les meilleurs coachs de mentalité et de performance au monde"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins e os principais treinadores de mentalidade e desempenho do mundo"
+          }
+        }
+      }
+    },
+    "Daily Motivation" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Motivation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivación diaria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivation quotidienne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivação Diária"
+          }
+        }
+      }
+    },
+    "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easy-to-use digital tools for journaling, goal setting and habit tracking"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herramientas digitales fáciles de usar para llevar un diario, establecer objetivos y realizar un seguimiento de hábitos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outils numériques faciles à utiliser pour la journalisation, la définition d'objectifs et le suivi des habitudes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas digitais fáceis de usar para registro em diário, definição de metas e monitoramento de hábitos"
+          }
+        }
+      }
     },
     "Email" : {
       "localizations" : {
@@ -45,10 +154,88 @@
       }
     },
     "February 1st GrowthDay LA" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "February 1st GrowthDay LA"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de febrero Día del Crecimiento LA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1er février GrowthDay LA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1º de fevereiro GrowthDay LA"
+          }
+        }
+      }
+    },
+    "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenga un audio de entrenamiento para la vida diaria de Brendon Burchard, el entrenador de alto rendimiento número uno del mundo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenez un audio de coaching de vie quotidienne de Brendon Burchard, l'entraîneur de haute performance n°1 au monde"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenha um áudio de coaching diário de Brendon Burchard, o treinador de alto desempenho número 1 do mundo"
+          }
+        }
+      }
     },
     "GrowthDay LA - Live" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - Live"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - En vivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - En direct"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - Ao vivo"
+          }
+        }
+      }
     },
     "Home" : {
       "localizations" : {
@@ -90,6 +277,34 @@
         }
       }
     },
+    "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Únase a clases en vivo y bajo demanda de famosos expertos en bienestar, mentores empresariales y entrenadores de vida para mantenerse motivado y crecer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoignez des cours en direct et à la demande dispensés par de célèbres experts en bien-être, des mentors en affaires et des coachs de vie pour rester motivé et grandir."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participe de aulas ao vivo e sob demanda com famosos especialistas em bem-estar, mentores de negócios e coaches de vida para se manter motivado e crescendo"
+          }
+        }
+      }
+    },
     "Learn" : {
       "localizations" : {
         "en-GB" : {
@@ -126,6 +341,63 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprender"
+          }
+        }
+      }
+    },
+    "Legendary Coaches and Speakers at Your Fingertips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legendary Coauches and Speakers at Your Fingertips"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrenadores y oradores legendarios a tu alcance"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des coachs et conférenciers légendaires à votre portée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinadores e palestrantes lendários ao seu alcance"
+          }
+        }
+      }
+    },
+    "LIVE Classes Every Week" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LIVE Classes Every Week"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clases EN VIVO cada semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cours EN DIRECT chaque semaine"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aulas AO VIVO todas as semanas"
           }
         }
       }
@@ -250,11 +522,89 @@
         }
       }
     },
+    "Personal Growth Tools" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal Growth Tools"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herramientas de crecimiento personal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outils de croissance personnelle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas de crescimento pessoal"
+          }
+        }
+      }
+    },
     "Pick Your Plan" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick Your Plan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige tu plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez votre forfait"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha seu plano"
+          }
+        }
+      }
     },
     "Play HPX" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play HPX"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugar HPX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play HPX"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jogar HPX"
+          }
+        }
+      }
     },
     "Search" : {
       "localizations" : {
@@ -273,7 +623,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherche"
+            "value" : "Jouer à HPX"
           }
         },
         "fr-CA" : {
@@ -417,7 +767,32 @@
       }
     },
     "Test Text" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Text"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de prueba"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte du test"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de teste"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

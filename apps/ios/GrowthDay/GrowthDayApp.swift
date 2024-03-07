@@ -1,9 +1,19 @@
 import SwiftUI
+import Amplify
 import AWSCognitoAuthPlugin
 
 @main
 struct GrowthDayApp: App {
-    let authSession = AuthSessionModel()
+    let authSession: AuthSessionModel
+
+        init() {
+            do {
+                try Amplify.add(plugin: AWSCognitoAuthPlugin())
+                try Amplify.configure()
+            } catch {}
+
+            authSession = AuthSessionModel()
+        }
     
     var body: some Scene {
         WindowGroup {

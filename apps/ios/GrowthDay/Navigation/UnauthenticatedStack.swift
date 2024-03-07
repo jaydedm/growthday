@@ -3,6 +3,6 @@ import SwiftUI
 
 struct UnauthenticatedStack: View {
     var body: some View {
-        UnAuthenticatedHomeScreen()
+        WelcomeScreen()
     }
 }

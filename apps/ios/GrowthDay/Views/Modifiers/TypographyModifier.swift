@@ -3,13 +3,13 @@ import SwiftUI
 
 struct ApplyTypography: ViewModifier {
     let textVariant: textVariant
-    let defaultTextStyle = TextStyle(size: 16, fontWeight: .regular, lineSpacing: 20)
+    let defaultTextStyle = TextStyle(size: 16, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 20)
     var textStyle: TextStyle {
         textVariantStyles[textVariant] ?? defaultTextStyle
     }
     
     func body(content: Content) -> some View {
-        let InterFont = Font.custom("Inter-Regular", size: textStyle.size)
+        let InterFont = Font.custom(textStyle.fontFamily, size: textStyle.size)
         
         return AnyView(
             content.font(InterFont)
@@ -46,25 +46,26 @@ enum textVariant {
 
 // Design System Typography Reference: https://www.figma.com/file/nzYXr5nyR7wJbcq3QWIGHy/00---Web-%7C-Foundation?type=design&node-id=86%3A82&mode=design&t=Dph2q4onwfE9MH49-1
 let textVariantStyles: [textVariant: TextStyle] = [
-    .body: TextStyle(size: 16, fontWeight: .regular, lineSpacing: 20),
-    .bodySmall: TextStyle(size: 14, fontWeight: .regular, lineSpacing: 18),
-    .button: TextStyle(size: 16, fontWeight: .medium, lineSpacing: 20),
-    .buttonSmall: TextStyle(size: 14, fontWeight: .medium, lineSpacing: 18),
-    .caption: TextStyle(size: 12, fontWeight: .regular, lineSpacing: 16),
-    .captionSemibold: TextStyle(size: 12, fontWeight: .semibold, lineSpacing: 16),
-    .overline: TextStyle(size: 10, fontWeight: .medium, lineSpacing: 12, textCase: .uppercase),
-    .subHeading1: TextStyle(size: 16, fontWeight: .semibold, lineSpacing: 30),
-    .subHeading2: TextStyle(size: 14, fontWeight: .semibold, lineSpacing: 25),
-    .heading1: TextStyle(size: 32, fontWeight: .heavy, lineSpacing: 40),
-    .heading2: TextStyle(size: 24, fontWeight: .bold, lineSpacing: 32),
-    .heading3: TextStyle(size: 20, fontWeight: .bold, lineSpacing: 26),
-    .heading4: TextStyle(size: 18, fontWeight: .bold, lineSpacing: 26),
-    .heading5: TextStyle(size: 16, fontWeight: .heavy, lineSpacing: 24),
-    .heading6: TextStyle(size: 14, fontWeight: .heavy, lineSpacing: 20),
+    .body: TextStyle(size: 16, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
+    .bodySmall: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
+    .button: TextStyle(size: 16, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 4),
+    .buttonSmall: TextStyle(size: 14, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 4),
+    .caption: TextStyle(size: 12, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
+    .captionSemibold: TextStyle(size: 12, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 4),
+    .overline: TextStyle(size: 10, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 2, textCase: .uppercase),
+    .subHeading1: TextStyle(size: 16, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 4),
+    .subHeading2: TextStyle(size: 14, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 4),
+    .heading1: TextStyle(size: 32, fontFamily: "Inter-ExtraBold", fontWeight: .heavy, lineSpacing: 8),
+    .heading2: TextStyle(size: 24, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 8),
+    .heading3: TextStyle(size: 20, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 6),
+    .heading4: TextStyle(size: 18, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 6),
+    .heading5: TextStyle(size: 16, fontFamily: "Inter-ExtraBold", fontWeight: .heavy, lineSpacing: 6),
+    .heading6: TextStyle(size: 14, fontFamily: "Inter-ExtraBold", fontWeight: .heavy, lineSpacing: 4),
 ]
 
 struct TextStyle {
     var size: CGFloat
+    var fontFamily: String
     var fontWeight: Font.Weight
     var lineSpacing: CGFloat
     var textCase: Text.Case?
