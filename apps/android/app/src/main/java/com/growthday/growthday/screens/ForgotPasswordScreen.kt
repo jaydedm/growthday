@@ -27,8 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
-import com.growthday.growthday.navigation.LocalForgotPasswordNavController
-import com.growthday.growthday.navigation.LocalForgotPasswordStackState
+import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
@@ -116,7 +115,7 @@ private fun EmailField(
     resetPasswordError: String?,
 ) {
     val context = LocalContext.current
-    val email = LocalForgotPasswordStackState.current.verificationEmailAddress
+    val email = LocalForgotPasswordState.current.verificationEmailAddress
     var isEmailValid by remember { mutableStateOf(true) }
     val isError = !isEmailValid || resetPasswordError != null
     Row(Modifier.fillMaxWidth()) {
@@ -156,8 +155,8 @@ private fun EmailField(
 @Composable
 private fun NextButton(onResetPasswordError: (String?) -> Unit) {
     val authSession = LocalAuthSession.current
-    val email = LocalForgotPasswordStackState.current.verificationEmailAddress
-    val navController = LocalForgotPasswordNavController.current
+    val email = LocalForgotPasswordState.current.verificationEmailAddress
+    val navController = LocalUnauthNavController.current
     val scope = rememberCoroutineScope()
     Button(
         modifier = Modifier
@@ -186,8 +185,8 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
 
 @Composable
 private fun HaveCodeButton() {
-    val navController: NavHostController = LocalForgotPasswordNavController.current
-    val email = LocalForgotPasswordStackState.current.verificationEmailAddress
+    val navController: NavHostController = LocalUnauthNavController.current
+    val email = LocalForgotPasswordState.current.verificationEmailAddress
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier.fillMaxWidth(),

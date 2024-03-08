@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
-import com.growthday.growthday.navigation.LocalForgotPasswordStackState
+import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -65,7 +65,7 @@ private fun Title() {
 @Composable
 private fun ContinueButton() {
     val authSession = LocalAuthSession.current
-    val (verificationEmail, newPassword) = LocalForgotPasswordStackState.current
+    val (verificationEmail, newPassword) = LocalForgotPasswordState.current
     val scope = rememberCoroutineScope()
     Row(Modifier.fillMaxWidth()) {
         Button(
@@ -92,4 +92,3 @@ private fun ContinueButton() {
         }
     }
 }
-

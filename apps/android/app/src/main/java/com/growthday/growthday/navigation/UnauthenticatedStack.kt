@@ -12,7 +12,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -23,9 +26,20 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.growthday.growthday.R
+import com.growthday.growthday.screens.ForgotPasswordScreen
+import com.growthday.growthday.screens.PasswordChangeCompleteScreen
+import com.growthday.growthday.screens.ResetPasswordScreen
 import com.growthday.growthday.screens.SignInScreen
 import com.growthday.growthday.screens.SignUpScreen
 import com.growthday.growthday.utils.TestTags
+
+data class ForgotPasswordState(
+    val verificationEmailAddress: MutableState<String> = mutableStateOf(""),
+    val newPassword: MutableState<String> = mutableStateOf(""),
+    val confirmNewPassword: MutableState<String> = mutableStateOf("")
+)
+
+val LocalForgotPasswordState = compositionLocalOf { ForgotPasswordState() }
 
 /**
  * Builds content that should be displayed to an unauthenticated user.
@@ -36,7 +50,8 @@ fun UnauthenticatedStack() {
     val navController = rememberNavController()
 
     CompositionLocalProvider(
-        LocalUnauthNavController provides navController
+        LocalUnauthNavController provides navController,
+        LocalForgotPasswordState provides remember { ForgotPasswordState() }
     ) {
         Scaffold(
             topBar = { UnauthenticatedAppBar() }
@@ -51,7 +66,9 @@ fun UnauthenticatedStack() {
             ) {
                 composable(Screen.SignIn.route) { SignInScreen() }
                 composable(Screen.SignUp.route) { SignUpScreen() }
-                composable(NavStack.ForgotPassword.route) { ForgotPasswordStack() }
+                composable(Screen.ForgotPassword.route) { ForgotPasswordScreen() }
+                composable(Screen.ResetPassword.route) { ResetPasswordScreen() }
+                composable(Screen.PasswordChangeComplete.route) { PasswordChangeCompleteScreen() }
             }
         }
     }

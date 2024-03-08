@@ -38,8 +38,8 @@ import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchExceptio
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
-import com.growthday.growthday.navigation.LocalForgotPasswordNavController
-import com.growthday.growthday.navigation.LocalForgotPasswordStackState
+import com.growthday.growthday.navigation.LocalForgotPasswordState
+import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
@@ -113,8 +113,8 @@ private fun Title() {
 
 @Composable
 private fun Subtitle() {
-    val email = LocalForgotPasswordStackState.current.verificationEmailAddress
-    val navController = LocalForgotPasswordNavController.current
+    val email = LocalForgotPasswordState.current.verificationEmailAddress
+    val navController = LocalUnauthNavController.current
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Start
@@ -177,7 +177,7 @@ private fun ConfirmationCodeField() {
 
 @Composable
 private fun ResendCodeButton() {
-    val email = LocalForgotPasswordStackState.current.verificationEmailAddress
+    val email = LocalForgotPasswordState.current.verificationEmailAddress
     val authSession = LocalAuthSession.current
     val scope = rememberCoroutineScope()
     Row(
@@ -199,7 +199,7 @@ private fun ResendCodeButton() {
 
 @Composable
 private fun PasswordField() {
-    val (_, newPassword, confirmNewPassword) = LocalForgotPasswordStackState.current
+    val (_, newPassword, confirmNewPassword) = LocalForgotPasswordState.current
     val passwordError = LocalFormState.current.passwordError
     val context = LocalContext.current
     Row(Modifier.fillMaxWidth()) {
@@ -243,7 +243,7 @@ private fun PasswordField() {
 @Composable
 private fun ConfirmPasswordField() {
     val context = LocalContext.current
-    val (_, newPassword, confirmNewPassword) = LocalForgotPasswordStackState.current
+    val (_, newPassword, confirmNewPassword) = LocalForgotPasswordState.current
     val passwordError = LocalFormState.current.passwordError
     Row(Modifier.fillMaxWidth()) {
         TextField(
@@ -277,8 +277,8 @@ private fun ConfirmPasswordField() {
 @Composable
 private fun NextButton() {
     val authSession = LocalAuthSession.current
-    val navController = LocalForgotPasswordNavController.current
-    val (email, newPassword, confirmNewPassword) = LocalForgotPasswordStackState.current
+    val navController = LocalUnauthNavController.current
+    val (email, newPassword, confirmNewPassword) = LocalForgotPasswordState.current
     val (
         confirmationCode,
         passwordError,
@@ -401,4 +401,3 @@ fun AnnotatedText(
         style = style,
     )
 }
-

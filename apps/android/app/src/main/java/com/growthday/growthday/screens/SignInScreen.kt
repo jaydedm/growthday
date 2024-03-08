@@ -199,7 +199,7 @@ private fun ForgotPasswordButton() {
                 .buttonDefault()
                 .testTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON),
             type = ButtonType.Ghost,
-            onClick = { navController.navigate("forgotPasswordStack") }
+            onClick = { navController.navigate(Screen.ForgotPassword.route) }
         ) {
             Text(
                 text = stringResource(R.string.forgot_password),
