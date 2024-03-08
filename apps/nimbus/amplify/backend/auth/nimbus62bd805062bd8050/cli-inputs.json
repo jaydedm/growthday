@@ -26,13 +26,25 @@
     "userpoolClientGenerateSecret": false,
     "userpoolClientRefreshTokenValidity": 30,
     "userpoolClientWriteAttributes": [
+      "address",
+      "locale",
+      "name",
+      "phone_number",
+      "picture",
+      "zoneinfo",
       "email"
     ],
     "userpoolClientReadAttributes": [
-      "email"
+      "address",
+      "email",
+      "locale",
+      "name",
+      "phone_number",
+      "picture",
+      "zoneinfo"
     ],
     "userpoolClientLambdaRole": "nimbus62bd8050_userpoolclient_lambda_role",
-    "userpoolClientSetAttributes": false,
+    "userpoolClientSetAttributes": true,
     "sharedId": "62bd8050",
     "resourceName": "nimbus62bd805062bd8050",
     "authSelections": "identityPoolAndUserPool",
