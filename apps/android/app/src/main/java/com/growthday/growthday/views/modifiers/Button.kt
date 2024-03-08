@@ -22,6 +22,7 @@ enum class ButtonType {
 @Composable
 fun Button(
     modifier: Modifier,
+    enabled: Boolean = true,
     type: ButtonType,
     onClick: () -> Unit,
     content: @Composable () -> Unit
@@ -35,6 +36,7 @@ fun Button(
         TextButton(
             onClick = onClick,
             modifier = modifier,
+            enabled = enabled,
             colors = style.colors,
             border = style.border,
         ) {
@@ -44,6 +46,7 @@ fun Button(
         Button(
             onClick = onClick,
             modifier = modifier,
+            enabled = enabled,
             colors = style.colors,
             border = style.border
         ) {
@@ -65,6 +68,7 @@ private object ButtonStyles {
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.primary,
+                disabledContainerColor = Color.Transparent
             ),
         )
     }

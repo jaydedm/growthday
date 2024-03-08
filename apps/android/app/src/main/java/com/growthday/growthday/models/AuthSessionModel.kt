@@ -1,7 +1,6 @@
 package com.growthday.growthday.models
 
 import android.util.Log
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.AuthException
 import com.amplifyframework.auth.AuthUserAttribute
@@ -14,12 +13,8 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
 
     private val tag = "AuthSessionModel"
 
-    private val _authStatus =
-        MutableLiveData(AuthStatus.INITIALIZING) // Do we need the private version? Can't we just update it?
-    val authStatus: LiveData<AuthStatus> = _authStatus
-
-    private val _userId = MutableLiveData<String?>(null)
-    val userId: LiveData<String?> = _userId
+    val authStatus = MutableLiveData(AuthStatus.INITIALIZING)
+    val userId = MutableLiveData<String?>(null)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -27,58 +22,91 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
      * @see authStatus
      * @see userId
      * */
-
-
     suspend fun initialize() {
         try {
             val session = auth.fetchAuthSession()
             if (session.isSignedIn) {
                 val user = auth.getCurrentUser()
-                _authStatus.postValue(AuthStatus.SIGNED_IN)
-                _userId.postValue(user.userId)
+                authStatus.postValue(AuthStatus.SIGNED_IN)
+                userId.postValue(user.userId)
             } else {
-                _authStatus.postValue(AuthStatus.SIGNED_OUT)
+                authStatus.postValue(AuthStatus.SIGNED_OUT)
             }
-        } catch (e: AuthException) {
-            _authStatus.postValue(AuthStatus.SIGNED_OUT)
-            Log.e(tag, "Failed to fetch auth session: $e")
+        } catch (error: AuthException) {
+            authStatus.postValue(AuthStatus.SIGNED_OUT)
+            Log.e(tag, "Failed to fetch auth session: $error") // NON-NLS
         }
     }
 
-    suspend fun signIn(email: String, password: String) {
+    suspend fun signIn(email: String, password: String): AuthException? {
+        var error: AuthException? = null
         try {
             val signInResult = auth.signIn(email, password)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
-                _authStatus.postValue(AuthStatus.SIGNED_IN)
-                _userId.postValue(user.userId)
+                authStatus.postValue(AuthStatus.SIGNED_IN)
+                userId.postValue(user.userId)
             }
         } catch (e: AuthException) {
-            Log.e(tag, "Failed to sign in: $e")
+            Log.e(tag, "Failed to sign in: $e") // NON-NLS
+            error = e
         }
+        return error
     }
 
-    suspend fun signUp(email: String, password: String) {
+    suspend fun signUp(email: String, password: String): AuthException? {
         val options = AuthSignUpOptions.builder().userAttributes(
             mutableListOf(
                 AuthUserAttribute(AuthUserAttributeKey.email(), email),
             )
         ).build()
-
+        var error: AuthException? = null
         try {
             val signUpResult = auth.signUp(email, password, options)
             if (signUpResult.isSignUpComplete) {
                 signIn(email, password)
             }
         } catch (e: AuthException) {
-            Log.e(tag, "Failed to sign up: $e")
+            Log.e(tag, "Failed to sign up: $e") // NON-NLS
+            error = e
         }
+        return error
+    }
+
+    suspend fun sendVerificationCode(email: String): AuthException? {
+        var error: AuthException? = null
+        try {
+            auth.resetPassword(email)
+        } catch (e: AuthException) {
+            Log.e(tag, "Password reset failed: $e") // NON-NLS
+            error = e
+        }
+        return error
+    }
+
+    suspend fun confirmResetPassword(
+        email: String,
+        password: String,
+        confirmationCode: String
+    ): AuthException? {
+        var error: AuthException? = null
+        try {
+            auth.confirmResetPassword(
+                email,
+                password,
+                confirmationCode
+            )
+        } catch (e: AuthException) {
+            Log.e(tag, "Failed to confirm password reset: $e") // NON-NLS
+            error = e
+        }
+        return error
     }
 
     suspend fun signOut() {
         auth.signOut()
-        _authStatus.postValue(AuthStatus.SIGNED_OUT)
-        _userId.postValue(null)
+        authStatus.postValue(AuthStatus.SIGNED_OUT)
+        userId.postValue(null)
     }
 }
 

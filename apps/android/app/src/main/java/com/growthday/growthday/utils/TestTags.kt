@@ -1,5 +1,8 @@
 package com.growthday.growthday.utils
 
+import org.jetbrains.annotations.NonNls
+
+@NonNls
 object TestTags {
 
     object Nav {
@@ -9,7 +12,6 @@ object TestTags {
         const val BOTTOM_NAV = "bottomNavBar"
         const val TOP_APP_BAR = "topAppBar"
         const val BACK_NAV = "backNav"
-        const val REGISTER_BUTTON = "registerButton"
     }
 
     object Screens {
@@ -20,6 +22,9 @@ object TestTags {
         const val SEARCH = "searchScreen"
         const val SIGN_UP = "signUpScreen"
         const val SIGN_IN = "signInScreen"
+        const val FORGOT_PASSWORD = "forgotPasswordScreen"
+        const val RESET_PASSWORD = "resetPasswordScreen"
+        const val PASSWORD_CHANGE_COMPLETE = "passwordResetComplete"
     }
 
     object Buttons {
@@ -28,6 +33,12 @@ object TestTags {
         const val SIGN_OUT_BUTTON = "signOutButton"
         const val FREE_TRIAL_BUTTON = "freeTrialButton"
         const val TOGGLE_VISIBILITY = "toggleVisibility"
+        const val FORGOT_PASSWORD_BUTTON = "forgotPassword"
+        const val FORGOT_PASSWORD_SEND_CODE = "forgotPasswordSendCode"
+        const val FORGOT_PASSWORD_HAVE_CODE = "alreadyHaveCode"
+        const val RESET_PASSWORD_SUBMIT_BUTTON = "resetPasswordSubmit"
+        const val CONTINUE_TO_APP = "continueToApp"
+        const val RESET_PASSWORD_CHANGE_BUTTON = "changeEmail"
     }
 
     object Icons {
@@ -40,6 +51,10 @@ object TestTags {
         const val SIGN_IN_EMAIL = "signInEmailField"
         const val SIGN_UP_EMAIL = "signUpEmailField"
         const val SIGN_UP_PASSWORD = "signUpPasswordField"
+        const val FORGOT_PASSWORD_EMAIL_FIELD = "passwordResetEmail"
+        const val RESET_PASSWORD_CONFIRMATION_CODE = "confirmationCode"
+        const val RESET_PASSWORD_FIELD = "newPassword"
+        const val RESET_PASSWORD_CONFIRM_FIELD = "confirmNewPassword"
     }
 
     const val LOADING_INDICATOR = "loading"

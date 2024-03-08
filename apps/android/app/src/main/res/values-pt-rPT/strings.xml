@@ -14,7 +14,7 @@
   <string name="notifications_label">Notificações</string>
   <string name="profile_label">Perfil</string>
   <string name="sign_in">Entrar</string>
-  <string name="forgot_password">Esqueceu a senha?</string>
+  <string name="forgot_password">Esqueceu a sua senha?</string>
   <string name="password_label">Senha</string>
   <string name="email_label">E-mail</string>
   <string name="sign_in_title">Bem-vindo! Por favor, faça o login.</string>
@@ -37,4 +37,20 @@
   <string name="continue_with_facebook">Continuar com o Facebook</string>
   <string name="new_to_growthday">"Novo no GrowthDay? "</string>
   <string name="start_free_trial">Comece o seu período de teste gratuito</string>
+  <string name="error_passwords_do_not_match">As palavras-passe não coincidem</string>
+  <string name="password_change_success">A sua palavra-passe foi alterada</string>
+  <string name="continue_to_app">Continue para App</string>
+  <string name="enter_confirmation_code">Introduz o código de 6 dígitos</string>
+  <string name="error_confirmation_code_too_short">O código de confirmação é muito curto</string>
+  <string name="confirmation_code_label">Código de 6 dígitos</string>
+  <string name="resend_code">Envie o Código Novamente</string>
+  <string name="confirm_password">Confirme sua senha</string>
+  <string name="next">Continuar</string>
+  <string name="reset_password_footer_text">Também é possível que o e-mail chegue na sua pasta de spam. Se você ainda estiver tendo problemas para acessar sua conta, entre em contato com</string>
+  <string name="back_nav_content_desc">Retorno</string>
+  <string name="check_email_for_code">Verifique %1$s para obter um código de verificação.</string>
+  <string name="forgot_password_subtitle">Não te preocupes, acontece. Diga-nos o seu endereço de e-mail e enviaremos um código de verificação.</string>
+  <string name="already_have_a_code">Já tem um código?</string>
+  <string name="back_to_sign_in">De volta para Login</string>
+    <string name="change">" Altere"</string>
 </resources>

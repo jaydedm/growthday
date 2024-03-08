@@ -1,21 +1,17 @@
 package com.growthday.growthday.navigation
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
+import androidx.test.espresso.Espresso
 import com.growthday.growthday.LocalAuthSession
+import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.styles.GrowthDayTheme
 import com.growthday.growthday.utils.TestTags
 import io.mockk.every
 import io.mockk.mockk
@@ -42,7 +38,7 @@ class UnauthenticatedStackTest {
     fun shouldNavigateToSignUpScreen() {
         // Arrange
         composeTestRule.setContent {
-            MockUnauthenticatedNavigator()
+            MockUnauthenticatedStack()
         }
 
         // Act
@@ -50,32 +46,42 @@ class UnauthenticatedStackTest {
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_UP).assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true)
-            .assertIsDisplayed()
     }
 
     @Test
     fun shouldNavigateToSignInScreen() {
         // Arrange
         composeTestRule.setContent {
-            MockUnauthenticatedNavigator()
+            MockUnauthenticatedStack()
         }
 
         // Act
         composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL_BUTTON).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true).performClick()
+        Espresso.pressBack()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TestTags.Nav.BACK_NAV, useUnmergedTree = true)
-            .assertDoesNotExist()
+    }
+
+    @Test
+    fun shouldNavigateToForgotPasswordScreen() {
+        // Arrange
+        composeTestRule.setContent {
+            MockUnauthenticatedStack()
+        }
+
+        // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
+
+        // Assert
+        composeTestRule.onNodeWithTag(TestTags.Screens.FORGOT_PASSWORD).assertIsDisplayed()
     }
 
     @Test
     fun shouldShowAndHidePassword() {
         // Arrange
         composeTestRule.setContent {
-            MockUnauthenticatedNavigator()
+            MockUnauthenticatedStack()
         }
 
         // Act & Assert
@@ -89,16 +95,11 @@ class UnauthenticatedStackTest {
     }
 
     @Composable
-    fun MockUnauthenticatedNavigator() {
-        GrowthDayTheme {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                CompositionLocalProvider(LocalAuthSession provides mockAuthSessionModel) {
-                    UnauthenticatedStack()
-                }
-            }
+    private fun MockUnauthenticatedStack() {
+        val providers = listOf(LocalAuthSession provides mockAuthSessionModel)
+        MockWithThemeAndProviders(providers) {
+            UnauthenticatedStack()
         }
     }
 }
+

@@ -54,13 +54,13 @@ fun AuthenticatedStack() {
         NavHost(
             modifier = Modifier.padding(it),
             navController = navController,
-            startDestination = Destination.Dashboard.route
+            startDestination = Screen.Dashboard.route
         ) {
-            composable(Destination.Dashboard.route) { DashboardScreen() }
-            composable(Destination.Learn.route) { LearnScreen() }
-            composable(Destination.Journal.route) { JournalScreen() }
-            composable(Destination.Search.route) { SearchScreen() }
-            composable(Destination.Menu.route) { MenuScreen() }
+            composable(Screen.Dashboard.route) { DashboardScreen() }
+            composable(Screen.Learn.route) { LearnScreen() }
+            composable(Screen.Journal.route) { JournalScreen() }
+            composable(Screen.Search.route) { SearchScreen() }
+            composable(Screen.Menu.route) { MenuScreen() }
             // Add other composables as needed
         }
     }
@@ -87,11 +87,11 @@ fun BottomBar(
     navController: NavHostController
 ) {
     val bottomNavDestinations = listOf(
-        Destination.Dashboard,
-        Destination.Journal,
-        Destination.Learn,
-        Destination.Search,
-        Destination.Menu
+        Screen.Dashboard,
+        Screen.Journal,
+        Screen.Learn,
+        Screen.Search,
+        Screen.Menu
     )
     Surface(
         modifier = Modifier.testTag(TestTags.Nav.BOTTOM_NAV),
@@ -104,7 +104,7 @@ fun BottomBar(
         ) {
             bottomNavDestinations.forEach { screen ->
                 NavigationBarItem(
-                    modifier = Modifier.testTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${screen.route}"),
+                    modifier = Modifier.testTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${screen.route}"), // NON-NLS
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = MaterialTheme.colorScheme.secondary,
                         unselectedIconColor = MaterialTheme.colorScheme.onSurface,
@@ -126,56 +126,56 @@ fun BottomBar(
 @Composable
 private fun GetIcon(route: String) {
     when (route) {
-        Destination.Dashboard.route -> {
+        Screen.Dashboard.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_home),
                 stringResource(R.string.home_label)
             )
         }
 
-        Destination.Learn.route -> {
+        Screen.Learn.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_learn),
                 stringResource(R.string.learn_label)
             )
         }
 
-        Destination.Journal.route -> {
+        Screen.Journal.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_journal),
                 stringResource(R.string.journal_label)
             )
         }
 
-        Destination.Search.route -> {
+        Screen.Search.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_search),
                 stringResource(R.string.search_label)
             )
         }
 
-        Destination.Menu.route -> {
+        Screen.Menu.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_menu),
                 stringResource(R.string.menu_label)
             )
         }
 
-        Destination.LifeScores.route -> {
+        Screen.LifeScores.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_lifescore),
                 stringResource(R.string.life_scores_label)
             )
         }
 
-        Destination.Challenges.route -> {
+        Screen.Challenges.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_challenge),
                 stringResource(R.string.challenges_label)
             )
         }
 
-        Destination.Plan.route -> {
+        Screen.Plan.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_plan),
                 stringResource(R.string.plans_label)

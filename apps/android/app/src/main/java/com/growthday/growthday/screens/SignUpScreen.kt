@@ -1,121 +1,203 @@
 package com.growthday.growthday.screens
 
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.auth.cognito.exceptions.service.UsernameExistsException
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.isValidEmail
+import com.growthday.growthday.utils.isValidPassword
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
+import com.growthday.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.growthday.views.modifiers.TextField
 import com.growthday.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
 import com.growthday.growthday.views.modifiers.TextFieldType
 import kotlinx.coroutines.launch
 
+private data class SignUpState(
+    val email: MutableState<String> = mutableStateOf(""),
+    val password: MutableState<String> = mutableStateOf(""),
+    val emailError: MutableState<String?> = mutableStateOf(null),
+    val passwordError: MutableState<String?> = mutableStateOf(null)
+)
+
+private val LocalFormState = compositionLocalOf { SignUpState() }
+
 @Composable
 fun SignUpScreen() {
-    val focusManager = LocalFocusManager.current
-
     Box(
         modifier = Modifier
-            .testTag(TestTags.Screens.SIGN_UP)
-            .fillMaxSize()
-            .pointerInput(Unit) {
-                detectTapGestures(onTap = { focusManager.clearFocus() })
-            },
-
-        contentAlignment = Alignment.Center
+            .screenDefault()
+            .testTag(TestTags.Screens.SIGN_UP),
+        contentAlignment = Alignment.Center,
     ) {
-        SignUpForm()
+        Column(
+            modifier = Modifier
+                .fillMaxHeight(),
+        ) {
+            SignUpForm()
+        }
     }
 }
 
 @Composable
-fun SignUpForm() {
-    // TODO: Validate all fields
-    // TODO: Error messages
-    // TODO: Combine signIn/signUp form
+private fun SignUpForm() {
+    Spacer(modifier = Modifier.padding(vertical = 40.dp))
+    SignUpTitle()
+    CompositionLocalProvider(
+        LocalFormState provides remember { SignUpState() }
+    ) {
+        EmailField()
+        PasswordField()
+        Spacer(modifier = Modifier.height(16.dp))
+        SignUpButton()
+    }
+}
 
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-
-    Column(
-        modifier = Modifier
+@Composable
+private fun SignUpTitle() {
+    Row(
+        Modifier
             .fillMaxWidth()
-            .padding(16.dp)
-    ) {
-        EmailField(email) { email = it }
-        PasswordField(password) { password = it }
-        SignUpButton(email, password)
-    }
-}
-
-@Composable
-private fun EmailField(email: String, onValueChange: (String) -> Unit) {
-    TextField(
-        value = email,
-        onValueChange = onValueChange,
-        modifier = Modifier
-            .textFieldDefault()
-            .testTag(TestTags.Inputs.SIGN_UP_EMAIL),
-        type = TextFieldType.Default
     ) {
         Text(
-            stringResource(R.string.email_label),
-            style = typography(TextVariant.Body)
+            text = stringResource(R.string.sign_up),
+            style = typography(TextVariant.Heading2),
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
     }
 }
 
 @Composable
-private fun PasswordField(password: String, onValueChange: (String) -> Unit) {
-    TextField(
-        modifier = Modifier
-            .textFieldDefault()
-            .testTag(TestTags.Inputs.SIGN_UP_PASSWORD),
-        type = TextFieldType.Password,
-        value = password,
-        onValueChange = onValueChange
-    ) {
-        Text(
-            stringResource(R.string.password_label),
-            style = typography(TextVariant.Body)
-        )
+private fun EmailField() {
+    val context = LocalContext.current
+    val formState =LocalFormState.current
+    Row(Modifier.fillMaxWidth()) {
+        TextField(
+            modifier = Modifier
+                .textFieldDefault()
+                .testTag(TestTags.Inputs.SIGN_UP_EMAIL),
+            value = formState.email.value,
+            isError = formState.emailError.value != null,
+            supportingText = {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = formState.emailError.value ?: "",
+                    color = MaterialTheme.colorScheme.error
+                )
+            },
+            type = TextFieldType.Default,
+            onValueChange = {
+                when {
+                    isValidEmail(it) || it.isEmpty() -> formState.emailError.value = null
+                    !isValidEmail(it) -> formState.emailError.value =
+                        context.getString(R.string.error_invalid_email)
+                }
+                formState.email.value = it
+            }
+        ) {
+            Text(
+                stringResource(R.string.email_label),
+                style = typography(TextVariant.Body)
+            )
+        }
     }
 }
 
 @Composable
-fun SignUpButton(email: String, password: String) {
+private fun PasswordField() {
+    val context = LocalContext.current
+    val formState =LocalFormState.current
+    Row(Modifier.fillMaxWidth()) {
+        TextField(
+            modifier = Modifier
+                .textFieldDefault()
+                .testTag(TestTags.Inputs.SIGN_UP_PASSWORD),
+            type = TextFieldType.Password,
+            isError = formState.passwordError.value != null,
+            supportingText = {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = formState.passwordError.value ?: "",
+                    color = MaterialTheme.colorScheme.error
+                )
+            },
+            value = formState.password.value,
+            onValueChange = {
+                formState.password.value = it
+                when {
+                    !isValidPassword(it) -> formState.passwordError.value =
+                        context.getString(R.string.error_invalid_password)
+
+                    else -> formState.passwordError.value = null
+                }
+            }
+        ) {
+            Text(
+                stringResource(R.string.password_label),
+                style = typography(TextVariant.Body)
+            )
+        }
+    }
+}
+
+@Composable
+fun SignUpButton() {
     val scope = rememberCoroutineScope()
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
+    val (email, password, emailError, passwordError) = LocalFormState.current
     Button(
-        onClick = { scope.launch { authSessionModel.signUp(email, password) } },
         modifier = Modifier
             .buttonDefault()
-            .fillMaxWidth(),
-        type = ButtonType.Primary
+            .fillMaxWidth()
+            .testTag(TestTags.Buttons.SIGN_UP_SUBMIT),
+        type = ButtonType.Primary,
+        enabled = (
+            email.value.isNotEmpty() &&
+                password.value.isNotEmpty() &&
+                isValidPassword(password.value)
+            ),
+        onClick = {
+            scope.launch {
+                val error = authSessionModel.signUp(email.value, password.value)
+                when (error) {
+                    null -> {}
+                    is UsernameExistsException -> {
+                        passwordError.value = null
+                        emailError.value = error.cause?.localizedMessage
+                    }
+
+                    else -> emailError.value = error.cause?.localizedMessage
+                }
+            }
+        },
     ) {
         Text(
             stringResource(R.string.sign_up),

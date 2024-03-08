@@ -21,7 +21,7 @@ class MainApplication : Application() {
             Amplify.addPlugin(AWSApiPlugin())
             Amplify.configure(this)
         } catch (error: AmplifyException) {
-            Log.e(tag, "Could not initialize Amplify", error)
+            Log.e(tag, "Could not initialize Amplify", error) // NON-NLS
         }
     }
 }

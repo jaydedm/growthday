@@ -14,7 +14,7 @@
   <string name="notifications_label">Notifications</string>
   <string name="profile_label">Profil</string>
   <string name="sign_in">Se connecter</string>
-  <string name="forgot_password">Mot de passe oublié ?</string>
+  <string name="forgot_password">Vous avez oublié votre mot de passe ?</string>
   <string name="password_label">Mot de passe</string>
   <string name="email_label">E-mail</string>
   <string name="sign_in_title">Bienvenue ! Veuillez vous connecter.</string>
@@ -37,4 +37,20 @@
   <string name="continue_with_facebook">Continuer avec Facebook</string>
   <string name="new_to_growthday">"Nouveau sur GrowthDay? "</string>
   <string name="start_free_trial">Commencez votre essai gratuit</string>
+  <string name="error_passwords_do_not_match">Les mots de passe ne correspondent pas</string>
+  <string name="password_change_success">Votre mot de passe a été modifié</string>
+  <string name="continue_to_app">Continuez sur l\'application</string>
+  <string name="enter_confirmation_code">Entrez le code à 6 chiffres</string>
+  <string name="error_confirmation_code_too_short">Le code de confirmation est trop court</string>
+  <string name="confirmation_code_label">Code à 6 chiffres</string>
+  <string name="resend_code">Envoyez Code à nouveau</string>
+  <string name="confirm_password">Confirmez le mot de passe</string>
+  <string name="next">Continuer</string>
+  <string name="reset_password_footer_text">Il est également possible que l\'e-mail arrive dans votre dossier spam. Si vous rencontrez toujours des problèmes pour accéder à votre compte, veuillez contacter</string>
+  <string name="back_nav_content_desc">Retourner</string>
+  <string name="check_email_for_code">Vérifiez %1$s pour un code de vérification.</string>
+  <string name="forgot_password_subtitle">Ne t\'inquiète pas, ça arrive. Dites-nous simplement votre adresse e-mail et nous lui enverrons un code de vérification.</string>
+  <string name="already_have_a_code">Vous avez déjà un code ?</string>
+  <string name="back_to_sign_in">Retour à la connexion</string>
+    <string name="change">" Changement"</string>
 </resources>

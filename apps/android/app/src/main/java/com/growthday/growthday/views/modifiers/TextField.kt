@@ -34,6 +34,8 @@ import com.growthday.growthday.utils.TestTags
 fun TextField(
     modifier: Modifier,
     type: TextFieldType,
+    isError: Boolean = false,
+    supportingText: @Composable () -> Unit = {},
     value: String,
     onValueChange: (String) -> Unit,
     label: @Composable () -> Unit,
@@ -53,6 +55,8 @@ fun TextField(
         colors = style.colors,
         keyboardOptions = style.keyboardOptions,
         label = label,
+        supportingText = supportingText,
+        isError = isError,
         trailingIcon = style.trailingIcon,
     )
 }

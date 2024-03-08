@@ -22,7 +22,6 @@ import com.growthday.growthday.utils.TestTags
 fun DashboardScreen() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val userId = authSessionModel.userId.observeAsState()
-
     Box(
         modifier = Modifier
             .fillMaxSize()

@@ -14,7 +14,7 @@
   <string name="notifications_label">Notificaciones</string>
   <string name="profile_label">Perfil</string>
   <string name="sign_in">Iniciar Sesión</string>
-  <string name="forgot_password">¿Olvidaste la contraseña?</string>
+  <string name="forgot_password">¿Olvidaste tu contraseña?</string>
   <string name="password_label">Contraseña</string>
   <string name="email_label">Correo Electrónico</string>
   <string name="sign_in_title">¡Bienvenido! Por favor, inicia sesión.</string>
@@ -37,4 +37,20 @@
   <string name="continue_with_facebook">Continuar con Facebook</string>
   <string name="new_to_growthday">"¿Nuevo en GrowthDay? "</string>
   <string name="start_free_trial">Comienza tu prueba gratuita</string>
+  <string name="error_passwords_do_not_match">Las contraseñas no coinciden</string>
+  <string name="password_change_success">Su contraseña ha sido modificada</string>
+  <string name="continue_to_app">Continúe con la aplicación</string>
+  <string name="enter_confirmation_code">Introduzca el código de 6 dígitos</string>
+  <string name="error_confirmation_code_too_short">El código de confirmación es demasiado corto</string>
+  <string name="confirmation_code_label">Código de 6 dígitos</string>
+  <string name="resend_code">Enviar Código De nuevo</string>
+  <string name="confirm_password">confirmar Contraseña</string>
+  <string name="next">Continuar</string>
+  <string name="reset_password_footer_text">También es posible que el correo electrónico llegue a su carpeta de spam. Si aún tiene problemas para acceder a su cuenta, comuníquese con</string>
+  <string name="back_nav_content_desc">Regresar</string>
+  <string name="check_email_for_code">Busca en %1$s un código de verificación.</string>
+  <string name="forgot_password_subtitle">No te preocupes, sucede. Simplemente díganos su dirección de correo electrónico y le enviaremos un código de verificación.</string>
+  <string name="already_have_a_code">¿Ya tienes un código?</string>
+    <string name="back_to_sign_in">Volver para iniciar sesión</string>
+    <string name="change">" Cambiar"</string>
 </resources>

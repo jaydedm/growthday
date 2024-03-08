@@ -1,19 +1,14 @@
 package com.growthday.growthday.navigation
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.MutableLiveData
 import com.growthday.growthday.LocalAuthSession
+import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.styles.GrowthDayTheme
 import com.growthday.growthday.utils.TestTags
 import io.mockk.every
 import io.mockk.mockk
@@ -38,11 +33,13 @@ class AuthenticatedStackTest {
     fun shouldNavigateToDashboard() {
         // Arrange
         composeTestRule.setContent {
-            MockMainAppNavigator()
+            MockAuthenticatedStack()
         }
 
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}dashboard").performClick()
+        composeTestRule
+            .onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}dashboard")
+            .performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.DASHBOARD).assertIsDisplayed()
@@ -52,11 +49,13 @@ class AuthenticatedStackTest {
     fun shouldNavigateToJournal() {
         // Arrange
         composeTestRule.setContent {
-            MockMainAppNavigator()
+            MockAuthenticatedStack()
         }
 
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}journal").performClick()
+        composeTestRule
+            .onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}journal")
+            .performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.JOURNAL).assertIsDisplayed()
@@ -66,11 +65,13 @@ class AuthenticatedStackTest {
     fun shouldNavigateToLearn() {
         // Arrange
         composeTestRule.setContent {
-            MockMainAppNavigator()
+            MockAuthenticatedStack()
         }
 
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}learn").performClick()
+        composeTestRule
+            .onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}learn")
+            .performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.LEARN).assertIsDisplayed()
@@ -80,10 +81,12 @@ class AuthenticatedStackTest {
     fun shouldNavigateToSearch() {
         // Arrange
         composeTestRule.setContent {
-            MockMainAppNavigator()
+            MockAuthenticatedStack()
         }
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}search").performClick()
+        composeTestRule
+            .onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}search")
+            .performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SEARCH).assertIsDisplayed()
@@ -93,26 +96,22 @@ class AuthenticatedStackTest {
     fun shouldNavigateToMenu() {
         // Arrange
         composeTestRule.setContent {
-            MockMainAppNavigator()
+            MockAuthenticatedStack()
         }
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}menu").performClick()
+        composeTestRule
+            .onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}menu")
+            .performClick()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.MENU).assertIsDisplayed()
     }
 
     @Composable
-    fun MockMainAppNavigator() {
-        GrowthDayTheme {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                CompositionLocalProvider(LocalAuthSession provides mockAuthSessionModel) {
-                    AuthenticatedStack()
-                }
-            }
+    private fun MockAuthenticatedStack() {
+        val providers = listOf(LocalAuthSession provides mockAuthSessionModel)
+        MockWithThemeAndProviders(providers) {
+            AuthenticatedStack()
         }
     }
 }

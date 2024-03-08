@@ -8,7 +8,14 @@ import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
+import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
+import com.amplifyframework.auth.cognito.exceptions.service.InvalidAccountTypeException
+import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
+import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.amplifyframework.auth.cognito.exceptions.service.LimitExceededException
+import com.amplifyframework.auth.exceptions.InvalidStateException
 import com.amplifyframework.auth.options.AuthSignUpOptions
+import com.amplifyframework.auth.result.AuthResetPasswordResult
 import com.amplifyframework.auth.result.AuthSignInResult
 import com.amplifyframework.auth.result.AuthSignOutResult
 import com.amplifyframework.auth.result.AuthSignUpResult
@@ -17,14 +24,19 @@ import com.amplifyframework.kotlin.core.Amplify
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
 import io.mockk.mockkStatic
+import io.mockk.runs
 import io.mockk.verify
 import junit.framework.Assert.assertEquals
+import junit.framework.Assert.assertNotNull
+import junit.framework.Assert.assertNull
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.mockito.ArgumentMatchers.anyString
 
 class AuthSessionModelTest {
 
@@ -125,31 +137,34 @@ class AuthSessionModelTest {
         val mockUser = mockk<AuthUser> {
             every { userId } returns testUserId
         }
-        coEvery { mockAuth.signIn(email, password) } returns mockSignInResult
+        coEvery { mockAuth.signIn(any(), any()) } returns mockSignInResult
         coEvery { mockAuth.getCurrentUser() } returns mockUser
 
         // Act
-        authSessionModel.signIn(email, password)
+        val error = authSessionModel.signIn(email, password)
 
         // Assert
+        assertEquals(null, error)
         assertEquals(AuthStatus.SIGNED_IN, authSessionModel.authStatus.value)
         coVerify(exactly = 1) { mockAuth.getCurrentUser() }
         assertEquals(testUserId, authSessionModel.userId.value)
     }
 
     @Test
-    fun `signIn with invalid credentials sets authStatus to SIGNED_OUT`(): Unit = runBlocking {
+    fun `signIn with invalid credentials throws error and sets authStatus to SIGNED_OUT`(): Unit = runBlocking {
         // Arrange
         mockInitialize()
-        val mockSignInResult = mockk<AuthSignInResult> {
-            every { isSignedIn } returns false
-        }
-        coEvery { mockAuth.signIn(null, null) } returns mockSignInResult
+
+        coEvery { mockAuth.signIn(any(), any()) } throws InvalidPasswordException(
+            cause = Throwable("Invalid username or password")
+        )
 
         // Act
-        authSessionModel.signIn("notAnEmail", "short")
+        val error = authSessionModel.signIn("notauser@gmail.com", "test1234%")
 
         // Assert
+        assertNotNull(error)
+        assertEquals("Invalid username or password", error?.cause?.localizedMessage)
         assertEquals(AuthStatus.SIGNED_OUT, authSessionModel.authStatus.value)
         coVerify(exactly = 0) { mockAuth.getCurrentUser() }
         assertEquals(null, authSessionModel.userId.value)
@@ -159,15 +174,16 @@ class AuthSessionModelTest {
     fun `signIn error does not update authStatus and logs error`(): Unit = runBlocking {
         // Arrange
         mockInitialize()
-        coEvery { mockAuth.signIn(any(), any()) } throws AuthException(
-            "Test exception",
-            "Recovery Suggestion"
+        coEvery { mockAuth.signIn(any(), any()) } throws InvalidParameterException(
+            cause = Throwable("One or more parameters are invalid (email, password)")
         )
 
         // Act
-        authSessionModel.signIn("notAnEmail", "short")
+        val error = authSessionModel.signIn("email", "password")
 
         // Assert
+        assertNotNull(error)
+        assertEquals("One or more parameters are invalid (email, password)", error?.cause?.localizedMessage)
         assertEquals(AuthStatus.SIGNED_OUT, authSessionModel.authStatus.value)
         coVerify(exactly = 0) { mockAuth.getCurrentUser() }
         assertEquals(null, authSessionModel.userId.value)
@@ -175,7 +191,7 @@ class AuthSessionModelTest {
     }
 
     @Test
-    fun `signUp is called with the correct sign up options and logs user in if successful`(): Unit =
+    fun `auth signUp is called with the correct sign up options and logs user in if successful`(): Unit =
         runBlocking {
             // Arrange
             mockInitialize()
@@ -192,9 +208,10 @@ class AuthSessionModelTest {
             coEvery { mockAuth.signIn(any(), any()) } returns mockSignInResult
             coEvery { mockAuth.getCurrentUser() } returns mockUser
             // Act
-            authSessionModel.signUp(email, password)
+            val error = authSessionModel.signUp(email, password)
 
             // Assert
+            assertNull(error)
             coVerify { mockAuth.signUp(email, password, mockSignupOptions) }
             coVerify(exactly = 1) { mockAuth.signIn(email, password) }
             assertEquals(AuthStatus.SIGNED_IN, authSessionModel.authStatus.value)
@@ -218,16 +235,18 @@ class AuthSessionModelTest {
     @Test
     fun `signUp does not sign user in and logs error if one occurs`(): Unit = runBlocking {
         // Arrange
-        mockInitialize()
-        coEvery { mockAuth.signUp(any(), any(), any()) } throws AuthException(
-            "Test exception",
-            "Recovery Suggestion"
+        coEvery { mockAuth.signUp(any(), any(), any()) } throws InvalidParameterException(
+            cause = Throwable("Invalid parameter: username")
         )
 
+        mockInitialize()
+
         // Act
-        authSessionModel.signUp(email, password)
+        val error = authSessionModel.signUp(email, password)
 
         // Assert
+        assertNotNull(error)
+        assertEquals("Invalid parameter: username", error?.cause?.localizedMessage)
         coVerify(exactly = 0) { mockAuth.signIn(any(), any()) }
         assertEquals(AuthStatus.SIGNED_OUT, authSessionModel.authStatus.value)
         assertEquals(null, authSessionModel.userId.value)
@@ -246,6 +265,63 @@ class AuthSessionModelTest {
         coVerify(exactly = 1) { mockAuth.signOut() }
         assertEquals(null, authSessionModel.userId.value)
         assertEquals(AuthStatus.SIGNED_OUT, authSessionModel.authStatus.value)
+    }
+
+    @Test
+    fun `sendVerificationCode returns null if Auth resetPassword did not throw an error`(): Unit = runBlocking {
+        // Arrange
+        coEvery { mockAuth.resetPassword(any(), any()) } returns mockk<AuthResetPasswordResult>()
+
+        // Act
+        val result = authSessionModel.sendVerificationCode("test@gmail.com")
+
+        // Assert
+        coVerify(exactly = 1) { mockAuth.resetPassword("test@gmail.com") }
+        assertEquals(null, result)
+    }
+
+    @Test
+    fun `sendVerificationCode returns error if one is thrown`(): Unit = runBlocking {
+        // Arrange
+        coEvery { mockAuth.resetPassword(any(), any()) } throws InvalidStateException(
+            cause = Throwable("User does not exist")
+        )
+
+        // Act
+        val error = authSessionModel.sendVerificationCode("test@gmail.com")
+
+        // Assert
+        assertNotNull(error)
+        assertEquals("User does not exist", error?.cause?.localizedMessage)
+        verify { Log.e(any(), match { it.contains("Password reset failed:") }) }
+    }
+
+    @Test
+    fun `confirmResetPassword returns null if no error is thrown`(): Unit = runBlocking {
+        // Arrange
+        coEvery { mockAuth.confirmResetPassword(any(), any(), any()) } just runs
+
+        // Act
+        val error = authSessionModel.confirmResetPassword("test@gmail.com", "newPassword1$", "111111")
+
+        // Assert
+        assertNull(error)
+    }
+
+    @Test
+    fun `confirmPassword logs and returns error if one is thrown`(): Unit = runBlocking {
+        // Arrange
+        coEvery { mockAuth.confirmResetPassword(any(), any(), any()) } throws CodeExpiredException(
+            cause = Throwable("This verification code is no longer valid")
+        )
+
+        // Act
+        val error = authSessionModel.confirmResetPassword("test@gmail.com", "newPassword1$", "111111")
+
+        // Assert
+        assertNotNull(error)
+        assertEquals("This verification code is no longer valid", error?.cause?.localizedMessage)
+        verify { Log.e(any(), match { it.contains("Failed to confirm password reset:") }) }
     }
 
     private suspend fun mockInitialize() {

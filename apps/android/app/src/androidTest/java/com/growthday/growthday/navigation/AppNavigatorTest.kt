@@ -1,11 +1,6 @@
 package com.growthday.growthday.navigation
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -13,9 +8,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
 import com.growthday.growthday.LocalAuthSession
+import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.styles.GrowthDayTheme
 import com.growthday.growthday.utils.TestTags
 import io.mockk.coEvery
 import io.mockk.every
@@ -83,6 +78,7 @@ class AppNavigatorTest {
 
         coEvery { mockAuthSessionModel.signIn(any(), any()) } coAnswers {
             mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
+            null
         }
 
         composeTestRule.setContent {
@@ -127,15 +123,9 @@ class AppNavigatorTest {
 
     @Composable
     private fun MockAppNavigator() {
-        GrowthDayTheme {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                CompositionLocalProvider(LocalAuthSession provides mockAuthSessionModel) {
-                    AppNavigator()
-                }
-            }
+        val providers = listOf(LocalAuthSession provides mockAuthSessionModel)
+        MockWithThemeAndProviders(providers) {
+            AppNavigator()
         }
     }
 }

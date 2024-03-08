@@ -1,12 +1,11 @@
 package com.growthday.growthday.screens
 
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,133 +16,190 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.navigation.Destination
 import com.growthday.growthday.navigation.LocalUnauthNavController
+import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.isValidEmail
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
+import com.growthday.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.growthday.views.modifiers.TextField
 import com.growthday.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
 import com.growthday.growthday.views.modifiers.TextFieldType
 import kotlinx.coroutines.launch
 
+private data class SignInState(
+    val email: MutableState<String> = mutableStateOf(""),
+    val password: MutableState<String> = mutableStateOf(""),
+    val emailError: MutableState<String?> = mutableStateOf(null),
+    val passwordError: MutableState<String?> = mutableStateOf(null)
+)
+
+private val LocalFormState = compositionLocalOf { SignInState() }
+
 @Composable
-// TODO: Validate all fields
-// TODO: Error messages
 // TODO: enable scroll on landscape view
 fun SignInScreen() {
-    val focusManager = LocalFocusManager.current
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .pointerInput(Unit) {
-                detectTapGestures(onTap = { focusManager.clearFocus() })
-            }
+            .screenDefault()
             .testTag(TestTags.Screens.SIGN_IN),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 16.dp),
+                .fillMaxHeight(),
         ) {
+            Spacer(Modifier.padding(vertical = 40.dp))
             SignInTitle()
-            EmailField(email) { email = it }
-            PasswordField(password) { password = it }
-            ForgotPasswordButton()
-            LogInButton(email, password)
-            SsoDivider()
-            SsoButton(
-                iconId = R.drawable.ic_sso_google,
-                buttonTextId = R.string.continue_with_google
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            SsoButton(
-                iconId = R.drawable.ic_sso_facebook,
-                buttonTextId = R.string.continue_with_facebook
-            )
+            SignInForm()
         }
-        FreeTrialButton(modifier = Modifier.align(Alignment.BottomCenter))
+        Row(
+            modifier = Modifier.align(Alignment.BottomCenter)
+        ) {
+            FreeTrialButton()
+        }
     }
 }
 
 @Composable
-private fun SignInTitle() {
-    Text(
-        text = stringResource(R.string.sign_in_title),
-        style = typography(TextVariant.Heading2),
-        modifier = Modifier.padding(horizontal = 16.dp)
+private fun SignInForm() {
+    CompositionLocalProvider(
+        LocalFormState provides remember {
+            SignInState()
+        }
+    ) {
+        EmailField()
+        PasswordField()
+        ForgotPasswordButton()
+        LogInButton()
+    }
+    SsoDivider()
+    SsoButton(
+        iconId = R.drawable.ic_sso_google,
+        buttonTextId = R.string.continue_with_google
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    SsoButton(
+        iconId = R.drawable.ic_sso_facebook,
+        buttonTextId = R.string.continue_with_facebook
     )
 }
 
 @Composable
-private fun EmailField(email: String, onValueChange: (String) -> Unit) {
-    TextField(
-        value = email,
-        onValueChange = onValueChange,
-        type = TextFieldType.Default,
-        modifier = Modifier
-            .textFieldDefault()
-            .testTag(TestTags.Inputs.SIGN_IN_EMAIL)
+private fun SignInTitle() {
+    Row(
+        Modifier.fillMaxWidth()
     ) {
         Text(
-            stringResource(R.string.email_label),
-            style = typography(TextVariant.Body)
+            text = stringResource(R.string.sign_in_title),
+            style = typography(TextVariant.Heading2),
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
     }
 }
 
 @Composable
-private fun PasswordField(password: String, onValueChange: (String) -> Unit) {
-    TextField(
-        value = password,
-        onValueChange = onValueChange,
-        type = TextFieldType.Password,
-        modifier = Modifier
-            .textFieldDefault()
-            .testTag(TestTags.Inputs.SIGN_IN_PASSWORD)
-    ) {
-        Text(
-            stringResource(R.string.password_label),
-            style = typography(TextVariant.Body)
-        )
+private fun EmailField() {
+    val context = LocalContext.current
+    val formState = LocalFormState.current
+    Row(Modifier.fillMaxWidth()) {
+        TextField(
+            modifier = Modifier
+                .textFieldDefault()
+                .testTag(TestTags.Inputs.SIGN_IN_EMAIL),
+            type = TextFieldType.Default,
+            value = formState.email.value,
+            isError = formState.emailError.value != null,
+            supportingText = {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = formState.emailError.value ?: "",
+                    color = MaterialTheme.colorScheme.error
+                )
+            },
+            onValueChange = {
+                formState.email.value = (it)
+                when {
+                    isValidEmail(it) || it.isEmpty() -> formState.emailError.value = null
+                    !isValidEmail(it) -> formState.emailError.value =
+                        context.getString(R.string.error_invalid_email)
+                }
+            },
+        ) {
+            Text(
+                stringResource(R.string.email_label),
+                style = typography(TextVariant.Body)
+            )
+        }
+    }
+}
+
+@Composable
+private fun PasswordField() {
+    val formState = LocalFormState.current
+    Row(Modifier.fillMaxWidth()) {
+        TextField(
+            modifier = Modifier
+                .textFieldDefault()
+                .testTag(TestTags.Inputs.SIGN_IN_PASSWORD),
+            isError = formState.passwordError.value != null,
+            supportingText = {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = formState.passwordError.value ?: "",
+                    color = MaterialTheme.colorScheme.error
+                )
+            },
+            type = TextFieldType.Password,
+            value = formState.password.value,
+            onValueChange = { formState.password.value = it },
+        ) {
+            Text(
+                stringResource(R.string.password_label),
+                style = typography(TextVariant.Body)
+            )
+        }
     }
 }
 
 @Composable
 private fun ForgotPasswordButton() {
+    val navController = LocalUnauthNavController.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.End
     ) {
         Button(
-            modifier = Modifier.buttonDefault(),
+            modifier = Modifier
+                .buttonDefault()
+                .testTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON),
             type = ButtonType.Ghost,
-            onClick = { /*TODO*/ }
+            onClick = { navController.navigate("forgotPasswordStack") }
         ) {
             Text(
                 text = stringResource(R.string.forgot_password),
@@ -154,7 +210,8 @@ private fun ForgotPasswordButton() {
 }
 
 @Composable
-private fun LogInButton(email: String, password: String) {
+private fun LogInButton() {
+    val (email, password, emailError, passwordError) = LocalFormState.current
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val scope = rememberCoroutineScope()
     Button(
@@ -162,8 +219,27 @@ private fun LogInButton(email: String, password: String) {
             .buttonDefault()
             .fillMaxWidth()
             .testTag(TestTags.Buttons.SIGN_IN_BUTTON),
+        enabled = (
+            email.value.isNotBlank() &&
+                password.value.isNotBlank()
+            ),
         type = ButtonType.Primary,
-        onClick = { scope.launch { authSessionModel.signIn(email, password) } },
+        onClick = {
+            scope.launch {
+                val error = authSessionModel.signIn(email.value, password.value)
+                when (error) {
+                    null -> {
+                        emailError.value = null
+                        passwordError.value = null
+                    }
+
+                    is InvalidPasswordException -> passwordError.value =
+                        error.cause?.localizedMessage
+
+                    else -> emailError.value = error.cause?.localizedMessage
+                }
+            }
+        },
     ) {
         Text(
             text = stringResource(id = R.string.sign_in_title),
@@ -177,7 +253,7 @@ private fun SsoDivider() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 30.dp),
+            .padding(horizontal = 24.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Divider(
@@ -235,8 +311,8 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .buttonDefault()
                 .testTag(TestTags.Buttons.FREE_TRIAL_BUTTON),
-            onClick = { navController.navigate(Destination.SignUp.route) },
-            type = ButtonType.Ghost
+            type = ButtonType.Ghost,
+            onClick = { navController.navigate(Screen.SignUp.route) },
         ) {
             Text(
                 text = stringResource(R.string.new_to_growthday),

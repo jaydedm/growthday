@@ -14,7 +14,7 @@ val provider = GoogleFont.Provider(
     certificates = R.array.com_google_android_gms_fonts_certs
 )
 
-val fontName = GoogleFont("Inter")
+val fontName = GoogleFont("Inter") // NON-NLS
 
 val fontFamily = FontFamily(
     Font(

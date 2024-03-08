@@ -14,7 +14,7 @@
   <string name="notifications_label">Notifications</string>
   <string name="profile_label">Profile</string>
   <string name="sign_in">Sign In</string>
-  <string name="forgot_password">Forgot Password?</string>
+  <string name="forgot_password">Forgot your password?</string>
   <string name="password_label">Password</string>
   <string name="email_label">Email Address</string>
   <string name="sign_in_title">Log in</string>
@@ -37,4 +37,20 @@
   <string name="continue_with_facebook">Continue with Facebook</string>
   <string name="new_to_growthday">"New to GrowthDay? "</string>
   <string name="start_free_trial">Start your free trial</string>
+  <string name="error_passwords_do_not_match">Passwords do not match</string>
+  <string name="password_change_success">Your password has been changed</string>
+  <string name="continue_to_app">Continue to App</string>
+  <string name="enter_confirmation_code">Enter the 6-digit code</string>
+  <string name="error_confirmation_code_too_short">Confirmation code is too short</string>
+  <string name="confirmation_code_label">6-digit code</string>
+  <string name="resend_code">Resend Code</string>
+  <string name="confirm_password">Confirm Password</string>
+  <string name="next">Next</string>
+  <string name="reset_password_footer_text">"It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to "</string>
+  <string name="back_nav_content_desc">Go back</string>
+  <string name="check_email_for_code">Check %1$s for a verification code.</string>
+  <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
+  <string name="already_have_a_code">Already have a code?</string>
+  <string name="back_to_sign_in">Back to Sign in</string>
+    <string name="change">" Change"</string>
 </resources>

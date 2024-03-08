@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "GrowthDay"
-include(":app")
+include(":app") // NON-NLS
