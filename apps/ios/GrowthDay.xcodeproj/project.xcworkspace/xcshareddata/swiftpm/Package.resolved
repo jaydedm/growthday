@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/aws-amplify/amplify-swift",
       "state" : {
-        "revision" : "dc864062192b57f61a96b86a423181d73dbbfedf",
-        "version" : "2.27.0"
+        "revision" : "30728eb1fa3af4721d70ae5717ccc22ba11c4195",
+        "version" : "2.27.1"
       }
     },
     {
