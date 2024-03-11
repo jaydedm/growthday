@@ -37,27 +37,35 @@ export default function SignInCard() {
   const analytics = useRudderStackAnalytics();
 
   const handleLangChange = (event: SelectChangeEvent) => {
-    analytics?.track('Language Changed');
+    analytics?.track('Click', {
+      id: "lang-select",
+      type: "BUTTON",
+      parent_id: "Sign In Page",
+      title: t('sign-in', 'sign-in-button')
+    });
     router.push(`/${event.target.value}/sign-in`);
   };
 
   const handleSignIn = async () => {
     try {
+      
+      analytics?.track('Click', {
+        id: "sign-in-button",
+        type: "BUTTON",
+        parent_id: "Sign In Page",
+        title: t('sign-in', 'sign-in-button') // TODO: Force en-US after i18n lands
+      });
+      
       setSnackbarOpen(false);
       setSnackbarMessage('');
       const { isSignedIn } = await signIn({
         username: email,
         password,
       });
+
       if (isSignedIn) {
-        const { signInDetails, userId } = await getCurrentUser();
-        analytics?.track('Sign In', { userId });
-        analytics?.identify(userId,
-          {
-            email: signInDetails?.loginId
-          },
-          { anonymousId: analytics.getAnonymousId() }
-        );
+        const { userId } = await getCurrentUser();
+        analytics?.identify(userId);
         router.push('/');
       } else {
         throw new Error('login failed');
@@ -105,9 +113,43 @@ export default function SignInCard() {
 
   useEffect(() => {
     if(analytics) {
-      console.log('sending sign in')
       try {
         analytics.page('Sign In');
+
+        analytics.track('Element Visible', {
+          id: 'email-input',
+          type: 'TEXT',
+          parent_id: 'Sign In Page',
+          title: t('sign-in', 'email-placeholder') // TODO: Force en-US after i18n lands
+        });
+
+        analytics.track('Element Visible', {
+          id: 'password-input',
+          type: 'TEXT',
+          parent_id: 'Sign In Page',
+          title: t('sign-in', 'password-placeholder') // TODO: Force en-US after i18n lands
+        });
+
+        analytics.track('Element Visible', {
+          id: 'sign-in-button',
+          type: 'BUTTON',
+          parent_id: 'Sign In Page',
+          title: t('sign-in', 'sign-in-button') // TODO: Force en-US after i18n lands
+        });
+
+        analytics.track('Element Visible', {
+          id: 'google-sign-in-button',
+          type: 'BUTTON',
+          parent_id: 'Sign In Page',
+          title: t('sign-in', 'google-sign-in-button') // TODO: Force en-US after i18n lands
+        });
+
+        analytics.track('Element Visible', {
+          id: 'facebook-sign-in-button',
+          type: 'BUTTON',
+          parent_id: 'Sign In Page',
+          title: t('sign-in', 'facebook-sign-in-button') // TODO: Force en-US after i18n lands
+        });
       } catch (e) {
         console.log(e);
       } 
@@ -210,6 +252,7 @@ export default function SignInCard() {
           </Typography>
 
           <Button
+            id="sign-in-button"
             data-testid="sign-in-button"
             variant='contained'
             size='large'
@@ -221,7 +264,7 @@ export default function SignInCard() {
             }}
             onClick={handleSignIn}
           >
-            {t('sign-in', 'login-button')}
+            {t('sign-in', 'sign-in-button')}
           </Button>
 
           <Stack direction='row' spacing={1} sx={{ my: 3 }}>
@@ -238,6 +281,8 @@ export default function SignInCard() {
           </Stack>
 
           <Button
+            data-testid='google-sign-in-button'
+            id="google-sign-in-button"
             variant='outlined'
             size='large'
             sx={{
@@ -249,11 +294,21 @@ export default function SignInCard() {
               borderRadius: '25px',
             }}
             startIcon={<GoogleIcon color='primary' />}
+            onClick={() => {
+              analytics?.track('Click', {
+                id: "google-sign-in-button",
+                type: "BUTTON",
+                parent_id: "Sign In Page",
+                title: t('sign-in', 'google-sign-in-button')
+              });
+            }}
           >
-            {t('sign-in', 'google-button')}
+            {t('sign-in', 'google-sign-in-button')}
           </Button>
 
           <Button
+            data-testid='facebook-sign-in-button'
+            id="facebook-sign-in-button"
             variant='outlined'
             size='large'
             sx={{
@@ -265,8 +320,16 @@ export default function SignInCard() {
               borderRadius: '25px',
             }}
             startIcon={<FacebookIcon color='primary' />}
+            onClick={() => {
+              analytics?.track('Click', {
+                id: "facebook-sign-in-button",
+                type: "BUTTON",
+                parent_id: "Sign In Page",
+                title: t('sign-in', 'facebook-sign-in-button')
+              });
+            }}
           >
-            {t('sign-in', 'facebook-button')}
+            {t('sign-in', 'facebook-sign-in-button')}
           </Button>
         </Box>
         <Box
@@ -290,14 +353,15 @@ export default function SignInCard() {
           </Typography>
           <FormControl variant='standard' sx={{ m: 1 }}>
             <Select
+              data-testid='lang-select'
+              id='lang-select'
               sx={{
                 fontWeight: '300',
                 fontSize: '0.7em',
               }}
               disableUnderline
-              id='lang-select'
               value={lang}
-              label='lang'
+              label={t('sign-in', 'language-dropdown-label')}
               onChange={handleLangChange}
             >
               <MenuItem value={'en-US'}>

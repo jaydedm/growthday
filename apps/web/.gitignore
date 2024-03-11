@@ -5,6 +5,9 @@ src/ui-components
 src/graphql
 amplify/backend
 
+# development logs
+/logs
+
 # dependencies
 /node_modules
 /.pnp
