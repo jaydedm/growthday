@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GrowthDay Web Client
 
-## Getting Started
+Welcome to GrowthDay's Web Client repository. This project is bootstrapped with Next.js, enriched with an ecosystem of advanced tools and services to provide a fast, scalable, and SEO-friendly user experience.
 
-First, run the development server:
+## 🚀 Technologies
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js with App Router**: Offers a robust framework for our web application, providing efficient routing and server-side rendering capabilities.
+- **Material-UI (MUI)**: A UI framework that empowers us to design a visually stunning and intuitive interface.
+- **Zustand**: Simplifies state management with an easy-to-use API, ensuring our app's state is managed effectively across components.
+- **AWS Amplify**: Facilitates deployment, API interactions via GraphQL, and user authentication.
+- [**Lingui.js with custom Next.js integration**](./docs/i18n.md): Handles internationalization, making the platform accessible to a global audience.
+- **AWS Translate**: Automates the translation process for our locales, ensuring content is available in multiple languages.
+- **RudderStack**: Provides analytics solutions to gain insights into user interactions and platform performance.
+
+## 🚴 Getting Started
+
+To contribute to the GrowthDay Web Platform, start by cloning the repository and setting up your local development environment:
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/GrowthDay/client.git
+   ```
+   
+2. **Install dependencies**:
+   ```bash
+   cd client/web
+   npm install
+   ```
+   
+3. **Run the development servery**:
+   ```bash
+   npm run dev
+   ```
+
+Open http://localhost:3000 to view it in your browser. The page will auto-reload if you make edits.
+
+## 🌍 Environment Variables
+
+To ensure the application runs correctly in your local development environment, you'll need to set the following environment variables in a `.env` file:
+
+```plaintext
+APP_URL=http://localhost:3000
+AWS_REGION=us-east-1
+
+# Please add the AWS profile here
+AWS_PROFILE= 
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Available Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Our `package.json` includes several scripts to assist with development, testing, and deployment:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- **`npm run dev`**: Starts the Next.js development server, allowing for live reloading and a dynamic development experience.
+- **`npm run build`**: Builds the production version of the application, optimizing it for deployment.
+- **`npm run start`**: Runs the built application in production mode.
+- **`npm run lint`**: Executes Next.js's built-in linter to catch and fix stylistic and logical errors in the codebase.
+- **`npm run e2e`**: Launches end-to-end tests using Playwright to ensure the application behaves as expected across different browsers and scenarios.
+- **`npm run extract`**: Extracts messages for internationalization from the codebase using Lingui.js, preparing them for translation.
+- **`npm run extract:clean`**: Similar to `npm run extract` but also cleans up obselete messages
+- **`npm run translate`**: Utilizes a custom script alongside AWS Translate to automatically translate the extracted messages, streamlining the localization process.
