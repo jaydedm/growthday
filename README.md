@@ -162,6 +162,7 @@ appsync-app-id // from `apps/backend` stack
 appsync-endpoint // from `apps/backend` stack
 ```
 
+
 #### Env variables used
 
 ```
