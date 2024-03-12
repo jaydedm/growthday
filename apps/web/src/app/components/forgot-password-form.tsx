@@ -25,7 +25,7 @@ import {
 } from 'aws-amplify/auth';
 import Link from 'next/link';
 
-export default function ForgotPasswordCard() {
+export default function ForgotPasswordForm() {
   const router = useRouter();
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
@@ -43,6 +43,12 @@ export default function ForgotPasswordCard() {
 
   async function handleResetPassword() {
     try {
+      analytics?.track('Click', {
+        id: 'forgot-password-button',
+        type: 'BUTTON',
+        parent_id: 'Forgot Password',
+        title: t('forgot-password', 'forgot-password-button')
+      });
       const output = await resetPassword({ username: email });
       handleResetPasswordNextSteps(output);
     } catch (error) {
@@ -58,8 +64,37 @@ export default function ForgotPasswordCard() {
         console.log(
           `Confirmation code was sent to ${codeDeliveryDetails.deliveryMedium}`
         );
-        analytics?.track('Password reset requested, email sent');
+        analytics?.track('Password Reset Email Sent');
         setConfirmationCodeSent(true);
+
+        analytics?.track('Element Visible', {
+          id: 'code-input',
+          type: 'TEXT',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'code-placeholder')
+        });
+
+        analytics?.track('Element Visible', {
+          id: 'new-password-input',
+          type: 'TEXT',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'new-password-placeholder')
+        });
+
+        analytics?.track('Element Visible', {
+          id: 'confirm-password-input',
+          type: 'TEXT',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'confirm-password-placeholder')
+        });
+
+        analytics?.track('Element Visible', {
+          id: 'submit-code-button',
+          type: 'BUTTON',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'submit-code-button')
+        });
+
         setSnackbarMessage(`Code sent to ${email}.`);
         setSnackbarOpen(true);
         break;
@@ -71,6 +106,12 @@ export default function ForgotPasswordCard() {
 
   async function handleConfirmResetPassword() {
     try {
+      analytics?.track('Click', {
+        id: 'submit-code-button',
+        type: 'BUTTON',
+        parent_id: 'Forgot Password',
+        title: t('forgot-password', 'submit-code-button')
+      });
       await confirmResetPassword({
         username: email,
         confirmationCode,
@@ -79,7 +120,7 @@ export default function ForgotPasswordCard() {
     } catch (error) {
       console.log(error);
     } finally {
-      analytics?.track('Password reset confirmed');
+      analytics?.track('Password Reset Confirmed');
       setSnackbarMessage('Password reset.');
       setSnackbarOpen(true);
       setTimeout(() => {
@@ -94,6 +135,12 @@ export default function ForgotPasswordCard() {
   };
 
   const handleBack = () => {
+    analytics?.track('Click', {
+      id: 'forgot-password-back-button',
+      type: 'BUTTON',
+      parent_id: 'Forgot Password',
+      title: t('forgot-password', 'forgot-password-back-button')
+    });
     router.push('/sign-in');
   };
 
@@ -110,12 +157,12 @@ export default function ForgotPasswordCard() {
   const snackbarAction = (
     <>
       <IconButton
-        size='small'
-        aria-label='close'
-        color='inherit'
+        size="small"
+        aria-label="close"
+        color="inherit"
         onClick={handleSnackbarClose}
       >
-        <CloseIcon fontSize='small' />
+        <CloseIcon fontSize="small" />
       </IconButton>
     </>
   );
@@ -123,7 +170,29 @@ export default function ForgotPasswordCard() {
   useEffect(() => {
     if (analytics) {
       try {
-        analytics.page('Forgot password');
+        analytics.page('Forgot Password');
+        
+        analytics.track('Element Visible', {
+          id: 'email-input',
+          type: 'TEXT',
+          parent_id: 'Forgot Password',
+          title: t('sign-in', 'email-placeholder')
+        });
+
+        analytics.track('Element Visible', {
+          id: 'forgot-password-button',
+          type: 'BUTTON',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'forgot-password-button')
+        });
+
+        analytics.track('Element Visible', {
+          id: 'forgot-password-back-button',
+          type: 'BUTTON',
+          parent_id: 'Forgot Password',
+          title: t('forgot-password', 'forgot-password-back-button')
+        });
+
       } catch (e) {
         console.log(e);
       }
@@ -159,9 +228,9 @@ export default function ForgotPasswordCard() {
         >
           <Image
             src={logoWithText}
-            width='171'
-            height='32'
-            alt='GrowthDay logo'
+            width="171"
+            height="32"
+            alt="GrowthDay logo"
             style={{
               marginBottom: '25px',
               marginTop: '35px',
@@ -170,8 +239,8 @@ export default function ForgotPasswordCard() {
           {confirmationCodeSent ? (
             <>
               <Typography
-                variant='h5'
-                component='h1'
+                variant="h5"
+                component="h1"
                 sx={{
                   mb: 1,
                   fontWeight: 500,
@@ -186,8 +255,9 @@ export default function ForgotPasswordCard() {
                 }}
               >
                 <TextField
-                  data-testid='code-input'
-                  type='text'
+                  id="code-input"
+                  data-testid="code-input"
+                  type="text"
                   placeholder={t('forgot-password', 'code-placeholder')}
                   sx={{
                     mb: 1,
@@ -202,7 +272,7 @@ export default function ForgotPasswordCard() {
                   }}
                 >
                   <Typography
-                    variant='body2'
+                    variant="body2"
                     sx={{
                       fontWeight: 400,
                       textDecoration: 'underline',
@@ -214,8 +284,9 @@ export default function ForgotPasswordCard() {
                   </Typography>
                 </Box>
                 <TextField
-                  data-testid='new-password'
-                  type='text'
+                  id="new-password-input"
+                  data-testid="new-password-input"
+                  type="text"
                   placeholder={t('forgot-password', 'new-password-placeholder')}
                   sx={{
                     mb: 2,
@@ -225,8 +296,9 @@ export default function ForgotPasswordCard() {
                   onChange={(e) => setNewPassword(e.target.value)}
                 />
                 <TextField
-                  data-testid='confirm-password'
-                  type='text'
+                  id="confirm-password-input"
+                  data-testid="confirm-password"
+                  type="text"
                   placeholder={t(
                     'forgot-password',
                     'confirm-password-placeholder'
@@ -240,10 +312,11 @@ export default function ForgotPasswordCard() {
                 />
                 <Stack gap={4} sx={{ mt: 2 }}>
                   <Button
-                    type='submit'
-                    data-testid='submit-code-button'
-                    variant='contained'
-                    size='large'
+                    type="submit"
+                    id="submit-code-button"
+                    data-testid="submit-code-button"
+                    variant="contained"
+                    size="large"
                     sx={{
                       textTransform: 'none',
                       fontWeight: '400',
@@ -263,7 +336,7 @@ export default function ForgotPasswordCard() {
                     {t('forgot-password', 'spam-warning')}{' '}
                     <Link
                       style={{ textDecoration: 'underline', color: 'black' }}
-                      href='mailto:support@growthday.com'
+                      href="mailto:support@growthday.com"
                     >
                       support@growthday.com.
                     </Link>
@@ -274,8 +347,8 @@ export default function ForgotPasswordCard() {
           ) : (
             <>
               <Typography
-                variant='h5'
-                component='h1'
+                variant="h5"
+                component="h1"
                 sx={{
                   mb: 1,
                   fontWeight: 500,
@@ -285,7 +358,7 @@ export default function ForgotPasswordCard() {
               </Typography>
 
               <Typography
-                variant='body2'
+                variant="body2"
                 sx={{
                   mb: 3,
                   color: 'rgba(0,0,0,0.6)',
@@ -300,22 +373,32 @@ export default function ForgotPasswordCard() {
                 }}
               >
                 <TextField
-                  data-testid='email-input'
-                  type='email'
+                  data-testid="email-input"
+                  id="email-input"
+                  type="email"
                   placeholder={t('sign-in', 'email-placeholder')}
                   sx={{
                     mb: 2,
                     width: '100%',
                   }}
                   value={email}
+                  onClick={() => {
+                    analytics?.track('Click', {
+                      id: 'email-input',
+                      type: 'TEXT',
+                      parent_id: 'Sign In',
+                      title: t('sign-in', 'email-placeholder')
+                    });
+                  }}
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <Stack gap={1}>
                   <Button
-                    type='submit'
-                    data-testid='forgot-password-button'
-                    variant='contained'
-                    size='large'
+                    type="submit"
+                    id="forgot-password-button"
+                    data-testid="forgot-password-button"
+                    variant="contained"
+                    size="large"
                     sx={{
                       textTransform: 'none',
                       fontWeight: '400',
@@ -326,9 +409,10 @@ export default function ForgotPasswordCard() {
                     {t('forgot-password', 'forgot-password-button')}
                   </Button>
                   <Button
-                    data-testid='forgot-password-back-button'
-                    variant='text'
-                    size='large'
+                    id="forgot-password-back-button"
+                    data-testid="forgot-password-back-button"
+                    variant="text"
+                    size="large"
                     sx={{
                       textTransform: 'none',
                       fontWeight: '400',
@@ -363,16 +447,16 @@ export default function ForgotPasswordCard() {
           >
             &copy; {t('sign-in', 'copyright')}
           </Typography>
-          <FormControl variant='standard' sx={{ m: 1 }}>
+          <FormControl variant="standard" sx={{ m: 1 }}>
             <Select
               sx={{
                 fontWeight: '300',
                 fontSize: '0.7em',
               }}
               disableUnderline
-              id='lang-select'
+              id="lang-select"
               value={lang}
-              label='lang'
+              label="lang"
               onChange={handleLangChange}
             >
               <MenuItem value={'en-US'}>
@@ -394,10 +478,10 @@ export default function ForgotPasswordCard() {
         action={snackbarAction}
       >
         <Alert
-          data-testid='alert'
+          data-testid="alert"
           onClose={handleSnackbarClose}
           severity={snackbarSeverity as any}
-          variant='filled'
+          variant="filled"
           sx={{ width: '100%' }}
         >
           {snackbarMessage}

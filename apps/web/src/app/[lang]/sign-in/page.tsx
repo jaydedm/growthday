@@ -1,6 +1,6 @@
 import Grid from '@mui/material/Grid';
 import SignInCarousel from '@/app/components/sign-in-carousel';
-import SignInCard from '@/app/components/sign-in-card';
+import SignInForm from '@/app/components/sign-in-form';
 
 export default async function SignIn() {
   return (
@@ -12,7 +12,7 @@ export default async function SignIn() {
           md={5}
           sx={{ height: { xs: '75vh', md: '100vh' }, order: { xs: 2, md: 1 } }}
         >
-          <SignInCard />
+          <SignInForm />
         </Grid>
         <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
           <SignInCarousel />

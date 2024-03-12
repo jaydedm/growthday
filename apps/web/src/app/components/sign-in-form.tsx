@@ -24,7 +24,7 @@ import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
 import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
 
-export default function SignInCard() {
+export default function SignInForm() {
   const router = useRouter();
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
@@ -38,9 +38,9 @@ export default function SignInCard() {
 
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics?.track('Click', {
-      id: "lang-select",
-      type: "BUTTON",
-      parent_id: "Sign In Page",
+      id: 'lang-select',
+      type: 'BUTTON',
+      parent_id: 'Sign In',
       title: t('sign-in', 'sign-in-button')
     });
     router.push(`/${event.target.value}/sign-in`);
@@ -50,9 +50,9 @@ export default function SignInCard() {
     try {
       
       analytics?.track('Click', {
-        id: "sign-in-button",
-        type: "BUTTON",
-        parent_id: "Sign In Page",
+        id: 'sign-in-button',
+        type: 'BUTTON',
+        parent_id: 'Sign In Page',
         title: t('sign-in', 'sign-in-button') // TODO: Force en-US after i18n lands
       });
       
@@ -218,6 +218,7 @@ export default function SignInCard() {
 
           <TextField
             data-testid="email-input"
+            id="email-input"
             type='email'
             placeholder={t('sign-in', 'email-placeholder')}
             sx={{
@@ -225,18 +226,35 @@ export default function SignInCard() {
               width: '100%',
             }}
             value={email}
+            onClick={() => {
+              analytics?.track('Click', {
+                id: 'email-input',
+                type: 'TEXT',
+                parent_id: 'Sign In',
+                title: t('sign-in', 'email-placeholder')
+              });
+            }}
             onChange={(e) => setEmail(e.target.value)}
           />
 
           <TextField
             data-testid="password-input"
-            type='password'
+            id="password-input"
+            type="password"
             placeholder={t('sign-in', 'password-placeholder')}
             sx={{
               mb: 2,
               width: '100%',
             }}
             value={password}
+            onClick={() => {
+              analytics?.track('Click', {
+                id: 'password-input',
+                type: 'TEXT',
+                parent_id: 'Sign In',
+                title: t('sign-in', 'password-placeholder')
+              });
+            }}
             onChange={(e) => setPassword(e.target.value)}
           />
 
@@ -296,9 +314,9 @@ export default function SignInCard() {
             startIcon={<GoogleIcon color='primary' />}
             onClick={() => {
               analytics?.track('Click', {
-                id: "google-sign-in-button",
-                type: "BUTTON",
-                parent_id: "Sign In Page",
+                id: 'google-sign-in-button',
+                type: 'BUTTON',
+                parent_id: 'Sign In Page',
                 title: t('sign-in', 'google-sign-in-button')
               });
             }}
@@ -322,9 +340,9 @@ export default function SignInCard() {
             startIcon={<FacebookIcon color='primary' />}
             onClick={() => {
               analytics?.track('Click', {
-                id: "facebook-sign-in-button",
-                type: "BUTTON",
-                parent_id: "Sign In Page",
+                id: 'facebook-sign-in-button',
+                type: 'BUTTON',
+                parent_id: 'Sign In Page',
                 title: t('sign-in', 'facebook-sign-in-button')
               });
             }}

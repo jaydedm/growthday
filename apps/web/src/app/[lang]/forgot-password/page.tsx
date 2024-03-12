@@ -1,6 +1,6 @@
 import Grid from '@mui/material/Grid';
 import SignInCarousel from '@/app/components/sign-in-carousel';
-import ForgotPasswordCard from '@/app/components/forgot-password-card';
+import ForgotPasswordForm from '@/app/components/forgot-password-form';
 
 export default async function ForgotPassword() {
   return (
@@ -12,7 +12,7 @@ export default async function ForgotPassword() {
           md={5}
           sx={{ height: { xs: '75vh', md: '100vh' }, order: { xs: 2, md: 1 } }}
         >
-          <ForgotPasswordCard />
+          <ForgotPasswordForm />
         </Grid>
         <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
           <SignInCarousel />
