@@ -32,6 +32,8 @@
     "slide-1-description": "Entrenador en GrowthDay"
   },
   "forgot-password": {
+    "email-sent-message": "Código enviado al correo electrónico.",
+    "password-reset-message": "Restablecimiento de contraseña.",
     "forgot-password-header": "¿Olvidaste tu contraseña?",
     "forgot-password-text": "No te preocupes, sucede. Solo dinos tu dirección de correo electrónico y te enviaremos un código de verificación a la misma.",
     "forgot-password-button": "Siguiente",

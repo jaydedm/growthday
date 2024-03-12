@@ -3,30 +3,27 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter, useParams } from 'next/navigation';
-import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import FormControl from '@mui/material/FormControl';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
-import MenuItem from '@mui/material/MenuItem';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
-import Snackbar from '@mui/material/Snackbar';
-import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import CloseIcon from '@mui/icons-material/Close';
-import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
-import logoWithText from '@/app/images/logoWithText.svg';
-import i18n from '@/i18n';
-import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
+import Link from 'next/link';
 import {
   resetPassword,
   type ResetPasswordOutput,
   confirmResetPassword,
 } from 'aws-amplify/auth';
-import Link from 'next/link';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import FormControl from '@mui/material/FormControl';
+import InputAdornment from '@mui/material/InputAdornment';
+import MenuItem from '@mui/material/MenuItem';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
+import logoWithText from '@/app/images/logoWithText.svg';
+import i18n from '@/i18n';
+import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
+import useSnackbarStore from '@/app/stores/use-snackbar-store';
 
 export default function ForgotPasswordForm() {
   const router = useRouter();
@@ -38,12 +35,10 @@ export default function ForgotPasswordForm() {
   const [confirmationCodeSent, setConfirmationCodeSent] =
     useState<boolean>(false);
   const [confirmationCode, setConfirmationCode] = useState<string>('');
-  const [snackbarSeverity, setSnackbarSeverity] = useState('success');
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState('');
   const lang = params.lang;
   const t = i18n(lang);
   const analytics = useRudderStackAnalytics();
+  const { create: createSnackbar } = useSnackbarStore();
 
   async function handleResetPassword() {
     try {
@@ -99,8 +94,7 @@ export default function ForgotPasswordForm() {
           title: t('forgot-password', 'submit-code-button')
         });
 
-        setSnackbarMessage(`Code sent to ${email}.`);
-        setSnackbarOpen(true);
+        createSnackbar('success', t('forgot-password', 'email-sent-message'));
         break;
       case 'DONE':
         console.log('Successfully reset password.');
@@ -125,8 +119,8 @@ export default function ForgotPasswordForm() {
       console.log(error);
     } finally {
       analytics?.track('Password Reset Confirmed');
-      setSnackbarMessage('Password reset.');
-      setSnackbarOpen(true);
+
+      createSnackbar('success', t('forgot-password', 'password-reset-message'));
       setTimeout(() => {
         router.push('/sign-in');
       }, 1000);
@@ -147,29 +141,6 @@ export default function ForgotPasswordForm() {
     });
     router.push('/sign-in');
   };
-
-  const handleSnackbarClose = (
-    event: React.SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === 'clickaway') {
-      return;
-    }
-    setSnackbarOpen(false);
-  };
-
-  const snackbarAction = (
-    <>
-      <IconButton
-        size="small"
-        aria-label="close"
-        color="inherit"
-        onClick={handleSnackbarClose}
-      >
-        <CloseIcon fontSize="small" />
-      </IconButton>
-    </>
-  );
 
   useEffect(() => {
     if (analytics) {
@@ -483,24 +454,6 @@ export default function ForgotPasswordForm() {
           </FormControl>
         </Box>
       </Box>
-      <Snackbar
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        open={snackbarOpen}
-        autoHideDuration={5000}
-        onClose={handleSnackbarClose}
-        message={snackbarMessage}
-        action={snackbarAction}
-      >
-        <Alert
-          data-testid="alert"
-          onClose={handleSnackbarClose}
-          severity={snackbarSeverity as any}
-          variant="filled"
-          sx={{ width: '100%' }}
-        >
-          {snackbarMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 }

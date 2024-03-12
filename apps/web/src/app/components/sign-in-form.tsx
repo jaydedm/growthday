@@ -6,20 +6,16 @@ import Image from 'next/image';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { signIn, getCurrentUser } from 'aws-amplify/auth';
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import FormControl from '@mui/material/FormControl';
-import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
-import Snackbar from '@mui/material/Snackbar';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import CloseIcon from '@mui/icons-material/Close';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import GoogleIcon from '@mui/icons-material/Google';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
@@ -27,6 +23,7 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
 import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
+import useSnackbarStore from '@/app/stores/use-snackbar-store';
 
 type SignInFormInputs = {
   email: string
@@ -37,12 +34,10 @@ export default function SignInForm() {
   const router = useRouter();
   const params = useParams<{ lang: string }>();
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [snackbarSeverity, setSnackbarSeverity] = useState('success');
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState('');
   const lang = params.lang
   const t = i18n(lang);
   const analytics = useRudderStackAnalytics();
+  const { reset: resetSnackbar, create: createSnackbar } = useSnackbarStore();
 
   const {
     register,
@@ -63,16 +58,13 @@ export default function SignInForm() {
 
   const handleSignIn = async (data: SignInFormInputs) => {
     try {
-      
       analytics?.track('Click', {
         id: 'sign-in-button',
         type: 'BUTTON',
         parent_id: 'Sign In Page',
         title: t('sign-in', 'sign-in-button') // TODO: Force en-US after i18n lands
       });
-      
-      setSnackbarOpen(false);
-      setSnackbarMessage('');
+      resetSnackbar();
       const { isSignedIn } = await signIn({
         username: data.email,
         password: data.password
@@ -86,45 +78,22 @@ export default function SignInForm() {
         throw new Error('login failed');
       }
     } catch (e: any) {
+      let message;
       if (e.message === 'password is required to signIn') {
-        setSnackbarMessage(`${t('sign-in', 'password-required')}`);
+        message = t('sign-in', 'password-required');
       }
       if (e.message === 'username is required to signIn') {
-        setSnackbarMessage(t('sign-in', 'username-required'));
+        message = t('sign-in', 'username-required');
       }
       if (e.message === 'Incorrect username or password.') {
-        setSnackbarMessage(t('sign-in', 'incorrect-username-password'));
+        message = t('sign-in', 'incorrect-username-password');
       }
       if (e.message === 'There is already a signed in user.') {
-        setSnackbarMessage(t('sign-in', 'already-signed-in'));
+        message = t('sign-in', 'already-signed-in');
       }
-      setSnackbarSeverity('error');
-      setSnackbarOpen(true);
+      createSnackbar('error', message);
     }
   };
-
-  const handleSnackbarClose = (
-    event: React.SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === 'clickaway') {
-      return;
-    }
-    setSnackbarOpen(false);
-  };
-
-  const snackbarAction = (
-    <>
-      <IconButton
-        size='small'
-        aria-label='close'
-        color='inherit'
-        onClick={handleSnackbarClose}
-      >
-        <CloseIcon fontSize='small' />
-      </IconButton>
-    </>
-  );
 
   useEffect(() => {
     if(analytics) {
@@ -135,35 +104,35 @@ export default function SignInForm() {
           id: 'email-input',
           type: 'TEXT',
           parent_id: 'Sign In Page',
-          title: t('sign-in', 'email-placeholder') // TODO: Force en-US after i18n lands
+          title: t('sign-in', 'email-placeholder')
         });
 
         analytics.track('Element Visible', {
           id: 'password-input',
           type: 'TEXT',
           parent_id: 'Sign In Page',
-          title: t('sign-in', 'password-placeholder') // TODO: Force en-US after i18n lands
+          title: t('sign-in', 'password-placeholder')
         });
 
         analytics.track('Element Visible', {
           id: 'sign-in-button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
-          title: t('sign-in', 'sign-in-button') // TODO: Force en-US after i18n lands
+          title: t('sign-in', 'sign-in-button')
         });
 
         analytics.track('Element Visible', {
           id: 'google-sign-in-button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
-          title: t('sign-in', 'google-sign-in-button') // TODO: Force en-US after i18n lands
+          title: t('sign-in', 'google-sign-in-button')
         });
 
         analytics.track('Element Visible', {
           id: 'facebook-sign-in-button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
-          title: t('sign-in', 'facebook-sign-in-button') // TODO: Force en-US after i18n lands
+          title: t('sign-in', 'facebook-sign-in-button')
         });
       } catch (e) {
         console.log(e);
@@ -422,24 +391,6 @@ export default function SignInForm() {
           </FormControl>
         </Box>
       </Box>
-      <Snackbar
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        open={snackbarOpen}
-        autoHideDuration={10000}
-        onClose={handleSnackbarClose}
-        message={snackbarMessage}
-        action={snackbarAction}
-      >
-        <Alert
-          data-testid="alert"
-          onClose={handleSnackbarClose}
-          severity={snackbarSeverity as any}
-          variant='filled'
-          sx={{ width: '100%' }}
-        >
-          {snackbarMessage}
-        </Alert>
-      </Snackbar>
     </>
   )
 }

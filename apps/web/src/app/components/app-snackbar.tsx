@@ -1,0 +1,60 @@
+'use client'
+
+import Alert from '@mui/material/Alert';
+import IconButton from '@mui/material/IconButton';
+import Snackbar from '@mui/material/Snackbar';
+import CloseIcon from '@mui/icons-material/Close';
+import useSnackbarStore from '@/app/stores/use-snackbar-store';
+
+export default function AppSnackbar() {
+  const {
+    isOpen,
+    setIsOpen,
+    severity,
+    message
+  } = useSnackbarStore();
+  
+  const handleClose = (
+    event: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+    setIsOpen(false);
+  };
+
+  const action = (
+    <>
+      <IconButton
+        size='small'
+        aria-label='close'
+        color='inherit'
+        onClick={handleClose}
+      >
+        <CloseIcon fontSize='small' />
+      </IconButton>
+    </>
+  );
+  
+  return (
+    <Snackbar
+      anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      open={isOpen}
+      autoHideDuration={10000}
+      onClose={handleClose}
+      message={message}
+      action={action}
+    >
+      <Alert
+        data-testid="alert"
+        onClose={handleClose}
+        severity={severity}
+        variant='filled'
+        sx={{ width: '100%' }}
+      >
+        {message}
+      </Alert>
+    </Snackbar>
+  )
+}

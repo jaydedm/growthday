@@ -30,6 +30,8 @@
     "slide-1-description": "Coach at GrowthDay"
   },
   "forgot-password": {
+    "email-sent-message": "Code sent to email.",
+    "password-reset-message": "Password reset.",
     "forgot-password-header": "Forgot your password?",
     "forgot-password-text": "Don't worry, it happens. Just tell us your email address and we'll send a verification code to it.",
     "forgot-password-button": "Next",
