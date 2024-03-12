@@ -765,6 +765,172 @@ export type ModelMediaFilterInput = {
   mediaParentRelationshipsId?: ModelIDInput | null,
 };
 
+export type SearchableMediaFilterInput = {
+  id?: SearchableIDFilterInput | null,
+  slugId?: SearchableStringFilterInput | null,
+  title?: SearchableStringFilterInput | null,
+  description?: SearchableStringFilterInput | null,
+  category?: SearchableStringFilterInput | null,
+  duration?: SearchableIntFilterInput | null,
+  publishAt?: SearchableStringFilterInput | null,
+  subtitle?: SearchableStringFilterInput | null,
+  validUntil?: SearchableStringFilterInput | null,
+  createdAt?: SearchableStringFilterInput | null,
+  updatedAt?: SearchableStringFilterInput | null,
+  mediaRelationshipsMediasId?: SearchableIDFilterInput | null,
+  mediaShareContentId?: SearchableIDFilterInput | null,
+  mediaChildRelationshipsId?: SearchableIDFilterInput | null,
+  mediaParentRelationshipsId?: SearchableIDFilterInput | null,
+  mediaType?: SearchableStringFilterInput | null,
+  mediaVisibility?: SearchableStringFilterInput | null,
+  and?: Array< SearchableMediaFilterInput | null > | null,
+  or?: Array< SearchableMediaFilterInput | null > | null,
+  not?: SearchableMediaFilterInput | null,
+};
+
+export type SearchableIDFilterInput = {
+  ne?: string | null,
+  gt?: string | null,
+  lt?: string | null,
+  gte?: string | null,
+  lte?: string | null,
+  eq?: string | null,
+  match?: string | null,
+  matchPhrase?: string | null,
+  matchPhrasePrefix?: string | null,
+  multiMatch?: string | null,
+  exists?: boolean | null,
+  wildcard?: string | null,
+  regexp?: string | null,
+  range?: Array< string | null > | null,
+};
+
+export type SearchableStringFilterInput = {
+  ne?: string | null,
+  gt?: string | null,
+  lt?: string | null,
+  gte?: string | null,
+  lte?: string | null,
+  eq?: string | null,
+  match?: string | null,
+  matchPhrase?: string | null,
+  matchPhrasePrefix?: string | null,
+  multiMatch?: string | null,
+  exists?: boolean | null,
+  wildcard?: string | null,
+  regexp?: string | null,
+  range?: Array< string | null > | null,
+};
+
+export type SearchableIntFilterInput = {
+  ne?: number | null,
+  gt?: number | null,
+  lt?: number | null,
+  gte?: number | null,
+  lte?: number | null,
+  eq?: number | null,
+  range?: Array< number | null > | null,
+};
+
+export type SearchableMediaSortInput = {
+  field?: SearchableMediaSortableFields | null,
+  direction?: SearchableSortDirection | null,
+};
+
+export enum SearchableMediaSortableFields {
+  id = "id",
+  slugId = "slugId",
+  title = "title",
+  description = "description",
+  category = "category",
+  duration = "duration",
+  publishAt = "publishAt",
+  subtitle = "subtitle",
+  validUntil = "validUntil",
+  createdAt = "createdAt",
+  updatedAt = "updatedAt",
+  mediaRelationshipsMediasId = "mediaRelationshipsMediasId",
+  mediaShareContentId = "mediaShareContentId",
+  mediaChildRelationshipsId = "mediaChildRelationshipsId",
+  mediaParentRelationshipsId = "mediaParentRelationshipsId",
+}
+
+
+export enum SearchableSortDirection {
+  asc = "asc",
+  desc = "desc",
+}
+
+
+export type SearchableMediaAggregationInput = {
+  name: string,
+  type: SearchableAggregateType,
+  field: SearchableMediaAggregateField,
+};
+
+export enum SearchableAggregateType {
+  terms = "terms",
+  avg = "avg",
+  min = "min",
+  max = "max",
+  sum = "sum",
+}
+
+
+export enum SearchableMediaAggregateField {
+  id = "id",
+  mediaType = "mediaType",
+  slugId = "slugId",
+  title = "title",
+  description = "description",
+  category = "category",
+  duration = "duration",
+  publishAt = "publishAt",
+  subtitle = "subtitle",
+  validUntil = "validUntil",
+  mediaVisibility = "mediaVisibility",
+  createdAt = "createdAt",
+  updatedAt = "updatedAt",
+  mediaRelationshipsMediasId = "mediaRelationshipsMediasId",
+  mediaShareContentId = "mediaShareContentId",
+  mediaChildRelationshipsId = "mediaChildRelationshipsId",
+  mediaParentRelationshipsId = "mediaParentRelationshipsId",
+}
+
+
+export type SearchableMediaConnection = {
+  __typename: "SearchableMediaConnection",
+  items:  Array<Media | null >,
+  nextToken?: string | null,
+  total?: number | null,
+  aggregateItems:  Array<SearchableAggregateResult | null >,
+};
+
+export type SearchableAggregateResult = {
+  __typename: "SearchableAggregateResult",
+  name: string,
+  result?: SearchableAggregateGenericResult | null,
+};
+
+export type SearchableAggregateGenericResult = SearchableAggregateScalarResult | SearchableAggregateBucketResult
+
+
+export type SearchableAggregateScalarResult = {
+  __typename: "SearchableAggregateScalarResult",
+  value: number,
+};
+
+export type SearchableAggregateBucketResult = {
+  __typename: "SearchableAggregateBucketResult",
+  buckets?:  Array<SearchableAggregateBucketResultItem | null > | null,
+};
+
+export type SearchableAggregateBucketResultItem = {
+  __typename: "SearchableAggregateBucketResultItem",
+  key: string,
+  doc_count: number,
+};
+
 export type ModelShareFilterInput = {
   id?: ModelIDInput | null,
   title?: ModelStringInput | null,
@@ -2311,6 +2477,59 @@ export type ListMediaQuery = {
       mediaParentRelationshipsId?: string | null,
     } | null >,
     nextToken?: string | null,
+  } | null,
+};
+
+export type SearchMediaQueryVariables = {
+  filter?: SearchableMediaFilterInput | null,
+  sort?: Array< SearchableMediaSortInput | null > | null,
+  limit?: number | null,
+  nextToken?: string | null,
+  from?: number | null,
+  aggregates?: Array< SearchableMediaAggregationInput | null > | null,
+};
+
+export type SearchMediaQuery = {
+  searchMedia?:  {
+    __typename: "SearchableMediaConnection",
+    items:  Array< {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    } | null >,
+    nextToken?: string | null,
+    total?: number | null,
+    aggregateItems:  Array< {
+      __typename: "SearchableAggregateResult",
+      name: string,
+      result: ( {
+          __typename: "SearchableAggregateScalarResult",
+          value: number,
+        } | {
+          __typename: "SearchableAggregateBucketResult",
+          buckets?:  Array< {
+            __typename: string,
+            key: string,
+            doc_count: number,
+          } | null > | null,
+        }
+      ) | null,
+    } | null >,
   } | null,
 };
 

@@ -336,6 +336,67 @@ export const listMedia = /* GraphQL */ `query ListMedia(
   }
 }
 ` as GeneratedQuery<APITypes.ListMediaQueryVariables, APITypes.ListMediaQuery>;
+export const searchMedia = /* GraphQL */ `query SearchMedia(
+  $filter: SearchableMediaFilterInput
+  $sort: [SearchableMediaSortInput]
+  $limit: Int
+  $nextToken: String
+  $from: Int
+  $aggregates: [SearchableMediaAggregationInput]
+) {
+  searchMedia(
+    filter: $filter
+    sort: $sort
+    limit: $limit
+    nextToken: $nextToken
+    from: $from
+    aggregates: $aggregates
+  ) {
+    items {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    nextToken
+    total
+    aggregateItems {
+      name
+      result {
+        ... on SearchableAggregateScalarResult {
+          value
+        }
+        ... on SearchableAggregateBucketResult {
+          buckets {
+            key
+            doc_count
+            __typename
+          }
+        }
+      }
+      __typename
+    }
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.SearchMediaQueryVariables,
+  APITypes.SearchMediaQuery
+>;
 export const getShare = /* GraphQL */ `query GetShare($id: ID!) {
   getShare(id: $id) {
     id

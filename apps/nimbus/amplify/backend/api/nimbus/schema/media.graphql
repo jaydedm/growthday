@@ -1,5 +1,6 @@
 type Media
   @model
+  @searchable
   @auth(
     rules: [
       {
