@@ -146,7 +146,7 @@ export default function ForgotPasswordForm() {
     if (analytics) {
       try {
         analytics.page('Forgot Password');
-        
+
         analytics.track('Element Visible', {
           id: 'email-input',
           type: 'TEXT',
@@ -179,280 +179,266 @@ export default function ForgotPasswordForm() {
       <Box
         sx={{
           display: 'flex',
-          p: 2,
-          pb: 0,
-          height: { xs: '75vh', md: '100vh' },
           flexDirection: 'column',
-          justifyContent: {
-            xs: 'flex-start',
+          justifyContent: 'center',
+          flexGrow: 1,
+          width: {
+            xs: '100%',
+            sm: '350px',
           },
+        }}
+      >
+        <Image
+          src={logoWithText}
+          width="171"
+          height="32"
+          alt="GrowthDay logo"
+          style={{
+            marginBottom: '25px',
+            marginTop: '35px',
+          }}
+        />
+        {confirmationCodeSent ? (
+          <>
+            <Typography
+              variant="h5"
+              component="h1"
+              sx={{
+                mb: 1,
+                fontWeight: 500,
+              }}
+            >
+              {t('forgot-password', 'enter-code')}
+            </Typography>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleConfirmResetPassword();
+              }}
+            >
+              <TextField
+                id="code-input"
+                data-testid="code-input"
+                type="text"
+                placeholder={t('forgot-password', 'code-placeholder')}
+                sx={{
+                  mb: 1,
+                  width: '100%',
+                }}
+                value={confirmationCode}
+                onChange={(e) => setConfirmationCode(e.target.value)}
+              />
+              <Box
+                sx={{
+                  mb: 4,
+                }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: 400,
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                  }}
+                  onClick={handleResetPassword}
+                >
+                  {t('forgot-password', 'resend-code')}
+                </Typography>
+              </Box>
+              <TextField
+                data-testid='new-password'
+                type={passwordVisible ? 'text' : 'password'}
+                placeholder={t('forgot-password', 'new-password-placeholder')}
+                sx={{
+                  mb: 2,
+                  width: '100%',
+                }}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      {passwordVisible ? (
+                        <VisibilityIcon onClick={() => setPasswordVisible(false)} />
+                      ) : (
+                        <VisibilityOffIcon onClick={() => setPasswordVisible(true)} />
+                      )}
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              <TextField
+                id="confirm-password-input"
+                data-testid="confirm-password"
+                type="password"
+                placeholder={t(
+                  'forgot-password',
+                  'confirm-password-placeholder'
+                )}
+                sx={{
+                  mb: 2,
+                  width: '100%',
+                }}
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+              />
+              <Stack gap={4} sx={{ mt: 2 }}>
+                <Button
+                  type="submit"
+                  id="submit-code-button"
+                  data-testid="submit-code-button"
+                  variant="contained"
+                  size="large"
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: '400',
+                    width: '100%',
+                    borderRadius: '25px',
+                  }}
+                >
+                  {t('forgot-password', 'submit-code-button')}
+                </Button>
+                <Typography
+                  sx={{
+                    fontWeight: '300',
+                    fontSize: '0.7em',
+                    justifySelf: 'flex-end',
+                  }}
+                >
+                  {t('forgot-password', 'spam-warning')}{' '}
+                  <Link
+                    style={{ textDecoration: 'underline', color: 'black' }}
+                    href="mailto:support@growthday.com"
+                  >
+                    support@growthday.com.
+                  </Link>
+                </Typography>
+              </Stack>
+            </form>
+          </>
+        ) : (
+          <>
+            <Typography
+              variant="h5"
+              component="h1"
+              sx={{
+                mb: 1,
+                fontWeight: 500,
+              }}
+            >
+              {t('forgot-password', 'forgot-password-header')}
+            </Typography>
+
+            <Typography
+              variant="body2"
+              sx={{
+                mb: 3,
+                color: 'rgba(0,0,0,0.6)',
+              }}
+            >
+              {t('forgot-password', 'forgot-password-text')}
+            </Typography>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleResetPassword();
+              }}
+            >
+              <TextField
+                data-testid="email-input"
+                id="email-input"
+                type="email"
+                placeholder={t('sign-in', 'email-placeholder')}
+                sx={{
+                  mb: 2,
+                  width: '100%',
+                }}
+                value={email}
+                onClick={() => {
+                  analytics?.track('Click', {
+                    id: 'email-input',
+                    type: 'TEXT',
+                    parent_id: 'Sign In',
+                    title: t('sign-in', 'email-placeholder')
+                  });
+                }}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <Stack gap={1}>
+                <Button
+                  type="submit"
+                  id="forgot-password-button"
+                  data-testid="forgot-password-button"
+                  variant="contained"
+                  size="large"
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: '400',
+                    width: '100%',
+                    borderRadius: '25px',
+                  }}
+                >
+                  {t('forgot-password', 'forgot-password-button')}
+                </Button>
+                <Button
+                  id="forgot-password-back-button"
+                  data-testid="forgot-password-back-button"
+                  variant="text"
+                  size="large"
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: '400',
+                    width: '100%',
+                    borderRadius: '25px',
+                  }}
+                  onClick={handleBack}
+                >
+                  {t('forgot-password', 'forgot-password-back-button')}
+                </Button>
+              </Stack>
+            </form>
+          </>
+        )}
+      </Box>
+      <Box
+        sx={{
+          display: 'flex',
+          width: '100%',
+          padding: '12px',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
           alignItems: 'center',
         }}
       >
-        <Box
+        <Typography
           sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            flexGrow: 1,
-            width: {
-              xs: '100%',
-              sm: '350px',
-            },
+            fontWeight: '300',
+            fontSize: '0.7em',
+            justifySelf: 'flex-end',
           }}
         >
-          <Image
-            src={logoWithText}
-            width="171"
-            height="32"
-            alt="GrowthDay logo"
-            style={{
-              marginBottom: '25px',
-              marginTop: '35px',
-            }}
-          />
-          {confirmationCodeSent ? (
-            <>
-              <Typography
-                variant="h5"
-                component="h1"
-                sx={{
-                  mb: 1,
-                  fontWeight: 500,
-                }}
-              >
-                {t('forgot-password', 'enter-code')}
-              </Typography>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleConfirmResetPassword();
-                }}
-              >
-                <TextField
-                  id="code-input"
-                  data-testid="code-input"
-                  type="text"
-                  placeholder={t('forgot-password', 'code-placeholder')}
-                  sx={{
-                    mb: 1,
-                    width: '100%',
-                  }}
-                  value={confirmationCode}
-                  onChange={(e) => setConfirmationCode(e.target.value)}
-                />
-                <Box
-                  sx={{
-                    mb: 4,
-                  }}
-                >
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      fontWeight: 400,
-                      textDecoration: 'underline',
-                      cursor: 'pointer',
-                    }}
-                    onClick={handleResetPassword}
-                  >
-                    {t('forgot-password', 'resend-code')}
-                  </Typography>
-                </Box>
-                <TextField
-                  data-testid='new-password'
-                  type={passwordVisible ? 'text' : 'password'}
-                  placeholder={t('forgot-password', 'new-password-placeholder')}
-                  sx={{
-                    mb: 2,
-                    width: '100%',
-                  }}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {passwordVisible ? (
-                          <VisibilityIcon onClick={() => setPasswordVisible(false)} />
-                        ) : (
-                          <VisibilityOffIcon onClick={() => setPasswordVisible(true)}  />
-                        )}
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-                <TextField
-                  id="confirm-password-input"
-                  data-testid="confirm-password"
-                  type="password"
-                  placeholder={t(
-                    'forgot-password',
-                    'confirm-password-placeholder'
-                  )}
-                  sx={{
-                    mb: 2,
-                    width: '100%',
-                  }}
-                  value={confirmNewPassword}
-                  onChange={(e) => setConfirmNewPassword(e.target.value)}
-                />
-                <Stack gap={4} sx={{ mt: 2 }}>
-                  <Button
-                    type="submit"
-                    id="submit-code-button"
-                    data-testid="submit-code-button"
-                    variant="contained"
-                    size="large"
-                    sx={{
-                      textTransform: 'none',
-                      fontWeight: '400',
-                      width: '100%',
-                      borderRadius: '25px',
-                    }}
-                  >
-                    {t('forgot-password', 'submit-code-button')}
-                  </Button>
-                  <Typography
-                    sx={{
-                      fontWeight: '300',
-                      fontSize: '0.7em',
-                      justifySelf: 'flex-end',
-                    }}
-                  >
-                    {t('forgot-password', 'spam-warning')}{' '}
-                    <Link
-                      style={{ textDecoration: 'underline', color: 'black' }}
-                      href="mailto:support@growthday.com"
-                    >
-                      support@growthday.com.
-                    </Link>
-                  </Typography>
-                </Stack>
-              </form>
-            </>
-          ) : (
-            <>
-              <Typography
-                variant="h5"
-                component="h1"
-                sx={{
-                  mb: 1,
-                  fontWeight: 500,
-                }}
-              >
-                {t('forgot-password', 'forgot-password-header')}
-              </Typography>
-
-              <Typography
-                variant="body2"
-                sx={{
-                  mb: 3,
-                  color: 'rgba(0,0,0,0.6)',
-                }}
-              >
-                {t('forgot-password', 'forgot-password-text')}
-              </Typography>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleResetPassword();
-                }}
-              >
-                <TextField
-                  data-testid="email-input"
-                  id="email-input"
-                  type="email"
-                  placeholder={t('sign-in', 'email-placeholder')}
-                  sx={{
-                    mb: 2,
-                    width: '100%',
-                  }}
-                  value={email}
-                  onClick={() => {
-                    analytics?.track('Click', {
-                      id: 'email-input',
-                      type: 'TEXT',
-                      parent_id: 'Sign In',
-                      title: t('sign-in', 'email-placeholder')
-                    });
-                  }}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                <Stack gap={1}>
-                  <Button
-                    type="submit"
-                    id="forgot-password-button"
-                    data-testid="forgot-password-button"
-                    variant="contained"
-                    size="large"
-                    sx={{
-                      textTransform: 'none',
-                      fontWeight: '400',
-                      width: '100%',
-                      borderRadius: '25px',
-                    }}
-                  >
-                    {t('forgot-password', 'forgot-password-button')}
-                  </Button>
-                  <Button
-                    id="forgot-password-back-button"
-                    data-testid="forgot-password-back-button"
-                    variant="text"
-                    size="large"
-                    sx={{
-                      textTransform: 'none',
-                      fontWeight: '400',
-                      width: '100%',
-                      borderRadius: '25px',
-                    }}
-                    onClick={handleBack}
-                  >
-                    {t('forgot-password', 'forgot-password-back-button')}
-                  </Button>
-                </Stack>
-              </form>
-            </>
-          )}
-        </Box>
-        <Box
-          sx={{
-            display: 'flex',
-            width: '100%',
-            padding: '12px',
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <Typography
+          &copy; {t('sign-in', 'copyright')}
+        </Typography>
+        <FormControl variant="standard" sx={{ m: 1 }}>
+          <Select
             sx={{
               fontWeight: '300',
               fontSize: '0.7em',
-              justifySelf: 'flex-end',
             }}
+            disableUnderline
+            id="lang-select"
+            value={lang}
+            label="lang"
+            onChange={handleLangChange}
           >
-            &copy; {t('sign-in', 'copyright')}
-          </Typography>
-          <FormControl variant="standard" sx={{ m: 1 }}>
-            <Select
-              sx={{
-                fontWeight: '300',
-                fontSize: '0.7em',
-              }}
-              disableUnderline
-              id="lang-select"
-              value={lang}
-              label="lang"
-              onChange={handleLangChange}
-            >
-              <MenuItem value={'en-US'}>
-                {t('sign-in', 'language-dropdown-en-US')}
-              </MenuItem>
-              <MenuItem value={'es-ES'}>
-                {t('sign-in', 'language-dropdown-es-ES')}
-              </MenuItem>
-            </Select>
-          </FormControl>
-        </Box>
+            <MenuItem value={'en-US'}>
+              {t('sign-in', 'language-dropdown-en-US')}
+            </MenuItem>
+            <MenuItem value={'es-ES'}>
+              {t('sign-in', 'language-dropdown-es-ES')}
+            </MenuItem>
+          </Select>
+        </FormControl>
       </Box>
     </>
   );
