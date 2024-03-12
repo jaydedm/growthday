@@ -42,6 +42,7 @@ class UnauthenticatedStackTest {
         }
 
         // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL_BUTTON).performClick()
 
         // Assert
@@ -56,11 +57,34 @@ class UnauthenticatedStackTest {
         }
 
         // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL_BUTTON).performClick()
         Espresso.pressBack()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
+    }
+
+    @Test
+    fun backNavFromSignInShouldNavigateToWelcome() {
+        // Arrange
+        composeTestRule.setContent {
+            MockUnauthenticatedStack()
+        }
+
+        // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
+        Espresso.pressBack()
+
+        // Assert
+        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
+
+        // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Buttons.UNAUTH_BACK_NAV).performClick()
+
+        // Assert
+        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
     }
 
     @Test
@@ -71,6 +95,7 @@ class UnauthenticatedStackTest {
         }
 
         // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
 
         // Assert
@@ -85,6 +110,7 @@ class UnauthenticatedStackTest {
         }
 
         // Act & Assert
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Inputs.SIGN_IN_PASSWORD)
             .performTextInput("Testing1234!")
         composeTestRule.onNodeWithTag(TestTags.Icons.SHOW_PASSWORD, useUnmergedTree = true)

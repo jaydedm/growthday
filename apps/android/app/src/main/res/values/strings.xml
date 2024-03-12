@@ -57,4 +57,18 @@
   <string name="change">" Change"</string>
   <string name="password_change_complete" translatable="false">passwordChangeComplete</string>
   <string name="reset_password" translatable="false">resetPassword</string>
+  <string name="welcome">Welcome</string>
+  <string name="pick_your_plan">Pick Your Plan</string>
+  <string name="welcome_card_0_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Membership.png</string>
+  <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
+  <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>
+  <string name="welcome_card_1_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/DailyFire.png</string>
+  <string name="welcome_card_1_title">Daily Motivation</string>
+  <string name="welcome_card_1_description">Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach</string>
+  <string name="welcome_card_2_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Striver.png</string>
+  <string name="welcome_card_2_title">Personal Growth Tools</string>
+  <string name="welcome_card_2_description">Easy-to-use digital tools for journaling, goal setting and habit tracking</string>
+  <string name="welcome_card_3_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Coaches.png</string>
+  <string name="welcome_card_3_title">LIVE Classes Every Week</string>
+  <string name="welcome_card_3_description">Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing</string>
 </resources>

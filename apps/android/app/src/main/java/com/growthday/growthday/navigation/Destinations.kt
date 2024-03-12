@@ -9,6 +9,11 @@ sealed class Screen(
     @NonNls val route: String,
     @StringRes val labelResId: Int,
 ) {
+    data object Welcome : Screen(
+        "welcome",
+        R.string.welcome
+    )
+
     data object SignIn : Screen(
         "signIn",
         R.string.sign_in,
@@ -74,12 +79,3 @@ sealed class Screen(
         R.string.menu_label
     )
 }
-
-sealed class NavStack(
-    @NonNls val route: String
-) {
-    data object ForgotPassword : NavStack(
-        "forgotPasswordStack"
-    )
-}
-

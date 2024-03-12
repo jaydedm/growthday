@@ -53,4 +53,14 @@
   <string name="already_have_a_code">Já tem um código?</string>
   <string name="back_to_sign_in">De volta para Login</string>
     <string name="change">" Altere"</string>
+  <string name="welcome">Bem-vindo</string>
+  <string name="pick_your_plan">Escolha seu plano</string>
+  <string name="welcome_card_0_title">Treinadores e palestrantes lendários ao seu alcance</string>
+  <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins e os melhores treinadores de mentalidade e performance do mundo</string>
+  <string name="welcome_card_1_title">Motivação Diária</string>
+  <string name="welcome_card_1_description">Obtenha um áudio de coaching diário de Brendon Burchard, o treinador de alto desempenho #1 do mundo</string>
+  <string name="welcome_card_2_title">Ferramentas de Crescimento Pessoal</string>
+  <string name="welcome_card_2_description">Ferramentas digitais fáceis de usar para registro no diário, definição de metas e rastreamento de hábitos</string>
+  <string name="welcome_card_3_title">Aulas AO VIVO Toda Semana</string>
+  <string name="welcome_card_3_description">Participe de aulas ao vivo e sob demanda de famosos especialistas em bem-estar, mentores de negócios e treinadores de vida para se manter motivado e crescendo</string>
 </resources>

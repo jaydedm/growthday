@@ -48,7 +48,7 @@ class ForgotPasswordScreenTest {
         composeTestRule.setContent {
             MockAppNavigator()
         }
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
+        navigateToForgotPassword()
 
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_SEND_CODE)
@@ -81,7 +81,7 @@ class ForgotPasswordScreenTest {
         composeTestRule.setContent {
             MockAppNavigator()
         }
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
+        navigateToForgotPassword()
 
         // Act
         composeTestRule.onNodeWithTag(TestTags.Inputs.FORGOT_PASSWORD_EMAIL_FIELD)
@@ -102,7 +102,7 @@ class ForgotPasswordScreenTest {
         composeTestRule.setContent {
             MockAppNavigator()
         }
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
+        navigateToForgotPassword()
 
         // Act
         composeTestRule.onNodeWithTag(TestTags.Inputs.FORGOT_PASSWORD_EMAIL_FIELD)
@@ -119,7 +119,7 @@ class ForgotPasswordScreenTest {
         composeTestRule.setContent {
             MockAppNavigator()
         }
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
+        navigateToForgotPassword()
 
         // Act
         composeTestRule.onNodeWithTag(TestTags.Inputs.FORGOT_PASSWORD_EMAIL_FIELD).performTextInput(email)
@@ -128,6 +128,10 @@ class ForgotPasswordScreenTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.RESET_PASSWORD).assertIsDisplayed()
         coVerify(exactly = 0) { mockAuthSessionModel.sendVerificationCode(any()) }
+    }
+    private fun navigateToForgotPassword() {
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
     }
 
     @Composable

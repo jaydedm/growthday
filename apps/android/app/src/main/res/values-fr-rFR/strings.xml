@@ -53,4 +53,14 @@
   <string name="already_have_a_code">Tu as déjà un code?</string>
   <string name="back_to_sign_in">Revenir à la connexion</string>
     <string name="change">" Changement"</string>
+  <string name="welcome">Bienvenue</string>
+  <string name="pick_your_plan">Choisissez votre plan</string>
+  <string name="welcome_card_0_title">Des coachs et conférenciers légendaires à votre portée</string>
+  <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins et les meilleurs entraîneurs d’état d’esprit et de performance au monde</string>
+  <string name="welcome_card_1_title">Motivation au quotidien</string>
+  <string name="welcome_card_1_description">Obtenez un audio de coaching de vie quotidien de Brendon Burchard, l’entraîneur de haute performance #1 au monde</string>
+  <string name="welcome_card_2_title">Outils de croissance personnelle</string>
+  <string name="welcome_card_2_description">Des outils numériques faciles à utiliser pour la tenue d’un journal, l’établissement d’objectifs et le suivi des habitudes</string>
+  <string name="welcome_card_3_title">Cours en direct chaque semaine</string>
+  <string name="welcome_card_3_description">Participez à des cours en direct et à la demande dispensés par des experts en bien-être, des mentors d’affaires et des coachs de vie célèbres pour rester motivé et grandir</string>
 </resources>

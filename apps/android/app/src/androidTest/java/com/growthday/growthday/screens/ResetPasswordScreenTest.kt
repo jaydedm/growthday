@@ -348,6 +348,7 @@ class ResetPasswordScreenTest {
     }
 
     private fun navigateToResetPassword() {
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON).performClick()
         composeTestRule.onNodeWithTag(TestTags.Inputs.FORGOT_PASSWORD_EMAIL_FIELD).performTextInput(email)
         composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_SEND_CODE).performClick()

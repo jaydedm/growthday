@@ -48,7 +48,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun onSignOut_ShowsSignIn() {
+    fun onSignOut_ShowsWelcomeScreen() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_OUT)
         composeTestRule.setContent {
@@ -56,7 +56,7 @@ class AppNavigatorTest {
         }
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
     }
 
     @Test
@@ -86,6 +86,7 @@ class AppNavigatorTest {
         }
 
         // Act
+        composeTestRule.onNodeWithTag(TestTags.Buttons.WELCOME_SIGN_IN).performClick()
         composeTestRule.onNodeWithTag(TestTags.Inputs.SIGN_IN_EMAIL)
             .performTextInput("test@test.com")
         composeTestRule.onNodeWithTag(TestTags.Inputs.SIGN_IN_PASSWORD)
@@ -99,7 +100,7 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun onSignOut_GoToSignIn() {
+    fun onSignOut_GoToWelcomeScreen() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
 
@@ -118,7 +119,7 @@ class AppNavigatorTest {
         composeTestRule.waitForIdle()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
     }
 
     @Composable

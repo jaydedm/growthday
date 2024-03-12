@@ -321,7 +321,7 @@ private fun NextButton() {
         }
     ) {
         Text(
-            text = stringResource(R.string.next), //TODO: String resource
+            text = stringResource(R.string.next),
             style = typography(TextVariant.ButtonSmall)
         )
     }

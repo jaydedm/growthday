@@ -24,6 +24,7 @@ object TestTags {
         const val SIGN_IN = "signInScreen"
         const val FORGOT_PASSWORD = "forgotPasswordScreen"
         const val RESET_PASSWORD = "resetPasswordScreen"
+        const val WELCOME = "welcomeScreen"
         const val PASSWORD_CHANGE_COMPLETE = "passwordResetComplete"
     }
 
@@ -39,6 +40,9 @@ object TestTags {
         const val RESET_PASSWORD_SUBMIT_BUTTON = "resetPasswordSubmit"
         const val CONTINUE_TO_APP = "continueToApp"
         const val RESET_PASSWORD_CHANGE_BUTTON = "changeEmail"
+        const val WELCOME_PICK_PLAN = "pickPlan"
+        const val WELCOME_SIGN_IN = "welcomeSignIn"
+        const val UNAUTH_BACK_NAV = "unauthStackBackNav"
     }
 
     object Icons {

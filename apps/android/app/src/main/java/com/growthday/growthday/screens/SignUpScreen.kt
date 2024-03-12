@@ -98,7 +98,7 @@ private fun SignUpTitle() {
 @Composable
 private fun EmailField() {
     val context = LocalContext.current
-    val formState =LocalFormState.current
+    val formState = LocalFormState.current
     Row(Modifier.fillMaxWidth()) {
         TextField(
             modifier = Modifier
@@ -134,7 +134,7 @@ private fun EmailField() {
 @Composable
 private fun PasswordField() {
     val context = LocalContext.current
-    val formState =LocalFormState.current
+    val formState = LocalFormState.current
     Row(Modifier.fillMaxWidth()) {
         TextField(
             modifier = Modifier
