@@ -1,0 +1,15 @@
+type CarouselCard
+  @model
+  @auth(rules: [{ allow: public }, { allow: groups, groups: ["content"] }]) {
+  id: ID!
+  type: CarouselCardType! @primaryKey(sortKeyFields: ["order"])
+  title: String
+  order: Int!
+  description: String
+  Image: Image @hasOne
+}
+
+enum CarouselCardType {
+  WELCOME
+  SIGNIN
+}

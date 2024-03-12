@@ -1,0 +1,108 @@
+type Media
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  mediaType: MediaType!
+  slugId: String!
+  title: String!
+  description: String
+  category: String
+  duration: Int
+  publishAt: AWSDate
+  subtitle: String
+  validUntil: AWSDate
+  mediaVisibility: MediaVisibility
+  shareContent: Share @hasOne
+  playbackContents: [Asset] @hasMany(indexName: "byMedia", fields: ["id"])
+  images: [Image] @hasMany(indexName: "byMedia", fields: ["id"])
+  tags: [ContentTag] @manyToMany(relationName: "MediaContentTag")
+  comments: [Comment] @hasMany(indexName: "byMedia", fields: ["id"])
+  childRelationships: MediaRelationships @hasOne
+  parentRelationships: MediaRelationships @hasOne
+}
+
+type Share
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["content"] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  title: String!
+  description: String!
+  images: [Image] @hasMany
+}
+
+type ContentTag
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  name: String!
+  medias: [Media] @manyToMany(relationName: "MediaContentTag")
+}
+
+enum MediaType {
+  DAILYFIRE
+  REPLAY
+  FEATURED_VIDEO
+}
+
+enum MediaVisibility {
+  PUBLIC
+  PRIVATE
+  UNLISTED
+}
+
+type MediaRelationships @model @auth(rules: [{ allow: public }]) {
+  medias: [Media] @hasMany
+}
+
+type Note @model @auth(rules: [{ allow: owner }]) {
+  id: ID!
+  content: String!
+  mediaTime: Int
+  Media: Media @hasOne
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+}
+
+type Asset
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+    ]
+  ) {
+  locator: String!
+  title: String
+  assetType: AssetType
+  mediaID: ID! @index(name: "byMedia")
+}
+
+enum AssetType {
+  AUDIO_URL
+  PDF_URL
+  VIDEO_URL
+  VIMEO_ID
+  WISTIA_ID
+}

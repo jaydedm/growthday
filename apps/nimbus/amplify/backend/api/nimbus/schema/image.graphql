@@ -1,0 +1,28 @@
+type Image
+  @model
+  @auth(
+    rules: [
+      {
+        allow: groups
+        groups: ["content"]
+        operations: [create, read, update, delete]
+      }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  height: Int
+  imageType: ImageType!
+  url: AWSURL!
+  width: Int
+  mediaID: ID! @index(name: "byMedia")
+}
+
+enum ImageType {
+  BACKGROUND
+  BANNER
+  LANDSCAPE
+  PORTRAIT
+  THUMBNAIL
+  TITLE
+}

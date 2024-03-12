@@ -1,0 +1,15 @@
+type UserProfile
+  @model
+  @auth(rules: [{ allow: owner }, { allow: public, operations: [read] }]) {
+  id: ID!
+  displayName: String!
+  profilePic: AWSURL
+  socialMediaLinks: SocialMediaLinks
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+}
+
+type SocialMediaLinks {
+  twitter: AWSURL
+  linkedin: AWSURL
+  facebook: AWSURL
+}

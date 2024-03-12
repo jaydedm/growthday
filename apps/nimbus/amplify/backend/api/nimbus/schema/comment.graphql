@@ -1,0 +1,24 @@
+type Comment
+  @model
+  @auth(
+    rules: [
+      { allow: owner }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  content: String
+  authorID: ID
+  author: UserProfile @hasOne
+  likes: [UserProfile] @hasMany
+  replies: [Comment] @hasMany
+  commentVisibility: CommentVisibility
+  mediaID: ID! @index(name: "byMedia")
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+}
+
+enum CommentVisibility {
+  VISIBLE
+  HIDDEN
+}
