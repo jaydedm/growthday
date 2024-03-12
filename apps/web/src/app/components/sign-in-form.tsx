@@ -11,6 +11,7 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Snackbar from '@mui/material/Snackbar';
@@ -20,6 +21,8 @@ import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import GoogleIcon from '@mui/icons-material/Google';
+import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
 import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
@@ -29,6 +32,7 @@ export default function SignInForm() {
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
@@ -239,8 +243,7 @@ export default function SignInForm() {
 
           <TextField
             data-testid="password-input"
-            id="password-input"
-            type="password"
+            type={passwordVisible ? 'text' : 'password'}
             placeholder={t('sign-in', 'password-placeholder')}
             sx={{
               mb: 2,
@@ -256,6 +259,17 @@ export default function SignInForm() {
               });
             }}
             onChange={(e) => setPassword(e.target.value)}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  {passwordVisible ? (
+                    <VisibilityIcon onClick={() => setPasswordVisible(false)} />
+                  ) : (
+                    <VisibilityOffIcon onClick={() => setPasswordVisible(true)}  />
+                  )}
+                </InputAdornment>
+              ),
+            }}
           />
 
           <Typography

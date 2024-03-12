@@ -8,6 +8,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Snackbar from '@mui/material/Snackbar';
@@ -15,6 +16,8 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
+import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
 import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
@@ -30,6 +33,7 @@ export default function ForgotPasswordForm() {
   const params = useParams<{ lang: string }>();
   const [email, setEmail] = useState('');
   const [newPassword, setNewPassword] = useState<string>('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmNewPassword, setConfirmNewPassword] = useState<string>('');
   const [confirmationCodeSent, setConfirmationCodeSent] =
     useState<boolean>(false);
@@ -284,9 +288,8 @@ export default function ForgotPasswordForm() {
                   </Typography>
                 </Box>
                 <TextField
-                  id="new-password-input"
-                  data-testid="new-password-input"
-                  type="text"
+                  data-testid='new-password'
+                  type={passwordVisible ? 'text' : 'password'}
                   placeholder={t('forgot-password', 'new-password-placeholder')}
                   sx={{
                     mb: 2,
@@ -294,11 +297,22 @@ export default function ForgotPasswordForm() {
                   }}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        {passwordVisible ? (
+                          <VisibilityIcon onClick={() => setPasswordVisible(false)} />
+                        ) : (
+                          <VisibilityOffIcon onClick={() => setPasswordVisible(true)}  />
+                        )}
+                      </InputAdornment>
+                    ),
+                  }}
                 />
                 <TextField
                   id="confirm-password-input"
                   data-testid="confirm-password"
-                  type="text"
+                  type="password"
                   placeholder={t(
                     'forgot-password',
                     'confirm-password-placeholder'
