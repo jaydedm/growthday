@@ -5,6 +5,8 @@
     "trial-cta-link": "Start your free trial",
     "email-placeholder": "Email Address",
     "password-placeholder": "Password",
+    "email-required-input-label": "Email Required",
+    "password-required-input-label": "Password Required",
     "forgot-password-link": "Forgot your password?",
     "sign-in-button": "Log In",
     "or": "Or",

@@ -5,6 +5,8 @@
     "trial-cta-link": "Comienza tu prueba gratuita",
     "email-placeholder": "Dirección de Correo Electrónico",
     "password-placeholder": "Contraseña",
+    "email-required-input-label": "Correo Electronico Requerido",
+    "password-required-input-label": "Se Requiere Contraseña",
     "forgot-password-link": "¿Olvidaste tu contraseña?",
     "sign-in-button": "Acceso",
     "or": "O",

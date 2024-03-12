@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useForm, SubmitHandler } from 'react-hook-form';
 import Image from 'next/image';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -27,11 +28,14 @@ import logoWithText from '@/app/images/logoWithText.svg';
 import i18n from '@/i18n';
 import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
 
+type SignInFormInputs = {
+  email: string
+  password: string
+}
+
 export default function SignInForm() {
   const router = useRouter();
   const params = useParams<{ lang: string }>();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
   const [snackbarOpen, setSnackbarOpen] = useState(false);
@@ -39,6 +43,13 @@ export default function SignInForm() {
   const lang = params.lang
   const t = i18n(lang);
   const analytics = useRudderStackAnalytics();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignInFormInputs>();
+  const onSubmit: SubmitHandler<SignInFormInputs> = async (data) => handleSignIn(data);
 
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics?.track('Click', {
@@ -50,7 +61,7 @@ export default function SignInForm() {
     router.push(`/${event.target.value}/sign-in`);
   };
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (data: SignInFormInputs) => {
     try {
       
       analytics?.track('Click', {
@@ -63,8 +74,8 @@ export default function SignInForm() {
       setSnackbarOpen(false);
       setSnackbarMessage('');
       const { isSignedIn } = await signIn({
-        username: email,
-        password,
+        username: data.email,
+        password: data.password
       });
 
       if (isSignedIn) {
@@ -220,84 +231,89 @@ export default function SignInForm() {
             <Link href='/tbd'>{t('sign-in', 'trial-cta-link')}</Link>
           </Typography>
 
-          <TextField
-            data-testid="email-input"
-            id="email-input"
-            type='email'
-            placeholder={t('sign-in', 'email-placeholder')}
-            sx={{
-              mb: 2,
-              width: '100%',
-            }}
-            value={email}
-            onClick={() => {
-              analytics?.track('Click', {
-                id: 'email-input',
-                type: 'TEXT',
-                parent_id: 'Sign In',
-                title: t('sign-in', 'email-placeholder')
-              });
-            }}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <TextField
+              {...register('email', { required: true })}
+              data-testid="email-input"
+              color={errors.email ? 'error' : undefined}
+              label={errors.email ? t('sign-in', 'email-required-input-label') : undefined}
+              id="email-input"
+              type='email'
+              placeholder={t('sign-in', 'email-placeholder')}
+              sx={{
+                mb: 2,
+                width: '100%',
+              }}
+              onClick={() => {
+                analytics?.track('Click', {
+                  id: 'email-input',
+                  type: 'TEXT',
+                  parent_id: 'Sign In',
+                  title: t('sign-in', 'email-placeholder')
+                });
+              }}
+            />
 
-          <TextField
-            data-testid="password-input"
-            type={passwordVisible ? 'text' : 'password'}
-            placeholder={t('sign-in', 'password-placeholder')}
-            sx={{
-              mb: 2,
-              width: '100%',
-            }}
-            value={password}
-            onClick={() => {
-              analytics?.track('Click', {
-                id: 'password-input',
-                type: 'TEXT',
-                parent_id: 'Sign In',
-                title: t('sign-in', 'password-placeholder')
-              });
-            }}
-            onChange={(e) => setPassword(e.target.value)}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  {passwordVisible ? (
-                    <VisibilityIcon onClick={() => setPasswordVisible(false)} />
-                  ) : (
-                    <VisibilityOffIcon onClick={() => setPasswordVisible(true)}  />
-                  )}
-                </InputAdornment>
-              ),
-            }}
-          />
+            <TextField
+              {...register('password', { required: true })}
+              data-testid="password-input"
+              color={errors.password ? 'error' : undefined}
+              label={errors.password ? t('sign-in', 'password-required-input-label') : undefined}
+              id="password-input"
+              type={passwordVisible ? 'text' : 'password'}
+              placeholder={t('sign-in', 'password-placeholder')}
+              sx={{
+                mb: 2,
+                width: '100%',
+              }}
+              onClick={() => {
+                analytics?.track('Click', {
+                  id: 'password-input',
+                  type: 'TEXT',
+                  parent_id: 'Sign In',
+                  title: t('sign-in', 'password-placeholder')
+                });
+              }}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    {passwordVisible ? (
+                      <VisibilityIcon onClick={() => setPasswordVisible(false)} />
+                    ) : (
+                      <VisibilityOffIcon onClick={() => setPasswordVisible(true)}  />
+                    )}
+                  </InputAdornment>
+                ),
+              }}
+            />
 
-          <Typography
-            variant='body2'
-            sx={{
-              mb: 4,
-            }}
-          >
-            <Link style={{ color: 'black', fontWeight: '100' }} href='/forgot-password'>
-              {t('sign-in', 'forgot-password-link')}
-            </Link>
-          </Typography>
+            <Typography
+              variant='body2'
+              sx={{
+                mb: 4,
+              }}
+            >
+              <Link style={{ color: 'black', fontWeight: '100' }} href='/forgot-password'>
+                {t('sign-in', 'forgot-password-link')}
+              </Link>
+            </Typography>
 
-          <Button
-            id="sign-in-button"
-            data-testid="sign-in-button"
-            variant='contained'
-            size='large'
-            sx={{
-              textTransform: 'none',
-              fontWeight: '400',
-              width: '100%',
-              borderRadius: '25px',
-            }}
-            onClick={handleSignIn}
-          >
-            {t('sign-in', 'sign-in-button')}
-          </Button>
+            <Button
+              id="sign-in-button"
+              data-testid="sign-in-button"
+              type="submit"
+              variant='contained'
+              size='large'
+              sx={{
+                textTransform: 'none',
+                fontWeight: '400',
+                width: '100%',
+                borderRadius: '25px',
+              }}
+            >
+              {t('sign-in', 'sign-in-button')}
+            </Button>
+          </form>
 
           <Stack direction='row' spacing={1} sx={{ my: 3 }}>
             <Box sx={{ py: '10px', flexGrow: 1 }}>
