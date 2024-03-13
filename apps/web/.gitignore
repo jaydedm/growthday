@@ -8,6 +8,8 @@ amplify/backend
 # development logs
 /logs
 
+.idea
+
 # dependencies
 /node_modules
 /.pnp

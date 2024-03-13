@@ -42,13 +42,20 @@
       "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-harryydev-230057-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
     },
     "categories": {
+      "auth": {
+        "nimbus62bd805062bd8050": {},
+        "userPoolGroups": {}
+      },
       "function": {
+        "nimbus62bd805062bd8050PreSignup": {
+          "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7672654c575376622b48-build.zip"
+        },
         "nimbus62bd805062bd8050UserMigration": {
           "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip"
-        },
-        "nimbus62bd805062bd8050PreSignup": {}
+        }
       },
       "storage": {
         "nimbus089fd824": {
@@ -56,9 +63,8 @@
           "region": "us-east-1"
         }
       },
-      "auth": {
-        "nimbus62bd805062bd8050": {},
-        "userPoolGroups": {}
+      "api": {
+        "nimbus": {}
       }
     }
   },

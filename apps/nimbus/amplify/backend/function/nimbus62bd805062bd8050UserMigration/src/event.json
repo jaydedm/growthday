@@ -1,0 +1,8 @@
+{
+  "userName": "testEmail@domain.com",
+  "triggerSource": "UserMigration_Authentication",
+  "request": {
+    "password": "asDF1234$"
+  },
+  "response": {}
+}

@@ -74,9 +74,7 @@
     "parentStack": {
       "Ref": "AWS::StackId"
     },
-    "authTriggerConnections": [
-      "{\"triggerType\":\"PreSignUp\",\"lambdaFunctionName\":\"nimbus62bd805062bd8050PreSignup\"}"
-    ],
-    "permissions": []
+    "permissions": [],
+    "authTriggerConnections": "[\n  {\n    \"triggerType\": \"PreSignUp\",\n    \"lambdaFunctionName\": \"nimbus62bd805062bd8050PreSignup\"\n  }\n]"
   }
 }

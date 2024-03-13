@@ -95,6 +95,12 @@
       "build": true,
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
+    },
+    "nimbus62bd805062bd8050UserMigration": {
+      "build": true,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
     }
   },
   "parameters": {
@@ -111,6 +117,30 @@
         {
           "category": "function",
           "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_secretsPathAmplifyAppId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
         }
       ]
     },

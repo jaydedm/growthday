@@ -1,0 +1,12 @@
+{
+  "permissions": {},
+  "lambdaLayers": [],
+  "secretNames": [
+    "keycloak_client_id",
+    "keycloak_admin_client_secret",
+    "keycloak_admin_client_id",
+    "keycloak_client_secret",
+    "keycloak_realm",
+    "keycloak_url"
+  ]
+}
