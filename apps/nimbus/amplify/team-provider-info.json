@@ -24,7 +24,10 @@
         "userPoolGroups": {}
       },
       "function": {
-        "nimbus62bd805062bd8050PreSignup": {}
+        "nimbus62bd805062bd8050PreSignup": {},
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+        }
       }
     }
   },
@@ -90,6 +93,9 @@
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-dougdev-193713-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d36if3snfitqwc"
         }
       },
       "storage": {
@@ -119,6 +125,9 @@
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-chrisdev-110442-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d36if3snfitqwc"
         }
       },
       "storage": {
@@ -154,6 +163,9 @@
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d36if3snfitqwc"
         }
       },
       "storage": {
@@ -192,6 +204,9 @@
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d36if3snfitqwc"
         }
       }
     }
@@ -218,6 +233,9 @@
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "secretsPathAmplifyAppId": "d3lprqa1s85y44"
         }
       },
       "storage": {
