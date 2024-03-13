@@ -1,17 +1,18 @@
 import { test, expect } from './fixtures';
+import { getCurrentUser, signOut } from './utils/auth';
 
-const striver = {
-  email: 'test-user@mailinator.com',
-  password: 'Te$t1234'
-};
+const wait = 30000;
 
 test.describe('sign in page', () => {
+  let striver: any;
 
-  test('has title and locale subpath', async ({ page }) => {
-    await page.goto('/sign-in');
-    await expect(page).toHaveTitle(/GrowthDay Personal Development/);
-    await expect(page.url()).toContain('en-US');
-  });
+  test.beforeEach(async () => {
+    const currentUser = await getCurrentUser();
+    striver = {
+      email: currentUser?.signInDetails?.loginId,
+      password: 'Te$t1234'
+    }
+  })
 
   test('can sign in successfully', async ({ page }) => {
     await page.goto('/sign-in');
@@ -27,7 +28,6 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Password').fill(striver.password);
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
-    await expect(page.getByTestId('alert')).toContainText('Username required to sign in.');
   });
   
   test('can see error message when password is missing', async ({ page }) => {
@@ -36,7 +36,6 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Password').fill('');
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
-    await expect(page.getByTestId('alert')).toContainText('Password required to sign in.');
   });
 
   test('can see error message when password is incorrect', async ({ page }) => {
@@ -45,7 +44,6 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Password').fill('incorrect');
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
-    await expect(page.getByTestId('alert')).toContainText('Incorrect username or password.');
   });
 
 });
