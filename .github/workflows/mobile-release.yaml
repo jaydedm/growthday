@@ -1,36 +1,36 @@
 # AWS_ACCOUNT_ID below is set via a variable in each
 # environment configured in the repo
 on:
-    push:
-      branches:
-        - main
-      paths:
-        - ./mobile-pipeline-infrastructure/**
-        - ./.github/workflows/mobile-release.yaml
-  jobs:
-    bootstrap-mobile-pipeline-role:
-      uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
-      with:
-        template-path: ./mobile-pipeline-infrastructure/release-pipeline-bootstrap.yaml
-        stack-name: bootstrap-mobile-pipeline-infrastructure
-        environment: prod
-      concurrency:
-        group: bootstrap-mobile-pipeline-infrastructure
-        cancel-in-progress: false
-      permissions:
-        contents: read
-        id-token: write
-    deploy-mobile-pipeline-infrastructure:
-      needs: [bootstrap-mobile-pipeline-infrastructure]
-      permissions:
-        contents: read
-        id-token: write
-      concurrency:
-        group: mobile-pipeline-infrastructure
-        cancel-in-progress: false
-      uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
-      with:
-        deployment-role-export-name: MobilePipelineInfraDeploymentArn
-        template-path: ./mobile-pipeline-infrastructure/mobile-pipeline-infrastructure.yaml
-        stack-name: mobile-pipeline-infrastructure
-        environment: prod
+  push:
+    branches:
+      - main
+    paths:
+      - ./mobile-pipeline-infrastructure/**
+      - ./.github/workflows/mobile-release.yaml
+jobs:
+  bootstrap-mobile-pipeline-infrastructure:
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      template-path: ./mobile-pipeline-infrastructure/release-pipeline-bootstrap.yaml
+      stack-name: bootstrap-mobile-pipeline-infrastructure
+      environment: prod
+    concurrency:
+      group: bootstrap-mobile-pipeline-infrastructure
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+  deploy-mobile-pipeline-infrastructure:
+    needs: [bootstrap-mobile-pipeline-infrastructure]
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: mobile-pipeline-infrastructure
+      cancel-in-progress: false
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      deployment-role-export-name: MobilePipelineInfraDeploymentArn
+      template-path: ./mobile-pipeline-infrastructure/mobile-pipeline-infrastructure.yaml
+      stack-name: mobile-pipeline-infrastructure
+      environment: prod
