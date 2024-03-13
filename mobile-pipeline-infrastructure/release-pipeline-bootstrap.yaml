@@ -53,4 +53,3 @@ Outputs:
     Value: !Ref MobilePipelineInfraDeployment
     Export:
       Name: "MobilePipelineInfraDeploymentName"
-## trigger build
