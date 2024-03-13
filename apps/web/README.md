@@ -11,6 +11,7 @@ Welcome to GrowthDay's Web Client repository. This project is bootstrapped with 
 - [**Lingui.js with custom Next.js integration**](./docs/i18n.md): Handles internationalization, making the platform accessible to a global audience.
 - **AWS Translate**: Automates the translation process for our locales, ensuring content is available in multiple languages.
 - **RudderStack**: Provides analytics solutions to gain insights into user interactions and platform performance.
+- [**React Hook Form with Yup**](./docs/forms.md): Enhances form handling and validation, ensuring a seamless user experience with efficient and scalable forms.
 
 ## 🚴 Getting Started
 
