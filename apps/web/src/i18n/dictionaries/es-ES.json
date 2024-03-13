@@ -36,7 +36,7 @@
     "password-reset-message": "Restablecimiento de contraseña.",
     "forgot-password-header": "¿Olvidaste tu contraseña?",
     "forgot-password-text": "No te preocupes, sucede. Solo dinos tu dirección de correo electrónico y te enviaremos un código de verificación a la misma.",
-    "forgot-password-button": "Siguiente",
+    "send-code-button": "Siguiente",
     "forgot-password-back-button": "Atrás",
     "enter-code": "Ingresa el código de 6 dígitos",
     "code-placeholder": "código de 6 dígitos",

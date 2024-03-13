@@ -41,10 +41,10 @@ export default function ForgotPasswordForm() {
   async function handleResetPassword() {
     try {
       analytics?.track("Click", {
-        id: "forgot-password-button",
+        id: "send-code-button",
         type: "BUTTON",
         parent_id: "Forgot Password",
-        title: t("forgot-password", "forgot-password-button"),
+        title: t("forgot-password", "send-code-button"),
       });
       const output = await resetPassword({ username: email });
       handleResetPasswordNextSteps(output);
@@ -148,10 +148,10 @@ export default function ForgotPasswordForm() {
         });
 
         analytics.track("Element Visible", {
-          id: "forgot-password-button",
+          id: "send-code-button",
           type: "BUTTON",
           parent_id: "Forgot Password",
-          title: t("forgot-password", "forgot-password-button"),
+          title: t("forgot-password", "send-code-button"),
         });
 
         analytics.track("Element Visible", {
@@ -363,8 +363,8 @@ export default function ForgotPasswordForm() {
               <Stack gap={1}>
                 <Button
                   type="submit"
-                  id="forgot-password-button"
-                  data-testid="forgot-password-button"
+                  id="send-code-button"
+                  data-testid="send-code-button"
                   variant="contained"
                   size="large"
                   sx={{
@@ -374,7 +374,7 @@ export default function ForgotPasswordForm() {
                       borderRadius: "25px",
                   }}
                 >
-                    {t("forgot-password", "forgot-password-button")}
+                    {t("forgot-password", "send-code-button")}
                 </Button>
                 <Button
                   id="forgot-password-back-button"
