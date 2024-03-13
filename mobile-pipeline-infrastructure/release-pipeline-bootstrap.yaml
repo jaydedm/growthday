@@ -47,9 +47,9 @@ Outputs:
     Description: "The ARN of the MobilePipelineInfraDeployment role"
     Value: !GetAtt MobilePipelineInfraDeployment.Arn
     Export:
-      Name: "MobilePipelineInfraDeploymentArn"
+      Name: "MobilePipelineInfraDeploymentRoleArn"
   MobilePipelineInfraDeploymenRoletName:
     Description: "The name of the MobilePipelineInfraDeployment role"
     Value: !Ref MobilePipelineInfraDeployment
     Export:
-      Name: "MobilePipelineInfraDeploymentName"
+      Name: "MobilePipelineInfraDeploymenRoletName"
