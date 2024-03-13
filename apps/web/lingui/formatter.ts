@@ -1,5 +1,5 @@
-import { CatalogFormatter, MessageType } from "@lingui/conf";
-import { flatten, unflatten } from "flat";
+import { CatalogFormatter, MessageType } from '@lingui/conf';
+import { flatten, unflatten } from 'flat';
 
 type CatalogDictionary = {
   [key: string]: string | CatalogDictionary;
@@ -7,9 +7,9 @@ type CatalogDictionary = {
 
 function formatter(): CatalogFormatter {
   return {
-    catalogExtension: ".json",
-    serialize(catalog, { existing }) {
-      const existingCatalog = flatten(JSON.parse(existing ?? "{}")) as Record<
+    catalogExtension: '.json',
+    serialize(catalog, { existing, locale }) {
+      const existingCatalog = flatten(JSON.parse(existing ?? '{}')) as Record<
         string,
         string
       >;
@@ -19,7 +19,7 @@ function formatter(): CatalogFormatter {
         outputCatalog[key] =
           existingCatalog[key] || (translation && translation !== key)
             ? translation
-            : "";
+            : '';
       }
       outputCatalog = unflatten(outputCatalog);
       return JSON.stringify(outputCatalog, null, 2);
@@ -31,7 +31,7 @@ function formatter(): CatalogFormatter {
         outputCatalog[key] = {
           translation: catalog[key],
           obsolete: false,
-          message: "",
+          message: '',
           origin: [],
         };
       }
