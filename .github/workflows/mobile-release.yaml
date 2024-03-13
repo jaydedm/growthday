@@ -29,7 +29,7 @@ jobs:
       cancel-in-progress: false
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      deployment-role-export-name: MobilePipelineInfraDeploymentArn
+      deployment-role-export-name: MobilePipelineInfraDeploymentRoleArn
       template-path: ./mobile-pipeline-infrastructure/mobile-pipeline-infrastructure.yaml
       stack-name: mobile-pipeline-infrastructure
       environment: prod

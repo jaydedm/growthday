@@ -35,7 +35,7 @@ Resources:
                   - 'kms:*'
                 Resource: '*'
                 Condition:
-                  StringEquals:
+                  "ForAnyValue:StringEquals":
                     "aws:CalledVia": cloudformation.amazonaws.com
               - Effect: Deny
                 Action:
@@ -43,12 +43,12 @@ Resources:
                 Resource: '*'
 
 Outputs:
-  MobilePipelineInfraDeploymentArn:
+  MobilePipelineInfraDeploymentRoleArn:
     Description: "The ARN of the MobilePipelineInfraDeployment role"
     Value: !GetAtt MobilePipelineInfraDeployment.Arn
     Export:
       Name: "MobilePipelineInfraDeploymentArn"
-  MobilePipelineInfraDeploymentName:
+  MobilePipelineInfraDeploymenRoletName:
     Description: "The name of the MobilePipelineInfraDeployment role"
     Value: !Ref MobilePipelineInfraDeployment
     Export:
