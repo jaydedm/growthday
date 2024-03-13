@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - ./mobile-pipeline-infrastructure/*.yaml
+      - mobile-pipeline-infrastructure/**
 jobs:
   bootstrap-mobile-pipeline-infrastructure:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
