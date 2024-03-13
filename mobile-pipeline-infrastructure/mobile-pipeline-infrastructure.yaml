@@ -1,0 +1,146 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: >-
+  This CloudFormation template deploys infrastructure needed
+  by the mobile CI/CD pipeline
+
+Resources:
+  FastlaneMatchRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !ImportValue "GithubOIDCProviderArn"
+            Action:
+              - sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - "repo:GrowthDay/client:environment:*"
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+  CertEncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: "Key used to encrypt certificates"
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: 2012-10-17
+        Statement:
+          - Sid: "Allow Management of the Key"
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"
+            Action:
+              - kms:Create*
+              - kms:Describe*
+              - kms:Enable*
+              - kms:List*
+              - kms:Put*
+              - kms:Update*
+              - kms:Revoke*
+              - kms:Disable*
+              - kms:Get*
+              - kms:Delete*
+              - kms:ScheduleKeyDeletion
+              - kms:CancelKeyDeletion
+            Resource: "*"
+            Condition:
+              ArnLike:
+                aws:PrincipalArn:
+                  - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-org-admin_*"
+                  - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/deployment-roles/*"
+          - Sid: "Allow use of the key by the pipeline role"
+            Effect: Allow
+            Principal:
+              AWS:
+                - !GetAtt FastlaneMatchRole.Arn
+            Action:
+              - kms:Encrypt
+              - kms:Decrypt
+              - kms:ReEncrypt*
+              - kms:GenerateDataKey*
+              - kms:DescribeKey
+            Resource: "*"
+          # doing the gd-org-admin separetly since we need
+          # to use a condition to limit it to just that role
+          # in the provisioned account
+          - Sid: "Allow use of the key by gd-org-admin"
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"
+            Action:
+              - kms:Encrypt
+              - kms:Decrypt
+              - kms:ReEncrypt*
+              - kms:GenerateDataKey*
+              - kms:DescribeKey
+            Resource: "*"
+            Condition:
+              ArnLike:
+                aws:PrincipalArn:
+                  - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-org-admin_*"
+  CertKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: alias/match-cert-bucket-key
+      TargetKeyId: !Ref CertEncryptionKey
+  MatchCertBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !Ref CertEncryptionKey
+  MobilePipelinePermissions:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: MobilePipelinePermissions
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Action:
+              - s3:ListBucket
+              - s3:GetObject
+              - s3:PutObject
+              - s3:DeleteObject
+            Resource:
+              - !GetAtt MatchCertBucket.Arn
+              - !Sub "${MatchCertBucket.Arn}/*"
+          - Effect: Allow
+            Action:
+              - kms:Encrypt
+              - kms:Decrypt
+              - kms:ReEncrypt*
+              - kms:GenerateDataKey*
+              - kms:DescribeKey
+            Resource: !GetAtt CertEncryptionKey.Arn
+      Roles:
+        - !Ref FastlaneMatchRole
+
+Outputs:
+  MatchCertBucket:
+    Value: !Ref MatchCertBucket
+    Export:
+      Name: !Sub "${AWS::StackName}:MatchCertBucket"
+  MatchCertBucketKey:
+    Value: !Ref CertEncryptionKey
+    Export:
+      Name: !Sub "${AWS::StackName}:MatchCertBucketKey"
+  MobilePipelineRoleName:
+    Value: !Ref FastlaneMatchRole
+    Export:
+      Name: !Sub "${AWS::StackName}:MobilePipelineRoleName"
+  MobilePipelineRoleArn:
+    Value: !GetAtt FastlaneMatchRole.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}:MobilePipelineRoleArn"

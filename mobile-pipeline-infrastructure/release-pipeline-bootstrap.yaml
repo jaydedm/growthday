@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: >-
+  This CloudFormation template creates a role for use to deploy the CDN
+  cloudformation template
+Resources:
+  MobilePipelineInfraDeployment:
+    Type: 'AWS::IAM::Role'
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !ImportValue "GithubOIDCProviderArn"
+            Action:
+              - sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - "repo:GrowthDay/client:environment:*"
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+      Path: /deployment-roles/
+      ManagedPolicyArns:
+        - !ImportValue 'CloudformationStackDeploymentPolicyArn'
+      Policies:
+        - PolicyName: mobile-pipeline-infrastructure-deployment-policy
+          PolicyDocument:
+            Version: 2012-10-17
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'iam:*'
+                  - 's3:*'
+                  - 'kms:*'
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    "aws:CalledVia": cloudformation.amazonaws.com
+              - Effect: Deny
+                Action:
+                  - 'iam:PassRole'
+                Resource: '*'
+
+Outputs:
+  MobilePipelineInfraDeploymentArn:
+    Description: "The ARN of the MobilePipelineInfraDeployment role"
+    Value: !GetAtt MobilePipelineInfraDeployment.Arn
+    Export:
+      Name: "MobilePipelineInfraDeploymentArn"
+  MobilePipelineInfraDeploymentName:
+    Description: "The name of the MobilePipelineInfraDeployment role"
+    Value: !Ref MobilePipelineInfraDeployment
+    Export:
+      Name: "MobilePipelineInfraDeploymentName"
