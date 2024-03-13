@@ -11,14 +11,11 @@ const readFile = (path) => {
 };
 
 // Reading and parsing configuration and metadata files
-console.log("Starting to read configuration and metadata files.");
 const parameters = readFile(0); // Reading command line argument JSON file
 const localAwsInfo = readFile('./amplify/.config/local-aws-info.json'); // Reading local AWS configuration file
 const amplifyMeta = readFile('./amplify/backend/amplify-meta.json'); // Reading Amplify metadata file
-console.log("Finished reading configuration and metadata files.");
 
 // Extracting necessary environment-specific information
-console.log("Extracting environment-specific information.");
 const envName = parameters.data.amplify.environment.envName; // Extracting the current active amplify environment name
 console.log(`Current environment name: ${envName}`);
 const awsProfile = localAwsInfo[envName].profileName || process.env.AWS_PROFILE; // Determining AWS profile from local config or environment variable
@@ -27,13 +24,11 @@ const awsRegion = amplifyMeta.providers.awscloudformation.Region || process.env.
 console.log(`Using AWS region: ${awsRegion}`);
 
 // Setting up credentials using a provider chain with an optional profile override
-console.log("Setting up credentials.");
 const credentials = fromNodeProviderChain({ profile: awsProfile });
 
 const client = new CognitoIdentityProviderClient({ region: awsRegion, credentials });
 
 // Extracting the project name for the authentication resource and its configuration output
-console.log("Extracting project name and configuration for authentication resource.");
 const authProjectName = Object.keys(amplifyMeta.auth).find(key => amplifyMeta.auth[key].service === 'Cognito');
 console.log(`Authentication project name: ${authProjectName}`);
 const authConfigOutput = amplifyMeta.auth[authProjectName].output;
@@ -41,6 +36,29 @@ const authConfigOutput = amplifyMeta.auth[authProjectName].output;
 // Extracting the Cognito User Pool ID from the authentication configuration output
 const cognitoUserPoolId = authConfigOutput.UserPoolId;
 console.log(`Cognito User Pool ID: ${cognitoUserPoolId}`);
+
+// Reading the Cognito CLI inputs for the authentication resource to get existing Lambda triggers
+const authCliInputs = readFile(`./amplify/backend/auth/${authProjectName}/cli-inputs.json`);
+const existingCognitoLambdaTriggers = Object.keys(authCliInputs.cognitoConfig.triggers);
+console.log(`Existing Cognito Lambda Triggers: ${existingCognitoLambdaTriggers}`);
+
+const cognitoLambdaConfig = {};
+// Populating the configuration object with Lambda trigger ARNs from the function configurations
+Object.keys(amplifyMeta.function).forEach(key => {
+  const { output } = amplifyMeta.function[key];
+  // Check if function is a user migration or matches existing triggers
+  if (key.endsWith('UserMigration') || existingCognitoLambdaTriggers.some(trigger => key.endsWith(trigger))) {
+    let triggerName = key.replace(authProjectName, ''); // Normalize trigger name
+    triggerName = triggerName === 'PreSignup' ? 'PreSignUp' : triggerName; // Adjust for naming inconsistency created by amplify
+    cognitoLambdaConfig[triggerName] = output.Arn; // Map the trigger name to its ARN
+    console.log(`Mapped ${triggerName} to ARN: ${output.Arn}`);
+  }
+});
+
+// Extracting client IDs from the authentication configuration output
+const cognitoClientIds = [authConfigOutput.AppClientIDWeb, authConfigOutput.AppClientID];
+console.log(`Cognito Client IDs: ${cognitoClientIds}`);
+
 
 // Function to add custom attributes to the Cognito User Pool
 async function addCustomAttributes() {
@@ -60,32 +78,12 @@ async function addCustomAttributes() {
       const response = await client.send(command);
       console.log('Custom Attributes Added:', response);
     } catch (error) {
-      console.error('Error Adding Custom Attributes:', error);
+      console.log('Error Adding Custom Attributes:', error);
     }
   } else {
     console.log("Cognito User Pool ID is not available.");
   }
 }
-
-// Reading the Cognito CLI inputs for the authentication resource to get existing Lambda triggers
-console.log("Reading Cognito CLI inputs for authentication resource.");
-const authCliInputs = readFile(`./amplify/backend/auth/${authProjectName}/cli-inputs.json`);
-const existingCognitoLambdaTriggers = Object.keys(authCliInputs.cognitoConfig.triggers);
-console.log(`Existing Cognito Lambda Triggers: ${existingCognitoLambdaTriggers}`);
-
-const cognitoLambdaConfig = {};
-// Populating the configuration object with Lambda trigger ARNs from the function configurations
-console.log("Populating Lambda trigger ARNs.");
-Object.keys(amplifyMeta.function).forEach(key => {
-  const { output } = amplifyMeta.function[key];
-  // Check if function is a user migration or matches existing triggers
-  if (key.endsWith('UserMigration') || existingCognitoLambdaTriggers.some(trigger => key.endsWith(trigger))) {
-    let triggerName = key.replace(authProjectName, ''); // Normalize trigger name
-    triggerName = triggerName === 'PreSignup' ? 'PreSignUp' : triggerName; // Adjust for naming inconsistency created by amplify
-    cognitoLambdaConfig[triggerName] = output.Arn; // Map the trigger name to its ARN
-    console.log(`Mapped ${triggerName} to ARN: ${output.Arn}`);
-  }
-});
 
 // Function to update the User Pool with Lambda Triggers
 async function updateUserPool() {
@@ -100,18 +98,12 @@ async function updateUserPool() {
       const response = await client.send(command);
       console.log('User Pool Updated:', response);
     } catch (error) {
-      console.error('Error Updating User Pool:', error);
+      console.log('Error Updating User Pool:', error);
     }
   } else {
     console.log("Cognito User Pool ID is not available or no Lambda Triggers are configured.");
   }
 }
-
-// Extracting client IDs from the authentication configuration output
-console.log("Extracting client IDs from authentication configuration.");
-const cognitoClientIds = [authConfigOutput.AppClientIDWeb, authConfigOutput.AppClientID];
-console.log(`Cognito Client IDs: ${cognitoClientIds}`);
-
 // Function to update User Pool Clients with Explicit Authentication Flows
 async function updateUserPoolClients() {
   console.log("Starting to update User Pool Clients with Explicit Authentication Flows.");
@@ -132,7 +124,7 @@ async function updateUserPoolClients() {
       const response = await client.send(command);
       console.log(`User Pool Client ${clientId} Updated:`, response);
     } catch (error) {
-      console.error(`Error Updating User Pool Client ${clientId}:`, error);
+      console.log(`Error Updating User Pool Client ${clientId}:`, error);
     }
   }
 }
