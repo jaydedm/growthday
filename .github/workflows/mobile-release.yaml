@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - ./mobile-pipeline-infrastructure/**
+      - ./mobile-pipeline-infrastructure/*.yaml
       - ./.github/workflows/mobile-release.yaml
 jobs:
   bootstrap-mobile-pipeline-infrastructure:
