@@ -11,7 +11,7 @@ jobs:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       template-path: ./pipeline-infrastructure/release-pipeline-bootstrap.yaml
-      stack-name: bootstrap-pipeline-infrastructure
+      stack-name: bootstrap-${{matrix.environment}}-pipeline-infrastructure
       environment: ${{matrix.environment}}
     concurrency:
       group: bootstrap-pipeline-infrastructure
@@ -28,7 +28,7 @@ jobs:
       contents: read
       id-token: write
     concurrency:
-      group: pipeline-infrastructure
+      group: ${{matrix.environment}}-pipeline-infrastructure
       cancel-in-progress: false
     strategy:
       matrix:
