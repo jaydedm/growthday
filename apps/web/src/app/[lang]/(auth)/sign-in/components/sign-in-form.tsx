@@ -20,9 +20,9 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import GoogleIcon from '@mui/icons-material/Google';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
-import logoWithText from '@/app/images/logoWithText.svg';
-import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
-import useSnackbarStore from '@/app/stores/use-snackbar-store';
+import logoWithText from '@/assets/images/logo-with-text.svg';
+import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
+import { useSnackbarStore } from '@/stores/use-snackbar-store';
 
 type SignInFormInputs = {
   email: string;

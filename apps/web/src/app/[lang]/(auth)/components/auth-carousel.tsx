@@ -20,10 +20,10 @@ export default function AuthCarousel() {
   };
 
   const handlePrev = () => {
-    setImageFading(true); 
+    setImageFading(true);
     setTimeout(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex - 1 + carouselCardItems.length) % carouselCardItems.length);
-      setImageFading(false); 
+      setImageFading(false);
     }, 300);
   };
 

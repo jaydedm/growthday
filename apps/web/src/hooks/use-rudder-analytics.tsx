@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { RudderAnalytics } from '@rudderstack/analytics-js';
-import { getEnv } from '@/app/actions/getEnv';
+import { RudderAnalytics } from '@rudderstack/analytics-js';
+import { getEnv } from '@/actions/get-env';
 
-const useRudderStackAnalytics = (): RudderAnalytics | undefined => {
+export function useRudderStackAnalytics(): RudderAnalytics | undefined {
   const [analytics, setAnalytics] = useState<RudderAnalytics>();
 
   useEffect(() => {
@@ -12,7 +12,10 @@ const useRudderStackAnalytics = (): RudderAnalytics | undefined => {
         const env = await getEnv();
         const analyticsInstance = new RudderAnalytics();
 
-        analyticsInstance.load(env.rudderStack.writeKey, env.rudderStack.dataPlaneURL);
+        analyticsInstance.load(
+          env.rudderStack.writeKey,
+          env.rudderStack.dataPlaneURL
+        );
 
         analyticsInstance.ready(() => {
           console.log('rudderstack analytics initialized');
@@ -21,11 +24,9 @@ const useRudderStackAnalytics = (): RudderAnalytics | undefined => {
         setAnalytics(analyticsInstance);
       };
 
-      initialize().catch(e => console.log(e));
+      initialize().catch((e) => console.log(e));
     }
   }, [analytics]);
 
   return analytics;
-};
-
-export default useRudderStackAnalytics;
+}

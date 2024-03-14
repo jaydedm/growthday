@@ -1,7 +1,5 @@
-import ForgotPasswordForm from '@/app/components/forgot-password-form';
+import ForgotPasswordForm from './components/forgot-password-form';
 
 export default async function ForgotPassword() {
-  return (
-    <ForgotPasswordForm />
-  );
+  return <ForgotPasswordForm />;
 }

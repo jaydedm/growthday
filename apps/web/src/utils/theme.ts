@@ -9,7 +9,7 @@ const roboto = Roboto({
   display: 'swap',
 });
 
-const theme = createTheme({
+export const theme = createTheme({
   typography: {
     fontFamily: roboto.style.fontFamily,
   },
@@ -17,11 +17,9 @@ const theme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         colorPrimary: {
-          backgroundColor: "#FF770D"
-        }
-      }
-    }
-  }
+          backgroundColor: '#FF770D',
+        },
+      },
+    },
+  },
 });
-
-export default theme;

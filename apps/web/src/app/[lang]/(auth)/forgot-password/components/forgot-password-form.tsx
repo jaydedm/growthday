@@ -20,9 +20,9 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
-import logoWithText from '@/app/images/logoWithText.svg';
-import useRudderStackAnalytics from '@/app/hooks/useRudderAnalytics';
-import useSnackbarStore from '@/app/stores/use-snackbar-store';
+import logoWithText from '@/assets/images/logo-with-text.svg';
+import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
+import { useSnackbarStore } from '@/stores/use-snackbar-store';
 
 export default function ForgotPasswordForm() {
   const router = useRouter();

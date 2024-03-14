@@ -2,6 +2,11 @@
 
 Welcome to GrowthDay's Web Client repository. This project is bootstrapped with Next.js, enriched with an ecosystem of advanced tools and services to provide a fast, scalable, and SEO-friendly user experience.
 
+## Table Of Contents
+
+* [👁️ Style Guide](./docs/style-guide.md)
+* [🗄️ Project Structure](./docs/project-structure.md)
+
 ## 🚀 Technologies
 
 - **Next.js with App Router**: Offers a robust framework for our web application, providing efficient routing and server-side rendering capabilities.
@@ -12,6 +17,7 @@ Welcome to GrowthDay's Web Client repository. This project is bootstrapped with 
 - **AWS Translate**: Automates the translation process for our locales, ensuring content is available in multiple languages.
 - **RudderStack**: Provides analytics solutions to gain insights into user interactions and platform performance.
 - [**React Hook Form with Yup**](./docs/forms.md): Enhances form handling and validation, ensuring a seamless user experience with efficient and scalable forms.
+
 
 ## 🚴 Getting Started
 
@@ -37,7 +43,7 @@ Open http://localhost:3000 to view it in your browser. The page will auto-reload
 
 ## 🌍 Environment Variables
 
-To ensure the application runs correctly in your local development environment, you'll need to set the following environment variables in a `.env` file:
+To ensure the application runs correctly in your local development environment, you'll need to set the following environment variables in a `.env` or `.env.local` file:
 
 ```plaintext
 APP_URL=http://localhost:3000
@@ -45,6 +51,10 @@ AWS_REGION=us-east-1
 
 # Please add the AWS profile here
 AWS_PROFILE= 
+
+# Please add rudderstack environment variables here
+RUDDERSTACK_DATA_PLANE_URL=
+RUDDERSTACK_WRITE_KEY=
 ```
 
 ## 🔧 Available Commands

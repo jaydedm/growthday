@@ -10,7 +10,7 @@
     "e2e": "playwright test",
     "extract": "lingui extract",
     "extract:clean": "npm run extract -- --clean",
-    "translate": "env-cmd npx tsx lingui/translate.ts"
+    "translate": "npx tsx tools/translate.ts"
   },
   "dependencies": {
     "@aws-amplify/adapter-nextjs": "^1.0.17",
@@ -54,7 +54,7 @@
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
     "@types/react-slick": "^0.23.13",
-    "env-cmd": "^10.1.0",
+    "dotenv": "^16.4.5",
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.1.0",
     "eslint-plugin-lingui": "^0.3.0",

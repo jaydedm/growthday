@@ -1,15 +1,14 @@
-import { I18nProvider } from "@/i18n";
-import { i18nConfig } from "@/i18n/config";
-import { getI18nServer, getI18nServerData } from "@/i18n/server";
-import { dir } from "@/i18n/utils/dir";
-import CssBaseline from "@mui/material/CssBaseline";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import Script from "next/script";
-import { ReactNode } from "react";
-import { Providers } from "./providers";
+import { I18nProvider } from '@/i18n';
+import { i18nConfig } from '@/i18n/config';
+import { getI18nServer, getI18nServerData } from '@/i18n/server';
+import { dir } from '@/i18n/utils/dir';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import Script from 'next/script';
+import { ReactNode } from 'react';
+import { Providers } from './providers';
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ['latin'] });
 
 interface RootLayoutProps {
   params: {
@@ -22,19 +21,13 @@ export async function generateMetadata({
   params,
 }: RootLayoutProps): Promise<Metadata> {
   const i18n = await getI18nServer(params.lang);
-  const title = i18n.t({
-    id: "app.title",
-    message: "GrowthDay Personal Development",
-  });
-  const description = i18n.t({
-    id: "app.description",
-    message:
-      "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
-  });
+  const title = i18n.t('app.title');
+  const description = i18n.t('app.description');
+  const appUrl = process.env.APP_URL;
   return {
     title,
     description,
-    metadataBase: new URL(process.env.APP_URL ?? ""),
+    metadataBase: appUrl ? new URL(appUrl) : null,
     openGraph: {
       title,
       description,
@@ -95,7 +88,6 @@ export default async function RootLayout({
         </Script>
       </head>
       <body className={inter.className}>
-        <CssBaseline />
         <I18nProvider {...i18nSetupData}>
           <Providers>{children}</Providers>
         </I18nProvider>
@@ -104,4 +96,4 @@ export default async function RootLayout({
   );
 }
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';

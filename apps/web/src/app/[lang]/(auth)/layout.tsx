@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import AuthCarousel from '@/app/components/auth-carousel';
+import AuthCarousel from './components/auth-carousel';
 
 export default async function AuthLayout({
   children,
