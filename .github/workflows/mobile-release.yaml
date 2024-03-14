@@ -5,16 +5,16 @@ on:
     branches:
       - main
     paths:
-      - mobile-pipeline-infrastructure/**
+      - pipeline-infrastructure/**
 jobs:
-  bootstrap-mobile-pipeline-infrastructure:
+  bootstrap-pipeline-infrastructure:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      template-path: ./mobile-pipeline-infrastructure/release-pipeline-bootstrap.yaml
-      stack-name: bootstrap-mobile-pipeline-infrastructure
+      template-path: ./pipeline-infrastructure/release-pipeline-bootstrap.yaml
+      stack-name: bootstrap-pipeline-infrastructure
       environment: ${{matrix.environment}}
     concurrency:
-      group: bootstrap-mobile-pipeline-infrastructure
+      group: bootstrap-pipeline-infrastructure
       cancel-in-progress: false
     permissions:
       contents: read
@@ -22,13 +22,13 @@ jobs:
     strategy:
       matrix:
         environment: ['dev', 'prod']
-  deploy-mobile-pipeline-infrastructure:
-    needs: [bootstrap-mobile-pipeline-infrastructure]
+  deploy-pipeline-infrastructure:
+    needs: [bootstrap-pipeline-infrastructure]
     permissions:
       contents: read
       id-token: write
     concurrency:
-      group: mobile-pipeline-infrastructure
+      group: pipeline-infrastructure
       cancel-in-progress: false
     strategy:
       matrix:
@@ -36,6 +36,6 @@ jobs:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       deployment-role-export-name: MobilePipelineInfraDeploymentRoleArn
-      template-path: ./mobile-pipeline-infrastructure/mobile-pipeline-infrastructure.yaml
-      stack-name: mobile-pipeline-infrastructure
+      template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
+      stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
