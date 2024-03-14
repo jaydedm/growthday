@@ -30,6 +30,7 @@ export default function AuthCarousel() {
   return (
     <>
       <Fab
+        data-testid="auth-carousel-next-button"
         sx={{
           display: 'flex',
           color: 'white',
@@ -50,6 +51,7 @@ export default function AuthCarousel() {
         <ArrowForwardIcon />
       </Fab>
       <Fab
+        data-testid="auth-carousel-prev-button"
         sx={{
           display: 'flex',
           color: 'white',
@@ -70,6 +72,7 @@ export default function AuthCarousel() {
         <ArrowBackIcon />
       </Fab>
       <Box
+        data-testid="auth-carousel"
         sx={{
           opacity: imageFading ? 0.2 : 1,
           transition: 'opacity .6s ease-in-out',
