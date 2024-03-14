@@ -6,15 +6,16 @@ on:
       - main
     paths:
       - pipeline-infrastructure/**
+      - .github/workflows/mobile-release.yaml
 jobs:
   bootstrap-pipeline-infrastructure:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       template-path: ./pipeline-infrastructure/release-pipeline-bootstrap.yaml
-      stack-name: bootstrap-${{matrix.environment}}-pipeline-infrastructure
+      stack-name: bootstrap-pipeline-infrastructure
       environment: ${{matrix.environment}}
     concurrency:
-      group: bootstrap-pipeline-infrastructure
+      group: ${{matrix.environment}}-bootstrap-pipeline-infrastructure
       cancel-in-progress: false
     permissions:
       contents: read
