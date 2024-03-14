@@ -162,10 +162,12 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7672654c575376622b48-build.zip"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip"
         }
       },
       "storage": {

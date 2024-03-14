@@ -29,6 +29,7 @@ type Media
   comments: [Comment] @hasMany(indexName: "byMedia", fields: ["id"])
   childRelationships: MediaRelationships @hasOne
   parentRelationships: MediaRelationships @hasOne
+  likes: [UserProfile] @manyToMany(relationName: "MediaLikes")
 }
 
 type Share

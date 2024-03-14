@@ -6,6 +6,7 @@ type UserProfile
   profilePic: AWSURL
   socialMediaLinks: SocialMediaLinks
   owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+  likes: [Media] @manyToMany(relationName: "MediaLikes")
 }
 
 type SocialMediaLinks {
