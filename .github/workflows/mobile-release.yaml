@@ -12,13 +12,16 @@ jobs:
     with:
       template-path: ./mobile-pipeline-infrastructure/release-pipeline-bootstrap.yaml
       stack-name: bootstrap-mobile-pipeline-infrastructure
-      environment: prod
+      environment: ${{matrix.environment}}
     concurrency:
       group: bootstrap-mobile-pipeline-infrastructure
       cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
+    strategy:
+      matrix:
+        environment: ['dev', 'prod']
   deploy-mobile-pipeline-infrastructure:
     needs: [bootstrap-mobile-pipeline-infrastructure]
     permissions:
@@ -27,9 +30,12 @@ jobs:
     concurrency:
       group: mobile-pipeline-infrastructure
       cancel-in-progress: false
+    strategy:
+      matrix:
+        environment: ['dev', 'prod']
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       deployment-role-export-name: MobilePipelineInfraDeploymentRoleArn
       template-path: ./mobile-pipeline-infrastructure/mobile-pipeline-infrastructure.yaml
       stack-name: mobile-pipeline-infrastructure
-      environment: prod
+      environment: ${{matrix.environment}}

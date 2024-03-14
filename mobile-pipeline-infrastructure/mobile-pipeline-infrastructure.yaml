@@ -4,6 +4,26 @@ Description: >-
   by the mobile CI/CD pipeline
 
 Resources:
+  AmplifyPipelineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !ImportValue "GithubOIDCProviderArn"
+            Action:
+              - sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:sub:
+                  - "repo:GrowthDay/client:environment:dev"
+                  - "repo:GrowthDay/client:environment:prod"
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+      Path: /deployment-roles/
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
   FastlaneMatchRole:
     Type: AWS::IAM::Role
     Properties:
@@ -21,6 +41,8 @@ Resources:
                   - "repo:GrowthDay/client:environment:*"
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
   CertEncryptionKey:
     Type: AWS::KMS::Key
     Properties:
@@ -144,3 +166,7 @@ Outputs:
     Value: !GetAtt FastlaneMatchRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:MobilePipelineRoleArn"
+  AmplifyPipelineRole:
+    Value: !Ref AmplifyPipelineRole
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyPipelineRole"
