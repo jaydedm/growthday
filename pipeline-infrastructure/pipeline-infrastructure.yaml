@@ -166,7 +166,11 @@ Outputs:
     Value: !GetAtt FastlaneMatchRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:MobilePipelineRoleArn"
-  AmplifyPipelineRole:
+  AmplifyPipelineRoleName:
     Value: !Ref AmplifyPipelineRole
     Export:
-      Name: !Sub "${AWS::StackName}:AmplifyPipelineRole"
+      Name: !Sub "${AWS::StackName}:AmplifyPipelineRoleName"
+  AmplifyPipelineRoleArn:
+    Value: !GetAtt AmplifyPipelineRole.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyPipelineRoleArn"
