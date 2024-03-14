@@ -170,3 +170,4 @@ Outputs:
     Value: !Ref AmplifyPipelineRole
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyPipelineRole"
+# trigger build
