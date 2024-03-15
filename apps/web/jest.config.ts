@@ -1,34 +1,50 @@
 import type { Config } from 'jest';
-import nextJest from 'next/jest.js';
- 
+import nextJest from 'next/jest';
+
+const esModules = ['next-i18n-router', 'flat'].join('|');
+
 const createJestConfig = nextJest({
   // Provide the path to your Next.js app to load next.config.js and .env files in your test environment
   dir: './',
-})
- 
+});
+
 // Add any custom config to be passed to Jest
 const config: Config = {
   collectCoverage: true,
   coverageDirectory: 'coverage',
   coverageProvider: 'v8',
-  moduleDirectories: [
-    "node_modules"
-  ],
+  moduleDirectories: ['node_modules'],
+  modulePathIgnorePatterns: ['<rootDir>/amplify/'],
   moduleNameMapper: {
+    '^@/jest/(.*)$': '<rootDir>/jest/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
-    "#(.*)": "<rootDir>/node_modules/$1"
+    '^~/(.*)$': '<rootDir>/public/$1',
+    '#(.*)': '<rootDir>/node_modules/$1',
   },
-  modulePaths: [
-    "<rootDir>"
-  ],
-  roots: [
-    "<rootDir>"
-  ],
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  testEnvironment: 'jsdom',
-  testMatch: [
-    '**/?(*.)+(test).[tj]s?(x)'
-  ],
-}
- 
-export default createJestConfig(config);
+  modulePaths: ['<rootDir>'],
+  roots: ['<rootDir>'],
+  setupFilesAfterEnv: ['<rootDir>/jest/jest.setup.ts'],
+  testEnvironment: '<rootDir>/jest/jsdom-extended.ts',
+  testMatch: ['**/?(*.)+(test).[tj]s?(x)'],
+  globalSetup: '<rootDir>/jest/jest.global-setup.ts',
+};
+
+module.exports = async () => {
+  const nextJestConfig = await createJestConfig(config)();
+  return {
+    ...nextJestConfig,
+    transform: {
+      ...nextJestConfig.transform,
+      '^.+\\.(js|jsx|ts|tsx|mjs)$': [
+        'babel-jest',
+        { presets: ['next/babel'], plugins: ['macros'] },
+      ],
+    },
+    transformIgnorePatterns: [
+      ...(nextJestConfig.transformIgnorePatterns ?? []).filter(
+        (pattern) => !pattern.includes('node_modules')
+      ),
+      `node_modules/(?!(${esModules}))`,
+    ],
+  };
+};

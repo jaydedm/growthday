@@ -1,14 +1,11 @@
-import '@testing-library/jest-dom';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent } from '@/jest/test-utils';
 import AuthCarousel from './auth-carousel';
- 
 
 describe('Auth Carousel', () => {
-  
   beforeEach(() => {
     render(<AuthCarousel />);
   });
-  
+
   it('has container to hold the slides', async () => {
     const carousel = await screen.findByTestId('auth-carousel');
     expect(carousel).toBeVisible();
@@ -25,5 +22,4 @@ describe('Auth Carousel', () => {
     expect(nextButton).toBeVisible();
     fireEvent.click(nextButton);
   });
-
 });

@@ -1,0 +1,39 @@
+import { I18nProvider } from '@/i18n';
+import { i18nConfig } from '@/i18n/config';
+import { Messages } from '@lingui/core';
+import { flatten } from 'flat';
+import { ReactNode } from 'react';
+import {
+  render as rtlRender,
+  RenderOptions,
+  RenderResult,
+} from '@testing-library/react';
+
+type CatalogDictionary = {
+  [key: string]: string | CatalogDictionary;
+};
+
+function render(
+  ui: ReactNode,
+  options?: Omit<RenderOptions, 'queries'> & {
+    locale?: string;
+    catalog?: CatalogDictionary;
+  }
+): RenderResult {
+  const locale = options?.locale || i18nConfig.defaultLocale;
+  const catalog = options?.catalog || {};
+  const setupI18nProps = {
+    locale,
+    locales: [locale],
+    messages: {
+      [locale]: flatten(catalog) as Messages,
+    },
+  };
+  function wrapper({ children }: { children: ReactNode }) {
+    return <I18nProvider {...setupI18nProps}>{children}</I18nProvider>;
+  }
+  return rtlRender(ui, { wrapper, ...options });
+}
+
+export * from '@testing-library/react';
+export { render };
