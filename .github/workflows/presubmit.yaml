@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      mobile-pipeline-infrastructure: ${{ steps.filter.outputs.mobile-pipeline-infrastructure }}
+      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
       web: ${{ steps.filter.outputs.web }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
       ios: ${{ steps.filter.outputs.ios }}
@@ -26,8 +26,8 @@ jobs:
           # required to get the action to not use Github's API
           token: ''
           filters: |
-            mobile-pipeline-infrastructure:
-            - './mobile-pipeline-infrastructure/**'
+            pipeline-infrastructure:
+            - './pipeline-infrastructure/**'
             web:
             - './apps/web/**'
             nimbus:
@@ -36,7 +36,7 @@ jobs:
             - './apps/ios/**'
             android:
             - './apps/android/**'
-  validate-mobile-pipeline-infrastructure-cloudformation:
+  validate-pipeline-infrastructure-cloudformation:
     name: Validate Pipeline Infrastructure Cloudformation
     runs-on: ubuntu-latest
     needs: [changes]
@@ -45,8 +45,8 @@ jobs:
       contents: read
     defaults:
       run:
-        working-directory: mobile-pipeline-infrastructure
-    if: ${{needs.changes.outputs.mobile-pipeline-infrastructure == 'true'}}
+        working-directory: pipeline-infrastructure
+    if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
