@@ -26,7 +26,7 @@ sealed class Screen(
 
     data object ForgotPassword : Screen(
         "forgotPassword",
-        R.string.forgot_password
+        R.string.forgot_password_screen
     )
 
     data object PasswordChangeComplete : Screen(

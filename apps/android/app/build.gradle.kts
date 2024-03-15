@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+val analyticsPropertiesFile = rootProject.file("analytics.properties")
+val analyticsProperties = Properties().apply {
+    load(analyticsPropertiesFile.inputStream())
 }
 
 android {
@@ -13,7 +20,8 @@ android {
         targetSdk = 34
         versionCode = 4
         versionName = "1.0"
-
+        buildConfigField("String", "ANALYTICS_WRITE_KEY","\"${analyticsProperties["WRITE_KEY"]}\"")
+        buildConfigField("String", "ANALYTICS_DATA_PLANE","\"${analyticsProperties["DATA_PLANE_URL"]}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -36,6 +44,7 @@ android {
     buildFeatures {
         viewBinding = true
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.8"
@@ -57,7 +66,7 @@ android {
 dependencies {
 
     val composeBom = platform("androidx.compose:compose-bom:2023.10.01")
-    val navVersion = "2.7.6"
+    val navVersion = "2.7.7"
 
     // Compose deps
     implementation(composeBom)
@@ -84,8 +93,9 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
-    implementation("androidx.navigation:navigation-fragment-ktx:2.7.6")
-    implementation("androidx.navigation:navigation-ui-ktx:2.7.6")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
+    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+    implementation("com.rudderstack.android.sdk:core:1.21.3")
 
     // Local test deps
     testImplementation("junit:junit:4.13.2")
@@ -97,7 +107,7 @@ dependencies {
     // Instrumented test deps
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.4.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.test:runner:1.5.2")
     androidTestImplementation("androidx.test.ext:junit-ktx:1.1.5")
     androidTestImplementation("io.mockk:mockk-android:1.13.9")

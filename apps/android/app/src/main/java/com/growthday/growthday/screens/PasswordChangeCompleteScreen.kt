@@ -14,13 +14,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
+import com.growthday.growthday.services.AnalyticsEvent
+import com.growthday.growthday.services.ClickProperties
+import com.growthday.growthday.services.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -65,17 +70,27 @@ private fun Title() {
 @Composable
 private fun ContinueButton() {
     val authSession = LocalAuthSession.current
+    val context = LocalContext.current
+    val analytics = LocalAnalyticsService.current
     val (verificationEmail, newPassword) = LocalForgotPasswordState.current
     val scope = rememberCoroutineScope()
     Row(Modifier.fillMaxWidth()) {
         Button(
             type = ButtonType.Primary,
             onClick = {
-                // TODO: Wipe stack state here
                 scope.launch {
                     authSession.signIn(
                         verificationEmail.value,
                         newPassword.value
+                    )
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.CONTINUE_TO_APP,
+                            parentId = TestTags.Screens.PASSWORD_CHANGE_COMPLETE,
+                            type = ElementType.BUTTON,
+                            name = context.getString(R.string.continue_to_app)
+                        )
                     )
                 }
             },

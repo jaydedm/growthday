@@ -6,14 +6,20 @@ import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.kotlin.core.Amplify
+import com.rudderstack.android.sdk.core.RudderClient
+import com.rudderstack.android.sdk.core.RudderConfig
 
 class MainApplication : Application() {
+    companion object {
+        var analytics: RudderClient? = null
+        const val TAG = "MainApplication"
+    }
+
     override fun onCreate() {
         super.onCreate()
         initializeAmplify()
+        initializeAnalytics()
     }
-
-    private val tag = "MainApplication"
 
     private fun initializeAmplify() {
         try {
@@ -21,7 +27,23 @@ class MainApplication : Application() {
             Amplify.addPlugin(AWSApiPlugin())
             Amplify.configure(this)
         } catch (error: AmplifyException) {
-            Log.e(tag, "Could not initialize Amplify", error) // NON-NLS
+            Log.e(TAG, "Could not initialize Amplify", error) // NON-NLS
+        }
+    }
+
+    private fun initializeAnalytics() {
+        try {
+            analytics = RudderClient.getInstance(
+                this,
+                BuildConfig.ANALYTICS_WRITE_KEY,
+                RudderConfig.Builder()
+                    .withDataPlaneUrl(BuildConfig.ANALYTICS_DATA_PLANE)
+                    .withTrackLifecycleEvents(true)
+                    .withNewLifecycleEvents(true)
+                    .build()
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Error initializing analytics")
         }
     }
 }

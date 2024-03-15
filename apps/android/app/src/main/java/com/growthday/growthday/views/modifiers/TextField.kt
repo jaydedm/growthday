@@ -115,7 +115,7 @@ private object TextFieldStyles {
                             tint = Color.Unspecified,
                             modifier = Modifier
                                 .size(24.dp)
-                                .testTag(TestTags.Icons.HIDE_PASSORD)
+                                .testTag(TestTags.Icons.HIDE_PASSWORD)
                         )
                     } else {
                         Icon(

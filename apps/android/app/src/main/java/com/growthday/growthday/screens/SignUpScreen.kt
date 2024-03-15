@@ -103,7 +103,7 @@ private fun EmailField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.SIGN_UP_EMAIL),
+                .testTag(TestTags.Inputs.EMAIL),
             value = formState.email.value,
             isError = formState.emailError.value != null,
             supportingText = {
@@ -139,7 +139,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.SIGN_UP_PASSWORD),
+                .testTag(TestTags.Inputs.PASSWORD),
             type = TextFieldType.Password,
             isError = formState.passwordError.value != null,
             supportingText = {

@@ -52,8 +52,7 @@
   <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
   <string name="already_have_a_code">Already have a code?</string>
   <string name="back_to_sign_in">Back to Sign in</string>
-    <string name="change">" Change"</string>
-  <string name="welcome">Welcome</string>
+    <string name="change">Change</string>
   <string name="pick_your_plan">Pick Your Plan</string>
   <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>

@@ -25,11 +25,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.AnalyticsEvent
+import com.growthday.growthday.services.ClickProperties
+import com.growthday.growthday.services.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -122,7 +126,7 @@ private fun EmailField(
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.FORGOT_PASSWORD_EMAIL_FIELD),
+                .testTag(TestTags.Inputs.EMAIL),
             type = TextFieldType.Default,
             value = email.value,
             isError = isError,
@@ -155,6 +159,8 @@ private fun EmailField(
 @Composable
 private fun NextButton(onResetPasswordError: (String?) -> Unit) {
     val authSession = LocalAuthSession.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
     val scope = rememberCoroutineScope()
@@ -162,7 +168,7 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.FORGOT_PASSWORD_SEND_CODE),
+            .testTag(TestTags.Buttons.SEND_VERIFICATION_CODE),
         type = ButtonType.Primary,
         enabled = email.value.isNotEmpty() && isValidEmail(email.value),
         onClick = {
@@ -172,6 +178,15 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
                 onResetPasswordError(errorMessage)
                 if (error == null) {
                     navController.navigate(Screen.ResetPassword.route)
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                            parentId = TestTags.Screens.FORGOT_PASSWORD,
+                            type = ElementType.BUTTON,
+                            name = context.getString(R.string.next)
+                        )
+                    )
                 }
             }
         }
@@ -186,6 +201,8 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
 @Composable
 private fun HaveCodeButton() {
     val navController: NavHostController = LocalUnauthNavController.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val scope = rememberCoroutineScope()
     Row(
@@ -201,6 +218,15 @@ private fun HaveCodeButton() {
             enabled = email.value.isNotEmpty() && isValidEmail(email.value),
             onClick = {
                 scope.launch {
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
+                            parentId = TestTags.Screens.FORGOT_PASSWORD,
+                            type = ElementType.BUTTON,
+                            name = context.getString(R.string.already_have_a_code)
+                        )
+                    )
                     navController.navigate(Screen.ResetPassword.route)
                 }
             }
@@ -216,14 +242,29 @@ private fun HaveCodeButton() {
 @Composable
 private fun BackToLogInButton(modifier: Modifier = Modifier) {
     val navController: NavHostController = LocalUnauthNavController.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     Row(
         modifier = modifier
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.Center
     ) {
         Button(
-            modifier = Modifier.buttonDefault(),
-            onClick = { navController.navigateUp() },
+            modifier = Modifier
+                .buttonDefault()
+                .testTag(TestTags.Buttons.BACK_TO_SIGN_IN),
+            onClick = {
+                navController.navigateUp()
+                analytics.track(
+                    AnalyticsEvent.Click,
+                    ClickProperties(
+                        id = TestTags.Buttons.BACK_TO_SIGN_IN,
+                        parentId = TestTags.Screens.FORGOT_PASSWORD,
+                        type = ElementType.BUTTON,
+                        name = context.getString(R.string.back_to_sign_in)
+                    )
+                )
+            },
             type = ButtonType.Ghost
         ) {
             Text(

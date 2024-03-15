@@ -21,12 +21,14 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,16 +36,24 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
+import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalLogoOffset
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.AnalyticsEvent
+import com.growthday.growthday.services.ClickProperties
+import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.ElementVisibleProperties
+import com.growthday.growthday.services.InteractionType
+import com.growthday.growthday.services.ScrollProperties
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
+import kotlinx.coroutines.launch
 
 @Composable
 fun WelcomeScreen() {
@@ -81,10 +91,35 @@ private fun WelcomeCarousel() {
         WelcomeCard.Card2,
         WelcomeCard.Card3
     )
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     val pagerState = rememberPagerState(
         initialPage = cards.first().order,
         pageCount = { cards.size }
     )
+    LaunchedEffect(pagerState.settledPage) {
+        analytics.track(
+            AnalyticsEvent.ElementVisible,
+            ElementVisibleProperties(
+                id = TestTags.Carousels.WELCOME,
+                type = ElementType.CARD,
+                index = pagerState.settledPage,
+                name = context.getString(cards[pagerState.settledPage].titleResId),
+                parentId = TestTags.Screens.WELCOME
+            )
+        )
+    }
+    LaunchedEffect(pagerState.targetPage) {
+        if (pagerState.targetPage != pagerState.currentPage) {
+            analytics.track(
+                AnalyticsEvent.Scroll,
+                ScrollProperties(
+                    id = TestTags.Carousels.WELCOME,
+                    type = InteractionType.Swipe
+                )
+            )
+        }
+    }
     val beyondBoundsPageCount = 1
     Box(
         Modifier
@@ -173,6 +208,11 @@ private fun WelcomeCard(card: WelcomeCard) {
 
 @Composable
 private fun PickPlanButton() {
+    val navController = LocalUnauthNavController.current
+    val logoVerticalOffset = LocalLogoOffset.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Row(
         Modifier.fillMaxWidth()
     ) {
@@ -180,9 +220,23 @@ private fun PickPlanButton() {
             modifier = Modifier
                 .fillMaxWidth()
                 .buttonDefault()
-                .testTag(TestTags.Buttons.WELCOME_PICK_PLAN),
+                .testTag(TestTags.Buttons.PICK_PLAN),
             type = ButtonType.Primary,
-            onClick = { /* TODO */ })
+            onClick = {
+                scope.launch {
+                    logoVerticalOffset.value = (-50.dp)
+                    navController.navigate(Screen.SignUp.route)
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.PICK_PLAN,
+                            type = ElementType.BUTTON,
+                            parentId = context.getString(R.string.welcome),
+                            name = context.getString(R.string.pick_your_plan),
+                        )
+                    )
+                }
+            })
         {
             Text(
                 text = stringResource(R.string.pick_your_plan),
@@ -196,6 +250,9 @@ private fun PickPlanButton() {
 private fun SignInButton() {
     val navController = LocalUnauthNavController.current
     val logoVerticalOffset = LocalLogoOffset.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Row(
         Modifier.fillMaxWidth()
     ) {
@@ -203,11 +260,22 @@ private fun SignInButton() {
             modifier = Modifier
                 .buttonDefault()
                 .fillMaxWidth()
-                .testTag(TestTags.Buttons.WELCOME_SIGN_IN),
+                .testTag(TestTags.Buttons.SIGN_IN),
             type = ButtonType.Ghost,
             onClick = {
-                logoVerticalOffset.value = (-50).dp
-                navController.navigate(Screen.SignIn.route)
+                scope.launch {
+                    logoVerticalOffset.value = (-50).dp
+                    navController.navigate(Screen.SignIn.route)
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.SIGN_IN,
+                            type = ElementType.BUTTON,
+                            parentId = TestTags.Screens.WELCOME,
+                            name = context.getString(R.string.sign_in)
+                        )
+                    )
+                }
             })
         {
             Text(

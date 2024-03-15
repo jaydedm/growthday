@@ -36,11 +36,15 @@ import com.amplifyframework.auth.AuthException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.AnalyticsEvent
+import com.growthday.growthday.services.ClickProperties
+import com.growthday.growthday.services.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -115,6 +119,9 @@ private fun Title() {
 private fun Subtitle() {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Start
@@ -129,7 +136,18 @@ private fun Subtitle() {
             clickableText = stringResource(R.string.change),
             style = typography(TextVariant.Caption).copy(textAlign = TextAlign.Start)
         ) { annotation ->
-            navController.popBackStack(annotation.item, false)
+            scope.launch {
+                navController.popBackStack(annotation.item, false)
+                analytics.track(
+                    AnalyticsEvent.Click,
+                    ClickProperties(
+                        id = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
+                        parentId = TestTags.Screens.RESET_PASSWORD,
+                        type = ElementType.BUTTON,
+                        name = context.getString(R.string.change)
+                    )
+                )
+            }
         }
     }
 }
@@ -143,7 +161,7 @@ private fun ConfirmationCodeField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.RESET_PASSWORD_CONFIRMATION_CODE),
+                .testTag(TestTags.Inputs.VERIFICATION_CODE),
             isError = confirmationCodeError.value != null,
             supportingText = {
                 Text(
@@ -178,6 +196,8 @@ private fun ConfirmationCodeField() {
 @Composable
 private fun ResendCodeButton() {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
+    val context = LocalContext.current
+    val analytics = LocalAnalyticsService.current
     val authSession = LocalAuthSession.current
     val scope = rememberCoroutineScope()
     Row(
@@ -185,9 +205,24 @@ private fun ResendCodeButton() {
         horizontalArrangement = Arrangement.End
     ) {
         Button(
-            modifier = Modifier.buttonDefault(),
+            modifier = Modifier
+                .buttonDefault()
+                .testTag(TestTags.Buttons.SEND_VERIFICATION_CODE),
             type = ButtonType.Ghost,
-            onClick = { scope.launch { authSession.sendVerificationCode(email.value) } }
+            onClick = {
+                scope.launch {
+                    authSession.sendVerificationCode(email.value)
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                            parentId = TestTags.Screens.RESET_PASSWORD,
+                            type = ElementType.BUTTON,
+                            name = context.getString(R.string.resend_code)
+                        )
+                    )
+                }
+            }
         ) {
             Text(
                 stringResource(R.string.resend_code),
@@ -206,7 +241,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.RESET_PASSWORD_FIELD),
+                .testTag(TestTags.Inputs.PASSWORD),
             type = TextFieldType.Password,
             isError = passwordError.value != null,
             supportingText = {
@@ -249,7 +284,7 @@ private fun ConfirmPasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.RESET_PASSWORD_CONFIRM_FIELD),
+                .testTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD),
             type = TextFieldType.Default,
             value = confirmNewPassword.value,
             onValueChange = {
@@ -278,6 +313,8 @@ private fun ConfirmPasswordField() {
 private fun NextButton() {
     val authSession = LocalAuthSession.current
     val navController = LocalUnauthNavController.current
+    val context = LocalContext.current
+    val analytics = LocalAnalyticsService.current
     val (email, newPassword, confirmNewPassword) = LocalForgotPasswordState.current
     val (
         confirmationCode,
@@ -289,7 +326,7 @@ private fun NextButton() {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT_BUTTON),
+            .testTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT),
         type = ButtonType.Primary,
         enabled = (
             passwordError.value == null &&
@@ -305,7 +342,19 @@ private fun NextButton() {
                         confirmationCode.value
                     )
                 when (error) {
-                    null -> navController.navigate(Screen.PasswordChangeComplete.route)
+                    null -> {
+                        navController.navigate(Screen.PasswordChangeComplete.route)
+                        analytics.track(
+                            AnalyticsEvent.Click,
+                            ClickProperties(
+                                id = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
+                                parentId = TestTags.Screens.RESET_PASSWORD,
+                                type = ElementType.BUTTON,
+                                name = context.getString(R.string.next)
+                            )
+                        )
+                    }
+
                     is InvalidPasswordException -> passwordError.value =
                         error.cause?.localizedMessage
 
@@ -370,6 +419,9 @@ fun AnnotatedText(
         ) {
             append(nonClickableText)
         }
+
+        append(" ")
+
         pushStringAnnotation(
             tag = annotationTag,
             annotation = annotation

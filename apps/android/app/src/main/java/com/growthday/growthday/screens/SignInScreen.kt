@@ -34,11 +34,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.AnalyticsEvent
+import com.growthday.growthday.services.ClickProperties
+import com.growthday.growthday.services.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -59,6 +63,7 @@ private data class SignInState(
     val passwordError: MutableState<String?> = mutableStateOf(null)
 )
 
+private const val TAG = "SignInScreen"
 private val LocalFormState = compositionLocalOf { SignInState() }
 
 @Composable
@@ -101,12 +106,14 @@ private fun SignInForm() {
     SsoDivider()
     SsoButton(
         iconId = R.drawable.ic_sso_google,
-        buttonTextId = R.string.continue_with_google
+        buttonTextId = R.string.continue_with_google,
+        elementId = TestTags.Buttons.GOOGLE_SSO_BUTTON
     )
     Spacer(modifier = Modifier.height(8.dp))
     SsoButton(
         iconId = R.drawable.ic_sso_facebook,
-        buttonTextId = R.string.continue_with_facebook
+        buttonTextId = R.string.continue_with_facebook,
+        elementId = TestTags.Buttons.FACEBOOK_SSO_BUTTON
     )
 }
 
@@ -131,7 +138,7 @@ private fun EmailField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.SIGN_IN_EMAIL),
+                .testTag(TestTags.Inputs.EMAIL),
             type = TextFieldType.Default,
             value = formState.email.value,
             isError = formState.emailError.value != null,
@@ -166,7 +173,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.SIGN_IN_PASSWORD),
+                .testTag(TestTags.Inputs.PASSWORD),
             isError = formState.passwordError.value != null,
             supportingText = {
                 Text(
@@ -190,6 +197,9 @@ private fun PasswordField() {
 @Composable
 private fun ForgotPasswordButton() {
     val navController = LocalUnauthNavController.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.End
@@ -197,9 +207,22 @@ private fun ForgotPasswordButton() {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.FORGOT_PASSWORD_BUTTON),
+                .testTag(TestTags.Buttons.FORGOT_PASSWORD),
             type = ButtonType.Ghost,
-            onClick = { navController.navigate(Screen.ForgotPassword.route) }
+            onClick = {
+                scope.launch {
+                    navController.navigate(Screen.ForgotPassword.route)
+                    analytics.track(
+                        AnalyticsEvent.Click,
+                        ClickProperties(
+                            id = TestTags.Buttons.FORGOT_PASSWORD,
+                            type = ElementType.BUTTON,
+                            parentId = TestTags.Screens.SIGN_IN,
+                            name = context.getString(R.string.forgot_password)
+                        )
+                    )
+                }
+            }
         ) {
             Text(
                 text = stringResource(R.string.forgot_password),
@@ -212,13 +235,15 @@ private fun ForgotPasswordButton() {
 @Composable
 private fun LogInButton() {
     val (email, password, emailError, passwordError) = LocalFormState.current
-    val authSessionModel: AuthSessionModel = LocalAuthSession.current
+    val authSession: AuthSessionModel = LocalAuthSession.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Button(
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.SIGN_IN_BUTTON),
+            .testTag(TestTags.Buttons.SIGN_IN),
         enabled = (
             email.value.isNotBlank() &&
                 password.value.isNotBlank()
@@ -226,9 +251,18 @@ private fun LogInButton() {
         type = ButtonType.Primary,
         onClick = {
             scope.launch {
-                val error = authSessionModel.signIn(email.value, password.value)
+                val error = authSession.signIn(email.value, password.value)
                 when (error) {
                     null -> {
+                        analytics.track(
+                            AnalyticsEvent.Click,
+                            ClickProperties(
+                                id = TestTags.Buttons.SIGN_IN,
+                                parentId = TestTags.Screens.SIGN_IN,
+                                type = ElementType.BUTTON,
+                                name = context.getString(R.string.sign_in)
+                            )
+                        )
                         emailError.value = null
                         passwordError.value = null
                     }
@@ -276,9 +310,24 @@ private fun SsoDivider() {
 }
 
 @Composable
-private fun SsoButton(iconId: Int, buttonTextId: Int) {
+private fun SsoButton(iconId: Int, buttonTextId: Int, elementId: String) {
+    val scope = rememberCoroutineScope()
+    val analytics = LocalAnalyticsService.current
+    val buttonText = stringResource(buttonTextId)
     Button(
-        onClick = { /*TODO*/ },
+        onClick = {
+            scope.launch {
+                analytics.track(
+                    AnalyticsEvent.Click,
+                    ClickProperties(
+                        id = elementId,
+                        parentId = TestTags.Screens.SIGN_IN,
+                        type = ElementType.BUTTON,
+                        name = buttonText
+                    )
+                )
+            }
+        },
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth(),
@@ -292,7 +341,7 @@ private fun SsoButton(iconId: Int, buttonTextId: Int) {
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = stringResource(buttonTextId),
+            text = buttonText,
             style = typography(TextVariant.ButtonSmall),
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -302,6 +351,8 @@ private fun SsoButton(iconId: Int, buttonTextId: Int) {
 @Composable
 private fun FreeTrialButton(modifier: Modifier = Modifier) {
     val navController: NavHostController = LocalUnauthNavController.current
+    val analytics = LocalAnalyticsService.current
+    val context = LocalContext.current
     Row(
         modifier = modifier
             .fillMaxWidth(),
@@ -310,9 +361,20 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.FREE_TRIAL_BUTTON),
+                .testTag(TestTags.Buttons.FREE_TRIAL),
             type = ButtonType.Ghost,
-            onClick = { navController.navigate(Screen.SignUp.route) },
+            onClick = {
+                analytics.track(
+                    AnalyticsEvent.Click,
+                    ClickProperties(
+                        id = TestTags.Buttons.FREE_TRIAL,
+                        parentId = TestTags.Screens.SIGN_IN,
+                        type = ElementType.BUTTON,
+                        name = context.getString(R.string.start_free_trial)
+                    )
+                )
+                navController.navigate(Screen.SignUp.route)
+            },
         ) {
             Text(
                 text = stringResource(R.string.new_to_growthday),

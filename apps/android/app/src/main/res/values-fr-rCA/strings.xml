@@ -52,8 +52,7 @@
   <string name="forgot_password_subtitle">Ne t\'inquiète pas, ça arrive. Dites-nous simplement votre adresse e-mail et nous lui enverrons un code de vérification.</string>
   <string name="already_have_a_code">Vous avez déjà un code ?</string>
   <string name="back_to_sign_in">Retour à la connexion</string>
-    <string name="change">" Changement"</string>
-  <string name="welcome">Bienvenue</string>
+    <string name="change">Changement</string>
   <string name="pick_your_plan">Choisissez votre plan</string>
   <string name="welcome_card_0_title">Des entraîneurs et des conférenciers légendaires à portée de main</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins et les meilleurs entraîneurs d’état d’esprit et de performance au monde</string>
