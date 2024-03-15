@@ -69,3 +69,5 @@ Our `package.json` includes several scripts to assist with development, testing,
 - **`npm run extract`**: Extracts messages for internationalization from the codebase using Lingui.js, preparing them for translation.
 - **`npm run extract:clean`**: Similar to `npm run extract` but also cleans up obselete messages
 - **`npm run translate`**: Utilizes a custom script alongside AWS Translate to automatically translate the extracted messages, streamlining the localization process.
+
+[//]: # (markdown "comment" to trigger a build)
