@@ -48,10 +48,10 @@ export default function SignInForm() {
   const handleSignIn = async (data: SignInFormInputs) => {
     try {
       analytics?.track('Click', {
-        id: 'sign-in-button',
+        id: 'Sign-In-Button',
         type: 'BUTTON',
         parent_id: 'Sign In Page',
-        title: i18n.t('sign-in.sign-in-button'), // TODO: Force en-US after i18n lands
+        title: i18n.t('sign-in.sign-in-button')
       });
       resetSnackbar();
       const { isSignedIn } = await signIn({
@@ -89,38 +89,38 @@ export default function SignInForm() {
   useEffect(() => {
     if (analytics) {
       try {
-        analytics.page('Sign In');
+        analytics.page('Sign In Page');
 
         analytics.track('Element Visible', {
-          id: 'email-input',
+          id: 'Email-Input',
           type: 'TEXT',
           parent_id: 'Sign In Page',
           title: i18n.t('sign-in.email-placeholder'),
         });
 
         analytics.track('Element Visible', {
-          id: 'password-input',
+          id: 'Password-Input',
           type: 'TEXT',
           parent_id: 'Sign In Page',
           title: i18n.t('sign-in.password-placeholder'),
         });
 
         analytics.track('Element Visible', {
-          id: 'sign-in-button',
+          id: 'Sign-In-Button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
           title: i18n.t('sign-in.sign-in-button'),
         });
 
         analytics.track('Element Visible', {
-          id: 'google-sign-in-button',
+          id: 'Google-Sign-In-Button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
           title: i18n.t('sign-in.google-sign-in-button'),
         });
 
         analytics.track('Element Visible', {
-          id: 'facebook-sign-in-button',
+          id: 'Facebook-Sign-In-Button',
           type: 'BUTTON',
           parent_id: 'Sign In Page',
           title: i18n.t('sign-in.facebook-sign-in-button'),
@@ -182,14 +182,13 @@ export default function SignInForm() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <TextField
             {...register('email', { required: true })}
-            data-testid="email-input"
             color={errors.email ? 'error' : undefined}
             label={
               errors.email
                 ? i18n.t('sign-in.email-required-input-label')
                 : undefined
             }
-            id="email-input"
+            id="Email-Input"
             type="email"
             placeholder={i18n.t('sign-in.email-placeholder')}
             sx={{
@@ -198,9 +197,9 @@ export default function SignInForm() {
             }}
             onClick={() => {
               analytics?.track('Click', {
-                id: 'email-input',
+                id: 'Email-Input',
                 type: 'TEXT',
-                parent_id: 'Sign In',
+                parent_id: 'Sign In Page',
                 title: i18n.t('sign-in.email-placeholder'),
               });
             }}
@@ -208,7 +207,6 @@ export default function SignInForm() {
 
           <TextField
             {...register('password', { required: true })}
-            data-testid="password-input"
             color={errors.password ? 'error' : undefined}
             label={
               errors.password
@@ -224,9 +222,9 @@ export default function SignInForm() {
             }}
             onClick={() => {
               analytics?.track('Click', {
-                id: 'password-input',
+                id: 'Password-Input',
                 type: 'TEXT',
-                parent_id: 'Sign In',
+                parent_id: 'Sign In Page',
                 title: i18n.t('sign-in.password-placeholder'),
               });
             }}
@@ -262,8 +260,8 @@ export default function SignInForm() {
           </Typography>
 
           <Button
-            id="sign-in-button"
-            data-testid="sign-in-button"
+            id="Sign-In-Button"
+            data-testid="Sign-In-Button"
             type="submit"
             variant="contained"
             size="large"
@@ -292,8 +290,8 @@ export default function SignInForm() {
         </Stack>
 
         <Button
-          data-testid="google-sign-in-button"
-          id="google-sign-in-button"
+          data-testid="Google-Sign-In-Button"
+          id="Google-Sign-In-Button"
           variant="outlined"
           size="large"
           sx={{
@@ -307,7 +305,7 @@ export default function SignInForm() {
           startIcon={<GoogleIcon color="primary" />}
           onClick={() => {
             analytics?.track('Click', {
-              id: 'google-sign-in-button',
+              id: 'Google-Sign-In-Button',
               type: 'BUTTON',
               parent_id: 'Sign In Page',
               title: i18n.t('sign-in.google-sign-in-button'),
@@ -318,8 +316,8 @@ export default function SignInForm() {
         </Button>
 
         <Button
-          data-testid="facebook-sign-in-button"
-          id="facebook-sign-in-button"
+          data-testid="Facebook-Sign-In-Button"
+          id="Facebook-Sign-In-Button"
           variant="outlined"
           size="large"
           sx={{
@@ -333,7 +331,7 @@ export default function SignInForm() {
           startIcon={<FacebookIcon color="primary" />}
           onClick={() => {
             analytics?.track('Click', {
-              id: 'facebook-sign-in-button',
+              id: 'Facebook-Sign-In-Button',
               type: 'BUTTON',
               parent_id: 'Sign In Page',
               title: i18n.t('sign-in.facebook-sign-in-button'),

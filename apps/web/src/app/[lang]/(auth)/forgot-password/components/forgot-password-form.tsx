@@ -41,7 +41,7 @@ export default function ForgotPasswordForm() {
   async function handleResetPassword() {
     try {
       analytics?.track('Click', {
-        id: 'send-code-button',
+        id: 'Send-Code-Button',
         type: 'BUTTON',
         parent_id: 'Forgot Password',
         title: i18n.t('forgot-password.send-code-button'),
@@ -65,28 +65,28 @@ export default function ForgotPasswordForm() {
         setConfirmationCodeSent(true);
 
         analytics?.track('Element Visible', {
-          id: 'code-input',
+          id: 'Code-Input',
           type: 'TEXT',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.code-placeholder'),
         });
 
         analytics?.track('Element Visible', {
-          id: 'new-password-input',
+          id: 'New-Password-Input',
           type: 'TEXT',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.new-password-placeholder'),
         });
 
         analytics?.track('Element Visible', {
-          id: 'confirm-password-input',
+          id: 'Confirm-Password-Input',
           type: 'TEXT',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.confirm-password-placeholder'),
         });
 
         analytics?.track('Element Visible', {
-          id: 'submit-code-button',
+          id: 'Submit-Code-Button',
           type: 'BUTTON',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.submit-code-button'),
@@ -103,7 +103,7 @@ export default function ForgotPasswordForm() {
   async function handleConfirmResetPassword() {
     try {
       analytics?.track('Click', {
-        id: 'submit-code-button',
+        id: 'Submit-Code-Button',
         type: 'BUTTON',
         parent_id: 'Forgot Password',
         title: i18n.t('forgot-password.submit-code-button'),
@@ -130,7 +130,7 @@ export default function ForgotPasswordForm() {
 
   const handleBack = () => {
     analytics?.track('Click', {
-      id: 'forgot-password-back-button',
+      id: 'Forgot-Password-Back-Button',
       type: 'BUTTON',
       parent_id: 'Forgot Password',
       title: i18n.t('forgot-password.forgot-password-back-button'),
@@ -144,21 +144,21 @@ export default function ForgotPasswordForm() {
         analytics.page('Forgot Password');
 
         analytics.track('Element Visible', {
-          id: 'email-input',
+          id: 'Email-Input',
           type: 'TEXT',
           parent_id: 'Forgot Password',
           title: i18n.t('sign-in.email-placeholder'),
         });
 
         analytics.track('Element Visible', {
-          id: 'send-code-button',
+          id: 'Send-Code-Button',
           type: 'BUTTON',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.send-code-button'),
         });
 
         analytics.track('Element Visible', {
-          id: 'forgot-password-back-button',
+          id: 'Forgot-Password-Back-Button',
           type: 'BUTTON',
           parent_id: 'Forgot Password',
           title: i18n.t('forgot-password.forgot-password-back-button'),
@@ -214,8 +214,8 @@ export default function ForgotPasswordForm() {
               }}
             >
               <TextField
-                id="code-input"
-                data-testid="code-input"
+                id="Code-Input"
+                data-testid="Code-Input"
                 type="text"
                 placeholder={i18n.t('forgot-password.code-placeholder')}
                 sx={{
@@ -243,7 +243,6 @@ export default function ForgotPasswordForm() {
                 </Typography>
               </Box>
               <TextField
-                data-testid="new-password"
                 type={passwordVisible ? 'text' : 'password'}
                 placeholder={i18n.t('forgot-password.new-password-placeholder')}
                 sx={{
@@ -269,8 +268,7 @@ export default function ForgotPasswordForm() {
                 }}
               />
               <TextField
-                id="confirm-password-input"
-                data-testid="confirm-password"
+                id="Confirm-Password-Input"
                 type="password"
                 placeholder={i18n.t(
                   'forgot-password.confirm-password-placeholder'
@@ -285,8 +283,8 @@ export default function ForgotPasswordForm() {
               <Stack gap={4} sx={{ mt: 2 }}>
                 <Button
                   type="submit"
-                  id="submit-code-button"
-                  data-testid="submit-code-button"
+                  id="Submit-Code-Button"
+                  data-testid="Submit-Code-Button"
                   variant="contained"
                   size="large"
                   sx={{
@@ -354,8 +352,7 @@ export default function ForgotPasswordForm() {
               }}
             >
               <TextField
-                data-testid="email-input"
-                id="email-input"
+                id="Email-Input"
                 type="email"
                 placeholder={i18n.t('sign-in.email-placeholder')}
                 sx={{
@@ -365,7 +362,7 @@ export default function ForgotPasswordForm() {
                 value={email}
                 onClick={() => {
                   analytics?.track('Click', {
-                    id: 'email-input',
+                    id: 'Email-Input',
                     type: 'TEXT',
                     parent_id: 'Sign In',
                     title: i18n.t('sign-in.email-placeholder'),
@@ -376,8 +373,8 @@ export default function ForgotPasswordForm() {
               <Stack gap={1}>
                 <Button
                   type="submit"
-                  id="send-code-button"
-                  data-testid="send-code-button"
+                  id="Send-Code-Button"
+                  data-testid="Send-Code-Button"
                   variant="contained"
                   size="large"
                   sx={{
@@ -390,8 +387,8 @@ export default function ForgotPasswordForm() {
                   <Trans id="forgot-password.send-code-button">Next</Trans>
                 </Button>
                 <Button
-                  id="forgot-password-back-button"
-                  data-testid="forgot-password-back-button"
+                  id="Forgot-Password-Back-Button"
+                  data-testid="Forgot-Password-Back-Button"
                   variant="text"
                   size="large"
                   sx={{

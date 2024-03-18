@@ -18,7 +18,7 @@ test.describe('sign in page', () => {
     await page.goto('/sign-in');
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill(striver.password);
-    await page.getByTestId('sign-in-button').click();
+    await page.getByTestId('Sign-In-Button').click();
     await expect(page.getByTestId('home-title')).toBeVisible();
   });
 
@@ -26,7 +26,7 @@ test.describe('sign in page', () => {
     await page.goto('/sign-in');
     await page.getByPlaceholder('Email Address').fill('');
     await page.getByPlaceholder('Password').fill(striver.password);
-    await page.getByTestId('sign-in-button').click();
+    await page.getByTestId('Sign-In-Button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
   });
   
@@ -34,7 +34,7 @@ test.describe('sign in page', () => {
     await page.goto('/sign-in');
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill('');
-    await page.getByTestId('sign-in-button').click();
+    await page.getByTestId('Sign-In-Button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
   });
 
@@ -42,7 +42,7 @@ test.describe('sign in page', () => {
     await page.goto('/sign-in');
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill('incorrect');
-    await page.getByTestId('sign-in-button').click();
+    await page.getByTestId('Sign-In-Button').click();
     await expect(page.getByTestId('home-title')).not.toBeVisible();
   });
 
