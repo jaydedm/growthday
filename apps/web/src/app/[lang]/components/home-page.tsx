@@ -4,10 +4,9 @@ import { Trans } from '@lingui/macro';
 import { useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
 
 export default function HomePage() {
-  const analytics = useRudderStackAnalytics();
+  const analytics = typeof window !== 'undefined' ? window.analytics : null;
 
   useEffect(() => {
     if (analytics) {

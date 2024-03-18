@@ -21,7 +21,6 @@ import Typography from '@mui/material/Typography';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import logoWithText from '@/assets/images/logo-with-text.svg';
-import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
 import { useSnackbarStore } from '@/stores/use-snackbar-store';
 
 export default function ForgotPasswordForm() {
@@ -33,7 +32,6 @@ export default function ForgotPasswordForm() {
   const [confirmationCodeSent, setConfirmationCodeSent] =
     useState<boolean>(false);
   const [confirmationCode, setConfirmationCode] = useState<string>('');
-  const analytics = useRudderStackAnalytics();
   const { create: createSnackbar } = useSnackbarStore();
 
   const { i18n } = useLingui();
@@ -44,7 +42,7 @@ export default function ForgotPasswordForm() {
         id: 'Send-Code-Button',
         type: 'BUTTON',
         parent_id: 'Forgot Password',
-        title: i18n.t('forgot-password.send-code-button'),
+        name: 'Send Code Button',
       });
       const output = await resetPassword({ username: email });
       handleResetPasswordNextSteps(output);
@@ -106,7 +104,7 @@ export default function ForgotPasswordForm() {
         id: 'Submit-Code-Button',
         type: 'BUTTON',
         parent_id: 'Forgot Password',
-        title: i18n.t('forgot-password.submit-code-button'),
+        name: 'Submit Code Button',
       });
       await confirmResetPassword({
         username: email,
@@ -133,7 +131,7 @@ export default function ForgotPasswordForm() {
       id: 'Forgot-Password-Back-Button',
       type: 'BUTTON',
       parent_id: 'Forgot Password',
-      title: i18n.t('forgot-password.forgot-password-back-button'),
+      name: 'Forgot Password Back Button',
     });
     router.push('/sign-in');
   };
@@ -365,7 +363,7 @@ export default function ForgotPasswordForm() {
                     id: 'Email-Input',
                     type: 'TEXT',
                     parent_id: 'Sign In',
-                    title: i18n.t('sign-in.email-placeholder'),
+                    name: 'Email Input',
                   });
                 }}
                 onChange={(e) => setEmail(e.target.value)}

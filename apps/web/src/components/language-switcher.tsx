@@ -1,6 +1,5 @@
 'use client';
 
-import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import FormControl from '@mui/material/FormControl';
@@ -14,14 +13,13 @@ type LanguageSwitcherProps = {
 export function LanguageSwitcher({ trackParentId }: LanguageSwitcherProps) {
   const currentLocale = useCurrentLocale();
   const changeLocale = useChangeLocale();
-  const analytics = useRudderStackAnalytics();
 
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics?.track('Click', {
       id: 'lang-select',
       type: 'BUTTON',
       parent_id: trackParentId,
-      title: localeNameMap[currentLocale],
+      name: 'Lang Select',
     });
     changeLocale(event.target.value);
   };

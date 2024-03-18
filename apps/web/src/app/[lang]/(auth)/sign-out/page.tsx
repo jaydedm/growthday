@@ -3,12 +3,11 @@
 import { useRouter } from 'next/navigation';
 import { signOut, fetchAuthSession } from 'aws-amplify/auth';
 import { useEffect } from 'react';
-import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
 
 export default function SignOut() {
   const router = useRouter();
-  const analytics = useRudderStackAnalytics();
-
+  const analytics = typeof window !== 'undefined' ? window.analytics : null;
+  
   useEffect(() => {
     const initialize = async () => {
       const authSession = await fetchAuthSession();

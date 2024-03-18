@@ -21,7 +21,6 @@ import GoogleIcon from '@mui/icons-material/Google';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import logoWithText from '@/assets/images/logo-with-text.svg';
-import { useRudderStackAnalytics } from '@/hooks/use-rudder-analytics';
 import { useSnackbarStore } from '@/stores/use-snackbar-store';
 
 type SignInFormInputs = {
@@ -32,8 +31,8 @@ type SignInFormInputs = {
 export default function SignInForm() {
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const analytics = useRudderStackAnalytics();
   const { reset: resetSnackbar, create: createSnackbar } = useSnackbarStore();
+  const analytics = typeof window !== 'undefined' ? window.analytics : null;
 
   const { i18n } = useLingui();
 
@@ -51,7 +50,7 @@ export default function SignInForm() {
         id: 'Sign-In-Button',
         type: 'BUTTON',
         parent_id: 'Sign In Page',
-        title: i18n.t('sign-in.sign-in-button')
+        name: 'Sign In Button'
       });
       resetSnackbar();
       const { isSignedIn } = await signIn({
@@ -200,7 +199,7 @@ export default function SignInForm() {
                 id: 'Email-Input',
                 type: 'TEXT',
                 parent_id: 'Sign In Page',
-                title: i18n.t('sign-in.email-placeholder'),
+                name: 'Email Input',
               });
             }}
           />
@@ -225,7 +224,7 @@ export default function SignInForm() {
                 id: 'Password-Input',
                 type: 'TEXT',
                 parent_id: 'Sign In Page',
-                title: i18n.t('sign-in.password-placeholder'),
+                name: 'Password Input',
               });
             }}
             InputProps={{
@@ -308,7 +307,7 @@ export default function SignInForm() {
               id: 'Google-Sign-In-Button',
               type: 'BUTTON',
               parent_id: 'Sign In Page',
-              title: i18n.t('sign-in.google-sign-in-button'),
+              name: 'Google Sign In Button',
             });
           }}
         >
@@ -334,7 +333,7 @@ export default function SignInForm() {
               id: 'Facebook-Sign-In-Button',
               type: 'BUTTON',
               parent_id: 'Sign In Page',
-              title: i18n.t('sign-in.facebook-sign-in-button'),
+              name: 'Facebook Sign In Button',
             });
           }}
         >

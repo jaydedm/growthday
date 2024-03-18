@@ -8,6 +8,14 @@ import Script from 'next/script';
 import { ReactNode } from 'react';
 import { Providers } from './providers';
 
+const { APP_URL, RUDDERSTACK_DATA_PLANE_URL, RUDDERSTACK_WRITE_KEY } =
+  process.env;
+
+const rudderStackProps = {
+  writeKey: RUDDERSTACK_WRITE_KEY,
+  dataPlaneURL: RUDDERSTACK_DATA_PLANE_URL,
+};
+
 const inter = Inter({ subsets: ['latin'] });
 
 interface RootLayoutProps {
@@ -56,7 +64,7 @@ export default async function RootLayout({
       <head>
         <Script id="bufferEvents">
           {`
-            window.rudderanalytics = [];
+            window.analytics = [];
             var methods = [
               'load',
               'page',
@@ -78,9 +86,9 @@ export default async function RootLayout({
             ];
             for (var i = 0; i < methods.length; i++) {
               var method = methods[i];
-              window.rudderanalytics[method] = (function (methodName) {
+              window.analytics[method] = (function (methodName) {
                 return function () {
-                  window.rudderanalytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
+                  window.analytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
                 };
               })(method);
             }
@@ -89,7 +97,7 @@ export default async function RootLayout({
       </head>
       <body className={inter.className}>
         <I18nProvider {...i18nSetupData}>
-          <Providers>{children}</Providers>
+          <Providers rudderStackProps={rudderStackProps}>{children}</Providers>
         </I18nProvider>
       </body>
     </html>

@@ -1,17 +1,32 @@
 'use client';
 
 import CssBaseline from '@mui/material/CssBaseline';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from '@/utils/theme';
 import { Amplify } from 'aws-amplify';
 import config from '@/amplifyconfiguration.json';
 import AppSnackbar from '@/components/app-snackbar';
+import { initializeRudderStack } from '@/utils/initialize-rudderstack';
 
 Amplify.configure(config);
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({
+  children,
+  rudderStackProps
+}: {
+  children: ReactNode,
+  rudderStackProps: {
+    writeKey?: string;
+    dataPlaneURL?: string;
+  } 
+}) {
+
+  useEffect(() => {
+    void initializeRudderStack(rudderStackProps);
+  }, [rudderStackProps]);
+
   return (
     <AppRouterCacheProvider>
       <ThemeProvider theme={theme}>
