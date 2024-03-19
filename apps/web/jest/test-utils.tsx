@@ -4,6 +4,7 @@ import { Messages } from '@lingui/core';
 import { flatten } from 'flat';
 import { ReactNode } from 'react';
 import {
+  queryByAttribute,
   render as rtlRender,
   RenderOptions,
   RenderResult,
@@ -35,5 +36,7 @@ function render(
   return rtlRender(ui, { wrapper, ...options });
 }
 
+const getById = queryByAttribute.bind(null, 'id');
+
 export * from '@testing-library/react';
-export { render };
+export { render, getById };

@@ -212,7 +212,8 @@ export default function SignInForm() {
                 ? i18n.t('sign-in.password-required-input-label')
                 : undefined
             }
-            id="password-input"
+            id="Password-Input"
+            data-testid="Password-Input"
             type={passwordVisible ? 'text' : 'password'}
             placeholder={i18n.t('sign-in.password-placeholder')}
             sx={{
@@ -231,9 +232,15 @@ export default function SignInForm() {
               endAdornment: (
                 <InputAdornment position="end">
                   {passwordVisible ? (
-                    <VisibilityIcon onClick={() => setPasswordVisible(false)} />
+                    <VisibilityIcon
+                      id="visibility-icon"
+                      sx={{ '&:hover': { cursor: 'pointer' }}}
+                      onClick={() => setPasswordVisible(!passwordVisible)}
+                    />
                   ) : (
                     <VisibilityOffIcon
+                      id="visibility-off-icon"
+                      sx={{ '&:hover': { cursor: 'pointer' }}}
                       onClick={() => setPasswordVisible(true)}
                     />
                   )}
