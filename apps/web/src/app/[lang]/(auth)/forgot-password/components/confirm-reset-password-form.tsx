@@ -78,9 +78,8 @@ export function ConfirmResetPasswordForm({
   const handleResendCode = async () => {
     try {
       analytics.track('Click', {
-        id: 'Resend-Code-Button',
+        element_id: 'resend-code-button',
         type: 'BUTTON',
-        parent_id: 'Forgot Password Page',
         name: 'Resend Code Button',
       });
       await resetPassword({ username: email });
@@ -95,9 +94,8 @@ export function ConfirmResetPasswordForm({
   ) => {
     try {
       analytics.track('Click', {
-        id: 'Submit-Code-Button',
+        element_id: 'submit-code-button',
         type: 'BUTTON',
-        parent_id: 'Forgot Password Page',
         name: 'Submit Code Button',
       });
       setIsOpenSnackbar(false);
@@ -147,24 +145,23 @@ export function ConfirmResetPasswordForm({
         <Stack spacing={4} direction="column">
           <Stack direction="column">
             <TextFieldElement
-              id="Code-Input"
-              data-testid="Code-Input"
+              id="code-input"
+              data-testid="code-input"
               type="text"
               name="confirmationCode"
               inputProps={{ maxlength: 6 }}
               placeholder={i18n.t('forgot-password.code-placeholder')}
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'Code-Input',
+                  element_id: 'code-input',
                   type: 'TEXT',
-                  parent_id: 'Forgot Password Page',
                   name: 'Code Input',
                 });
               }}
             />
             <Link
-              id="Resend-Code-Button"
-              data-testid="Resend-Code-Button"
+              id="resend-code-button"
+              data-testid="resend-code-button"
               variant="body2"
               onClick={handleResendCode}
             >
@@ -173,32 +170,30 @@ export function ConfirmResetPasswordForm({
           </Stack>
           <Stack spacing={2} direction="column">
             <PasswordElement
-              id="New-Password-Input"
-              data-testid="New-Password-Input"
+              id="new-password-input"
+              data-testid="new-password-input"
               placeholder={i18n.t('forgot-password.new-password-placeholder')}
               name="newPassword"
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'New-Password-Input',
+                  element_id: 'new-password-input',
                   type: 'TEXT',
-                  parent_id: 'Forgot Password Page',
                   name: 'New Password Input',
                 });
               }}
             />
 
             <PasswordElement
-              id="Confirm-Password-Input"
-              data-testid="Confirm-Password-Input"
+              id="confirm-password-input"
+              data-testid="confirm-password-input"
               placeholder={i18n.t(
                 'forgot-password.confirm-password-placeholder'
               )}
               name="confirmNewPassword"
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'Confirm-Password-Input',
+                  element_id: 'confirm-password-input',
                   type: 'TEXT',
-                  parent_id: 'Forgot Password Page',
                   name: 'Confirm Password Input',
                 });
               }}
@@ -206,8 +201,8 @@ export function ConfirmResetPasswordForm({
           </Stack>
           <LoadingButton
             loading={formContext.formState.isSubmitting}
-            id="Submit-Code-Button"
-            data-testid="Submit-Code-Button"
+            id="submit-code-button"
+            data-testid="submit-code-button"
             type="submit"
             variant="contained"
             size="large"

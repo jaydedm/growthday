@@ -26,7 +26,7 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
     await page.goto('http://localhost:3000/sign-in');
     await page.getByPlaceholder('Email Address').fill(account.email);
     await page.getByPlaceholder('Password').fill(account.password);
-    await page.getByTestId('Sign-In-Button').click();
+    await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-title')).toBeVisible();
     // end of authentication steps
 

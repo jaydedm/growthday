@@ -64,9 +64,8 @@ export function SignInForm() {
   const handleSignIn = async (data: SignInFormInput) => {
     try {
       analytics.track('Click', {
-        id: 'Sign-In-Button',
+        element_id: 'sign-in-button',
         type: 'BUTTON',
-        parent_id: 'Sign In Page',
         name: 'Sign In Button',
       });
       setIsOpenSnackbar(false);
@@ -95,9 +94,8 @@ export function SignInForm() {
     try {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
-        id: 'Google-Sign-In-Button',
+        element_id: 'google-sign-in-button',
         type: 'BUTTON',
-        parent_id: 'Sign In Page',
         name: 'Google Sign In Button',
       });
       await signInWithRedirect({
@@ -113,9 +111,8 @@ export function SignInForm() {
     try {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
-        id: 'Facebook-Sign-In-Button',
+        element_id: 'facebook-sign-in-button',
         type: 'BUTTON',
-        parent_id: 'Sign In Page',
         name: 'Facebook Sign In Button',
       });
       await signInWithRedirect({
@@ -147,32 +144,30 @@ export function SignInForm() {
         <Stack spacing={4} direction="column">
           <Stack spacing={0} direction="column">
             <TextFieldElement
-              data-testid="Email-Input"
+              data-testid="email-input"
               name="email"
-              id="Email-Input"
+              id="email-input"
               type="email"
               placeholder={i18n.t('sign-in.email-placeholder')}
               margin="normal"
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'Email-Input',
+                  element_id: 'email-input',
                   type: 'TEXT',
-                  parent_id: 'Sign In Page',
                   name: 'Email Input',
                 });
               }}
             />
             <PasswordElement
-              data-testid="Password-Input"
+              data-testid="password-input"
               name="password"
-              id="Password-Input"
+              id="password-input"
               placeholder={i18n.t('sign-in.password-placeholder')}
               margin="normal"
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'Password-Input',
+                  element_id: 'password-input',
                   type: 'TEXT',
-                  parent_id: 'Sign In Page',
                   name: 'Password Input',
                 });
               }}
@@ -185,8 +180,8 @@ export function SignInForm() {
           </Stack>
           <LoadingButton
             loading={formContext.formState.isSubmitting}
-            id="Sign-In-Button"
-            data-testid="Sign-In-Button"
+            id="sign-in-button"
+            data-testid="sign-in-button"
             type="submit"
             variant="contained"
             size="large"
@@ -209,8 +204,8 @@ export function SignInForm() {
           </Stack>
 
           <Button
-            data-testid="Google-Sign-In-Button"
-            id="Google-Sign-In-Button"
+            data-testid="google-sign-in-button"
+            id="google-sign-in-button"
             variant="outlined"
             size="large"
             fullWidth
@@ -228,8 +223,8 @@ export function SignInForm() {
           </Button>
 
           <Button
-            data-testid="Facebook-Sign-In-Button"
-            id="Facebook-Sign-In-Button"
+            data-testid="facebook-sign-in-button"
+            id="facebook-sign-in-button"
             variant="outlined"
             size="large"
             fullWidth

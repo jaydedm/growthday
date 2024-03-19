@@ -15,16 +15,26 @@ export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
   const [imageFading, setImageFading] = useState(false);
 
   const handleNext = () => {
-    setImageFading(true); //fade out
+    analytics.track('Click', {
+      element_id: 'auth-carousel-next-button',
+      type: 'BUTTON',
+      name: 'Auth Carousel Next Button',
+    });
+    setImageFading(true);
     setTimeout(() => {
       setCurrentImageIndex(
         (prevIndex) => (prevIndex + 1) % carouselCardItems.length
       );
-      setImageFading(false); //fade in
-    }, 300); //fade duration
+      setImageFading(false);
+    }, 300);
   };
 
   const handlePrev = () => {
+    analytics.track('Click', {
+      element_id: 'auth-carousel-prev-button',
+      type: 'BUTTON',
+      name: 'Auth Carousel Previous Button',
+    });
     setImageFading(true);
     setTimeout(() => {
       setCurrentImageIndex(
@@ -46,6 +56,7 @@ export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
       overflow="hidden"
     >
       <Fab
+        id="auth-carousel-next-button"
         data-testid="auth-carousel-next-button"
         sx={{
           display: 'flex',
@@ -67,6 +78,7 @@ export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
         <ArrowForwardIcon />
       </Fab>
       <Fab
+        id="auth-carousel-prev-button"
         data-testid="auth-carousel-prev-button"
         sx={{
           display: 'flex',
@@ -88,6 +100,7 @@ export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
         <ArrowBackIcon />
       </Fab>
       <Box
+        id="auth-carousel"
         data-testid="auth-carousel"
         sx={{
           opacity: imageFading ? 0.2 : 1,

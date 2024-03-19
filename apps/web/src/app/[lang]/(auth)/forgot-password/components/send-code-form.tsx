@@ -46,9 +46,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
   const handleSendCode = async (data: SendCodeFormInput) => {
     try {
       analytics.track('Click', {
-        id: 'Send-Code-Button',
+        element_id: 'send-code-button',
         type: 'BUTTON',
-        parent_id: 'Forgot Password Page',
         name: 'Send Code Button',
       });
       const { nextStep } = await resetPassword({ username: data.email });
@@ -84,17 +83,16 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
       <FormContainer formContext={formContext} onSuccess={handleSendCode}>
         <Stack spacing={4} direction="column">
           <TextFieldElement
-            data-testid="Email-Input"
+            data-testid="email-input"
             name="email"
-            id="Email-Input"
+            id="email-input"
             type="email"
             placeholder={i18n.t('forgot-password.email-placeholder')}
             margin="normal"
             onClick={() => {
               analytics.track('Click', {
-                id: 'Email-Input',
+                element_id: 'email-input',
                 type: 'TEXT',
-                parent_id: 'Forgot Password Page',
                 name: 'Email Input',
               });
             }}
@@ -102,8 +100,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
           <Stack direction="column">
             <LoadingButton
               loading={formContext.formState.isSubmitting}
-              id="Send-Code-Button"
-              data-testid="Send-Code-Button"
+              id="send-code-button"
+              data-testid="send-code-button"
               type="submit"
               variant="contained"
               size="large"
@@ -114,8 +112,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
             </LoadingButton>
 
             <Button
-              id="Forgot-Password-Back-Button"
-              data-testid="Forgot-Password-Back-Button"
+              id="forgot-password-back-button"
+              data-testid="forgot-password-back-button"
               variant="text"
               size="large"
               fullWidth
@@ -123,9 +121,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               href="/sign-in"
               onClick={() => {
                 analytics.track('Click', {
-                  id: 'Forgot-Password-Back-Button',
+                  element_id: 'forgot-password-back-button',
                   type: 'BUTTON',
-                  parent_id: 'Forgot Password Page',
                   name: 'Forgot Password Back Button',
                 });
               }}

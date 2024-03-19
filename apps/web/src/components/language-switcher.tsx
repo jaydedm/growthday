@@ -16,9 +16,8 @@ export function LanguageSwitcher({ trackParentId }: LanguageSwitcherProps) {
 
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics.track('Click', {
-      id: 'lang-select',
+      element_id: 'lang-select',
       type: 'BUTTON',
-      parent_id: trackParentId,
       name: 'Lang Select',
     });
     changeLocale(event.target.value);
