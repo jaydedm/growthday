@@ -15,7 +15,7 @@ export function LanguageSwitcher({ trackParentId }: LanguageSwitcherProps) {
   const changeLocale = useChangeLocale();
 
   const handleLangChange = (event: SelectChangeEvent) => {
-    analytics?.track('Click', {
+    analytics.track('Click', {
       id: 'lang-select',
       type: 'BUTTON',
       parent_id: trackParentId,
@@ -38,7 +38,7 @@ export function LanguageSwitcher({ trackParentId }: LanguageSwitcherProps) {
         onChange={handleLangChange}
       >
         {i18nConfig.locales.map((locale) => (
-          <MenuItem key={locale} value={locale}>
+          <MenuItem dense key={locale} value={locale}>
             {localeNameMap[locale]}
           </MenuItem>
         ))}

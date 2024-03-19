@@ -43,6 +43,19 @@ const executeCognitoCommand = async (command) => {
   }
 };
 
+const extractLambdaConfig = () => {
+  const config = {};
+  Object.keys(amplifyMeta.function || {}).forEach(key => {
+    const { output } = amplifyMeta.function[key];
+    if (key.endsWith('UserMigration') || existingCognitoLambdaTriggers.some(trigger => key.endsWith(trigger))) {
+      let triggerName = key.replace(authProjectName, '');
+      triggerName = triggerName === 'PreSignup' ? 'PreSignUp' : triggerName;
+      config[triggerName] = output.Arn;
+    }
+  });
+  return config;
+};
+
 const main = async () => {
   if (!parameters || !localAwsInfo || !amplifyMeta) {
     console.log('Failed to load necessary configuration files.');
@@ -56,13 +69,7 @@ const main = async () => {
 
   await executeCognitoCommand(new UpdateUserPoolCommand({
     UserPoolId: cognitoUserPoolId,
-    LambdaConfig: existingCognitoLambdaTriggers.reduce((acc, trigger) => {
-      const triggerKey = amplifyMeta.function?.[`${authProjectName}${trigger}`]?.output?.Arn;
-      if (triggerKey) {
-        acc[trigger === 'PreSignup' ? 'PreSignUp' : trigger] = triggerKey;
-      }
-      return acc;
-    }, {}),
+    LambdaConfig: extractLambdaConfig(),
     AutoVerifiedAttributes: ['email']
   }));
 

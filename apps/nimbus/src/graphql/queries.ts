@@ -295,6 +295,10 @@ export const getMedia = /* GraphQL */ `query GetMedia($id: ID!) {
       updatedAt
       __typename
     }
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     mediaRelationshipsMediasId
@@ -647,6 +651,10 @@ export const getUserProfile = /* GraphQL */ `query GetUserProfile($id: ID!) {
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -803,4 +811,134 @@ export const mediaContentTagsByContentTagId = /* GraphQL */ `query MediaContentT
 ` as GeneratedQuery<
   APITypes.MediaContentTagsByContentTagIdQueryVariables,
   APITypes.MediaContentTagsByContentTagIdQuery
+>;
+export const getMediaLikes = /* GraphQL */ `query GetMediaLikes($id: ID!) {
+  getMediaLikes(id: $id) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetMediaLikesQueryVariables,
+  APITypes.GetMediaLikesQuery
+>;
+export const listMediaLikes = /* GraphQL */ `query ListMediaLikes(
+  $filter: ModelMediaLikesFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listMediaLikes(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      mediaId
+      userProfileId
+      createdAt
+      updatedAt
+      owner
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListMediaLikesQueryVariables,
+  APITypes.ListMediaLikesQuery
+>;
+export const mediaLikesByMediaId = /* GraphQL */ `query MediaLikesByMediaId(
+  $mediaId: ID!
+  $sortDirection: ModelSortDirection
+  $filter: ModelMediaLikesFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  mediaLikesByMediaId(
+    mediaId: $mediaId
+    sortDirection: $sortDirection
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+  ) {
+    items {
+      id
+      mediaId
+      userProfileId
+      createdAt
+      updatedAt
+      owner
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.MediaLikesByMediaIdQueryVariables,
+  APITypes.MediaLikesByMediaIdQuery
+>;
+export const mediaLikesByUserProfileId = /* GraphQL */ `query MediaLikesByUserProfileId(
+  $userProfileId: ID!
+  $sortDirection: ModelSortDirection
+  $filter: ModelMediaLikesFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  mediaLikesByUserProfileId(
+    userProfileId: $userProfileId
+    sortDirection: $sortDirection
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+  ) {
+    items {
+      id
+      mediaId
+      userProfileId
+      createdAt
+      updatedAt
+      owner
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.MediaLikesByUserProfileIdQueryVariables,
+  APITypes.MediaLikesByUserProfileIdQuery
 >;

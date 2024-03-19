@@ -339,6 +339,10 @@ export const createMedia = /* GraphQL */ `mutation CreateMedia(
       updatedAt
       __typename
     }
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     mediaRelationshipsMediasId
@@ -404,6 +408,10 @@ export const updateMedia = /* GraphQL */ `mutation UpdateMedia(
       updatedAt
       __typename
     }
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     mediaRelationshipsMediasId
@@ -467,6 +475,10 @@ export const deleteMedia = /* GraphQL */ `mutation DeleteMedia(
       id
       createdAt
       updatedAt
+      __typename
+    }
+    likes {
+      nextToken
       __typename
     }
     createdAt
@@ -851,6 +863,10 @@ export const createUserProfile = /* GraphQL */ `mutation CreateUserProfile(
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -876,6 +892,10 @@ export const updateUserProfile = /* GraphQL */ `mutation UpdateUserProfile(
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -901,6 +921,10 @@ export const deleteUserProfile = /* GraphQL */ `mutation DeleteUserProfile(
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -1042,4 +1066,148 @@ export const deleteMediaContentTag = /* GraphQL */ `mutation DeleteMediaContentT
 ` as GeneratedMutation<
   APITypes.DeleteMediaContentTagMutationVariables,
   APITypes.DeleteMediaContentTagMutation
+>;
+export const createMediaLikes = /* GraphQL */ `mutation CreateMediaLikes(
+  $input: CreateMediaLikesInput!
+  $condition: ModelMediaLikesConditionInput
+) {
+  createMediaLikes(input: $input, condition: $condition) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateMediaLikesMutationVariables,
+  APITypes.CreateMediaLikesMutation
+>;
+export const updateMediaLikes = /* GraphQL */ `mutation UpdateMediaLikes(
+  $input: UpdateMediaLikesInput!
+  $condition: ModelMediaLikesConditionInput
+) {
+  updateMediaLikes(input: $input, condition: $condition) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateMediaLikesMutationVariables,
+  APITypes.UpdateMediaLikesMutation
+>;
+export const deleteMediaLikes = /* GraphQL */ `mutation DeleteMediaLikes(
+  $input: DeleteMediaLikesInput!
+  $condition: ModelMediaLikesConditionInput
+) {
+  deleteMediaLikes(input: $input, condition: $condition) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteMediaLikesMutationVariables,
+  APITypes.DeleteMediaLikesMutation
 >;

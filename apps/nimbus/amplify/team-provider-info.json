@@ -57,7 +57,7 @@
         "nimbus62bd805062bd8050UserMigration": {
           "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-7a4a6b7a58467a576775-build.zip"
         }
       },
       "storage": {

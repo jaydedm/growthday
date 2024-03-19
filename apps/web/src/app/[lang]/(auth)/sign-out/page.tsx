@@ -6,22 +6,19 @@ import { useEffect } from 'react';
 
 export default function SignOut() {
   const router = useRouter();
-  const analytics = typeof window !== 'undefined' ? window.analytics : null;
-  
+
   useEffect(() => {
     const initialize = async () => {
       const authSession = await fetchAuthSession();
       if (authSession.tokens) {
         await signOut();
       }
-      analytics?.track('Sign Out');
-      analytics?.reset(true);
+      analytics.track('Sign Out');
+      analytics.reset(true);
       router.push('/');
     };
-    if (analytics) {
-      initialize();
-    }
-  }, [analytics]);
+    initialize();
+  }, [router]);
 
-  return <></>;
+  return null;
 }

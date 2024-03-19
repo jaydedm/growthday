@@ -34,7 +34,7 @@ export default function AppSnackbar() {
     <Snackbar
       anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       open={isOpen}
-      autoHideDuration={10000}
+      autoHideDuration={3000}
       onClose={handleClose}
       message={message}
       action={action}

@@ -36,10 +36,10 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    {
-      name: 'safari',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'safari',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },

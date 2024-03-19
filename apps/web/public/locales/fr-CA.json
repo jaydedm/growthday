@@ -3,18 +3,24 @@
     "description": "Voici GrowthDay, la première application tout-en-un de développement personnel au monde pour réaliser votre plein potentiel! Tout le suivi des habitudes, la journalisation, la planification des objectifs, les cours et le coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie!",
     "title": "Jour de la croissance — Développement personnel"
   },
+  "error": {
+    "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
+  },
   "forgot-password": {
     "code-placeholder": "Code à 6 chiffres",
     "confirm-password-placeholder": "Confirmer le mot de passe",
+    "email-placeholder": "Adresse e-mail",
     "email-sent-message": "Code envoyé par courriel.",
-    "enter-code": "Saisissez le code à 6 chiffres",
+    "enter-code-header": "Saisissez le code à 6 chiffres",
+    "enter-code-text": "Vérifiez {email} pour obtenir un code de vérification. <0>Modifier</0>",
     "forgot-password-back-button": "Retour",
-    "forgot-password-button": "Prochaine",
     "forgot-password-header": "Mot de passe oublié?",
     "forgot-password-text": "Ne vous inquiétez pas, ça arrive. Indiquez simplement votre adresse e-mail et nous vous enverrons un code de vérification.",
     "new-password-placeholder": "Nouveau mot de passe",
+    "password-reset-error": "Veuillez vous assurer que le code que vous avez entré est correct et réessayez.",
     "password-reset-message": "Réinitialisation du mot de passe.",
-    "resend-code": "Renvoyer le code",
+    "resend-code-button": "Renvoyer le code",
+    "send-code-button": "Prochaine",
     "spam-warning": "Il est également possible que le courriel arrive dans votre dossier de pourriels. Si vous rencontrez toujours des difficultés pour accéder à votre compte, veuillez communiquer avec <0>support@growthday.com.</0>",
     "submit-code-button": "Soumettre"
   },
@@ -22,10 +28,8 @@
     "title": "Accueil"
   },
   "sign-in": {
-    "already-signed-in": "Il y a déjà un utilisateur connecté.",
     "copyright": "© 2024 Journée de la croissance. Tous droits réservés.",
     "email-placeholder": "Adresse e-mail",
-    "email-required-input-label": "Courriel requis",
     "facebook-sign-in-button": "Continuer avec Facebook",
     "forgot-password-link": "Mot de passe oublié?",
     "google-sign-in-button": "Continuer avec Google",
@@ -33,10 +37,14 @@
     "incorrect-username-password": "Nom d'utilisateur ou mot de passe incorrect.",
     "or": "Ou",
     "password-placeholder": "Mot de passe",
-    "password-required": "Mot de passe requis pour se connecter.",
-    "password-required-input-label": "Mot de passe requis",
     "sign-in-button": "Se connecter",
-    "trial-cta": "Vous êtes nouveau à la Journée de la croissance? <0>Commencez votre essai gratuit</0>",
-    "username-required": "Nom d'utilisateur requis pour se connecter."
+    "trial-cta": "Vous êtes nouveau à la Journée de la croissance? <0>Commencez votre essai gratuit</0>"
+  },
+  "validations": {
+    "characterLength": "Doit contenir {length} caractères",
+    "invalidEmail": "Devrais être une adresse e-mail valide",
+    "invalidPassword": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez un mélange de lettres majuscules et minuscules, de chiffres et de symboles.",
+    "passwordMatch": "Les mots de passe que vous avez saisis ne correspondent pas",
+    "required": "Requis"
   }
 }

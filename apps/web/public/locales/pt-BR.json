@@ -3,18 +3,24 @@
     "description": "Apresentando o GrowthDay, o primeiro aplicativo completo de desenvolvimento pessoal do mundo para alcançar todo o seu potencial! Todo o seu monitoramento de hábitos, diário, planejamento de metas, cursos e coaching de vida em um só lugar. Porque o autoaperfeiçoamento deve ser um estilo de vida!",
     "title": "Desenvolvimento pessoal do GrowthDay"
   },
+  "error": {
+    "something-went-wrong": "Algo deu errado! Por favor, tente novamente."
+  },
   "forgot-password": {
     "code-placeholder": "Código de 6 dígitos",
     "confirm-password-placeholder": "Confirme a senha",
+    "email-placeholder": "Endereço de e-mail",
     "email-sent-message": "Código enviado por e-mail.",
-    "enter-code": "Insira o código de 6 dígitos",
+    "enter-code-header": "Insira o código de 6 dígitos",
+    "enter-code-text": "Verifique {email} para obter um código de verificação. <0>Alterar</0>",
     "forgot-password-back-button": "Voltar",
-    "forgot-password-button": "Próximo",
     "forgot-password-header": "Esqueceu sua senha?",
     "forgot-password-text": "Não se preocupe, isso acontece. Basta nos informar seu endereço de e-mail e enviaremos um código de verificação para ele.",
     "new-password-placeholder": "Nova senha",
+    "password-reset-error": "Verifique se o código digitado está correto e tente novamente.",
     "password-reset-message": "Redefinição de senha.",
-    "resend-code": "Reenviar código",
+    "resend-code-button": "Reenviar código",
+    "send-code-button": "Próximo",
     "spam-warning": "Também é possível que o e-mail chegue na sua pasta de spam. Se você ainda estiver tendo problemas para acessar sua conta, entre em contato com <0>support@growthday.com.</0>",
     "submit-code-button": "Enviar"
   },
@@ -22,10 +28,8 @@
     "title": "Início"
   },
   "sign-in": {
-    "already-signed-in": "Já existe um usuário conectado.",
     "copyright": "© Dia do Crescimento de 2024. Todos os direitos reservados.",
     "email-placeholder": "Endereço de e-mail",
-    "email-required-input-label": "E-mail obrigatório",
     "facebook-sign-in-button": "Continue com o Facebook",
     "forgot-password-link": "Esqueceu sua senha?",
     "google-sign-in-button": "Continue com o Google",
@@ -33,10 +37,14 @@
     "incorrect-username-password": "Nome de usuário ou senha incorretos.",
     "or": "Ou",
     "password-placeholder": "Senha",
-    "password-required": "É necessária uma senha para fazer login.",
-    "password-required-input-label": "Senha necessária",
     "sign-in-button": "Faça o login",
-    "trial-cta": "Novo no GrowthDay? <0>Comece seu teste gratuito</0>",
-    "username-required": "Nome de usuário necessário para fazer login."
+    "trial-cta": "Novo no GrowthDay? <0>Comece seu teste gratuito</0>"
+  },
+  "validations": {
+    "characterLength": "Deve ter {length} caracteres",
+    "invalidEmail": "Deve ser um endereço de e-mail válido",
+    "invalidPassword": "Escolha uma senha com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
+    "passwordMatch": "As senhas que você digitou não coincidem",
+    "required": "Obrigatório"
   }
 }

@@ -324,6 +324,10 @@ export const onCreateMedia = /* GraphQL */ `subscription OnCreateMedia($filter: 
       updatedAt
       __typename
     }
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     mediaRelationshipsMediasId
@@ -386,6 +390,10 @@ export const onUpdateMedia = /* GraphQL */ `subscription OnUpdateMedia($filter: 
       updatedAt
       __typename
     }
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     mediaRelationshipsMediasId
@@ -446,6 +454,10 @@ export const onDeleteMedia = /* GraphQL */ `subscription OnDeleteMedia($filter: 
       id
       createdAt
       updatedAt
+      __typename
+    }
+    likes {
+      nextToken
       __typename
     }
     createdAt
@@ -806,6 +818,10 @@ export const onCreateUserProfile = /* GraphQL */ `subscription OnCreateUserProfi
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -831,6 +847,10 @@ export const onUpdateUserProfile = /* GraphQL */ `subscription OnUpdateUserProfi
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -856,6 +876,10 @@ export const onDeleteUserProfile = /* GraphQL */ `subscription OnDeleteUserProfi
       __typename
     }
     owner
+    likes {
+      nextToken
+      __typename
+    }
     createdAt
     updatedAt
     commentLikesId
@@ -994,4 +1018,148 @@ export const onDeleteMediaContentTag = /* GraphQL */ `subscription OnDeleteMedia
 ` as GeneratedSubscription<
   APITypes.OnDeleteMediaContentTagSubscriptionVariables,
   APITypes.OnDeleteMediaContentTagSubscription
+>;
+export const onCreateMediaLikes = /* GraphQL */ `subscription OnCreateMediaLikes(
+  $filter: ModelSubscriptionMediaLikesFilterInput
+  $owner: String
+) {
+  onCreateMediaLikes(filter: $filter, owner: $owner) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateMediaLikesSubscriptionVariables,
+  APITypes.OnCreateMediaLikesSubscription
+>;
+export const onUpdateMediaLikes = /* GraphQL */ `subscription OnUpdateMediaLikes(
+  $filter: ModelSubscriptionMediaLikesFilterInput
+  $owner: String
+) {
+  onUpdateMediaLikes(filter: $filter, owner: $owner) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateMediaLikesSubscriptionVariables,
+  APITypes.OnUpdateMediaLikesSubscription
+>;
+export const onDeleteMediaLikes = /* GraphQL */ `subscription OnDeleteMediaLikes(
+  $filter: ModelSubscriptionMediaLikesFilterInput
+  $owner: String
+) {
+  onDeleteMediaLikes(filter: $filter, owner: $owner) {
+    id
+    mediaId
+    userProfileId
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      __typename
+    }
+    userProfile {
+      id
+      displayName
+      profilePic
+      owner
+      createdAt
+      updatedAt
+      commentLikesId
+      __typename
+    }
+    createdAt
+    updatedAt
+    owner
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteMediaLikesSubscriptionVariables,
+  APITypes.OnDeleteMediaLikesSubscription
 >;

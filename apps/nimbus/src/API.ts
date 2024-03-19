@@ -191,6 +191,7 @@ export type UserProfile = {
   profilePic?: string | null,
   socialMediaLinks?: SocialMediaLinks | null,
   owner?: string | null,
+  likes?: ModelMediaLikesConnection | null,
   createdAt: string,
   updatedAt: string,
   commentLikesId?: string | null,
@@ -203,15 +204,158 @@ export type SocialMediaLinks = {
   facebook?: string | null,
 };
 
-export type ModelUserProfileConnection = {
-  __typename: "ModelUserProfileConnection",
-  items:  Array<UserProfile | null >,
+export type ModelMediaLikesConnection = {
+  __typename: "ModelMediaLikesConnection",
+  items:  Array<MediaLikes | null >,
   nextToken?: string | null,
+};
+
+export type MediaLikes = {
+  __typename: "MediaLikes",
+  id: string,
+  mediaId: string,
+  userProfileId: string,
+  media: Media,
+  userProfile: UserProfile,
+  createdAt: string,
+  updatedAt: string,
+  owner?: string | null,
+};
+
+export type Media = {
+  __typename: "Media",
+  id: string,
+  mediaType: MediaType,
+  slugId: string,
+  title: string,
+  description?: string | null,
+  category?: string | null,
+  duration?: number | null,
+  publishAt?: string | null,
+  subtitle?: string | null,
+  validUntil?: string | null,
+  mediaVisibility?: MediaVisibility | null,
+  shareContent?: Share | null,
+  playbackContents?: ModelAssetConnection | null,
+  images?: ModelImageConnection | null,
+  tags?: ModelMediaContentTagConnection | null,
+  comments?: ModelCommentConnection | null,
+  childRelationships?: MediaRelationships | null,
+  parentRelationships?: MediaRelationships | null,
+  likes?: ModelMediaLikesConnection | null,
+  createdAt: string,
+  updatedAt: string,
+  mediaRelationshipsMediasId?: string | null,
+  mediaShareContentId?: string | null,
+  mediaChildRelationshipsId?: string | null,
+  mediaParentRelationshipsId?: string | null,
+};
+
+export enum MediaType {
+  DAILYFIRE = "DAILYFIRE",
+  REPLAY = "REPLAY",
+  FEATURED_VIDEO = "FEATURED_VIDEO",
+}
+
+
+export enum MediaVisibility {
+  PUBLIC = "PUBLIC",
+  PRIVATE = "PRIVATE",
+  UNLISTED = "UNLISTED",
+}
+
+
+export type Share = {
+  __typename: "Share",
+  id: string,
+  title: string,
+  description: string,
+  images?: ModelImageConnection | null,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type ModelImageConnection = {
+  __typename: "ModelImageConnection",
+  items:  Array<Image | null >,
+  nextToken?: string | null,
+};
+
+export type ModelAssetConnection = {
+  __typename: "ModelAssetConnection",
+  items:  Array<Asset | null >,
+  nextToken?: string | null,
+};
+
+export type Asset = {
+  __typename: "Asset",
+  locator: string,
+  title?: string | null,
+  assetType?: AssetType | null,
+  mediaID: string,
+  id: string,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export enum AssetType {
+  AUDIO_URL = "AUDIO_URL",
+  PDF_URL = "PDF_URL",
+  VIDEO_URL = "VIDEO_URL",
+  VIMEO_ID = "VIMEO_ID",
+  WISTIA_ID = "WISTIA_ID",
+}
+
+
+export type ModelMediaContentTagConnection = {
+  __typename: "ModelMediaContentTagConnection",
+  items:  Array<MediaContentTag | null >,
+  nextToken?: string | null,
+};
+
+export type MediaContentTag = {
+  __typename: "MediaContentTag",
+  id: string,
+  mediaId: string,
+  contentTagId: string,
+  media: Media,
+  contentTag: ContentTag,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type ContentTag = {
+  __typename: "ContentTag",
+  id: string,
+  name: string,
+  medias?: ModelMediaContentTagConnection | null,
+  createdAt: string,
+  updatedAt: string,
 };
 
 export type ModelCommentConnection = {
   __typename: "ModelCommentConnection",
   items:  Array<Comment | null >,
+  nextToken?: string | null,
+};
+
+export type MediaRelationships = {
+  __typename: "MediaRelationships",
+  medias?: ModelMediaConnection | null,
+  id: string,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type ModelMediaConnection = {
+  __typename: "ModelMediaConnection",
+  items:  Array<Media | null >,
+  nextToken?: string | null,
+};
+
+export type ModelUserProfileConnection = {
+  __typename: "ModelUserProfileConnection",
+  items:  Array<UserProfile | null >,
   nextToken?: string | null,
 };
 
@@ -301,20 +445,6 @@ export type CreateMediaInput = {
   mediaParentRelationshipsId?: string | null,
 };
 
-export enum MediaType {
-  DAILYFIRE = "DAILYFIRE",
-  REPLAY = "REPLAY",
-  FEATURED_VIDEO = "FEATURED_VIDEO",
-}
-
-
-export enum MediaVisibility {
-  PUBLIC = "PUBLIC",
-  PRIVATE = "PRIVATE",
-  UNLISTED = "UNLISTED",
-}
-
-
 export type ModelMediaConditionInput = {
   mediaType?: ModelMediaTypeInput | null,
   slugId?: ModelStringInput | null,
@@ -343,116 +473,6 @@ export type ModelMediaTypeInput = {
 export type ModelMediaVisibilityInput = {
   eq?: MediaVisibility | null,
   ne?: MediaVisibility | null,
-};
-
-export type Media = {
-  __typename: "Media",
-  id: string,
-  mediaType: MediaType,
-  slugId: string,
-  title: string,
-  description?: string | null,
-  category?: string | null,
-  duration?: number | null,
-  publishAt?: string | null,
-  subtitle?: string | null,
-  validUntil?: string | null,
-  mediaVisibility?: MediaVisibility | null,
-  shareContent?: Share | null,
-  playbackContents?: ModelAssetConnection | null,
-  images?: ModelImageConnection | null,
-  tags?: ModelMediaContentTagConnection | null,
-  comments?: ModelCommentConnection | null,
-  childRelationships?: MediaRelationships | null,
-  parentRelationships?: MediaRelationships | null,
-  createdAt: string,
-  updatedAt: string,
-  mediaRelationshipsMediasId?: string | null,
-  mediaShareContentId?: string | null,
-  mediaChildRelationshipsId?: string | null,
-  mediaParentRelationshipsId?: string | null,
-};
-
-export type Share = {
-  __typename: "Share",
-  id: string,
-  title: string,
-  description: string,
-  images?: ModelImageConnection | null,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ModelImageConnection = {
-  __typename: "ModelImageConnection",
-  items:  Array<Image | null >,
-  nextToken?: string | null,
-};
-
-export type ModelAssetConnection = {
-  __typename: "ModelAssetConnection",
-  items:  Array<Asset | null >,
-  nextToken?: string | null,
-};
-
-export type Asset = {
-  __typename: "Asset",
-  locator: string,
-  title?: string | null,
-  assetType?: AssetType | null,
-  mediaID: string,
-  id: string,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export enum AssetType {
-  AUDIO_URL = "AUDIO_URL",
-  PDF_URL = "PDF_URL",
-  VIDEO_URL = "VIDEO_URL",
-  VIMEO_ID = "VIMEO_ID",
-  WISTIA_ID = "WISTIA_ID",
-}
-
-
-export type ModelMediaContentTagConnection = {
-  __typename: "ModelMediaContentTagConnection",
-  items:  Array<MediaContentTag | null >,
-  nextToken?: string | null,
-};
-
-export type MediaContentTag = {
-  __typename: "MediaContentTag",
-  id: string,
-  mediaId: string,
-  contentTagId: string,
-  media: Media,
-  contentTag: ContentTag,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ContentTag = {
-  __typename: "ContentTag",
-  id: string,
-  name: string,
-  medias?: ModelMediaContentTagConnection | null,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type MediaRelationships = {
-  __typename: "MediaRelationships",
-  medias?: ModelMediaConnection | null,
-  id: string,
-  createdAt: string,
-  updatedAt: string,
-};
-
-export type ModelMediaConnection = {
-  __typename: "ModelMediaConnection",
-  items:  Array<Media | null >,
-  nextToken?: string | null,
 };
 
 export type UpdateMediaInput = {
@@ -676,6 +696,30 @@ export type UpdateMediaContentTagInput = {
 };
 
 export type DeleteMediaContentTagInput = {
+  id: string,
+};
+
+export type CreateMediaLikesInput = {
+  id?: string | null,
+  mediaId: string,
+  userProfileId: string,
+};
+
+export type ModelMediaLikesConditionInput = {
+  mediaId?: ModelIDInput | null,
+  userProfileId?: ModelIDInput | null,
+  and?: Array< ModelMediaLikesConditionInput | null > | null,
+  or?: Array< ModelMediaLikesConditionInput | null > | null,
+  not?: ModelMediaLikesConditionInput | null,
+};
+
+export type UpdateMediaLikesInput = {
+  id: string,
+  mediaId?: string | null,
+  userProfileId?: string | null,
+};
+
+export type DeleteMediaLikesInput = {
   id: string,
 };
 
@@ -1019,6 +1063,15 @@ export type ModelMediaContentTagFilterInput = {
   not?: ModelMediaContentTagFilterInput | null,
 };
 
+export type ModelMediaLikesFilterInput = {
+  id?: ModelIDInput | null,
+  mediaId?: ModelIDInput | null,
+  userProfileId?: ModelIDInput | null,
+  and?: Array< ModelMediaLikesFilterInput | null > | null,
+  or?: Array< ModelMediaLikesFilterInput | null > | null,
+  not?: ModelMediaLikesFilterInput | null,
+};
+
 export type ModelSubscriptionCarouselCardFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   type?: ModelSubscriptionStringInput | null,
@@ -1159,6 +1212,14 @@ export type ModelSubscriptionMediaContentTagFilterInput = {
   contentTagId?: ModelSubscriptionIDInput | null,
   and?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
   or?: Array< ModelSubscriptionMediaContentTagFilterInput | null > | null,
+};
+
+export type ModelSubscriptionMediaLikesFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  mediaId?: ModelSubscriptionIDInput | null,
+  userProfileId?: ModelSubscriptionIDInput | null,
+  and?: Array< ModelSubscriptionMediaLikesFilterInput | null > | null,
+  or?: Array< ModelSubscriptionMediaLikesFilterInput | null > | null,
 };
 
 export type CreateCarouselCardMutationVariables = {
@@ -1486,6 +1547,10 @@ export type CreateMediaMutation = {
       createdAt: string,
       updatedAt: string,
     } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     mediaRelationshipsMediasId?: string | null,
@@ -1550,6 +1615,10 @@ export type UpdateMediaMutation = {
       createdAt: string,
       updatedAt: string,
     } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     mediaRelationshipsMediasId?: string | null,
@@ -1613,6 +1682,10 @@ export type DeleteMediaMutation = {
       id: string,
       createdAt: string,
       updatedAt: string,
+    } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
     } | null,
     createdAt: string,
     updatedAt: string,
@@ -1980,6 +2053,10 @@ export type CreateUserProfileMutation = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -2004,6 +2081,10 @@ export type UpdateUserProfileMutation = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -2028,6 +2109,10 @@ export type DeleteUserProfileMutation = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -2160,6 +2245,147 @@ export type DeleteMediaContentTagMutation = {
     },
     createdAt: string,
     updatedAt: string,
+  } | null,
+};
+
+export type CreateMediaLikesMutationVariables = {
+  input: CreateMediaLikesInput,
+  condition?: ModelMediaLikesConditionInput | null,
+};
+
+export type CreateMediaLikesMutation = {
+  createMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
+  } | null,
+};
+
+export type UpdateMediaLikesMutationVariables = {
+  input: UpdateMediaLikesInput,
+  condition?: ModelMediaLikesConditionInput | null,
+};
+
+export type UpdateMediaLikesMutation = {
+  updateMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
+  } | null,
+};
+
+export type DeleteMediaLikesMutationVariables = {
+  input: DeleteMediaLikesInput,
+  condition?: ModelMediaLikesConditionInput | null,
+};
+
+export type DeleteMediaLikesMutation = {
+  deleteMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
   } | null,
 };
 
@@ -2437,6 +2663,10 @@ export type GetMediaQuery = {
       id: string,
       createdAt: string,
       updatedAt: string,
+    } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
     } | null,
     createdAt: string,
     updatedAt: string,
@@ -2789,6 +3019,10 @@ export type GetUserProfileQuery = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -2922,6 +3156,122 @@ export type MediaContentTagsByContentTagIdQuery = {
       contentTagId: string,
       createdAt: string,
       updatedAt: string,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type GetMediaLikesQueryVariables = {
+  id: string,
+};
+
+export type GetMediaLikesQuery = {
+  getMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
+  } | null,
+};
+
+export type ListMediaLikesQueryVariables = {
+  filter?: ModelMediaLikesFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListMediaLikesQuery = {
+  listMediaLikes?:  {
+    __typename: "ModelMediaLikesConnection",
+    items:  Array< {
+      __typename: "MediaLikes",
+      id: string,
+      mediaId: string,
+      userProfileId: string,
+      createdAt: string,
+      updatedAt: string,
+      owner?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type MediaLikesByMediaIdQueryVariables = {
+  mediaId: string,
+  sortDirection?: ModelSortDirection | null,
+  filter?: ModelMediaLikesFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type MediaLikesByMediaIdQuery = {
+  mediaLikesByMediaId?:  {
+    __typename: "ModelMediaLikesConnection",
+    items:  Array< {
+      __typename: "MediaLikes",
+      id: string,
+      mediaId: string,
+      userProfileId: string,
+      createdAt: string,
+      updatedAt: string,
+      owner?: string | null,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
+export type MediaLikesByUserProfileIdQueryVariables = {
+  userProfileId: string,
+  sortDirection?: ModelSortDirection | null,
+  filter?: ModelMediaLikesFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type MediaLikesByUserProfileIdQuery = {
+  mediaLikesByUserProfileId?:  {
+    __typename: "ModelMediaLikesConnection",
+    items:  Array< {
+      __typename: "MediaLikes",
+      id: string,
+      mediaId: string,
+      userProfileId: string,
+      createdAt: string,
+      updatedAt: string,
+      owner?: string | null,
     } | null >,
     nextToken?: string | null,
   } | null,
@@ -3245,6 +3595,10 @@ export type OnCreateMediaSubscription = {
       createdAt: string,
       updatedAt: string,
     } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     mediaRelationshipsMediasId?: string | null,
@@ -3308,6 +3662,10 @@ export type OnUpdateMediaSubscription = {
       createdAt: string,
       updatedAt: string,
     } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     mediaRelationshipsMediasId?: string | null,
@@ -3370,6 +3728,10 @@ export type OnDeleteMediaSubscription = {
       id: string,
       createdAt: string,
       updatedAt: string,
+    } | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
     } | null,
     createdAt: string,
     updatedAt: string,
@@ -3725,6 +4087,10 @@ export type OnCreateUserProfileSubscription = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -3749,6 +4115,10 @@ export type OnUpdateUserProfileSubscription = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -3773,6 +4143,10 @@ export type OnDeleteUserProfileSubscription = {
       facebook?: string | null,
     } | null,
     owner?: string | null,
+    likes?:  {
+      __typename: "ModelMediaLikesConnection",
+      nextToken?: string | null,
+    } | null,
     createdAt: string,
     updatedAt: string,
     commentLikesId?: string | null,
@@ -3902,5 +4276,146 @@ export type OnDeleteMediaContentTagSubscription = {
     },
     createdAt: string,
     updatedAt: string,
+  } | null,
+};
+
+export type OnCreateMediaLikesSubscriptionVariables = {
+  filter?: ModelSubscriptionMediaLikesFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnCreateMediaLikesSubscription = {
+  onCreateMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
+  } | null,
+};
+
+export type OnUpdateMediaLikesSubscriptionVariables = {
+  filter?: ModelSubscriptionMediaLikesFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnUpdateMediaLikesSubscription = {
+  onUpdateMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
+  } | null,
+};
+
+export type OnDeleteMediaLikesSubscriptionVariables = {
+  filter?: ModelSubscriptionMediaLikesFilterInput | null,
+  owner?: string | null,
+};
+
+export type OnDeleteMediaLikesSubscription = {
+  onDeleteMediaLikes?:  {
+    __typename: "MediaLikes",
+    id: string,
+    mediaId: string,
+    userProfileId: string,
+    media:  {
+      __typename: "Media",
+      id: string,
+      mediaType: MediaType,
+      slugId: string,
+      title: string,
+      description?: string | null,
+      category?: string | null,
+      duration?: number | null,
+      publishAt?: string | null,
+      subtitle?: string | null,
+      validUntil?: string | null,
+      mediaVisibility?: MediaVisibility | null,
+      createdAt: string,
+      updatedAt: string,
+      mediaRelationshipsMediasId?: string | null,
+      mediaShareContentId?: string | null,
+      mediaChildRelationshipsId?: string | null,
+      mediaParentRelationshipsId?: string | null,
+    },
+    userProfile:  {
+      __typename: "UserProfile",
+      id: string,
+      displayName: string,
+      profilePic?: string | null,
+      owner?: string | null,
+      createdAt: string,
+      updatedAt: string,
+      commentLikesId?: string | null,
+    },
+    createdAt: string,
+    updatedAt: string,
+    owner?: string | null,
   } | null,
 };

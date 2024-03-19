@@ -10,7 +10,7 @@ import config from '@/amplifyconfiguration.json';
 import AppSnackbar from '@/components/app-snackbar';
 import { initializeRudderStack } from '@/utils/initialize-rudderstack';
 
-Amplify.configure(config);
+Amplify.configure(config, { ssr: true });
 
 export function Providers({
   children,
@@ -20,7 +20,7 @@ export function Providers({
   rudderStackProps: {
     writeKey?: string;
     dataPlaneURL?: string;
-  } 
+  }
 }) {
 
   useEffect(() => {

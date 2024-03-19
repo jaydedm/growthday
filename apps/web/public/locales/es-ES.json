@@ -3,18 +3,24 @@
     "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
     "title": "Desarrollo personal de GrowthDay"
   },
+  "error": {
+    "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
+  },
   "forgot-password": {
     "code-placeholder": "Código de 6 dígitos",
     "confirm-password-placeholder": "Confirmar contraseña",
+    "email-placeholder": "Dirección de correo electrónico",
     "email-sent-message": "Código enviado al correo electrónico.",
-    "enter-code": "Introduce el código de 6 dígitos",
+    "enter-code-header": "Introduce el código de 6 dígitos",
+    "enter-code-text": "Busca un código de verificación en {email}. <0>Cambiar</0>",
     "forgot-password-back-button": "Atrás",
-    "forgot-password-button": "Próxima",
     "forgot-password-header": "¿Has olvidado tu contraseña?",
     "forgot-password-text": "No te preocupes, sucede. Simplemente dinos tu dirección de correo electrónico y te enviaremos un código de verificación.",
     "new-password-placeholder": "Contraseña nueva",
+    "password-reset-error": "Asegúrate de que el código que has introducido es correcto e inténtalo de nuevo.",
     "password-reset-message": "Restablecimiento de contraseña.",
-    "resend-code": "Reenviar código",
+    "resend-code-button": "Reenviar código",
+    "send-code-button": "Próxima",
     "spam-warning": "También es posible que el correo electrónico llegue a tu carpeta de correo no deseado. Si sigues teniendo problemas para acceder a tu cuenta, ponte en contacto con <0>support@growthday.com.</0>",
     "submit-code-button": "Enviar"
   },
@@ -22,10 +28,8 @@
     "title": "Inicio"
   },
   "sign-in": {
-    "already-signed-in": "Ya hay un usuario registrado.",
     "copyright": "© Día del Crecimiento de 2024. Todos los derechos reservados.",
     "email-placeholder": "Dirección de correo electrónico",
-    "email-required-input-label": "Correo electrónico obligatorio",
     "facebook-sign-in-button": "Continuar con Facebook",
     "forgot-password-link": "¿Has olvidado tu contraseña?",
     "google-sign-in-button": "Continuar con Google",
@@ -33,10 +37,14 @@
     "incorrect-username-password": "Nombre de usuario o contraseña incorrectos.",
     "or": "O",
     "password-placeholder": "Contraseña",
-    "password-required": "Se requiere una contraseña para iniciar sesión.",
-    "password-required-input-label": "Contraseña requerida",
     "sign-in-button": "Iniciar sesión",
-    "trial-cta": "¿Eres nuevo en GrowthDay? <0>¡Empieza tu prueba gratuita</0>",
-    "username-required": "Se requiere un nombre de usuario para iniciar sesión."
+    "trial-cta": "¿Eres nuevo en GrowthDay? <0>¡Empieza tu prueba gratuita</0>"
+  },
+  "validations": {
+    "characterLength": "Deben tener {length} caracteres",
+    "invalidEmail": "Debe ser una dirección de correo electrónico válida",
+    "invalidPassword": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
+    "passwordMatch": "Las contraseñas que has introducido no coinciden",
+    "required": "Necesario"
   }
 }

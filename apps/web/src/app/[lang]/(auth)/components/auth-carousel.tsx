@@ -6,15 +6,20 @@ import Fab from '@mui/material/Fab';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
-export default function AuthCarousel() {
-  const [carouselCardItems] = useState<any[]>(['https://d3f61nufdi54kf.cloudfront.net/public/brendon-1.jpeg', 'https://d3f61nufdi54kf.cloudfront.net/public/ed-1.png']);
+export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
+  const [carouselCardItems] = useState<any[]>([
+    'https://d3f61nufdi54kf.cloudfront.net/public/brendon-1.jpeg',
+    'https://d3f61nufdi54kf.cloudfront.net/public/ed-1.png',
+  ]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageFading, setImageFading] = useState(false);
 
   const handleNext = () => {
     setImageFading(true); //fade out
     setTimeout(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % carouselCardItems.length);
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % carouselCardItems.length
+      );
       setImageFading(false); //fade in
     }, 300); //fade duration
   };
@@ -22,13 +27,24 @@ export default function AuthCarousel() {
   const handlePrev = () => {
     setImageFading(true);
     setTimeout(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex - 1 + carouselCardItems.length) % carouselCardItems.length);
+      setCurrentImageIndex(
+        (prevIndex) =>
+          (prevIndex - 1 + carouselCardItems.length) % carouselCardItems.length
+      );
       setImageFading(false);
     }, 300);
   };
 
   return (
-    <>
+    <Box
+      position="relative"
+      flexDirection="column"
+      justifyContent="center"
+      alignItems="center"
+      height="100%"
+      width="100%"
+      overflow="hidden"
+    >
       <Fab
         data-testid="auth-carousel-next-button"
         sx={{
@@ -43,9 +59,9 @@ export default function AuthCarousel() {
           top: 20,
           right: 20,
           height: '44px',
-          width: '44px'
+          width: '44px',
         }}
-        aria-label='add'
+        aria-label="add"
         onClick={handleNext}
       >
         <ArrowForwardIcon />
@@ -64,9 +80,9 @@ export default function AuthCarousel() {
           top: 20,
           right: 77,
           height: '44px',
-          width: '44px'
+          width: '44px',
         }}
-        aria-label='add'
+        aria-label="add"
         onClick={handlePrev}
       >
         <ArrowBackIcon />
@@ -87,6 +103,6 @@ export default function AuthCarousel() {
           backgroundSize: 'cover',
         }}
       />
-    </>
-  )
+    </Box>
+  );
 }

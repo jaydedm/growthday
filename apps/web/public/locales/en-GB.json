@@ -3,18 +3,24 @@
     "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
     "title": "GrowthDay Personal Development"
   },
+  "error": {
+    "something-went-wrong": "Something went wrong! Please try again."
+  },
   "forgot-password": {
     "code-placeholder": "6-digit code",
     "confirm-password-placeholder": "Confirm password",
+    "email-placeholder": "Email Address",
     "email-sent-message": "Code sent to email.",
-    "enter-code": "Enter the 6-digit code",
+    "enter-code-header": "Enter the 6-digit code",
+    "enter-code-text": "Check {email} for a verification code. <0>Change</0>",
     "forgot-password-back-button": "Back",
-    "forgot-password-button": "Next",
     "forgot-password-header": "Forgot your password?",
     "forgot-password-text": "Don't worry, it happens. Just tell us your email address and we'll send a verification code to it.",
     "new-password-placeholder": "New password",
+    "password-reset-error": "Please ensure the code you entered is correct and try again.",
     "password-reset-message": "Password reset.",
-    "resend-code": "Resend code",
+    "resend-code-button": "Resend code",
+    "send-code-button": "Next",
     "spam-warning": "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to <0>support@growthday.com.</0>",
     "submit-code-button": "Submit"
   },
@@ -22,10 +28,8 @@
     "title": "Home"
   },
   "sign-in": {
-    "already-signed-in": "There is already a signed in user.",
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
-    "email-required-input-label": "Email Required",
     "facebook-sign-in-button": "Continue With Facebook",
     "forgot-password-link": "Forgot your password?",
     "google-sign-in-button": "Continue With Google",
@@ -33,10 +37,14 @@
     "incorrect-username-password": "Incorrect username or password.",
     "or": "Or",
     "password-placeholder": "Password",
-    "password-required": "Password required to sign in.",
-    "password-required-input-label": "Password Required",
     "sign-in-button": "Log In",
-    "trial-cta": "New to GrowthDay? <0>Start your free trial</0>",
-    "username-required": "Username required to sign in."
+    "trial-cta": "New to GrowthDay? <0>Start your free trial</0>"
+  },
+  "validations": {
+    "characterLength": "Should be {length} characters",
+    "invalidEmail": "Should be a valid email address",
+    "invalidPassword": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
+    "passwordMatch": "The passwords you entered don't match",
+    "required": "Required"
   }
 }

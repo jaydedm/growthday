@@ -1,56 +1,67 @@
 import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import AuthCarousel from './components/auth-carousel';
+import Grid from '@mui/material/Unstable_Grid2';
+import Stack from '@mui/material/Stack';
+import { headers } from 'next/headers';
+import { ReactNode } from 'react';
+import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
+import { AuthFooter } from './components/auth-footer';
+import { AuthCarousel } from './components/auth-carousel';
+
+function getTrackParentId(pathname: string | null): string {
+  switch (pathname?.slice(1)) {
+    case 'sign-in':
+      return 'Sign In Page';
+    case 'forgot-password':
+      return 'Forgot Password Page';
+    default:
+      return 'Unknown Auth Page';
+  }
+}
 
 export default async function AuthLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: ReactNode;
+}) {
+  const headerList = headers();
+  const pathname = headerList.get('x-pathname');
+  const trackParentId = getTrackParentId(pathname);
+
   return (
     <>
-      <Grid container>
+      <Grid container height="100vh" overflow="auto">
         <Grid
-          item
+          p={4}
+          flexDirection="column"
+          justifyContent="space-between"
+          display="flex"
           xs={12}
-          md={5}
-          sx={{ height: { xs: '75vh', md: '100vh' }, order: { xs: 2, md: 1 } }}
+          md={6}
+          lg={4}
         >
-          <Box
-            sx={{
-              display: 'flex',
-              p: 2,
-              pb: 0,
-              height: { xs: '75vh', md: '100vh' },
-              flexDirection: 'column',
-              justifyContent: {
-                xs: 'flex-start',
-              },
-              alignItems: 'center',
-            }}
+          <Stack
+            spacing={4}
+            margin="auto"
+            width={372}
+            maxWidth="100%"
+            direction="column"
           >
+            <GrowthDayLogoWithText />
             {children}
-          </Box>
+          </Stack>
+          <Box py={2} />
+          <AuthFooter trackParentId={trackParentId} />
         </Grid>
-        <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
-          <Box
-            sx={{
-              display: {
-                xs: 'none',
-                sm: 'flex',
-              },
-              height: {
-                xs: '400px',
-                md: '100vh',
-              },
-              position: 'relative',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <AuthCarousel />
-          </Box>
+        <Grid
+          display={{ xs: 'none', md: 'flex' }}
+          xs={12}
+          md={6}
+          lg={8}
+          height="100%"
+          position="sticky"
+          top={0}
+        >
+          <AuthCarousel trackParentId={trackParentId} />
         </Grid>
       </Grid>
     </>

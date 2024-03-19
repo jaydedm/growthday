@@ -64,7 +64,7 @@ export default async function RootLayout({
       <head>
         <Script id="bufferEvents">
           {`
-            window.analytics = [];
+            analytics = window.analytics = [];
             var methods = [
               'load',
               'page',
@@ -86,9 +86,9 @@ export default async function RootLayout({
             ];
             for (var i = 0; i < methods.length; i++) {
               var method = methods[i];
-              window.analytics[method] = (function (methodName) {
+              analytics[method] = (function (methodName) {
                 return function () {
-                  window.analytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
+                  analytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
                 };
               })(method);
             }
@@ -103,5 +103,3 @@ export default async function RootLayout({
     </html>
   );
 }
-
-export const dynamic = 'force-dynamic';

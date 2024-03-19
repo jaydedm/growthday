@@ -6,13 +6,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
 export default function HomePage() {
-  const analytics = typeof window !== 'undefined' ? window.analytics : null;
-
   useEffect(() => {
-    if (analytics) {
-      analytics.page('Home');
-    }
-  }, [analytics]);
+    analytics.page('Home');
+  }, []);
 
   return (
     <Box>
