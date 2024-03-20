@@ -1,15 +1,10 @@
 'use client';
 
 import { Trans } from '@lingui/macro';
-import { useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
 export default function HomePage() {
-  useEffect(() => {
-    analytics.page('Home');
-  }, []);
-
   return (
     <Box>
       <Typography data-testid="home-title" variant="h5" component="h1">
