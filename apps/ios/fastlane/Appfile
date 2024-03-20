@@ -1,0 +1,9 @@
+app_identifier(ENV["APPLE_APP_IDENTIFIER"]) # The bundle identifier of your app
+
+itc_team_id(ENV["APP_STORE_CONNECT_TEAM_ID"])
+team_id(ENV["APPLE_DEVELOPER_PORTAL_TEAM_ID"])
+# itc_team_id("122406968") # App Store Connect Team ID
+# team_id("2N8C7P4THJ") # Developer Portal Team ID
+
+# For more information about the Appfile, see:
+#     https://docs.fastlane.tools/advanced/#appfile

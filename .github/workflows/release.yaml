@@ -1,0 +1,134 @@
+# AWS_ACCOUNT_ID below is set via a variable in each
+# environment configured in the repo
+name: Release Pipeline
+
+on:
+  push:
+    branches:
+      - main
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    name: Get Changed Files
+    permissions:
+      contents: read
+    outputs:
+      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
+      web: ${{ steps.filter.outputs.web }}
+      nimbus: ${{ steps.filter.outputs.nimbus }}
+      ios: ${{ steps.filter.outputs.ios }}
+      android: ${{ steps.filter.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use Github's API
+          token: ''
+          filters: |
+            pipeline-infrastructure:
+            - './pipeline-infrastructure/**'
+            ios:
+            - './apps/ios/**'
+            android:
+            - './apps/android/**'
+
+  bootstrap-pipeline-infrastructure:
+    needs: [changes]
+    if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      template-path: ./pipeline-infrastructure/release-pipeline-bootstrap.yaml
+      stack-name: bootstrap-pipeline-infrastructure
+      environment: ${{matrix.environment}}
+    concurrency:
+      group: ${{matrix.environment}}-bootstrap-pipeline-infrastructure
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      matrix:
+        environment: ['dev', 'prod']
+  deploy-pipeline-infrastructure:
+    needs: [changes, bootstrap-pipeline-infrastructure]
+    if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: ${{matrix.environment}}-pipeline-infrastructure
+      cancel-in-progress: false
+    strategy:
+      matrix:
+        environment: ['dev', 'prod']
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      deployment-role-export-name: MobilePipelineInfraDeploymentRoleArn
+      template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
+      stack-name: pipeline-infrastructure
+      environment: ${{matrix.environment}}
+  deploy-ios:
+    # macos-latest is currently macos-12
+    # so set to macos-13
+    runs-on: macos-13
+    if: ${{needs.changes.outputs.ios == 'true'}}
+    needs: [changes]
+    environment: prod
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/apps/ios/Gemfile
+      AMPLIFY_APP_ID: ${{vars.AMPLIFY_APP_ID}}
+      AMPLIFY_ENVIRONMENT: ${{vars.AMPLIFY_ENVIRONMENT}}
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Amplify CLI   
+        run: npm install -g @aws-amplify/cli
+      - name: Assume Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/presubmit-pipeline-role
+          aws-region: us-east-1
+      - name: Lookup Amplify Pipeline Role
+        id: get-amplify-pipeline-role
+        run: |
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`MobilePipelineRoleArn`].Value' --output text)
+          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      - name: Lookup Match S3 Bucket
+        run: |
+          MATCH_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`MatchCertBucket`].Value' --output text)
+          echo "MATCH_S3_BUCKET=${MATCH_BUCKET}" >> $GITHUB_ENV
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+          aws-region: us-east-1
+      - name: Amplify Pull
+        run: ./amplifyPull.sh
+      - name: Download App Store Connect API Key file
+        run: |
+          aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
+          echo "APP_STORE_KEY_FILEPATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
+      - name: Fastlane Release
+        run: fastlane release
+        env:
+          APP_STORE_CONNECT_TEAM_ID: ${{secrets.APP_STORE_CONNECT_TEAM_ID}}
+          APP_STORE_ISSUER_ID: ${{secrets.APP_STORE_ISSUER_ID}}
+          APP_STORE_KEY_ID: ${{secrets.APP_STORE_KEY_ID}}
+          APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
+          APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
+          CI: '1'
+          MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
