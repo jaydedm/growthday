@@ -107,11 +107,11 @@ jobs:
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role
         run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`AmplifyPipelineRoleArn`].Value' --output text)
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
       - name: Lookup Match S3 Bucket
         run: |
-          MATCH_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`MatchCertBucket`].Value' --output text)
+          MATCH_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MatchCertBucket`].Value' --output text)
           echo "MATCH_S3_BUCKET=${MATCH_BUCKET}" >> $GITHUB_ENV
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
