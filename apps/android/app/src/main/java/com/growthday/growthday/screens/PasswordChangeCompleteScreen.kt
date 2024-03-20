@@ -23,9 +23,8 @@ import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -84,10 +83,8 @@ private fun ContinueButton() {
                         newPassword.value
                     )
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.CONTINUE_TO_APP,
-                            parentId = TestTags.Screens.PASSWORD_CHANGE_COMPLETE,
+                        Click(
+                            elementId = TestTags.Buttons.CONTINUE_TO_APP,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.continue_to_app)
                         )

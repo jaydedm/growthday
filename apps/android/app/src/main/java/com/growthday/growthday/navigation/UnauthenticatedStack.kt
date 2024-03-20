@@ -177,4 +177,4 @@ private fun GrowthDayLogo() {
 }
 
 val LocalUnauthNavController =
-    compositionLocalOf<NavHostController> { error("No AuthSessionModel provided") }
+    compositionLocalOf<NavHostController> { error("No Unauthenticated Nav Controller provided") }

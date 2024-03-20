@@ -16,9 +16,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
 import kotlinx.coroutines.launch
 
@@ -41,15 +40,13 @@ fun MenuScreen() {
             onClick = {
                 scope.launch {
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.SIGN_OUT,
-                            parentId = context.getString(R.string.menu_label),
+                        Click(
+                            elementId = TestTags.Buttons.SIGN_OUT,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.sign_out)
                         )
                     )
-                    analytics.reset(true)
+                    analytics.reset()
                     authSession.signOut()
                 }
             }

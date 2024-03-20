@@ -12,10 +12,9 @@ import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.AnalyticsService
-import com.growthday.growthday.services.ElementType
-import com.growthday.growthday.services.ElementVisibleProperties
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.services.analytics.ElementVisible
 import com.growthday.growthday.utils.TestTags
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -44,9 +43,8 @@ class AppNavigatorTest {
         every { mockAuthSessionModel.authStatus } returns mockAuthStatus
         every { mockAuthSessionModel.userId } returns mockUserId
         coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
         coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
     }
 
     @Test
@@ -72,10 +70,10 @@ class AppNavigatorTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.ElementVisible,
-                ElementVisibleProperties(
-                    id = TestTags.Carousels.WELCOME,
-                    parentId = TestTags.Screens.WELCOME,
+                ElementVisible(
+                    elementId = "carousel-card-0",
+                    parentId = "welcome-screen-carousel",
+                    parentName = "Welcome Screen Carousel",
                     name = "Legendary Coaches and Speakers at Your Fingertips",
                     type = ElementType.CARD
                 )
@@ -148,13 +146,13 @@ class AppNavigatorTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
         coVerify(exactly = 1) { mockAuthSessionModel.signOut() }
-        coVerify(exactly = 1) { mockAnalytics.reset(true) }
+        coVerify(exactly = 1) { mockAnalytics.reset() }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.ElementVisible,
-                ElementVisibleProperties(
-                    id = TestTags.Carousels.WELCOME,
-                    parentId = TestTags.Screens.WELCOME,
+                ElementVisible(
+                    elementId = "carousel-card-0",
+                    parentId = "welcome-screen-carousel",
+                    parentName = "Welcome Screen Carousel",
                     name = "Legendary Coaches and Speakers at Your Fingertips",
                     type = ElementType.CARD
                 )

@@ -41,15 +41,15 @@ import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalLogoOffset
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
-import com.growthday.growthday.services.ElementVisibleProperties
-import com.growthday.growthday.services.InteractionType
-import com.growthday.growthday.services.ScrollProperties
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.services.analytics.ElementVisible
+import com.growthday.growthday.services.analytics.InteractionType
+import com.growthday.growthday.services.analytics.Scroll
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.kebabToTitleCase
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
@@ -97,24 +97,25 @@ private fun WelcomeCarousel() {
         initialPage = cards.first().order,
         pageCount = { cards.size }
     )
+
     LaunchedEffect(pagerState.settledPage) {
         analytics.track(
-            AnalyticsEvent.ElementVisible,
-            ElementVisibleProperties(
-                id = TestTags.Carousels.WELCOME,
+            ElementVisible(
+                elementId = "carousel-card-${pagerState.settledPage}",
                 type = ElementType.CARD,
                 index = pagerState.settledPage,
                 name = context.getString(cards[pagerState.settledPage].titleResId),
-                parentId = TestTags.Screens.WELCOME
+                parentId = TestTags.Carousels.WELCOME,
+                parentName = TestTags.Carousels.WELCOME.kebabToTitleCase()
             )
         )
     }
+
     LaunchedEffect(pagerState.targetPage) {
         if (pagerState.targetPage != pagerState.currentPage) {
             analytics.track(
-                AnalyticsEvent.Scroll,
-                ScrollProperties(
-                    id = TestTags.Carousels.WELCOME,
+                Scroll(
+                    elementId = "carousel-card-${pagerState.currentPage}",
                     type = InteractionType.Swipe
                 )
             )
@@ -128,7 +129,9 @@ private fun WelcomeCarousel() {
     )
     {
         HorizontalPager(
-            modifier = Modifier.fillMaxHeight(0.70f),
+            modifier = Modifier
+                .fillMaxHeight(0.70f)
+                .testTag(TestTags.Carousels.WELCOME),
             beyondBoundsPageCount = beyondBoundsPageCount,
             state = pagerState
         ) {
@@ -227,11 +230,9 @@ private fun PickPlanButton() {
                     logoVerticalOffset.value = (-50.dp)
                     navController.navigate(Screen.SignUp.route)
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.PICK_PLAN,
+                        Click(
+                            elementId = TestTags.Buttons.PICK_PLAN,
                             type = ElementType.BUTTON,
-                            parentId = context.getString(R.string.welcome),
                             name = context.getString(R.string.pick_your_plan),
                         )
                     )
@@ -267,11 +268,9 @@ private fun SignInButton() {
                     logoVerticalOffset.value = (-50).dp
                     navController.navigate(Screen.SignIn.route)
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.SIGN_IN,
+                        Click(
+                            elementId = TestTags.Buttons.SIGN_IN,
                             type = ElementType.BUTTON,
-                            parentId = TestTags.Screens.WELCOME,
                             name = context.getString(R.string.sign_in)
                         )
                     )

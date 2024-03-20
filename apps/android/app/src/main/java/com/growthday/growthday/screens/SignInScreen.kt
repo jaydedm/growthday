@@ -40,9 +40,8 @@ import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -213,11 +212,9 @@ private fun ForgotPasswordButton() {
                 scope.launch {
                     navController.navigate(Screen.ForgotPassword.route)
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.FORGOT_PASSWORD,
+                        Click(
+                            elementId = TestTags.Buttons.FORGOT_PASSWORD,
                             type = ElementType.BUTTON,
-                            parentId = TestTags.Screens.SIGN_IN,
                             name = context.getString(R.string.forgot_password)
                         )
                     )
@@ -255,10 +252,8 @@ private fun LogInButton() {
                 when (error) {
                     null -> {
                         analytics.track(
-                            AnalyticsEvent.Click,
-                            ClickProperties(
-                                id = TestTags.Buttons.SIGN_IN,
-                                parentId = TestTags.Screens.SIGN_IN,
+                            Click(
+                                elementId = TestTags.Buttons.SIGN_IN,
                                 type = ElementType.BUTTON,
                                 name = context.getString(R.string.sign_in)
                             )
@@ -318,10 +313,8 @@ private fun SsoButton(iconId: Int, buttonTextId: Int, elementId: String) {
         onClick = {
             scope.launch {
                 analytics.track(
-                    AnalyticsEvent.Click,
-                    ClickProperties(
-                        id = elementId,
-                        parentId = TestTags.Screens.SIGN_IN,
+                    Click(
+                        elementId = elementId,
                         type = ElementType.BUTTON,
                         name = buttonText
                     )
@@ -365,10 +358,8 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
             type = ButtonType.Ghost,
             onClick = {
                 analytics.track(
-                    AnalyticsEvent.Click,
-                    ClickProperties(
-                        id = TestTags.Buttons.FREE_TRIAL,
-                        parentId = TestTags.Screens.SIGN_IN,
+                    Click(
+                        elementId = TestTags.Buttons.FREE_TRIAL,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.start_free_trial)
                     )

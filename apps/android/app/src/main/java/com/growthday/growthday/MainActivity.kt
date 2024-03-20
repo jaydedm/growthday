@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.navigation.AppNavigator
-import com.growthday.growthday.services.AnalyticsService
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.styles.GrowthDayTheme
 import kotlinx.coroutines.launch
 

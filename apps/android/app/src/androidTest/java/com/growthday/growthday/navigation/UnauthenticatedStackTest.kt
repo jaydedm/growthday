@@ -13,10 +13,9 @@ import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.AnalyticsService
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -43,9 +42,9 @@ class UnauthenticatedStackTest {
         every { mockAuthSessionModel.authStatus } returns mockAuthStatus
         every { mockAuthSessionModel.userId } returns mockUserId
         coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
         coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
     }
 
     @Test
@@ -63,10 +62,8 @@ class UnauthenticatedStackTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_UP).assertIsDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.FREE_TRIAL,
-                    parentId = TestTags.Screens.SIGN_IN,
+                Click(
+                    elementId = TestTags.Buttons.FREE_TRIAL,
                     type = ElementType.BUTTON,
                     name = "Start your free trial"
                 )
@@ -88,10 +85,8 @@ class UnauthenticatedStackTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.SIGN_IN,
-                    parentId = TestTags.Screens.WELCOME,
+                Click(
+                    elementId = TestTags.Buttons.SIGN_IN,
                     type = ElementType.BUTTON,
                     name = "Sign In"
                 )
@@ -136,10 +131,8 @@ class UnauthenticatedStackTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.FORGOT_PASSWORD).assertIsDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.FORGOT_PASSWORD,
-                    parentId = TestTags.Screens.SIGN_IN,
+                Click(
+                    elementId = TestTags.Buttons.FORGOT_PASSWORD,
                     type = ElementType.BUTTON,
                     name = "Forgot your password?"
                 )

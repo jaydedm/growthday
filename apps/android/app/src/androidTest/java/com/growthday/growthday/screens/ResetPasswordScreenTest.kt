@@ -22,10 +22,9 @@ import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.navigation.AppNavigator
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.AnalyticsService
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -63,9 +62,9 @@ class ResetPasswordScreenTest {
             null
         }
         coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
         coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
     }
 
     @Test
@@ -346,10 +345,8 @@ class ResetPasswordScreenTest {
         coVerify(exactly = 1) { mockAnalytics.identify(email) }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.CONTINUE_TO_APP,
-                    parentId = TestTags.Screens.PASSWORD_CHANGE_COMPLETE,
+                Click(
+                    elementId = TestTags.Buttons.CONTINUE_TO_APP,
                     type = ElementType.BUTTON,
                     name = "Continue to App"
                 )
@@ -357,10 +354,8 @@ class ResetPasswordScreenTest {
         }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
-                    parentId = TestTags.Screens.RESET_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
                     type = ElementType.BUTTON,
                     name = "Next"
                 )
@@ -386,10 +381,8 @@ class ResetPasswordScreenTest {
         coVerify(exactly = 2) { mockAuthSessionModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.SEND_VERIFICATION_CODE,
-                    parentId = TestTags.Screens.RESET_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                     type = ElementType.BUTTON,
                     name = "Resend Code"
                 )
@@ -444,10 +437,8 @@ class ResetPasswordScreenTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.FORGOT_PASSWORD).assertIsDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
-                    parentId = TestTags.Screens.RESET_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
                     type = ElementType.BUTTON,
                     name = "Change"
                 )

@@ -17,10 +17,9 @@ import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.navigation.AppNavigator
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.AnalyticsService
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -50,9 +49,9 @@ class ForgotPasswordScreenTest {
         every { mockAuthSessionModel.authStatus } returns mockAuthStatus
         every { mockAuthSessionModel.userId } returns mockUserId
         coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
         coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
     }
 
     @Test
@@ -126,10 +125,8 @@ class ForgotPasswordScreenTest {
         coVerify(exactly = 1) { mockAuthSessionModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.SEND_VERIFICATION_CODE,
-                    parentId = TestTags.Screens.FORGOT_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                     type = ElementType.BUTTON,
                     name = "Next"
                 )
@@ -154,10 +151,8 @@ class ForgotPasswordScreenTest {
         coVerify(exactly = 0) { mockAuthSessionModel.sendVerificationCode(any()) }
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
-                    parentId = TestTags.Screens.FORGOT_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
                     type = ElementType.BUTTON,
                     name = "Already have a code?"
                 )
@@ -180,10 +175,8 @@ class ForgotPasswordScreenTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).isDisplayed()
         coVerify(exactly = 1) {
             mockAnalytics.track(
-                AnalyticsEvent.Click,
-                ClickProperties(
-                    id = TestTags.Buttons.BACK_TO_SIGN_IN,
-                    parentId = TestTags.Screens.FORGOT_PASSWORD,
+                Click(
+                    elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
                     type = ElementType.BUTTON,
                     name = "Back to Sign in"
                 )

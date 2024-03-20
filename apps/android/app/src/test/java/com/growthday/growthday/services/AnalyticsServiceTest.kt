@@ -2,6 +2,12 @@ package com.growthday.growthday.services
 
 import android.util.Log
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.services.analytics.ElementVisible
+import com.growthday.growthday.services.analytics.InteractionType
+import com.growthday.growthday.services.analytics.Scroll
 import com.growthday.growthday.utils.TestTags
 import com.rudderstack.android.sdk.core.RudderClient
 import com.rudderstack.android.sdk.core.RudderProperty
@@ -24,23 +30,23 @@ class AnalyticsServiceTest {
     private lateinit var mockRudderClient: RudderClient
     private lateinit var mockAnalyticsService: AnalyticsService
 
-    private val testClickEventProperties = ClickProperties(
-        id = TestTags.Buttons.SIGN_IN,
+    private val testClickEvent = Click(
+        elementId = TestTags.Buttons.SIGN_IN,
         type = ElementType.BUTTON,
-        parentId = TestTags.Screens.WELCOME,
         name = "Sign In"
     )
 
-    private val testScrollEventProperties = ScrollProperties(
-        id = TestTags.Carousels.WELCOME,
+    private val testScrollEvent = Scroll(
+        elementId = TestTags.Carousels.WELCOME,
         type = InteractionType.Swipe
     )
 
-    private val testElementVisibleProperties = ElementVisibleProperties(
-        id = TestTags.Carousels.WELCOME,
+    private val testElementVisibleEvent = ElementVisible(
+        elementId = "carousel-card-1",
         type = ElementType.CARD,
-        parentId = TestTags.Screens.WELCOME,
-        name = "Test carousel card"
+        parentId = TestTags.Carousels.WELCOME,
+        parentName = TestTags.Carousels.WELCOME,
+        name = "Test Carousel Card"
     )
 
     @Before
@@ -56,17 +62,13 @@ class AnalyticsServiceTest {
         // Arrange
         coEvery { mockRudderClient.track(any(), any()) } just Runs
         val expectedProperties = mapOf<String, Any>(
-            "id" to TestTags.Buttons.SIGN_IN,
-            "parent_id" to TestTags.Screens.WELCOME,
+            "element_id" to TestTags.Buttons.SIGN_IN,
             "type" to "BUTTON",
             "name" to "Sign In"
         )
 
         // Act
-        mockAnalyticsService.track(
-            AnalyticsEvent.Click,
-            testClickEventProperties
-        )
+        mockAnalyticsService.track(testClickEvent)
 
         // Assert
         val propertyCaptor = slot<RudderProperty>()
@@ -77,8 +79,7 @@ class AnalyticsServiceTest {
             )
         }
         val actualProperties = mapOf<String, Any>(
-            "id" to propertyCaptor.captured.getProperty("id"),
-            "parent_id" to propertyCaptor.captured.getProperty("parent_id"),
+            "element_id" to propertyCaptor.captured.getProperty("element_id"),
             "type" to propertyCaptor.captured.getProperty("type"),
             "name" to propertyCaptor.captured.getProperty("name")
         )
@@ -90,15 +91,12 @@ class AnalyticsServiceTest {
         // Arrange
         coEvery { mockRudderClient.track(any(), any()) } just Runs
         val expectedProperties = mapOf<String, Any>(
-            "id" to TestTags.Carousels.WELCOME,
+            "element_id" to TestTags.Carousels.WELCOME,
             "type" to "Swipe"
         )
 
         // Act
-        mockAnalyticsService.track(
-            AnalyticsEvent.Scroll,
-            testScrollEventProperties
-        )
+        mockAnalyticsService.track(testScrollEvent)
 
         // Assert
         val propertyCaptor = slot<RudderProperty>()
@@ -109,7 +107,7 @@ class AnalyticsServiceTest {
             )
         }
         val actualProperties = mapOf<String, Any>(
-            "id" to propertyCaptor.captured.getProperty("id"),
+            "element_id" to propertyCaptor.captured.getProperty("element_id"),
             "type" to propertyCaptor.captured.getProperty("type"),
         )
         assert(actualProperties == expectedProperties)
@@ -120,17 +118,16 @@ class AnalyticsServiceTest {
         // Arrange
         coEvery { mockRudderClient.track(any(), any()) } just Runs
         val expectedProperties = mapOf<String, Any>(
-            "id" to TestTags.Carousels.WELCOME,
+            "element_id" to "carousel-card-1",
             "type" to "CARD",
-            "parent_id" to TestTags.Screens.WELCOME,
-            "name" to "Test carousel card"
+            "index" to 0,
+            "parent_id" to TestTags.Carousels.WELCOME,
+            "parent_name" to TestTags.Carousels.WELCOME,
+            "name" to "Test Carousel Card"
         )
 
         // Act
-        mockAnalyticsService.track(
-            AnalyticsEvent.ElementVisible,
-            testElementVisibleProperties
-        )
+        mockAnalyticsService.track(testElementVisibleEvent)
 
         // Assert
         val propertyCaptor = slot<RudderProperty>()
@@ -141,9 +138,11 @@ class AnalyticsServiceTest {
             )
         }
         val actualProperties = mapOf<String, Any>(
-            "id" to propertyCaptor.captured.getProperty("id"),
+            "element_id" to propertyCaptor.captured.getProperty("element_id"),
             "type" to propertyCaptor.captured.getProperty("type"),
+            "index" to propertyCaptor.captured.getProperty("index"),
             "parent_id" to propertyCaptor.captured.getProperty("parent_id"),
+            "parent_name" to propertyCaptor.captured.getProperty("parent_name"),
             "name" to propertyCaptor.captured.getProperty("name")
         )
         assert(actualProperties == expectedProperties)
@@ -160,10 +159,7 @@ class AnalyticsServiceTest {
         } throws Exception("Analytics Exception occurred")
 
         // Act
-        mockAnalyticsService.track(
-            AnalyticsEvent.ElementVisible,
-            testElementVisibleProperties
-        )
+        mockAnalyticsService.track(testElementVisibleEvent)
 
         // Assert
         verify { Log.e(any(), match { it.contains("Analytics Exception occurred") }) }

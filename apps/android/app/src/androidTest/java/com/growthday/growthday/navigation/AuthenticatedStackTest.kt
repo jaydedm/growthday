@@ -10,7 +10,7 @@ import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.services.AnalyticsService
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.TestTags
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -34,9 +34,9 @@ class AuthenticatedStackTest {
     fun setUp() {
         every { mockAuthSessionModel.userId } returns MutableLiveData(mockUserId)
         coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
         coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any(), any()) } just Runs
+        coEvery { mockAnalytics.track(any()) } just Runs
     }
 
     @Test

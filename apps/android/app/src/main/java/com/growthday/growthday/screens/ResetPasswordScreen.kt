@@ -42,9 +42,8 @@ import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -139,10 +138,8 @@ private fun Subtitle() {
             scope.launch {
                 navController.popBackStack(annotation.item, false)
                 analytics.track(
-                    AnalyticsEvent.Click,
-                    ClickProperties(
-                        id = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
-                        parentId = TestTags.Screens.RESET_PASSWORD,
+                    Click(
+                        elementId = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.change)
                     )
@@ -213,10 +210,8 @@ private fun ResendCodeButton() {
                 scope.launch {
                     authSession.sendVerificationCode(email.value)
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.SEND_VERIFICATION_CODE,
-                            parentId = TestTags.Screens.RESET_PASSWORD,
+                        Click(
+                            elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.resend_code)
                         )
@@ -345,10 +340,8 @@ private fun NextButton() {
                     null -> {
                         navController.navigate(Screen.PasswordChangeComplete.route)
                         analytics.track(
-                            AnalyticsEvent.Click,
-                            ClickProperties(
-                                id = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
-                                parentId = TestTags.Screens.RESET_PASSWORD,
+                            Click(
+                                elementId = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
                                 type = ElementType.BUTTON,
                                 name = context.getString(R.string.next)
                             )

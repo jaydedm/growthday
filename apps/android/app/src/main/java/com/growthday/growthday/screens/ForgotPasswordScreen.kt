@@ -31,9 +31,8 @@ import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
-import com.growthday.growthday.services.AnalyticsEvent
-import com.growthday.growthday.services.ClickProperties
-import com.growthday.growthday.services.ElementType
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.TestTags
@@ -179,10 +178,8 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
                 if (error == null) {
                     navController.navigate(Screen.ResetPassword.route)
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.SEND_VERIFICATION_CODE,
-                            parentId = TestTags.Screens.FORGOT_PASSWORD,
+                        Click(
+                            elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.next)
                         )
@@ -219,10 +216,8 @@ private fun HaveCodeButton() {
             onClick = {
                 scope.launch {
                     analytics.track(
-                        AnalyticsEvent.Click,
-                        ClickProperties(
-                            id = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
-                            parentId = TestTags.Screens.FORGOT_PASSWORD,
+                        Click(
+                            elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.already_have_a_code)
                         )
@@ -256,10 +251,8 @@ private fun BackToLogInButton(modifier: Modifier = Modifier) {
             onClick = {
                 navController.navigateUp()
                 analytics.track(
-                    AnalyticsEvent.Click,
-                    ClickProperties(
-                        id = TestTags.Buttons.BACK_TO_SIGN_IN,
-                        parentId = TestTags.Screens.FORGOT_PASSWORD,
+                    Click(
+                        elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.back_to_sign_in)
                     )

@@ -31,6 +31,7 @@ class MainApplication : Application() {
         }
     }
 
+    // TODO: Write key and data plane URL to be fetched from Statsig
     private fun initializeAnalytics() {
         try {
             analytics = RudderClient.getInstance(
