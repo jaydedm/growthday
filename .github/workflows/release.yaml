@@ -110,6 +110,7 @@ jobs:
           AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
       - name: Lookup Match S3 Bucket
+        id: get-match-bucket
         run: |
           MATCH_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MatchCertBucket`].Value' --output text)
           echo "match-bucket=${MATCH_BUCKET}" >> $GITHUB_OUTPUT
