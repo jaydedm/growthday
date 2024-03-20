@@ -123,7 +123,7 @@ jobs:
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
           echo "APP_STORE_KEY_FILEPATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
       - name: Fastlane Release
-        run: fastlane release
+        run: bundle exec fastlane release
         env:
           APP_STORE_CONNECT_TEAM_ID: ${{secrets.APP_STORE_CONNECT_TEAM_ID}}
           APP_STORE_ISSUER_ID: ${{secrets.APP_STORE_ISSUER_ID}}
