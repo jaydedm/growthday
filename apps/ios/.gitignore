@@ -27,3 +27,7 @@ amplifytools.xcconfig
 fastlane/report.xml
 *.ipa
 *.zip
+Packages/
+Package.pins
+Package.resolved
+*.xcodeproj
