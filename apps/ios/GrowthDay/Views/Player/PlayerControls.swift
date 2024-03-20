@@ -24,7 +24,7 @@ struct PlayerControls: View {
                 }
                 Spacer()
                 Button(action: { player.seekBackward() }) {
-                    Image(systemName: "gobackward.15")
+                    SwiftUI.Image(systemName: "gobackward.15")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
@@ -32,7 +32,7 @@ struct PlayerControls: View {
                 }
                 Spacer()
                 Button(action: player.togglePlayPause) {
-                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                    SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
@@ -40,14 +40,14 @@ struct PlayerControls: View {
                 }
                 Spacer()
                 Button(action: { player.seekForward() }) {
-                    Image(systemName: "goforward.15")
+                    SwiftUI.Image(systemName: "goforward.15")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
                         .tint(.iconPrimary)
                 }
                 Spacer()
-                Image(systemName: "square.and.arrow.up")
+                SwiftUI.Image(systemName: "square.and.arrow.up")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)

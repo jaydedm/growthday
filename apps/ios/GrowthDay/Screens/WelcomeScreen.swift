@@ -2,8 +2,7 @@ import Foundation
 import SwiftUI
 
 struct WelcomeScreen: View {
-    @State var welcomeItems = getWelcomeItems()
-    
+    @Environment(AnalyticsService.self) private var analytics
      var body: some View {
         NavigationStack {
             VStack {
@@ -11,35 +10,99 @@ struct WelcomeScreen: View {
                     .frame(width: 191, height: 36)
                     .padding([.top], 40)
                     .foregroundColor(Color.orange)
-                TabView {
-                    ForEach(welcomeItems, id: \.id) { item in
-                        WelcomeCard(welcomeItem: item)
-                    }
-                }
-                .onAppear {
-                    UIPageControl.appearance().currentPageIndicatorTintColor = .neutral900
-                    UIPageControl.appearance().pageIndicatorTintColor = .neutral200
-                }
-                .tabViewStyle(.page)
-                .padding(.bottom, 60)
-                
-                Button(action: {}) {
-                    Text("Pick Your Plan")
-                }
-                .buttonStyle(.primary)
-                .accessibilityIdentifier(TestID.Buttons.landingPageSignUpButton)
-                
-                NavigationLink {
-                    SignInScreen()
-                } label: {
-                    HStack {
-                        Text("Sign In")
-                    }
-                }
-                .buttonStyle(.ghost)
-                .accessibilityIdentifier(TestID.Buttons.landingPageSignInButton)
+                WelcomeCarousel()
+                PickPlanButton()
+                SignInButton()
             }.padding([.leading, .trailing], 24)
         }
+     }
+}
+
+private struct WelcomeCarousel: View {
+    @State var welcomeItems = getWelcomeItems()
+    @State var selectedIndex = 0
+    @Environment(AnalyticsService.self) private var analytics
+    var body: some View {
+        TabView(selection: $selectedIndex) {
+            ForEach(0..<welcomeItems.count, id: \.self) { index in
+                WelcomeCard(welcomeItem: welcomeItems[index])
+                .tag(index)
+                .onAppear {
+                    analytics.track(
+                        // TODO: Manually confirm that index is correct
+                        event: ElementVisible(
+                            id: "\(TestID.Carousels.welcomeCard)-\(String(welcomeItems[selectedIndex].id))",
+                            type: .card,
+                            index: index,
+                            name: welcomeItems[index].title
+                        )
+                    )
+                }
+            }
+        }
+        .onChange(of: selectedIndex, initial: false) {
+            analytics.track(
+                event: Scroll(
+                    id: TestID.Carousels.welcome,
+                    type: .swipe
+                )
+            )
+        }
+        .onAppear {
+            UIPageControl.appearance().currentPageIndicatorTintColor = .neutral900
+            UIPageControl.appearance().pageIndicatorTintColor = .neutral200
+        }
+        .tabViewStyle(.page)
+        .padding(.bottom, 60)
+    }
+}
+
+private struct PickPlanButton: View {
+    @Environment(AnalyticsService.self) private var analytics
+    let buttonText = "Pick Your Plan"
+    var body: some View {
+        NavigationLink {
+            SignUpScreen()
+        } label : {
+            HStack {
+                Text(buttonText)
+            }
+        }
+        .buttonStyle(.primary)
+        .accessibilityIdentifier(TestID.Buttons.welcomePagePickPlanButton)
+        .gesture(TapGesture().onEnded {
+            analytics.track(
+                event: Click(
+                    id: TestID.Buttons.welcomePagePickPlanButton,
+                    type: .button,
+                    name: buttonText
+                )
+            )
+        })
+    }
+}
+
+private struct SignInButton: View {
+    @Environment(AnalyticsService.self) private var analytics
+    var body: some View {
+        NavigationLink {
+            SignInScreen()
+        } label: {
+            HStack {
+                Text("Sign In")
+            }
+        }
+        .buttonStyle(.ghost)
+        .accessibilityIdentifier(TestID.Buttons.welcomePageSignInButton)
+        .gesture(TapGesture().onEnded {
+            analytics.track(
+                event: Click(
+                    id: TestID.Buttons.welcomePageSignInButton,
+                    type: .button,
+                    name: "Sign In"
+                )
+            )
+        })
     }
 }
 
@@ -61,7 +124,6 @@ struct WelcomeItem {
 
 struct WelcomeCard: View {
     let welcomeItem: WelcomeItem
-
     var body: some View {
         VStack {
             AsyncImage(url: URL(string: welcomeItem.url)) { image in
@@ -74,7 +136,6 @@ struct WelcomeCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .padding([.trailing, .leading], 20)
                 .padding(.bottom, 16)
-
             Group {
                 Text(welcomeItem.title)
                     .typography(.heading3)

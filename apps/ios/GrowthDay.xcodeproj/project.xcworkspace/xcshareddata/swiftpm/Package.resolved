@@ -1,5 +1,5 @@
 {
-  "originHash" : "ac7439ef6e211b020a2cf0fce95d2080bfaa57c86c791bd33ffc85482994d172",
+  "originHash" : "f7a886bdd40e9f366c9949505bcb046068ea303fcbb2131865e6d829740b63f4",
   "pins" : [
     {
       "identity" : "amplify-swift",
@@ -44,6 +44,42 @@
       "state" : {
         "revision" : "485501db8b0c57d6636c2b33a03dcd77ee0911f9",
         "version" : "0.36.1"
+      }
+    },
+    {
+      "identity" : "crash-reporter-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rudderlabs/crash-reporter-ios",
+      "state" : {
+        "revision" : "ee563535b64d9d5feacd0fa243663b2658033a19",
+        "version" : "1.0.1"
+      }
+    },
+    {
+      "identity" : "metrics-reporter-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rudderlabs/metrics-reporter-ios",
+      "state" : {
+        "revision" : "c5fe7cc861a83ec75978a516c02398c2a2cb1f20",
+        "version" : "1.2.1"
+      }
+    },
+    {
+      "identity" : "rudder-ios-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rudderlabs/rudder-ios-kit",
+      "state" : {
+        "revision" : "8a557a80cc1b0e0bc948c2b17fe0fd3809bcfd61",
+        "version" : "1.4.0"
+      }
+    },
+    {
+      "identity" : "rudder-sdk-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:rudderlabs/rudder-sdk-ios.git",
+      "state" : {
+        "revision" : "4e75d389a69722c0d586d1fa8a77dac939a6d91f",
+        "version" : "1.25.3"
       }
     },
     {

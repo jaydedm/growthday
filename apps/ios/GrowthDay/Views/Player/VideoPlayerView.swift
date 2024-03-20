@@ -47,7 +47,7 @@ struct VideoPlayerView: View {
                         }
                     Spacer()
                     Button(action: player.togglePlayPause) {
-                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                        SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 16, height: 16)
@@ -60,7 +60,7 @@ struct VideoPlayerView: View {
                             player.isMinimized = false
                         }
                     }) {
-                        Image(systemName: "xmark")
+                        SwiftUI.Image(systemName: "xmark")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 16, height: 16)

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SignUpScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
+    @Environment(AnalyticsService.self) private var analytics
     @State private var email: String = ""
     @State private var password: String = ""
     
@@ -16,6 +17,11 @@ struct SignUpScreen: View {
             }
         }
         Button("Sign Up") {
+            analytics.track(event: Click(
+                id: TestID.Buttons.signUpSubmitButton,
+                type: .button,
+                name: "Sign Up"
+            ))
             Task {
                 await authSession.signUp(email: email, password: password)
             }

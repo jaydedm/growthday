@@ -18,7 +18,7 @@ final class GrowthDayUITests: XCTestCase {
     func testSignInSuccess() throws {
         // Arrange
         app.launch()
-        let signInNavLink = app.buttons[TestID.Buttons.landingPageSignInButton]
+        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
         let signInEmailField = app.textFields[TestID.Inputs.signInEmailField]
         let signInPasswordField = app.secureTextFields[TestID.Inputs.signInPasswordField]
         let signInSubmitButton = app.buttons[TestID.Buttons.signInSubmitButton]
@@ -39,7 +39,7 @@ final class GrowthDayUITests: XCTestCase {
     func testSignInFailure() throws {
         // Arrange
         app.launch()
-        let signInNavLink = app.buttons[TestID.Buttons.landingPageSignInButton]
+        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
         let signInEmailField = app.textFields[TestID.Inputs.signInEmailField]
         let signInPasswordField = app.secureTextFields[TestID.Inputs.signInPasswordField]
         let signInSubmitButton = app.buttons[TestID.Buttons.signInSubmitButton]
@@ -63,7 +63,7 @@ final class GrowthDayUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "0"]
         app.launch()
-        let signUpNavLink = app.buttons[TestID.Buttons.landingPageSignUpButton]
+        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
         let signUpEmailField = app.textFields[TestID.Inputs.signUpEmailField]
         let signUpPasswordField = app.secureTextFields[TestID.Inputs.signUpPasswordField]
         let signUpSubmitButton = app.buttons[TestID.Buttons.signUpSubmitButton]
@@ -85,7 +85,7 @@ final class GrowthDayUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "0"]
         app.launch()
-        let signUpNavLink = app.buttons[TestID.Buttons.landingPageSignUpButton]
+        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
         let signUpEmailField = app.textFields[TestID.Inputs.signUpEmailField]
         let signUpPasswordField = app.secureTextFields[TestID.Inputs.signUpPasswordField]
         let signUpSubmitButton = app.buttons[TestID.Buttons.signUpSubmitButton]
@@ -110,8 +110,8 @@ final class GrowthDayUITests: XCTestCase {
         app.launchEnvironment = ["--isSignedIn": "1"]
         app.launch()
         let signOutButton = app.buttons[TestID.Buttons.signOutButton]
-        let signUpNavLink = app.buttons[TestID.Buttons.landingPageSignUpButton]
-        let signInNavLink = app.buttons[TestID.Buttons.landingPageSignInButton]
+        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
+        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
         
         // Act
         signOutButton.tap()
@@ -133,15 +133,15 @@ final class GrowthDayUITests: XCTestCase {
         
         
         learnButton.tap()
-        let learnScreen = app.staticTexts[TestID.learnScreen]
+        let learnScreen = app.staticTexts[TestID.Screen.learn]
         XCTAssert(learnScreen.exists, "Should navigate to learn screen")
         
         searchButton.tap()
-        let searchScreen = app.staticTexts[TestID.searchScreen]
+        let searchScreen = app.staticTexts[TestID.Screen.search]
         XCTAssert(searchScreen.exists, "Should navigate to search screen")
         
         menuButton.tap()
-        let menuScreen = app.staticTexts[TestID.menuScreen]
+        let menuScreen = app.staticTexts[TestID.Screen.menu]
         XCTAssert(menuScreen.exists, "Should navigate to menu screen")
         
         homeButton.tap()

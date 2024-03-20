@@ -30,7 +30,7 @@ struct PlayerTopNavigation: View {
         if (player.isMinimized) { EmptyView() } else {
             HStack {
                 Button(action: { withAnimation { player.isMinimized = true } }) {
-                    Image(systemName: "chevron.down").tint(.iconPrimary)
+                    SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                 }.padding(.trailing, 8)
                 
                 Text("GrowthDay LA - Live").font(.title2).bold()
@@ -44,7 +44,7 @@ struct PlayerTopNavigation: View {
                         player.isMinimized = false
                     }
                 }) {
-                    Image(systemName: "xmark").tint(.iconPrimary)
+                    SwiftUI.Image(systemName: "xmark").tint(.iconPrimary)
                 }
             }.padding([.leading, .trailing], 16)
                 .padding([.top, .bottom], 20)
