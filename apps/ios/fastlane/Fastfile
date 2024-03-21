@@ -27,7 +27,7 @@ platform :ios do
     xcode_select("/Applications/Xcode_15.2.app") if ENV["CI"]
     xcclean
     setup_ci if ENV["CI"]
-    increment_build_number(xcodeproj: "GrowthDay.xcodeproj", build_number: 27)
+    increment_build_number(xcodeproj: "GrowthDay.xcodeproj")
     match(type: "appstore")
     build_app(scheme: "GrowthDay", xcargs: "-allowProvisioningUpdates")
     upload_to_testflight(skip_waiting_for_build_processing: false)
