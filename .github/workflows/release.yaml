@@ -142,6 +142,7 @@ jobs:
           APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
           CI: '1'
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
+          MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
