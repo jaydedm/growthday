@@ -29,5 +29,4 @@ fastlane/report.xml
 *.zip
 Packages/
 Package.pins
-Package.resolved
 *.xcodeproj
