@@ -126,15 +126,10 @@ jobs:
         run: |
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
           echo "APP_STORE_KEY_PATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
-      - name: Get Package.resolved path
-        id: get-package-resolved
-        run: |
-          PACKAGE_RESOLVED="${PWD}/GrowthDay.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-          echo "package-resolved=${PACKAGED_RESOLVED}" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         with:
           name: Package_Resolved_Before
-          path: ${{steps.get-package-resolved.outputs.package-resolved}}
+          path: apps/ios/GrowthDay.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
       - name: Fastlane Release
         run: bundle exec fastlane release
         env:
@@ -149,4 +144,4 @@ jobs:
         if: always()
         with:
           name: Package_Resolved_After
-          path: ${{steps.get-package-resolved.outputs.package-resolved}}
+          path: apps/ios/GrowthDay.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
