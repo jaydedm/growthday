@@ -1,5 +1,6 @@
 'use client';
 
+import { useAnalyticsPageView } from '@/hooks/use-analytics-page-view';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ReactNode, useEffect } from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
@@ -14,14 +15,15 @@ Amplify.configure(config, { ssr: true });
 
 export function Providers({
   children,
-  rudderStackProps
+  rudderStackProps,
 }: {
-  children: ReactNode,
+  children: ReactNode;
   rudderStackProps: {
     writeKey?: string;
     dataPlaneURL?: string;
-  }
+  };
 }) {
+  useAnalyticsPageView();
 
   useEffect(() => {
     void initializeRudderStack(rudderStackProps);

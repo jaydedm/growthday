@@ -1,7 +1,7 @@
 import type { Config } from 'jest';
 import nextJest from 'next/jest';
 
-const esModules = ['next-i18n-router', 'flat'].join('|');
+const esModules = ['next-i18n-router', 'flat', 'change-case'].join('|');
 
 const createJestConfig = nextJest({
   // Provide the path to your Next.js app to load next.config.js and .env files in your test environment
