@@ -71,7 +71,7 @@ jobs:
   deploy-ios:
     # macos-latest is currently macos-12
     # so set to macos-13
-    runs-on: macos-13
+    runs-on: macos-14
     if: ${{needs.changes.outputs.ios == 'true'}}
     needs: [changes]
     environment: prod
