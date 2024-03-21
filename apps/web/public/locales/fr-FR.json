@@ -3,6 +3,16 @@
     "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie!",
     "title": "GrowthDay Développement personnel"
   },
+  "auth-errors": {
+    "account-exists-error": "Un compte avec cette adresse e-mail existe déjà.",
+    "auto-sign-in-exception": "La connexion automatique a échoué. Veuillez vous connecter manuellement.",
+    "captcha-missing-error": "Veuillez compléter le CAPTCHA",
+    "captcha-verification-error": "La vérification du CAPTCHA a échoué. Veuillez réessayer !",
+    "incorrect-username-password-error": "Nom d'utilisateur ou mot de passe incorrect.",
+    "internal-error-exception": "Une erreur interne s'est produite. Veuillez réessayer ultérieurement.",
+    "signup-error": "Un problème est survenu lors de la création de votre compte. Veuillez réessayer.",
+    "too-many-requests-exception": "Trop de demandes. Veuillez patienter un peu avant de réessayer."
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
   },
@@ -34,11 +44,20 @@
     "forgot-password-link": "Vous avez oublié votre mot de passe?",
     "google-sign-in-button": "Continuez avec Google",
     "h1": "Connectez-vous à votre compte",
-    "incorrect-username-password": "Nom d'utilisateur ou mot de passe incorrect.",
     "or": "Ou",
     "password-placeholder": "Mot de passe",
     "sign-in-button": "Connectez-vous",
     "trial-cta": "Vous êtes nouveau à GrowthDay? <0>Commencez votre essai gratuit</0>"
+  },
+  "sign-up": {
+    "email-placeholder": "Adresse e-mail",
+    "facebook-sign-up-button": "Continuez avec Facebook",
+    "google-sign-up-button": "Continuez avec Google",
+    "h1": "Quel est ton e-mail",
+    "login-cta": "Vous avez déjà un compte ? <0>Connectez-vous</0>",
+    "or": "Ou",
+    "sign-up-button": "INSCRIVEZ-VOUS",
+    "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."
   },
   "validations": {
     "characterLength": "Doit contenir {length} caractères",

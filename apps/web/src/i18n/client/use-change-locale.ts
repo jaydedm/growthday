@@ -1,24 +1,25 @@
-"use client";
-import { useCallback } from "react";
-import { createPathWithLocale } from "../utils/create-path-with-locale";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+'use client';
+import { useCallback } from 'react';
+import { createPathWithLocale } from '../utils/create-path-with-locale';
+import { usePathname, useRouter } from 'next/navigation';
 
 export function useChangeLocale() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const pathname = usePathname();
 
   return useCallback(
     (locale: string) => {
+      const search =
+        typeof window !== 'undefined' ? window.location.search : '';
       router.replace(
         createPathWithLocale({
           pathname,
-          search: searchParams.toString(),
+          search,
           locale,
-        }),
+        })
       );
       router.refresh();
     },
-    [pathname, router, searchParams],
+    [pathname, router]
   );
 }

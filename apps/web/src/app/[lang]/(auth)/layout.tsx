@@ -1,32 +1,16 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Unstable_Grid2';
 import Stack from '@mui/material/Stack';
-import { headers } from 'next/headers';
 import { ReactNode } from 'react';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { AuthFooter } from './components/auth-footer';
 import { AuthCarousel } from './components/auth-carousel';
-
-function getTrackParentId(pathname: string | null): string {
-  switch (pathname?.slice(1)) {
-    case 'sign-in':
-      return 'Sign In Page';
-    case 'forgot-password':
-      return 'Forgot Password Page';
-    default:
-      return 'Unknown Auth Page';
-  }
-}
 
 export default async function AuthLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const headerList = headers();
-  const pathname = headerList.get('x-pathname');
-  const trackParentId = getTrackParentId(pathname);
-
   return (
     <>
       <Grid container height="100vh" overflow="auto">
@@ -50,7 +34,7 @@ export default async function AuthLayout({
             {children}
           </Stack>
           <Box py={2} />
-          <AuthFooter trackParentId={trackParentId} />
+          <AuthFooter />
         </Grid>
         <Grid
           display={{ xs: 'none', md: 'flex' }}
@@ -61,7 +45,7 @@ export default async function AuthLayout({
           position="sticky"
           top={0}
         >
-          <AuthCarousel trackParentId={trackParentId} />
+          <AuthCarousel />
         </Grid>
       </Grid>
     </>

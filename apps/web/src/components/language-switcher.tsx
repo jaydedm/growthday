@@ -6,11 +6,7 @@ import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 
-type LanguageSwitcherProps = {
-  trackParentId: string;
-};
-
-export function LanguageSwitcher({ trackParentId }: LanguageSwitcherProps) {
+export function LanguageSwitcher() {
   const currentLocale = useCurrentLocale();
   const changeLocale = useChangeLocale();
 

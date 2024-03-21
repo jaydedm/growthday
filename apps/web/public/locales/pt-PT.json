@@ -3,6 +3,16 @@
     "description": "Apresentamos o GrowthDay, a primeira aplicação de desenvolvimento pessoal tudo-em-um do mundo para alcançar todo o seu potencial! Todo o seu acompanhamento de hábitos, diário, planeamento de metas, cursos e coaching de vida num só lugar. Porque o auto-aperfeiçoamento deve ser um modo de vida!",
     "title": "GrowthDay Desenvolvimento Pessoal"
   },
+  "auth-errors": {
+    "account-exists-error": "Já existe uma conta com este e-mail.",
+    "auto-sign-in-exception": "Falha no início de sessão automático. Por favor inicie sessão manualmente.",
+    "captcha-missing-error": "Por favor preencha o CAPTCHA",
+    "captcha-verification-error": "Falha na verificação do CAPTCHA. Por favor, tente novamente!",
+    "incorrect-username-password-error": "Nome de utilizador ou palavra-passe incorrectos.",
+    "internal-error-exception": "Ocorreu um erro interno. Por favor, tente novamente mais tarde.",
+    "signup-error": "Ocorreu um problema ao criar a sua conta. Por favor, tente novamente.",
+    "too-many-requests-exception": "Demasiados pedidos. Aguarde um pouco antes de tentar novamente."
+  },
   "error": {
     "something-went-wrong": "Algo correu mal! Por favor, tente novamente."
   },
@@ -34,11 +44,20 @@
     "forgot-password-link": "Esqueceu-se da sua palavra-passe?",
     "google-sign-in-button": "Continuar com o Google",
     "h1": "Inicie sessão na sua conta",
-    "incorrect-username-password": "Nome de utilizador ou palavra-passe incorrectos.",
     "or": "Ou",
     "password-placeholder": "Palavra-passe",
     "sign-in-button": "Iniciar Sessão",
     "trial-cta": "Novo no GrowthDay? <0>Inicie a sua avaliação gratuita</0>"
+  },
+  "sign-up": {
+    "email-placeholder": "Endereço de correio electrónico",
+    "facebook-sign-up-button": "Continuar com o Facebook",
+    "google-sign-up-button": "Continuar com o Google",
+    "h1": "Qual é o seu e-mail",
+    "login-cta": "Já tem uma conta? <0>Iniciar sessão</0>",
+    "or": "Ou",
+    "sign-up-button": "Inscrever-se",
+    "spam-warning": "Está a um passo de um crescimento extraordinário na sua vida. Cancelar a subscrição a qualquer momento. Ao registar-se, concorda com os nossos <0>termos de utilização</0> e <1>política de privacidade</1>."
   },
   "validations": {
     "characterLength": "Devem ter {length} caracteres",

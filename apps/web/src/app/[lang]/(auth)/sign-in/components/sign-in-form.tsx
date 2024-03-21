@@ -86,7 +86,10 @@ export function SignInForm() {
       }
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('sign-in.incorrect-username-password'));
+      createSnackbar(
+        'error',
+        i18n.t('auth-errors.incorrect-username-password-error')
+      );
     }
   };
 
@@ -213,7 +216,7 @@ export function SignInForm() {
             sx={{
               borderRadius: 6,
               borderColor: 'action.disabled',
-              color: 'black',
+              color: 'text.primary',
             }}
             onClick={handleSignInWithGoogle}
           >
@@ -232,7 +235,7 @@ export function SignInForm() {
             sx={{
               borderRadius: 6,
               borderColor: 'action.disabled',
-              color: 'black',
+              color: 'text.primary',
             }}
             onClick={handleSignInWithFacebook}
           >

@@ -3,6 +3,16 @@
     "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
     "title": "Desarrollo personal de GrowthDay"
   },
+  "auth-errors": {
+    "account-exists-error": "Ya existe una cuenta con este correo electrónico.",
+    "auto-sign-in-exception": "Fallo en el inicio de sesión automático. Inicie sesión manualmente.",
+    "captcha-missing-error": "Complete el CAPTCHA",
+    "captcha-verification-error": "Fallo en la verificación de CAPTCHA. ¡Vuelve a intentarlo!",
+    "incorrect-username-password-error": "Nombre de usuario o contraseña incorrectos.",
+    "internal-error-exception": "Se ha producido un error interno. Vuelva a intentarlo más tarde.",
+    "signup-error": "Se ha producido un problema al crear tu cuenta. Vuelve a intentarlo.",
+    "too-many-requests-exception": "Demasiadas solicitudes. Espere un momento antes de volver a intentarlo."
+  },
   "error": {
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
   },
@@ -34,11 +44,20 @@
     "forgot-password-link": "¿Has olvidado tu contraseña?",
     "google-sign-in-button": "Continuar con Google",
     "h1": "Inicia sesión en tu cuenta",
-    "incorrect-username-password": "Nombre de usuario o contraseña incorrectos.",
     "or": "O",
     "password-placeholder": "Contraseña",
     "sign-in-button": "Iniciar sesión",
     "trial-cta": "¿Eres nuevo en GrowthDay? <0>¡Empieza tu prueba gratuita</0>"
+  },
+  "sign-up": {
+    "email-placeholder": "Dirección de correo electrónico",
+    "facebook-sign-up-button": "Continuar con Facebook",
+    "google-sign-up-button": "Continuar con Google",
+    "h1": "¿Cuál es tu correo electrónico?",
+    "login-cta": "¿Ya tienes una cuenta? <0>Iniciar sesión</0>",
+    "or": "O",
+    "sign-up-button": "Inscríbase",
+    "spam-warning": "Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestras <0>condiciones de uso</0> y <1>política de privacidad</1>."
   },
   "validations": {
     "characterLength": "Deben tener {length} caracteres",

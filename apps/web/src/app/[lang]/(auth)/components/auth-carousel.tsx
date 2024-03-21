@@ -6,7 +6,7 @@ import Fab from '@mui/material/Fab';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
-export function AuthCarousel({ trackParentId }: { trackParentId: string }) {
+export function AuthCarousel() {
   const [carouselCardItems] = useState<any[]>([
     'https://d3f61nufdi54kf.cloudfront.net/public/brendon-1.jpeg',
     'https://d3f61nufdi54kf.cloudfront.net/public/ed-1.png',

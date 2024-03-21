@@ -3,6 +3,16 @@
     "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
     "title": "GrowthDay Personal Development"
   },
+  "auth-errors": {
+    "account-exists-error": "An account with this email already exists.",
+    "auto-sign-in-exception": "Automatic sign-in failed. Please sign in manually.",
+    "captcha-missing-error": "Please complete the CAPTCHA",
+    "captcha-verification-error": "CAPTCHA verification failed. Please try again!",
+    "incorrect-username-password-error": "Incorrect username or password.",
+    "internal-error-exception": "An internal error occurred. Please try again later.",
+    "signup-error": "There was an issue creating your account. Please try again.",
+    "too-many-requests-exception": "Too many requests. Please wait a while before before trying again."
+  },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },
@@ -34,11 +44,20 @@
     "forgot-password-link": "Forgot your password?",
     "google-sign-in-button": "Continue With Google",
     "h1": "Log into your account",
-    "incorrect-username-password": "Incorrect username or password.",
     "or": "Or",
     "password-placeholder": "Password",
     "sign-in-button": "Log In",
     "trial-cta": "New to GrowthDay? <0>Start your free trial</0>"
+  },
+  "sign-up": {
+    "email-placeholder": "Email Address",
+    "facebook-sign-up-button": "Continue With Facebook",
+    "google-sign-up-button": "Continue With Google",
+    "h1": "What's your email",
+    "login-cta": "Already have an account? <0>Log in</0>",
+    "or": "Or",
+    "sign-up-button": "Sign Up",
+    "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },
   "validations": {
     "characterLength": "Should be {length} characters",

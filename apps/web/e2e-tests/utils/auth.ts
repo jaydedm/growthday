@@ -4,10 +4,11 @@ import {
   signIn as amplifySignIn,
   signOut as amplifySignOut,
   deleteUser as deleteAmplifyUser,
-  getCurrentUser as getCurrentAmplifyUser
+  getCurrentUser as getCurrentAmplifyUser,
 } from 'aws-amplify/auth';
 import config from '@/amplifyconfiguration.json';
 import Chance from 'chance';
+import { v4 as uuidV4 } from 'uuid';
 
 Amplify.configure(config);
 
@@ -21,24 +22,31 @@ export async function signUp() {
       username: email,
       password,
       options: {
+        autoSignIn: true,
         userAttributes: {
-          email: email,
+          email,
+          zoneinfo: 'America/New_York',
+          locale: 'en-US',
+          'custom:uuid': uuidV4(),
         },
-        autoSignIn: true
-      }
+        validationData: {},
+        clientMetadata: {
+          bypassCaptcha: 'true',
+        },
+      },
     });
     await amplifySignIn({ username: email, password });
     return {
       email,
       password,
-      userId
+      userId,
     };
   } catch (e) {
     console.log(e);
     return {
       email,
       password,
-      userId: ''
+      userId: '',
     };
   }
 }
@@ -68,4 +76,3 @@ export async function getCurrentUser() {
     return null;
   }
 }
-

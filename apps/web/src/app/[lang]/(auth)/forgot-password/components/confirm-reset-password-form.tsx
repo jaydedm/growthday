@@ -218,10 +218,7 @@ export function ConfirmResetPasswordForm({
           It&apos;s also possible that the email may arrive in your spam folder.
           If you still are having problems accessing your account please reach
           out to{' '}
-          <Link
-            style={{ textDecoration: 'underline', color: 'black' }}
-            href="mailto:support@growthday.com"
-          >
+          <Link href="mailto:support@growthday.com">
             support@growthday.com.
           </Link>
         </Trans>

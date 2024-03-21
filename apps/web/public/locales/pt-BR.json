@@ -3,6 +3,16 @@
     "description": "Apresentando o GrowthDay, o primeiro aplicativo completo de desenvolvimento pessoal do mundo para alcançar todo o seu potencial! Todo o seu monitoramento de hábitos, diário, planejamento de metas, cursos e coaching de vida em um só lugar. Porque o autoaperfeiçoamento deve ser um estilo de vida!",
     "title": "Desenvolvimento pessoal do GrowthDay"
   },
+  "auth-errors": {
+    "account-exists-error": "Já existe uma conta com esse e-mail.",
+    "auto-sign-in-exception": "Falha no login automático. Por favor, faça login manualmente.",
+    "captcha-missing-error": "Por favor, preencha o CAPTCHA",
+    "captcha-verification-error": "Falha na verificação do CAPTCHA. Por favor, tente novamente!",
+    "incorrect-username-password-error": "Nome de usuário ou senha incorretos.",
+    "internal-error-exception": "Ocorreu um erro interno. Tente novamente mais tarde.",
+    "signup-error": "Houve um problema ao criar sua conta. Por favor, tente novamente.",
+    "too-many-requests-exception": "Muitos pedidos. Aguarde um pouco antes de tentar novamente."
+  },
   "error": {
     "something-went-wrong": "Algo deu errado! Por favor, tente novamente."
   },
@@ -34,11 +44,20 @@
     "forgot-password-link": "Esqueceu sua senha?",
     "google-sign-in-button": "Continue com o Google",
     "h1": "Faça login na sua conta",
-    "incorrect-username-password": "Nome de usuário ou senha incorretos.",
     "or": "Ou",
     "password-placeholder": "Senha",
     "sign-in-button": "Faça o login",
     "trial-cta": "Novo no GrowthDay? <0>Comece seu teste gratuito</0>"
+  },
+  "sign-up": {
+    "email-placeholder": "Endereço de e-mail",
+    "facebook-sign-up-button": "Continue com o Facebook",
+    "google-sign-up-button": "Continue com o Google",
+    "h1": "Qual é o seu e-mail",
+    "login-cta": "Já tem uma conta? <0>Faça o login</0>",
+    "or": "Ou",
+    "sign-up-button": "Cadastre-se",
+    "spam-warning": "Você está a um passo de um crescimento extraordinário em sua vida. Cancele a assinatura a qualquer momento. Ao se registrar, você concorda com nossos <0>termos de uso</0> e <1>política de privacidade</1>."
   },
   "validations": {
     "characterLength": "Deve ter {length} caracteres",

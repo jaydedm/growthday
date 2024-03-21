@@ -26,9 +26,6 @@ export const theme = createTheme({
       main: '#FAA700',
       contrastText: '#fff',
     },
-    background: {
-      default: '#F7F8FA',
-    },
   },
   shape: {
     borderRadius: 6,
