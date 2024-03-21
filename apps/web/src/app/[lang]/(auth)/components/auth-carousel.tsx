@@ -112,7 +112,7 @@ export function AuthCarousel() {
           color: 'white',
           minHeight: '100%',
           minWidth: '100%',
-          background: `linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 1) 100%), url(${carouselCardItems[currentImageIndex]}) no-repeat center top`,
+          background: `url(${carouselCardItems[currentImageIndex]}) no-repeat center top`,
           backgroundSize: 'cover',
         }}
       />
