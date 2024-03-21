@@ -29,7 +29,7 @@ platform :ios do
     setup_ci if ENV["CI"]
     increment_build_number(xcodeproj: "GrowthDay.xcodeproj")
     match(type: "appstore")
-    build_app(scheme: "GrowthDay")
+    build_app(scheme: "GrowthDay", xcargs: "-allowProvisioningUpdates")
     upload_to_testflight(skip_waiting_for_build_processing: false)
   end
 end
