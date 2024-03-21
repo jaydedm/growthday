@@ -146,6 +146,7 @@ jobs:
           CI: '1'
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Package_Resolved_After
           path: ${{steps.get-package-resolved.outputs.package-resolved}}
