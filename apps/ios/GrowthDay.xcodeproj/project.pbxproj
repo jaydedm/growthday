@@ -19,14 +19,11 @@
 		4A1576EBC3809B45AABF57D6 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4C1F1CC52B686CBB00B230BC /* TestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10D12B66F91F002403B2 /* TestUtils.swift */; };
-		4C246EA02BAA3DCC00C23BBA /* AnalyticsServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C246E9F2BAA3DCC00C23BBA /* AnalyticsServiceProtocol.swift */; };
 		4C246EA22BAA3FC800C23BBA /* MockRudderStackClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C246EA12BAA3FC800C23BBA /* MockRudderStackClient.swift */; };
 		4C246EA42BAA42F300C23BBA /* AnalyticsServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C246EA32BAA42F300C23BBA /* AnalyticsServiceTest.swift */; };
 		4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */; };
 		4C2F3B412B6AB00300B34956 /* MockCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */; };
 		4C2F3B422B6AB00300B34956 /* MockCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */; };
-		4C40E9D42BA38C9400F4BA33 /* Rudder in Frameworks */ = {isa = PBXBuildFile; productRef = 4C40E9D32BA38C9400F4BA33 /* Rudder */; };
-		4C40E9D72BA38E6D00F4BA33 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C40E9D62BA38E6D00F4BA33 /* AnalyticsService.swift */; };
 		4C49425A2B7ADC550091FE34 /* amplifyconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 4C4942592B7ADC540091FE34 /* amplifyconfiguration.json */; };
 		4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */; };
 		4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10C62B64670A002403B2 /* MockAuthService.swift */; };
@@ -48,9 +45,13 @@
 		5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5229A6902B3B35DF005FE8B4 /* Assets.xcassets */; };
 		5229A6A92B3B35DF005FE8B4 /* GrowthDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */; };
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
+		524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524A58A02BA9E02D00009493 /* TextFieldModifier.swift */; };
 		5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439A2B4F077900F83856 /* AuthenticatedStack.swift */; };
 		5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */; };
 		5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439E2B4F09C900F83856 /* WelcomeScreen.swift */; };
+		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
+		528E434B2BAB651F00A9207D /* AnalyticsServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43482BAB651F00A9207D /* AnalyticsServiceProtocol.swift */; };
+		528E434E2BAC784C00A9207D /* Rudder in Frameworks */ = {isa = PBXBuildFile; productRef = 528E434D2BAC784C00A9207D /* Rudder */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
 		52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */; };
@@ -92,12 +93,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		4C246E9F2BAA3DCC00C23BBA /* AnalyticsServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsServiceProtocol.swift; sourceTree = "<group>"; };
 		4C246EA12BAA3FC800C23BBA /* MockRudderStackClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockRudderStackClient.swift; sourceTree = "<group>"; };
 		4C246EA32BAA42F300C23BBA /* AnalyticsServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsServiceTest.swift; sourceTree = "<group>"; };
 		4C2F3B3D2B69B4F100B34956 /* GrowthDay.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = GrowthDay.xctestplan; sourceTree = "<group>"; };
 		4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockCredentials.swift; sourceTree = "<group>"; };
-		4C40E9D62BA38E6D00F4BA33 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		4C4942592B7ADC540091FE34 /* amplifyconfiguration.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplifyconfiguration.json; sourceTree = "<group>"; };
 		4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		4CAC10C62B64670A002403B2 /* MockAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAuthService.swift; sourceTree = "<group>"; };
@@ -122,9 +121,13 @@
 		5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayUITests.swift; sourceTree = "<group>"; };
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
+		524A58A02BA9E02D00009493 /* TextFieldModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldModifier.swift; sourceTree = "<group>"; };
+		524A58A62BAB336100009493 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5269439A2B4F077900F83856 /* AuthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnauthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439E2B4F09C900F83856 /* WelcomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeScreen.swift; sourceTree = "<group>"; };
+		528E43472BAB651F00A9207D /* AnalyticsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		528E43482BAB651F00A9207D /* AnalyticsServiceProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsServiceProtocol.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
 		52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpScreen.swift; sourceTree = "<group>"; };
@@ -149,7 +152,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4C40E9D42BA38C9400F4BA33 /* Rudder in Frameworks */,
+				528E434E2BAC784C00A9207D /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
@@ -182,15 +185,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		4C40E9D52BA38E4700F4BA33 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				4C40E9D62BA38E6D00F4BA33 /* AnalyticsService.swift */,
-				4C246E9F2BAA3DCC00C23BBA /* AnalyticsServiceProtocol.swift */,
-			);
-			path = Services;
-			sourceTree = "<group>";
-		};
 		4CAC10C52B6466E9002403B2 /* Mocks */ = {
 			isa = PBXGroup;
 			children = (
@@ -216,14 +210,6 @@
 				5203D7312B98E643009101A6 /* GrowthDayLogo.swift */,
 			);
 			path = Vectors;
-			sourceTree = "<group>";
-		};
-		52173EB92B98C4E600FBF3DD /* Content */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Content;
-			path = "New Group";
 			sourceTree = "<group>";
 		};
 		5222C88A2B6C4D04003C2A0E /* Player */ = {
@@ -264,8 +250,8 @@
 		5229A68B2B3B35DE005FE8B4 /* GrowthDay */ = {
 			isa = PBXGroup;
 			children = (
-				4C40E9D52BA38E4700F4BA33 /* Services */,
-				52173EB92B98C4E600FBF3DD /* Content */,
+				524A58A62BAB336100009493 /* Info.plist */,
+				528E43492BAB651F00A9207D /* Services */,
 				4CAC10D02B66F90D002403B2 /* TestUtils */,
 				526943992B4F074300F83856 /* Navigation */,
 				52B1D28D2B46F4400021E93F /* Screens */,
@@ -318,6 +304,15 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		528E43492BAB651F00A9207D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				528E43472BAB651F00A9207D /* AnalyticsService.swift */,
+				528E43482BAB651F00A9207D /* AnalyticsServiceProtocol.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -355,6 +350,7 @@
 				52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */,
 				522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */,
 				52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */,
+				524A58A02BA9E02D00009493 /* TextFieldModifier.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -390,7 +386,7 @@
 				52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */,
 				52B1D2952B46F7590021E93F /* AWSDataStorePlugin */,
 				52B1D2972B46F7590021E93F /* AWSLocationGeoPlugin */,
-				4C40E9D32BA38C9400F4BA33 /* Rudder */,
+				528E434D2BAC784C00A9207D /* Rudder */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -466,7 +462,7 @@
 			mainGroup = 5229A6802B3B35DE005FE8B4;
 			packageReferences = (
 				52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */,
-				4C40E9D12BA38AFF00F4BA33 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */,
+				528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -540,6 +536,7 @@
 				52CC8B902B5F02A000530B76 /* TabNavigatorModel.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
+				528E434B2BAB651F00A9207D /* AnalyticsServiceProtocol.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
@@ -547,12 +544,12 @@
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
 				52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
-				4C40E9D72BA38E6D00F4BA33 /* AnalyticsService.swift in Sources */,
+				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
+				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
 				52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
-				4C246EA02BAA3DCC00C23BBA /* AnalyticsServiceProtocol.swift in Sources */,
 				03512FB4FEF656602094F31A /* (null) in Sources */,
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
@@ -731,6 +728,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GrowthDay/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -773,6 +771,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GrowthDay/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -937,12 +936,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		4C40E9D12BA38AFF00F4BA33 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
+		528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "git@github.com:rudderlabs/rudder-sdk-ios.git";
+			repositoryURL = "https://github.com/rudderlabs/rudder-sdk-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.25.3;
+				minimumVersion = 1.15.1;
 			};
 		};
 		52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */ = {
@@ -956,9 +955,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		4C40E9D32BA38C9400F4BA33 /* Rudder */ = {
+		528E434D2BAC784C00A9207D /* Rudder */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4C40E9D12BA38AFF00F4BA33 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
+			package = 528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
 			productName = Rudder;
 		};
 		52B1D28F2B46F7590021E93F /* AWSAPIPlugin */ = {

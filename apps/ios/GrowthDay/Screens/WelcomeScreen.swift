@@ -2,107 +2,64 @@ import Foundation
 import SwiftUI
 
 struct WelcomeScreen: View {
-    @Environment(AnalyticsService.self) private var analytics
-     var body: some View {
-        NavigationStack {
-            VStack {
-                GrowthDayLogo()
-                    .frame(width: 191, height: 36)
-                    .padding([.top], 40)
-                    .foregroundColor(Color.orange)
-                WelcomeCarousel()
-                PickPlanButton()
-                SignInButton()
-            }.padding([.leading, .trailing], 24)
-        }
-     }
-}
-
-private struct WelcomeCarousel: View {
     @State var welcomeItems = getWelcomeItems()
-    @State var selectedIndex = 0
+    @Environment(Navigation.self) private var navigation
     @Environment(AnalyticsService.self) private var analytics
-    var body: some View {
-        TabView(selection: $selectedIndex) {
-            ForEach(0..<welcomeItems.count, id: \.self) { index in
-                WelcomeCard(welcomeItem: welcomeItems[index])
-                .tag(index)
-                .onAppear {
-                    analytics.track(
-                        // TODO: Manually confirm that index is correct
-                        event: ElementVisible(
-                            id: "\(TestID.Carousels.welcomeCard)-\(String(welcomeItems[selectedIndex].id))",
-                            type: .card,
-                            index: index,
-                            name: welcomeItems[index].title
-                        )
-                    )
+    
+    func handlePickPlan() {
+        analytics.track(event: Click(
+            id: TestID.Buttons.welcomePagePickPlanButton,
+            type: .button,
+            name: "Pick Your Plan"
+        ))
+        
+        navigation.navigate(screen: .signUp)
+    }
+    
+    func handleSignIn() {
+        analytics.track(event: Click(
+            id: TestID.Buttons.welcomePageSignInButton,
+            type: .button,
+            name: "Sign In"
+        ))
+        
+        navigation.navigate(screen: .signIn)
+    }
+    
+     var body: some View {
+        VStack {
+            GrowthDayLogo()
+                .frame(width: 191, height: 36)
+                .padding([.top], 40)
+                .foregroundColor(.accent)
+            
+            TabView {
+                ForEach(welcomeItems, id: \.id) { item in
+                    WelcomeCard(welcomeItem: item)
                 }
             }
-        }
-        .onChange(of: selectedIndex, initial: false) {
-            analytics.track(
-                event: Scroll(
-                    id: TestID.Carousels.welcome,
-                    type: .swipe
-                )
-            )
-        }
-        .onAppear {
-            UIPageControl.appearance().currentPageIndicatorTintColor = .neutral900
-            UIPageControl.appearance().pageIndicatorTintColor = .neutral200
-        }
-        .tabViewStyle(.page)
-        .padding(.bottom, 60)
-    }
-}
-
-private struct PickPlanButton: View {
-    @Environment(AnalyticsService.self) private var analytics
-    let buttonText = "Pick Your Plan"
-    var body: some View {
-        NavigationLink {
-            SignUpScreen()
-        } label : {
-            HStack {
-                Text(buttonText)
+            .onAppear {
+                UIPageControl.appearance().currentPageIndicatorTintColor = .neutral900
+                UIPageControl.appearance().pageIndicatorTintColor = .neutral200
             }
-        }
-        .buttonStyle(.primary)
-        .accessibilityIdentifier(TestID.Buttons.welcomePagePickPlanButton)
-        .gesture(TapGesture().onEnded {
-            analytics.track(
-                event: Click(
-                    id: TestID.Buttons.welcomePagePickPlanButton,
-                    type: .button,
-                    name: buttonText
-                )
-            )
-        })
-    }
-}
+            .tabViewStyle(.page)
 
-private struct SignInButton: View {
-    @Environment(AnalyticsService.self) private var analytics
-    var body: some View {
-        NavigationLink {
-            SignInScreen()
-        } label: {
-            HStack {
-                Text("Sign In")
+            Spacer(minLength: 32)
+             
+            Button(action: handlePickPlan) {
+                Text("Pick Your Plan")
             }
-        }
-        .buttonStyle(.ghost)
-        .accessibilityIdentifier(TestID.Buttons.welcomePageSignInButton)
-        .gesture(TapGesture().onEnded {
-            analytics.track(
-                event: Click(
-                    id: TestID.Buttons.welcomePageSignInButton,
-                    type: .button,
-                    name: "Sign In"
-                )
-            )
-        })
+            .buttonStyle(.primary)
+            .accessibilityIdentifier(TestID.Buttons.welcomePagePickPlanButton)
+            
+            Button(action: handleSignIn) {
+                HStack {
+                    Text("Sign In")
+                }
+            }
+            .buttonStyle(.ghost)
+            .accessibilityIdentifier(TestID.Buttons.welcomePageSignInButton)
+        }.padding([.leading, .trailing], 24)
     }
 }
 
@@ -124,6 +81,17 @@ struct WelcomeItem {
 
 struct WelcomeCard: View {
     let welcomeItem: WelcomeItem
+    @Environment (AnalyticsService.self) private var analytics
+    
+    func trackCardView() {
+        analytics.track(event: ElementVisible(
+            id: "\(TestID.Carousels.welcomeCard)-\(welcomeItem.id)",
+            type: .card,
+            index: welcomeItem.id,
+            name: welcomeItem.title
+        ))
+    }
+    
     var body: some View {
         VStack {
             AsyncImage(url: URL(string: welcomeItem.url)) { image in
@@ -144,7 +112,7 @@ struct WelcomeCard: View {
                     .typography(.bodySmall)
 
             }.padding([.trailing, .leading], 12).multilineTextAlignment(.center)
-        }
+        }.onAppear(perform: trackCardView)
     }
 }
 

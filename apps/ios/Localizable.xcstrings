@@ -21,10 +21,22 @@
             "value" : "À propos de GrowthDay LA Chaque 1er du mois, GrowthDay organise un séminaire d'une journée à Los Angeles."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de GrowthDay LA Chaque 1er du mois, GrowthDay organise un séminaire d'une journée à Los Angeles."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre o GrowthDay LA Todo primeiro dia do mês, o GrowthDay organiza um seminário de um dia inteiro em Los Angeles."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre o GrowthDay LA Todos os dias 1 do mês, o GrowthDay organiza um seminário de um dia em Los Angeles."
           }
         }
       }
@@ -49,10 +61,102 @@
             "value" : "Brendon Burchard, Ed Mylett, Mel Robbins et les meilleurs coachs de mentalité et de performance au monde"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins et les meilleurs entraîneurs de mentalité et de performance du monde"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brendon Burchard, Ed Mylett, Mel Robbins e os principais treinadores de mentalidade e desempenho do mundo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brendon Burchard, Ed Mylett, Mel Robbins e os melhores treinadores de mentalidade e performance do mundo"
+          }
+        }
+      }
+    },
+    "Continue With Facebook" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue With Facebook"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Facebook"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuez avec Facebook"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuez avec Facebook"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue com o Facebook"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar com o Facebook"
+          }
+        }
+      }
+    },
+    "Continue With Google" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue With Google"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Google"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuez avec Google"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuez avec Google"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue com o Google"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar com o Google"
           }
         }
       }
@@ -77,7 +181,19 @@
             "value" : "Motivation quotidienne"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivation quotidienne"
+          }
+        },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivação Diária"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Motivação Diária"
@@ -105,10 +221,22 @@
             "value" : "Outils numériques faciles à utiliser pour la journalisation, la définition d'objectifs et le suivi des habitudes"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outils numériques faciles à utiliser pour la journalisation, l'établissement d'objectifs et le suivi des habitudes"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferramentas digitais fáceis de usar para registro em diário, definição de metas e monitoramento de hábitos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas digitais fáceis de usar para registo no diário, definição de metas e monitorização de hábitos"
           }
         }
       }
@@ -173,10 +301,62 @@
             "value" : "1er février GrowthDay LA"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1er février : GrowthDay Los Angeles"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1º de fevereiro GrowthDay LA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de fevereiro GrothDay LA"
+          }
+        }
+      }
+    },
+    "Forgot Password?" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot Password?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvidó su contraseña?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe oublié ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe oublié ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esqueceu a senha?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esqueceu-se da palavra-passe?"
           }
         }
       }
@@ -201,10 +381,22 @@
             "value" : "Obtenez un audio de coaching de vie quotidienne de Brendon Burchard, l'entraîneur de haute performance n°1 au monde"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoutez un enregistrement audio sur la vie quotidienne de Brendon Burchard, l'entraîneur de haut niveau #1 au monde"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obtenha um áudio de coaching diário de Brendon Burchard, o treinador de alto desempenho número 1 do mundo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenha um áudio diário de coaching de vida de Brendon Burchard, o treinador de alto desempenho #1 do mundo"
           }
         }
       }
@@ -229,7 +421,19 @@
             "value" : "GrowthDay LA - En direct"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - En direct"
+          }
+        },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GrowthDay LA - Ao vivo"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "GrowthDay LA - Ao vivo"
@@ -297,10 +501,22 @@
             "value" : "Rejoignez des cours en direct et à la demande dispensés par de célèbres experts en bien-être, des mentors en affaires et des coachs de vie pour rester motivé et grandir."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participez à des cours en direct et à la demande dispensés par de célèbres experts du bien-être, des mentors en affaires et des coachs de vie pour rester motivé et grandir"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Participe de aulas ao vivo e sob demanda com famosos especialistas em bem-estar, mentores de negócios e coaches de vida para se manter motivado e crescendo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participe de aulas ao vivo e sob demanda de famosos especialistas em bem-estar, mentores de negócios e treinadores de vida para se manter motivado e em crescimento"
           }
         }
       }
@@ -366,10 +582,22 @@
             "value" : "Des coachs et conférenciers légendaires à votre portée"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des entraîneurs et conférenciers légendaires à portée de main"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Treinadores e palestrantes lendários ao seu alcance"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treinadores e Oradores Lendários na Ponta dos Dedos"
           }
         }
       }
@@ -394,10 +622,22 @@
             "value" : "Cours EN DIRECT chaque semaine"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cours en direct chaque semaine"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aulas AO VIVO todas as semanas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aulas ao vivo todas as semanas"
           }
         }
       }
@@ -442,6 +682,46 @@
         }
       }
     },
+    "Log In" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log In"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faça o login"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar Sessão"
+          }
+        }
+      }
+    },
     "Menu" : {
       "localizations" : {
         "en-GB" : {
@@ -478,6 +758,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menu"
+          }
+        }
+      }
+    },
+    "New to GrowthDay?" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New to GrowthDay?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Nuevo en GrowthDay?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes nouveau à GrowthDay ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes nouveau à GrowthDay ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo no GrowthDay?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo no GrowthDay?"
           }
         }
       }
@@ -542,10 +862,22 @@
             "value" : "Outils de croissance personnelle"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outils de croissance personnelle"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferramentas de crescimento pessoal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas de Crescimento Pessoal"
           }
         }
       }
@@ -570,10 +902,22 @@
             "value" : "Choisissez votre forfait"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez votre plan"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha seu plano"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o seu plano"
           }
         }
       }
@@ -598,10 +942,22 @@
             "value" : "Play HPX"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouez à HPX"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jogar HPX"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir HPX"
           }
         }
       }
@@ -766,6 +1122,46 @@
         }
       }
     },
+    "Start your free trial" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start your free trial"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comience su prueba gratuita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencez votre essai gratuit"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencez votre essai gratuit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comece seu teste gratuito"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicie a sua avaliação gratuita"
+          }
+        }
+      }
+    },
     "Test Text" : {
       "localizations" : {
         "en-GB" : {
@@ -786,10 +1182,22 @@
             "value" : "Texte du test"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte du test"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Texto de teste"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de Teste"
           }
         }
       }

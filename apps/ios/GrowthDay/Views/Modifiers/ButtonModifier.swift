@@ -51,15 +51,14 @@ struct SecondaryButtonStyle: ButtonStyle {
            .typography(.bodySmall)
            .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
            .padding([.leading, .trailing], 24)
-           .padding([.top, .bottom], 12)
+           .padding([.top, .bottom], 16)
            .clipShape(RoundedRectangle(cornerRadius: 50))
            .scaleEffect(withAnimation {
                configuration.isPressed ? 0.98 : 1.0
            })
            .background(
                RoundedRectangle(cornerRadius: 50)
-               .stroke(Color.black, lineWidth: 1)
-               .opacity(0.24)
+                .stroke(.neutral400, lineWidth: 1)
            )
     }
 }
