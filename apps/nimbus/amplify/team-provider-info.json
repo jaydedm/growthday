@@ -24,9 +24,21 @@
         "userPoolGroups": {}
       },
       "function": {
-        "nimbus62bd805062bd8050PreSignup": {},
+        "nimbus62bd805062bd8050PreSignup": {
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
+        },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       }
     }
@@ -52,12 +64,22 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7672654c575376622b48-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-557766724b527a335679-build.zip",
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-7a4a6b7a58467a576775-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-573368637a4356545937-build.zip",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       },
       "storage": {
@@ -92,10 +114,21 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-dougdev-193713-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip",
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       },
       "storage": {
@@ -124,10 +157,21 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-chrisdev-110442-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip",
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       },
       "storage": {
@@ -162,12 +206,23 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7672654c575376622b48-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7672654c575376622b48-build.zip",
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip",
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       },
       "storage": {
@@ -205,10 +260,21 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip",
+          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc"
+          "secretsPathAmplifyAppId": "d36if3snfitqwc",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         }
       }
     }
@@ -234,10 +300,21 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip",
+          "recaptchaSecret": "6Le2auoiAAAAALJkXjSdRT59B5ZcPgyMOiW9pMAg",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "22530c18-d571-4656-bb83-d7ec7a0d15aa",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.growthday.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d3lprqa1s85y44"
+          "secretsPathAmplifyAppId": "d3lprqa1s85y44",
+          "keycloakAdminClientId": "cognito-migration-admin-client",
+          "keycloakAdminClientSecret": "22530c18-d571-4656-bb83-d7ec7a0d15aa",
+          "keycloakClientId": "cognito-migration-client",
+          "keycloakClientSecret": "e262011f-01d7-4294-a633-b1f85636b98e",
+          "keycloakRealm": "GrowthDayRealm",
+          "keycloakUrl": "https://auth.growthday.com/auth"
         }
       },
       "storage": {
