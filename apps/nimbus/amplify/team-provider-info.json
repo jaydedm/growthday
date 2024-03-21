@@ -32,7 +32,6 @@
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",
@@ -122,7 +121,6 @@
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",
@@ -165,7 +163,6 @@
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",
@@ -216,7 +213,6 @@
         "nimbus62bd805062bd8050UserMigration": {
           "deploymentBucketName": "amplify-nimbus-nealdev-184312-deployment",
           "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-73784179506b64585a69-build.zip",
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",
@@ -268,7 +264,6 @@
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d36if3snfitqwc",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",
@@ -308,7 +303,6 @@
           "keycloakUrl": "https://auth.growthday.com/auth"
         },
         "nimbus62bd805062bd8050UserMigration": {
-          "secretsPathAmplifyAppId": "d3lprqa1s85y44",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "22530c18-d571-4656-bb83-d7ec7a0d15aa",
           "keycloakClientId": "cognito-migration-client",
