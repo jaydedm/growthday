@@ -66,7 +66,7 @@ export function SignInForm() {
       analytics.track('Click', {
         element_id: 'sign-in-button',
         type: 'BUTTON',
-        name: 'Sign In Button',
+        name: 'Log in',
       });
       setIsOpenSnackbar(false);
       const { isSignedIn } = await signIn({
@@ -99,7 +99,7 @@ export function SignInForm() {
       analytics.track('Click', {
         element_id: 'google-sign-in-button',
         type: 'BUTTON',
-        name: 'Google Sign In Button',
+        name: 'Continue With Google',
       });
       await signInWithRedirect({
         provider: 'Google',
@@ -116,7 +116,7 @@ export function SignInForm() {
       analytics.track('Click', {
         element_id: 'facebook-sign-in-button',
         type: 'BUTTON',
-        name: 'Facebook Sign In Button',
+        name: 'Continue With Facebook',
       });
       await signInWithRedirect({
         provider: 'Facebook',
@@ -127,10 +127,6 @@ export function SignInForm() {
     }
   };
 
-  useEffect(() => {
-    analytics.page('Sign In');
-  }, []);
-
   return (
     <>
       <Stack spacing={0.5} direction="column">
@@ -139,7 +135,21 @@ export function SignInForm() {
         </Typography>
         <Typography color="text.secondary" variant="body2">
           <Trans id="sign-in.trial-cta">
-            New to GrowthDay? <Link href="/sign-up">Start your free trial</Link>
+            New to GrowthDay?{' '}
+            <Link
+              id="free-trial-button"
+              data-testid="free-trial-button"
+              href="/sign-up"
+              onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'free-trial-button',
+                  type: 'BUTTON',
+                  name: 'Start your free trial'
+                });
+              }}
+            >
+              Start your free trial
+            </Link>
           </Trans>
         </Typography>
       </Stack>
@@ -147,9 +157,9 @@ export function SignInForm() {
         <Stack spacing={4} direction="column">
           <Stack spacing={0} direction="column">
             <TextFieldElement
+              id="email-input"
               data-testid="email-input"
               name="email"
-              id="email-input"
               type="email"
               placeholder={i18n.t('sign-in.email-placeholder')}
               margin="normal"
@@ -157,34 +167,44 @@ export function SignInForm() {
                 analytics.track('Click', {
                   element_id: 'email-input',
                   type: 'TEXT',
-                  name: 'Email Input',
+                  name: 'Email Address',
                 });
               }}
             />
             <PasswordElement
+              id="password-input"
               data-testid="password-input"
               name="password"
-              id="password-input"
               placeholder={i18n.t('sign-in.password-placeholder')}
               margin="normal"
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
                   type: 'TEXT',
-                  name: 'Password Input',
+                  name: 'Password',
                 });
               }}
             />
-            <Link variant="body2" href="/forgot-password">
+            <Link
+              variant="body2"
+              href="/forgot-password"
+              onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'forgot-password-button',
+                  type: 'BUTTON',
+                  name: 'Forgot password?'
+                });
+              }}
+            >
               <Trans id="sign-in.forgot-password-link">
                 Forgot your password?
               </Trans>
             </Link>
           </Stack>
           <LoadingButton
-            loading={formContext.formState.isSubmitting}
             id="sign-in-button"
             data-testid="sign-in-button"
+            loading={formContext.formState.isSubmitting}
             type="submit"
             variant="contained"
             size="large"
@@ -207,8 +227,8 @@ export function SignInForm() {
           </Stack>
 
           <Button
-            data-testid="google-sign-in-button"
             id="google-sign-in-button"
+            data-testid="google-sign-in-button"
             variant="outlined"
             size="large"
             fullWidth
@@ -226,8 +246,8 @@ export function SignInForm() {
           </Button>
 
           <Button
-            data-testid="facebook-sign-in-button"
             id="facebook-sign-in-button"
+            data-testid="facebook-sign-in-button"
             variant="outlined"
             size="large"
             fullWidth
