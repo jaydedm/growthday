@@ -11,7 +11,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.cognito.exceptions.service.LimitExceededException
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
@@ -21,12 +20,13 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
-import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
-import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -40,19 +40,21 @@ class ForgotPasswordScreenTest {
 
     private val email = "test@gmail.com"
     private val mockAuthSessionModel = mockk<AuthSessionModel>(relaxed = true)
-    private val mockAnalytics = mockk<AnalyticsService>(relaxed = true)
     private var mockAuthStatus = MutableLiveData(AuthStatus.SIGNED_OUT)
     private var mockUserId = MutableLiveData<String?>(null)
 
     @Before
     fun setUp() {
+        mockkObject(AnalyticsService)
         every { mockAuthSessionModel.authStatus } returns mockAuthStatus
         every { mockAuthSessionModel.userId } returns mockUserId
-        coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any()) } just Runs
-        coEvery { mockAnalytics.screen(any()) } just Runs
-        coEvery { mockAnalytics.track(any()) } just Runs
     }
+
+    @After
+    fun tearDown() {
+        unmockkObject(AnalyticsService)
+    }
+
 
     @Test
     fun buttonsAreDisabledWhenInvalidEmail() {
@@ -124,7 +126,7 @@ class ForgotPasswordScreenTest {
         // Assert
         coVerify(exactly = 1) { mockAuthSessionModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
-            mockAnalytics.track(
+            AnalyticsService.track(
                 Click(
                     elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                     type = ElementType.BUTTON,
@@ -150,7 +152,7 @@ class ForgotPasswordScreenTest {
         composeTestRule.onNodeWithTag(TestTags.Screens.RESET_PASSWORD).assertIsDisplayed()
         coVerify(exactly = 0) { mockAuthSessionModel.sendVerificationCode(any()) }
         coVerify(exactly = 1) {
-            mockAnalytics.track(
+            AnalyticsService.track(
                 Click(
                     elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
                     type = ElementType.BUTTON,
@@ -174,7 +176,7 @@ class ForgotPasswordScreenTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).isDisplayed()
         coVerify(exactly = 1) {
-            mockAnalytics.track(
+            AnalyticsService.track(
                 Click(
                     elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
                     type = ElementType.BUTTON,
@@ -192,7 +194,6 @@ class ForgotPasswordScreenTest {
     @Composable
     private fun MockAppNavigator() {
         val providers = listOf(
-            LocalAnalyticsService provides mockAnalytics,
             LocalAuthSession provides mockAuthSessionModel
         )
         MockWithThemeAndProviders(providers) {

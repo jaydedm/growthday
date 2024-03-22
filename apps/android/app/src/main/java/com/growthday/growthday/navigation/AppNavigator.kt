@@ -10,15 +10,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.models.AuthStatus
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.TestTags
 
 @Composable
 fun AppNavigator() {
     val authSession = LocalAuthSession.current
-    val analytics = LocalAnalyticsService.current
     val authStatus = authSession.authStatus.observeAsState()
     val userId = authSession.userId.observeAsState()
 
@@ -28,7 +27,7 @@ fun AppNavigator() {
 
     LaunchedEffect(userId.value) {
         if (userId.value != null) {
-            analytics.identify(userId.value!!)
+            AnalyticsService.identify(userId.value!!)
         }
     }
 

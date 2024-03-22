@@ -11,7 +11,7 @@ import com.rudderstack.android.sdk.core.RudderConfig
 
 class MainApplication : Application() {
     companion object {
-        var analytics: RudderClient? = null
+        lateinit var analytics: RudderClient
         const val TAG = "MainApplication"
     }
 

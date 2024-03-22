@@ -13,9 +13,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.TestTags
@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 fun MenuScreen() {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val analytics = LocalAnalyticsService.current
     val authSession = LocalAuthSession.current
     Column(
         modifier = Modifier
@@ -39,14 +38,14 @@ fun MenuScreen() {
             modifier = Modifier.testTag(TestTags.Buttons.SIGN_OUT),
             onClick = {
                 scope.launch {
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.SIGN_OUT,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.sign_out)
                         )
                     )
-                    analytics.reset()
+                    AnalyticsService.reset()
                     authSession.signOut()
                 }
             }

@@ -19,10 +19,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
@@ -70,7 +70,6 @@ private fun Title() {
 private fun ContinueButton() {
     val authSession = LocalAuthSession.current
     val context = LocalContext.current
-    val analytics = LocalAnalyticsService.current
     val (verificationEmail, newPassword) = LocalForgotPasswordState.current
     val scope = rememberCoroutineScope()
     Row(Modifier.fillMaxWidth()) {
@@ -82,7 +81,7 @@ private fun ContinueButton() {
                         verificationEmail.value,
                         newPassword.value
                     )
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.CONTINUE_TO_APP,
                             type = ElementType.BUTTON,

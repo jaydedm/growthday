@@ -25,12 +25,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
@@ -49,10 +49,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun ForgotPasswordScreen() {
     val unauthNavController = LocalUnauthNavController.current
+
     BackHandler {
-        // TODO: Wipe stack state here
-        unauthNavController.popBackStack(route = "signIn", inclusive = false)
+        unauthNavController.popBackStack(route = Screen.SignIn.route, inclusive = false)
     }
+
     Box(
         Modifier
             .screenDefault()
@@ -158,7 +159,6 @@ private fun EmailField(
 @Composable
 private fun NextButton(onResetPasswordError: (String?) -> Unit) {
     val authSession = LocalAuthSession.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
@@ -177,7 +177,7 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
                 onResetPasswordError(errorMessage)
                 if (error == null) {
                     navController.navigate(Screen.ResetPassword.route)
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                             type = ElementType.BUTTON,
@@ -198,7 +198,6 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
 @Composable
 private fun HaveCodeButton() {
     val navController: NavHostController = LocalUnauthNavController.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val scope = rememberCoroutineScope()
@@ -215,7 +214,7 @@ private fun HaveCodeButton() {
             enabled = email.value.isNotEmpty() && isValidEmail(email.value),
             onClick = {
                 scope.launch {
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
                             type = ElementType.BUTTON,
@@ -237,7 +236,6 @@ private fun HaveCodeButton() {
 @Composable
 private fun BackToLogInButton(modifier: Modifier = Modifier) {
     val navController: NavHostController = LocalUnauthNavController.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     Row(
         modifier = modifier
@@ -250,7 +248,7 @@ private fun BackToLogInButton(modifier: Modifier = Modifier) {
                 .testTag(TestTags.Buttons.BACK_TO_SIGN_IN),
             onClick = {
                 navController.navigateUp()
-                analytics.track(
+                AnalyticsService.track(
                     Click(
                         elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
                         type = ElementType.BUTTON,

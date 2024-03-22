@@ -36,11 +36,11 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalLogoOffset
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
@@ -91,7 +91,6 @@ private fun WelcomeCarousel() {
         WelcomeCard.Card2,
         WelcomeCard.Card3
     )
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val pagerState = rememberPagerState(
         initialPage = cards.first().order,
@@ -99,7 +98,7 @@ private fun WelcomeCarousel() {
     )
 
     LaunchedEffect(pagerState.settledPage) {
-        analytics.track(
+        AnalyticsService.track(
             ElementVisible(
                 elementId = "carousel-card-${pagerState.settledPage}",
                 type = ElementType.CARD,
@@ -113,7 +112,7 @@ private fun WelcomeCarousel() {
 
     LaunchedEffect(pagerState.targetPage) {
         if (pagerState.targetPage != pagerState.currentPage) {
-            analytics.track(
+            AnalyticsService.track(
                 Scroll(
                     elementId = "carousel-card-${pagerState.currentPage}",
                     type = InteractionType.Swipe
@@ -121,6 +120,7 @@ private fun WelcomeCarousel() {
             )
         }
     }
+
     val beyondBoundsPageCount = 1
     Box(
         Modifier
@@ -213,7 +213,6 @@ private fun WelcomeCard(card: WelcomeCard) {
 private fun PickPlanButton() {
     val navController = LocalUnauthNavController.current
     val logoVerticalOffset = LocalLogoOffset.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
@@ -229,7 +228,7 @@ private fun PickPlanButton() {
                 scope.launch {
                     logoVerticalOffset.value = (-50.dp)
                     navController.navigate(Screen.SignUp.route)
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.PICK_PLAN,
                             type = ElementType.BUTTON,
@@ -251,7 +250,6 @@ private fun PickPlanButton() {
 private fun SignInButton() {
     val navController = LocalUnauthNavController.current
     val logoVerticalOffset = LocalLogoOffset.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
@@ -267,7 +265,7 @@ private fun SignInButton() {
                 scope.launch {
                     logoVerticalOffset.value = (-50).dp
                     navController.navigate(Screen.SignIn.route)
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.SIGN_IN,
                             type = ElementType.BUTTON,

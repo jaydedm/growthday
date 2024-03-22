@@ -34,12 +34,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
@@ -196,7 +196,6 @@ private fun PasswordField() {
 @Composable
 private fun ForgotPasswordButton() {
     val navController = LocalUnauthNavController.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
@@ -211,7 +210,7 @@ private fun ForgotPasswordButton() {
             onClick = {
                 scope.launch {
                     navController.navigate(Screen.ForgotPassword.route)
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.FORGOT_PASSWORD,
                             type = ElementType.BUTTON,
@@ -233,7 +232,6 @@ private fun ForgotPasswordButton() {
 private fun LogInButton() {
     val (email, password, emailError, passwordError) = LocalFormState.current
     val authSession: AuthSessionModel = LocalAuthSession.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Button(
@@ -251,7 +249,7 @@ private fun LogInButton() {
                 val error = authSession.signIn(email.value, password.value)
                 when (error) {
                     null -> {
-                        analytics.track(
+                        AnalyticsService.track(
                             Click(
                                 elementId = TestTags.Buttons.SIGN_IN,
                                 type = ElementType.BUTTON,
@@ -307,12 +305,11 @@ private fun SsoDivider() {
 @Composable
 private fun SsoButton(iconId: Int, buttonTextId: Int, elementId: String) {
     val scope = rememberCoroutineScope()
-    val analytics = LocalAnalyticsService.current
     val buttonText = stringResource(buttonTextId)
     Button(
         onClick = {
             scope.launch {
-                analytics.track(
+                AnalyticsService.track(
                     Click(
                         elementId = elementId,
                         type = ElementType.BUTTON,
@@ -344,7 +341,6 @@ private fun SsoButton(iconId: Int, buttonTextId: Int, elementId: String) {
 @Composable
 private fun FreeTrialButton(modifier: Modifier = Modifier) {
     val navController: NavHostController = LocalUnauthNavController.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     Row(
         modifier = modifier
@@ -357,7 +353,7 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
                 .testTag(TestTags.Buttons.FREE_TRIAL),
             type = ButtonType.Ghost,
             onClick = {
-                analytics.track(
+                AnalyticsService.track(
                     Click(
                         elementId = TestTags.Buttons.FREE_TRIAL,
                         type = ElementType.BUTTON,

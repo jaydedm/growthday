@@ -7,7 +7,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
@@ -16,12 +15,13 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
 import com.growthday.growthday.utils.TestTags
-import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
-import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -33,18 +33,20 @@ class AppNavigatorTest {
     val composeTestRule = createComposeRule()
 
     private val mockAuthSessionModel = mockk<AuthSessionModel>(relaxed = true)
-    private val mockAnalytics = mockk<AnalyticsService>(relaxed = true)
     private var mockAuthStatus = MutableLiveData(AuthStatus.INITIALIZING)
     private var mockUserId = MutableLiveData<String?>(null)
 
     @Before
     fun setUp() {
+        mockkObject(AnalyticsService)
         mockAuthStatus.postValue(AuthStatus.INITIALIZING)
         every { mockAuthSessionModel.authStatus } returns mockAuthStatus
         every { mockAuthSessionModel.userId } returns mockUserId
-        coEvery { mockAnalytics.identify(any()) } just Runs
-        coEvery { mockAnalytics.track(any()) } just Runs
-        coEvery { mockAnalytics.screen(any()) } just Runs
+    }
+
+    @After
+    fun tearDown() {
+        unmockkObject(AnalyticsService)
     }
 
     @Test
@@ -69,7 +71,7 @@ class AppNavigatorTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
         coVerify(exactly = 1) {
-            mockAnalytics.track(
+            AnalyticsService.track(
                 ElementVisible(
                     elementId = "carousel-card-0",
                     parentId = "welcome-screen-carousel",
@@ -121,7 +123,7 @@ class AppNavigatorTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Nav.TOP_APP_BAR).assertIsDisplayed()
         composeTestRule.onNodeWithTag(TestTags.Nav.BOTTOM_NAV).assertIsDisplayed()
-        coVerify(exactly = 1) { mockAnalytics.identify(userId) }
+        coVerify(exactly = 1) { AnalyticsService.identify(userId) }
     }
 
     @Test
@@ -146,9 +148,9 @@ class AppNavigatorTest {
         // Assert
         composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
         coVerify(exactly = 1) { mockAuthSessionModel.signOut() }
-        coVerify(exactly = 1) { mockAnalytics.reset() }
+        coVerify(exactly = 1) { AnalyticsService.reset() }
         coVerify(exactly = 1) {
-            mockAnalytics.track(
+            AnalyticsService.track(
                 ElementVisible(
                     elementId = "carousel-card-0",
                     parentId = "welcome-screen-carousel",
@@ -164,7 +166,6 @@ class AppNavigatorTest {
     private fun MockAppNavigator() {
         val providers = listOf(
             LocalAuthSession provides mockAuthSessionModel,
-            LocalAnalyticsService provides mockAnalytics
         )
         MockWithThemeAndProviders(providers) {
             AppNavigator()

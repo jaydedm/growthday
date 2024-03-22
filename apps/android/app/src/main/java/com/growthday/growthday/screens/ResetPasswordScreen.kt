@@ -36,12 +36,12 @@ import com.amplifyframework.auth.AuthException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
-import com.growthday.growthday.LocalAnalyticsService
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.navigation.LocalForgotPasswordState
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
@@ -118,7 +118,6 @@ private fun Title() {
 private fun Subtitle() {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
-    val analytics = LocalAnalyticsService.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
@@ -137,7 +136,7 @@ private fun Subtitle() {
         ) { annotation ->
             scope.launch {
                 navController.popBackStack(annotation.item, false)
-                analytics.track(
+                AnalyticsService.track(
                     Click(
                         elementId = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
                         type = ElementType.BUTTON,
@@ -194,7 +193,6 @@ private fun ConfirmationCodeField() {
 private fun ResendCodeButton() {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val context = LocalContext.current
-    val analytics = LocalAnalyticsService.current
     val authSession = LocalAuthSession.current
     val scope = rememberCoroutineScope()
     Row(
@@ -209,7 +207,7 @@ private fun ResendCodeButton() {
             onClick = {
                 scope.launch {
                     authSession.sendVerificationCode(email.value)
-                    analytics.track(
+                    AnalyticsService.track(
                         Click(
                             elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
                             type = ElementType.BUTTON,
@@ -309,7 +307,6 @@ private fun NextButton() {
     val authSession = LocalAuthSession.current
     val navController = LocalUnauthNavController.current
     val context = LocalContext.current
-    val analytics = LocalAnalyticsService.current
     val (email, newPassword, confirmNewPassword) = LocalForgotPasswordState.current
     val (
         confirmationCode,
@@ -339,7 +336,7 @@ private fun NextButton() {
                 when (error) {
                     null -> {
                         navController.navigate(Screen.PasswordChangeComplete.route)
-                        analytics.track(
+                        AnalyticsService.track(
                             Click(
                                 elementId = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
                                 type = ElementType.BUTTON,
