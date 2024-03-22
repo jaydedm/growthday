@@ -1,12 +1,12 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCurrentLocale } from '@/i18n';
 
-const googleRecaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? '';
-const isRecaptchaEnabled = !!googleRecaptchaSiteKey;
-
 export function useRecaptcha() {
-  const [isRecaptchaLoaded, setIsRecaptchaLoaded] = useState(false);
+  const googleRecaptchaSiteKey =
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? '';
+  const isRecaptchaEnabled = !!googleRecaptchaSiteKey;
+
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const recaptchaPromiseRef = useRef<{
     resolve: (token: string) => void;
@@ -37,14 +37,13 @@ export function useRecaptcha() {
       recaptchaPromiseRef.current = { resolve, reject };
       recaptchaRef.current.execute();
     });
-  }, []);
+  }, [isRecaptchaEnabled]);
 
   const recaptchaElement = isRecaptchaEnabled ? (
     <ReCAPTCHA
       hl={locale}
       ref={recaptchaRef}
       size="invisible"
-      asyncScriptOnLoad={() => setIsRecaptchaLoaded(true)}
       onChange={onChange}
       sitekey={googleRecaptchaSiteKey}
       style={{ visibility: 'hidden' }}
@@ -52,7 +51,6 @@ export function useRecaptcha() {
   ) : null;
 
   return {
-    isRecaptchaLoaded,
     recaptchaRef,
     recaptchaElement,
     executeRecaptcha,

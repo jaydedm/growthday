@@ -8,6 +8,7 @@ import {
 } from 'aws-amplify/auth';
 import config from '@/amplifyconfiguration.json';
 import Chance from 'chance';
+import { Request } from 'playwright-core';
 import { v4 as uuidV4 } from 'uuid';
 
 Amplify.configure(config);
@@ -15,8 +16,9 @@ Amplify.configure(config);
 const chance = new Chance();
 const password = 'Te$t1234';
 
-export async function signUp() {
-  const email = chance.email({ domain: 'mailinator.com' });
+export async function signUp(inputEmail?: string) {
+  const email =
+    inputEmail || chance.email({ domain: 'mailinator.com', length: 8 });
   try {
     const { userId } = await amplifySignUp({
       username: email,
@@ -67,6 +69,20 @@ export async function deleteUser() {
   }
 }
 
+export async function signIn(email: string, password: string) {
+  try {
+    await amplifySignIn({
+      username: email,
+      password,
+      options: {
+        authFlowType: 'USER_PASSWORD_AUTH',
+      },
+    });
+  } catch (e) {
+    console.log(e);
+  }
+}
+
 export async function getCurrentUser() {
   try {
     const { username, userId, signInDetails } = await getCurrentAmplifyUser();
@@ -75,4 +91,13 @@ export async function getCurrentUser() {
     console.log(e);
     return null;
   }
+}
+
+export function isSignupRequest(request: Request) {
+  return (
+    request.url().startsWith('https://cognito-idp.us-east-1.amazonaws.com') &&
+    request.headers()['x-amz-target'] ===
+      'AWSCognitoIdentityProviderService.SignUp' &&
+    request.method() === 'POST'
+  );
 }

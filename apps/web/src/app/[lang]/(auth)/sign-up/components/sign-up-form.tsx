@@ -61,7 +61,7 @@ export function SignUpForm() {
   const handleSignUp = async (data: SignUpFormInput) => {
     try {
       analytics.track('Click', {
-        element_id: 'Sign-Up-Button',
+        element_id: 'sign-up-button',
         type: 'BUTTON',
         name: 'Sign Up Button',
       });
@@ -120,7 +120,7 @@ export function SignUpForm() {
     try {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
-        element_id: 'Google-Sign-Up-Button',
+        element_id: 'google-sign-up-button',
         type: 'BUTTON',
         name: 'Google Sign Up Button',
       });
@@ -137,7 +137,7 @@ export function SignUpForm() {
     try {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
-        element_id: 'Facebook-Sign-Up-Button',
+        element_id: 'facebook-sign-up-button',
         type: 'BUTTON',
         name: 'Facebook Sign Up Button',
       });
@@ -166,15 +166,15 @@ export function SignUpForm() {
         <Stack spacing={4} direction="column">
           <Stack spacing={2} direction="column">
             <TextFieldElement
-              data-testid="Email-Input"
+              data-testid="email-input"
               name="email"
-              id="Email-Input"
+              id="email-input"
               type="email"
               placeholder={i18n.t('sign-up.email-placeholder')}
               margin="normal"
               onClick={() => {
                 analytics.track('Click', {
-                  element_id: 'Email-Input',
+                  element_id: 'email-input',
                   type: 'TEXT',
                   name: 'Email Input',
                 });
@@ -196,8 +196,8 @@ export function SignUpForm() {
           </Stack>
           <LoadingButton
             loading={formContext.formState.isSubmitting}
-            id="Sign-Up-Button"
-            data-testid="Sign-Up-Button"
+            id="sign-up-button"
+            data-testid="sign-up-button"
             type="submit"
             variant="contained"
             size="large"
@@ -218,8 +218,8 @@ export function SignUpForm() {
             </Box>
           </Stack>
           <Button
-            data-testid="Google-Sign-Up-Button"
-            id="Google-Sign-Up-Button"
+            data-testid="google-sign-up-button"
+            id="google-sign-up-button"
             variant="outlined"
             size="large"
             fullWidth
@@ -236,8 +236,8 @@ export function SignUpForm() {
             </Trans>
           </Button>
           <Button
-            data-testid="Facebook-Sign-Up-Button"
-            id="Facebook-Sign-Up-Button"
+            data-testid="facebook-sign-up-button"
+            id="facebook-sign-up-button"
             variant="outlined"
             size="large"
             fullWidth
