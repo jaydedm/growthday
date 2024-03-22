@@ -104,6 +104,13 @@ Resources:
               ArnLike:
                 aws:PrincipalArn:
                   - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-org-admin_*"
+          - Sid: "Allow DescribeKey by org-automation"
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/org-automation"
+            Action:
+              - kms:DescribeKey
+            Resource: "*" 
   CertKeyAlias:
     Type: AWS::KMS::Alias
     Properties:
