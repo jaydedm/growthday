@@ -2,7 +2,6 @@ import SwiftUI
 
 struct SignUpScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
-    @Environment(AnalyticsService.self) private var analytics
     @State private var email: String = ""
     @State private var password: String = ""
     
@@ -11,21 +10,21 @@ struct SignUpScreen: View {
         VStack {
             Form {
                 TextField("Email", text: $email)
-                    .accessibilityIdentifier(TestID.Inputs.signUpEmailField)
+                    .accessibilityIdentifier(Identifiers.Screens.SignUp.emailField)
                 SecureField("Password", text: $password)
-                    .accessibilityIdentifier(TestID.Inputs.signUpPasswordField)
+                    .accessibilityIdentifier(Identifiers.Screens.SignUp.passwordField)
             }
         }
         Button("Sign Up") {
-            analytics.track(event: Click(
-                id: TestID.Buttons.signUpSubmitButton,
+            Analytics.track(event: Click(
+                id: Identifiers.Screens.SignUp.submitButton,
                 type: .button,
                 name: "Sign Up"
             ))
             Task {
                 await authSession.signUp(email: email, password: password)
             }
-        }.accessibilityIdentifier(TestID.Buttons.signUpSubmitButton)
+        }.accessibilityIdentifier(Identifiers.Screens.SignUp.submitButton)
     }
 }
 

@@ -18,10 +18,10 @@ final class GrowthDayUITests: XCTestCase {
     func testSignInSuccess() throws {
         // Arrange
         app.launch()
-        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
-        let signInEmailField = app.textFields[TestID.Inputs.signInEmailField]
-        let signInPasswordField = app.secureTextFields[TestID.Inputs.signInPasswordField]
-        let signInSubmitButton = app.buttons[TestID.Buttons.signInSubmitButton]
+        let signInNavLink = app.buttons[TestIDs.Screens.Welcome.SignInButton]
+        let signInEmailField = app.textFields[TestIDs.Screens.SignIn.emailField]
+        let signInPasswordField = app.secureTextFields[TestIDs.Screens.SignIn.passwordField]
+        let signInSubmitButton = app.buttons[TestIDs.Screens.SignIn.submitButton]
         
         // Act
         signInNavLink.tap()
@@ -32,17 +32,17 @@ final class GrowthDayUITests: XCTestCase {
         signInSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[TestID.userIdText]
+        let userIdText = app.staticTexts[TestIDs.Screens.Dashboard.userIdText]
         XCTAssert(userIdText.exists, "On sign-in success, user should be taken to dashboard")
     }
     
     func testSignInFailure() throws {
         // Arrange
         app.launch()
-        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
-        let signInEmailField = app.textFields[TestID.Inputs.signInEmailField]
-        let signInPasswordField = app.secureTextFields[TestID.Inputs.signInPasswordField]
-        let signInSubmitButton = app.buttons[TestID.Buttons.signInSubmitButton]
+        let signInNavLink = app.buttons[TestIDs.Screens.Welcome.SignInButton]
+        let signInEmailField = app.textFields[TestIDs.Screens.SignIn.emailField]
+        let signInPasswordField = app.secureTextFields[TestIDs.Screens.SignIn.passwordField]
+        let signInSubmitButton = app.buttons[TestIDs.Screens.SignIn.submitButton]
         
         // Act
         signInNavLink.tap()
@@ -53,7 +53,7 @@ final class GrowthDayUITests: XCTestCase {
         signInSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[TestID.userIdText]
+        let userIdText = app.staticTexts[TestIDs.Screens.Dashboard.userIdText]
         XCTAssertFalse(userIdText.exists)
         XCTAssert(signInEmailField.exists)
         XCTAssert(signInPasswordField.exists, "On sign-in failure, user should remain on sign in screen")
@@ -63,10 +63,10 @@ final class GrowthDayUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "0"]
         app.launch()
-        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
-        let signUpEmailField = app.textFields[TestID.Inputs.signUpEmailField]
-        let signUpPasswordField = app.secureTextFields[TestID.Inputs.signUpPasswordField]
-        let signUpSubmitButton = app.buttons[TestID.Buttons.signUpSubmitButton]
+        let signUpNavLink = app.buttons[TestIDs.Screens.Welcome.PickPlanButton]
+        let signUpEmailField = app.textFields[TestIDs.Screens.SignUp.emailField]
+        let signUpPasswordField = app.secureTextFields[TestIDs.Screens.SignUp.passwordField]
+        let signUpSubmitButton = app.buttons[TestIDs.Screens.SignUp.submitButton]
         
         // Act
         signUpNavLink.tap()
@@ -77,7 +77,7 @@ final class GrowthDayUITests: XCTestCase {
         signUpSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[TestID.userIdText]
+        let userIdText = app.staticTexts[TestIDs.Screens.Dashboard.userIdText]
         XCTAssert(userIdText.exists, "On sign-up success, user should be signed in and taken to Dashboard")
     }
     
@@ -85,10 +85,10 @@ final class GrowthDayUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "0"]
         app.launch()
-        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
-        let signUpEmailField = app.textFields[TestID.Inputs.signUpEmailField]
-        let signUpPasswordField = app.secureTextFields[TestID.Inputs.signUpPasswordField]
-        let signUpSubmitButton = app.buttons[TestID.Buttons.signUpSubmitButton]
+        let signUpNavLink = app.buttons[TestIDs.Screens.Welcome.PickPlanButton]
+        let signUpEmailField = app.textFields[TestIDs.Screens.SignUp.emailField]
+        let signUpPasswordField = app.secureTextFields[TestIDs.Screens.SignUp.passwordField]
+        let signUpSubmitButton = app.buttons[TestIDs.Screens.SignUp.submitButton]
         
         // Act
         signUpNavLink.tap()
@@ -99,7 +99,7 @@ final class GrowthDayUITests: XCTestCase {
         signUpSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[TestID.userIdText]
+        let userIdText = app.staticTexts[TestIDs.Screens.Dashboard.userIdText]
         XCTAssertFalse(userIdText.exists)
         XCTAssert(signUpEmailField.exists)
         XCTAssert(signUpPasswordField.exists, "On sign-up failure, user should remain on sign up screen.")
@@ -109,9 +109,9 @@ final class GrowthDayUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "1"]
         app.launch()
-        let signOutButton = app.buttons[TestID.Buttons.signOutButton]
-        let signUpNavLink = app.buttons[TestID.Buttons.welcomePagePickPlanButton]
-        let signInNavLink = app.buttons[TestID.Buttons.welcomePageSignInButton]
+        let signOutButton = app.buttons[TestIDs.Screens.Dashboard.signOutButton]
+        let signUpNavLink = app.buttons[TestIDs.Screens.Welcome.PickPlanButton]
+        let signInNavLink = app.buttons[TestIDs.Screens.Welcome.SignInButton]
         
         // Act
         signOutButton.tap()
@@ -126,26 +126,26 @@ final class GrowthDayUITests: XCTestCase {
         app.launchEnvironment = ["--isSignedIn": "1"]
         app.launch()
         
-        let homeButton = app.buttons[TestID.Nav.homeTab]
-        let learnButton = app.buttons[TestID.Nav.learnTab]
-        let searchButton = app.buttons[TestID.Nav.searchTab]
-        let menuButton = app.buttons[TestID.Nav.menuTab]
+        let homeButton = app.buttons[TestIDs.MainTabNavigator.home]
+        let learnButton = app.buttons[TestIDs.MainTabNavigator.learn]
+        let searchButton = app.buttons[TestIDs.MainTabNavigator.search]
+        let menuButton = app.buttons[TestIDs.MainTabNavigator.menu]
         
         
         learnButton.tap()
-        let learnScreen = app.staticTexts[TestID.Screen.learn]
+        let learnScreen = app.staticTexts[TestIDs.Screens.Learn.title]
         XCTAssert(learnScreen.exists, "Should navigate to learn screen")
         
         searchButton.tap()
-        let searchScreen = app.staticTexts[TestID.Screen.search]
+        let searchScreen = app.staticTexts[TestIDs.Screens.Search.title]
         XCTAssert(searchScreen.exists, "Should navigate to search screen")
         
         menuButton.tap()
-        let menuScreen = app.staticTexts[TestID.Screen.menu]
+        let menuScreen = app.staticTexts[TestIDs.Screens.Menu.title]
         XCTAssert(menuScreen.exists, "Should navigate to menu screen")
         
         homeButton.tap()
-        let userIdText = app.staticTexts[TestID.userIdText]
+        let userIdText = app.staticTexts[TestIDs.Screens.Dashboard.userIdText]
         XCTAssert(userIdText.exists, "Should navigate to dashboard screen")
     }
 }

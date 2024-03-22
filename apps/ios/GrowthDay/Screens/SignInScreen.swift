@@ -52,7 +52,7 @@ struct LoginForm: View {
         TextField("Email", text: $email)
             .fieldStyle(.primary)
             .textInputAutocapitalization(.never)
-            .accessibilityIdentifier(TestID.Inputs.signInEmailField)
+            .accessibilityIdentifier(Identifiers.Screens.SignIn.emailField)
         
         ZStack(alignment: .trailingLastTextBaseline) {
             Group {
@@ -62,7 +62,7 @@ struct LoginForm: View {
                 } else {
                     SecureField("Password", text: $password)
                         .fieldStyle(.primary)
-                        .accessibilityIdentifier(TestID.Inputs.signInPasswordField)
+                        .accessibilityIdentifier(Identifiers.Screens.SignIn.passwordField)
                 }
             }
 
@@ -86,7 +86,7 @@ struct LoginForm: View {
             }
         }
         .buttonStyle(.primary)
-        .accessibilityIdentifier(TestID.Buttons.signInSubmitButton)
+        .accessibilityIdentifier(Identifiers.Screens.SignIn.submitButton)
     }
 }
 

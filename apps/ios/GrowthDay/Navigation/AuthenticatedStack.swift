@@ -11,19 +11,19 @@ struct AuthenticatedStack: View {
             TabView(selection: $tabNavigator.selectedTab) {
                 HomeStack().tabItem {
                     Label("Home", systemImage: "house.fill")
-                        .accessibilityIdentifier(TestID.Nav.homeTab)
+                        .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
                 }.tag(0)
                 LearnStack().tabItem {
                     Label("Learn", systemImage: "play.circle")
-                        .accessibilityIdentifier(TestID.Nav.learnTab)
+                        .accessibilityIdentifier(Identifiers.MainTabNavigator.learn)
                 }.tag(1)
                 SearchStack().tabItem {
                     Label("Search", systemImage: "magnifyingglass")
-                        .accessibilityIdentifier(TestID.Nav.searchTab)
+                        .accessibilityIdentifier(Identifiers.MainTabNavigator.search)
                 }.tag(2)
                 MenuStack().tabItem {
                     Label("Menu", systemImage: "list.bullet")
-                        .accessibilityIdentifier(TestID.Nav.menuTab)
+                        .accessibilityIdentifier(Identifiers.MainTabNavigator.menu)
                 }.tag(3)
             }
         }.environment(tabNavigator)

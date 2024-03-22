@@ -4,11 +4,10 @@ import SwiftUI
 struct WelcomeScreen: View {
     @State var welcomeItems = getWelcomeItems()
     @Environment(Navigation.self) private var navigation
-    @Environment(AnalyticsService.self) private var analytics
     
     func handlePickPlan() {
-        analytics.track(event: Click(
-            id: TestID.Buttons.welcomePagePickPlanButton,
+        Analytics.track(event: Click(
+            id: Identifiers.Screens.Welcome.PickPlanButton,
             type: .button,
             name: "Pick Your Plan"
         ))
@@ -17,8 +16,8 @@ struct WelcomeScreen: View {
     }
     
     func handleSignIn() {
-        analytics.track(event: Click(
-            id: TestID.Buttons.welcomePageSignInButton,
+        Analytics.track(event: Click(
+            id: Identifiers.Screens.Welcome.SignInButton,
             type: .button,
             name: "Sign In"
         ))
@@ -46,19 +45,13 @@ struct WelcomeScreen: View {
 
             Spacer(minLength: 32)
              
-            Button(action: handlePickPlan) {
-                Text("Pick Your Plan")
-            }
+            Button("Pick Your Plan", action: handlePickPlan)
             .buttonStyle(.primary)
-            .accessibilityIdentifier(TestID.Buttons.welcomePagePickPlanButton)
+            .accessibilityIdentifier(Identifiers.Screens.Welcome.PickPlanButton)
             
-            Button(action: handleSignIn) {
-                HStack {
-                    Text("Sign In")
-                }
-            }
+            Button("Sign In", action: handleSignIn)
             .buttonStyle(.ghost)
-            .accessibilityIdentifier(TestID.Buttons.welcomePageSignInButton)
+            .accessibilityIdentifier(Identifiers.Screens.Welcome.SignInButton)
         }.padding([.leading, .trailing], 24)
     }
 }
@@ -81,11 +74,10 @@ struct WelcomeItem {
 
 struct WelcomeCard: View {
     let welcomeItem: WelcomeItem
-    @Environment (AnalyticsService.self) private var analytics
     
     func trackCardView() {
-        analytics.track(event: ElementVisible(
-            id: "\(TestID.Carousels.welcomeCard)-\(welcomeItem.id)",
+        Analytics.track(event: ElementVisible(
+            id: "\(Identifiers.Screens.Welcome.welcomeCard)-\(welcomeItem.id)",
             type: .card,
             index: welcomeItem.id,
             name: welcomeItem.title

@@ -47,39 +47,12 @@
       }
     },
     {
-      "identity" : "crash-reporter-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rudderlabs/crash-reporter-ios",
-      "state" : {
-        "revision" : "ee563535b64d9d5feacd0fa243663b2658033a19",
-        "version" : "1.0.1"
-      }
-    },
-    {
-      "identity" : "metrics-reporter-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rudderlabs/metrics-reporter-ios",
-      "state" : {
-        "revision" : "c5fe7cc861a83ec75978a516c02398c2a2cb1f20",
-        "version" : "1.2.1"
-      }
-    },
-    {
-      "identity" : "rudder-ios-kit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rudderlabs/rudder-ios-kit",
-      "state" : {
-        "revision" : "8a557a80cc1b0e0bc948c2b17fe0fd3809bcfd61",
-        "version" : "1.4.0"
-      }
-    },
-    {
       "identity" : "rudder-sdk-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rudderlabs/rudder-sdk-ios",
       "state" : {
-        "revision" : "2a10248ffa631413371ee23fd3646637fe8ba8bd",
-        "version" : "1.26.0"
+        "revision" : "22575f73141aa4192582ee2ade9ae70ee29a6faa",
+        "version" : "2.4.3"
       }
     },
     {
@@ -114,10 +87,10 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
-        "revision" : "532d8b529501fb73a2455b179e0bbb6d49b652ed",
-        "version" : "1.5.3"
+        "revision" : "e97a6fcb1ab07462881ac165fdbb37f067e205d5",
+        "version" : "1.5.4"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

@@ -11,7 +11,7 @@ struct LearnStack: View {
                 .typography(.heading3)
             Text("Learn")
                 .typography(.heading2)
-                .accessibilityIdentifier(TestID.Screen.learn)
+                .accessibilityIdentifier(Identifiers.Screens.Learn.title)
             Button("Play HPX") {
                 withAnimation {
                     player.addPlayerItem(playerItem: playerItem)

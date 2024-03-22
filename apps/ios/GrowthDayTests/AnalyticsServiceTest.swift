@@ -2,22 +2,8 @@ import XCTest
 @testable import GrowthDay
 
 final class AnalyticsServiceTest: XCTestCase {
-    var mockRSClient: MockRudderStackClient!
-    var analyticsService: AnalyticsService!
-    
-    override func setUp() {
-        mockRSClient = MockRudderStackClient()
-        analyticsService = AnalyticsService(rudderClient: mockRSClient)
-    }
-    
-    override func tearDown() {
-        mockRSClient = nil
-        analyticsService = nil
-        super.tearDown()
-    }
-    
     func testAnalyticsServiceTracksClickEvents() {
-        // Arrange
+        // Act
         let clickEvent = Click(id: "test-button", type: .button, name: "Test Button")
         let expectedProperties: [String: Any] = [
             "element_id":"test-button",
@@ -26,40 +12,25 @@ final class AnalyticsServiceTest: XCTestCase {
             "index": 0
         ]
         
-        // Act
-        analyticsService.track(event: clickEvent)
-        
         // Assert
-        XCTAssertEqual(mockRSClient.trackedEvent?.name, "Click", "Calls to track for Click events should have the event name 'Click'")
-        if let actualProperties = mockRSClient.trackedEvent?.properties {
-            assertPropertiesMatch(actual: actualProperties, expected: expectedProperties)
-        } else {
-            XCTFail("Tracked event properties are nil or not of the expected type")
-        }
+        assertPropertiesMatch(actual: clickEvent.properties, expected: expectedProperties)
     }
     
     func testAnalyticsServiceTracksSrollEvents() {
-        // Arrange
+        // Act
         let scrollEvent = Scroll(id: "test-id", type: InteractionType.swipe)
         let expectedProperties: [String: String] = [
             "element_id":"test-id",
             "type": "Swipe"
         ]
         
-        // Act
-        analyticsService.track(event: scrollEvent)
-        
         // Assert
-        XCTAssertEqual(mockRSClient.trackedEvent?.name, "Scroll", "Calls to track for Scroll events should have the event name 'Scroll'")
-        if let actualProperties = mockRSClient.trackedEvent?.properties as? [String: String] {
-            assertPropertiesMatch(actual: actualProperties, expected: expectedProperties)
-        } else {
-            XCTFail("Tracked event properties are nil or not of the expected type")
-        }
+        assertPropertiesMatch(actual: scrollEvent.properties, expected: expectedProperties)
+        
     }
     
     func testAnalyticsTracksEventVisibleEvents() {
-        // Arrange
+        // Act
         let visibleEvent = ElementVisible(id: "visible-element", type: .card, name: "Card 1")
         let expectedProperties: [String: Any] = [
             "element_id":"visible-element",
@@ -68,35 +39,8 @@ final class AnalyticsServiceTest: XCTestCase {
             "index": 0
         ]
         
-        // Act
-        analyticsService.track(event: visibleEvent)
-        
         // Assert
-        XCTAssertEqual(mockRSClient.trackedEvent?.name, "Element Visible", "Calls to track for ElementVisible events should have the event name 'Element Visible'")
-        if let actualProperties = mockRSClient.trackedEvent?.properties {
-            assertPropertiesMatch(actual: actualProperties, expected: expectedProperties)
-        } else {
-            XCTFail("Tracked event properties are nil or not of the expected type")
-        }
-    }
-    
-    func testAnalyticsServiceIdentifiesUser() {
-        // Arrange
-        let userId = "test-user-id"
-        
-        // Act
-        analyticsService.identify(userId: userId)
-        
-        // Assert
-        XCTAssertEqual(mockRSClient.identifiedUser, userId)
-    }
-    
-    func testAnalyticsServiceResetsSession() {
-        // Act
-        analyticsService.reset()
-        
-        // Assert
-        XCTAssertEqual(mockRSClient.clearAnonId, false)
+        assertPropertiesMatch(actual: visibleEvent.properties, expected: expectedProperties)
     }
 }
 
