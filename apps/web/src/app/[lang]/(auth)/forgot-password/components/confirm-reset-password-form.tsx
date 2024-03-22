@@ -110,7 +110,7 @@ export function ConfirmResetPasswordForm({
       });
       if (isSignedIn) {
         const { userId } = await getCurrentUser();
-        analytics.identify(userId);
+        analytics.identify(userId, { email });
         router.push('/');
         createSnackbar(
           'success',

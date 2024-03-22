@@ -95,7 +95,7 @@ export function SignUpForm() {
         const { isSignedIn } = await autoSignIn();
         if (isSignedIn) {
           const { userId } = await getCurrentUser();
-          analytics.identify(userId);
+          analytics.identify(userId, { email: data.email });
           router.push('/');
         } else {
           throw new Error('login failed');

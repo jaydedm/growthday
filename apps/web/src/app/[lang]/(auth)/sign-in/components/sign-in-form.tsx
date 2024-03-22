@@ -79,7 +79,7 @@ export function SignInForm() {
 
       if (isSignedIn) {
         const { userId } = await getCurrentUser();
-        analytics.identify(userId);
+        analytics.identify(userId, { email: data.email });
         router.push('/');
       } else {
         throw new Error('login failed');
