@@ -8,10 +8,16 @@
     "auto-sign-in-exception": "Fallo en el inicio de sesión automático. Inicie sesión manualmente.",
     "captcha-missing-error": "Complete el CAPTCHA",
     "captcha-verification-error": "Fallo en la verificación de CAPTCHA. ¡Vuelve a intentarlo!",
+    "forbidden-error": "Acceso denegado. No tienes permiso para realizar esta acción.",
     "incorrect-username-password-error": "Nombre de usuario o contraseña incorrectos.",
     "internal-error-exception": "Se ha producido un error interno. Vuelva a intentarlo más tarde.",
+    "not-authorized-error": "No estás autorizado. Inicie sesión para continuar.",
+    "password-reset-required-error": "Es necesario restablecer la contraseña. Siga el proceso de restablecimiento de la contraseña.",
+    "profile-complete-error": "Se ha producido un problema al actualizar tu perfil. Vuelve a intentarlo.",
     "signup-error": "Se ha producido un problema al crear tu cuenta. Vuelve a intentarlo.",
-    "too-many-requests-exception": "Demasiadas solicitudes. Espere un momento antes de volver a intentarlo."
+    "too-many-requests-exception": "Demasiadas solicitudes. Espere un momento antes de volver a intentarlo.",
+    "user-not-confirmed-error": "Usuario no confirmado. Comprueba tu correo electrónico para confirmar tu cuenta.",
+    "user-not-found-error": "No se encontró el usuario. Comprueba tus credenciales e inténtalo de nuevo."
   },
   "error": {
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
@@ -37,6 +43,20 @@
   "home": {
     "title": "Inicio"
   },
+  "setup": {
+    "complete-profile-cta": "¡Sí! ¡Entra en GrowthDay!",
+    "credit-card-placeholder": "Tarjeta de crédito",
+    "email-placeholder": "Dirección de correo electrónico",
+    "free-trail-cta": "Comience la prueba gratuita",
+    "logoutCta": "Cerrar sesión",
+    "name-placeholder": "Nombre completo",
+    "password-placeholder": "Crear contraseña",
+    "phone-number-placeholder": "Número de teléfono",
+    "step-2-subtitle": "¡Únase a la membresía #1 del mundo para lograr el crecimiento personal y el éxito!",
+    "step-2-title": "Paso 2",
+    "step-3-subtitle": "¡Ahora complete su perfil para ingresar a la aplicación y acceder a su membresía y bonificaciones!",
+    "step-3-title": "Paso 3"
+  },
   "sign-in": {
     "copyright": "© Día del Crecimiento de 2024. Todos los derechos reservados.",
     "email-placeholder": "Dirección de correo electrónico",
@@ -60,10 +80,11 @@
     "spam-warning": "Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestras <0>condiciones de uso</0> y <1>política de privacidad</1>."
   },
   "validations": {
-    "characterLength": "Deben tener {length} caracteres",
-    "invalidEmail": "Debe ser una dirección de correo electrónico válida",
-    "invalidPassword": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
-    "passwordMatch": "Las contraseñas que has introducido no coinciden",
+    "character-length": "Deben tener {length} caracteres",
+    "invalid-email": "Debe ser una dirección de correo electrónico válida",
+    "invalid-password": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
+    "invalid-phone-number": "Debe ser un número de teléfono válido",
+    "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
   }
 }

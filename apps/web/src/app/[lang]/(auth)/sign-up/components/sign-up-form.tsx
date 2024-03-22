@@ -36,7 +36,7 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SignUpFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalidEmail'))
+      .email(i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required')),
   });
   return yupResolver(schema);
@@ -96,7 +96,7 @@ export function SignUpForm() {
         if (isSignedIn) {
           const { userId } = await getCurrentUser();
           analytics.identify(userId, { email: data.email });
-          router.push('/');
+          router.push('/plan');
         } else {
           throw new Error('login failed');
         }
@@ -199,10 +199,8 @@ export function SignUpForm() {
             id="sign-up-button"
             data-testid="sign-up-button"
             type="submit"
-            variant="contained"
             size="large"
             fullWidth
-            sx={{ borderRadius: 6 }}
           >
             <Trans id="sign-up.sign-up-button">Sign Up</Trans>
           </LoadingButton>
@@ -225,7 +223,6 @@ export function SignUpForm() {
             fullWidth
             startIcon={<GoogleLogo />}
             sx={{
-              borderRadius: 6,
               borderColor: 'action.disabled',
               color: 'text.primary',
             }}
@@ -243,7 +240,6 @@ export function SignUpForm() {
             fullWidth
             startIcon={<FacebookLogo />}
             sx={{
-              borderRadius: 6,
               borderColor: 'action.disabled',
               color: 'text.primary',
             }}

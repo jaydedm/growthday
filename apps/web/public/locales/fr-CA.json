@@ -8,10 +8,16 @@
     "auto-sign-in-exception": "Échec de la connexion automatique. Veuillez vous connecter manuellement.",
     "captcha-missing-error": "Veuillez remplir le CAPTCHA",
     "captcha-verification-error": "Échec de la vérification CAPTCHA. Veuillez réessayer !",
+    "forbidden-error": "Accès refusé. Vous n'êtes pas autorisé à effectuer cette action.",
     "incorrect-username-password-error": "Nom d'utilisateur ou mot de passe incorrect.",
     "internal-error-exception": "Une erreur interne s'est produite. Veuillez réessayer ultérieurement.",
+    "not-authorized-error": "Vous n'êtes pas autorisé. Veuillez vous connecter pour continuer.",
+    "password-reset-required-error": "Réinitialisation du mot de passe requise. Veuillez suivre le processus de réinitialisation du mot de passe.",
+    "profile-complete-error": "Un problème s'est posé lors de la mise à jour de votre profil. Veuillez réessayer.",
     "signup-error": "Un problème s'est posé lors de la création de votre compte. Veuillez réessayer.",
-    "too-many-requests-exception": "Trop de demandes. Veuillez patienter un peu avant de réessayer."
+    "too-many-requests-exception": "Trop de demandes. Veuillez patienter un peu avant de réessayer.",
+    "user-not-confirmed-error": "L'utilisateur n'a pas été confirmé. Veuillez vérifier votre courriel pour confirmer votre compte.",
+    "user-not-found-error": "Utilisateur introuvable. Veuillez vérifier vos informations d'identification et réessayer."
   },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
@@ -37,6 +43,20 @@
   "home": {
     "title": "Accueil"
   },
+  "setup": {
+    "complete-profile-cta": "Oui ! Entrez dans le Jour de la Croissance !",
+    "credit-card-placeholder": "Carte de crédit",
+    "email-placeholder": "Adresse e-mail",
+    "free-trail-cta": "Commencer l'essai gratuit",
+    "logoutCta": "Déconnexion",
+    "name-placeholder": "Nom complet",
+    "password-placeholder": "Créer un mot de passe",
+    "phone-number-placeholder": "Numéro de téléphone",
+    "step-2-subtitle": "Joignez-vous à l'adhésion mondiale #1 pour votre croissance personnelle et votre réussite !",
+    "step-2-title": "Étape 2",
+    "step-3-subtitle": "Complétez maintenant votre profil pour accéder à l'application et accéder à votre abonnement et à vos bonus !",
+    "step-3-title": "Étape 3"
+  },
   "sign-in": {
     "copyright": "© 2024 Journée de la croissance. Tous droits réservés.",
     "email-placeholder": "Adresse e-mail",
@@ -60,10 +80,11 @@
     "spam-warning": "Vous êtes à deux pas d'une croissance extraordinaire dans votre vie. Se désabonner à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre politique de <1>confidentialité</1>."
   },
   "validations": {
-    "characterLength": "Doit contenir {length} caractères",
-    "invalidEmail": "Devrais être une adresse e-mail valide",
-    "invalidPassword": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez un mélange de lettres majuscules et minuscules, de chiffres et de symboles.",
-    "passwordMatch": "Les mots de passe que vous avez saisis ne correspondent pas",
+    "character-length": "Doit contenir {length} caractères",
+    "invalid-email": "Devrais être une adresse e-mail valide",
+    "invalid-password": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez un mélange de lettres majuscules et minuscules, de chiffres et de symboles.",
+    "invalid-phone-number": "Devrais être un numéro de téléphone valide",
+    "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Requis"
   }
 }

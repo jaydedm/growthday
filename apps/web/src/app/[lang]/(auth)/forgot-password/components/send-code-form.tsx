@@ -27,7 +27,7 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SendCodeFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalidEmail'))
+      .email(i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required')),
   });
   return yupResolver(schema);
@@ -103,10 +103,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               id="send-code-button"
               data-testid="send-code-button"
               type="submit"
-              variant="contained"
               size="large"
               fullWidth
-              sx={{ borderRadius: 6 }}
             >
               <Trans id="forgot-password.send-code-button">Next</Trans>
             </LoadingButton>
@@ -117,7 +115,6 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               variant="text"
               size="large"
               fullWidth
-              sx={{ borderRadius: 6 }}
               href="/sign-in"
               onClick={() => {
                 analytics.track('Click', {

@@ -18,6 +18,16 @@ export function getAuthErrorMessage({
       return i18n.t('auth-errors.too-many-requests-exception');
     case 'UsernameExistsException':
       return i18n.t('auth-errors.account-exists-error');
+    case 'UserNotConfirmedException':
+      return i18n.t('auth-errors.user-not-confirmed-error');
+    case 'UserNotFoundException':
+      return i18n.t('auth-errors.user-not-found-error');
+    case 'ForbiddenException':
+      return i18n.t('auth-errors.forbidden-error');
+    case 'NotAuthorizedException':
+      return i18n.t('auth-errors.not-authorized-error');
+    case 'PasswordResetRequiredException':
+      return i18n.t('auth-errors.password-reset-required-error');
   }
 
   switch (true) {
@@ -27,6 +37,13 @@ export function getAuthErrorMessage({
       return i18n.t('auth-errors.captcha-verification-error');
     case error?.message.includes('ACCOUNT_EXISTS_ERROR'):
       return i18n.t('auth-errors.account-exists-error');
+    case error?.message.includes('Invalid phone number format'):
+      return i18n.t('validations.invalid-phone-number');
+    case error?.message.includes('Invalid email address format'):
+      return i18n.t('validations.invalid-email');
+    case error?.message.includes('Invalid password'):
+    case error?.message.includes('Password did not conform with policy'):
+      return i18n.t('validations.invalid-password');
   }
 
   return defaultMessage;

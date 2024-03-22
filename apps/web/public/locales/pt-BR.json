@@ -8,10 +8,16 @@
     "auto-sign-in-exception": "Falha no login automático. Por favor, faça login manualmente.",
     "captcha-missing-error": "Por favor, preencha o CAPTCHA",
     "captcha-verification-error": "Falha na verificação do CAPTCHA. Por favor, tente novamente!",
+    "forbidden-error": "Acesso negado. Você não tem permissão para fazer essa ação.",
     "incorrect-username-password-error": "Nome de usuário ou senha incorretos.",
     "internal-error-exception": "Ocorreu um erro interno. Tente novamente mais tarde.",
+    "not-authorized-error": "Você não está autorizado. Faça login para continuar.",
+    "password-reset-required-error": "É necessário redefinir a senha. Siga o processo de redefinição de senha.",
+    "profile-complete-error": "Houve um problema ao atualizar seu perfil. Por favor, tente novamente.",
     "signup-error": "Houve um problema ao criar sua conta. Por favor, tente novamente.",
-    "too-many-requests-exception": "Muitos pedidos. Aguarde um pouco antes de tentar novamente."
+    "too-many-requests-exception": "Muitos pedidos. Aguarde um pouco antes de tentar novamente.",
+    "user-not-confirmed-error": "Usuário não confirmado. Verifique seu e-mail para confirmar sua conta.",
+    "user-not-found-error": "Usuário não encontrado. Verifique suas credenciais e tente novamente."
   },
   "error": {
     "something-went-wrong": "Algo deu errado! Por favor, tente novamente."
@@ -37,6 +43,20 @@
   "home": {
     "title": "Início"
   },
+  "setup": {
+    "complete-profile-cta": "Sim! Entre no GrowthDay!",
+    "credit-card-placeholder": "Cartão de crédito",
+    "email-placeholder": "Endereço de e-mail",
+    "free-trail-cta": "Comece o teste gratuito",
+    "logoutCta": "Sair",
+    "name-placeholder": "Nome completo",
+    "password-placeholder": "Criar senha",
+    "phone-number-placeholder": "Número de telefone",
+    "step-2-subtitle": "Junte-se à associação #1 do mundo para crescimento pessoal e sucesso!",
+    "step-2-title": "Etapa 2",
+    "step-3-subtitle": "Agora complete seu perfil para entrar no aplicativo e acessar sua associação e bônus!!",
+    "step-3-title": "Etapa 3"
+  },
   "sign-in": {
     "copyright": "© Dia do Crescimento de 2024. Todos os direitos reservados.",
     "email-placeholder": "Endereço de e-mail",
@@ -60,10 +80,11 @@
     "spam-warning": "Você está a um passo de um crescimento extraordinário em sua vida. Cancele a assinatura a qualquer momento. Ao se registrar, você concorda com nossos <0>termos de uso</0> e <1>política de privacidade</1>."
   },
   "validations": {
-    "characterLength": "Deve ter {length} caracteres",
-    "invalidEmail": "Deve ser um endereço de e-mail válido",
-    "invalidPassword": "Escolha uma senha com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
-    "passwordMatch": "As senhas que você digitou não coincidem",
+    "character-length": "Deve ter {length} caracteres",
+    "invalid-email": "Deve ser um endereço de e-mail válido",
+    "invalid-password": "Escolha uma senha com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
+    "invalid-phone-number": "Deve ser um número de telefone válido",
+    "password-match": "As senhas que você digitou não coincidem",
     "required": "Obrigatório"
   }
 }

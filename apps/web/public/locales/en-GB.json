@@ -8,10 +8,16 @@
     "auto-sign-in-exception": "Automatic sign-in failed. Please sign in manually.",
     "captcha-missing-error": "Please complete the CAPTCHA",
     "captcha-verification-error": "CAPTCHA verification failed. Please try again!",
+    "forbidden-error": "Access denied. You don't have permission to do this action.",
     "incorrect-username-password-error": "Incorrect username or password.",
     "internal-error-exception": "An internal error occurred. Please try again later.",
+    "not-authorized-error": "You are not authorized. Please log in to continue.",
+    "password-reset-required-error": "Password reset required. Please follow the password reset process.",
+    "profile-complete-error": "There was an issue updating your profile. Please try again.",
     "signup-error": "There was an issue creating your account. Please try again.",
-    "too-many-requests-exception": "Too many requests. Please wait a while before before trying again."
+    "too-many-requests-exception": "Too many requests. Please wait a while before before trying again.",
+    "user-not-confirmed-error": "User not confirmed. Please check your email to confirm your account.",
+    "user-not-found-error": "User not found. Please check your credentials and try again."
   },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
@@ -37,6 +43,20 @@
   "home": {
     "title": "Home"
   },
+  "setup": {
+    "complete-profile-cta": "Yes! Enter GrowthDay!",
+    "credit-card-placeholder": "Credit Card",
+    "email-placeholder": "Email Address",
+    "free-trail-cta": "Start Free Trial",
+    "logoutCta": "Logout",
+    "name-placeholder": "Full Name",
+    "password-placeholder": "Create Password",
+    "phone-number-placeholder": "Phone Number",
+    "step-2-subtitle": "Join the world's #1 membership for personal growth and success!",
+    "step-2-title": "Step 2",
+    "step-3-subtitle": "Now complete your profile to enter the app and access your membership and bonuses!!",
+    "step-3-title": "Step 3"
+  },
   "sign-in": {
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
@@ -60,10 +80,11 @@
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },
   "validations": {
-    "characterLength": "Should be {length} characters",
-    "invalidEmail": "Should be a valid email address",
-    "invalidPassword": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
-    "passwordMatch": "The passwords you entered don't match",
+    "character-length": "Should be {length} characters",
+    "invalid-email": "Should be a valid email address",
+    "invalid-password": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
+    "invalid-phone-number": "Should be a valid phone number",
+    "password-match": "The passwords you entered don't match",
     "required": "Required"
   }
 }

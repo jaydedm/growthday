@@ -41,19 +41,19 @@ function validationSchemaResolver(i18n: I18n) {
     .shape({
       confirmationCode: yup
         .string()
-        .length(6, i18n.t('validations.characterLength', { length: 6 }))
+        .length(6, i18n.t('validations.character-length', { length: 6 }))
         .required(i18n.t('validations.required')),
       newPassword: yup
         .string()
         .required(i18n.t('validations.required'))
         .matches(
           /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
-          i18n.t('validations.invalidPassword')
+          i18n.t('validations.invalid-password')
         ),
       confirmNewPassword: yup
         .string()
         .required(i18n.t('validations.required'))
-        .oneOf([yup.ref('newPassword')], i18n.t('validations.passwordMatch')),
+        .oneOf([yup.ref('newPassword')], i18n.t('validations.password-match')),
     });
   return yupResolver(schema);
 }
@@ -204,10 +204,8 @@ export function ConfirmResetPasswordForm({
             id="submit-code-button"
             data-testid="submit-code-button"
             type="submit"
-            variant="contained"
             size="large"
             fullWidth
-            sx={{ borderRadius: 6 }}
           >
             <Trans id="forgot-password.submit-code-button">Submit</Trans>
           </LoadingButton>

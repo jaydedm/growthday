@@ -18,7 +18,7 @@ test.describe('User Signup Flow', () => {
     await page.goto('/sign-up');
     await page.getByPlaceholder('Email Address').fill(userData.email);
     await page.getByTestId('sign-up-button').click();
-    await expect(page.getByTestId('home-title')).toBeVisible();
+    await page.waitForURL('/plan');
   });
 
   test('sign-up with missing email shows error', async ({ page }) => {

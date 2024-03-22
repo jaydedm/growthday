@@ -1,11 +1,19 @@
 'use client';
 
 import { LinkBehaviour } from '@/components/link-behaviour';
-import { createTheme } from '@mui/material/styles';
+import { PaletteMode, Theme } from '@mui/material';
+import { createTheme, ThemeOptions } from '@mui/material/styles';
+import { deepmerge } from '@mui/utils';
 
-export const theme = createTheme({
+import defaultShadows, { Shadows } from '@mui/material/styles/shadows';
+
+const shadows = [...defaultShadows] as Shadows;
+shadows[1] = '0 0 8px #0000000a';
+shadows[2] =
+  'rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px';
+
+const baseThemeOptions: ThemeOptions = {
   palette: {
-    mode: 'light',
     primary: {
       main: '#0077F7',
       contrastText: '#fff',
@@ -15,11 +23,11 @@ export const theme = createTheme({
       contrastText: '#fff',
     },
     success: {
-      main: '#158551',
+      main: '#40C85E',
       contrastText: '#fff',
     },
     error: {
-      main: '#E0121F',
+      main: '#E63E46',
       contrastText: '#fff',
     },
     warning: {
@@ -27,6 +35,7 @@ export const theme = createTheme({
       contrastText: '#fff',
     },
   },
+  shadows,
   shape: {
     borderRadius: 6,
   },
@@ -56,5 +65,51 @@ export const theme = createTheme({
         LinkComponent: LinkBehaviour,
       },
     },
+    MuiButton: {
+      defaultProps: {
+        variant: 'contained',
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: 24,
+        },
+      },
+    },
+    MuiLoadingButton: {
+      defaultProps: {
+        variant: 'contained',
+      },
+    },
+    MuiListItemIcon: {
+      styleOverrides: {
+        root: {
+          minWidth: 40,
+        },
+      },
+    },
   },
-});
+};
+
+export const lightTheme = createTheme(
+  deepmerge(baseThemeOptions, {
+    palette: {
+      mode: 'light',
+      background: {
+        default: '#F5F5F7',
+      },
+    },
+  })
+);
+
+export const darkTheme = createTheme(
+  deepmerge(baseThemeOptions, {
+    palette: {
+      mode: 'dark',
+    },
+  })
+);
+
+export const themeMap: Record<PaletteMode, Theme> = {
+  light: lightTheme,
+  dark: darkTheme,
+};

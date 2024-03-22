@@ -34,14 +34,14 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SignInFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalidEmail'))
+      .email(i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required')),
     password: yup
       .string()
       .required(i18n.t('validations.required'))
       .matches(
         /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
-        i18n.t('validations.invalidPassword')
+        i18n.t('validations.invalid-password')
       ),
   });
   return yupResolver(schema);
@@ -144,7 +144,7 @@ export function SignInForm() {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',
                   type: 'BUTTON',
-                  name: 'Start your free trial'
+                  name: 'Start your free trial',
                 });
               }}
             >
@@ -192,7 +192,7 @@ export function SignInForm() {
                 analytics.track('Click', {
                   element_id: 'forgot-password-button',
                   type: 'BUTTON',
-                  name: 'Forgot password?'
+                  name: 'Forgot password?',
                 });
               }}
             >
@@ -206,7 +206,6 @@ export function SignInForm() {
             data-testid="sign-in-button"
             loading={formContext.formState.isSubmitting}
             type="submit"
-            variant="contained"
             size="large"
             fullWidth
             sx={{ borderRadius: 6 }}
@@ -234,7 +233,6 @@ export function SignInForm() {
             fullWidth
             startIcon={<GoogleLogo />}
             sx={{
-              borderRadius: 6,
               borderColor: 'action.disabled',
               color: 'text.primary',
             }}
@@ -253,7 +251,6 @@ export function SignInForm() {
             fullWidth
             startIcon={<FacebookLogo />}
             sx={{
-              borderRadius: 6,
               borderColor: 'action.disabled',
               color: 'text.primary',
             }}
