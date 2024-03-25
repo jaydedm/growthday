@@ -86,5 +86,9 @@
     "invalid-phone-number": "Should be a valid phone number",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
+  },
+  "top-nav": {
+    "sign-in": "Sign In",
+    "sign-out": "Sign Out"
   }
 }

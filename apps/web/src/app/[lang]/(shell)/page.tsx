@@ -1,10 +1,6 @@
 import HomePage from './components/home-page';
 
-export default async function Home({
-  params: { lang },
-}: {
-  params: { lang: string };
-}) {
+export default async function Home() {
   return (
     <main>
       <HomePage />

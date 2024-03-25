@@ -7,7 +7,7 @@ import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import { signInWithRedirect, signIn, getCurrentUser } from 'aws-amplify/auth';
+import { signInWithRedirect, signIn as amplifySignIn, getCurrentUser } from 'aws-amplify/auth';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -24,6 +24,7 @@ import {
   useForm,
 } from 'react-hook-form-mui';
 import * as yup from 'yup';
+import { useAuthStore } from '@/stores/use-auth-store';
 
 type SignInFormInput = {
   email: string;
@@ -48,6 +49,7 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 export function SignInForm() {
+  const { signIn } = useAuthStore();
   const router = useRouter();
   const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
     useSnackbarStore();
@@ -69,7 +71,7 @@ export function SignInForm() {
         name: 'Log in',
       });
       setIsOpenSnackbar(false);
-      const { isSignedIn } = await signIn({
+      const { isSignedIn } = await amplifySignIn({
         username: data.email,
         password: data.password,
         options: {
@@ -78,8 +80,9 @@ export function SignInForm() {
       });
 
       if (isSignedIn) {
-        const { userId } = await getCurrentUser();
-        analytics.identify(userId, { email: data.email });
+        const authUser = await getCurrentUser();
+        signIn(authUser);
+        analytics.identify(authUser.userId, { email: data.email });
         router.push('/');
       } else {
         throw new Error('login failed');

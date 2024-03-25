@@ -10,6 +10,8 @@ import { Amplify } from 'aws-amplify';
 import config from '@/amplifyconfiguration.json';
 import AppSnackbar from '@/components/app-snackbar';
 import { initializeRudderStack } from '@/utils/initialize-rudderstack';
+import { fetchAuthSession, getCurrentUser } from 'aws-amplify/auth';
+import { useAuthStore } from '@/stores/use-auth-store';
 
 Amplify.configure(config, { ssr: true });
 
@@ -23,11 +25,23 @@ export function Providers({
     dataPlaneURL?: string;
   };
 }) {
+  const { signIn } = useAuthStore();
   useAnalyticsPageView();
 
   useEffect(() => {
     void initializeRudderStack(rudderStackProps);
   }, [rudderStackProps]);
+
+  useEffect(() => {
+    const initialize = async () => {
+      const authSession = await fetchAuthSession();
+      if (authSession.tokens) {
+        const user = await getCurrentUser();
+        signIn(user);
+      }
+    }
+    initialize().catch(e => console.log(e));
+  }, [])
 
   return (
     <AppRouterCacheProvider>

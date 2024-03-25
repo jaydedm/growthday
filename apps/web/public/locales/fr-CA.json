@@ -86,5 +86,9 @@
     "invalid-phone-number": "Devrais être un numéro de téléphone valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Requis"
+  },
+  "top-nav": {
+    "sign-in": "Se connecter",
+    "sign-out": "Se déconnecter"
   }
 }
