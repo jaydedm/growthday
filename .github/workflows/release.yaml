@@ -128,6 +128,8 @@ jobs:
         run: |
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
           echo "APP_STORE_KEY_PATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
+      - name: Set latest build number
+        run: agvtool new-version ${{vars.TESTFLIGHT_BUILD_NUMBER}}
       - name: Fastlane Release
         run: bundle exec fastlane release
         env:
@@ -139,3 +141,14 @@ jobs:
           CI: '1'
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
+      - name: Update Build Number Variable
+        run: |
+          set -e
+          VERSION=$(agvtool what-version -terse)
+          curl -L \
+            -X PATCH \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{secrets.IOS_PIPELINE_GITHUB_TOKEN}}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            ${{vars.GITHUB_API_URL}}/repos/${{vars.GITHUB_REPOSITORY}}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
+            -d "{\"name\":\"TESTFLIGHT_BUILD_NUMBER\",\"value\":\"${VERSION}\"}"
