@@ -71,6 +71,9 @@
 		52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */; };
 		52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B9C2B63129900530B76 /* AVPlayerView.swift */; };
 		52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */; };
+		52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */; };
+		52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */; };
+		52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -141,6 +144,9 @@
 		52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRotationModifier.swift; sourceTree = "<group>"; };
 		52CC8B9C2B63129900530B76 /* AVPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AVPlayerView.swift; sourceTree = "<group>"; };
 		52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonModifier.swift; sourceTree = "<group>"; };
+		52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordScreen.swift; sourceTree = "<group>"; };
+		52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
+		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -344,6 +350,9 @@
 				52B1D29D2B4764DD0021E93F /* SignInScreen.swift */,
 				52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */,
 				5269439E2B4F09C900F83856 /* WelcomeScreen.swift */,
+				52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */,
+				52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */,
+				52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -529,6 +538,7 @@
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
+				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
 				52CC8B922B5F040600530B76 /* SearchStack.swift in Sources */,
@@ -545,6 +555,7 @@
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
 				52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
@@ -558,6 +569,7 @@
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
+				52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */,
 				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
 			);

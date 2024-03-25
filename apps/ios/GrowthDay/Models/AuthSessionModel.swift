@@ -52,6 +52,41 @@ import AWSCognitoAuthPlugin
         }
     }
     
+    func resetPassword(email: String) async {
+        do {
+            let resetResult = try await Amplify.Auth.resetPassword(for: email)
+            switch resetResult.nextStep {
+                case .confirmResetPasswordWithCode(let deliveryDetails, let info):
+                    print("Confirm reset password with code send to - \(deliveryDetails) \(String(describing: info))")
+                case .done:
+                    print("Reset completed")
+            }
+        } catch let error as AuthError {
+            print("Reset password failed with error \(error)")
+        } catch {
+            print("Unexpected error: \(error)")
+        }
+    }
+    
+    func confirmResetPassword(
+        username: String,
+        newPassword: String,
+        confirmationCode: String
+    ) async {
+        do {
+            try await Amplify.Auth.confirmResetPassword(
+                for: username,
+                with: newPassword,
+                confirmationCode: confirmationCode
+            )
+            print("Password reset confirmed")
+        } catch let error as AuthError {
+            print("Reset password failed with error \(error)")
+        } catch {
+            print("Unexpected error: \(error)")
+        }
+    }
+    
     func signOut() async -> () {
         _ = await authService.signOut(options: nil)
         authStatus = .signedOut

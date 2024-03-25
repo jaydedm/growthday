@@ -18,10 +18,12 @@ struct Analytics {
     }
     
     static func track(event: Trackable) {
+        print("Track Event: \(event) \n \n")
         RSClient.sharedInstance().track(event.eventName, properties: event.properties)
     }
     
-    static func screen(screenName: String) {
+    static func screen(_ screenName: String) {
+        print("Screen Event: \(screenName) \n \n")
         RSClient.sharedInstance().screen(screenName)
     }
     

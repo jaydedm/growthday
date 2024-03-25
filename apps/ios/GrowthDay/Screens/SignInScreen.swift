@@ -43,6 +43,7 @@ struct LoginForm: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var shouldShowPassword: Bool = false
+    @Environment(Navigation.self) private var navigation
     
     var body: some View {
         Text("Log In")
@@ -75,7 +76,7 @@ struct LoginForm: View {
             }.padding(.trailing, 16)
         }
         
-        Button(action: {}) {
+        Button(action: { navigation.navigate(screen: .forgotPassword) }) {
             Spacer()
             Text("Forgot Password?").typography(.bodySmall).foregroundStyle(.blue)
         }.padding(.bottom, 24)
