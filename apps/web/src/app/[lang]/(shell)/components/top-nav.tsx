@@ -56,6 +56,7 @@ export function TopNav() {
           <Box sx={{ flexGrow: 1 }} />
           {!isSignedIn ? (
             <Button
+              variant="text"
               id="top-nav-sign-in"
               data-testid="top-nav-sign-in"
               color="inherit"
@@ -67,6 +68,7 @@ export function TopNav() {
             </Button>
           ) : (
             <Button
+              variant="text"
               id="top-nav-sign-out"
               data-testid="top-nav-sign-out"
               color="inherit"
