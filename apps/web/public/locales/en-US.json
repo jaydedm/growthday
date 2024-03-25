@@ -43,6 +43,9 @@
   "home": {
     "title": "Home"
   },
+  "left-nav": {
+    "home": "Home"
+  },
   "setup": {
     "complete-profile-cta": "Yes! Enter GrowthDay!",
     "credit-card-placeholder": "Credit Card",

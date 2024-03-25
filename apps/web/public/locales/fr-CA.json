@@ -90,5 +90,8 @@
   "top-nav": {
     "sign-in": "Se connecter",
     "sign-out": "Se déconnecter"
+  },
+  "left-nav": {
+    "home": "Accueil"
   }
 }

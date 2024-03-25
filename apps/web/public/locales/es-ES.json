@@ -90,5 +90,8 @@
   "top-nav": {
     "sign-in": "Iniciar sesión",
     "sign-out": "Cerrar sesión"
+  },
+  "left-nav": {
+    "home": "Inicio"
   }
 }

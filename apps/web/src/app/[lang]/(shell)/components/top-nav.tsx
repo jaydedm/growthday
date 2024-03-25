@@ -1,23 +1,33 @@
 'use client';
 
+import { useState } from 'react';
 import { signOut as amplifySignOut } from 'aws-amplify/auth';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
 import Button from '@mui/material/Button';
+import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
+import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { useAuthStore } from '@/stores/use-auth-store';
 import { useRouter } from 'next/navigation';
 import { Trans } from '@lingui/react';
+import { LinkList } from './link-list';
 
 export function TopNav() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const router = useRouter();
   const { isSignedIn, signOut } = useAuthStore();
+  
+  const DrawerList = (
+    <Box sx={{ width: 225 }} role="presentation" onClick={() => setDrawerOpen((prev) => !prev)}>
+      <LinkList />
+    </Box>
+  );
 
   return (
-    <Box>
+    <>
       <AppBar
         id="top-nav"
         data-testid="top-nav"
@@ -37,6 +47,7 @@ export function TopNav() {
                 sm: 'none'
               }
             }}
+            onClick={() => setDrawerOpen((prev) => !prev)}
           >
             <MenuIcon />
           </IconButton>
@@ -84,6 +95,14 @@ export function TopNav() {
           )}
         </Toolbar>
       </AppBar>
-    </Box>
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        sx={{ marginTop: '60px', display: { sx: 'flex', sm: 'none' } }}
+      >
+        <Toolbar />
+        {DrawerList}
+      </Drawer>
+    </>
   )
 }

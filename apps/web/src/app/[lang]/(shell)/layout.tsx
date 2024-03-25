@@ -1,11 +1,16 @@
 import { ReactNode } from 'react';
+import Box from '@mui/material/Box';
 import { TopNav } from './components/top-nav';
+import { LeftNav } from './components/left-nav';
 
 export default async function ShellLayout({ children }: { children: ReactNode}) {
   return (
     <>
       <TopNav />
-      {children}
+      <LeftNav />
+      <Box sx={{ pl: { xs: '0px', sm: '225px' }}}>
+        {children}
+      </Box>
     </>
   );
 }
