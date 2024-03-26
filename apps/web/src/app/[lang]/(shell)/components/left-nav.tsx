@@ -9,7 +9,7 @@ export function LeftNav() {
     <Paper
       data-testid="left-nav"
       sx={{
-        width: '225px',
+        width: '200px',
         minHeight: '100vh',
         borderRadius: '0px',
         p: 0,

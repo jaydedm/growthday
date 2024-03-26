@@ -8,7 +8,7 @@ export default async function ShellLayout({ children }: { children: ReactNode}) 
     <>
       <TopNav />
       <LeftNav />
-      <Box sx={{ pl: { xs: '0px', sm: '225px' }}}>
+      <Box sx={{ pl: { xs: '0px', sm: '200px' }}}>
         {children}
       </Box>
     </>

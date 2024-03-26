@@ -21,7 +21,7 @@ export function TopNav() {
   const { isSignedIn, signOut } = useAuthStore();
   
   const DrawerList = (
-    <Box sx={{ width: 225 }} role="presentation" onClick={() => setDrawerOpen((prev) => !prev)}>
+    <Box sx={{ width: 200 }} role="presentation" onClick={() => setDrawerOpen((prev) => !prev)}>
       <LinkList />
     </Box>
   );
