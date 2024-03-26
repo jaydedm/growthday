@@ -4,7 +4,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
 import { signInWithRedirect, signIn as amplifySignIn, getCurrentUser, confirmSignIn } from 'aws-amplify/auth';
