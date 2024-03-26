@@ -150,5 +150,5 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${{secrets.IOS_PIPELINE_GITHUB_TOKEN}}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            ${{vars.GITHUB_API_URL}}/repos/${{vars.GITHUB_REPOSITORY}}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
+            ${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
             -d "{\"name\":\"TESTFLIGHT_BUILD_NUMBER\",\"value\":\"${VERSION}\"}"
