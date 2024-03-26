@@ -32,6 +32,7 @@ class MainApplication : Application() {
     }
 
     // TODO: Write key and data plane URL to be fetched from Statsig
+    // TODO: Send errors to Datadog if rudderstack fails to initialize
     private fun initializeAnalytics() {
         try {
             analytics = RudderClient.getInstance(

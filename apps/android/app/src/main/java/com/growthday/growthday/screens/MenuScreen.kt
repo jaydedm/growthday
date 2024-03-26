@@ -27,6 +27,7 @@ fun MenuScreen() {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val authSession = LocalAuthSession.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()

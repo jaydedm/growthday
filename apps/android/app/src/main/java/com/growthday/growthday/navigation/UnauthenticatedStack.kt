@@ -1,5 +1,6 @@
 package com.growthday.growthday.navigation
 
+import android.os.Bundle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
@@ -38,6 +39,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -50,6 +53,7 @@ import com.growthday.growthday.screens.ResetPasswordScreen
 import com.growthday.growthday.screens.SignInScreen
 import com.growthday.growthday.screens.SignUpScreen
 import com.growthday.growthday.screens.WelcomeScreen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.TestTags
 
 data class ForgotPasswordState(
@@ -60,6 +64,9 @@ data class ForgotPasswordState(
 
 val LocalForgotPasswordState = compositionLocalOf { ForgotPasswordState() }
 val LocalLogoOffset = compositionLocalOf<MutableState<Dp>> { error("No logo offset provided") }
+val LocalUnauthNavController =
+    compositionLocalOf<NavHostController> { error("No Unauthenticated Nav Controller provided") }
+
 
 /**
  * Builds content that should be displayed to an unauthenticated user.
@@ -68,10 +75,17 @@ val LocalLogoOffset = compositionLocalOf<MutableState<Dp>> { error("No logo offs
 @Composable
 fun UnauthenticatedStack() {
     val navController = rememberNavController()
+
+    navController.addOnDestinationChangedListener { _: NavController,
+                                                    navDestination: NavDestination,
+                                                    _: Bundle? ->
+        navDestination.route?.let { AnalyticsService.screen(it) }
+    }
+
     CompositionLocalProvider(
         LocalUnauthNavController provides navController,
         LocalForgotPasswordState provides remember { ForgotPasswordState() },
-        LocalLogoOffset provides remember { mutableStateOf(0.dp) }
+        LocalLogoOffset provides remember { mutableStateOf(0.dp) },
     ) {
         Scaffold(
             topBar = { UnauthenticatedAppBar() }
@@ -175,6 +189,3 @@ private fun GrowthDayLogo() {
         contentDescription = stringResource(R.string.logo_content_description),
     )
 }
-
-val LocalUnauthNavController =
-    compositionLocalOf<NavHostController> { error("No Unauthenticated Nav Controller provided") }

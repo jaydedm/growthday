@@ -58,11 +58,13 @@ import kotlinx.coroutines.launch
 @Composable
 fun WelcomeScreen() {
     val logoVerticalOffset = LocalLogoOffset.current
+
     LaunchedEffect(Unit) {
         if (logoVerticalOffset.value != 0.dp) {
             logoVerticalOffset.value = 0.dp
         }
     }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -225,16 +227,16 @@ private fun PickPlanButton() {
                 .testTag(TestTags.Buttons.PICK_PLAN),
             type = ButtonType.Primary,
             onClick = {
+                AnalyticsService.track(
+                    Click(
+                        elementId = TestTags.Buttons.PICK_PLAN,
+                        type = ElementType.BUTTON,
+                        name = context.getString(R.string.pick_your_plan),
+                    )
+                )
                 scope.launch {
                     logoVerticalOffset.value = (-50.dp)
                     navController.navigate(Screen.SignUp.route)
-                    AnalyticsService.track(
-                        Click(
-                            elementId = TestTags.Buttons.PICK_PLAN,
-                            type = ElementType.BUTTON,
-                            name = context.getString(R.string.pick_your_plan),
-                        )
-                    )
                 }
             })
         {
@@ -262,16 +264,16 @@ private fun SignInButton() {
                 .testTag(TestTags.Buttons.SIGN_IN),
             type = ButtonType.Ghost,
             onClick = {
+                AnalyticsService.track(
+                    Click(
+                        elementId = TestTags.Buttons.SIGN_IN,
+                        type = ElementType.BUTTON,
+                        name = context.getString(R.string.sign_in)
+                    )
+                )
                 scope.launch {
                     logoVerticalOffset.value = (-50).dp
                     navController.navigate(Screen.SignIn.route)
-                    AnalyticsService.track(
-                        Click(
-                            elementId = TestTags.Buttons.SIGN_IN,
-                            type = ElementType.BUTTON,
-                            name = context.getString(R.string.sign_in)
-                        )
-                    )
                 }
             })
         {

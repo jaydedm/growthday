@@ -1,5 +1,6 @@
 package com.growthday.growthday.navigation
 
+import android.os.Bundle
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -20,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -34,6 +36,7 @@ import com.growthday.growthday.screens.JournalScreen
 import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.MenuScreen
 import com.growthday.growthday.screens.SearchScreen
+import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.TestTags
 
 /**
@@ -43,13 +46,17 @@ import com.growthday.growthday.utils.TestTags
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
+
+    navController.addOnDestinationChangedListener { _: NavController,
+                                                    navDestination: NavDestination,
+                                                    _: Bundle? ->
+        navDestination.route?.let { AnalyticsService.screen(it) }
+    }
 
     Scaffold(
         modifier = Modifier.testTag(TestTags.Nav.AUTH_STACK),
         topBar = { TopBar() }, // Update TopBar if needed
-        bottomBar = { BottomBar(currentDestination, navController) }
+        bottomBar = { BottomBar(navController) }
     ) {
         NavHost(
             modifier = Modifier.padding(it),
@@ -61,7 +68,6 @@ fun AuthenticatedStack() {
             composable(Screen.Journal.route) { JournalScreen() }
             composable(Screen.Search.route) { SearchScreen() }
             composable(Screen.Menu.route) { MenuScreen() }
-            // Add other composables as needed
         }
     }
 }
@@ -83,9 +89,10 @@ fun TopBar() {
 
 @Composable
 fun BottomBar(
-    currentDestination: NavDestination?,
     navController: NavHostController
 ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
     val bottomNavDestinations = listOf(
         Screen.Dashboard,
         Screen.Journal,

@@ -12,9 +12,12 @@ import com.growthday.growthday.MockWithThemeAndProviders
 import com.growthday.growthday.navigation.LocalLogoOffset
 import com.growthday.growthday.navigation.LocalUnauthNavController
 import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.services.analytics.ElementVisible
 import com.growthday.growthday.services.analytics.InteractionType
 import com.growthday.growthday.services.analytics.Scroll
 import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.kebabToTitleCase
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -39,6 +42,27 @@ class WelcomeScreenTest {
     @After
     fun tearDown() {
         unmockkObject(AnalyticsService)
+    }
+
+    @Test
+    fun carouselCard_ElementVisibleEventIsTriggered() {
+        // Arrange
+        composeTestRule.setContent {
+            MockWelcomeScreen()
+        }
+
+        // Assert
+        coVerify(exactly = 1) {
+            AnalyticsService.track(
+                ElementVisible(
+                    elementId = "carousel-card-0",
+                    type = ElementType.CARD,
+                    parentId = TestTags.Carousels.WELCOME,
+                    parentName = TestTags.Carousels.WELCOME.kebabToTitleCase(),
+                    name = "Legendary Coaches and Speakers at Your Fingertips"
+                )
+            )
+        }
     }
 
     @Test

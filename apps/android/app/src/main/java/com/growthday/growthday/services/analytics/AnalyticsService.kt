@@ -2,6 +2,7 @@ package com.growthday.growthday.services.analytics
 
 import com.growthday.growthday.MainApplication
 import com.rudderstack.android.sdk.core.RudderClient
+import com.rudderstack.android.sdk.core.RudderTraits
 
 object AnalyticsService {
     private var analytics: RudderClient = MainApplication.analytics
@@ -11,6 +12,7 @@ object AnalyticsService {
     }
 
     fun screen(screenName: String) {
+        analytics.identify(RudderTraits().put("Current Screen", screenName))
         analytics.screen(screenName)
     }
 

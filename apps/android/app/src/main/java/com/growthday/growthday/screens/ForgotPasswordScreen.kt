@@ -50,6 +50,10 @@ import kotlinx.coroutines.launch
 fun ForgotPasswordScreen() {
     val unauthNavController = LocalUnauthNavController.current
 
+//    LaunchedEffect(Unit) {
+//        AnalyticsService.screen(Screen.ForgotPassword.route)
+//    }
+
     BackHandler {
         unauthNavController.popBackStack(route = Screen.SignIn.route, inclusive = false)
     }

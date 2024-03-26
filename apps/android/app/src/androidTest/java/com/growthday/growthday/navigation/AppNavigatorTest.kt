@@ -141,7 +141,8 @@ class AppNavigatorTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}menu").performClick()
+        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${Screen.Menu.route}")
+            .performClick()
         composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_OUT).performClick()
         composeTestRule.waitForIdle()
 

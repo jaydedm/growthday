@@ -10,72 +10,72 @@ sealed class Screen(
     @StringRes val labelResId: Int,
 ) {
     data object Welcome : Screen(
-        "welcome",
+        "Welcome Screen",
         R.string.welcome
     )
 
     data object SignIn : Screen(
-        "signIn",
+        "Sign In",
         R.string.sign_in,
     )
 
     data object SignUp : Screen(
-        "signUp",
+        "Sign Up",
         R.string.sign_up,
     )
 
     data object ForgotPassword : Screen(
-        "forgotPassword",
+        "Forgot Password",
         R.string.forgot_password_screen
     )
 
     data object PasswordChangeComplete : Screen(
-        "passwordChangeComplete",
+        "Password Change Complete",
         R.string.password_change_complete
     )
 
     data object ResetPassword : Screen(
-        "resetPassword",
+        "Reset Password",
         R.string.reset_password
     )
 
     data object Dashboard : Screen(
-        "dashboard",
+        "Dashboard",
         R.string.home_label,
     )
 
     data object Journal : Screen(
-        "journal",
+        "Journal",
         R.string.journal_label,
     )
 
     data object Plan : Screen(
-        "plan",
+        "Plan",
         R.string.plans_label,
     )
 
     data object LifeScores : Screen(
-        "lifescores",
+        "Life Scores",
         R.string.life_scores_label,
     )
 
     data object Learn : Screen(
-        "learn",
+        "Learn",
         R.string.learn_label,
     )
 
     data object Challenges : Screen(
-        "challenges",
+        "Challenges",
         R.string.challenges_label,
     )
 
     data object Search : Screen(
-        "search",
+        "Search",
         R.string.search_label
     )
 
     data object Menu : Screen(
-        "menu",
+        "Menu",
         R.string.menu_label
     )
 }
