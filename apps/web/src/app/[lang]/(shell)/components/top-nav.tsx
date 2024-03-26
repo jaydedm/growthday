@@ -11,13 +11,11 @@ import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { useAuthStore } from '@/stores/use-auth-store';
-import { useRouter } from 'next/navigation';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
 
 export function TopNav() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const router = useRouter();
   const { isSignedIn, signOut } = useAuthStore();
   
   const DrawerList = (
@@ -71,7 +69,7 @@ export function TopNav() {
               id="top-nav-sign-in"
               data-testid="top-nav-sign-in"
               color="inherit"
-              onClick={() => router.push('/sign-in')}
+              href="/sign-in"
             >
               <Trans id="top-nav.sign-in">
                 Sign In

@@ -2,14 +2,6 @@ import { render, screen, act } from '@/jest/test-utils';
 import { TopNav } from './top-nav';
 import * as hooks from '@/stores/use-auth-store';
 
-jest.mock('next/navigation', () => ({
-  useRouter() {
-    return {
-      push: () => null
-    };
-  }
-}));
-
 describe('Top Navigation', () => {
 
   afterEach(() => jest.clearAllMocks());

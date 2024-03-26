@@ -30,9 +30,7 @@ export function LinkList() {
       <ListItem sx={{ py: '0', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/'}
-          onClick={() => {
-            router.push('/');
-          }}
+          href="/"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -47,9 +45,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/journal'}
-          onClick={() => {
-            router.push('/journal');
-          }}
+          href="/journal"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -64,9 +60,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/life-scores'}
-          onClick={() => {
-            router.push('/life-scores');
-          }}
+          href="/life-scores"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -81,9 +75,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/plans'}
-          onClick={() => {
-            router.push('/plans');
-          }}
+          href="/plans"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -98,9 +90,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/challenges'}
-          onClick={() => {
-            router.push('/challenges');
-          }}
+          href="/challenges"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -115,9 +105,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/learn'}
-          onClick={() => {
-            router.push('/learn');
-          }}
+          href="/learn"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -132,9 +120,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/community'}
-          onClick={() => {
-            router.push('/community');
-          }}
+          href="/community"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -151,9 +137,7 @@ export function LinkList() {
       <ListItem sx={{ mt: '110px', py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/feedback'}
-          onClick={() => {
-            router.push('/feedback');
-          }}
+          href="/feedback"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>
@@ -168,9 +152,7 @@ export function LinkList() {
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
           selected={pathname === '/settings'}
-          onClick={() => {
-            router.push('/settings');
-          }}
+          href="/settings"
           sx={{ borderRadius: '8px', px: '12px' }}
         >
           <ListItemIcon>

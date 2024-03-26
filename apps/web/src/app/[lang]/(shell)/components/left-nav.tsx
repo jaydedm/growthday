@@ -1,7 +1,6 @@
 'use client';
 
 import Paper from '@mui/material/Paper';
-import Toolbar from '@mui/material/Toolbar';
 import { LinkList } from './link-list';
 
 export function LeftNav() {
