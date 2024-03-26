@@ -19,8 +19,17 @@
     "user-not-confirmed-error": "Usuário não confirmado. Verifique seu e-mail para confirmar sua conta.",
     "user-not-found-error": "Usuário não encontrado. Verifique suas credenciais e tente novamente."
   },
+  "challenges": {
+    "title": "Desafios"
+  },
+  "community": {
+    "title": "Comunidade"
+  },
   "error": {
     "something-went-wrong": "Algo deu errado! Por favor, tente novamente."
+  },
+  "feedback": {
+    "title": "Feedback"
   },
   "forgot-password": {
     "code-placeholder": "Código de 6 dígitos",
@@ -42,6 +51,32 @@
   },
   "home": {
     "title": "Início"
+  },
+  "journal": {
+    "title": "Diário"
+  },
+  "learn": {
+    "title": "Aprenda"
+  },
+  "left-nav": {
+    "challenges": "Desafios",
+    "community": "Comunidade",
+    "feedback": "Feedback",
+    "home": "Início",
+    "journal": "Diário",
+    "learn": "Aprenda",
+    "life-scores": "Pontuações de vida",
+    "plan": "Planejar",
+    "settings": "Configurações"
+  },
+  "life-scores": {
+    "title": "Pontuações de vida"
+  },
+  "plan": {
+    "title": "Planejar"
+  },
+  "settings": {
+    "title": "Configurações"
   },
   "setup": {
     "complete-profile-cta": "Sim! Entre no GrowthDay!",
@@ -79,6 +114,10 @@
     "sign-up-button": "Cadastre-se",
     "spam-warning": "Você está a um passo de um crescimento extraordinário em sua vida. Cancele a assinatura a qualquer momento. Ao se registrar, você concorda com nossos <0>termos de uso</0> e <1>política de privacidade</1>."
   },
+  "top-nav": {
+    "sign-in": "Iniciar sessão",
+    "sign-out": "Sair"
+  },
   "validations": {
     "character-length": "Deve ter {length} caracteres",
     "invalid-email": "Deve ser um endereço de e-mail válido",
@@ -86,12 +125,5 @@
     "invalid-phone-number": "Deve ser um número de telefone válido",
     "password-match": "As senhas que você digitou não coincidem",
     "required": "Obrigatório"
-  },
-  "top-nav": {
-    "sign-in": "Iniciar sessão",
-    "sign-out": "Sair"
-  },
-  "left-nav": {
-    "home": "Início"
   }
 }

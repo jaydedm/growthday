@@ -19,8 +19,17 @@
     "user-not-confirmed-error": "L'utilisateur n'a pas été confirmé. Veuillez vérifier votre courriel pour confirmer votre compte.",
     "user-not-found-error": "Utilisateur introuvable. Veuillez vérifier vos informations d'identification et réessayer."
   },
+  "challenges": {
+    "title": "Défis"
+  },
+  "community": {
+    "title": "Communauté"
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
+  },
+  "feedback": {
+    "title": "Rétroaction"
   },
   "forgot-password": {
     "code-placeholder": "Code à 6 chiffres",
@@ -42,6 +51,32 @@
   },
   "home": {
     "title": "Accueil"
+  },
+  "journal": {
+    "title": "Revue"
+  },
+  "learn": {
+    "title": "Apprendre"
+  },
+  "left-nav": {
+    "challenges": "Défis",
+    "community": "Communauté",
+    "feedback": "Rétroaction",
+    "home": "Accueil",
+    "journal": "Revue",
+    "learn": "Apprendre",
+    "life-scores": "Scores de vie",
+    "plan": "Planifier",
+    "settings": "Réglages"
+  },
+  "life-scores": {
+    "title": "Scores de vie"
+  },
+  "plan": {
+    "title": "Planifier"
+  },
+  "settings": {
+    "title": "Réglages"
   },
   "setup": {
     "complete-profile-cta": "Oui ! Entrez dans le Jour de la Croissance !",
@@ -79,6 +114,10 @@
     "sign-up-button": "S'inscrire",
     "spam-warning": "Vous êtes à deux pas d'une croissance extraordinaire dans votre vie. Se désabonner à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre politique de <1>confidentialité</1>."
   },
+  "top-nav": {
+    "sign-in": "Se connecter",
+    "sign-out": "Se déconnecter"
+  },
   "validations": {
     "character-length": "Doit contenir {length} caractères",
     "invalid-email": "Devrais être une adresse e-mail valide",
@@ -86,12 +125,5 @@
     "invalid-phone-number": "Devrais être un numéro de téléphone valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Requis"
-  },
-  "top-nav": {
-    "sign-in": "Se connecter",
-    "sign-out": "Se déconnecter"
-  },
-  "left-nav": {
-    "home": "Accueil"
   }
 }

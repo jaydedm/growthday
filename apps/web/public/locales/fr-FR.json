@@ -19,8 +19,17 @@
     "user-not-confirmed-error": "Utilisateur non confirmé. Veuillez vérifier vos e-mails pour confirmer votre compte.",
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
+  "challenges": {
+    "title": "Difficultés"
+  },
+  "community": {
+    "title": "Communauté"
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
+  },
+  "feedback": {
+    "title": "Feedback"
   },
   "forgot-password": {
     "code-placeholder": "Code à 6 chiffres",
@@ -42,6 +51,32 @@
   },
   "home": {
     "title": "Accueil"
+  },
+  "journal": {
+    "title": "Journal"
+  },
+  "learn": {
+    "title": "Apprenez"
+  },
+  "left-nav": {
+    "challenges": "Difficultés",
+    "community": "Communauté",
+    "feedback": "Feedback",
+    "home": "Accueil",
+    "journal": "Journal",
+    "learn": "Apprenez",
+    "life-scores": "Scores de vie",
+    "plan": "Planifier",
+    "settings": "Réglages"
+  },
+  "life-scores": {
+    "title": "Scores de vie"
+  },
+  "plan": {
+    "title": "Planifier"
+  },
+  "settings": {
+    "title": "Réglages"
   },
   "setup": {
     "complete-profile-cta": "Oui ! Participez à GrowthDay !",
@@ -79,6 +114,10 @@
     "sign-up-button": "INSCRIVEZ-VOUS",
     "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."
   },
+  "top-nav": {
+    "sign-in": "Connectez-vous",
+    "sign-out": "Déconnectez-vous"
+  },
   "validations": {
     "character-length": "Doit contenir {length} caractères",
     "invalid-email": "Doit être une adresse e-mail valide",
@@ -86,12 +125,5 @@
     "invalid-phone-number": "Doit être un numéro de téléphone valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "top-nav": {
-    "sign-in": "Connectez-vous",
-    "sign-out": "Déconnectez-vous"
-  },
-  "left-nav": {
-    "home": "Accueil"
   }
 }

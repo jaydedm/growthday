@@ -19,8 +19,17 @@
     "user-not-confirmed-error": "Usuario no confirmado. Comprueba tu correo electrónico para confirmar tu cuenta.",
     "user-not-found-error": "No se encontró el usuario. Comprueba tus credenciales e inténtalo de nuevo."
   },
+  "challenges": {
+    "title": "Desafíos"
+  },
+  "community": {
+    "title": "Comunidad"
+  },
   "error": {
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
+  },
+  "feedback": {
+    "title": "Retroalimentación"
   },
   "forgot-password": {
     "code-placeholder": "Código de 6 dígitos",
@@ -42,6 +51,32 @@
   },
   "home": {
     "title": "Inicio"
+  },
+  "journal": {
+    "title": "diario"
+  },
+  "learn": {
+    "title": "Aprenda"
+  },
+  "left-nav": {
+    "challenges": "Desafíos",
+    "community": "Comunidad",
+    "feedback": "Retroalimentación",
+    "home": "Inicio",
+    "journal": "diario",
+    "learn": "Aprenda",
+    "life-scores": "Puntuaciones de vida",
+    "plan": "Planear",
+    "settings": "Ajustes"
+  },
+  "life-scores": {
+    "title": "Puntuaciones de vida"
+  },
+  "plan": {
+    "title": "Planear"
+  },
+  "settings": {
+    "title": "Ajustes"
   },
   "setup": {
     "complete-profile-cta": "¡Sí! ¡Entra en GrowthDay!",
@@ -79,6 +114,10 @@
     "sign-up-button": "Inscríbase",
     "spam-warning": "Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestras <0>condiciones de uso</0> y <1>política de privacidad</1>."
   },
+  "top-nav": {
+    "sign-in": "Iniciar sesión",
+    "sign-out": "Cerrar sesión"
+  },
   "validations": {
     "character-length": "Deben tener {length} caracteres",
     "invalid-email": "Debe ser una dirección de correo electrónico válida",
@@ -86,12 +125,5 @@
     "invalid-phone-number": "Debe ser un número de teléfono válido",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "top-nav": {
-    "sign-in": "Iniciar sesión",
-    "sign-out": "Cerrar sesión"
-  },
-  "left-nav": {
-    "home": "Inicio"
   }
 }

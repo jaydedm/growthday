@@ -19,8 +19,17 @@
     "user-not-confirmed-error": "User not confirmed. Please check your email to confirm your account.",
     "user-not-found-error": "User not found. Please check your credentials and try again."
   },
+  "challenges": {
+    "title": "Challenges"
+  },
+  "community": {
+    "title": "Community"
+  },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
+  },
+  "feedback": {
+    "title": "Feedback"
   },
   "forgot-password": {
     "code-placeholder": "6-digit code",
@@ -42,6 +51,32 @@
   },
   "home": {
     "title": "Home"
+  },
+  "journal": {
+    "title": "Journal"
+  },
+  "learn": {
+    "title": "Learn"
+  },
+  "left-nav": {
+    "challenges": "Challenges",
+    "community": "Community",
+    "feedback": "Feedback",
+    "home": "Home",
+    "journal": "Journal",
+    "learn": "Learn",
+    "life-scores": "Life Scores",
+    "plan": "Plan",
+    "settings": "Settings"
+  },
+  "life-scores": {
+    "title": "Life Scores"
+  },
+  "plan": {
+    "title": "Plan"
+  },
+  "settings": {
+    "title": "Settings"
   },
   "setup": {
     "complete-profile-cta": "Yes! Enter GrowthDay!",
@@ -79,6 +114,10 @@
     "sign-up-button": "Sign Up",
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },
+  "top-nav": {
+    "sign-in": "Sign In",
+    "sign-out": "Sign Out"
+  },
   "validations": {
     "character-length": "Should be {length} characters",
     "invalid-email": "Should be a valid email address",
@@ -86,12 +125,5 @@
     "invalid-phone-number": "Should be a valid phone number",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  },
-  "top-nav": {
-    "sign-in": "Sign In",
-    "sign-out": "Sign Out"
-  },
-  "left-nav": {
-    "home": "Home"
   }
 }
