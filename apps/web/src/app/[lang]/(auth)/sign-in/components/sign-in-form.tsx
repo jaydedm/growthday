@@ -7,7 +7,7 @@ import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import { signInWithRedirect, signIn as amplifySignIn, getCurrentUser } from 'aws-amplify/auth';
+import { signInWithRedirect, signIn as amplifySignIn, getCurrentUser, confirmSignIn } from 'aws-amplify/auth';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -71,13 +71,18 @@ export function SignInForm() {
         name: 'Log in',
       });
       setIsOpenSnackbar(false);
-      const { isSignedIn } = await amplifySignIn({
+      
+      let { isSignedIn, nextStep } = await amplifySignIn({
         username: data.email,
         password: data.password,
         options: {
           authFlowType: 'USER_PASSWORD_AUTH',
         },
       });
+
+      if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
+        isSignedIn = (await confirmSignIn({ challengeResponse: data.password })).isSignedIn;
+      }
 
       if (isSignedIn) {
         const authUser = await getCurrentUser();
