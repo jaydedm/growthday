@@ -33,6 +33,34 @@ struct UnauthenticatedStack: View {
     var code = ""
     var newPassword = ""
     var confirmNewPassword = ""
+    var errorMessage = ""
+    var hasError = false
+    
+    func validateNewPassword() {
+        if (newPassword == "") {
+            withAnimation { hasError = true }
+            errorMessage = "Passwords field is empty"
+            return
+        }
+        
+        if (newPassword != confirmNewPassword) {
+            withAnimation { hasError = true }
+            errorMessage = "Passwords do not match"
+        }
+    }
+    
+    func validateEmail() {
+        if (email == "") {
+            withAnimation { hasError = true }
+            errorMessage = "Please enter an email"
+            return
+        }
+    }
+    
+    func resetValidations() {
+        withAnimation { hasError = false }
+        errorMessage = ""
+    }
 }
 
 @Observable class Navigation {

@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 
 struct ConfirmPasswordScreen: View {
     @Environment(Navigation.self) private var navigation
@@ -7,19 +8,37 @@ struct ConfirmPasswordScreen: View {
     @State private var shouldShowPassword = false
     
     func resetPassword() {
+        forgotPasswordForm.resetValidations()
+        forgotPasswordForm.validateNewPassword()
+        
+        if (forgotPasswordForm.hasError) { return }
+        
         Task {
-            await authSession.confirmResetPassword(
-                username: forgotPasswordForm.email,
-                newPassword: forgotPasswordForm.newPassword,
-                confirmationCode: forgotPasswordForm.code
-            )
-            navigation.navigate(screen: .changePasswordComplete)
+            do {
+                try await authSession.confirmResetPassword(
+                    username: forgotPasswordForm.email,
+                    newPassword: forgotPasswordForm.newPassword,
+                    confirmationCode: forgotPasswordForm.code
+                )
+                
+                navigation.navigate(screen: .changePasswordComplete)
+            } catch let error as AuthError {
+                withAnimation { forgotPasswordForm.hasError = true }
+                forgotPasswordForm.errorMessage = error.errorDescription
+            }
         }
     }
     
     func resendCode() {
+        forgotPasswordForm.resetValidations()
+        
         Task {
-            await authSession.resetPassword(email: forgotPasswordForm.email)
+            do {
+                try await authSession.resetPassword(email: forgotPasswordForm.email)
+            } catch let error as AuthError {
+                withAnimation { forgotPasswordForm.hasError = true }
+                forgotPasswordForm.errorMessage = error.errorDescription
+            }
         }
     }
     
@@ -36,6 +55,12 @@ struct ConfirmPasswordScreen: View {
                 .typography(.bodySmall)
                 .foregroundStyle(.textSecondary)
                 .padding(.bottom, 20)
+            
+            if (forgotPasswordForm.hasError) {
+                Text(forgotPasswordForm.errorMessage)
+                    .typography(.bodySmall)
+                    .foregroundStyle(.red)
+            }
             
             TextField("6 Digit-Code", text: $forgotPasswordForm.code).fieldStyle(.primary)
             

@@ -22,7 +22,7 @@ struct SignUpScreen: View {
                 name: "Sign Up"
             ))
             Task {
-                await authSession.signUp(email: email, password: password)
+                try await authSession.signUp(email: email, password: password)
             }
         }.accessibilityIdentifier(Identifiers.Screens.SignUp.submitButton)
     }

@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 
 struct ForgotPasswordScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
@@ -6,9 +7,23 @@ struct ForgotPasswordScreen: View {
     @Environment(ForgotPasswordForm.self) private var forgotPasswordForm
     
     func handleResetPassword() {
+        forgotPasswordForm.resetValidations()
+        forgotPasswordForm.validateEmail()
+        
         Task {
-            await authSession.resetPassword(email: forgotPasswordForm.email)
-            navigation.navigate(screen: .confirmPassword)
+            do {
+                try await authSession.resetPassword(email: forgotPasswordForm.email)
+                navigation.navigate(screen: .confirmPassword)
+            } catch let error as AuthError {
+                withAnimation { forgotPasswordForm.hasError = true }
+                
+                if (error.errorDescription.starts(with: "Exception migrating user")) {
+                    forgotPasswordForm.errorMessage = "A user with this email address was not found"
+                    return
+                }
+                
+                forgotPasswordForm.errorMessage = error.errorDescription
+            }
         }
     }
     
@@ -25,6 +40,12 @@ struct ForgotPasswordScreen: View {
                 .typography(.bodySmall)
                 .foregroundStyle(.textSecondary)
                 .padding(.bottom, 20)
+            
+            if (forgotPasswordForm.hasError) {
+                Text(forgotPasswordForm.errorMessage)
+                    .typography(.bodySmall)
+                    .foregroundStyle(.red)
+            }
             
             TextField("Email Address", text: $forgotPasswordForm.email)
                 .fieldStyle(.primary)

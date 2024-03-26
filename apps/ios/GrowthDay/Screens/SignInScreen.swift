@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 
 struct SignInScreen: View {
     @Environment(Navigation.self) private var navigation
@@ -40,15 +41,51 @@ struct SignInScreen: View {
 
 struct LoginForm: View {
     @Environment(AuthSessionModel.self) private var authSession
+    @Environment(Navigation.self) private var navigation
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var shouldShowPassword: Bool = false
-    @Environment(Navigation.self) private var navigation
+    @State private var hasError = false
+    @State private var errorMessage = ""
+    
+    func handleSignIn() {
+        withAnimation { hasError = false }
+        errorMessage = ""
+        
+        if (email == "") {
+            withAnimation { hasError = true }
+            errorMessage = "Please enter an email"
+            return
+        }
+        
+        if (password == "") {
+            withAnimation { hasError = true }
+            errorMessage = "Please enter a password"
+            return
+        }
+        
+        if (hasError) { return }
+        
+        Task {
+            do {
+                try await authSession.signIn(email: email, password: password)
+            } catch let error as AuthError {
+                withAnimation { hasError = true }
+                errorMessage = error.errorDescription
+            }
+        }
+    }
     
     var body: some View {
         Text("Log In")
             .typography(.heading2)
             .padding(.bottom, 24)
+        
+        if (hasError) {
+            Text(errorMessage)
+                .typography(.bodySmall)
+                .foregroundStyle(.red)
+        }
         
         TextField("Email", text: $email)
             .fieldStyle(.primary)
@@ -81,11 +118,7 @@ struct LoginForm: View {
             Text("Forgot Password?").typography(.bodySmall).foregroundStyle(.blue)
         }.padding(.bottom, 24)
         
-        Button("Sign In") {
-            Task {
-                await authSession.signIn(email: email, password: password)
-            }
-        }
+        Button("Sign In", action: handleSignIn)
         .buttonStyle(.primary)
         .accessibilityIdentifier(Identifiers.Screens.SignIn.submitButton)
     }

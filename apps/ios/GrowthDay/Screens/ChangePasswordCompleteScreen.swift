@@ -7,7 +7,7 @@ struct ChangePasswordCompleteScreen: View {
     
     func handleContinue() {
         Task {
-            await authSession.signIn(email: forgotPasswordForm.email, password: forgotPasswordForm.newPassword)
+            try await authSession.signIn(email: forgotPasswordForm.email, password: forgotPasswordForm.newPassword)
         }
     }
     
