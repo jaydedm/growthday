@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { signOut as amplifySignOut } from 'aws-amplify/auth';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -13,11 +14,12 @@ import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { useAuthStore } from '@/stores/use-auth-store';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
+import brendonAI from '@/assets/icons/brendon-ai.svg';
 
 export function TopNav() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { isSignedIn, signOut } = useAuthStore();
-  
+
   const DrawerList = (
     <Box sx={{ width: 200 }} role="presentation" onClick={() => setDrawerOpen((prev) => !prev)}>
       <LinkList />
@@ -63,6 +65,16 @@ export function TopNav() {
             }}
           />
           <Box sx={{ flexGrow: 1 }} />
+
+          <IconButton href="/ai/brendon">
+            <Image
+              src={brendonAI}
+              width={46}
+              height={48}
+              alt="Brendon AI"
+            />
+          </IconButton>
+
           {!isSignedIn ? (
             <Button
               variant="text"
