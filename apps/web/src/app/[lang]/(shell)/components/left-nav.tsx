@@ -6,6 +6,7 @@ import { LinkList } from './link-list';
 export function LeftNav() {
   return (
     <Paper
+      id="left-nav"
       data-testid="left-nav"
       sx={{
         width: '200px',

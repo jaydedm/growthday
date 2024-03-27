@@ -1,54 +1,54 @@
 import { render, screen, act } from '@/jest/test-utils';
-import { TopNav } from './top-nav';
+import { AppHeader } from './app-header';
 import * as hooks from '@/stores/use-auth-store';
 
-describe('Top Navigation', () => {
+describe('App Header', () => {
 
   afterEach(() => jest.clearAllMocks());
 
   it('renders', async () => {
     await act(async () => {
-      render(<TopNav />, {
+      render(<AppHeader />, {
         catalog: {
-          'top-nav': {
+          'app-header': {
             'sign-in': 'Sign In',
             'sign-out': 'Sign Out'
           }
         },
       });
     });
-    const topNav = await screen.findByTestId('top-nav');
-    expect(topNav).toBeVisible();
+    const appHeader = await screen.findByTestId('app-header');
+    expect(appHeader).toBeVisible();
   });
 
   it('renders sign in button when signed out', async () => {
     await act(async () => {
-      render(<TopNav />, {
+      render(<AppHeader />, {
         catalog: {
-          'top-nav': {
+          'app-header': {
             'sign-in': 'Sign In',
             'sign-out': 'Sign Out'
           }
         },
       });
     });
-    const signIn = await screen.findByTestId('top-nav-sign-in');
+    const signIn = await screen.findByTestId('nav-sign-in');
     expect(signIn).toBeVisible();
   });
 
   it('renders sign out button when signed in', async () => {
     jest.spyOn(hooks, 'useAuthStore').mockImplementation(() => ({ isSignedIn: true }));
     await act(async () => {
-      render(<TopNav />, {
+      render(<AppHeader />, {
         catalog: {
-          'top-nav': {
+          'app-header': {
             'sign-in': 'Sign In',
             'sign-out': 'Sign Out'
           }
         },
       });
     });
-    const signOut = await screen.findByTestId('top-nav-sign-out');
+    const signOut = await screen.findByTestId('nav-sign-out');
     expect(signOut).toBeVisible();
   });
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
@@ -22,16 +22,23 @@ import { NotificationIcon } from '@/assets/icons/notification-icon';
 
 export function LinkList() {
   const pathname = usePathname();
-  const router = useRouter();
   
   return (
     <List sx={{ py: 2, px: 0 }}>
 
       <ListItem sx={{ py: '0', px: '12px' }}>
         <ListItemButton
+          id="nav-home"
           selected={pathname === '/'}
           href="/"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-home',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <HomeIcon />
@@ -44,9 +51,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-journal"
           selected={pathname === '/journal'}
           href="/journal"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-journal',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <JournalIcon />
@@ -59,9 +74,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-life-scores"
           selected={pathname === '/life-scores'}
           href="/life-scores"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-life-scores',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <LifeScoresIcon />
@@ -74,9 +97,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-plan"
           selected={pathname === '/plans'}
           href="/plans"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-plan',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <PlanIcon />
@@ -89,9 +120,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-challenges"
           selected={pathname === '/challenges'}
           href="/challenges"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-challenges',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <ChallengesIcon />
@@ -104,9 +143,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-learn"
           selected={pathname === '/learn'}
           href="/learn"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-learn',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <LearnIcon />
@@ -119,9 +166,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-community"
           selected={pathname === '/community'}
           href="/community"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-community',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <CommunityIcon />
@@ -136,9 +191,17 @@ export function LinkList() {
 
       <ListItem sx={{ mt: '110px', py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-feedback"
           selected={pathname === '/feedback'}
           href="/feedback"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-feedback',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <FeedbackIcon />
@@ -151,9 +214,17 @@ export function LinkList() {
 
       <ListItem sx={{ py: '2px', px: '12px' }}>
         <ListItemButton
+          id="nav-settings"
           selected={pathname === '/settings'}
           href="/settings"
           sx={{ borderRadius: '8px', px: '12px' }}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-settings',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
+          }}
         >
           <ListItemIcon>
             <SettingsIcon />
@@ -168,7 +239,13 @@ export function LinkList() {
 
       <ListItem sx={{ py: '6px', px: '12px' }}>
         <ListItemButton
+          id="nav-notifications"
           onClick={() => {
+            analytics.track('Click', {
+              element_id: 'nav-notifications',
+              parent_id: 'left-nav',
+              type: 'BUTTON'
+            });
             alert('TBD');
           }}
           sx={{ borderRadius: '8px', px: '12px' }}

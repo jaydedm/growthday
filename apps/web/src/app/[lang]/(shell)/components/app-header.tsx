@@ -16,7 +16,7 @@ import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
 import brendonAI from '@/assets/icons/brendon-ai.svg';
 
-export function TopNav() {
+export function AppHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { isSignedIn, signOut } = useAuthStore();
 
@@ -29,14 +29,15 @@ export function TopNav() {
   return (
     <>
       <AppBar
-        id="top-nav"
-        data-testid="top-nav"
+        id="app-header"
+        data-testid="app-header"
         position="sticky"
         color="secondary"
         elevation={0}
       >
         <Toolbar>
           <IconButton
+            id="nav-drawer-toggle"
             size="large"
             edge="start"
             color="inherit"
@@ -47,7 +48,14 @@ export function TopNav() {
                 sm: 'none'
               }
             }}
-            onClick={() => setDrawerOpen((prev) => !prev)}
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'nav-drawer-toggle',
+                parent_id: 'app-header',
+                type: 'BUTTON'
+              });
+              setDrawerOpen((prev) => !prev);
+            }}
           >
             <MenuIcon />
           </IconButton>
@@ -66,7 +74,17 @@ export function TopNav() {
           />
           <Box sx={{ flexGrow: 1 }} />
 
-          <IconButton href="/ai/brendon">
+          <IconButton
+            id="brendon-ai-button"
+            href="/ai/brendon"
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'brendon-ai-button',
+                parent_id: 'app-header',
+                type: 'BUTTON'
+              });
+            }}
+          >
             <Image
               src={brendonAI}
               width={46}
@@ -78,27 +96,39 @@ export function TopNav() {
           {!isSignedIn ? (
             <Button
               variant="text"
-              id="top-nav-sign-in"
-              data-testid="top-nav-sign-in"
+              id="nav-sign-in"
+              data-testid="nav-sign-in"
               color="inherit"
               href="/sign-in"
+              onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'nav-sign-in',
+                  parent_id: 'app-header',
+                  type: 'BUTTON'
+                });
+              }}
             >
-              <Trans id="top-nav.sign-in">
+              <Trans id="app-header.sign-in">
                 Sign In
               </Trans>
             </Button>
           ) : (
             <Button
               variant="text"
-              id="top-nav-sign-out"
-              data-testid="top-nav-sign-out"
+              id="nav-sign-out"
+              data-testid="nav-sign-out"
               color="inherit"
               onClick={async () => {
+                analytics.track('Click', {
+                  element_id: 'nav-sign-out',
+                  parent_id: 'app-header',
+                  type: 'BUTTON'
+                });
                 await amplifySignOut();
                 signOut();
               }}
             >
-              <Trans id="top-nav.sign-out">
+              <Trans id="app-header.sign-out">
                 Sign Out
               </Trans>
             </Button>

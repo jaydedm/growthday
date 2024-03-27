@@ -1,4 +1,8 @@
 {
+  "app-header": {
+    "sign-in": "Sign In",
+    "sign-out": "Sign Out"
+  },
   "app": {
     "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
     "title": "GrowthDay Personal Development"
@@ -66,6 +70,7 @@
     "journal": "Journal",
     "learn": "Learn",
     "life-scores": "Life Scores",
+    "notifications": "Notifications",
     "plan": "Plan",
     "settings": "Settings"
   },
@@ -113,10 +118,6 @@
     "or": "Or",
     "sign-up-button": "Sign Up",
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
-  },
-  "top-nav": {
-    "sign-in": "Sign In",
-    "sign-out": "Sign Out"
   },
   "validations": {
     "character-length": "Should be {length} characters",
