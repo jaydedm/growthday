@@ -40,6 +40,10 @@ struct Identifiers {
             static let submitButton = "sign-in-button"
             static let emailField = "sign-in-email-input"
             static let passwordField = "sign-in-password-input"
+            static let forgotPasswordButton = "forgot-password-button"
+            static let googleSignInButton = "google-sign-in-button"
+            static let facebookSignInButton = "facebook-sign-in-button"
+            static let freeTrialButton = "free-trial-button"
         }
         
         enum SignUp {
@@ -54,6 +58,13 @@ struct Identifiers {
             static let title = "Home"
             static let signOutButton = "sign-out-button"
             static let userIdText = "userIdText"
+        }
+        
+        enum ForgotPassword {
+            static let sendCodeButton = "send-code-button"
+            static let resendCodeButton = "resend-code-button"
+            static let submitCodeButton = "submit-code-button"
+            static let continueToAppButton = "continue-to-app-button"
         }
     }
 }

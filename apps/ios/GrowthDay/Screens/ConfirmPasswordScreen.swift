@@ -21,6 +21,12 @@ struct ConfirmPasswordScreen: View {
                     confirmationCode: forgotPasswordForm.code
                 )
                 
+                Analytics.Track(event: Click(
+                    id: Identifiers.Screens.ForgotPassword.submitCodeButton,
+                    type: .button,
+                    name: "Next"
+                ))
+                
                 navigation.navigate(screen: .changePasswordComplete)
             } catch let error as AuthError {
                 withAnimation { forgotPasswordForm.hasError = true }
@@ -35,6 +41,11 @@ struct ConfirmPasswordScreen: View {
         Task {
             do {
                 try await authSession.resetPassword(email: forgotPasswordForm.email)
+                Analytics.Track(event: Click(
+                    id: Identifiers.Screens.ForgotPassword.resendCodeButton,
+                    type: .button,
+                    name: "Resend Code"
+                ))
             } catch let error as AuthError {
                 withAnimation { forgotPasswordForm.hasError = true }
                 forgotPasswordForm.errorMessage = error.errorDescription

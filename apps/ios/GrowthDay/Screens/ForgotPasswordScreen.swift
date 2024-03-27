@@ -13,6 +13,13 @@ struct ForgotPasswordScreen: View {
         Task {
             do {
                 try await authSession.resetPassword(email: forgotPasswordForm.email)
+                
+                Analytics.Track(event: Click(
+                    id: Identifiers.Screens.ForgotPassword.sendCodeButton,
+                    type: .button,
+                    name: "Next"
+                ))
+                
                 navigation.navigate(screen: .confirmPassword)
             } catch let error as AuthError {
                 withAnimation { forgotPasswordForm.hasError = true }
@@ -51,7 +58,7 @@ struct ForgotPasswordScreen: View {
                 .fieldStyle(.primary)
                 .textInputAutocapitalization(.never)
             
-            Button("Confirm", action: handleResetPassword)
+            Button("Next", action: handleResetPassword)
                 .buttonStyle(.primary)
             
             Spacer()

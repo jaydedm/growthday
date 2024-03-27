@@ -4,6 +4,14 @@ import Amplify
 struct SignInScreen: View {
     @Environment(Navigation.self) private var navigation
     
+    func handleSignUp() {
+        Analytics.track(Click(
+            id: Identifiers.Screens.SignIn.freeTrialButton,
+            type: .button,
+            name: "Start your free trial"
+        ))
+    }
+    
     var body: some View {
         Spacer()
         
@@ -31,7 +39,7 @@ struct SignInScreen: View {
         Spacer()
         
         VStack {
-            Button(action: { /* Entry into Sign Up Flow */ }) {
+            Button(action: handleSignUp) {
                 Text("New to GrowthDay?").typography(.bodySmall).foregroundStyle(.textSecondary)
                 Text("Start your free trial").typography(.bodySmall).foregroundStyle(.blue)
             }
@@ -69,11 +77,25 @@ struct LoginForm: View {
         Task {
             do {
                 try await authSession.signIn(email: email, password: password)
+                Analytics.track(event: Click(
+                    id: Identifiers.Screens.SignIn.submitButton,
+                    type: .button,
+                    name: "Log in"
+                ))
             } catch let error as AuthError {
                 withAnimation { hasError = true }
                 errorMessage = error.errorDescription
             }
         }
+    }
+    
+    func handleForgotPassword() {
+        Analytics.track(event: Click(
+            id: Identifiers.Screens.SignIn.forgotPasswordButton,
+            type: .button,
+            name: "Forgot Password?"
+        ))
+        navigation.navigate(screen: .forgotPassword)
     }
     
     var body: some View {
@@ -113,7 +135,7 @@ struct LoginForm: View {
             }.padding(.trailing, 16)
         }
         
-        Button(action: { navigation.navigate(screen: .forgotPassword) }) {
+        Button(action: handleForgotPassword) {
             Spacer()
             Text("Forgot Password?").typography(.bodySmall).foregroundStyle(.blue)
         }.padding(.bottom, 24)
@@ -151,8 +173,24 @@ struct TextDivider: View {
 }
 
 struct SocialButtons: View {
+    func handleGoogle() {
+        Analytics.track(Click(
+            id: Identifiers.Screens.SignIn.googleSignInButton,
+            type: .button,
+            name: "Continue with Google"
+        ))
+    }
+    
+    func handleFacebook() {
+        Analytics.track(Click(
+            id: Identifiers.Screens.SignIn.facebookSignInButton,
+            type: .button,
+            name: "Continue with Facebook"
+        ))
+    }
+    
     var body: some View {
-        Button(action: { /* Social Login with Google */ }) {
+        Button(action: handleGoogle) {
             HStack {
                 Image("GoogleLogo")
                     .frame(width: 20, height: 20)
@@ -162,7 +200,7 @@ struct SocialButtons: View {
         }
         .buttonStyle(.secondary)
         
-        Button(action: { /* Social Login with Facebook */ }) {
+        Button(action: handleFacebook) {
             HStack {
                 Image("FacebookLogo")
                     .frame(width: 20, height: 20)

@@ -8,6 +8,11 @@ struct ChangePasswordCompleteScreen: View {
     func handleContinue() {
         Task {
             try await authSession.signIn(email: forgotPasswordForm.email, password: forgotPasswordForm.newPassword)
+            Analytics.Track(event: Click(
+                id: Identifiers.Screens.ForgotPassword.continueToAppButton,
+                type: .button,
+                name: "Continue to App"
+            ))
         }
     }
     
@@ -20,7 +25,7 @@ struct ChangePasswordCompleteScreen: View {
                 .padding(.bottom, 24)
                 .multilineTextAlignment(.center)
             
-            Button("Continue To App", action: handleContinue)
+            Button("Continue to App", action: handleContinue)
                 .buttonStyle(.primary)
         }
         .padding([.leading, .trailing], 24)
