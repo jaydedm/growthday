@@ -67,6 +67,9 @@ enum MediaType {
   DAILYFIRE
   REPLAY
   FEATURED_VIDEO
+  COURSE_LESSON
+  COURSE_CHAPTER
+  COURSE
 }
 
 enum MediaVisibility {
@@ -98,7 +101,7 @@ type Asset
   locator: String!
   title: String
   assetType: AssetType
-  mediaID: ID! @index(name: "byMedia")
+  mediaId: ID! @index(name: "byMedia")
 }
 
 enum AssetType {

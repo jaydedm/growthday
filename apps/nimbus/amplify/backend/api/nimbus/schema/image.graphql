@@ -15,7 +15,6 @@ type Image
   imageType: ImageType!
   url: AWSURL!
   width: Int
-  mediaID: ID! @index(name: "byMedia")
 }
 
 enum ImageType {

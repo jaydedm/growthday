@@ -14,7 +14,7 @@ type Comment
   likes: [UserProfile] @hasMany
   replies: [Comment] @hasMany
   commentVisibility: CommentVisibility
-  mediaID: ID! @index(name: "byMedia")
+  mediaId: ID! @index(name: "byMedia")
   owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
 }
 

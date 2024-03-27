@@ -6,7 +6,7 @@ type CarouselCard
   title: String
   order: Int!
   description: String
-  Image: Image @hasOne
+  image: Image @hasOne
 }
 
 enum CarouselCardType {
