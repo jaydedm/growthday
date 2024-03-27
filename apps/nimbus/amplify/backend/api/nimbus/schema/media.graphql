@@ -24,7 +24,7 @@ type Media
   mediaVisibility: MediaVisibility
   shareContent: Share @hasOne
   playbackContents: [Asset] @hasMany(indexName: "byMedia", fields: ["id"])
-  images: [Image] @hasMany(indexName: "byMedia", fields: ["id"])
+  images: [Image] @hasMany
   tags: [ContentTag] @manyToMany(relationName: "MediaContentTag")
   comments: [Comment] @hasMany(indexName: "byMedia", fields: ["id"])
   childRelationships: MediaRelationships @hasOne
