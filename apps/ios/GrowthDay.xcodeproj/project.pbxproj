@@ -49,8 +49,8 @@
 		5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439A2B4F077900F83856 /* AuthenticatedStack.swift */; };
 		5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */; };
 		5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439E2B4F09C900F83856 /* WelcomeScreen.swift */; };
+		527405962BB371EB00E1AEE9 /* Rudder in Frameworks */ = {isa = PBXBuildFile; productRef = 527405952BB371EB00E1AEE9 /* Rudder */; };
 		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
-		528E434E2BAC784C00A9207D /* Rudder in Frameworks */ = {isa = PBXBuildFile; productRef = 528E434D2BAC784C00A9207D /* Rudder */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
 		52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */; };
@@ -160,7 +160,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				528E434E2BAC784C00A9207D /* Rudder in Frameworks */,
+				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
@@ -406,7 +406,7 @@
 				52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */,
 				52B1D2952B46F7590021E93F /* AWSDataStorePlugin */,
 				52B1D2972B46F7590021E93F /* AWSLocationGeoPlugin */,
-				528E434D2BAC784C00A9207D /* Rudder */,
+				527405952BB371EB00E1AEE9 /* Rudder */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -482,7 +482,7 @@
 			mainGroup = 5229A6802B3B35DE005FE8B4;
 			packageReferences = (
 				52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */,
-				528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */,
+				527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -980,12 +980,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
+		527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rudderlabs/rudder-sdk-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.4.3;
+				minimumVersion = 1.8.0;
 			};
 		};
 		52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */ = {
@@ -999,9 +999,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		528E434D2BAC784C00A9207D /* Rudder */ = {
+		527405952BB371EB00E1AEE9 /* Rudder */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 528E434C2BAC784C00A9207D /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
+			package = 527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
 			productName = Rudder;
 		};
 		52B1D28F2B46F7590021E93F /* AWSAPIPlugin */ = {

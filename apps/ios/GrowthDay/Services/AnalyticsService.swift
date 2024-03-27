@@ -8,30 +8,29 @@ struct Analytics {
         let writeKey = ProcessInfo.processInfo.environment["ANALYTICS_WRITE_KEY"] ?? ""
         
         // TODO: Send Errors to Datadog if the RudderSDK fails to initialize
+        let builder: RSConfigBuilder = RSConfigBuilder()
+            .withDataPlaneUrl(dataPlaneUrl)
         
-        let config: RSConfig = RSConfig(writeKey: writeKey).dataPlaneURL(dataPlaneUrl)
-        RSClient.sharedInstance().configure(with: config)
+        RSClient.getInstance(writeKey, config: builder.build())
+
     }
     
     static func track(event: Trackable) {
-        let tale = Tale(name: event.eventName, properties: event.properties)
-        Tattle.instance.tell(tale)
-        RSClient.sharedInstance().track(event.eventName, properties: event.properties)
+        print("Track Event: \(event) \n \n")
+        RSClient.sharedInstance()?.track(event.eventName, properties: event.properties)
     }
     
     static func screen(_ screenName: String) {
-        let tale = Tale(name: "Loaded Screen: \(screenName)")
-        Tattle.instance.tell(tale)
-        let tales = Tattle.instance.getTales()
-        RSClient.sharedInstance().screen(screenName)
+        print("Screen Event: \(screenName) \n \n")
+        RSClient.sharedInstance()?.screen(screenName)
     }
     
     static func identify(userId: String) {
-        RSClient.sharedInstance().identify(userId)
+        RSClient.sharedInstance()?.identify(userId)
     }
     
     static func reset() {
-        RSClient.sharedInstance().reset()
+        RSClient.sharedInstance()?.reset()
     }
 }
 
