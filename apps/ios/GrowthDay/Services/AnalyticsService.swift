@@ -9,21 +9,20 @@ struct Analytics {
         
         // TODO: Send Errors to Datadog if the RudderSDK fails to initialize
         
-        let config: RSConfig = RSConfig(writeKey: writeKey)
-                          .dataPlaneURL(dataPlaneUrl)
-                          .trackLifecycleEvents(true)
-                          .recordScreenViews(true)
-                
+        let config: RSConfig = RSConfig(writeKey: writeKey).dataPlaneURL(dataPlaneUrl)
         RSClient.sharedInstance().configure(with: config)
     }
     
     static func track(event: Trackable) {
-        print("Track Event: \(event) \n \n")
+        let tale = Tale(name: event.eventName, properties: event.properties)
+        Tattle.instance.tell(tale)
         RSClient.sharedInstance().track(event.eventName, properties: event.properties)
     }
     
     static func screen(_ screenName: String) {
-        print("Screen Event: \(screenName) \n \n")
+        let tale = Tale(name: "Loaded Screen: \(screenName)")
+        Tattle.instance.tell(tale)
+        let tales = Tattle.instance.getTales()
         RSClient.sharedInstance().screen(screenName)
     }
     

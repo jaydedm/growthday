@@ -74,6 +74,9 @@
 		52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */; };
 		52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */; };
 		52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */; };
+		52F3928A2BB30C040001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
+		52F3928C2BB311600001885A /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3928B2BB311600001885A /* SignInUITests.swift */; };
+		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,6 +150,8 @@
 		52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
+		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
+		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -203,6 +208,7 @@
 				526008972BACB50E00960968 /* Screens */,
 				4CAC10C52B6466E9002403B2 /* Mocks */,
 				4CAC10D12B66F91F002403B2 /* TestUtils.swift */,
+				52F392892BB30C040001885A /* Tattle.swift */,
 			);
 			path = TestUtils;
 			sourceTree = "<group>";
@@ -289,6 +295,7 @@
 			isa = PBXGroup;
 			children = (
 				5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */,
+				52F3928B2BB311600001885A /* SignInUITests.swift */,
 			);
 			path = GrowthDayUITests;
 			sourceTree = "<group>";
@@ -534,6 +541,7 @@
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */,
+				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
@@ -592,6 +600,8 @@
 				4C1F1CC52B686CBB00B230BC /* TestUtils.swift in Sources */,
 				4C2F3B422B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				5229A6A92B3B35DF005FE8B4 /* GrowthDayUITests.swift in Sources */,
+				52F3928C2BB311600001885A /* SignInUITests.swift in Sources */,
+				52F3928D2BB315C70001885A /* Tattle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -15,7 +15,9 @@ final class AuthSessionTest: XCTestCase {
         await authSession.signOut()
         
         // Act
-        await authSession.signIn(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
+        do {
+            try await authSession.signIn(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
+        } catch {}
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedIn, "User status should be 'signedIn' after successful sign-in")
@@ -28,7 +30,9 @@ final class AuthSessionTest: XCTestCase {
         await authSession.signOut()
         
         // Act
-        await authSession.signIn(email: "bad@test.com", password: "short")
+        do {
+            try await authSession.signIn(email: "bad@test.com", password: "short")
+        } catch {}
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should remain 'signedOut' after failed sign-in")
@@ -41,7 +45,9 @@ final class AuthSessionTest: XCTestCase {
         await authSession.signOut()
         
         // Act
-        await authSession.signUp(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
+        do {
+            try await authSession.signUp(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
+        } catch {}
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedIn, "User status should be 'signedIn' after successful sign-up")
@@ -54,7 +60,9 @@ final class AuthSessionTest: XCTestCase {
         await authSession.signOut()
         
         // Act
-        await authSession.signUp(email: "bad@test.com", password: "short")
+        do {
+            try await authSession.signUp(email: "bad@test.com", password: "short")
+        } catch {}
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should be 'signedOut' after failed sign-up")
@@ -67,8 +75,10 @@ final class AuthSessionTest: XCTestCase {
         await authSession.signOut()
     
         // Act
-        await authSession.signIn(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
-        await authSession.signOut()
+        do {
+            try await authSession.signIn(email: MockSuccessCreds.email, password: MockSuccessCreds.password)
+            await authSession.signOut()
+        } catch {}
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should be 'signedOut' after sign-out")
