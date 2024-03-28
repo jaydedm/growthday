@@ -1,0 +1,5 @@
+.amplify
+node_modules
+.idea
+.vscode
+amplifyconfiguration.json

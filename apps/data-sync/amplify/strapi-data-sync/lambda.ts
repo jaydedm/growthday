@@ -23,7 +23,7 @@ export async function syncToStrapi(message: StrapiEventData) {
     case StrapiEventEnum.CREATE:
       if (typeof message.entry.publishedAt === "undefined") {
         console.log("Creating entry for CREATE event.");
-        await handler.handleUpsert(message.entry);
+        await handler.upsert(message.entry);
       } else {
         console.log("Entry has 'publishedAt', skipping CREATE event.");
       }
@@ -33,7 +33,7 @@ export async function syncToStrapi(message: StrapiEventData) {
     case StrapiEventEnum.PUBLISH:
       if (message.entry.publishedAt !== null) {
         console.log(`Updating entry for ${message.event} event.`);
-        await handler.handleUpsert(message.entry);
+        await handler.upsert(message.entry);
       } else {
         console.log(`Entry unpublished, skipping ${message.event} event.`);
       }
@@ -41,7 +41,7 @@ export async function syncToStrapi(message: StrapiEventData) {
     case StrapiEventEnum.UNPUBLISH:
     case StrapiEventEnum.DELETE:
       console.log(`Deleting entry for ${message.event} event.`);
-      await handler.handleDelete(message.entry);
+      await handler.delete(message.entry);
       break;
     default:
       console.log(`Unhandled event type: ${message.event}`);

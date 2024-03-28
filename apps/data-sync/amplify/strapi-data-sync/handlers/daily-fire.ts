@@ -1,3 +1,5 @@
+import path from "path";
+import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 import { ShareHandler } from "./share";
@@ -5,42 +7,45 @@ import { ShareHandler } from "./share";
 export class DailyFireHandler extends SyncHandler {
   constructor() {
     super("Media", {
-      primaryKey: {
-        slugId: "String",
-        mediaType: "String",
-      },
-      relationships: {
+      hasOne: {
         shareContent: {
           targetKey: "mediaShareContentId",
-          relatedHandler: new ShareHandler(),
+          handler: new ShareHandler(),
+        },
+      },
+      hasMany: {
+        audioContent: {
+          modelKey: "mediaId",
+          handler: new AssetHandler(),
         },
       },
     });
   }
 
-  async processManyRelationShips(entry: any, response: any) {
-    const asset =
-      entry.audioContent ||
-      (entry.audioLink ? { url: entry.audioLink } : undefined);
-
-    if (asset) {
-      const assetHandler = new AssetHandler();
-      asset["mediaType"] = response.mediaType;
-      asset["slugId"] = response.slugId;
-      await assetHandler.handleUpsert(asset);
+  transformRawEntry(entry: any): any {
+    super.transform(entry);
+    let audioContent = entry?.audioContent;
+    if (!audioContent) {
+      const url = entry?.audioLink?.trim();
+      if (url) {
+        const name = path.basename(url);
+        audioContent = {
+          id: toBase64(url),
+          url,
+          name,
+        };
+      }
     }
-  }
-
-  async afterUpsert(entry: any, finalEntry: any, response: any): Promise<void> {
-    await super.afterUpsert(entry, finalEntry, response);
-    await this.processManyRelationShips(entry, response);
-  }
-
-  // TODO: Asset handler deletion
-
-  transformEntry(entry: any): any {
-    super.transformEntry(entry);
     return {
+      ...entry,
+      audioContent,
+    };
+  }
+
+  transform(entry: any): any {
+    super.transform(entry);
+    return {
+      id: `dailyfire#${entry.publish_at}`,
       slugId: entry.publish_at,
       mediaType: "DAILYFIRE",
       title: entry.title,

@@ -1,0 +1,225 @@
+{
+  "event": "entry.update",
+  "createdAt": "2024-03-26T20:24:31.735Z",
+  "model": "featured-video",
+  "uid": "api::featured-video.featured-video",
+  "entry": {
+    "id": 1,
+    "title": "Monday Motivation with Ed Mylett v3 updated 27 sept",
+    "description": "<a href=\"https://web.dev.gday-stack.com/campaign/mastery\">Campaign mastery</a> <br />\n<a href=\"https://web.dev.gday-stack.com/signup/campaign/mastery\">Campaign signup pro</a> <br />\n\n\n<a href=\"https://web.dev.gday-stack.com/buy/starter\">Buy Starter</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/pro\">Buy Pro Yearly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/pro-monthly\">Buy Pro Monthly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/mastery\">Buy Mastery Yearly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/mastery-month\">Buy Mastery Monthly</a> <br />\n<p>\nAll-Access members get his Monday Motivation videos! \n<a href=\"https://web.dev.gday-stack.com/journal?category=6&prompt=29\">Add new journal entry!</a> <br />\n</p>\n",
+    "publish_at": "2023-03-13",
+    "createdAt": "2023-02-13T11:57:57.406Z",
+    "updatedAt": "2024-03-26T20:24:29.474Z",
+    "publishedAt": "2023-07-25T14:37:08.355Z",
+    "shareContent": {
+      "id": 76,
+      "title": "Monday Motivation with Ed Mylett",
+      "description": "<a href=\"https://web.dev.gday-stack.com/campaign/mastery\">Campaign mastery</a> <br />\n<a href=\"https://web.dev.gday-stack.com/signup/campaign/mastery\">Campaign signup pro</a> <br />\n\n\n<a href=\"https://web.dev.gday-stack.com/buy/starter\">Buy Starter</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/pro\">Buy Pro Yearly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/pro-monthly\">Buy Pro Monthly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/mastery\">Buy Mastery Yearly</a> <br />\n<a href=\"https://web.dev.gday-stack.com/buy/mastery-month\">Buy Mastery Monthly</a> <br />\n<p>\nAll-Access members get his Monday Motivation videos! \n<a href=\"https://web.dev.gday-stack.com/journal?category=6&prompt=29\">Add new journal entry!</a> <br />\n</p>\n",
+      "url": null,
+      "landscapeImage": {
+        "id": 1568,
+        "name": "influence_business_program_53bacccf3c.png",
+        "alternativeText": "",
+        "caption": "",
+        "width": 1816,
+        "height": 1008,
+        "formats": {
+          "large": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/large_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "large_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "large_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 673.65,
+            "width": 1000,
+            "height": 555
+          },
+          "small": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/small_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "small_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "small_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 208.29,
+            "width": 500,
+            "height": 278
+          },
+          "medium": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/medium_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "medium_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "medium_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 414.74,
+            "width": 750,
+            "height": 416
+          },
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "thumbnail_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "thumbnail_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 63.02,
+            "width": 245,
+            "height": 136
+          }
+        },
+        "hash": "influence_business_program_53bacccf3c_a5945ec223",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 1266.66,
+        "url": "https://d175kkmsn0biey.cloudfront.net/influence_business_program_53bacccf3c_a5945ec223.png",
+        "previewUrl": null,
+        "provider": "aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2022-12-22T15:52:24.770Z",
+        "updatedAt": "2023-03-03T17:35:48.516Z"
+      },
+      "portraitImage": {
+        "id": 1568,
+        "name": "influence_business_program_53bacccf3c.png",
+        "alternativeText": "",
+        "caption": "",
+        "width": 1816,
+        "height": 1008,
+        "formats": {
+          "large": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/large_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "large_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "large_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 673.65,
+            "width": 1000,
+            "height": 555
+          },
+          "small": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/small_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "small_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "small_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 208.29,
+            "width": 500,
+            "height": 278
+          },
+          "medium": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/medium_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "medium_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "medium_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 414.74,
+            "width": 750,
+            "height": 416
+          },
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "thumbnail_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "thumbnail_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 63.02,
+            "width": 245,
+            "height": 136
+          }
+        },
+        "hash": "influence_business_program_53bacccf3c_a5945ec223",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 1266.66,
+        "url": "https://d175kkmsn0biey.cloudfront.net/influence_business_program_53bacccf3c_a5945ec223.png",
+        "previewUrl": null,
+        "provider": "aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2022-12-22T15:52:24.770Z",
+        "updatedAt": "2023-03-03T17:35:48.516Z"
+      }
+    },
+    "media": {
+      "id": 428,
+      "vimeoId": "",
+      "wistiaId": "4is00jregv",
+      "url": "",
+      "file": null,
+      "cover": {
+        "id": 1568,
+        "name": "influence_business_program_53bacccf3c.png",
+        "alternativeText": "",
+        "caption": "",
+        "width": 1816,
+        "height": 1008,
+        "formats": {
+          "large": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/large_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "large_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "large_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 673.65,
+            "width": 1000,
+            "height": 555
+          },
+          "small": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/small_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "small_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "small_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 208.29,
+            "width": 500,
+            "height": 278
+          },
+          "medium": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/medium_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "medium_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "medium_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 414.74,
+            "width": 750,
+            "height": 416
+          },
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_influence_business_program_53bacccf3c_a5945ec223.png",
+            "hash": "thumbnail_influence_business_program_53bacccf3c_a5945ec223",
+            "mime": "image/png",
+            "name": "thumbnail_influence_business_program_53bacccf3c.png",
+            "path": null,
+            "size": 63.02,
+            "width": 245,
+            "height": 136
+          }
+        },
+        "hash": "influence_business_program_53bacccf3c_a5945ec223",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 1266.66,
+        "url": "https://d175kkmsn0biey.cloudfront.net/influence_business_program_53bacccf3c_a5945ec223.png",
+        "previewUrl": null,
+        "provider": "aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2022-12-22T15:52:24.770Z",
+        "updatedAt": "2023-03-03T17:35:48.516Z"
+      }
+    },
+    "levels": [
+      { "id": 91, "value": "STARTER" },
+      { "id": 96, "value": "MASTERY" },
+      { "id": 97, "value": "ALL_ACCESS" }
+    ]
+  }
+}

@@ -1,3 +1,6 @@
+import { SyncHandler } from "./sync-handler";
+
+// Strapi Typings
 export type StrapiEventEntry = {
   id: number;
   createdAt: string;
@@ -18,4 +21,35 @@ export type StrapiEventData = {
   event: StrapiEventEnum;
   entry: StrapiEventEntry;
   model: string;
+};
+
+// Sync Handler Typings
+
+export type HasOneRelationship = {
+  [sourceKey: string]: {
+    targetKey: string;
+    handler: SyncHandler;
+  };
+};
+
+export type HasManyRelationship = {
+  [sourceKey: string]: {
+    modelKey: string;
+    handler: SyncHandler;
+  };
+};
+
+export type ManyToManyRelationship = {
+  [sourceKey: string]: {
+    modelKey: string;
+    targetKey: string;
+    relationName: string;
+    handler: SyncHandler;
+  };
+};
+
+export type Relationships = {
+  hasOne?: HasOneRelationship;
+  hasMany?: HasManyRelationship;
+  manyToMany?: ManyToManyRelationship;
 };

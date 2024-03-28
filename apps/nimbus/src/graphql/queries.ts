@@ -15,15 +15,15 @@ export const getCarouselCard = /* GraphQL */ `query GetCarouselCard($type: Carou
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -96,7 +96,7 @@ export const getComment = /* GraphQL */ `query GetComment($id: ID!) {
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -120,7 +120,7 @@ export const listComments = /* GraphQL */ `query ListComments(
       content
       authorID
       commentVisibility
-      mediaID
+      mediaId
       owner
       createdAt
       updatedAt
@@ -136,15 +136,15 @@ export const listComments = /* GraphQL */ `query ListComments(
   APITypes.ListCommentsQueryVariables,
   APITypes.ListCommentsQuery
 >;
-export const commentsByMediaID = /* GraphQL */ `query CommentsByMediaID(
-  $mediaID: ID!
+export const commentsByMediaId = /* GraphQL */ `query CommentsByMediaId(
+  $mediaId: ID!
   $sortDirection: ModelSortDirection
   $filter: ModelCommentFilterInput
   $limit: Int
   $nextToken: String
 ) {
-  commentsByMediaID(
-    mediaID: $mediaID
+  commentsByMediaId(
+    mediaId: $mediaId
     sortDirection: $sortDirection
     filter: $filter
     limit: $limit
@@ -155,7 +155,7 @@ export const commentsByMediaID = /* GraphQL */ `query CommentsByMediaID(
       content
       authorID
       commentVisibility
-      mediaID
+      mediaId
       owner
       createdAt
       updatedAt
@@ -168,8 +168,8 @@ export const commentsByMediaID = /* GraphQL */ `query CommentsByMediaID(
   }
 }
 ` as GeneratedQuery<
-  APITypes.CommentsByMediaIDQueryVariables,
-  APITypes.CommentsByMediaIDQuery
+  APITypes.CommentsByMediaIdQueryVariables,
+  APITypes.CommentsByMediaIdQuery
 >;
 export const getImage = /* GraphQL */ `query GetImage($id: ID!) {
   getImage(id: $id) {
@@ -178,9 +178,9 @@ export const getImage = /* GraphQL */ `query GetImage($id: ID!) {
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -198,9 +198,9 @@ export const listImages = /* GraphQL */ `query ListImages(
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -211,40 +211,6 @@ export const listImages = /* GraphQL */ `query ListImages(
 ` as GeneratedQuery<
   APITypes.ListImagesQueryVariables,
   APITypes.ListImagesQuery
->;
-export const imagesByMediaID = /* GraphQL */ `query ImagesByMediaID(
-  $mediaID: ID!
-  $sortDirection: ModelSortDirection
-  $filter: ModelImageFilterInput
-  $limit: Int
-  $nextToken: String
-) {
-  imagesByMediaID(
-    mediaID: $mediaID
-    sortDirection: $sortDirection
-    filter: $filter
-    limit: $limit
-    nextToken: $nextToken
-  ) {
-    items {
-      id
-      height
-      imageType
-      url
-      width
-      mediaID
-      createdAt
-      updatedAt
-      shareImagesId
-      __typename
-    }
-    nextToken
-    __typename
-  }
-}
-` as GeneratedQuery<
-  APITypes.ImagesByMediaIDQueryVariables,
-  APITypes.ImagesByMediaIDQuery
 >;
 export const getMedia = /* GraphQL */ `query GetMedia($id: ID!) {
   getMedia(id: $id) {
@@ -575,7 +541,7 @@ export const getAsset = /* GraphQL */ `query GetAsset($id: ID!) {
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt
@@ -593,7 +559,7 @@ export const listAssets = /* GraphQL */ `query ListAssets(
       locator
       title
       assetType
-      mediaID
+      mediaId
       id
       createdAt
       updatedAt
@@ -607,15 +573,15 @@ export const listAssets = /* GraphQL */ `query ListAssets(
   APITypes.ListAssetsQueryVariables,
   APITypes.ListAssetsQuery
 >;
-export const assetsByMediaID = /* GraphQL */ `query AssetsByMediaID(
-  $mediaID: ID!
+export const assetsByMediaId = /* GraphQL */ `query AssetsByMediaId(
+  $mediaId: ID!
   $sortDirection: ModelSortDirection
   $filter: ModelAssetFilterInput
   $limit: Int
   $nextToken: String
 ) {
-  assetsByMediaID(
-    mediaID: $mediaID
+  assetsByMediaId(
+    mediaId: $mediaId
     sortDirection: $sortDirection
     filter: $filter
     limit: $limit
@@ -625,7 +591,7 @@ export const assetsByMediaID = /* GraphQL */ `query AssetsByMediaID(
       locator
       title
       assetType
-      mediaID
+      mediaId
       id
       createdAt
       updatedAt
@@ -636,8 +602,8 @@ export const assetsByMediaID = /* GraphQL */ `query AssetsByMediaID(
   }
 }
 ` as GeneratedQuery<
-  APITypes.AssetsByMediaIDQueryVariables,
-  APITypes.AssetsByMediaIDQuery
+  APITypes.AssetsByMediaIdQueryVariables,
+  APITypes.AssetsByMediaIdQuery
 >;
 export const getUserProfile = /* GraphQL */ `query GetUserProfile($id: ID!) {
   getUserProfile(id: $id) {

@@ -5,12 +5,20 @@ export class ImageHandler extends SyncHandler {
     super("Image");
   }
 
-  transformEntry(entry: any): any {
-    super.transformEntry(entry);
+  async delete(rawEntryInput: any): Promise<any> {
+    console.log(
+      `[delete ${this.modelName}] Skipping deletion of image: `,
+      rawEntryInput,
+    );
+    return rawEntryInput;
+  }
+
+  transform(entry: any): any {
+    super.transform(entry);
     return {
       id: entry.id.toString(),
       height: entry.height,
-      imageType: "BACKGROUND",
+      imageType: entry.imageType || "BACKGROUND",
       url: entry.url,
       width: entry.width,
     };

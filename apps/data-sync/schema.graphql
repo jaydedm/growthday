@@ -1,0 +1,1341 @@
+type CarouselCard @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  type: CarouselCardType!
+  title: String
+  order: Int!
+  description: String
+  image: Image
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  carouselCardImageId: ID
+}
+
+enum CarouselCardType {
+  WELCOME
+  SIGNIN
+}
+
+type Comment @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  content: String
+  authorID: ID
+  author: UserProfile
+  likes(filter: ModelUserProfileFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelUserProfileConnection
+  replies(filter: ModelCommentFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelCommentConnection
+  commentVisibility: CommentVisibility
+  mediaId: ID!
+  owner: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  commentRepliesId: ID
+  commentAuthorId: ID
+}
+
+enum CommentVisibility {
+  VISIBLE
+  HIDDEN
+}
+
+type Image @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  height: Int
+  imageType: ImageType!
+  url: AWSURL!
+  width: Int
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  mediaImagesId: ID
+  shareImagesId: ID
+}
+
+enum ImageType {
+  BACKGROUND
+  BANNER
+  LANDSCAPE
+  PORTRAIT
+  THUMBNAIL
+  TITLE
+}
+
+type Media @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  mediaType: MediaType!
+  slugId: String!
+  title: String!
+  description: String
+  category: String
+  duration: Int
+  publishAt: AWSDate
+  subtitle: String
+  validUntil: AWSDate
+  mediaVisibility: MediaVisibility
+  shareContent: Share
+  playbackContents(filter: ModelAssetFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelAssetConnection
+  images(filter: ModelImageFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelImageConnection
+  tags(filter: ModelMediaContentTagFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelMediaContentTagConnection
+  comments(filter: ModelCommentFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelCommentConnection
+  childRelationships: MediaRelationships
+  parentRelationships: MediaRelationships
+  likes(filter: ModelMediaLikesFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelMediaLikesConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  mediaRelationshipsMediasId: ID
+  mediaShareContentId: ID
+  mediaChildRelationshipsId: ID
+  mediaParentRelationshipsId: ID
+}
+
+type Share @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  title: String!
+  description: String!
+  images(filter: ModelImageFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelImageConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type ContentTag @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  name: String!
+  medias(filter: ModelMediaContentTagFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelMediaContentTagConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+enum MediaType {
+  DAILYFIRE
+  REPLAY
+  FEATURED_VIDEO
+  COURSE_LESSON
+  COURSE_CHAPTER
+  COURSE
+}
+
+enum MediaVisibility {
+  PUBLIC
+  PRIVATE
+  UNLISTED
+}
+
+type MediaRelationships @aws_iam @aws_api_key {
+  medias(filter: ModelMediaFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelMediaConnection
+  id: ID!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Note @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  content: String!
+  mediaTime: Int
+  Media: Media
+  owner: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  noteMediaId: ID
+}
+
+type Asset @aws_iam @aws_cognito_user_pools {
+  locator: String!
+  title: String
+  assetType: AssetType
+  mediaId: ID!
+  id: ID!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+enum AssetType {
+  AUDIO_URL
+  PDF_URL
+  VIDEO_URL
+  VIMEO_ID
+  WISTIA_ID
+}
+
+type UserProfile @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  displayName: String!
+  profilePic: AWSURL
+  socialMediaLinks: SocialMediaLinks
+  owner: String
+  likes(filter: ModelMediaLikesFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelMediaLikesConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  commentLikesId: ID
+}
+
+type SocialMediaLinks @aws_iam @aws_cognito_user_pools @aws_api_key {
+  twitter: AWSURL
+  linkedin: AWSURL
+  facebook: AWSURL
+}
+
+type SearchableMediaConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [Media]!
+  nextToken: String
+  total: Int
+  aggregateItems: [SearchableAggregateResult]!
+}
+
+type SearchableAggregateResult @aws_iam @aws_cognito_user_pools @aws_api_key {
+  name: String!
+  result: SearchableAggregateGenericResult
+}
+
+type SearchableAggregateScalarResult @aws_iam @aws_cognito_user_pools @aws_api_key {
+  value: Float!
+}
+
+type SearchableAggregateBucketResult @aws_iam @aws_cognito_user_pools @aws_api_key {
+  buckets: [SearchableAggregateBucketResultItem]
+}
+
+type SearchableAggregateBucketResultItem @aws_iam @aws_cognito_user_pools @aws_api_key {
+  key: String!
+  doc_count: Int!
+}
+
+union SearchableAggregateGenericResult = SearchableAggregateScalarResult | SearchableAggregateBucketResult
+
+type Query {
+  getCarouselCard(type: CarouselCardType!, order: Int!): CarouselCard @aws_api_key @aws_iam @aws_cognito_user_pools
+  listCarouselCards(type: CarouselCardType, order: ModelIntKeyConditionInput, filter: ModelCarouselCardFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCarouselCardConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getComment(id: ID!): Comment @aws_iam @aws_cognito_user_pools
+  listComments(filter: ModelCommentFilterInput, limit: Int, nextToken: String): ModelCommentConnection @aws_iam @aws_cognito_user_pools
+  commentsByMediaId(mediaId: ID!, sortDirection: ModelSortDirection, filter: ModelCommentFilterInput, limit: Int, nextToken: String): ModelCommentConnection @aws_iam @aws_cognito_user_pools
+  getImage(id: ID!): Image @aws_api_key @aws_iam @aws_cognito_user_pools
+  listImages(filter: ModelImageFilterInput, limit: Int, nextToken: String): ModelImageConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getMedia(id: ID!): Media @aws_api_key @aws_iam @aws_cognito_user_pools
+  listMedia(filter: ModelMediaFilterInput, limit: Int, nextToken: String): ModelMediaConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  searchMedia(filter: SearchableMediaFilterInput, sort: [SearchableMediaSortInput], limit: Int, nextToken: String, from: Int, aggregates: [SearchableMediaAggregationInput]): SearchableMediaConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getShare(id: ID!): Share @aws_api_key @aws_iam @aws_cognito_user_pools
+  listShares(filter: ModelShareFilterInput, limit: Int, nextToken: String): ModelShareConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getContentTag(id: ID!): ContentTag @aws_api_key @aws_iam @aws_cognito_user_pools
+  listContentTags(filter: ModelContentTagFilterInput, limit: Int, nextToken: String): ModelContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getMediaRelationships(id: ID!): MediaRelationships @aws_api_key @aws_iam
+  listMediaRelationships(filter: ModelMediaRelationshipsFilterInput, limit: Int, nextToken: String): ModelMediaRelationshipsConnection @aws_api_key @aws_iam
+  getNote(id: ID!): Note @aws_iam @aws_cognito_user_pools
+  listNotes(filter: ModelNoteFilterInput, limit: Int, nextToken: String): ModelNoteConnection @aws_iam @aws_cognito_user_pools
+  getAsset(id: ID!): Asset @aws_iam @aws_cognito_user_pools
+  listAssets(filter: ModelAssetFilterInput, limit: Int, nextToken: String): ModelAssetConnection @aws_iam @aws_cognito_user_pools
+  assetsByMediaId(mediaId: ID!, sortDirection: ModelSortDirection, filter: ModelAssetFilterInput, limit: Int, nextToken: String): ModelAssetConnection @aws_iam @aws_cognito_user_pools
+  getUserProfile(id: ID!): UserProfile @aws_api_key @aws_iam @aws_cognito_user_pools
+  listUserProfiles(filter: ModelUserProfileFilterInput, limit: Int, nextToken: String): ModelUserProfileConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getMediaContentTag(id: ID!): MediaContentTag @aws_api_key @aws_iam @aws_cognito_user_pools
+  listMediaContentTags(filter: ModelMediaContentTagFilterInput, limit: Int, nextToken: String): ModelMediaContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  mediaContentTagsByMediaId(mediaId: ID!, sortDirection: ModelSortDirection, filter: ModelMediaContentTagFilterInput, limit: Int, nextToken: String): ModelMediaContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  mediaContentTagsByContentTagId(contentTagId: ID!, sortDirection: ModelSortDirection, filter: ModelMediaContentTagFilterInput, limit: Int, nextToken: String): ModelMediaContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getMediaLikes(id: ID!): MediaLikes @aws_api_key @aws_iam @aws_cognito_user_pools
+  listMediaLikes(filter: ModelMediaLikesFilterInput, limit: Int, nextToken: String): ModelMediaLikesConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  mediaLikesByMediaId(mediaId: ID!, sortDirection: ModelSortDirection, filter: ModelMediaLikesFilterInput, limit: Int, nextToken: String): ModelMediaLikesConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  mediaLikesByUserProfileId(userProfileId: ID!, sortDirection: ModelSortDirection, filter: ModelMediaLikesFilterInput, limit: Int, nextToken: String): ModelMediaLikesConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+}
+
+type MediaContentTag @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  mediaId: ID!
+  contentTagId: ID!
+  media: Media!
+  contentTag: ContentTag!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type MediaLikes @aws_iam @aws_cognito_user_pools @aws_api_key {
+  id: ID!
+  mediaId: ID!
+  userProfileId: ID!
+  media: Media!
+  userProfile: UserProfile!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+input ModelStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelBooleanInput {
+  ne: Boolean
+  eq: Boolean
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelSubscriptionStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  in: [String]
+  notIn: [String]
+}
+
+input ModelSubscriptionIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  in: [Int]
+  notIn: [Int]
+}
+
+input ModelSubscriptionFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  in: [Float]
+  notIn: [Float]
+}
+
+input ModelSubscriptionBooleanInput {
+  ne: Boolean
+  eq: Boolean
+}
+
+input ModelSubscriptionIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  in: [ID]
+  notIn: [ID]
+}
+
+enum ModelAttributeTypes {
+  binary
+  binarySet
+  bool
+  list
+  map
+  number
+  numberSet
+  string
+  stringSet
+  _null
+}
+
+input ModelSizeInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+}
+
+enum ModelSortDirection {
+  ASC
+  DESC
+}
+
+type ModelCarouselCardConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [CarouselCard]!
+  nextToken: String
+}
+
+input ModelCarouselCardTypeInput {
+  eq: CarouselCardType
+  ne: CarouselCardType
+}
+
+input ModelCarouselCardFilterInput {
+  id: ModelIDInput
+  type: ModelCarouselCardTypeInput
+  title: ModelStringInput
+  order: ModelIntInput
+  description: ModelStringInput
+  and: [ModelCarouselCardFilterInput]
+  or: [ModelCarouselCardFilterInput]
+  not: ModelCarouselCardFilterInput
+  carouselCardImageId: ModelIDInput
+}
+
+input ModelCarouselCardConditionInput {
+  title: ModelStringInput
+  description: ModelStringInput
+  and: [ModelCarouselCardConditionInput]
+  or: [ModelCarouselCardConditionInput]
+  not: ModelCarouselCardConditionInput
+  carouselCardImageId: ModelIDInput
+}
+
+input CreateCarouselCardInput {
+  id: ID
+  type: CarouselCardType!
+  title: String
+  order: Int!
+  description: String
+  carouselCardImageId: ID
+}
+
+input UpdateCarouselCardInput {
+  id: ID
+  type: CarouselCardType!
+  title: String
+  order: Int!
+  description: String
+  carouselCardImageId: ID
+}
+
+input DeleteCarouselCardInput {
+  type: CarouselCardType!
+  order: Int!
+}
+
+type Mutation {
+  createCarouselCard(input: CreateCarouselCardInput!, condition: ModelCarouselCardConditionInput): CarouselCard @aws_api_key @aws_iam @aws_cognito_user_pools
+  updateCarouselCard(input: UpdateCarouselCardInput!, condition: ModelCarouselCardConditionInput): CarouselCard @aws_api_key @aws_iam @aws_cognito_user_pools
+  deleteCarouselCard(input: DeleteCarouselCardInput!, condition: ModelCarouselCardConditionInput): CarouselCard @aws_api_key @aws_iam @aws_cognito_user_pools
+  createComment(input: CreateCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+  updateComment(input: UpdateCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+  deleteComment(input: DeleteCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+  createImage(input: CreateImageInput!, condition: ModelImageConditionInput): Image @aws_iam @aws_cognito_user_pools
+  updateImage(input: UpdateImageInput!, condition: ModelImageConditionInput): Image @aws_iam @aws_cognito_user_pools
+  deleteImage(input: DeleteImageInput!, condition: ModelImageConditionInput): Image @aws_iam @aws_cognito_user_pools
+  createMedia(input: CreateMediaInput!, condition: ModelMediaConditionInput): Media @aws_iam @aws_cognito_user_pools
+  updateMedia(input: UpdateMediaInput!, condition: ModelMediaConditionInput): Media @aws_iam @aws_cognito_user_pools
+  deleteMedia(input: DeleteMediaInput!, condition: ModelMediaConditionInput): Media @aws_iam @aws_cognito_user_pools
+  createShare(input: CreateShareInput!, condition: ModelShareConditionInput): Share @aws_iam @aws_cognito_user_pools
+  updateShare(input: UpdateShareInput!, condition: ModelShareConditionInput): Share @aws_iam @aws_cognito_user_pools
+  deleteShare(input: DeleteShareInput!, condition: ModelShareConditionInput): Share @aws_iam @aws_cognito_user_pools
+  createContentTag(input: CreateContentTagInput!, condition: ModelContentTagConditionInput): ContentTag @aws_iam @aws_cognito_user_pools
+  updateContentTag(input: UpdateContentTagInput!, condition: ModelContentTagConditionInput): ContentTag @aws_iam @aws_cognito_user_pools
+  deleteContentTag(input: DeleteContentTagInput!, condition: ModelContentTagConditionInput): ContentTag @aws_iam @aws_cognito_user_pools
+  createMediaRelationships(input: CreateMediaRelationshipsInput!, condition: ModelMediaRelationshipsConditionInput): MediaRelationships @aws_api_key @aws_iam
+  updateMediaRelationships(input: UpdateMediaRelationshipsInput!, condition: ModelMediaRelationshipsConditionInput): MediaRelationships @aws_api_key @aws_iam
+  deleteMediaRelationships(input: DeleteMediaRelationshipsInput!, condition: ModelMediaRelationshipsConditionInput): MediaRelationships @aws_api_key @aws_iam
+  createNote(input: CreateNoteInput!, condition: ModelNoteConditionInput): Note @aws_iam @aws_cognito_user_pools
+  updateNote(input: UpdateNoteInput!, condition: ModelNoteConditionInput): Note @aws_iam @aws_cognito_user_pools
+  deleteNote(input: DeleteNoteInput!, condition: ModelNoteConditionInput): Note @aws_iam @aws_cognito_user_pools
+  createAsset(input: CreateAssetInput!, condition: ModelAssetConditionInput): Asset @aws_iam @aws_cognito_user_pools
+  updateAsset(input: UpdateAssetInput!, condition: ModelAssetConditionInput): Asset @aws_iam @aws_cognito_user_pools
+  deleteAsset(input: DeleteAssetInput!, condition: ModelAssetConditionInput): Asset @aws_iam @aws_cognito_user_pools
+  createUserProfile(input: CreateUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
+  updateUserProfile(input: UpdateUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
+  deleteUserProfile(input: DeleteUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
+  createMediaContentTag(input: CreateMediaContentTagInput!, condition: ModelMediaContentTagConditionInput): MediaContentTag @aws_iam @aws_cognito_user_pools
+  updateMediaContentTag(input: UpdateMediaContentTagInput!, condition: ModelMediaContentTagConditionInput): MediaContentTag @aws_iam @aws_cognito_user_pools
+  deleteMediaContentTag(input: DeleteMediaContentTagInput!, condition: ModelMediaContentTagConditionInput): MediaContentTag @aws_iam @aws_cognito_user_pools
+  createMediaLikes(input: CreateMediaLikesInput!, condition: ModelMediaLikesConditionInput): MediaLikes @aws_iam @aws_cognito_user_pools
+  updateMediaLikes(input: UpdateMediaLikesInput!, condition: ModelMediaLikesConditionInput): MediaLikes @aws_iam @aws_cognito_user_pools
+  deleteMediaLikes(input: DeleteMediaLikesInput!, condition: ModelMediaLikesConditionInput): MediaLikes @aws_iam @aws_cognito_user_pools
+}
+
+input ModelSubscriptionCarouselCardFilterInput {
+  id: ModelSubscriptionIDInput
+  type: ModelSubscriptionStringInput
+  title: ModelSubscriptionStringInput
+  order: ModelSubscriptionIntInput
+  description: ModelSubscriptionStringInput
+  and: [ModelSubscriptionCarouselCardFilterInput]
+  or: [ModelSubscriptionCarouselCardFilterInput]
+}
+
+type Subscription {
+  onCreateCarouselCard(filter: ModelSubscriptionCarouselCardFilterInput): CarouselCard @aws_subscribe(mutations: ["createCarouselCard"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateCarouselCard(filter: ModelSubscriptionCarouselCardFilterInput): CarouselCard @aws_subscribe(mutations: ["updateCarouselCard"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteCarouselCard(filter: ModelSubscriptionCarouselCardFilterInput): CarouselCard @aws_subscribe(mutations: ["deleteCarouselCard"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_subscribe(mutations: ["createComment"]) @aws_iam @aws_cognito_user_pools
+  onUpdateComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_subscribe(mutations: ["updateComment"]) @aws_iam @aws_cognito_user_pools
+  onDeleteComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_subscribe(mutations: ["deleteComment"]) @aws_iam @aws_cognito_user_pools
+  onCreateImage(filter: ModelSubscriptionImageFilterInput): Image @aws_subscribe(mutations: ["createImage"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateImage(filter: ModelSubscriptionImageFilterInput): Image @aws_subscribe(mutations: ["updateImage"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteImage(filter: ModelSubscriptionImageFilterInput): Image @aws_subscribe(mutations: ["deleteImage"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateMedia(filter: ModelSubscriptionMediaFilterInput): Media @aws_subscribe(mutations: ["createMedia"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateMedia(filter: ModelSubscriptionMediaFilterInput): Media @aws_subscribe(mutations: ["updateMedia"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteMedia(filter: ModelSubscriptionMediaFilterInput): Media @aws_subscribe(mutations: ["deleteMedia"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateShare(filter: ModelSubscriptionShareFilterInput): Share @aws_subscribe(mutations: ["createShare"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateShare(filter: ModelSubscriptionShareFilterInput): Share @aws_subscribe(mutations: ["updateShare"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteShare(filter: ModelSubscriptionShareFilterInput): Share @aws_subscribe(mutations: ["deleteShare"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_subscribe(mutations: ["createContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_subscribe(mutations: ["updateContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_subscribe(mutations: ["deleteContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateMediaRelationships(filter: ModelSubscriptionMediaRelationshipsFilterInput): MediaRelationships @aws_subscribe(mutations: ["createMediaRelationships"]) @aws_api_key @aws_iam
+  onUpdateMediaRelationships(filter: ModelSubscriptionMediaRelationshipsFilterInput): MediaRelationships @aws_subscribe(mutations: ["updateMediaRelationships"]) @aws_api_key @aws_iam
+  onDeleteMediaRelationships(filter: ModelSubscriptionMediaRelationshipsFilterInput): MediaRelationships @aws_subscribe(mutations: ["deleteMediaRelationships"]) @aws_api_key @aws_iam
+  onCreateNote(filter: ModelSubscriptionNoteFilterInput, owner: String): Note @aws_subscribe(mutations: ["createNote"]) @aws_iam @aws_cognito_user_pools
+  onUpdateNote(filter: ModelSubscriptionNoteFilterInput, owner: String): Note @aws_subscribe(mutations: ["updateNote"]) @aws_iam @aws_cognito_user_pools
+  onDeleteNote(filter: ModelSubscriptionNoteFilterInput, owner: String): Note @aws_subscribe(mutations: ["deleteNote"]) @aws_iam @aws_cognito_user_pools
+  onCreateAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_subscribe(mutations: ["createAsset"]) @aws_iam @aws_cognito_user_pools
+  onUpdateAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_subscribe(mutations: ["updateAsset"]) @aws_iam @aws_cognito_user_pools
+  onDeleteAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_subscribe(mutations: ["deleteAsset"]) @aws_iam @aws_cognito_user_pools
+  onCreateUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["createUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["updateUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["deleteUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateMediaContentTag(filter: ModelSubscriptionMediaContentTagFilterInput): MediaContentTag @aws_subscribe(mutations: ["createMediaContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateMediaContentTag(filter: ModelSubscriptionMediaContentTagFilterInput): MediaContentTag @aws_subscribe(mutations: ["updateMediaContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteMediaContentTag(filter: ModelSubscriptionMediaContentTagFilterInput): MediaContentTag @aws_subscribe(mutations: ["deleteMediaContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateMediaLikes(filter: ModelSubscriptionMediaLikesFilterInput, owner: String): MediaLikes @aws_subscribe(mutations: ["createMediaLikes"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateMediaLikes(filter: ModelSubscriptionMediaLikesFilterInput, owner: String): MediaLikes @aws_subscribe(mutations: ["updateMediaLikes"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteMediaLikes(filter: ModelSubscriptionMediaLikesFilterInput, owner: String): MediaLikes @aws_subscribe(mutations: ["deleteMediaLikes"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+}
+
+type ModelCommentConnection @aws_iam @aws_cognito_user_pools @aws_api_key {
+  items: [Comment]!
+  nextToken: String
+}
+
+input ModelCommentVisibilityInput {
+  eq: CommentVisibility
+  ne: CommentVisibility
+}
+
+input ModelCommentFilterInput {
+  id: ModelIDInput
+  content: ModelStringInput
+  authorID: ModelIDInput
+  commentVisibility: ModelCommentVisibilityInput
+  mediaId: ModelIDInput
+  owner: ModelStringInput
+  and: [ModelCommentFilterInput]
+  or: [ModelCommentFilterInput]
+  not: ModelCommentFilterInput
+  commentRepliesId: ModelIDInput
+  commentAuthorId: ModelIDInput
+}
+
+input ModelCommentConditionInput {
+  content: ModelStringInput
+  authorID: ModelIDInput
+  commentVisibility: ModelCommentVisibilityInput
+  mediaId: ModelIDInput
+  owner: ModelStringInput
+  and: [ModelCommentConditionInput]
+  or: [ModelCommentConditionInput]
+  not: ModelCommentConditionInput
+  commentRepliesId: ModelIDInput
+  commentAuthorId: ModelIDInput
+}
+
+input CreateCommentInput {
+  id: ID
+  content: String
+  authorID: ID
+  commentVisibility: CommentVisibility
+  mediaId: ID!
+  owner: String
+  commentRepliesId: ID
+  commentAuthorId: ID
+}
+
+input UpdateCommentInput {
+  id: ID!
+  content: String
+  authorID: ID
+  commentVisibility: CommentVisibility
+  mediaId: ID
+  owner: String
+  commentRepliesId: ID
+  commentAuthorId: ID
+}
+
+input DeleteCommentInput {
+  id: ID!
+}
+
+input ModelSubscriptionCommentFilterInput {
+  id: ModelSubscriptionIDInput
+  content: ModelSubscriptionStringInput
+  authorID: ModelSubscriptionIDInput
+  commentVisibility: ModelSubscriptionStringInput
+  mediaId: ModelSubscriptionIDInput
+  and: [ModelSubscriptionCommentFilterInput]
+  or: [ModelSubscriptionCommentFilterInput]
+}
+
+type ModelImageConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [Image]!
+  nextToken: String
+}
+
+input ModelImageTypeInput {
+  eq: ImageType
+  ne: ImageType
+}
+
+input ModelImageFilterInput {
+  id: ModelIDInput
+  height: ModelIntInput
+  imageType: ModelImageTypeInput
+  url: ModelStringInput
+  width: ModelIntInput
+  and: [ModelImageFilterInput]
+  or: [ModelImageFilterInput]
+  not: ModelImageFilterInput
+  mediaImagesId: ModelIDInput
+  shareImagesId: ModelIDInput
+}
+
+input ModelImageConditionInput {
+  height: ModelIntInput
+  imageType: ModelImageTypeInput
+  url: ModelStringInput
+  width: ModelIntInput
+  and: [ModelImageConditionInput]
+  or: [ModelImageConditionInput]
+  not: ModelImageConditionInput
+  mediaImagesId: ModelIDInput
+  shareImagesId: ModelIDInput
+}
+
+input CreateImageInput {
+  id: ID
+  height: Int
+  imageType: ImageType!
+  url: AWSURL!
+  width: Int
+  mediaImagesId: ID
+  shareImagesId: ID
+}
+
+input UpdateImageInput {
+  id: ID!
+  height: Int
+  imageType: ImageType
+  url: AWSURL
+  width: Int
+  mediaImagesId: ID
+  shareImagesId: ID
+}
+
+input DeleteImageInput {
+  id: ID!
+}
+
+input ModelSubscriptionImageFilterInput {
+  id: ModelSubscriptionIDInput
+  height: ModelSubscriptionIntInput
+  imageType: ModelSubscriptionStringInput
+  url: ModelSubscriptionStringInput
+  width: ModelSubscriptionIntInput
+  and: [ModelSubscriptionImageFilterInput]
+  or: [ModelSubscriptionImageFilterInput]
+}
+
+type ModelMediaConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [Media]!
+  nextToken: String
+}
+
+input ModelMediaTypeInput {
+  eq: MediaType
+  ne: MediaType
+}
+
+input ModelMediaVisibilityInput {
+  eq: MediaVisibility
+  ne: MediaVisibility
+}
+
+input ModelMediaFilterInput {
+  id: ModelIDInput
+  mediaType: ModelMediaTypeInput
+  slugId: ModelStringInput
+  title: ModelStringInput
+  description: ModelStringInput
+  category: ModelStringInput
+  duration: ModelIntInput
+  publishAt: ModelStringInput
+  subtitle: ModelStringInput
+  validUntil: ModelStringInput
+  mediaVisibility: ModelMediaVisibilityInput
+  and: [ModelMediaFilterInput]
+  or: [ModelMediaFilterInput]
+  not: ModelMediaFilterInput
+  mediaRelationshipsMediasId: ModelIDInput
+  mediaShareContentId: ModelIDInput
+  mediaChildRelationshipsId: ModelIDInput
+  mediaParentRelationshipsId: ModelIDInput
+}
+
+input ModelMediaConditionInput {
+  mediaType: ModelMediaTypeInput
+  slugId: ModelStringInput
+  title: ModelStringInput
+  description: ModelStringInput
+  category: ModelStringInput
+  duration: ModelIntInput
+  publishAt: ModelStringInput
+  subtitle: ModelStringInput
+  validUntil: ModelStringInput
+  mediaVisibility: ModelMediaVisibilityInput
+  and: [ModelMediaConditionInput]
+  or: [ModelMediaConditionInput]
+  not: ModelMediaConditionInput
+  mediaRelationshipsMediasId: ModelIDInput
+  mediaShareContentId: ModelIDInput
+  mediaChildRelationshipsId: ModelIDInput
+  mediaParentRelationshipsId: ModelIDInput
+}
+
+input CreateMediaInput {
+  id: ID
+  mediaType: MediaType!
+  slugId: String!
+  title: String!
+  description: String
+  category: String
+  duration: Int
+  publishAt: AWSDate
+  subtitle: String
+  validUntil: AWSDate
+  mediaVisibility: MediaVisibility
+  mediaRelationshipsMediasId: ID
+  mediaShareContentId: ID
+  mediaChildRelationshipsId: ID
+  mediaParentRelationshipsId: ID
+}
+
+input UpdateMediaInput {
+  id: ID!
+  mediaType: MediaType
+  slugId: String
+  title: String
+  description: String
+  category: String
+  duration: Int
+  publishAt: AWSDate
+  subtitle: String
+  validUntil: AWSDate
+  mediaVisibility: MediaVisibility
+  mediaRelationshipsMediasId: ID
+  mediaShareContentId: ID
+  mediaChildRelationshipsId: ID
+  mediaParentRelationshipsId: ID
+}
+
+input DeleteMediaInput {
+  id: ID!
+}
+
+input ModelSubscriptionMediaFilterInput {
+  id: ModelSubscriptionIDInput
+  mediaType: ModelSubscriptionStringInput
+  slugId: ModelSubscriptionStringInput
+  title: ModelSubscriptionStringInput
+  description: ModelSubscriptionStringInput
+  category: ModelSubscriptionStringInput
+  duration: ModelSubscriptionIntInput
+  publishAt: ModelSubscriptionStringInput
+  subtitle: ModelSubscriptionStringInput
+  validUntil: ModelSubscriptionStringInput
+  mediaVisibility: ModelSubscriptionStringInput
+  and: [ModelSubscriptionMediaFilterInput]
+  or: [ModelSubscriptionMediaFilterInput]
+}
+
+type ModelShareConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [Share]!
+  nextToken: String
+}
+
+input ModelShareFilterInput {
+  id: ModelIDInput
+  title: ModelStringInput
+  description: ModelStringInput
+  and: [ModelShareFilterInput]
+  or: [ModelShareFilterInput]
+  not: ModelShareFilterInput
+}
+
+input ModelShareConditionInput {
+  title: ModelStringInput
+  description: ModelStringInput
+  and: [ModelShareConditionInput]
+  or: [ModelShareConditionInput]
+  not: ModelShareConditionInput
+}
+
+input CreateShareInput {
+  id: ID
+  title: String!
+  description: String!
+}
+
+input UpdateShareInput {
+  id: ID!
+  title: String
+  description: String
+}
+
+input DeleteShareInput {
+  id: ID!
+}
+
+input ModelSubscriptionShareFilterInput {
+  id: ModelSubscriptionIDInput
+  title: ModelSubscriptionStringInput
+  description: ModelSubscriptionStringInput
+  and: [ModelSubscriptionShareFilterInput]
+  or: [ModelSubscriptionShareFilterInput]
+}
+
+type ModelContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [ContentTag]!
+  nextToken: String
+}
+
+input ModelContentTagFilterInput {
+  id: ModelIDInput
+  name: ModelStringInput
+  and: [ModelContentTagFilterInput]
+  or: [ModelContentTagFilterInput]
+  not: ModelContentTagFilterInput
+}
+
+input ModelContentTagConditionInput {
+  name: ModelStringInput
+  and: [ModelContentTagConditionInput]
+  or: [ModelContentTagConditionInput]
+  not: ModelContentTagConditionInput
+}
+
+input CreateContentTagInput {
+  id: ID
+  name: String!
+}
+
+input UpdateContentTagInput {
+  id: ID!
+  name: String
+}
+
+input DeleteContentTagInput {
+  id: ID!
+}
+
+input ModelSubscriptionContentTagFilterInput {
+  id: ModelSubscriptionIDInput
+  name: ModelSubscriptionStringInput
+  and: [ModelSubscriptionContentTagFilterInput]
+  or: [ModelSubscriptionContentTagFilterInput]
+}
+
+type ModelMediaRelationshipsConnection @aws_api_key @aws_iam {
+  items: [MediaRelationships]!
+  nextToken: String
+}
+
+input ModelMediaRelationshipsFilterInput {
+  and: [ModelMediaRelationshipsFilterInput]
+  or: [ModelMediaRelationshipsFilterInput]
+  not: ModelMediaRelationshipsFilterInput
+}
+
+input ModelMediaRelationshipsConditionInput {
+  and: [ModelMediaRelationshipsConditionInput]
+  or: [ModelMediaRelationshipsConditionInput]
+  not: ModelMediaRelationshipsConditionInput
+}
+
+input CreateMediaRelationshipsInput {
+  id: ID
+}
+
+input UpdateMediaRelationshipsInput {
+  id: ID!
+}
+
+input DeleteMediaRelationshipsInput {
+  id: ID!
+}
+
+input ModelSubscriptionMediaRelationshipsFilterInput {
+  and: [ModelSubscriptionMediaRelationshipsFilterInput]
+  or: [ModelSubscriptionMediaRelationshipsFilterInput]
+}
+
+type ModelNoteConnection @aws_iam @aws_cognito_user_pools {
+  items: [Note]!
+  nextToken: String
+}
+
+input ModelNoteFilterInput {
+  id: ModelIDInput
+  content: ModelStringInput
+  mediaTime: ModelIntInput
+  owner: ModelStringInput
+  and: [ModelNoteFilterInput]
+  or: [ModelNoteFilterInput]
+  not: ModelNoteFilterInput
+  noteMediaId: ModelIDInput
+}
+
+input ModelNoteConditionInput {
+  content: ModelStringInput
+  mediaTime: ModelIntInput
+  owner: ModelStringInput
+  and: [ModelNoteConditionInput]
+  or: [ModelNoteConditionInput]
+  not: ModelNoteConditionInput
+  noteMediaId: ModelIDInput
+}
+
+input CreateNoteInput {
+  id: ID
+  content: String!
+  mediaTime: Int
+  owner: String
+  noteMediaId: ID
+}
+
+input UpdateNoteInput {
+  id: ID!
+  content: String
+  mediaTime: Int
+  owner: String
+  noteMediaId: ID
+}
+
+input DeleteNoteInput {
+  id: ID!
+}
+
+input ModelSubscriptionNoteFilterInput {
+  id: ModelSubscriptionIDInput
+  content: ModelSubscriptionStringInput
+  mediaTime: ModelSubscriptionIntInput
+  and: [ModelSubscriptionNoteFilterInput]
+  or: [ModelSubscriptionNoteFilterInput]
+}
+
+type ModelAssetConnection @aws_iam @aws_cognito_user_pools @aws_api_key {
+  items: [Asset]!
+  nextToken: String
+}
+
+input ModelAssetTypeInput {
+  eq: AssetType
+  ne: AssetType
+}
+
+input ModelAssetFilterInput {
+  locator: ModelStringInput
+  title: ModelStringInput
+  assetType: ModelAssetTypeInput
+  mediaId: ModelIDInput
+  and: [ModelAssetFilterInput]
+  or: [ModelAssetFilterInput]
+  not: ModelAssetFilterInput
+}
+
+input ModelAssetConditionInput {
+  locator: ModelStringInput
+  title: ModelStringInput
+  assetType: ModelAssetTypeInput
+  mediaId: ModelIDInput
+  and: [ModelAssetConditionInput]
+  or: [ModelAssetConditionInput]
+  not: ModelAssetConditionInput
+}
+
+input CreateAssetInput {
+  locator: String!
+  title: String
+  assetType: AssetType
+  mediaId: ID!
+  id: ID
+}
+
+input UpdateAssetInput {
+  locator: String
+  title: String
+  assetType: AssetType
+  mediaId: ID
+  id: ID!
+}
+
+input DeleteAssetInput {
+  id: ID!
+}
+
+input ModelSubscriptionAssetFilterInput {
+  locator: ModelSubscriptionStringInput
+  title: ModelSubscriptionStringInput
+  assetType: ModelSubscriptionStringInput
+  mediaId: ModelSubscriptionIDInput
+  and: [ModelSubscriptionAssetFilterInput]
+  or: [ModelSubscriptionAssetFilterInput]
+}
+
+input SocialMediaLinksInput {
+  twitter: AWSURL
+  linkedin: AWSURL
+  facebook: AWSURL
+}
+
+type ModelUserProfileConnection @aws_iam @aws_cognito_user_pools @aws_api_key {
+  items: [UserProfile]!
+  nextToken: String
+}
+
+input ModelUserProfileFilterInput {
+  id: ModelIDInput
+  displayName: ModelStringInput
+  profilePic: ModelStringInput
+  owner: ModelStringInput
+  and: [ModelUserProfileFilterInput]
+  or: [ModelUserProfileFilterInput]
+  not: ModelUserProfileFilterInput
+  commentLikesId: ModelIDInput
+}
+
+input ModelUserProfileConditionInput {
+  displayName: ModelStringInput
+  profilePic: ModelStringInput
+  owner: ModelStringInput
+  and: [ModelUserProfileConditionInput]
+  or: [ModelUserProfileConditionInput]
+  not: ModelUserProfileConditionInput
+  commentLikesId: ModelIDInput
+}
+
+input CreateUserProfileInput {
+  id: ID
+  displayName: String!
+  profilePic: AWSURL
+  socialMediaLinks: SocialMediaLinksInput
+  owner: String
+  commentLikesId: ID
+}
+
+input UpdateUserProfileInput {
+  id: ID!
+  displayName: String
+  profilePic: AWSURL
+  socialMediaLinks: SocialMediaLinksInput
+  owner: String
+  commentLikesId: ID
+}
+
+input DeleteUserProfileInput {
+  id: ID!
+}
+
+input ModelSubscriptionUserProfileFilterInput {
+  id: ModelSubscriptionIDInput
+  displayName: ModelSubscriptionStringInput
+  profilePic: ModelSubscriptionStringInput
+  and: [ModelSubscriptionUserProfileFilterInput]
+  or: [ModelSubscriptionUserProfileFilterInput]
+}
+
+type ModelMediaContentTagConnection @aws_iam @aws_cognito_user_pools @aws_api_key {
+  items: [MediaContentTag]!
+  nextToken: String
+}
+
+input ModelMediaContentTagFilterInput {
+  id: ModelIDInput
+  mediaId: ModelIDInput
+  contentTagId: ModelIDInput
+  and: [ModelMediaContentTagFilterInput]
+  or: [ModelMediaContentTagFilterInput]
+  not: ModelMediaContentTagFilterInput
+}
+
+input ModelMediaContentTagConditionInput {
+  mediaId: ModelIDInput
+  contentTagId: ModelIDInput
+  and: [ModelMediaContentTagConditionInput]
+  or: [ModelMediaContentTagConditionInput]
+  not: ModelMediaContentTagConditionInput
+}
+
+input CreateMediaContentTagInput {
+  id: ID
+  mediaId: ID!
+  contentTagId: ID!
+}
+
+input UpdateMediaContentTagInput {
+  id: ID!
+  mediaId: ID
+  contentTagId: ID
+}
+
+input DeleteMediaContentTagInput {
+  id: ID!
+}
+
+input ModelSubscriptionMediaContentTagFilterInput {
+  id: ModelSubscriptionIDInput
+  mediaId: ModelSubscriptionIDInput
+  contentTagId: ModelSubscriptionIDInput
+  and: [ModelSubscriptionMediaContentTagFilterInput]
+  or: [ModelSubscriptionMediaContentTagFilterInput]
+}
+
+type ModelMediaLikesConnection @aws_iam @aws_cognito_user_pools @aws_api_key {
+  items: [MediaLikes]!
+  nextToken: String
+}
+
+input ModelMediaLikesFilterInput {
+  id: ModelIDInput
+  mediaId: ModelIDInput
+  userProfileId: ModelIDInput
+  and: [ModelMediaLikesFilterInput]
+  or: [ModelMediaLikesFilterInput]
+  not: ModelMediaLikesFilterInput
+}
+
+input ModelMediaLikesConditionInput {
+  mediaId: ModelIDInput
+  userProfileId: ModelIDInput
+  and: [ModelMediaLikesConditionInput]
+  or: [ModelMediaLikesConditionInput]
+  not: ModelMediaLikesConditionInput
+}
+
+input CreateMediaLikesInput {
+  id: ID
+  mediaId: ID!
+  userProfileId: ID!
+}
+
+input UpdateMediaLikesInput {
+  id: ID!
+  mediaId: ID
+  userProfileId: ID
+}
+
+input DeleteMediaLikesInput {
+  id: ID!
+}
+
+input ModelSubscriptionMediaLikesFilterInput {
+  id: ModelSubscriptionIDInput
+  mediaId: ModelSubscriptionIDInput
+  userProfileId: ModelSubscriptionIDInput
+  and: [ModelSubscriptionMediaLikesFilterInput]
+  or: [ModelSubscriptionMediaLikesFilterInput]
+}
+
+input ModelIntKeyConditionInput {
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+}
+
+input SearchableStringFilterInput {
+  ne: String
+  gt: String
+  lt: String
+  gte: String
+  lte: String
+  eq: String
+  match: String
+  matchPhrase: String
+  matchPhrasePrefix: String
+  multiMatch: String
+  exists: Boolean
+  wildcard: String
+  regexp: String
+  range: [String]
+}
+
+input SearchableIntFilterInput {
+  ne: Int
+  gt: Int
+  lt: Int
+  gte: Int
+  lte: Int
+  eq: Int
+  range: [Int]
+}
+
+input SearchableFloatFilterInput {
+  ne: Float
+  gt: Float
+  lt: Float
+  gte: Float
+  lte: Float
+  eq: Float
+  range: [Float]
+}
+
+input SearchableBooleanFilterInput {
+  eq: Boolean
+  ne: Boolean
+}
+
+input SearchableIDFilterInput {
+  ne: ID
+  gt: ID
+  lt: ID
+  gte: ID
+  lte: ID
+  eq: ID
+  match: ID
+  matchPhrase: ID
+  matchPhrasePrefix: ID
+  multiMatch: ID
+  exists: Boolean
+  wildcard: ID
+  regexp: ID
+  range: [ID]
+}
+
+input SearchableMediaFilterInput {
+  id: SearchableIDFilterInput
+  slugId: SearchableStringFilterInput
+  title: SearchableStringFilterInput
+  description: SearchableStringFilterInput
+  category: SearchableStringFilterInput
+  duration: SearchableIntFilterInput
+  publishAt: SearchableStringFilterInput
+  subtitle: SearchableStringFilterInput
+  validUntil: SearchableStringFilterInput
+  createdAt: SearchableStringFilterInput
+  updatedAt: SearchableStringFilterInput
+  mediaRelationshipsMediasId: SearchableIDFilterInput
+  mediaShareContentId: SearchableIDFilterInput
+  mediaChildRelationshipsId: SearchableIDFilterInput
+  mediaParentRelationshipsId: SearchableIDFilterInput
+  mediaType: SearchableStringFilterInput
+  mediaVisibility: SearchableStringFilterInput
+  and: [SearchableMediaFilterInput]
+  or: [SearchableMediaFilterInput]
+  not: SearchableMediaFilterInput
+}
+
+enum SearchableSortDirection {
+  asc
+  desc
+}
+
+enum SearchableMediaSortableFields {
+  id
+  slugId
+  title
+  description
+  category
+  duration
+  publishAt
+  subtitle
+  validUntil
+  createdAt
+  updatedAt
+  mediaRelationshipsMediasId
+  mediaShareContentId
+  mediaChildRelationshipsId
+  mediaParentRelationshipsId
+}
+
+input SearchableMediaSortInput {
+  field: SearchableMediaSortableFields
+  direction: SearchableSortDirection
+}
+
+enum SearchableAggregateType {
+  terms
+  avg
+  min
+  max
+  sum
+}
+
+enum SearchableMediaAggregateField {
+  id
+  mediaType
+  slugId
+  title
+  description
+  category
+  duration
+  publishAt
+  subtitle
+  validUntil
+  mediaVisibility
+  createdAt
+  updatedAt
+  mediaRelationshipsMediasId
+  mediaShareContentId
+  mediaChildRelationshipsId
+  mediaParentRelationshipsId
+}
+
+input SearchableMediaAggregationInput {
+  name: String!
+  type: SearchableAggregateType!
+  field: SearchableMediaAggregateField!
+}

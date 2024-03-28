@@ -18,15 +18,15 @@ export const createCarouselCard = /* GraphQL */ `mutation CreateCarouselCard(
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -50,15 +50,15 @@ export const updateCarouselCard = /* GraphQL */ `mutation UpdateCarouselCard(
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -82,15 +82,15 @@ export const deleteCarouselCard = /* GraphQL */ `mutation DeleteCarouselCard(
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -131,7 +131,7 @@ export const createComment = /* GraphQL */ `mutation CreateComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -171,7 +171,7 @@ export const updateComment = /* GraphQL */ `mutation UpdateComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -211,7 +211,7 @@ export const deleteComment = /* GraphQL */ `mutation DeleteComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -234,9 +234,9 @@ export const createImage = /* GraphQL */ `mutation CreateImage(
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -255,9 +255,9 @@ export const updateImage = /* GraphQL */ `mutation UpdateImage(
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -276,9 +276,9 @@ export const deleteImage = /* GraphQL */ `mutation DeleteImage(
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -799,7 +799,7 @@ export const createAsset = /* GraphQL */ `mutation CreateAsset(
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt
@@ -818,7 +818,7 @@ export const updateAsset = /* GraphQL */ `mutation UpdateAsset(
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt
@@ -837,7 +837,7 @@ export const deleteAsset = /* GraphQL */ `mutation DeleteAsset(
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt

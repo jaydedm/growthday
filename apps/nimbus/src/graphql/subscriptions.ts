@@ -17,15 +17,15 @@ export const onCreateCarouselCard = /* GraphQL */ `subscription OnCreateCarousel
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -48,15 +48,15 @@ export const onUpdateCarouselCard = /* GraphQL */ `subscription OnUpdateCarousel
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -79,15 +79,15 @@ export const onDeleteCarouselCard = /* GraphQL */ `subscription OnDeleteCarousel
     title
     order
     description
-    Image {
+    image {
       id
       height
       imageType
       url
       width
-      mediaID
       createdAt
       updatedAt
+      mediaImagesId
       shareImagesId
       __typename
     }
@@ -128,7 +128,7 @@ export const onCreateComment = /* GraphQL */ `subscription OnCreateComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -168,7 +168,7 @@ export const onUpdateComment = /* GraphQL */ `subscription OnUpdateComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -208,7 +208,7 @@ export const onDeleteComment = /* GraphQL */ `subscription OnDeleteComment(
       __typename
     }
     commentVisibility
-    mediaID
+    mediaId
     owner
     createdAt
     updatedAt
@@ -228,9 +228,9 @@ export const onCreateImage = /* GraphQL */ `subscription OnCreateImage($filter: 
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -246,9 +246,9 @@ export const onUpdateImage = /* GraphQL */ `subscription OnUpdateImage($filter: 
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -264,9 +264,9 @@ export const onDeleteImage = /* GraphQL */ `subscription OnDeleteImage($filter: 
     imageType
     url
     width
-    mediaID
     createdAt
     updatedAt
+    mediaImagesId
     shareImagesId
     __typename
   }
@@ -760,7 +760,7 @@ export const onCreateAsset = /* GraphQL */ `subscription OnCreateAsset($filter: 
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt
@@ -776,7 +776,7 @@ export const onUpdateAsset = /* GraphQL */ `subscription OnUpdateAsset($filter: 
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt
@@ -792,7 +792,7 @@ export const onDeleteAsset = /* GraphQL */ `subscription OnDeleteAsset($filter: 
     locator
     title
     assetType
-    mediaID
+    mediaId
     id
     createdAt
     updatedAt

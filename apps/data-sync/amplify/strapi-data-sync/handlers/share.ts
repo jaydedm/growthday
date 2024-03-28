@@ -4,21 +4,33 @@ import { ImageHandler } from "./image";
 export class ShareHandler extends SyncHandler {
   constructor() {
     super("Share", {
-      relationships: {
-        landscapeImage: {
-          targetKey: "shareLandscapeImageId",
-          relatedHandler: new ImageHandler(),
-        },
-        portraitImage: {
-          targetKey: "sharePortraitImageId",
-          relatedHandler: new ImageHandler(),
+      hasMany: {
+        images: {
+          modelKey: "shareImagesId",
+          handler: new ImageHandler(),
         },
       },
     });
   }
 
-  transformEntry(entry: any): any {
-    super.transformEntry(entry);
+  transformRawEntry(entry: any): any {
+    super.transformRawEntry(entry);
+
+    return {
+      ...entry,
+      images: [
+        ...(entry.landscapeImage
+          ? [{ ...entry.landscapeImage, imageType: "LANDSCAPE" }]
+          : []),
+        ...(entry.portraitImage
+          ? [{ ...entry.portraitImage, imageType: "PORTRAIT" }]
+          : []),
+      ],
+    };
+  }
+
+  transform(entry: any): any {
+    super.transform(entry);
     return {
       id: entry.id.toString(),
       title: entry.title,

@@ -13,7 +13,9 @@ import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
 import * as construct from "constructs";
 import { getBackendIdentifier } from "../utils/get-backend-identifier";
 
-const lambdaStrapiSyncRole = process.env["STRAPI_SYNC_LAMBDA_ROLE"] ?? "";
+const lambdaStrapiSyncRole = `amplify-strapi-sync-role-${
+  process.env["NIMBUS_ENV"] ?? "dev"
+}`;
 
 export class StrapiDataSync extends construct.Construct {
   backendIdentifier: BackendIdentifier;

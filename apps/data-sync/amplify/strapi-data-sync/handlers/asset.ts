@@ -1,7 +1,9 @@
+import path from "path";
 import {
   getAssetTypeFromType,
   getAssetTypeFromUrl,
 } from "../../utils/get-asset-type";
+import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 
 export class AssetHandler extends SyncHandler {
@@ -9,40 +11,36 @@ export class AssetHandler extends SyncHandler {
     super("Asset");
   }
 
-  toBase64(input: string) {
-    return Buffer.from(input).toString("base64");
-  }
+  transform(entry: any): any {
+    super.transform(entry);
+    let locator = entry.url;
+    let entryType = entry.mime || entry.type;
 
-  transformEntry(entry: any): any {
-    super.transformEntry(entry);
-
-    const locator = entry.locator || entry.url;
-
-    const entryType = entry.mime || entry.type;
+    if (entry.url) {
+      locator = entry.url;
+    } else if (entry.wistiaId) {
+      locator = entry.wistiaId;
+      entryType = "WISTIA_ID";
+    } else if (entry.vimeoId) {
+      locator = entry.vimeoId;
+      entryType = "VIMEO_ID";
+    } else if (entry.file) {
+      locator = entry.file.url;
+      entryType = entry.file?.mime || entry.file?.type;
+    }
 
     const assetType = entryType
       ? getAssetTypeFromType(entryType.toLowerCase())
       : getAssetTypeFromUrl(locator).assetType;
 
-    const id = entry.id?.toString() || this.toBase64(locator);
-    const title = entry.title || entry.name || "";
+    const id = entry.id?.toString() || toBase64(locator);
+    const title = entry.title || entry.name || path.basename(locator) || "";
 
     return {
       id,
       locator,
       title,
       assetType,
-      mediaPlaybackContentMediaType: entry.mediaType,
-      mediaPlaybackContentSlugId: entry.slugId,
     };
-  }
-
-  get querySelectionSet() {
-    const selectionSet = super.querySelectionSet;
-    return [
-      selectionSet,
-      "mediaPlaybackContentMediaType",
-      "mediaPlaybackContentSlugId",
-    ].join("\n");
   }
 }
