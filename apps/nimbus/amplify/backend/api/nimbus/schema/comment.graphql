@@ -2,6 +2,7 @@ type Comment
   @model
   @auth(
     rules: [
+      { allow: private, provider: iam }
       { allow: owner }
       { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }

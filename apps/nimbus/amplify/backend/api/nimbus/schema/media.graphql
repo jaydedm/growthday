@@ -3,6 +3,7 @@ type Media
   @searchable
   @auth(
     rules: [
+      { allow: private, provider: iam }
       {
         allow: groups
         groups: ["content"]
@@ -36,6 +37,7 @@ type Share
   @model
   @auth(
     rules: [
+      { allow: private, provider: iam }
       { allow: groups, groups: ["content"] }
       { allow: public, operations: [read] }
     ]
@@ -50,6 +52,7 @@ type ContentTag
   @model
   @auth(
     rules: [
+      { allow: private, provider: iam }
       {
         allow: groups
         groups: ["content"]
@@ -78,11 +81,11 @@ enum MediaVisibility {
   UNLISTED
 }
 
-type MediaRelationships @model @auth(rules: [{ allow: public }]) {
+type MediaRelationships @model @auth(rules: [{ allow: private, provider: iam }, { allow: public }]) {
   medias: [Media] @hasMany
 }
 
-type Note @model @auth(rules: [{ allow: owner }]) {
+type Note @model @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
   id: ID!
   content: String!
   mediaTime: Int
@@ -94,6 +97,7 @@ type Asset
   @model
   @auth(
     rules: [
+      { allow: private, provider: iam },
       { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
     ]

@@ -1,0 +1,3 @@
+{
+  "adminRoleNames": ["amplify-strapi-sync-role-${env}"]
+}

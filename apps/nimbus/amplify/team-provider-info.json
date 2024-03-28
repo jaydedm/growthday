@@ -63,7 +63,7 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-557766724b527a335679-build.zip",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7434684d322b33443568-build.zip",
           "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
@@ -72,7 +72,7 @@
         },
         "nimbus62bd805062bd8050UserMigration": {
           "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-573368637a4356545937-build.zip",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-7330734e4e6d5249444b-build.zip",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
           "keycloakClientId": "cognito-migration-client",

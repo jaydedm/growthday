@@ -2,6 +2,7 @@ type Image
   @model
   @auth(
     rules: [
+      { allow: private, provider: iam }
       {
         allow: groups
         groups: ["content"]
