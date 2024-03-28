@@ -21,7 +21,7 @@ struct ConfirmPasswordScreen: View {
                     confirmationCode: forgotPasswordForm.code
                 )
                 
-                Analytics.Track(event: Click(
+                Analytics.track(event: Click(
                     id: Identifiers.Screens.ForgotPassword.submitCodeButton,
                     type: .button,
                     name: "Next"
@@ -41,7 +41,7 @@ struct ConfirmPasswordScreen: View {
         Task {
             do {
                 try await authSession.resetPassword(email: forgotPasswordForm.email)
-                Analytics.Track(event: Click(
+                Analytics.track(event: Click(
                     id: Identifiers.Screens.ForgotPassword.resendCodeButton,
                     type: .button,
                     name: "Resend Code"

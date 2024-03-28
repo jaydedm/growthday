@@ -80,13 +80,8 @@
       </BuildableProductRunnable>
       <EnvironmentVariables>
          <EnvironmentVariable
-            key = "ANALYTICS_WRITE_KEY"
-            value = "2dsV0VCa20R39Go7cSNJiFSflgL"
-            isEnabled = "YES">
-         </EnvironmentVariable>
-         <EnvironmentVariable
-            key = "ANALYTICS_DATA_PLANE"
-            value = "https://growthdayypnkm.dataplane.rudderstack.com"
+            key = "STATSIG_CLIENT_KEY"
+            value = "client-kfzIgqNXb5jesIfYGdEMWIxYcFESgH1O4X8LGIhGYj1"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>

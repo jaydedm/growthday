@@ -5,7 +5,7 @@ struct SignInScreen: View {
     @Environment(Navigation.self) private var navigation
     
     func handleSignUp() {
-        Analytics.track(Click(
+        Analytics.track(event: Click(
             id: Identifiers.Screens.SignIn.freeTrialButton,
             type: .button,
             name: "Start your free trial"
@@ -174,7 +174,7 @@ struct TextDivider: View {
 
 struct SocialButtons: View {
     func handleGoogle() {
-        Analytics.track(Click(
+        Analytics.track(event: Click(
             id: Identifiers.Screens.SignIn.googleSignInButton,
             type: .button,
             name: "Continue with Google"
@@ -182,7 +182,7 @@ struct SocialButtons: View {
     }
     
     func handleFacebook() {
-        Analytics.track(Click(
+        Analytics.track(event: Click(
             id: Identifiers.Screens.SignIn.facebookSignInButton,
             type: .button,
             name: "Continue with Facebook"

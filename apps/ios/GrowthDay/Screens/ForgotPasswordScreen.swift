@@ -14,7 +14,7 @@ struct ForgotPasswordScreen: View {
             do {
                 try await authSession.resetPassword(email: forgotPasswordForm.email)
                 
-                Analytics.Track(event: Click(
+                Analytics.track(event: Click(
                     id: Identifiers.Screens.ForgotPassword.sendCodeButton,
                     type: .button,
                     name: "Next"

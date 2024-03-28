@@ -1,13 +1,15 @@
 import Foundation
 import Rudder
+import Statsig
 
 struct Analytics {
     static func configure() {
-        // TODO: These values should be fetched via Statsig dynamic config
-        let dataPlaneUrl = ProcessInfo.processInfo.environment["ANALYTICS_DATA_PLANE"] ?? ""
-        let writeKey = ProcessInfo.processInfo.environment["ANALYTICS_WRITE_KEY"] ?? ""
+        let config = Statsig.getConfig("elrond")
+        let dataPlaneUrl = config.getValue(forKey: "rudderstackDataPlaneUrl", defaultValue: "")
+        let writeKey = config.getValue(forKey: "rudderstackiOSWriteKey", defaultValue: "")
         
         // TODO: Send Errors to Datadog if the RudderSDK fails to initialize
+        
         let builder: RSConfigBuilder = RSConfigBuilder()
             .withDataPlaneUrl(dataPlaneUrl)
         

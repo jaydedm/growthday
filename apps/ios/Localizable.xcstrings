@@ -202,6 +202,7 @@
       }
     },
     "Confirm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -281,7 +282,11 @@
         }
       }
     },
+    "Continue to App" : {
+
+    },
     "Continue To App" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

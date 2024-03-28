@@ -8,7 +8,7 @@ struct ChangePasswordCompleteScreen: View {
     func handleContinue() {
         Task {
             try await authSession.signIn(email: forgotPasswordForm.email, password: forgotPasswordForm.newPassword)
-            Analytics.Track(event: Click(
+            Analytics.track(event: Click(
                 id: Identifiers.Screens.ForgotPassword.continueToAppButton,
                 type: .button,
                 name: "Continue to App"

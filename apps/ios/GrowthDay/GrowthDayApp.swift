@@ -1,7 +1,6 @@
 import SwiftUI
 import Amplify
 import AWSCognitoAuthPlugin
-import Rudder
 
 @main
 struct GrowthDayApp: App {
@@ -9,6 +8,8 @@ struct GrowthDayApp: App {
     
     init() {
         do {
+            StatsigService.configure()
+            DatadogService.configure()
             try Amplify.add(plugin: AWSCognitoAuthPlugin())
             try Amplify.configure()
             Analytics.configure()

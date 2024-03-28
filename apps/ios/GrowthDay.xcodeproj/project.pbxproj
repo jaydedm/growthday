@@ -60,6 +60,12 @@
 		52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D29D2B4764DD0021E93F /* SignInScreen.swift */; };
 		52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */; };
 		52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */; };
+		52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3F52BB5AF7C0028FE5D /* DatadogCore */; };
+		52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3F72BB5AF7C0028FE5D /* DatadogCrashReporting */; };
+		52B5F3FA2BB5AF7C0028FE5D /* DatadogLogs in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3F92BB5AF7C0028FE5D /* DatadogLogs */; };
+		52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */; };
+		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
+		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
 		52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8B2B5F01A500530B76 /* HomeStack.swift */; };
 		52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8D2B5F01EF00530B76 /* LearnStack.swift */; };
@@ -77,6 +83,8 @@
 		52F3928A2BB30C040001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52F3928C2BB311600001885A /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3928B2BB311600001885A /* SignInUITests.swift */; };
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
+		52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */ = {isa = PBXBuildFile; productRef = 52FBD4CE2BB49EE3002EECCB /* Statsig */; };
+		52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FBD4D02BB4A13A002EECCB /* StatsigService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -135,6 +143,7 @@
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
 		52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpScreen.swift; sourceTree = "<group>"; };
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
+		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
 		52CC8B852B584A9C00530B76 /* AuthSessionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTest.swift; sourceTree = "<group>"; };
 		52CC8B892B5EC09100530B76 /* AppNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigator.swift; sourceTree = "<group>"; };
 		52CC8B8B2B5F01A500530B76 /* HomeStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStack.swift; sourceTree = "<group>"; };
@@ -152,6 +161,7 @@
 		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
 		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
+		52FBD4D02BB4A13A002EECCB /* StatsigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsigService.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -160,11 +170,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
+				52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */,
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
+				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
+				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */,
+				52B5F3FA2BB5AF7C0028FE5D /* DatadogLogs in Frameworks */,
+				52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */,
 				52B1D2962B46F7590021E93F /* AWSDataStorePlugin in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -326,6 +342,8 @@
 			children = (
 				528E43472BAB651F00A9207D /* AnalyticsService.swift */,
 				526008982BACE57300960968 /* AnalyticsEvents.swift */,
+				52FBD4D02BB4A13A002EECCB /* StatsigService.swift */,
+				52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -407,6 +425,12 @@
 				52B1D2952B46F7590021E93F /* AWSDataStorePlugin */,
 				52B1D2972B46F7590021E93F /* AWSLocationGeoPlugin */,
 				527405952BB371EB00E1AEE9 /* Rudder */,
+				52FBD4CE2BB49EE3002EECCB /* Statsig */,
+				52B5F3F52BB5AF7C0028FE5D /* DatadogCore */,
+				52B5F3F72BB5AF7C0028FE5D /* DatadogCrashReporting */,
+				52B5F3F92BB5AF7C0028FE5D /* DatadogLogs */,
+				52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */,
+				52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -483,6 +507,8 @@
 			packageReferences = (
 				52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */,
 				527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */,
+				52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */,
+				52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -537,6 +563,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
+				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
@@ -996,6 +1024,22 @@
 				minimumVersion = 2.27.1;
 			};
 		};
+		52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Datadog/dd-sdk-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.8.1;
+			};
+		};
+		52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/statsig-io/ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.39.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1028,6 +1072,36 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */;
 			productName = AWSLocationGeoPlugin;
+		};
+		52B5F3F52BB5AF7C0028FE5D /* DatadogCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
+			productName = DatadogCore;
+		};
+		52B5F3F72BB5AF7C0028FE5D /* DatadogCrashReporting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
+			productName = DatadogCrashReporting;
+		};
+		52B5F3F92BB5AF7C0028FE5D /* DatadogLogs */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
+			productName = DatadogLogs;
+		};
+		52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
+			productName = DatadogObjc;
+		};
+		52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
+			productName = DatadogRUM;
+		};
+		52FBD4CE2BB49EE3002EECCB /* Statsig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */;
+			productName = Statsig;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
