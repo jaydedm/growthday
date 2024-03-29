@@ -85,6 +85,7 @@
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */ = {isa = PBXBuildFile; productRef = 52FBD4CE2BB49EE3002EECCB /* Statsig */; };
 		52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FBD4D02BB4A13A002EECCB /* StatsigService.swift */; };
+		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -163,6 +164,7 @@
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		52FBD4D02BB4A13A002EECCB /* StatsigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsigService.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
+		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -294,6 +296,7 @@
 				5203D71F2B98E50C009101A6 /* Inter-Thin.ttf */,
 				5229A6902B3B35DF005FE8B4 /* Assets.xcassets */,
 				5229A6922B3B35DF005FE8B4 /* GrowthDay.entitlements */,
+				C0206F952BB64129000B987F /* LaunchScreen.storyboard */,
 			);
 			path = GrowthDay;
 			sourceTree = "<group>";
@@ -533,6 +536,7 @@
 				5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */,
 				5203D72F2B98E50C009101A6 /* Inter-Black.ttf in Resources */,
 				5203D72C2B98E50C009101A6 /* Inter-Bold.ttf in Resources */,
+				C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */,
 				4C49425A2B7ADC550091FE34 /* amplifyconfiguration.json in Resources */,
 				4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */,
 				5203D72D2B98E50C009101A6 /* Inter-Medium.ttf in Resources */,
@@ -790,6 +794,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen.storyboard;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
@@ -841,6 +846,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen.storyboard;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
