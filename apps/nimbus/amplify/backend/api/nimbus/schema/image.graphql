@@ -3,11 +3,8 @@ type Image
   @auth(
     rules: [
       { allow: private, provider: iam }
-      {
-        allow: groups
-        groups: ["content"]
-        operations: [create, read, update, delete]
-      }
+      { allow: groups groups: ["content"] }
+      { allow: private, operations: [read] }
       { allow: public, operations: [read] }
     ]
   ) {

@@ -2,6 +2,12 @@
 /* eslint-disable */
 //  This file was automatically generated and should not be edited.
 
+export type UpdateCognitoUserInput = {
+  name: string,
+  phone_number: string,
+  password: string,
+};
+
 export type CreateCarouselCardInput = {
   id?: string | null,
   type: CarouselCardType,
@@ -1222,6 +1228,14 @@ export type ModelSubscriptionMediaLikesFilterInput = {
   userProfileId?: ModelSubscriptionIDInput | null,
   and?: Array< ModelSubscriptionMediaLikesFilterInput | null > | null,
   or?: Array< ModelSubscriptionMediaLikesFilterInput | null > | null,
+};
+
+export type UpdateCognitoUserMutationVariables = {
+  input: UpdateCognitoUserInput,
+};
+
+export type UpdateCognitoUserMutation = {
+  updateCognitoUser?: string | null,
 };
 
 export type CreateCarouselCardMutationVariables = {

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "auth": {
+      "nimbus62bd805062bd8050": [
+        "create",
+        "read",
+        "update"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}

@@ -1,0 +1,8 @@
+input UpdateCognitoUserInput {
+  name: String!
+  phone_number: String!
+  password: String!
+}
+type Mutation {
+  updateCognitoUser(input: UpdateCognitoUserInput!): String @aws_iam @aws_cognito_user_pools @function(name: "nimbusf3024906UpdateCognitoUser-${env}")
+}

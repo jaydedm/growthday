@@ -1,6 +1,13 @@
 type CarouselCard
-  @model
-  @auth(rules: [{ allow: private, provider: iam }, { allow: public }, { allow: groups, groups: ["content"] }]) {
+@model
+@auth(
+  rules: [
+    { allow: private, provider: iam }
+    { allow: groups groups: ["content"] }
+    { allow: private, operations: [read] }
+    { allow: public, operations: [read] }
+  ]
+) {
   id: ID!
   type: CarouselCardType! @primaryKey(sortKeyFields: ["order"])
   title: String

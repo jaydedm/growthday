@@ -79,6 +79,10 @@
           "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
           "keycloakRealm": "GrowthDayRealm",
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
+        },
+        "nimbusf3024906UpdateCognitoUser": {
+          "deploymentBucketName": "amplify-nimbus-harryydev-230057-deployment",
+          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-2b6d534c756550585269-build.zip"
         }
       },
       "storage": {

@@ -8,6 +8,13 @@ type GeneratedMutation<InputType, OutputType> = string & {
   __generatedMutationOutput: OutputType;
 };
 
+export const updateCognitoUser = /* GraphQL */ `mutation UpdateCognitoUser($input: UpdateCognitoUserInput!) {
+  updateCognitoUser(input: $input)
+}
+` as GeneratedMutation<
+  APITypes.UpdateCognitoUserMutationVariables,
+  APITypes.UpdateCognitoUserMutation
+>;
 export const createCarouselCard = /* GraphQL */ `mutation CreateCarouselCard(
   $input: CreateCarouselCardInput!
   $condition: ModelCarouselCardConditionInput
