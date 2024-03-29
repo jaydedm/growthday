@@ -1,3 +1,9 @@
+import slugify from "slugify";
+import {
+  CreateMediaInput,
+  MediaType,
+  MediaVisibility,
+} from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 import { ShareHandler } from "./share";
@@ -20,16 +26,16 @@ export class FeaturedVideoHandler extends SyncHandler {
     });
   }
 
-  transform(entry: any): any {
+  transform(entry: any): CreateMediaInput {
     super.transform(entry);
     return {
       id: `featured_video#${entry.publish_at}`,
-      slugId: entry.publish_at,
-      mediaType: "FEATURED_VIDEO",
+      slugId: slugify(entry.title),
+      mediaType: MediaType.FEATURED_VIDEO,
       title: entry.title,
       description: entry.description,
       publishAt: entry.publish_at,
-      mediaVisibility: "PUBLIC",
+      mediaVisibility: MediaVisibility.PUBLIC,
     };
   }
 }

@@ -1,4 +1,5 @@
 import path from "path";
+import { AssetType, CreateAssetInput } from "../../../__generated__/graphql";
 import {
   getAssetTypeFromType,
   getAssetTypeFromUrl,
@@ -11,7 +12,7 @@ export class AssetHandler extends SyncHandler {
     super("Asset");
   }
 
-  transform(entry: any): any {
+  transform(entry: any): Omit<CreateAssetInput, "mediaId"> {
     super.transform(entry);
     let locator = entry.url;
     let entryType = entry.mime || entry.type;
@@ -20,10 +21,10 @@ export class AssetHandler extends SyncHandler {
       locator = entry.url;
     } else if (entry.wistiaId) {
       locator = entry.wistiaId;
-      entryType = "WISTIA_ID";
+      entryType = AssetType.WISTIA_ID;
     } else if (entry.vimeoId) {
       locator = entry.vimeoId;
-      entryType = "VIMEO_ID";
+      entryType = AssetType.VIMEO_ID;
     } else if (entry.file) {
       locator = entry.file.url;
       entryType = entry.file?.mime || entry.file?.type;
@@ -33,8 +34,9 @@ export class AssetHandler extends SyncHandler {
       ? getAssetTypeFromType(entryType.toLowerCase())
       : getAssetTypeFromUrl(locator).assetType;
 
-    const id = entry.id?.toString() || toBase64(locator);
-    const title = entry.title || entry.name || path.basename(locator) || "";
+    const fileName = path.basename(locator);
+    const id = toBase64(fileName);
+    const title = entry.title || entry.name || fileName || "";
 
     return {
       id,

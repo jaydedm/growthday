@@ -114,4 +114,5 @@ enum AssetType {
   VIDEO_URL
   VIMEO_ID
   WISTIA_ID
+  YOUTUBE_ID
 }

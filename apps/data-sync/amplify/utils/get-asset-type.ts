@@ -1,3 +1,5 @@
+import { AssetType } from "../../__generated__/graphql";
+
 const YOUTUBE_VIDEO_ID_REGEX =
   /(http:|https:|)(\/\/)?(www.|m.)?(youtu(be\.com|\.be|be\.googleapis\.com))\/(embed\/|watch\?v=|v\/)?([A-Za-z0-9._%-]*)(&\S+)?/i;
 
@@ -29,52 +31,51 @@ function retrieveWistiaIdFromUrl(input?: string | null) {
 
 export function getAssetTypeFromUrl(input?: string): {
   locator: string;
-  assetType: string;
+  assetType?: AssetType;
 } {
   if (input) {
     switch (true) {
       case input.includes("youtu"): {
         const youtubeId = retrieveYoutubeIdFromUrl(input);
-        return { locator: youtubeId || input, assetType: "YOUTUBE_ID" };
+        return { locator: youtubeId || input, assetType: AssetType.YOUTUBE_ID };
       }
       case input.includes("vimeo"): {
         const vimeoId = retrieveVimeoIdFromUrl(input);
         return {
           locator: vimeoId || input,
-          assetType: "VIMEO_ID",
+          assetType: AssetType.VIMEO_ID,
         };
       }
       case input.includes("wistia") || input.includes("wi.st"): {
         const wistiaId = retrieveWistiaIdFromUrl(input);
-        return { locator: wistiaId || input, assetType: "WISTIA_ID" };
+        return { locator: wistiaId || input, assetType: AssetType.WISTIA_ID };
       }
       case VIDEO_EXTENSIONS.test(input):
-        return { locator: input, assetType: "VIDEO_URL" };
+        return { locator: input, assetType: AssetType.VIDEO_URL };
       case AUDIO_EXTENSIONS.test(input):
-        return { locator: input, assetType: "AUDIO_URL" };
+        return { locator: input, assetType: AssetType.AUDIO_URL };
       case PDF_EXTENSION.test(input):
-        return { locator: input, assetType: "PDF_URL" };
+        return { locator: input, assetType: AssetType.PDF_URL };
     }
   }
-  return { locator: input ?? "", assetType: "UNKNOWN" };
+  return { locator: input ?? "" };
 }
 
-export function getAssetTypeFromType(input?: string): string {
+export function getAssetTypeFromType(input?: string): AssetType | undefined {
   if (input) {
     switch (true) {
       case input.includes("youtu"):
-        return "YOUTUBE_ID";
+        return AssetType.YOUTUBE_ID;
       case input.includes("vimeo"):
-        return "VIMEO_ID";
+        return AssetType.VIMEO_ID;
       case input.includes("wistia") || input.includes("wi.st"):
-        return "WISTIA_ID";
+        return AssetType.WISTIA_ID;
       case input.includes("video"):
-        return "VIDEO_URL";
+        return AssetType.VIDEO_URL;
       case input.includes("audio"):
-        return "AUDIO_URL";
+        return AssetType.AUDIO_URL;
       case input.includes("pdf"):
-        return "PDF_URL";
+        return AssetType.PDF_URL;
     }
   }
-  return "UNKNOWN";
 }

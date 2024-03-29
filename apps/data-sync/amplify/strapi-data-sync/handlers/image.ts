@@ -1,8 +1,11 @@
+import { CreateImageInput, ImageType } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 
 export class ImageHandler extends SyncHandler {
-  constructor() {
+  imageType: ImageType;
+  constructor(imageType: ImageType) {
     super("Image");
+    this.imageType = imageType;
   }
 
   async delete(rawEntryInput: any): Promise<any> {
@@ -13,12 +16,12 @@ export class ImageHandler extends SyncHandler {
     return rawEntryInput;
   }
 
-  transform(entry: any): any {
+  transform(entry: any): CreateImageInput {
     super.transform(entry);
     return {
       id: entry.id.toString(),
       height: entry.height,
-      imageType: entry.imageType || "BACKGROUND",
+      imageType: entry.imageType || this.imageType,
       url: entry.url,
       width: entry.width,
     };

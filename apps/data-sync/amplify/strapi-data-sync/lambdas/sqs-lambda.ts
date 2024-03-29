@@ -1,6 +1,7 @@
 import type { SQSHandler } from "aws-lambda";
-import { handlers } from "./handlers";
-import { StrapiEventData, StrapiEventEnum } from "./types";
+import { getStrapiItem } from "../../utils/strapi-axios";
+import { handlers } from "../handlers";
+import { StrapiEventData, StrapiEventEntry, StrapiEventEnum } from "../types";
 
 export async function syncToStrapi(message: StrapiEventData) {
   const handler = handlers[message.model];
@@ -12,6 +13,13 @@ export async function syncToStrapi(message: StrapiEventData) {
 
   console.log(`Processing ${message.event} event for model ${message.model}`);
 
+  const entry: StrapiEventEntry = await getStrapiItem(
+    message.model,
+    message.entry.id,
+  );
+
+  console.log(`Processing ${message.event} event for entry `, entry);
+
   // publishedAt could be either null, undefined or string.
   //
   // undefined - draft mode is not active
@@ -21,9 +29,9 @@ export async function syncToStrapi(message: StrapiEventData) {
   switch (message.event) {
     // Check for entry without draft mode
     case StrapiEventEnum.CREATE:
-      if (typeof message.entry.publishedAt === "undefined") {
+      if (typeof entry.publishedAt === "undefined") {
         console.log("Creating entry for CREATE event.");
-        await handler.upsert(message.entry);
+        await handler.upsert(entry);
       } else {
         console.log("Entry has 'publishedAt', skipping CREATE event.");
       }
@@ -31,9 +39,9 @@ export async function syncToStrapi(message: StrapiEventData) {
     // Check for entry without draft mode or published entry
     case StrapiEventEnum.UPDATE:
     case StrapiEventEnum.PUBLISH:
-      if (message.entry.publishedAt !== null) {
+      if (entry.publishedAt !== null) {
         console.log(`Updating entry for ${message.event} event.`);
-        await handler.upsert(message.entry);
+        await handler.upsert(entry);
       } else {
         console.log(`Entry unpublished, skipping ${message.event} event.`);
       }
@@ -41,7 +49,7 @@ export async function syncToStrapi(message: StrapiEventData) {
     case StrapiEventEnum.UNPUBLISH:
     case StrapiEventEnum.DELETE:
       console.log(`Deleting entry for ${message.event} event.`);
-      await handler.delete(message.entry);
+      await handler.delete(entry);
       break;
     default:
       console.log(`Unhandled event type: ${message.event}`);

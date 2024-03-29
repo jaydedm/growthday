@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "sandbox": "env-cmd npx amplify sandbox",
-    "test": "jest"
+    "test": "jest",
+    "codegen": "graphql-codegen --config codegen.ts"
   },
   "dependencies": {
     "@aws-amplify/backend": "^0.12.1",
@@ -18,11 +19,14 @@
     "aws-lambda": "^1.0.7",
     "axios": "^1.6.7",
     "constructs": "^10.3.0",
-    "pluralize": "^8.0.0"
+    "pluralize": "^8.0.0",
+    "slugify": "^1.6.6"
   },
   "devDependencies": {
     "@aws-amplify/backend-cli": "^0.11.1",
     "@babel/preset-typescript": "^7.24.1",
+    "@graphql-codegen/cli": "5.0.2",
+    "@graphql-codegen/typescript": "4.0.6",
     "@graphql-tools/mock": "^9.0.2",
     "@graphql-tools/schema": "^10.0.3",
     "@types/aws-lambda": "^8.10.133",

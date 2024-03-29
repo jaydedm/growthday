@@ -1,3 +1,4 @@
+import { CreateShareInput, ImageType } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 import { ImageHandler } from "./image";
 
@@ -5,31 +6,19 @@ export class ShareHandler extends SyncHandler {
   constructor() {
     super("Share", {
       hasMany: {
-        images: {
+        landscapeImage: {
           modelKey: "shareImagesId",
-          handler: new ImageHandler(),
+          handler: new ImageHandler(ImageType.LANDSCAPE),
+        },
+        portraitImage: {
+          modelKey: "shareImagesId",
+          handler: new ImageHandler(ImageType.PORTRAIT),
         },
       },
     });
   }
 
-  transformRawEntry(entry: any): any {
-    super.transformRawEntry(entry);
-
-    return {
-      ...entry,
-      images: [
-        ...(entry.landscapeImage
-          ? [{ ...entry.landscapeImage, imageType: "LANDSCAPE" }]
-          : []),
-        ...(entry.portraitImage
-          ? [{ ...entry.portraitImage, imageType: "PORTRAIT" }]
-          : []),
-      ],
-    };
-  }
-
-  transform(entry: any): any {
+  transform(entry: any): CreateShareInput {
     super.transform(entry);
     return {
       id: entry.id.toString(),

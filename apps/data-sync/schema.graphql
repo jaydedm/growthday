@@ -151,6 +151,7 @@ enum AssetType {
   VIDEO_URL
   VIMEO_ID
   WISTIA_ID
+  YOUTUBE_ID
 }
 
 type UserProfile @aws_iam @aws_cognito_user_pools @aws_api_key {

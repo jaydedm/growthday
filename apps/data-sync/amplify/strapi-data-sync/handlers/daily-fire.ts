@@ -1,4 +1,10 @@
 import path from "path";
+import slugify from "slugify";
+import {
+  CreateMediaInput,
+  MediaType,
+  MediaVisibility,
+} from "../../../__generated__/graphql";
 import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
@@ -42,16 +48,16 @@ export class DailyFireHandler extends SyncHandler {
     };
   }
 
-  transform(entry: any): any {
+  transform(entry: any): CreateMediaInput {
     super.transform(entry);
     return {
       id: `dailyfire#${entry.publish_at}`,
-      slugId: entry.publish_at,
-      mediaType: "DAILYFIRE",
+      slugId: slugify(entry.title),
+      mediaType: MediaType.DAILYFIRE,
       title: entry.title,
       subtitle: entry.subTitle,
       publishAt: entry.publish_at,
-      mediaVisibility: "PUBLIC",
+      mediaVisibility: MediaVisibility.PUBLIC,
     };
   }
 }

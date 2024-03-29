@@ -49,9 +49,13 @@ export class SyncHandler {
     }
   }
 
-  async delete(rawEntryInput: any) {
-    const rawEntry = this.transformRawEntry(rawEntryInput);
-    const transformedEntry = { ...this.transform(rawEntry) };
+  async delete(rawEntryInput: any, ignoreTransform?: boolean) {
+    const rawEntry = ignoreTransform
+      ? rawEntryInput
+      : this.transformRawEntry(rawEntryInput);
+    const transformedEntry = ignoreTransform
+      ? { ...rawEntryInput }
+      : { ...this.transform(rawEntry) };
     const existingEntry = await this.fetch(transformedEntry.id);
     try {
       await this.processHasOneRelations("delete", {
@@ -197,7 +201,7 @@ export class SyncHandler {
           console.log(
             `[processHasOneRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
           );
-          await handler.delete({ id: relatedExistingEntryId });
+          await handler.delete({ id: relatedExistingEntryId }, true);
           transformedEntry[targetKey] = null;
         }
         return;
@@ -216,7 +220,7 @@ export class SyncHandler {
           `[processHasOneRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
           relatedExistingEntryId,
         );
-        await handler.delete({ id: relatedExistingEntryId });
+        await handler.delete({ id: relatedExistingEntryId }, true);
         transformedEntry[targetKey] = null;
       }
 
@@ -258,7 +262,7 @@ export class SyncHandler {
             `[processHasManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
             relatedExistingEntry.id,
           );
-          await handler.delete({ id: relatedExistingEntry.id });
+          await handler.delete({ id: relatedExistingEntry.id }, true);
         }
         return;
       }
@@ -276,7 +280,7 @@ export class SyncHandler {
             `[processHasManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
             relatedExistingEntry.id,
           );
-          await handler.delete({ id: relatedExistingEntry.id });
+          await handler.delete({ id: relatedExistingEntry.id }, true);
         }
       }
 
@@ -327,7 +331,7 @@ export class SyncHandler {
             relationshipEntry[targetKey],
             relationshipEntry,
           );
-          await handler.delete({ id: relationshipEntry[targetKey] });
+          await handler.delete({ id: relationshipEntry[targetKey] }, true);
 
           console.log(
             `[processManyToManyRelations ${method} ${this.modelName}] Deleting relationship, Relationship Key: ${sourceKey}`,
@@ -355,14 +359,16 @@ export class SyncHandler {
             relationshipEntry[targetKey],
             relationshipEntry,
           );
-          await handler.delete({ id: relationshipEntry[targetKey] });
+          await handler.delete({ id: relationshipEntry[targetKey] }, true);
 
           console.log(
             `[processManyToManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
             relationshipEntry.id,
             relationshipEntry,
           );
-          await handler.delete({ id: relationshipEntry.id });
+          await runGraphqlQuery(this.queryForDeleteRelation(relationName), {
+            input: { id: relationshipEntry.id },
+          });
         }
       }
 
@@ -422,7 +428,7 @@ export class SyncHandler {
     return `query list${pluralize(this.modelName)}($filter: Model${
       this.modelName
     }FilterInput) {
-      list${pluralize(this.modelName)}(filter: $filter) {
+      list${pluralize(this.modelName)}(filter: $filter, limit: 1000) {
         items {
            ${this.queryReturnFields}
         }
@@ -458,7 +464,7 @@ export class SyncHandler {
     return `query list${pluralize(
       relationName,
     )}($filter: Model${relationName}FilterInput) {
-      list${pluralize(relationName)}(filter: $filter) {
+      list${pluralize(relationName)}(filter: $filter, limit: 1000) {
         items {
            ${["id", ...fields].join("\n")}
         }

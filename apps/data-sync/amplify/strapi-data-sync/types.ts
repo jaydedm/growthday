@@ -21,6 +21,7 @@ export type StrapiEventData = {
   event: StrapiEventEnum;
   entry: StrapiEventEntry;
   model: string;
+  skipFetch?: boolean;
 };
 
 // Sync Handler Typings

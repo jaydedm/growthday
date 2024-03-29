@@ -2,6 +2,7 @@ import axios from "axios";
 import { SignatureV4 } from "@smithy/signature-v4";
 import { Sha256 } from "@aws-crypto/sha256-js";
 import { defaultProvider } from "@aws-sdk/credential-provider-node";
+import { GraphQLError } from "graphql";
 
 const API_URL = process.env["APPSYNC_ENDPOINT"] ?? "";
 const apiUrl = new URL(API_URL);
@@ -39,7 +40,7 @@ export async function runGraphqlQuery(
   console.log("Signed request prepared for AppSync", signedRequest);
 
   try {
-    const { data } = await axios({
+    const { data } = await axios<{ data: any; errors: GraphQLError[] }>({
       ...signedRequest,
       url: API_URL,
       data: requestBody,
