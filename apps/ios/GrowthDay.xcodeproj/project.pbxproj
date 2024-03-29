@@ -43,6 +43,12 @@
 		5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */; };
 		5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5229A6902B3B35DF005FE8B4 /* Assets.xcassets */; };
 		5229A6A92B3B35DF005FE8B4 /* GrowthDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */; };
+		522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */; };
+		522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C142BB5E25A00AA87B4 /* NotificationsScreen.swift */; };
+		522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */; };
+		522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */; };
+		522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */; };
+		522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1C2BB6309300AA87B4 /* WebView.swift */; };
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
 		524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524A58A02BA9E02D00009493 /* TextFieldModifier.swift */; };
 		526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526008982BACE57300960968 /* AnalyticsEvents.swift */; };
@@ -69,8 +75,7 @@
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
 		52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8B2B5F01A500530B76 /* HomeStack.swift */; };
 		52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8D2B5F01EF00530B76 /* LearnStack.swift */; };
-		52CC8B902B5F02A000530B76 /* TabNavigatorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8F2B5F02A000530B76 /* TabNavigatorModel.swift */; };
-		52CC8B922B5F040600530B76 /* SearchStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B912B5F040600530B76 /* SearchStack.swift */; };
+		52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B912B5F040600530B76 /* JournalStack.swift */; };
 		52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B932B5F043000530B76 /* MenuStack.swift */; };
 		52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B952B614B9B00530B76 /* MediaPlayerView.swift */; };
 		52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */; };
@@ -132,6 +137,12 @@
 		5229A69A2B3B35DF005FE8B4 /* GrowthDayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayUITests.swift; sourceTree = "<group>"; };
+		522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityStack.swift; sourceTree = "<group>"; };
+		522B6C142BB5E25A00AA87B4 /* NotificationsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsScreen.swift; sourceTree = "<group>"; };
+		522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrendonAIWebView.swift; sourceTree = "<group>"; };
+		522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchScreen.swift; sourceTree = "<group>"; };
+		522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
+		522B6C1C2BB6309300AA87B4 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
 		524A58A02BA9E02D00009493 /* TextFieldModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldModifier.swift; sourceTree = "<group>"; };
 		524A58A62BAB336100009493 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -149,8 +160,7 @@
 		52CC8B892B5EC09100530B76 /* AppNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigator.swift; sourceTree = "<group>"; };
 		52CC8B8B2B5F01A500530B76 /* HomeStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStack.swift; sourceTree = "<group>"; };
 		52CC8B8D2B5F01EF00530B76 /* LearnStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnStack.swift; sourceTree = "<group>"; };
-		52CC8B8F2B5F02A000530B76 /* TabNavigatorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabNavigatorModel.swift; sourceTree = "<group>"; };
-		52CC8B912B5F040600530B76 /* SearchStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchStack.swift; sourceTree = "<group>"; };
+		52CC8B912B5F040600530B76 /* JournalStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalStack.swift; sourceTree = "<group>"; };
 		52CC8B932B5F043000530B76 /* MenuStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuStack.swift; sourceTree = "<group>"; };
 		52CC8B952B614B9B00530B76 /* MediaPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerView.swift; sourceTree = "<group>"; };
 		52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoPlayerView.swift; path = GrowthDay/Views/Player/VideoPlayerView.swift; sourceTree = SOURCE_ROOT; };
@@ -334,8 +344,9 @@
 				52CC8B892B5EC09100530B76 /* AppNavigator.swift */,
 				52CC8B8B2B5F01A500530B76 /* HomeStack.swift */,
 				52CC8B8D2B5F01EF00530B76 /* LearnStack.swift */,
-				52CC8B912B5F040600530B76 /* SearchStack.swift */,
+				52CC8B912B5F040600530B76 /* JournalStack.swift */,
 				52CC8B932B5F043000530B76 /* MenuStack.swift */,
+				522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */,
 			);
 			path = Navigation;
 			sourceTree = "<group>";
@@ -357,6 +368,7 @@
 				5203D7302B98E633009101A6 /* Vectors */,
 				5222C88A2B6C4D04003C2A0E /* Player */,
 				52CC8B992B62F9D100530B76 /* Modifiers */,
+				522B6C1C2BB6309300AA87B4 /* WebView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -365,7 +377,6 @@
 			isa = PBXGroup;
 			children = (
 				52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */,
-				52CC8B8F2B5F02A000530B76 /* TabNavigatorModel.swift */,
 				5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */,
 			);
 			path = Models;
@@ -381,6 +392,10 @@
 				52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */,
 				52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */,
 				52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */,
+				522B6C142BB5E25A00AA87B4 /* NotificationsScreen.swift */,
+				522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */,
+				522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */,
+				522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -576,15 +591,15 @@
 				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
+				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
-				52CC8B922B5F040600530B76 /* SearchStack.swift in Sources */,
+				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* PlayerControls.swift in Sources */,
-				52CC8B902B5F02A000530B76 /* TabNavigatorModel.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
@@ -595,7 +610,9 @@
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
 				52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
 				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
+				522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
@@ -609,9 +626,12 @@
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
+				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */,
+				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
 				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -48,4 +48,7 @@ struct ChangePasswordCompleteScreen: View {
 
 #Preview {
     ChangePasswordCompleteScreen()
+        .environment(AuthSessionModel())
+        .environment(Navigation())
+        .environment(ForgotPasswordForm())
 }

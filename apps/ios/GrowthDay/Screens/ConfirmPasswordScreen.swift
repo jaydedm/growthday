@@ -133,4 +133,7 @@ struct ConfirmPasswordScreen: View {
 
 #Preview {
     ConfirmPasswordScreen()
+        .environment(AuthSessionModel())
+        .environment(Navigation())
+        .environment(ForgotPasswordForm())
 }

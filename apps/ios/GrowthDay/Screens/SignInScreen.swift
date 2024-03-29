@@ -215,4 +215,6 @@ struct SocialButtons: View {
 
 #Preview {
     SignInScreen()
+        .environment(Navigation())
+        .environment(AuthSessionModel())
 }

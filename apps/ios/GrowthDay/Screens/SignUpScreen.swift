@@ -29,5 +29,5 @@ struct SignUpScreen: View {
 }
 
 #Preview {
-    SignUpScreen()
+    SignUpScreen().environment(AuthSessionModel())
 }

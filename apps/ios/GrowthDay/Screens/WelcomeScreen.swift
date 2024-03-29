@@ -110,4 +110,5 @@ struct WelcomeCard: View {
 
 #Preview {
     WelcomeScreen()
+        .environment(Navigation())
 }

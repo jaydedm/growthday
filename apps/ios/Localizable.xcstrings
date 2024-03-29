@@ -81,6 +81,9 @@
         }
       }
     },
+    "Back" : {
+
+    },
     "Back To Login" : {
       "localizations" : {
         "en-GB" : {
@@ -200,6 +203,12 @@
           }
         }
       }
+    },
+    "Close Screen" : {
+
+    },
+    "Community" : {
+
     },
     "Confirm" : {
       "extractionState" : "stale",
@@ -846,6 +855,9 @@
         }
       }
     },
+    "Hello, Striver!" : {
+
+    },
     "Home" : {
       "localizations" : {
         "en-GB" : {
@@ -965,6 +977,9 @@
           }
         }
       }
+    },
+    "Journal" : {
+
     },
     "Learn" : {
       "localizations" : {
@@ -1287,6 +1302,9 @@
         }
       }
     },
+    "Notification Center" : {
+
+    },
     "Password" : {
       "localizations" : {
         "en-GB" : {
@@ -1447,6 +1465,9 @@
         }
       }
     },
+    "Profile Screen" : {
+
+    },
     "Resend Code" : {
       "localizations" : {
         "en-GB" : {
@@ -1488,6 +1509,7 @@
       }
     },
     "Search" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1526,6 +1548,9 @@
           }
         }
       }
+    },
+    "Search Screen" : {
+
     },
     "Sign In" : {
       "localizations" : {

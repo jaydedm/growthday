@@ -93,4 +93,7 @@ struct ForgotPasswordScreen: View {
 
 #Preview {
     ForgotPasswordScreen()
+        .environment(AuthSessionModel())
+        .environment(Navigation())
+        .environment(ForgotPasswordForm())
 }

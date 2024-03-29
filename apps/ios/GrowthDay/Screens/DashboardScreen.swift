@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
+    @Environment(HomeNavigation.self) private var homeNavigation
     
     func signOut() {
         Analytics.track(event: Click(
@@ -23,11 +24,50 @@ struct DashboardScreen: View {
             
             Button("Sign Out", action: signOut)
                 .accessibilityIdentifier(Identifiers.Screens.Dashboard.signOutButton)
+        }.toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(action: { homeNavigation.navigate(.profile) }) {
+                    HStack {
+                        Image(systemName: "person.crop.circle")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 32)
+                        Text("Hello, Striver!")
+                    }
+                }
+                .foregroundColor(Color.gray)
+            }
+            
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HStack {
+                    Button( action: { homeNavigation.navigate(.brendonAI) }) {
+                        Image("BrendonAI")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 26)
+                    }
+                    .foregroundColor(Color.gray)
+                    Button(action: { homeNavigation.navigate(.notifications) }) {
+                        Image(systemName: "bell")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 24)
+                    }
+                    .foregroundColor(Color.gray)
+                    Button(action: { homeNavigation.navigate(.search) }) {
+                        Image(systemName: "magnifyingglass")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 24)
+                    }
+                    .foregroundColor(Color.gray)
+                }
+            }
         }
     }
 }
 
 #Preview {
-    DashboardScreen()
+    DashboardScreen().environment(AuthSessionModel()).environment(HomeNavigation())
 }
 
