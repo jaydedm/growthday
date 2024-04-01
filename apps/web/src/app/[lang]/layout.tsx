@@ -7,6 +7,7 @@ import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { ReactNode } from 'react';
 import { Providers } from './providers';
+import InitializeDataDog from '@/utils/initialize-datadog';
 
 const { APP_URL, RUDDERSTACK_DATA_PLANE_URL, RUDDERSTACK_WRITE_KEY } =
   process.env;
@@ -96,6 +97,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body className={inter.className}>
+        <InitializeDataDog />
         <I18nProvider {...i18nSetupData}>
           <Providers rudderStackProps={rudderStackProps}>{children}</Providers>
         </I18nProvider>
