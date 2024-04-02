@@ -33,4 +33,3 @@ amplify pull \
 --providers $PROVIDERS \
 --frontend $FRONTEND \
 --yes || true
-# trigger build

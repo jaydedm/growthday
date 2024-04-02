@@ -169,7 +169,7 @@ jobs:
       STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
     defaults:
       run:
-        working-directory: apps/ios
+        working-directory: apps/android
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
