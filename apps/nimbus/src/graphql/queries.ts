@@ -271,6 +271,7 @@ export const getMedia = /* GraphQL */ `query GetMedia($id: ID!) {
     mediaShareContentId
     mediaChildRelationshipsId
     mediaParentRelationshipsId
+    owner
     __typename
   }
 }
@@ -299,6 +300,7 @@ export const listMedia = /* GraphQL */ `query ListMedia(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     nextToken
@@ -306,6 +308,49 @@ export const listMedia = /* GraphQL */ `query ListMedia(
   }
 }
 ` as GeneratedQuery<APITypes.ListMediaQueryVariables, APITypes.ListMediaQuery>;
+export const mediaBySlugId = /* GraphQL */ `query MediaBySlugId(
+  $slugId: String!
+  $sortDirection: ModelSortDirection
+  $filter: ModelMediaFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  mediaBySlugId(
+    slugId: $slugId
+    sortDirection: $sortDirection
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+  ) {
+    items {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      owner
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.MediaBySlugIdQueryVariables,
+  APITypes.MediaBySlugIdQuery
+>;
 export const searchMedia = /* GraphQL */ `query SearchMedia(
   $filter: SearchableMediaFilterInput
   $sort: [SearchableMediaSortInput]
@@ -340,6 +385,7 @@ export const searchMedia = /* GraphQL */ `query SearchMedia(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     nextToken
@@ -505,6 +551,7 @@ export const getNote = /* GraphQL */ `query GetNote($id: ID!) {
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     owner
@@ -605,6 +652,75 @@ export const assetsByMediaId = /* GraphQL */ `query AssetsByMediaId(
   APITypes.AssetsByMediaIdQueryVariables,
   APITypes.AssetsByMediaIdQuery
 >;
+export const getRecentPlayed = /* GraphQL */ `query GetRecentPlayed($owner: ID!, $lastPlayedDate: AWSDateTime!) {
+  getRecentPlayed(owner: $owner, lastPlayedDate: $lastPlayedDate) {
+    owner
+    lastPlayedDate
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      owner
+      __typename
+    }
+    playbackPercentage
+    createdAt
+    updatedAt
+    recentPlayedMediaId
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetRecentPlayedQueryVariables,
+  APITypes.GetRecentPlayedQuery
+>;
+export const listRecentPlayeds = /* GraphQL */ `query ListRecentPlayeds(
+  $owner: ID
+  $lastPlayedDate: ModelStringKeyConditionInput
+  $filter: ModelRecentPlayedFilterInput
+  $limit: Int
+  $nextToken: String
+  $sortDirection: ModelSortDirection
+) {
+  listRecentPlayeds(
+    owner: $owner
+    lastPlayedDate: $lastPlayedDate
+    filter: $filter
+    limit: $limit
+    nextToken: $nextToken
+    sortDirection: $sortDirection
+  ) {
+    items {
+      owner
+      lastPlayedDate
+      playbackPercentage
+      createdAt
+      updatedAt
+      recentPlayedMediaId
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListRecentPlayedsQueryVariables,
+  APITypes.ListRecentPlayedsQuery
+>;
 export const getUserProfile = /* GraphQL */ `query GetUserProfile($id: ID!) {
   getUserProfile(id: $id) {
     id
@@ -678,6 +794,7 @@ export const getMediaContentTag = /* GraphQL */ `query GetMediaContentTag($id: I
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     contentTag {
@@ -801,6 +918,7 @@ export const getMediaLikes = /* GraphQL */ `query GetMediaLikes($id: ID!) {
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     userProfile {

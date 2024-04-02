@@ -356,6 +356,7 @@ export const createMedia = /* GraphQL */ `mutation CreateMedia(
     mediaShareContentId
     mediaChildRelationshipsId
     mediaParentRelationshipsId
+    owner
     __typename
   }
 }
@@ -425,6 +426,7 @@ export const updateMedia = /* GraphQL */ `mutation UpdateMedia(
     mediaShareContentId
     mediaChildRelationshipsId
     mediaParentRelationshipsId
+    owner
     __typename
   }
 }
@@ -494,6 +496,7 @@ export const deleteMedia = /* GraphQL */ `mutation DeleteMedia(
     mediaShareContentId
     mediaChildRelationshipsId
     mediaParentRelationshipsId
+    owner
     __typename
   }
 }
@@ -707,6 +710,7 @@ export const createNote = /* GraphQL */ `mutation CreateNote(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     owner
@@ -746,6 +750,7 @@ export const updateNote = /* GraphQL */ `mutation UpdateNote(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     owner
@@ -785,6 +790,7 @@ export const deleteNote = /* GraphQL */ `mutation DeleteNote(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     owner
@@ -854,6 +860,123 @@ export const deleteAsset = /* GraphQL */ `mutation DeleteAsset(
 ` as GeneratedMutation<
   APITypes.DeleteAssetMutationVariables,
   APITypes.DeleteAssetMutation
+>;
+export const createRecentPlayed = /* GraphQL */ `mutation CreateRecentPlayed(
+  $input: CreateRecentPlayedInput!
+  $condition: ModelRecentPlayedConditionInput
+) {
+  createRecentPlayed(input: $input, condition: $condition) {
+    owner
+    lastPlayedDate
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      owner
+      __typename
+    }
+    playbackPercentage
+    createdAt
+    updatedAt
+    recentPlayedMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateRecentPlayedMutationVariables,
+  APITypes.CreateRecentPlayedMutation
+>;
+export const updateRecentPlayed = /* GraphQL */ `mutation UpdateRecentPlayed(
+  $input: UpdateRecentPlayedInput!
+  $condition: ModelRecentPlayedConditionInput
+) {
+  updateRecentPlayed(input: $input, condition: $condition) {
+    owner
+    lastPlayedDate
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      owner
+      __typename
+    }
+    playbackPercentage
+    createdAt
+    updatedAt
+    recentPlayedMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateRecentPlayedMutationVariables,
+  APITypes.UpdateRecentPlayedMutation
+>;
+export const deleteRecentPlayed = /* GraphQL */ `mutation DeleteRecentPlayed(
+  $input: DeleteRecentPlayedInput!
+  $condition: ModelRecentPlayedConditionInput
+) {
+  deleteRecentPlayed(input: $input, condition: $condition) {
+    owner
+    lastPlayedDate
+    media {
+      id
+      mediaType
+      slugId
+      title
+      description
+      category
+      duration
+      publishAt
+      subtitle
+      validUntil
+      mediaVisibility
+      createdAt
+      updatedAt
+      mediaRelationshipsMediasId
+      mediaShareContentId
+      mediaChildRelationshipsId
+      mediaParentRelationshipsId
+      owner
+      __typename
+    }
+    playbackPercentage
+    createdAt
+    updatedAt
+    recentPlayedMediaId
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteRecentPlayedMutationVariables,
+  APITypes.DeleteRecentPlayedMutation
 >;
 export const createUserProfile = /* GraphQL */ `mutation CreateUserProfile(
   $input: CreateUserProfileInput!
@@ -968,6 +1091,7 @@ export const createMediaContentTag = /* GraphQL */ `mutation CreateMediaContentT
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     contentTag {
@@ -1012,6 +1136,7 @@ export const updateMediaContentTag = /* GraphQL */ `mutation UpdateMediaContentT
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     contentTag {
@@ -1056,6 +1181,7 @@ export const deleteMediaContentTag = /* GraphQL */ `mutation DeleteMediaContentT
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     contentTag {
@@ -1100,6 +1226,7 @@ export const createMediaLikes = /* GraphQL */ `mutation CreateMediaLikes(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     userProfile {
@@ -1148,6 +1275,7 @@ export const updateMediaLikes = /* GraphQL */ `mutation UpdateMediaLikes(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     userProfile {
@@ -1196,6 +1324,7 @@ export const deleteMediaLikes = /* GraphQL */ `mutation DeleteMediaLikes(
       mediaShareContentId
       mediaChildRelationshipsId
       mediaParentRelationshipsId
+      owner
       __typename
     }
     userProfile {

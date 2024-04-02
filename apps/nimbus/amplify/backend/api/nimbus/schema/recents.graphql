@@ -1,0 +1,14 @@
+type RecentPlayed
+  @model
+  @auth(
+    rules: [
+      { allow: owner }
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+    ]
+  ) {
+  owner: ID! @primaryKey(sortKeyFields: ["lastPlayed"])
+  lastPlayed: AWSDateTime!
+  media: Media @hasOne
+  playbackPercentage: Float
+}

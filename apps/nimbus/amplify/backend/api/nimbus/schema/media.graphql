@@ -4,14 +4,14 @@ type Media
   @auth(
     rules: [
       { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
+      { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
       { allow: public, operations: [read] }
     ]
   ) {
   id: ID!
   mediaType: MediaType!
-  slugId: String!
+  slugId: String! @index
   title: String!
   description: String
   category: String
@@ -24,25 +24,30 @@ type Media
   playbackContents: [Asset] @hasMany(indexName: "byMedia", fields: ["id"])
   images: [Image] @hasMany
   tags: [ContentTag] @manyToMany(relationName: "MediaContentTag")
-  comments: [Comment] @auth(
-    rules: [
-      { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
-      { allow: private, operations: [read] }
-      { allow: owner }
-      { allow: public, operations: [read] }
-    ]) @hasMany(indexName: "byMedia", fields: ["id"])
+  comments: [Comment]
+    @auth(
+      rules: [
+        { allow: private, provider: iam }
+        { allow: groups, groups: ["content"] }
+        { allow: private, operations: [read] }
+        { allow: owner }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @hasMany(indexName: "byMedia", fields: ["id"])
   childRelationships: MediaRelationships @hasOne
   parentRelationships: MediaRelationships @hasOne
-  likes: [UserProfile] @auth(
-    rules: [
-      { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
-      { allow: private, operations: [read] }
-      { allow: owner }
-      { allow: public, operations: [read] }
-    ]
-  ) @manyToMany(relationName: "MediaLikes")
+  likes: [UserProfile]
+    @auth(
+      rules: [
+        { allow: private, provider: iam }
+        { allow: groups, groups: ["content"] }
+        { allow: private, operations: [read] }
+        { allow: owner }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @manyToMany(relationName: "MediaLikes")
 }
 
 type Share
@@ -50,7 +55,7 @@ type Share
   @auth(
     rules: [
       { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
+      { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
       { allow: public, operations: [read] }
     ]
@@ -66,7 +71,7 @@ type ContentTag
   @auth(
     rules: [
       { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
+      { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
       { allow: public, operations: [read] }
     ]
@@ -92,19 +97,21 @@ enum MediaVisibility {
 }
 
 type MediaRelationships
-@model
-@auth(
-  rules: [
-    { allow: private, provider: iam }
-    { allow: groups groups: ["content"] }
-    { allow: private, operations: [read] }
-    { allow: public, operations: [read] }
-  ]
-) {
+  @model
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   medias: [Media] @hasMany
 }
 
-type Note @model @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
+type Note
+  @model
+  @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
   id: ID!
   content: String!
   mediaTime: Int
@@ -117,7 +124,7 @@ type Asset
   @auth(
     rules: [
       { allow: private, provider: iam }
-      { allow: groups groups: ["content"] }
+      { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
       { allow: public, operations: [read] }
     ]
