@@ -62,7 +62,7 @@ export const handler: SQSHandler = async (event) => {
     console.log("Processing record", record.messageId);
     let data: StrapiEventData | undefined;
     try {
-      data = JSON.parse(JSON.parse(record.body).Message);
+      data = JSON.parse(record.body);
       console.log("Parsed event data", data);
     } catch (error) {
       console.error("Error parsing event data", { error, record });

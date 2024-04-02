@@ -1,3 +1,4 @@
+import { BackendIdentifier } from "@aws-amplify/plugin-types";
 import * as cdk from "aws-cdk-lib";
 import * as apiGateway from "aws-cdk-lib/aws-apigateway";
 import * as iam from "aws-cdk-lib/aws-iam";
@@ -9,6 +10,7 @@ import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
 import * as sqs from "aws-cdk-lib/aws-sqs";
 import * as constructs from "constructs";
 import * as url from "node:url";
+import { getBackendIdentifier } from "../utils/get-backend-identifier";
 
 const {
   NIMBUS_ENV = "dev",
@@ -28,10 +30,14 @@ export class StrapiDataSync extends constructs.Construct {
   private readonly sqsLambda: lambda.IFunction;
   private readonly syncLambda: lambda.IFunction;
 
+  backendIdentifier: BackendIdentifier;
+
   constructor(scope: constructs.Construct, id: string) {
     super(scope, id);
     this.id = id;
 
+    // Set the backend identifier to resolve secrets
+    this.backendIdentifier = getBackendIdentifier(this);
     // Initialize SQS resources including a dead letter queue
     this.sqsQueue = this.createSqsResources();
     // Setup an SNS topic and subscribe the SQS queue to it
@@ -52,11 +58,13 @@ export class StrapiDataSync extends constructs.Construct {
   private createSqsResources(): sqs.Queue {
     // Define the SQS Dead Letter Queue
     const deadLetterQueue = new sqs.Queue(this, `${this.id}DeadLetterQueue`, {
+      queueName: this.createName("dead-letter-queue"),
       retentionPeriod: cdk.Duration.days(7),
     });
 
     // Define the SQS Queue
     return new sqs.Queue(this, `${this.id}Queue`, {
+      queueName: this.createName("queue"),
       visibilityTimeout: cdk.Duration.seconds(60),
       deadLetterQueue: {
         maxReceiveCount: 1,
@@ -68,10 +76,16 @@ export class StrapiDataSync extends constructs.Construct {
   // Setup an SNS topic and subscribe the SQS queue to it for decoupled message processing
   private createSnsTopic(): sns.Topic {
     // Define the SNS Topic
-    const topic = new sns.Topic(this, `${this.id}Topic`);
+    const topic = new sns.Topic(this, `${this.id}Topic`, {
+      topicName: this.createName("topic"),
+    });
 
     // Subscribe SQS to SNS
-    topic.addSubscription(new subscriptions.SqsSubscription(this.sqsQueue));
+    topic.addSubscription(
+      new subscriptions.SqsSubscription(this.sqsQueue, {
+        rawMessageDelivery: true,
+      }),
+    );
 
     return topic;
   }
@@ -79,13 +93,19 @@ export class StrapiDataSync extends constructs.Construct {
   // Initialize API Gateway to define endpoints for triggering Lambdas and external interactions
   private createApiGateway(): apiGateway.RestApi {
     // Define the API Gateway
-    const api = new apiGateway.RestApi(this, `${this.id}Api`);
+    const api = new apiGateway.RestApi(this, `${this.id}Api`, {
+      restApiName: this.createName("api"),
+    });
 
     // Add an API Key
-    const apiKey = new apiGateway.ApiKey(this, `${this.id}ApiKey`);
+    const apiKey = new apiGateway.ApiKey(this, `${this.id}ApiKey`, {
+      apiKeyName: this.createName("api-key"),
+    });
 
     // Create a usage plan
-    const usagePlan = new apiGateway.UsagePlan(this, `${this.id}UsagePlan`);
+    const usagePlan = new apiGateway.UsagePlan(this, `${this.id}UsagePlan`, {
+      name: this.createName("usage-plan"),
+    });
 
     // Associate usage plan with API Key
     usagePlan.addApiKey(apiKey);
@@ -124,12 +144,15 @@ export class StrapiDataSync extends constructs.Construct {
         runtime: lambda.Runtime.NODEJS_20_X,
         timeout: cdk.Duration.seconds(60),
         role,
+        functionName: this.createName("sqs-lambda"),
       },
     );
 
     // Trigger Lambda from SQS messages
     nodeLambda.addEventSource(
-      new lambdaEventSources.SqsEventSource(this.sqsQueue),
+      new lambdaEventSources.SqsEventSource(this.sqsQueue, {
+        batchSize: 1,
+      }),
     );
 
     return nodeLambda;
@@ -140,6 +163,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Define the IAM role for sync lambda
     const role = this.createLambdaRole(`${this.id}SyncLambdaRole`, {
       snsPublish: true,
+      roleName: this.createName("sync-role"),
     });
 
     // Define the Lambda function that listens to sync collection requests and publishing to sns topic
@@ -155,6 +179,7 @@ export class StrapiDataSync extends constructs.Construct {
       runtime: lambda.Runtime.NODEJS_20_X,
       timeout: cdk.Duration.seconds(60),
       role,
+      functionName: this.createName("sync-lambda"),
     });
   }
 
@@ -211,6 +236,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Define an API Gateway role with permissions to publish to SNS
     const role = new iam.Role(this, `${this.id}SnsApiGatewayRole`, {
       assumedBy: new iam.ServicePrincipal("apigateway.amazonaws.com"),
+      roleName: this.createName("api-sns"),
     });
     this.snsTopic.grantPublish(role);
 
@@ -255,5 +281,10 @@ export class StrapiDataSync extends constructs.Construct {
         apiKeyRequired: true, // Set to true if you require an API key for this endpoint
       },
     );
+  }
+
+  // Method to create unique name for services
+  private createName(serviceName: string) {
+    return `amplify-strapi-data-sync-${this.backendIdentifier.name}-${this.backendIdentifier.type}-${serviceName}`;
   }
 }
