@@ -53,8 +53,7 @@ platform :android do
   desc "Increment version code"
   private_lane :increment_vc do
     version_codes = google_play_track_version_codes(
-      package_name: app_identifier,
-      track: "internal",
+      track: "alpha",
       json_key: ENV['PLAY_STORE_KEY_JSON_PATH']
     )
     updated_version_code = version_codes[0] + 1
