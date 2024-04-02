@@ -184,6 +184,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: corretto
+          cache: 'gradle'
+          cache-dependency-path: 'apps/android/app/build.gradle.kts'
 
       - name: Install Amplify CLI   
         run: npm install -g @aws-amplify/cli
