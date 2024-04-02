@@ -66,8 +66,7 @@ export function SignInForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-in-button',
-        type: 'BUTTON',
-        name: 'Log in',
+        type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
       
@@ -105,8 +104,7 @@ export function SignInForm() {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
         element_id: 'google-sign-in-button',
-        type: 'BUTTON',
-        name: 'Continue With Google',
+        type: 'BUTTON'
       });
       await signInWithRedirect({
         provider: 'Google',
@@ -122,8 +120,7 @@ export function SignInForm() {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
         element_id: 'facebook-sign-in-button',
-        type: 'BUTTON',
-        name: 'Continue With Facebook',
+        type: 'BUTTON'
       });
       await signInWithRedirect({
         provider: 'Facebook',
@@ -150,8 +147,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',
-                  type: 'BUTTON',
-                  name: 'Start your free trial',
+                  type: 'BUTTON'
                 });
               }}
             >
@@ -173,8 +169,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT',
-                  name: 'Email Address',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -187,8 +182,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
-                  type: 'TEXT',
-                  name: 'Password',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -198,8 +192,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-button',
-                  type: 'BUTTON',
-                  name: 'Forgot password?',
+                  type: 'BUTTON'
                 });
               }}
             >

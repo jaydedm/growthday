@@ -17,8 +17,7 @@ export function AuthCarousel() {
   const handleNext = () => {
     analytics.track('Click', {
       element_id: 'auth-carousel-next-button',
-      type: 'BUTTON',
-      name: 'Auth Carousel Next Button',
+      type: 'BUTTON'
     });
     setImageFading(true);
     setTimeout(() => {
@@ -32,8 +31,7 @@ export function AuthCarousel() {
   const handlePrev = () => {
     analytics.track('Click', {
       element_id: 'auth-carousel-prev-button',
-      type: 'BUTTON',
-      name: 'Auth Carousel Previous Button',
+      type: 'BUTTON'
     });
     setImageFading(true);
     setTimeout(() => {

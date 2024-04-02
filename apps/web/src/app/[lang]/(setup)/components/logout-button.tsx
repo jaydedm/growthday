@@ -11,8 +11,7 @@ export function LogoutButton() {
       onClick={() => {
         analytics.track('Click', {
           element_id: 'logout-button',
-          type: 'BUTTON',
-          name: 'Logout',
+          type: 'BUTTON'
         });
       }}
       variant="outlined"

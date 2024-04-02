@@ -79,8 +79,7 @@ export function ConfirmResetPasswordForm({
     try {
       analytics.track('Click', {
         element_id: 'resend-code-button',
-        type: 'BUTTON',
-        name: 'Resend Code Button',
+        type: 'BUTTON'
       });
       await resetPassword({ username: email });
     } catch (error) {
@@ -95,8 +94,7 @@ export function ConfirmResetPasswordForm({
     try {
       analytics.track('Click', {
         element_id: 'submit-code-button',
-        type: 'BUTTON',
-        name: 'Submit Code Button',
+        type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
       await confirmResetPassword({
@@ -154,8 +152,7 @@ export function ConfirmResetPasswordForm({
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'code-input',
-                  type: 'TEXT',
-                  name: 'Code Input',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -178,7 +175,6 @@ export function ConfirmResetPasswordForm({
                 analytics.track('Click', {
                   element_id: 'new-password-input',
                   type: 'TEXT',
-                  name: 'New Password Input',
                 });
               }}
             />
@@ -194,7 +190,6 @@ export function ConfirmResetPasswordForm({
                 analytics.track('Click', {
                   element_id: 'confirm-password-input',
                   type: 'TEXT',
-                  name: 'Confirm Password Input',
                 });
               }}
             />

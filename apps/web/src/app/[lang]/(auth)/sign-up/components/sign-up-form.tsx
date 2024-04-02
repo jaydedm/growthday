@@ -62,8 +62,7 @@ export function SignUpForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
-        type: 'BUTTON',
-        name: 'Sign Up Button',
+        type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
 
@@ -121,8 +120,7 @@ export function SignUpForm() {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
         element_id: 'google-sign-up-button',
-        type: 'BUTTON',
-        name: 'Google Sign Up Button',
+        type: 'BUTTON'
       });
       await signInWithRedirect({
         provider: 'Google',
@@ -138,8 +136,7 @@ export function SignUpForm() {
       setIsOpenSnackbar(false);
       analytics.track('Click', {
         element_id: 'facebook-sign-up-button',
-        type: 'BUTTON',
-        name: 'Facebook Sign Up Button',
+        type: 'BUTTON'
       });
       await signInWithRedirect({
         provider: 'Facebook',
@@ -175,8 +172,7 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT',
-                  name: 'Email Input',
+                  type: 'TEXT'
                 });
               }}
             />

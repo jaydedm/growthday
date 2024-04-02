@@ -48,7 +48,6 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
       analytics.track('Click', {
         element_id: 'send-code-button',
         type: 'BUTTON',
-        name: 'Send Code Button',
       });
       const { nextStep } = await resetPassword({ username: data.email });
       if (nextStep.resetPasswordStep === 'CONFIRM_RESET_PASSWORD_WITH_CODE') {
@@ -92,8 +91,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',
-                type: 'TEXT',
-                name: 'Email Input',
+                type: 'TEXT'
               });
             }}
           />
@@ -119,8 +117,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-back-button',
-                  type: 'BUTTON',
-                  name: 'Forgot Password Back Button',
+                  type: 'BUTTON'
                 });
               }}
             >

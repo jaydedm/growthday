@@ -13,8 +13,7 @@ export function LanguageSwitcher() {
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics.track('Click', {
       element_id: 'lang-select',
-      type: 'BUTTON',
-      name: 'Lang Select',
+      type: 'BUTTON'
     });
     changeLocale(event.target.value);
   };

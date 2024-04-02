@@ -64,8 +64,7 @@ export function ProfileForm() {
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
-        type: 'BUTTON',
-        name: 'Complete Profile Button',
+        type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
       await updateUserAttributes({
