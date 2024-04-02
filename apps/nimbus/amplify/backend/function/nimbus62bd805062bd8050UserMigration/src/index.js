@@ -18,14 +18,18 @@ exports.handler = async (event) => {
   const email = event.userName.toLowerCase();
   switch (event.triggerSource) {
     case "UserMigration_Authentication": {
-      const userId = await authenticateKeycloakUser(
+      const { userExists, userId } = await authenticateKeycloakUser(
         email,
         event.request.password,
       );
       if (userId) {
         event.response.userAttributes = {
-          email,
           "custom:uuid": userId,
+        };
+      }
+      if (userExists) {
+        event.response.userAttributes = {
+          email,
         };
         event.response.finalUserStatus = "CONFIRMED";
         event.response.messageAction = "SUPPRESS";
@@ -33,11 +37,15 @@ exports.handler = async (event) => {
       break;
     }
     case "UserMigration_ForgotPassword": {
-      const userId = await checkKeycloakUserExists(email);
+      const { userExists, userId } = await checkKeycloakUserExists(email);
       if (userId) {
         event.response.userAttributes = {
-          email,
           "custom:uuid": userId,
+        };
+      }
+      if (userExists) {
+        event.response.userAttributes = {
+          email,
         };
         event.response.messageAction = "SUPPRESS";
       }

@@ -9,8 +9,8 @@ exports.handler = async (event) => {
   if (event.triggerSource === "PreSignUp_SignUp") {
     const email = event.request?.userAttributes?.email?.toLowerCase();
     if (email) {
-      const userId = await checkKeycloakUserExists(email);
-      if (userId) {
+      const { userExists } = await checkKeycloakUserExists(email);
+      if (userExists) {
         throw new Error("ACCOUNT_EXISTS_ERROR");
       }
     }
