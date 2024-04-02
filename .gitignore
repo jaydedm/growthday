@@ -32,6 +32,10 @@ Thumbs.db
 !.vscode/settings.json
 !.vscode/extensions.json
 
+# fastlane files ignored by both mobile clients
+**/fastlane/report.xml
+**/fastlane/**/metadata/
+
 # misc
 # /.sass-cache
 # /connect.lock

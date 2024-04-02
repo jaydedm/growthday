@@ -153,3 +153,83 @@ jobs:
             -H "X-GitHub-Api-Version: 2022-11-28" \
             ${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
             -d "{\"name\":\"TESTFLIGHT_BUILD_NUMBER\",\"value\":\"${VERSION}\"}"
+
+  deploy-android:
+    runs-on: ubuntu-latest
+    if: ${{needs.changes.outputs.android == 'true'}}
+    needs: [changes]
+    environment: prod
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/apps/ios/Gemfile
+      AMPLIFY_APP_ID: ${{vars.AMPLIFY_APP_ID}}
+      AMPLIFY_ENVIRONMENT: ${{vars.AMPLIFY_ENVIRONMENT}}
+      STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Amplify CLI   
+        run: npm install -g @aws-amplify/cli
+
+      - name: Assume Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/pipeline-bootstrap-role
+          aws-region: us-east-1
+
+      - name: Lookup Amplify Pipeline Role
+        id: get-amplify-pipeline-role
+        run: |
+          MATCH_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MobilePipelineRoleArn`].Value' --output text)
+          echo "match-pipeline-role=${MATCH_ROLE}" >> $GITHUB_OUTPUT
+
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.match-pipeline-role}}
+          aws-region: us-east-1
+
+      - name: Amplify Pull
+        run: ./amplifyPull.sh
+
+      - name: Decode Service Account Key JSON File
+        uses: timheuer/base64-to-file@v1
+        id: service_account_json_file
+        with:
+          fileName: "serviceAccount.json"
+          encodedString: ${{ secrets.PLAY_STORE_KEY_JSON }}
+          
+      - name: Decode Keystore File
+        uses: timheuer/base64-to-file@v1
+        id: android_keystore
+        with:
+          fileName: "android_keystore.keystore"
+          encodedString: ${{ secrets.KEYSTORE_FILE }}
+
+      - name: Build & Deploy Android release
+        run: bundle exec fastlane android deploy
+        env:
+          KEYSTORE_FILE: ${{ steps.android_keystore.outputs.filePath }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS}}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_STORE_KEY_JSON_PATH: ${{ steps.service_account_json_file.outputs.filePath }}
+          STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}

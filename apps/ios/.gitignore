@@ -24,7 +24,6 @@ amplifytools.xcconfig
 **.sample
 #amplify-do-not-edit-end
 
-fastlane/report.xml
 *.ipa
 *.zip
 Packages/

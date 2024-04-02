@@ -18,7 +18,7 @@ android {
         applicationId = "com.growthday.growthday"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
+        versionCode = 5
         versionName = "1.0"
         buildConfigField("String", "ANALYTICS_WRITE_KEY","\"${analyticsProperties["WRITE_KEY"]}\"")
         buildConfigField("String", "ANALYTICS_DATA_PLANE","\"${analyticsProperties["DATA_PLANE_URL"]}\"")
