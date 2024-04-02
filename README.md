@@ -38,42 +38,41 @@ git clone https://github.com/GrowthDay/client.git
 cd client
 ```
 
-## Install Dependencies
+## Install Web
 
+### Install Node Dependencies
 ```
-pnpm i
-```
-
-## Start Amplify Sandbox
-
-### Web:
-
-```
-pnpm nx sandbox backend --profile elrond-dev/gd-elrond
+cd apps/web && npm i
 ```
 
-### Mobile - Android:
-
+### Pull Web Amplify Dependencies
 ```
-pnpm nx sandbox backend --config-format=json-mobile --config-out-dir=../android/app/src/main/res/raw
-```
-
-### Mobile - iOS:
-
-```
-pnpm nx sandbox backend --config-format=json-mobile --config-out-dir=../ios
+./amplifyPull.sh
 ```
 
-This process may take several minutes:
+### Set Environment Variables
+Create the environment variables file:
+```
+touch .env.local
+```
+Set the environment variables:
+```
+APP_URL="http://localhost:3000"
 
+# Rudderstack
+RUDDERSTACK_WRITE_KEY=
+RUDDERSTACK_DATA_PLANE_URL=
+
+# Statsig
+STATSIG_SERVER_SECRET=
+STATSIG_CLIENT_API_KEY=
 ```
-✨  Total time: 270.76s
-```
+
 
 ## Start Web App (Development)
 
 ```
-pnpm dev
+npm run dev
 ```
 
 ## Additional Mobile setup
