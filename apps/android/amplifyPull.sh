@@ -2,6 +2,9 @@
 set -e
 IFS='|'
 
+ANDROIDCONFIG="{\
+\"ResDir\":\"app/src/main/res\"\
+}"
 # configLevel needs to be set to general
 # this will force the AWS auth to be done
 # via the AWS SDK and not managed by amplify
@@ -19,6 +22,7 @@ AMPLIFY="{\
 }"
 FRONTEND="{\
 \"frontend\":\"android\"\
+\"config\":$ANDROIDCONFIG\
 }"
 PROVIDERS="{\
 \"awscloudformation\":$AWSCLOUDFORMATIONCONFIG\
@@ -32,5 +36,5 @@ amplify pull \
 --amplify $AMPLIFY \
 --providers $PROVIDERS \
 --frontend $FRONTEND \
+--verbose \
 --yes || true
-# trigger build
