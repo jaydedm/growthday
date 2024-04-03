@@ -1,23 +1,19 @@
 {
   "mikedev": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-nimbus-mikedev-151251-authRole",
-      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-mikedev-151251-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-mikedev-151251-authRole",
+      "AuthRoleName": "amplify-nimbus-mikedev-224537-authRole",
+      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-mikedev-224537-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-mikedev-224537-authRole",
       "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-nimbus-mikedev-151251-deployment",
-      "UnauthRoleName": "amplify-nimbus-mikedev-151251-unauthRole",
-      "StackName": "amplify-nimbus-mikedev-151251",
-      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-mikedev-151251/825b3dc0-d4b9-11ee-b1ed-0e0e5a47e273",
-      "AmplifyAppId": "d36if3snfitqwc",
-      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-mikedev-151251-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
+      "DeploymentBucketName": "amplify-nimbus-mikedev-224537-deployment",
+      "UnauthRoleName": "amplify-nimbus-mikedev-224537-unauthRole",
+      "StackName": "amplify-nimbus-mikedev-224537",
+      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-mikedev-224537/6197e590-f1ea-11ee-8ace-0e45624f4cfb",
+      "AmplifyAppId": "d36if3snfitqwc"
     },
     "categories": {
-      "storage": {
-        "nimbus089fd824": {
-          "bucketName": "cdn-cdnbucket-zcvf5a66e9ej",
-          "region": "us-east-1"
-        }
+      "api": {
+        "nimbus": {}
       },
       "auth": {
         "nimbus62bd805062bd8050": {},
@@ -38,6 +34,15 @@
           "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
           "keycloakRealm": "GrowthDayRealm",
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
+        },
+        "nimbus858ff4b1GetPlaybackContent": {},
+        "nimbusf3024906UpdateCognitoUser": {},
+        "nimbus62bd805062bd8050": {}
+      },
+      "storage": {
+        "nimbus089fd824": {
+          "bucketName": "amplify-nimbus-michaeldev-224100-deployment",
+          "region": "us-east-1"
         }
       }
     }
