@@ -1,6 +1,7 @@
 'use client';
 
 import { useRecaptcha } from '@/hooks/use-recaptcha';
+import { generatePassword } from '../../utils/generate-password';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -72,7 +73,7 @@ export function SignUpForm() {
 
       const { nextStep, isSignUpComplete } = await signUp({
         username: data.email,
-        password: uuidV4(),
+        password: generatePassword(),
         options: {
           autoSignIn: true,
           userAttributes: {

@@ -3,12 +3,13 @@
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { generateClient } from '@aws-amplify/api';
+import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { updateUserAttributes } from 'aws-amplify/auth';
 import { useRouter } from 'next/navigation';
 import {
   FormContainer,
@@ -27,6 +28,8 @@ type ProfileFormInput = {
   phone_number: string;
 };
 
+const client = generateClient({ authMode: 'userPool' });
+
 function validationSchemaResolver(i18n: I18n) {
   // @ts-ignore
   const schema: yup.ObjectSchema<ProfileFormInput> = yup.object().shape({
@@ -35,7 +38,7 @@ function validationSchemaResolver(i18n: I18n) {
       .string()
       .required(i18n.t('validations.required'))
       .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
         i18n.t('validations.invalid-password')
       ),
     phone_number: yup
@@ -46,15 +49,19 @@ function validationSchemaResolver(i18n: I18n) {
   return yupResolver(schema);
 }
 
-export function ProfileForm() {
+type ProfileFormProps = {
+  userAttributes?: FetchUserAttributesOutput | null;
+};
+
+export function ProfileForm({ userAttributes }: ProfileFormProps) {
   const { i18n } = useLingui();
   const router = useRouter();
   const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
     useSnackbarStore();
   const formContext = useForm<ProfileFormInput>({
     defaultValues: {
-      name: '',
-      phone_number: '',
+      name: userAttributes?.name ?? '',
+      phone_number: userAttributes?.phone_number ?? '',
       password: '',
     },
     resolver: validationSchemaResolver(i18n),
@@ -67,13 +74,20 @@ export function ProfileForm() {
         type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
-      await updateUserAttributes({
-        userAttributes: {
-          phone_number: data.phone_number,
-          name: data.name,
+      await client.graphql({
+        query: `
+          mutation UpdateCognitoUser($input: UpdateCognitoUserInput!) {
+            updateCognitoUser(input: $input)
+          }
+        `,
+        variables: {
+          input: {
+            phone_number: data.phone_number,
+            name: data.name,
+            password: data.password,
+          },
         },
       });
-      // TODO: Password update will happen from admin API
       router.push('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({

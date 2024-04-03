@@ -6,7 +6,12 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import { signInWithRedirect, signIn as amplifySignIn, getCurrentUser, confirmSignIn } from 'aws-amplify/auth';
+import {
+  signInWithRedirect,
+  signIn as amplifySignIn,
+  getCurrentUser,
+  confirmSignIn,
+} from 'aws-amplify/auth';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -40,7 +45,7 @@ function validationSchemaResolver(i18n: I18n) {
       .string()
       .required(i18n.t('validations.required'))
       .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
         i18n.t('validations.invalid-password')
       ),
   });
@@ -69,7 +74,7 @@ export function SignInForm() {
         type: 'BUTTON'
       });
       setIsOpenSnackbar(false);
-      
+
       let { isSignedIn, nextStep } = await amplifySignIn({
         username: data.email,
         password: data.password,
@@ -78,8 +83,11 @@ export function SignInForm() {
         },
       });
 
-      if (nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
-        isSignedIn = (await confirmSignIn({ challengeResponse: data.password })).isSignedIn;
+      if (
+        nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED'
+      ) {
+        isSignedIn = (await confirmSignIn({ challengeResponse: data.password }))
+          .isSignedIn;
       }
 
       if (isSignedIn) {

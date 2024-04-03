@@ -47,7 +47,7 @@ function validationSchemaResolver(i18n: I18n) {
         .string()
         .required(i18n.t('validations.required'))
         .matches(
-          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
           i18n.t('validations.invalid-password')
         ),
       confirmNewPassword: yup

@@ -38,10 +38,13 @@ test.describe('Profile Flow', () => {
 
   test('should complete profile and redirect on valid input', async ({
     page,
+    userData,
   }) => {
+    userData.password = 'Te$t1234';
+
     await page.goto('/profile');
     await page.getByPlaceholder('Full Name').fill('Test User');
-    await page.getByPlaceholder('Create Password').fill('Te$t1234');
+    await page.getByPlaceholder('Create Password').fill(userData.password);
     await page.getByPlaceholder('Phone Number').fill('+12345678900');
     await page.getByTestId('complete-profile-button').click();
     await expect(page).toHaveURL('/');
