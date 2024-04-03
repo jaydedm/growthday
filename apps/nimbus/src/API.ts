@@ -650,7 +650,7 @@ export type DeleteAssetInput = {
 
 export type CreateRecentPlayedInput = {
   owner: string,
-  lastPlayedDate: string,
+  lastPlayed: string,
   playbackPercentage?: number | null,
   recentPlayedMediaId?: string | null,
 };
@@ -678,7 +678,7 @@ export type ModelFloatInput = {
 export type RecentPlayed = {
   __typename: "RecentPlayed",
   owner: string,
-  lastPlayedDate: string,
+  lastPlayed: string,
   media?: Media | null,
   playbackPercentage?: number | null,
   createdAt: string,
@@ -688,14 +688,14 @@ export type RecentPlayed = {
 
 export type UpdateRecentPlayedInput = {
   owner: string,
-  lastPlayedDate: string,
+  lastPlayed: string,
   playbackPercentage?: number | null,
   recentPlayedMediaId?: string | null,
 };
 
 export type DeleteRecentPlayedInput = {
   owner: string,
-  lastPlayedDate: string,
+  lastPlayed: string,
 };
 
 export type CreateUserProfileInput = {
@@ -782,6 +782,41 @@ export type UpdateMediaLikesInput = {
 
 export type DeleteMediaLikesInput = {
   id: string,
+};
+
+export type ModelPlaybackMediaInput = {
+  locator?: string | null,
+  assetType?: AssetType | null,
+};
+
+export type PlaybackMedia = {
+  __typename: "PlaybackMedia",
+  src: string,
+  poster?: string | null,
+  thumbPreview?: ThumbPreview | null,
+  tracks:  Array<Track | null >,
+};
+
+export type ThumbPreview = {
+  __typename: "ThumbPreview",
+  width: number,
+  height: number,
+  duration: number,
+  url: string,
+  frameWidth: number,
+  frameHeight: number,
+  frameCount: number,
+};
+
+export type Track = {
+  __typename: "Track",
+  lang: string,
+  label: string,
+  src?: string | null,
+  content?: string | null,
+  type?: string | null,
+  kind?: string | null,
+  default?: boolean | null,
 };
 
 export type ModelIntKeyConditionInput = {
@@ -1116,7 +1151,7 @@ export type ModelStringKeyConditionInput = {
 
 export type ModelRecentPlayedFilterInput = {
   owner?: ModelIDInput | null,
-  lastPlayedDate?: ModelStringInput | null,
+  lastPlayed?: ModelStringInput | null,
   playbackPercentage?: ModelFloatInput | null,
   and?: Array< ModelRecentPlayedFilterInput | null > | null,
   or?: Array< ModelRecentPlayedFilterInput | null > | null,
@@ -1285,7 +1320,7 @@ export type ModelSubscriptionAssetFilterInput = {
 };
 
 export type ModelSubscriptionRecentPlayedFilterInput = {
-  lastPlayedDate?: ModelSubscriptionStringInput | null,
+  lastPlayed?: ModelSubscriptionStringInput | null,
   playbackPercentage?: ModelSubscriptionFloatInput | null,
   and?: Array< ModelSubscriptionRecentPlayedFilterInput | null > | null,
   or?: Array< ModelSubscriptionRecentPlayedFilterInput | null > | null,
@@ -2163,7 +2198,7 @@ export type CreateRecentPlayedMutation = {
   createRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -2201,7 +2236,7 @@ export type UpdateRecentPlayedMutation = {
   updateRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -2239,7 +2274,7 @@ export type DeleteRecentPlayedMutation = {
   deleteRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -2625,6 +2660,38 @@ export type DeleteMediaLikesMutation = {
     createdAt: string,
     updatedAt: string,
     owner?: string | null,
+  } | null,
+};
+
+export type GetPlaybackMediaQueryVariables = {
+  input: ModelPlaybackMediaInput,
+};
+
+export type GetPlaybackMediaQuery = {
+  getPlaybackMedia?:  {
+    __typename: "PlaybackMedia",
+    src: string,
+    poster?: string | null,
+    thumbPreview?:  {
+      __typename: "ThumbPreview",
+      width: number,
+      height: number,
+      duration: number,
+      url: string,
+      frameWidth: number,
+      frameHeight: number,
+      frameCount: number,
+    } | null,
+    tracks:  Array< {
+      __typename: "Track",
+      lang: string,
+      label: string,
+      src?: string | null,
+      content?: string | null,
+      type?: string | null,
+      kind?: string | null,
+      default?: boolean | null,
+    } | null >,
   } | null,
 };
 
@@ -3256,14 +3323,14 @@ export type AssetsByMediaIdQuery = {
 
 export type GetRecentPlayedQueryVariables = {
   owner: string,
-  lastPlayedDate: string,
+  lastPlayed: string,
 };
 
 export type GetRecentPlayedQuery = {
   getRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -3294,7 +3361,7 @@ export type GetRecentPlayedQuery = {
 
 export type ListRecentPlayedsQueryVariables = {
   owner?: string | null,
-  lastPlayedDate?: ModelStringKeyConditionInput | null,
+  lastPlayed?: ModelStringKeyConditionInput | null,
   filter?: ModelRecentPlayedFilterInput | null,
   limit?: number | null,
   nextToken?: string | null,
@@ -3307,7 +3374,7 @@ export type ListRecentPlayedsQuery = {
     items:  Array< {
       __typename: "RecentPlayed",
       owner: string,
-      lastPlayedDate: string,
+      lastPlayed: string,
       playbackPercentage?: number | null,
       createdAt: string,
       updatedAt: string,
@@ -4404,7 +4471,7 @@ export type OnCreateRecentPlayedSubscription = {
   onCreateRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -4442,7 +4509,7 @@ export type OnUpdateRecentPlayedSubscription = {
   onUpdateRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,
@@ -4480,7 +4547,7 @@ export type OnDeleteRecentPlayedSubscription = {
   onDeleteRecentPlayed?:  {
     __typename: "RecentPlayed",
     owner: string,
-    lastPlayedDate: string,
+    lastPlayed: string,
     media?:  {
       __typename: "Media",
       id: string,

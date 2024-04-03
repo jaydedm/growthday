@@ -1,0 +1,35 @@
+type Track @aws_iam @aws_cognito_user_pools {
+  lang: String!
+  label: String!
+  src: String
+  content: String
+  type: String
+  kind: String
+  default: Boolean
+}
+
+type ThumbPreview @aws_iam @aws_cognito_user_pools {
+  width: Float!
+  height: Float!
+  duration: Float!
+  url: String!
+  frameWidth: Int!
+  frameHeight: Int!
+  frameCount: Int!
+}
+
+type PlaybackMedia @aws_iam @aws_cognito_user_pools {
+  src: String!
+  poster: String
+  thumbPreview: ThumbPreview
+  tracks: [Track]!
+}
+
+input ModelPlaybackMediaInput {
+  locator: String
+  assetType: AssetType
+}
+
+type Query {
+  getPlaybackMedia(input: ModelPlaybackMediaInput!): PlaybackMedia @aws_iam @aws_cognito_user_pools @function(name: "nimbus858ff4b1GetPlaybackContent-${env}")
+}

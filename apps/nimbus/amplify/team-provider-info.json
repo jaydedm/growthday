@@ -85,9 +85,13 @@
         },
         "nimbusf3024906UpdateCognitoUser": {
           "deploymentBucketName": "amplify-nimbus-harryydev-214646-deployment",
-          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-6a5047416b5658776337-build.zip"
+          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-6f32556a6b43705a6d38-build.zip"
         },
-        "nimbus62bd805062bd8050": {}
+        "nimbus62bd805062bd8050": {},
+        "nimbus858ff4b1GetPlaybackContent": {
+          "deploymentBucketName": "amplify-nimbus-harryydev-214646-deployment",
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-58624f415535415a6668-build.zip"
+        }
       },
       "storage": {
         "nimbus089fd824": {
@@ -174,7 +178,8 @@
           "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
           "keycloakRealm": "GrowthDayRealm",
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
-        }
+        },
+        "nimbus858ff4b1GetPlaybackContent": {}
       },
       "storage": {
         "nimbus089fd824": {

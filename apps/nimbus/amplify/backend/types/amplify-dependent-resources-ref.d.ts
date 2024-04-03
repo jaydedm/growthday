@@ -36,6 +36,13 @@ export type AmplifyDependentResourcesAttributes = {
       "Name": "string",
       "Region": "string"
     },
+    "nimbus858ff4b1GetPlaybackContent": {
+      "Arn": "string",
+      "LambdaExecutionRole": "string",
+      "LambdaExecutionRoleArn": "string",
+      "Name": "string",
+      "Region": "string"
+    },
     "nimbusf3024906UpdateCognitoUser": {
       "Arn": "string",
       "LambdaExecutionRole": "string",

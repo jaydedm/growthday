@@ -15,8 +15,6 @@ const cognito = new AWS.CognitoIdentityServiceProvider({ region: AWS_REGION });
  * @type {import('@types/aws-lambda').AppSyncResolverHandler}
  */
 exports.handler = async (event) => {
-  console.log(`EVENT: ${JSON.stringify(event)}`);
-
   const { name, phone_number, password } = event.arguments.input ?? {};
   const { username, claims } = event.identity ?? {};
 

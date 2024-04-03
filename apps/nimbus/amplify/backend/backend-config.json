@@ -14,21 +14,22 @@
         "authConfig": {
           "additionalAuthenticationProviders": [
             {
-              "authenticationType": "AWS_IAM"
+              "apiKeyConfig": {
+                "apiKeyExpirationDate": "2024-05-02T23:48:16.719Z",
+                "apiKeyExpirationDays": 30,
+                "description": "public api key for appsync"
+              },
+              "authenticationType": "API_KEY"
             },
             {
-              "authenticationType": "AMAZON_COGNITO_USER_POOLS",
-              "userPoolConfig": {
-                "userPoolId": "authnimbus62bd805062bd8050"
-              }
+              "authenticationType": "AWS_IAM"
             }
           ],
           "defaultAuthentication": {
-            "apiKeyConfig": {
-              "apiKeyExpirationDays": 30,
-              "description": "api key description"
-            },
-            "authenticationType": "API_KEY"
+            "authenticationType": "AMAZON_COGNITO_USER_POOLS",
+            "userPoolConfig": {
+              "userPoolId": "authnimbus62bd805062bd8050"
+            }
           }
         }
       },
@@ -99,6 +100,11 @@
     "nimbus62bd805062bd8050UserMigration": {
       "build": true,
       "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "nimbus858ff4b1GetPlaybackContent": {
+      "build": true,
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     },
@@ -235,6 +241,22 @@
         {
           "category": "function",
           "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus858ff4b1GetPlaybackContent_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus858ff4b1GetPlaybackContent"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus858ff4b1GetPlaybackContent_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus858ff4b1GetPlaybackContent"
         }
       ]
     },
