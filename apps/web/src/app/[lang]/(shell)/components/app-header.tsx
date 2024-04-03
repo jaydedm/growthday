@@ -1,5 +1,6 @@
 'use client';
 
+import { ButtonBase } from '@mui/material';
 import { useState } from 'react';
 import Image from 'next/image';
 import { signOut as amplifySignOut } from 'aws-amplify/auth';
@@ -21,7 +22,11 @@ export function AppHeader() {
   const { isSignedIn, signOut } = useAuthStore();
 
   const DrawerList = (
-    <Box sx={{ width: 200 }} role="presentation" onClick={() => setDrawerOpen((prev) => !prev)}>
+    <Box
+      sx={{ width: 200 }}
+      role="presentation"
+      onClick={() => setDrawerOpen((prev) => !prev)}
+    >
       <LinkList />
     </Box>
   );
@@ -45,33 +50,35 @@ export function AppHeader() {
             sx={{
               display: {
                 xs: 'flex',
-                sm: 'none'
-              }
+                sm: 'none',
+              },
             }}
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'nav-drawer-toggle',
                 parent_id: 'app-header',
-                type: 'BUTTON'
+                type: 'BUTTON',
               });
               setDrawerOpen((prev) => !prev);
             }}
           >
             <MenuIcon />
           </IconButton>
-          <GrowthDayLogoWithText
-            sx={{
-              color: 'inherit',
-              ml: {
-                xs: '-10px',
-                sm: '10px'
-              },
-              height: {
-                xs: 30,
-                sm: 'auto'
-              }
-            }}
-          />
+          <ButtonBase href="/">
+            <GrowthDayLogoWithText
+              sx={{
+                color: 'inherit',
+                ml: {
+                  xs: '-10px',
+                  sm: '10px',
+                },
+                height: {
+                  xs: 30,
+                  sm: 'auto',
+                },
+              }}
+            />
+          </ButtonBase>
           <Box sx={{ flexGrow: 1 }} />
 
           <IconButton
@@ -81,16 +88,11 @@ export function AppHeader() {
               analytics.track('Click', {
                 element_id: 'brendon-ai-button',
                 parent_id: 'app-header',
-                type: 'BUTTON'
+                type: 'BUTTON',
               });
             }}
           >
-            <Image
-              src={brendonAI}
-              width={46}
-              height={48}
-              alt="Brendon AI"
-            />
+            <Image src={brendonAI} width={46} height={48} alt="Brendon AI" />
           </IconButton>
 
           {!isSignedIn ? (
@@ -104,13 +106,11 @@ export function AppHeader() {
                 analytics.track('Click', {
                   element_id: 'nav-sign-in',
                   parent_id: 'app-header',
-                  type: 'BUTTON'
+                  type: 'BUTTON',
                 });
               }}
             >
-              <Trans id="app-header.sign-in">
-                Sign In
-              </Trans>
+              <Trans id="app-header.sign-in">Sign In</Trans>
             </Button>
           ) : (
             <Button
@@ -122,15 +122,13 @@ export function AppHeader() {
                 analytics.track('Click', {
                   element_id: 'nav-sign-out',
                   parent_id: 'app-header',
-                  type: 'BUTTON'
+                  type: 'BUTTON',
                 });
                 await amplifySignOut();
                 signOut();
               }}
             >
-              <Trans id="app-header.sign-out">
-                Sign Out
-              </Trans>
+              <Trans id="app-header.sign-out">Sign Out</Trans>
             </Button>
           )}
         </Toolbar>
@@ -144,5 +142,5 @@ export function AppHeader() {
         {DrawerList}
       </Drawer>
     </>
-  )
+  );
 }

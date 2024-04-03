@@ -1,14 +1,10 @@
+import { LayoutProps } from '@/types';
 import { LogoutButton } from './components/logout-button';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { ReactNode } from 'react';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 
-export default async function SetupLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default async function SetupLayout({ children }: LayoutProps) {
   return (
     <Box
       bgcolor={{ xs: 'background.paper', sm: 'background.default' }}

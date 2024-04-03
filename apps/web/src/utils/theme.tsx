@@ -49,9 +49,9 @@ const baseThemeOptions: ThemeOptions = {
     MuiLink: {
       defaultProps: {
         component: LinkBehaviour,
-        underline: 'always',
         fontWeight: 500,
-        color: 'text.secondary',
+        underline: 'hover',
+        color: 'primary',
       },
     },
     MuiStack: {
@@ -84,6 +84,24 @@ const baseThemeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           minWidth: 40,
+        },
+      },
+    },
+    MuiCardActionArea: {
+      defaultProps: {
+        disableRipple: true,
+        LinkComponent: LinkBehaviour,
+      },
+      styleOverrides: {
+        root: {
+          cursor: 'pointer',
+        },
+      },
+    },
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: {
+          verticalAlign: 'middle',
         },
       },
     },

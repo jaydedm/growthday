@@ -60,7 +60,12 @@
     "title": "Revue"
   },
   "learn": {
-    "title": "Apprendre"
+    "courseTitle": "Cours",
+    "coursesTitle": "Cours",
+    "replayTitle": "Reproductions",
+    "title": "Apprendre",
+    "viewAll": "Voir tout",
+    "watchNow": "Regarder maintenant"
   },
   "left-nav": {
     "challenges": "Défis",

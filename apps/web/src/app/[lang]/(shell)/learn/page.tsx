@@ -1,18 +1,32 @@
+import Stack from '@mui/material/Stack';
+import { MediaCarousel } from './components/media-carousel';
 import { ListMediaQuery } from './graphql/list-media-query.generated';
 import { cookiesClient } from '@/utils/amplify-utils';
 import { Trans } from '@lingui/macro';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 
 export default async function LearnPage() {
-  await cookiesClient.graphql({
+  const { data } = await cookiesClient.graphql({
     query: ListMediaQuery,
+    variables: {
+      includeCourses: true,
+      includeReplays: true,
+    },
   });
+
+  const { courses, replays } = data ?? {};
+
   return (
-    <Box p={3}>
-      <Typography data-testid="learn-title" variant="h5" component="h1">
-        <Trans id="learn.title">Learn</Trans>
-      </Typography>
-    </Box>
+    <Stack spacing={4} direction="column" p={3}>
+      <MediaCarousel
+        path="/learn/courses"
+        title={<Trans id="learn.courseTitle">Courses</Trans>}
+        media={courses}
+      />
+      <MediaCarousel
+        path="/learn/replays"
+        title={<Trans id="learn.replayTitle">Replays</Trans>}
+        media={replays}
+      />
+    </Stack>
   );
 }

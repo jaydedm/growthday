@@ -1,0 +1,26 @@
+query GetReplayQuery($slugId: String!) {
+  searchMedia(
+    limit: 1
+    filter: { slugId: { eq: $slugId }, mediaType: { eq: "REPLAY" } }
+  ) {
+    items {
+      id
+      slugId
+      mediaType
+      title
+      description
+      playbackContents {
+        items {
+          locator
+          assetType
+        }
+      }
+      images {
+        items {
+          imageType
+          url
+        }
+      }
+    }
+  }
+}

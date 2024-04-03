@@ -60,7 +60,12 @@
     "title": "Diário"
   },
   "learn": {
-    "title": "Aprenda"
+    "courseTitle": "Cursos",
+    "coursesTitle": "Cursos",
+    "replayTitle": "Repetições",
+    "title": "Aprenda",
+    "viewAll": "Exibir tudo",
+    "watchNow": "Assista agora"
   },
   "left-nav": {
     "challenges": "Desafios",

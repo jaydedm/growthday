@@ -1,0 +1,197 @@
+'use client';
+
+import { DrawerProps, Hidden, ModalProps } from '@mui/material';
+import Box from '@mui/material/Box';
+import Drawer from '@mui/material/Drawer';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
+import { ReactNode } from 'react';
+import { useControlledState } from 'use-controlled-state';
+
+const drawerWidth = 400;
+const headerHeight = 64;
+const breakpoint: Breakpoint = 'lg';
+
+const StyledContent = styled('div', {
+  shouldForwardProp: (propName) =>
+    !['open', 'anchor'].includes(propName as string),
+})<{
+  open: boolean;
+  anchor: DrawerProps['anchor'];
+}>(({ theme, open, anchor }) => ({
+  flexGrow: 1,
+  transition: open
+    ? theme.transitions.create('margin', {
+        easing: theme.transitions.easing.easeOut,
+        duration: theme.transitions.duration.enteringScreen,
+      })
+    : theme.transitions.create('margin', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.leavingScreen,
+      }),
+  [theme.breakpoints.up(breakpoint)]: {
+    [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
+      ? 0
+      : `-${drawerWidth}px`,
+  },
+}));
+
+const StyledDrawer = styled(Drawer)({
+  position: 'sticky',
+  top: headerHeight,
+  height: `calc(100vh - ${headerHeight}px)`,
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  width: drawerWidth,
+  flexShrink: 0,
+  '& > .MuiDrawer-paper': {
+    boxSizing: 'border-box',
+    position: 'relative',
+    width: '100%',
+  },
+});
+
+const StyledMobileDrawer = styled(Drawer)({
+  '& > .MuiDrawer-paper': {
+    boxSizing: 'border-box',
+    width: drawerWidth,
+  },
+});
+
+const StyledIconButton = styled(IconButton, {
+  shouldForwardProp: (propName) =>
+    !['open', 'anchor'].includes(propName as string),
+})<{
+  open: boolean;
+  anchor: DrawerProps['anchor'];
+}>(({ theme, open, anchor }) => ({
+  position: 'absolute',
+  [anchor === 'left' ? 'left' : 'right']: 16,
+  bottom: 16,
+  zIndex: 1,
+  boxShadow: theme.shadows[2],
+  backgroundColor: theme.palette.background.paper,
+  '&:hover': {
+    backgroundColor: theme.palette.background.default,
+  },
+  transition: open
+    ? theme.transitions.create('margin', {
+        easing: theme.transitions.easing.easeOut,
+        duration: theme.transitions.duration.enteringScreen,
+      })
+    : theme.transitions.create('margin', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.leavingScreen,
+      }),
+  [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
+    ? `${drawerWidth - 32}px`
+    : 0,
+  [theme.breakpoints.up(breakpoint)]: {
+    [anchor === 'left' ? 'left' : 'right']: 0,
+    [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
+      ? -16
+      : `-${drawerWidth - 16}px`,
+  },
+}));
+
+const StyledChevronLeftIcon = styled(ChevronLeftIcon, {
+  shouldForwardProp: (propName) =>
+    !['open', 'anchor'].includes(propName as string),
+})<{
+  open: boolean;
+  anchor: DrawerProps['anchor'];
+}>(({ theme, open, anchor }) => ({
+  transition: theme.transitions.create('transform', {
+    easing: theme.transitions.easing.easeInOut,
+    duration: theme.transitions.duration.short,
+  }),
+  transform:
+    (anchor === 'left' && open) || (anchor === 'right' && !open)
+      ? `rotate(0deg)`
+      : `rotate(180deg)`,
+}));
+
+export type DrawerLayoutProps = DrawerProps & {
+  drawerContent?: ReactNode;
+};
+
+export function DrawerLayout({
+  anchor = 'right',
+  children,
+  drawerContent,
+  onClose,
+  ...props
+}: DrawerLayoutProps) {
+  const [open, setOpen] = useControlledState(props.open ?? false);
+
+  const toggleDrawer = () => {
+    setOpen((state) => !state);
+  };
+
+  const handleClose: ModalProps['onClose'] = (event, reason) => {
+    setOpen(false);
+    onClose?.(event, reason);
+  };
+
+  return (
+    <Stack
+      direction={anchor === 'left' ? 'row-reverse' : 'row'}
+      spacing={0}
+      position="relative"
+    >
+      <StyledContent open={open} anchor={anchor}>
+        {children}
+      </StyledContent>
+      <Box
+        sx={{
+          position: 'sticky',
+          top: headerHeight,
+          height: `calc(100vh - ${headerHeight}px)`,
+          zIndex: (theme) => theme.zIndex.drawer + 1,
+        }}
+      >
+        <StyledIconButton
+          open={open}
+          anchor={anchor}
+          color="primary"
+          size="small"
+          onClick={toggleDrawer}
+        >
+          <StyledChevronLeftIcon open={open} anchor={anchor} />
+        </StyledIconButton>
+      </Box>
+      <Hidden {...{ [`${breakpoint}Up`]: true }}>
+        <StyledMobileDrawer
+          {...props}
+          variant="temporary"
+          anchor={anchor}
+          open={open}
+          ModalProps={{
+            keepMounted: true,
+          }}
+          sx={{
+            display: { xs: 'block', [breakpoint]: 'none' },
+          }}
+          onClose={handleClose}
+        >
+          {drawerContent}
+        </StyledMobileDrawer>
+      </Hidden>
+      <StyledDrawer
+        {...props}
+        variant="persistent"
+        anchor={anchor}
+        open={open}
+        sx={{
+          display: { xs: 'none', [breakpoint]: 'block' },
+        }}
+        onClose={handleClose}
+      >
+        {drawerContent}
+      </StyledDrawer>
+    </Stack>
+  );
+}

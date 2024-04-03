@@ -2,10 +2,10 @@ import { I18nProvider } from '@/i18n';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
-import type { Metadata } from 'next';
+import { LayoutProps } from '@/types';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
-import { ReactNode } from 'react';
 import { Providers } from './providers';
 import InitializeDataDog from '@/utils/initialize-datadog';
 
@@ -19,16 +19,17 @@ const rudderStackProps = {
 
 const inter = Inter({ subsets: ['latin'] });
 
-interface RootLayoutProps {
-  params: {
-    lang: string;
-  };
-  children: ReactNode;
-}
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
+};
 
 export async function generateMetadata({
   params,
-}: RootLayoutProps): Promise<Metadata> {
+}: LayoutProps): Promise<Metadata> {
   const i18n = await getI18nServer(params.lang);
   const title = i18n.t('app.title');
   const description = i18n.t('app.description');
@@ -57,7 +58,7 @@ export function generateStaticParams() {
 export default async function RootLayout({
   children,
   params: { lang },
-}: RootLayoutProps) {
+}: LayoutProps) {
   const i18n = await getI18nServer(lang);
   const i18nSetupData = getI18nServerData(i18n);
   return (

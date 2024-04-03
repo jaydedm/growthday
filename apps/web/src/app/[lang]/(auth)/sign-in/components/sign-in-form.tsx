@@ -152,6 +152,8 @@ export function SignInForm() {
               id="free-trial-button"
               data-testid="free-trial-button"
               href="/sign-up"
+              color="text.secondary"
+              underline="always"
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',
@@ -196,6 +198,8 @@ export function SignInForm() {
             />
             <Link
               variant="body2"
+              color="text.secondary"
+              underline="always"
               href="/forgot-password"
               onClick={() => {
                 analytics.track('Click', {

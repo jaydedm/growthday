@@ -60,7 +60,12 @@
     "title": "Journal"
   },
   "learn": {
-    "title": "Learn"
+    "courseTitle": "Courses",
+    "coursesTitle": "Courses",
+    "replayTitle": "Replays",
+    "title": "Learn",
+    "viewAll": "View All",
+    "watchNow": "Watch Now"
   },
   "left-nav": {
     "challenges": "Challenges",

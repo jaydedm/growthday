@@ -156,7 +156,10 @@ export function SignUpForm() {
         </Typography>
         <Typography color="text.secondary" variant="body2">
           <Trans id="sign-up.login-cta">
-            Already have an account? <Link href="/sign-in">Log in</Link>
+            Already have an account?{' '}
+            <Link color="text.secondary" underline="always" href="/sign-in">
+              Log in
+            </Link>
           </Trans>
         </Typography>
       </Stack>
@@ -185,8 +188,21 @@ export function SignUpForm() {
               <Trans id="sign-up.spam-warning">
                 You&apos;re one step away from extraordinary growth in your
                 life. Unsubscribe anytime. By registering, you agree to our{' '}
-                <Link href="https://growthday.com/terms">terms of use</Link> and{' '}
-                <Link href="https://growthday.com/privacy">privacy policy</Link>
+                <Link
+                  color="text.secondary"
+                  underline="always"
+                  href="https://growthday.com/terms"
+                >
+                  terms of use
+                </Link>{' '}
+                and{' '}
+                <Link
+                  color="text.secondary"
+                  underline="always"
+                  href="https://growthday.com/privacy"
+                >
+                  privacy policy
+                </Link>
                 .
               </Trans>
             </Typography>

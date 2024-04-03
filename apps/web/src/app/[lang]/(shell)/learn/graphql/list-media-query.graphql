@@ -1,18 +1,34 @@
-query ListMediaQuery {
-  courses: listMedia(limit: 21, filter: { mediaType: { eq: COURSE } }) {
+query ListMediaQuery(
+  $limit: Int = 15
+  $includeCourses: Boolean!
+  $includeReplays: Boolean!
+) {
+  courses: searchMedia(limit: $limit, filter: { mediaType: { eq: "COURSE" } })
+    @include(if: $includeCourses) {
     items {
       id
-      mediaType
       slugId
       title
+      description
+      images(filter: { imageType: { eq: BACKGROUND } }) {
+        items {
+          url
+        }
+      }
     }
   }
-  replays: listMedia(limit: 21, filter: { mediaType: { eq: REPLAY } }) {
+  replays: searchMedia(limit: $limit, filter: { mediaType: { eq: "REPLAY" } })
+    @include(if: $includeReplays) {
     items {
       id
-      mediaType
       slugId
       title
+      description
+      images(filter: { imageType: { eq: BACKGROUND } }) {
+        items {
+          url
+        }
+      }
     }
   }
 }

@@ -1,0 +1,68 @@
+query GetCourseQuery($slugId: String!) {
+  searchMedia(
+    limit: 1
+    filter: { slugId: { eq: $slugId }, mediaType: { eq: "COURSE" } }
+  ) {
+    items {
+      id
+      slugId
+      mediaType
+      title
+      childRelationships {
+        medias(filter: { mediaType: { eq: COURSE_CHAPTER } }) {
+          items {
+            id
+            slugId
+            mediaType
+            childRelationships {
+              medias {
+                items {
+                  id
+                  slugId
+                  mediaType
+                  title
+                  description
+                  playbackContents {
+                    items {
+                      locator
+                      assetType
+                    }
+                  }
+                  images {
+                    items {
+                      imageType
+                      url
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      lessons: childRelationships {
+        medias(filter: { mediaType: { eq: COURSE_LESSON } }) {
+          items {
+            id
+            slugId
+            mediaType
+            title
+            description
+            playbackContents {
+              items {
+                locator
+                assetType
+              }
+            }
+            images {
+              items {
+                imageType
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

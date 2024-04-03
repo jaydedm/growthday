@@ -132,7 +132,9 @@ export function ConfirmResetPasswordForm({
         <Typography color="text.secondary" variant="body2">
           <Trans id="forgot-password.enter-code-text">
             Check {email} for a verification code.{' '}
-            <Link onClick={onReset}>Change</Link>
+            <Link color="text.secondary" underline="always" onClick={onReset}>
+              Change
+            </Link>
           </Trans>
         </Typography>
       </Stack>
@@ -160,6 +162,8 @@ export function ConfirmResetPasswordForm({
               id="resend-code-button"
               data-testid="resend-code-button"
               variant="body2"
+              color="text.secondary"
+              underline="always"
               onClick={handleResendCode}
             >
               <Trans id="forgot-password.resend-code-button">Resend code</Trans>

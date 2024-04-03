@@ -1,16 +1,12 @@
+import { LayoutProps } from '@/types';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Unstable_Grid2';
 import Stack from '@mui/material/Stack';
-import { ReactNode } from 'react';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { AuthFooter } from './components/auth-footer';
 import { AuthCarousel } from './components/auth-carousel';
 
-export default async function AuthLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default async function AuthLayout({ children }: LayoutProps) {
   return (
     <>
       <Grid container height="100vh" overflow="auto">

@@ -16,6 +16,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@ant-design/react-slick": "^1.1.2",
     "@aws-amplify/adapter-nextjs": "^1.0.17",
     "@aws-amplify/ui-react": "^6.1.4",
     "@datadog/browser-rum": "^5.13.0",
@@ -35,6 +36,8 @@
     "aws-amplify": "^6.0.17",
     "chance": "^1.1.11",
     "change-case": "^5.4.3",
+    "html-to-text": "^9.0.5",
+    "mui-markdown": "^1.1.13",
     "next": "14.1.0",
     "next-i18n-router": "^5.3.1",
     "proper-url-join": "^2.1.1",
@@ -44,8 +47,9 @@
     "react-hook-form": "^7.51.0",
     "react-hook-form-mui": "^7.0.0-beta.0",
     "react-phone-number-input": "^3.3.9",
-    "react-slick": "^0.30.2",
+    "sass": "^1.72.0",
     "slick-carousel": "^1.8.1",
+    "use-controlled-state": "^0.0.3",
     "uuid": "^9.0.1",
     "yup": "^1.4.0",
     "zustand": "^4.5.2"
@@ -67,13 +71,13 @@
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^14.2.1",
     "@types/chance": "^1.1.6",
+    "@types/html-to-text": "^9.0.4",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.11.25",
     "@types/proper-url-join": "~2.1.4",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
     "@types/react-google-recaptcha": "^2.1.9",
-    "@types/react-slick": "^0.23.13",
     "concurrently": "^8.2.2",
     "dotenv": "^16.4.5",
     "eslint": "^8.57.0",
@@ -86,7 +90,6 @@
     "jest-location-mock": "^2.0.0",
     "prettier": "^3.2.5",
     "ts-node": "^10.9.2",
-    "typescript": "^5.4.2",
-    "@aws-amplify/cli-extensibility-helper": "^3.0.0"
+    "typescript": "^5.4.2"
   }
 }

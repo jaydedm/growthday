@@ -60,7 +60,12 @@
     "title": "Revista"
   },
   "learn": {
-    "title": "Aprender"
+    "courseTitle": "Cursos",
+    "coursesTitle": "Cursos",
+    "replayTitle": "Replays",
+    "title": "Aprender",
+    "viewAll": "Ver Todos",
+    "watchNow": "Assistir Agora"
   },
   "left-nav": {
     "challenges": "Desafios",

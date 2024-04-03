@@ -1,0 +1,76 @@
+import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { PageProps } from '@/types';
+import { cookiesClient } from '@/utils/amplify-utils';
+import { notFound, redirect, RedirectType } from 'next/navigation';
+import { MediaSidebar } from '../../components/media-sidebar';
+import { MediaView } from '../../components/media-view';
+import { GetCourseQuery } from '../../graphql/get-course-query.generated';
+
+export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
+  const [courseSlugId, courseLessonSlugId] = props.params.slug;
+  const { data } = await cookiesClient.graphql({
+    query: GetCourseQuery,
+    variables: {
+      slugId: courseSlugId,
+    },
+  });
+
+  const course = data.searchMedia?.items[0];
+
+  if (!course) {
+    return notFound();
+  }
+
+  // merging chapters and lessons to make it easy for outline view
+  // withing graphql, lessons is aliased to prevent any unecessary connection
+  // to be called in chapters
+  course.childRelationships = {
+    medias: {
+      items: [
+        ...(course.lessons?.medias?.items ?? []),
+        ...(course.childRelationships?.medias?.items ?? []),
+      ],
+    },
+  };
+
+  const lessons = [
+    ...(course.lessons?.medias?.items ?? []),
+    ...(course.childRelationships?.medias?.items
+      ?.map((chapter) => chapter?.childRelationships?.medias?.items)
+      .flat(1) ?? []),
+  ];
+
+  const selectedLesson = lessons.find(
+    (lesson) =>
+      courseLessonSlugId &&
+      lesson?.slugId &&
+      lesson.slugId === courseLessonSlugId
+  );
+
+  if (!courseLessonSlugId || !selectedLesson) {
+    // TODO: First lesson needs sorting or from recently played
+    const firstLesson = lessons.find(
+      (lesson) =>
+        lesson?.slugId &&
+        (!selectedLesson || selectedLesson.slugId !== lesson.slugId)
+    );
+
+    if (firstLesson) {
+      return redirect(
+        `/learn/courses/${courseSlugId}/${firstLesson.slugId}`,
+        RedirectType.replace
+      );
+    } else {
+      return notFound();
+    }
+  }
+  return (
+    <DrawerLayout
+      drawerContent={
+        <MediaSidebar media={selectedLesson} parentMedia={course} />
+      }
+    >
+      <MediaView parentMedia={course} media={selectedLesson} />
+    </DrawerLayout>
+  );
+}
