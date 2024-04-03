@@ -1,5 +1,6 @@
 import { I18nProvider } from '@/i18n';
 import { i18nConfig } from '@/i18n/config';
+import { theme } from '@/utils/theme';
 import { Messages } from '@lingui/core';
 import { flatten } from 'flat';
 import { ReactNode } from 'react';
@@ -9,6 +10,7 @@ import {
   RenderOptions,
   RenderResult,
 } from '@testing-library/react';
+import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 
 type CatalogDictionary = {
   [key: string]: string | CatalogDictionary;
@@ -31,7 +33,11 @@ function render(
     },
   };
   function wrapper({ children }: { children: ReactNode }) {
-    return <I18nProvider {...setupI18nProps}>{children}</I18nProvider>;
+    return (
+      <I18nProvider {...setupI18nProps}>
+        <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
+      </I18nProvider>
+    );
   }
   return rtlRender(ui, { wrapper, ...options });
 }

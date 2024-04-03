@@ -73,6 +73,7 @@ const StyledIconButton = styled(IconButton, {
   bottom: 16,
   zIndex: 1,
   boxShadow: theme.shadows[2],
+  border: `1px solid ${theme.palette.divider}`,
   backgroundColor: theme.palette.background.paper,
   '&:hover': {
     backgroundColor: theme.palette.background.default,

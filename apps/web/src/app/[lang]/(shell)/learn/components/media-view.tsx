@@ -1,4 +1,7 @@
-import { GetMediaData, GetMediaItem } from '../types';
+import { AssetType, ImageType } from '@/API';
+import { Player } from '@/components/player';
+import { cookiesClient } from '@/utils/amplify-utils';
+import { GetMediaData, GetMediaItem, PlaybackMedia } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Markdown } from '@/components/markdown';
 import { Container } from '@mui/material';
@@ -8,14 +11,45 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
 import { BackLink } from '@/components/back-link';
+import { GetPlaybackMediaQuery } from '../graphql/get-playback-media-query.generated';
 
 export type MediaViewProps = {
   parentMedia?: GetMediaData;
   media: GetMediaItem;
 };
 
-export function MediaView({ parentMedia, media }: MediaViewProps) {
-  const mediaImage = media.images?.items[0];
+export async function MediaView({ parentMedia, media }: MediaViewProps) {
+  const thumbnailImage = media.images?.items.find(
+    (image) => image?.imageType === ImageType.Thumbnail
+  );
+  const backgroundImage = media.images?.items.find(
+    (image) => image?.imageType === ImageType.Background
+  );
+
+  const mediaContent = media.playbackContents?.items
+    ?.filter((item) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
+    .sort((a) =>
+      a?.assetType && AssetType.AudioUrl !== a.assetType ? -1 : 1
+    )?.[0];
+
+  const mediaResources = media.playbackContents?.items?.find(
+    (item) => item?.assetType && item?.assetType === AssetType.PdfUrl
+  );
+
+  let playbackMedia: PlaybackMedia | undefined;
+
+  if (mediaContent) {
+    const { data } = await cookiesClient.graphql({
+      query: GetPlaybackMediaQuery,
+      variables: {
+        input: mediaContent,
+      },
+    });
+    if (data.getPlaybackMedia) {
+      playbackMedia = data.getPlaybackMedia;
+    }
+  }
+
   return (
     <Container>
       <Stack spacing={2} direction="column" p={3}>
@@ -28,11 +62,17 @@ export function MediaView({ parentMedia, media }: MediaViewProps) {
           </Typography>
         )}
         <Card>
-          {mediaImage && (
+          {playbackMedia && mediaContent?.assetType ? (
+            <Player
+              {...(playbackMedia as any)}
+              poster={playbackMedia.poster || thumbnailImage?.url}
+              assetType={mediaContent.assetType}
+            />
+          ) : backgroundImage ? (
             <AspectRatio>
-              <Image fill src={mediaImage.url} alt={media.title} />
+              <Image fill src={backgroundImage.url} alt={media.title} />
             </AspectRatio>
-          )}
+          ) : null}
           <CardContent>
             <Typography
               gutterBottom
@@ -42,7 +82,7 @@ export function MediaView({ parentMedia, media }: MediaViewProps) {
             >
               {media.title}
             </Typography>
-            <Markdown>{media.description}</Markdown>
+            <Markdown color="text.secondary">{media.description}</Markdown>
           </CardContent>
         </Card>
       </Stack>

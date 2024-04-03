@@ -1,10 +1,11 @@
 'use client';
 
+import { listItemButtonClasses, SvgIconProps } from '@mui/material';
 import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
-import List from '@mui/material/List';
+import List, { ListProps } from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -19,246 +20,147 @@ import { CommunityIcon } from '@/assets/icons/community-icon';
 import { FeedbackIcon } from '@/assets/icons/feedback-icon';
 import { SettingsIcon } from '@/assets/icons/settings-icon';
 import { NotificationIcon } from '@/assets/icons/notification-icon';
+import { ComponentType, Fragment, ReactElement, useCallback } from 'react';
 
-export function LinkList() {
+type MenuItem = {
+  id: string;
+  href: string;
+  title: ReactElement;
+  Icon: ComponentType<SvgIconProps>;
+  divider?: boolean;
+};
+
+const topMenuItems: MenuItem[] = [
+  {
+    id: 'nav-home',
+    href: '/',
+    Icon: HomeIcon,
+    title: <Trans id="left-nav.home">Home</Trans>,
+  },
+  {
+    id: 'nav-journal',
+    href: '/journal',
+    Icon: JournalIcon,
+    title: <Trans id="left-nav.journal">Journal</Trans>,
+  },
+  {
+    id: 'nav-life-scores',
+    href: '/life-scores',
+    Icon: LifeScoresIcon,
+    title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
+  },
+  {
+    id: 'nav-plan',
+    href: '/plans',
+    Icon: PlanIcon,
+    title: <Trans id="left-nav.plan">Plan</Trans>,
+  },
+  {
+    id: 'nav-challenges',
+    href: '/challenges',
+    Icon: ChallengesIcon,
+    title: <Trans id="left-nav.challenges">Challenges</Trans>,
+  },
+  {
+    id: 'nav-learn',
+    href: '/learn',
+    Icon: LearnIcon,
+    title: <Trans id="left-nav.learn">Learn</Trans>,
+  },
+  {
+    id: 'nav-community',
+    href: '/community',
+    Icon: CommunityIcon,
+    title: <Trans id="left-nav.community">Community</Trans>,
+  },
+];
+const bottomMenuItems: MenuItem[] = [
+  {
+    id: 'nav-feedback',
+    href: '/feedback',
+    Icon: FeedbackIcon,
+    title: <Trans id="left-nav.feedback">Feedback</Trans>,
+  },
+  {
+    id: 'nav-settings',
+    href: '/settings',
+    Icon: SettingsIcon,
+    title: <Trans id="left-nav.settings">Settings</Trans>,
+    divider: true,
+  },
+  {
+    id: 'nav-notifications',
+    href: '/notifications',
+    Icon: NotificationIcon,
+    title: <Trans id="left-nav.notifications">Notifications</Trans>,
+  },
+];
+
+export function LinkList(props: ListProps) {
   const pathname = usePathname();
-  
+
+  const renderMenuItem = useCallback(
+    ({ Icon, id, href, title, divider }: MenuItem) => {
+      const selected =
+        href === '/' ? pathname === href : pathname.startsWith(href);
+      const color = selected ? 'secondary' : undefined;
+      return (
+        <Fragment key={id}>
+          <ListItem sx={{ px: 1.5, py: 0.25 }}>
+            <ListItemButton
+              id={id}
+              selected={selected}
+              href={href}
+              sx={{
+                borderRadius: 1,
+                px: 1.5,
+                [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
+                  {
+                    backgroundColor:
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))',
+                  },
+              }}
+              onClick={() => {
+                analytics.track('Click', {
+                  element_id: id,
+                  parent_id: 'left-nav',
+                  type: 'BUTTON',
+                });
+              }}
+            >
+              <ListItemIcon>
+                <Icon color={color} />
+              </ListItemIcon>
+              <ListItemText
+                primaryTypographyProps={{
+                  color,
+                }}
+                primary={title}
+              />
+            </ListItemButton>
+          </ListItem>
+          {divider && <Divider sx={{ my: 1 }} />}
+        </Fragment>
+      );
+    },
+    [pathname]
+  );
+
   return (
-    <List sx={{ py: 2, px: 0 }}>
-
-      <ListItem sx={{ py: '0', px: '12px' }}>
-        <ListItemButton
-          id="nav-home"
-          selected={pathname === '/'}
-          href="/"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-home',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <HomeIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.home">Home</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-journal"
-          selected={pathname === '/journal'}
-          href="/journal"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-journal',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <JournalIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.journal">Journal</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-life-scores"
-          selected={pathname === '/life-scores'}
-          href="/life-scores"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-life-scores',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <LifeScoresIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.life-scores">Life Scores</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-plan"
-          selected={pathname === '/plans'}
-          href="/plans"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-plan',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <PlanIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.plan">Plan</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-challenges"
-          selected={pathname === '/challenges'}
-          href="/challenges"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-challenges',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <ChallengesIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.challenges">Challenges</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-learn"
-          selected={pathname === '/learn'}
-          href="/learn"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-learn',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <LearnIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.learn">Learn</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-community"
-          selected={pathname === '/community'}
-          href="/community"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-community',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <CommunityIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.community">Community</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
+    <List
+      disablePadding
+      {...props}
+      sx={{
+        width: 200,
+        minHeight: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        ...props.sx,
+      }}
+    >
+      {topMenuItems.map(renderMenuItem)}
       <Box sx={{ flexGrow: 1 }} />
-
-      <ListItem sx={{ mt: '110px', py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-feedback"
-          selected={pathname === '/feedback'}
-          href="/feedback"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-feedback',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <FeedbackIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.feedback">Feedback</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <ListItem sx={{ py: '2px', px: '12px' }}>
-        <ListItemButton
-          id="nav-settings"
-          selected={pathname === '/settings'}
-          href="/settings"
-          sx={{ borderRadius: '8px', px: '12px' }}
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-settings',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-          }}
-        >
-          <ListItemIcon>
-            <SettingsIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.settings">Settings</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-
-      <Divider sx={{ py: '2px' }} />
-
-      <ListItem sx={{ py: '6px', px: '12px' }}>
-        <ListItemButton
-          id="nav-notifications"
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'nav-notifications',
-              parent_id: 'left-nav',
-              type: 'BUTTON'
-            });
-            alert('TBD');
-          }}
-          sx={{ borderRadius: '8px', px: '12px' }}
-        >
-          <ListItemIcon>
-            <NotificationIcon />
-          </ListItemIcon>
-          <ListItemText
-            primary={<Trans id="left-nav.notifications">Notifications</Trans>}
-          />
-        </ListItemButton>
-      </ListItem>
-    
+      {bottomMenuItems.map(renderMenuItem)}
     </List>
   );
 }

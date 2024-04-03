@@ -1,3 +1,4 @@
+import { GetPlaybackMediaQueryQuery } from './graphql/get-playback-media-query.generated';
 import { GetCourseQueryQuery } from './graphql/get-course-query.generated';
 import { GetReplayQueryQuery } from './graphql/get-replay-query.generated';
 import { ListMediaQueryQuery } from './graphql/list-media-query.generated';
@@ -14,4 +15,8 @@ export type GetMediaData = NonNullable<
 
 export type GetMediaItem = NonNullable<
   NonNullable<GetReplayQueryQuery['searchMedia']>['items'][0]
+>;
+
+export type PlaybackMedia = NonNullable<
+  GetPlaybackMediaQueryQuery['getPlaybackMedia']
 >;

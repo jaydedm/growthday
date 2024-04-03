@@ -5,7 +5,7 @@ import {
   createResponsiveSetting,
   slidesToShow,
 } from '@/components/carousel/utils';
-import { themeMap } from '@/utils/theme';
+import { theme } from '@/utils/theme';
 import Slider, { Settings } from '@ant-design/react-slick';
 import { useTheme } from '@mui/material';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
@@ -13,8 +13,6 @@ import { useMemo } from 'react';
 
 import 'slick-carousel/slick/slick.css';
 import './carousel.scss';
-
-const theme = themeMap.light;
 
 const settings: Settings = {
   dots: false,

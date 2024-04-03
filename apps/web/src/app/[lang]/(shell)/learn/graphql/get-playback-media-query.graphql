@@ -1,0 +1,24 @@
+query GetPlaybackMediaQuery($input: ModelPlaybackMediaInput!) {
+  getPlaybackMedia(input: $input) {
+    poster
+    src
+    thumbPreview {
+      width
+      height
+      duration
+      url
+      frameWidth
+      frameHeight
+      frameCount
+    }
+    tracks {
+      lang
+      label
+      src
+      content
+      type
+      kind
+      default
+    }
+  }
+}

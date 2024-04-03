@@ -1,9 +1,7 @@
 import { ArrowButton } from '@/components/carousel/arrow-button';
-import { themeMap } from '@/utils/theme';
+import { theme } from '@/utils/theme';
 import { ResponsiveObject, Settings } from '@ant-design/react-slick';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
-
-const theme = themeMap.light;
 
 export const slidesToShow = 5;
 

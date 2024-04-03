@@ -17,8 +17,26 @@ class JSDOMEnvironmentExtended extends JSDOMEnvironment {
     this.global.Response = Response;
     this.global.Request = Request;
     this.global.Response = Response;
+    this.global.URL = URL;
     this.global.fetch = fetch;
     this.global.structuredClone = structuredClone;
+
+    // Define matchMedia
+    this.global.matchMedia = this.matchMedia.bind(this);
+  }
+
+  // A basic matchMedia mock function
+  matchMedia(query: any) {
+    return {
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    };
   }
 }
 

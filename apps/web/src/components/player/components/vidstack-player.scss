@@ -1,0 +1,101 @@
+@import '@vidstack/react/player/styles/default/theme.css';
+@import '@vidstack/react/player/styles/default/layouts/video.css';
+@import '@vidstack/react/player/styles/default/layouts/audio.css';
+
+.vds-controls {
+  .vds-controls-group:last-child {
+    .vds-chapter-title {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+.vds-video-layout {
+  --media-brand: var(--mui-palette-secondary-main);
+  --media-slider-thumb-bg: var(--media-brand);
+  --media-slider-thumb-border: 1px solid var(--media-brand);
+  .vds-controls {
+    .vds-controls-group:last-child {
+      .vds-volume[data-active] .vds-volume-slider {
+        margin-left: 0;
+        margin-right: 8px;
+      }
+
+      .vds-play-button.vds-button {
+        order: 0;
+      }
+
+      .vds-live-button {
+        order: 1;
+      }
+
+      .vds-time-group {
+        order: 2;
+      }
+
+      .vds-chapter-title {
+        order: 3;
+      }
+
+      .vds-volume-slider.vds-slider {
+        order: 4;
+      }
+
+      .vds-mute-button.vds-button {
+        order: 5;
+
+        margin-left: -5px;
+        margin-right: 2.5px;
+      }
+
+      .vds-caption-button.vds-button {
+        order: 6;
+        display: none;
+      }
+
+      .vds-chapters-menu.vds-menu .vds-menu-button.vds-button {
+        order: 7;
+      }
+
+      .vds-settings-menu.vds-menu .vds-menu-button.vds-button {
+        order: 8;
+      }
+
+      .vds-airplay-button.vds-button {
+        order: 9;
+      }
+
+      .vds-google-cast-button.vds-button {
+        order: 10;
+      }
+
+      .vds-pip-button.vds-button {
+        order: 11;
+      }
+
+      .vds-fullscreen-button.vds-button {
+        order: 12;
+      }
+    }
+
+    .vds-controls-group:nth-last-child(2) {
+      margin-bottom: -20px;
+      padding: 0;
+
+      .vds-time-slider.vds-slider {
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  }
+}
+
+.vds-audio-layout {
+  --audio-bg: var(--mui-palette-secondary-main);
+}
+
+[data-media-player][data-layout='video'],
+[data-media-player][data-layout='video']:not([data-fullscreen]) {
+  background-color: transparent;
+  border: 0;
+}

@@ -1,8 +1,8 @@
 'use client';
 
 import { LinkBehaviour } from '@/components/link-behaviour';
-import { PaletteMode, Theme } from '@mui/material';
-import { createTheme, ThemeOptions } from '@mui/material/styles';
+import { ThemeOptions } from '@mui/material/styles';
+import { experimental_extendTheme as extendTheme } from '@mui/material/styles';
 import { deepmerge } from '@mui/utils';
 
 import defaultShadows, { Shadows } from '@mui/material/styles/shadows';
@@ -108,26 +108,15 @@ const baseThemeOptions: ThemeOptions = {
   },
 };
 
-export const lightTheme = createTheme(
-  deepmerge(baseThemeOptions, {
-    palette: {
-      mode: 'light',
-      background: {
-        default: '#F5F5F7',
+export const theme = extendTheme({
+  colorSchemes: {
+    light: deepmerge(baseThemeOptions, {
+      palette: {
+        background: {
+          default: '#F5F5F7',
+        },
       },
-    },
-  })
-);
-
-export const darkTheme = createTheme(
-  deepmerge(baseThemeOptions, {
-    palette: {
-      mode: 'dark',
-    },
-  })
-);
-
-export const themeMap: Record<PaletteMode, Theme> = {
-  light: lightTheme,
-  dark: darkTheme,
-};
+    }),
+    dark: deepmerge(baseThemeOptions, {}),
+  },
+});
