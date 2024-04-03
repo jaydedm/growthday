@@ -4,13 +4,12 @@ import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 import * as fs from 'fs';
 import * as path from 'path';
 import { flatten, unflatten } from 'flat';
-import { config } from 'dotenv';
-config({ path: ['.env', '.env.local'] });
+import { AWS_REGION } from './aws-env';
 
 const credentials = fromNodeProviderChain();
 
 const translate = new Translate({
-  region: process.env['AWS_REGION'],
+  region: AWS_REGION,
   credentials,
 });
 

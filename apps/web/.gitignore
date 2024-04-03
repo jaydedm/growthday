@@ -53,6 +53,7 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 
+
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend
 amplify/.config/local-*
@@ -76,3 +77,6 @@ amplifytools.xcconfig
 #amplify-do-not-edit-end
 
 certificates
+amplify-backup
+**/*.generated.ts
+src/API.ts

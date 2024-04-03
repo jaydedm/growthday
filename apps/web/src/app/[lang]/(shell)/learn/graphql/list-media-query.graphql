@@ -1,0 +1,18 @@
+query ListMediaQuery {
+  courses: listMedia(limit: 21, filter: { mediaType: { eq: COURSE } }) {
+    items {
+      id
+      mediaType
+      slugId
+      title
+    }
+  }
+  replays: listMedia(limit: 21, filter: { mediaType: { eq: REPLAY } }) {
+    items {
+      id
+      mediaType
+      slugId
+      title
+    }
+  }
+}
