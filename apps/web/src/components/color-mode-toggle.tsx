@@ -40,7 +40,7 @@ export function ColorModeToggle({
   return (
     <Button
       id="color-mode-toggle"
-      variant="outlined"
+      variant="text"
       size="large"
       color="inherit"
       {...props}
@@ -48,10 +48,7 @@ export function ColorModeToggle({
       sx={{
         minWidth: 0,
         p: 0.5,
-        borderWidth: 2,
         shadow: 1,
-        borderRadius: 1.5,
-        borderColor: 'grey.200',
         ...props.sx,
       }}
     >

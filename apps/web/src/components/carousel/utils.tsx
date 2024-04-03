@@ -3,7 +3,7 @@ import { theme } from '@/utils/theme';
 import { ResponsiveObject, Settings } from '@ant-design/react-slick';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
 
-export const slidesToShow = 5;
+export const slidesToShow = 4;
 
 const responsiveSlidesToShow: Record<Breakpoint, number> = {
   xl: 4,

@@ -1,0 +1,193 @@
+import brendonAI from '@/assets/icons/brendon-ai.webp';
+import { absoluteFill } from '@/utils/styles';
+import { useLingui } from '@lingui/react';
+import { ChevronLeft, SearchOutlined } from '@mui/icons-material';
+import {
+  ClickAwayListener,
+  TextFieldProps,
+  Theme,
+  useMediaQuery,
+} from '@mui/material';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import { outlinedInputClasses } from '@mui/material/OutlinedInput';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import { styled, alpha } from '@mui/material/styles';
+import InputAdornment, {
+  inputAdornmentClasses,
+} from '@mui/material/InputAdornment';
+import { svgIconClasses } from '@mui/material/SvgIcon';
+import SearchIcon from '@mui/icons-material/Search';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { KeyboardEvent, useState } from 'react';
+
+const StyledTextField = styled(TextField, {
+  shouldForwardProp: (propName) => propName !== 'expanded',
+})<{ expanded: boolean }>(({ theme, expanded }) => ({
+  [`&, .${outlinedInputClasses.root}, .${inputAdornmentClasses.root}, .${outlinedInputClasses.input}`]:
+    {
+      color: expanded ? theme.palette.text.primary : 'inherit',
+      [`.${inputAdornmentClasses.root} .${svgIconClasses.root}, &::placeholder`]:
+        {
+          opacity: 0.7,
+        },
+    },
+
+  [`.${outlinedInputClasses.root}`]: {
+    border: 'none',
+    backgroundColor: alpha(theme.palette.common.black, 0.08),
+  },
+
+  [`.${outlinedInputClasses.notchedOutline}`]: {
+    borderColor: 'transparent',
+  },
+
+  [`&:hover, .${outlinedInputClasses.root}:hover`]: {
+    [`.${outlinedInputClasses.notchedOutline}`]: {
+      borderColor: alpha(theme.palette.background.paper, 0.25),
+      borderWidth: 1,
+    },
+  },
+
+  [`&.${outlinedInputClasses.focused}, &:focus, &:focus-within`]: {
+    [`&, .${outlinedInputClasses.root}, .${inputAdornmentClasses.root}, .${outlinedInputClasses.input}`]:
+      {
+        color: theme.palette.text.primary,
+      },
+    [`.${outlinedInputClasses.notchedOutline}`]: {
+      borderColor: theme.palette.background.paper,
+      borderWidth: 1,
+    },
+    ...(!expanded && {
+      [`.${outlinedInputClasses.root}`]: {
+        backgroundColor: theme.palette.background.paper,
+      },
+    }),
+  },
+}));
+
+export type SearchBarProps = TextFieldProps & {
+  parent_id: string;
+};
+
+export function SearchBar({ parent_id, ...props }: SearchBarProps) {
+  const [visible, setVisible] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { i18n } = useLingui();
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const value = 'value' in e.target && e.target.value;
+    if (value && e.key === 'Enter') {
+      analytics.track('Search', {
+        element_id: 'search',
+        parent_id,
+        type: 'BUTTON',
+      });
+      e.preventDefault();
+      router.push(`/search?query=${value}`);
+    }
+  };
+  const isSmallView = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('lg')
+  );
+
+  return (
+    <>
+      <Box sx={{ flexGrow: 1, display: { xs: 'flex', lg: 'none' } }} />
+      <IconButton
+        onClick={() => setVisible(true)}
+        sx={{ display: { xs: 'flex', lg: 'none' } }}
+        color="inherit"
+      >
+        <SearchOutlined />
+      </IconButton>
+      <Stack
+        alignItems="center"
+        sx={
+          visible && isSmallView
+            ? {
+                ...absoluteFill,
+                zIndex: 1,
+                mx: '0px!important',
+                pl: 1,
+                pr: 2,
+                backgroundColor: 'background.paper',
+                shadow: 2,
+              }
+            : {}
+        }
+      >
+        {!(visible && isSmallView) && (
+          <Box
+            style={{ marginLeft: 16 }}
+            sx={{ display: { xs: 'none', lg: 'flex' } }}
+          />
+        )}
+        {visible && isSmallView && (
+          <IconButton onClick={() => setVisible(false)}>
+            <ChevronLeft />
+          </IconButton>
+        )}
+        <StyledTextField
+          id="search"
+          data-testid="search"
+          defaultValue={searchParams.get('query') ?? ''}
+          onKeyDown={handleKeyDown}
+          type="search"
+          placeholder={i18n.t('search.inputPlaceholder')}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          }}
+          size="small"
+          color="secondary"
+          margin="none"
+          {...props}
+          expanded={visible && isSmallView}
+          sx={{
+            flex: 1,
+            width: {
+              xs: '100%',
+              md: 360,
+            },
+            display: {
+              xs: visible ? 'flex' : 'none',
+              lg: 'flex',
+            },
+            ...props.sx,
+          }}
+        />
+        <IconButton
+          id="brendon-ai-button"
+          href="/ai/brendon"
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'brendon-ai-button',
+              parent_id,
+              type: 'BUTTON',
+            });
+          }}
+          sx={{
+            display: {
+              xs: visible ? 'flex' : 'none',
+              sm: 'flex',
+            },
+          }}
+        >
+          <Image
+            src={brendonAI}
+            width={40}
+            height={40}
+            alt={i18n.t('common.brendonAI')}
+          />
+        </IconButton>
+      </Stack>
+      <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' } }} />
+    </>
+  );
+}

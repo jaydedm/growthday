@@ -1,3 +1,8 @@
+'use client';
+
+import { Theme, useMediaQuery } from '@mui/material';
+import Stack from '@mui/material/Stack';
+import { getMediaPath } from '../utils/get-media-path';
 import { ListMediaItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
@@ -11,37 +16,63 @@ import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
 
 export type MediaCardProps = {
-  path: string;
   media: ListMediaItem;
+  direction?: 'row' | 'column';
 };
 
-export function MediaCard({ media, path }: MediaCardProps) {
+export function MediaCard({ media, direction }: MediaCardProps) {
+  const isMobileView = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('md')
+  );
   const mediaImage = media.images?.items[0];
+  const href = getMediaPath(media);
+
+  direction = (isMobileView ? 'column' : direction) || 'column';
+
   return (
     <Card>
-      <CardActionArea href={`${path}/${media.slugId}`}>
-        {mediaImage && (
-          <AspectRatio>
-            <Image src={mediaImage.url} fill alt={media.title} />
-          </AspectRatio>
-        )}
-        <CardContent sx={{ minHeight: 132, pb: 0.5 }}>
-          <TypographyEllipsis rows={2} gutterBottom variant="h6">
-            {media.title}
-          </TypographyEllipsis>
-          <TypographyEllipsis rows={2} variant="body2" color="text.secondary">
-            {media.description}
-          </TypographyEllipsis>
-        </CardContent>
-        <CardActions>
-          <Button
-            startIcon={<PlayCircleRoundedIcon />}
-            size="small"
-            variant="text"
-          >
-            <Trans id="learn.watchNow">Watch Now</Trans>
-          </Button>
-        </CardActions>
+      <CardActionArea href={href}>
+        <Stack spacing={0} direction={direction}>
+          {mediaImage && (
+            <AspectRatio
+              sx={{
+                width: direction === 'row' ? 296 : undefined,
+                flexShrink: 0,
+              }}
+            >
+              <Image fill src={mediaImage.url} alt={media.title} />
+            </AspectRatio>
+          )}
+          <Stack spacing={0} direction="column">
+            <CardContent
+              sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}
+            >
+              <TypographyEllipsis
+                rows={direction === 'row' ? 1 : 2}
+                gutterBottom
+                variant="h6"
+              >
+                {media.title}
+              </TypographyEllipsis>
+              <TypographyEllipsis
+                rows={direction === 'row' ? 3 : 2}
+                variant="body2"
+                color="text.secondary"
+              >
+                {media.description}
+              </TypographyEllipsis>
+            </CardContent>
+            <CardActions>
+              <Button
+                startIcon={<PlayCircleRoundedIcon />}
+                size="small"
+                variant="text"
+              >
+                <Trans id="learn.watchNow">Watch Now</Trans>
+              </Button>
+            </CardActions>
+          </Stack>
+        </Stack>
       </CardActionArea>
     </Card>
   );

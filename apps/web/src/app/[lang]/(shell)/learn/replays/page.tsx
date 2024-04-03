@@ -1,3 +1,4 @@
+import { PageLayout } from '@/components/layouts/page-layout';
 import { MediaGrid } from '../components/media-grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -19,11 +20,13 @@ export default async function ReplaysPage() {
   // TODO: add infinite scroll
 
   return (
-    <Stack spacing={2} direction="column" p={3}>
-      <Typography variant="h5">
-        <Trans id="learn.replayTitle">Replays</Trans>
-      </Typography>
-      <MediaGrid path="/learn/replays" media={replays} />
-    </Stack>
+    <PageLayout>
+      <Stack spacing={2} direction="column">
+        <Typography variant="h5">
+          <Trans id="learn.replayTitle">Replays</Trans>
+        </Typography>
+        <MediaGrid media={replays} />
+      </Stack>
+    </PageLayout>
   );
 }

@@ -1,3 +1,5 @@
+import { PageLayout } from '@/components/layouts/page-layout';
+import { Container } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './components/media-carousel';
 import { ListMediaQuery } from './graphql/list-media-query.generated';
@@ -16,17 +18,19 @@ export default async function LearnPage() {
   const { courses, replays } = data ?? {};
 
   return (
-    <Stack spacing={4} direction="column" p={3}>
-      <MediaCarousel
-        path="/learn/courses"
-        title={<Trans id="learn.courseTitle">Courses</Trans>}
-        media={courses}
-      />
-      <MediaCarousel
-        path="/learn/replays"
-        title={<Trans id="learn.replayTitle">Replays</Trans>}
-        media={replays}
-      />
-    </Stack>
+    <PageLayout>
+      <Stack spacing={4} direction="column">
+        <MediaCarousel
+          path="/learn/courses"
+          title={<Trans id="learn.courseTitle">Courses</Trans>}
+          media={courses}
+        />
+        <MediaCarousel
+          path="/learn/replays"
+          title={<Trans id="learn.replayTitle">Replays</Trans>}
+          media={replays}
+        />
+      </Stack>
+    </PageLayout>
   );
 }

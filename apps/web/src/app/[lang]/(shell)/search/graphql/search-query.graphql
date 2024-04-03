@@ -1,0 +1,28 @@
+query SearchQuery($limit: Int = 15, $query: String!) {
+  searchMedia(
+    limit: $limit
+    filter: {
+      and: [
+        {
+          or: [{ mediaType: { eq: "REPLAY" } }, { mediaType: { eq: "COURSE" } }]
+        }
+        {
+          or: [{ title: { match: $query } }, { description: { match: $query } }]
+        }
+      ]
+    }
+  ) {
+    items {
+      id
+      slugId
+      title
+      description
+      mediaType
+      images(filter: { imageType: { eq: BACKGROUND } }) {
+        items {
+          url
+        }
+      }
+    }
+  }
+}

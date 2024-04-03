@@ -1,4 +1,5 @@
 import { AssetType, ImageType } from '@/API';
+import { PageLayout } from '@/components/layouts/page-layout';
 import { Player } from '@/components/player';
 import { cookiesClient } from '@/utils/amplify-utils';
 import { GetMediaData, GetMediaItem, PlaybackMedia } from '../types';
@@ -51,8 +52,8 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
   }
 
   return (
-    <Container>
-      <Stack spacing={2} direction="column" p={3}>
+    <PageLayout>
+      <Stack spacing={2} direction="column">
         <div>
           <BackLink href="/learn" />
         </div>
@@ -86,6 +87,6 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
           </CardContent>
         </Card>
       </Stack>
-    </Container>
+    </PageLayout>
   );
 }

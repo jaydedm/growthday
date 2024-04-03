@@ -1,11 +1,11 @@
 'use client';
 
+import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
 import { ColorModeToggle } from '@/components/color-mode-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ButtonBase, drawerClasses, modalClasses } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
-import Image from 'next/image';
 import { signOut as amplifySignOut } from 'aws-amplify/auth';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -18,7 +18,6 @@ import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
 import { useAuthStore } from '@/stores/use-auth-store';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
-import brendonAI from '@/assets/icons/brendon-ai.svg';
 
 type AppHeaderProps = {
   colorMode: 'light' | 'dark';
@@ -38,11 +37,10 @@ export function AppHeader({ colorMode }: AppHeaderProps) {
         elevation={0}
         enableColorOnDark
       >
-        <Toolbar sx={{ height: 64 }}>
+        <Toolbar sx={{ height: 64, px: { xs: 1 } }}>
           <Stack width="100%" alignItems="center">
             <IconButton
               id="nav-drawer-toggle"
-              size="large"
               edge="start"
               color="inherit"
               aria-label="menu"
@@ -63,38 +61,39 @@ export function AppHeader({ colorMode }: AppHeaderProps) {
             >
               <MenuIcon />
             </IconButton>
-
             <ButtonBase href="/">
               <GrowthDayLogoWithText
                 color="inherit"
                 sx={{
                   height: {
-                    xs: 30,
-                    sm: 'auto',
+                    xs: 28,
+                    sm: 36,
+                  },
+                  width: {
+                    xs: 149,
+                    sm: 192,
                   },
                 }}
               />
             </ButtonBase>
 
-            <Box sx={{ flexGrow: 1 }} />
+            <SearchBar parent_id="app-header" />
 
-            <LanguageSwitcher sx={{ fontSize: '0.875rem' }} />
-
-            <ColorModeToggle initialColorMode={colorMode} />
-
-            <IconButton
-              id="brendon-ai-button"
-              href="/ai/brendon"
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'brendon-ai-button',
-                  parent_id: 'app-header',
-                  type: 'BUTTON',
-                });
+            <LanguageSwitcher
+              formControlProps={{
+                sx: {
+                  display: { xs: 'none', sm: 'block' },
+                },
               }}
-            >
-              <Image src={brendonAI} width={46} height={48} alt="Brendon AI" />
-            </IconButton>
+              sx={{
+                fontSize: '0.875rem',
+              }}
+            />
+
+            <ColorModeToggle
+              sx={{ display: { xs: 'none', sm: 'block' } }}
+              initialColorMode={colorMode}
+            />
 
             {!isSignedIn ? (
               <Button

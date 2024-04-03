@@ -26,8 +26,11 @@
   "challenges": {
     "title": "Challenges"
   },
-  "community": {
-    "title": "Community"
+  "common": {
+    "brendonAI": "Brendon AI"
+  },
+  "commong": {
+    "backLink": "Back"
   },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
@@ -63,7 +66,9 @@
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "replayTitle": "Replays",
-    "title": "Learn",
+    "tabComments": "Comments",
+    "tabNotes": "Notes",
+    "tabOutline": "Outline",
     "viewAll": "View All",
     "watchNow": "Watch Now"
   },
@@ -84,6 +89,72 @@
   },
   "plan": {
     "title": "Plan"
+  },
+  "player": {
+    "accessibility": "Accessibility",
+    "airPlay": "AirPlay",
+    "announcements": "Announcements",
+    "audio": "Audio",
+    "auto": "Auto",
+    "boost": "Boost",
+    "captionStyles": "Caption Styles",
+    "captions": "Captions",
+    "captionsLookLikeThis": "Captions look like this",
+    "chapters": "Chapters",
+    "closedCaptionsOff": "Closed-Captions Off",
+    "closedCaptionsOn": "Closed-Captions On",
+    "color": "Color",
+    "connected": "Connected",
+    "connecting": "Connecting",
+    "continue": "Continue",
+    "default": "Default",
+    "disabled": "Disabled",
+    "disconnected": "Disconnected",
+    "displayBackground": "Display Background",
+    "download": "Download",
+    "enterFullscreen": "Enter Fullscreen",
+    "enterPiP": "Enter PiP",
+    "exitFullscreen": "Exit Fullscreen",
+    "exitPiP": "Exit PiP",
+    "family": "Family",
+    "font": "Font",
+    "fullscreen": "Fullscreen",
+    "googleCast": "Google Cast",
+    "keyboardAnimations": "Keyboard Animations",
+    "live": "LIVE",
+    "loop": "Loop",
+    "mute": "Mute",
+    "normal": "Normal",
+    "off": "Off",
+    "opacity": "Opacity",
+    "pause": "Pause",
+    "pip": "PiP",
+    "play": "Play",
+    "playback": "Playback",
+    "quality": "Quality",
+    "replay": "Replay",
+    "reset": "Reset",
+    "seek": "Seek",
+    "seekBackward": "Seek Backward",
+    "seekForward": "Seek Forward",
+    "settings": "Settings",
+    "shadow": "Shadow",
+    "size": "Size",
+    "skipToLive": "Skip To Live",
+    "speed": "Speed",
+    "text": "Text",
+    "textBackground": "Text Background",
+    "track": "Track",
+    "unmute": "Unmute",
+    "volume": "Volume"
+  },
+  "search": {
+    "inputPlaceholder": "Search Topics or Teachers",
+    "noQuerySubtitle": "Search again or browse from our popular topics and courses below",
+    "noQueryTitle": "You have to type a search term",
+    "notResultsSubtitle": "Search again or browse from our popular topics and courses below",
+    "notResultsTitle": "We couldn't find results for {query}",
+    "title": "Search Results"
   },
   "settings": {
     "title": "Settings"

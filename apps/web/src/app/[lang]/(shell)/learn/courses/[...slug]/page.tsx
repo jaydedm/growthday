@@ -21,6 +21,13 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     return notFound();
   }
 
+  const lessons = [
+    ...(course.lessons?.medias?.items ?? []),
+    ...(course.childRelationships?.medias?.items
+      ?.map((chapter) => chapter?.childRelationships?.medias?.items)
+      .flat(1) ?? []),
+  ];
+
   // merging chapters and lessons to make it easy for outline view
   // withing graphql, lessons is aliased to prevent any unecessary connection
   // to be called in chapters
@@ -32,13 +39,6 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
       ],
     },
   };
-
-  const lessons = [
-    ...(course.lessons?.medias?.items ?? []),
-    ...(course.childRelationships?.medias?.items
-      ?.map((chapter) => chapter?.childRelationships?.medias?.items)
-      .flat(1) ?? []),
-  ];
 
   const selectedLesson = lessons.find(
     (lesson) =>

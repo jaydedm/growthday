@@ -2,12 +2,17 @@
 
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
-import { selectClasses, SelectProps } from '@mui/material';
+import { FormControlProps, selectClasses, SelectProps } from '@mui/material';
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 
-export function LanguageSwitcher(props: Partial<SelectProps<string>>) {
+export function LanguageSwitcher({
+  formControlProps,
+  ...props
+}: Partial<SelectProps<string>> & {
+  formControlProps?: FormControlProps;
+}) {
   const currentLocale = useCurrentLocale();
   const changeLocale = useChangeLocale();
 
@@ -20,7 +25,7 @@ export function LanguageSwitcher(props: Partial<SelectProps<string>>) {
   };
 
   return (
-    <FormControl variant="standard">
+    <FormControl variant="standard" {...formControlProps}>
       <Select
         disableUnderline
         id="lang-select"

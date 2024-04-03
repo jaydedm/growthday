@@ -35,7 +35,7 @@ export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
           }
           return (
             <Box key={media.id} p={1}>
-              <MediaCard media={media} path={path} />
+              <MediaCard media={media} />
             </Box>
           );
         })}

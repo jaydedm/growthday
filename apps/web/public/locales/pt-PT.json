@@ -26,8 +26,11 @@
   "challenges": {
     "title": "Desafios"
   },
-  "community": {
-    "title": "Comunidade"
+  "common": {
+    "brendonAI": "Brendon AI"
+  },
+  "commong": {
+    "backLink": "Voltar"
   },
   "error": {
     "something-went-wrong": "Algo correu mal! Por favor, tente novamente."
@@ -63,7 +66,9 @@
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "replayTitle": "Replays",
-    "title": "Aprender",
+    "tabComments": "Comentários",
+    "tabNotes": "Notas",
+    "tabOutline": "Esboço",
     "viewAll": "Ver Todos",
     "watchNow": "Assistir Agora"
   },
@@ -84,6 +89,72 @@
   },
   "plan": {
     "title": "Planear"
+  },
+  "player": {
+    "accessibility": "Acessibilidade",
+    "airPlay": "AirPlay",
+    "announcements": "Anúncios",
+    "audio": "Áudio",
+    "auto": "Auto",
+    "boost": "Impulsionar",
+    "captionStyles": "Estilos de Legenda",
+    "captions": "Legendas",
+    "captionsLookLikeThis": "As legendas têm este aspeto",
+    "chapters": "Capítulos",
+    "closedCaptionsOff": "Legendas fechadas desativadas",
+    "closedCaptionsOn": "Legendas fechadas ativadas",
+    "color": "Cor",
+    "connected": "Conectado",
+    "connecting": "Ligar",
+    "continue": "Continuar",
+    "default": "Predefinição",
+    "disabled": "Deficientes",
+    "disconnected": "Desligado",
+    "displayBackground": "Plano de fundo do ecrã",
+    "download": "Transferir",
+    "enterFullscreen": "Entrar em ecrã completo",
+    "enterPiP": "Introduza PiP",
+    "exitFullscreen": "Sair de Tela Cheia",
+    "exitPiP": "Sair do PiP",
+    "family": "Familiares",
+    "font": "Fonte",
+    "fullscreen": "Ecrã completo",
+    "googleCast": "Google Cast",
+    "keyboardAnimations": "Animações de Teclado",
+    "live": "AO VIVO",
+    "loop": "Loop",
+    "mute": "Silenciar",
+    "normal": "Normal",
+    "off": "Desligado",
+    "opacity": "OPACIDADE",
+    "pause": "Pausar",
+    "pip": "PiP",
+    "play": "Jogar",
+    "playback": "Reprodução",
+    "quality": "Qualidade",
+    "replay": "Replay",
+    "reset": "Reiniciar",
+    "seek": "Procurar",
+    "seekBackward": "Procurar para trás",
+    "seekForward": "Procurem em frente",
+    "settings": "Definições",
+    "shadow": "Sombra",
+    "size": "Tamanho",
+    "skipToLive": "Skip To Live",
+    "speed": "Velocidade",
+    "text": "Texto",
+    "textBackground": "Fundo de Texto",
+    "track": "Rastreio",
+    "unmute": "Inmudo",
+    "volume": "Volume"
+  },
+  "search": {
+    "inputPlaceholder": "Pesquisar Tópicos ou Professores",
+    "noQuerySubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
+    "noQueryTitle": "Tem de digitar um termo de pesquisa",
+    "notResultsSubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
+    "notResultsTitle": "Não foi possível encontrar resultados para {query}",
+    "title": "Resultados da Pesquisa"
   },
   "settings": {
     "title": "Definições"

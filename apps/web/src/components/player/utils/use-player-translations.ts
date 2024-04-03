@@ -113,7 +113,7 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
         id: 'player.keyboardAnimations',
         message: 'Keyboard Animations',
       }),
-      PiP: lingui.i18n.t({ id: 'player.piP', message: 'PiP' }),
+      PiP: lingui.i18n.t({ id: 'player.pip', message: 'PiP' }),
       Size: lingui.i18n.t({ id: 'player.size', message: 'Size' }),
       Color: lingui.i18n.t({ id: 'player.color', message: 'Color' }),
       Opacity: lingui.i18n.t({ id: 'player.opacity', message: 'Opacity' }),

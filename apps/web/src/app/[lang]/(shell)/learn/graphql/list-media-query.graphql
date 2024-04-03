@@ -10,6 +10,7 @@ query ListMediaQuery(
       slugId
       title
       description
+      mediaType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
           url
@@ -24,6 +25,7 @@ query ListMediaQuery(
       slugId
       title
       description
+      mediaType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
           url

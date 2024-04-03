@@ -5,7 +5,11 @@ export function GrowthDayLogoWithText(props: SvgIconProps) {
     <SvgIcon
       color="secondary"
       {...props}
-      sx={{ height: 36, width: 190, ...props.sx }}
+      sx={{
+        height: 36,
+        width: 192,
+        ...props.sx,
+      }}
       viewBox="0 0 463 87"
       fill="none"
     >
