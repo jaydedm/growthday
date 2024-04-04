@@ -16,7 +16,7 @@ import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
 import com.growthday.growthday.services.analytics.InteractionType
 import com.growthday.growthday.services.analytics.Scroll
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.kebabToTitleCase
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -55,10 +55,10 @@ class WelcomeScreenTest {
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 ElementVisible(
-                    elementId = "carousel-card-0",
+                    elementId = "${Identifiers.Screens.Welcome.carouselCard}-0",
                     type = ElementType.CARD,
-                    parentId = TestTags.Carousels.WELCOME,
-                    parentName = TestTags.Carousels.WELCOME.kebabToTitleCase(),
+                    parentId = Identifiers.Screens.Welcome.carousel,
+                    parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
                     name = "Legendary Coaches and Speakers at Your Fingertips"
                 )
             )
@@ -74,7 +74,10 @@ class WelcomeScreenTest {
 
         // Act
         val carousel =
-            composeTestRule.onNodeWithTag(TestTags.Carousels.WELCOME, useUnmergedTree = true)
+            composeTestRule.onNodeWithTag(
+                Identifiers.Screens.Welcome.carousel,
+                useUnmergedTree = true
+            )
 
         runBlocking {
             carousel.performTouchInput {
@@ -87,7 +90,7 @@ class WelcomeScreenTest {
         coVerify {
             AnalyticsService.track(
                 Scroll(
-                    elementId = "carousel-card-0",
+                    elementId = "${Identifiers.Screens.Welcome.carouselCard}-0",
                     type = InteractionType.Swipe
                 )
             )

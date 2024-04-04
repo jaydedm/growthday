@@ -44,7 +44,7 @@ import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.isValidEmail
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -71,7 +71,7 @@ fun SignInScreen() {
     Box(
         modifier = Modifier
             .screenDefault()
-            .testTag(TestTags.Screens.SIGN_IN),
+            .testTag(Identifiers.Screens.SignIn.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -106,13 +106,13 @@ private fun SignInForm() {
     SsoButton(
         iconId = R.drawable.ic_sso_google,
         buttonTextId = R.string.continue_with_google,
-        elementId = TestTags.Buttons.GOOGLE_SSO_BUTTON
+        elementId = Identifiers.Screens.SignIn.googleSsoButton
     )
     Spacer(modifier = Modifier.height(8.dp))
     SsoButton(
         iconId = R.drawable.ic_sso_facebook,
         buttonTextId = R.string.continue_with_facebook,
-        elementId = TestTags.Buttons.FACEBOOK_SSO_BUTTON
+        elementId = Identifiers.Screens.SignIn.facebookSsoButton
     )
 }
 
@@ -137,7 +137,7 @@ private fun EmailField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.EMAIL),
+                .testTag(Identifiers.Screens.SignIn.emailField),
             type = TextFieldType.Default,
             value = formState.email.value,
             isError = formState.emailError.value != null,
@@ -172,7 +172,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.PASSWORD),
+                .testTag(Identifiers.Screens.SignIn.passwordField),
             isError = formState.passwordError.value != null,
             supportingText = {
                 Text(
@@ -205,14 +205,14 @@ private fun ForgotPasswordButton() {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.FORGOT_PASSWORD),
+                .testTag(Identifiers.Screens.SignIn.forgotPasswordButton),
             type = ButtonType.Ghost,
             onClick = {
                 scope.launch {
                     navController.navigate(Screen.ForgotPassword.route)
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.FORGOT_PASSWORD,
+                            elementId = Identifiers.Screens.SignIn.forgotPasswordButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.forgot_password)
                         )
@@ -238,7 +238,7 @@ private fun LogInButton() {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.SIGN_IN),
+            .testTag(Identifiers.Screens.SignIn.submitButton),
         enabled = (
             email.value.isNotBlank() &&
                 password.value.isNotBlank()
@@ -251,7 +251,7 @@ private fun LogInButton() {
                     null -> {
                         AnalyticsService.track(
                             Click(
-                                elementId = TestTags.Buttons.SIGN_IN,
+                                elementId = Identifiers.Screens.SignIn.submitButton,
                                 type = ElementType.BUTTON,
                                 name = context.getString(R.string.sign_in)
                             )
@@ -350,12 +350,12 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.FREE_TRIAL),
+                .testTag(Identifiers.Screens.SignIn.freeTrialButton),
             type = ButtonType.Ghost,
             onClick = {
                 AnalyticsService.track(
                     Click(
-                        elementId = TestTags.Buttons.FREE_TRIAL,
+                        elementId = Identifiers.Screens.SignIn.freeTrialButton,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.start_free_trial)
                     )

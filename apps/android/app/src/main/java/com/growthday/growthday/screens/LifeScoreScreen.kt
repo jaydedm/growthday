@@ -20,6 +20,5 @@ fun LifeScoreScreen() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(text = stringResource(R.string.life_scores_label))
-
     }
 }

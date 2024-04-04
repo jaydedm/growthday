@@ -19,7 +19,7 @@ import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -65,21 +65,21 @@ class ForgotPasswordScreenTest {
         navigateToForgotPassword()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.sendCodeButton)
             .assertIsNotEnabled()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.haveCodeButton)
             .assertIsNotEnabled()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
             .performTextInput("nope")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.sendCodeButton)
             .assertIsNotEnabled()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.haveCodeButton)
             .assertIsNotEnabled()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
             .assertTextContains("Should be a valid email address")
     }
 
@@ -98,12 +98,13 @@ class ForgotPasswordScreenTest {
         navigateToForgotPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
             .performTextInput("test@gmail.com")
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.sendCodeButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
             .assertTextContains(errorMessage)
     }
 
@@ -119,16 +120,17 @@ class ForgotPasswordScreenTest {
         navigateToForgotPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
             .performTextInput(email)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.sendCodeButton)
+            .performClick()
 
         // Assert
         coVerify(exactly = 1) { mockAuthSessionModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                    elementId = Identifiers.Screens.ForgotPassword.sendCodeButton,
                     type = ElementType.BUTTON,
                     name = "Next"
                 )
@@ -145,16 +147,18 @@ class ForgotPasswordScreenTest {
         navigateToForgotPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL).performTextInput(email)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
+            .performTextInput(email)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.haveCodeButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.RESET_PASSWORD).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.title).assertIsDisplayed()
         coVerify(exactly = 0) { mockAuthSessionModel.sendVerificationCode(any()) }
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
+                    elementId = Identifiers.Screens.ForgotPassword.haveCodeButton,
                     type = ElementType.BUTTON,
                     name = "Already have a code?"
                 )
@@ -171,14 +175,16 @@ class ForgotPasswordScreenTest {
         navigateToForgotPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.BACK_TO_SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.backToSignInButton)
+            .performClick()
+
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).isDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.title).isDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
+                    elementId = Identifiers.Screens.ForgotPassword.backToSignInButton,
                     type = ElementType.BUTTON,
                     name = "Back to Sign in"
                 )
@@ -187,8 +193,9 @@ class ForgotPasswordScreenTest {
     }
 
     private fun navigateToForgotPassword() {
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.forgotPasswordButton)
+            .performClick()
     }
 
     @Composable

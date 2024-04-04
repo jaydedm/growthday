@@ -15,8 +15,8 @@ import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.ElementVisible
-import com.growthday.growthday.utils.TestTags
 import com.growthday.growthday.utils.kebabToTitleCase
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
@@ -58,15 +58,15 @@ class UnauthenticatedStackTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FREE_TRIAL).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.freeTrialButton).performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_UP).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignUp.title).assertIsDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.FREE_TRIAL,
+                    elementId = Identifiers.Screens.SignIn.freeTrialButton,
                     type = ElementType.BUTTON,
                     name = "Start your free trial"
                 )
@@ -85,14 +85,14 @@ class UnauthenticatedStackTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.SIGN_IN).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.title).assertIsDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.SIGN_IN,
+                    elementId = Identifiers.Screens.Welcome.signInButton,
                     type = ElementType.BUTTON,
                     name = "Sign In"
                 )
@@ -111,18 +111,19 @@ class UnauthenticatedStackTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
         Espresso.pressBack()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.title).assertIsDisplayed()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.UNAUTH_BACK_NAV).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Nav.UnauthenticatedStack.backNavButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.title).assertIsDisplayed()
     }
 
     @Test
@@ -137,10 +138,10 @@ class UnauthenticatedStackTest {
             AnalyticsService.screen(Screen.Welcome.route)
             AnalyticsService.track(
                 ElementVisible(
-                    elementId = "carousel-card-0",
+                    elementId = "${Identifiers.Screens.Welcome.carouselCard}-0",
                     type = ElementType.CARD,
-                    parentId = TestTags.Carousels.WELCOME,
-                    parentName = TestTags.Carousels.WELCOME.kebabToTitleCase(),
+                    parentId = Identifiers.Screens.Welcome.carousel,
+                    parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
                     name = "Legendary Coaches and Speakers at Your Fingertips"
                 )
             )
@@ -155,15 +156,16 @@ class UnauthenticatedStackTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.forgotPasswordButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.FORGOT_PASSWORD).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.title).assertIsDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.FORGOT_PASSWORD,
+                    elementId = Identifiers.Screens.SignIn.forgotPasswordButton,
                     type = ElementType.BUTTON,
                     name = "Forgot your password?"
                 )
@@ -182,13 +184,13 @@ class UnauthenticatedStackTest {
         }
 
         // Act & Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.passwordField)
             .performTextInput("Testing1234!")
-        composeTestRule.onNodeWithTag(TestTags.Icons.SHOW_PASSWORD, useUnmergedTree = true)
+        composeTestRule.onNodeWithTag(Identifiers.SHOW_PASSWORD_ICON, useUnmergedTree = true)
             .assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.TOGGLE_VISIBILITY).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Icons.HIDE_PASSWORD, useUnmergedTree = true)
+        composeTestRule.onNodeWithTag(Identifiers.TOGGLE_VISIBILITY_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.HIDE_PASSWORD_ICON, useUnmergedTree = true)
             .assertIsDisplayed()
     }
 

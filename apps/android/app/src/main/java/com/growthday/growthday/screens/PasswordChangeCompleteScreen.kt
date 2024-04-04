@@ -27,7 +27,7 @@ import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
@@ -38,7 +38,7 @@ fun PasswordChangeCompleteScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .testTag(TestTags.Screens.PASSWORD_CHANGE_COMPLETE),
+            .testTag(Identifiers.Screens.PasswordChangeComplete.title),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -83,7 +83,7 @@ private fun ContinueButton() {
                     )
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.CONTINUE_TO_APP,
+                            elementId = Identifiers.Screens.PasswordChangeComplete.continueToAppButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.continue_to_app)
                         )
@@ -93,7 +93,7 @@ private fun ContinueButton() {
             modifier = Modifier
                 .buttonDefault()
                 .fillMaxWidth()
-                .testTag(TestTags.Buttons.CONTINUE_TO_APP)
+                .testTag(Identifiers.Screens.PasswordChangeComplete.continueToAppButton)
         ) {
             Text(
                 text = stringResource(R.string.continue_to_app),

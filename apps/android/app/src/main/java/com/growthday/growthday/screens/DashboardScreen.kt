@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 
 @Composable
 fun DashboardScreen() {
@@ -25,7 +25,7 @@ fun DashboardScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .testTag(TestTags.Screens.DASHBOARD),
+            .testTag(Identifiers.Screens.Dashboard.title),
         contentAlignment = Alignment.Center
     ) {
         Column(

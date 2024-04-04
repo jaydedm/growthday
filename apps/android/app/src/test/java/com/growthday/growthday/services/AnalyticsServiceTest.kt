@@ -5,7 +5,8 @@ import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
 import com.growthday.growthday.services.analytics.InteractionType
 import com.growthday.growthday.services.analytics.Scroll
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.utils.kebabToTitleCase
 import org.junit.Test
 
 class AnalyticsServiceTest {
@@ -14,14 +15,14 @@ class AnalyticsServiceTest {
     fun `Click Event RudderStackProperties are built correctly`() {
         // Arrange
         val expectedProperties = mapOf<String, Any>(
-            "element_id" to TestTags.Buttons.SIGN_IN,
+            "element_id" to Identifiers.Screens.Welcome.signInButton,
             "type" to "BUTTON",
             "name" to "Sign In"
         )
 
         // Act
         val testClickEvent = Click(
-            elementId = TestTags.Buttons.SIGN_IN,
+            elementId = Identifiers.Screens.Welcome.signInButton,
             type = ElementType.BUTTON,
             name = "Sign In"
         )
@@ -39,13 +40,13 @@ class AnalyticsServiceTest {
     fun `Scroll Event RudderStackProperties are built correctly`() {
         // Arrange
         val expectedProperties = mapOf<String, Any>(
-            "element_id" to TestTags.Carousels.WELCOME,
+            "element_id" to Identifiers.Screens.Welcome.carousel,
             "type" to "Swipe"
         )
 
         // Act
         val testScrollEvent = Scroll(
-            elementId = TestTags.Carousels.WELCOME,
+            elementId = Identifiers.Screens.Welcome.carousel,
             type = InteractionType.Swipe
         )
 
@@ -64,8 +65,8 @@ class AnalyticsServiceTest {
             "element_id" to "carousel-card-1",
             "type" to "CARD",
             "index" to 0,
-            "parent_id" to TestTags.Carousels.WELCOME,
-            "parent_name" to TestTags.Carousels.WELCOME,
+            "parent_id" to Identifiers.Screens.Welcome.carousel,
+            "parent_name" to Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
             "name" to "Test Carousel Card"
         )
 
@@ -73,8 +74,8 @@ class AnalyticsServiceTest {
         val testElementVisibleEvent = ElementVisible(
             elementId = "carousel-card-1",
             type = ElementType.CARD,
-            parentId = TestTags.Carousels.WELCOME,
-            parentName = TestTags.Carousels.WELCOME,
+            parentId = Identifiers.Screens.Welcome.carousel,
+            parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
             name = "Test Carousel Card"
         )
 

@@ -18,7 +18,7 @@ import com.growthday.growthday.R
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import kotlinx.coroutines.launch
 
 @Preview
@@ -31,17 +31,17 @@ fun MenuScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .testTag(TestTags.Screens.MENU),
+            .testTag(Identifiers.Screens.Menu.title),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Button(
-            modifier = Modifier.testTag(TestTags.Buttons.SIGN_OUT),
+            modifier = Modifier.testTag(Identifiers.Screens.Menu.signOutButton),
             onClick = {
                 scope.launch {
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.SIGN_OUT,
+                            elementId = Identifiers.Screens.Menu.signOutButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.sign_out)
                         )

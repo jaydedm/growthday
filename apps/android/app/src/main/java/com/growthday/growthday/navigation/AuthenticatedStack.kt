@@ -47,8 +47,8 @@ import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.MenuScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.utils.TestTags
 
 /**
  * Builds content that should be displayed to an authenticated user
@@ -57,11 +57,12 @@ import com.growthday.growthday.utils.TestTags
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
-
-    navController.addOnDestinationChangedListener { _: NavController,
-                                                    navDestination: NavDestination,
-                                                    _: Bundle? ->
-        navDestination.route?.let { AnalyticsService.screen(it) }
+    navController.addOnDestinationChangedListener {
+        _: NavController,
+        navDestination: NavDestination,
+        _: Bundle? ->
+        navDestination.route?.let { AnalyticsService.screen(it)
+        }
     }
 
     Scaffold(
@@ -90,7 +91,7 @@ fun AuthenticatedStack() {
 @Composable
 fun TopBar(navController: NavHostController) {
     TopAppBar(
-        modifier = Modifier.testTag(TestTags.Nav.TOP_APP_BAR),
+        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.secondary,
             titleContentColor = MaterialTheme.colorScheme.secondary,
@@ -155,7 +156,7 @@ fun BottomBar(
         Screen.Menu
     )
     Surface(
-        modifier = Modifier.testTag(TestTags.Nav.BOTTOM_NAV),
+        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
         shadowElevation = 15.dp
     ) {
         NavigationBar(
@@ -165,7 +166,7 @@ fun BottomBar(
         ) {
             bottomNavDestinations.forEach { screen ->
                 NavigationBarItem(
-                    modifier = Modifier.testTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${screen.route}"), // NON-NLS
+                    modifier = Modifier.testTag("${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${screen.route}"), // NON-NLS
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = MaterialTheme.colorScheme.secondary,
                         unselectedIconColor = MaterialTheme.colorScheme.onSurface,

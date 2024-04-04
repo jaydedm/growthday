@@ -14,7 +14,8 @@ import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.utils.kebabToTitleCase
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -57,7 +58,7 @@ class AppNavigatorTest {
         }
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.LOADING_INDICATOR).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.LOADING_INDICATOR).assertIsDisplayed()
     }
 
     @Test
@@ -69,13 +70,13 @@ class AppNavigatorTest {
         }
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.title).assertIsDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 ElementVisible(
-                    elementId = "carousel-card-0",
-                    parentId = "welcome-screen-carousel",
-                    parentName = "Welcome Screen Carousel",
+                    elementId = "${Identifiers.Screens.Welcome.carouselCard}-0",
+                    parentId = Identifiers.Screens.Welcome.carousel,
+                    parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
                     name = "Legendary Coaches and Speakers at Your Fingertips",
                     type = ElementType.CARD
                 )
@@ -92,7 +93,7 @@ class AppNavigatorTest {
         }
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Nav.AUTH_STACK).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Nav.AuthenticatedStack.title).assertIsDisplayed()
     }
 
     @Test
@@ -112,23 +113,26 @@ class AppNavigatorTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.emailField)
             .performTextInput("test@test.com")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.passwordField)
             .performTextInput("Testing1234!")
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.submitButton).performClick()
         composeTestRule.waitForIdle()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Nav.TOP_APP_BAR).assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TestTags.Nav.BOTTOM_NAV).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Nav.AuthenticatedStack.topAppBar)
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Nav.AuthenticatedStack.bottomNav)
+            .assertIsDisplayed()
         coVerify(exactly = 1) { AnalyticsService.identify(userId) }
     }
 
     @Test
     fun onSignOut_GoToWelcomeScreen() {
         // Arrange
+        val testTag = "${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${Screen.Menu.route}"
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
 
         coEvery { mockAuthSessionModel.signOut() } coAnswers {
@@ -141,21 +145,20 @@ class AppNavigatorTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag("${TestTags.Nav.BOTTOM_NAV_ITEM}${Screen.Menu.route}")
-            .performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_OUT).performClick()
+        composeTestRule.onNodeWithTag(testTag).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Menu.signOutButton).performClick()
         composeTestRule.waitForIdle()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.WELCOME).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.title).assertIsDisplayed()
         coVerify(exactly = 1) { mockAuthSessionModel.signOut() }
         coVerify(exactly = 1) { AnalyticsService.reset() }
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 ElementVisible(
-                    elementId = "carousel-card-0",
-                    parentId = "welcome-screen-carousel",
-                    parentName = "Welcome Screen Carousel",
+                    elementId = "${Identifiers.Screens.Welcome.carouselCard}-0",
+                    parentId = Identifiers.Screens.Welcome.carousel,
+                    parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase(),
                     name = "Legendary Coaches and Speakers at Your Fingertips",
                     type = ElementType.CARD
                 )

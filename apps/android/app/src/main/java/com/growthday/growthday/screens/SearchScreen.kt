@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.growthday.R
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 
 @Preview
 @Composable
@@ -19,7 +19,7 @@ fun SearchScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .testTag(TestTags.Screens.SEARCH),
+            .testTag(Identifiers.Screens.Search.title),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

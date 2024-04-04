@@ -29,7 +29,7 @@ import com.growthday.growthday.R
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.isValidEmail
 import com.growthday.growthday.utils.isValidPassword
 import com.growthday.growthday.views.modifiers.Button
@@ -55,7 +55,7 @@ fun SignUpScreen() {
     Box(
         modifier = Modifier
             .screenDefault()
-            .testTag(TestTags.Screens.SIGN_UP),
+            .testTag(Identifiers.Screens.SignUp.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -103,7 +103,7 @@ private fun EmailField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.EMAIL),
+                .testTag(Identifiers.Screens.SignUp.emailField),
             value = formState.email.value,
             isError = formState.emailError.value != null,
             supportingText = {
@@ -139,7 +139,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.PASSWORD),
+                .testTag(Identifiers.Screens.SignUp.passwordField),
             type = TextFieldType.Password,
             isError = formState.passwordError.value != null,
             supportingText = {
@@ -177,7 +177,7 @@ fun SignUpButton() {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.SIGN_UP_SUBMIT),
+            .testTag(Identifiers.Screens.SignUp.submitButton),
         type = ButtonType.Primary,
         enabled = (
             email.value.isNotEmpty() &&

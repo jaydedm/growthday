@@ -28,7 +28,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.growthday.growthday.R
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 
 @Composable
 fun TextField(
@@ -106,7 +106,7 @@ private object TextFieldStyles {
             trailingIcon = {
                 IconButton(
                     onClick = { passwordVisible = !passwordVisible },
-                    modifier = Modifier.testTag(TestTags.Buttons.TOGGLE_VISIBILITY)
+                    modifier = Modifier.testTag(Identifiers.TOGGLE_VISIBILITY_BUTTON)
                 ) {
                     if (passwordVisible) {
                         Icon(
@@ -115,7 +115,7 @@ private object TextFieldStyles {
                             tint = Color.Unspecified,
                             modifier = Modifier
                                 .size(24.dp)
-                                .testTag(TestTags.Icons.HIDE_PASSWORD)
+                                .testTag(Identifiers.HIDE_PASSWORD_ICON)
                         )
                     } else {
                         Icon(
@@ -124,7 +124,7 @@ private object TextFieldStyles {
                             tint = Color.Unspecified,
                             modifier = Modifier
                                 .size(24.dp)
-                                .testTag((TestTags.Icons.SHOW_PASSWORD))
+                                .testTag((Identifiers.SHOW_PASSWORD_ICON))
                         )
                     }
                 }

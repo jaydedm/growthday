@@ -35,7 +35,7 @@ import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.isValidEmail
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -61,7 +61,7 @@ fun ForgotPasswordScreen() {
     Box(
         Modifier
             .screenDefault()
-            .testTag(TestTags.Screens.FORGOT_PASSWORD),
+            .testTag(Identifiers.Screens.ForgotPassword.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(Modifier.fillMaxHeight()) {
@@ -130,7 +130,7 @@ private fun EmailField(
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.EMAIL),
+                .testTag(Identifiers.Screens.ForgotPassword.emailField),
             type = TextFieldType.Default,
             value = email.value,
             isError = isError,
@@ -171,7 +171,7 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.SEND_VERIFICATION_CODE),
+            .testTag(Identifiers.Screens.ForgotPassword.sendCodeButton),
         type = ButtonType.Primary,
         enabled = email.value.isNotEmpty() && isValidEmail(email.value),
         onClick = {
@@ -183,7 +183,7 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
                     navController.navigate(Screen.ResetPassword.route)
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                            elementId = Identifiers.Screens.ForgotPassword.sendCodeButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.next)
                         )
@@ -213,14 +213,14 @@ private fun HaveCodeButton() {
             modifier = Modifier
                 .buttonDefault()
                 .fillMaxWidth()
-                .testTag(TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE),
+                .testTag(Identifiers.Screens.ForgotPassword.haveCodeButton),
             type = ButtonType.Ghost,
             enabled = email.value.isNotEmpty() && isValidEmail(email.value),
             onClick = {
                 scope.launch {
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.FORGOT_PASSWORD_HAVE_CODE,
+                            elementId = Identifiers.Screens.ForgotPassword.haveCodeButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.already_have_a_code)
                         )
@@ -249,12 +249,12 @@ private fun BackToLogInButton(modifier: Modifier = Modifier) {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.BACK_TO_SIGN_IN),
+                .testTag(Identifiers.Screens.ForgotPassword.backToSignInButton),
             onClick = {
                 navController.navigateUp()
                 AnalyticsService.track(
                     Click(
-                        elementId = TestTags.Buttons.BACK_TO_SIGN_IN,
+                        elementId = Identifiers.Screens.ForgotPassword.backToSignInButton,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.back_to_sign_in)
                     )

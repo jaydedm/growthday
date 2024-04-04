@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.testTag
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 
 @Composable
 fun AppNavigator() {
@@ -37,7 +37,7 @@ fun AppNavigator() {
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .background(Color.White)
-                    .testTag(TestTags.LOADING_INDICATOR)
+                    .testTag(Identifiers.LOADING_INDICATOR)
             ) {
                 CircularProgressIndicator()
             }

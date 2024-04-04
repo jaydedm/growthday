@@ -24,7 +24,7 @@ import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -76,12 +76,14 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput(password)
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .assertIsNotEnabled()
     }
 
     @Test
@@ -93,13 +95,15 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("Test123")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).assertIsNotEnabled()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains("Passwords do not match")
     }
 
@@ -112,13 +116,16 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("nope")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD).performTextInput("nope")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("nope")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput("nope")
         composeTestRule.waitForIdle()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).assertIsNotEnabled()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -138,15 +145,17 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .performTextInput(verificationCode)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .assertTextContains(errorMessage)
     }
 
@@ -166,15 +175,17 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .performTextInput(verificationCode)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .assertTextContains(errorMessage)
     }
 
@@ -194,15 +205,17 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .performTextInput(verificationCode)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .performClick()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .assertTextContains(errorMessage)
     }
 
@@ -215,12 +228,13 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("Test1$")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("Test1$")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("Test1$")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -233,12 +247,13 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("Testabc$")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("Testabc$")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("Testabc$")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -251,12 +266,13 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("TEST123$")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("TEST123$")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("TEST123$")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -269,12 +285,13 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("test123$")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("test123$")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("test123$")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -287,12 +304,13 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput("Test1234")
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .performTextInput("Test1234")
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
             .performTextInput("Test1234")
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .assertTextContains(invalidPasswordError)
     }
 
@@ -318,17 +336,20 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .performTextInput(verificationCode)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.CONTINUE_TO_APP).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.PasswordChangeComplete.continueToAppButton)
+            .performClick()
         composeTestRule.waitForIdle()
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.DASHBOARD).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Dashboard.title).assertIsDisplayed()
 
         // Auth methods invoked
         coVerify(exactly = 1) { mockAuthSessionModel.sendVerificationCode(email) }
@@ -346,7 +367,7 @@ class ResetPasswordScreenTest {
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.CONTINUE_TO_APP,
+                    elementId = Identifiers.Screens.PasswordChangeComplete.continueToAppButton,
                     type = ElementType.BUTTON,
                     name = "Continue to App"
                 )
@@ -355,7 +376,7 @@ class ResetPasswordScreenTest {
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
+                    elementId = Identifiers.Screens.ResetPassword.submitCodeButton,
                     type = ElementType.BUTTON,
                     name = "Next"
                 )
@@ -375,14 +396,15 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.resendCodeButton)
+            .performClick()
 
         // Assert
         coVerify(exactly = 2) { mockAuthSessionModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                    elementId = Identifiers.Screens.ResetPassword.resendCodeButton,
                     type = ElementType.BUTTON,
                     name = "Resend Code"
                 )
@@ -406,16 +428,19 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNodeWithTag(TestTags.Inputs.VERIFICATION_CODE)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.verificationCodeField)
             .performTextInput(verificationCode)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
             .performTextInput(password)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.confirmPasswordField)
+            .performTextInput(password)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.submitCodeButton)
+            .performClick()
 
         // Assert
         Espresso.pressBack()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.PASSWORD).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ResetPassword.passwordField)
+            .assertIsDisplayed()
     }
 
     @Test
@@ -430,15 +455,15 @@ class ResetPasswordScreenTest {
         navigateToResetPassword()
 
         // Act
-        composeTestRule.onNode(hasTestTag(TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON))
+        composeTestRule.onNode(hasTestTag(Identifiers.Screens.ResetPassword.changeEmailButton))
             .performTouchInput { click(percentOffset(.9f, .5f)) }
 
         // Assert
-        composeTestRule.onNodeWithTag(TestTags.Screens.FORGOT_PASSWORD).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.title).assertIsDisplayed()
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
-                    elementId = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
+                    elementId = Identifiers.Screens.ResetPassword.changeEmailButton,
                     type = ElementType.BUTTON,
                     name = "Change"
                 )
@@ -447,10 +472,13 @@ class ResetPasswordScreenTest {
     }
 
     private fun navigateToResetPassword() {
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SIGN_IN).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Buttons.FORGOT_PASSWORD).performClick()
-        composeTestRule.onNodeWithTag(TestTags.Inputs.EMAIL).performTextInput(email)
-        composeTestRule.onNodeWithTag(TestTags.Buttons.SEND_VERIFICATION_CODE).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.signInButton).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.SignIn.forgotPasswordButton)
+            .performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.emailField)
+            .performTextInput(email)
+        composeTestRule.onNodeWithTag(Identifiers.Screens.ForgotPassword.sendCodeButton)
+            .performClick()
     }
 
     @Composable

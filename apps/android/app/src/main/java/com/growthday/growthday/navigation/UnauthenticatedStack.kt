@@ -53,8 +53,8 @@ import com.growthday.growthday.screens.ResetPasswordScreen
 import com.growthday.growthday.screens.SignInScreen
 import com.growthday.growthday.screens.SignUpScreen
 import com.growthday.growthday.screens.WelcomeScreen
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.utils.TestTags
 
 data class ForgotPasswordState(
     val verificationEmailAddress: MutableState<String> = mutableStateOf(""),
@@ -92,7 +92,7 @@ fun UnauthenticatedStack() {
         ) { paddingValues ->
             NavHost(
                 modifier = Modifier
-                    .testTag(TestTags.Nav.UNAUTH_STACK)
+                    .testTag(Identifiers.Nav.UnauthenticatedStack.title)
                     .padding(paddingValues),
                 navController = navController,
                 exitTransition = { ExitTransition.None },
@@ -163,7 +163,7 @@ private fun BackNavButton() {
         exit = shrinkVertically()
     ) {
         IconButton(
-            modifier = Modifier.testTag(TestTags.Buttons.UNAUTH_BACK_NAV),
+            modifier = Modifier.testTag(Identifiers.Nav.UnauthenticatedStack.backNavButton),
             onClick = {
                 navController.popBackStack()
             }

@@ -48,7 +48,7 @@ import com.growthday.growthday.services.analytics.InteractionType
 import com.growthday.growthday.services.analytics.Scroll
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.kebabToTitleCase
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -69,7 +69,7 @@ fun WelcomeScreen() {
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 10.dp)
-            .testTag(TestTags.Screens.WELCOME),
+            .testTag(Identifiers.Screens.Welcome.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -100,23 +100,25 @@ private fun WelcomeCarousel() {
     )
 
     LaunchedEffect(pagerState.settledPage) {
+        val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
         AnalyticsService.track(
             ElementVisible(
-                elementId = "carousel-card-${pagerState.settledPage}",
+                elementId = elementId,
                 type = ElementType.CARD,
                 index = pagerState.settledPage,
                 name = context.getString(cards[pagerState.settledPage].titleResId),
-                parentId = TestTags.Carousels.WELCOME,
-                parentName = TestTags.Carousels.WELCOME.kebabToTitleCase()
+                parentId = Identifiers.Screens.Welcome.carousel,
+                parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase()
             )
         )
     }
 
     LaunchedEffect(pagerState.targetPage) {
         if (pagerState.targetPage != pagerState.currentPage) {
+            val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
             AnalyticsService.track(
                 Scroll(
-                    elementId = "carousel-card-${pagerState.currentPage}",
+                    elementId = elementId,
                     type = InteractionType.Swipe
                 )
             )
@@ -133,7 +135,7 @@ private fun WelcomeCarousel() {
         HorizontalPager(
             modifier = Modifier
                 .fillMaxHeight(0.70f)
-                .testTag(TestTags.Carousels.WELCOME),
+                .testTag(Identifiers.Screens.Welcome.carousel),
             beyondBoundsPageCount = beyondBoundsPageCount,
             state = pagerState
         ) {
@@ -224,12 +226,12 @@ private fun PickPlanButton() {
             modifier = Modifier
                 .fillMaxWidth()
                 .buttonDefault()
-                .testTag(TestTags.Buttons.PICK_PLAN),
+                .testTag(Identifiers.Screens.Welcome.pickPlanButton),
             type = ButtonType.Primary,
             onClick = {
                 AnalyticsService.track(
                     Click(
-                        elementId = TestTags.Buttons.PICK_PLAN,
+                        elementId = Identifiers.Screens.Welcome.pickPlanButton,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.pick_your_plan),
                     )
@@ -261,12 +263,12 @@ private fun SignInButton() {
             modifier = Modifier
                 .buttonDefault()
                 .fillMaxWidth()
-                .testTag(TestTags.Buttons.SIGN_IN),
+                .testTag(Identifiers.Screens.Welcome.signInButton),
             type = ButtonType.Ghost,
             onClick = {
                 AnalyticsService.track(
                     Click(
-                        elementId = TestTags.Buttons.SIGN_IN,
+                        elementId = Identifiers.Screens.Welcome.signInButton,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.sign_in)
                     )

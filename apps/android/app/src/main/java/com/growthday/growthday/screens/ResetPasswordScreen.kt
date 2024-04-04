@@ -46,7 +46,7 @@ import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.isValidPassword
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -70,7 +70,7 @@ fun ResetPasswordScreen() {
     Box(
         Modifier
             .screenDefault()
-            .testTag(TestTags.Screens.RESET_PASSWORD),
+            .testTag(Identifiers.Screens.ResetPassword.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(Modifier.fillMaxHeight()) {
@@ -127,7 +127,7 @@ private fun Subtitle() {
         AnnotatedText(
             modifier = Modifier
                 .padding(horizontal = 17.dp)
-                .testTag(TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON),
+                .testTag(Identifiers.Screens.ResetPassword.changeEmailButton),
             annotationTag = "CHANGE", // NON-NLS
             annotation = Screen.ForgotPassword.route,
             nonClickableText = stringResource(R.string.check_email_for_code, email.value),
@@ -138,7 +138,7 @@ private fun Subtitle() {
                 navController.popBackStack(annotation.item, false)
                 AnalyticsService.track(
                     Click(
-                        elementId = TestTags.Buttons.RESET_PASSWORD_CHANGE_BUTTON,
+                        elementId = Identifiers.Screens.ResetPassword.changeEmailButton,
                         type = ElementType.BUTTON,
                         name = context.getString(R.string.change)
                     )
@@ -157,7 +157,7 @@ private fun ConfirmationCodeField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.VERIFICATION_CODE),
+                .testTag(Identifiers.Screens.ResetPassword.verificationCodeField),
             isError = confirmationCodeError.value != null,
             supportingText = {
                 Text(
@@ -202,14 +202,14 @@ private fun ResendCodeButton() {
         Button(
             modifier = Modifier
                 .buttonDefault()
-                .testTag(TestTags.Buttons.SEND_VERIFICATION_CODE),
+                .testTag(Identifiers.Screens.ResetPassword.resendCodeButton),
             type = ButtonType.Ghost,
             onClick = {
                 scope.launch {
                     authSession.sendVerificationCode(email.value)
                     AnalyticsService.track(
                         Click(
-                            elementId = TestTags.Buttons.SEND_VERIFICATION_CODE,
+                            elementId = Identifiers.Screens.ResetPassword.resendCodeButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.resend_code)
                         )
@@ -234,7 +234,7 @@ private fun PasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.PASSWORD),
+                .testTag(Identifiers.Screens.ResetPassword.passwordField),
             type = TextFieldType.Password,
             isError = passwordError.value != null,
             supportingText = {
@@ -277,7 +277,7 @@ private fun ConfirmPasswordField() {
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(TestTags.Inputs.CONFIRM_NEW_PASSWORD),
+                .testTag(Identifiers.Screens.ResetPassword.confirmPasswordField),
             type = TextFieldType.Default,
             value = confirmNewPassword.value,
             onValueChange = {
@@ -318,7 +318,7 @@ private fun NextButton() {
         modifier = Modifier
             .buttonDefault()
             .fillMaxWidth()
-            .testTag(TestTags.Buttons.RESET_PASSWORD_SUBMIT),
+            .testTag(Identifiers.Screens.ResetPassword.submitCodeButton),
         type = ButtonType.Primary,
         enabled = (
             passwordError.value == null &&
@@ -338,7 +338,7 @@ private fun NextButton() {
                         navController.navigate(Screen.PasswordChangeComplete.route)
                         AnalyticsService.track(
                             Click(
-                                elementId = TestTags.Buttons.RESET_PASSWORD_SUBMIT,
+                                elementId = Identifiers.Screens.ResetPassword.submitCodeButton,
                                 type = ElementType.BUTTON,
                                 name = context.getString(R.string.next)
                             )

@@ -13,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.growthday.R
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.TestTags
+import com.growthday.growthday.utils.Identifiers
 
 @Preview
 @Composable
@@ -21,7 +21,7 @@ fun LearnScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .testTag(TestTags.Screens.LEARN),
+            .testTag(Identifiers.Screens.Learn.title),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
