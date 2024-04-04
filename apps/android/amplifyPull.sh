@@ -38,3 +38,4 @@ amplify pull \
 --frontend $FRONTEND \
 --verbose \
 --yes || true
+# trigger build

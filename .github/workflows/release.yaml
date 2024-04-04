@@ -237,7 +237,7 @@ jobs:
         env:
           KEYSTORE_FILE: ${{ steps.android_keystore.outputs.filePath }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS}}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_ALIAS}}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           PLAY_STORE_KEY_JSON_PATH: ${{ steps.service_account_json_file.outputs.filePath }}
           STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
