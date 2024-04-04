@@ -69,9 +69,24 @@ sealed class Screen(
         R.string.challenges_label,
     )
 
+    data object Community : Screen(
+        "Community",
+        R.string.community_label
+    )
+
     data object Search : Screen(
         "Search",
         R.string.search_label
+    )
+
+    data object BrendonAIWebView : Screen(
+        "BrendonAI WebView",
+        R.string.brendonai_webview
+    )
+
+    data object Notifications : Screen(
+        "Notifications",
+        R.string.notifications_label
     )
 
     data object Menu : Screen(

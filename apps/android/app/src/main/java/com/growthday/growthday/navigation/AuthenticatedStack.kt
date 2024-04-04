@@ -1,9 +1,15 @@
 package com.growthday.growthday.navigation
 
 import android.os.Bundle
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -15,7 +21,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,10 +39,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.growthday.growthday.R
+import com.growthday.growthday.screens.BrendonAIWebView
+import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
 import com.growthday.growthday.screens.JournalScreen
 import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.MenuScreen
+import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.TestTags
@@ -55,7 +66,7 @@ fun AuthenticatedStack() {
 
     Scaffold(
         modifier = Modifier.testTag(TestTags.Nav.AUTH_STACK),
-        topBar = { TopBar() }, // Update TopBar if needed
+        topBar = { TopBar(navController) }, // Update TopBar if needed
         bottomBar = { BottomBar(navController) }
     ) {
         NavHost(
@@ -63,18 +74,21 @@ fun AuthenticatedStack() {
             navController = navController,
             startDestination = Screen.Dashboard.route
         ) {
+            composable(Screen.BrendonAIWebView.route) { BrendonAIWebView() }
             composable(Screen.Dashboard.route) { DashboardScreen() }
             composable(Screen.Learn.route) { LearnScreen() }
             composable(Screen.Journal.route) { JournalScreen() }
-            composable(Screen.Search.route) { SearchScreen() }
+            composable(Screen.Community.route) { CommunityScreen() }
             composable(Screen.Menu.route) { MenuScreen() }
+            composable(Screen.Search.route) { SearchScreen() }
+            composable(Screen.Notifications.route) { NotificationsScreen() }
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar() {
+fun TopBar(navController: NavHostController) {
     TopAppBar(
         modifier = Modifier.testTag(TestTags.Nav.TOP_APP_BAR),
         colors = TopAppBarDefaults.topAppBarColors(
@@ -83,6 +97,46 @@ fun TopBar() {
         ),
         title = {
             Text("") //TODO: Probably a better way to remove this title
+        },
+        actions = {
+            IconButton(onClick = { navController.handleNavigation(Screen.BrendonAIWebView.route) }) {
+                Image(
+                    painter = painterResource(R.drawable.brendon_ai),
+                    contentDescription = "BrendonAI",
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            IconButton(onClick = { navController.handleNavigation(Screen.Notifications.route) }) {
+                Icon(
+                    painterResource(R.drawable.baseline_notifications),
+                    stringResource(R.string.home_label),
+                    tint = Color.White
+                )
+            }
+            IconButton(onClick = { navController.handleNavigation(Screen.Search.route) }) {
+                Icon(
+                    painterResource(R.drawable.ic_bottom_nav_search),
+                    stringResource(R.string.home_label),
+                    tint = Color.White
+                )
+            }
+        },
+        navigationIcon = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = { navController.handleNavigation(Screen.Search.route) },
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                ) {
+                    Icon(
+                        painterResource(R.drawable.account_circle),
+                        stringResource(R.string.home_label),
+                        modifier = Modifier.size(32.dp),
+                        tint = Color.White
+                    )
+                }
+                Text(text = "Hello, Striver!", color = Color.White)
+            }
         },
     )
 }
@@ -95,9 +149,9 @@ fun BottomBar(
     val currentDestination = navBackStackEntry?.destination
     val bottomNavDestinations = listOf(
         Screen.Dashboard,
-        Screen.Journal,
         Screen.Learn,
-        Screen.Search,
+        Screen.Journal,
+        Screen.Community,
         Screen.Menu
     )
     Surface(
@@ -154,13 +208,6 @@ private fun GetIcon(route: String) {
             )
         }
 
-        Screen.Search.route -> {
-            Icon(
-                painterResource(R.drawable.ic_bottom_nav_search),
-                stringResource(R.string.search_label)
-            )
-        }
-
         Screen.Menu.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_menu),
@@ -168,24 +215,10 @@ private fun GetIcon(route: String) {
             )
         }
 
-        Screen.LifeScores.route -> {
-            Icon(
-                painterResource(R.drawable.ic_bottom_nav_lifescore),
-                stringResource(R.string.life_scores_label)
-            )
-        }
-
-        Screen.Challenges.route -> {
+        Screen.Community.route -> {
             Icon(
                 painterResource(R.drawable.ic_bottom_nav_challenge),
-                stringResource(R.string.challenges_label)
-            )
-        }
-
-        Screen.Plan.route -> {
-            Icon(
-                painterResource(R.drawable.ic_bottom_nav_plan),
-                stringResource(R.string.plans_label)
+                stringResource(R.string.community_label)
             )
         }
     }

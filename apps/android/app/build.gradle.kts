@@ -5,9 +5,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val analyticsPropertiesFile = rootProject.file("analytics.properties")
-val analyticsProperties = Properties().apply {
-    load(analyticsPropertiesFile.inputStream())
+val statsigPropertiesFile = rootProject.file("statsig.properties")
+val statsigProperties = Properties().apply {
+  load(statsigPropertiesFile.inputStream())
 }
 
 android {
@@ -20,8 +20,8 @@ android {
         targetSdk = 34
         versionCode = 5
         versionName = "1.0"
-        buildConfigField("String", "ANALYTICS_WRITE_KEY","\"${analyticsProperties["WRITE_KEY"]}\"")
-        buildConfigField("String", "ANALYTICS_DATA_PLANE","\"${analyticsProperties["DATA_PLANE_URL"]}\"")
+        vectorDrawables.useSupportLibrary = true
+        buildConfigField("String", "STATSIG_CLIENT_KEY","\"${statsigProperties["STATSIG_CLIENT_KEY"]}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -96,6 +96,8 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("com.rudderstack.android.sdk:core:1.21.3")
+    implementation("com.github.statsig-io:android-sdk:4.24.1")
+    implementation("com.datadoghq:dd-sdk-android-rum:2.7.1")
 
     // Local test deps
     testImplementation("junit:junit:4.13.2")
@@ -115,3 +117,4 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+

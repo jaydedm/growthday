@@ -10,6 +10,7 @@
   <string name="challenges_label">Challenges</string>
   <string name="learn_label">Learn</string>
   <string name="community_label">Community</string>
+  <string name="brendonai_webview">BrendonAI WebView</string>
   <string name="feedback_label">Feedback</string>
   <string name="settings_label">Settings</string>
   <string name="notifications_label">Notifications</string>
