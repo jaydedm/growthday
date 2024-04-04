@@ -36,18 +36,23 @@ const StyledTextField = styled(TextField, {
     },
 
   [`.${outlinedInputClasses.root}`]: {
-    border: 'none',
-    backgroundColor: alpha(theme.palette.common.black, 0.08),
+    border: 'none!important',
+    backgroundColor: alpha(
+      expanded && theme.palette.mode === 'dark'
+        ? theme.palette.common.white
+        : theme.palette.common.black,
+      0.12
+    ),
   },
 
   [`.${outlinedInputClasses.notchedOutline}`]: {
     borderColor: 'transparent',
+    borderWidth: `1px!important`,
   },
 
   [`&:hover, .${outlinedInputClasses.root}:hover`]: {
     [`.${outlinedInputClasses.notchedOutline}`]: {
       borderColor: alpha(theme.palette.background.paper, 0.25),
-      borderWidth: 1,
     },
   },
 
@@ -56,9 +61,11 @@ const StyledTextField = styled(TextField, {
       {
         color: theme.palette.text.primary,
       },
-    [`.${outlinedInputClasses.notchedOutline}`]: {
-      borderColor: theme.palette.background.paper,
-      borderWidth: 1,
+    [`&, &:hover, .${outlinedInputClasses.root}:hover`]: {
+      [`.${outlinedInputClasses.notchedOutline}, .${outlinedInputClasses.notchedOutline}:hover`]:
+        {
+          borderColor: 'transparent',
+        },
     },
     ...(!expanded && {
       [`.${outlinedInputClasses.root}`]: {
@@ -114,7 +121,8 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
                 pl: 1,
                 pr: 2,
                 backgroundColor: 'background.paper',
-                shadow: 2,
+                backgroundImage: 'var(--mui-overlays-1)',
+                boxShadow: 2,
               }
             : {}
         }

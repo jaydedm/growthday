@@ -22,7 +22,7 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   }
 
   return (
-    <DrawerLayout drawerContent={<MediaSidebar media={replay} />}>
+    <DrawerLayout open drawerContent={<MediaSidebar media={replay} />}>
       <MediaView media={replay} />
     </DrawerLayout>
   );

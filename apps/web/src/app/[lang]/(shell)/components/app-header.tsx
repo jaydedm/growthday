@@ -85,7 +85,9 @@ export function AppHeader() {
               }}
             />
 
-            <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
+            <ColorModeToggle
+              sx={{ display: { xs: 'none', sm: 'block' } }}
+            />
 
             {!isSignedIn ? (
               <Button

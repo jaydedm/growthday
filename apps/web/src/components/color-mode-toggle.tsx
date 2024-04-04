@@ -1,32 +1,29 @@
 'use client';
 
+import { appStore } from '@/stores/app-store';
 import { ButtonProps, useColorScheme } from '@mui/material';
 import Button from '@mui/material/Button';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
-import jsCookie from 'js-cookie';
 import { MouseEvent } from 'react';
 
 type ColorModeToggleProps = ButtonProps;
 
 export function ColorModeToggle(props: ColorModeToggleProps) {
-  const { mode: colorMode, setMode } = useColorScheme();
+  const { setMode } = useColorScheme();
 
-  const isDark = colorMode === 'dark';
+  const isDarkMode = appStore.useTracked.isDarkMode();
 
-  const Icon = isDark ? DarkModeOutlinedIcon : LightModeOutlinedIcon;
+  const Icon = isDarkMode ? DarkModeOutlinedIcon : LightModeOutlinedIcon;
 
-  const changeMode = (event: MouseEvent<HTMLButtonElement>) => {
+  const changeMode = async (event: MouseEvent<HTMLButtonElement>) => {
     analytics.track('Click', {
       element_id: 'color-mode-toggle',
       type: 'BUTTON',
     });
-    const newMode = isDark ? 'light' : 'dark';
+    const newMode = isDarkMode ? 'light' : 'dark';
     setMode(newMode);
-    jsCookie.set('mui-color-mode', newMode, {
-      path: '/',
-      expires: 365,
-    });
+    await appStore.set.setServerColorMode(newMode);
     props.onClick?.(event);
   };
 

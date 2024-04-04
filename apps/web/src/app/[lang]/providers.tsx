@@ -3,6 +3,7 @@
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
+import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
 import { InitializeDataDog } from '@/utils/initialize-datadog';
 import { AuthUser } from '@aws-amplify/auth';
@@ -40,6 +41,7 @@ export function Providers({
 }: ProvidersProps) {
   const renderCount = useRenderCount();
 
+  appStore.set.colorModeState(colorMode);
   authStore.set.userState(user);
   authStore.set.setupClientHubListener();
 

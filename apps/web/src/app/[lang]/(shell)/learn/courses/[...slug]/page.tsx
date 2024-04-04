@@ -66,6 +66,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   }
   return (
     <DrawerLayout
+      open
       drawerContent={
         <MediaSidebar media={selectedLesson} parentMedia={course} />
       }
