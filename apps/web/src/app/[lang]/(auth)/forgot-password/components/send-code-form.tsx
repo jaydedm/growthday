@@ -1,9 +1,8 @@
 'use client';
 
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useEffect } from 'react';
 import { resetPassword } from 'aws-amplify/auth';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
@@ -35,7 +34,6 @@ function validationSchemaResolver(i18n: I18n) {
 
 export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
   const { i18n } = useLingui();
-  const { create: createSnackbar } = useSnackbarStore();
   const formContext = useForm<SendCodeFormInput>({
     defaultValues: {
       email,
@@ -56,13 +54,12 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
     } catch (error) {
       console.log(error);
     }
-    createSnackbar('success', i18n.t('forgot-password.email-sent-message'));
+    snackbarStore.set.create(
+      'success',
+      i18n.t('forgot-password.email-sent-message')
+    );
     onFinish?.(data.email);
   };
-
-  useEffect(() => {
-    analytics.page('Forgot Password');
-  }, []);
 
   return (
     <>
@@ -91,7 +88,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',
-                type: 'TEXT'
+                type: 'TEXT',
               });
             }}
           />
@@ -117,7 +114,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-back-button',
-                  type: 'BUTTON'
+                  type: 'BUTTON',
                 });
               }}
             >

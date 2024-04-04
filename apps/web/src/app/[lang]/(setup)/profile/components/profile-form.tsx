@@ -2,7 +2,7 @@
 
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import { generateClient } from '@aws-amplify/api';
 import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -56,8 +56,6 @@ type ProfileFormProps = {
 export function ProfileForm({ userAttributes }: ProfileFormProps) {
   const { i18n } = useLingui();
   const router = useRouter();
-  const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
-    useSnackbarStore();
   const formContext = useForm<ProfileFormInput>({
     defaultValues: {
       name: userAttributes?.name ?? '',
@@ -71,9 +69,9 @@ export function ProfileForm({ userAttributes }: ProfileFormProps) {
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       await client.graphql({
         query: `
           mutation UpdateCognitoUser($input: UpdateCognitoUserInput!) {
@@ -95,7 +93,7 @@ export function ProfileForm({ userAttributes }: ProfileFormProps) {
         i18n,
         defaultMessage: i18n.t('auth-errors.profile-complete-error'),
       });
-      createSnackbar('error', message);
+      snackbarStore.set.create('error', message);
     }
   };
 

@@ -11,7 +11,7 @@ Welcome to GrowthDay's Web Client repository. This project is bootstrapped with 
 
 - **Next.js with App Router**: Offers a robust framework for our web application, providing efficient routing and server-side rendering capabilities.
 - **Material-UI (MUI)**: A UI framework that empowers us to design a visually stunning and intuitive interface.
-- **Zustand**: Simplifies state management with an easy-to-use API, ensuring our app's state is managed effectively across components.
+- [**Zustand-x**](./docs/store.md): Simplifies state management with an easy-to-use API, ensuring our app's state is managed effectively across components.
 - **AWS Amplify**: Facilitates deployment, API interactions via GraphQL, and user authentication.
 - [**Lingui.js with custom Next.js integration**](./docs/i18n.md): Handles internationalization, making the platform accessible to a global audience.
 - **AWS Translate**: Automates the translation process for our locales, ensuring content is available in multiple languages.

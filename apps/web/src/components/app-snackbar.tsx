@@ -4,17 +4,19 @@ import Alert from '@mui/material/Alert';
 import IconButton from '@mui/material/IconButton';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import { SyntheticEvent } from 'react';
 
 export default function AppSnackbar() {
-  const { isOpen, setIsOpen, severity, message } = useSnackbarStore();
+  const isOpen = snackbarStore.useTracked.isOpen();
+  const severity = snackbarStore.useTracked.severity();
+  const message = snackbarStore.useTracked.message();
 
   const handleClose = (event: SyntheticEvent | Event, reason?: string) => {
     if (reason === 'clickaway') {
       return;
     }
-    setIsOpen(false);
+    snackbarStore.set.close();
   };
 
   const action = (

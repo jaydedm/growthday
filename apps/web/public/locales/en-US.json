@@ -27,10 +27,8 @@
     "title": "Challenges"
   },
   "common": {
+    "backLink": "Back",
     "brendonAI": "Brendon AI"
-  },
-  "commong": {
-    "backLink": "Back"
   },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
@@ -194,6 +192,9 @@
     "or": "Or",
     "sign-up-button": "Sign Up",
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
+  },
+  "signOut": {
+    "message": "Signing out..."
   },
   "validations": {
     "character-length": "Should be {length} characters",

@@ -6,15 +6,27 @@ import CircularProgress, {
   CircularProgressProps,
 } from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { ReactNode } from 'react';
 
 export type LoadingProps = CircularProgressProps & {
   fill?: boolean;
+  message?: ReactNode;
 };
 
 // reference: https://mui.com/material-ui/react-progress/#customization
-export function Loading({ fill, ...props }: LoadingProps) {
+export function Loading({ fill, message, ...props }: LoadingProps) {
   return (
-    <Box sx={fill ? { ...absoluteFill, ...centeredContent } : {}}>
+    <Stack
+      spacing={2}
+      direction="column"
+      sx={{
+        pointerEvents: 'none',
+        ...centeredContent,
+        ...(fill ? absoluteFill : {}),
+      }}
+    >
       <Box sx={{ position: 'relative' }}>
         <CircularProgress
           variant="determinate"
@@ -43,6 +55,7 @@ export function Loading({ fill, ...props }: LoadingProps) {
           {...props}
         />
       </Box>
-    </Box>
+      {message && <Typography>{message}</Typography>}
+    </Stack>
   );
 }

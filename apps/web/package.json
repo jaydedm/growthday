@@ -55,7 +55,9 @@
     "usehooks-ts": "^3.0.2",
     "uuid": "^9.0.1",
     "yup": "^1.4.0",
-    "zustand": "^4.5.2"
+    "zustand": "^4.5.2",
+    "zustand-sync-tabs": "^0.2.1",
+    "zustand-x": "^3.0.2"
   },
   "devDependencies": {
     "@aws-amplify/cli-extensibility-helper": "^3.0.26",

@@ -1,6 +1,6 @@
 import { render, screen, act } from '@/jest/test-utils';
 import { AppHeader } from './app-header';
-import * as hooks from '@/stores/use-auth-store';
+import * as hooks from '@/stores/auth-store';
 
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn().mockReturnValue({
@@ -16,7 +16,7 @@ describe('App Header', () => {
 
   it('renders', async () => {
     await act(async () => {
-      render(<AppHeader colorMode="light" />, {
+      render(<AppHeader />, {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',
@@ -31,7 +31,7 @@ describe('App Header', () => {
 
   it('renders sign in button when signed out', async () => {
     await act(async () => {
-      render(<AppHeader colorMode="light" />, {
+      render(<AppHeader />, {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',
@@ -46,10 +46,10 @@ describe('App Header', () => {
 
   it('renders sign out button when signed in', async () => {
     jest
-      .spyOn(hooks, 'useAuthStore')
-      .mockImplementation(() => ({ isSignedIn: true }));
+      .spyOn(hooks.authStore.useTracked, 'isSignedIn')
+      .mockImplementation(() => true);
     await act(async () => {
-      render(<AppHeader colorMode="light" />, {
+      render(<AppHeader />, {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',

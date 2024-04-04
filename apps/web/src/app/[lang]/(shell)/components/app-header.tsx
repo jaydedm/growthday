@@ -3,29 +3,24 @@
 import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
 import { ColorModeToggle } from '@/components/color-mode-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { signOut } from '@aws-amplify/auth';
 import { ButtonBase, drawerClasses, modalClasses } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
-import { signOut as amplifySignOut } from 'aws-amplify/auth';
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
-import { useAuthStore } from '@/stores/use-auth-store';
+import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
 
-type AppHeaderProps = {
-  colorMode: 'light' | 'dark';
-};
-
-export function AppHeader({ colorMode }: AppHeaderProps) {
+export function AppHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { isSignedIn, signOut } = useAuthStore();
+  const isSignedIn = authStore.useTracked.isSignedIn();
 
   return (
     <>
@@ -90,10 +85,7 @@ export function AppHeader({ colorMode }: AppHeaderProps) {
               }}
             />
 
-            <ColorModeToggle
-              sx={{ display: { xs: 'none', sm: 'block' } }}
-              initialColorMode={colorMode}
-            />
+            <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
 
             {!isSignedIn ? (
               <Button
@@ -124,8 +116,7 @@ export function AppHeader({ colorMode }: AppHeaderProps) {
                     parent_id: 'app-header',
                     type: 'BUTTON',
                   });
-                  await amplifySignOut();
-                  signOut();
+                  await signOut();
                 }}
               >
                 <Trans id="app-header.sign-out">Sign Out</Trans>

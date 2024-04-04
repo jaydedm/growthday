@@ -7,17 +7,10 @@ import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import jsCookie from 'js-cookie';
 import { MouseEvent } from 'react';
 
-type ColorModeToggleProps = ButtonProps & {
-  initialColorMode: 'light' | 'dark';
-};
+type ColorModeToggleProps = ButtonProps;
 
-export function ColorModeToggle({
-  initialColorMode,
-  ...props
-}: ColorModeToggleProps) {
-  const { mode: currentColorMode, setMode } = useColorScheme();
-
-  const colorMode = currentColorMode || initialColorMode;
+export function ColorModeToggle(props: ColorModeToggleProps) {
+  const { mode: colorMode, setMode } = useColorScheme();
 
   const isDark = colorMode === 'dark';
 

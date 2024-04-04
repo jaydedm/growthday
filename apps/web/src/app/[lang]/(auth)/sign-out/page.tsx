@@ -1,27 +1,32 @@
 'use client';
 
+import { Loading } from '@/components/loading';
+import { signOut } from '@aws-amplify/auth';
+import { Trans } from '@lingui/macro';
+import Box from '@mui/material/Box';
 import { useRouter } from 'next/navigation';
-import { signOut as amplifySignOut, fetchAuthSession } from 'aws-amplify/auth';
 import { useEffect } from 'react';
-import { useAuthStore } from '@/stores/use-auth-store';
 
 export default function SignOut() {
   const router = useRouter();
-  const { signOut } = useAuthStore();
 
   useEffect(() => {
     const initialize = async () => {
-      const authSession = await fetchAuthSession();
-      if (authSession.tokens) {
-        await amplifySignOut();
-        signOut();
-      }
-      analytics.track('Sign Out');
-      analytics.reset(true);
+      try {
+        await signOut();
+        analytics.track('Sign Out');
+      } catch (e) {}
       router.push('/');
     };
-    initialize();
+    void initialize();
   }, [router]);
 
-  return null;
+  return (
+    <Box minHeight={400} position="relative">
+      <Loading
+        fill
+        message={<Trans id="signOut.message">Signing out...</Trans>}
+      />
+    </Box>
+  );
 }

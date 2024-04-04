@@ -4,20 +4,15 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { signInWithRedirect } from 'aws-amplify/auth';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import {
-  signInWithRedirect,
-  signIn as amplifySignIn,
-  getCurrentUser,
-  confirmSignIn,
-} from 'aws-amplify/auth';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
@@ -28,7 +23,7 @@ import {
   useForm,
 } from 'react-hook-form-mui';
 import * as yup from 'yup';
-import { useAuthStore } from '@/stores/use-auth-store';
+import { authStore } from '@/stores/auth-store';
 
 type SignInFormInput = {
   email: string;
@@ -53,10 +48,7 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 export function SignInForm() {
-  const { signIn } = useAuthStore();
   const router = useRouter();
-  const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
-    useSnackbarStore();
   const { i18n } = useLingui();
 
   const formContext = useForm<SignInFormInput>({
@@ -71,36 +63,23 @@ export function SignInForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-in-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
 
-      let { isSignedIn, nextStep } = await amplifySignIn({
+      let { isSignedIn } = await authStore.set.signIn({
         username: data.email,
         password: data.password,
-        options: {
-          authFlowType: 'USER_PASSWORD_AUTH',
-        },
       });
 
-      if (
-        nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED'
-      ) {
-        isSignedIn = (await confirmSignIn({ challengeResponse: data.password }))
-          .isSignedIn;
-      }
-
       if (isSignedIn) {
-        const authUser = await getCurrentUser();
-        signIn(authUser);
-        analytics.identify(authUser.userId, { email: data.email });
         router.push('/');
       } else {
         throw new Error('login failed');
       }
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar(
+      snackbarStore.set.create(
         'error',
         i18n.t('auth-errors.incorrect-username-password-error')
       );
@@ -109,33 +88,33 @@ export function SignInForm() {
 
   const handleSignInWithGoogle = async () => {
     try {
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'google-sign-in-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
       await signInWithRedirect({
         provider: 'Google',
       });
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('error.something-went-wrong'));
+      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
 
   const handleSignInWithFacebook = async () => {
     try {
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'facebook-sign-in-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
       await signInWithRedirect({
         provider: 'Facebook',
       });
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('error.something-went-wrong'));
+      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
 
@@ -157,7 +136,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',
-                  type: 'BUTTON'
+                  type: 'BUTTON',
                 });
               }}
             >
@@ -179,7 +158,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
                 });
               }}
             />
@@ -192,7 +171,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
                 });
               }}
             />
@@ -204,7 +183,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-button',
-                  type: 'BUTTON'
+                  type: 'BUTTON',
                 });
               }}
             >

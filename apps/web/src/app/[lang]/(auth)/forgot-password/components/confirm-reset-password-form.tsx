@@ -1,18 +1,14 @@
 'use client';
 
+import { authStore } from '@/stores/auth-store';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import {
-  confirmResetPassword,
-  getCurrentUser,
-  resetPassword,
-  signIn,
-} from 'aws-amplify/auth';
+import { confirmResetPassword, resetPassword } from 'aws-amplify/auth';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import {
   FormContainer,
   PasswordElement,
@@ -63,8 +59,6 @@ export function ConfirmResetPasswordForm({
   onReset,
 }: ConfirmResetPasswordFormProps) {
   const router = useRouter();
-  const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
-    useSnackbarStore();
   const { i18n } = useLingui();
   const formContext = useForm<ConfirmResetPasswordFormInput>({
     defaultValues: {
@@ -79,13 +73,16 @@ export function ConfirmResetPasswordForm({
     try {
       analytics.track('Click', {
         element_id: 'resend-code-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
       await resetPassword({ username: email });
     } catch (error) {
       console.log(error);
     }
-    createSnackbar('success', i18n.t('forgot-password.email-sent-message'));
+    snackbarStore.set.create(
+      'success',
+      i18n.t('forgot-password.email-sent-message')
+    );
   };
 
   const handleConfirmResetPassword = async (
@@ -94,30 +91,29 @@ export function ConfirmResetPasswordForm({
     try {
       analytics.track('Click', {
         element_id: 'submit-code-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       await confirmResetPassword({
         username: email,
         newPassword: data.newPassword,
         confirmationCode: data.confirmationCode,
       });
-      const { isSignedIn } = await signIn({
+      await authStore.set.signIn({
         username: email,
         password: data.newPassword,
       });
-      if (isSignedIn) {
-        const { userId } = await getCurrentUser();
-        analytics.identify(userId, { email });
-        router.push('/');
-        createSnackbar(
-          'success',
-          i18n.t('forgot-password.password-reset-message')
-        );
-      }
+      router.push('/');
+      snackbarStore.set.create(
+        'success',
+        i18n.t('forgot-password.password-reset-message')
+      );
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('forgot-password.password-reset-error'));
+      snackbarStore.set.create(
+        'error',
+        i18n.t('forgot-password.password-reset-error')
+      );
     }
   };
 
@@ -154,7 +150,7 @@ export function ConfirmResetPasswordForm({
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'code-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
                 });
               }}
             />

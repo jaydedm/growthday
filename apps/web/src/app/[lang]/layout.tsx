@@ -1,20 +1,15 @@
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { LayoutProps } from '@/types';
-import { getServerColorMode } from '@/utils/get-server-color-mode';
+import { getColorModeServer } from '@/actions/get-color-mode-server';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { Providers } from './providers';
 
-const { APP_URL, RUDDERSTACK_DATA_PLANE_URL, RUDDERSTACK_WRITE_KEY } =
-  process.env;
-
-const rudderStackProps = {
-  writeKey: RUDDERSTACK_WRITE_KEY,
-  dataPlaneURL: RUDDERSTACK_DATA_PLANE_URL,
-};
+const { APP_URL } = process.env;
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -57,9 +52,13 @@ export default async function RootLayout({
   children,
   params: { lang },
 }: LayoutProps) {
-  const i18n = await getI18nServer(lang);
+  const [i18n, user, colorMode] = await Promise.all([
+    getI18nServer(lang),
+    getCurrentUserServer(),
+    getColorModeServer(),
+  ]);
+
   const i18nSetupData = getI18nServerData(i18n);
-  const colorMode = getServerColorMode();
 
   return (
     <html
@@ -104,9 +103,9 @@ export default async function RootLayout({
       </head>
       <body className={inter.className}>
         <Providers
+          user={user}
           i18nSetupData={i18nSetupData}
           colorMode={colorMode}
-          rudderStackProps={rudderStackProps}
         >
           {children}
         </Providers>

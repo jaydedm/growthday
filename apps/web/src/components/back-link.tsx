@@ -6,7 +6,7 @@ export function BackLink({ children, ...props }: LinkProps) {
   return (
     <Link variant="body2" {...props}>
       <ChevronLeft fontSize="small" />
-      {children ? children : <Trans id="commong.backLink">Back</Trans>}
+      {children ? children : <Trans id="common.backLink">Back</Trans>}
     </Link>
   );
 }

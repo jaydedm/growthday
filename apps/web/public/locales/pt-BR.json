@@ -27,10 +27,8 @@
     "title": "Desafios"
   },
   "common": {
+    "backLink": "Voltar",
     "brendonAI": "Brendon AI"
-  },
-  "commong": {
-    "backLink": "Voltar"
   },
   "error": {
     "something-went-wrong": "Algo deu errado! Por favor, tente novamente."
@@ -194,6 +192,9 @@
     "or": "Ou",
     "sign-up-button": "Cadastre-se",
     "spam-warning": "Você está a um passo de um crescimento extraordinário em sua vida. Cancele a assinatura a qualquer momento. Ao se registrar, você concorda com nossos <0>termos de uso</0> e <1>política de privacidade</1>."
+  },
+  "signOut": {
+    "message": "Saindo..."
   },
   "validations": {
     "character-length": "Deve ter {length} caracteres",

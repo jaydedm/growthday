@@ -1,28 +1,23 @@
 'use client';
 
+import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
-import { generatePassword } from '../../utils/generate-password';
+import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
+import { v4 as uuidV4 } from 'uuid';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { v4 as uuidV4 } from 'uuid';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
-import {
-  signInWithRedirect,
-  getCurrentUser,
-  signUp,
-  autoSignIn,
-} from 'aws-amplify/auth';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useSnackbarStore } from '@/stores/use-snackbar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
@@ -48,8 +43,6 @@ export function SignUpForm() {
     useRecaptcha();
   const locale = useCurrentLocale();
   const router = useRouter();
-  const { setIsOpen: setIsOpenSnackbar, create: createSnackbar } =
-    useSnackbarStore();
   const { i18n } = useLingui();
 
   const formContext = useForm<SignUpFormInput>({
@@ -63,15 +56,15 @@ export function SignUpForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
-      setIsOpenSnackbar(false);
-
-      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      snackbarStore.set.close();
 
       const captcha = await executeRecaptcha();
 
-      const { nextStep, isSignUpComplete } = await signUp({
+      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+      const signUpOutput = await signUp({
         username: data.email,
         password: generatePassword(),
         options: {
@@ -91,14 +84,12 @@ export function SignUpForm() {
         },
       });
 
-      if (isSignUpComplete && nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
-        const { isSignedIn } = await autoSignIn();
-        if (isSignedIn) {
-          const { userId } = await getCurrentUser();
-          analytics.identify(userId, { email: data.email });
+      if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
+        const signInOutput = await autoSignIn();
+        if (signInOutput.isSignedIn) {
           router.push('/plan');
         } else {
-          throw new Error('login failed');
+          router.push('/sign-in');
         }
       } else {
         throw new Error('signup failed');
@@ -109,7 +100,7 @@ export function SignUpForm() {
         i18n,
         defaultMessage: i18n.t('auth-errors.signup-error'),
       });
-      createSnackbar('error', message);
+      snackbarStore.set.create('error', message);
       if (error?.name === 'AutoSignInException') {
         router.push('/sign-in');
       }
@@ -118,33 +109,33 @@ export function SignUpForm() {
 
   const handleSignUpWithGoogle = async () => {
     try {
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'google-sign-up-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
       await signInWithRedirect({
         provider: 'Google',
       });
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('error.something-went-wrong'));
+      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
 
   const handleSignUpWithFacebook = async () => {
     try {
-      setIsOpenSnackbar(false);
+      snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'facebook-sign-up-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
       });
       await signInWithRedirect({
         provider: 'Facebook',
       });
     } catch (e) {
       console.log('error: ', e);
-      createSnackbar('error', i18n.t('error.something-went-wrong'));
+      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
 
@@ -176,7 +167,7 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
                 });
               }}
             />
