@@ -144,23 +144,6 @@ enum MediaSearchStatus {
     case noResults
 }
 
-struct ImageItem: Codable {
-    let url: String
-}
-
-struct ImagesResponse: Codable {
-    let items: [ImageItem]
-}
-
-struct MediaItem: Codable, Identifiable {
-    let id: String
-    let slugId: String
-    let title: String
-    let description: String
-    let mediaType: String
-    let images: ImagesResponse
-}
-
 struct SearchMediaResponse: Codable {
     let items: [MediaItem]
     let nextToken: String?

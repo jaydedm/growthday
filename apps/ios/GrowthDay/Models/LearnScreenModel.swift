@@ -55,21 +55,6 @@ import Amplify
     }
 }
 
-// Will break these models out into their own files when they become reusable
-struct MediaItem: Codable, Identifiable {
-    let id: String
-    let title: String
-    let images: ImageResponse
-}
-
-struct ImageResponse: Codable {
-    let items: [GDImage]
-}
-
-struct GDImage: Codable {
-    let url: String
-}
-
 struct MediaItemsResponse: Codable {
     let nextToken: String?
     let items: [MediaItem]
