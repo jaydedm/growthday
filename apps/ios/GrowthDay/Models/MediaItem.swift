@@ -7,14 +7,6 @@ struct MediaItem: Codable, Identifiable {
     var description: String? = ""
     var mediaType: String? = ""
     let images: ImageResponse
-    let playbackContents: PlaybackContentsResponse
 }
 
-struct PlaybackContentsResponse: Codable {
-    let items: [PlaybackContent]
-}
 
-struct PlaybackContent: Codable {
-    var mediaId: String? = ""
-    var locator: String? = ""
-}
