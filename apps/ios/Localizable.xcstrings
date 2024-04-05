@@ -1426,6 +1426,7 @@
       }
     },
     "Play HPX" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1713,6 +1714,7 @@
       }
     },
     "Test Text" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
