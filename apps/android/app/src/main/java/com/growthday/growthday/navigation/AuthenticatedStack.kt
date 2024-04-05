@@ -66,7 +66,7 @@ fun AuthenticatedStack() {
     }
 
     Scaffold(
-        modifier = Modifier.testTag(TestTags.Nav.AUTH_STACK),
+        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
         topBar = { TopBar(navController) }, // Update TopBar if needed
         bottomBar = { BottomBar(navController) }
     ) {
