@@ -95,6 +95,10 @@
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */ = {isa = PBXBuildFile; productRef = 52FBD4CE2BB49EE3002EECCB /* Statsig */; };
 		52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FBD4D02BB4A13A002EECCB /* StatsigService.swift */; };
+		52FC58CB2BBF587A0000BC4D /* MediaSearchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CA2BBF587A0000BC4D /* MediaSearchModel.swift */; };
+		52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CC2BC032650000BC4D /* SearchCard.swift */; };
+		52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CE2BC032A20000BC4D /* SearchForm.swift */; };
+		52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58D02BC034480000BC4D /* SearchResults.swift */; };
 		7F423C64519FBDEFA7AF0359 /* amplifyconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 4C4942592B7ADC540091FE34 /* amplifyconfiguration.json */; };
 		9F8D781128E60FF1093CCE4C /* awsconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 5515E6FD9B45C11232F7C01D /* awsconfiguration.json */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
@@ -185,6 +189,10 @@
 		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		52FBD4D02BB4A13A002EECCB /* StatsigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsigService.swift; sourceTree = "<group>"; };
+		52FC58CA2BBF587A0000BC4D /* MediaSearchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaSearchModel.swift; sourceTree = "<group>"; };
+		52FC58CC2BC032650000BC4D /* SearchCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCard.swift; sourceTree = "<group>"; };
+		52FC58CE2BC032A20000BC4D /* SearchForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchForm.swift; sourceTree = "<group>"; };
+		52FC58D02BC034480000BC4D /* SearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResults.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -389,6 +397,9 @@
 				5222C88A2B6C4D04003C2A0E /* Player */,
 				52CC8B992B62F9D100530B76 /* Modifiers */,
 				522B6C1C2BB6309300AA87B4 /* WebView.swift */,
+				52FC58CC2BC032650000BC4D /* SearchCard.swift */,
+				52FC58CE2BC032A20000BC4D /* SearchForm.swift */,
+				52FC58D02BC034480000BC4D /* SearchResults.swift */,
 				52767D5C2BBF46E400E04C96 /* CourseShelf.swift */,
 				52767D5E2BBF49EF00E04C96 /* CourseCard.swift */,
 			);
@@ -401,6 +412,7 @@
 				52767D582BBE505C00E04C96 /* API.swift */,
 				52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */,
 				5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */,
+				52FC58CA2BBF587A0000BC4D /* MediaSearchModel.swift */,
 				52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */,
 			);
 			path = Models;
@@ -630,7 +642,9 @@
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
+				52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
+				52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
@@ -642,6 +656,7 @@
 				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
 				522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
+				52FC58CB2BBF587A0000BC4D /* MediaSearchModel.swift in Sources */,
 				52767D5F2BBF49EF00E04C96 /* CourseCard.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				52767D592BBE505C00E04C96 /* API.swift in Sources */,
@@ -654,6 +669,7 @@
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
+				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,

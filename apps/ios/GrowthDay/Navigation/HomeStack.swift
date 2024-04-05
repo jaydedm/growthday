@@ -27,6 +27,7 @@ struct HomeStack: View {
     }
     
     func navigate(_ screen: HomeScreen) {
+        Analytics.screen(screen.rawValue)
         switch screen {
         case .brendonAI:
             isShowingFullScreenCover = true

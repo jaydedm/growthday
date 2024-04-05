@@ -17,6 +17,11 @@ struct DashboardScreen: View {
         }
     }
     
+    func handleSearchNavigation() {
+        Analytics.track(event: Click(id: "search", type: .button, parentId: "top-nav", name: "Search"))
+        homeNavigation.navigate(.search)
+    }
+    
     var body: some View {
         VStack {
             Text(authSession.userId ?? "")
@@ -54,7 +59,7 @@ struct DashboardScreen: View {
                             .frame(height: 24)
                     }
                     .foregroundColor(Color.gray)
-                    Button(action: { homeNavigation.navigate(.search) }) {
+                    Button(action: handleSearchNavigation) {
                         Image(systemName: "magnifyingglass")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
