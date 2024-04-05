@@ -40,7 +40,12 @@ export function MediaCard({ media, direction }: MediaCardProps) {
                 flexShrink: 0,
               }}
             >
-              <Image fill src={mediaImage.url} alt={media.title} />
+              <Image
+                fill
+                style={{ objectFit: 'contain' }}
+                src={mediaImage.url}
+                alt={media.title}
+              />
             </AspectRatio>
           )}
           <Stack spacing={0} direction="column">

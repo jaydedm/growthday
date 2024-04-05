@@ -3,11 +3,11 @@ import { MediaGrid } from '../components/media-grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ListMediaQuery } from '../graphql/list-media-query.generated';
-import { cookiesClient } from '@/utils/amplify-utils';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { Trans } from '@lingui/macro';
 
 export default async function CoursesPage() {
-  const { data } = await cookiesClient.graphql({
+  const { data } = await graphqlServerClient().graphql({
     query: ListMediaQuery,
     variables: {
       includeCourses: true,

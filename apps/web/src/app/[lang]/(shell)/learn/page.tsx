@@ -1,13 +1,12 @@
 import { PageLayout } from '@/components/layouts/page-layout';
-import { Container } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './components/media-carousel';
 import { ListMediaQuery } from './graphql/list-media-query.generated';
-import { cookiesClient } from '@/utils/amplify-utils';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { Trans } from '@lingui/macro';
 
 export default async function LearnPage() {
-  const { data } = await cookiesClient.graphql({
+  const { data } = await graphqlServerClient().graphql({
     query: ListMediaQuery,
     variables: {
       includeCourses: true,

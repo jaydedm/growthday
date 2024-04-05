@@ -1,5 +1,5 @@
 query ListMediaQuery(
-  $limit: Int = 15
+  $limit: Int = 50
   $includeCourses: Boolean!
   $includeReplays: Boolean!
 ) {
@@ -13,6 +13,7 @@ query ListMediaQuery(
       mediaType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
+          imageType
           url
         }
       }
@@ -28,6 +29,7 @@ query ListMediaQuery(
       mediaType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
+          imageType
           url
         }
       }

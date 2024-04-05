@@ -1,11 +1,13 @@
+import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
 import { AssetType, ImageType } from '@/API';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Player } from '@/components/player';
-import { cookiesClient } from '@/utils/amplify-utils';
+import { RestrictAuthenticated } from '@/components/restrict-authenticated';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
+import { Trans } from '@lingui/macro';
 import { GetMediaData, GetMediaItem, PlaybackMedia } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Markdown } from '@/components/markdown';
-import { Container } from '@mui/material';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
@@ -23,9 +25,10 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
   const thumbnailImage = media.images?.items.find(
     (image) => image?.imageType === ImageType.Thumbnail
   );
-  const backgroundImage = media.images?.items.find(
-    (image) => image?.imageType === ImageType.Background
-  );
+  const backgroundImage =
+    media.images?.items.find(
+      (image) => image?.imageType === ImageType.Background
+    ) || thumbnailImage;
 
   const mediaContent = media.playbackContents?.items
     ?.filter((item) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
@@ -39,8 +42,10 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
 
   let playbackMedia: PlaybackMedia | undefined;
 
-  if (mediaContent) {
-    const { data } = await cookiesClient.graphql({
+  const isSignedIn = getIsSignedInServer();
+
+  if (mediaContent && isSignedIn) {
+    const { data } = await graphqlServerClient().graphql({
       query: GetPlaybackMediaQuery,
       variables: {
         input: mediaContent,
@@ -63,17 +68,28 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
           </Typography>
         )}
         <Card>
-          {playbackMedia && mediaContent?.assetType ? (
-            <Player
-              {...(playbackMedia as any)}
-              poster={playbackMedia.poster || thumbnailImage?.url}
-              assetType={mediaContent.assetType}
-            />
-          ) : backgroundImage ? (
-            <AspectRatio>
-              <Image fill src={backgroundImage.url} alt={media.title} />
-            </AspectRatio>
-          ) : null}
+          <AspectRatio>
+            <RestrictAuthenticated
+              buttonText={
+                <Trans id="restrict.loginToWatch">Login to watch</Trans>
+              }
+            >
+              {isSignedIn && playbackMedia && mediaContent?.assetType ? (
+                <Player
+                  {...(playbackMedia as any)}
+                  poster={playbackMedia.poster || thumbnailImage?.url}
+                  assetType={mediaContent.assetType}
+                />
+              ) : backgroundImage ? (
+                <Image
+                  fill
+                  style={{ objectFit: 'contain' }}
+                  src={backgroundImage.url}
+                  alt={media.title}
+                />
+              ) : null}
+            </RestrictAuthenticated>
+          </AspectRatio>
           <CardContent>
             <Typography
               gutterBottom

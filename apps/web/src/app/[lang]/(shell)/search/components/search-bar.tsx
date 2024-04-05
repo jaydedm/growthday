@@ -19,7 +19,7 @@ import InputAdornment, {
 } from '@mui/material/InputAdornment';
 import { svgIconClasses } from '@mui/material/SvgIcon';
 import SearchIcon from '@mui/icons-material/Search';
-import Image from 'next/image';
+import Image from "next/legacy/image";
 import { useRouter, useSearchParams } from 'next/navigation';
 import { KeyboardEvent, useState } from 'react';
 

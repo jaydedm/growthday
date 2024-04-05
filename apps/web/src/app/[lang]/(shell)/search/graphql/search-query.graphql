@@ -20,6 +20,7 @@ query SearchQuery($limit: Int = 15, $query: String!) {
       mediaType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
+          imageType
           url
         }
       }

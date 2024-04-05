@@ -1,6 +1,7 @@
+import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
-import { cookiesClient } from '@/utils/amplify-utils';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { notFound, redirect, RedirectType } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
@@ -8,10 +9,11 @@ import { GetCourseQuery } from '../../graphql/get-course-query.generated';
 
 export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const [courseSlugId, courseLessonSlugId] = props.params.slug;
-  const { data } = await cookiesClient.graphql({
+  const { data } = await graphqlServerClient().graphql({
     query: GetCourseQuery,
     variables: {
       slugId: courseSlugId,
+      isSignedIn: getIsSignedInServer(),
     },
   });
 

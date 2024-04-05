@@ -5,6 +5,7 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { signInWithRedirect } from 'aws-amplify/auth';
+import jsCookie from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
@@ -73,7 +74,7 @@ export function SignInForm() {
       });
 
       if (isSignedIn) {
-        router.push('/');
+        router.push(jsCookie.get('redirect-url') || '/');
       } else {
         throw new Error('login failed');
       }

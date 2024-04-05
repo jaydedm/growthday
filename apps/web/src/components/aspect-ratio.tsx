@@ -30,14 +30,6 @@ const AspectRatioBox = styled(Box, {
     aspect-ratio: ${(props) =>
       props.ratio ? `${props.ratio[0]} / ${props.ratio[1]}` : '16 / 9'};
   }
-
-  > .content {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-  }
 `;
 
 const AspectRatioContent = styled('div')`
@@ -51,7 +43,7 @@ const AspectRatioContent = styled('div')`
 export function AspectRatio({ ratio, children, ...props }: AspectRatioProps) {
   return (
     <AspectRatioBox ratio={ratio ?? [16, 9]} {...props}>
-      <AspectRatioContent className="content">{children}</AspectRatioContent>
+      <AspectRatioContent>{children}</AspectRatioContent>
     </AspectRatioBox>
   );
 }

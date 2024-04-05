@@ -3,6 +3,7 @@
 import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
+import jsCookie from 'js-cookie';
 import { v4 as uuidV4 } from 'uuid';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
@@ -53,6 +54,7 @@ export function SignUpForm() {
   });
 
   const handleSignUp = async (data: SignUpFormInput) => {
+    let redirectUrl = jsCookie.get('redirect-url');
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
@@ -86,11 +88,10 @@ export function SignUpForm() {
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         const signInOutput = await autoSignIn();
-        if (signInOutput.isSignedIn) {
-          router.push('/plan');
-        } else {
-          router.push('/sign-in');
+        if (!redirectUrl) {
+          redirectUrl = signInOutput.isSignedIn ? '/plan' : '/sign-in';
         }
+        router.push(redirectUrl);
       } else {
         throw new Error('signup failed');
       }

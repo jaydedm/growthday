@@ -1,4 +1,4 @@
-query GetReplayQuery($slugId: String!) {
+query GetReplayQuery($slugId: String!, $isSignedIn: Boolean!) {
   searchMedia(
     limit: 1
     filter: { slugId: { eq: $slugId }, mediaType: { eq: "REPLAY" } }
@@ -9,7 +9,7 @@ query GetReplayQuery($slugId: String!) {
       mediaType
       title
       description
-      playbackContents {
+      playbackContents @include(if: $isSignedIn) {
         items {
           locator
           assetType

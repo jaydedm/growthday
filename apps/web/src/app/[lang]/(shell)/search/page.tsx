@@ -3,7 +3,7 @@ import { PageLayout } from '@/components/layouts/page-layout';
 import { Trans } from '@lingui/macro';
 import Typography from '@mui/material/Typography';
 import { SearchQuery } from './graphql/search-query.generated';
-import { cookiesClient } from '@/utils/amplify-utils';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { NoSearchQuery } from './components/no-search-query';
 import { NoResultsQuery } from './components/no-results-query';
 import { PageProps } from '@/types';
@@ -13,7 +13,7 @@ export default async function SearchPage(
 ) {
   const query = props.searchParams?.query;
   if (query) {
-    const { data } = await cookiesClient.graphql({
+    const { data } = await graphqlServerClient().graphql({
       query: SearchQuery,
       variables: {
         query,

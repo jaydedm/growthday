@@ -4,6 +4,7 @@ import { Loading } from '@/components/loading';
 import { signOut } from '@aws-amplify/auth';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
+import jsCookie from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -16,7 +17,7 @@ export default function SignOut() {
         await signOut();
         analytics.track('Sign Out');
       } catch (e) {}
-      router.push('/');
+      router.replace(jsCookie.get('redirect-url') || '/');
     };
     void initialize();
   }, [router]);

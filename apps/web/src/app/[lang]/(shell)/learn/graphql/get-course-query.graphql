@@ -1,4 +1,4 @@
-query GetCourseQuery($slugId: String!) {
+query GetCourseQuery($slugId: String!, $isSignedIn: Boolean!) {
   searchMedia(
     limit: 1
     filter: { slugId: { eq: $slugId }, mediaType: { eq: "COURSE" } }
@@ -22,7 +22,7 @@ query GetCourseQuery($slugId: String!) {
                   mediaType
                   title
                   description
-                  playbackContents {
+                  playbackContents @include(if: $isSignedIn) {
                     items {
                       locator
                       assetType
@@ -48,7 +48,7 @@ query GetCourseQuery($slugId: String!) {
             mediaType
             title
             description
-            playbackContents {
+            playbackContents @include(if: $isSignedIn) {
               items {
                 locator
                 assetType

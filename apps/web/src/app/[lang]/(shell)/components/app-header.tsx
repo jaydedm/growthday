@@ -3,9 +3,10 @@
 import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
 import { ColorModeToggle } from '@/components/color-mode-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { signOut } from '@aws-amplify/auth';
 import { ButtonBase, drawerClasses, modalClasses } from '@mui/material';
 import Stack from '@mui/material/Stack';
+import jsCookie from 'js-cookie';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
@@ -21,6 +22,17 @@ import { LinkList } from './link-list';
 export function AppHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isSignedIn = authStore.useTracked.isSignedIn();
+
+  const handleClick = (element_id: string) => {
+    jsCookie.set('redirect-url', window.location.pathname, {
+      path: '/',
+    });
+    analytics.track('Click', {
+      element_id,
+      parent_id: 'app-header',
+      type: 'BUTTON',
+    });
+  };
 
   return (
     <>
@@ -85,9 +97,7 @@ export function AppHeader() {
               }}
             />
 
-            <ColorModeToggle
-              sx={{ display: { xs: 'none', sm: 'block' } }}
-            />
+            <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
 
             {!isSignedIn ? (
               <Button
@@ -97,11 +107,7 @@ export function AppHeader() {
                 color="inherit"
                 href="/sign-in"
                 onClick={() => {
-                  analytics.track('Click', {
-                    element_id: 'nav-sign-in',
-                    parent_id: 'app-header',
-                    type: 'BUTTON',
-                  });
+                  handleClick('nav-sign-in');
                 }}
               >
                 <Trans id="app-header.sign-in">Sign In</Trans>
@@ -112,13 +118,9 @@ export function AppHeader() {
                 id="nav-sign-out"
                 data-testid="nav-sign-out"
                 color="inherit"
-                onClick={async () => {
-                  analytics.track('Click', {
-                    element_id: 'nav-sign-out',
-                    parent_id: 'app-header',
-                    type: 'BUTTON',
-                  });
-                  await signOut();
+                href="/sign-out"
+                onClick={() => {
+                  handleClick('nav-sign-out');
                 }}
               >
                 <Trans id="app-header.sign-out">Sign Out</Trans>
