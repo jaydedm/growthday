@@ -22,7 +22,7 @@ type PlaybackMedia @aws_iam @aws_cognito_user_pools {
   src: String!
   poster: String
   thumbPreview: ThumbPreview
-  tracks: [Track]!
+  tracks: [Track]
 }
 
 input ModelPlaybackMediaInput {
