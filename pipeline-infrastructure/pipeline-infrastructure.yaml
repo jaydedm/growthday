@@ -178,7 +178,7 @@ Resources:
         Statement:
           - Effect: Allow
             Action:
-              - cognito-idp:cognito-idp:AddCustomAttributes
+              - cognito-idp:AddCustomAttributes
               - cognito-idp:UpdateUserPoolClient
             Resource: '*'
       Roles:
