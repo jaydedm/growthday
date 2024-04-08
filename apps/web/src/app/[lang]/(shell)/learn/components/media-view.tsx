@@ -12,7 +12,6 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import { BackLink } from '@/components/back-link';
 import { GetPlaybackMediaQuery } from '../graphql/get-playback-media-query.generated';
 
@@ -25,10 +24,6 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
   const thumbnailImage = media.images?.items.find(
     (image) => image?.imageType === ImageType.Thumbnail
   );
-  const backgroundImage =
-    media.images?.items.find(
-      (image) => image?.imageType === ImageType.Background
-    ) || thumbnailImage;
 
   const mediaContent = media.playbackContents?.items
     ?.filter((item) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
@@ -68,33 +63,26 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
           </Typography>
         )}
         <Card>
-          <AspectRatio>
-            <RestrictAuthenticated
-              buttonText={
-                <Trans id="restrict.loginToWatch">Login to watch</Trans>
-              }
-            >
-              {isSignedIn && playbackMedia && mediaContent?.assetType ? (
+          {isSignedIn && playbackMedia && mediaContent?.assetType && (
+            <AspectRatio>
+              <RestrictAuthenticated
+                buttonText={
+                  <Trans id="restrict.loginToWatch">Login to watch</Trans>
+                }
+              >
                 <Player
                   {...(playbackMedia as any)}
                   poster={playbackMedia.poster || thumbnailImage?.url}
                   assetType={mediaContent.assetType}
                 />
-              ) : backgroundImage ? (
-                <Image
-                  fill
-                  style={{ objectFit: 'contain' }}
-                  src={backgroundImage.url}
-                  alt={media.title}
-                />
-              ) : null}
-            </RestrictAuthenticated>
-          </AspectRatio>
+              </RestrictAuthenticated>
+            </AspectRatio>
+          )}
           <CardContent>
             <Typography
               gutterBottom
               fontWeight={500}
-              variant="h5"
+              variant="h6"
               component="h2"
             >
               {media.title}

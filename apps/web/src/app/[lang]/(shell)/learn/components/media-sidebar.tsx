@@ -23,7 +23,7 @@ enum MediaTabsEnum {
   Comments = 'comments',
 }
 
-export function MediaSidebar({ parentMedia }: MediaSidebarProps) {
+export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
   const hasOutline =
     (parentMedia?.childRelationships?.medias?.items?.length ?? 0) > 0;
 
@@ -37,9 +37,18 @@ export function MediaSidebar({ parentMedia }: MediaSidebarProps) {
 
   return (
     <TabContext value={value}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          position: 'sticky',
+          top: 0,
+          backgroundColor: 'background.paper',
+          zIndex: 1,
+        }}
+      >
         <TabList onChange={handleChange}>
-          {hasOutline && (
+          {hasOutline && parentMedia && (
             <Tab
               label={<Trans id="learn.tabOutline">Outline</Trans>}
               value={MediaTabsEnum.Outline}
@@ -55,15 +64,15 @@ export function MediaSidebar({ parentMedia }: MediaSidebarProps) {
           />
         </TabList>
       </Box>
-      {hasOutline && (
-        <TabPanel value={MediaTabsEnum.Outline}>
-          <MediaOutline />
+      {hasOutline && parentMedia && (
+        <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Outline}>
+          <MediaOutline media={media} parentMedia={parentMedia} />
         </TabPanel>
       )}
-      <TabPanel value={MediaTabsEnum.Notes}>
+      <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
         <MediaNotes />
       </TabPanel>
-      <TabPanel value={MediaTabsEnum.Comments}>
+      <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
         <MediaComments />
       </TabPanel>
     </TabContext>

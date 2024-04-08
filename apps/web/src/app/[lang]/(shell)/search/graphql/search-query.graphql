@@ -7,7 +7,10 @@ query SearchQuery($limit: Int = 15, $query: String!) {
           or: [{ mediaType: { eq: "REPLAY" } }, { mediaType: { eq: "COURSE" } }]
         }
         {
-          or: [{ title: { match: $query } }, { description: { match: $query } }]
+          or: [
+            { title: { matchPhrase: $query } }
+            { description: { matchPhrase: $query } }
+          ]
         }
       ]
     }

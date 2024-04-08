@@ -46,6 +46,13 @@ const baseThemeOptions: ThemeOptions = {
     },
   },
   components: {
+    MuiTypography: {
+      styleOverrides: {
+        root: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
     MuiLink: {
       defaultProps: {
         component: LinkBehaviour,
@@ -102,6 +109,13 @@ const baseThemeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           verticalAlign: 'middle',
+        },
+      },
+    },
+    MuiTreeItem: {
+      styleOverrides: {
+        label: {
+          fontFamily: 'inherit',
         },
       },
     },

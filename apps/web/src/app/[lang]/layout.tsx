@@ -1,9 +1,9 @@
+import { getColorModeServer } from '@/actions/get-color-mode-server';
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { LayoutProps } from '@/types';
-import { getColorModeServer } from '@/actions/get-color-mode-server';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
