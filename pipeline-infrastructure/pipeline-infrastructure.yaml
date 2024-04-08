@@ -155,6 +155,34 @@ Resources:
             Resource: !GetAtt CertEncryptionKey.Arn
       Roles:
         - !Ref FastlaneMatchRole
+  AmplifyServiceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - amplify.amazonaws.com
+            Action:
+              - sts:AssumeRole
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
+  AdditionalAmplifyAppCognitoPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: AdditionalAmplifyAppCognitoPolicy
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:cognito-idp:AddCustomAttributes
+              - cognito-idp:UpdateUserPoolClient
+            Resource: '*'
+      Roles:
+        - !Ref AmplifyServiceRole
 
 Outputs:
   MatchCertBucket:
@@ -181,4 +209,12 @@ Outputs:
     Value: !GetAtt AmplifyPipelineRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyPipelineRoleArn"
+  AmplifyServiceRoleName:
+    Value: !Ref AmplifyServiceRole
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyServiceRoleName"
+  AmplifyServiceRoleArn:
+    Value: !GetAtt AmplifyServiceRole.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyServiceRoleArn"
       
