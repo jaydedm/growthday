@@ -1,32 +1,45 @@
-import { PageLayout } from '@/components/layouts/page-layout';
-import { MediaGrid } from '../components/media-grid';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ListMediaQuery } from '../graphql/list-media-query.generated';
 import { graphqlServerClient } from '@/utils/amplify-utils-server';
+import type {
+  GeneratedQuery,
+  GraphQLOptionsV6,
+} from '@aws-amplify/api-graphql';
 import { Trans } from '@lingui/macro';
+import { MediaLayout } from '../components/media-layout';
+import {
+  ListMediaQuery,
+  ListMediaQueryQuery,
+  ListMediaQueryQueryVariables,
+} from '../graphql/list-media-query.generated';
+
+const graphqlOptions: GraphQLOptionsV6<
+  unknown,
+  GeneratedQuery<ListMediaQueryQueryVariables, ListMediaQueryQuery>
+> = {
+  query: ListMediaQuery,
+  variables: {
+    includeCourses: false,
+    includeReplays: true,
+  },
+};
 
 export default async function ReplaysPage() {
-  const { data } = await graphqlServerClient().graphql({
-    query: ListMediaQuery,
-    variables: {
-      includeCourses: false,
-      includeReplays: true,
-    },
-  });
+  const { data } = await graphqlServerClient().graphql(graphqlOptions);
 
   const { replays } = data ?? {};
 
-  // TODO: add infinite scroll
-
   return (
-    <PageLayout>
-      <Stack spacing={2} direction="column">
-        <Typography variant="h5">
-          <Trans id="learn.replayTitle">Replays</Trans>
-        </Typography>
-        <MediaGrid media={replays} />
-      </Stack>
-    </PageLayout>
+    <MediaLayout
+      title={<Trans id="learn.replayTitle">Replays</Trans>}
+      initialData={replays}
+      infiniteScrollOptions={{ ...graphqlOptions, dataKey: 'replays' }}
+      emptyState={{
+        title: <Trans id="replays.emptyStateTitle">No replays found</Trans>,
+        subtitle: (
+          <Trans id="replays.emptyStateSubtitle">
+            Browse from our popular topics and courses below
+          </Trans>
+        ),
+      }}
+    />
   );
 }

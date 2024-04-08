@@ -1,52 +1,73 @@
-import { MediaGrid } from '@/app/[lang]/(shell)/learn/components/media-grid';
-import { PageLayout } from '@/components/layouts/page-layout';
+import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
+import { ListMediaData } from '@/app/[lang]/(shell)/learn/types';
 import { Trans } from '@lingui/macro';
-import Typography from '@mui/material/Typography';
-import { SearchQuery } from './graphql/search-query.generated';
+import {
+  SearchQuery,
+  SearchQueryQuery,
+  SearchQueryQueryVariables,
+} from './graphql/search-query.generated';
 import { graphqlServerClient } from '@/utils/amplify-utils-server';
-import { NoSearchQuery } from './components/no-search-query';
-import { NoResultsQuery } from './components/no-results-query';
 import { PageProps } from '@/types';
+import type {
+  GeneratedQuery,
+  GraphQLOptionsV6,
+} from '@aws-amplify/api-graphql';
+
+const graphqlOptions: GraphQLOptionsV6<
+  unknown,
+  GeneratedQuery<SearchQueryQueryVariables, SearchQueryQuery>
+> = {
+  query: SearchQuery,
+  variables: {
+    query: '',
+  },
+};
 
 export default async function SearchPage(
   props: PageProps & { searchParams?: { query?: string } }
 ) {
-  const query = props.searchParams?.query;
-  if (query) {
-    const { data } = await graphqlServerClient().graphql({
-      query: SearchQuery,
-      variables: {
-        query,
-        limit: 50,
-      },
-    });
-    if (data.searchMedia?.items.length) {
-      return (
-        <PageLayout>
-          <Typography gutterBottom fontWeight={500} variant="h5" component="h1">
-            <Trans id="search.title">Search Results</Trans>
-          </Typography>
-          <MediaGrid
-            gridProps={{
-              md: 12,
-              lg: 12,
-              xl: 12,
-            }}
-            cardDirection="row"
-            media={data.searchMedia}
-          />
-        </PageLayout>
-      );
-    }
-    return (
-      <PageLayout>
-        <NoResultsQuery query={query} />
-      </PageLayout>
-    );
+  graphqlOptions.variables!.query = props.searchParams?.query ?? '';
+  let searchMedia: ListMediaData = null;
+  if (graphqlOptions.variables!.query) {
+    const { data } = await graphqlServerClient().graphql(graphqlOptions);
+    searchMedia = data.searchMedia;
   }
   return (
-    <PageLayout>
-      <NoSearchQuery />
-    </PageLayout>
+    <MediaLayout
+      title={<Trans id="search.title">Search Results</Trans>}
+      infiniteScrollOptions={{ ...graphqlOptions, dataKey: 'searchMedia' }}
+      emptyState={
+        graphqlOptions.variables!.query
+          ? {
+              title: (
+                <Trans id="search.notResultsTitle">
+                  We couldn&apos;t find results for{' '}
+                  {graphqlOptions.variables!.query}
+                </Trans>
+              ),
+              subtitle: (
+                <Trans id="search.notResultsSubtitle">
+                  Search again or browse from our popular topics and courses
+                  below
+                </Trans>
+              ),
+            }
+          : {
+              title: (
+                <Trans id="search.noQueryTitle">
+                  You have to type a search term
+                </Trans>
+              ),
+              subtitle: (
+                <Trans id="search.noQuerySubtitle">
+                  Search again or browse from our popular topics and courses
+                  below
+                </Trans>
+              ),
+            }
+      }
+      defaultView="list"
+      initialData={searchMedia}
+    />
   );
 }

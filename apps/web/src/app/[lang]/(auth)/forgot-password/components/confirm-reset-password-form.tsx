@@ -77,8 +77,8 @@ export function ConfirmResetPasswordForm({
         type: 'BUTTON',
       });
       await resetPassword({ username: email });
-    } catch (error) {
-      console.log(error);
+    } catch (e) {
+      console.log('error: ', e);
     }
     snackbarStore.set.create(
       'success',

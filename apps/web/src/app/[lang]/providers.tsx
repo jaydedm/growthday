@@ -17,6 +17,7 @@ import config from '@/amplifyconfiguration.json';
 import AppSnackbar from '@/components/app-snackbar';
 import { InitializeRudderstack } from '@/utils/initialize-rudderstack';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
+import { SWRConfig } from 'swr';
 
 Amplify.configure(config, { ssr: true });
 
@@ -57,13 +58,22 @@ export function Providers({
       <InitializeDataDog />
       <InitializeRudderstack />
       <I18nProvider {...i18nSetupData}>
-        <AppRouterCacheProvider>
-          <CssVarsProvider defaultMode={colorMode} theme={theme}>
-            <CssBaseline />
-            {children}
-            <AppSnackbar />
-          </CssVarsProvider>
-        </AppRouterCacheProvider>
+        <SWRConfig
+          value={{
+            revalidateOnMount: false,
+            revalidateOnFocus: false,
+            revalidateIfStale: false,
+            revalidateOnReconnect: false,
+          }}
+        >
+          <AppRouterCacheProvider>
+            <CssVarsProvider defaultMode={colorMode} theme={theme}>
+              <CssBaseline />
+              {children}
+              <AppSnackbar />
+            </CssVarsProvider>
+          </AppRouterCacheProvider>
+        </SWRConfig>
       </I18nProvider>
     </>
   );

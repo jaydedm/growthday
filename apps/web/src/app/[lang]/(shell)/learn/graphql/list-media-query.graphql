@@ -1,10 +1,14 @@
 query ListMediaQuery(
-  $limit: Int = 50
+  $limit: Int = 16
   $includeCourses: Boolean!
   $includeReplays: Boolean!
+  $nextToken: String
 ) {
-  courses: searchMedia(limit: $limit, filter: { mediaType: { eq: "COURSE" } })
-    @include(if: $includeCourses) {
+  courses: searchMedia(
+    limit: $limit
+    filter: { mediaType: { eq: "COURSE" } }
+    nextToken: $nextToken
+  ) @include(if: $includeCourses) {
     items {
       id
       slugId
@@ -18,9 +22,13 @@ query ListMediaQuery(
         }
       }
     }
+    nextToken
   }
-  replays: searchMedia(limit: $limit, filter: { mediaType: { eq: "REPLAY" } })
-    @include(if: $includeReplays) {
+  replays: searchMedia(
+    limit: $limit
+    filter: { mediaType: { eq: "REPLAY" } }
+    nextToken: $nextToken
+  ) @include(if: $includeReplays) {
     items {
       id
       slugId
@@ -34,5 +42,6 @@ query ListMediaQuery(
         }
       }
     }
+    nextToken
   }
 }

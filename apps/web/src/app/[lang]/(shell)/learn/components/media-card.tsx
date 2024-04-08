@@ -1,7 +1,8 @@
 'use client';
 
-import { Theme, useMediaQuery } from '@mui/material';
+import { Skeleton, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { getMediaPath } from '../utils/get-media-path';
 import { ListMediaItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
@@ -15,40 +16,60 @@ import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
 
-export type MediaCardProps = {
+type MediaCardMediaProp = {
   media: ListMediaItem;
+};
+
+type MediaCardLoadingProp = {
+  loading: boolean;
+};
+
+export type MediaCardProps = (MediaCardMediaProp | MediaCardLoadingProp) & {
   direction?: 'row' | 'column';
 };
 
-export function MediaCard({ media, direction }: MediaCardProps) {
+export function MediaCard(props: MediaCardProps) {
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
-  const mediaImage = media.images?.items[0];
-  const href = getMediaPath(media);
 
-  direction = (isMobileView ? 'column' : direction) || 'column';
+  const media = 'media' in props ? props.media : undefined;
+  const loading = 'loading' in props ? props.loading : undefined;
+
+  const mediaImage = media ? media.images?.items[0] : undefined;
+  const href = media ? getMediaPath(media) : undefined;
+
+  const direction = (isMobileView ? 'column' : props.direction) || 'column';
 
   return (
     <Card>
-      <CardActionArea href={href}>
+      <CardActionArea disabled={!media} href={href ?? ''}>
         <Stack spacing={0} direction={direction}>
-          {mediaImage && (
+          {((mediaImage && media) || loading) && (
             <AspectRatio
               sx={{
                 width: direction === 'row' ? 296 : undefined,
                 flexShrink: 0,
               }}
             >
-              <Image
-                fill
-                style={{ objectFit: 'contain' }}
-                src={mediaImage.url}
-                alt={media.title}
-              />
+              {loading ? (
+                <Skeleton variant="rectangular" width="100%">
+                  <div style={{ paddingTop: '57%' }} />
+                </Skeleton>
+              ) : (
+                mediaImage &&
+                media && (
+                  <Image
+                    fill
+                    style={{ objectFit: 'contain' }}
+                    src={mediaImage.url}
+                    alt={media.title}
+                  />
+                )
+              )}
             </AspectRatio>
           )}
-          <Stack spacing={0} direction="column">
+          <Stack flex={1} spacing={0} direction="column">
             <CardContent
               sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}
             >
@@ -57,24 +78,56 @@ export function MediaCard({ media, direction }: MediaCardProps) {
                 gutterBottom
                 variant="h6"
               >
-                {media.title}
+                {loading ? (
+                  direction === 'row' ? (
+                    <Skeleton />
+                  ) : (
+                    <>
+                      <Skeleton />
+                      <Skeleton />
+                    </>
+                  )
+                ) : (
+                  media?.title
+                )}
               </TypographyEllipsis>
               <TypographyEllipsis
                 rows={direction === 'row' ? 3 : 2}
                 variant="body2"
                 color="text.secondary"
               >
-                {media.description}
+                {loading ? (
+                  direction === 'row' ? (
+                    <>
+                      <Skeleton />
+                      <Skeleton />
+                      <Skeleton />
+                    </>
+                  ) : (
+                    <>
+                      <Skeleton />
+                      <Skeleton />
+                    </>
+                  )
+                ) : (
+                  media?.description
+                )}
               </TypographyEllipsis>
             </CardContent>
             <CardActions>
-              <Button
-                startIcon={<PlayCircleRoundedIcon />}
-                size="small"
-                variant="text"
-              >
-                <Trans id="learn.watchNow">Watch Now</Trans>
-              </Button>
+              {loading ? (
+                <Typography sx={{ width: 120, px: 1 }}>
+                  <Skeleton />
+                </Typography>
+              ) : (
+                <Button
+                  startIcon={<PlayCircleRoundedIcon />}
+                  size="small"
+                  variant="text"
+                >
+                  <Trans id="learn.watchNow">Watch Now</Trans>
+                </Button>
+              )}
             </CardActions>
           </Stack>
         </Stack>

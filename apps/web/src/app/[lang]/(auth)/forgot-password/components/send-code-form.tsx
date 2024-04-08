@@ -51,8 +51,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
       if (nextStep.resetPasswordStep === 'CONFIRM_RESET_PASSWORD_WITH_CODE') {
         analytics.track('Password Reset Email Sent');
       }
-    } catch (error) {
-      console.log(error);
+    } catch (e) {
+      console.log('error: ', e);
     }
     snackbarStore.set.create(
       'success',
