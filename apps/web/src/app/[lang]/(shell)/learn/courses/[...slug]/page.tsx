@@ -9,7 +9,7 @@ import { GetCourseQuery } from '../../graphql/get-course-query.generated';
 
 export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const [courseSlugId, courseLessonSlugId] = props.params.slug;
-  const { data } = await graphqlServerClient().graphql({
+  const { data: courseData } = await graphqlServerClient().graphql({
     query: GetCourseQuery,
     variables: {
       slugId: courseSlugId,
@@ -17,7 +17,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     },
   });
 
-  const course = data.searchMedia?.items[0];
+  const course = courseData.searchMedia?.items[0];
 
   if (!course) {
     return notFound();
@@ -70,7 +70,10 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     <DrawerLayout
       open
       drawerContent={
-        <MediaSidebar media={selectedLesson} parentMedia={course} />
+        <MediaSidebar
+          media={selectedLesson}
+          parentMedia={course}
+        />
       }
     >
       <MediaView parentMedia={course} media={selectedLesson} />

@@ -1,8 +1,8 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { Trans } from '@lingui/macro';
 import { MediaOutline } from './media-outline';
-import { MediaNotes } from './media-notes';
 import { MediaComments } from './media-comments';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
@@ -11,6 +11,11 @@ import Tab from '@mui/material/Tab';
 import { GetMediaData, GetMediaItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
+import { ListNotesData } from '../types';
+
+const MediaNotes = dynamic(() => import('./media-notes'), {
+  ssr: false
+})
 
 export type MediaSidebarProps = {
   parentMedia?: GetMediaData;
@@ -70,7 +75,7 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNotes />
+        <MediaNotes media={media} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
         <MediaComments />

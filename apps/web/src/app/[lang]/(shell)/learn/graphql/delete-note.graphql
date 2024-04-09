@@ -1,0 +1,7 @@
+mutation DeleteNote(
+  $id: ID!
+) {
+  deleteNote(input: {id: $id}) {
+    id
+  }
+}

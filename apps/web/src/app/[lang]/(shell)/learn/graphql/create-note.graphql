@@ -1,0 +1,9 @@
+mutation CreateNote(
+  $content: String!,
+  $noteMediaId: ID!,
+  $mediaTime: Int!
+) {
+  createNote(input: {content: $content, noteMediaId: $noteMediaId, mediaTime: $mediaTime}) {
+    id
+  }
+}

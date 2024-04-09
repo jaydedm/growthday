@@ -30,6 +30,10 @@
     "backLink": "Back",
     "brendonAI": "Brendon AI"
   },
+  "courses": {
+    "emptyStateSubtitle": "Browse from our popular topics and courses below",
+    "emptyStateTitle": "No courses found"
+  },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },
@@ -84,6 +88,13 @@
   },
   "life-scores": {
     "title": "Life Scores"
+  },
+  "note-editor": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "save": "Save",
+    "update": "Update"
   },
   "plan": {
     "title": "Plan"
@@ -145,6 +156,14 @@
     "track": "Track",
     "unmute": "Unmute",
     "volume": "Volume"
+  },
+  "replays": {
+    "emptyStateSubtitle": "Browse from our popular topics and courses below",
+    "emptyStateTitle": "No replays found"
+  },
+  "restrict": {
+    "login": "Login",
+    "loginToWatch": "Login to watch"
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",

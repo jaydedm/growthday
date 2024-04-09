@@ -9,7 +9,8 @@ import { GetReplayQuery } from '../../graphql/get-replay-query.generated';
 
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const replaySlugId = props.params.slug;
-  const { data } = await graphqlServerClient().graphql({
+  
+  const { data: replayData } = await graphqlServerClient().graphql({
     query: GetReplayQuery,
     variables: {
       slugId: replaySlugId,
@@ -17,7 +18,7 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
     },
   });
 
-  const replay = data.searchMedia?.items[0];
+  const replay = replayData.searchMedia?.items[0];
 
   if (!replay) {
     return notFound();

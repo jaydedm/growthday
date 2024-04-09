@@ -2,6 +2,10 @@ import { GetPlaybackMediaQueryQuery } from './graphql/get-playback-media-query.g
 import { GetCourseQueryQuery } from './graphql/get-course-query.generated';
 import { GetReplayQueryQuery } from './graphql/get-replay-query.generated';
 import { ListMediaQueryQuery } from './graphql/list-media-query.generated';
+import { ListNotesQuery } from './graphql/list-notes.generated';
+
+export type ListNotesData = NonNullable<NonNullable<ListNotesQuery['listNotes']>['items']>;
+export type ListNote = ListNotesData[0];
 
 export type ListMediaData =
   | ListMediaQueryQuery['courses']

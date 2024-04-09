@@ -30,6 +30,10 @@
     "backLink": "Retour",
     "brendonAI": "Brendon AI"
   },
+  "courses": {
+    "emptyStateSubtitle": "Parcourez nos sujets et cours populaires ci-dessous",
+    "emptyStateTitle": "Aucun cours trouvé"
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
   },
@@ -84,6 +88,13 @@
   },
   "life-scores": {
     "title": "Scores de vie"
+  },
+  "note-editor": {
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "save": "Sauvegarder",
+    "update": "Mise à jour"
   },
   "plan": {
     "title": "Planifier"
@@ -145,6 +156,14 @@
     "track": "PISTE",
     "unmute": "Non muet",
     "volume": "Volume"
+  },
+  "replays": {
+    "emptyStateSubtitle": "Parcourez nos sujets et cours populaires ci-dessous",
+    "emptyStateTitle": "Aucune rereproduction n'a été trouvée"
+  },
+  "restrict": {
+    "login": "Se connecter",
+    "loginToWatch": "Connectez-vous pour regarder"
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets ou des enseignants",

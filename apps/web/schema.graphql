@@ -472,6 +472,7 @@ enum ModelSortDirection {
 
 enum SearchableAggregateType {
   avg
+  cardinality
   max
   min
   sum
@@ -685,21 +686,26 @@ input DeleteUserProfileInput {
 input ModelAssetConditionInput {
   and: [ModelAssetConditionInput]
   assetType: ModelAssetTypeInput
+  createdAt: ModelStringInput
   locator: ModelStringInput
   mediaId: ModelIDInput
   not: ModelAssetConditionInput
   or: [ModelAssetConditionInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelAssetFilterInput {
   and: [ModelAssetFilterInput]
   assetType: ModelAssetTypeInput
+  createdAt: ModelStringInput
+  id: ModelIDInput
   locator: ModelStringInput
   mediaId: ModelIDInput
   not: ModelAssetFilterInput
   or: [ModelAssetFilterInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelAssetTypeInput {
@@ -717,15 +723,18 @@ input ModelBooleanInput {
 input ModelCarouselCardConditionInput {
   and: [ModelCarouselCardConditionInput]
   carouselCardImageId: ModelIDInput
+  createdAt: ModelStringInput
   description: ModelStringInput
   not: ModelCarouselCardConditionInput
   or: [ModelCarouselCardConditionInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelCarouselCardFilterInput {
   and: [ModelCarouselCardFilterInput]
   carouselCardImageId: ModelIDInput
+  createdAt: ModelStringInput
   description: ModelStringInput
   id: ModelIDInput
   not: ModelCarouselCardFilterInput
@@ -733,6 +742,7 @@ input ModelCarouselCardFilterInput {
   order: ModelIntInput
   title: ModelStringInput
   type: ModelCarouselCardTypeInput
+  updatedAt: ModelStringInput
 }
 
 input ModelCarouselCardTypeInput {
@@ -747,10 +757,12 @@ input ModelCommentConditionInput {
   commentRepliesId: ModelIDInput
   commentVisibility: ModelCommentVisibilityInput
   content: ModelStringInput
+  createdAt: ModelStringInput
   mediaId: ModelIDInput
   not: ModelCommentConditionInput
   or: [ModelCommentConditionInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelCommentFilterInput {
@@ -760,11 +772,13 @@ input ModelCommentFilterInput {
   commentRepliesId: ModelIDInput
   commentVisibility: ModelCommentVisibilityInput
   content: ModelStringInput
+  createdAt: ModelStringInput
   id: ModelIDInput
   mediaId: ModelIDInput
   not: ModelCommentFilterInput
   or: [ModelCommentFilterInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelCommentVisibilityInput {
@@ -774,17 +788,21 @@ input ModelCommentVisibilityInput {
 
 input ModelContentTagConditionInput {
   and: [ModelContentTagConditionInput]
+  createdAt: ModelStringInput
   name: ModelStringInput
   not: ModelContentTagConditionInput
   or: [ModelContentTagConditionInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelContentTagFilterInput {
   and: [ModelContentTagFilterInput]
+  createdAt: ModelStringInput
   id: ModelIDInput
   name: ModelStringInput
   not: ModelContentTagFilterInput
   or: [ModelContentTagFilterInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelFloatInput {
@@ -817,18 +835,21 @@ input ModelIDInput {
 
 input ModelImageConditionInput {
   and: [ModelImageConditionInput]
+  createdAt: ModelStringInput
   height: ModelIntInput
   imageType: ModelImageTypeInput
   mediaImagesId: ModelIDInput
   not: ModelImageConditionInput
   or: [ModelImageConditionInput]
   shareImagesId: ModelIDInput
+  updatedAt: ModelStringInput
   url: ModelStringInput
   width: ModelIntInput
 }
 
 input ModelImageFilterInput {
   and: [ModelImageFilterInput]
+  createdAt: ModelStringInput
   height: ModelIntInput
   id: ModelIDInput
   imageType: ModelImageTypeInput
@@ -836,6 +857,7 @@ input ModelImageFilterInput {
   not: ModelImageFilterInput
   or: [ModelImageFilterInput]
   shareImagesId: ModelIDInput
+  updatedAt: ModelStringInput
   url: ModelStringInput
   width: ModelIntInput
 }
@@ -869,6 +891,7 @@ input ModelIntKeyConditionInput {
 input ModelMediaConditionInput {
   and: [ModelMediaConditionInput]
   category: ModelStringInput
+  createdAt: ModelStringInput
   description: ModelStringInput
   duration: ModelIntInput
   mediaChildRelationshipsId: ModelIDInput
@@ -879,33 +902,40 @@ input ModelMediaConditionInput {
   mediaVisibility: ModelMediaVisibilityInput
   not: ModelMediaConditionInput
   or: [ModelMediaConditionInput]
+  owner: ModelStringInput
   publishAt: ModelStringInput
   slugId: ModelStringInput
   subtitle: ModelStringInput
   title: ModelStringInput
+  updatedAt: ModelStringInput
   validUntil: ModelStringInput
 }
 
 input ModelMediaContentTagConditionInput {
   and: [ModelMediaContentTagConditionInput]
   contentTagId: ModelIDInput
+  createdAt: ModelStringInput
   mediaId: ModelIDInput
   not: ModelMediaContentTagConditionInput
   or: [ModelMediaContentTagConditionInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelMediaContentTagFilterInput {
   and: [ModelMediaContentTagFilterInput]
   contentTagId: ModelIDInput
+  createdAt: ModelStringInput
   id: ModelIDInput
   mediaId: ModelIDInput
   not: ModelMediaContentTagFilterInput
   or: [ModelMediaContentTagFilterInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelMediaFilterInput {
   and: [ModelMediaFilterInput]
   category: ModelStringInput
+  createdAt: ModelStringInput
   description: ModelStringInput
   duration: ModelIntInput
   id: ModelIDInput
@@ -917,40 +947,53 @@ input ModelMediaFilterInput {
   mediaVisibility: ModelMediaVisibilityInput
   not: ModelMediaFilterInput
   or: [ModelMediaFilterInput]
+  owner: ModelStringInput
   publishAt: ModelStringInput
   slugId: ModelStringInput
   subtitle: ModelStringInput
   title: ModelStringInput
+  updatedAt: ModelStringInput
   validUntil: ModelStringInput
 }
 
 input ModelMediaLikesConditionInput {
   and: [ModelMediaLikesConditionInput]
+  createdAt: ModelStringInput
   mediaId: ModelIDInput
   not: ModelMediaLikesConditionInput
   or: [ModelMediaLikesConditionInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
   userProfileId: ModelIDInput
 }
 
 input ModelMediaLikesFilterInput {
   and: [ModelMediaLikesFilterInput]
+  createdAt: ModelStringInput
   id: ModelIDInput
   mediaId: ModelIDInput
   not: ModelMediaLikesFilterInput
   or: [ModelMediaLikesFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
   userProfileId: ModelIDInput
 }
 
 input ModelMediaRelationshipsConditionInput {
   and: [ModelMediaRelationshipsConditionInput]
+  createdAt: ModelStringInput
   not: ModelMediaRelationshipsConditionInput
   or: [ModelMediaRelationshipsConditionInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelMediaRelationshipsFilterInput {
   and: [ModelMediaRelationshipsFilterInput]
+  createdAt: ModelStringInput
+  id: ModelIDInput
   not: ModelMediaRelationshipsFilterInput
   or: [ModelMediaRelationshipsFilterInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelMediaTypeInput {
@@ -966,22 +1009,26 @@ input ModelMediaVisibilityInput {
 input ModelNoteConditionInput {
   and: [ModelNoteConditionInput]
   content: ModelStringInput
+  createdAt: ModelStringInput
   mediaTime: ModelIntInput
   not: ModelNoteConditionInput
   noteMediaId: ModelIDInput
   or: [ModelNoteConditionInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelNoteFilterInput {
   and: [ModelNoteFilterInput]
   content: ModelStringInput
+  createdAt: ModelStringInput
   id: ModelIDInput
   mediaTime: ModelIntInput
   not: ModelNoteFilterInput
   noteMediaId: ModelIDInput
   or: [ModelNoteFilterInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelPlaybackMediaInput {
@@ -991,37 +1038,47 @@ input ModelPlaybackMediaInput {
 
 input ModelRecentPlayedConditionInput {
   and: [ModelRecentPlayedConditionInput]
+  createdAt: ModelStringInput
   not: ModelRecentPlayedConditionInput
   or: [ModelRecentPlayedConditionInput]
+  owner: ModelStringInput
   playbackPercentage: ModelFloatInput
   recentPlayedMediaId: ModelIDInput
+  updatedAt: ModelStringInput
 }
 
 input ModelRecentPlayedFilterInput {
   and: [ModelRecentPlayedFilterInput]
+  createdAt: ModelStringInput
+  id: ModelIDInput
   lastPlayed: ModelStringInput
   not: ModelRecentPlayedFilterInput
   or: [ModelRecentPlayedFilterInput]
   owner: ModelIDInput
   playbackPercentage: ModelFloatInput
   recentPlayedMediaId: ModelIDInput
+  updatedAt: ModelStringInput
 }
 
 input ModelShareConditionInput {
   and: [ModelShareConditionInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
   not: ModelShareConditionInput
   or: [ModelShareConditionInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelShareFilterInput {
   and: [ModelShareFilterInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
   id: ModelIDInput
   not: ModelShareFilterInput
   or: [ModelShareFilterInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelSizeInput {
@@ -1063,10 +1120,13 @@ input ModelStringKeyConditionInput {
 input ModelSubscriptionAssetFilterInput {
   and: [ModelSubscriptionAssetFilterInput]
   assetType: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
   locator: ModelSubscriptionStringInput
   mediaId: ModelSubscriptionIDInput
   or: [ModelSubscriptionAssetFilterInput]
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionBooleanInput {
@@ -1076,29 +1136,40 @@ input ModelSubscriptionBooleanInput {
 
 input ModelSubscriptionCarouselCardFilterInput {
   and: [ModelSubscriptionCarouselCardFilterInput]
+  carouselCardImageId: ModelSubscriptionIDInput
+  createdAt: ModelSubscriptionStringInput
   description: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   or: [ModelSubscriptionCarouselCardFilterInput]
   order: ModelSubscriptionIntInput
   title: ModelSubscriptionStringInput
   type: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionCommentFilterInput {
   and: [ModelSubscriptionCommentFilterInput]
   authorID: ModelSubscriptionIDInput
+  commentAuthorId: ModelSubscriptionIDInput
+  commentLikesId: ModelSubscriptionIDInput
+  commentRepliesId: ModelSubscriptionIDInput
   commentVisibility: ModelSubscriptionStringInput
   content: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   mediaId: ModelSubscriptionIDInput
   or: [ModelSubscriptionCommentFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionContentTagFilterInput {
   and: [ModelSubscriptionContentTagFilterInput]
+  createdAt: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   name: ModelSubscriptionStringInput
   or: [ModelSubscriptionContentTagFilterInput]
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionFloatInput {
@@ -1130,10 +1201,12 @@ input ModelSubscriptionIDInput {
 
 input ModelSubscriptionImageFilterInput {
   and: [ModelSubscriptionImageFilterInput]
+  createdAt: ModelSubscriptionStringInput
   height: ModelSubscriptionIntInput
   id: ModelSubscriptionIDInput
   imageType: ModelSubscriptionStringInput
   or: [ModelSubscriptionImageFilterInput]
+  updatedAt: ModelSubscriptionStringInput
   url: ModelSubscriptionStringInput
   width: ModelSubscriptionIntInput
 }
@@ -1153,61 +1226,89 @@ input ModelSubscriptionIntInput {
 input ModelSubscriptionMediaContentTagFilterInput {
   and: [ModelSubscriptionMediaContentTagFilterInput]
   contentTagId: ModelSubscriptionIDInput
+  createdAt: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   mediaId: ModelSubscriptionIDInput
   or: [ModelSubscriptionMediaContentTagFilterInput]
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionMediaFilterInput {
   and: [ModelSubscriptionMediaFilterInput]
   category: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   description: ModelSubscriptionStringInput
   duration: ModelSubscriptionIntInput
   id: ModelSubscriptionIDInput
+  mediaChildRelationshipsId: ModelSubscriptionIDInput
+  mediaImagesId: ModelSubscriptionIDInput
+  mediaParentRelationshipsId: ModelSubscriptionIDInput
+  mediaShareContentId: ModelSubscriptionIDInput
   mediaType: ModelSubscriptionStringInput
   mediaVisibility: ModelSubscriptionStringInput
   or: [ModelSubscriptionMediaFilterInput]
+  owner: ModelStringInput
   publishAt: ModelSubscriptionStringInput
   slugId: ModelSubscriptionStringInput
   subtitle: ModelSubscriptionStringInput
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
   validUntil: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionMediaLikesFilterInput {
   and: [ModelSubscriptionMediaLikesFilterInput]
+  createdAt: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   mediaId: ModelSubscriptionIDInput
   or: [ModelSubscriptionMediaLikesFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
   userProfileId: ModelSubscriptionIDInput
 }
 
 input ModelSubscriptionMediaRelationshipsFilterInput {
   and: [ModelSubscriptionMediaRelationshipsFilterInput]
+  createdAt: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
+  mediaRelationshipsMediasId: ModelSubscriptionIDInput
   or: [ModelSubscriptionMediaRelationshipsFilterInput]
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionNoteFilterInput {
   and: [ModelSubscriptionNoteFilterInput]
   content: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   mediaTime: ModelSubscriptionIntInput
+  noteMediaId: ModelSubscriptionIDInput
   or: [ModelSubscriptionNoteFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionRecentPlayedFilterInput {
   and: [ModelSubscriptionRecentPlayedFilterInput]
+  createdAt: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
   lastPlayed: ModelSubscriptionStringInput
   or: [ModelSubscriptionRecentPlayedFilterInput]
+  owner: ModelStringInput
   playbackPercentage: ModelSubscriptionFloatInput
+  recentPlayedMediaId: ModelSubscriptionIDInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionShareFilterInput {
   and: [ModelSubscriptionShareFilterInput]
+  createdAt: ModelSubscriptionStringInput
   description: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   or: [ModelSubscriptionShareFilterInput]
+  shareImagesId: ModelSubscriptionIDInput
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionStringInput {
@@ -1227,31 +1328,38 @@ input ModelSubscriptionStringInput {
 
 input ModelSubscriptionUserProfileFilterInput {
   and: [ModelSubscriptionUserProfileFilterInput]
+  createdAt: ModelSubscriptionStringInput
   displayName: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
   or: [ModelSubscriptionUserProfileFilterInput]
+  owner: ModelStringInput
   profilePic: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelUserProfileConditionInput {
   and: [ModelUserProfileConditionInput]
   commentLikesId: ModelIDInput
+  createdAt: ModelStringInput
   displayName: ModelStringInput
   not: ModelUserProfileConditionInput
   or: [ModelUserProfileConditionInput]
   owner: ModelStringInput
   profilePic: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelUserProfileFilterInput {
   and: [ModelUserProfileFilterInput]
   commentLikesId: ModelIDInput
+  createdAt: ModelStringInput
   displayName: ModelStringInput
   id: ModelIDInput
   not: ModelUserProfileFilterInput
   or: [ModelUserProfileFilterInput]
   owner: ModelStringInput
   profilePic: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input SearchableBooleanFilterInput {

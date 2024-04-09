@@ -1,0 +1,8 @@
+mutation UpdateNote(
+  $id: ID!,
+  $content: String!
+) {
+  updateNote(input: {id: $id, content: $content}) {
+    id
+  }
+}

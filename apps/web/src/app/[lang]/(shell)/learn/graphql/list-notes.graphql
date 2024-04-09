@@ -1,0 +1,14 @@
+query ListNotes(
+  $mediaId: ID!
+) {
+  listNotes(filter: { noteMediaId: { eq: $mediaId }}) {
+    items {
+      id
+      content
+      owner
+      mediaTime
+      createdAt
+      noteMediaId
+    }
+  }
+}
