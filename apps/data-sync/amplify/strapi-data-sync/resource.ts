@@ -65,7 +65,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Define the SQS Queue
     return new sqs.Queue(this, `${this.id}Queue`, {
       queueName: this.createName("queue"),
-      visibilityTimeout: cdk.Duration.seconds(60),
+      visibilityTimeout: cdk.Duration.seconds(120),
       deadLetterQueue: {
         maxReceiveCount: 1,
         queue: deadLetterQueue,
@@ -142,7 +142,7 @@ export class StrapiDataSync extends constructs.Construct {
           APPSYNC_ENDPOINT: NIMBUS_APPSYNC_ENDPOINT,
         },
         runtime: lambda.Runtime.NODEJS_20_X,
-        timeout: cdk.Duration.seconds(60),
+        timeout: cdk.Duration.seconds(120),
         role,
         functionName: this.createName("sqs-lambda"),
       },
@@ -177,7 +177,7 @@ export class StrapiDataSync extends constructs.Construct {
         SNS_TOPIC_ARN: this.snsTopic.topicArn,
       },
       runtime: lambda.Runtime.NODEJS_20_X,
-      timeout: cdk.Duration.seconds(60),
+      timeout: cdk.Duration.seconds(120),
       role,
       functionName: this.createName("sync-lambda"),
     });
