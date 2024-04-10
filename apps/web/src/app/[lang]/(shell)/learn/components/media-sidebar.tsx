@@ -11,7 +11,6 @@ import Tab from '@mui/material/Tab';
 import { GetMediaData, GetMediaItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
-import { ListNotesData } from '../types';
 
 const MediaNotes = dynamic(() => import('./media-notes'), {
   ssr: false
@@ -49,7 +48,7 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
           position: 'sticky',
           top: 0,
           backgroundColor: 'background.paper',
-          zIndex: 1,
+          zIndex: 1
         }}
       >
         <TabList onChange={handleChange}>

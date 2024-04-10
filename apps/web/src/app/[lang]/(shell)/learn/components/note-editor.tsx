@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import { generateClient } from 'aws-amplify/api';
 import { useTheme } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
@@ -14,18 +14,17 @@ import MenuIcon from '@mui/icons-material/MoreVert';
 import VideoCamIcon from '@mui/icons-material/VideocamOutlined';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
-import { CreateNote } from '../graphql/create-note.generated';
-import { UpdateNote } from '../graphql/update-note.generated';
-import { DeleteNote } from '../graphql/delete-note.generated';
-import { GetMediaItem, ListNote } from '../types';
+import 'react-quill/dist/quill.snow.css';
+import { GetMediaItem } from '../types';
 import { Markdown } from '@/components/markdown';
+import { Note } from '@/API';
+import { useNote } from '../api/use-note';
 
 export type NoteEditorProps = {
   media: GetMediaItem;
   theme?: 'bubble' | 'snow';
-  note?: ListNote;
+  note?: Note;
   mode?: 'view' | 'edit';
-  sync: () => void;
 }
 
 const DarkModeBox = styled(Box)(({ theme }) => ({
@@ -35,34 +34,31 @@ const DarkModeBox = styled(Box)(({ theme }) => ({
   borderColor: theme.palette.grey[50]
 }));
 
-export function NoteEditor({ media, note, theme = 'bubble', mode = 'edit', sync }: NoteEditorProps) {
+export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteEditorProps) {
   const [isEditing, setIsEditing] = useState(mode === 'edit');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const mui = useTheme();
+  const { i18n } = useLingui();
   const editorContentDefault = note?.content ?? '<p><br></p>';
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const client = generateClient();
+  const { createNoteMutation, updateNoteMutation, deleteNoteMutation } = useNote();
 
   const saveNewNote = async () => {
-    try {
-      const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
-      const video = document.getElementsByTagName('video')[0];
-      const mediaTime = video ? Math.floor(video.currentTime) as number : 0;
-      await client.graphql({ query: CreateNote, variables: { noteMediaId: media.id, content, mediaTime: mediaTime! } });
-      await sync();
-      editorRef.current!.getEditor().setContents(editorContentDefault as any);
-    } catch (e) {
-      console.log(e);
-    }
+    const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
+    const video = document.getElementsByTagName('video')[0];
+    const mediaTime = video ? Math.floor(video.currentTime) as number : 0;
+    await createNoteMutation.mutateAsync({ noteMediaId: media.id, content, mediaTime });
+    editorRef.current!.getEditor().setContents(editorContentDefault as any);
   };
 
   const updateNote = async () => {
     try {
       const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
-      await client.graphql({ query: UpdateNote, variables: { id: note!.id, content } });
-      await sync();
+      const video = document.getElementsByTagName('video')[0];
+      const mediaTime = video ? Math.floor(video.currentTime) as number : 0;
+      await updateNoteMutation.mutateAsync({ id: note!.id, content, mediaTime });
       setIsEditing(false);
     } catch (e) {
       console.log(e);
@@ -71,8 +67,7 @@ export function NoteEditor({ media, note, theme = 'bubble', mode = 'edit', sync 
 
   const deleteNote = async () => {
     try {
-      await client.graphql({ query: DeleteNote, variables: { id: note!.id } });
-      await sync();
+      await deleteNoteMutation.mutateAsync({ id: note!.id });
       setAnchorEl(null);
     } catch (e) {
       console.log(e);
@@ -98,8 +93,6 @@ export function NoteEditor({ media, note, theme = 'bubble', mode = 'edit', sync 
             display: 'block',
             px: 1,
             pb: 3,
-            border: 1,
-            borderColor: 'lightGray',
             borderRadius: '5px',
             '& .ql-editor': {
               minHeight: '120px',
@@ -113,14 +106,14 @@ export function NoteEditor({ media, note, theme = 'bubble', mode = 'edit', sync 
             theme={theme}
             value={value}
             onChange={setValue}
-            placeholder={'Write personal notes.'}
+            placeholder={i18n.t('note-editor.placeholder')}
             modules={{
               toolbar: {
                 container: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link']],
               }
             }}
           />
-          <Box sx={{ position: 'absolute', bottom: '10px', right: '10px' }}>
+          <Box sx={{ position: 'absolute', bottom: '30px', right: '15px' }}>
             {
               editorRef.current &&
               editorRef.current?.unprivilegedEditor?.getHTML() !== editorContentDefault && (

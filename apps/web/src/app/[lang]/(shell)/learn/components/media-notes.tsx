@@ -1,39 +1,37 @@
-import { useState, useEffect } from 'react';
+import { v4 } from 'uuid';
 import { generateClient } from 'aws-amplify/api';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { GetMediaItem, ListNotesData } from '../types';
+import { GetMediaItem } from '../types';
 import { NoteEditor } from './note-editor';
 import { ListNotes } from '../graphql/list-notes.generated';
+import { useQuery } from '@tanstack/react-query';
+import { Note } from '@/API';
+
 
 export type MediaNotesProps = {
   media: GetMediaItem;
 };
 
 export default function MediaNotes({ media }: MediaNotesProps) {
-  const [notes, setNotes] = useState<ListNotesData>([]);
   const client = generateClient();
 
-  const getNotes = async () => {
-    try {
-      const { data } = await client.graphql({ query: ListNotes, variables: { mediaId: media.id } });
-      return data.listNotes?.items ?? [];
-    } catch (e) {
-      console.log(e);
-      return [];
-    }
-  }
+  const {
+    data: notes
+  } = useQuery({
+    queryKey: ['notes'],
+    queryFn: async () => {
+      const response = await client.graphql({
+        query: ListNotes,
+        variables: { mediaId: media.id }
+      });
+      const notes = response?.data.listNotes?.items;
+      if (!notes) return [];
+      return notes;
+    },
+  });
 
-  const syncNotes = async () => {
-    const updatedNotes = await getNotes();
-    setNotes(updatedNotes);
-  }
-
-  useEffect(() => {
-    syncNotes();
-  }, []);
-
-  const noteList = notes
+  const noteList = notes ? notes
     .sort((a, b) => {
       if (a!.mediaTime! < b!.mediaTime!) return -1;
       if (a!.mediaTime! > b!.mediaTime!) return 1;
@@ -42,19 +40,18 @@ export default function MediaNotes({ media }: MediaNotesProps) {
     .map((note, idx) => {
       return (
         <NoteEditor
-          key={`note-${idx}`}
+          key={v4()}
           media={media}
-          note={note}
+          note={note as Note}
           mode="view"
-          sync={syncNotes}
         />
       );
-    });
+    }) : null;
 
   return (
     <Box sx={{ p: 3 }}>
-      <NoteEditor media={media} sync={syncNotes} />
-      <Stack direction="column" sx={{ mt: 3 }} spacing={1}>
+      <NoteEditor media={media} />
+      <Stack direction="column" spacing={1}>
         {noteList}
       </Stack>
     </Box>

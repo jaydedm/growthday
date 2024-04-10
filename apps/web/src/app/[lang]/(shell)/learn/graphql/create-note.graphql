@@ -5,5 +5,10 @@ mutation CreateNote(
 ) {
   createNote(input: {content: $content, noteMediaId: $noteMediaId, mediaTime: $mediaTime}) {
     id
+    content
+    owner
+    mediaTime
+    createdAt
+    noteMediaId
   }
 }

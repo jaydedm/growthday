@@ -3,5 +3,10 @@ mutation DeleteNote(
 ) {
   deleteNote(input: {id: $id}) {
     id
+    content
+    owner
+    mediaTime
+    createdAt
+    noteMediaId
   }
 }

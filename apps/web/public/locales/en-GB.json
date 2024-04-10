@@ -94,7 +94,8 @@
     "delete": "Delete",
     "edit": "Edit",
     "save": "Save",
-    "update": "Update"
+    "update": "Update",
+    "placeholder": "Write personal notes."
   },
   "plan": {
     "title": "Plan"

@@ -6,6 +6,7 @@ import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { Trans } from '@lingui/macro';
 
 export default async function LearnPage() {
+
   const { data } = await graphqlServerClient().graphql({
     query: ListMediaQuery,
     variables: {
