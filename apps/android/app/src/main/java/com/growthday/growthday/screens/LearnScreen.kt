@@ -26,18 +26,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
+import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
 import com.growthday.growthday.models.MediaItem
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 
-private val LocalDataLoading = compositionLocalOf<MutableState<Boolean>> { error("No Learn Screen loading state provided") }
+private val LocalDataLoading =
+    compositionLocalOf<MutableState<Boolean>> { error("No Learn Screen loading state provided") }
 
 @Preview
 @Composable
@@ -46,9 +49,9 @@ fun LearnScreen() {
     val courses = learnData.courses.observeAsState()
     val replays = learnData.replays.observeAsState()
 
-    CompositionLocalProvider (
+    CompositionLocalProvider(
         LocalDataLoading provides mutableStateOf(true)
-    ){
+    ) {
         val isLoading = LocalDataLoading.current
         LaunchedEffect(Unit) {
             learnData.initialize()
@@ -67,10 +70,10 @@ fun LearnScreen() {
                     .fillMaxSize()
             ) {
                 item {
-                    courses.value?.let { MediaShelf(mediaItems = it, shelfTitle = "Courses") }
+                    courses.value?.let { MediaShelf(mediaItems = it, shelfTitle = stringResource(R.string.courses)) }
                 }
                 item {
-                    replays.value?.let { MediaShelf(mediaItems = it, shelfTitle = "Replays") }
+                    replays.value?.let { MediaShelf(mediaItems = it, shelfTitle = stringResource(R.string.replays)) }
                 }
             }
         }
@@ -120,14 +123,15 @@ fun MediaCard(mediaItem: MediaItem) {
     ) {
         SubcomposeAsyncImage(
             model = mediaItem.images.items.first().url,
-            error = { /* TODO */},
+            error = { /* TODO */ },
             success = {
                 SubcomposeAsyncImageContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp)),
-                )},
-            contentDescription = "test" // TODO: Use image title or something here
+                )
+            },
+            contentDescription = mediaItem.description
         )
     }
 }

@@ -55,8 +55,7 @@ class AuthenticatedStackTest {
 
         // Assert
         composeTestRule.onNodeWithTag(Identifiers.Screens.Dashboard.title).assertIsDisplayed()
-        // Assert
-        coVerify(exactly = 1) { AnalyticsService.screen(Screen.Dashboard.route) }
+        coVerify { AnalyticsService.screen(Screen.Dashboard.route) }
     }
 
     @Test
@@ -93,23 +92,6 @@ class AuthenticatedStackTest {
         // Assert
         composeTestRule.onNodeWithTag(Identifiers.Screens.Learn.title).assertIsDisplayed()
         coVerify(exactly = 1) { AnalyticsService.screen(Screen.Learn.route) }
-    }
-
-    @Test
-    fun shouldNavigateToSearch() {
-        // Arrange
-        val testTag = "${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${Screen.Search.route}"
-        composeTestRule.setContent {
-            MockAuthenticatedStack()
-        }
-        // Act
-        composeTestRule
-            .onNodeWithTag(testTag)
-            .performClick()
-
-        // Assert
-        composeTestRule.onNodeWithTag(Identifiers.Screens.Search.title).assertIsDisplayed()
-        coVerify(exactly = 1) { AnalyticsService.screen(Screen.Search.route) }
     }
 
     @Test

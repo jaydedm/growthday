@@ -62,4 +62,10 @@
   <string name="welcome_card_2_description">Herramientas digitales fáciles de usar para llevar un diario, establecer objetivos y hacer un seguimiento de hábitos</string>
   <string name="welcome_card_3_title">Clases EN VIVO todas las semanas</string>
   <string name="welcome_card_3_description">Únase a clases en vivo y bajo demanda de famosos expertos en bienestar, mentores de negocios y entrenadores de vida para mantenerse motivado y en crecimiento</string>
+    <string name="hello_striver">¡Hola Striver!</string>
+  <string name="search_topics_or_teachers">Buscar temas o profesores</string>
+  <string name="no_results_found">No pudimos encontrar resultados para: %1$s</string>
+  <string name="please_try_searching_again">Por favor intenta buscar de nuevo.</string>
+  <string name="courses">Clases</string>
+  <string name="replays">Grabaciones</string>
 </resources>

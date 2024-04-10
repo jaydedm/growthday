@@ -1,21 +1,19 @@
 package com.growthday.growthday.services.analytics
 
 import android.app.Application
-import android.util.Log
-import com.growthday.growthday.BuildConfig
-import com.growthday.growthday.MainApplication
 import com.rudderstack.android.sdk.core.RudderClient
 import com.rudderstack.android.sdk.core.RudderConfig
 import com.rudderstack.android.sdk.core.RudderTraits
-import com.statsig.androidsdk.*
+import com.statsig.androidsdk.Statsig
+import org.jetbrains.annotations.NonNls
 
 object AnalyticsService {
     private lateinit var analytics: RudderClient
 
     fun configure(application: Application) {
-        val config = Statsig.getConfig("elrond")
-        val dataPlaneUrl = config.getString("rudderstackDataPlaneUrl", "")?: ""
-        val writeKey = config.getString("rudderstackAndroidWriteKey", "")?: ""
+        @NonNls val config = Statsig.getConfig("elrond")
+        @NonNls val dataPlaneUrl = config.getString("rudderstackDataPlaneUrl", "") ?: ""
+        val writeKey = config.getString("rudderstackAndroidWriteKey", "") ?: ""
 
         analytics = RudderClient.getInstance(
             application,

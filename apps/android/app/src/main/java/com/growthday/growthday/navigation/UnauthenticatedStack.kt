@@ -53,8 +53,8 @@ import com.growthday.growthday.screens.ResetPasswordScreen
 import com.growthday.growthday.screens.SignInScreen
 import com.growthday.growthday.screens.SignUpScreen
 import com.growthday.growthday.screens.WelcomeScreen
-import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.utils.Identifiers
 
 data class ForgotPasswordState(
     val verificationEmailAddress: MutableState<String> = mutableStateOf(""),
@@ -170,7 +170,7 @@ private fun BackNavButton() {
         ) {
             Icon(
                 imageVector = Icons.Default.ArrowBack,
-                contentDescription = "Back"
+                contentDescription = stringResource(R.string.back_nav_content_desc)
             )
         }
     }

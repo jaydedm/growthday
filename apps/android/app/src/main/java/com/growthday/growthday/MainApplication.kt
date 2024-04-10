@@ -6,10 +6,10 @@ import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.growthday.services.analytics.AnalyticsService
-import kotlinx.coroutines.*
 import com.growthday.growthday.services.DataDogService
 import com.growthday.growthday.services.StatsigService
+import com.growthday.growthday.services.analytics.AnalyticsService
+import kotlinx.coroutines.runBlocking
 
 class MainApplication : Application() {
 

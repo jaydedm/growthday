@@ -2,11 +2,9 @@ package com.growthday.growthday.navigation
 
 import android.os.Bundle
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,14 +27,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import com.growthday.growthday.R
 import com.growthday.growthday.screens.BrendonAIWebView
@@ -47,21 +46,23 @@ import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.MenuScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
-import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.utils.Identifiers
 
 /**
  * Builds content that should be displayed to an authenticated user
  * (All main app screens)
  * */
+
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
-    navController.addOnDestinationChangedListener {
-        _: NavController,
-        navDestination: NavDestination,
-        _: Bundle? ->
-        navDestination.route?.let { AnalyticsService.screen(it)
+
+    navController.addOnDestinationChangedListener { _: NavController,
+                                                    navDestination: NavDestination,
+                                                    _: Bundle? ->
+        navDestination.route?.let {
+            AnalyticsService.screen(it)
         }
     }
 
@@ -69,38 +70,47 @@ fun AuthenticatedStack() {
         modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
         topBar = { TopBar(navController) }, // Update TopBar if needed
         bottomBar = { BottomBar(navController) }
-    ) {
+    ) { paddingValues ->
         NavHost(
-            modifier = Modifier.padding(it),
+            modifier = Modifier.padding(paddingValues),
             navController = navController,
             startDestination = Screen.Dashboard.route
         ) {
-            composable(Screen.BrendonAIWebView.route) { BrendonAIWebView() }
+            dialog(
+                route =Screen.BrendonAIWebView.route,
+                dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+            ) { BrendonAIWebView() }
+            dialog(
+                route = Screen.Search.route,
+                dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+            ) { SearchScreen() }
             composable(Screen.Dashboard.route) { DashboardScreen() }
             composable(Screen.Learn.route) { LearnScreen() }
             composable(Screen.Journal.route) { JournalScreen() }
             composable(Screen.Community.route) { CommunityScreen() }
             composable(Screen.Menu.route) { MenuScreen() }
-            composable(Screen.Search.route) { SearchScreen() }
             composable(Screen.Notifications.route) { NotificationsScreen() }
         }
     }
 }
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(navController: NavHostController) {
     TopAppBar(
-        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
+        modifier =
+        Modifier
+            .testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.secondary,
             titleContentColor = MaterialTheme.colorScheme.secondary,
         ),
-        title = {
-            Text("") //TODO: Probably a better way to remove this title
-        },
+        title = { /* TODO */ },
         actions = {
-            IconButton(onClick = { navController.handleNavigation(Screen.BrendonAIWebView.route) }) {
+            IconButton(onClick = {
+                navController.handleNavigation(Screen.BrendonAIWebView.route)
+            }) {
                 Image(
                     painter = painterResource(R.drawable.brendon_ai),
                     contentDescription = "BrendonAI",
@@ -114,7 +124,9 @@ fun TopBar(navController: NavHostController) {
                     tint = Color.White
                 )
             }
-            IconButton(onClick = { navController.handleNavigation(Screen.Search.route) }) {
+            IconButton(onClick = {
+                navController.handleNavigation(Screen.Search.route)
+            }) {
                 Icon(
                     painterResource(R.drawable.ic_bottom_nav_search),
                     stringResource(R.string.home_label),
@@ -136,7 +148,8 @@ fun TopBar(navController: NavHostController) {
                         tint = Color.White
                     )
                 }
-                Text(text = "Hello, Striver!", color = Color.White)
+                // TODO: Use User's name
+                Text(text = stringResource(R.string.hello_striver), color = Color.White)
             }
         },
     )
@@ -225,11 +238,8 @@ private fun GetIcon(route: String) {
     }
 }
 
-private fun NavHostController.handleNavigation(route: String) {
+fun NavHostController.handleNavigation(route: String) {
     navigate(route) {
-        popUpTo(graph.findStartDestination().id) {
-            saveState = true
-        }
         restoreState = true
         launchSingleTop = true
     }

@@ -62,4 +62,10 @@
   <string name="welcome_card_2_description">Ferramentas digitais fáceis de usar para registro no diário, definição de metas e rastreamento de hábitos</string>
   <string name="welcome_card_3_title">Aulas AO VIVO todas as semanas</string>
   <string name="welcome_card_3_description">Participe de aulas ao vivo e sob demanda de famosos especialistas em bem-estar, mentores de negócios e treinadores de vida para se manter motivado e crescendo</string>
+    <string name="hello_striver">Olá, Striver!</string>
+  <string name="search_topics_or_teachers">Procurem temas ou professores</string>
+  <string name="no_results_found">Não conseguimos encontrar resultados para: %1$s</string>
+  <string name="please_try_searching_again">Por favor, tente pesquisar novamente.</string>
+  <string name="courses">Aulas</string>
+  <string name="replays">Gravações Antigas</string>
 </resources>

@@ -75,4 +75,10 @@
   <string name="welcome_card_3_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Coaches.png</string>
   <string name="welcome_card_3_title">LIVE Classes Every Week</string>
   <string name="welcome_card_3_description">Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing</string>
+    <string name="hello_striver">Hello, Striver!</string>
+  <string name="search_topics_or_teachers">Search Topics or Teachers</string>
+  <string name="no_results_found">We couldn\'t find results for: %1$s</string>
+  <string name="please_try_searching_again">Please try searching again.</string>
+  <string name="courses">Courses</string>
+  <string name="replays">Replays</string>
 </resources>

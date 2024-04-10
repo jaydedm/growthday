@@ -5,8 +5,9 @@ import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.amplifyframework.kotlin.core.Amplify
 import com.amplifyframework.kotlin.api.KotlinApiFacade
+import com.amplifyframework.kotlin.core.Amplify
+import org.jetbrains.annotations.NonNls
 
 class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
 
@@ -18,7 +19,7 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
     suspend fun initialize() {
         val responseLimit = 20
 
-        val queryString = (
+        @NonNls val queryString = (
             "query FetchLearnContent {" +
                 "courses: searchMedia(" +
                     "filter: {mediaType: {eq: \"COURSE\"}}, " +
@@ -32,6 +33,7 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
                         "slugId, " +
                         "title, " +
                         "description, " +
+                        "mediaType, " +
                         "images(filter: {imageType: {eq: BACKGROUND}}) {" +
                             "items {" +
                                 "url" +
@@ -47,18 +49,20 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
                     "nextToken, " +
                     "total, " +
                     "items {" +
-                    "id, " +
-                    "slugId, " +
-                    "title, " +
-                    "description, " +
-                    "images(filter: {imageType: {eq: BACKGROUND}}) {" +
-                        "items {" +
-                            "url" +
+                        "id, " +
+                        "slugId, " +
+                        "title, " +
+                        "description, " +
+                        "mediaType, " +
+                        "images(filter: {imageType: {eq: BACKGROUND}}) {" +
+                            "items {" +
+                                "url" +
+                            "}" +
                         "}" +
                     "}" +
                 "}" +
-            "}" +
-        "}")
+            "}"
+        )
 
         try {
             val res = api.query(
@@ -89,6 +93,7 @@ data class MediaItem(
     val slugId: String,
     val title: String,
     val description: String,
+    val mediaType: String,
     val images: ImageResponse
 )
 

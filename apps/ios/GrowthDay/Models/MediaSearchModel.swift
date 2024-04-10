@@ -18,7 +18,7 @@ class MediaSearchModel: ObservableObject {
                       or: [{ mediaType: { eq: "REPLAY" } }, { mediaType: { eq: "COURSE" } }]
                     }
                     {
-                      or: [{ title: { match: $query } }, { description: { match: $query } }]
+                      or: [{ title: { matchPhrase: $query } }, { description: { matchPhrase: $query } }]
                     }
                   ]
                 },

@@ -1,7 +1,7 @@
 package com.growthday.growthday.screens
 
-import androidx.compose.runtime.Composable
 import WebView
+import androidx.compose.runtime.Composable
 
 @Composable
 fun CommunityScreen() {

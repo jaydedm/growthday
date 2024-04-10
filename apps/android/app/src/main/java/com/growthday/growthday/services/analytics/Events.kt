@@ -71,6 +71,20 @@ data class Scroll(
     }
 }
 
+data class Search(
+    val queryContent: String,
+    val resultCount: Int,
+) : Trackable {
+    override var eventName: String = "Universal Search"
+    override var properties = buildRudderProperties()
+    override fun buildRudderProperties(): RudderProperty {
+        val propertyMap = mutableMapOf<String, Any>()
+        propertyMap["query_content"] = queryContent
+        propertyMap["result_count"] = resultCount
+        return RudderProperty().putValue(propertyMap)
+    }
+}
+
 enum class ElementType(val value: String) {
     BUTTON("BUTTON"),
     TEXT("TEXT"),

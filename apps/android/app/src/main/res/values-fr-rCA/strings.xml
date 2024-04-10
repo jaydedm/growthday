@@ -62,4 +62,10 @@
   <string name="welcome_card_2_description">Outils numériques faciles à utiliser pour la journalisation, l’établissement d’objectifs et le suivi des habitudes</string>
   <string name="welcome_card_3_title">Cours en direct chaque semaine</string>
   <string name="welcome_card_3_description">Joignez-vous à des cours en direct et à la demande d’experts en bien-être célèbres, de mentors d’affaires et de coachs de vie pour rester motivé et en croissance</string>
+    <string name="hello_striver">Bonjour, Striver!</string>
+  <string name="search_topics_or_teachers">Rechercher des sujets ou des enseignants</string>
+  <string name="no_results_found">Nous n\'avons pas trouvé de résultats pour : %1$s</string>
+  <string name="please_try_searching_again">S\'il vous plaît essayez de chercher à nouveau.</string>
+  <string name="courses">Cours</string>
+  <string name="replays">Rediffusions</string>
 </resources>

@@ -54,6 +54,7 @@ import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
 import kotlinx.coroutines.launch
+import org.jetbrains.annotations.NonNls
 
 @Composable
 fun WelcomeScreen() {
@@ -100,7 +101,7 @@ private fun WelcomeCarousel() {
     )
 
     LaunchedEffect(pagerState.settledPage) {
-        val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
+        @NonNls val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
         AnalyticsService.track(
             ElementVisible(
                 elementId = elementId,
@@ -115,7 +116,7 @@ private fun WelcomeCarousel() {
 
     LaunchedEffect(pagerState.targetPage) {
         if (pagerState.targetPage != pagerState.currentPage) {
-            val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
+            @NonNls val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
             AnalyticsService.track(
                 Scroll(
                     elementId = elementId,
