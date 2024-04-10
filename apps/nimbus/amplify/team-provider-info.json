@@ -41,7 +41,7 @@
       },
       "storage": {
         "nimbus089fd824": {
-          "bucketName": "amplify-nimbus-michaeldev-224100-deployment",
+          "bucketName": "cdn-cdnbucket-zcvf5a66e9ej",
           "region": "us-east-1"
         }
       }
@@ -148,55 +148,6 @@
       }
     }
   },
-  "chrisdev": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-nimbus-chrisdev-110442-authRole",
-      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-chrisdev-110442-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-chrisdev-110442-authRole",
-      "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-nimbus-chrisdev-110442-deployment",
-      "UnauthRoleName": "amplify-nimbus-chrisdev-110442-unauthRole",
-      "StackName": "amplify-nimbus-chrisdev-110442",
-      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-chrisdev-110442/41ba2b40-d71c-11ee-936d-0e2f96bac293",
-      "AmplifyAppId": "d36if3snfitqwc",
-      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-chrisdev-110442-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
-    },
-    "categories": {
-      "auth": {
-        "nimbus62bd805062bd8050": {},
-        "userPoolGroups": {}
-      },
-      "function": {
-        "nimbus62bd805062bd8050PreSignup": {
-          "deploymentBucketName": "amplify-nimbus-chrisdev-110442-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-714550594f784d727076-build.zip",
-          "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
-          "keycloakAdminClientId": "cognito-migration-admin-client",
-          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
-          "keycloakRealm": "GrowthDayRealm",
-          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
-        },
-        "nimbus62bd805062bd8050UserMigration": {
-          "keycloakAdminClientId": "cognito-migration-admin-client",
-          "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
-          "keycloakClientId": "cognito-migration-client",
-          "keycloakClientSecret": "7223aede-795b-46a1-b040-caf7704f5cac",
-          "keycloakRealm": "GrowthDayRealm",
-          "keycloakUrl": "https://auth.dev.gday-stack.com/auth"
-        },
-        "nimbus858ff4b1GetPlaybackContent": {}
-      },
-      "storage": {
-        "nimbus089fd824": {
-          "bucketName": "cdn-cdnbucket-zcvf5a66e9ej",
-          "region": "us-east-1"
-        }
-      },
-      "api": {
-        "nimbus": {}
-      }
-    }
-  },
   "nealdev": {
     "awscloudformation": {
       "AuthRoleName": "amplify-nimbus-nealdev-184312-authRole",
@@ -275,7 +226,7 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-7434684d322b33443568-build.zip",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-74776532643333586974-build.zip",
           "recaptchaSecret": "6Le5aOoiAAAAAPWcDJwRq2gB2PNxYCavO9BPy_Kw",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "9b00314a-4848-4ca1-a77e-1a6140fcbd18",
@@ -290,10 +241,17 @@
           "keycloakRealm": "GrowthDayRealm",
           "keycloakUrl": "https://auth.dev.gday-stack.com/auth",
           "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-7330734e4e6d5249444b-build.zip"
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-61752b622b724c376272-build.zip"
         },
-        "nimbusf3024906UpdateCognitoUser": {},
-        "nimbus62bd805062bd8050": {}
+        "nimbusf3024906UpdateCognitoUser": {
+          "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
+          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-6f32556a6b43705a6d38-build.zip"
+        },
+        "nimbus62bd805062bd8050": {},
+        "nimbus858ff4b1GetPlaybackContent": {
+          "deploymentBucketName": "amplify-nimbus-dev-155215-deployment",
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-58624f415535415a6668-build.zip"
+        }
       },
       "api": {
         "nimbus": {}

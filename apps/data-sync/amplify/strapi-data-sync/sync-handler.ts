@@ -165,6 +165,7 @@ export class SyncHandler {
 
   async upsert(rawEntryInput: any, extraProps: any = {}) {
     const rawEntry = this.transformRawEntry(rawEntryInput);
+    console.log(`a peep at the rawEntry: ${rawEntry}`)
     const transformedEntry = {
       ...this.transform(rawEntry),
       ...extraProps,
@@ -175,6 +176,7 @@ export class SyncHandler {
         ? this.update(rawEntry, { existingEntry, transformedEntry })
         : this.create(rawEntry, { transformedEntry });
     } catch (error) {
+      console.log(`failed to update existing entry: ${error}`)
       return undefined;
     }
   }
