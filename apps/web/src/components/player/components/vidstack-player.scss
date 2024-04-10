@@ -11,7 +11,7 @@
   }
 }
 .vds-video-layout {
-  --media-brand: var(--mui-palette-secondary-main);
+  --media-brand: var(--mui-palette-primary-main);
   --media-slider-thumb-bg: var(--media-brand);
   --media-slider-thumb-border: 1px solid var(--media-brand);
   .vds-controls {
@@ -92,7 +92,7 @@
 }
 
 .vds-audio-layout {
-  --audio-bg: var(--mui-palette-secondary-main);
+  --audio-bg: var(--mui-palette-primary-main);
 }
 
 [data-media-player][data-layout='video'],

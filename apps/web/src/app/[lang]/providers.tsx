@@ -63,10 +63,7 @@ export function Providers({
       <I18nProvider {...i18nSetupData}>
         <SWRConfig
           value={{
-            revalidateOnMount: false,
             revalidateOnFocus: false,
-            revalidateIfStale: false,
-            revalidateOnReconnect: false,
           }}
         >
           <AppRouterCacheProvider>

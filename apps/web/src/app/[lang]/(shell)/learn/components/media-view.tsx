@@ -1,11 +1,9 @@
-import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
 import { AssetType, ImageType } from '@/API';
+import { MediaPlayback } from './media-playback';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { Player } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
-import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { Trans } from '@lingui/macro';
-import { GetMediaData, GetMediaItem, PlaybackMedia } from '../types';
+import { GetMediaData, GetMediaItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Markdown } from '@/components/markdown';
 import Card from '@mui/material/Card';
@@ -13,7 +11,6 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { BackLink } from '@/components/back-link';
-import { GetPlaybackMediaQuery } from '../graphql/get-playback-media-query.generated';
 
 export type MediaViewProps = {
   parentMedia?: GetMediaData;
@@ -35,22 +32,6 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
     (item) => item?.assetType && item?.assetType === AssetType.PdfUrl
   );
 
-  let playbackMedia: PlaybackMedia | undefined;
-
-  const isSignedIn = getIsSignedInServer();
-
-  if (mediaContent && isSignedIn) {
-    const { data } = await graphqlServerClient().graphql({
-      query: GetPlaybackMediaQuery,
-      variables: {
-        input: mediaContent,
-      },
-    });
-    if (data.getPlaybackMedia) {
-      playbackMedia = data.getPlaybackMedia;
-    }
-  }
-
   return (
     <PageLayout>
       <Stack spacing={2} direction="column">
@@ -63,17 +44,17 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
           </Typography>
         )}
         <Card>
-          {isSignedIn && playbackMedia && mediaContent?.assetType && (
+          {mediaContent?.assetType && mediaContent?.locator && (
             <AspectRatio>
               <RestrictAuthenticated
                 buttonText={
                   <Trans id="restrict.loginToWatch">Login to watch</Trans>
                 }
               >
-                <Player
-                  {...(playbackMedia as any)}
-                  poster={playbackMedia.poster || thumbnailImage?.url}
+                <MediaPlayback
+                  poster={thumbnailImage?.url}
                   assetType={mediaContent.assetType}
+                  locator={mediaContent.locator}
                 />
               </RestrictAuthenticated>
             </AspectRatio>

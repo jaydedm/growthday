@@ -20,11 +20,12 @@ import {
 import { Poster } from '@vidstack/react';
 import { DefaultVideoLayoutProps } from '@vidstack/react/player/layouts/default';
 
-export type VidstackPlayerProps = Partial<MediaPlayerProps> & {
+export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   poster?: string;
   thumbnails?: string;
   tracks?: TrackProps[];
   smallLayoutWhen?: boolean | MediaPlayerQuery;
+  playerRef?: MediaPlayerProps['ref'];
 };
 
 /**
@@ -49,6 +50,7 @@ export function VidstackPlayer({
   thumbnails,
   tracks,
   smallLayoutWhen,
+  playerRef,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -66,7 +68,7 @@ export function VidstackPlayer({
   };
 
   return (
-    <MediaPlayer src="" {...props}>
+    <MediaPlayer src="" {...props} ref={playerRef}>
       <MediaProvider />
       {props.poster && (
         <Poster className="vds-poster" src={props.poster} alt="" />

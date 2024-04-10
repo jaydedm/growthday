@@ -23,7 +23,7 @@ export function InfiniteLoader({
         loadMore?.();
       }
     },
-    1000,
+    200,
     {
       debounceOnServer: false,
     }

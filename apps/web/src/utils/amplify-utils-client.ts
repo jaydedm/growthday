@@ -2,7 +2,7 @@
 
 import { authStore } from '@/stores/auth-store';
 import { encodeBase64 } from '@/utils/base64';
-import { generateClient } from '@aws-amplify/api';
+import { generateClient, GraphQLResult } from '@aws-amplify/api';
 import type {
   GeneratedSubscription,
   GraphQLOptionsV6,
@@ -16,7 +16,7 @@ import useSWRSubscription from 'swr/subscription';
 import useSWRInfinite from 'swr/infinite';
 
 function useGraphqlClient(type: string, query: any) {
-  if (query.toString().startsWith('query')) {
+  if (query.toString().startsWith(type)) {
     throw new Error(`Expecting input.query to be a GraphQL ${type} string`);
   }
   const isSignedIn = authStore.useTracked.isSignedIn();
@@ -68,20 +68,20 @@ export function useGraphqlInfiniteQuery<
         return initialData;
       }
 
-      const result = await client.graphql({
+      const result = (await client.graphql({
         ...options,
-        variables: { ...(options.variables ?? {}), nextToken } as any,
-      });
-      const errors = (result as any)?.errors;
+        variables: { ...(options.variables ?? {}), nextToken },
+      })) as GraphQLResult;
+      const errors = result.errors;
       if (errors?.length) {
         throw errors;
       }
-      const data = (result as any)?.data;
+      const data = result.data as any;
       if (data) {
         const objectKey = dataKey || Object.keys(data)[0];
         return data[objectKey];
       }
-      return result;
+      return result.data;
     },
     {
       fallbackData: [initialData],
@@ -129,13 +129,12 @@ export function useGraphqlQuery<
     GraphQLResponseV6<FALLBACK_TYPES, TYPED_GQL_STRING>,
     AmplifyErrorParams[]
   >(key, async () => {
-    const result: GraphQLResponseV6<FALLBACK_TYPES, TYPED_GQL_STRING> =
-      await client.graphql<FALLBACK_TYPES, TYPED_GQL_STRING>(options);
-    const errors = (result as any)?.errors;
+    const result = (await client.graphql(options)) as GraphQLResult;
+    const errors = result?.errors;
     if (errors?.length) {
       throw errors;
     }
-    return result;
+    return result.data as any;
   });
 }
 
@@ -157,16 +156,15 @@ export function useGraphqlMutation<
         arg: GraphQLOptionsV6<FALLBACK_TYPES, TYPED_GQL_STRING>['variables'];
       }
     ) => {
-      const result: GraphQLResponseV6<FALLBACK_TYPES, TYPED_GQL_STRING> =
-        await client.graphql<FALLBACK_TYPES, TYPED_GQL_STRING>({
-          ...options,
-          variables,
-        });
-      const errors = (result as any)?.errors;
+      const result = (await client.graphql<FALLBACK_TYPES, TYPED_GQL_STRING>({
+        ...options,
+        variables,
+      })) as GraphQLResult;
+      const errors = result?.errors;
       if (errors) {
         throw errors;
       }
-      return result;
+      return result?.data as any;
     }
   );
 }
