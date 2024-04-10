@@ -1,26 +1,30 @@
-import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
-import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import {
+  GetMedia,
+  GetMediaQueryVariables,
+} from '../../graphql/get-media.generated';
+import {
+  fetchGraphqlQuery,
+  getServerQueryClient,
+  prefetchGraphqlQuery,
+} from '@/utils/react-query-server';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
-import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import { notFound } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
-import { GetReplayQuery } from '../../graphql/get-replay-query.generated';
 import { ListNotes } from '../../graphql/list-notes.generated';
-import { getQueryClient } from '@/utils/get-query-client';
 
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const replaySlugId = props.params.slug;
-  const queryClient = getQueryClient();
 
-  const { data: replayData } = await graphqlServerClient().graphql({
-    query: GetReplayQuery,
-    variables: {
-      slugId: replaySlugId,
-      isSignedIn: getIsSignedInServer(),
-    },
-  });
+  const variables: GetMediaQueryVariables = {
+    slugId: replaySlugId,
+    withRelationships: false,
+    mediaType: 'REPLAY',
+  };
+
+  const replayData = await fetchGraphqlQuery(GetMedia, variables);
 
   const replay = replayData.searchMedia?.items[0];
 
@@ -28,21 +32,10 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
     return notFound();
   }
 
-  await queryClient.prefetchQuery({
-    queryKey: ['notes'],
-    queryFn: async () => {
-      const response = await graphqlServerClient().graphql({
-        query: ListNotes,
-        variables: { mediaId: replay.id }
-      });
-      const notes = response?.data.listNotes?.items;
-      if (!notes) return [];
-      return notes;
-    },
-  });
+  await prefetchGraphqlQuery(ListNotes, { mediaId: replay.id });
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout open drawerContent={<MediaSidebar media={replay} />}>
         <MediaView media={replay} />
       </DrawerLayout>

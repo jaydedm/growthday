@@ -1,45 +1,42 @@
-import { graphqlServerClient } from '@/utils/amplify-utils-server';
-import type {
-  GeneratedQuery,
-  GraphQLOptionsV6,
-} from '@aws-amplify/api-graphql';
+import {
+  getServerQueryClient,
+  prefetchGraphqlInfiniteQuery,
+} from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
 import {
-  ListMediaQuery,
-  ListMediaQueryQuery,
-  ListMediaQueryQueryVariables,
-} from '../graphql/list-media-query.generated';
+  SearchMedia,
+  SearchMediaQueryVariables,
+} from '../graphql/search-media.generated';
 
-const graphqlOptions: GraphQLOptionsV6<
-  unknown,
-  GeneratedQuery<ListMediaQueryQueryVariables, ListMediaQueryQuery>
-> = {
-  query: ListMediaQuery,
-  variables: {
-    includeCourses: false,
-    includeReplays: true,
+const variables: SearchMediaQueryVariables = {
+  filter: {
+    mediaType: { eq: 'COURSE' },
   },
 };
 
-export default async function ReplaysPage() {
-  const { data } = await graphqlServerClient().graphql(graphqlOptions);
+const dataKey = 'searchMedia';
 
-  const { replays } = data ?? {};
+export default async function ReplaysPage() {
+  await prefetchGraphqlInfiniteQuery(dataKey, SearchMedia, variables);
 
   return (
-    <MediaLayout
-      title={<Trans id="learn.replayTitle">Replays</Trans>}
-      initialData={replays}
-      infiniteScrollOptions={{ ...graphqlOptions, dataKey: 'replays' }}
-      emptyState={{
-        title: <Trans id="replays.emptyStateTitle">No replays found</Trans>,
-        subtitle: (
-          <Trans id="replays.emptyStateSubtitle">
-            Browse from our popular topics and courses below
-          </Trans>
-        ),
-      }}
-    />
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+      <MediaLayout
+        title={<Trans id="learn.replayTitle">Replays</Trans>}
+        dataKey={dataKey}
+        query={SearchMedia}
+        variables={variables}
+        emptyState={{
+          title: <Trans id="replays.emptyStateTitle">No replays found</Trans>,
+          subtitle: (
+            <Trans id="replays.emptyStateSubtitle">
+              Browse from our popular topics and courses below
+            </Trans>
+          ),
+        }}
+      />
+    </HydrationBoundary>
   );
 }

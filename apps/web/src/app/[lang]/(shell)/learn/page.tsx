@@ -1,34 +1,35 @@
 import { PageLayout } from '@/components/layouts/page-layout';
+import { fetchGraphqlQuery } from '@/utils/react-query-server';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './components/media-carousel';
-import { ListMediaQuery } from './graphql/list-media-query.generated';
-import { graphqlServerClient } from '@/utils/amplify-utils-server';
+import { SearchMedia } from './graphql/search-media.generated';
 import { Trans } from '@lingui/macro';
 
 export default async function LearnPage() {
-
-  const { data } = await graphqlServerClient().graphql({
-    query: ListMediaQuery,
-    variables: {
-      includeCourses: true,
-      includeReplays: true,
-    },
-  });
-
-  const { courses, replays } = data ?? {};
-
+  const [courses, replays] = await Promise.all([
+    fetchGraphqlQuery(SearchMedia, {
+      filter: {
+        mediaType: { eq: 'COURSE' },
+      },
+    }),
+    fetchGraphqlQuery(SearchMedia, {
+      filter: {
+        mediaType: { eq: 'REPLAY' },
+      },
+    }),
+  ]);
   return (
     <PageLayout>
       <Stack spacing={4} direction="column">
         <MediaCarousel
           path="/learn/courses"
           title={<Trans id="learn.courseTitle">Courses</Trans>}
-          media={courses}
+          media={courses?.searchMedia}
         />
         <MediaCarousel
           path="/learn/replays"
           title={<Trans id="learn.replayTitle">Replays</Trans>}
-          media={replays}
+          media={replays?.searchMedia}
         />
       </Stack>
     </PageLayout>

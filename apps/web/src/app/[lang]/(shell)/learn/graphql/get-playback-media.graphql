@@ -1,4 +1,4 @@
-query GetPlaybackMediaQuery($input: ModelPlaybackMediaInput!) {
+query GetPlaybackMedia($input: ModelPlaybackMediaInput!) {
   getPlaybackMedia(input: $input) {
     poster
     src

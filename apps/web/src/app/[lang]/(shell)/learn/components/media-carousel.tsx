@@ -1,3 +1,4 @@
+import { compact } from '@/utils/compact';
 import { MediaCard } from './media-card';
 import { ListMediaData } from '../types';
 import { Carousel } from '@/components/carousel';
@@ -11,10 +12,13 @@ import { ReactElement } from 'react';
 export type MediaCarouselProps = {
   path: string;
   title: ReactElement;
-  media: ListMediaData;
+  media?: ListMediaData | null;
 };
 
 export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
+  if (!media) {
+    return null;
+  }
   return (
     <Stack position="relative" spacing={2} direction="column">
       <Typography variant="h5">{title}</Typography>
@@ -29,13 +33,10 @@ export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
         <Trans id="learn.viewAll">View All</Trans>
       </Link>
       <Carousel>
-        {media?.items.map((media) => {
-          if (!media) {
-            return null;
-          }
+        {compact(media?.items).map((item) => {
           return (
-            <Box key={media.id} p={1}>
-              <MediaCard media={media} />
+            <Box key={item.id} p={1}>
+              <MediaCard media={item} />
             </Box>
           );
         })}

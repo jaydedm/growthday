@@ -3,7 +3,7 @@ import { Translate } from '@aws-sdk/client-translate';
 import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 import * as fs from 'fs';
 import * as path from 'path';
-import { flatten, unflatten } from 'flat';
+import { flatten, transform as unflatten } from 'dottie';
 import { AWS_REGION } from './aws-env';
 
 const credentials = fromNodeProviderChain();

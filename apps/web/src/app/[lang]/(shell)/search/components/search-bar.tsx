@@ -2,12 +2,7 @@ import brendonAI from '@/assets/icons/brendon-ai.webp';
 import { absoluteFill } from '@/utils/styles';
 import { useLingui } from '@lingui/react';
 import { ChevronLeft, SearchOutlined } from '@mui/icons-material';
-import {
-  ClickAwayListener,
-  TextFieldProps,
-  Theme,
-  useMediaQuery,
-} from '@mui/material';
+import { TextFieldProps, Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
@@ -19,7 +14,7 @@ import InputAdornment, {
 } from '@mui/material/InputAdornment';
 import { svgIconClasses } from '@mui/material/SvgIcon';
 import SearchIcon from '@mui/icons-material/Search';
-import Image from "next/legacy/image";
+import Image from 'next/legacy/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { KeyboardEvent, useState } from 'react';
 

@@ -1,18 +1,19 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
+import { compact } from '@/utils/compact';
 import { styled } from '@mui/material/styles';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { TreeItem, treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { SyntheticEvent, useMemo } from 'react';
-import { GetMediaData, GetMediaItem } from '../types';
+import { GetMediaParentItem, GetMediaItem } from '../types';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 
 export type MediaOutlineProps = {
-  parentMedia: GetMediaData;
+  parentMedia: GetMediaParentItem;
   media: GetMediaItem;
 };
 
@@ -59,19 +60,7 @@ const StyledTreeItemMedia = styled(TreeItem, {
   },
 }));
 
-function renderMediaItem(
-  media: NonNullable<
-    NonNullable<
-      NonNullable<
-        NonNullable<
-          NonNullable<
-            NonNullable<GetMediaData['childRelationships']>['medias']
-          >['items'][0]
-        >['childRelationships']
-      >['medias']
-    >['items'][0]
-  >
-) {
+function renderMediaItem(media: GetMediaItem) {
   const isSignedIn = authStore.get.isSignedIn();
   const isTextCourse = !media.playbackContents?.items.length;
   return (
@@ -91,29 +80,30 @@ function renderMediaItem(
   );
 }
 
-function renderTreeItems(media: GetMediaData) {
-  return media?.childRelationships?.medias?.items.map((item) =>
-    item ? (
-      item.childRelationships?.medias?.items.length ? (
-        <StyledTreeItemWithChild
-          key={item.id}
-          itemId={`parent#${item.id}`}
-          label={item.title}
-        >
-          {renderTreeItems(item)}
-        </StyledTreeItemWithChild>
-      ) : (
-        renderMediaItem(item)
-      )
-    ) : null
-  );
+function renderTreeItems(
+  items: Array<GetMediaParentItem | null | undefined> | null | undefined
+) {
+  return compact(items).map((item) => {
+    const childItems = compact(item.childRelationships?.medias?.items);
+    return childItems.length ? (
+      <StyledTreeItemWithChild
+        key={item.id}
+        itemId={`parent#${item.id}`}
+        label={item.title}
+      >
+        {renderTreeItems(childItems)}
+      </StyledTreeItemWithChild>
+    ) : (
+      renderMediaItem(item)
+    );
+  });
 }
 
 export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { slug = [] } = useParams<{ slug: string[] }>();
-  const selectedSlug = slug[1];
+  const { slug = [] } = useParams<{ slug: string[] | string }>();
+  const selectedSlug = Array.isArray(slug) ? slug[1] : slug;
 
   const onFocus = (_: SyntheticEvent | null, itemId: string) => {
     if (itemId.startsWith('media')) {
@@ -149,7 +139,7 @@ export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
       defaultExpandedItems={defaultExpandedItems}
       defaultSelectedItems={`media#${selectedSlug}`}
     >
-      {renderTreeItems(parentMedia)}
+      {renderTreeItems(parentMedia.childRelationships?.medias?.items)}
     </SimpleTreeView>
   );
 }

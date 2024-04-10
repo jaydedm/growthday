@@ -3,9 +3,9 @@
 import { AssetType } from '@/API';
 import { MediaPlayerInstance } from '@vidstack/react';
 import { useRef } from 'react';
-import { GetPlaybackMediaQuery } from '../graphql/get-playback-media-query.generated';
+import { GetPlaybackMedia } from '../graphql/get-playback-media.generated';
 import { Player, PlayerProps } from '@/components/player';
-import { useGraphqlQuery } from '@/utils/amplify-utils-client';
+import { useGraphqlQuery } from '@/utils/react-query-client';
 
 export type MediaPlaybackProps = {
   assetType: AssetType;
@@ -20,13 +20,10 @@ export function MediaPlayback({
 }: MediaPlaybackProps) {
   const playerRef = useRef<MediaPlayerInstance>(null);
 
-  const { data } = useGraphqlQuery({
-    query: GetPlaybackMediaQuery,
-    variables: {
-      input: {
-        assetType,
-        locator,
-      },
+  const { data } = useGraphqlQuery(GetPlaybackMedia, {
+    input: {
+      assetType,
+      locator,
     },
   });
 

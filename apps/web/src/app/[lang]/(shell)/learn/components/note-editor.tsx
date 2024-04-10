@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, MouseEvent } from 'react';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { useTheme } from '@mui/material';
@@ -15,26 +15,34 @@ import VideoCamIcon from '@mui/icons-material/VideocamOutlined';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
 import 'react-quill/dist/quill.snow.css';
-import { GetMediaItem } from '../types';
+import { GetMediaItem, ListNoteItem } from '../types';
 import { Markdown } from '@/components/markdown';
-import { Note } from '@/API';
-import { useNote } from '../api/use-note';
+import {
+  useCreateNoteMutation,
+  useUpdateNoteMutation,
+  useDeleteNoteMutation,
+} from '../api/notes';
 
 export type NoteEditorProps = {
   media: GetMediaItem;
   theme?: 'bubble' | 'snow';
-  note?: Note;
+  note?: ListNoteItem;
   mode?: 'view' | 'edit';
-}
+};
 
 const DarkModeBox = styled(Box)(({ theme }) => ({
   '& .ql-editor.ql-blank:before': {
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
   },
-  borderColor: theme.palette.grey[50]
+  borderColor: theme.palette.grey[50],
 }));
 
-export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteEditorProps) {
+export function NoteEditor({
+  media,
+  note,
+  theme = 'snow',
+  mode = 'edit',
+}: NoteEditorProps) {
   const [isEditing, setIsEditing] = useState(mode === 'edit');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const mui = useTheme();
@@ -43,13 +51,19 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const { createNoteMutation, updateNoteMutation, deleteNoteMutation } = useNote();
+  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(media.id);
+  const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(media.id);
+  const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(media.id);
 
   const saveNewNote = async () => {
     const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
     const video = document.getElementsByTagName('video')[0];
-    const mediaTime = video ? Math.floor(video.currentTime) as number : 0;
-    await createNoteMutation.mutateAsync({ noteMediaId: media.id, content, mediaTime });
+    const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
+    await createNoteMutation({
+      noteMediaId: media.id,
+      content,
+      mediaTime,
+    });
     editorRef.current!.getEditor().setContents(editorContentDefault as any);
   };
 
@@ -57,30 +71,37 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
     try {
       const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
       const video = document.getElementsByTagName('video')[0];
-      const mediaTime = video ? Math.floor(video.currentTime) as number : 0;
-      await updateNoteMutation.mutateAsync({ id: note!.id, content, mediaTime });
+      const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
+      await updateNoteMutation({
+        id: note!.id,
+        content,
+        mediaTime,
+      });
       setIsEditing(false);
     } catch (e) {
       console.log(e);
-    } 
-  }
+    }
+  };
 
   const deleteNote = async () => {
     try {
-      await deleteNoteMutation.mutateAsync({ id: note!.id });
       setAnchorEl(null);
+      await deleteNoteMutation({ id: note!.id });
     } catch (e) {
       console.log(e);
-    } 
-  }
+    }
+  };
 
-  const toTwoDigits = (val: number) => (val)
-    .toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false });
+  const toTwoDigits = (val: number) =>
+    val.toLocaleString('en-US', {
+      minimumIntegerDigits: 2,
+      useGrouping: false,
+    });
 
   const displayTime = (sec: number) => {
-    var h = toTwoDigits(Math.floor(sec / 3600));
-    var m = toTwoDigits(Math.floor(sec % 3600 / 60));
-    var s = toTwoDigits(Math.floor(sec % 3600 % 60));
+    const h = toTwoDigits(Math.floor(sec / 3600));
+    const m = toTwoDigits(Math.floor((sec % 3600) / 60));
+    const s = toTwoDigits(Math.floor((sec % 3600) % 60));
     return `${h}:${m}:${s}`;
   };
 
@@ -96,7 +117,7 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
             borderRadius: '5px',
             '& .ql-editor': {
               minHeight: '120px',
-              fontSize: '16px'
+              fontSize: '16px',
             },
           }}
         >
@@ -109,14 +130,18 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
             placeholder={i18n.t('note-editor.placeholder')}
             modules={{
               toolbar: {
-                container: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link']],
-              }
+                container: [
+                  ['bold', 'italic', 'underline'],
+                  [{ list: 'ordered' }, { list: 'bullet' }],
+                  ['link'],
+                ],
+              },
             }}
           />
           <Box sx={{ position: 'absolute', bottom: '30px', right: '15px' }}>
-            {
-              editorRef.current &&
-              editorRef.current?.unprivilegedEditor?.getHTML() !== editorContentDefault && (
+            {editorRef.current &&
+              editorRef.current?.unprivilegedEditor?.getHTML() !==
+                editorContentDefault && (
                 <Button
                   variant="contained"
                   size="small"
@@ -128,8 +153,7 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
                     <Trans id="note-editor.save">Save</Trans>
                   )}
                 </Button>
-              )
-            }
+              )}
             {note && (
               <Button
                 variant="text"
@@ -146,7 +170,14 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
       )}
       {!isEditing && note && (
         <Box>
-          <Box sx={{ display: 'flex', flexDirection: 'row', width: '100%', justifyContent: 'space-between' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              width: '100%',
+              justifyContent: 'space-between',
+            }}
+          >
             <Button
               variant="text"
               onClick={() => {
@@ -163,7 +194,7 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
 
             <IconButton
               size="small"
-              onClick={(event: React.MouseEvent<HTMLElement>) => {
+              onClick={(event: MouseEvent<HTMLElement>) => {
                 setAnchorEl(event.currentTarget);
               }}
             >
@@ -201,5 +232,5 @@ export function NoteEditor({ media, note, theme = 'snow', mode = 'edit' }: NoteE
         </Box>
       )}
     </>
-  )
+  );
 }

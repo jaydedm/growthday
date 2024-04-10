@@ -8,16 +8,16 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-import { GetMediaData, GetMediaItem } from '../types';
+import { GetMediaParentItem, GetMediaItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 
 const MediaNotes = dynamic(() => import('./media-notes'), {
-  ssr: false
-})
+  ssr: false,
+});
 
 export type MediaSidebarProps = {
-  parentMedia?: GetMediaData;
+  parentMedia?: GetMediaParentItem;
   media: GetMediaItem;
 };
 
@@ -48,7 +48,7 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
           position: 'sticky',
           top: 0,
           backgroundColor: 'background.paper',
-          zIndex: 1
+          zIndex: 1,
         }}
       >
         <TabList onChange={handleChange}>

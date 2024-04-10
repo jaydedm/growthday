@@ -3,7 +3,7 @@ import { MediaPlayback } from './media-playback';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { Trans } from '@lingui/macro';
-import { GetMediaData, GetMediaItem } from '../types';
+import { GetMediaParentItem, GetMediaItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Markdown } from '@/components/markdown';
 import Card from '@mui/material/Card';
@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography';
 import { BackLink } from '@/components/back-link';
 
 export type MediaViewProps = {
-  parentMedia?: GetMediaData;
+  parentMedia?: GetMediaParentItem;
   media: GetMediaItem;
 };
 

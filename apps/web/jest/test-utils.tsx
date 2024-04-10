@@ -2,7 +2,7 @@ import { I18nProvider } from '@/i18n';
 import { i18nConfig } from '@/i18n/config';
 import { theme } from '@/utils/theme';
 import { Messages } from '@lingui/core';
-import { flatten } from 'flat';
+import { flatten } from 'dottie';
 import { ReactNode } from 'react';
 import {
   queryByAttribute,

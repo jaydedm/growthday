@@ -1,0 +1,22 @@
+query SearchMedia(
+  $limit: Int = 16
+  $nextToken: String
+  $filter: SearchableMediaFilterInput
+) {
+  searchMedia(limit: $limit, filter: $filter, nextToken: $nextToken) {
+    items {
+      id
+      slugId
+      title
+      description
+      mediaType
+      images(filter: { imageType: { eq: BACKGROUND } }) {
+        items {
+          imageType
+          url
+        }
+      }
+    }
+    nextToken
+  }
+}

@@ -1,5 +1,5 @@
 import { CatalogFormatter, MessageType } from '@lingui/conf';
-import { flatten, unflatten } from 'flat';
+import { flatten, transform as unflatten } from 'dottie';
 
 type CatalogDictionary = {
   [key: string]: string | CatalogDictionary;

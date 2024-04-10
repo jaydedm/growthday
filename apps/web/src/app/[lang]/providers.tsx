@@ -17,9 +17,8 @@ import config from '@/amplifyconfiguration.json';
 import AppSnackbar from '@/components/app-snackbar';
 import { InitializeRudderstack } from '@/utils/initialize-rudderstack';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
-import { SWRConfig } from 'swr';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { getQueryClient } from '@/utils/get-query-client';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { getQueryClient } from '@/utils/react-query-client';
 
 Amplify.configure(config, { ssr: true });
 
@@ -44,7 +43,7 @@ export function Providers({
 }: ProvidersProps) {
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
-  
+
   appStore.set.colorModeState(colorMode);
   authStore.set.userState(user);
   authStore.set.setupClientHubListener();
@@ -61,21 +60,15 @@ export function Providers({
       <InitializeDataDog />
       <InitializeRudderstack />
       <I18nProvider {...i18nSetupData}>
-        <SWRConfig
-          value={{
-            revalidateOnFocus: false,
-          }}
-        >
-          <AppRouterCacheProvider>
-            <QueryClientProvider client={queryClient}>
-              <CssVarsProvider defaultMode={colorMode} theme={theme}>
-                <CssBaseline />
-                {children}
-                <AppSnackbar />
-              </CssVarsProvider>
-            </QueryClientProvider>
-          </AppRouterCacheProvider>
-        </SWRConfig>
+        <AppRouterCacheProvider>
+          <QueryClientProvider client={queryClient}>
+            <CssVarsProvider defaultMode={colorMode} theme={theme}>
+              <CssBaseline />
+              {children}
+              <AppSnackbar />
+            </CssVarsProvider>
+          </QueryClientProvider>
+        </AppRouterCacheProvider>
       </I18nProvider>
     </>
   );

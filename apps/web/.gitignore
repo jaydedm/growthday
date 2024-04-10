@@ -80,3 +80,5 @@ certificates
 amplify-backup
 **/*.generated.ts
 src/API.ts
+src/models
+*amplifyconfiguration*

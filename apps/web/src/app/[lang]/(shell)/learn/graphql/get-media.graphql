@@ -1,0 +1,76 @@
+query GetMedia(
+  $slugId: String!
+  $mediaType: String
+  $withRelationships: Boolean!
+) {
+  searchMedia(
+    limit: 1
+    filter: { slugId: { eq: $slugId }, mediaType: { eq: $mediaType } }
+  ) {
+    items {
+      id
+      slugId
+      mediaType
+      title
+      description
+      playbackContents @skip(if: $withRelationships) {
+        items {
+          locator
+          assetType
+        }
+      }
+      images @skip(if: $withRelationships) {
+        items {
+          imageType
+          url
+        }
+      }
+      childRelationships @include(if: $withRelationships) {
+        medias {
+          items {
+            id
+            slugId
+            mediaType
+            title
+            description
+            playbackContents {
+              items {
+                locator
+                assetType
+              }
+            }
+            images {
+              items {
+                imageType
+                url
+              }
+            }
+            childRelationships {
+              medias {
+                items {
+                  id
+                  slugId
+                  mediaType
+                  title
+                  description
+                  playbackContents {
+                    items {
+                      locator
+                      assetType
+                    }
+                  }
+                  images {
+                    items {
+                      imageType
+                      url
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
