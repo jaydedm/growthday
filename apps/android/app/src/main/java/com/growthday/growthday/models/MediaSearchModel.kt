@@ -62,6 +62,7 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
 
     suspend fun search(limit: Int? = 30, token: String? = null) {
         try {
+            status.postValue(MediaSearchStatus.LOADING_DATA)
             @NonNls val res = api.query(
                 SimpleGraphQLRequest<SearchQueryResponse>(
                     document,
@@ -74,25 +75,24 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
                     GsonVariablesSerializer()
                 )
             )
-
-            if (query.value.isBlank()) {
-                status.postValue(MediaSearchStatus.NO_QUERY)
-            } else if (res.data.searchMedia.items.isEmpty()) {
-                status.postValue(MediaSearchStatus.NO_RESULTS)
-            } else {
-                status.postValue(MediaSearchStatus.SUCCESS)
-                nextToken.postValue(res.data.searchMedia.nextToken)
-                total.postValue(res.data.searchMedia.total)
-                searchResults.postValue(res.data.searchMedia.items)
+            if (query.value.isNotBlank()) {
                 AnalyticsService.track(
                     Search(
-                        query.value,
+                        debouncedQuery.value,
                         res.data.searchMedia.total
                     )
                 )
+                if (res.data.searchMedia.items.isEmpty()) {
+                    status.postValue(MediaSearchStatus.NO_RESULTS)
+                } else {
+                    status.postValue(MediaSearchStatus.SUCCESS)
+                    nextToken.value = res.data.searchMedia.nextToken
+                    total.value = res.data.searchMedia.total
+                    searchResults.value = res.data.searchMedia.items
+                }
+            } else {
+                status.postValue(MediaSearchStatus.NO_QUERY)
             }
-
-
         } catch (e: ApiException) {
             Log.e(tag, e.toString())
         }
@@ -126,6 +126,9 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
 
     fun reset() {
         query.value = ""
+        debouncedQuery.value = ""
+        debounceJob.value = null
+        status.postValue(MediaSearchStatus.NO_QUERY)
         nextToken.postValue(null)
         total.postValue(null)
         searchResults.postValue(emptyList())
@@ -135,7 +138,8 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
 enum class MediaSearchStatus {
     NO_RESULTS,
     SUCCESS,
-    NO_QUERY
+    NO_QUERY,
+    LOADING_DATA
 }
 
 data class SearchMediaResponse(

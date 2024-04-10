@@ -19,12 +19,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -49,45 +53,57 @@ val LocalMediaSearchModel =
 @Composable
 fun SearchScreen() {
     val searchModel = MediaSearchModel()
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(color = MaterialTheme.colorScheme.background),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.TopCenter
     ) {
         CompositionLocalProvider(
             LocalMediaSearchModel provides searchModel,
         ) {
-            SearchFrom()
+            SearchForm()
         }
     }
 }
 
 @Composable
-fun SearchFrom() {
+fun SearchForm() {
     val searchModel = LocalMediaSearchModel.current
+    val focusRequester = remember { FocusRequester() }
     val query = searchModel.query
     val debouncedQuery = searchModel.debouncedQuery
     val debounceJob = searchModel.debounceJob
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(vertical = 10.dp)
+            .focusRequester(focusRequester)
             .testTag(Identifiers.Screens.Search.title),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TextField(
+            type = TextFieldType.Search,
             modifier = Modifier.textFieldDefault(),
-            type = TextFieldType.Default,
             value = searchModel.query.value,
             onValueChange = {
                 query.value = it
                 debounceJob.value?.cancel()
                 debounceJob.value = scope.launch {
-                    delay(300)
-                    debouncedQuery.value = query.value
-                    searchModel.search()
+                    if (it.isEmpty()) {
+                        searchModel.reset()
+                    } else {
+                        delay(300)
+                        debouncedQuery.value = query.value
+                        searchModel.search()
+                    }
                 }
             },
             label = { Text(text = stringResource(R.string.search_topics_or_teachers)) }
@@ -102,28 +118,38 @@ fun SearchResultList() {
     val searchModel = LocalMediaSearchModel.current
     val status = searchModel.status.observeAsState()
     val searchResultState = searchModel.searchResults.observeAsState()
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         when (status.value) {
-            MediaSearchStatus.NO_QUERY -> {}
-            MediaSearchStatus.NO_RESULTS -> {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
+            MediaSearchStatus.LOADING_DATA -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.TopCenter
                 ) {
-                    Text(
-                        text = stringResource(
-                            R.string.no_results_found,
-                            searchModel.query.value
+                    CircularProgressIndicator()
+                }
+            }
+
+            MediaSearchStatus.NO_RESULTS -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.TopCenter
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.no_results_found,
+                                searchModel.debouncedQuery.value
+                            )
                         )
-                    )
-                    Text(text = stringResource(R.string.please_try_searching_again))
+                        Text(text = stringResource(R.string.please_try_searching_again))
+                    }
                 }
             }
 
             MediaSearchStatus.SUCCESS ->
                 LazyColumn(
-                    // TODO: Fling sensitivity should be reduced; currently, it is very sensitive
-                    verticalArrangement = Arrangement.spacedBy(5.dp),
                     contentPadding = PaddingValues(horizontal = 16.dp),
                 ) {
                     searchResultState.value?.let { results ->

@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -43,6 +46,7 @@ fun TextField(
     val style = when (type) {
         TextFieldType.Numeric -> TextFieldStyles.numeric()
         TextFieldType.Password -> TextFieldStyles.password()
+        TextFieldType.Search -> TextFieldStyles.search(value, onValueChange)
         else -> TextFieldStyles.default()
     }
     OutlinedTextField(
@@ -64,6 +68,7 @@ fun TextField(
 enum class TextFieldType {
     Password,
     Numeric,
+    Search,
     Default
 }
 
@@ -137,10 +142,36 @@ private object TextFieldStyles {
         return TextFieldStyle(
             colors = default().colors,
             shape = default().shape,
-            singleLine = default().singleLine,
+            singleLine = true,
             keyboardOptions = KeyboardOptions.Default.copy(
                 keyboardType = KeyboardType.Number
             )
+        )
+    }
+
+    @Composable
+    fun search(value: String, onValueChange: (String) -> Unit): TextFieldStyle {
+        val keyboardController = LocalSoftwareKeyboardController.current
+        return TextFieldStyle(
+            colors = default().colors,
+            shape = default().shape,
+            singleLine = true,
+            trailingIcon = {
+                if (value.isNotEmpty()) {
+                    IconButton(
+                        onClick = {
+                            onValueChange("")
+                            keyboardController?.show()
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Close,
+                            contentDescription = "Clear text",
+                            tint = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+                }
+            }
         )
     }
 }
