@@ -213,11 +213,7 @@
     },
     "categories": {
       "storage": {
-        "appAssets": {},
-        "nimbus089fd824": {
-          "bucketName": "cdn-cdnbucket-zcvf5a66e9ej",
-          "region": "us-east-1"
-        }
+        "appAssets": {}
       },
       "auth": {
         "nimbus62bd805062bd8050": {},
@@ -279,7 +275,7 @@
       "function": {
         "nimbus62bd805062bd8050PreSignup": {
           "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-3246422b5232326a756b-build.zip",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-74776532643333586974-build.zip",
           "recaptchaSecret": "6Le2auoiAAAAALJkXjSdRT59B5ZcPgyMOiW9pMAg",
           "keycloakAdminClientId": "cognito-migration-admin-client",
           "keycloakAdminClientSecret": "22530c18-d571-4656-bb83-d7ec7a0d15aa",
@@ -292,13 +288,17 @@
           "keycloakClientId": "cognito-migration-client",
           "keycloakClientSecret": "e262011f-01d7-4294-a633-b1f85636b98e",
           "keycloakRealm": "GrowthDayRealm",
-          "keycloakUrl": "https://auth.growthday.com/auth"
-        }
-      },
-      "storage": {
-        "nimbus089fd824": {
-          "bucketName": "cdn-cdnbucket-dkkvl0eaqha1",
-          "region": "us-east-1"
+          "keycloakUrl": "https://auth.growthday.com/auth",
+          "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-61752b622b724c376272-build.zip"
+        },
+        "nimbus858ff4b1GetPlaybackContent": {
+          "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-58624f415535415a6668-build.zip"
+        },
+        "nimbusf3024906UpdateCognitoUser": {
+          "deploymentBucketName": "amplify-nimbus-prod-151252-deployment",
+          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-6f32556a6b43705a6d38-build.zip"
         }
       },
       "api": {

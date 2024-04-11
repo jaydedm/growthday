@@ -89,9 +89,9 @@
     aws-cdk-lib "~2.80.0"
 
 "@aws-amplify/graphql-transformer-interfaces@^3.5.0":
-  version "3.5.0"
-  resolved "https://registry.yarnpkg.com/@aws-amplify/graphql-transformer-interfaces/-/graphql-transformer-interfaces-3.5.0.tgz#9c6fea6f014439dcc04a0ad4053fd91490f93230"
-  integrity sha512-YIFC0b8hqBKBdYBzpJImQDezTPUeOh9WVE0uFv6JM0NZRP917YbdA1RSJDMT6VZTN38d2nDxfxjjbPXDVxu4YQ==
+  version "3.6.0"
+  resolved "https://registry.yarnpkg.com/@aws-amplify/graphql-transformer-interfaces/-/graphql-transformer-interfaces-3.6.0.tgz#c41b3141da010b7ea4c8d137aded0abb0692f074"
+  integrity sha512-j/Po/zoaFXPsDHB0mUul4bhVYIAlwA9omAggdKfdLUBV69cubFn9UngX9WQ6KxzqeDqduvLUIrGpwX7oD2Sp4Q==
   dependencies:
     graphql "^15.5.0"
 

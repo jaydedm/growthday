@@ -123,12 +123,159 @@
       "service": "Lambda"
     }
   },
-  "storage": {
-    "nimbus089fd824": {
-      "dependsOn": [],
-      "providerPlugin": "awscloudformation",
-      "service": "S3",
-      "serviceType": "imported"
+  "parameters": {
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakAdminClientId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakAdminClientSecret": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakRealm": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakUrl": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_recaptchaSecret": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050PreSignup"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakAdminClientId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakAdminClientSecret": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakClientId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakClientSecret": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakRealm": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakUrl": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus62bd805062bd8050UserMigration"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus858ff4b1GetPlaybackContent_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus858ff4b1GetPlaybackContent"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbus858ff4b1GetPlaybackContent_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbus858ff4b1GetPlaybackContent"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbusf3024906UpdateCognitoUser_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbusf3024906UpdateCognitoUser"
+        }
+      ]
+    },
+    "AMPLIFY_function_nimbusf3024906UpdateCognitoUser_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "nimbusf3024906UpdateCognitoUser"
+        }
+      ]
     }
-  }
+  },
+  "storage": {}
 }
