@@ -23,28 +23,28 @@ export class SyncHandler {
 
   async fetch(id: string) {
     try {
-      console.log(`[fetch ${this.modelName}] Fetching ID:`, id);
+      console.log(`[${this.modelName} fetch] Fetching ID:`, id);
       const response = (await runGraphqlQuery(this.queryForGet, { id }))[
         `get${this.modelName}`
       ];
-      console.log(`[fetch ${this.modelName}] Fetched:`, response);
+      console.log(`[${this.modelName} fetch] Fetched:`, response);
       return response;
     } catch (error) {
-      console.log(`[fetch ${this.modelName}] Error fetching:`, error);
+      console.error(`[${this.modelName} fetch] Error fetching:`, error);
       return undefined;
     }
   }
 
   async list(filter: any) {
     try {
-      console.log(`[list ${this.modelName}] Listing filters:`, filter);
+      console.log(`[${this.modelName} list] Listing filters:`, filter);
       const response = (await runGraphqlQuery(this.queryForList, { filter }))[
         `list${pluralize(this.modelName)}`
       ]["items"];
-      console.log(`[list ${this.modelName}] Listed:`, response);
+      console.log(`[${this.modelName} list] Listed:`, response);
       return response;
     } catch (error) {
-      console.log(`[list ${this.modelName}] Error listing:`, error);
+      console.error(`[${this.modelName} list] Error listing:`, error);
       return undefined;
     }
   }
@@ -57,6 +57,13 @@ export class SyncHandler {
       ? { ...rawEntryInput }
       : { ...this.transform(rawEntry) };
     const existingEntry = await this.fetch(transformedEntry.id);
+    console.log(`[${this.modelName} Starting delete]`, {
+      transformedEntry,
+      existingEntry,
+      rawEntry,
+      rawEntryInput,
+      ignoreTransform,
+    });
     try {
       await this.processHasOneRelations("delete", {
         existingEntry,
@@ -64,7 +71,7 @@ export class SyncHandler {
         transformedEntry,
       });
       console.log(
-        `[delete ${this.modelName}] Deleting entry:`,
+        `[${this.modelName} delete] Deleting entry:`,
         transformedEntry,
       );
       const response = (
@@ -72,7 +79,7 @@ export class SyncHandler {
           input: { id: transformedEntry.id },
         })
       )[`delete${this.modelName}`];
-      console.log(`[delete ${this.modelName}] Deleted:`, response);
+      console.log(`[${this.modelName} delete] Deleted:`, response);
       await this.processHasManyRelations("delete", {
         existingEntry,
         rawEntry,
@@ -87,7 +94,7 @@ export class SyncHandler {
       });
       return response;
     } catch (error) {
-      console.log(`[delete ${this.modelName}] Error deleting:`, error);
+      console.error(`[${this.modelName} delete] Error deleting:`, error);
       return undefined;
     }
   }
@@ -106,13 +113,13 @@ export class SyncHandler {
         transformedEntry,
       });
       console.log(
-        `[update ${this.modelName}] Updating entry:`,
+        `[${this.modelName} update] Updating entry:`,
         transformedEntry,
       );
       const response = (
         await runGraphqlQuery(this.queryForUpdate, { input: transformedEntry })
       )[`update${this.modelName}`];
-      console.log(`[update ${this.modelName}] Updated:`, response);
+      console.log(`[${this.modelName} update] Updated:`, response);
       await this.processHasManyRelations("update", {
         existingEntry,
         rawEntry,
@@ -127,7 +134,7 @@ export class SyncHandler {
       });
       return response;
     } catch (error) {
-      console.log(`[update ${this.modelName}] Error updating:`, error);
+      console.error(`[${this.modelName} update] Error updating:`, error);
       return undefined;
     }
   }
@@ -139,13 +146,13 @@ export class SyncHandler {
         transformedEntry,
       });
       console.log(
-        `[create ${this.modelName}] Creating entry:`,
+        `[${this.modelName} create] Creating entry:`,
         transformedEntry,
       );
       const response = (
         await runGraphqlQuery(this.queryForCreate, { input: transformedEntry })
       )[`create${this.modelName}`];
-      console.log(`[create ${this.modelName}] Created:`, response);
+      console.log(`[${this.modelName} create] Created:`, response);
       await this.processHasManyRelations("create", {
         rawEntry,
         transformedEntry,
@@ -158,25 +165,33 @@ export class SyncHandler {
       });
       return response;
     } catch (error) {
-      console.log(`[create ${this.modelName}] Error creating:`, error);
+      console.error(`[${this.modelName} create] Error creating:`, error);
       return undefined;
     }
   }
 
   async upsert(rawEntryInput: any, extraProps: any = {}) {
     const rawEntry = this.transformRawEntry(rawEntryInput);
-    console.log(`a peep at the rawEntry: ${rawEntry}`)
     const transformedEntry = {
       ...this.transform(rawEntry),
       ...extraProps,
     };
     const existingEntry = await this.fetch(transformedEntry.id);
+    console.log(`[${this.modelName} Starting upsert]`, {
+      transformedEntry,
+      existingEntry,
+      rawEntry,
+      rawEntryInput,
+      extraProps,
+    });
     try {
       return existingEntry
         ? this.update(rawEntry, { existingEntry, transformedEntry })
         : this.create(rawEntry, { transformedEntry });
     } catch (error) {
-      console.log(`failed to update existing entry: ${error}`)
+      console.error(
+        `[${this.modelName} upsert] failed to upsert entry: ${error}`,
+      );
       return undefined;
     }
   }
@@ -193,6 +208,17 @@ export class SyncHandler {
       transformedEntry?: any;
     } = {},
   ) {
+    if (!Object.keys(this.relationships.hasOne ?? {}).length) {
+      return;
+    }
+    console.log(
+      `[${this.modelName} Starting processHasOneRelations ${method}]`,
+      {
+        existingEntry,
+        rawEntry,
+        transformedEntry,
+      },
+    );
     for (let sourceKey in this.relationships.hasOne) {
       const { targetKey, handler } = this.relationships.hasOne[sourceKey];
       const relatedRawEntry = rawEntry[sourceKey];
@@ -201,7 +227,12 @@ export class SyncHandler {
       if (method === "delete") {
         if (relatedExistingEntryId) {
           console.log(
-            `[processHasOneRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
+            `[${this.modelName} processHasOneRelations ${method}] Deleting related entry, Relationship Key: ${sourceKey}`,
+            {
+              targetKey,
+              relatedRawEntry,
+              relatedExistingEntryId,
+            },
           );
           await handler.delete({ id: relatedExistingEntryId }, true);
           transformedEntry[targetKey] = null;
@@ -219,7 +250,7 @@ export class SyncHandler {
         (!relatedEntryId || relatedEntryId !== relatedExistingEntryId)
       ) {
         console.log(
-          `[processHasOneRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
+          `[${this.modelName} processHasOneRelations ${method}] Deleting related entry, Relationship Key: ${sourceKey}`,
           relatedExistingEntryId,
         );
         await handler.delete({ id: relatedExistingEntryId }, true);
@@ -228,7 +259,7 @@ export class SyncHandler {
 
       if (relatedRawEntry) {
         console.log(
-          `[processHasOneRelations ${method} ${this.modelName}] Upserting related entry, Relationship Key: ${sourceKey}`,
+          `[${this.modelName} processHasOneRelations ${method}] Upserting related entry, Relationship Key: ${sourceKey}`,
           relatedRawEntry,
         );
         const relatedEntry = await handler.upsert(relatedRawEntry);
@@ -249,50 +280,126 @@ export class SyncHandler {
       response?: any;
     } = {},
   ) {
+    if (!Object.keys(this.relationships.hasMany ?? {}).length) {
+      return;
+    }
+    console.log(
+      `[${this.modelName} Starting processHasManyRelations ${method}]`,
+      {
+        rawEntry,
+        response,
+      },
+    );
+    const entryId = response.id;
+
+    const process = async (
+      modelKey: string,
+      entries: {
+        relatedRawEntries: any[];
+        sourceKey: string;
+        handler: SyncHandler;
+      }[],
+    ) => {
+      if (entries?.length) {
+        const relatedExistingEntries = await entries[0].handler.list({
+          [modelKey]: { eq: entryId },
+        });
+
+        if (method === "delete") {
+          for (let relatedExistingEntry of relatedExistingEntries) {
+            console.log(
+              `[${this.modelName} processHasManyRelations ${method}] Deleting related entry`,
+              relatedExistingEntry.id,
+              {
+                modelKey,
+                entryId,
+                relatedExistingEntries,
+                relatedExistingEntry,
+              },
+            );
+            await entries[0].handler.delete(
+              { id: relatedExistingEntry.id },
+              true,
+            );
+          }
+          return;
+        }
+
+        if (method === "update") {
+          const relatedRawEntriesMap = entries.reduce<Record<string, string>>(
+            (all, curr) => ({
+              ...all,
+              ...keyBy(
+                curr.relatedRawEntries,
+                (item) => curr.handler.transform(item).id,
+              ),
+            }),
+            {},
+          );
+          const entriesToDelete = relatedExistingEntries.filter(
+            (entry: any) => !relatedRawEntriesMap[entry.id],
+          );
+          for (let relatedExistingEntry of entriesToDelete) {
+            console.log(
+              `[${this.modelName} processHasManyRelations ${method}] Deleting related entry`,
+              relatedExistingEntry.id,
+              {
+                modelKey,
+                entryId,
+                entries,
+                relatedExistingEntries,
+                relatedExistingEntry,
+                relatedRawEntriesMap,
+                entriesToDelete,
+              },
+            );
+            await entries[0].handler.delete(
+              { id: relatedExistingEntry.id },
+              true,
+            );
+          }
+        }
+
+        for (let { relatedRawEntries, handler, sourceKey } of entries) {
+          for (let relatedRawEntry of relatedRawEntries) {
+            const extraProps = { [modelKey]: entryId };
+            console.log(
+              `[${this.modelName} processHasManyRelations ${method}] Upserting related entry, Relationship Key: ${sourceKey}`,
+              { relatedRawEntry, extraProps },
+            );
+            await handler.upsert(relatedRawEntry, extraProps);
+          }
+        }
+      }
+    };
+
+    let mergedRelationships: Record<
+      string,
+      { relatedRawEntries: any[]; sourceKey: string; handler: SyncHandler }[]
+    > = {};
+
     for (let sourceKey in this.relationships.hasMany) {
       const { modelKey, handler } = this.relationships.hasMany[sourceKey];
-      const entryId = response.id;
       const relatedRawEntries = coerceArray(rawEntry[sourceKey]);
-
-      const relatedExistingEntries = await handler.list({
-        [modelKey]: { eq: entryId },
-      });
-
-      if (method === "delete") {
-        for (let relatedExistingEntry of relatedExistingEntries) {
-          console.log(
-            `[processHasManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
-            relatedExistingEntry.id,
-          );
-          await handler.delete({ id: relatedExistingEntry.id }, true);
-        }
-        return;
-      }
-
-      if (method === "update") {
-        const relatedRawEntriesMap = keyBy(
+      mergedRelationships[modelKey] = [
+        ...(mergedRelationships[modelKey] ?? []),
+        {
+          handler,
+          sourceKey,
           relatedRawEntries,
-          (item) => handler.transform(item).id,
-        );
-        const entriesToDelete = relatedExistingEntries.filter(
-          (entry: any) => !relatedRawEntriesMap[entry.id],
-        );
-        for (let relatedExistingEntry of entriesToDelete) {
-          console.log(
-            `[processHasManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
-            relatedExistingEntry.id,
-          );
-          await handler.delete({ id: relatedExistingEntry.id }, true);
-        }
-      }
+        },
+      ];
+    }
 
-      for (let relatedRawEntry of relatedRawEntries) {
-        const extraProps = { [modelKey]: entryId };
-        console.log(
-          `[processHasManyRelations ${method} ${this.modelName}] Upserting related entry, Relationship Key: ${sourceKey}`,
-          { relatedRawEntry, extraProps },
-        );
-        await handler.upsert(relatedRawEntry, extraProps);
+    console.log(
+      `[${this.modelName} processHasManyRelations ${method}] Merging relationship with similar modelKey`,
+      mergedRelationships,
+    );
+
+    for (let modelKey in mergedRelationships) {
+      const mergedRelationship = mergedRelationships[modelKey];
+      if (modelKey && mergedRelationship && mergedRelationship.length) {
+        await process(modelKey, mergedRelationship);
       }
     }
   }
@@ -309,102 +416,221 @@ export class SyncHandler {
       response?: any;
     } = {},
   ) {
+    if (!Object.keys(this.relationships.manyToMany ?? {}).length) {
+      return;
+    }
+    console.log(
+      `[${this.modelName} Starting processManyToManyRelations ${method}]`,
+      {
+        rawEntry,
+        response,
+      },
+    );
+    const entryId = response.id;
+    const process = async (
+      modelKey: string,
+      entries: {
+        relatedRawEntries: any[];
+        sourceKey: string;
+        targetKey: string;
+        relationName: string;
+        handler: SyncHandler;
+      }[],
+    ) => {
+      if (entries?.length) {
+        const relationshipEntries = (
+          await runGraphqlQuery(
+            this.queryForListRelation(entries[0].relationName, [
+              modelKey,
+              entries[0].targetKey,
+            ]),
+            {
+              filter: {
+                [modelKey]: { eq: entryId },
+              },
+            },
+          )
+        )[`list${pluralize(entries[0].relationName)}`]["items"];
+
+        if (method === "delete") {
+          for (let relationshipEntry of relationshipEntries) {
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
+              relationshipEntry[entries[0].targetKey],
+              {
+                modelKey,
+                entryId,
+                entries,
+                relationshipEntries,
+                relationshipEntry,
+              },
+            );
+            await entries[0].handler.delete(
+              { id: relationshipEntry[entries[0].targetKey] },
+              true,
+            );
+
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Deleting relationship`,
+              relationshipEntry.id,
+              {
+                modelKey,
+                entryId,
+                entries,
+                relationshipEntries,
+                relationshipEntry,
+              },
+            );
+            await runGraphqlQuery(
+              this.queryForDeleteRelation(entries[0].relationName),
+              {
+                input: { id: relationshipEntry.id },
+              },
+            );
+          }
+          return;
+        }
+
+        if (method === "update") {
+          const relatedRawEntriesMap = entries.reduce<Record<string, string>>(
+            (all, curr) => ({
+              ...all,
+              ...keyBy(
+                curr.relatedRawEntries,
+                (item) => curr.handler.transform(item).id,
+              ),
+            }),
+            {},
+          );
+          const entriesToDelete = relationshipEntries.filter(
+            (entry: any) => !relatedRawEntriesMap[entry[entries[0].targetKey]],
+          );
+          for (let relationshipEntry of entriesToDelete) {
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
+              relationshipEntry[entries[0].targetKey],
+              {
+                modelKey,
+                entryId,
+                entries,
+                relationshipEntries,
+                relationshipEntry,
+                relatedRawEntriesMap,
+                entriesToDelete,
+              },
+            );
+            await entries[0].handler.delete(
+              { id: relationshipEntry[entries[0].targetKey] },
+              true,
+            );
+
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
+              relationshipEntry.id,
+              {
+                modelKey,
+                entryId,
+                entries,
+                relationshipEntries,
+                relationshipEntry,
+                relatedRawEntriesMap,
+                entriesToDelete,
+              },
+            );
+            await runGraphqlQuery(
+              this.queryForDeleteRelation(entries[0].relationName),
+              {
+                input: { id: relationshipEntry.id },
+              },
+            );
+          }
+        }
+
+        for (let {
+          relatedRawEntries,
+          handler,
+          sourceKey,
+          targetKey,
+          relationName,
+        } of entries) {
+          for (let relatedRawEntry of relatedRawEntries) {
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Upserting related entry, Relationship Key: ${sourceKey}`,
+              relatedRawEntry,
+            );
+            const relatedResponse = await handler.upsert(relatedRawEntry);
+
+            const existingRelationshipEntry = relationshipEntries.find(
+              (relationshipEntry: any) =>
+                relationshipEntry[modelKey] === entryId &&
+                relationshipEntry[targetKey] === relatedResponse.id,
+            );
+            const relationshipEntry = {
+              [modelKey]: entryId,
+              [targetKey]: relatedResponse.id,
+              ...(existingRelationshipEntry
+                ? { id: existingRelationshipEntry.id }
+                : {}),
+            };
+            console.log(
+              `[${this.modelName} processManyToManyRelations ${method}] Upserting relationship, Relationship Key: ${sourceKey}`,
+              {
+                modelKey,
+                entryId,
+                relatedRawEntries,
+                relationshipEntries,
+                relationshipEntry,
+              },
+            );
+            await runGraphqlQuery(
+              existingRelationshipEntry
+                ? this.queryForUpdateRelation(relationName)
+                : this.queryForCreateRelation(relationName),
+              {
+                input: relationshipEntry,
+              },
+            );
+          }
+        }
+      }
+    };
+
+    let mergedRelationships: Record<
+      string,
+      {
+        relatedRawEntries: any[];
+        sourceKey: string;
+        targetKey: string;
+        relationName: string;
+        handler: SyncHandler;
+      }[]
+    > = {};
+
     for (let sourceKey in this.relationships.manyToMany) {
       const { modelKey, targetKey, relationName, handler } =
         this.relationships.manyToMany[sourceKey];
-      const entryId = response.id;
       const relatedRawEntries = coerceArray(rawEntry[sourceKey]);
-
-      const relationshipEntries = (
-        await runGraphqlQuery(
-          this.queryForListRelation(relationName, [modelKey, targetKey]),
-          {
-            filter: {
-              [modelKey]: { eq: entryId },
-            },
-          },
-        )
-      )[`list${pluralize(relationName)}`]["items"];
-
-      if (method === "delete") {
-        for (let relationshipEntry of relationshipEntries) {
-          console.log(
-            `[processManyToManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
-            relationshipEntry[targetKey],
-            relationshipEntry,
-          );
-          await handler.delete({ id: relationshipEntry[targetKey] }, true);
-
-          console.log(
-            `[processManyToManyRelations ${method} ${this.modelName}] Deleting relationship, Relationship Key: ${sourceKey}`,
-            relationshipEntry.id,
-            relationshipEntry,
-          );
-          await runGraphqlQuery(this.queryForDeleteRelation(relationName), {
-            input: { id: relationshipEntry.id },
-          });
-        }
-        return;
-      }
-
-      if (method === "update") {
-        const relatedRawEntriesMap = keyBy(
+      mergedRelationships[modelKey] = [
+        ...(mergedRelationships[modelKey] ?? []),
+        {
+          handler,
+          sourceKey,
+          targetKey,
+          relationName,
           relatedRawEntries,
-          (item) => handler.transform(item).id,
-        );
-        const entriesToDelete = relationshipEntries.filter(
-          (entry: any) => !relatedRawEntriesMap[entry[targetKey]],
-        );
-        for (let relationshipEntry of entriesToDelete) {
-          console.log(
-            `[processManyToManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
-            relationshipEntry[targetKey],
-            relationshipEntry,
-          );
-          await handler.delete({ id: relationshipEntry[targetKey] }, true);
+        },
+      ];
+    }
 
-          console.log(
-            `[processManyToManyRelations ${method} ${this.modelName}] Deleting related entry, Relationship Key: ${sourceKey}`,
-            relationshipEntry.id,
-            relationshipEntry,
-          );
-          await runGraphqlQuery(this.queryForDeleteRelation(relationName), {
-            input: { id: relationshipEntry.id },
-          });
-        }
-      }
+    console.log(
+      `[${this.modelName} processManyToManyRelations ${method}] Merging relationship with similar modelKey`,
+      mergedRelationships,
+    );
 
-      for (let relatedRawEntry of relatedRawEntries) {
-        console.log(
-          `[processManyToManyRelations ${method} ${this.modelName}] Upserting related entry, Relationship Key: ${sourceKey}`,
-          relatedRawEntry,
-        );
-        const relatedResponse = await handler.upsert(relatedRawEntry);
-
-        const existingRelationshipEntry = relationshipEntries.find(
-          (relationshipEntry: any) =>
-            relationshipEntry[modelKey] === entryId &&
-            relationshipEntry[targetKey] === relatedResponse.id,
-        );
-        const relationshipEntry = {
-          [modelKey]: entryId,
-          [targetKey]: relatedResponse.id,
-          ...(existingRelationshipEntry
-            ? { id: existingRelationshipEntry.id }
-            : {}),
-        };
-        console.log(
-          `[processManyToManyRelations ${method} ${this.modelName}] Upserting relationship, Relationship Key: ${sourceKey}`,
-          relationshipEntry,
-        );
-        await runGraphqlQuery(
-          existingRelationshipEntry
-            ? this.queryForUpdateRelation(relationName)
-            : this.queryForCreateRelation(relationName),
-          {
-            input: relationshipEntry,
-          },
-        );
+    for (let modelKey in mergedRelationships) {
+      const mergedRelationship = mergedRelationships[modelKey];
+      if (modelKey && mergedRelationship?.length) {
+        await process(modelKey, mergedRelationship);
       }
     }
   }

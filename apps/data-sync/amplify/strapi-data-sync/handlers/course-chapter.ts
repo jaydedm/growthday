@@ -20,15 +20,21 @@ export class CourseChapterHandler extends SyncHandler {
   }
 
   transformRawEntry(entry: any): any {
-    super.transform(entry);
+    super.transformRawEntry(entry);
 
-    return {
+    const transformedEntry = {
       ...entry,
       relationships: {
         id: `course_chapter_media_relationships#${entry.id}`,
         lessons: Object.values(entry.lessons),
       },
     };
+
+    console.log(
+      `[transformedEntry ${this.modelName}] Transformed Entry `,
+      transformedEntry,
+    );
+    return transformedEntry;
   }
 
   transform(entry: any): CreateMediaInput {

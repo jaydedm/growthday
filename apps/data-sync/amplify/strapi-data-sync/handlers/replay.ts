@@ -107,12 +107,18 @@ export class ReplayHandler extends SyncHandler {
       name: tag,
     }));
 
-    return {
+    const transformedEntry = {
       ...entry,
       thumbnail: entry.media?.cover || entry.thumbnail,
       playbackContents,
       contentTags,
     };
+
+    console.log(
+      `[transformedEntry ${this.modelName}] Transformed Entry `,
+      transformedEntry,
+    );
+    return transformedEntry;
   }
 
   transform(entry: any): CreateMediaInput {

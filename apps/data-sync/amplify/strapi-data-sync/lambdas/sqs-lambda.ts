@@ -11,14 +11,15 @@ export async function syncToStrapi(message: StrapiEventData) {
     return;
   }
 
-  console.log(`Processing ${message.event} event for model ${message.model}`);
-
   const entry: StrapiEventEntry = await getStrapiItem(
     message.model,
     message.entry.id,
   );
 
-  console.log(`Processing ${message.event} event for entry `, entry);
+  console.log(
+    `Processing ${message.event} event for model ${message.model}, entry `,
+    entry,
+  );
 
   // publishedAt could be either null, undefined or string.
   //
@@ -30,29 +31,37 @@ export async function syncToStrapi(message: StrapiEventData) {
     // Check for entry without draft mode
     case StrapiEventEnum.CREATE:
       if (typeof entry.publishedAt === "undefined") {
-        console.log("Creating entry for CREATE event.");
+        console.log(`[${message.model}] Creating entry for CREATE event.`);
         await handler.upsert(entry);
       } else {
-        console.log("Entry has 'publishedAt', skipping CREATE event.");
+        console.log(
+          `[${message.model}] Entry has 'publishedAt', skipping CREATE event.`,
+        );
       }
       break;
     // Check for entry without draft mode or published entry
     case StrapiEventEnum.UPDATE:
     case StrapiEventEnum.PUBLISH:
       if (entry.publishedAt !== null) {
-        console.log(`Updating entry for ${message.event} event.`);
+        console.log(
+          `[${message.model}] Updating entry for ${message.event} event.`,
+        );
         await handler.upsert(entry);
       } else {
-        console.log(`Entry unpublished, skipping ${message.event} event.`);
+        console.log(
+          `[${message.model}] Entry unpublished, skipping ${message.event} event.`,
+        );
       }
       break;
     case StrapiEventEnum.UNPUBLISH:
     case StrapiEventEnum.DELETE:
-      console.log(`Deleting entry for ${message.event} event.`);
+      console.log(
+        `[${message.model}] Deleting entry for ${message.event} event.`,
+      );
       await handler.delete(entry);
       break;
     default:
-      console.log(`Unhandled event type: ${message.event}`);
+      console.log(`[${message.model}] Unhandled event type: ${message.event}`);
   }
 }
 

@@ -45,7 +45,7 @@ export class CourseHandler extends SyncHandler {
   }
 
   transformRawEntry(entry: any): any {
-    super.transform(entry);
+    super.transformRawEntry(entry);
     const course = {
       // This adds compatibility between a few fields that exists in deep level 4 but not deep level 3.
       // Weird issue from strapi 🤷️, content_tags and course_chapters exists in root level with deep 3 but not with deep 4.
@@ -78,7 +78,7 @@ export class CourseHandler extends SyncHandler {
       }
     });
 
-    return {
+    const transformedEntry = {
       ...course,
       relationships: {
         id: `course_media_relationships#${course.id}`,
@@ -86,6 +86,11 @@ export class CourseHandler extends SyncHandler {
         lessons: Object.values(lessons),
       },
     };
+    console.log(
+      `[transformedEntry ${this.modelName}] Transformed Entry `,
+      transformedEntry,
+    );
+    return transformedEntry;
   }
 
   transform(entry: any): CreateMediaInput {

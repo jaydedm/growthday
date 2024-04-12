@@ -98,12 +98,18 @@ export class CourseLessonHandler extends SyncHandler {
       worksheets.push(entry.worksheetContents);
     }
 
-    return {
+    const transformedEntry = {
       ...entry,
       thumbnail: entry.media?.cover,
       playbackContents,
       worksheets,
     };
+
+    console.log(
+      `[transformedEntry ${this.modelName}] Transformed Entry `,
+      transformedEntry,
+    );
+    return transformedEntry;
   }
 
   transform(entry: any): CreateMediaInput {

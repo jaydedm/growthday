@@ -29,7 +29,7 @@ export class DailyFireHandler extends SyncHandler {
   }
 
   transformRawEntry(entry: any): any {
-    super.transform(entry);
+    super.transformRawEntry(entry);
     let audioContent = entry?.audioContent;
     if (!audioContent) {
       const url = entry?.audioLink?.trim();
@@ -42,10 +42,15 @@ export class DailyFireHandler extends SyncHandler {
         };
       }
     }
-    return {
+    const transformedEntry = {
       ...entry,
       audioContent,
     };
+    console.log(
+      `[transformedEntry ${this.modelName}] Transformed Entry `,
+      transformedEntry,
+    );
+    return transformedEntry;
   }
 
   transform(entry: any): CreateMediaInput {

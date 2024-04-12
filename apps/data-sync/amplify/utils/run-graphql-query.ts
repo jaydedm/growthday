@@ -37,7 +37,7 @@ export async function runGraphqlQuery(
   delete signedRequest.headers["Host"];
   delete signedRequest.headers["Content-Length"];
 
-  console.log("Signed request prepared for AppSync", signedRequest);
+  // console.log("Signed request prepared for AppSync", signedRequest);
 
   try {
     const { data } = await axios<{ data: any; errors: GraphQLError[] }>({
