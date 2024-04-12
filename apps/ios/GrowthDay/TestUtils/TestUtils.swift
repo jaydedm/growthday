@@ -12,12 +12,13 @@ struct Identifiers {
         static let home = "home-tab"
         static let learn = "learn-tab"
         static let search = "search-tab"
+        static let community = "community-tab"
         static let menu = "menu-tab"
     }
     
     struct Screens {
         enum Learn {
-            static let title = "Learn"
+            static let title = "Courses"
         }
         
         enum Search {
