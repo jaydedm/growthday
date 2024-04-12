@@ -3,7 +3,6 @@
 import dynamic from 'next/dynamic';
 import { Trans } from '@lingui/macro';
 import { MediaOutline } from './media-outline';
-import { MediaComments } from './media-comments';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
@@ -15,6 +14,8 @@ import { SyntheticEvent, useState } from 'react';
 const MediaNotes = dynamic(() => import('./media-notes'), {
   ssr: false,
 });
+
+const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
   parentMedia?: GetMediaParentItem;

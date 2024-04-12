@@ -40,6 +40,7 @@
     "chance": "^1.1.11",
     "change-case": "^5.4.3",
     "dottie": "^2.0.6",
+    "emoji-picker-react": "^4.9.2",
     "html-to-text": "^9.0.5",
     "js-cookie": "^3.0.5",
     "mui-markdown": "^1.1.13",
