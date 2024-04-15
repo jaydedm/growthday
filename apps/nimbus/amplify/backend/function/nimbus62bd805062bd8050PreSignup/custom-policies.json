@@ -1,11 +1,10 @@
 [
   {
     "Effect": "Allow",
-    "Action": [
-      "ssm:GetParameter",
-      "ssm:GetParameters",
-      "ssm:GetParametersByPath"
-    ],
-    "Resource": ["arn:aws:ssm:::*"]
+    "Action": ["ssm:GetParameter*"],
+    "Resource": [
+      "arn:aws:ssm:*:*:parameter/amplify/*",
+      "arn:aws:ssm:*:*:parameter/shared/*"
+    ]
   }
 ]
