@@ -8,7 +8,7 @@ import { MediaLayout } from '../components/media-layout';
 import {
   SearchMedia,
   SearchMediaQueryVariables,
-} from '../graphql/search-media.generated';
+} from '../graphql/queries/search-media.generated';
 
 const variables: SearchMediaQueryVariables = {
   filter: {

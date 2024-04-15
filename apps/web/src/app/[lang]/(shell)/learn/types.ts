@@ -1,7 +1,7 @@
-import { GetPlaybackMediaQuery } from './graphql/get-playback-media.generated';
-import { GetMediaQuery } from './graphql/get-media.generated';
-import { SearchMediaQuery } from './graphql/search-media.generated';
-import { ListNotesQuery } from './graphql/list-notes.generated';
+import { GetPlaybackMediaQuery } from './graphql/queries/get-playback-media.generated';
+import { GetMediaQuery } from './graphql/queries/get-media.generated';
+import { SearchMediaQuery } from './graphql/queries/search-media.generated';
+import { ListNotesQuery } from './graphql/queries/list-notes.generated';
 
 export type ListNotesData = NonNullable<
   NonNullable<ListNotesQuery['listNotes']>['items']

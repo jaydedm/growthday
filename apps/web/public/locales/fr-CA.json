@@ -89,13 +89,27 @@
   "life-scores": {
     "title": "Scores de vie"
   },
+  "media-comment": {
+    "cancel": "Annuler",
+    "comment": "Commentaire",
+    "created-at-days-ago": "{0, plural, one {il y a 1 jour} other {il y a # jours}}",
+    "created-at-hours-ago": "{0, plural, one {il y a 1 heure} other {il y a # heures}}",
+    "created-at-minutes-ago": "{0, plural, one {il y a 1 minute} other {il y a # minutes}}",
+    "created-at-months-ago": "{0, plural, one {il y a 1 mois} other {il y a # mois}}",
+    "created-at-seconds-ago": "{0, plural, one {il y a 1 seconde} other {il y a # secondes}}",
+    "created-at-years-ago": "{0, plural, one {il y a 1 an} other {il y a # ans}}",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "editor-placeholder": "Ajouter un commentaire public.",
+    "reply": "Répondre"
+  },
   "note-editor": {
     "cancel": "Annuler",
     "delete": "Supprimer",
     "edit": "Modifier",
+    "placeholder": "Rédiger des notes personnelles.",
     "save": "Sauvegarder",
-    "update": "Mise à jour",
-    "placeholder": "Rédiger des notes personnelles."
+    "update": "Mise à jour"
   },
   "plan": {
     "title": "Planifier"

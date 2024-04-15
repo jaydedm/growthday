@@ -2,7 +2,7 @@ import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout'
 import {
   SearchMedia,
   SearchMediaQueryVariables,
-} from '@/app/[lang]/(shell)/learn/graphql/search-media.generated';
+} from '../learn/graphql/queries/search-media.generated';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,

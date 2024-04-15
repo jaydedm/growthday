@@ -1,0 +1,15 @@
+subscription OnCreateMediaComment($mediaId: ID!) {
+  mediaComment: onCreateComment(filter: { mediaId: { eq: $mediaId } }) {
+    author {
+      displayName
+    }
+    authorID
+    commentAuthorId
+    commentRepliesId
+    commentVisibility
+    content
+    id
+    mediaId
+    createdAt
+  }
+}

@@ -1,0 +1,15 @@
+subscription OnUpdateMediaCommentSubscription($mediaId: ID!) {
+  updatedComment: onUpdateComment(filter: { mediaId: { eq: $mediaId } }) {
+    author {
+      displayName
+    }
+    authorID
+    commentAuthorId
+    commentRepliesId
+    commentVisibility
+    content
+    id
+    mediaId
+    createdAt
+  }
+}

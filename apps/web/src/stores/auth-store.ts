@@ -4,9 +4,20 @@ import { createStore } from 'zustand-x';
 import { syncTabs } from 'zustand-sync-tabs';
 import { Hub } from 'aws-amplify/utils';
 import { AuthUser, signIn } from '@aws-amplify/auth';
+import { generateClient } from 'aws-amplify/api';
+import { GetUserProfile } from './graphql/get-user-profile.generated';
+import { CreateUserProfile } from './graphql/create-user-profile.generated';
+
+const client = generateClient();
+
+export type UserProfile = {
+  id: string;
+  displayName: string;
+};
 
 export type AuthStore = {
   userState: AuthUser | null;
+  userProfile: UserProfile | null;
 };
 
 /**
@@ -44,6 +55,7 @@ export type AuthStore = {
 export const authStore = createStore('auth')<AuthStore>(
   {
     userState: null,
+    userProfile: null,
   },
   {
     middlewares: [
@@ -79,7 +91,7 @@ export const authStore = createStore('auth')<AuthStore>(
     },
 
     setupClientHubListener() {
-      Hub.listen('auth', ({ payload }) => {
+      Hub.listen('auth', async ({ payload }) => {
         switch (payload.event) {
           case 'signedIn':
             const user = payload.data as AuthUser;
@@ -87,6 +99,7 @@ export const authStore = createStore('auth')<AuthStore>(
             analytics.identify(user.userId, {
               email: user.signInDetails?.loginId,
             });
+            this.getUserProfileAndCreateIfNotExists(user);
             break;
           case 'signedOut':
             set.userState(null);
@@ -94,5 +107,42 @@ export const authStore = createStore('auth')<AuthStore>(
             break;
         }
       });
+    },
+
+    // We need to create user profiles because
+    // comments rely on them to get author information
+    async getUserProfileAndCreateIfNotExists(user: AuthUser) {
+      const { data } = await client.graphql({
+        query: GetUserProfile,
+        variables: { id: user.userId },
+      });
+
+      const { userProfile } = data;
+
+      try {
+        if (userProfile) {
+          set.userProfile({
+            id: userProfile.id,
+            displayName: userProfile.displayName,
+          });
+        } else {
+          const {
+            data: { userProfile },
+          } = await client.graphql({
+            query: CreateUserProfile,
+            variables: {
+              id: user.userId,
+              displayName: user.signInDetails?.loginId as string,
+            },
+          });
+
+          set.userProfile({
+            id: userProfile.id,
+            displayName: userProfile.displayName,
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
     },
   }));

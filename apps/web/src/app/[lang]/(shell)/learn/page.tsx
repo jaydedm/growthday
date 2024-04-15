@@ -2,7 +2,7 @@ import { PageLayout } from '@/components/layouts/page-layout';
 import { fetchGraphqlQuery } from '@/utils/react-query-server';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './components/media-carousel';
-import { SearchMedia } from './graphql/search-media.generated';
+import { SearchMedia } from './graphql/queries/search-media.generated';
 import { Trans } from '@lingui/macro';
 
 export default async function LearnPage() {

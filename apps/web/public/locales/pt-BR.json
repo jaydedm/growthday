@@ -89,13 +89,27 @@
   "life-scores": {
     "title": "Pontuações de vida"
   },
+  "media-comment": {
+    "cancel": "Cancelar",
+    "comment": "Comentário",
+    "created-at-days-ago": "{0, plural, one {1 dia atrás} other {# dias atrás}}",
+    "created-at-hours-ago": "{0, plural, one {1 hora atrás} other {# horas atrás}}",
+    "created-at-minutes-ago": "{0, plural, one {1 minuto atrás} other {# minutos atrás}}",
+    "created-at-months-ago": "{0, plural, one {1 mês atrás} other {# meses atrás}}",
+    "created-at-seconds-ago": "{0, plural, one {1 segundo atrás} other {# segundos atrás}}",
+    "created-at-years-ago": "{0, plural, one {1 ano atrás} other {# anos atrás}}",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "editor-placeholder": "Adicione um comentário público.",
+    "reply": "Responder"
+  },
   "note-editor": {
     "cancel": "Cancelar",
     "delete": "Excluir",
     "edit": "Editar",
+    "placeholder": "Escreva notas pessoais.",
     "save": "Salvar",
-    "update": "Atualizar",
-    "placeholder": "Escreva notas pessoais."
+    "update": "Atualizar"
   },
   "plan": {
     "title": "Planejar"

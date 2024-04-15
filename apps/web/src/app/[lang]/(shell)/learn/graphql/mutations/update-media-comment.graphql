@@ -1,0 +1,21 @@
+mutation UpdateMediaComment(
+  $id: ID!
+  $content: String!
+  $commentRepliesId: ID
+) {
+  updatedComment: updateComment(
+    input: { id: $id, content: $content, commentRepliesId: $commentRepliesId }
+  ) {
+    author {
+      displayName
+    }
+    authorID
+    commentAuthorId
+    commentRepliesId
+    commentVisibility
+    content
+    mediaId
+    id
+    createdAt
+  }
+}

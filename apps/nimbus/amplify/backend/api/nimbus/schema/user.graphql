@@ -1,6 +1,13 @@
 type UserProfile
   @model
-  @auth(rules: [{ allow: private, provider: iam }, { allow: owner }, { allow: public, operations: [read] }]) {
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: owner }
+      { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
   id: ID!
   displayName: String!
   profilePic: AWSURL

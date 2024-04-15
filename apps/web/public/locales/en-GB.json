@@ -89,13 +89,27 @@
   "life-scores": {
     "title": "Life Scores"
   },
+  "media-comment": {
+    "cancel": "Cancel",
+    "comment": "Comment",
+    "created-at-days-ago": "{0, plural, one {1 day ago} other {# days ago}}",
+    "created-at-hours-ago": "{0, plural, one {1 hour ago} other {# hours ago}}",
+    "created-at-minutes-ago": "{0, plural, one {1 minute ago} other {# minutes ago}}",
+    "created-at-months-ago": "{0, plural, one {1 month ago} other {# months ago}}",
+    "created-at-seconds-ago": "{0, plural, one {1 second ago} other {# seconds ago}}",
+    "created-at-years-ago": "{0, plural, one {1 year ago} other {# years ago}}",
+    "delete": "Delete",
+    "edit": "Edit",
+    "editor-placeholder": "Add a public comment.",
+    "reply": "Reply"
+  },
   "note-editor": {
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
+    "placeholder": "Write personal notes.",
     "save": "Save",
-    "update": "Update",
-    "placeholder": "Write personal notes."
+    "update": "Update"
   },
   "plan": {
     "title": "Plan"

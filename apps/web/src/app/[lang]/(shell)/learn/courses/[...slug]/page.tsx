@@ -14,8 +14,9 @@ import { MediaView } from '../../components/media-view';
 import {
   GetMedia,
   GetMediaQueryVariables,
-} from '../../graphql/get-media.generated';
-import { ListNotes } from '../../graphql/list-notes.generated';
+} from '../../graphql/queries/get-media.generated';
+import { ListNotes } from '../../graphql/queries/list-notes.generated';
+import { ListMediaComments } from '../../graphql/queries/list-media-comments.generated';
 
 export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const [courseSlugId, courseLessonSlugId] = props.params.slug;
@@ -55,6 +56,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   }
 
   await prefetchGraphqlQuery(ListNotes, { mediaId: selectedLesson.id });
+  await prefetchGraphqlQuery(ListMediaComments, { mediaId: course.id });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

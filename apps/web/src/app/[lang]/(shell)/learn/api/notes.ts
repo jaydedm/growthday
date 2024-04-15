@@ -7,10 +7,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import dottie from 'dottie';
 import { produce } from 'immer';
 import { v4 } from 'uuid';
-import { CreateNote } from '../graphql/create-note.generated';
-import { UpdateNote } from '../graphql/update-note.generated';
-import { DeleteNote } from '../graphql/delete-note.generated';
-import { ListNotes, ListNotesQuery } from '../graphql/list-notes.generated';
+import { CreateNote } from '../graphql/mutations/create-note.generated';
+import { UpdateNote } from '../graphql/mutations/update-note.generated';
+import { DeleteNote } from '../graphql/mutations/delete-note.generated';
+import {
+  ListNotes,
+  ListNotesQuery,
+} from '../graphql/queries/list-notes.generated';
 import {
   useGraphqlQuery,
   useGraphqlMutation,

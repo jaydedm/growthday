@@ -3,7 +3,7 @@
 import { AssetType } from '@/API';
 import { MediaPlayerInstance } from '@vidstack/react';
 import { useRef } from 'react';
-import { GetPlaybackMedia } from '../graphql/get-playback-media.generated';
+import { GetPlaybackMedia } from '../graphql/queries/get-playback-media.generated';
 import { Player, PlayerProps } from '@/components/player';
 import { useGraphqlQuery } from '@/utils/react-query-client';
 

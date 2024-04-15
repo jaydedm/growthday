@@ -1,0 +1,6 @@
+query GetUserProfile($id: ID!) {
+  userProfile: getUserProfile(id: $id) {
+    displayName
+    id
+  }
+}

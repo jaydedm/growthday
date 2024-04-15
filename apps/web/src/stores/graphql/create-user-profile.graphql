@@ -1,0 +1,8 @@
+mutation CreateUserProfile($displayName: String!, $id: ID!) {
+  userProfile: createUserProfile(
+    input: { id: $id, displayName: $displayName }
+  ) {
+    displayName
+    id
+  }
+}

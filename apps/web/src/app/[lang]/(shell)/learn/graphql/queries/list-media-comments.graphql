@@ -1,0 +1,29 @@
+query ListMediaComments($mediaId: ID!) {
+  mediaComments: commentsByMediaId(
+    mediaId: $mediaId
+    filter: { commentRepliesId: { attributeExists: false } }
+  ) {
+    items {
+      ...CommentFields
+      replies {
+        items {
+          ...CommentFields
+        }
+      }
+    }
+  }
+}
+
+fragment CommentFields on Comment {
+  author {
+    displayName
+  }
+  authorID
+  commentAuthorId
+  commentRepliesId
+  commentVisibility
+  content
+  mediaId
+  id
+  createdAt
+}

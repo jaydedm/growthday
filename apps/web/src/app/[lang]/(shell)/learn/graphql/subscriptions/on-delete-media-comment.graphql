@@ -1,0 +1,7 @@
+subscription OnDeleteMediaCommentSubscription($mediaId: ID) {
+  deletedComment: onDeleteComment(filter: { mediaId: { eq: $mediaId } }) {
+    id
+    mediaId
+    authorID
+  }
+}

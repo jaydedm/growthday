@@ -1,0 +1,28 @@
+mutation CreateMediaComment(
+  $commentAuthorId: ID!
+  $authorID: ID!
+  $content: String!
+  $mediaId: ID!
+  $commentRepliesId: ID
+) {
+  mediaComment: createComment(
+    input: {
+      authorID: $authorID
+      commentAuthorId: $commentAuthorId
+      commentVisibility: VISIBLE
+      content: $content
+      mediaId: $mediaId
+      commentRepliesId: $commentRepliesId
+    }
+  ) {
+    author {
+      displayName
+    }
+    commentRepliesId
+    authorID
+    content
+    mediaId
+    id
+    createdAt
+  }
+}

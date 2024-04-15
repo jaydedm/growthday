@@ -78,7 +78,7 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
         <MediaNotes media={media} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
-        <MediaComments />
+        <MediaComments mediaId={parentMedia?.id || media.id} />
       </TabPanel>
     </TabContext>
   );
