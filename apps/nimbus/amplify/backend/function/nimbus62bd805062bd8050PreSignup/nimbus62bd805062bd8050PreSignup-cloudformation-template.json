@@ -47,22 +47,6 @@
     },
     "s3Key": {
       "Type": "String"
-    },
-    "recaptchaSecret": {
-      "Type": "String",
-      "Default": ""
-    },
-    "keycloakAdminClientId": {
-      "Type": "String"
-    },
-    "keycloakAdminClientSecret": {
-      "Type": "String"
-    },
-    "keycloakRealm": {
-      "Type": "String"
-    },
-    "keycloakUrl": {
-      "Type": "String"
     }
   },
   "Conditions": {
@@ -112,21 +96,6 @@
             },
             "REGION": {
               "Ref": "AWS::Region"
-            },
-            "recaptchaSecret": {
-              "Ref": "recaptchaSecret"
-            },
-            "keycloakAdminClientId": {
-              "Ref": "keycloakAdminClientId"
-            },
-            "keycloakAdminClientSecret": {
-              "Ref": "keycloakAdminClientSecret"
-            },
-            "keycloakRealm": {
-              "Ref": "keycloakRealm"
-            },
-            "keycloakUrl": {
-              "Ref": "keycloakUrl"
             },
             "DOMAINWHITELIST": {
               "Ref": "DOMAINWHITELIST"

@@ -16,24 +16,6 @@
     "s3Key": {
       "Type": "String"
     },
-    "keycloakAdminClientId": {
-      "Type": "String"
-    },
-    "keycloakAdminClientSecret": {
-      "Type": "String"
-    },
-    "keycloakClientId": {
-      "Type": "String"
-    },
-    "keycloakClientSecret": {
-      "Type": "String"
-    },
-    "keycloakRealm": {
-      "Type": "String"
-    },
-    "keycloakUrl": {
-      "Type": "String"
-    },
     "authnimbus62bd805062bd8050UserPoolId": {
       "Type": "String",
       "Default": "authnimbus62bd805062bd8050UserPoolId"
@@ -91,24 +73,6 @@
             },
             "REGION": {
               "Ref": "AWS::Region"
-            },
-            "keycloakAdminClientId": {
-              "Ref": "keycloakAdminClientId"
-            },
-            "keycloakAdminClientSecret": {
-              "Ref": "keycloakAdminClientSecret"
-            },
-            "keycloakClientId": {
-              "Ref": "keycloakClientId"
-            },
-            "keycloakClientSecret": {
-              "Ref": "keycloakClientSecret"
-            },
-            "keycloakRealm": {
-              "Ref": "keycloakRealm"
-            },
-            "keycloakUrl": {
-              "Ref": "keycloakUrl"
             },
             "AUTH_NIMBUS62BD805062BD8050_USERPOOLID": {
               "Ref": "authnimbus62bd805062bd8050UserPoolId"

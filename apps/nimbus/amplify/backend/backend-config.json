@@ -138,46 +138,6 @@
         }
       ]
     },
-    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakAdminClientId": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050PreSignup"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakAdminClientSecret": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050PreSignup"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakRealm": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050PreSignup"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_keycloakUrl": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050PreSignup"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_recaptchaSecret": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050PreSignup"
-        }
-      ]
-    },
     "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_s3Key": {
       "usedBy": [
         {
@@ -187,54 +147,6 @@
       ]
     },
     "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakAdminClientId": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakAdminClientSecret": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakClientId": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakClientSecret": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakRealm": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "nimbus62bd805062bd8050UserMigration"
-        }
-      ]
-    },
-    "AMPLIFY_function_nimbus62bd805062bd8050UserMigration_keycloakUrl": {
       "usedBy": [
         {
           "category": "function",
