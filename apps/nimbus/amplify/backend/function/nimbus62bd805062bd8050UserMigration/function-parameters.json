@@ -1,5 +1,9 @@
 {
-  "permissions": {},
+  "permissions": {
+    "auth": {
+      "nimbus62bd805062bd8050": ["read"]
+    }
+  },
   "lambdaLayers": [],
   "secretNames": []
 }
