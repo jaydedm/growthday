@@ -4,6 +4,8 @@
 	REGION
 Amplify Params - DO NOT EDIT */
 
+const { fetchParameters } = require("./utils/ssm");
+
 const {
   authenticateKeycloakUser,
   checkKeycloakUserExists,
@@ -16,10 +18,19 @@ const {
  * @returns {Promise<UserMigrationTriggerEvent>} The modified event object based on the outcome of the user migration handling.
  */
 exports.handler = async (event) => {
+  const parameters = await fetchParameters([
+    "keycloak-admin-client-id",
+    "keycloak-admin-client-secret",
+    "keycloak-client-id",
+    "keycloak-client-secret",
+    "keycloak-realm",
+    "keycloak-url",
+  ]);
   const email = event.userName.toLowerCase();
   switch (event.triggerSource) {
     case "UserMigration_Authentication": {
       const { userExists, userId } = await authenticateKeycloakUser(
+        parameters,
         email,
         event.request.password,
       );
@@ -38,7 +49,10 @@ exports.handler = async (event) => {
       break;
     }
     case "UserMigration_ForgotPassword": {
-      const { userExists, userId } = await checkKeycloakUserExists(email);
+      const { userExists, userId } = await checkKeycloakUserExists(
+        parameters,
+        email,
+      );
       if (userId) {
         event.response.userAttributes = {
           "custom:uuid": userId,
