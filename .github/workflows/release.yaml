@@ -14,8 +14,9 @@ jobs:
       contents: read
     outputs:
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      web: ${{ steps.filter.outputs.web }}
-      nimbus: ${{ steps.filter.outputs.nimbus }}
+      cdn: ${{ steps.filter.outputs.cdn }}
+      # web: ${{ steps.filter.outputs.web }}
+      # nimbus: ${{ steps.filter.outputs.nimbus }}
       ios: ${{ steps.filter.outputs.ios }}
       android: ${{ steps.filter.outputs.android }}
     steps:
@@ -28,6 +29,8 @@ jobs:
           filters: |
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
+            cdn:
+            - './cdn/**'
             ios:
             - './apps/ios/**'
             android:
@@ -68,6 +71,33 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
+  deploy-cdn-bucket:
+    if: ${{needs.changes.outputs.cdn == 'true'}}
+    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
+    with:
+      template-file: ./cdn/cdn-bucket.yaml
+      stack-name: cdn-bucket
+      environment: cdn
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: cdn-bucket
+      cancel-in-progress: false
+  deploy-cdn:
+    if: ${{needs.changes.outputs.cdn == 'true'}}
+    needs: ['deploy-cdn-bucket']
+    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
+    with:
+      template-file: ./cdn/cdn.yaml
+      stack-name: cdn
+      environment: cdn
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: cdn
+      cancel-in-progress: false
   deploy-ios:
     # macos-latest is currently macos-12
     # so set to macos-13
