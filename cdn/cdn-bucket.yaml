@@ -57,4 +57,3 @@ Outputs:
     Value: !GetAtt CdnBucket.DomainName
     Export:
       Name: !Sub ${AWS::StackName}:${AWS::Region}:CdnBucketDomainName
-# trigger build

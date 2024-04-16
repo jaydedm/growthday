@@ -85,7 +85,7 @@ jobs:
       cancel-in-progress: false
   deploy-cdn:
     if: ${{needs.changes.outputs.cdn == 'true'}}
-    needs: [changes, deploy-cdn-bucket]
+    needs: [deploy-cdn-bucket]
     uses: ./.github/workflows/sam-cloudformation-deploy.yaml
     with:
       template-file: ./cdn/cdn.yaml

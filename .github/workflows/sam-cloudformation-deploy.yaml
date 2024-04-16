@@ -30,7 +30,7 @@ jobs:
       - name: Assume Pipeline Execution Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/cloudformation-pipeline-execution-role
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/pipeline-bootstrap-role
           aws-region: us-east-1
       - name: Set Stack Execution Role Variable
         run: |
