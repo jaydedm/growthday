@@ -1,4 +1,4 @@
-package com.growthday.growthday.screens
+package com.growthday.growthday.test.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,7 +17,7 @@ import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
 import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.MockWithThemeAndProviders
+import com.growthday.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.navigation.AppNavigator

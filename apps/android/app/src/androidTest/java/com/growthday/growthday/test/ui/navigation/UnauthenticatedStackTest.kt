@@ -1,4 +1,4 @@
-package com.growthday.growthday.navigation
+package com.growthday.growthday.test.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
@@ -9,9 +9,11 @@ import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
 import androidx.test.espresso.Espresso
 import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.MockWithThemeAndProviders
+import com.growthday.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
+import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.navigation.UnauthenticatedStack
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType

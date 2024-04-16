@@ -1,4 +1,4 @@
-package com.growthday.growthday.navigation
+package com.growthday.growthday.test.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
@@ -7,8 +7,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.MutableLiveData
 import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.MockWithThemeAndProviders
+import com.growthday.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
+import com.growthday.growthday.navigation.AuthenticatedStack
+import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.AnalyticsService
 import io.mockk.coVerify

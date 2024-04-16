@@ -1,4 +1,4 @@
-package com.growthday.growthday
+package com.growthday.growthday.test.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme

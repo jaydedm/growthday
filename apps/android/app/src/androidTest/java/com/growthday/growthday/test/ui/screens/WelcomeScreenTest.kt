@@ -1,4 +1,4 @@
-package com.growthday.growthday.screens
+package com.growthday.growthday.test.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -8,9 +8,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.growthday.growthday.MockWithThemeAndProviders
+import com.growthday.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.growthday.navigation.LocalLogoOffset
 import com.growthday.growthday.navigation.LocalUnauthNavController
+import com.growthday.growthday.screens.WelcomeScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
