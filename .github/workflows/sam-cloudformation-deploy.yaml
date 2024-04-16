@@ -35,11 +35,11 @@ jobs:
       - name: Set Stack Execution Role Variable
         run: |
           ROLE_ARN=$(aws cloudformation list-exports --query 'Exports[?Name==`CloudformationStackExecutionRoleArn`].Value' --output text)
-          echo "CLOUDFORMATION_EXECUTION_ROLE_ARN='$ROLE_ARN'" >> $GITHUB_ENV
+          echo "CLOUDFORMATION_EXECUTION_ROLE_ARN=$ROLE_ARN" >> $GITHUB_ENV
       - name: Set CloudFormation Template Bucket Variable
         run: |
           TEMPLATE_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`cloudformation-templates-bucket-name`].Value' --output text)
-          echo "CLOUDFORMATION_TEMPLATE_BUCKET='${TEMPLATE_BUCKET}'" >> $GITHUB_ENV
+          echo "CLOUDFORMATION_TEMPLATE_BUCKET=${TEMPLATE_BUCKET}" >> $GITHUB_ENV
       - name: Deploy ${{inputs.template-file}}
         run: |
           sam deploy \
