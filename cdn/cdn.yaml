@@ -22,8 +22,11 @@ Resources:
 
   PrimaryCdnDistribution:
     Type: AWS::CloudFront::Distribution
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       DistributionConfig:
+        ContinuousDeploymentPolicyId: !Ref ContinuousDeploymentPolicy
         Origins:
           - Id: S3CdnUse1Origin
             DomainName: !ImportValue "cdn-bucket:us-east-1:CdnBucketDomainName"
@@ -53,7 +56,55 @@ Resources:
             - GET
             - HEAD
             - OPTIONS
-  
+
+  StagingCdnDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Staging: true
+        Origins:
+          - Id: S3CdnUse1Origin
+            DomainName: !ImportValue "cdn-bucket:us-east-1:CdnBucketDomainName"
+            OriginAccessControlId: !Ref CloudFrontOac
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        Enabled: true
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+          MinimumProtocolVersion: TLSv1.2_2021
+        Comment: GrowthDay CDN
+        HttpVersion: http2
+        DefaultCacheBehavior:
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # CachingOptimized
+          ResponseHeadersPolicyId: 60669652-455b-4ae9-85a4-c4c02393f86c # SimpleCORS
+          ViewerProtocolPolicy: redirect-to-https
+          TargetOriginId: S3CdnUse1Origin
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+            - PUT
+            - PATCH
+            - POST
+            - DELETE
+          CachedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+  ContinuousDeploymentPolicy:
+    Type: AWS::CloudFront::ContinuousDeploymentPolicy
+    Properties:
+      ContinuousDeploymentPolicyConfig:
+        Enabled: true
+        StagingDistributionDnsNames:
+          - !GetAtt StagingCdnDistribution.DomainName
+        TrafficConfig:
+          Type: SingleWeight
+          SingleWeightConfig:
+            Weight: 0.05
+            SessionStickinessConfig:
+              IdleTTL: 600
+              MaximumTTL: 3600
   CdnUse1BucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
