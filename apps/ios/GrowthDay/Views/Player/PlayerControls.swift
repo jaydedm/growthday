@@ -10,11 +10,13 @@ struct PlayerControls: View {
             HStack {
                 Text(player.currentPosition).font(.caption)
                 Spacer()
-                Text(formatTime(seconds: player.duration)).font(.caption)
+                Text(formatTime(seconds: player.currentItem?.duration ?? 1)).font(.caption)
             }
             
             // Progress Slider
-            Slider(value: player.sliderPosition, in: 0...player.duration)
+            if let duration = player.currentItem?.duration {
+                Slider(value: player.sliderPosition, in: 0...(duration)).tint(.accent)
+            }
             
             // Playback & Share Actions
             HStack {

@@ -41,42 +41,42 @@
         }
       }
     },
-    "About GrowthDay LA Every 1st of the month, GrowthDay hosts a day-long seminar in Los Angeles." : {
+    "About" : {
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About GrowthDay LA Every 1st of the month, GrowthDay hosts a day-long seminar in Los Angeles."
+            "value" : "About"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de GrowthDay LA Cada primero de mes, GrowthDay organiza un seminario de un día de duración en Los Ángeles."
+            "value" : "Acerca de"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos de GrowthDay LA Chaque 1er du mois, GrowthDay organise un séminaire d'une journée à Los Angeles."
+            "value" : "À propos"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos de GrowthDay LA Chaque 1er du mois, GrowthDay organise un séminaire d'une journée à Los Angeles."
+            "value" : "À propos"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o GrowthDay LA Todo primeiro dia do mês, o GrowthDay organiza um seminário de um dia inteiro em Los Angeles."
+            "value" : "Sobre"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o GrowthDay LA Todos os dias 1 do mês, o GrowthDay organiza um seminário de um dia em Los Angeles."
+            "value" : "Sobre"
           }
         }
       }
@@ -721,46 +721,6 @@
         }
       }
     },
-    "February 1st GrowthDay LA" : {
-      "localizations" : {
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "February 1st GrowthDay LA"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 de febrero Día del Crecimiento LA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1er février GrowthDay LA"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1er février : GrowthDay Los Angeles"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1º de fevereiro GrowthDay LA"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 de fevereiro GrothDay LA"
-          }
-        }
-      }
-    },
     "Forgot Password?" : {
       "localizations" : {
         "en-GB" : {
@@ -877,46 +837,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obtenha um áudio diário de coaching de vida de Brendon Burchard, o treinador de alto desempenho #1 do mundo"
-          }
-        }
-      }
-    },
-    "GrowthDay LA - Live" : {
-      "localizations" : {
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - Live"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - En vivo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - En direct"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - En direct"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - Ao vivo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GrowthDay LA - Ao vivo"
           }
         }
       }
@@ -1602,47 +1522,6 @@
         }
       }
     },
-    "Play HPX" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play HPX"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jugar HPX"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play HPX"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jouez à HPX"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jogar HPX"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reproduzir HPX"
-          }
-        }
-      }
-    },
     "Please try your search again" : {
       "localizations" : {
         "en-GB" : {
@@ -1719,6 +1598,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ecrã de perfil"
+          }
+        }
+      }
+    },
+    "Read More" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read More"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer más"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read More"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la suite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leia mais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler Mais"
           }
         }
       }
@@ -1959,47 +1878,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicie a sua avaliação gratuita"
-          }
-        }
-      }
-    },
-    "Test Text" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test Text"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de prueba"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte du test"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte du test"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de teste"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de Teste"
           }
         }
       }

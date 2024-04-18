@@ -91,6 +91,7 @@
 		52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */; };
 		52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */; };
 		52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */; };
+		52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52EE48B12BC58C54007368D1 /* PlaybackContents.swift */; };
 		52F3928A2BB30C040001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52F3928C2BB311600001885A /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3928B2BB311600001885A /* SignInUITests.swift */; };
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
@@ -188,6 +189,7 @@
 		52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
+		52EE48B12BC58C54007368D1 /* PlaybackContents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackContents.swift; sourceTree = "<group>"; };
 		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		52FBD4D02BB4A13A002EECCB /* StatsigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsigService.swift; sourceTree = "<group>"; };
@@ -417,6 +419,7 @@
 				52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */,
 				524C4B712BC09F0B00CBE815 /* MediaItem.swift */,
 				524C4B732BC09F7100CBE815 /* GDImage.swift */,
+				52EE48B12BC58C54007368D1 /* PlaybackContents.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -669,6 +672,7 @@
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
 				03512FB4FEF656602094F31A /* (null) in Sources */,
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
+				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,

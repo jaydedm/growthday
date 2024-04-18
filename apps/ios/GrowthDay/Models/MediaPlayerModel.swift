@@ -2,23 +2,23 @@ import SwiftUI
 import AVKit
 
 @Observable class MediaPlayerModel {
-    var AVPlayerInstance = AVPlayer()
+    var AVPlayerInstance = AVQueuePlayer()
+    var currentItem: CurrentItem?
     var isVisible = false
     var isPlaying = false
     var isMinimized = false
     var playbackSpeed: Float = 1.0
     var currentPosition = "00:00"
-    var duration = Double(0)
     var orientation: UIDeviceOrientation = UIDevice.current.orientation
-    var timeObserverToken: Any?
-    var YOffset: Double {
-        isMinimized ? 0 : 72
+    var currentItemObservation: NSKeyValueObservation?
+    var intervalObservation: Any?
+    
+    init() {
+        addCurrentItemObserver()
     }
-    var width: CGFloat {
-        isMinimized ? 128 : UIScreen.main.bounds.width
-    }
-    var height: CGFloat  {
-        isMinimized ? 72 : UIScreen.main.bounds.width * (9/16)
+    
+    deinit {
+        currentItemObservation?.invalidate()
     }
     
     var sliderPosition: Binding<Double> {
@@ -33,15 +33,15 @@ import AVKit
     func play() {
         AVPlayerInstance.play()
         isPlaying = true
-        addPlayerObserver()
+        addPlaybackIntervalObserver()
     }
     
     func pause() {
         AVPlayerInstance.pause()
         isPlaying = false
-        if let token = timeObserverToken {
+        if let token = intervalObservation {
             AVPlayerInstance.removeTimeObserver(token)
-            timeObserverToken = nil
+            intervalObservation = nil
         }
     }
     
@@ -75,25 +75,99 @@ import AVKit
     
     func togglePlayPause() {
         if isPlaying {
-            AVPlayerInstance.pause()
+            pause()
         } else {
-            AVPlayerInstance.play()
+            play()
         }
-        isPlaying.toggle()
     }
     
-    func addPlayerItem(playerItem: AVPlayerItem) {
-        AVPlayerInstance.replaceCurrentItem(with: playerItem)
+    func addMediaItem(mediaItem: MediaItem) {
+        AVPlayerInstance.removeAllItems()
+        guard let playerItem = getPlayerItems([mediaItem]).first else { return }
+        AVPlayerInstance.insert(playerItem, after: nil)
+        self.play()
+        self.isMinimized = false
+        self.isVisible = true
     }
     
-    func addPlayerObserver() {
+    func addMediaItems(mediaItems: [MediaItem]) {
+        Task {
+            AVPlayerInstance.removeAllItems()
+            let playerItems: [AVPlayerItem] = getPlayerItems(mediaItems)
+            
+            playerItems.forEach { AVPlayerInstance.insert($0, after: nil )}
+            self.play()
+            self.isMinimized = false
+            self.isVisible = true
+        }
+    }
+    
+    private func getPlayerItems(_ mediaItems: [MediaItem]) -> [AVPlayerItem] {
+        let playerItems = mediaItems.compactMap { mediaItem -> AVPlayerItem? in
+            guard let locator = mediaItem.playbackContents?.items.first?.locator,
+                  let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
+                return nil
+            }
+            let playerItem = AVPlayerItem(url: itemUrl)
+            playerItem.externalMetadata = createMediaItemMetadata(mediaItem)
+            return playerItem
+        }
+        
+        return playerItems
+    }
+    
+    private func createMediaItemMetadata(_ mediaItem: MediaItem) -> [AVMetadataItem] {
+        let titleMetadataItem = AVMutableMetadataItem()
+        titleMetadataItem.identifier = .commonIdentifierTitle
+        titleMetadataItem.value = mediaItem.title as NSString
+        titleMetadataItem.extendedLanguageTag = "und"
+        
+        let descriptionMetadataItem = AVMutableMetadataItem()
+        descriptionMetadataItem.identifier = .commonIdentifierDescription
+        
+        if let description = mediaItem.description {
+            descriptionMetadataItem.value = description as NSString
+        }
+        descriptionMetadataItem.extendedLanguageTag = "und"
+        
+        return [titleMetadataItem, descriptionMetadataItem]
+    }
+    
+    func addCurrentItemObserver() {
+        self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {[weak self] item, change in
+            if let newItem = change.newValue as? AVPlayerItem {
+                self?.currentItem = CurrentItem(playerItem: newItem)
+            }
+        }
+    }
+    
+    func addPlaybackIntervalObserver() {
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
-        timeObserverToken = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
+        intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             withAnimation {
                 guard let currentItemDuration = self.AVPlayerInstance.currentItem?.duration else { return }
+                if currentItemDuration.seconds.isFinite { self.currentItem?.duration = currentItemDuration.seconds }
                 self.currentPosition = formatTime(seconds: time.seconds)
-                self.duration = currentItemDuration.seconds
             }
+        }
+    }
+}
+
+@Observable class CurrentItem {
+    var title: String? = nil
+    var description: String? = nil
+    var duration = Double(1)
+    
+    init(playerItem: AVPlayerItem) {
+        Task {
+            do {
+                let metadata = playerItem.externalMetadata
+                let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
+                let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
+                
+                if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
+                if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
+            } catch {}
         }
     }
 }

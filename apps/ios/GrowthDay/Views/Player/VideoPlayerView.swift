@@ -1,15 +1,27 @@
 import SwiftUI
 import AVKit
+import AVFoundation
+import Combine
 
 struct VideoPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var lastTap: Date?
+    @State var isShowingDescription = false
+    var YOffset: Double {
+        player.isMinimized ? 0 : 72
+    }
+    var width: CGFloat {
+        player.isMinimized ? 128 : UIScreen.main.bounds.width
+    }
+    var height: CGFloat  {
+        player.isMinimized ? 72 : UIScreen.main.bounds.width * (9/16)
+    }
     
     var body: some View {
         VStack {
             HStack {
                 AVPlayerView()
-                    .frame(width: player.width, height: player.height).onTapGesture { tapLocation in
+                    .frame(width: width, height: height).onTapGesture { tapLocation in
                         if (player.isMinimized) {
                             withAnimation {
                                 player.isMinimized = false
@@ -35,9 +47,11 @@ struct VideoPlayerView: View {
                 // MiniPlayer Controls
                 if (player.isMinimized) {
                     VStack(alignment: .leading) {
-                        Text("February 1st GrowthDay LA")
-                            .font(.caption)
-                            .bold()
+                        if let title = player.currentItem?.title {
+                            Text(title)
+                                .font(.caption)
+                                .bold()
+                        }
                     }.padding([.leading, .trailing], 8)
                         .padding([.top, .bottom], 20)
                         .onTapGesture {
@@ -54,11 +68,9 @@ struct VideoPlayerView: View {
                             .tint(.iconPrimary)
                     }.padding([.trailing, .leading], 12)
                     Button(action: {
-                        withAnimation {
-                            player.pause()
-                            player.isVisible = false
-                            player.isMinimized = false
-                        }
+                        player.pause()
+                        player.isVisible = false
+                        player.isMinimized = false
                     }) {
                         SwiftUI.Image(systemName: "xmark")
                             .resizable()
@@ -72,12 +84,39 @@ struct VideoPlayerView: View {
             if (!player.isMinimized) {
                 HStack {
                     VStack(alignment: .leading) {
-                        Text("February 1st GrowthDay LA")
-                            .font(.title3)
-                            .bold()
+                        if let title = player.currentItem?.title {
+                            Text(title)
+                                .font(.title3)
+                                .bold()
+                        }
                         
-                        Text("About GrowthDay LA Every 1st of the month, GrowthDay hosts a day-long seminar in Los Angeles.")
-                            .font(.caption)
+                        if let description = player.currentItem?.description {
+                            Text(.init(description))
+                                    .frame(height: 20)
+                                    .truncationMode(.tail)
+                                    .typography(.caption)
+                            Button("Read More") {
+                                isShowingDescription.toggle()
+                            }
+                            .typography(.caption)
+                            .sheet(isPresented: $isShowingDescription) {
+                                VStack(alignment: .leading) {
+                                    Spacer()
+                                    Text("About")
+                                        .typography(.heading3)
+                                        .padding([.leading, .trailing], 16)
+                                        .padding([.top], 16)
+                                
+                                    ScrollView {
+                                        Text(.init(description))
+                                            .typography(.caption)
+                                            .padding([.leading, .trailing], 16)
+                                    }
+                                }
+                                .presentationDetents([.medium])
+                                .presentationDragIndicator(.visible)
+                            }
+                        }
                     }.padding([.leading, .trailing], 16)
                         .padding([.top, .bottom], 20)
                     Spacer()

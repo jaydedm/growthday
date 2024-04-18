@@ -7,7 +7,7 @@ struct AuthenticatedStack: View {
     
     var body: some View {
         ZStack(alignment: .bottom) {
-            MediaPlayerView().zIndex(1000).offset(y: player.isMinimized ? -70 : 0)
+            MediaPlayerView()
             
             TabView(selection: $selectedTab) {
                 HomeStack().tabItem {

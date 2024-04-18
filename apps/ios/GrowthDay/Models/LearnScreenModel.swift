@@ -6,24 +6,60 @@ import Amplify
     var replays: [MediaItem] = []
     var document = """
         query MyQuery {
-          courses: searchMedia(filter: {mediaType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 12) {
+          courses: searchMedia(filter: {mediaType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
               title
+              description
+              mediaType
               images(filter: {imageType: {eq: BACKGROUND}}) {
                 items {
                   url
                 }
               }
+              playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                items {
+                  locator
+                  assetType
+                }
+              }
+              childRelationships {
+                medias {
+                  items {
+                    id
+                    title
+                    description
+                    images(filter: {imageType: {eq: BACKGROUND}}) {
+                      items {
+                        url
+                      }
+                    }
+                    playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                      items {
+                        locator
+                        assetType
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
-          replays: searchMedia(filter: {mediaType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 12) {
+          replays: searchMedia(filter: {mediaType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
               title
+              description
+              mediaType
               images(filter: {imageType: {eq: BACKGROUND}}) {
                 items {
                   url
+                }
+              }
+              playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                items {
+                  locator
+                  assetType
                 }
               }
             }
@@ -53,11 +89,6 @@ import Amplify
             print("Error unwrapping SearchMediaQuery response: \(error)")
         }
     }
-}
-
-struct MediaItemsResponse: Codable {
-    let nextToken: String?
-    let items: [MediaItem]
 }
 
 struct CourseAndReplaySearchResponse: Codable {

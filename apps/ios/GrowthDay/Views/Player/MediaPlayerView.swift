@@ -15,10 +15,13 @@ struct MediaPlayerView: View {
                 if (!player.isMinimized) {
                     Spacer()
                 }
-            }.frame(maxHeight: player.isMinimized ? 72 : .infinity)
-                .background(.backgroundSecondary)
-                .clipped()
-                .transition(.asymmetric(insertion: .push(from: .bottom), removal: .push(from: .top)))
+            }
+            .zIndex(1000)
+            .frame(maxHeight: player.isMinimized ? 72 : .infinity)
+            .background(.backgroundSecondary)
+            .clipped()
+            .offset(y: player.isMinimized ? -70 : 0)
+            .transition(.asymmetric(insertion: .push(from: .bottom), removal: .push(from: .top)))
         }
     }
 }
@@ -32,8 +35,6 @@ struct PlayerTopNavigation: View {
                 Button(action: { withAnimation { player.isMinimized = true } }) {
                     SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                 }.padding(.trailing, 8)
-                
-                Text("GrowthDay LA - Live").font(.title2).bold()
                 
                 Spacer()
                 

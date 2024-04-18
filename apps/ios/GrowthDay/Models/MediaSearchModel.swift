@@ -26,13 +26,38 @@ class MediaSearchModel: ObservableObject {
               ) {
                 items {
                   id
-                  slugId
                   title
                   description
                   mediaType
                   images(filter: { imageType: { eq: BACKGROUND } }) {
                     items {
                       url
+                    }
+                  }
+                  playbackContents {
+                    items {
+                      locator
+                      assetType
+                    }
+                  }
+                  childRelationships {
+                    medias {
+                      items {
+                        id
+                        title
+                        description
+                        images(filter: {imageType: {eq: BACKGROUND}}) {
+                          items {
+                            url
+                          }
+                        }
+                      playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                        items {
+                          locator
+                          assetType
+                        }
+                      }
+                    }
                     }
                   }
                 }

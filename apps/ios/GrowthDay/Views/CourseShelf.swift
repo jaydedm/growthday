@@ -28,6 +28,9 @@ struct CourseShelf: View {
                 items: [
                     GDImage(url: "https://d175kkmsn0biey.cloudfront.net/Boundary_setting_812b82148b.png")
                 ]
+            ),
+            playbackContents: PlaybackContentsResponse(
+                items: [PlaybackContent()]
             )
         ),
         MediaItem(
@@ -37,6 +40,9 @@ struct CourseShelf: View {
                 items: [
                     GDImage(url: "https://d175kkmsn0biey.cloudfront.net/Boundary_setting_812b82148b.png")
                 ]
+            ),
+            playbackContents: PlaybackContentsResponse(
+                items: [PlaybackContent()]
             )
         ),
         MediaItem(
@@ -46,6 +52,9 @@ struct CourseShelf: View {
                 items: [
                     GDImage(url: "https://d175kkmsn0biey.cloudfront.net/Boundary_setting_812b82148b.png")
                 ]
+            ),
+            playbackContents: PlaybackContentsResponse(
+                items: [PlaybackContent()]
             )
         )
     ], title: "Courses")
