@@ -269,25 +269,35 @@ function CustomToolbar({
 
       <Box id="comments-custom-toolbar">
         <Stack direction="row" sx={{ justifyContent: 'space-around' }}>
-          <IconButton aria-label="Emoji picker">
-            <HappyFaceIcon
-              onClick={() => setEmojiIsOpen((prevState) => !prevState)}
-            />
+          <IconButton
+            aria-label="Emoji picker"
+            onClick={() => setEmojiIsOpen((prevState) => !prevState)}
+          >
+            <HappyFaceIcon />
           </IconButton>
-          <IconButton aria-label="Upload image">
-            <ImageIcon onClick={() => imageInputRef.current?.click()} />
+          <IconButton
+            aria-label="Upload image"
+            onClick={() => imageInputRef.current?.click()}
+          >
+            <ImageIcon />
           </IconButton>
-          <IconButton aria-label="Make text into link">
-            <InsertLinkIcon onClick={onLinkIconClick} />
+          <IconButton
+            aria-label="Make text into link"
+            onClick={onLinkIconClick}
+          >
+            <InsertLinkIcon />
           </IconButton>
-          <IconButton aria-label="Make text bold">
-            <FormatBoldIcon onClick={onBoldIconClick} />
+          <IconButton aria-label="Make text bold" onClick={onBoldIconClick}>
+            <FormatBoldIcon />
           </IconButton>
-          <IconButton aria-label="Make text italic">
-            <FormatItalicIcon onClick={onItalicIconClick} />
+          <IconButton aria-label="Make text italic" onClick={onItalicIconClick}>
+            <FormatItalicIcon />
           </IconButton>
-          <IconButton aria-label="Insert block quote">
-            <FormatQuoteIcon onClick={onQuoteIconClick} />
+          <IconButton
+            aria-label="Insert block quote"
+            onClick={onQuoteIconClick}
+          >
+            <FormatQuoteIcon />
           </IconButton>
         </Stack>
       </Box>
