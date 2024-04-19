@@ -18,11 +18,11 @@ type Entity
   validUntil: AWSDate
   entityVisibility: EntityVisibility! @default(value: "PUBLIC")
   shareContent: Share @hasOne
-  playbackContents: [Asset]! @hasMany(indexName: "byEntity", fields: ["id"])
-  images: [Image]! @hasMany
-  tags: [ContentTag]! @manyToMany(relationName: "EntityContentTag")
-  children: [Entity]! @hasMany
-  parent: [Entity]! @hasMany
+  playbackContents: [Asset] @hasMany(indexName: "byEntity", fields: ["id"])
+  images: [Image] @hasMany
+  tags: [ContentTag] @manyToMany(relationName: "EntityContentTag")
+  children: [Entity] @hasMany
+  parent: [Entity] @hasMany
 }
 
 enum EntityType {

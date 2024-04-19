@@ -9,5 +9,5 @@ type ContentTag
     ]
   ) {
   name: String!
-  entities: [Entity]! @manyToMany(relationName: "EntityContentTag")
+  entities: [Entity] @manyToMany(relationName: "EntityContentTag")
 }

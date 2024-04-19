@@ -14,5 +14,5 @@ type RecentPlayed
   lastPlayedAt: AWSDateTime!
   entity: Entity @hasOne(fields: ["entityId"])
   playbackPercentage: Float
-  childrenRecentPlayed: [RecentPlayed]! @hasMany
+  childrenRecentPlayed: [RecentPlayed] @hasMany
 }

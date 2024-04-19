@@ -10,5 +10,5 @@ type Share
   ) {
   title: String!
   description: String!
-  images: [Image]! @hasMany
+  images: [Image] @hasMany
 }
