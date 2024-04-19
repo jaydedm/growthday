@@ -68,3 +68,4 @@ amplifytools.xcconfig
 src/API.ts
 src/graphql
 src/ui-components
+src/models

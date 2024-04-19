@@ -6,17 +6,16 @@ type Comment
       { allow: owner }
       { allow: groups, groups: ["content"] }
       { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
     ]
   ) {
-  id: ID!
-  content: String
-  authorID: ID
-  author: UserProfile @hasOne
-  likes: [UserProfile] @hasMany
-  replies: [Comment] @hasMany
-  commentVisibility: CommentVisibility
-  mediaId: ID! @index(name: "byMedia")
+  content: String!
   owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+  author: UserProfile @hasOne(fields: ["owner"])
+  replies: [Comment]! @hasMany
+  commentVisibility: CommentVisibility! @default(value: "VISIBLE")
+  entity: Entity @hasOne(fields: ["entityId"])
+  entityId: ID @index
 }
 
 enum CommentVisibility {

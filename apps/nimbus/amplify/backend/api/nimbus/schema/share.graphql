@@ -1,0 +1,14 @@
+type Share
+  @model
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  title: String!
+  description: String!
+  images: [Image]! @hasMany
+}

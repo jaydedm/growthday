@@ -1,0 +1,41 @@
+type Entity
+  @model
+  @searchable
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  id: ID!
+  entityType: EntityType!
+  slugId: String! @index
+  title: String!
+  description: String
+  publishAt: AWSDate
+  validUntil: AWSDate
+  entityVisibility: EntityVisibility! @default(value: "PUBLIC")
+  shareContent: Share @hasOne
+  playbackContents: [Asset]! @hasMany(indexName: "byEntity", fields: ["id"])
+  images: [Image]! @hasMany
+  tags: [ContentTag]! @manyToMany(relationName: "EntityContentTag")
+  children: [Entity]! @hasMany
+  parent: [Entity]! @hasMany
+}
+
+enum EntityType {
+  DAILYFIRE
+  REPLAY
+  FEATURED_VIDEO
+  COURSE_LESSON
+  COURSE_CHAPTER
+  COURSE
+}
+
+enum EntityVisibility {
+  PUBLIC
+  PRIVATE
+  UNLISTED
+}

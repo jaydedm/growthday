@@ -8,7 +8,6 @@ type Image
       { allow: public, operations: [read] }
     ]
   ) {
-  id: ID!
   height: Int
   imageType: ImageType!
   url: AWSURL!

@@ -8,12 +8,10 @@ type UserProfile
       { allow: public, operations: [read] }
     ]
   ) {
-  id: ID!
+  owner: String! @primaryKey
   displayName: String!
   profilePic: AWSURL
   socialMediaLinks: SocialMediaLinks
-  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
-  likes: [Media] @manyToMany(relationName: "MediaLikes")
 }
 
 type SocialMediaLinks {

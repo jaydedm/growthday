@@ -1,0 +1,13 @@
+type Note
+  @model
+  @searchable
+  @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
+  content: String!
+  pinned: Boolean @default(value: "false")
+  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+  entityPosition: Int
+  entity: Entity @hasOne(fields: ["entityId"])
+  entityId: ID @index
+  parentReference: Entity @hasOne(fields: ["parentReferenceId"])
+  parentReferenceId: ID @index
+}

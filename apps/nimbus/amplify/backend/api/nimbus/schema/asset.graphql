@@ -1,0 +1,24 @@
+type Asset
+  @model
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [read] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  locator: String!
+  title: String
+  assetType: AssetType!
+  entityId: ID! @index(name: "byEntity")
+}
+
+enum AssetType {
+  AUDIO_URL
+  PDF_URL
+  VIDEO_URL
+  VIMEO_ID
+  WISTIA_ID
+  YOUTUBE_ID
+}
