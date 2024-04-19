@@ -42,6 +42,7 @@ exports.handler = async (event) => {
       if (userExists) {
         event.response.userAttributes = {
           email,
+          email_verified: "true",
         };
         event.response.finalUserStatus = "CONFIRMED";
         event.response.messageAction = "SUPPRESS";
@@ -61,6 +62,7 @@ exports.handler = async (event) => {
       if (userExists) {
         event.response.userAttributes = {
           email,
+          email_verified: "true",
         };
         event.response.messageAction = "SUPPRESS";
       }
