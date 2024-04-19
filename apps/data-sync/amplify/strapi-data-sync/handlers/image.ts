@@ -16,7 +16,9 @@ export class ImageHandler extends SyncHandler {
     return rawEntryInput;
   }
 
-  transform(entry: any): CreateImageInput {
+  transform(
+    entry: any,
+  ): Omit<CreateImageInput, "entityImagesId" | "shareImagesId"> {
     super.transform(entry);
     return {
       id: entry.id.toString(),

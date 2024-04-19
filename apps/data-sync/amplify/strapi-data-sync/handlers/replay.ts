@@ -1,8 +1,8 @@
 import {
-  CreateMediaInput,
+  CreateEntityInput,
   ImageType,
-  MediaType,
-  MediaVisibility,
+  EntityType,
+  EntityVisibility,
 } from "../../../__generated__/graphql";
 import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
@@ -12,37 +12,37 @@ import { ImageHandler } from "./image";
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
-    super("Media", {
+    super("Entity", {
       hasMany: {
         background: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.BACKGROUND),
         },
         verticalThumbnail: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.PORTRAIT),
         },
         dashboardThumbnail: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.LANDSCAPE),
         },
         thumbnail: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.THUMBNAIL),
         },
         playbackContents: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
         worksheetContents: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
       },
       manyToMany: {
         contentTags: {
-          relationName: "MediaContentTag",
-          modelKey: "mediaId",
+          relationName: "EntityContentTag",
+          modelKey: "entityId",
           targetKey: "contentTagId",
           handler: new ContentTagHandler(),
         },
@@ -121,20 +121,19 @@ export class ReplayHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: any): CreateMediaInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
       id: `replay#${entry.id}`,
       slugId: entry.nameUid,
       title: entry.name,
       description: entry.description,
-      subtitle: entry.subtitle,
-      mediaType: MediaType.REPLAY,
-      mediaVisibility: entry.retired
-        ? MediaVisibility.PRIVATE
+      entityType: EntityType.REPLAY,
+      entityVisibility: entry.retired
+        ? EntityVisibility.PRIVATE
         : entry.unlisted
-          ? MediaVisibility.UNLISTED
-          : MediaVisibility.PUBLIC,
+          ? EntityVisibility.UNLISTED
+          : EntityVisibility.PUBLIC,
     };
   }
 }

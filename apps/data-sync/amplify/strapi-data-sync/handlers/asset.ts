@@ -12,7 +12,7 @@ export class AssetHandler extends SyncHandler {
     super("Asset");
   }
 
-  transform(entry: any): Omit<CreateAssetInput, "mediaId"> {
+  transform(entry: any): Omit<CreateAssetInput, "entityId"> {
     super.transform(entry);
     let locator = entry.url;
     let entryType = entry.mime || entry.type;
@@ -30,9 +30,11 @@ export class AssetHandler extends SyncHandler {
       entryType = entry.file?.mime || entry.file?.type;
     }
 
-    const assetType = entryType
-      ? getAssetTypeFromType(entryType.toLowerCase())
-      : getAssetTypeFromUrl(locator).assetType;
+    const assetType = (
+      entryType
+        ? getAssetTypeFromType(entryType.toLowerCase())
+        : getAssetTypeFromUrl(locator).assetType
+    )!;
 
     const fileName = path.basename(locator);
     const id = toBase64(fileName);

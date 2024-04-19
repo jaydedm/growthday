@@ -1,8 +1,8 @@
 import {
-  CreateMediaInput,
+  CreateEntityInput,
+  EntityType,
+  EntityVisibility,
   ImageType,
-  MediaType,
-  MediaVisibility,
 } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
@@ -10,22 +10,22 @@ import { ImageHandler } from "./image";
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
-    super("Media", {
+    super("Entity", {
       hasMany: {
         background: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.BACKGROUND),
         },
         thumbnail: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.THUMBNAIL),
         },
         playbackContents: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
         worksheets: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
       },
@@ -112,16 +112,15 @@ export class CourseLessonHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: any): CreateMediaInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
       id: `course_lesson#${entry.id}`,
       slugId: entry.titleUid,
       title: entry.title,
       description: entry.description,
-      subtitle: entry.subtitle,
-      mediaType: MediaType.COURSE_LESSON,
-      mediaVisibility: MediaVisibility.PUBLIC,
+      entityType: EntityType.COURSE_LESSON,
+      entityVisibility: EntityVisibility.PUBLIC,
     };
   }
 }

@@ -1,42 +1,47 @@
 import {
-  CreateMediaInput,
+  CreateEntityInput,
   ImageType,
-  MediaType,
-  MediaVisibility,
+  EntityType,
+  EntityVisibility,
 } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 import { ContentTagHandler } from "./content-tag";
-import { CourseMediaRelationshipsHandler } from "./course-media-relationships";
+import { CourseChapterHandler } from "./course-chapter";
+import { CourseLessonHandler } from "./course-lesson";
 import { ImageHandler } from "./image";
 import { ShareHandler } from "./share";
 
 export class CourseHandler extends SyncHandler {
   constructor() {
-    super("Media", {
+    super("Entity", {
       hasOne: {
         shareContent: {
-          targetKey: "mediaShareContentId",
+          targetKey: "entityShareContentId",
           handler: new ShareHandler(),
-        },
-        relationships: {
-          targetKey: "mediaChildRelationshipsId",
-          handler: new CourseMediaRelationshipsHandler(),
         },
       },
       hasMany: {
+        chapters: {
+          modelKey: "entityChildrenId",
+          handler: new CourseChapterHandler(),
+        },
+        lessons: {
+          modelKey: "entityChildrenId",
+          handler: new CourseLessonHandler(),
+        },
         background: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.BACKGROUND),
         },
         banner: {
-          modelKey: "mediaImagesId",
+          modelKey: "entityImagesId",
           handler: new ImageHandler(ImageType.BANNER),
         },
       },
       manyToMany: {
         content_tags: {
-          relationName: "MediaContentTag",
-          modelKey: "mediaId",
+          relationName: "EntityContentTag",
+          modelKey: "entityId",
           targetKey: "contentTagId",
           handler: new ContentTagHandler(),
         },
@@ -80,11 +85,11 @@ export class CourseHandler extends SyncHandler {
 
     const transformedEntry = {
       ...course,
-      relationships: {
-        id: `course_media_relationships#${course.id}`,
-        chapters: Object.values(chapters),
-        lessons: Object.values(lessons),
-      },
+      chapters: Object.values(chapters).map((chapter) => ({
+        ...chapter,
+        lessons: Object.values(chapter.lessons),
+      })),
+      lessons: Object.values(lessons),
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
@@ -93,15 +98,15 @@ export class CourseHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: any): CreateMediaInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
       id: `course#${entry.id}`,
       slugId: entry.titleUid,
       title: entry.title,
       description: entry.description,
-      mediaType: MediaType.COURSE,
-      mediaVisibility: MediaVisibility.PUBLIC,
+      entityType: EntityType.COURSE,
+      entityVisibility: EntityVisibility.PUBLIC,
     };
   }
 }

@@ -1,8 +1,8 @@
 import slugify from "slugify";
 import {
-  CreateMediaInput,
-  MediaType,
-  MediaVisibility,
+  CreateEntityInput,
+  EntityType,
+  EntityVisibility,
 } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
@@ -10,32 +10,32 @@ import { ShareHandler } from "./share";
 
 export class FeaturedVideoHandler extends SyncHandler {
   constructor() {
-    super("Media", {
+    super("Entity", {
       hasOne: {
         shareContent: {
-          targetKey: "mediaShareContentId",
+          targetKey: "entityShareContentId",
           handler: new ShareHandler(),
         },
       },
       hasMany: {
         media: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
       },
     });
   }
 
-  transform(entry: any): CreateMediaInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
       id: `featured_video#${entry.publish_at}`,
       slugId: slugify(entry.title),
-      mediaType: MediaType.FEATURED_VIDEO,
+      entityType: EntityType.FEATURED_VIDEO,
       title: entry.title,
       description: entry.description,
       publishAt: entry.publish_at,
-      mediaVisibility: MediaVisibility.PUBLIC,
+      entityVisibility: EntityVisibility.PUBLIC,
     };
   }
 }

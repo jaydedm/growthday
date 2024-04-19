@@ -76,7 +76,10 @@ export class SyncHandler {
       );
       const response = (
         await runGraphqlQuery(this.queryForDelete, {
-          input: { id: transformedEntry.id },
+          input: {
+            id: transformedEntry.id,
+            _version: existingEntry._version,
+          },
         })
       )[`delete${this.modelName}`];
       console.log(`[${this.modelName} delete] Deleted:`, response);
@@ -117,7 +120,9 @@ export class SyncHandler {
         transformedEntry,
       );
       const response = (
-        await runGraphqlQuery(this.queryForUpdate, { input: transformedEntry })
+        await runGraphqlQuery(this.queryForUpdate, {
+          input: { ...transformedEntry, _version: existingEntry._version },
+        })
       )[`update${this.modelName}`];
       console.log(`[${this.modelName} update] Updated:`, response);
       await this.processHasManyRelations("update", {
@@ -638,6 +643,7 @@ export class SyncHandler {
   get queryReturnFields() {
     return [
       "id",
+      "_version",
       ...Object.values(this.relationships.hasOne ?? {}).map(
         (relationship) => relationship.targetKey,
       ),
@@ -694,7 +700,7 @@ export class SyncHandler {
     )}($filter: Model${relationName}FilterInput) {
       list${pluralize(relationName)}(filter: $filter, limit: 1000) {
         items {
-           ${["id", ...fields].join("\n")}
+           ${["id", "_version", ...fields].join("\n")}
         }
       }
     }`;
@@ -704,6 +710,7 @@ export class SyncHandler {
     return `mutation delete${relationName}($input: Delete${relationName}Input!) {
       delete${relationName}(input: $input) {
         id
+        _version
       }
     }`;
   }
@@ -712,6 +719,7 @@ export class SyncHandler {
     return `mutation create${relationName}($input: Create${relationName}Input!) {
       create${relationName}(input: $input) {
         id
+        _version
       }
     }`;
   }
@@ -720,6 +728,7 @@ export class SyncHandler {
     return `mutation update${relationName}($input: Update${relationName}Input!) {
       update${relationName}(input: $input) {
         id
+        _version
       }
     }`;
   }

@@ -1,9 +1,9 @@
 import path from "path";
 import slugify from "slugify";
 import {
-  CreateMediaInput,
-  MediaType,
-  MediaVisibility,
+  CreateEntityInput,
+  EntityType,
+  EntityVisibility,
 } from "../../../__generated__/graphql";
 import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
@@ -12,16 +12,16 @@ import { ShareHandler } from "./share";
 
 export class DailyFireHandler extends SyncHandler {
   constructor() {
-    super("Media", {
+    super("Entity", {
       hasOne: {
         shareContent: {
-          targetKey: "mediaShareContentId",
+          targetKey: "entityShareContentId",
           handler: new ShareHandler(),
         },
       },
       hasMany: {
         audioContent: {
-          modelKey: "mediaId",
+          modelKey: "entityId",
           handler: new AssetHandler(),
         },
       },
@@ -53,16 +53,16 @@ export class DailyFireHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: any): CreateMediaInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
       id: `dailyfire#${entry.publish_at}`,
       slugId: slugify(entry.title),
-      mediaType: MediaType.DAILYFIRE,
+      entityType: EntityType.DAILYFIRE,
       title: entry.title,
-      subtitle: entry.subTitle,
+      description: entry.subTitle,
       publishAt: entry.publish_at,
-      mediaVisibility: MediaVisibility.PUBLIC,
+      entityVisibility: EntityVisibility.PUBLIC,
     };
   }
 }
