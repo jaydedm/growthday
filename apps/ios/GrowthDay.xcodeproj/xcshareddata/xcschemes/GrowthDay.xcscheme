@@ -56,6 +56,17 @@
                ReferencedContainer = "container:GrowthDay.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F9CC59862BBF418800A98343"
+               BuildableName = "GrowthDayE2ETests.xctest"
+               BlueprintName = "GrowthDayE2ETests"
+               ReferencedContainer = "container:GrowthDay.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

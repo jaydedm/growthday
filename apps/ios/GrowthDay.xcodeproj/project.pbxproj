@@ -104,6 +104,8 @@
 		7F423C64519FBDEFA7AF0359 /* amplifyconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 4C4942592B7ADC540091FE34 /* amplifyconfiguration.json */; };
 		9F8D781128E60FF1093CCE4C /* awsconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 5515E6FD9B45C11232F7C01D /* awsconfiguration.json */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
+		F9CC598A2BBF418800A98343 /* GrowthDayE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9CC59892BBF418800A98343 /* GrowthDayE2ETests.swift */; };
+		F9CC59922BBF466600A98343 /* TestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10D12B66F91F002403B2 /* TestUtils.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -115,6 +117,13 @@
 			remoteInfo = GrowthDay;
 		};
 		5229A6A52B3B35DF005FE8B4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5229A6812B3B35DE005FE8B4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5229A6882B3B35DE005FE8B4;
+			remoteInfo = GrowthDay;
+		};
+		F9CC598D2BBF418800A98343 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5229A6812B3B35DE005FE8B4 /* Project object */;
 			proxyType = 1;
@@ -199,6 +208,8 @@
 		52FC58D02BC034480000BC4D /* SearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResults.swift; sourceTree = "<group>"; };
 		5515E6FD9B45C11232F7C01D /* awsconfiguration.json */ = {isa = PBXFileReference; explicitFileType = text.json; path = awsconfiguration.json; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F9CC59892BBF418800A98343 /* GrowthDayE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayE2ETests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -229,6 +240,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		5229A6A12B3B35DF005FE8B4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9CC59842BBF418800A98343 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -299,6 +317,7 @@
 				5229A68B2B3B35DE005FE8B4 /* GrowthDay */,
 				5229A69D2B3B35DF005FE8B4 /* GrowthDayTests */,
 				5229A6A72B3B35DF005FE8B4 /* GrowthDayUITests */,
+				F9CC59882BBF418800A98343 /* GrowthDayE2ETests */,
 				5229A68A2B3B35DE005FE8B4 /* Products */,
 				88D25C9BCE845660FA2E0A52 /* AmplifyConfig */,
 				4C40E9D22BA38C9400F4BA33 /* Frameworks */,
@@ -312,6 +331,7 @@
 				5229A6892B3B35DE005FE8B4 /* GrowthDay.app */,
 				5229A69A2B3B35DF005FE8B4 /* GrowthDayTests.xctest */,
 				5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */,
+				F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -463,6 +483,14 @@
 			name = AmplifyConfig;
 			sourceTree = "<group>";
 		};
+		F9CC59882BBF418800A98343 /* GrowthDayE2ETests */ = {
+			isa = PBXGroup;
+			children = (
+				F9CC59892BBF418800A98343 /* GrowthDayE2ETests.swift */,
+			);
+			path = GrowthDayE2ETests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -533,6 +561,24 @@
 			productReference = 5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		F9CC59862BBF418800A98343 /* GrowthDayE2ETests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F9CC598F2BBF418800A98343 /* Build configuration list for PBXNativeTarget "GrowthDayE2ETests" */;
+			buildPhases = (
+				F9CC59832BBF418800A98343 /* Sources */,
+				F9CC59842BBF418800A98343 /* Frameworks */,
+				F9CC59852BBF418800A98343 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F9CC598E2BBF418800A98343 /* PBXTargetDependency */,
+			);
+			name = GrowthDayE2ETests;
+			productName = GrowthDayE2ETests;
+			productReference = F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -540,7 +586,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1510;
+				LastSwiftUpdateCheck = 1530;
 				LastUpgradeCheck = 1530;
 				TargetAttributes = {
 					5229A6882B3B35DE005FE8B4 = {
@@ -552,6 +598,10 @@
 					};
 					5229A6A32B3B35DF005FE8B4 = {
 						CreatedOnToolsVersion = 15.1;
+						TestTargetID = 5229A6882B3B35DE005FE8B4;
+					};
+					F9CC59862BBF418800A98343 = {
+						CreatedOnToolsVersion = 15.3;
 						TestTargetID = 5229A6882B3B35DE005FE8B4;
 					};
 				};
@@ -578,6 +628,7 @@
 				5229A6882B3B35DE005FE8B4 /* GrowthDay */,
 				5229A6992B3B35DF005FE8B4 /* GrowthDayTests */,
 				5229A6A32B3B35DF005FE8B4 /* GrowthDayUITests */,
+				F9CC59862BBF418800A98343 /* GrowthDayE2ETests */,
 			);
 		};
 /* End PBXProject section */
@@ -613,6 +664,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		5229A6A22B3B35DF005FE8B4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9CC59852BBF418800A98343 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -713,6 +771,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F9CC59832BBF418800A98343 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9CC598A2BBF418800A98343 /* GrowthDayE2ETests.swift in Sources */,
+				F9CC59922BBF466600A98343 /* TestUtils.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -725,6 +792,11 @@
 			isa = PBXTargetDependency;
 			target = 5229A6882B3B35DE005FE8B4 /* GrowthDay */;
 			targetProxy = 5229A6A52B3B35DF005FE8B4 /* PBXContainerItemProxy */;
+		};
+		F9CC598E2BBF418800A98343 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5229A6882B3B35DE005FE8B4 /* GrowthDay */;
+			targetProxy = F9CC598D2BBF418800A98343 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1048,6 +1120,45 @@
 			};
 			name = Release;
 		};
+		F9CC59902BBF418800A98343 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N8C7P4THJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayE2ETests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GrowthDay;
+			};
+			name = Debug;
+		};
+		F9CC59912BBF418800A98343 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N8C7P4THJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayE2ETests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GrowthDay;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1083,6 +1194,15 @@
 			buildConfigurations = (
 				5229A6B52B3B35DF005FE8B4 /* Debug */,
 				5229A6B62B3B35DF005FE8B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F9CC598F2BBF418800A98343 /* Build configuration list for PBXNativeTarget "GrowthDayE2ETests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9CC59902BBF418800A98343 /* Debug */,
+				F9CC59912BBF418800A98343 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

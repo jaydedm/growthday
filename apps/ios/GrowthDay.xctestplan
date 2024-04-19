@@ -40,6 +40,13 @@
         "identifier" : "5229A6A32B3B35DF005FE8B4",
         "name" : "GrowthDayUITests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:GrowthDay.xcodeproj",
+        "identifier" : "F9CC59862BBF418800A98343",
+        "name" : "GrowthDayE2ETests"
+      }
     }
   ],
   "version" : 1
