@@ -24,7 +24,6 @@ export function createResponsiveSetting(
     breakpoint: theme.breakpoints.values[breakpoint],
     settings: {
       slidesToShow,
-      slidesToScroll: slidesToShow,
       ...settings,
     },
   };

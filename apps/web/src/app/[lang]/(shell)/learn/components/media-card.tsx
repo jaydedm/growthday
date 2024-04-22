@@ -1,8 +1,10 @@
 'use client';
 
-import { Skeleton, Theme, useMediaQuery } from '@mui/material';
+import { useRecentPlayedListApi } from '../api/recent-played';
+import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+import { alpha, styled } from '@mui/material/styles';
+import LinearProgress from '@mui/material/LinearProgress';
 import { getMediaPath } from '../utils/get-media-path';
 import { ListEntityItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
@@ -16,120 +18,104 @@ import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
 
-type MediaCardMediaProp = {
-  media: ListEntityItem;
-};
-
-type MediaCardLoadingProp = {
-  loading: boolean;
-};
-
-export type MediaCardProps = (MediaCardMediaProp | MediaCardLoadingProp) & {
+export type MediaCardProps = {
   direction?: 'row' | 'column';
+  compact?: boolean;
+  entity: ListEntityItem;
 };
 
-export function MediaCard(props: MediaCardProps) {
+const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
+  position: 'absolute',
+  left: 4,
+  bottom: 2,
+  right: 4,
+  zIndex: 1,
+  borderRadius: 8,
+  height: 3,
+  [`&.${linearProgressClasses.root}`]: {
+    backgroundColor: alpha(theme.palette.common.white, 0.5),
+  },
+  [`& .${linearProgressClasses.bar}`]: {
+    backgroundColor: theme.palette.common.white,
+  },
+}));
+
+export function MediaCard({
+  compact,
+  entity,
+  direction: propDirection,
+}: MediaCardProps) {
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
 
-  const media = 'media' in props ? props.media : undefined;
-  const loading = 'loading' in props ? props.loading : undefined;
+  const progressPercentage = useRecentPlayedListApi(entity?.id);
 
-  const mediaImage = media ? media.images?.items[0] : undefined;
-  const href = media ? getMediaPath(media) : undefined;
+  const mediaImage = entity ? entity.images?.items[0] : undefined;
+  const href = entity ? getMediaPath(entity) : undefined;
 
-  const direction = (isMobileView ? 'column' : props.direction) || 'column';
+  const direction = (isMobileView ? 'column' : propDirection) || 'column';
 
   return (
     <Card>
-      <CardActionArea disabled={!media} href={href ?? ''}>
+      <CardActionArea disabled={!entity} href={href ?? ''}>
         <Stack spacing={0} direction={direction}>
-          {((mediaImage && media) || loading) && (
+          {mediaImage && (
             <AspectRatio
               sx={{
                 width: direction === 'row' ? 296 : undefined,
                 flexShrink: 0,
               }}
             >
-              {loading ? (
-                <Skeleton variant="rectangular" width="100%">
-                  <div style={{ paddingTop: '57%' }} />
-                </Skeleton>
-              ) : (
-                mediaImage &&
-                media && (
-                  <Image
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    src={mediaImage.url}
-                    alt={media.title}
-                  />
-                )
+              <Image
+                fill
+                style={{ objectFit: 'contain' }}
+                src={mediaImage.url}
+                alt={entity.title}
+              />
+              {progressPercentage > 0 && (
+                <StyledLinearProgress
+                  variant="determinate"
+                  value={progressPercentage}
+                />
               )}
             </AspectRatio>
           )}
-          <Stack flex={1} spacing={0} direction="column">
-            <CardContent
-              sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}
-            >
-              <TypographyEllipsis
-                rows={direction === 'row' ? 1 : 2}
-                gutterBottom
-                variant="h6"
+          {!compact && (
+            <Stack flex={1} spacing={0} direction="column">
+              <CardContent
+                sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}
               >
-                {loading ? (
-                  direction === 'row' ? (
-                    <Skeleton />
-                  ) : (
-                    <>
-                      <Skeleton />
-                      <Skeleton />
-                    </>
-                  )
-                ) : (
-                  media?.title
-                )}
-              </TypographyEllipsis>
-              <TypographyEllipsis
-                rows={direction === 'row' ? 3 : 2}
-                variant="body2"
-                color="text.secondary"
-              >
-                {loading ? (
-                  direction === 'row' ? (
-                    <>
-                      <Skeleton />
-                      <Skeleton />
-                      <Skeleton />
-                    </>
-                  ) : (
-                    <>
-                      <Skeleton />
-                      <Skeleton />
-                    </>
-                  )
-                ) : (
-                  media?.description
-                )}
-              </TypographyEllipsis>
-            </CardContent>
-            <CardActions>
-              {loading ? (
-                <Typography sx={{ width: 120, px: 1 }}>
-                  <Skeleton />
-                </Typography>
-              ) : (
+                <TypographyEllipsis
+                  rows={direction === 'row' ? 1 : 2}
+                  gutterBottom
+                  variant="h6"
+                >
+                  {entity?.title}
+                </TypographyEllipsis>
+                <TypographyEllipsis
+                  rows={direction === 'row' ? 3 : 2}
+                  variant="body2"
+                  color="text.secondary"
+                >
+                  {entity?.description}
+                </TypographyEllipsis>
+              </CardContent>
+              <CardActions>
                 <Button
                   startIcon={<PlayCircleRoundedIcon />}
                   size="small"
                   variant="text"
                 >
-                  <Trans id="learn.watchNow">Watch Now</Trans>
+                  {progressPercentage > 0 ? (
+                    <Trans id="learn.resume">Resume</Trans>
+                  ) : (
+                    <Trans id="learn.watchNow">Watch Now</Trans>
+                  )}
                 </Button>
-              )}
-            </CardActions>
-          </Stack>
+              </CardActions>
+            </Stack>
+          )}
         </Stack>
       </CardActionArea>
     </Card>

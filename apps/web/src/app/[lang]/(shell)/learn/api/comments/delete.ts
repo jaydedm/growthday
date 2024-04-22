@@ -31,7 +31,7 @@ export function useDeleteCommentMutation(entityId: string) {
 
         queryClient.setQueryData<ListCommentsQuery>(
           queryKey,
-          getFreshComments(previousComments, variables.id!)
+          getFreshComments(previousComments, variables.input?.id)
         );
 
         return { previousComments };
@@ -86,7 +86,7 @@ export function useOnDeleteCommentSubscription(entityId: string) {
 
 const getFreshComments = (
   previousComments: ListCommentsQuery | undefined,
-  deletedCommentId: string
+  deletedCommentId?: string
 ) =>
   produce(previousComments ?? {}, (previousComments) => {
     // set object structure if not exists

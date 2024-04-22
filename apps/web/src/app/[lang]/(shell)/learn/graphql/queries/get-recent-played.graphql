@@ -1,0 +1,13 @@
+query GetRecentPlayed($owner: String!, $entityId: ID!) {
+  getRecentPlayed(owner: $owner, entityId: $entityId) {
+    _version
+    playbackPercentage
+    childrenRecentPlayed {
+      items {
+        _version
+        entityId
+        playbackPercentage
+      }
+    }
+  }
+}

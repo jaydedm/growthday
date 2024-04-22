@@ -28,6 +28,7 @@ function makeQueryClient() {
       queries: {
         staleTime: 60 * 1000,
         refetchOnWindowFocus: false,
+        retry: false,
       },
     },
   });
@@ -60,7 +61,7 @@ export function useGraphqlQuery<
   const graphqlClient = useGraphqlClient();
   return useQuery<TQueryFnData, GraphQLError[], TData>({
     queryKey,
-    queryFn: async () => {
+    async queryFn() {
       const response = (await graphqlClient.graphql({
         query,
         variables,
@@ -88,10 +89,13 @@ export function useGraphqlMutation<
 ) {
   const graphqlClient = useGraphqlClient();
   return useMutation<TData, GraphQLError[], Partial<TVariables>, TContext>({
-    mutationFn: async (variables) => {
+    async mutationFn(variables) {
+      const mergedVariables = deepmerge(initialVariables, variables, {
+        clone: true,
+      }) as TVariables;
       const response = (await graphqlClient.graphql({
         query,
-        variables: deepmerge(initialVariables, variables) as TVariables,
+        variables: mergedVariables,
       })) as GraphQLResult<TData>;
       if (response.errors?.length) {
         throw response.errors;
@@ -99,6 +103,30 @@ export function useGraphqlMutation<
       return response.data;
     },
     ...options,
+    onMutate(variables) {
+      const mergedVariables = deepmerge(initialVariables, variables, {
+        clone: true,
+      }) as TVariables;
+      return options.onMutate?.(mergedVariables);
+    },
+    onError(error, variables, context) {
+      const mergedVariables = deepmerge(initialVariables, variables, {
+        clone: true,
+      }) as TVariables;
+      return options.onError?.(error, mergedVariables, context);
+    },
+    onSettled(data, error, variables, context) {
+      const mergedVariables = deepmerge(initialVariables, variables, {
+        clone: true,
+      }) as TVariables;
+      return options.onSettled?.(data, error, mergedVariables, context);
+    },
+    onSuccess(data, variables, context) {
+      const mergedVariables = deepmerge(initialVariables, variables, {
+        clone: true,
+      }) as TVariables;
+      return options.onSuccess?.(data, mergedVariables, context);
+    },
   });
 }
 
@@ -135,7 +163,7 @@ export function useGraphqlInfiniteQuery<
     string | undefined
   >({
     queryKey,
-    queryFn: async ({ pageParam }) => {
+    async queryFn({ pageParam }) {
       const response = (await graphqlClient.graphql({
         query,
         variables: { ...variables, nextToken: pageParam },

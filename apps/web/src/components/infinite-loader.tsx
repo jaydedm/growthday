@@ -1,11 +1,12 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import { BoxProps } from '@mui/material';
+import Box from '@mui/material/Box';
+import { useEffect, useRef } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
-export type InfiniteLoaderProps = {
+export type InfiniteLoaderProps = BoxProps & {
   isLoading?: boolean;
   hasMore?: boolean;
   loadMore?: () => void;
-  children?: ReactNode;
 };
 
 export function InfiniteLoader({
@@ -13,6 +14,7 @@ export function InfiniteLoader({
   loadMore,
   hasMore,
   children,
+  ...boxProps
 }: InfiniteLoaderProps) {
   const loaderRef = useRef<HTMLDivElement>(null);
 
@@ -46,5 +48,9 @@ export function InfiniteLoader({
     return null;
   }
 
-  return <div ref={loaderRef}>{children}</div>;
+  return (
+    <Box position="relative" ref={loaderRef} {...boxProps}>
+      {children}
+    </Box>
+  );
 }

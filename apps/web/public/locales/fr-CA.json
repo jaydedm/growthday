@@ -65,9 +65,13 @@
     "title": "Revue"
   },
   "learn": {
+    "classesTitle": "Dernières classes",
+    "continueLearningTitle": "Continuer l'apprentissage",
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
+    "latestClasses": "Dernières classes",
     "replayTitle": "Reproductions",
+    "resume": "CV",
     "tabComments": "Commentaires",
     "tabNotes": "Notes",
     "tabOutline": "Aperçu",

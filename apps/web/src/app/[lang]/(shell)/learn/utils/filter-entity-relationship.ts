@@ -5,7 +5,14 @@ type EntityRelationshipFilter = {
   entityType?: EntityType;
   slugId?: string;
   id?: string;
+  withoutChildren?: boolean;
 };
+
+function isParentEntityItem(
+  input: GetEntityParentItem | GetEntityItem | undefined | null
+): input is GetEntityParentItem {
+  return !!(input && 'children' in input && input.children?.items?.length);
+}
 
 export function filterEntityRelationship(
   input: GetEntityParentItem | GetEntityItem | undefined | null,
@@ -16,14 +23,15 @@ export function filterEntityRelationship(
     input &&
     (!filter.entityType || input.entityType === filter.entityType) &&
     (!filter.slugId || input.slugId === filter.slugId) &&
-    (!filter.id || input.id === filter.id)
+    (!filter.id || input.id === filter.id) &&
+    (!filter.withoutChildren || !isParentEntityItem(input))
   ) {
     result.push(input);
   }
 
-  if (input && 'children' in input && input.children?.items?.length) {
-    for (let i = 0; i < input.children.items.length; i++) {
-      filterEntityRelationship(input.children.items[i], filter, result);
+  if (isParentEntityItem(input)) {
+    for (let i = 0; i < (input.children?.items.length ?? 0); i++) {
+      filterEntityRelationship(input.children?.items[i], filter, result);
     }
   }
 

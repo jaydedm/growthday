@@ -22,7 +22,6 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
 
   const variables: GetEntityQueryVariables = {
     slugId: replaySlugId,
-    withRelationships: false,
     filter: { entityType: { eq: EntityType.Replay } },
   };
 
@@ -40,7 +39,7 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout open drawerContent={<MediaSidebar media={replay} />}>
-        <MediaView media={replay} />
+        <MediaView entity={replay} />
       </DrawerLayout>
     </HydrationBoundary>
   );

@@ -1,5 +1,5 @@
-mutation DeleteComment($id: ID!) {
-  comment: deleteComment(input: { id: $id }) {
+mutation DeleteComment($input: DeleteCommentInput!) {
+  comment: deleteComment(input: $input) {
     id
   }
 }

@@ -23,7 +23,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
 
   const variables: GetEntityQueryVariables = {
     slugId: courseSlugId,
-    withRelationships: true,
+    withChildren: true,
     filter: { entityType: { eq: EntityType.Course } },
   };
 
@@ -68,7 +68,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
           <MediaSidebar media={selectedLesson} parentMedia={course} />
         }
       >
-        <MediaView media={selectedLesson} parentMedia={course} />
+        <MediaView entity={selectedLesson} parentEntity={course} />
       </DrawerLayout>
     </HydrationBoundary>
   );

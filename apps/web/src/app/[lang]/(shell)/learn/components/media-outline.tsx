@@ -99,7 +99,7 @@ function renderTreeItems(
   });
 }
 
-export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
+export function MediaOutline({ parentMedia }: MediaOutlineProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { slug = [] } = useParams<{ slug: string[] | string }>();

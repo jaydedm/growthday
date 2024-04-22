@@ -1,4 +1,5 @@
 import { AssetType, ImageType } from '@/API';
+import { filterEntityRelationship } from '../utils/filter-entity-relationship';
 import { MediaPlayback } from './media-playback';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
@@ -11,18 +12,23 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { BackLink } from '@/components/back-link';
+import Image from 'next/image';
 
 export type MediaViewProps = {
-  parentMedia?: GetEntityParentItem;
-  media: GetEntityItem;
+  parentEntity?: GetEntityParentItem;
+  entity: GetEntityItem;
 };
 
-export async function MediaView({ parentMedia, media }: MediaViewProps) {
-  const thumbnailImage = media.images?.items.find(
-    (image: any) => image?.imageType === ImageType.Thumbnail
+export async function MediaView({ parentEntity, entity }: MediaViewProps) {
+  const backgroundImage = entity.images?.items.find(
+    (image) => image?.imageType === ImageType.Background
   );
+  const thumbnailImage =
+    entity.images?.items.find(
+      (image: any) => image?.imageType === ImageType.Thumbnail
+    ) || backgroundImage;
 
-  const mediaContent = media.playbackContents?.items
+  const mediaContent = entity.playbackContents?.items
     ?.filter(
       (item: any) => item?.assetType && item?.assetType !== AssetType.PdfUrl
     )
@@ -30,9 +36,13 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
       a?.assetType && AssetType.AudioUrl !== a.assetType ? -1 : 1
     )?.[0];
 
-  const mediaResources = media.playbackContents?.items?.find(
+  const mediaResources = entity.playbackContents?.items?.find(
     (item: any) => item?.assetType && item?.assetType === AssetType.PdfUrl
   );
+
+  const childrenEntityIds = filterEntityRelationship(parentEntity, {
+    withoutChildren: true,
+  }).map((item) => item.id);
 
   return (
     <PageLayout>
@@ -40,15 +50,20 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
         <div>
           <BackLink href="/learn" />
         </div>
-        {parentMedia && (
+        {parentEntity && (
           <Typography fontWeight={500} variant="h5" component="h1">
-            {parentMedia?.title}
+            {parentEntity?.title}
           </Typography>
         )}
         <Card>
           {mediaContent?.assetType && mediaContent?.locator && (
             <AspectRatio>
               <RestrictAuthenticated
+                fallback={
+                  thumbnailImage?.url && (
+                    <Image fill alt={entity.title} src={thumbnailImage.url} />
+                  )
+                }
                 buttonText={
                   <Trans id="restrict.loginToWatch">Login to watch</Trans>
                 }
@@ -57,6 +72,9 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
                   poster={thumbnailImage?.url}
                   assetType={mediaContent.assetType}
                   locator={mediaContent.locator}
+                  parentEntityId={parentEntity?.id}
+                  childrenEntityIds={childrenEntityIds}
+                  entityId={entity.id}
                 />
               </RestrictAuthenticated>
             </AspectRatio>
@@ -68,9 +86,9 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
               variant="h6"
               component="h2"
             >
-              {media.title}
+              {entity.title}
             </Typography>
-            <Markdown color="text.secondary">{media.description}</Markdown>
+            <Markdown color="text.secondary">{entity.description}</Markdown>
           </CardContent>
         </Card>
       </Stack>

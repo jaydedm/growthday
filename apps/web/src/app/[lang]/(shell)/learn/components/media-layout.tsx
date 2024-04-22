@@ -4,6 +4,8 @@ import {
   ListEntities,
   ListEntitiesQueryVariables,
 } from '../graphql/queries/list-entities.generated';
+import { BackLink } from '@/components/back-link';
+import { Loading } from '@/components/loading';
 import { compact } from '@/utils/compact';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { PageLayout } from '@/components/layouts/page-layout';
@@ -44,6 +46,7 @@ export function MediaLayout({
             .map((page) => page?.entities?.items ?? [])
             // flat it to depth 1 to get only array of objects
             .flat(1)
+            .flat(1)
         );
       },
     });
@@ -81,14 +84,15 @@ export function MediaLayout({
   return (
     <PageLayout>
       <Stack spacing={2} direction="column">
+        <BackLink href="/learn" />
         <Typography gutterBottom fontWeight={500} variant="h5" component="h1">
           {title}
         </Typography>
         <Grid container spacing={2}>
-          {data.map((media) => {
+          {data.map((entity) => {
             return (
               <Grid
-                key={media.id}
+                key={entity.id}
                 xs={12}
                 {...(view === 'grid' && {
                   sm: 6,
@@ -96,33 +100,18 @@ export function MediaLayout({
                   lg: 3,
                 })}
               >
-                <MediaCard media={media} direction={direction} />
+                <MediaCard entity={entity} direction={direction} />
               </Grid>
             );
           })}
         </Grid>
         <InfiniteLoader
+          py={8}
           hasMore={hasNextPage}
           loadMore={fetchNextPage}
           isLoading={isLoading || isFetchingNextPage}
         >
-          <Grid container spacing={2}>
-            {new Array(4).fill(0).map((_, index) => {
-              return (
-                <Grid
-                  key={index}
-                  xs={12}
-                  {...(view === 'grid' && {
-                    sm: 6,
-                    md: 4,
-                    lg: 3,
-                  })}
-                >
-                  <MediaCard loading direction={direction} />
-                </Grid>
-              );
-            })}
-          </Grid>
+          <Loading />
         </InfiniteLoader>
       </Stack>
     </PageLayout>

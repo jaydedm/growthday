@@ -22,6 +22,7 @@ export const getServerQueryClient = cache(
         queries: {
           staleTime: 60 * 1000,
           refetchOnWindowFocus: false,
+          retry: false,
         },
       },
     })
@@ -41,7 +42,7 @@ function createQueryOptions<
   const queryKey = createQueryKey(query, variables);
   return {
     queryKey,
-    queryFn: async () => {
+    async queryFn() {
       const response = (await graphqlServerClient().graphql({
         query,
         variables,
@@ -117,7 +118,7 @@ function createInfiniteQueryOptions<
   const queryKey = createQueryKey(query, variables);
   return {
     queryKey,
-    queryFn: async ({ pageParam }) => {
+    async queryFn({ pageParam }) {
       const response = (await graphqlServerClient().graphql({
         query,
         variables: { ...variables, nextToken: pageParam },

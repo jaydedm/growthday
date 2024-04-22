@@ -65,9 +65,13 @@
     "title": "Journal"
   },
   "learn": {
+    "classesTitle": "Latest Classes",
+    "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
+    "latestClasses": "Latest Classes",
     "replayTitle": "Replays",
+    "resume": "Resume",
     "tabComments": "Comments",
     "tabNotes": "Notes",
     "tabOutline": "Outline",

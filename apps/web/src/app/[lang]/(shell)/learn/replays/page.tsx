@@ -22,10 +22,10 @@ export default async function ReplaysPage() {
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <MediaLayout
-        title={<Trans id="learn.replayTitle">Replays</Trans>}
+        title={<Trans id="learn.classesTitle">Latest Classes</Trans>}
         variables={variables}
         emptyState={{
-          title: <Trans id="replays.emptyStateTitle">No replays found</Trans>,
+          title: <Trans id="replays.emptyStateTitle">No classes found</Trans>,
           subtitle: (
             <Trans id="replays.emptyStateSubtitle">
               Browse from our popular topics and courses below

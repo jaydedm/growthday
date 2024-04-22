@@ -18,9 +18,7 @@ const settings: Settings = {
   dots: false,
   infinite: false,
   slidesToShow,
-  slidesToScroll: slidesToShow,
   swipe: true,
-  draggable: true,
   nextArrow: createArrowButton('next'),
   prevArrow: createArrowButton('prev'),
 };

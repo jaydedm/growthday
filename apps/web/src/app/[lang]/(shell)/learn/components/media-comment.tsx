@@ -265,7 +265,10 @@ export function MediaComment({
                       sx={{ fontSize: '0.75rem', cursor: 'pointer' }}
                       onClick={() =>
                         deleteCommentMutation({
-                          id: comment.id,
+                          input: {
+                            id: comment.id,
+                            _version: comment._version,
+                          },
                         })
                       }
                     >

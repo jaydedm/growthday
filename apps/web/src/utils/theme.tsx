@@ -124,13 +124,17 @@ const baseThemeOptions: ThemeOptions = {
 
 export const theme = extendTheme({
   colorSchemes: {
-    light: deepmerge(baseThemeOptions, {
-      palette: {
-        background: {
-          default: '#F5F5F7',
+    light: deepmerge(
+      baseThemeOptions,
+      {
+        palette: {
+          background: {
+            default: '#F5F5F7',
+          },
         },
       },
-    }),
-    dark: deepmerge(baseThemeOptions, {}),
+      { clone: true }
+    ),
+    dark: deepmerge(baseThemeOptions, {}, { clone: true }),
   },
 });

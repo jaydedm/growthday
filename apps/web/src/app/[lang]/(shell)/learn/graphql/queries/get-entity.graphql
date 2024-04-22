@@ -1,7 +1,7 @@
 query GetEntity(
   $slugId: String!
   $filter: ModelEntityFilterInput
-  $withRelationships: Boolean!
+  $withChildren: Boolean = false
 ) {
   entities: entitiesBySlugId(limit: 1, slugId: $slugId, filter: $filter) {
     items {
@@ -10,19 +10,19 @@ query GetEntity(
       entityType
       title
       description
-      playbackContents @skip(if: $withRelationships) {
+      playbackContents @skip(if: $withChildren) {
         items {
           locator
           assetType
         }
       }
-      images @skip(if: $withRelationships) {
+      images @skip(if: $withChildren) {
         items {
           imageType
           url
         }
       }
-      children @include(if: $withRelationships) {
+      children @include(if: $withChildren) {
         items {
           id
           slugId

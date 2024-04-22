@@ -11,11 +11,13 @@ import { ReactNode } from 'react';
 
 export type RestrictContentProps = {
   children?: ReactNode;
+  fallback?: ReactNode;
   buttonText?: ReactNode;
 };
 
 export function RestrictAuthenticated({
   children,
+  fallback,
   buttonText,
 }: RestrictContentProps) {
   const isSignedIn = authStore.useTracked.isSignedIn();
@@ -49,7 +51,7 @@ export function RestrictAuthenticated({
           {buttonText || <Trans id="restrict.login">Login</Trans>}
         </Button>
       </Box>
-      {children}
+      {fallback}
     </Box>
   );
 }

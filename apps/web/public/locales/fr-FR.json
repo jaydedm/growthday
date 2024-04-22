@@ -65,9 +65,13 @@
     "title": "Journal"
   },
   "learn": {
+    "classesTitle": "Les derniers cours",
+    "continueLearningTitle": "Poursuivre l'apprentissage",
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
+    "latestClasses": "Les derniers cours",
     "replayTitle": "Rediffusions",
+    "resume": "CV",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",

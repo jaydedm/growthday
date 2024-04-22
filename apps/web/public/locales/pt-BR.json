@@ -65,9 +65,13 @@
     "title": "Diário"
   },
   "learn": {
+    "classesTitle": "Últimas aulas",
+    "continueLearningTitle": "Continue aprendendo",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
+    "latestClasses": "Últimas aulas",
     "replayTitle": "Repetições",
+    "resume": "Currículo",
     "tabComments": "Comentários",
     "tabNotes": "Notas",
     "tabOutline": "Esboço",

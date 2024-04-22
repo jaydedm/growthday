@@ -30,18 +30,22 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
       <Box sx={{ position: 'relative' }}>
         <CircularProgress
           variant="determinate"
-          sx={{
-            color: (theme) =>
-              theme.palette.grey[theme.palette.mode === 'light' ? 400 : 800],
-          }}
-          size={40}
+          size={32}
           thickness={4}
           {...props}
           value={100}
+          sx={{
+            color: (theme) =>
+              theme.palette.grey[theme.palette.mode === 'light' ? 400 : 800],
+            ...props.sx,
+          }}
         />
         <CircularProgress
           variant="indeterminate"
           disableShrink
+          size={32}
+          thickness={4}
+          {...props}
           sx={{
             animationDuration: '550ms',
             position: 'absolute',
@@ -49,10 +53,8 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
             [`& .${circularProgressClasses.circle}`]: {
               strokeLinecap: 'round',
             },
+            ...props.sx,
           }}
-          size={40}
-          thickness={4}
-          {...props}
         />
       </Box>
       {message && <Typography>{message}</Typography>}
