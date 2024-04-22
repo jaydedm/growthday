@@ -63,6 +63,8 @@ export function NoteEditor({
     parentReferenceId
   );
   const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(
+    note?.id ?? '',
+    note?._version ?? 0,
     entityId,
     parentReferenceId
   );

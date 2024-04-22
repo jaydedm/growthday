@@ -145,6 +145,8 @@ export function useUpdateNoteMutation(
 }
 
 export function useDeleteNoteMutation(
+  id: string,
+  _version: number,
   entityId: string,
   parentEntityId?: string
 ) {
@@ -156,7 +158,7 @@ export function useDeleteNoteMutation(
 
   return useGraphqlMutation(
     DeleteNote,
-    {},
+    { input: { id, _version } },
     {
       onMutate: async (variables) => {
         await queryClient.cancelQueries({ queryKey });
