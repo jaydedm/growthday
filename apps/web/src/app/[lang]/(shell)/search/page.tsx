@@ -24,10 +24,10 @@ export default async function SearchPage(
         {
           or: [
             {
-              mediaType: { eq: 'COURSE' },
+              entityType: { eq: 'COURSE' },
             },
             {
-              mediaType: { eq: 'REPLAY' },
+              entityType: { eq: 'REPLAY' },
             },
           ],
         },

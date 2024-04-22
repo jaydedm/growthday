@@ -1,14 +1,14 @@
 mutation CreateNote(
   $content: String!,
-  $noteMediaId: ID!,
-  $mediaTime: Int!
+  $entityId: ID!,
+  $entityPosition: Int!
 ) {
-  createNote(input: {content: $content, noteMediaId: $noteMediaId, mediaTime: $mediaTime}) {
+  createNote(input: {content: $content, entityId: $entityId, entityPosition: $entityPosition}) {
     id
     content
     owner
-    mediaTime
+    entityPosition
     createdAt
-    noteMediaId
+    entityId
   }
 }

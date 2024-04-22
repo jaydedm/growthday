@@ -84,7 +84,7 @@ function renderTreeItems(
   items: Array<GetMediaParentItem | null | undefined> | null | undefined
 ) {
   return compact(items).map((item) => {
-    const childItems = compact(item.childRelationships?.medias?.items);
+    const childItems = compact(item.children?.items);
     return childItems.length ? (
       <StyledTreeItemWithChild
         key={item.id}
@@ -117,10 +117,10 @@ export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
 
   const defaultExpandedItems = useMemo(() => {
     let defaultExpandedItems: string[] = [];
-    parentMedia.childRelationships?.medias?.items.forEach((item) => {
+    parentMedia.children?.items.forEach((item: any) => {
       if (item) {
         const isSelected = item.childRelationships?.medias?.items.some(
-          (childItem) => childItem?.slugId === selectedSlug
+          (childItem: any) => childItem?.slugId === selectedSlug
         );
         if (isSelected) {
           defaultExpandedItems.push(`parent#${item.id}`);
@@ -128,7 +128,7 @@ export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
       }
     });
     return defaultExpandedItems;
-  }, [parentMedia.childRelationships?.medias?.items, selectedSlug]);
+  }, [parentMedia.children?.items, selectedSlug]);
 
   return (
     <SimpleTreeView
@@ -139,7 +139,7 @@ export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
       defaultExpandedItems={defaultExpandedItems}
       defaultSelectedItems={`media#${selectedSlug}`}
     >
-      {renderTreeItems(parentMedia.childRelationships?.medias?.items)}
+      {renderTreeItems(parentMedia.children?.items)}
     </SimpleTreeView>
   );
 }

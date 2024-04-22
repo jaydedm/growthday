@@ -1,8 +1,8 @@
-import { MediaType } from '@/API';
+import { EntityType } from '@/API';
 import { GetMediaItem, GetMediaParentItem } from '../types';
 
 type MediaRelationshipFilter = {
-  mediaType?: MediaType;
+  mediaType?: EntityType;
   slugId?: string;
   id?: string;
 };
@@ -14,7 +14,7 @@ export function filterMediaRelationship(
 ): GetMediaItem[] {
   if (
     input &&
-    (!filter.mediaType || input.mediaType === filter.mediaType) &&
+    (!filter.mediaType || input.entityType === filter.mediaType) &&
     (!filter.slugId || input.slugId === filter.slugId) &&
     (!filter.id || input.id === filter.id)
   ) {
@@ -24,11 +24,11 @@ export function filterMediaRelationship(
   if (
     input &&
     'childRelationships' in input &&
-    input.childRelationships?.medias?.items?.length
+    input.children?.items?.length
   ) {
-    for (let i = 0; i < input.childRelationships.medias.items.length; i++) {
+    for (let i = 0; i < input.children.items.length; i++) {
       filterMediaRelationship(
-        input.childRelationships.medias.items[i],
+        input.children.items[i],
         filter,
         result
       );

@@ -1,6 +1,6 @@
-query ListMediaComments($mediaId: ID!) {
-  mediaComments: commentsByMediaId(
-    mediaId: $mediaId
+query ListMediaComments($entityId: ID!) {
+  mediaComments: commentsByEntityId(
+    entityId: $entityId
     filter: { commentRepliesId: { attributeExists: false } }
   ) {
     items {
@@ -18,12 +18,10 @@ fragment CommentFields on Comment {
   author {
     displayName
   }
-  authorID
-  commentAuthorId
   commentRepliesId
   commentVisibility
   content
-  mediaId
+  entityId
   id
   createdAt
 }

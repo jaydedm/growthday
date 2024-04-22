@@ -25,7 +25,7 @@ import {
 } from 'react';
 import ReactQuill from 'react-quill';
 import sanitizeHtml from 'sanitize-html';
-import { useCreateMediaCommentMutation } from '../api/comments/create';
+// import { useCreateMediaCommentMutation } from '../api/comments/create';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -50,21 +50,21 @@ export function CommentsEditor({
   const [value, setValue] = useState(commentContent ?? '');
   const [emojisOpen, setEmojiIsOpen] = useState(false);
   const muiTheme = useTheme();
-  const {
-    isPending: commentIsCreating,
-    mutateAsync: createMediaCommentMutation,
-  } = useCreateMediaCommentMutation(mediaId);
+  // const {
+  //   isPending: commentIsCreating,
+  //   mutateAsync: createMediaCommentMutation,
+  // } = useCreateMediaCommentMutation(mediaId);
 
-  const submitComment = async () => {
-    const sanitizedHtmlComment = sanitizeHtml(value);
-    await createMediaCommentMutation({
-      mediaId,
-      content: sanitizedHtmlComment,
-      authorID: authStore.get.user()?.userId,
-      commentAuthorId: authStore.get.user()?.userId,
-    });
-    setValue('');
-  };
+  // const submitComment = async () => {
+  //   const sanitizedHtmlComment = sanitizeHtml(value);
+  //   await createMediaCommentMutation({
+  //     mediaId,
+  //     content: sanitizedHtmlComment,
+  //     authorID: authStore.get.user()?.userId,
+  //     commentAuthorId: authStore.get.user()?.userId,
+  //   });
+  //   setValue('');
+  // };
 
   const cancelStyle = {
     display: 'flex',
@@ -132,9 +132,9 @@ export function CommentsEditor({
             paddingBottom: '8px',
           }}
         >
-          <OrangeButton loading={commentIsCreating} onClick={submitComment}>
+          {/* <OrangeButton loading={commentIsCreating} onClick={submitComment}>
             <Trans id="media-comment.comment">Comment</Trans>
-          </OrangeButton>
+          </OrangeButton> */}
         </Box>
       )}
 

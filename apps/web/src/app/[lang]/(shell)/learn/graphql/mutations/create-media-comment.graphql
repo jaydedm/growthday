@@ -2,16 +2,14 @@ mutation CreateMediaComment(
   $commentAuthorId: ID!
   $authorID: ID!
   $content: String!
-  $mediaId: ID!
+  $entityId: ID!
   $commentRepliesId: ID
 ) {
   mediaComment: createComment(
     input: {
-      authorID: $authorID
-      commentAuthorId: $commentAuthorId
       commentVisibility: VISIBLE
       content: $content
-      mediaId: $mediaId
+      entityId: $entityId
       commentRepliesId: $commentRepliesId
     }
   ) {
@@ -19,9 +17,8 @@ mutation CreateMediaComment(
       displayName
     }
     commentRepliesId
-    authorID
     content
-    mediaId
+    entityId
     id
     createdAt
   }

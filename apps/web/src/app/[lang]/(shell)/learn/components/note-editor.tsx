@@ -17,11 +17,11 @@ import 'react-quill/dist/quill.bubble.css';
 import 'react-quill/dist/quill.snow.css';
 import { GetMediaItem, ListNoteItem } from '../types';
 import { Markdown } from '@/components/markdown';
-import {
-  useCreateNoteMutation,
-  useUpdateNoteMutation,
-  useDeleteNoteMutation,
-} from '../api/notes';
+// import {
+//   useCreateNoteMutation,
+//   useUpdateNoteMutation,
+//   useDeleteNoteMutation,
+// } from '../api/notes';
 
 export type NoteEditorProps = {
   media: GetMediaItem;
@@ -51,19 +51,19 @@ export function NoteEditor({
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(media.id);
-  const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(media.id);
-  const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(media.id);
+  // const { mutateAsync: createNoteMutation } = useCreateNoteMutation(media.id);
+  // const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(media.id);
+  // const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(media.id);
 
   const saveNewNote = async () => {
     const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
     const video = document.getElementsByTagName('video')[0];
     const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
-    await createNoteMutation({
-      noteMediaId: media.id,
-      content,
-      mediaTime,
-    });
+    // await createNoteMutation({
+    //   noteMediaId: media.id,
+    //   content,
+    //   mediaTime,
+    // });
     editorRef.current!.getEditor().setContents(editorContentDefault as any);
   };
 
@@ -72,11 +72,11 @@ export function NoteEditor({
       const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
       const video = document.getElementsByTagName('video')[0];
       const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
-      await updateNoteMutation({
-        id: note!.id,
-        content,
-        mediaTime,
-      });
+      // await updateNoteMutation({
+      //   id: note!.id,
+      //   content,
+      //   mediaTime,
+      // });
       setIsEditing(false);
     } catch (e) {
       console.log(e);
@@ -86,7 +86,7 @@ export function NoteEditor({
   const deleteNote = async () => {
     try {
       setAnchorEl(null);
-      await deleteNoteMutation({ id: note!.id });
+      // await deleteNoteMutation({ id: note!.id });
     } catch (e) {
       console.log(e);
     }
@@ -184,12 +184,12 @@ export function NoteEditor({
                 const video = document.getElementsByTagName('video')[0];
                 const isPaused = video.paused;
                 if (!isPaused) video.pause();
-                video.currentTime = note!.mediaTime!;
+                // video.currentTime = note!.mediaTime!;
                 if (!isPaused) video.play();
               }}
             >
               <VideoCamIcon sx={{ mr: 1 }} />
-              {displayTime(note!.mediaTime!)}
+              {/* {displayTime(note!.mediaTime!)} */}
             </Button>
 
             <IconButton

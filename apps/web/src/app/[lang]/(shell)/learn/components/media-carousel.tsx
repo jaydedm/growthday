@@ -22,7 +22,7 @@ export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
   return (
     <Stack position="relative" spacing={2} direction="column">
       <Typography variant="h5">{title}</Typography>
-      <Link
+      {/* <Link
         sx={{
           position: 'absolute',
           top: -9,
@@ -40,7 +40,7 @@ export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
             </Box>
           );
         })}
-      </Carousel>
+      </Carousel> */}
     </Stack>
   );
 }

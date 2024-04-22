@@ -1,4 +1,4 @@
-import { MediaType } from '@/API';
+import { EntityType } from '@/API';
 import { filterMediaRelationship } from '../../utils/filter-media-relationship';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
@@ -24,25 +24,25 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const variables: GetMediaQueryVariables = {
     slugId: courseSlugId,
     withRelationships: true,
-    mediaType: 'COURSE',
+    entityType: 'COURSE',
   };
 
   const courseData = await fetchGraphqlQuery(GetMedia, variables);
 
-  const course = courseData.searchMedia?.items[0];
+  const course = courseData.searchEntities?.items[0];
 
   if (!course) {
     return notFound();
   }
 
   const selectedLesson = filterMediaRelationship(course, {
-    mediaType: MediaType.CourseLesson,
+    mediaType: EntityType.CourseLesson,
     slugId: courseLessonSlugId,
   })?.[0];
 
   if (!courseLessonSlugId || !selectedLesson) {
     const firstLesson = filterMediaRelationship(course, {
-      mediaType: MediaType.CourseLesson,
+      mediaType: EntityType.CourseLesson,
     })?.[0];
 
     if (firstLesson) {
@@ -55,8 +55,8 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     }
   }
 
-  await prefetchGraphqlQuery(ListNotes, { mediaId: selectedLesson.id });
-  await prefetchGraphqlQuery(ListMediaComments, { mediaId: course.id });
+  await prefetchGraphqlQuery(ListNotes, { entityId: selectedLesson.id });
+  await prefetchGraphqlQuery(ListMediaComments, { entityId: course.id });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

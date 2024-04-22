@@ -19,17 +19,17 @@ export type MediaViewProps = {
 
 export async function MediaView({ parentMedia, media }: MediaViewProps) {
   const thumbnailImage = media.images?.items.find(
-    (image) => image?.imageType === ImageType.Thumbnail
+    (image: any) => image?.imageType === ImageType.Thumbnail
   );
 
   const mediaContent = media.playbackContents?.items
-    ?.filter((item) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
-    .sort((a) =>
+    ?.filter((item: any) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
+    .sort((a: any) =>
       a?.assetType && AssetType.AudioUrl !== a.assetType ? -1 : 1
     )?.[0];
 
   const mediaResources = media.playbackContents?.items?.find(
-    (item) => item?.assetType && item?.assetType === AssetType.PdfUrl
+    (item: any) => item?.assetType && item?.assetType === AssetType.PdfUrl
   );
 
   return (

@@ -1,8 +1,7 @@
-mutation CreateUserProfile($displayName: String!, $id: ID!) {
+mutation CreateUserProfile($displayName: String!, $owner: String!) {
   userProfile: createUserProfile(
-    input: { id: $id, displayName: $displayName }
+    input: { displayName: $displayName, owner: $owner }
   ) {
     displayName
-    id
   }
 }

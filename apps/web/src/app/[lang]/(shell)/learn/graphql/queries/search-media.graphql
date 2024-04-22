@@ -1,15 +1,15 @@
 query SearchMedia(
   $limit: Int = 16
   $nextToken: String
-  $filter: SearchableMediaFilterInput
+  $filter: SearchableEntityFilterInput
 ) {
-  searchMedia(limit: $limit, filter: $filter, nextToken: $nextToken) {
+  searchEntities(limit: $limit, filter: $filter, nextToken: $nextToken) {
     items {
       id
       slugId
       title
       description
-      mediaType
+      entityType
       images(filter: { imageType: { eq: BACKGROUND } }) {
         items {
           imageType

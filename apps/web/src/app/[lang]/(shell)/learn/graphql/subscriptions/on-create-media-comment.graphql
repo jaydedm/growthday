@@ -1,15 +1,13 @@
-subscription OnCreateMediaComment($mediaId: ID!) {
-  mediaComment: onCreateComment(filter: { mediaId: { eq: $mediaId } }) {
+subscription OnCreateMediaComment($entityId: ID!) {
+  mediaComment: onCreateComment(filter: { entityId: { eq: $entityId } }) {
     author {
       displayName
     }
-    authorID
-    commentAuthorId
     commentRepliesId
     commentVisibility
     content
     id
-    mediaId
+    entityId
     createdAt
   }
 }

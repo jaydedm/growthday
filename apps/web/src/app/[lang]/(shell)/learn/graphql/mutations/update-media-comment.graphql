@@ -9,12 +9,10 @@ mutation UpdateMediaComment(
     author {
       displayName
     }
-    authorID
-    commentAuthorId
     commentRepliesId
     commentVisibility
     content
-    mediaId
+    entityId
     id
     createdAt
   }

@@ -19,7 +19,7 @@ AWSCLOUDFORMATIONCONFIG="{\
 }"
 AMPLIFY="{\
 \"projectName\":\"nimbus\",\
-\"appId\":\"d36if3snfitqwc\",\
+\"appId\":\"d185bfk6dggfpq\",\
 \"envName\":\"dev\",\
 \"defaultEditor\":\"none\"\
 }"

@@ -5,8 +5,8 @@ mutation DeleteNote(
     id
     content
     owner
-    mediaTime
+    entityPosition
     createdAt
-    noteMediaId
+    entityId
   }
 }

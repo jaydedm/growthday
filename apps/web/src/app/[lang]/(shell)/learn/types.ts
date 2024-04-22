@@ -8,12 +8,12 @@ export type ListNotesData = NonNullable<
 >;
 export type ListNoteItem = ListNotesData[0];
 
-export type ListMediaData = NonNullable<SearchMediaQuery['searchMedia']>;
+export type ListMediaData = NonNullable<SearchMediaQuery['searchEntities']>;
 
 export type ListMediaItem = NonNullable<NonNullable<ListMediaData>['items'][0]>;
 
 export type GetMediaParentItem = NonNullable<
-  NonNullable<GetMediaQuery['searchMedia']>['items'][0]
+  NonNullable<GetMediaQuery['searchEntities']>['items'][0]
 >;
 
 export type GetMediaItem = Omit<GetMediaParentItem, 'childRelationships'>;

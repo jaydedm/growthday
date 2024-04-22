@@ -90,59 +90,59 @@ export const authStore = createStore('auth')<AuthStore>(
       return result;
     },
 
-    setupClientHubListener() {
-      Hub.listen('auth', async ({ payload }) => {
-        switch (payload.event) {
-          case 'signedIn':
-            const user = payload.data as AuthUser;
-            set.userState(user);
-            analytics.identify(user.userId, {
-              email: user.signInDetails?.loginId,
-            });
-            this.getUserProfileAndCreateIfNotExists(user);
-            break;
-          case 'signedOut':
-            set.userState(null);
-            analytics.reset(true);
-            break;
-        }
-      });
-    },
+    // setupClientHubListener() {
+    //   Hub.listen('auth', async ({ payload }) => {
+    //     switch (payload.event) {
+    //       case 'signedIn':
+    //         const user = payload.data as AuthUser;
+    //         set.userState(user);
+    //         analytics.identify(user.userId, {
+    //           email: user.signInDetails?.loginId,
+    //         });
+    //         this.getUserProfileAndCreateIfNotExists(user);
+    //         break;
+    //       case 'signedOut':
+    //         set.userState(null);
+    //         analytics.reset(true);
+    //         break;
+    //     }
+    //   });
+    // },
 
     // We need to create user profiles because
     // comments rely on them to get author information
-    async getUserProfileAndCreateIfNotExists(user: AuthUser) {
-      const { data } = await client.graphql({
-        query: GetUserProfile,
-        variables: { id: user.userId },
-      });
+    // async getUserProfileAndCreateIfNotExists(user: AuthUser) {
+    //   const { data } = await client.graphql({
+    //     query: GetUserProfile,
+    //     variables: { /*id: user.userId*/ },
+    //   });
 
-      const { userProfile } = data;
+    //   const { userProfile } = data;
 
-      try {
-        if (userProfile) {
-          set.userProfile({
-            id: userProfile.id,
-            displayName: userProfile.displayName,
-          });
-        } else {
-          const {
-            data: { userProfile },
-          } = await client.graphql({
-            query: CreateUserProfile,
-            variables: {
-              id: user.userId,
-              displayName: user.signInDetails?.loginId as string,
-            },
-          });
+    //   try {
+    //     if (userProfile) {
+    //       set.userProfile({
+    //         id: userProfile.id,
+    //         displayName: userProfile.displayName,
+    //       });
+    //     } else {
+    //       const {
+    //         data: { userProfile },
+    //       } = await client.graphql({
+    //         query: CreateUserProfile,
+    //         variables: {
+    //           id: user.userId,
+    //           displayName: user.signInDetails?.loginId as string,
+    //         },
+    //       });
 
-          set.userProfile({
-            id: userProfile.id,
-            displayName: userProfile.displayName,
-          });
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    },
+    //       set.userProfile({
+    //         id: userProfile.id,
+    //         displayName: userProfile.displayName,
+    //       });
+    //     }
+    //   } catch (e) {
+    //     console.error(e);
+    //   }
+    // },
   }));

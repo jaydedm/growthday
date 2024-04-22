@@ -30,7 +30,7 @@ enum MediaTabsEnum {
 
 export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
   const hasOutline =
-    (parentMedia?.childRelationships?.medias?.items?.length ?? 0) > 0;
+    (parentMedia?.children?.items?.length ?? 0) > 0;
 
   const [value, setValue] = useState<MediaTabsEnum>(
     hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes

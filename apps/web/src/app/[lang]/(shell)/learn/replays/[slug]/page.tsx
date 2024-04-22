@@ -21,18 +21,18 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const variables: GetMediaQueryVariables = {
     slugId: replaySlugId,
     withRelationships: false,
-    mediaType: 'REPLAY',
+    entityType: 'REPLAY',
   };
 
   const replayData = await fetchGraphqlQuery(GetMedia, variables);
 
-  const replay = replayData.searchMedia?.items[0];
+  const replay = replayData.searchEntities?.items[0];
 
   if (!replay) {
     return notFound();
   }
 
-  await prefetchGraphqlQuery(ListNotes, { mediaId: replay.id });
+  await prefetchGraphqlQuery(ListNotes, { entityId: replay.id });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

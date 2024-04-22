@@ -1,16 +1,16 @@
 query GetMedia(
   $slugId: String!
-  $mediaType: String
+  $entityType: String
   $withRelationships: Boolean!
 ) {
-  searchMedia(
+  searchEntities(
     limit: 1
-    filter: { slugId: { eq: $slugId }, mediaType: { eq: $mediaType } }
+    filter: { slugId: { eq: $slugId }, entityType: { eq: $entityType } }
   ) {
     items {
       id
       slugId
-      mediaType
+      entityType
       title
       description
       playbackContents @skip(if: $withRelationships) {
@@ -25,46 +25,42 @@ query GetMedia(
           url
         }
       }
-      childRelationships @include(if: $withRelationships) {
-        medias {
-          items {
-            id
-            slugId
-            mediaType
-            title
-            description
-            playbackContents {
-              items {
-                locator
-                assetType
-              }
+      children @include(if: $withRelationships) {
+        items {
+          id
+          slugId
+          entityType
+          title
+          description
+          playbackContents {
+            items {
+              locator
+              assetType
             }
-            images {
-              items {
-                imageType
-                url
-              }
+          }
+          images {
+            items {
+              imageType
+              url
             }
-            childRelationships {
-              medias {
+          }
+          children {
+            items {
+              id
+              slugId
+              entityType
+              title
+              description
+              playbackContents {
                 items {
-                  id
-                  slugId
-                  mediaType
-                  title
-                  description
-                  playbackContents {
-                    items {
-                      locator
-                      assetType
-                    }
-                  }
-                  images {
-                    items {
-                      imageType
-                      url
-                    }
-                  }
+                  locator
+                  assetType
+                }
+              }
+              images {
+                items {
+                  imageType
+                  url
                 }
               }
             }

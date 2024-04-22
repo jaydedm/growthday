@@ -1,0 +1,26 @@
+mutation CreateEntityComment(
+  $commentAuthorId: ID!
+  $authorId: ID!
+  $content: String!
+  $entityId: ID!
+  $commentRepliesId: ID
+) {
+  mediaComment: createComment(
+    input: {
+      authorId: $authorId
+      commentVisibility: VISIBLE
+      content: $content
+      entityId: $entityId
+      commentRepliesId: $commentRepliesId
+    }
+  ) {
+    author {
+      displayName
+    }
+    commentRepliesId
+    content
+    entityId
+    id
+    createdAt
+  }
+}

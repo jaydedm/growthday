@@ -1,6 +1,5 @@
-query GetUserProfile($id: ID!) {
-  userProfile: getUserProfile(id: $id) {
+query GetUserProfile($owner: String!) {
+  userProfile: getUserProfile(owner: $owner) {
     displayName
-    id
   }
 }

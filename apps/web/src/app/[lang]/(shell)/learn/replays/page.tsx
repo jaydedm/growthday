@@ -12,7 +12,7 @@ import {
 
 const variables: SearchMediaQueryVariables = {
   filter: {
-    mediaType: { eq: 'COURSE' },
+    entityType: { eq: 'COURSE' },
   },
 };
 

@@ -9,12 +9,12 @@ export default async function LearnPage() {
   const [courses, replays] = await Promise.all([
     fetchGraphqlQuery(SearchMedia, {
       filter: {
-        mediaType: { eq: 'COURSE' },
+        entityType: { eq: 'COURSE' },
       },
     }),
     fetchGraphqlQuery(SearchMedia, {
       filter: {
-        mediaType: { eq: 'REPLAY' },
+        entityType: { eq: 'REPLAY' },
       },
     }),
   ]);
@@ -24,12 +24,12 @@ export default async function LearnPage() {
         <MediaCarousel
           path="/learn/courses"
           title={<Trans id="learn.courseTitle">Courses</Trans>}
-          media={courses?.searchMedia}
+          media={courses?.searchEntities}
         />
         <MediaCarousel
           path="/learn/replays"
           title={<Trans id="learn.replayTitle">Replays</Trans>}
-          media={replays?.searchMedia}
+          media={replays?.searchEntities}
         />
       </Stack>
     </PageLayout>

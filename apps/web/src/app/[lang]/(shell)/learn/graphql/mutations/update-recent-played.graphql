@@ -1,5 +1,5 @@
 mutation UpdateRecentPlayed($input: UpdateRecentPlayedInput!) {
   updateRecentPlayed(input: $input) {
-    recentPlayedMediaId
+    recentPlayedChildrenRecentPlayedEntityId
   }
 }

@@ -1,14 +1,14 @@
 query ListNotes(
-  $mediaId: ID!
+  $entityId: ID!
 ) {
-  listNotes(filter: { noteMediaId: { eq: $mediaId }}) {
+  listNotes(filter: { entityId: { eq: $entityId }}) {
     items {
       id
       content
       owner
-      mediaTime
+      entityPosition
       createdAt
-      noteMediaId
+      entityId
     }
   }
 }
