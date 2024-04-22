@@ -1,44 +1,44 @@
 'use client';
 
-import Box from '@mui/material/Box';
-import Divider from '@mui/material/Divider';
-import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import HappyFaceIcon from '@mui/icons-material/SentimentSatisfiedAlt';
-import ImageIcon from '@mui/icons-material/Image';
-import InsertLinkIcon from '@mui/icons-material/InsertLink';
+import { CommentVisibility } from '@/API';
+import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import FormatBoldIcon from '@mui/icons-material/FormatBold';
 import FormatItalicIcon from '@mui/icons-material/FormatItalic';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
-import IconButton from '@mui/material/IconButton';
-import { authStore } from '@/stores/auth-store';
+import ImageIcon from '@mui/icons-material/Image';
+import InsertLinkIcon from '@mui/icons-material/InsertLink';
+import HappyFaceIcon from '@mui/icons-material/SentimentSatisfiedAlt';
+import LoadingButton, { LoadingButtonProps } from '@mui/lab/LoadingButton';
 import { useTheme } from '@mui/material';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import EmojiPicker, { EmojiClickData } from 'emoji-picker-react';
 import {
-  useRef,
-  useState,
-  RefObject,
+  ChangeEvent,
   Dispatch,
+  RefObject,
   SetStateAction,
   useEffect,
-  ChangeEvent,
+  useRef,
+  useState,
 } from 'react';
 import ReactQuill from 'react-quill';
 import sanitizeHtml from 'sanitize-html';
-// import { useCreateMediaCommentMutation } from '../api/comments/create';
-import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useCreateCommentMutation } from '../api/comments/create';
 
 export function CommentsEditor({
-  mediaId,
+  entityId,
   commentContent,
   mode,
   onCancelHandler,
   onSubmitHandler,
   onSubmitLoading,
 }: {
-  mediaId: string;
+  entityId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
   commentContent?: string; // for edit mode
   onCancelHandler?: () => void;
@@ -50,21 +50,19 @@ export function CommentsEditor({
   const [value, setValue] = useState(commentContent ?? '');
   const [emojisOpen, setEmojiIsOpen] = useState(false);
   const muiTheme = useTheme();
-  // const {
-  //   isPending: commentIsCreating,
-  //   mutateAsync: createMediaCommentMutation,
-  // } = useCreateMediaCommentMutation(mediaId);
+  const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
+    useCreateCommentMutation(entityId);
 
-  // const submitComment = async () => {
-  //   const sanitizedHtmlComment = sanitizeHtml(value);
-  //   await createMediaCommentMutation({
-  //     mediaId,
-  //     content: sanitizedHtmlComment,
-  //     authorID: authStore.get.user()?.userId,
-  //     commentAuthorId: authStore.get.user()?.userId,
-  //   });
-  //   setValue('');
-  // };
+  const submitComment = async () => {
+    const sanitizedHtmlComment = sanitizeHtml(value);
+    await createCommentMutation({
+      input: {
+        content: sanitizedHtmlComment,
+        commentVisibility: CommentVisibility.Visible,
+      },
+    });
+    setValue('');
+  };
 
   const cancelStyle = {
     display: 'flex',
@@ -75,8 +73,6 @@ export function CommentsEditor({
     fontWeight: '500',
     cursor: 'pointer',
   };
-
-  console.log({ muiTheme });
 
   return (
     <Box
@@ -132,9 +128,9 @@ export function CommentsEditor({
             paddingBottom: '8px',
           }}
         >
-          {/* <OrangeButton loading={commentIsCreating} onClick={submitComment}>
+          <OrangeButton loading={commentIsCreating} onClick={submitComment}>
             <Trans id="media-comment.comment">Comment</Trans>
-          </OrangeButton> */}
+          </OrangeButton>
         </Box>
       )}
 
@@ -305,27 +301,15 @@ function CustomToolbar({
   );
 }
 
-const OrangeButton = ({
-  children,
-  onClick,
-  loading = false,
-}: React.PropsWithChildren & { loading?: boolean; onClick: () => void }) => {
-  const muiTheme = useTheme();
-
+const OrangeButton = (props: LoadingButtonProps) => {
   return (
     <LoadingButton
-      loading={loading}
+      color="secondary"
       sx={{
         width: '90%',
         fontWeight: '600',
-        background: muiTheme.palette.secondary.main,
-        '&:hover': {
-          background: muiTheme.palette.secondary.dark,
-        },
       }}
-      onClick={onClick}
-    >
-      {children}
-    </LoadingButton>
+      {...props}
+    />
   );
 };

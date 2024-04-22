@@ -1,5 +1,5 @@
 query GetPlaybackMedia($input: ModelPlaybackMediaInput!) {
-  getPlaybackMedia(input: $input) {
+  playbackMedia: getPlaybackMedia(input: $input) {
     poster
     src
     thumbPreview {

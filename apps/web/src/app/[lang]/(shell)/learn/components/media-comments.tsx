@@ -1,36 +1,37 @@
 'use client';
 
+import { compact } from '@/utils/compact';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import 'react-quill/dist/quill.snow.css';
-// import { useOnCreateMediaCommentSubscription } from '../api/comments/create';
-// import { useListMediaCommentQuery } from '../api/comments/read';
-// import { useOnUpdateMediaCommentSubscription } from '../api/comments/update';
-// import { useOnDeleteMediaCommentSubscription } from '../api/comments/delete';
+import { useListCommentsQuery } from '../api/comments/read';
+import { useOnCreateCommentSubscription } from '../api/comments/create';
+import { useOnUpdateCommentSubscription } from '../api/comments/update';
+import { useOnDeleteCommentSubscription } from '../api/comments/delete';
 import { CommentsEditor } from './media-comment-editor';
 import { MediaComment } from './media-comment';
 
-export default function MediaComments({ mediaId }: { mediaId: string }) {
-  // const mediaComments = useListMediaCommentQuery(mediaId);
+export default function MediaComments({ entityId }: { entityId: string }) {
+  const mediaComments = useListCommentsQuery(entityId);
 
-  // useOnCreateMediaCommentSubscription(mediaId);
-  // useOnUpdateMediaCommentSubscription(mediaId);
-  // useOnDeleteMediaCommentSubscription(mediaId);
+  useOnCreateCommentSubscription(entityId);
+  useOnUpdateCommentSubscription(entityId);
+  useOnDeleteCommentSubscription(entityId);
 
   return (
     <Box sx={{ p: 2 }}>
-      <CommentsEditor mediaId={mediaId} mode="CREATE" />
+      <CommentsEditor entityId={entityId} mode="CREATE" />
 
       <Stack direction="column" sx={{ marginTop: '8px' }}>
-        {/* {mediaComments.data
-          ?.reverse()
+        {compact(mediaComments.data)
+          .reverse()
           .map((comment) => (
             <MediaComment
               key={comment.id}
-              mediaId={mediaId}
+              entityId={entityId}
               comment={comment}
             />
-          ))} */}
+          ))}
       </Stack>
     </Box>
   );

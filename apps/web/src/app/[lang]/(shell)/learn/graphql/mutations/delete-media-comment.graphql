@@ -1,6 +1,0 @@
-mutation DeleteMediaComment($id: ID!) {
-  deletedComment: deleteComment(input: { id: $id }) {
-    id
-    entityId
-  }
-}

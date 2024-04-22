@@ -27,7 +27,7 @@ export function MediaPlayback({
     },
   });
 
-  const playerProps = (data as any)?.['getPlaybackMedia'] as PlayerProps;
+  const playerProps = data?.['playbackMedia'] as PlayerProps;
 
   return (
     <Player

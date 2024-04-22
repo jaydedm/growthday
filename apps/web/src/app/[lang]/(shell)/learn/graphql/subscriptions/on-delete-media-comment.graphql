@@ -1,6 +1,0 @@
-subscription OnDeleteMediaCommentSubscription($entityId: ID) {
-  deletedComment: onDeleteComment(filter: { entityId: { eq: $entityId } }) {
-    id
-    entityId
-  }
-}

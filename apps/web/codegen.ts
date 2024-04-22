@@ -20,11 +20,12 @@ const config: CodegenConfig = {
       plugins: ['typescript-operations', 'amplify-document-nodes'],
       config: {
         declarationKind: 'interface',
+        fragmentVariableSuffix: '',
         scalars: {
           AWSURL: 'string',
           AWSDate: 'string',
           AWSDateTime: 'string',
-          AWSJSON: '{ [key: string]: any }',
+          AWSJSON: 'string',
         },
       },
     },

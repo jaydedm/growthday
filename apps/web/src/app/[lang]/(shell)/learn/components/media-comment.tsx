@@ -1,44 +1,42 @@
 'use client';
 
+import { CommentVisibility } from '@/API';
+import { UpdateCommentMutationVariables } from '../graphql/mutations/update-comment.generated';
 import { authStore } from '@/stores/auth-store';
-import { useState, useEffect, useMemo } from 'react';
-import sanitizeHtml from 'sanitize-html';
-// import { useCreateMediaCommentMutation } from '../api/comments/create';
-// import { useDeleteMediaCommentMutation } from '../api/comments/delete';
-// import { useUpdateMediaCommentMutation } from '../api/comments/update';
-import { ListMediaCommentsQuery } from '../graphql/queries/list-media-comments.generated';
-import { CommentsEditor } from './media-comment-editor';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Link from '@mui/material/Link';
-import { useTheme } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
+import { Plural, Trans } from '@lingui/macro';
 import ThumbUpOutlineIcon from '@mui/icons-material/ThumbUpOffAlt';
-import { Trans, Plural } from '@lingui/macro';
+import { useTheme } from '@mui/material';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+import { useEffect, useMemo, useState } from 'react';
+import sanitizeHtml from 'sanitize-html';
+import { useCreateCommentMutation } from '../api/comments/create';
+import { useDeleteCommentMutation } from '../api/comments/delete';
+import { useUpdateCommentMutation } from '../api/comments/update';
+import { ListCommentItem } from '../types';
+import { CommentsEditor } from './media-comment-editor';
 
 export function MediaComment({
-  mediaId,
+  entityId,
   comment,
 }: {
-  mediaId: string;
-  comment: NonNullable<
-    NonNullable<ListMediaCommentsQuery['mediaComments']>['items'][number]
-  >;
+  entityId: string;
+  comment: ListCommentItem;
 }) {
   const muiTheme = useTheme();
   const [editMode, setEditMode] = useState(false);
   const [replyMode, setReplyMode] = useState(false);
   const [currentValue, setCurrentValue] = useState(comment.content ?? '');
-  // const {
-  //   isPending: commentIsUpdating,
-  //   mutateAsync: updateMediaCommentMutation,
-  // } = useUpdateMediaCommentMutation(mediaId);
-  // const { mutateAsync: deleteMediaCommentMutation } =
-  //   useDeleteMediaCommentMutation(mediaId);
-  // const {
-  //   isPending: commentReplyIsCreating,
-  //   mutateAsync: createMediaCommentMutation,
-  // } = useCreateMediaCommentMutation(mediaId);
+  const { isPending: commentIsUpdating, mutateAsync: updateCommentMutation } =
+    useUpdateCommentMutation(entityId);
+  const { mutateAsync: deleteCommentMutation } =
+    useDeleteCommentMutation(entityId);
+  const {
+    isPending: commentReplyIsCreating,
+    mutateAsync: createCommentMutation,
+  } = useCreateCommentMutation(entityId);
 
   useEffect(() => {
     if (comment.content !== currentValue) {
@@ -50,34 +48,34 @@ export function MediaComment({
   const updateComment = async (commentContent: string) => {
     const sanitizedComment = sanitizeHtml(commentContent);
 
-    const payload: {
-      id: string;
-      content: string;
-      commentRepliesId?: string;
-    } = {
-      id: comment.id,
-      content: sanitizedComment,
+    const payload: UpdateCommentMutationVariables = {
+      input: {
+        id: comment.id,
+        content: sanitizedComment,
+        _version: comment._version,
+      },
     };
 
     if (comment.commentRepliesId) {
-      payload.commentRepliesId = comment.commentRepliesId;
+      payload.input.commentRepliesId = comment.commentRepliesId;
     }
 
-    // await updateMediaCommentMutation(payload);
+    await updateCommentMutation(payload);
     setEditMode(false);
   };
 
-  // const createCommentReply = async (commentReply: string) => {
-  //   const sanitizedHtmlComment = sanitizeHtml(commentReply);
-  //   await createMediaCommentMutation({
-  //     mediaId,
-  //     content: sanitizedHtmlComment,
-  //     authorID: authStore.get.user()?.userId,
-  //     commentAuthorId: authStore.get.user()?.userId,
-  //     commentRepliesId: comment.id,
-  //   });
-  //   setReplyMode(false);
-  // };
+  const createCommentReply = async (commentReply: string) => {
+    const sanitizedHtmlComment = sanitizeHtml(commentReply);
+    await createCommentMutation({
+      input: {
+        entityId,
+        content: sanitizedHtmlComment,
+        commentRepliesId: comment.id,
+        commentVisibility: CommentVisibility.Visible,
+      },
+    });
+    setReplyMode(false);
+  };
 
   const createdAtInfo = useMemo(() => {
     const createdAtMilli = Date.now() - +new Date(comment.createdAt);
@@ -250,7 +248,7 @@ export function MediaComment({
                   </Link>
                 )}
 
-                {/* {comment.authorID === authStore.get.user()?.userId && (
+                {comment.owner === authStore.get.user()?.userId && (
                   <>
                     <Link
                       color="text.secondary"
@@ -266,7 +264,7 @@ export function MediaComment({
                       color="text.secondary"
                       sx={{ fontSize: '0.75rem', cursor: 'pointer' }}
                       onClick={() =>
-                        deleteMediaCommentMutation({
+                        deleteCommentMutation({
                           id: comment.id,
                         })
                       }
@@ -274,7 +272,7 @@ export function MediaComment({
                       <Trans id="media-comment.delete">Delete</Trans>
                     </Link>
                   </>
-                )} */}
+                )}
               </Box>
             </>
           )}
@@ -283,22 +281,22 @@ export function MediaComment({
 
       {replyMode && (
         <Box sx={{ paddingLeft: '40px' }}>
-          {/* <CommentsEditor
-            mediaId={mediaId}
+          <CommentsEditor
+            entityId={entityId}
             mode="REPLY"
             onCancelHandler={() => setReplyMode(false)}
             onSubmitHandler={(commentReply: string) => {
               createCommentReply(commentReply);
             }}
             onSubmitLoading={commentReplyIsCreating}
-          /> */}
+          />
         </Box>
       )}
 
       {editMode && (
         <Box sx={{ paddingLeft: '40px' }}>
-          {/* <CommentsEditor
-            mediaId={mediaId}
+          <CommentsEditor
+            entityId={entityId}
             mode="EDIT"
             commentContent={currentValue}
             onCancelHandler={() => setEditMode(false)}
@@ -306,19 +304,19 @@ export function MediaComment({
               updateComment(commentContent);
             }}
             onSubmitLoading={commentIsUpdating}
-          /> */}
+          />
         </Box>
       )}
 
       {!comment.commentRepliesId && (
         <Box sx={{ paddingLeft: '30px' }}>
-          {/* {comment.replies?.items?.map((commentReply) => (
+          {comment.replies?.items?.map((commentReply) => (
             <MediaComment
               key={commentReply?.id}
               comment={commentReply!}
-              mediaId={mediaId}
+              entityId={entityId}
             />
-          ))} */}
+          ))}
         </Box>
       )}
     </>

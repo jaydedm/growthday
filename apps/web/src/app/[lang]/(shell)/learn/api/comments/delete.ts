@@ -1,115 +1,116 @@
-// 'use client';
+'use client';
 
-// import { produce } from 'immer';
-// import { authStore } from '@/stores/auth-store';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import { createQueryKey } from '@/utils/create-query-key';
-// import { useGraphqlMutation } from '@/utils/react-query-client';
-// import { useQueryClient } from '@tanstack/react-query';
-// import dottie from 'dottie';
-// import { useEffect } from 'react';
-// import { DeleteMediaComment } from '../../graphql/mutations/delete-media-comment.generated';
-// import {
-//   ListMediaComments,
-//   ListMediaCommentsQuery,
-// } from '../../graphql/queries/list-media-comments.generated';
-// import { OnDeleteMediaCommentSubscription } from '../../graphql/subscriptions/on-delete-media-comment.generated';
+import { produce } from 'immer';
+import { authStore } from '@/stores/auth-store';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { createQueryKey } from '@/utils/create-query-key';
+import { useGraphqlMutation } from '@/utils/react-query-client';
+import { useQueryClient } from '@tanstack/react-query';
+import dottie from 'dottie';
+import { useEffect } from 'react';
 
-// export function useDeleteMediaCommentMutation(mediaId: string) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListMediaComments, { mediaId });
+import {
+  ListComments,
+  ListCommentsQuery,
+} from '../../graphql/queries/list-comments.generated';
+import { OnDeleteComment } from '../../graphql/subscriptions/on-delete-comment.generated';
+import { DeleteComment } from '../../graphql/mutations/delete-comment.generated';
 
-//   return useGraphqlMutation(
-//     DeleteMediaComment,
-//     {},
-//     {
-//       onMutate: async (variables) => {
-//         await queryClient.cancelQueries({ queryKey });
-//         const previousComments =
-//           queryClient.getQueryData<ListMediaCommentsQuery>(queryKey);
+export function useDeleteCommentMutation(entityId: string) {
+  const queryClient = useQueryClient();
+  const queryKey = createQueryKey(ListComments, { entityId });
 
-//         queryClient.setQueryData<ListMediaCommentsQuery>(
-//           queryKey,
-//           getFreshComments(previousComments, variables.id!)
-//         );
+  return useGraphqlMutation(
+    DeleteComment,
+    {},
+    {
+      onMutate: async (variables) => {
+        await queryClient.cancelQueries({ queryKey });
+        const previousComments =
+          queryClient.getQueryData<ListCommentsQuery>(queryKey);
 
-//         return { previousComments };
-//       },
-//       onError: (error, updatedComment, context) => {
-//         console.error('Error deleting record: ', error, updatedComment);
-//         queryClient.setQueryData(queryKey, context?.previousComments);
-//       },
-//     }
-//   );
-// }
+        queryClient.setQueryData<ListCommentsQuery>(
+          queryKey,
+          getFreshComments(previousComments, variables.id!)
+        );
 
-// export function useOnDeleteMediaCommentSubscription(mediaId: string) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListMediaComments, { mediaId });
-//   const graphqlClient = useGraphqlClient();
+        return { previousComments };
+      },
+      onError: (error, updatedComment, context) => {
+        console.error('Error deleting record: ', error, updatedComment);
+        queryClient.setQueryData(queryKey, context?.previousComments);
+      },
+    }
+  );
+}
 
-//   useEffect(() => {
-//     if (!graphqlClient || !mediaId) return;
+export function useOnDeleteCommentSubscription(entityId: string) {
+  const queryClient = useQueryClient();
+  const queryKey = createQueryKey(ListComments, { entityId });
+  const graphqlClient = useGraphqlClient();
 
-//     const subcription = graphqlClient
-//       .graphql({
-//         query: OnDeleteMediaCommentSubscription,
-//         variables: { mediaId },
-//       })
-//       .subscribe({
-//         next: ({ data }) => {
-//           const deletedComment = data.deletedComment;
-//           if (!deletedComment) return;
-//           // if current user is author then cache is
-//           // updated via useDeleteMediaCommentMutation
-//           if (deletedComment.authorID === authStore.get.user()?.userId) return;
+  useEffect(() => {
+    if (!graphqlClient || !entityId) return;
 
-//           const previousComments =
-//             queryClient.getQueryData<ListMediaCommentsQuery>(queryKey);
+    const subscription = graphqlClient
+      .graphql({
+        query: OnDeleteComment,
+        variables: { entityId },
+      })
+      .subscribe({
+        next: ({ data }) => {
+          const deletedComment = data.comment;
+          if (!deletedComment) return;
+          // if current user is author then cache is
+          // updated via useDeleteCommentMutation
+          if (deletedComment.owner === authStore.get.user()?.userId) return;
 
-//           queryClient.setQueryData(
-//             queryKey,
-//             getFreshComments(previousComments, deletedComment.id)
-//           );
-//         },
-//         error: (error) => {
-//           console.error(error);
-//         },
-//       });
+          const previousComments =
+            queryClient.getQueryData<ListCommentsQuery>(queryKey);
 
-//     return () => {
-//       subcription.unsubscribe();
-//     };
-//   }, [graphqlClient, mediaId, queryClient, queryKey]);
-// }
+          queryClient.setQueryData(
+            queryKey,
+            getFreshComments(previousComments, deletedComment.id)
+          );
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
 
-// const getFreshComments = (
-//   previousComments: ListMediaCommentsQuery | undefined,
-//   deletedCommentId: string
-// ) =>
-//   produce(previousComments ?? {}, (previousComments) => {
-//     // set object structure if not exists
-//     dottie.set(
-//       previousComments,
-//       'mediaComments.items',
-//       previousComments?.mediaComments?.items ?? []
-//     );
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [graphqlClient, entityId, queryClient, queryKey]);
+}
 
-//     const parentComments = previousComments.mediaComments?.items ?? [];
+const getFreshComments = (
+  previousComments: ListCommentsQuery | undefined,
+  deletedCommentId: string
+) =>
+  produce(previousComments ?? {}, (previousComments) => {
+    // set object structure if not exists
+    dottie.set(
+      previousComments,
+      'comments.items',
+      previousComments?.comments?.items ?? []
+    );
 
-//     for (let i = 0; i < parentComments.length; i++) {
-//       if (parentComments[i]?.id === deletedCommentId) {
-//         parentComments.splice(i, 1);
-//         return;
-//       }
+    const parentComments = previousComments.comments?.items ?? [];
 
-//       const replies = parentComments[i]?.replies?.items ?? [];
+    for (let i = 0; i < parentComments.length; i++) {
+      if (parentComments[i]?.id === deletedCommentId) {
+        parentComments.splice(i, 1);
+        return;
+      }
 
-//       for (let j = 0; j < replies.length; j++) {
-//         if (replies[j]?.id === deletedCommentId) {
-//           replies.splice(j, 1);
-//           return;
-//         }
-//       }
-//     }
-//   });
+      const replies = parentComments[i]?.replies?.items ?? [];
+
+      for (let j = 0; j < replies.length; j++) {
+        if (replies[j]?.id === deletedCommentId) {
+          replies.splice(j, 1);
+          return;
+        }
+      }
+    }
+  });

@@ -1,129 +1,127 @@
-// 'use client';
+'use client';
 
-// import { produce } from 'immer';
-// import dottie from 'dottie';
-// import { createQueryKey } from '@/utils/create-query-key';
-// import { useQueryClient } from '@tanstack/react-query';
-// import {
-//   ListMediaComments,
-//   ListMediaCommentsQuery,
-// } from '../../graphql/queries/list-media-comments.generated';
-// import { useGraphqlMutation } from '@/utils/react-query-client';
-// import { CreateMediaComment } from '../../graphql/mutations/create-media-comment.generated';
-// import { v4 } from 'uuid';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import { useEffect } from 'react';
-// import { OnCreateMediaComment } from '../../graphql/subscriptions/on-create-media-comment.generated';
-// import { authStore } from '@/stores/auth-store';
+import { authStore } from '@/stores/auth-store';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { createQueryKey } from '@/utils/create-query-key';
+import { useGraphqlMutation } from '@/utils/react-query-client';
+import { useQueryClient } from '@tanstack/react-query';
+import dottie from 'dottie';
+import { produce } from 'immer';
+import { useEffect } from 'react';
+import { v4 } from 'uuid';
+import {
+  ListComments,
+  ListCommentsQuery,
+} from '../../graphql/queries/list-comments.generated';
+import { OnCreateComment } from '../../graphql/subscriptions/on-create-comment.generated';
+import { ListCommentItem } from '../../types';
+import { CreateComment } from '../../graphql/mutations/create-comment.generated';
+import { CreateCommentInput } from '@/API';
 
-// export function useCreateMediaCommentMutation(entityId: string) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListMediaComments, { entityId });
+export function useCreateCommentMutation(entityId: string) {
+  const queryClient = useQueryClient();
+  const queryKey = createQueryKey(ListComments, { entityId });
+  const owner = authStore.useTracked.user()?.userId;
 
-//   return useGraphqlMutation(
-//     CreateMediaComment,
-//     { entityId },
-//     {
-//       onMutate: (variables) => {
-//         const previousComments =
-//           queryClient.getQueryData<ListMediaCommentsQuery>(queryKey);
+  return useGraphqlMutation(
+    CreateComment,
+    { input: { entityId, owner } as CreateCommentInput },
+    {
+      onMutate: (variables) => {
+        const previousComments =
+          queryClient.getQueryData<ListCommentsQuery>(queryKey);
 
-//         const newComment = {
-//           authorID: variables.authorID,
-//           content: variables.content,
-//           commentAuthorId: variables.commentAuthorId,
-//           entityId: variables.entityId as string,
-//           commentRepliesId: variables.commentRepliesId,
-//           id: v4(),
-//           createdAt: new Date().toISOString(),
-//         };
+        const newComment: ListCommentItem = {
+          ...variables.input!,
+          id: v4(),
+          createdAt: new Date().toISOString(),
+          _version: 1,
+        };
 
-//         queryClient.setQueryData<ListMediaCommentsQuery>(
-//           queryKey,
-//           getNewComments(previousComments, newComment)
-//         );
+        queryClient.setQueryData<ListCommentsQuery>(
+          queryKey,
+          getNewComments(previousComments, newComment)
+        );
 
-//         return { previousComments };
-//       },
-//       onError: (error, newComment, context) => {
-//         console.error('Error creating media comment: ', error, newComment);
-//         queryClient.setQueryData(queryKey, context?.previousComments);
-//       },
-//       onSuccess: (data, _, context) => {
-//         const newMediaComment = data.mediaComment;
+        return { previousComments };
+      },
+      onError: (error, newComment, context) => {
+        console.error('Error creating comment: ', error, newComment);
+        queryClient.setQueryData(queryKey, context?.previousComments);
+      },
+      onSuccess: (data, _, context) => {
+        const newMediaComment = data.comment;
 
-//         if (!newMediaComment) return;
+        if (!newMediaComment) return;
 
-//         queryClient.setQueryData(
-//           queryKey,
-//           getNewComments(context.previousComments, newMediaComment)
-//         );
-//       },
-//     }
-//   );
-// }
+        queryClient.setQueryData(
+          queryKey,
+          getNewComments(context.previousComments, newMediaComment)
+        );
+      },
+    }
+  );
+}
 
-// export function useOnCreateMediaCommentSubscription(mediaId: string) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListMediaComments, { mediaId });
-//   const graphqlClient = useGraphqlClient();
+export function useOnCreateCommentSubscription(entityId: string) {
+  const queryClient = useQueryClient();
+  const queryKey = createQueryKey(ListComments, { entityId });
+  const graphqlClient = useGraphqlClient();
 
-//   useEffect(() => {
-//     if (!graphqlClient || !mediaId) return;
+  useEffect(() => {
+    if (!graphqlClient || !entityId) return;
 
-//     const subcription = graphqlClient
-//       .graphql({
-//         query: OnCreateMediaComment,
-//         variables: { mediaId },
-//       })
-//       .subscribe({
-//         next: ({ data }) => {
-//           const newMediaComment = data.mediaComment;
-//           if (!newMediaComment) return;
-//           // if current user is author then cache is
-//           // updated via useCreateMediaCommentMutation
-//           if (newMediaComment.authorID === authStore.get.user()?.userId) return;
+    const subscription = graphqlClient
+      .graphql({
+        query: OnCreateComment,
+        variables: { entityId },
+      })
+      .subscribe({
+        next: ({ data }) => {
+          const newMediaComment = data.comment;
+          if (!newMediaComment) return;
+          // if current user is author then cache is
+          // updated via useCreateMediaCommentMutation
+          if (newMediaComment.owner === authStore.get.user()?.userId) return;
 
-//           const previousComments =
-//             queryClient.getQueryData<ListMediaCommentsQuery>(queryKey);
+          const previousComments =
+            queryClient.getQueryData<ListCommentsQuery>(queryKey);
 
-//           queryClient.setQueryData(
-//             queryKey,
-//             getNewComments(previousComments, newMediaComment)
-//           );
-//         },
-//         error: (error) => {
-//           console.error(error);
-//         },
-//       });
+          queryClient.setQueryData(
+            queryKey,
+            getNewComments(previousComments, newMediaComment)
+          );
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
 
-//     return () => {
-//       subcription.unsubscribe();
-//     };
-//   }, [graphqlClient, mediaId, queryClient, queryKey]);
-// }
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [graphqlClient, entityId, queryClient, queryKey]);
+}
 
-// const getNewComments = (
-//   previousComments: ListMediaCommentsQuery | undefined,
-//   newComment: NonNullable<
-//     NonNullable<ListMediaCommentsQuery['mediaComments']>['items'][number]
-//   >
-// ) =>
-//   produce(previousComments ?? {}, (previousComments) => {
-//     dottie.set(
-//       previousComments,
-//       'mediaComments.items',
-//       previousComments?.mediaComments?.items ?? []
-//     );
+const getNewComments = (
+  previousComments: ListCommentsQuery | undefined,
+  newComment: ListCommentItem
+) =>
+  produce(previousComments ?? {}, (previousComments) => {
+    dottie.set(
+      previousComments,
+      'comments.items',
+      previousComments?.comments?.items ?? []
+    );
 
-//     if (newComment.commentRepliesId) {
-//       previousComments?.mediaComments?.items.forEach((comment) => {
-//         if (comment?.id === newComment.commentRepliesId) {
-//           dottie.set(comment!, 'replies.items', comment?.replies?.items ?? []);
-//           comment?.replies?.items.push(newComment);
-//         }
-//       });
-//     } else {
-//       previousComments.mediaComments?.items.push(newComment);
-//     }
-//   });
+    if (newComment?.commentRepliesId) {
+      previousComments?.comments?.items.forEach((comment) => {
+        if (comment?.id === newComment.commentRepliesId) {
+          dottie.set(comment!, 'replies.items', comment?.replies?.items ?? []);
+          comment?.replies?.items.push(newComment);
+        }
+      });
+    } else {
+      previousComments.comments?.items.push(newComment);
+    }
+  });

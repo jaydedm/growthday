@@ -1,5 +1,5 @@
-query ListMediaComments($entityId: ID!) {
-  mediaComments: commentsByEntityId(
+query ListComments($entityId: ID!) {
+  comments: commentsByEntityId(
     entityId: $entityId
     filter: { commentRepliesId: { attributeExists: false } }
   ) {
@@ -24,4 +24,6 @@ fragment CommentFields on Comment {
   entityId
   id
   createdAt
+  owner
+  _version
 }

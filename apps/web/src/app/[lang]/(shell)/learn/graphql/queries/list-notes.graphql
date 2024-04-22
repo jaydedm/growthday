@@ -1,7 +1,5 @@
-query ListNotes(
-  $entityId: ID!
-) {
-  listNotes(filter: { entityId: { eq: $entityId }}) {
+query ListNotes($entityId: ID!) {
+  notes: notesByEntityId(entityId: $entityId) {
     items {
       id
       content
@@ -9,6 +7,9 @@ query ListNotes(
       entityPosition
       createdAt
       entityId
+      parentReferenceId
+      pinned
+      _version
     }
   }
 }

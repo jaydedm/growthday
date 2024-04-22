@@ -1,5 +1,6 @@
 import { EntityType } from '@/API';
-import { filterMediaRelationship } from '../../utils/filter-media-relationship';
+import { ListNotesByParentId } from '../../graphql/queries/list-notes-by-parent-id.generated';
+import { ListComments } from '../../graphql/queries/list-comments.generated';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import {
@@ -12,37 +13,36 @@ import { notFound, redirect, RedirectType } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
 import {
-  GetMedia,
-  GetMediaQueryVariables,
-} from '../../graphql/queries/get-media.generated';
-import { ListNotes } from '../../graphql/queries/list-notes.generated';
-import { ListMediaComments } from '../../graphql/queries/list-media-comments.generated';
+  GetEntity,
+  GetEntityQueryVariables,
+} from '../../graphql/queries/get-entity.generated';
+import { filterEntityRelationship } from '../../utils/filter-entity-relationship';
 
 export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const [courseSlugId, courseLessonSlugId] = props.params.slug;
 
-  const variables: GetMediaQueryVariables = {
+  const variables: GetEntityQueryVariables = {
     slugId: courseSlugId,
     withRelationships: true,
-    entityType: 'COURSE',
+    filter: { entityType: { eq: EntityType.Course } },
   };
 
-  const courseData = await fetchGraphqlQuery(GetMedia, variables);
+  const courseData = await fetchGraphqlQuery(GetEntity, variables);
 
-  const course = courseData.searchEntities?.items[0];
+  const course = courseData.entities?.items[0];
 
   if (!course) {
     return notFound();
   }
 
-  const selectedLesson = filterMediaRelationship(course, {
-    mediaType: EntityType.CourseLesson,
+  const selectedLesson = filterEntityRelationship(course, {
+    entityType: EntityType.CourseLesson,
     slugId: courseLessonSlugId,
   })?.[0];
 
   if (!courseLessonSlugId || !selectedLesson) {
-    const firstLesson = filterMediaRelationship(course, {
-      mediaType: EntityType.CourseLesson,
+    const firstLesson = filterEntityRelationship(course, {
+      entityType: EntityType.CourseLesson,
     })?.[0];
 
     if (firstLesson) {
@@ -55,8 +55,10 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     }
   }
 
-  await prefetchGraphqlQuery(ListNotes, { entityId: selectedLesson.id });
-  await prefetchGraphqlQuery(ListMediaComments, { entityId: course.id });
+  await prefetchGraphqlQuery(ListNotesByParentId, {
+    entityId: selectedLesson.id,
+  });
+  await prefetchGraphqlQuery(ListComments, { entityId: course.id });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

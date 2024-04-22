@@ -1,6 +1,6 @@
 import { compact } from '@/utils/compact';
 import { MediaCard } from './media-card';
-import { ListMediaData } from '../types';
+import { ListEntityData } from '../types';
 import { Carousel } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -12,17 +12,17 @@ import { ReactElement } from 'react';
 export type MediaCarouselProps = {
   path: string;
   title: ReactElement;
-  media?: ListMediaData | null;
+  items?: ListEntityData | null;
 };
 
-export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
-  if (!media) {
+export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
+  if (!items?.length) {
     return null;
   }
   return (
     <Stack position="relative" spacing={2} direction="column">
       <Typography variant="h5">{title}</Typography>
-      {/* <Link
+      <Link
         sx={{
           position: 'absolute',
           top: -9,
@@ -33,14 +33,14 @@ export function MediaCarousel({ title, media, path }: MediaCarouselProps) {
         <Trans id="learn.viewAll">View All</Trans>
       </Link>
       <Carousel>
-        {compact(media?.items).map((item) => {
+        {compact(items).map((item) => {
           return (
             <Box key={item.id} p={1}>
               <MediaCard media={item} />
             </Box>
           );
         })}
-      </Carousel> */}
+      </Carousel>
     </Stack>
   );
 }

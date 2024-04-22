@@ -1,14 +1,13 @@
-mutation UpdateNote(
-  $id: ID!,
-  $content: String!
-  $entityPosition: Int!
-) {
-  updateNote(input: {id: $id, content: $content, entityPosition: $entityPosition}) {
+mutation UpdateNote($input: UpdateNoteInput!) {
+  note: updateNote(input: $input) {
     id
     content
     owner
     entityPosition
     createdAt
     entityId
+    parentReferenceId
+    pinned
+    _version
   }
 }

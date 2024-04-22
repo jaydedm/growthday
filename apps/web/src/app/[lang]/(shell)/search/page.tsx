@@ -1,8 +1,8 @@
 import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
 import {
-  SearchMedia,
-  SearchMediaQueryVariables,
-} from '../learn/graphql/queries/search-media.generated';
+  ListEntities,
+  ListEntitiesQueryVariables,
+} from '../learn/graphql/queries/list-entities.generated';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
@@ -11,14 +11,12 @@ import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PageProps } from '@/types';
 
-const dataKey = 'searchMedia';
-
 export default async function SearchPage(
   props: PageProps & { searchParams?: { query?: string } }
 ) {
   const searchTerm = props.searchParams?.query ?? '';
 
-  const variables: SearchMediaQueryVariables = {
+  const variables: ListEntitiesQueryVariables = {
     filter: {
       and: [
         {
@@ -46,15 +44,13 @@ export default async function SearchPage(
   };
 
   if (searchTerm) {
-    await prefetchGraphqlInfiniteQuery(dataKey, SearchMedia, variables);
+    await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
   }
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <MediaLayout
         title={<Trans id="search.title">Search Results</Trans>}
-        dataKey={dataKey}
-        query={SearchMedia}
         variables={variables}
         defaultView="list"
         emptyState={

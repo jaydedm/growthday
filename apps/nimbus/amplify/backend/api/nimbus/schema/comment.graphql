@@ -10,7 +10,8 @@ type Comment
     ]
   ) {
   content: String!
-  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+  owner: String
+    @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
   author: UserProfile @hasOne(fields: ["owner"])
   replies: [Comment] @hasMany
   commentVisibility: CommentVisibility! @default(value: "VISIBLE")

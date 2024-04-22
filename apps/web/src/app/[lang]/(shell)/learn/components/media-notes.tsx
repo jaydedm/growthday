@@ -1,29 +1,32 @@
-// import { useListNoteQuery } from '@/app/[lang]/(shell)/learn/api/notes';
+import { useListNoteQuery } from '../api/notes';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { GetMediaItem } from '../types';
 import { NoteEditor } from './note-editor';
 
 export type MediaNotesProps = {
-  media: GetMediaItem;
+  entityId: string;
+  parentReferenceId?: string;
 };
 
-export default function MediaNotes({ media }: MediaNotesProps) {
-  // const { data: notes } = useListNoteQuery(media.id);
-
-  // const noteList = notes
-  //   ? notes.map((note, idx) => {
-  //       return (
-  //         <NoteEditor key={note.id} media={media} note={note} mode="view" />
-  //       );
-  //     })
-  //   : null;
+export default function MediaNotes({
+  entityId,
+  parentReferenceId,
+}: MediaNotesProps) {
+  const { data: notes } = useListNoteQuery(entityId, parentReferenceId);
 
   return (
     <Box sx={{ p: 3 }}>
-      <NoteEditor media={media} />
+      <NoteEditor entityId={entityId} parentReferenceId={parentReferenceId} />
       <Stack direction="column" spacing={1}>
-        {/* {noteList} */}
+        {notes?.map((note) => (
+          <NoteEditor
+            note={note}
+            key={note.id}
+            entityId={entityId}
+            parentReferenceId={parentReferenceId}
+            mode="view"
+          />
+        ))}
       </Stack>
     </Box>
   );

@@ -1,23 +1,32 @@
+import { ListCommentsQuery } from './graphql/queries/list-comments.generated';
 import { GetPlaybackMediaQuery } from './graphql/queries/get-playback-media.generated';
-import { GetMediaQuery } from './graphql/queries/get-media.generated';
-import { SearchMediaQuery } from './graphql/queries/search-media.generated';
+import {
+  GetEntity,
+  GetEntityQuery,
+} from './graphql/queries/get-entity.generated';
+import { ListEntitiesQuery } from './graphql/queries/list-entities.generated';
 import { ListNotesQuery } from './graphql/queries/list-notes.generated';
 
 export type ListNotesData = NonNullable<
-  NonNullable<ListNotesQuery['listNotes']>['items']
+  NonNullable<ListNotesQuery['notes']>['items']
 >;
-export type ListNoteItem = ListNotesData[0];
+export type ListNoteItem = NonNullable<ListNotesData[number]>;
 
-export type ListMediaData = NonNullable<SearchMediaQuery['searchEntities']>;
-
-export type ListMediaItem = NonNullable<NonNullable<ListMediaData>['items'][0]>;
-
-export type GetMediaParentItem = NonNullable<
-  NonNullable<GetMediaQuery['searchEntities']>['items'][0]
+export type ListEntityData = NonNullable<
+  NonNullable<ListEntitiesQuery['entities']>['items']
 >;
 
-export type GetMediaItem = Omit<GetMediaParentItem, 'childRelationships'>;
+export type ListEntityItem = NonNullable<ListEntityData[number]>;
 
-export type PlaybackMedia = NonNullable<
-  GetPlaybackMediaQuery['getPlaybackMedia']
+export type GetEntityParentItem = NonNullable<
+  NonNullable<GetEntityQuery['entities']>['items'][number]
 >;
+
+export type GetEntityItem = Omit<GetEntityParentItem, 'children'>;
+
+export type PlaybackMedia = NonNullable<GetPlaybackMediaQuery['playbackMedia']>;
+
+export type ListCommentsData = NonNullable<
+  NonNullable<ListCommentsQuery['comments']>['items']
+>;
+export type ListCommentItem = NonNullable<ListCommentsData[number]>;

@@ -1,5 +1,0 @@
-mutation UpdateRecentPlayed($input: UpdateRecentPlayedInput!) {
-  updateRecentPlayed(input: $input) {
-    recentPlayedChildrenRecentPlayedEntityId
-  }
-}

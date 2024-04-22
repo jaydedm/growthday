@@ -1,7 +1,9 @@
+import { EntityType } from '@/API';
+import { ListComments } from '../../graphql/queries/list-comments.generated';
 import {
-  GetMedia,
-  GetMediaQueryVariables,
-} from '../../graphql/queries/get-media.generated';
+  GetEntity,
+  GetEntityQueryVariables,
+} from '../../graphql/queries/get-entity.generated';
 import {
   fetchGraphqlQuery,
   getServerQueryClient,
@@ -18,21 +20,22 @@ import { ListNotes } from '../../graphql/queries/list-notes.generated';
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const replaySlugId = props.params.slug;
 
-  const variables: GetMediaQueryVariables = {
+  const variables: GetEntityQueryVariables = {
     slugId: replaySlugId,
     withRelationships: false,
-    entityType: 'REPLAY',
+    filter: { entityType: { eq: EntityType.Replay } },
   };
 
-  const replayData = await fetchGraphqlQuery(GetMedia, variables);
+  const replayData = await fetchGraphqlQuery(GetEntity, variables);
 
-  const replay = replayData.searchEntities?.items[0];
+  const replay = replayData.entities?.items[0];
 
   if (!replay) {
     return notFound();
   }
 
   await prefetchGraphqlQuery(ListNotes, { entityId: replay.id });
+  await prefetchGraphqlQuery(ListComments, { entityId: replay.id });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

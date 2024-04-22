@@ -1,0 +1,15 @@
+mutation CreateComment($input: CreateCommentInput!) {
+  comment: createComment(input: $input) {
+    author {
+      displayName
+    }
+    commentRepliesId
+    commentVisibility
+    content
+    entityId
+    id
+    createdAt
+    owner
+    _version
+  }
+}

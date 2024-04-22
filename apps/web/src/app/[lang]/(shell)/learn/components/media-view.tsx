@@ -3,7 +3,7 @@ import { MediaPlayback } from './media-playback';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { Trans } from '@lingui/macro';
-import { GetMediaParentItem, GetMediaItem } from '../types';
+import { GetEntityParentItem, GetEntityItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Markdown } from '@/components/markdown';
 import Card from '@mui/material/Card';
@@ -13,8 +13,8 @@ import Typography from '@mui/material/Typography';
 import { BackLink } from '@/components/back-link';
 
 export type MediaViewProps = {
-  parentMedia?: GetMediaParentItem;
-  media: GetMediaItem;
+  parentMedia?: GetEntityParentItem;
+  media: GetEntityItem;
 };
 
 export async function MediaView({ parentMedia, media }: MediaViewProps) {
@@ -23,7 +23,9 @@ export async function MediaView({ parentMedia, media }: MediaViewProps) {
   );
 
   const mediaContent = media.playbackContents?.items
-    ?.filter((item: any) => item?.assetType && item?.assetType !== AssetType.PdfUrl)
+    ?.filter(
+      (item: any) => item?.assetType && item?.assetType !== AssetType.PdfUrl
+    )
     .sort((a: any) =>
       a?.assetType && AssetType.AudioUrl !== a.assetType ? -1 : 1
     )?.[0];

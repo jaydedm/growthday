@@ -1,0 +1,15 @@
+mutation UpdateComment($input: UpdateCommentInput!) {
+  comment: updateComment(input: $input) {
+    author {
+      displayName
+    }
+    commentRepliesId
+    commentVisibility
+    content
+    entityId
+    id
+    createdAt
+    owner
+    _version
+  }
+}

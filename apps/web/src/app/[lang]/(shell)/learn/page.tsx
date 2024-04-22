@@ -1,18 +1,18 @@
+import { ListEntities } from './graphql/queries/list-entities.generated';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { fetchGraphqlQuery } from '@/utils/react-query-server';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './components/media-carousel';
-import { SearchMedia } from './graphql/queries/search-media.generated';
 import { Trans } from '@lingui/macro';
 
 export default async function LearnPage() {
   const [courses, replays] = await Promise.all([
-    fetchGraphqlQuery(SearchMedia, {
+    fetchGraphqlQuery(ListEntities, {
       filter: {
         entityType: { eq: 'COURSE' },
       },
     }),
-    fetchGraphqlQuery(SearchMedia, {
+    fetchGraphqlQuery(ListEntities, {
       filter: {
         entityType: { eq: 'REPLAY' },
       },
@@ -24,12 +24,12 @@ export default async function LearnPage() {
         <MediaCarousel
           path="/learn/courses"
           title={<Trans id="learn.courseTitle">Courses</Trans>}
-          media={courses?.searchEntities}
+          items={courses?.entities?.items}
         />
         <MediaCarousel
           path="/learn/replays"
           title={<Trans id="learn.replayTitle">Replays</Trans>}
-          media={replays?.searchEntities}
+          items={replays?.entities?.items}
         />
       </Stack>
     </PageLayout>

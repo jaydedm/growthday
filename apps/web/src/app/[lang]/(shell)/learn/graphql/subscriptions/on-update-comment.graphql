@@ -1,0 +1,15 @@
+subscription OnUpdateComment($entityId: ID!) {
+  comment: onUpdateComment(filter: { entityId: { eq: $entityId } }) {
+    author {
+      displayName
+    }
+    commentRepliesId
+    commentVisibility
+    content
+    entityId
+    id
+    createdAt
+    owner
+    _version
+  }
+}

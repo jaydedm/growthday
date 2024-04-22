@@ -1,0 +1,15 @@
+query ListNotesByParentId($entityId: ID!) {
+  notes: notesByParentReferenceId(parentReferenceId: $entityId) {
+    items {
+      id
+      content
+      owner
+      entityPosition
+      createdAt
+      entityId
+      parentReferenceId
+      pinned
+      _version
+    }
+  }
+}

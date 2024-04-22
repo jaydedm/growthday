@@ -1,15 +1,15 @@
-// 'use client';
+'use client';
 
-// import { useGraphqlQuery } from '@/utils/react-query-client';
-// import { ListMediaComments } from '../../graphql/queries/list-media-comments.generated';
-// import { compact } from '@/utils/compact';
+import { ListComments } from '../../graphql/queries/list-comments.generated';
+import { compact } from '@/utils/compact';
+import { useGraphqlQuery } from '@/utils/react-query-client';
 
-// export function useListMediaCommentQuery(mediaId: string) {
-//   return useGraphqlQuery(
-//     ListMediaComments,
-//     { mediaId },
-//     {
-//       select: (data) => compact(data.mediaComments?.items),
-//     }
-//   );
-// }
+export function useListCommentsQuery(entityId: string) {
+  return useGraphqlQuery(
+    ListComments,
+    { entityId },
+    {
+      select: (data) => compact(data.comments?.items),
+    }
+  );
+}

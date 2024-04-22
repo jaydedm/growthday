@@ -4,7 +4,8 @@ type Note
   @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
   content: String!
   pinned: Boolean @default(value: "false")
-  owner: String @auth(rules: [{ allow: owner, operations: [read, delete] }])
+  owner: String
+    @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
   entityPosition: Int
   entity: Entity @hasOne(fields: ["entityId"])
   entityId: ID @index

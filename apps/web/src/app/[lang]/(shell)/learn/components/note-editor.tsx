@@ -15,16 +15,18 @@ import VideoCamIcon from '@mui/icons-material/VideocamOutlined';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
 import 'react-quill/dist/quill.snow.css';
-import { GetMediaItem, ListNoteItem } from '../types';
+import sanitizeHtml from 'sanitize-html';
+import { ListNoteItem } from '../types';
 import { Markdown } from '@/components/markdown';
-// import {
-//   useCreateNoteMutation,
-//   useUpdateNoteMutation,
-//   useDeleteNoteMutation,
-// } from '../api/notes';
+import {
+  useCreateNoteMutation,
+  useUpdateNoteMutation,
+  useDeleteNoteMutation,
+} from '../api/notes';
 
 export type NoteEditorProps = {
-  media: GetMediaItem;
+  entityId: string;
+  parentReferenceId?: string;
   theme?: 'bubble' | 'snow';
   note?: ListNoteItem;
   mode?: 'view' | 'edit';
@@ -38,7 +40,8 @@ const DarkModeBox = styled(Box)(({ theme }) => ({
 }));
 
 export function NoteEditor({
-  media,
+  entityId,
+  parentReferenceId,
   note,
   theme = 'snow',
   mode = 'edit',
@@ -51,44 +54,77 @@ export function NoteEditor({
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  // const { mutateAsync: createNoteMutation } = useCreateNoteMutation(media.id);
-  // const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(media.id);
-  // const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(media.id);
+  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(
+    entityId,
+    parentReferenceId
+  );
+  const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(
+    entityId,
+    parentReferenceId
+  );
+  const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(
+    entityId,
+    parentReferenceId
+  );
 
   const saveNewNote = async () => {
-    const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
+    const content = sanitizeHtml(
+      editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
+    );
     const video = document.getElementsByTagName('video')[0];
-    const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
-    // await createNoteMutation({
-    //   noteMediaId: media.id,
-    //   content,
-    //   mediaTime,
-    // });
+    const entityPosition = video
+      ? (Math.floor(video.currentTime) as number)
+      : 0;
+    await createNoteMutation({
+      input: {
+        entityId,
+        parentReferenceId,
+        content,
+        entityPosition,
+        pinned: false,
+      },
+    });
     editorRef.current!.getEditor().setContents(editorContentDefault as any);
   };
 
   const updateNote = async () => {
-    try {
-      const content = editorRef.current?.unprivilegedEditor?.getHTML()!;
-      const video = document.getElementsByTagName('video')[0];
-      const mediaTime = video ? (Math.floor(video.currentTime) as number) : 0;
-      // await updateNoteMutation({
-      //   id: note!.id,
-      //   content,
-      //   mediaTime,
-      // });
-      setIsEditing(false);
-    } catch (e) {
-      console.log(e);
+    if (note) {
+      try {
+        const content = sanitizeHtml(
+          editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
+        );
+        const video = document.getElementsByTagName('video')[0];
+        const entityPosition = video
+          ? (Math.floor(video.currentTime) as number)
+          : 0;
+        await updateNoteMutation({
+          input: {
+            id: note.id,
+            content,
+            entityPosition,
+            _version: note._version,
+          },
+        });
+        setIsEditing(false);
+      } catch (e) {
+        console.log(e);
+      }
     }
   };
 
   const deleteNote = async () => {
-    try {
-      setAnchorEl(null);
-      // await deleteNoteMutation({ id: note!.id });
-    } catch (e) {
-      console.log(e);
+    if (note) {
+      try {
+        setAnchorEl(null);
+        await deleteNoteMutation({
+          input: {
+            id: note.id,
+            _version: note._version,
+          },
+        });
+      } catch (e) {
+        console.log(e);
+      }
     }
   };
 
@@ -98,10 +134,11 @@ export function NoteEditor({
       useGrouping: false,
     });
 
-  const displayTime = (sec: number) => {
-    const h = toTwoDigits(Math.floor(sec / 3600));
-    const m = toTwoDigits(Math.floor((sec % 3600) / 60));
-    const s = toTwoDigits(Math.floor((sec % 3600) % 60));
+  const displayTime = (sec: number | null | undefined) => {
+    const second = sec || 0;
+    const h = toTwoDigits(Math.floor(second / 3600));
+    const m = toTwoDigits(Math.floor((second % 3600) / 60));
+    const s = toTwoDigits(Math.floor((second % 3600) % 60));
     return `${h}:${m}:${s}`;
   };
 
@@ -184,14 +221,13 @@ export function NoteEditor({
                 const video = document.getElementsByTagName('video')[0];
                 const isPaused = video.paused;
                 if (!isPaused) video.pause();
-                // video.currentTime = note!.mediaTime!;
+                video.currentTime = note?.entityPosition ?? 0;
                 if (!isPaused) video.play();
               }}
             >
               <VideoCamIcon sx={{ mr: 1 }} />
-              {/* {displayTime(note!.mediaTime!)} */}
+              {displayTime(note?.entityPosition)}
             </Button>
-
             <IconButton
               size="small"
               onClick={(event: MouseEvent<HTMLElement>) => {

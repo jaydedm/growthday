@@ -7,14 +7,14 @@ import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { TreeItem, treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { SyntheticEvent, useMemo } from 'react';
-import { GetMediaParentItem, GetMediaItem } from '../types';
+import { GetEntityParentItem, GetEntityItem } from '../types';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 
 export type MediaOutlineProps = {
-  parentMedia: GetMediaParentItem;
-  media: GetMediaItem;
+  parentMedia: GetEntityParentItem;
+  media: GetEntityItem;
 };
 
 const StyledTreeItemWithChild = styled(TreeItem)(({ theme }) => ({
@@ -60,7 +60,7 @@ const StyledTreeItemMedia = styled(TreeItem, {
   },
 }));
 
-function renderMediaItem(media: GetMediaItem) {
+function renderMediaItem(media: GetEntityItem) {
   const isSignedIn = authStore.get.isSignedIn();
   const isTextCourse = !media.playbackContents?.items.length;
   return (
@@ -81,7 +81,7 @@ function renderMediaItem(media: GetMediaItem) {
 }
 
 function renderTreeItems(
-  items: Array<GetMediaParentItem | null | undefined> | null | undefined
+  items: Array<GetEntityParentItem | null | undefined> | null | undefined
 ) {
   return compact(items).map((item) => {
     const childItems = compact(item.children?.items);
@@ -117,9 +117,9 @@ export function MediaOutline({ media, parentMedia }: MediaOutlineProps) {
 
   const defaultExpandedItems = useMemo(() => {
     let defaultExpandedItems: string[] = [];
-    parentMedia.children?.items.forEach((item: any) => {
+    parentMedia.children?.items.forEach((item) => {
       if (item) {
-        const isSelected = item.childRelationships?.medias?.items.some(
+        const isSelected = item.children?.items.some(
           (childItem: any) => childItem?.slugId === selectedSlug
         );
         if (isSelected) {

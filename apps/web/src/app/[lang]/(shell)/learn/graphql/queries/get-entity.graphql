@@ -1,12 +1,9 @@
-query GetMedia(
+query GetEntity(
   $slugId: String!
-  $entityType: String
+  $filter: ModelEntityFilterInput
   $withRelationships: Boolean!
 ) {
-  searchEntities(
-    limit: 1
-    filter: { slugId: { eq: $slugId }, entityType: { eq: $entityType } }
-  ) {
+  entities: entitiesBySlugId(limit: 1, slugId: $slugId, filter: $filter) {
     items {
       id
       slugId

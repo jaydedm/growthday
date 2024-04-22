@@ -1,32 +1,28 @@
 import {
+  ListEntities,
+  ListEntitiesQueryVariables,
+} from '../graphql/queries/list-entities.generated';
+import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
 } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
-import {
-  SearchMedia,
-  SearchMediaQueryVariables,
-} from '../graphql/queries/search-media.generated';
 
-const variables: SearchMediaQueryVariables = {
+const variables: ListEntitiesQueryVariables = {
   filter: {
-    entityType: { eq: 'COURSE' },
+    entityType: { eq: 'REPLAY' },
   },
 };
 
-const dataKey = 'searchMedia';
-
 export default async function ReplaysPage() {
-  await prefetchGraphqlInfiniteQuery(dataKey, SearchMedia, variables);
+  await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <MediaLayout
         title={<Trans id="learn.replayTitle">Replays</Trans>}
-        dataKey={dataKey}
-        query={SearchMedia}
         variables={variables}
         emptyState={{
           title: <Trans id="replays.emptyStateTitle">No replays found</Trans>,

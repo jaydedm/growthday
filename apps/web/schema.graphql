@@ -544,7 +544,6 @@ input CreateCommentInput {
   content: String!
   entityId: ID
   id: ID
-  authorId: ID
   owner: String
 }
 

@@ -7,7 +7,7 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-import { GetMediaParentItem, GetMediaItem } from '../types';
+import { GetEntityParentItem, GetEntityItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 
@@ -18,8 +18,8 @@ const MediaNotes = dynamic(() => import('./media-notes'), {
 const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
-  parentMedia?: GetMediaParentItem;
-  media: GetMediaItem;
+  parentMedia?: GetEntityParentItem;
+  media: GetEntityItem;
 };
 
 enum MediaTabsEnum {
@@ -29,8 +29,7 @@ enum MediaTabsEnum {
 }
 
 export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
-  const hasOutline =
-    (parentMedia?.children?.items?.length ?? 0) > 0;
+  const hasOutline = (parentMedia?.children?.items?.length ?? 0) > 0;
 
   const [value, setValue] = useState<MediaTabsEnum>(
     hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes
@@ -75,10 +74,10 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNotes media={media} />
+        <MediaNotes entityId={media.id} parentReferenceId={parentMedia?.id} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
-        <MediaComments mediaId={parentMedia?.id || media.id} />
+        <MediaComments entityId={parentMedia?.id || media.id} />
       </TabPanel>
     </TabContext>
   );

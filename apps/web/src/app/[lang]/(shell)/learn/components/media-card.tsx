@@ -4,7 +4,7 @@ import { Skeleton, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { getMediaPath } from '../utils/get-media-path';
-import { ListMediaItem } from '../types';
+import { ListEntityItem } from '../types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { Trans } from '@lingui/macro';
@@ -17,7 +17,7 @@ import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
 
 type MediaCardMediaProp = {
-  media: ListMediaItem;
+  media: ListEntityItem;
 };
 
 type MediaCardLoadingProp = {
