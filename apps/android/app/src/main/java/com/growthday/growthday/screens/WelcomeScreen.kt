@@ -1,5 +1,6 @@
 package com.growthday.growthday.screens
 
+import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +57,8 @@ import com.growthday.growthday.views.modifiers.ButtonType
 import kotlinx.coroutines.launch
 import org.jetbrains.annotations.NonNls
 
+val tag = "WelcomeScreen"
+
 @Composable
 fun WelcomeScreen() {
     val logoVerticalOffset = LocalLogoOffset.current
@@ -101,7 +104,8 @@ private fun WelcomeCarousel() {
     )
 
     LaunchedEffect(pagerState.settledPage) {
-        @NonNls val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
+        @NonNls val elementId =
+            "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
         AnalyticsService.track(
             ElementVisible(
                 elementId = elementId,
@@ -116,7 +120,8 @@ private fun WelcomeCarousel() {
 
     LaunchedEffect(pagerState.targetPage) {
         if (pagerState.targetPage != pagerState.currentPage) {
-            @NonNls val elementId = "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
+            @NonNls val elementId =
+                "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
             AnalyticsService.track(
                 Scroll(
                     elementId = elementId,
@@ -183,6 +188,7 @@ private fun WelcomeCard(card: WelcomeCard) {
                 ) {
                     val state = painter.state
                     if (state is AsyncImagePainter.State.Error) {
+                        state.result.throwable.message?.let { Log.e(tag, it) }
                         CircularProgressIndicator() // TODO: Find sadcloud image
                     } else {
                         SubcomposeAsyncImageContent(

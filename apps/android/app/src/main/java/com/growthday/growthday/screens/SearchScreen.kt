@@ -1,6 +1,7 @@
 package com.growthday.growthday.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,9 +38,11 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.growthday.growthday.R
-import com.growthday.growthday.models.MediaItem
+import com.growthday.growthday.models.Entity
+import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.models.MediaSearchModel
 import com.growthday.growthday.models.MediaSearchStatus
+import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.modifiers.TextField
 import com.growthday.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
@@ -171,12 +175,18 @@ fun SearchResultList() {
 }
 
 @Composable
-fun SearchCard(searchResult: MediaItem) {
+fun SearchCard(searchResult: Entity) {
+    val navController = LocalAuthNavController.current
+//    val context = LocalContext.current
     if (searchResult.images.items.isNotEmpty()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .height(125.dp)
+                .clickable {
+                    navController.popBackStack()
+                    MediaPlayerModel.addEntities(searchResult)
+                }
         ) {
             SubcomposeAsyncImage(
                 model = searchResult.images.items.first().url,

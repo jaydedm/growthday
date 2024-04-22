@@ -1,5 +1,8 @@
 package com.growthday.growthday
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -44,3 +47,15 @@ class MainActivity : AppCompatActivity() {
 
 val LocalAuthSession =
     compositionLocalOf<AuthSessionModel> { error("No AuthSessionModel provided") }
+
+// Exposes current activity via application context
+fun Context.getActivity(): Activity? {
+    var context = this
+    while (context is ContextWrapper) {
+        if (context is Activity) {
+            return context
+        }
+        context = context.baseContext
+    }
+    return null
+}

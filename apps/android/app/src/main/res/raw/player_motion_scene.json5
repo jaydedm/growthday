@@ -1,0 +1,86 @@
+{
+  ConstraintSets: {
+    start: {
+      player: {
+        width: 'spread',
+        start: ['container', 'start'],
+        end: ['container', 'end'],
+        top: ['container', 'top'],
+      },
+      title: {
+        width: 'wrap',
+        top: ['player', 'bottom', 10],
+        start: ['parent', 'start', 10]
+      },
+      container: {
+        width: 'spread',
+        height: 'spread',
+        start: ['parent', 'start'],
+        end: ['parent', 'end'],
+        top: ['parent', 'top'],
+        bottom: ['parent', 'bottom']
+      },
+      minimizeButton: {
+        width: 35,
+        height: 35,
+        start: ['player', 'start', 4],
+        top: ['player', 'top', 4]
+      },
+      closeButton: {
+        width: 35,
+        height: 35,
+        end: ['player', 'end', 4],
+        top: ['player', 'top', 4],
+      },
+      details: {
+        visibility: 'visible',
+        start: ['player', 'start'],
+        top: ['title', 'bottom'],
+        end: ['player', 'end']
+      }
+    },
+    end: {
+      player: {
+        width: 130,
+        start: ['parent', 'start'],
+        end: ['title', 'start'],
+        top: ['parent', 'top']
+      },
+      title: {
+        width: 'wrap',
+        top: ['player', 'top'],
+        bottom: ['player', 'bottom'],
+        start: ['player', 'end', 10],
+        end: ['minimizeButton', 'start']
+      },
+      container: {
+        width: 'spread',
+        height: 'spread',
+        start: ['parent', 'start'],
+        end: ['parent', 'end'],
+        top: ['parent', 'top'],
+        bottom: ['parent', 'bottom']
+      },
+      minimizeButton: {
+        width: 'spread',
+        start: ['title', 'end'],
+        top: ['title', 'top'],
+        end: [ 'closeButton', 'start'],
+        bottom: ['title', 'bottom']
+      },
+      closeButton: {
+        width: 'spread',
+        start: ['minimizeButton', 'end'],
+        top: ['minimizeButton', 'top'],
+        end: ['parent', 'end'],
+        bottom: ['minimizeButton', 'bottom'],
+      },
+      details: {
+        visibility: 'gone',
+        start: ['player', 'start'],
+        top: ['title', 'bottom'],
+        end: ['player', 'end']
+      }
+    }
+  },
+}

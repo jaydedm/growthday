@@ -2,6 +2,7 @@ package com.growthday.growthday.navigation
 
 import android.os.Bundle
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,16 +19,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -38,6 +43,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import com.growthday.growthday.R
+import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.screens.BrendonAIWebView
 import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
@@ -48,15 +54,32 @@ import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.MediaPlayerView
 
 /**
  * Builds content that should be displayed to an authenticated user
  * (All main app screens)
  * */
 
+val LocalAuthNavController =
+    compositionLocalOf<NavController> { error("No NavController provided to Authenticated Stack") }
+
 @Composable
 fun AuthenticatedStack() {
+
+//    DisposableEffect(Unit) {
+//        onDispose {
+//            MediaPlayerModel.close()
+//            MediaPlayerModel.destroy()
+//        }
+//    }
+
     val navController = rememberNavController()
+    val context = LocalContext.current
+
+    if (MediaPlayerModel.exoPlayer.value == null) {
+        MediaPlayerModel.initialize(context)
+    }
 
     navController.addOnDestinationChangedListener { _: NavController,
                                                     navDestination: NavDestination,
@@ -66,30 +89,39 @@ fun AuthenticatedStack() {
         }
     }
 
-    Scaffold(
-        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
-        topBar = { TopBar(navController) }, // Update TopBar if needed
-        bottomBar = { BottomBar(navController) }
-    ) { paddingValues ->
-        NavHost(
-            modifier = Modifier.padding(paddingValues),
-            navController = navController,
-            startDestination = Screen.Dashboard.route
-        ) {
-            dialog(
-                route =Screen.BrendonAIWebView.route,
-                dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-            ) { BrendonAIWebView() }
-            dialog(
-                route = Screen.Search.route,
-                dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-            ) { SearchScreen() }
-            composable(Screen.Dashboard.route) { DashboardScreen() }
-            composable(Screen.Learn.route) { LearnScreen() }
-            composable(Screen.Journal.route) { JournalScreen() }
-            composable(Screen.Community.route) { CommunityScreen() }
-            composable(Screen.Menu.route) { MenuScreen() }
-            composable(Screen.Notifications.route) { NotificationsScreen() }
+    CompositionLocalProvider(
+        LocalAuthNavController provides navController
+    ) {
+        Box(Modifier.zIndex(1f)) {
+            MediaPlayerView()
+        }
+        Scaffold(
+            modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
+            topBar = { TopBar(navController) }, // Update TopBar if needed
+            bottomBar = { BottomBar(navController) }
+        ) { paddingValues ->
+
+            NavHost(
+                modifier = Modifier
+                    .padding(paddingValues),
+                navController = navController,
+                startDestination = Screen.Dashboard.route
+            ) {
+                dialog(
+                    route = Screen.BrendonAIWebView.route,
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+                ) { BrendonAIWebView() }
+                dialog(
+                    route = Screen.Search.route,
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+                ) { SearchScreen() }
+                composable(Screen.Dashboard.route) { DashboardScreen() }
+                composable(Screen.Learn.route) { LearnScreen() }
+                composable(Screen.Journal.route) { JournalScreen() }
+                composable(Screen.Community.route) { CommunityScreen() }
+                composable(Screen.Menu.route) { MenuScreen() }
+                composable(Screen.Notifications.route) { NotificationsScreen() }
+            }
         }
     }
 }
@@ -103,8 +135,8 @@ fun TopBar(navController: NavHostController) {
         Modifier
             .testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.secondary,
-            titleContentColor = MaterialTheme.colorScheme.secondary,
+            containerColor = MaterialTheme.colorScheme.background,
+            titleContentColor = MaterialTheme.colorScheme.background,
         ),
         title = { /* TODO */ },
         actions = {
@@ -121,7 +153,7 @@ fun TopBar(navController: NavHostController) {
                 Icon(
                     painterResource(R.drawable.baseline_notifications),
                     stringResource(R.string.home_label),
-                    tint = Color.White
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
             IconButton(onClick = {
@@ -130,14 +162,14 @@ fun TopBar(navController: NavHostController) {
                 Icon(
                     painterResource(R.drawable.ic_bottom_nav_search),
                     stringResource(R.string.home_label),
-                    tint = Color.White
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         },
         navigationIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
-                    onClick = { navController.handleNavigation(Screen.Search.route) },
+                    onClick = { /* TODO */ },
                     modifier = Modifier
                         .padding(horizontal = 4.dp)
                 ) {
@@ -145,11 +177,14 @@ fun TopBar(navController: NavHostController) {
                         painterResource(R.drawable.account_circle),
                         stringResource(R.string.home_label),
                         modifier = Modifier.size(32.dp),
-                        tint = Color.White
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 // TODO: Use User's name
-                Text(text = stringResource(R.string.hello_striver), color = Color.White)
+                Text(
+                    text = stringResource(R.string.hello_striver),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
         },
     )
@@ -169,7 +204,8 @@ fun BottomBar(
         Screen.Menu
     )
     Surface(
-        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
+        modifier = Modifier
+            .testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
         shadowElevation = 15.dp
     ) {
         NavigationBar(

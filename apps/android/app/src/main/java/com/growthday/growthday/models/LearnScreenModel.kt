@@ -13,19 +13,15 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
 
     private val tag = "LearnScreenModel"
 
-    val courses = MutableLiveData(emptyList<MediaItem>())
-    val replays = MutableLiveData(emptyList<MediaItem>())
+    val courses = MutableLiveData(emptyList<Entity>())
+    val replays = MutableLiveData(emptyList<Entity>())
 
     suspend fun initialize() {
         val responseLimit = 20
 
         @NonNls val queryString = (
-            "query FetchLearnContent {" +
-                "courses: searchMedia(" +
-                    "filter: {mediaType: {eq: \"COURSE\"}}, " +
-                    "sort: {field: title, direction: asc}, " +
-                    "limit: $responseLimit" +
-                ") {" +
+            "query FetchLearnContent { " +
+                "courses: searchEntities( filter: {entityType: {eq: \"COURSE\"}}, sort: {field: title, direction: asc}, limit: $responseLimit) {" +
                     "nextToken, " +
                     "total, " +
                     "items {" +
@@ -33,19 +29,41 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
                         "slugId, " +
                         "title, " +
                         "description, " +
-                        "mediaType, " +
+                        "entityType, " +
                         "images(filter: {imageType: {eq: BACKGROUND}}) {" +
                             "items {" +
                                 "url" +
                             "}" +
                         "}" +
+                        "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
+                            "items {" +
+                                "locator," +
+                                "assetType" +
+                            "}" +
+                        "}" +
+                        "children {" +
+                            "items {" +
+                                "id," +
+                                "slugId," +
+                                "title," +
+                                "description," +
+                                "entityType," +
+                                "images(filter: {imageType: {eq: BACKGROUND}}) { " +
+                                    "items {" +
+                                        "url" +
+                                    "}" +
+                                "}" +
+                                "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
+                                    "items {" +
+                                        "locator," +
+                                        "assetType" +
+                                    "}" +
+                                "}" +
+                            "}" +
+                        "}" +
                     "}" +
                 "}" +
-                "replays: searchMedia(" +
-                    "filter: {mediaType: {eq: \"REPLAY\"}}, " +
-                    "sort: {field: title, direction: asc}, " + // TODO: Sort by publishAt - All are currently null, so can't use to sort
-                    "limit: $responseLimit" +
-                ") {" +
+                "replays: searchEntities(filter: {entityType: {eq: \"REPLAY\"}}, sort: {field: title, direction: asc}, limit: $responseLimit) {" +
                     "nextToken, " +
                     "total, " +
                     "items {" +
@@ -53,10 +71,16 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
                         "slugId, " +
                         "title, " +
                         "description, " +
-                        "mediaType, " +
+                        "entityType, " +
                         "images(filter: {imageType: {eq: BACKGROUND}}) {" +
                             "items {" +
                                 "url" +
+                            "}" +
+                        "}" +
+                        "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
+                            "items {" +
+                                "locator," +
+                                "assetType" +
                             "}" +
                         "}" +
                     "}" +
@@ -88,21 +112,32 @@ data class ImageResponse(
     val items: List<ImageURLs>
 )
 
-data class MediaItem(
+data class PlaybackContent(
+    val locator: String?,
+    val assetType: String?
+)
+
+data class PlaybackContentsResponse(
+    val items: List<PlaybackContent>
+)
+
+data class Entity(
     val id: String,
     val slugId: String,
     val title: String,
     val description: String,
-    val mediaType: String,
-    val images: ImageResponse
+    val entityType: String, // TODO Should be enum
+    val images: ImageResponse,
+    val playbackContents: PlaybackContentsResponse?,
+    val children: List<Entity>?
 )
 
-private data class MediaItemsResponse(
+data class SearchEntitiesResponse(
     val nextToken: String?,
-    val items: List<MediaItem>
+    val items: List<Entity>
 )
 
 private data class FetchContentResponse(
-    val courses: MediaItemsResponse,
-    val replays: MediaItemsResponse
+    val courses: SearchEntitiesResponse,
+    val replays: SearchEntitiesResponse
 )

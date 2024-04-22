@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
+import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
@@ -39,6 +40,8 @@ fun MenuScreen() {
             modifier = Modifier.testTag(Identifiers.Screens.Menu.signOutButton),
             onClick = {
                 scope.launch {
+                    MediaPlayerModel.close()
+                    MediaPlayerModel.destroy()
                     AnalyticsService.track(
                         Click(
                             elementId = Identifiers.Screens.Menu.signOutButton,

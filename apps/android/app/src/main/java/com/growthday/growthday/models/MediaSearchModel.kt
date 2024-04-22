@@ -21,19 +21,18 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
     val query: MutableState<String> = mutableStateOf("")
     val debouncedQuery: MutableState<String> = mutableStateOf("")
     val debounceJob: MutableState<Job?> = mutableStateOf(null)
-    val searchResults = MutableLiveData(emptyList<MediaItem>())
+    val searchResults = MutableLiveData(emptyList<Entity>())
     val nextToken = MutableLiveData<String?>(null)
     val status = MutableLiveData(MediaSearchStatus.NO_QUERY)
     var total = MutableLiveData<Int?>(null)
-
     @NonNls val document = (
         "query SearchQuery (\$limit: Int = 15, \$query: String!, \$nextToken: String = null) {" +
-            "searchMedia(" +
+            "searchEntities(" +
                 "limit: \$limit," +
                 "filter: {" +
                     "and: [" +
                         "{" +
-                            "or: [{ mediaType: { eq: \"REPLAY\" } }, { mediaType: { eq: \"COURSE\" } }]" +
+                            "or: [{ entityType: { eq: \"REPLAY\" } }, { entityType: { eq: \"COURSE\" } }]" +
                         "}, " +
                         "{" +
                             "or: [{ title: { matchPhrase: \$query } }, { description: { matchPhrase: \$query } }]" +
@@ -47,10 +46,36 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
                 "slugId," +
                 "title," +
                 "description," +
-                "mediaType," +
+                "entityType," +
                 "images(filter: { imageType: { eq: BACKGROUND } }) {" +
                     "items {" +
                         "url" +
+                    "}" +
+                "}" +
+                "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
+                    "items {" +
+                        "locator," +
+                        "assetType" +
+                    "}" +
+                "}" +
+                "children {" +
+                    "items {" +
+                        "id," +
+                        "slugId," +
+                        "title," +
+                        "description," +
+                        "entityType," +
+                        "images(filter: {imageType: {eq: BACKGROUND}}) { " +
+                            "items {" +
+                                "url" +
+                            "}" +
+                        "}" +
+                        "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
+                            "items {" +
+                                "locator," +
+                                "assetType" +
+                            "}" +
+                        "}" +
                     "}" +
                 "}" +
             "}" +
@@ -79,16 +104,16 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
                 AnalyticsService.track(
                     Search(
                         debouncedQuery.value,
-                        res.data.searchMedia.total
+                        res.data.searchEntities.total
                     )
                 )
-                if (res.data.searchMedia.items.isEmpty()) {
+                if (res.data.searchEntities.items.isEmpty()) {
                     status.postValue(MediaSearchStatus.NO_RESULTS)
                 } else {
                     status.postValue(MediaSearchStatus.SUCCESS)
-                    nextToken.value = res.data.searchMedia.nextToken
-                    total.value = res.data.searchMedia.total
-                    searchResults.value = res.data.searchMedia.items
+                    nextToken.value = res.data.searchEntities.nextToken
+                    total.value = res.data.searchEntities.total
+                    searchResults.value = res.data.searchEntities.items
                 }
             } else {
                 status.postValue(MediaSearchStatus.NO_QUERY)
@@ -116,8 +141,8 @@ class MediaSearchModel(private val api: KotlinApiFacade = Amplify.API) {
                     GsonVariablesSerializer()
                 )
             )
-            val updatedResults = currentResults?.plus(res.data.searchMedia.items)
-            nextToken.postValue(res.data.searchMedia.nextToken)
+            val updatedResults = currentResults?.plus(res.data.searchEntities.items)
+            nextToken.postValue(res.data.searchEntities.nextToken)
             searchResults.postValue(updatedResults)
         } catch (e: ApiException) {
             e.message?.let { Log.e(tag, it) }
@@ -143,11 +168,11 @@ enum class MediaSearchStatus {
 }
 
 data class SearchMediaResponse(
-    val items: List<MediaItem>,
+    val items: List<Entity>,
     val nextToken: String?,
     val total: Int
 )
 
 data class SearchQueryResponse(
-    val searchMedia: SearchMediaResponse
+    val searchEntities: SearchMediaResponse
 )

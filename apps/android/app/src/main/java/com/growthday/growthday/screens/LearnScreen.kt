@@ -1,5 +1,6 @@
 package com.growthday.growthday.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,7 +36,8 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
-import com.growthday.growthday.models.MediaItem
+import com.growthday.growthday.models.Entity
+import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
@@ -70,10 +73,10 @@ fun LearnScreen() {
                     .fillMaxSize()
             ) {
                 item {
-                    courses.value?.let { MediaShelf(mediaItems = it, shelfTitle = stringResource(R.string.courses)) }
+                    courses.value?.let { MediaShelf(entities = it, shelfTitle = stringResource(R.string.courses)) }
                 }
                 item {
-                    replays.value?.let { MediaShelf(mediaItems = it, shelfTitle = stringResource(R.string.replays)) }
+                    replays.value?.let { MediaShelf(entities = it, shelfTitle = stringResource(R.string.replays)) }
                 }
             }
         }
@@ -81,7 +84,7 @@ fun LearnScreen() {
 }
 
 @Composable
-fun MediaShelf(mediaItems: List<MediaItem>, shelfTitle: String) {
+fun MediaShelf(entities: List<Entity>, shelfTitle: String) {
     val isLoading = LocalDataLoading.current.value
     Column(Modifier.padding(horizontal = 8.dp)) {
         Text(
@@ -107,8 +110,8 @@ fun MediaShelf(mediaItems: List<MediaItem>, shelfTitle: String) {
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-                items(count = mediaItems.size) {
-                    MediaCard(mediaItem = mediaItems[it])
+                items(count = entities.size) {
+                    MediaCard(entity = entities[it])
                 }
             }
         }
@@ -116,13 +119,15 @@ fun MediaShelf(mediaItems: List<MediaItem>, shelfTitle: String) {
 }
 
 @Composable
-fun MediaCard(mediaItem: MediaItem) {
-    // TODO: Player & Detail view when tapping on a card
+fun MediaCard(entity: Entity) {
     Box(
         contentAlignment = Alignment.Center,
+        modifier = Modifier.clickable {
+            MediaPlayerModel.addEntities(entity)
+        }
     ) {
         SubcomposeAsyncImage(
-            model = mediaItem.images.items.first().url,
+            model = entity.images.items.first().url,
             error = { /* TODO */ },
             success = {
                 SubcomposeAsyncImageContent(
@@ -131,7 +136,7 @@ fun MediaCard(mediaItem: MediaItem) {
                         .clip(RoundedCornerShape(12.dp)),
                 )
             },
-            contentDescription = mediaItem.description
+            contentDescription = entity.description
         )
     }
 }
