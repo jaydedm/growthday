@@ -49,7 +49,7 @@ Outputs:
   CdnBucket:
     Value: !Ref CdnBucket
     Export:
-      Name: !Sub ${AWS::StackName}:${AWS::Region}:CdnBucket
+      Name: !Sub ${AWS::StackName}:CdnBucket
   CdnBucketArn:
     Value: !GetAtt CdnBucket.Arn
     Export:
