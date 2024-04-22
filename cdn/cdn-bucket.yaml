@@ -5,8 +5,9 @@ Description: >-
 Resources:
   CdnBucket:
     Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
-      BucketName: !Sub ${AWS::StackName}-${AWS::AccountId}-${AWS::Region}
       VersioningConfiguration:
         Status: Enabled
       BucketEncryption:
@@ -52,8 +53,8 @@ Outputs:
   CdnBucketArn:
     Value: !GetAtt CdnBucket.Arn
     Export:
-      Name: !Sub ${AWS::StackName}:${AWS::Region}:CdnBucketArn
+      Name: !Sub ${AWS::StackName}:CdnBucketArn
   CdnBucketDomainName:
     Value: !GetAtt CdnBucket.DomainName
     Export:
-      Name: !Sub ${AWS::StackName}:${AWS::Region}:CdnBucketDomainName
+      Name: !Sub ${AWS::StackName}:CdnBucketDomainName
