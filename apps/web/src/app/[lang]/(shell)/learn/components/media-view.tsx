@@ -55,9 +55,11 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
             {parentEntity?.title}
           </Typography>
         )}
-        <Card>
+        <Card sx={{ overflow: 'visible' }}>
           {mediaContent?.assetType && mediaContent?.locator && (
-            <AspectRatio>
+            <AspectRatio
+              disabled={mediaContent.assetType === AssetType.AudioUrl}
+            >
               <RestrictAuthenticated
                 fallback={
                   thumbnailImage?.url && (
@@ -69,6 +71,8 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
                 }
               >
                 <MediaPlayback
+                  title={entity.title}
+                  subtitle={parentEntity?.title}
                   poster={thumbnailImage?.url}
                   assetType={mediaContent.assetType}
                   locator={mediaContent.locator}

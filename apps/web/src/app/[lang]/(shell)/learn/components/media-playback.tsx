@@ -17,12 +17,16 @@ export type MediaPlaybackProps = {
   childrenEntityIds?: string[];
   parentEntityId?: string;
   entityId: string;
+  title?: string;
+  subtitle?: string;
 };
 
 export function MediaPlayback({
   locator,
   assetType,
   poster,
+  title,
+  subtitle,
   childrenEntityIds,
   parentEntityId,
   entityId,
@@ -93,6 +97,8 @@ export function MediaPlayback({
       storage="gd-vidstack-player"
       onPlay={handlePlay}
       onPause={handlePause}
+      title={title}
+      subtitle={subtitle}
     />
   );
 }

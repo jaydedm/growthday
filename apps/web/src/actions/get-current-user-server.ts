@@ -6,10 +6,15 @@ import { AuthUser } from '@aws-amplify/auth';
 import { getCurrentUser } from 'aws-amplify/auth/server';
 
 export async function getCurrentUserServer() {
-  let user: AuthUser | null = null;
-  const authenticated = getIsSignedInServer();
-  if (authenticated) {
-    user = await runWithAmplify(getCurrentUser);
+  try {
+    let user: AuthUser | null = null;
+    const authenticated = getIsSignedInServer();
+    if (authenticated) {
+      user = await runWithAmplify(getCurrentUser);
+    }
+    return user;
+  } catch (error: any) {
+    console.log('[fetchUserAttributesServer error]', error.message);
+    return null;
   }
-  return user;
 }

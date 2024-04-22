@@ -6,6 +6,7 @@ import Box from '@mui/material/Box';
 
 export type AspectRatioProps = BoxProps & {
   ratio?: [number, number];
+  disabled?: boolean;
 };
 
 const AspectRatioBox = styled(Box, {
@@ -40,7 +41,19 @@ const AspectRatioContent = styled('div')`
   left: 0;
 `;
 
-export function AspectRatio({ ratio, children, ...props }: AspectRatioProps) {
+export function AspectRatio({
+  disabled,
+  ratio,
+  children,
+  ...props
+}: AspectRatioProps) {
+  if (disabled) {
+    return (
+      <Box position="relative" {...props}>
+        {children}
+      </Box>
+    );
+  }
   return (
     <AspectRatioBox ratio={ratio ?? [16, 9]} {...props}>
       <AspectRatioContent>{children}</AspectRatioContent>

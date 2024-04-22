@@ -47,10 +47,12 @@ const StyledDrawer = styled(Drawer)({
   overflowX: 'hidden',
   width: drawerWidth,
   flexShrink: 0,
+  pointerEvents: 'none',
   '& > .MuiDrawer-paper': {
     boxSizing: 'border-box',
     position: 'relative',
     width: '100%',
+    pointerEvents: 'auto',
   },
 });
 

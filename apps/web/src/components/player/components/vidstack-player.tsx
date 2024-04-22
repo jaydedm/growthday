@@ -2,6 +2,7 @@
 
 import './vidstack-player.scss';
 import { useTheme } from '@mui/material';
+import { useCallback } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
 import {
   MediaPlayer,
@@ -16,12 +17,18 @@ import {
   DefaultAudioLayoutProps,
   defaultLayoutIcons,
   DefaultVideoLayout,
+  DefaultVideoLayoutProps,
 } from '@vidstack/react/player/layouts/default';
 import { Poster } from '@vidstack/react';
-import { DefaultVideoLayoutProps } from '@vidstack/react/player/layouts/default';
+import { BackwardSeekButton } from './controls/seek-button';
+import { ForwardSeekButton } from './controls/seek-button';
+import { BigPlayButton } from './controls/big-play-button';
+import { SettingsMenu } from './controls/settings-menu';
+import { SpeedMenu } from './controls/speed-menu';
+import { TimeControl } from './controls/time-control';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
-  poster?: string;
+  subtitle?: string;
   thumbnails?: string;
   tracks?: TrackProps[];
   smallLayoutWhen?: boolean | MediaPlayerQuery;
@@ -51,31 +58,85 @@ export function VidstackPlayer({
   tracks,
   smallLayoutWhen,
   playerRef,
+  title,
+  subtitle,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
   const translations = usePlayerTranslations();
 
+  const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
+    return width < 600;
+  }, []);
+
+  const smallVideoLayoutQuery = useCallback<MediaPlayerQuery>(
+    ({ width, height }) => {
+      return width < 400 || height < 220;
+    },
+    []
+  );
+
   const layoutProps: DefaultVideoLayoutProps | DefaultAudioLayoutProps = {
     icons: defaultLayoutIcons,
     thumbnails,
     translations,
-    smallLayoutWhen:
-      smallLayoutWhen ?? (({ width, height }) => width < 400 || height < 220),
     noModal: true,
-    noScrubGesture: false,
+    noScrubGesture: true,
     colorScheme: palette.mode,
+    showTooltipDelay: 300,
+    seekStep: 15,
+    noAudioGain: true,
+    children: (
+      <>
+        {props.poster && <Poster className="vds-poster" src={props.poster} />}
+        <span className="vds-heading">
+          {title && <span className="vds-heading-title">{title}</span>}
+          {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}
+        </span>
+      </>
+    ),
   };
 
   return (
     <MediaPlayer src="" {...props} ref={playerRef}>
       <MediaProvider />
-      {props.poster && (
-        <Poster className="vds-poster" src={props.poster} alt="" />
-      )}
       {tracks?.map((track) => <Track key={track.lang} {...track} />)}
-      <DefaultVideoLayout {...layoutProps} />
-      <DefaultAudioLayout {...layoutProps} />
+      <DefaultVideoLayout
+        {...layoutProps}
+        smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
+        slots={{
+          smallLayout: {
+            settingsMenu: <SettingsMenu placement="bottom end" />,
+          },
+          largeLayout: {
+            settingsMenu: <SettingsMenu />,
+            centerControlsGroupCenter: <BigPlayButton />,
+            afterPlayButton: (
+              <>
+                <BackwardSeekButton />
+                <ForwardSeekButton />
+              </>
+            ),
+          },
+        }}
+      />
+      <DefaultAudioLayout
+        {...layoutProps}
+        smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
+        slots={{
+          settingsMenu: <SettingsMenu />,
+          afterPlayButton: (
+            <>
+              <BackwardSeekButton />
+              <ForwardSeekButton />
+              <TimeControl />
+            </>
+          ),
+          beforeCaptionButton: <SpeedMenu />,
+          seekBackwardButton: null,
+          seekForwardButton: null,
+        }}
+      />
     </MediaPlayer>
   );
 }

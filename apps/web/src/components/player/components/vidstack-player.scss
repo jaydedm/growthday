@@ -2,6 +2,10 @@
 @import '@vidstack/react/player/styles/default/layouts/video.css';
 @import '@vidstack/react/player/styles/default/layouts/audio.css';
 
+:root {
+  --audio-player-height: 164px;
+}
+
 .vds-controls {
   .vds-controls-group:last-child {
     .vds-chapter-title {
@@ -10,93 +14,338 @@
     }
   }
 }
-.vds-video-layout {
-  --media-brand: var(--mui-palette-primary-main);
-  --media-slider-thumb-bg: var(--media-brand);
-  --media-slider-thumb-border: 1px solid var(--media-brand);
-  .vds-controls {
-    .vds-controls-group:last-child {
-      .vds-volume[data-active] .vds-volume-slider {
-        margin-left: 0;
-        margin-right: 8px;
-      }
 
-      .vds-play-button.vds-button {
-        order: 0;
-      }
-
-      .vds-live-button {
-        order: 1;
-      }
-
-      .vds-time-group {
-        order: 2;
-      }
-
-      .vds-chapter-title {
-        order: 3;
-      }
-
-      .vds-volume-slider.vds-slider {
-        order: 4;
-      }
-
-      .vds-mute-button.vds-button {
-        order: 5;
-
-        margin-left: -5px;
-        margin-right: 2.5px;
-      }
-
-      .vds-caption-button.vds-button {
-        order: 6;
-        display: none;
-      }
-
-      .vds-chapters-menu.vds-menu .vds-menu-button.vds-button {
-        order: 7;
-      }
-
-      .vds-settings-menu.vds-menu .vds-menu-button.vds-button {
-        order: 8;
-      }
-
-      .vds-airplay-button.vds-button {
-        order: 9;
-      }
-
-      .vds-google-cast-button.vds-button {
-        order: 10;
-      }
-
-      .vds-pip-button.vds-button {
-        order: 11;
-        display: none;
-      }
-
-      .vds-fullscreen-button.vds-button {
-        order: 12;
-      }
-    }
-
-    .vds-controls-group:nth-last-child(2) {
-      margin-bottom: -20px;
-      padding: 0;
-
-      .vds-time-slider.vds-slider {
-        margin: 0;
-        border-radius: 0;
-      }
-    }
+[data-media-player] {
+  .vds-heading {
+    display: inline-flex;
+    flex-direction: column;
   }
-}
-
-.vds-audio-layout {
-  --audio-bg: var(--mui-palette-primary-main);
 }
 
 [data-media-player][data-layout='video'],
 [data-media-player][data-layout='video']:not([data-fullscreen]) {
   background-color: transparent;
   border: 0;
+
+  .vds-video-layout {
+    --media-brand: var(--mui-palette-secondary-main);
+    --media-slider-thumb-bg: var(--media-brand);
+    --media-slider-thumb-border: 1px solid var(--media-brand);
+
+    .vds-controls {
+      .vds-menu.vds-settings-menu > .vds-menu-items {
+        max-height: 240px;
+      }
+
+      .vds-live-button {
+        margin-left: 12px;
+      }
+
+      .vds-pip-button.vds-button {
+        display: none;
+      }
+    }
+
+    &[data-size='lg'] {
+      .vds-controls {
+        .vds-controls-group:last-child {
+          .vds-volume[data-active] .vds-volume-slider {
+            margin-left: 0;
+            margin-right: 8px;
+          }
+
+          .vds-play-button.vds-button {
+            order: 0;
+          }
+
+          .vds-live-button {
+            order: 1;
+            margin-left: 12px;
+          }
+
+          .vds-seek-backward-button {
+            order: 2;
+          }
+
+          .vds-seek-forward-button {
+            order: 3;
+          }
+
+          .vds-time-group {
+            order: 4;
+          }
+
+          .vds-chapter-title {
+            order: 5;
+          }
+
+          .vds-volume-slider.vds-slider {
+            order: 6;
+          }
+
+          .vds-mute-button.vds-button {
+            order: 7;
+
+            margin-left: -5px;
+            margin-right: 2.5px;
+          }
+
+          .vds-caption-button.vds-button {
+            order: 8;
+          }
+
+          .vds-chapters-menu.vds-menu .vds-menu-button.vds-button {
+            order: 9;
+          }
+
+          .vds-settings-menu.vds-menu .vds-menu-button.vds-button {
+            order: 10;
+          }
+
+          .vds-airplay-button.vds-button {
+            order: 11;
+          }
+
+          .vds-google-cast-button.vds-button {
+            order: 12;
+          }
+
+          .vds-pip-button.vds-button {
+            order: 13;
+          }
+
+          .vds-fullscreen-button.vds-button {
+            order: 14;
+          }
+        }
+
+        .vds-controls-group:nth-last-child(2) {
+          margin-bottom: -20px;
+          padding: 0;
+
+          .vds-time-slider.vds-slider {
+            margin: 0;
+            border-radius: 0;
+          }
+        }
+
+        .vds-controls-group:nth-child(3) {
+          pointer-events: none !important;
+
+          .vds-button {
+            pointer-events: auto;
+          }
+
+          .vds-play-button.vds-big-play-button {
+            --media-button-size: 80px;
+            --media-fullscreen-button-size: 80px;
+            --media-button-border-radius: 40px;
+            --media-button-icon-size: 60%;
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            transition:
+              transform 0.2s ease-in,
+              visibility 0.2s ease-in,
+              opacity 0.2s ease-in;
+            background-color: var(
+              --media-button-hover-bg,
+              rgb(255 255 255 / 0.2)
+            );
+
+            &[data-pressed] {
+              opacity: 0;
+              visibility: hidden;
+              transform: scale(1.5);
+            }
+          }
+        }
+      }
+    }
+
+    .vds-poster {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .vds-heading {
+      display: none;
+    }
+  }
+}
+
+[data-media-player][data-layout='audio'],
+[data-media-player][data-layout='audio']:not([data-fullscreen]) {
+  --media-slider-height: 48px;
+  position: relative;
+
+  .vds-audio-layout {
+    background-color: transparent;
+    filter: none;
+    border: none;
+    height: var(--audio-player-height);
+    --media-brand: var(--mui-palette-secondary-main);
+
+    &.light {
+      --default-brand: rgb(80 80 80);
+      --default-color: var(--default-brand);
+      --media-controls-color: var(--default-color);
+
+      .vds-time {
+        --default-color: var(--default-color);
+      }
+    }
+
+    &.dark {
+      --default-bg: rgb(100 100 100);
+    }
+
+    .vds-poster {
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      right: auto;
+      transform: none;
+      width: auto;
+      height: calc(100% - 20px);
+      opacity: 0;
+      border-radius: var(--audio-border-radius, 6px);
+    }
+
+    .vds-heading {
+      padding-left: inherit;
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 0;
+    }
+
+    .vds-heading-title {
+      font-weight: 500;
+      font-size: 18px;
+    }
+
+    .vds-heading-subtitle {
+      font-weight: 400;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .vds-captions {
+      padding-left: inherit;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      bottom: 64px;
+    }
+
+    .vds-volume-popup {
+      z-index: 1;
+    }
+
+    .vds-controls {
+      height: var(--media-slider-height, 40px);
+      align-self: flex-end;
+
+      .vds-menu.vds-settings-menu > .vds-menu-items {
+        max-height: 240px;
+      }
+
+      .vds-live-button {
+        margin-right: 12px;
+        margin-left: 12px;
+      }
+
+      .vds-play-button {
+        margin-right: 4px;
+        --default-color: #f5f5f5;
+      }
+
+      .vds-time-slider.vds-slider {
+        position: absolute;
+        top: -16px;
+        margin: 0;
+        height: 16px;
+        opacity: 1;
+        visibility: visible;
+        transform: scaleX(1);
+        max-width: 100%;
+
+        & + .vds-time {
+          display: none;
+        }
+      }
+
+      .vds-volume-slider.vds-slider {
+        margin: 12px 0 8px;
+        width: 32px;
+      }
+
+      .vds-time-group {
+        margin-left: 4px;
+      }
+
+      .vds-time {
+        margin-inline: 0;
+      }
+    }
+
+    &[data-size='sm'] {
+      .vds-poster {
+        display: none;
+      }
+    }
+  }
+
+  @media (pointer: coarse) {
+    .vds-audio-layout {
+      .vds-caption-button {
+        display: inline-flex;
+      }
+
+      &[data-scrubbing] {
+        .vds-button,
+        .vds-time {
+          max-width: initial !important;
+          margin: initial !important;
+          padding: initial !important;
+          transition: initial;
+        }
+      }
+    }
+  }
+
+  &[data-poster] {
+    .vds-audio-layout {
+      &[data-size='lg'] {
+        padding-left: calc(var(--audio-player-height) * (16 / 9) - 24px);
+
+        .vds-poster {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  &[data-live] {
+    .vds-audio-layout {
+      .vds-controls {
+        .vds-live-button {
+          .vds-live-button-text {
+            color: var(--media-live-button-edge-color, #f5f5f5);
+          }
+        }
+      }
+    }
+  }
+
+  &[data-captions] {
+    .vds-audio-layout {
+      &[data-size='sm'] {
+        .vds-heading-subtitle {
+          display: none;
+        }
+      }
+    }
+  }
 }
