@@ -82,20 +82,20 @@ Resources:
             - GET
             - HEAD
             - OPTIONS
-  ContinuousDeploymentPolicy:
-    Type: AWS::CloudFront::ContinuousDeploymentPolicy
-    Properties:
-      ContinuousDeploymentPolicyConfig:
-        Enabled: false
-        StagingDistributionDnsNames:
-          - !GetAtt StagingCdnDistribution.DomainName
-        TrafficConfig:
-          Type: SingleWeight
-          SingleWeightConfig:
-            Weight: 0.05
-            SessionStickinessConfig:
-              IdleTTL: 600
-              MaximumTTL: 3600
+  # ContinuousDeploymentPolicy:
+  #   Type: AWS::CloudFront::ContinuousDeploymentPolicy
+  #   Properties:
+  #     ContinuousDeploymentPolicyConfig:
+  #       Enabled: false
+  #       StagingDistributionDnsNames:
+  #         - !GetAtt StagingCdnDistribution.DomainName
+  #       TrafficConfig:
+  #         Type: SingleWeight
+  #         SingleWeightConfig:
+  #           Weight: 0.05
+  #           SessionStickinessConfig:
+  #             IdleTTL: 600
+  #             MaximumTTL: 3600
   CdnUse1BucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
