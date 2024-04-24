@@ -5,61 +5,16 @@ query GetEntity(
 ) {
   entities: entitiesBySlugId(limit: 1, slugId: $slugId, filter: $filter) {
     items {
-      id
-      slugId
-      entityType
-      title
-      description
-      playbackContents @skip(if: $withChildren) {
-        items {
-          locator
-          assetType
-        }
-      }
-      images @skip(if: $withChildren) {
-        items {
-          imageType
-          url
-        }
-      }
+      ...EntityFields
+      ...EntityPlaybackFields @skip(if: $withChildren)
       children @include(if: $withChildren) {
         items {
-          id
-          slugId
-          entityType
-          title
-          description
-          playbackContents {
-            items {
-              locator
-              assetType
-            }
-          }
-          images {
-            items {
-              imageType
-              url
-            }
-          }
+          ...EntityFields
+          ...EntityPlaybackFields
           children {
             items {
-              id
-              slugId
-              entityType
-              title
-              description
-              playbackContents {
-                items {
-                  locator
-                  assetType
-                }
-              }
-              images {
-                items {
-                  imageType
-                  url
-                }
-              }
+              ...EntityFields
+              ...EntityPlaybackFields
             }
           }
         }

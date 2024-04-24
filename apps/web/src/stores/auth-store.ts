@@ -5,19 +5,17 @@ import { syncTabs } from 'zustand-sync-tabs';
 import { Hub } from 'aws-amplify/utils';
 import { AuthUser, signIn } from '@aws-amplify/auth';
 import { generateClient } from 'aws-amplify/api';
-import { GetUserProfile } from './graphql/get-user-profile.generated';
+import {
+  GetUserProfile,
+  GetUserProfileQuery,
+} from './graphql/get-user-profile.generated';
 import { CreateUserProfile } from './graphql/create-user-profile.generated';
 
 const client = generateClient();
 
-export type UserProfile = {
-  owner: string;
-  displayName: string;
-};
-
 export type AuthStore = {
   userState: AuthUser | null;
-  userProfile: UserProfile | null;
+  userProfile: GetUserProfileQuery['userProfile'] | null;
 };
 
 /**
@@ -92,7 +90,6 @@ export const authStore = createStore('auth')<AuthStore>(
 
     setupClientHubListener() {
       Hub.listen('auth', async ({ payload }) => {
-        console.log('in the Hub Listener thing!');
         switch (payload.event) {
           case 'signedIn':
             const user = payload.data as AuthUser;
@@ -100,7 +97,7 @@ export const authStore = createStore('auth')<AuthStore>(
             analytics.identify(user.userId, {
               email: user.signInDetails?.loginId,
             });
-            this.getUserProfileAndCreateIfNotExists(user);
+            void this.getUserProfileAndCreateIfNotExists(user);
             break;
           case 'signedOut':
             set.userState(null);
@@ -115,32 +112,29 @@ export const authStore = createStore('auth')<AuthStore>(
     async getUserProfileAndCreateIfNotExists(user: AuthUser) {
       const { data } = await client.graphql({
         query: GetUserProfile,
-        variables: { owner: user.userId },
+        variables: {
+          owner: user.userId,
+        },
       });
 
       const { userProfile } = data;
 
       try {
         if (userProfile) {
-          set.userProfile({
-            owner: userProfile.owner,
-            displayName: userProfile.displayName,
-          });
+          set.userProfile(userProfile);
         } else {
           const {
             data: { userProfile },
           } = await client.graphql({
             query: CreateUserProfile,
             variables: {
-              owner: user.userId,
-              displayName: user.signInDetails?.loginId as string,
+              input: {
+                owner: user.userId,
+                displayName: user.signInDetails?.loginId as string,
+              },
             },
           });
-
-          set.userProfile({
-            owner: userProfile.owner,
-            displayName: userProfile.displayName,
-          });
+          set.userProfile(userProfile);
         }
       } catch (e) {
         console.error(e);

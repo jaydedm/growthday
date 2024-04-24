@@ -1,5 +1,5 @@
+import { GetPlaybackMediaQuery } from '@/components/player/graphql/get-playback-media.generated';
 import { ListCommentsQuery } from './graphql/queries/list-comments.generated';
-import { GetPlaybackMediaQuery } from './graphql/queries/get-playback-media.generated';
 import { GetEntityQuery } from './graphql/queries/get-entity.generated';
 import { ListEntitiesQuery } from './graphql/queries/list-entities.generated';
 import { ListNotesQuery } from './graphql/queries/list-notes.generated';

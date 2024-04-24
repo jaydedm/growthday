@@ -1,44 +1,36 @@
 'use client';
 
-import { AssetType } from '@/API';
-import { roundOff } from '@/utils/round-off';
-import { useRecentPlayedEntityApi } from '../api/recent-played';
-import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
-import { MediaPlayerInstance } from '@vidstack/react';
-import { useCallback, useEffect, useRef } from 'react';
-import { GetPlaybackMedia } from '../graphql/queries/get-playback-media.generated';
+import { AssetType, ImageType } from '@/API';
+import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
-import { useGraphqlQuery } from '@/utils/react-query-client';
+import { RestrictAuthenticated } from '@/components/restrict-authenticated';
+import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
+import { getPlayerInstanceKey, playerStore } from '@/stores/player-store';
+import { roundOff } from '@/utils/round-off';
+import { Trans } from '@lingui/macro';
+import Image from 'next/image';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useRecentPlayedEntityApi } from '../api/recent-played';
+import { GetEntityItem, GetEntityParentItem } from '../types';
+import { filterEntityRelationship } from '../utils/filter-entity-relationship';
+import { findEntityAssets, findEntityImages } from '../utils/find-entity';
 
-export type MediaPlaybackProps = {
-  assetType: AssetType;
-  locator: string;
-  poster?: string;
-  childrenEntityIds?: string[];
+type MediaPlaybackChildProps = Pick<
+  PlayerProps,
+  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'assetType'
+> & {
+  childrenEntityIds: string[];
   parentEntityId?: string;
   entityId: string;
-  title?: string;
-  subtitle?: string;
 };
 
-export function MediaPlayback({
-  locator,
-  assetType,
-  poster,
-  title,
-  subtitle,
+function MediaPlaybackChild({
   childrenEntityIds,
   parentEntityId,
   entityId,
-}: MediaPlaybackProps) {
-  const playerRef = useRef<MediaPlayerInstance>(null);
-
-  const { data } = useGraphqlQuery(GetPlaybackMedia, {
-    input: {
-      assetType,
-      locator,
-    },
-  });
+  ...playerProps
+}: MediaPlaybackChildProps) {
+  const key = getPlayerInstanceKey(playerProps.assetType, playerProps.locator);
 
   const { currentProgress, updateProgress, isCurrentProgressLoading } =
     useRecentPlayedEntityApi({
@@ -48,57 +40,141 @@ export function MediaPlayback({
     });
 
   const handleUpdateProgress = useCallback(async () => {
-    const player = playerRef.current;
+    const playerRef = playerStore.get.playerRef(key);
+    const player = playerRef?.current;
     if (player) {
       const percentComplete = roundOff(
         (player.currentTime / player.duration) * 100
       );
       await updateProgress(percentComplete);
     }
-  }, [updateProgress]);
+  }, [updateProgress, key]);
 
   const { enable, disable } = useRunBeforeUnload(handleUpdateProgress, {
     runOnUnmount: true,
   });
 
-  const handlePlay = () => {
+  const handlePlay = useCallback(() => {
     enable();
-  };
+  }, [enable]);
 
-  const handlePause = async () => {
+  const handlePause = useCallback(async () => {
     await handleUpdateProgress();
     disable();
-  };
-
-  const playerProps = data?.['playbackMedia'] as PlayerProps;
+  }, [disable, handleUpdateProgress]);
 
   useEffect(() => {
-    const player = playerRef.current;
+    const playerRef = playerStore.get.playerRef(key);
+    const player = playerRef?.current;
     if (player) {
       const unsubscribe = player.subscribe(({ started, duration }) => {
         if (duration && !started && !isCurrentProgressLoading) {
           if (currentProgress) {
             player.currentTime = (currentProgress / 100) * player.duration;
           }
-          void player.play();
           unsubscribe();
         }
       });
       return () => unsubscribe?.();
     }
-  }, [currentProgress, isCurrentProgressLoading]);
+  }, [key, currentProgress, isCurrentProgressLoading]);
+
+  const isAudioPlayback = playerProps.assetType === AssetType.AudioUrl;
 
   return (
-    <Player
+    <AspectRatio
+      disabled={isAudioPlayback}
+      minHeight={isAudioPlayback ? 164 : undefined}
+    >
+      <RestrictAuthenticated
+        fallback={
+          playerProps.poster && (
+            <Image
+              fill
+              alt={playerProps.title ?? ''}
+              src={playerProps.poster}
+              style={{
+                borderRadius: 'inherit',
+              }}
+            />
+          )
+        }
+        buttonText={
+          isAudioPlayback ? (
+            <Trans id="restrict.loginToListen">Login to listen</Trans>
+          ) : (
+            <Trans id="restrict.loginToWatch">Login to watch</Trans>
+          )
+        }
+      >
+        <Player
+          {...playerProps}
+          storage="gd-vidstack-player"
+          onPlay={handlePlay}
+          onPause={handlePause}
+        />
+      </RestrictAuthenticated>
+    </AspectRatio>
+  );
+}
+
+export type MediaPlaybackProps = Pick<
+  PlayerProps,
+  'title' | 'subtitle' | 'className'
+> & {
+  parentEntity?: GetEntityParentItem;
+  entity: GetEntityItem;
+};
+
+export function MediaPlayback({
+  parentEntity,
+  entity,
+  ...playerProps
+}: MediaPlaybackProps) {
+  const thumbnailImage = useMemo(() => {
+    const image =
+      findEntityImages(entity, ImageType.Thumbnail, ImageType.Background)[0] ||
+      findEntityImages(
+        parentEntity,
+        ImageType.Thumbnail,
+        ImageType.Background
+      )[0];
+
+    return image?.url;
+  }, [entity, parentEntity]);
+
+  const asset = useMemo(() => {
+    return findEntityAssets(
+      entity,
+      AssetType.VideoUrl,
+      AssetType.WistiaId,
+      AssetType.VimeoId,
+      AssetType.YoutubeId,
+      AssetType.AudioUrl
+    )[0];
+  }, [entity]);
+
+  const childrenEntityIds = useMemo(
+    () =>
+      filterEntityRelationship(parentEntity, {
+        withoutChildren: true,
+      }).map((item) => item.id),
+    [parentEntity]
+  );
+
+  if (!asset?.assetType || !asset?.locator) {
+    return null;
+  }
+
+  return (
+    <MediaPlaybackChild
       {...playerProps}
-      playerRef={playerRef}
-      assetType={assetType}
-      poster={poster || playerProps?.poster}
-      storage="gd-vidstack-player"
-      onPlay={handlePlay}
-      onPause={handlePause}
-      title={title}
-      subtitle={subtitle}
+      entityId={entity.id}
+      childrenEntityIds={childrenEntityIds}
+      parentEntityId={parentEntity?.id}
+      assetType={asset.assetType}
+      locator={asset.locator}
+      poster={thumbnailImage}
     />
   );
 }

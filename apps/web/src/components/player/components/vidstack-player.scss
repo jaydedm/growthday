@@ -24,15 +24,19 @@
 
 [data-media-player][data-layout='video'],
 [data-media-player][data-layout='video']:not([data-fullscreen]) {
+  border-radius: var(--video-border-radius, 6px);
   background-color: transparent;
   border: 0;
 
   .vds-video-layout {
+    border-radius: inherit;
     --media-brand: var(--mui-palette-secondary-main);
     --media-slider-thumb-bg: var(--media-brand);
     --media-slider-thumb-border: 1px solid var(--media-brand);
 
     .vds-controls {
+      border-radius: inherit;
+
       .vds-menu.vds-settings-menu > .vds-menu-items {
         max-height: 240px;
       }
@@ -163,9 +167,29 @@
       }
     }
 
+    &[data-size='sm'] {
+      .vds-controls {
+        .vds-volume-slider.vds-slider {
+          margin: 12px 0 8px;
+          width: 32px;
+        }
+      }
+    }
+
+    &.light {
+      &[data-size='sm'] {
+        --media-slider-track-bg: rgba(10, 10, 10, 0.3);
+      }
+    }
+
     .vds-poster {
       object-fit: contain;
       object-position: center;
+      border-radius: inherit;
+    }
+
+    .vds-buffering {
+      border-radius: inherit;
     }
 
     .vds-heading {
@@ -176,14 +200,24 @@
 
 [data-media-player][data-layout='audio'],
 [data-media-player][data-layout='audio']:not([data-fullscreen]) {
+  border-radius: var(--audio-border-radius, 6px);
   --media-slider-height: 48px;
   position: relative;
+  padding: 8px;
+
+  .mini-player-handle-button {
+    position: absolute;
+    bottom: calc(var(--audio-player-height) - 48px);
+    right: -4px;
+    z-index: 1;
+  }
 
   .vds-audio-layout {
     background-color: transparent;
     filter: none;
     border: none;
     height: var(--audio-player-height);
+    border-radius: inherit;
     --media-brand: var(--mui-palette-secondary-main);
 
     &.light {
@@ -209,7 +243,7 @@
       width: auto;
       height: calc(100% - 20px);
       opacity: 0;
-      border-radius: var(--audio-border-radius, 6px);
+      border-radius: inherit;
     }
 
     .vds-heading {
@@ -237,6 +271,7 @@
       flex-direction: column;
       align-items: center;
       bottom: 64px;
+      border-radius: inherit;
     }
 
     .vds-volume-popup {
@@ -347,5 +382,15 @@
         }
       }
     }
+  }
+}
+
+.mini-player-handle-button.MuiButtonBase-root.MuiIconButton-root {
+  display: none;
+}
+
+.mini-player-root {
+  .mini-player-handle-button.MuiButtonBase-root.MuiIconButton-root {
+    display: inline-flex;
   }
 }

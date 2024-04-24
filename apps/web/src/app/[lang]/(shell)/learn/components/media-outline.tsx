@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { TreeItem, treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { useParams, usePathname, useRouter } from 'next/navigation';
-import { SyntheticEvent, useMemo } from 'react';
+import { SyntheticEvent, useCallback, useMemo } from 'react';
 import { GetEntityParentItem, GetEntityItem } from '../types';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -60,60 +60,87 @@ const StyledTreeItemMedia = styled(TreeItem, {
   },
 }));
 
-function renderMediaItem(media: GetEntityItem) {
-  const isSignedIn = authStore.get.isSignedIn();
-  const isTextCourse = !media.playbackContents?.items.length;
-  return (
-    <StyledTreeItemMedia
-      authorized={isSignedIn}
-      slots={{
-        endIcon: isSignedIn
-          ? isTextCourse
-            ? ArticleOutlinedIcon
-            : PlayArrowRoundedIcon
-          : LockOutlinedIcon,
-      }}
-      key={media.id}
-      itemId={`media#${media.slugId}`}
-      label={media.title}
-    />
-  );
-}
-
-function renderTreeItems(
-  items: Array<GetEntityParentItem | null | undefined> | null | undefined
-) {
-  return compact(items).map((item) => {
-    const childItems = compact(item.children?.items);
-    return childItems.length ? (
-      <StyledTreeItemWithChild
-        key={item.id}
-        itemId={`parent#${item.id}`}
-        label={item.title}
-      >
-        {renderTreeItems(childItems)}
-      </StyledTreeItemWithChild>
-    ) : (
-      renderMediaItem(item)
-    );
-  });
-}
-
 export function MediaOutline({ parentMedia }: MediaOutlineProps) {
+  const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
   const pathname = usePathname();
   const { slug = [] } = useParams<{ slug: string[] | string }>();
   const selectedSlug = Array.isArray(slug) ? slug[1] : slug;
 
-  const onFocus = (_: SyntheticEvent | null, itemId: string) => {
-    if (itemId.startsWith('media')) {
-      const mediaSlugId = itemId.split('media#')[1];
-      if (mediaSlugId && mediaSlugId !== selectedSlug) {
-        const newPath = pathname.replace(selectedSlug, mediaSlugId);
+  const buildItemPath = useCallback(
+    (itemId: string) => {
+      if (itemId.startsWith('media')) {
+        const mediaSlugId = itemId.split('media#')[1];
+        if (mediaSlugId && mediaSlugId !== selectedSlug) {
+          return pathname.replace(selectedSlug, mediaSlugId);
+        }
+      }
+    },
+    [pathname, selectedSlug]
+  );
+
+  const onFocus = useCallback(
+    (_: SyntheticEvent | null, itemId: string) => {
+      const newPath = buildItemPath(itemId);
+      if (newPath) {
         router.push(newPath);
       }
-    }
-  };
+    },
+    [buildItemPath, router]
+  );
+
+  const handleMouseEnter = useCallback(
+    (itemId: string) => {
+      const newPath = buildItemPath(itemId);
+      if (newPath) {
+        router.prefetch(newPath);
+      }
+    },
+    [buildItemPath, router]
+  );
+
+  const renderMediaItem = useCallback(
+    (media: GetEntityItem) => {
+      const isTextCourse = !media.playbackContents?.items.length;
+      const itemId = `media#${media.slugId}`;
+      return (
+        <StyledTreeItemMedia
+          authorized={isSignedIn}
+          onMouseEnter={() => handleMouseEnter(itemId)}
+          slots={{
+            endIcon: isSignedIn
+              ? isTextCourse
+                ? ArticleOutlinedIcon
+                : PlayArrowRoundedIcon
+              : LockOutlinedIcon,
+          }}
+          key={media.id}
+          itemId={itemId}
+          label={media.title}
+        />
+      );
+    },
+    [handleMouseEnter, isSignedIn]
+  );
+
+  const renderTreeItems = useCallback(
+    (items: Array<GetEntityParentItem | null | undefined> | null | undefined) =>
+      compact(items).map((item) => {
+        const childItems = compact(item.children?.items);
+        return childItems.length ? (
+          <StyledTreeItemWithChild
+            key={item.id}
+            itemId={`parent#${item.id}`}
+            label={item.title}
+          >
+            {renderTreeItems(childItems)}
+          </StyledTreeItemWithChild>
+        ) : (
+          renderMediaItem(item)
+        );
+      }),
+    [renderMediaItem]
+  );
 
   const defaultExpandedItems = useMemo(() => {
     let defaultExpandedItems: string[] = [];

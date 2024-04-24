@@ -6,12 +6,14 @@ import {
   usePlaybackRateOptions,
 } from '@vidstack/react';
 import { CheckIcon } from '@vidstack/react/icons';
+import { useDefaultLayoutWord } from '@vidstack/react/player/layouts/default';
 
 export function SpeedMenu({
   placement = 'top end',
 }: {
   placement?: MenuPlacement;
 }) {
+  const speedLabel = useDefaultLayoutWord('Speed');
   const options = usePlaybackRateOptions();
   const $live = useMediaState('live');
   return (
@@ -21,7 +23,7 @@ export function SpeedMenu({
           <Tooltip.Trigger asChild>
             <Menu.Button
               className="vds-speed-button vds-button"
-              aria-label="Speed"
+              aria-label={speedLabel}
             >
               <strong>{options.selectedValue + 'x'}</strong>
             </Menu.Button>
@@ -30,11 +32,10 @@ export function SpeedMenu({
             className="vds-tooltip-content"
             placement={placement}
           >
-            Speed
+            {speedLabel}
           </Tooltip.Content>
         </Tooltip.Root>
         <Menu.Items className="vds-menu-items" placement={placement} offset={0}>
-          {/*<Menu.Content className="vds-menu-items">*/}
           <Menu.RadioGroup
             className="vds-radio-group"
             value={options.selectedValue}
@@ -51,7 +52,6 @@ export function SpeedMenu({
               </Menu.Radio>
             ))}
           </Menu.RadioGroup>
-          {/*</Menu.Content>*/}
         </Menu.Items>
       </Menu.Root>
     )

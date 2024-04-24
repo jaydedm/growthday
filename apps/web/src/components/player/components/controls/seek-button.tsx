@@ -1,7 +1,9 @@
-import { SeekButton, Tooltip } from "@vidstack/react";
-import { SeekBackward15Icon, SeekForward15Icon } from "@vidstack/react/icons";
+import { SeekButton, Tooltip } from '@vidstack/react';
+import { SeekBackward15Icon, SeekForward15Icon } from '@vidstack/react/icons';
+import { useDefaultLayoutWord } from '@vidstack/react/player/layouts/default';
 
 export function BackwardSeekButton() {
+  const label = useDefaultLayoutWord('Seek Backward');
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
@@ -13,13 +15,14 @@ export function BackwardSeekButton() {
         </SeekButton>
       </Tooltip.Trigger>
       <Tooltip.Content className="vds-tooltip-content" placement="top start">
-        Seek backward
+        {label}
       </Tooltip.Content>
     </Tooltip.Root>
   );
 }
 
 export function ForwardSeekButton() {
+  const label = useDefaultLayoutWord('Seek Forward');
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
@@ -28,7 +31,7 @@ export function ForwardSeekButton() {
         </SeekButton>
       </Tooltip.Trigger>
       <Tooltip.Content className="vds-tooltip-content" placement="top start">
-        Seek forward
+        {label}
       </Tooltip.Content>
     </Tooltip.Root>
   );

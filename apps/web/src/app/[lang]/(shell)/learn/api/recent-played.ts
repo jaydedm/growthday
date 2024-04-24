@@ -1,5 +1,6 @@
 import { authStore } from '@/stores/auth-store';
 import { createQueryKey } from '@/utils/create-query-key';
+import { useQueryClient } from '@tanstack/react-query';
 import dottie from 'dottie';
 import { produce } from 'immer';
 import { useCallback, useMemo } from 'react';
@@ -144,6 +145,7 @@ export function useRecentPlayedEntityApi({
   parentEntityId,
   entityId,
 }: ProgressEntityIdInput) {
+  const queryClient = useQueryClient();
   const owner = authStore.useTracked.user()?.userId ?? '';
 
   const variables: GetRecentPlayedQueryVariables = useMemo(
@@ -196,6 +198,13 @@ export function useRecentPlayedEntityApi({
   const updateProgress = useCallback(
     async (playbackPercentage: number) => {
       const lastPlayedAt = new Date().toISOString();
+      const getRecentPlayedQueryKey = createQueryKey(
+        GetRecentPlayed,
+        variables
+      );
+      const recentPlayed = queryClient.getQueryData<GetRecentPlayedQuery>(
+        getRecentPlayedQueryKey
+      );
 
       if (parentEntityId) {
         const existingChild =
@@ -252,13 +261,14 @@ export function useRecentPlayedEntityApi({
       }
     },
     [
-      recentPlayed,
-      createAsync,
-      updateAsync,
-      childrenEntityIds,
+      variables,
+      queryClient,
       parentEntityId,
+      updateAsync,
+      createAsync,
       entityId,
       owner,
+      childrenEntityIds,
     ]
   );
 

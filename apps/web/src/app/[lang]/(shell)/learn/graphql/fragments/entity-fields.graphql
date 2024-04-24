@@ -1,0 +1,7 @@
+fragment EntityFields on Entity {
+  id
+  slugId
+  entityType
+  title
+  description
+}

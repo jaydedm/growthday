@@ -59,7 +59,14 @@
     "submit-code-button": "Enviar"
   },
   "home": {
-    "title": "Início"
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
+    "dailyFire": "Fogo diário",
+    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
+    "message": "Seu dia de crescimento",
+    "shareCount": "{SHARE_COUNT, plural, one {# Compartilhar} other {# Ações}}",
+    "tabComments": "Comentários",
+    "tabLike": "Como",
+    "tabNotes": "Notas"
   },
   "journal": {
     "title": "Diário"
@@ -70,7 +77,6 @@
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "latestClasses": "Últimas aulas",
-    "replayTitle": "Repetições",
     "resume": "Currículo",
     "tabComments": "Comentários",
     "tabNotes": "Notas",
@@ -182,6 +188,7 @@
   },
   "restrict": {
     "login": "Login",
+    "loginToListen": "Faça login para ouvir",
     "loginToWatch": "Faça login para assistir"
   },
   "search": {

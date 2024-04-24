@@ -59,7 +59,14 @@
     "submit-code-button": "Submit"
   },
   "home": {
-    "title": "Home"
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
+    "dailyFire": "Daily Fire",
+    "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
+    "message": "Your day of growth",
+    "shareCount": "{SHARE_COUNT, plural, one {# Share} other {# Shares}}",
+    "tabComments": "Comments",
+    "tabLike": "Like",
+    "tabNotes": "Notes"
   },
   "journal": {
     "title": "Journal"
@@ -70,7 +77,6 @@
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "latestClasses": "Latest Classes",
-    "replayTitle": "Replays",
     "resume": "Resume",
     "tabComments": "Comments",
     "tabNotes": "Notes",
@@ -182,6 +188,7 @@
   },
   "restrict": {
     "login": "Login",
+    "loginToListen": "Login to listen",
     "loginToWatch": "Login to watch"
   },
   "search": {

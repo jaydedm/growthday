@@ -1,0 +1,16 @@
+fragment EntityPlaybackFields on Entity {
+  playbackContents {
+    items {
+      id
+      title
+      locator
+      assetType
+    }
+  }
+  images {
+    items {
+      imageType
+      url
+    }
+  }
+}

@@ -33,7 +33,7 @@ export function RestrictAuthenticated({
   };
 
   return (
-    <Box sx={absoluteFill}>
+    <Box borderRadius="inherit" sx={absoluteFill}>
       <Box
         sx={{
           ...absoluteFill,
@@ -41,6 +41,7 @@ export function RestrictAuthenticated({
           backgroundColor: 'action.disabled',
           zIndex: 1,
           backdropFilter: 'blur(8px)',
+          borderRadius: 'inherit',
         }}
       >
         <Button

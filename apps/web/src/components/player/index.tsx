@@ -1,53 +1,127 @@
 'use client';
 
-import { AssetType, ThumbPreview } from '@/API';
-import { useMemo } from 'react';
-import {
-  VidstackPlayer,
-  VidstackPlayerProps,
-} from './components/vidstack-player';
+import { AssetType } from '@/API';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
+import { getPlayerInstanceKey, playerStore } from '@/stores/player-store';
+import { compact } from '@/utils/compact';
+import { MediaPlayEvent, TrackProps } from '@vidstack/react';
+import { OutPortal } from 'react-reverse-portal';
+import { GetPlaybackMedia } from './graphql/get-playback-media.generated';
+import { useGraphqlQuery } from '@/utils/react-query-client';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { VidstackPlayerProps } from './components/vidstack-player';
 import { getVttContent } from './utils/get-vtt-content';
 import { createBlobUrl } from '@/utils/create-blob-url';
 
-export type PlayerProps = Partial<VidstackPlayerProps> & {
-  thumbPreview?: ThumbPreview;
-  assetType: AssetType;
-};
+export type PlayerProps = VidstackPlayerProps;
 
-/**
- * A React component that renders a VidstackPlayer with dynamic media content based on the provided asset.
- *
- * This component integrates several functionalities to provide a seamless media player experience. It fetches
- * media source details using `getPlayerMedia` based on the `Asset` provided and dynamically generates thumbnail
- * previews if available. The thumbnail previews are generated using `getVttContent` and converted into a Blob URL
- * for use in the player. The component also determines the media view type (audio or video) based on the asset's
- * properties and applies this along with other `VidstackPlayerProps` to the `VidstackPlayer` component.
- *
- * The component leverages the `useIsMounted` hook to ensure state updates are made only if the component is still
- * mounted, preventing potential memory leaks and errors in asynchronous operations. When the component unmounts or
- * the asset changes, any created Blob URLs for thumbnails are properly revoked to free up resources.
- *
- * @param PlayerProps - Extends `VidstackPlayerProps` with an additional `asset` property that specifies the media
- *                      content to be played.
- * @returns A `VidstackPlayer` component configured with the source, thumbnails, view type, and other player
- *          properties derived from the provided asset.
- */
-export function Player({ thumbPreview, assetType, ...props }: PlayerProps) {
+export function Player(props: PlayerProps) {
+  const { assetType, locator } = props;
+  const keyRef = useUpdatedValue(getPlayerInstanceKey(assetType, locator));
+  const playerInstance = playerStore.useTracked.playerInstance(keyRef.current);
+  const playerInitialized = !!playerInstance;
+  const playerRef = useUpdatedValue(playerInstance?.ref?.current);
+  const onPlayRef = useUpdatedValue(props.onPlay);
+  const thumbnailRef = useRef<string>();
+
+  const { data } = useGraphqlQuery(
+    GetPlaybackMedia,
+    {
+      input: {
+        assetType,
+        locator,
+      },
+    },
+    {
+      select: (queryData) => queryData.playbackMedia,
+    }
+  );
+
   const thumbnails = useMemo(() => {
-    if (thumbPreview) {
-      const vttContent = getVttContent(thumbPreview);
+    if (data?.thumbPreview) {
+      const vttContent = getVttContent(data.thumbPreview);
       if (vttContent) {
-        return createBlobUrl(vttContent, 'text/vtt');
+        thumbnailRef.current = createBlobUrl(vttContent, 'text/vtt');
+        return thumbnailRef.current;
       }
     }
     return '';
-  }, [thumbPreview]);
+  }, [data?.thumbPreview]);
+
+  const tracks = useMemo(() => compact(data?.tracks), [data?.tracks]);
+
+  useEffect(
+    () => () => {
+      const thumbnail = thumbnailRef.current;
+      if (thumbnail) {
+        try {
+          URL.revokeObjectURL(thumbnail);
+        } catch {}
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const playerProps: VidstackPlayerProps = {
+      ...props,
+      thumbnails: props.thumbnails || thumbnails,
+      viewType:
+        props.viewType || assetType === AssetType.AudioUrl ? 'audio' : 'video',
+      poster: props.poster || data?.poster || '',
+      src: props.src || data?.src || '',
+      tracks: props.tracks || (tracks as TrackProps[]),
+    };
+
+    if (!playerInitialized) {
+      playerStore.set.initPlayer(keyRef.current, playerProps);
+    } else {
+      playerStore.set.updatePlayerProps(keyRef.current, playerProps);
+    }
+  }, [
+    assetType,
+    data?.poster,
+    data?.src,
+    playerInitialized,
+    props,
+    thumbnails,
+    tracks,
+    keyRef,
+  ]);
+
+  useEffect(() => {
+    const miniPlayerKey = playerStore.get.miniPlayerKey();
+    if (miniPlayerKey && keyRef.current && miniPlayerKey === keyRef.current) {
+      playerStore.set.miniPlayerKey(undefined);
+    }
+  }, [keyRef]);
+
+  useEffect(
+    () => () => {
+      const player = playerRef.current;
+      if (player) {
+        const playing = player.state.playing;
+        if (playing) {
+          playerStore.set.miniPlayerKey(keyRef.current);
+        }
+      }
+    },
+    [playerRef, keyRef]
+  );
+
+  const handlePlay = useCallback(
+    (nativeEvent: MediaPlayEvent) => {
+      if (playerStore.get.miniPlayerKey()) {
+        playerStore.set.miniPlayerKey(undefined);
+      }
+      onPlayRef.current?.(nativeEvent);
+    },
+    [onPlayRef]
+  );
 
   return (
-    <VidstackPlayer
-      thumbnails={thumbnails}
-      viewType={assetType === AssetType.AudioUrl ? 'audio' : 'video'}
-      {...props}
-    />
+    playerInstance && (
+      <OutPortal node={playerInstance.node} onPlay={handlePlay} />
+    )
   );
 }

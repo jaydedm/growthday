@@ -1,5 +1,6 @@
 'use client';
 
+import { PlayerProvider } from '@/components/player/components/player-provider';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
@@ -19,6 +20,7 @@ import { InitializeRudderstack } from '@/utils/initialize-rudderstack';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
+import '@/utils/extend-dayjs';
 
 Amplify.configure(config, { ssr: true });
 
@@ -65,6 +67,7 @@ export function Providers({
             <CssVarsProvider defaultMode={colorMode} theme={theme}>
               <CssBaseline />
               {children}
+              <PlayerProvider />
               <AppSnackbar />
             </CssVarsProvider>
           </QueryClientProvider>

@@ -1,6 +1,8 @@
 'use client';
 
 import './vidstack-player.scss';
+import { AssetType } from '@/API';
+import { DragHandle } from '@/components/player/components/controls/drag-handle';
 import { useTheme } from '@mui/material';
 import { useCallback } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
@@ -33,6 +35,8 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   tracks?: TrackProps[];
   smallLayoutWhen?: boolean | MediaPlayerQuery;
   playerRef?: MediaPlayerProps['ref'];
+  assetType: AssetType;
+  locator: string;
 };
 
 /**
@@ -60,6 +64,8 @@ export function VidstackPlayer({
   playerRef,
   title,
   subtitle,
+  assetType,
+  locator,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -71,7 +77,7 @@ export function VidstackPlayer({
 
   const smallVideoLayoutQuery = useCallback<MediaPlayerQuery>(
     ({ width, height }) => {
-      return width < 400 || height < 220;
+      return width < 440 || height < 220;
     },
     []
   );
@@ -105,6 +111,7 @@ export function VidstackPlayer({
         {...layoutProps}
         smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
         slots={{
+          topControlsGroupEnd: <DragHandle />,
           smallLayout: {
             settingsMenu: <SettingsMenu placement="bottom end" />,
           },
@@ -124,6 +131,7 @@ export function VidstackPlayer({
         {...layoutProps}
         smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
         slots={{
+          afterSettingsMenu: <DragHandle />,
           settingsMenu: <SettingsMenu />,
           afterPlayButton: (
             <>

@@ -19,7 +19,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill(striver.password);
     await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).toBeVisible();
+    await expect(page.getByTestId('home-message')).toBeVisible();
   });
 
   test('can see error message when email is missing', async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill('');
     await page.getByPlaceholder('Password').fill(striver.password);
     await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).not.toBeVisible();
+    await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
 
   test('can see error message when password is missing', async ({ page }) => {
@@ -35,7 +35,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill('');
     await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).not.toBeVisible();
+    await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
 
   test('can see error message when password is incorrect', async ({ page }) => {
@@ -43,6 +43,6 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(striver.email);
     await page.getByPlaceholder('Password').fill('incorrect');
     await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).not.toBeVisible();
+    await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
 });

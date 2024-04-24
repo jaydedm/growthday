@@ -1,0 +1,31 @@
+query SearchEntity(
+  $limit: Int = 1
+  $nextToken: String
+  $filter: SearchableEntityFilterInput
+  $sort: [SearchableEntitySortInput]
+  $withChildren: Boolean = false
+) {
+  entities: searchEntities(
+    limit: $limit
+    filter: $filter
+    nextToken: $nextToken
+    sort: $sort
+  ) {
+    items {
+      ...EntityFields
+      ...EntityPlaybackFields @skip(if: $withChildren)
+      children @include(if: $withChildren) {
+        items {
+          ...EntityFields
+          ...EntityPlaybackFields
+          children {
+            items {
+              ...EntityFields
+              ...EntityPlaybackFields
+            }
+          }
+        }
+      }
+    }
+  }
+}

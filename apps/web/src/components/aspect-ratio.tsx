@@ -15,10 +15,12 @@ const AspectRatioBox = styled(Box, {
 })<AspectRatioProps>`
   position: relative;
   width: 100%;
+  border-radius: inherit;
 
   &::before {
     content: '';
     display: block;
+    border-radius: inherit;
     padding-top: ${(props) =>
       props.ratio ? (props.ratio[1] / props.ratio[0]) * 100 : (9 / 16) * 100}%;
   }
@@ -39,6 +41,7 @@ const AspectRatioContent = styled('div')`
   right: 0;
   bottom: 0;
   left: 0;
+  border-radius: inherit;
 `;
 
 export function AspectRatio({
@@ -49,7 +52,7 @@ export function AspectRatio({
 }: AspectRatioProps) {
   if (disabled) {
     return (
-      <Box position="relative" {...props}>
+      <Box position="relative" borderRadius="inherit" {...props}>
         {children}
       </Box>
     );

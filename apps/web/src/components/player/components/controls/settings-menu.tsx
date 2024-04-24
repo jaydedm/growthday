@@ -19,12 +19,14 @@ import {
   SettingsIcon,
   SettingsMenuIcon,
 } from '@vidstack/react/icons';
+import { useDefaultLayoutWord } from '@vidstack/react/player/layouts/default';
 
 export function SettingsMenu({
   placement = 'top end',
 }: {
   placement?: MenuPlacement;
 }) {
+  const settingsLabel = useDefaultLayoutWord('Settings');
   const provider = useMediaProvider();
   const isAudio = provider?.type === 'audio';
   const isCaptionsDisabled = useCaptionOptions().disabled;
@@ -39,13 +41,13 @@ export function SettingsMenu({
         <Tooltip.Trigger asChild>
           <Menu.Button
             className="vds-menu-button vds-button"
-            aria-label="Settings"
+            aria-label={settingsLabel}
           >
             <SettingsIcon className="vds-rotate-icon vds-icon" />
           </Menu.Button>
         </Tooltip.Trigger>
         <Tooltip.Content className="vds-tooltip-content" placement={placement}>
-          Settings
+          {settingsLabel}
         </Tooltip.Content>
       </Tooltip.Root>
       <Menu.Items className="vds-menu-items" placement={placement} offset={0}>
@@ -82,14 +84,16 @@ function SubmenuButton({
 }
 
 function SpeedSubmenu() {
+  const speedLabel = useDefaultLayoutWord('Speed');
+  const normalLabel = useDefaultLayoutWord('Normal');
   const $live = useMediaState('live');
   const options = usePlaybackRateOptions(),
     hint =
-      options.selectedValue === '1' ? 'Normal' : options.selectedValue + 'x';
+      options.selectedValue === '1' ? normalLabel : options.selectedValue + 'x';
   return (
     <Menu.Root>
       <SubmenuButton
-        label="Speed"
+        label={speedLabel}
         hint={hint}
         disabled={$live || options.disabled}
         icon={OdometerIcon}
@@ -117,16 +121,18 @@ function SpeedSubmenu() {
 }
 
 function QualitySubmenu() {
+  const qualityLabel = useDefaultLayoutWord('Quality');
+  const autoLabel = useDefaultLayoutWord('Auto');
   const options = useVideoQualityOptions(),
     currentQuality = options.selectedQuality?.height,
     hint =
       options.selectedValue !== 'auto' && currentQuality
         ? `${currentQuality}p`
-        : `Auto${currentQuality ? ` (${currentQuality}p)` : ''}`;
+        : `${autoLabel}${currentQuality ? ` (${currentQuality}p)` : ''}`;
   return (
     <Menu.Root>
       <SubmenuButton
-        label="Quality"
+        label={qualityLabel}
         hint={hint}
         disabled={options.disabled}
         icon={SettingsMenuIcon}
@@ -157,8 +163,10 @@ function QualitySubmenu() {
 }
 
 function CaptionsSubmenu() {
+  const offLabel = useDefaultLayoutWord('Off');
+
   const options = useCaptionOptions(),
-    hint = options.selectedTrack?.label ?? 'Off';
+    hint = options.selectedTrack?.label ?? offLabel;
 
   const optionsMap: Record<string, CaptionOption> = {};
   options.forEach((option) => {

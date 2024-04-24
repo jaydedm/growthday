@@ -59,7 +59,14 @@
     "submit-code-button": "Soumettre"
   },
   "home": {
-    "title": "Accueil"
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
+    "dailyFire": "Incendie quotidien",
+    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
+    "message": "Votre journée de croissance",
+    "shareCount": "{SHARE_COUNT, plural, one {# Partager} other {# Parts}}",
+    "tabComments": "Commentaires",
+    "tabLike": "J'aime",
+    "tabNotes": "Notes"
   },
   "journal": {
     "title": "Revue"
@@ -70,7 +77,6 @@
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
     "latestClasses": "Dernières classes",
-    "replayTitle": "Reproductions",
     "resume": "CV",
     "tabComments": "Commentaires",
     "tabNotes": "Notes",
@@ -182,6 +188,7 @@
   },
   "restrict": {
     "login": "Se connecter",
+    "loginToListen": "Connectez-vous pour écouter",
     "loginToWatch": "Connectez-vous pour regarder"
   },
   "search": {

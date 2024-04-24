@@ -1,18 +1,17 @@
-import { AssetType, ImageType } from '@/API';
-import { filterEntityRelationship } from '../utils/filter-entity-relationship';
-import { MediaPlayback } from './media-playback';
-import { PageLayout } from '@/components/layouts/page-layout';
-import { RestrictAuthenticated } from '@/components/restrict-authenticated';
+import { AssetType } from '@/API';
+import { getFileNameFromUrl } from '../utils/get-file-name-from-url';
 import { Trans } from '@lingui/macro';
-import { GetEntityParentItem, GetEntityItem } from '../types';
-import { AspectRatio } from '@/components/aspect-ratio';
+import Link from '@mui/material/Link';
+import { findEntityAssets } from '../utils/find-entity';
+import { BackLink } from '@/components/back-link';
+import { PageLayout } from '@/components/layouts/page-layout';
 import { Markdown } from '@/components/markdown';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { BackLink } from '@/components/back-link';
-import Image from 'next/image';
+import { GetEntityItem, GetEntityParentItem } from '../types';
+import { MediaPlayback } from './media-playback';
 
 export type MediaViewProps = {
   parentEntity?: GetEntityParentItem;
@@ -20,30 +19,7 @@ export type MediaViewProps = {
 };
 
 export async function MediaView({ parentEntity, entity }: MediaViewProps) {
-  const backgroundImage = entity.images?.items.find(
-    (image) => image?.imageType === ImageType.Background
-  );
-  const thumbnailImage =
-    entity.images?.items.find(
-      (image: any) => image?.imageType === ImageType.Thumbnail
-    ) || backgroundImage;
-
-  const mediaContent = entity.playbackContents?.items
-    ?.filter(
-      (item: any) => item?.assetType && item?.assetType !== AssetType.PdfUrl
-    )
-    .sort((a: any) =>
-      a?.assetType && AssetType.AudioUrl !== a.assetType ? -1 : 1
-    )?.[0];
-
-  const mediaResources = entity.playbackContents?.items?.find(
-    (item: any) => item?.assetType && item?.assetType === AssetType.PdfUrl
-  );
-
-  const childrenEntityIds = filterEntityRelationship(parentEntity, {
-    withoutChildren: true,
-  }).map((item) => item.id);
-
+  const resources = findEntityAssets(entity, AssetType.PdfUrl);
   return (
     <PageLayout>
       <Stack spacing={2} direction="column">
@@ -56,43 +32,60 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
           </Typography>
         )}
         <Card sx={{ overflow: 'visible' }}>
-          {mediaContent?.assetType && mediaContent?.locator && (
-            <AspectRatio
-              disabled={mediaContent.assetType === AssetType.AudioUrl}
-            >
-              <RestrictAuthenticated
-                fallback={
-                  thumbnailImage?.url && (
-                    <Image fill alt={entity.title} src={thumbnailImage.url} />
-                  )
-                }
-                buttonText={
-                  <Trans id="restrict.loginToWatch">Login to watch</Trans>
-                }
-              >
-                <MediaPlayback
-                  title={entity.title}
-                  subtitle={parentEntity?.title}
-                  poster={thumbnailImage?.url}
-                  assetType={mediaContent.assetType}
-                  locator={mediaContent.locator}
-                  parentEntityId={parentEntity?.id}
-                  childrenEntityIds={childrenEntityIds}
-                  entityId={entity.id}
-                />
-              </RestrictAuthenticated>
-            </AspectRatio>
-          )}
+          <MediaPlayback
+            title={entity.title}
+            subtitle={parentEntity?.title}
+            entity={entity}
+            parentEntity={parentEntity}
+          />
           <CardContent>
-            <Typography
-              gutterBottom
-              fontWeight={500}
-              variant="h6"
-              component="h2"
-            >
-              {entity.title}
-            </Typography>
-            <Markdown color="text.secondary">{entity.description}</Markdown>
+            <Stack direction={{ xs: 'column', lg: 'row' }}>
+              <Stack flex="1" direction="column">
+                <Typography fontWeight={500} variant="h6" component="h2">
+                  {entity.title}
+                </Typography>
+                <Markdown color="text.secondary">{entity.description}</Markdown>
+              </Stack>
+              {resources.length > 0 && (
+                <Stack
+                  direction="column"
+                  sx={{
+                    flex: {
+                      xs: '0 0 100%',
+                      lg: '0 0 220px',
+                    },
+                    borderLeftColor: 'divider',
+                    borderLeftStyle: 'solid',
+                    pl: {
+                      xs: 0,
+                      lg: 2,
+                    },
+                    borderLeftWidth: {
+                      xs: 0,
+                      lg: '1px',
+                    },
+                  }}
+                >
+                  <Typography fontWeight={600}>
+                    <Trans id="learn.resourcesTitle">Resources</Trans>
+                  </Typography>
+                  {resources.map((resource) => {
+                    const filename = getFileNameFromUrl(resource.locator);
+                    return (
+                      <Link
+                        key={resource.id}
+                        fontWeight={500}
+                        variant="subtitle2"
+                        href={resource.locator}
+                        target="_blank"
+                      >
+                        {resource.title || filename}
+                      </Link>
+                    );
+                  })}
+                </Stack>
+              )}
+            </Stack>
           </CardContent>
         </Card>
       </Stack>

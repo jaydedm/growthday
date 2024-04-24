@@ -9,36 +9,43 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
   storageState: ({ workerStorageState }, use) => use(workerStorageState),
 
   // Authenticate once per worker with a worker-scoped fixture.
-  workerStorageState: [async ({ browser }, use) => {
-    // Use parallelIndex as a unique identifier for each worker.
-    const id = test.info().parallelIndex;
+  workerStorageState: [
+    async ({ browser }, use) => {
+      // Use parallelIndex as a unique identifier for each worker.
+      const id = test.info().parallelIndex;
 
-    const fileName = path.resolve(test.info().project.outputDir, `.auth/${id}.json`);
+      const fileName = path.resolve(
+        test.info().project.outputDir,
+        `.auth/${id}.json`
+      );
 
-    // Important: make sure we authenticate in a clean environment by unsetting storage state.
-    const page = await browser.newPage({ storageState: undefined });
+      // Important: make sure we authenticate in a clean environment by unsetting storage state.
+      const page = await browser.newPage({ storageState: undefined });
 
-    // Create a unique new account, so that multiple team members
-    // can run tests at the same time without interference.
-    const account = await signUp();
+      // Create a unique new account, so that multiple team members
+      // can run tests at the same time without interference.
+      const account = await signUp();
 
-    // authentication steps
-    await page.goto('http://localhost:3000/sign-in');
-    await page.getByPlaceholder('Email Address').fill(account.email);
-    await page.getByPlaceholder('Password').fill(account.password);
-    await page.getByTestId('sign-in-button').click();
-    await expect(page.getByTestId('home-title')).toBeVisible();
-    // end of authentication steps
+      // authentication steps
+      await page.goto('http://localhost:3000/sign-in');
+      await page.getByPlaceholder('Email Address').fill(account.email);
+      await page.getByPlaceholder('Password').fill(account.password);
+      await page.getByTestId('sign-in-button').click();
+      await expect(page.getByTestId('home-message')).toBeVisible({
+        timeout: 10000,
+      });
+      // end of authentication steps
 
-    // save storage state
-    await page.context().storageState({ path: fileName });
-    await page.close();
+      // save storage state
+      await page.context().storageState({ path: fileName });
+      await page.close();
 
-    // run tests
-    await use(fileName);
+      // run tests
+      await use(fileName);
 
-    // delete the user
-    await deleteUser();
-
-  }, { scope: 'worker' }],
+      // delete the user
+      await deleteUser();
+    },
+    { scope: 'worker' },
+  ],
 });
