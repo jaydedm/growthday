@@ -42,6 +42,13 @@ next-env.d.ts
 # generated amplify models
 src/ui-components/*
 
+
+
+src/API.ts
+src/graphql
+src/ui-components
+src/models
+
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend
 amplify/.config/local-*
@@ -64,8 +71,3 @@ amplifytools.xcconfig
 **.sample
 #amplify-do-not-edit-end
 
-
-src/API.ts
-src/graphql
-src/ui-components
-src/models
