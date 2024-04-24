@@ -4,6 +4,7 @@ import {
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
+import { nhm } from "../../utils/nhm";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 import { ShareHandler } from "./share";
@@ -33,7 +34,7 @@ export class FeaturedVideoHandler extends SyncHandler {
       slugId: slugify(entry.title),
       entityType: EntityType.FEATURED_VIDEO,
       title: entry.title,
-      description: entry.description,
+      description: nhm.translate(entry.description || ""),
       publishAt: entry.publish_at,
       entityVisibility: EntityVisibility.PUBLIC,
     };

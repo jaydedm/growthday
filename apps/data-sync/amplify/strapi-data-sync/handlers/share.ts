@@ -1,4 +1,5 @@
 import { CreateShareInput, ImageType } from "../../../__generated__/graphql";
+import { nhm } from "../../utils/nhm";
 import { SyncHandler } from "../sync-handler";
 import { ImageHandler } from "./image";
 
@@ -23,7 +24,7 @@ export class ShareHandler extends SyncHandler {
     return {
       id: entry.id.toString(),
       title: entry.title,
-      description: entry.description,
+      description: nhm.translate(entry.description || ""),
     };
   }
 }

@@ -1,10 +1,6 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
 import { SNS } from "aws-sdk";
-import {
-  createStrapiEvent,
-  getStrapiEvents,
-  strapiModels,
-} from "../../utils/strapi-axios";
+import { getStrapiEvents, strapiModels } from "../../utils/strapi-axios";
 import { StrapiEventEnum } from "../types";
 
 const { SNS_TOPIC_ARN = "" } = process.env;

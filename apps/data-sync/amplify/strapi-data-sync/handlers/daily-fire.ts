@@ -5,6 +5,7 @@ import {
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
+import { nhm } from "../../utils/nhm";
 import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
@@ -60,7 +61,7 @@ export class DailyFireHandler extends SyncHandler {
       slugId: slugify(entry.title),
       entityType: EntityType.DAILYFIRE,
       title: entry.title,
-      description: entry.subTitle,
+      description: nhm.translate(entry.subTitle || ""),
       publishAt: entry.publish_at,
       entityVisibility: EntityVisibility.PUBLIC,
     };

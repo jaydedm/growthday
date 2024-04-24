@@ -4,6 +4,7 @@ import {
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
+import { nhm } from "../../utils/nhm";
 import { SyncHandler } from "../sync-handler";
 import { CourseLessonHandler } from "./course-lesson";
 
@@ -25,7 +26,7 @@ export class CourseChapterHandler extends SyncHandler {
       id: `course_chapter#${entry.id}`,
       slugId: slugify(entry.name),
       title: entry.name,
-      description: entry.description,
+      description: nhm.translate(entry.description || ""),
       entityType: EntityType.COURSE_CHAPTER,
       entityVisibility: EntityVisibility.PUBLIC,
     };
