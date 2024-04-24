@@ -6,8 +6,8 @@ struct LearnScreen: View {
     
     var body: some View {
         ScrollView {
-            CourseShelf(items: learnData.courses, title: "Courses")
-            CourseShelf(items: learnData.replays, title: "Replays")
+            LearnShelf(items: learnData.courses, title: "Courses")
+            LearnShelf(items: learnData.replays, title: "Replays")
             Spacer()
         }.refreshable {
             print("refreshing")

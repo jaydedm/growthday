@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SearchForm: View {
-    @State var formModel: MediaSearchModel
+    @State var formModel: SearchModel
     @State var showClearTextFieldButton = false
     @Environment(HomeNavigation.self) private var homeNavigation
     @FocusState var fieldIsFocused: Bool
@@ -49,5 +49,5 @@ struct SearchForm: View {
 }
 
 #Preview {
-    SearchForm(formModel: MediaSearchModel()).environment(HomeNavigation())
+    SearchForm(formModel: SearchModel()).environment(HomeNavigation())
 }

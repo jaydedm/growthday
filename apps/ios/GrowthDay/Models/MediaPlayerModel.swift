@@ -81,56 +81,24 @@ import AVKit
         }
     }
     
-    func addMediaItem(mediaItem: MediaItem) {
+    func add(_ playerItem: AVPlayerItem?) {
+        if playerItem == nil { return }
         AVPlayerInstance.removeAllItems()
-        guard let playerItem = getPlayerItems([mediaItem]).first else { return }
-        AVPlayerInstance.insert(playerItem, after: nil)
+        AVPlayerInstance.insert(playerItem!, after: nil)
         self.play()
         self.isMinimized = false
         self.isVisible = true
     }
     
-    func addMediaItems(mediaItems: [MediaItem]) {
+    func add(_ playerItems: [AVPlayerItem?]) {
+        if playerItems.isEmpty { return }
         Task {
-            AVPlayerInstance.removeAllItems()
-            let playerItems: [AVPlayerItem] = getPlayerItems(mediaItems)
-            
-            playerItems.forEach { AVPlayerInstance.insert($0, after: nil )}
+            AVPlayerInstance.removeAllItems()            
+            playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.play()
             self.isMinimized = false
             self.isVisible = true
         }
-    }
-    
-    private func getPlayerItems(_ mediaItems: [MediaItem]) -> [AVPlayerItem] {
-        let playerItems = mediaItems.compactMap { mediaItem -> AVPlayerItem? in
-            guard let locator = mediaItem.playbackContents?.items.first?.locator,
-                  let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
-                return nil
-            }
-            let playerItem = AVPlayerItem(url: itemUrl)
-            playerItem.externalMetadata = createMediaItemMetadata(mediaItem)
-            return playerItem
-        }
-        
-        return playerItems
-    }
-    
-    private func createMediaItemMetadata(_ mediaItem: MediaItem) -> [AVMetadataItem] {
-        let titleMetadataItem = AVMutableMetadataItem()
-        titleMetadataItem.identifier = .commonIdentifierTitle
-        titleMetadataItem.value = mediaItem.title as NSString
-        titleMetadataItem.extendedLanguageTag = "und"
-        
-        let descriptionMetadataItem = AVMutableMetadataItem()
-        descriptionMetadataItem.identifier = .commonIdentifierDescription
-        
-        if let description = mediaItem.description {
-            descriptionMetadataItem.value = description as NSString
-        }
-        descriptionMetadataItem.extendedLanguageTag = "und"
-        
-        return [titleMetadataItem, descriptionMetadataItem]
     }
     
     func addCurrentItemObserver() {

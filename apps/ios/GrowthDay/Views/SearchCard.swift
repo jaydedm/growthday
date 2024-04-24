@@ -2,42 +2,21 @@ import SwiftUI
 import AVKit
 
 struct SearchCard: View {
-    var searchItem: MediaItem
+    var item: any Playable
     @Environment(HomeNavigation.self) private var homeNavigation
     @Environment(MediaPlayerModel.self) private var player
-    
-    func handlePlay() {
+
+    func handlePress() {
         homeNavigation.goBack()
-        switch searchItem.mediaType {
-        case .course:
-            handleCoursePlay()
-        case .replay:
-            handleReplayPlay()
-        default:
-            handleReplayPlay()
-        }
-    }
-    
-    func handleCoursePlay() {
-        guard let mediaItems = searchItem.childRelationships?.medias.items else { return }
-        
-        Task {
-            player.addMediaItems(mediaItems: mediaItems)
-        }
-    }
-    
-    func handleReplayPlay() {
-        withAnimation {
-            player.addMediaItem(mediaItem: searchItem)
-        }
+        player.add(item.AVPlayerItems)
     }
     
     var body: some View {
-        if searchItem.images!.items.isEmpty { EmptyView() }
+        if item.imageUrl == nil { EmptyView() }
         
         HStack {
-            if let urlString = searchItem.images?.items.first?.url, let url = URL(string: urlString) {
-            Button(action: handlePlay) {
+            if let url = item.imageUrl {
+            Button(action: handlePress) {
                 ZStack {
                     AsyncImage(url: url) { phase in
                            switch phase {
@@ -54,7 +33,7 @@ struct SearchCard: View {
                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
-                    Text(searchItem.title)
+                    Text(item.title)
                         .typography(.heading6)
             }.buttonStyle(PlainButtonStyle())
                 }

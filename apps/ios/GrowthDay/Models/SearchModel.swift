@@ -1,21 +1,21 @@
 import Foundation
 import Amplify
 
-class MediaSearchModel: ObservableObject {
+class SearchModel: ObservableObject {
     @Published var query = ""
     @Published var debouncedQuery = ""
-    @Published var searchResults: [MediaItem] = []
+    @Published var searchResults: [any Searchable] = []
     @Published var nextToken: String?
-    @Published var status: MediaSearchStatus = .noQuery
+    @Published var status: SearchStatus = .noQuery
     var total: Int?
     var document = """
             query SearchQuery($limit: Int = 15, $query: String!, $nextToken: String = null) {
-              searchMedia(
+              searchEntities(
                 limit: $limit
                 filter: {
                   and: [
                     {
-                      or: [{ mediaType: { eq: "REPLAY" } }, { mediaType: { eq: "COURSE" } }]
+                      or: [{ entityType: { eq: "REPLAY" } }, { entityType: { eq: "COURSE" } }]
                     }
                     {
                       or: [{ title: { matchPhrase: $query } }, { description: { matchPhrase: $query } }]
@@ -28,7 +28,7 @@ class MediaSearchModel: ObservableObject {
                   id
                   title
                   description
-                  mediaType
+                  entityType
                   images(filter: { imageType: { eq: BACKGROUND } }) {
                     items {
                       url
@@ -40,12 +40,12 @@ class MediaSearchModel: ObservableObject {
                       assetType
                     }
                   }
-                  childRelationships {
-                    medias {
+                  children {
                       items {
                         id
                         title
                         description
+                        entityType
                         images(filter: {imageType: {eq: BACKGROUND}}) {
                           items {
                             url
@@ -57,7 +57,25 @@ class MediaSearchModel: ObservableObject {
                           assetType
                         }
                       }
-                    }
+                      children {
+                          items {
+                            id
+                            title
+                            description
+                            entityType
+                            images(filter: {imageType: {eq: BACKGROUND}}) {
+                              items {
+                                url
+                              }
+                            }
+                          playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                            items {
+                              locator
+                              assetType
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -75,10 +93,10 @@ class MediaSearchModel: ObservableObject {
     
     func search(query: String, limit: Int? = 30, nextToken: String? = nil) async {
         do {
-            let request = GraphQLRequest<SearchQueryResponse>(
+            let request = GraphQLRequest<SearchResponse>(
                 document: document,
                 variables: ["query": query, "limit": limit as Any, "nextToken": nextToken as Any],
-                responseType: SearchQueryResponse.self
+                responseType: SearchResponse.self
             )
             
             let response = try await Amplify.API.query(request: request)
@@ -86,18 +104,18 @@ class MediaSearchModel: ObservableObject {
             switch response {
             case .success(let response):
                 DispatchQueue.main.async { [weak self] in
-                    if response.searchMedia.items.isEmpty {
+                    if response.searchEntities.items.isEmpty {
                         self?.trackSearch(query: query, resultCount: 0)
                         self?.status = .noResults
                         return
                     }
                     
-                    self?.searchResults = response.searchMedia.items
-                    self?.total = response.searchMedia.total
-                    self?.nextToken = response.searchMedia.nextToken
+                    self?.searchResults = response.searchEntities.items
+                    self?.total = response.searchEntities.total
+                    self?.nextToken = response.searchEntities.nextToken
                     self?.status = .success
-                    self?.trackSearch(query: query, resultCount: response.searchMedia.total)
-                    self?.trackResults(results: response.searchMedia.items)
+                    self?.trackSearch(query: query, resultCount: response.searchEntities.total!)
+                    self?.trackResults(results: response.searchEntities.items)
                 }
             case .failure(let errorMessage):
                 print("Failed SearchMediaQuery: \(errorMessage)")
@@ -111,21 +129,23 @@ class MediaSearchModel: ObservableObject {
         do {
             if (self.total == self.searchResults.count) { return }
             
-            let request = GraphQLRequest<SearchQueryResponse>(
+            let request = GraphQLRequest<SearchResponse>(
                 document: document,
                 variables: ["query": query, "limit": limit as Any, "nextToken": nextToken as Any],
-                responseType: SearchQueryResponse.self
+                responseType: SearchResponse.self
             )
             
             let response = try await Amplify.API.query(request: request)
             switch response {
             case .success(let response):
                 DispatchQueue.main.async { [weak self] in
-                    self?.searchResults.append(contentsOf: response.searchMedia.items)
-                    self?.total = response.searchMedia.total
-                    self?.nextToken = response.searchMedia.nextToken
+                    response.searchEntities.items.forEach { item in
+                        self?.searchResults.append(item)
+                    }
+                    self?.total = response.searchEntities.total
+                    self?.nextToken = response.searchEntities.nextToken
                     self?.status = .success
-                    self?.trackResults(results: response.searchMedia.items)
+                    self?.trackResults(results: response.searchEntities.items)
                 }
             case .failure(let errorMessage):
                 print("Failed SearchMediaQuery: \(errorMessage)")
@@ -139,7 +159,7 @@ class MediaSearchModel: ObservableObject {
         Analytics.track(event: Search(queryContent: query, resultCount: resultCount))
     }
     
-    func trackResults(results: [MediaItem]) {
+    func trackResults(results: [Searchable]) {
         results.enumerated().forEach { index, result in
             Analytics.track(
                 event: ElementVisible(
@@ -162,19 +182,13 @@ class MediaSearchModel: ObservableObject {
     }
 }
 
-enum MediaSearchStatus {
+enum SearchStatus {
     case noQuery
     case loadingResults
     case success
     case noResults
 }
 
-struct SearchMediaResponse: Codable {
-    let items: [MediaItem]
-    let nextToken: String?
-    let total: Int
-}
-
-struct SearchQueryResponse: Codable {
-    let searchMedia: SearchMediaResponse
+struct SearchResponse: Codable {
+    let searchEntities: SearchableResponse
 }

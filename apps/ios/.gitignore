@@ -2,6 +2,13 @@ amplify/*
 GrowthDay.xcodeproj/xcuserdata
 *.xcuserstate
 
+
+*.ipa
+*.zip
+Packages/
+Package.pins
+*.xcodeproj
+
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend
 amplify/.config/local-*
@@ -23,9 +30,3 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
-
-*.ipa
-*.zip
-Packages/
-Package.pins
-*.xcodeproj

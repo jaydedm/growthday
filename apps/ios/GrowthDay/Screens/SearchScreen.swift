@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SearchScreen: View {
     @Environment(HomeNavigation.self) private var homeNavigation
-    @State var searchModel = MediaSearchModel()
+    @State var searchModel = SearchModel()
     
     var body: some View {
         SearchForm(formModel: searchModel)

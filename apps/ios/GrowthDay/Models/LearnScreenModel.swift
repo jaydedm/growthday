@@ -2,16 +2,16 @@ import Foundation
 import Amplify
 
 @Observable class LearnScreenModel {
-    var courses: [MediaItem] = []
-    var replays: [MediaItem] = []
+    var courses: [Course] = []
+    var replays: [Replay] = []
     var document = """
         query MyQuery {
-          courses: searchMedia(filter: {mediaType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
+          courses: searchEntities(filter: {entityType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
               title
               description
-              mediaType
+              entityType
               images(filter: {imageType: {eq: BACKGROUND}}) {
                 items {
                   url
@@ -23,21 +23,39 @@ import Amplify
                   assetType
                 }
               }
-              childRelationships {
-                medias {
-                  items {
-                    id
-                    title
-                    description
-                    images(filter: {imageType: {eq: BACKGROUND}}) {
-                      items {
-                        url
-                      }
+              children {
+                items {
+                  id
+                  title
+                  description
+                  entityType
+                  images(filter: {imageType: {eq: BACKGROUND}}) {
+                    items {
+                      url
                     }
-                    playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                      items {
-                        locator
-                        assetType
+                  }
+                  playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                    items {
+                      locator
+                      assetType
+                    }
+                  }
+                  children {
+                    items {
+                      id
+                      title
+                      description
+                      entityType
+                      images(filter: {imageType: {eq: BACKGROUND}}) {
+                        items {
+                          url
+                        }
+                      }
+                      playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
+                        items {
+                          locator
+                          assetType
+                        }
                       }
                     }
                   }
@@ -45,12 +63,12 @@ import Amplify
               }
             }
           }
-          replays: searchMedia(filter: {mediaType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
+          replays: searchEntities(filter: {entityType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
               title
               description
-              mediaType
+              entityType
               images(filter: {imageType: {eq: BACKGROUND}}) {
                 items {
                   url
@@ -74,14 +92,14 @@ import Amplify
     }
     
     func fetch() async {
-        let request = GraphQLRequest<CourseAndReplaySearchResponse>(document: document, responseType: CourseAndReplaySearchResponse.self)
+        let request = GraphQLRequest<LearnScreenResponse>(document: document, responseType: LearnScreenResponse.self)
         
         do {
             let response = try await Amplify.API.query(request: request)
             switch response {
             case .success(let response):
-                courses = response.courses.items
-                replays = response.replays.items
+                courses = response.courses.items.map { Course($0) }
+                replays = response.replays.items.map { Replay($0) }
             case .failure(let errorMessage):
                 print("Failed SearchMediaQuery: \(errorMessage)")
             }
@@ -91,7 +109,7 @@ import Amplify
     }
 }
 
-struct CourseAndReplaySearchResponse: Codable {
-    let courses: MediaItemsResponse
-    let replays: MediaItemsResponse
+struct LearnScreenResponse: Codable {
+    var courses: SearchableResponse
+    var replays: SearchableResponse
 }
