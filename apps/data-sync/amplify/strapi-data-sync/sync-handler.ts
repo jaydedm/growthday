@@ -460,22 +460,6 @@ export class SyncHandler {
         if (method === "delete") {
           for (let relationshipEntry of relationshipEntries) {
             console.log(
-              `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
-              relationshipEntry[entries[0].targetKey],
-              {
-                modelKey,
-                entryId,
-                entries,
-                relationshipEntries,
-                relationshipEntry,
-              },
-            );
-            await entries[0].handler.delete(
-              { id: relationshipEntry[entries[0].targetKey] },
-              true,
-            );
-
-            console.log(
               `[${this.modelName} processManyToManyRelations ${method}] Deleting relationship`,
               relationshipEntry.id,
               {
@@ -511,24 +495,6 @@ export class SyncHandler {
             (entry: any) => !relatedRawEntriesMap[entry[entries[0].targetKey]],
           );
           for (let relationshipEntry of entriesToDelete) {
-            console.log(
-              `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
-              relationshipEntry[entries[0].targetKey],
-              {
-                modelKey,
-                entryId,
-                entries,
-                relationshipEntries,
-                relationshipEntry,
-                relatedRawEntriesMap,
-                entriesToDelete,
-              },
-            );
-            await entries[0].handler.delete(
-              { id: relationshipEntry[entries[0].targetKey] },
-              true,
-            );
-
             console.log(
               `[${this.modelName} processManyToManyRelations ${method}] Deleting related entry`,
               relationshipEntry.id,

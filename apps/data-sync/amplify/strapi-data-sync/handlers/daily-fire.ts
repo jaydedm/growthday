@@ -6,7 +6,6 @@ import {
   EntityVisibility,
 } from "../../../__generated__/graphql";
 import { nhm } from "../../utils/nhm";
-import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 import { ShareHandler } from "./share";
@@ -37,7 +36,6 @@ export class DailyFireHandler extends SyncHandler {
       if (url) {
         const name = path.basename(url);
         audioContent = {
-          id: toBase64(url),
           url,
           name,
         };

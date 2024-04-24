@@ -1,3 +1,4 @@
+import { v4 as uuidV4 } from "uuid";
 import { CreateImageInput, ImageType } from "../../../__generated__/graphql";
 import { SyncHandler } from "../sync-handler";
 
@@ -8,20 +9,12 @@ export class ImageHandler extends SyncHandler {
     this.imageType = imageType;
   }
 
-  async delete(rawEntryInput: any): Promise<any> {
-    console.log(
-      `[delete ${this.modelName}] Skipping deletion of image: `,
-      rawEntryInput,
-    );
-    return rawEntryInput;
-  }
-
   transform(
     entry: any,
   ): Omit<CreateImageInput, "entityImagesId" | "shareImagesId"> {
     super.transform(entry);
     return {
-      id: entry.id.toString(),
+      id: uuidV4(),
       height: entry.height,
       imageType: entry.imageType || this.imageType,
       url: entry.url,
