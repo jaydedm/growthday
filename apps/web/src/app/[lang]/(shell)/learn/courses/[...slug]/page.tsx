@@ -17,6 +17,7 @@ import {
   GetEntityQueryVariables,
 } from '../../graphql/queries/get-entity.generated';
 import { filterEntityRelationship } from '../../utils/filter-entity-relationship';
+import { authStore } from '@/stores/auth-store';
 
 export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   const [courseSlugId, courseLessonSlugId] = props.params.slug;
@@ -58,7 +59,12 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
   await prefetchGraphqlQuery(ListNotesByParentId, {
     entityId: selectedLesson.id,
   });
-  await prefetchGraphqlQuery(ListComments, { entityId: course.id });
+  const userProfileOwner = authStore.get.user()?.userId!;
+
+  await prefetchGraphqlQuery(ListComments, {
+    entityId: course.id,
+    userProfileOwner,
+  });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

@@ -29,6 +29,7 @@ import {
 import ReactQuill from 'react-quill';
 import sanitizeHtml from 'sanitize-html';
 import { useCreateCommentMutation } from '../api/comments/create';
+import { authStore } from '@/stores/auth-store';
 
 export function CommentsEditor({
   entityId,
@@ -45,13 +46,14 @@ export function CommentsEditor({
   onSubmitHandler?: (comment: string) => void;
   onSubmitLoading?: boolean;
 }) {
+  const userProfileId = authStore.get.user()?.userId!;
   const { i18n } = useLingui();
   const editorRef = useRef<ReactQuill>();
   const [value, setValue] = useState(commentContent ?? '');
   const [emojisOpen, setEmojiIsOpen] = useState(false);
   const muiTheme = useTheme();
   const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
-    useCreateCommentMutation(entityId);
+    useCreateCommentMutation(entityId, userProfileId);
 
   const submitComment = async () => {
     const sanitizedHtmlComment = sanitizeHtml(value);
@@ -59,6 +61,7 @@ export function CommentsEditor({
       input: {
         content: sanitizedHtmlComment,
         commentVisibility: CommentVisibility.Visible,
+        _version: 1,
       },
     });
     setValue('');

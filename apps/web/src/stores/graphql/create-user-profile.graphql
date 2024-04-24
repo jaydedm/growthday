@@ -2,6 +2,8 @@ mutation CreateUserProfile($displayName: String!, $owner: String!) {
   userProfile: createUserProfile(
     input: { displayName: $displayName, owner: $owner }
   ) {
+    _version
     displayName
+    owner
   }
 }

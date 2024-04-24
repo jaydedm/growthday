@@ -1,11 +1,28 @@
-query ListComments($entityId: ID!) {
+query ListComments($entityId: ID!, $userProfileOwner: String = "") {
   comments: commentsByEntityId(
     entityId: $entityId
-    filter: { commentRepliesId: { attributeExists: false } }
+    filter: {
+      and: [
+        { commentRepliesId: { attributeExists: false } }
+        {
+          or: [
+            { _deleted: { attributeExists: false } }
+            { _deleted: { eq: false } }
+          ]
+        }
+      ]
+    }
   ) {
     items {
       ...CommentFields
-      replies {
+      replies(
+        filter: {
+          or: [
+            { _deleted: { attributeExists: false } }
+            { _deleted: { eq: false } }
+          ]
+        }
+      ) {
         items {
           ...CommentFields
         }
@@ -16,6 +33,7 @@ query ListComments($entityId: ID!) {
 
 fragment CommentFields on Comment {
   author {
+    owner
     displayName
   }
   commentRepliesId
@@ -24,6 +42,25 @@ fragment CommentFields on Comment {
   entityId
   id
   createdAt
-  owner
   _version
+  likesCount
+  likes(
+    filter: {
+      and: [
+        { userProfileOwner: { eq: $userProfileOwner } }
+        {
+          or: [
+            { _deleted: { attributeExists: false } }
+            { _deleted: { eq: false } }
+          ]
+        }
+      ]
+    }
+  ) {
+    items {
+      _version
+      id
+      userProfileOwner
+    }
+  }
 }

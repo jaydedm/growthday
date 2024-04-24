@@ -1,6 +1,7 @@
 mutation UpdateComment($input: UpdateCommentInput!) {
   comment: updateComment(input: $input) {
     author {
+      owner
       displayName
     }
     commentRepliesId
@@ -9,7 +10,8 @@ mutation UpdateComment($input: UpdateCommentInput!) {
     entityId
     id
     createdAt
-    owner
+    likesCount
     _version
+    _lastChangedAt
   }
 }

@@ -16,9 +16,12 @@ import {
 import { OnUpdateComment } from '../../graphql/subscriptions/on-update-comment.generated';
 import { UpdateComment } from '../../graphql/mutations/update-comment.generated';
 
-export function useUpdateCommentMutation(entityId: string) {
+export function useUpdateCommentMutation(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
 
   return useGraphqlMutation(
     UpdateComment,
@@ -52,9 +55,12 @@ export function useUpdateCommentMutation(entityId: string) {
   );
 }
 
-export function useOnUpdateCommentSubscription(entityId: string) {
+export function useOnUpdateCommentSubscription(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
@@ -63,23 +69,22 @@ export function useOnUpdateCommentSubscription(entityId: string) {
     const subscription = graphqlClient
       .graphql({
         query: OnUpdateComment,
-        variables: { entityId },
+        variables: { entityId, userProfileOwner },
       })
       .subscribe({
         next: ({ data }) => {
           const updatedComment = data.comment;
           if (!updatedComment) return;
-          // if current user is author then cache is
-          // updated via useUpdateCommentMutation
-          if (updatedComment.owner === authStore.get.user()?.userId) return;
 
           const previousComments =
             queryClient.getQueryData<ListCommentsQuery>(queryKey);
 
-          queryClient.setQueryData(
-            queryKey,
-            getUpdatedComments(previousComments, updatedComment)
+          const updatedComments = getUpdatedComments(
+            previousComments,
+            updatedComment
           );
+
+          queryClient.setQueryData(queryKey, updatedComments);
         },
         error: (error) => {
           console.error(error);
@@ -89,7 +94,7 @@ export function useOnUpdateCommentSubscription(entityId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [graphqlClient, entityId, queryClient, queryKey]);
+  }, [graphqlClient, entityId, queryClient, queryKey, userProfileOwner]);
 }
 
 const getUpdatedComments = (
@@ -107,12 +112,16 @@ const getUpdatedComments = (
       if (comment && updatedComment?.commentRepliesId) {
         comment.replies?.items?.forEach((reply) => {
           if (reply && reply.id === updatedComment.id) {
-            Object.assign(reply, updatedComment);
+            reply.content = updatedComment.content;
+            reply.likesCount = updatedComment.likesCount;
+            reply._version = updatedComment._version;
           }
         });
       } else {
         if (comment && comment.id === updatedComment?.id) {
-          Object.assign(comment, updatedComment);
+          comment.content = updatedComment.content;
+          comment.likesCount = updatedComment.likesCount;
+          comment._version = updatedComment._version;
         }
       }
     });

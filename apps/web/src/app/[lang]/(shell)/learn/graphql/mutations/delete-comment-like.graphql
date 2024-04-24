@@ -1,0 +1,9 @@
+mutation DeleteCommentLike($input: DeleteCommentLikeInput!) {
+  deletedCommentLike: deleteCommentLike(input: $input) {
+    id
+    commentId
+    userProfileOwner
+    _version
+    _deleted
+  }
+}

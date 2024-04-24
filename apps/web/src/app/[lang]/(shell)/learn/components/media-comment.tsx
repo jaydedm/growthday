@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { CommentVisibility } from '@/API';
@@ -5,18 +6,22 @@ import { UpdateCommentMutationVariables } from '../graphql/mutations/update-comm
 import { authStore } from '@/stores/auth-store';
 import { Plural, Trans } from '@lingui/macro';
 import ThumbUpOutlineIcon from '@mui/icons-material/ThumbUpOffAlt';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
 import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import sanitizeHtml from 'sanitize-html';
 import { useCreateCommentMutation } from '../api/comments/create';
 import { useDeleteCommentMutation } from '../api/comments/delete';
 import { useUpdateCommentMutation } from '../api/comments/update';
 import { ListCommentItem } from '../types';
 import { CommentsEditor } from './media-comment-editor';
+import { useCreateCommentLikeMutation } from '../api/commentLikes/create';
+import { useDeleteCommentLikeMutation } from '../api/commentLikes/delete';
+import { MediaCommentCreatedAtTime } from './comment-created-at-time';
 
 export function MediaComment({
   entityId,
@@ -25,44 +30,101 @@ export function MediaComment({
   entityId: string;
   comment: ListCommentItem;
 }) {
+  const userProfileId = authStore.get.user()?.userId!;
   const muiTheme = useTheme();
   const [editMode, setEditMode] = useState(false);
   const [replyMode, setReplyMode] = useState(false);
   const [currentValue, setCurrentValue] = useState(comment.content ?? '');
   const { isPending: commentIsUpdating, mutateAsync: updateCommentMutation } =
-    useUpdateCommentMutation(entityId);
-  const { mutateAsync: deleteCommentMutation } =
-    useDeleteCommentMutation(entityId);
+    useUpdateCommentMutation(entityId, userProfileId);
+  const { mutateAsync: deleteCommentMutation } = useDeleteCommentMutation(
+    entityId,
+    userProfileId
+  );
   const {
     isPending: commentReplyIsCreating,
     mutateAsync: createCommentMutation,
-  } = useCreateCommentMutation(entityId);
+  } = useCreateCommentMutation(entityId, userProfileId);
+
+  const {
+    isPending: creatingCommentLike,
+    mutateAsync: createCommentLikeMutation,
+  } = useCreateCommentLikeMutation(entityId, userProfileId);
+  const {
+    isPending: deletingCommentLike,
+    mutateAsync: deleteCommentLikeMutation,
+  } = useDeleteCommentLikeMutation(entityId, userProfileId);
 
   useEffect(() => {
     if (comment.content !== currentValue) {
       setCurrentValue(comment.content || '');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [comment.content]);
 
-  const updateComment = async (commentContent: string) => {
-    const sanitizedComment = sanitizeHtml(commentContent);
-
-    const payload: UpdateCommentMutationVariables = {
-      input: {
-        id: comment.id,
-        content: sanitizedComment,
+  const createCommentLike = useCallback(
+    () =>
+      createCommentLikeMutation({
+        commentId: comment.id,
         _version: comment._version,
-      },
-    };
+        userProfileOwner: userProfileId,
+        currentCommentLikes: comment.likesCount,
+      }),
+    [
+      comment._version,
+      comment.id,
+      comment.likesCount,
+      userProfileId,
+      createCommentLikeMutation,
+    ]
+  );
 
-    if (comment.commentRepliesId) {
-      payload.input.commentRepliesId = comment.commentRepliesId;
-    }
+  const commentLike = useMemo(
+    () =>
+      comment.likes?.items.find(
+        (like) => like?.userProfileOwner === userProfileId
+      ),
+    [comment._version, comment.likes?.items, userProfileId]
+  );
 
-    await updateCommentMutation(payload);
-    setEditMode(false);
-  };
+  const deleteCommentLike = useCallback(
+    () =>
+      deleteCommentLikeMutation({
+        commentId: comment.id,
+        commentLikeId: commentLike?.id!,
+        currentCommentLikes: comment.likesCount,
+        commentVersion: comment._version,
+        commentLikeVersion: 2,
+      }),
+    [
+      comment._version,
+      comment.id,
+      comment.likesCount,
+      commentLike,
+      deleteCommentLikeMutation,
+    ]
+  );
+
+  const updateComment = useCallback(
+    async (commentContent: string) => {
+      const sanitizedComment = sanitizeHtml(commentContent);
+
+      const payload: UpdateCommentMutationVariables = {
+        input: {
+          id: comment.id,
+          content: sanitizedComment,
+          _version: comment._version,
+        },
+      };
+
+      if (comment.commentRepliesId) {
+        payload.input.commentRepliesId = comment.commentRepliesId;
+      }
+
+      await updateCommentMutation(payload);
+      setEditMode(false);
+    },
+    [comment._version, updateCommentMutation]
+  );
 
   const createCommentReply = async (commentReply: string) => {
     const sanitizedHtmlComment = sanitizeHtml(commentReply);
@@ -77,39 +139,13 @@ export function MediaComment({
     setReplyMode(false);
   };
 
-  const createdAtInfo = useMemo(() => {
-    const createdAtMilli = Date.now() - +new Date(comment.createdAt);
-
-    const seconds = createdAtMilli * (1 / 1000);
-    const minutes = seconds * (1 / 60);
-    const hours = minutes * (1 / 60);
-    const days = hours * (1 / 24);
-    const months = days * (1 / 30);
-    const years = months * (1 / 12);
-
-    const times = { seconds, minutes, hours, days, months, years };
-
-    let time = 0;
-    let timeUnit = '';
-
-    for (const [unit, value] of Object.entries(times)) {
-      if (value >= 1) {
-        time = Math.floor(value);
-        timeUnit = unit;
-      }
+  const enableEditMode = () => {
+    if (replyMode) {
+      setReplyMode(false);
     }
 
-    return {
-      time,
-      timeUnit: timeUnit as
-        | 'seconds'
-        | 'minutes'
-        | 'hours'
-        | 'days'
-        | 'months'
-        | 'years',
-    };
-  }, [comment.createdAt]);
+    setEditMode(true);
+  };
 
   return (
     <>
@@ -146,56 +182,7 @@ export function MediaComment({
             {comment.author?.displayName}
           </Typography>
 
-          <Typography variant="body1" sx={{ fontSize: '0.65rem' }}>
-            {createdAtInfo.timeUnit === 'seconds' && (
-              <Plural
-                id="media-comment.created-at-seconds-ago"
-                value={createdAtInfo.time}
-                one="1 second ago"
-                other="# seconds ago"
-              />
-            )}
-            {createdAtInfo.timeUnit === 'minutes' && (
-              <Plural
-                id="media-comment.created-at-minutes-ago"
-                value={createdAtInfo.time}
-                one="1 minute ago"
-                other="# minutes ago"
-              />
-            )}
-            {createdAtInfo.timeUnit === 'hours' && (
-              <Plural
-                id="media-comment.created-at-hours-ago"
-                value={createdAtInfo.time}
-                one="1 hour ago"
-                other="# hours ago"
-              />
-            )}
-            {createdAtInfo.timeUnit === 'days' && (
-              <Plural
-                id="media-comment.created-at-days-ago"
-                value={createdAtInfo.time}
-                one="1 day ago"
-                other="# days ago"
-              />
-            )}
-            {createdAtInfo.timeUnit === 'months' && (
-              <Plural
-                id="media-comment.created-at-months-ago"
-                value={createdAtInfo.time}
-                one="1 month ago"
-                other="# months ago"
-              />
-            )}
-            {createdAtInfo.timeUnit === 'years' && (
-              <Plural
-                id="media-comment.created-at-years-ago"
-                value={createdAtInfo.time}
-                one="1 year ago"
-                other="# years ago"
-              />
-            )}
-          </Typography>
+          <MediaCommentCreatedAtTime commentCreatedAt={comment.createdAt} />
 
           {!editMode && (
             <>
@@ -213,17 +200,45 @@ export function MediaComment({
               />
 
               <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                <IconButton
-                  aria-label="Thumbs up comment"
-                  sx={{ padding: '0 4px' }}
-                >
-                  <ThumbUpOutlineIcon
-                    sx={{
-                      width: '1rem',
-                      height: '1rem',
-                    }}
-                  />
-                </IconButton>
+                {!commentLike && (
+                  <IconButton
+                    aria-label="Thumbs up comment"
+                    sx={{ padding: '0 8px' }}
+                    onClick={createCommentLike}
+                    disabled={
+                      !userProfileId ||
+                      creatingCommentLike ||
+                      deletingCommentLike
+                    }
+                  >
+                    <ThumbUpOutlineIcon
+                      sx={{
+                        width: '1rem',
+                        height: '1rem',
+                      }}
+                    />
+                  </IconButton>
+                )}
+
+                {commentLike && (
+                  <IconButton
+                    aria-label="Thumbs up comment"
+                    sx={{ padding: '0 8px' }}
+                    onClick={deleteCommentLike}
+                    disabled={
+                      !userProfileId ||
+                      creatingCommentLike ||
+                      deletingCommentLike
+                    }
+                  >
+                    <ThumbUpIcon
+                      sx={{
+                        width: '1rem',
+                        height: '1rem',
+                      }}
+                    />
+                  </IconButton>
+                )}
                 <Typography
                   variant="body1"
                   sx={{
@@ -232,23 +247,24 @@ export function MediaComment({
                     marginRight: '8px',
                   }}
                 >
-                  0
+                  {comment.likesCount ?? 0}
                 </Typography>
 
-                {!comment.commentRepliesId && (
+                {userProfileId && !comment.commentRepliesId && (
                   <Link
                     color="text.secondary"
                     sx={{
                       fontSize: '0.75rem',
                       marginRight: '8px',
                     }}
+                    href="#"
                     onClick={() => setReplyMode((prevState) => !prevState)}
                   >
                     <Trans id="media-comment.reply">Reply</Trans>
                   </Link>
                 )}
 
-                {comment.owner === authStore.get.user()?.userId && (
+                {userProfileId && comment.author?.owner === userProfileId && (
                   <>
                     <Link
                       color="text.secondary"
@@ -256,13 +272,15 @@ export function MediaComment({
                         fontSize: '0.75rem',
                         marginRight: '8px',
                       }}
-                      onClick={() => setEditMode(true)}
+                      onClick={enableEditMode}
+                      href="#"
                     >
                       <Trans id="media-comment.edit">Edit</Trans>
                     </Link>
                     <Link
                       color="text.secondary"
                       sx={{ fontSize: '0.75rem', cursor: 'pointer' }}
+                      href="#"
                       onClick={() =>
                         deleteCommentMutation({
                           input: {

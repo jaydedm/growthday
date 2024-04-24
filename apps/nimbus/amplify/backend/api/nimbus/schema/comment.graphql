@@ -10,6 +10,25 @@ type Comment
     ]
   ) {
   content: String!
+  likesCount: Int
+    @auth(
+      rules: [
+        { allow: private, provider: iam }
+        { allow: groups, groups: ["content"] }
+        { allow: private }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @default(value: "0")
+  likes: [UserProfile]
+    @auth(
+      rules: [
+        { allow: owner }
+        { allow: private }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @manyToMany(relationName: "CommentLike")
   owner: String
     @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
   author: UserProfile @hasOne(fields: ["owner"])

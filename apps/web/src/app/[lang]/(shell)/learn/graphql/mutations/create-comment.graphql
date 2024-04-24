@@ -1,6 +1,7 @@
 mutation CreateComment($input: CreateCommentInput!) {
   comment: createComment(input: $input) {
     author {
+      owner
       displayName
     }
     commentRepliesId
@@ -9,7 +10,7 @@ mutation CreateComment($input: CreateCommentInput!) {
     entityId
     id
     createdAt
-    owner
     _version
+    likesCount
   }
 }

@@ -46,7 +46,7 @@ export function Providers({
 
   appStore.set.colorModeState(colorMode);
   authStore.set.userState(user);
-  // authStore.set.setupClientHubListener();
+  authStore.set.setupClientHubListener();
 
   if (renderCount() > 1 && process.env.NODE_ENV !== 'production') {
     console.warn(

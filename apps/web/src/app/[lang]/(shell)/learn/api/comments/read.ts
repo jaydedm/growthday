@@ -4,10 +4,13 @@ import { ListComments } from '../../graphql/queries/list-comments.generated';
 import { compact } from '@/utils/compact';
 import { useGraphqlQuery } from '@/utils/react-query-client';
 
-export function useListCommentsQuery(entityId: string) {
+export function useListCommentsQuery(
+  entityId: string,
+  userProfileOwner: string
+) {
   return useGraphqlQuery(
     ListComments,
-    { entityId },
+    { entityId, userProfileOwner },
     {
       select: (data) => compact(data.comments?.items),
     }

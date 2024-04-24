@@ -16,6 +16,7 @@ import { notFound } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
 import { ListNotes } from '../../graphql/queries/list-notes.generated';
+import { authStore } from '@/stores/auth-store';
 
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const replaySlugId = props.params.slug;
@@ -34,7 +35,12 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   }
 
   await prefetchGraphqlQuery(ListNotes, { entityId: replay.id });
-  await prefetchGraphqlQuery(ListComments, { entityId: replay.id });
+
+  const userProfileOwner = authStore.get.user()?.userId!;
+  await prefetchGraphqlQuery(ListComments, {
+    entityId: replay.id,
+    userProfileOwner,
+  });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

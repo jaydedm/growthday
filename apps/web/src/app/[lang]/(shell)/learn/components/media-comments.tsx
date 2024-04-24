@@ -10,13 +10,15 @@ import { useOnUpdateCommentSubscription } from '../api/comments/update';
 import { useOnDeleteCommentSubscription } from '../api/comments/delete';
 import { CommentsEditor } from './media-comment-editor';
 import { MediaComment } from './media-comment';
+import { authStore } from '@/stores/auth-store';
 
 export default function MediaComments({ entityId }: { entityId: string }) {
-  const mediaComments = useListCommentsQuery(entityId);
+  const userProfileId = authStore.get.user()?.userId!;
+  const mediaComments = useListCommentsQuery(entityId, userProfileId);
 
-  useOnCreateCommentSubscription(entityId);
-  useOnUpdateCommentSubscription(entityId);
-  useOnDeleteCommentSubscription(entityId);
+  useOnCreateCommentSubscription(entityId, userProfileId);
+  useOnUpdateCommentSubscription(entityId, userProfileId);
+  useOnDeleteCommentSubscription(entityId, userProfileId);
 
   return (
     <Box sx={{ p: 2 }}>

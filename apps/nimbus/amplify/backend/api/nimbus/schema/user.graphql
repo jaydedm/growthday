@@ -12,6 +12,15 @@ type UserProfile
   displayName: String!
   profilePic: AWSURL
   socialMediaLinks: SocialMediaLinks
+  commentLikes: [Comment]
+    @auth(
+      rules: [
+        { allow: owner }
+        { allow: private }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @manyToMany(relationName: "CommentLike")
 }
 
 type SocialMediaLinks {

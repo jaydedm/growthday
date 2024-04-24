@@ -16,9 +16,12 @@ import {
 import { OnDeleteComment } from '../../graphql/subscriptions/on-delete-comment.generated';
 import { DeleteComment } from '../../graphql/mutations/delete-comment.generated';
 
-export function useDeleteCommentMutation(entityId: string) {
+export function useDeleteCommentMutation(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
 
   return useGraphqlMutation(
     DeleteComment,
@@ -44,9 +47,12 @@ export function useDeleteCommentMutation(entityId: string) {
   );
 }
 
-export function useOnDeleteCommentSubscription(entityId: string) {
+export function useOnDeleteCommentSubscription(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
@@ -63,7 +69,8 @@ export function useOnDeleteCommentSubscription(entityId: string) {
           if (!deletedComment) return;
           // if current user is author then cache is
           // updated via useDeleteCommentMutation
-          if (deletedComment.owner === authStore.get.user()?.userId) return;
+          if (deletedComment.author?.owner === authStore.get.user()?.userId)
+            return;
 
           const previousComments =
             queryClient.getQueryData<ListCommentsQuery>(queryKey);

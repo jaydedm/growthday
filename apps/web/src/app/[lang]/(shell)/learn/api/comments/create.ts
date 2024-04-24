@@ -18,9 +18,12 @@ import { ListCommentItem } from '../../types';
 import { CreateComment } from '../../graphql/mutations/create-comment.generated';
 import { CreateCommentInput } from '@/API';
 
-export function useCreateCommentMutation(entityId: string) {
+export function useCreateCommentMutation(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
   const owner = authStore.useTracked.user()?.userId;
 
   return useGraphqlMutation(
@@ -35,7 +38,7 @@ export function useCreateCommentMutation(entityId: string) {
           ...variables.input!,
           id: v4(),
           createdAt: new Date().toISOString(),
-          _version: 1,
+          _version: (variables.input?._version ?? 0) + 1,
         };
 
         queryClient.setQueryData<ListCommentsQuery>(
@@ -63,9 +66,12 @@ export function useCreateCommentMutation(entityId: string) {
   );
 }
 
-export function useOnCreateCommentSubscription(entityId: string) {
+export function useOnCreateCommentSubscription(
+  entityId: string,
+  userProfileOwner: string
+) {
   const queryClient = useQueryClient();
-  const queryKey = createQueryKey(ListComments, { entityId });
+  const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
@@ -74,7 +80,7 @@ export function useOnCreateCommentSubscription(entityId: string) {
     const subscription = graphqlClient
       .graphql({
         query: OnCreateComment,
-        variables: { entityId },
+        variables: { entityId, userProfileOwner },
       })
       .subscribe({
         next: ({ data }) => {
@@ -82,7 +88,8 @@ export function useOnCreateCommentSubscription(entityId: string) {
           if (!newMediaComment) return;
           // if current user is author then cache is
           // updated via useCreateMediaCommentMutation
-          if (newMediaComment.owner === authStore.get.user()?.userId) return;
+          if (newMediaComment.author?.owner === authStore.get.user()?.userId)
+            return;
 
           const previousComments =
             queryClient.getQueryData<ListCommentsQuery>(queryKey);
@@ -100,7 +107,7 @@ export function useOnCreateCommentSubscription(entityId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [graphqlClient, entityId, queryClient, queryKey]);
+  }, [graphqlClient, entityId, queryClient, queryKey, userProfileOwner]);
 }
 
 const getNewComments = (

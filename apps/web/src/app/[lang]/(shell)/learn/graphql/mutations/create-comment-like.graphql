@@ -1,0 +1,9 @@
+mutation CreateCommentLike($input: CreateCommentLikeInput!) {
+  createCommentLike(input: $input) {
+    _deleted
+    _version
+    userProfileOwner
+    commentId
+    id
+  }
+}

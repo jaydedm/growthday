@@ -31,9 +31,25 @@ type Comment @aws_api_key @aws_cognito_user_pools @aws_iam {
   entity: Entity
   entityId: ID
   id: ID!
+  likes(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentLikeConnection
+  likesCount: Int
   owner: String
   replies(filter: ModelCommentFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentConnection
   updatedAt: AWSDateTime!
+}
+
+type CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam {
+  _deleted: Boolean
+  _lastChangedAt: AWSTimestamp!
+  _version: Int!
+  comment: Comment!
+  commentId: ID!
+  createdAt: AWSDateTime!
+  id: ID!
+  owner: String
+  updatedAt: AWSDateTime!
+  userProfile: UserProfile!
+  userProfileOwner: String!
 }
 
 type ContentTag @aws_api_key @aws_cognito_user_pools @aws_iam {
@@ -112,6 +128,12 @@ type ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam {
   startedAt: AWSTimestamp
 }
 
+type ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam {
+  items: [CommentLike]!
+  nextToken: String
+  startedAt: AWSTimestamp
+}
+
 type ModelContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam {
   items: [ContentTag]!
   nextToken: String
@@ -163,6 +185,7 @@ type ModelUserProfileConnection @aws_api_key @aws_cognito_user_pools @aws_iam {
 type Mutation {
   createAsset(condition: ModelAssetConditionInput, input: CreateAssetInput!): Asset @aws_cognito_user_pools @aws_iam
   createComment(condition: ModelCommentConditionInput, input: CreateCommentInput!): Comment @aws_cognito_user_pools @aws_iam
+  createCommentLike(condition: ModelCommentLikeConditionInput, input: CreateCommentLikeInput!): CommentLike @aws_cognito_user_pools @aws_iam
   createContentTag(condition: ModelContentTagConditionInput, input: CreateContentTagInput!): ContentTag @aws_cognito_user_pools @aws_iam
   createEntity(condition: ModelEntityConditionInput, input: CreateEntityInput!): Entity @aws_cognito_user_pools @aws_iam
   createEntityContentTag(condition: ModelEntityContentTagConditionInput, input: CreateEntityContentTagInput!): EntityContentTag @aws_cognito_user_pools @aws_iam
@@ -173,6 +196,7 @@ type Mutation {
   createUserProfile(condition: ModelUserProfileConditionInput, input: CreateUserProfileInput!): UserProfile @aws_cognito_user_pools @aws_iam
   deleteAsset(condition: ModelAssetConditionInput, input: DeleteAssetInput!): Asset @aws_cognito_user_pools @aws_iam
   deleteComment(condition: ModelCommentConditionInput, input: DeleteCommentInput!): Comment @aws_cognito_user_pools @aws_iam
+  deleteCommentLike(condition: ModelCommentLikeConditionInput, input: DeleteCommentLikeInput!): CommentLike @aws_cognito_user_pools @aws_iam
   deleteContentTag(condition: ModelContentTagConditionInput, input: DeleteContentTagInput!): ContentTag @aws_cognito_user_pools @aws_iam
   deleteEntity(condition: ModelEntityConditionInput, input: DeleteEntityInput!): Entity @aws_cognito_user_pools @aws_iam
   deleteEntityContentTag(condition: ModelEntityContentTagConditionInput, input: DeleteEntityContentTagInput!): EntityContentTag @aws_cognito_user_pools @aws_iam
@@ -184,6 +208,7 @@ type Mutation {
   updateAsset(condition: ModelAssetConditionInput, input: UpdateAssetInput!): Asset @aws_cognito_user_pools @aws_iam
   updateCognitoUser(input: UpdateCognitoUserInput!): String @aws_cognito_user_pools @aws_iam
   updateComment(condition: ModelCommentConditionInput, input: UpdateCommentInput!): Comment @aws_cognito_user_pools @aws_iam
+  updateCommentLike(condition: ModelCommentLikeConditionInput, input: UpdateCommentLikeInput!): CommentLike @aws_cognito_user_pools @aws_iam
   updateContentTag(condition: ModelContentTagConditionInput, input: UpdateContentTagInput!): ContentTag @aws_cognito_user_pools @aws_iam
   updateEntity(condition: ModelEntityConditionInput, input: UpdateEntityInput!): Entity @aws_cognito_user_pools @aws_iam
   updateEntityContentTag(condition: ModelEntityContentTagConditionInput, input: UpdateEntityContentTagInput!): EntityContentTag @aws_cognito_user_pools @aws_iam
@@ -220,12 +245,15 @@ type PlaybackMedia @aws_cognito_user_pools @aws_iam {
 
 type Query {
   assetsByEntityId(entityId: ID!, filter: ModelAssetFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelAssetConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  commentLikesByCommentId(commentId: ID!, filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  commentLikesByUserProfileOwner(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection, userProfileOwner: String!): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   commentsByEntityId(entityId: ID!, filter: ModelCommentFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entitiesBySlugId(filter: ModelEntityFilterInput, limit: Int, nextToken: String, slugId: String!, sortDirection: ModelSortDirection): ModelEntityConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entityContentTagsByContentTagId(contentTagId: ID!, filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelEntityContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entityContentTagsByEntityId(entityId: ID!, filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelEntityContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   getAsset(id: ID!): Asset @aws_api_key @aws_cognito_user_pools @aws_iam
   getComment(id: ID!): Comment @aws_api_key @aws_cognito_user_pools @aws_iam
+  getCommentLike(id: ID!): CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam
   getContentTag(id: ID!): ContentTag @aws_api_key @aws_cognito_user_pools @aws_iam
   getEntity(id: ID!): Entity @aws_api_key @aws_cognito_user_pools @aws_iam
   getEntityContentTag(id: ID!): EntityContentTag @aws_api_key @aws_cognito_user_pools @aws_iam
@@ -236,6 +264,7 @@ type Query {
   getShare(id: ID!): Share @aws_api_key @aws_cognito_user_pools @aws_iam
   getUserProfile(owner: String!): UserProfile @aws_api_key @aws_cognito_user_pools @aws_iam
   listAssets(filter: ModelAssetFilterInput, limit: Int, nextToken: String): ModelAssetConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  listCommentLikes(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   listComments(filter: ModelCommentFilterInput, limit: Int, nextToken: String): ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   listContentTags(filter: ModelContentTagFilterInput, limit: Int, nextToken: String): ModelContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   listEntities(filter: ModelEntityFilterInput, limit: Int, nextToken: String): ModelEntityConnection @aws_api_key @aws_cognito_user_pools @aws_iam
@@ -251,6 +280,7 @@ type Query {
   searchEntities(aggregates: [SearchableEntityAggregationInput], filter: SearchableEntityFilterInput, from: Int, limit: Int, nextToken: String, sort: [SearchableEntitySortInput]): SearchableEntityConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   searchNotes(aggregates: [SearchableNoteAggregationInput], filter: SearchableNoteFilterInput, from: Int, limit: Int, nextToken: String, sort: [SearchableNoteSortInput]): SearchableNoteConnection @aws_cognito_user_pools @aws_iam
   syncAssets(filter: ModelAssetFilterInput, lastSync: AWSTimestamp, limit: Int, nextToken: String): ModelAssetConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  syncCommentLikes(filter: ModelCommentLikeFilterInput, lastSync: AWSTimestamp, limit: Int, nextToken: String): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   syncComments(filter: ModelCommentFilterInput, lastSync: AWSTimestamp, limit: Int, nextToken: String): ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   syncContentTags(filter: ModelContentTagFilterInput, lastSync: AWSTimestamp, limit: Int, nextToken: String): ModelContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   syncEntities(filter: ModelEntityFilterInput, lastSync: AWSTimestamp, limit: Int, nextToken: String): ModelEntityConnection @aws_api_key @aws_cognito_user_pools @aws_iam
@@ -331,6 +361,7 @@ type SocialMediaLinks @aws_api_key @aws_cognito_user_pools @aws_iam {
 type Subscription {
   onCreateAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createAsset"])
   onCreateComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createComment"])
+  onCreateCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createCommentLike"])
   onCreateContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createContentTag"])
   onCreateEntity(filter: ModelSubscriptionEntityFilterInput): Entity @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createEntity"])
   onCreateEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createEntityContentTag"])
@@ -341,6 +372,7 @@ type Subscription {
   onCreateUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["createUserProfile"])
   onDeleteAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteAsset"])
   onDeleteComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteComment"])
+  onDeleteCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteCommentLike"])
   onDeleteContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteContentTag"])
   onDeleteEntity(filter: ModelSubscriptionEntityFilterInput): Entity @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteEntity"])
   onDeleteEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteEntityContentTag"])
@@ -351,6 +383,7 @@ type Subscription {
   onDeleteUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["deleteUserProfile"])
   onUpdateAsset(filter: ModelSubscriptionAssetFilterInput): Asset @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateAsset"])
   onUpdateComment(filter: ModelSubscriptionCommentFilterInput, owner: String): Comment @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateComment"])
+  onUpdateCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateCommentLike"])
   onUpdateContentTag(filter: ModelSubscriptionContentTagFilterInput): ContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateContentTag"])
   onUpdateEntity(filter: ModelSubscriptionEntityFilterInput): Entity @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateEntity"])
   onUpdateEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_api_key @aws_cognito_user_pools @aws_iam @aws_subscribe(mutations : ["updateEntityContentTag"])
@@ -385,6 +418,7 @@ type UserProfile @aws_api_key @aws_cognito_user_pools @aws_iam {
   _deleted: Boolean
   _lastChangedAt: AWSTimestamp!
   _version: Int!
+  commentLikes(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentLikeConnection
   createdAt: AWSDateTime!
   displayName: String!
   owner: String!
@@ -451,6 +485,7 @@ enum ModelSortDirection {
 
 enum SearchableAggregateType {
   avg
+  cardinality
   max
   min
   sum
@@ -544,7 +579,15 @@ input CreateCommentInput {
   content: String!
   entityId: ID
   id: ID
+  likesCount: Int
   owner: String
+}
+
+input CreateCommentLikeInput {
+  _version: Int
+  commentId: ID!
+  id: ID
+  userProfileOwner: String!
 }
 
 input CreateContentTagInput {
@@ -632,6 +675,11 @@ input DeleteCommentInput {
   id: ID!
 }
 
+input DeleteCommentLikeInput {
+  _version: Int
+  id: ID!
+}
+
 input DeleteContentTagInput {
   _version: Int
   id: ID!
@@ -677,22 +725,27 @@ input ModelAssetConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelAssetConditionInput]
   assetType: ModelAssetTypeInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
   locator: ModelStringInput
   not: ModelAssetConditionInput
   or: [ModelAssetConditionInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelAssetFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelAssetFilterInput]
   assetType: ModelAssetTypeInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
+  id: ModelIDInput
   locator: ModelStringInput
   not: ModelAssetFilterInput
   or: [ModelAssetFilterInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelAssetTypeInput {
@@ -713,10 +766,13 @@ input ModelCommentConditionInput {
   commentRepliesId: ModelIDInput
   commentVisibility: ModelCommentVisibilityInput
   content: ModelStringInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
+  likesCount: ModelIntInput
   not: ModelCommentConditionInput
   or: [ModelCommentConditionInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelCommentFilterInput {
@@ -725,10 +781,39 @@ input ModelCommentFilterInput {
   commentRepliesId: ModelIDInput
   commentVisibility: ModelCommentVisibilityInput
   content: ModelStringInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
+  id: ModelIDInput
+  likesCount: ModelIntInput
   not: ModelCommentFilterInput
   or: [ModelCommentFilterInput]
   owner: ModelStringInput
+  updatedAt: ModelStringInput
+}
+
+input ModelCommentLikeConditionInput {
+  _deleted: ModelBooleanInput
+  and: [ModelCommentLikeConditionInput]
+  commentId: ModelIDInput
+  createdAt: ModelStringInput
+  not: ModelCommentLikeConditionInput
+  or: [ModelCommentLikeConditionInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
+  userProfileOwner: ModelStringInput
+}
+
+input ModelCommentLikeFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelCommentLikeFilterInput]
+  commentId: ModelIDInput
+  createdAt: ModelStringInput
+  id: ModelIDInput
+  not: ModelCommentLikeFilterInput
+  or: [ModelCommentLikeFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
+  userProfileOwner: ModelStringInput
 }
 
 input ModelCommentVisibilityInput {
@@ -739,22 +824,28 @@ input ModelCommentVisibilityInput {
 input ModelContentTagConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelContentTagConditionInput]
+  createdAt: ModelStringInput
   name: ModelStringInput
   not: ModelContentTagConditionInput
   or: [ModelContentTagConditionInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelContentTagFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelContentTagFilterInput]
+  createdAt: ModelStringInput
+  id: ModelIDInput
   name: ModelStringInput
   not: ModelContentTagFilterInput
   or: [ModelContentTagFilterInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelEntityConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelEntityConditionInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
   entityChildrenId: ModelIDInput
   entityParentId: ModelIDInput
@@ -766,6 +857,7 @@ input ModelEntityConditionInput {
   publishAt: ModelStringInput
   slugId: ModelStringInput
   title: ModelStringInput
+  updatedAt: ModelStringInput
   validUntil: ModelStringInput
 }
 
@@ -773,24 +865,29 @@ input ModelEntityContentTagConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelEntityContentTagConditionInput]
   contentTagId: ModelIDInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
   not: ModelEntityContentTagConditionInput
   or: [ModelEntityContentTagConditionInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelEntityContentTagFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelEntityContentTagFilterInput]
   contentTagId: ModelIDInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
   id: ModelIDInput
   not: ModelEntityContentTagFilterInput
   or: [ModelEntityContentTagFilterInput]
+  updatedAt: ModelStringInput
 }
 
 input ModelEntityFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelEntityFilterInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
   entityChildrenId: ModelIDInput
   entityParentId: ModelIDInput
@@ -803,6 +900,7 @@ input ModelEntityFilterInput {
   publishAt: ModelStringInput
   slugId: ModelStringInput
   title: ModelStringInput
+  updatedAt: ModelStringInput
   validUntil: ModelStringInput
 }
 
@@ -857,12 +955,14 @@ input ModelIDKeyConditionInput {
 input ModelImageConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelImageConditionInput]
+  createdAt: ModelStringInput
   entityImagesId: ModelIDInput
   height: ModelIntInput
   imageType: ModelImageTypeInput
   not: ModelImageConditionInput
   or: [ModelImageConditionInput]
   shareImagesId: ModelIDInput
+  updatedAt: ModelStringInput
   url: ModelStringInput
   width: ModelIntInput
 }
@@ -870,12 +970,15 @@ input ModelImageConditionInput {
 input ModelImageFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelImageFilterInput]
+  createdAt: ModelStringInput
   entityImagesId: ModelIDInput
   height: ModelIntInput
+  id: ModelIDInput
   imageType: ModelImageTypeInput
   not: ModelImageFilterInput
   or: [ModelImageFilterInput]
   shareImagesId: ModelIDInput
+  updatedAt: ModelStringInput
   url: ModelStringInput
   width: ModelIntInput
 }
@@ -901,6 +1004,7 @@ input ModelNoteConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelNoteConditionInput]
   content: ModelStringInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
   entityPosition: ModelIntInput
   not: ModelNoteConditionInput
@@ -908,19 +1012,23 @@ input ModelNoteConditionInput {
   owner: ModelStringInput
   parentReferenceId: ModelIDInput
   pinned: ModelBooleanInput
+  updatedAt: ModelStringInput
 }
 
 input ModelNoteFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelNoteFilterInput]
   content: ModelStringInput
+  createdAt: ModelStringInput
   entityId: ModelIDInput
   entityPosition: ModelIntInput
+  id: ModelIDInput
   not: ModelNoteFilterInput
   or: [ModelNoteFilterInput]
   owner: ModelStringInput
   parentReferenceId: ModelIDInput
   pinned: ModelBooleanInput
+  updatedAt: ModelStringInput
 }
 
 input ModelPlaybackMediaInput {
@@ -931,18 +1039,23 @@ input ModelPlaybackMediaInput {
 input ModelRecentPlayedConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelRecentPlayedConditionInput]
+  createdAt: ModelStringInput
   lastPlayedAt: ModelStringInput
   not: ModelRecentPlayedConditionInput
   or: [ModelRecentPlayedConditionInput]
+  owner: ModelStringInput
   playbackPercentage: ModelFloatInput
   recentPlayedChildrenRecentPlayedEntityId: ModelIDInput
   recentPlayedChildrenRecentPlayedOwner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelRecentPlayedFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelRecentPlayedFilterInput]
+  createdAt: ModelStringInput
   entityId: ModelIDInput
+  id: ModelIDInput
   lastPlayedAt: ModelStringInput
   not: ModelRecentPlayedFilterInput
   or: [ModelRecentPlayedFilterInput]
@@ -950,24 +1063,30 @@ input ModelRecentPlayedFilterInput {
   playbackPercentage: ModelFloatInput
   recentPlayedChildrenRecentPlayedEntityId: ModelIDInput
   recentPlayedChildrenRecentPlayedOwner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelShareConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelShareConditionInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
   not: ModelShareConditionInput
   or: [ModelShareConditionInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelShareFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelShareFilterInput]
+  createdAt: ModelStringInput
   description: ModelStringInput
+  id: ModelIDInput
   not: ModelShareFilterInput
   or: [ModelShareFilterInput]
   title: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelSizeInput {
@@ -1010,10 +1129,13 @@ input ModelSubscriptionAssetFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionAssetFilterInput]
   assetType: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
+  id: ModelSubscriptionIDInput
   locator: ModelSubscriptionStringInput
   or: [ModelSubscriptionAssetFilterInput]
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionBooleanInput {
@@ -1024,32 +1146,60 @@ input ModelSubscriptionBooleanInput {
 input ModelSubscriptionCommentFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionCommentFilterInput]
+  commentRepliesId: ModelSubscriptionIDInput
   commentVisibility: ModelSubscriptionStringInput
   content: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
+  id: ModelSubscriptionIDInput
+  likesCount: ModelSubscriptionIntInput
   or: [ModelSubscriptionCommentFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
+}
+
+input ModelSubscriptionCommentLikeFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelSubscriptionCommentLikeFilterInput]
+  commentId: ModelSubscriptionIDInput
+  createdAt: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
+  or: [ModelSubscriptionCommentLikeFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
+  userProfileOwner: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionContentTagFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionContentTagFilterInput]
+  createdAt: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
   name: ModelSubscriptionStringInput
   or: [ModelSubscriptionContentTagFilterInput]
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionEntityContentTagFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionEntityContentTagFilterInput]
   contentTagId: ModelSubscriptionIDInput
+  createdAt: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
   id: ModelSubscriptionIDInput
   or: [ModelSubscriptionEntityContentTagFilterInput]
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionEntityFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionEntityFilterInput]
+  createdAt: ModelSubscriptionStringInput
   description: ModelSubscriptionStringInput
+  entityChildrenId: ModelSubscriptionIDInput
+  entityImagesId: ModelSubscriptionIDInput
+  entityParentId: ModelSubscriptionIDInput
+  entityShareContentId: ModelSubscriptionIDInput
   entityType: ModelSubscriptionStringInput
   entityVisibility: ModelSubscriptionStringInput
   id: ModelSubscriptionIDInput
@@ -1057,6 +1207,7 @@ input ModelSubscriptionEntityFilterInput {
   publishAt: ModelSubscriptionStringInput
   slugId: ModelSubscriptionStringInput
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
   validUntil: ModelSubscriptionStringInput
 }
 
@@ -1090,9 +1241,12 @@ input ModelSubscriptionIDInput {
 input ModelSubscriptionImageFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionImageFilterInput]
+  createdAt: ModelSubscriptionStringInput
   height: ModelSubscriptionIntInput
+  id: ModelSubscriptionIDInput
   imageType: ModelSubscriptionStringInput
   or: [ModelSubscriptionImageFilterInput]
+  updatedAt: ModelSubscriptionStringInput
   url: ModelSubscriptionStringInput
   width: ModelSubscriptionIntInput
 }
@@ -1113,28 +1267,42 @@ input ModelSubscriptionNoteFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionNoteFilterInput]
   content: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
   entityPosition: ModelSubscriptionIntInput
+  id: ModelSubscriptionIDInput
   or: [ModelSubscriptionNoteFilterInput]
+  owner: ModelStringInput
   parentReferenceId: ModelSubscriptionIDInput
   pinned: ModelSubscriptionBooleanInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionRecentPlayedFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionRecentPlayedFilterInput]
+  createdAt: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
+  id: ModelSubscriptionIDInput
   lastPlayedAt: ModelSubscriptionStringInput
   or: [ModelSubscriptionRecentPlayedFilterInput]
+  owner: ModelStringInput
   playbackPercentage: ModelSubscriptionFloatInput
+  recentPlayedChildrenRecentPlayedEntityId: ModelSubscriptionIDInput
+  recentPlayedChildrenRecentPlayedOwner: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionShareFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionShareFilterInput]
+  createdAt: ModelSubscriptionStringInput
   description: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
   or: [ModelSubscriptionShareFilterInput]
+  shareImagesId: ModelSubscriptionIDInput
   title: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionStringInput {
@@ -1155,28 +1323,38 @@ input ModelSubscriptionStringInput {
 input ModelSubscriptionUserProfileFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelSubscriptionUserProfileFilterInput]
+  createdAt: ModelSubscriptionStringInput
   displayName: ModelSubscriptionStringInput
+  id: ModelSubscriptionIDInput
   or: [ModelSubscriptionUserProfileFilterInput]
+  owner: ModelStringInput
   profilePic: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelUserProfileConditionInput {
   _deleted: ModelBooleanInput
   and: [ModelUserProfileConditionInput]
+  createdAt: ModelStringInput
   displayName: ModelStringInput
   not: ModelUserProfileConditionInput
   or: [ModelUserProfileConditionInput]
+  owner: ModelStringInput
   profilePic: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelUserProfileFilterInput {
   _deleted: ModelBooleanInput
   and: [ModelUserProfileFilterInput]
+  createdAt: ModelStringInput
   displayName: ModelStringInput
+  id: ModelIDInput
   not: ModelUserProfileFilterInput
   or: [ModelUserProfileFilterInput]
   owner: ModelStringInput
   profilePic: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input SearchableBooleanFilterInput {
@@ -1328,7 +1506,15 @@ input UpdateCommentInput {
   content: String
   entityId: ID
   id: ID!
+  likesCount: Int
   owner: String
+}
+
+input UpdateCommentLikeInput {
+  _version: Int
+  commentId: ID
+  id: ID!
+  userProfileOwner: String
 }
 
 input UpdateContentTagInput {

@@ -1,0 +1,22 @@
+mutation MutateCommentLikeCount(
+  $input: UpdateCommentInput!
+  $currentCommentLikes: Int!
+) {
+  updatedComment: updateComment(
+    input: $input
+    condition: { likesCount: { eq: $currentCommentLikes } }
+  ) {
+    author {
+      displayName
+      owner
+    }
+    commentRepliesId
+    likesCount
+    commentVisibility
+    content
+    id
+    createdAt
+    entityId
+    _version
+  }
+}

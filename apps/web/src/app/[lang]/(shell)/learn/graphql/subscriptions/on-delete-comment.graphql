@@ -1,6 +1,10 @@
 subscription onDeleteComment($entityId: ID!) {
   comment: onDeleteComment(filter: { entityId: { eq: $entityId } }) {
     id
-    owner
+    _deleted
+    _version
+    author {
+      owner
+    }
   }
 }
