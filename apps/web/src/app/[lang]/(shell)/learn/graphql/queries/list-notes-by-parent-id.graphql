@@ -1,5 +1,13 @@
 query ListNotesByParentId($entityId: ID!) {
-  notes: notesByParentReferenceId(parentReferenceId: $entityId) {
+  notes: notesByParentReferenceId(
+    parentReferenceId: $entityId,
+    filter: {
+      or: [
+        { _deleted: { eq: false }},
+        { _deleted: { attributeExists: false } }
+      ]
+    }
+  ) {
     items {
       id
       content
@@ -12,4 +20,4 @@ query ListNotesByParentId($entityId: ID!) {
       _version
     }
   }
-}
+} 

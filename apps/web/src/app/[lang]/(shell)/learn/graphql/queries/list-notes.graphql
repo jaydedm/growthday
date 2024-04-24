@@ -1,5 +1,13 @@
 query ListNotes($entityId: ID!) {
-  notes: notesByEntityId(entityId: $entityId) {
+  notes: notesByEntityId(
+    entityId: $entityId,
+    filter: {
+      or: [
+        { _deleted: { eq: false }},
+        { _deleted: { attributeExists: false } }
+      ]
+    }
+  ) {
     items {
       id
       content
