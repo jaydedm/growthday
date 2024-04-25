@@ -129,6 +129,7 @@ export function useUpdateNoteMutation(
               if (item && item.id === variables.input?.id) {
                 item.content = variables.input.content ?? '';
                 item.entityPosition = variables.input.entityPosition ?? 0;
+                item._version++;
               }
             });
           })
@@ -155,7 +156,6 @@ export function useDeleteNoteMutation(
     parentEntityId ? ListNotesByParentId : ListNotes,
     { entityId: parentEntityId || entityId }
   );
-
   return useGraphqlMutation(
     DeleteNote,
     { input: { id, _version } },
