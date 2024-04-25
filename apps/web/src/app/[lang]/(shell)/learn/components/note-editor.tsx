@@ -54,7 +54,7 @@ export function NoteEditor({
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(
+  const { mutateAsync: createNoteMutation} = useCreateNoteMutation(
     entityId,
     parentReferenceId
   );
@@ -221,10 +221,12 @@ export function NoteEditor({
               variant="text"
               onClick={() => {
                 const video = document.getElementsByTagName('video')[0];
-                const isPaused = video.paused;
-                if (!isPaused) video.pause();
-                video.currentTime = note?.entityPosition ?? 0;
-                if (!isPaused) video.play();
+                if (video) {
+                  const isPaused = video.paused;
+                  if (!isPaused) video.pause();
+                  video.currentTime = note?.entityPosition ?? 0;
+                  if (!isPaused) video.play();
+                }
               }}
             >
               <VideoCamIcon sx={{ mr: 1 }} />
