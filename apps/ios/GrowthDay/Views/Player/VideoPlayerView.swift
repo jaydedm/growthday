@@ -8,13 +8,13 @@ struct VideoPlayerView: View {
     @State var lastTap: Date?
     @State var isShowingDescription = false
     var YOffset: Double {
-        player.isMinimized ? 0 : 72
+        player.mode == .minimized ? 0 : 72
     }
     var width: CGFloat {
-        player.isMinimized ? 128 : UIScreen.main.bounds.width
+        player.mode == .minimized ? 128 : UIScreen.main.bounds.width
     }
     var height: CGFloat  {
-        player.isMinimized ? 72 : UIScreen.main.bounds.width * (9/16)
+        player.mode == .minimized ? 72 : UIScreen.main.bounds.width * (9/16)
     }
     
     var body: some View {
@@ -22,9 +22,9 @@ struct VideoPlayerView: View {
             HStack {
                 AVPlayerView()
                     .frame(width: width, height: height).onTapGesture { tapLocation in
-                        if (player.isMinimized) {
+                        if (player.mode == .minimized) {
                             withAnimation {
-                                player.isMinimized = false
+                                player.mode = .inline
                             }
                         } else {
                             let now = Date()
@@ -45,7 +45,7 @@ struct VideoPlayerView: View {
                     }
                 
                 // MiniPlayer Controls
-                if (player.isMinimized) {
+                if (player.mode == .minimized) {
                     VStack(alignment: .leading) {
                         if let title = player.currentItem?.title {
                             Text(title)
@@ -56,7 +56,7 @@ struct VideoPlayerView: View {
                         .padding([.top, .bottom], 20)
                         .onTapGesture {
                             withAnimation {
-                                player.isMinimized = false
+                                player.mode = .inline
                             }
                         }
                     Spacer()
@@ -69,8 +69,7 @@ struct VideoPlayerView: View {
                     }.padding([.trailing, .leading], 12)
                     Button(action: {
                         player.pause()
-                        player.isVisible = false
-                        player.isMinimized = false
+                        player.mode = .hidden
                     }) {
                         SwiftUI.Image(systemName: "xmark")
                             .resizable()
@@ -81,7 +80,7 @@ struct VideoPlayerView: View {
                 }
             }
             
-            if (!player.isMinimized) {
+            if (player.mode == .inline) {
                 HStack {
                     VStack(alignment: .leading) {
                         if let title = player.currentItem?.title {

@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld" : {
+
+    },
     "6 Digit-Code" : {
       "localizations" : {
         "en-GB" : {
@@ -1001,6 +1004,9 @@
         }
       }
     },
+    "Join us LIVE today!" : {
+
+    },
     "Journal" : {
       "localizations" : {
         "en-GB" : {
@@ -1763,6 +1769,7 @@
       }
     },
     "Sign Out" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

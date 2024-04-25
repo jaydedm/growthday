@@ -4,7 +4,7 @@ struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
     
     var body: some View {
-        if (!player.isVisible) { EmptyView() } else {
+        if (player.mode == .hidden) { EmptyView() } else {
             Spacer()
             
             VStack(alignment: .center) {
@@ -12,15 +12,15 @@ struct MediaPlayerView: View {
                 VideoPlayerView()
                 // @Todo allow scrollable content (notes & chat) to be passed through here...
                 
-                if (!player.isMinimized) {
+                if (player.mode == .inline) {
                     Spacer()
                 }
             }
             .zIndex(1000)
-            .frame(maxHeight: player.isMinimized ? 72 : .infinity)
+            .frame(maxHeight: player.mode == .minimized ? 72 : .infinity)
             .background(.backgroundSecondary)
             .clipped()
-            .offset(y: player.isMinimized ? -70 : 0)
+            .offset(y: player.mode == .minimized ? -70 : 0)
             .transition(.asymmetric(insertion: .push(from: .bottom), removal: .push(from: .top)))
         }
     }
@@ -30,9 +30,9 @@ struct PlayerTopNavigation: View {
     @Environment(MediaPlayerModel.self) private var player
     
     var body: some View {
-        if (player.isMinimized) { EmptyView() } else {
+        if (player.mode == .minimized) { EmptyView() } else {
             HStack {
-                Button(action: { withAnimation { player.isMinimized = true } }) {
+                Button(action: { withAnimation { player.mode = .minimized } }) {
                     SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                 }.padding(.trailing, 8)
                 
@@ -41,8 +41,7 @@ struct PlayerTopNavigation: View {
                 Button(action: {
                     withAnimation {
                         player.pause()
-                        player.isVisible = false
-                        player.isMinimized = false
+                        player.mode = .hidden
                     }
                 }) {
                     SwiftUI.Image(systemName: "xmark").tint(.iconPrimary)

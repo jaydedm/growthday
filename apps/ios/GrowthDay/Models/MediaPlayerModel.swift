@@ -4,9 +4,8 @@ import AVKit
 @Observable class MediaPlayerModel {
     var AVPlayerInstance = AVQueuePlayer()
     var currentItem: CurrentItem?
-    var isVisible = false
     var isPlaying = false
-    var isMinimized = false
+    var mode: PlayerMode = .hidden
     var playbackSpeed: Float = 1.0
     var currentPosition = "00:00"
     var orientation: UIDeviceOrientation = UIDevice.current.orientation
@@ -15,6 +14,9 @@ import AVKit
     
     init() {
         addCurrentItemObserver()
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback)
+        } catch {}
     }
     
     deinit {
@@ -81,23 +83,13 @@ import AVKit
         }
     }
     
-    func add(_ playerItem: AVPlayerItem?) {
-        if playerItem == nil { return }
-        AVPlayerInstance.removeAllItems()
-        AVPlayerInstance.insert(playerItem!, after: nil)
-        self.play()
-        self.isMinimized = false
-        self.isVisible = true
-    }
-    
-    func add(_ playerItems: [AVPlayerItem?]) {
+    func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .inline, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
             AVPlayerInstance.removeAllItems()            
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
-            self.play()
-            self.isMinimized = false
-            self.isVisible = true
+            if autoPlay { self.play() }
+            self.mode = playerMode
         }
     }
     
@@ -138,4 +130,11 @@ import AVKit
             } catch {}
         }
     }
+}
+
+enum PlayerMode {
+    case inline
+    case minimized
+    case fullscreen
+    case hidden
 }

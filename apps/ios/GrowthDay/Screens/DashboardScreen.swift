@@ -3,19 +3,8 @@ import SwiftUI
 struct DashboardScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(HomeNavigation.self) private var homeNavigation
+    @State var dashboardScreenModel = DashboardScreenModel()
     
-    func signOut() {
-        Analytics.track(event: Click(
-            id: Identifiers.Screens.Dashboard.signOutButton,
-            type: .button,
-            name: "Sign Out"
-        ))
-        
-        Task {
-            await authSession.signOut()
-            Analytics.reset()
-        }
-    }
     
     func handleSearchNavigation() {
         Analytics.track(event: Click(id: "search", type: .button, parentId: "top-nav", name: "Search"))
@@ -23,20 +12,22 @@ struct DashboardScreen: View {
     }
     
     var body: some View {
-        VStack {
-            Text(authSession.userId ?? "")
-                .accessibilityIdentifier(Identifiers.Screens.Dashboard.userIdText)
-            
-            Button("Sign Out", action: signOut)
-                .accessibilityIdentifier(Identifiers.Screens.Dashboard.signOutButton)
-        }.toolbar {
+        ScrollView {
+            Spacer(minLength: 12)
+            if let dailyFire = dashboardScreenModel.dailyFire {
+                DailyFirePlayer(dailyFire: dailyFire)
+                    .padding([.leading, .trailing], 12)
+            }
+            Spacer()
+        }
+        .background(.neutral100)
+        .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: { homeNavigation.navigate(.profile) }) {
                     HStack {
                         Image(systemName: "person.crop.circle")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(height: 32)
+                            .fontWeight(.light)
+                            .frame(width: 24, height: 24)
                         Text("Hello, Striver!")
                     }
                 }
@@ -49,26 +40,26 @@ struct DashboardScreen: View {
                         Image("BrendonAI")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(height: 26)
+                            .frame(height: 24)
                     }
                     .foregroundColor(Color.gray)
                     Button(action: { homeNavigation.navigate(.notifications) }) {
                         Image(systemName: "bell")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(height: 24)
+                            .fontWeight(.light)
+                            .frame(width: 24, height: 24)
                     }
                     .foregroundColor(Color.gray)
                     Button(action: handleSearchNavigation) {
                         Image(systemName: "magnifyingglass")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(height: 24)
+                            .fontWeight(.light)
+                            .frame(width: 24, height: 24)
                     }
                     .foregroundColor(Color.gray)
                 }
             }
         }
+        .toolbarBackground(.neutral50, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 

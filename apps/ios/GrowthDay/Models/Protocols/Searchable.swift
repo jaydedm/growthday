@@ -11,6 +11,10 @@ protocol Searchable: Codable {
     var children: SearchableResponse? { get }
 }
 
+struct SearchEntitiesResponse: Codable {
+    var searchEntities: SearchableResponse
+}
+
 struct SearchableResponse: Codable {
     var nextToken: String?
     var items: [Searchable]

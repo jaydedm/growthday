@@ -29,13 +29,24 @@ struct DailyFire: Searchable, Playable {
         children = searchable.children
     }
     
+    init(id: String, slugId: String?, title: String, description: String?, entityType: EntityType?, images: ImageResponse?, playbackContents: PlaybackContentsResponse?, children: SearchableResponse?) {
+        self.id = id
+        self.slugId = slugId
+        self.title = title
+        self.description = description
+        self.entityType = entityType
+        self.images = images
+        self.playbackContents = playbackContents
+        self.children = children
+    }
+    
     var AVPlayerItems: [AVPlayerItem?] {
         return [self.asAVPlayerItem()].compactMap {$0}
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {
         guard let locator = playbackContents?.items.first?.locator,
-              let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
+              let itemUrl = URL(string: locator) else {
             return nil
         }
         let playerItem = AVPlayerItem(url: itemUrl)
