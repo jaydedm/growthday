@@ -128,6 +128,7 @@ export class ReplayHandler extends SyncHandler {
       id: `replay#${entry.id}`,
       slugId: entry.nameUid,
       title: entry.name,
+      order: entry.order || 0,
       description: nhm.translate(entry.description || ""),
       entityType: EntityType.REPLAY,
       entityVisibility: entry.retired

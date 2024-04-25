@@ -3,3 +3,4 @@ node_modules
 .idea
 .vscode
 amplifyconfiguration.json
+__generated__

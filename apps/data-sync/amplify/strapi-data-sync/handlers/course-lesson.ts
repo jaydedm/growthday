@@ -119,6 +119,7 @@ export class CourseLessonHandler extends SyncHandler {
       id: `course_lesson#${entry.id}`,
       slugId: entry.titleUid,
       title: entry.title,
+      order: entry.order || 0,
       description: nhm.translate(entry.description || ""),
       entityType: EntityType.COURSE_LESSON,
       entityVisibility: EntityVisibility.PUBLIC,

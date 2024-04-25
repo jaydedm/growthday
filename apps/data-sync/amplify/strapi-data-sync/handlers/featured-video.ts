@@ -34,6 +34,7 @@ export class FeaturedVideoHandler extends SyncHandler {
       slugId: slugify(entry.title),
       entityType: EntityType.FEATURED_VIDEO,
       title: entry.title,
+      order: entry.order || 0,
       description: nhm.translate(entry.description || ""),
       publishAt: entry.publish_at,
       entityVisibility: EntityVisibility.PUBLIC,

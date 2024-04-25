@@ -33,6 +33,9 @@ type Mutation {
   createUserProfile(input: CreateUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
   updateUserProfile(input: UpdateUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
   deleteUserProfile(input: DeleteUserProfileInput!, condition: ModelUserProfileConditionInput): UserProfile @aws_iam @aws_cognito_user_pools
+  createCommentLike(input: CreateCommentLikeInput!, condition: ModelCommentLikeConditionInput): CommentLike @aws_iam @aws_cognito_user_pools
+  updateCommentLike(input: UpdateCommentLikeInput!, condition: ModelCommentLikeConditionInput): CommentLike @aws_iam @aws_cognito_user_pools
+  deleteCommentLike(input: DeleteCommentLikeInput!, condition: ModelCommentLikeConditionInput): CommentLike @aws_iam @aws_cognito_user_pools
   createEntityContentTag(input: CreateEntityContentTagInput!, condition: ModelEntityContentTagConditionInput): EntityContentTag @aws_iam @aws_cognito_user_pools
   updateEntityContentTag(input: UpdateEntityContentTagInput!, condition: ModelEntityContentTagConditionInput): EntityContentTag @aws_iam @aws_cognito_user_pools
   deleteEntityContentTag(input: DeleteEntityContentTagInput!, condition: ModelEntityContentTagConditionInput): EntityContentTag @aws_iam @aws_cognito_user_pools
@@ -62,6 +65,8 @@ enum AssetType {
 
 type Comment @aws_api_key @aws_iam @aws_cognito_user_pools {
   content: String!
+  likesCount: Int
+  likes(filter: ModelCommentLikeFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelCommentLikeConnection
   owner: String
   author: UserProfile
   replies(filter: ModelCommentFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelCommentConnection
@@ -108,6 +113,7 @@ type Entity @aws_api_key @aws_iam @aws_cognito_user_pools {
   tags(filter: ModelEntityContentTagFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelEntityContentTagConnection
   children(filter: ModelEntityFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelEntityConnection
   parent(filter: ModelEntityFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelEntityConnection
+  order: Int!
   createdAt: AWSDateTime!
   updatedAt: AWSDateTime!
   _version: Int!
@@ -222,7 +228,7 @@ type Query {
   getEntity(id: ID!): Entity @aws_api_key @aws_iam @aws_cognito_user_pools
   listEntities(filter: ModelEntityFilterInput, limit: Int, nextToken: String): ModelEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   syncEntities(filter: ModelEntityFilterInput, limit: Int, nextToken: String, lastSync: AWSTimestamp): ModelEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools
-  entitiesBySlugId(slugId: String!, sortDirection: ModelSortDirection, filter: ModelEntityFilterInput, limit: Int, nextToken: String): ModelEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  entitiesBySlugIdAndOrder(slugId: String!, order: ModelIntKeyConditionInput, sortDirection: ModelSortDirection, filter: ModelEntityFilterInput, limit: Int, nextToken: String): ModelEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   searchEntities(filter: SearchableEntityFilterInput, sort: [SearchableEntitySortInput], limit: Int, nextToken: String, from: Int, aggregates: [SearchableEntityAggregationInput]): SearchableEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   getImage(id: ID!): Image @aws_api_key @aws_iam @aws_cognito_user_pools
   listImages(filter: ModelImageFilterInput, limit: Int, nextToken: String): ModelImageConnection @aws_api_key @aws_iam @aws_cognito_user_pools
@@ -243,6 +249,11 @@ type Query {
   getUserProfile(owner: String!): UserProfile @aws_api_key @aws_iam @aws_cognito_user_pools
   listUserProfiles(owner: String, filter: ModelUserProfileFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelUserProfileConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   syncUserProfiles(filter: ModelUserProfileFilterInput, limit: Int, nextToken: String, lastSync: AWSTimestamp): ModelUserProfileConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  getCommentLike(id: ID!): CommentLike @aws_api_key @aws_iam @aws_cognito_user_pools
+  listCommentLikes(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String): ModelCommentLikeConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  syncCommentLikes(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, lastSync: AWSTimestamp): ModelCommentLikeConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  commentLikesByCommentId(commentId: ID!, sortDirection: ModelSortDirection, filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String): ModelCommentLikeConnection @aws_api_key @aws_iam @aws_cognito_user_pools
+  commentLikesByUserProfileOwner(userProfileOwner: String!, sortDirection: ModelSortDirection, filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String): ModelCommentLikeConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   getEntityContentTag(id: ID!): EntityContentTag @aws_api_key @aws_iam @aws_cognito_user_pools
   listEntityContentTags(filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String): ModelEntityContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
   syncEntityContentTags(filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String, lastSync: AWSTimestamp): ModelEntityContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools
@@ -262,8 +273,8 @@ type RecentPlayed @aws_iam @aws_cognito_user_pools {
   _version: Int!
   _deleted: Boolean
   _lastChangedAt: AWSTimestamp!
-  recentPlayedChildrenRecentPlayedOwner: String!
-  recentPlayedChildrenRecentPlayedEntityId: ID!
+  recentPlayedChildrenRecentPlayedOwner: String
+  recentPlayedChildrenRecentPlayedEntityId: ID
 }
 
 type Share @aws_api_key @aws_iam @aws_cognito_user_pools {
@@ -283,6 +294,7 @@ type UserProfile @aws_api_key @aws_iam @aws_cognito_user_pools {
   displayName: String!
   profilePic: AWSURL
   socialMediaLinks: SocialMediaLinks
+  commentLikes(filter: ModelCommentLikeFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelCommentLikeConnection
   createdAt: AWSDateTime!
   updatedAt: AWSDateTime!
   _version: Int!
@@ -328,6 +340,20 @@ type SearchableNoteConnection @aws_iam @aws_cognito_user_pools {
   nextToken: String
   total: Int
   aggregateItems: [SearchableAggregateResult]!
+}
+
+type CommentLike @aws_api_key @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  commentId: ID!
+  userProfileOwner: String!
+  comment: Comment!
+  userProfile: UserProfile!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  _version: Int!
+  _deleted: Boolean
+  _lastChangedAt: AWSTimestamp!
+  owner: String
 }
 
 type EntityContentTag @aws_api_key @aws_iam @aws_cognito_user_pools {
@@ -587,6 +613,9 @@ type Subscription {
   onCreateUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["createUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
   onUpdateUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["updateUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
   onDeleteUserProfile(filter: ModelSubscriptionUserProfileFilterInput, owner: String): UserProfile @aws_subscribe(mutations: ["deleteUserProfile"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onCreateCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_subscribe(mutations: ["createCommentLike"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onUpdateCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_subscribe(mutations: ["updateCommentLike"]) @aws_api_key @aws_iam @aws_cognito_user_pools
+  onDeleteCommentLike(filter: ModelSubscriptionCommentLikeFilterInput, owner: String): CommentLike @aws_subscribe(mutations: ["deleteCommentLike"]) @aws_api_key @aws_iam @aws_cognito_user_pools
   onCreateEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_subscribe(mutations: ["createEntityContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
   onUpdateEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_subscribe(mutations: ["updateEntityContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
   onDeleteEntityContentTag(filter: ModelSubscriptionEntityContentTagFilterInput): EntityContentTag @aws_subscribe(mutations: ["deleteEntityContentTag"]) @aws_api_key @aws_iam @aws_cognito_user_pools
@@ -605,6 +634,7 @@ input ModelCommentVisibilityInput {
 
 input ModelCommentFilterInput {
   content: ModelStringInput
+  likesCount: ModelIntInput
   owner: ModelStringInput
   commentVisibility: ModelCommentVisibilityInput
   entityId: ModelIDInput
@@ -617,6 +647,7 @@ input ModelCommentFilterInput {
 
 input ModelCommentConditionInput {
   content: ModelStringInput
+  likesCount: ModelIntInput
   owner: ModelStringInput
   commentVisibility: ModelCommentVisibilityInput
   entityId: ModelIDInput
@@ -629,6 +660,7 @@ input ModelCommentConditionInput {
 
 input CreateCommentInput {
   content: String!
+  likesCount: Int
   owner: String
   commentVisibility: CommentVisibility!
   entityId: ID
@@ -639,6 +671,7 @@ input CreateCommentInput {
 
 input UpdateCommentInput {
   content: String
+  likesCount: Int
   owner: String
   commentVisibility: CommentVisibility
   entityId: ID
@@ -654,6 +687,7 @@ input DeleteCommentInput {
 
 input ModelSubscriptionCommentFilterInput {
   content: ModelSubscriptionStringInput
+  likesCount: ModelSubscriptionIntInput
   commentVisibility: ModelSubscriptionStringInput
   entityId: ModelSubscriptionIDInput
   and: [ModelSubscriptionCommentFilterInput]
@@ -732,6 +766,7 @@ input ModelEntityFilterInput {
   publishAt: ModelStringInput
   validUntil: ModelStringInput
   entityVisibility: ModelEntityVisibilityInput
+  order: ModelIntInput
   and: [ModelEntityFilterInput]
   or: [ModelEntityFilterInput]
   not: ModelEntityFilterInput
@@ -749,6 +784,7 @@ input ModelEntityConditionInput {
   publishAt: ModelStringInput
   validUntil: ModelStringInput
   entityVisibility: ModelEntityVisibilityInput
+  order: ModelIntInput
   and: [ModelEntityConditionInput]
   or: [ModelEntityConditionInput]
   not: ModelEntityConditionInput
@@ -767,6 +803,7 @@ input CreateEntityInput {
   publishAt: AWSDate
   validUntil: AWSDate
   entityVisibility: EntityVisibility!
+  order: Int!
   _version: Int
   entityChildrenId: ID
   entityParentId: ID
@@ -782,6 +819,7 @@ input UpdateEntityInput {
   publishAt: AWSDate
   validUntil: AWSDate
   entityVisibility: EntityVisibility
+  order: Int
   _version: Int
   entityChildrenId: ID
   entityParentId: ID
@@ -802,6 +840,7 @@ input ModelSubscriptionEntityFilterInput {
   publishAt: ModelSubscriptionStringInput
   validUntil: ModelSubscriptionStringInput
   entityVisibility: ModelSubscriptionStringInput
+  order: ModelSubscriptionIntInput
   and: [ModelSubscriptionEntityFilterInput]
   or: [ModelSubscriptionEntityFilterInput]
   _deleted: ModelBooleanInput
@@ -987,8 +1026,8 @@ input CreateRecentPlayedInput {
   lastPlayedAt: AWSDateTime!
   playbackPercentage: Float
   _version: Int
-  recentPlayedChildrenRecentPlayedOwner: String!
-  recentPlayedChildrenRecentPlayedEntityId: ID!
+  recentPlayedChildrenRecentPlayedOwner: String
+  recentPlayedChildrenRecentPlayedEntityId: ID
 }
 
 input UpdateRecentPlayedInput {
@@ -1127,6 +1166,59 @@ input ModelSubscriptionUserProfileFilterInput {
   _deleted: ModelBooleanInput
 }
 
+type ModelCommentLikeConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
+  items: [CommentLike]!
+  nextToken: String
+  startedAt: AWSTimestamp
+}
+
+input ModelCommentLikeFilterInput {
+  id: ModelIDInput
+  commentId: ModelIDInput
+  userProfileOwner: ModelStringInput
+  and: [ModelCommentLikeFilterInput]
+  or: [ModelCommentLikeFilterInput]
+  not: ModelCommentLikeFilterInput
+  _deleted: ModelBooleanInput
+}
+
+input ModelCommentLikeConditionInput {
+  commentId: ModelIDInput
+  userProfileOwner: ModelStringInput
+  and: [ModelCommentLikeConditionInput]
+  or: [ModelCommentLikeConditionInput]
+  not: ModelCommentLikeConditionInput
+  _deleted: ModelBooleanInput
+}
+
+input CreateCommentLikeInput {
+  id: ID
+  commentId: ID!
+  userProfileOwner: String!
+  _version: Int
+}
+
+input UpdateCommentLikeInput {
+  id: ID!
+  commentId: ID
+  userProfileOwner: String
+  _version: Int
+}
+
+input DeleteCommentLikeInput {
+  id: ID!
+  _version: Int
+}
+
+input ModelSubscriptionCommentLikeFilterInput {
+  id: ModelSubscriptionIDInput
+  commentId: ModelSubscriptionIDInput
+  userProfileOwner: ModelSubscriptionStringInput
+  and: [ModelSubscriptionCommentLikeFilterInput]
+  or: [ModelSubscriptionCommentLikeFilterInput]
+  _deleted: ModelBooleanInput
+}
+
 type ModelEntityContentTagConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
   items: [EntityContentTag]!
   nextToken: String
@@ -1188,6 +1280,15 @@ input ModelIDKeyConditionInput {
   gt: ID
   between: [ID]
   beginsWith: ID
+}
+
+input ModelIntKeyConditionInput {
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
 }
 
 input ModelStringKeyConditionInput {
@@ -1266,6 +1367,7 @@ input SearchableEntityFilterInput {
   description: SearchableStringFilterInput
   publishAt: SearchableStringFilterInput
   validUntil: SearchableStringFilterInput
+  order: SearchableIntFilterInput
   createdAt: SearchableStringFilterInput
   updatedAt: SearchableStringFilterInput
   _version: SearchableIntFilterInput
@@ -1293,6 +1395,7 @@ enum SearchableEntitySortableFields {
   description
   publishAt
   validUntil
+  order
   createdAt
   updatedAt
   _version
@@ -1325,6 +1428,7 @@ enum SearchableEntityAggregateField {
   publishAt
   validUntil
   entityVisibility
+  order
   createdAt
   updatedAt
   _version

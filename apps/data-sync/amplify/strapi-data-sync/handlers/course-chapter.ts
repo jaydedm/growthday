@@ -26,6 +26,7 @@ export class CourseChapterHandler extends SyncHandler {
       id: `course_chapter#${entry.id}`,
       slugId: slugify(entry.name),
       title: entry.name,
+      order: entry.order || 0,
       description: nhm.translate(entry.description || ""),
       entityType: EntityType.COURSE_CHAPTER,
       entityVisibility: EntityVisibility.PUBLIC,

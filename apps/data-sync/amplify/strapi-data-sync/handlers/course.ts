@@ -86,15 +86,11 @@ export class CourseHandler extends SyncHandler {
 
     const transformedEntry = {
       ...course,
-      chapters: Object.values(chapters)
-        .map((chapter) => ({
-          ...chapter,
-          lessons: Object.values(chapter.lessons).sort(
-            (a1: any, b1: any) => a1.order - b1.order,
-          ),
-        }))
-        .sort((a2, b2) => a2.order - b2.order),
-      lessons: Object.values(lessons).sort((a3, b3) => a3.order - b3.order),
+      chapters: Object.values(chapters).map((chapter) => ({
+        ...chapter,
+        lessons: Object.values(chapter.lessons),
+      })),
+      lessons: Object.values(lessons),
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
@@ -109,6 +105,7 @@ export class CourseHandler extends SyncHandler {
       id: `course#${entry.id}`,
       slugId: entry.titleUid,
       title: entry.title,
+      order: entry.order || 0,
       description: nhm.translate(entry.description || ""),
       entityType: EntityType.COURSE,
       entityVisibility: EntityVisibility.PUBLIC,

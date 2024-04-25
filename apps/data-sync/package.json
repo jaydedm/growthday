@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "npm run codegen",
     "sandbox": "npx tsx tools/sandbox.ts",
     "test": "jest",
     "generate-schema": "npx tsx tools/generate-schema.ts",

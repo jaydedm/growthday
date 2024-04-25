@@ -59,6 +59,7 @@ export class DailyFireHandler extends SyncHandler {
       slugId: slugify(entry.title),
       entityType: EntityType.DAILYFIRE,
       title: entry.title,
+      order: entry.order || 0,
       description: nhm.translate(entry.subTitle || ""),
       publishAt: entry.publish_at,
       entityVisibility: EntityVisibility.PUBLIC,

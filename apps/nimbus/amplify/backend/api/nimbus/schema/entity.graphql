@@ -11,7 +11,7 @@ type Entity
   ) {
   id: ID!
   entityType: EntityType!
-  slugId: String! @index
+  slugId: String! @index(sortKeyFields: ["order"])
   title: String!
   description: String
   publishAt: AWSDate
@@ -23,6 +23,7 @@ type Entity
   tags: [ContentTag] @manyToMany(relationName: "EntityContentTag")
   children: [Entity] @hasMany
   parent: [Entity] @hasMany
+  order: Int!
 }
 
 enum EntityType {
