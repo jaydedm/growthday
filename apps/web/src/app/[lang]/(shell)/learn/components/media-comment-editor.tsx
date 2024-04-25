@@ -131,7 +131,11 @@ export function CommentsEditor({
             paddingBottom: '8px',
           }}
         >
-          <OrangeButton loading={commentIsCreating} onClick={submitComment}>
+          <OrangeButton
+            loading={commentIsCreating}
+            onClick={submitComment}
+            disabled={!userProfileId}
+          >
             <Trans id="media-comment.comment">Comment</Trans>
           </OrangeButton>
         </Box>

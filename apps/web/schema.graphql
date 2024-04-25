@@ -27,7 +27,7 @@ type Comment @aws_api_key @aws_cognito_user_pools @aws_iam {
   commentRepliesId: ID
   commentVisibility: CommentVisibility!
   content: String!
-  createdAt: AWSDateTime!
+  createdAt: String!
   entity: Entity
   entityId: ID
   id: ID!
@@ -247,7 +247,7 @@ type Query {
   assetsByEntityId(entityId: ID!, filter: ModelAssetFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelAssetConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   commentLikesByCommentId(commentId: ID!, filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   commentLikesByUserProfileOwner(filter: ModelCommentLikeFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection, userProfileOwner: String!): ModelCommentLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
-  commentsByEntityId(entityId: ID!, filter: ModelCommentFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  commentsByEntityIdAndCreatedAt(createdAt: ModelStringKeyConditionInput, entityId: ID!, filter: ModelCommentFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entitiesBySlugId(filter: ModelEntityFilterInput, limit: Int, nextToken: String, slugId: String!, sortDirection: ModelSortDirection): ModelEntityConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entityContentTagsByContentTagId(contentTagId: ID!, filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelEntityContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   entityContentTagsByEntityId(entityId: ID!, filter: ModelEntityContentTagFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelEntityContentTagConnection @aws_api_key @aws_cognito_user_pools @aws_iam
@@ -577,6 +577,7 @@ input CreateCommentInput {
   commentRepliesId: ID
   commentVisibility: CommentVisibility!
   content: String!
+  createdAt: String
   entityId: ID
   id: ID
   likesCount: Int
@@ -1504,6 +1505,7 @@ input UpdateCommentInput {
   commentRepliesId: ID
   commentVisibility: CommentVisibility
   content: String
+  createdAt: String
   entityId: ID
   id: ID!
   likesCount: Int

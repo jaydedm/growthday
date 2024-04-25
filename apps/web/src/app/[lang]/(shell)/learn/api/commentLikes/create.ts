@@ -1,7 +1,11 @@
 'use client';
 
 import { createQueryKey } from '@/utils/create-query-key';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import {
   ListComments,
   ListCommentsQuery,
@@ -12,6 +16,8 @@ import dottie from 'dottie';
 import { v4 } from 'uuid';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { MutateCommentLikeCount } from '../../graphql/mutations/mutate-comment-like-count.generated';
+
+type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
 
 export function useCreateCommentLikeMutation(
   entityId: string,
@@ -45,7 +51,11 @@ export function useCreateCommentLikeMutation(
         },
       });
 
-      if (!commentData.data.updatedComment) return;
+      if (!commentData?.data?.updatedComment) {
+        throw new Error(
+          `Failed to increment comment like count on comment ${variables.commentId}`
+        );
+      }
 
       const likesData = await graphqlClient.graphql({
         query: CreateCommentLike,
@@ -58,6 +68,12 @@ export function useCreateCommentLikeMutation(
         },
       });
 
+      if (!likesData?.data?.createCommentLike) {
+        throw new Error(
+          `Failed to create comment like on comment ${variables.commentId}`
+        );
+      }
+
       return {
         newCommentLikeCount: newLikesCount,
         newCommentLikeId: likesData.data.createCommentLike.id,
@@ -66,8 +82,8 @@ export function useCreateCommentLikeMutation(
     },
 
     onMutate: (variables) => {
-      const previousComments =
-        queryClient.getQueryData<ListCommentsQuery>(queryKey);
+      const previousCommentData =
+        queryClient.getQueryData<QueryDataType>(queryKey);
 
       const newCommentLike = {
         id: v4(),
@@ -76,17 +92,19 @@ export function useCreateCommentLikeMutation(
         _version: 2,
       };
 
-      queryClient.setQueryData<ListCommentsQuery>(
-        queryKey,
-        getNewCommentLikes(
-          previousComments,
-          newCommentLike,
-          (variables.currentCommentLikes ?? 0) + 1,
-          (variables._version ?? 0) + 1
-        )
+      const comments = getNewCommentLikes(
+        previousCommentData?.pages[0],
+        newCommentLike,
+        (variables.currentCommentLikes ?? 0) + 1,
+        (variables._version ?? 0) + 1
       );
 
-      return { previousComments };
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: previousCommentData?.pageParams!,
+        pages: [comments].concat(previousCommentData?.pages.slice(1) ?? []),
+      });
+
+      return { previousCommentData };
     },
     onError: (error, variables, context) => {
       const e = error as { errors?: Array<{ errorType: string }> };
@@ -99,9 +117,9 @@ export function useCreateCommentLikeMutation(
         );
       }
 
-      queryClient.setQueryData<ListCommentsQuery>(
+      queryClient.setQueryData<QueryDataType>(
         queryKey,
-        context?.previousComments
+        context?.previousCommentData
       );
     },
     onSuccess: (data, variables, context) => {
@@ -114,15 +132,19 @@ export function useCreateCommentLikeMutation(
         _version: variables._version,
       };
 
-      queryClient.setQueryData<ListCommentsQuery>(
-        queryKey,
-        getNewCommentLikes(
-          context.previousComments,
-          newCommentLike,
-          data.newCommentLikeCount,
-          data.newCommentVersion
-        )
+      const comments = getNewCommentLikes(
+        context.previousCommentData?.pages[0],
+        newCommentLike,
+        data.newCommentLikeCount,
+        data.newCommentVersion
       );
+
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: context.previousCommentData?.pageParams!,
+        pages: [comments].concat(
+          context.previousCommentData?.pages.slice(1) ?? []
+        ),
+      });
     },
   });
 }

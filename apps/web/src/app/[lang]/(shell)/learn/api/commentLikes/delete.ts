@@ -1,7 +1,11 @@
 'use client';
 
 import { createQueryKey } from '@/utils/create-query-key';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import {
   ListComments,
   ListCommentsQuery,
@@ -10,6 +14,8 @@ import { produce } from 'immer';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { MutateCommentLikeCount } from '../../graphql/mutations/mutate-comment-like-count.generated';
 import { DeleteCommentLike } from '../../graphql/mutations/delete-comment-like.generated';
+
+type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
 
 export function useDeleteCommentLikeMutation(
   entityId: string,
@@ -46,7 +52,11 @@ export function useDeleteCommentLikeMutation(
         },
       });
 
-      if (!commentData.data.updatedComment) return;
+      if (!commentData?.data?.updatedComment) {
+        throw new Error(
+          `Failed to decrement comment like count on comment ${variables.commentId}`
+        );
+      }
 
       const likesData = await graphqlClient.graphql({
         query: DeleteCommentLike,
@@ -58,6 +68,12 @@ export function useDeleteCommentLikeMutation(
         },
       });
 
+      if (!likesData?.data?.deletedCommentLike) {
+        throw new Error(
+          `Failed to delete comment like ${variables.commentLikeId} on comment ${variables.commentId}`
+        );
+      }
+
       return {
         newCommentLikeCount: commentData.data.updatedComment.likesCount,
         deletedCommentLikeId: likesData.data.deletedCommentLike.id,
@@ -66,19 +82,21 @@ export function useDeleteCommentLikeMutation(
     },
 
     onMutate: (variables) => {
-      const previousComments =
-        queryClient.getQueryData<ListCommentsQuery>(queryKey);
+      const previousCommentData =
+        queryClient.getQueryData<QueryDataType>(queryKey);
 
-      queryClient.setQueryData<ListCommentsQuery>(
-        queryKey,
-        getFreshCommentLikes(
-          previousComments,
-          variables.commentLikeId,
-          (variables.commentVersion ?? 0) + 1
-        )
-      );
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: previousCommentData?.pageParams!,
+        pages: previousCommentData?.pages.map((page) =>
+          getFreshCommentLikes(
+            page,
+            variables.commentLikeId,
+            (variables.commentVersion ?? 0) + 1
+          )
+        )!,
+      });
 
-      return { previousComments };
+      return { previousCommentData };
     },
     onError: (error, variables, context) => {
       const e = error as { errors?: Array<{ errorType: string }> };
@@ -91,9 +109,9 @@ export function useDeleteCommentLikeMutation(
         );
       }
 
-      queryClient.setQueryData<ListCommentsQuery>(
+      queryClient.setQueryData<QueryDataType>(
         queryKey,
-        context?.previousComments
+        context?.previousCommentData
       );
     },
   });

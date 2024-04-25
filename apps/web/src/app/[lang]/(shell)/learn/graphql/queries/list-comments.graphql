@@ -1,6 +1,12 @@
-query ListComments($entityId: ID!, $userProfileOwner: String = "") {
-  comments: commentsByEntityId(
+query ListComments(
+  $entityId: ID!
+  $userProfileOwner: String = ""
+  $nextToken: String
+) {
+  comments: commentsByEntityIdAndCreatedAt(
     entityId: $entityId
+    sortDirection: DESC
+    nextToken: $nextToken
     filter: {
       and: [
         { commentRepliesId: { attributeExists: false } }
@@ -13,6 +19,7 @@ query ListComments($entityId: ID!, $userProfileOwner: String = "") {
       ]
     }
   ) {
+    nextToken
     items {
       ...CommentFields
       replies(

@@ -14,6 +14,7 @@ type Comment
     @auth(
       rules: [
         { allow: private, provider: iam }
+        { allow: owner }
         { allow: groups, groups: ["content"] }
         { allow: private }
         { allow: public, operations: [read] }
@@ -35,7 +36,8 @@ type Comment
   replies: [Comment] @hasMany
   commentVisibility: CommentVisibility! @default(value: "VISIBLE")
   entity: Entity @hasOne(fields: ["entityId"])
-  entityId: ID @index
+  entityId: ID @index(sortKeyFields: ["createdAt"])
+  createdAt: AWSDateTime!
 }
 
 enum CommentVisibility {

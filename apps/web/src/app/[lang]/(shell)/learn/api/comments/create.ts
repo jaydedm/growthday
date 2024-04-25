@@ -4,7 +4,7 @@ import { authStore } from '@/stores/auth-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { createQueryKey } from '@/utils/create-query-key';
 import { useGraphqlMutation } from '@/utils/react-query-client';
-import { useQueryClient } from '@tanstack/react-query';
+import { InfiniteData, useQueryClient } from '@tanstack/react-query';
 import dottie from 'dottie';
 import { produce } from 'immer';
 import { useEffect } from 'react';
@@ -17,6 +17,8 @@ import { OnCreateComment } from '../../graphql/subscriptions/on-create-comment.g
 import { ListCommentItem } from '../../types';
 import { CreateComment } from '../../graphql/mutations/create-comment.generated';
 import { CreateCommentInput } from '@/API';
+
+type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
 
 export function useCreateCommentMutation(
   entityId: string,
@@ -31,8 +33,8 @@ export function useCreateCommentMutation(
     { input: { entityId, owner } as CreateCommentInput },
     {
       onMutate: (variables) => {
-        const previousComments =
-          queryClient.getQueryData<ListCommentsQuery>(queryKey);
+        const previousCommentData =
+          queryClient.getQueryData<QueryDataType>(queryKey);
 
         const newComment: ListCommentItem = {
           ...variables.input!,
@@ -41,26 +43,43 @@ export function useCreateCommentMutation(
           _version: (variables.input?._version ?? 0) + 1,
         };
 
-        queryClient.setQueryData<ListCommentsQuery>(
-          queryKey,
-          getNewComments(previousComments, newComment)
+        const newComments = getNewComments(
+          previousCommentData?.pages[0],
+          newComment
         );
 
-        return { previousComments };
+        queryClient.setQueryData<QueryDataType>(queryKey, {
+          pageParams: previousCommentData?.pageParams!,
+          pages: [newComments].concat(
+            previousCommentData?.pages.slice(1) || []
+          ),
+        });
+
+        return { previousCommentData };
       },
       onError: (error, newComment, context) => {
         console.error('Error creating comment: ', error, newComment);
-        queryClient.setQueryData(queryKey, context?.previousComments);
+        queryClient.setQueryData<QueryDataType>(
+          queryKey,
+          context?.previousCommentData
+        );
       },
       onSuccess: (data, _, context) => {
         const newMediaComment = data.comment;
 
         if (!newMediaComment) return;
 
-        queryClient.setQueryData(
-          queryKey,
-          getNewComments(context.previousComments, newMediaComment)
+        const newComments = getNewComments(
+          context.previousCommentData?.pages[0],
+          newMediaComment
         );
+
+        queryClient.setQueryData<QueryDataType>(queryKey, {
+          pageParams: context.previousCommentData?.pageParams!,
+          pages: [newComments].concat(
+            context.previousCommentData?.pages.slice(1) || []
+          ),
+        });
       },
     }
   );
@@ -91,13 +110,20 @@ export function useOnCreateCommentSubscription(
           if (newMediaComment.author?.owner === authStore.get.user()?.userId)
             return;
 
-          const previousComments =
-            queryClient.getQueryData<ListCommentsQuery>(queryKey);
+          const previousCommentData =
+            queryClient.getQueryData<QueryDataType>(queryKey);
 
-          queryClient.setQueryData(
-            queryKey,
-            getNewComments(previousComments, newMediaComment)
+          const newComments = getNewComments(
+            previousCommentData?.pages[0],
+            newMediaComment
           );
+
+          queryClient.setQueryData<QueryDataType>(queryKey, {
+            pageParams: previousCommentData?.pageParams!,
+            pages: [newComments].concat(
+              previousCommentData?.pages.slice(1) || []
+            ),
+          });
         },
         error: (error) => {
           console.error(error);
@@ -125,10 +151,10 @@ const getNewComments = (
       previousComments?.comments?.items.forEach((comment) => {
         if (comment?.id === newComment.commentRepliesId) {
           dottie.set(comment!, 'replies.items', comment?.replies?.items ?? []);
-          comment?.replies?.items.push(newComment);
+          comment?.replies?.items.unshift(newComment);
         }
       });
     } else {
-      previousComments.comments?.items.push(newComment);
+      previousComments.comments?.items.unshift(newComment);
     }
   });
