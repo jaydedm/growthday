@@ -217,4 +217,4 @@ Outputs:
     Value: !GetAtt AmplifyServiceRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyServiceRoleArn"
-      
+# trigger build

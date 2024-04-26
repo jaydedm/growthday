@@ -15,6 +15,13 @@ on:
         required: true
         type: string
         description: Environment to deploy to
+      capabilities:
+        required: false
+        type: string
+        default: ''
+        description: >-
+            List of cloudformation capabilities for the stack, separated by
+            spaces e.g. "CAPABILITY_IAM CAPABILITY_AUTO_AUTOEXPAND"
 
 jobs:
   sam-deploy:
@@ -47,4 +54,5 @@ jobs:
             --stack-name "${{inputs.stack-name}}" \
             --template-file "${{inputs.template-file}}" \
             --role-arn "$CLOUDFORMATION_EXECUTION_ROLE_ARN" \
+            --capabilities ${{inputs.capabilities}} \
             --no-fail-on-empty-changeset
