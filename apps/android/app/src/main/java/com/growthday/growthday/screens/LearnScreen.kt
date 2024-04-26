@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,14 +19,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -36,31 +34,36 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
-import com.growthday.growthday.models.Entity
 import com.growthday.growthday.models.MediaPlayerModel
+import com.growthday.growthday.models.data.Entity
+import com.growthday.growthday.models.data.FetchStatus
+import com.growthday.growthday.models.data.Playable
+import com.growthday.growthday.navigation.LocalAuthNavController
+import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.modifiers.Button
+import com.growthday.growthday.views.modifiers.ButtonType
+import kotlinx.coroutines.launch
 
-private val LocalDataLoading =
-    compositionLocalOf<MutableState<Boolean>> { error("No Learn Screen loading state provided") }
+val LocalLearnModel =
+    compositionLocalOf<LearnScreenModel> { error("No LearnScreenModel provided to Learn Stack") }
 
 @Preview
 @Composable
 fun LearnScreen() {
-    val learnData = LearnScreenModel()
-    val courses = learnData.courses.observeAsState()
-    val replays = learnData.replays.observeAsState()
+    val learnModel = LearnScreenModel()
+    val courses = learnModel.courses.observeAsState()
+    val replays = learnModel.replays.observeAsState()
+    val status = learnModel.status.observeAsState()
 
     CompositionLocalProvider(
-        LocalDataLoading provides mutableStateOf(true)
+        LocalLearnModel provides learnModel,
     ) {
-        val isLoading = LocalDataLoading.current
         LaunchedEffect(Unit) {
-            learnData.initialize()
-            isLoading.value = false
+            learnModel.initialize()
         }
-
         Box(
             Modifier
                 .fillMaxSize()
@@ -73,10 +76,40 @@ fun LearnScreen() {
                     .fillMaxSize()
             ) {
                 item {
-                    courses.value?.let { MediaShelf(entities = it, shelfTitle = stringResource(R.string.courses)) }
+                    courses.value?.let {
+                        Column(Modifier.padding(horizontal = 8.dp)) {
+                            ShelfHeader(
+                                entities = it,
+                                title = stringResource(id = R.string.courses)
+                            )
+                            when(status.value) {
+                                FetchStatus.LOADING_DATA ->
+                                    LoadingIndicator()
+                                FetchStatus.SUCCESS ->
+                                    LearnShelf(entities = it)
+                                else ->
+                                    NoContentView()
+                            }
+                        }
+                    }
                 }
                 item {
-                    replays.value?.let { MediaShelf(entities = it, shelfTitle = stringResource(R.string.replays)) }
+                    replays.value?.let {
+                        Column(Modifier.padding(horizontal = 8.dp)) {
+                            ShelfHeader(
+                                entities = it,
+                                title = stringResource(id = R.string.replays)
+                            )
+                            when(status.value) {
+                                FetchStatus.LOADING_DATA ->
+                                    LoadingIndicator()
+                                FetchStatus.SUCCESS ->
+                                    LearnShelf(entities = it)
+                                else ->
+                                    NoContentView()
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -84,35 +117,52 @@ fun LearnScreen() {
 }
 
 @Composable
-fun MediaShelf(entities: List<Entity>, shelfTitle: String) {
-    val isLoading = LocalDataLoading.current.value
-    Column(Modifier.padding(horizontal = 8.dp)) {
+fun LearnShelf(entities: List<Entity>) {
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = entities.size) {
+            MediaCard(entity = entities[it])
+        }
+    }
+}
+
+@Composable
+fun ShelfHeader(entities: List<Entity>, title: String) {
+    val navController = LocalAuthNavController.current
+    val learnModel = LocalLearnModel.current
+    val status = learnModel.status.observeAsState()
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
-            text = shelfTitle,
+            text = title,
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )
-        Spacer(modifier = Modifier.padding(vertical = 2.dp))
-        if (isLoading) {
-            Box(
-                modifier =
-                Modifier
-                    .height(180.dp)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.onSurface)
-            }
-        } else {
-            LazyRow(
-                Modifier
-                    .height(180.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(15.dp)
-            ) {
-                items(count = entities.size) {
-                    MediaCard(entity = entities[it])
+        if (status.value == FetchStatus.SUCCESS && entities.isNotEmpty()) {
+            val entityType = entities.first().entityType?.name
+            Button(
+                modifier = Modifier
+                    .height(35.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/$entityType"
+                        )
+                    }
                 }
+            ) {
+                Text(text = stringResource(R.string.view_all)) // TODO: String resource
             }
         }
     }
@@ -123,11 +173,13 @@ fun MediaCard(entity: Entity) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.clickable {
-            MediaPlayerModel.addEntities(entity)
+            if (entity is Playable) {
+                MediaPlayerModel.add(entity.mediaItems)
+            }
         }
     ) {
         SubcomposeAsyncImage(
-            model = entity.images.items.first().url,
+            model = entity.imageUrl,
             error = { /* TODO */ },
             success = {
                 SubcomposeAsyncImageContent(
@@ -138,5 +190,31 @@ fun MediaCard(entity: Entity) {
             },
             contentDescription = entity.description
         )
+    }
+}
+
+@Composable
+private fun LoadingIndicator() {
+    Box(
+        modifier =
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator(color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+@Composable
+private fun NoContentView() {
+    Box(
+        modifier =
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text = "No content") // TODO - Sad Cloud placeholder image instead
     }
 }

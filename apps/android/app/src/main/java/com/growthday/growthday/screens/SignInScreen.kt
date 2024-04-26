@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -283,7 +283,7 @@ private fun SsoDivider() {
             .padding(horizontal = 24.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Divider(
+        HorizontalDivider(
             modifier = Modifier.weight(1f),
             thickness = 1.dp
         )
@@ -295,7 +295,7 @@ private fun SsoDivider() {
                 )
             )
         }
-        Divider(
+        HorizontalDivider(
             modifier = Modifier.weight(1f),
             thickness = 1.dp
         )

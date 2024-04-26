@@ -20,7 +20,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,11 +36,14 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.R
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.screens.BrendonAIWebView
@@ -52,6 +54,7 @@ import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.MenuScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
+import com.growthday.growthday.screens.ViewAllScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.MediaPlayerView
@@ -62,17 +65,10 @@ import com.growthday.growthday.views.MediaPlayerView
  * */
 
 val LocalAuthNavController =
-    compositionLocalOf<NavController> { error("No NavController provided to Authenticated Stack") }
+    compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
 
 @Composable
 fun AuthenticatedStack() {
-
-//    DisposableEffect(Unit) {
-//        onDispose {
-//            MediaPlayerModel.close()
-//            MediaPlayerModel.destroy()
-//        }
-//    }
 
     val navController = rememberNavController()
     val context = LocalContext.current
@@ -100,27 +96,38 @@ fun AuthenticatedStack() {
             topBar = { TopBar(navController) }, // Update TopBar if needed
             bottomBar = { BottomBar(navController) }
         ) { paddingValues ->
-
             NavHost(
-                modifier = Modifier
-                    .padding(paddingValues),
+                modifier = Modifier.padding(paddingValues),
                 navController = navController,
                 startDestination = Screen.Dashboard.route
             ) {
-                dialog(
-                    route = Screen.BrendonAIWebView.route,
-                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-                ) { BrendonAIWebView() }
-                dialog(
-                    route = Screen.Search.route,
-                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-                ) { SearchScreen() }
                 composable(Screen.Dashboard.route) { DashboardScreen() }
                 composable(Screen.Learn.route) { LearnScreen() }
                 composable(Screen.Journal.route) { JournalScreen() }
                 composable(Screen.Community.route) { CommunityScreen() }
                 composable(Screen.Menu.route) { MenuScreen() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
+                dialog(
+                    route = "${Screen.ViewAll.route}/{entityType}",
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+                    arguments = listOf(navArgument("entityType") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("entityType")?.let { typeString ->
+                            ViewAllScreen(
+                                EntityType.valueOf(typeString)
+                            )
+                        }
+                    }
+                }
+                dialog(
+                    route = Screen.Search.route,
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+                ) { SearchScreen() }
+                dialog(
+                    route = Screen.BrendonAIWebView.route,
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+                ) { BrendonAIWebView() }
             }
         }
     }

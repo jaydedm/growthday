@@ -7,137 +7,63 @@ import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.kotlin.api.KotlinApiFacade
 import com.amplifyframework.kotlin.core.Amplify
-import org.jetbrains.annotations.NonNls
+import com.growthday.growthday.models.data.Course
+import com.growthday.growthday.models.data.EntityResponse
+import com.growthday.growthday.models.data.FetchStatus
+import com.growthday.growthday.models.data.Replay
+import com.growthday.growthday.utils.graphql.queries.SearchEntities
+import com.growthday.growthday.utils.graphql.queries.SearchEntitiesWithChildren
 
 class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
 
     private val tag = "LearnScreenModel"
 
-    val courses = MutableLiveData(emptyList<Entity>())
-    val replays = MutableLiveData(emptyList<Entity>())
+    val courses = MutableLiveData(emptyList<Course>())
+    val replays = MutableLiveData(emptyList<Replay>())
+    val dataLoading = MutableLiveData(true)
+    val status = MutableLiveData(FetchStatus.LOADING_DATA)
 
-    suspend fun initialize() {
+    private fun buildQueryDocument(): String {
         val responseLimit = 20
-
-        @NonNls val queryString = (
-            "query FetchLearnContent { " +
-                "courses: searchEntities( filter: {entityType: {eq: \"COURSE\"}}, sort: {field: title, direction: asc}, limit: $responseLimit) {" +
-                    "nextToken, " +
-                    "total, " +
-                    "items {" +
-                        "id, " +
-                        "slugId, " +
-                        "title, " +
-                        "description, " +
-                        "entityType, " +
-                        "images(filter: {imageType: {eq: BACKGROUND}}) {" +
-                            "items {" +
-                                "url" +
-                            "}" +
-                        "}" +
-                        "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
-                            "items {" +
-                                "locator," +
-                                "assetType" +
-                            "}" +
-                        "}" +
-                        "children {" +
-                            "items {" +
-                                "id," +
-                                "slugId," +
-                                "title," +
-                                "description," +
-                                "entityType," +
-                                "images(filter: {imageType: {eq: BACKGROUND}}) { " +
-                                    "items {" +
-                                        "url" +
-                                    "}" +
-                                "}" +
-                                "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
-                                    "items {" +
-                                        "locator," +
-                                        "assetType" +
-                                    "}" +
-                                "}" +
-                            "}" +
-                        "}" +
-                    "}" +
-                "}" +
-                "replays: searchEntities(filter: {entityType: {eq: \"REPLAY\"}}, sort: {field: title, direction: asc}, limit: $responseLimit) {" +
-                    "nextToken, " +
-                    "total, " +
-                    "items {" +
-                        "id, " +
-                        "slugId, " +
-                        "title, " +
-                        "description, " +
-                        "entityType, " +
-                        "images(filter: {imageType: {eq: BACKGROUND}}) {" +
-                            "items {" +
-                                "url" +
-                            "}" +
-                        "}" +
-                        "playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {" +
-                            "items {" +
-                                "locator," +
-                                "assetType" +
-                            "}" +
-                        "}" +
-                    "}" +
-                "}" +
+        val courseQueryDocument = SearchEntitiesWithChildren(
+            filter = "{entityType: {eq: \"COURSE\"}}",
+            sort = "{field: title, direction: asc}",
+            limit = responseLimit
+        ).document
+        val replaysQueryDocument = SearchEntities(
+            filter = "{entityType: {eq: \"REPLAY\"}}",
+            sort = "{field: title, direction: asc}",
+            limit = responseLimit
+        ).document
+        return (
+            "query FetchLearnContent {" +
+                "courses: $courseQueryDocument" +
+                "replays: $replaysQueryDocument" +
             "}"
         )
+    }
 
+    suspend fun initialize() {
+        val document = buildQueryDocument()
         try {
             val res = api.query(
-                SimpleGraphQLRequest<FetchContentResponse>(
-                    queryString,
-                    FetchContentResponse::class.java,
+                SimpleGraphQLRequest<LearnScreenResponse>(
+                    document,
+                    LearnScreenResponse::class.java,
                     GsonVariablesSerializer()
                 )
             )
-            courses.postValue(res.data.courses.items)
-            replays.postValue(res.data.replays.items)
+            courses.postValue(res.data.courses.items.map { Course(it) })
+            replays.postValue(res.data.replays.items.map { Replay(it) })
+            status.postValue(FetchStatus.SUCCESS)
         } catch (error: ApiException) {
             error.let { it.cause?.message?.let { message -> Log.e(tag, message) } }
+            status.postValue(FetchStatus.ERROR)
         }
     }
 }
 
-data class ImageURLs(
-    val url: String
-)
-
-data class ImageResponse(
-    val items: List<ImageURLs>
-)
-
-data class PlaybackContent(
-    val locator: String?,
-    val assetType: String?
-)
-
-data class PlaybackContentsResponse(
-    val items: List<PlaybackContent>
-)
-
-data class Entity(
-    val id: String,
-    val slugId: String,
-    val title: String,
-    val description: String,
-    val entityType: String, // TODO Should be enum
-    val images: ImageResponse,
-    val playbackContents: PlaybackContentsResponse?,
-    val children: List<Entity>?
-)
-
-data class SearchEntitiesResponse(
-    val nextToken: String?,
-    val items: List<Entity>
-)
-
-private data class FetchContentResponse(
-    val courses: SearchEntitiesResponse,
-    val replays: SearchEntitiesResponse
+private data class LearnScreenResponse(
+    val courses: EntityResponse,
+    val replays: EntityResponse
 )

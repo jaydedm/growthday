@@ -68,4 +68,6 @@
   <string name="please_try_searching_again">Veuillez réessayer la recherche.</string>
   <string name="courses">Cours</string>
   <string name="replays">Rediffusions</string>
+    <string name="something_went_wrong">Une erreur s\'est produite, veuillez réessayer</string>
+  <string name="view_all">Afficher tout</string>
 </resources>

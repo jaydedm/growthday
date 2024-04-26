@@ -13,10 +13,10 @@ import androidx.compose.ui.Modifier
 fun BrendonAIWebView() {
     Box(
         Modifier
-        .fillMaxSize()
-        .background(color = MaterialTheme.colorScheme.background),
+            .fillMaxSize()
+            .background(color = MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.TopCenter
-    ){
+    ) {
         WebView(url = "https://www.delphi.ai/web_embed/748d68ab-2f87-45fe-af40-d1dbeb5bf269")
     }
 }

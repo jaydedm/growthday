@@ -93,4 +93,9 @@ sealed class Screen(
         "Menu",
         R.string.menu_label
     )
+
+    data object ViewAll : Screen(
+        "View All",
+        R.string.view_all
+    )
 }
