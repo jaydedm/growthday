@@ -1,5 +1,6 @@
 import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { EntityType } from '@/API';
 import { ListEntityData } from '@/app/[lang]/(shell)/learn/types';
 import { ListRecentPlayed } from './graphql/queries/list-recent-played.generated';
 import { ListEntities } from './graphql/queries/list-entities.generated';
@@ -16,18 +17,27 @@ export default async function LearnPage() {
   const [courses, replays, recentPlayed] = await Promise.all([
     fetchGraphqlQuery(ListEntities, {
       filter: {
-        entityType: { eq: 'COURSE' },
+        entityType: { eq: EntityType.Course },
       },
     }),
     fetchGraphqlQuery(ListEntities, {
       filter: {
-        entityType: { eq: 'REPLAY' },
+        entityType: { eq: EntityType.Replay },
       },
     }),
     isSignedIn
       ? fetchGraphqlQuery(ListRecentPlayed, {
           owner: authSession.userSub ?? '',
           withEntity: true,
+          filter: {
+            recentPlayedChildrenRecentPlayedEntityId: {
+              attributeExists: false,
+            },
+            or: [
+              { entityId: { beginsWith: EntityType.Replay.toLowerCase() } },
+              { entityId: { beginsWith: EntityType.Course.toLowerCase() } },
+            ],
+          },
         })
       : undefined,
   ]);
@@ -35,6 +45,8 @@ export default async function LearnPage() {
   const recentPlayedEntities = recentPlayed?.listRecentPlayed?.items.map(
     (item) => item?.entity
   ) as ListEntityData;
+
+  console.log('recentPlayedEntities', recentPlayedEntities);
 
   return (
     <PageLayout>

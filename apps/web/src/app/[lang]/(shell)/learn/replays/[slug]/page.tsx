@@ -44,7 +44,7 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout open drawerContent={<MediaSidebar media={replay} />}>
+      <DrawerLayout open drawerContent={<MediaSidebar entity={replay} />}>
         <MediaView entity={replay} />
       </DrawerLayout>
     </HydrationBoundary>

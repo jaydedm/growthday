@@ -110,7 +110,7 @@ export function MediaCard({
                   {progressPercentage > 0 ? (
                     <Trans id="learn.resume">Resume</Trans>
                   ) : (
-                    <Trans id="learn.watchNow">Watch Now</Trans>
+                    <Trans id="learn.play">Play</Trans>
                   )}
                 </Button>
               </CardActions>

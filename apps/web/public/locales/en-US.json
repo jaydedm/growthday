@@ -77,12 +77,13 @@
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "latestClasses": "Latest Classes",
+    "play": "Play",
+    "resourcesTitle": "Resources",
     "resume": "Resume",
     "tabComments": "Comments",
     "tabNotes": "Notes",
     "tabOutline": "Outline",
-    "viewAll": "View All",
-    "watchNow": "Watch Now"
+    "viewAll": "View All"
   },
   "left-nav": {
     "challenges": "Challenges",

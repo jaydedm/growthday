@@ -46,32 +46,6 @@ const baseThemeOptions: ThemeOptions = {
     },
   },
   components: {
-    MuiTypography: {
-      styleOverrides: {
-        root: {
-          fontFamily: 'inherit',
-        },
-      },
-    },
-    MuiLink: {
-      defaultProps: {
-        component: LinkBehaviour,
-        fontWeight: 500,
-        underline: 'hover',
-        color: 'primary',
-      },
-    },
-    MuiStack: {
-      defaultProps: {
-        direction: 'row',
-        spacing: 1,
-      },
-    },
-    MuiButtonBase: {
-      defaultProps: {
-        LinkComponent: LinkBehaviour,
-      },
-    },
     MuiButton: {
       defaultProps: {
         variant: 'contained',
@@ -82,15 +56,13 @@ const baseThemeOptions: ThemeOptions = {
         },
       },
     },
-    MuiLoadingButton: {
+    MuiButtonBase: {
       defaultProps: {
-        variant: 'contained',
+        LinkComponent: LinkBehaviour,
       },
-    },
-    MuiListItemIcon: {
       styleOverrides: {
         root: {
-          minWidth: 40,
+          fontFamily: 'inherit',
         },
       },
     },
@@ -105,6 +77,49 @@ const baseThemeOptions: ThemeOptions = {
         },
       },
     },
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
+    MuiLink: {
+      defaultProps: {
+        component: LinkBehaviour,
+        fontWeight: 500,
+        underline: 'hover',
+        color: 'primary',
+      },
+      styleOverrides: {
+        root: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
+    MuiListItemIcon: {
+      styleOverrides: {
+        root: {
+          minWidth: 40,
+        },
+      },
+    },
+    MuiLoadingButton: {
+      defaultProps: {
+        variant: 'contained',
+      },
+      styleOverrides: {
+        root: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
+    MuiStack: {
+      defaultProps: {
+        direction: 'row',
+        spacing: 1,
+      },
+    },
     MuiSvgIcon: {
       styleOverrides: {
         root: {
@@ -115,6 +130,20 @@ const baseThemeOptions: ThemeOptions = {
     MuiTreeItem: {
       styleOverrides: {
         label: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
+    MuiTreeItem2: {
+      styleOverrides: {
+        label: {
+          fontFamily: 'inherit',
+        },
+      },
+    },
+    MuiTypography: {
+      styleOverrides: {
+        root: {
           fontFamily: 'inherit',
         },
       },

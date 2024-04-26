@@ -1,5 +1,6 @@
 import { authStore } from '@/stores/auth-store';
 import { createQueryKey } from '@/utils/create-query-key';
+import { roundOff } from '@/utils/round-off';
 import { useQueryClient } from '@tanstack/react-query';
 import dottie from 'dottie';
 import { produce } from 'immer';
@@ -69,7 +70,7 @@ function calculateParentPlaybackProgress(
     0
   );
 
-  return totalProgressPercentage / (childrenEntityIds.length ?? 1);
+  return roundOff(totalProgressPercentage / (childrenEntityIds.length ?? 1));
 }
 
 function updateQueryData(

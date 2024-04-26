@@ -2,7 +2,7 @@
 
 import { AssetType } from '@/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
-import { getPlayerInstanceKey, playerStore } from '@/stores/player-store';
+import { playerStore } from '@/stores/player-store';
 import { compact } from '@/utils/compact';
 import { MediaPlayEvent, TrackProps } from '@vidstack/react';
 import { OutPortal } from 'react-reverse-portal';
@@ -13,12 +13,18 @@ import { VidstackPlayerProps } from './components/vidstack-player';
 import { getVttContent } from './utils/get-vtt-content';
 import { createBlobUrl } from '@/utils/create-blob-url';
 
-export type PlayerProps = VidstackPlayerProps;
+export type PlayerProps = VidstackPlayerProps & {
+  entityId: string;
+  assetType: AssetType;
+  locator: string;
+};
 
 export function Player(props: PlayerProps) {
   const { assetType, locator } = props;
-  const keyRef = useUpdatedValue(getPlayerInstanceKey(assetType, locator));
-  const playerInstance = playerStore.useTracked.playerInstance(keyRef.current);
+  const entityIdRef = useUpdatedValue(props.entityId);
+  const playerInstance = playerStore.useTracked.playerInstance(
+    entityIdRef.current
+  );
   const playerInitialized = !!playerInstance;
   const playerRef = useUpdatedValue(playerInstance?.ref?.current);
   const onPlayRef = useUpdatedValue(props.onPlay);
@@ -63,8 +69,9 @@ export function Player(props: PlayerProps) {
   );
 
   useEffect(() => {
+    const { assetType, locator, entityId, ...restProps } = props;
     const playerProps: VidstackPlayerProps = {
-      ...props,
+      ...restProps,
       thumbnails: props.thumbnails || thumbnails,
       viewType:
         props.viewType || assetType === AssetType.AudioUrl ? 'audio' : 'video',
@@ -74,9 +81,9 @@ export function Player(props: PlayerProps) {
     };
 
     if (!playerInitialized) {
-      playerStore.set.initPlayer(keyRef.current, playerProps);
+      playerStore.set.initPlayer(entityIdRef.current, playerProps);
     } else {
-      playerStore.set.updatePlayerProps(keyRef.current, playerProps);
+      playerStore.set.updatePlayerProps(entityIdRef.current, playerProps);
     }
   }, [
     assetType,
@@ -86,15 +93,19 @@ export function Player(props: PlayerProps) {
     props,
     thumbnails,
     tracks,
-    keyRef,
+    entityIdRef,
   ]);
 
   useEffect(() => {
-    const miniPlayerKey = playerStore.get.miniPlayerKey();
-    if (miniPlayerKey && keyRef.current && miniPlayerKey === keyRef.current) {
-      playerStore.set.miniPlayerKey(undefined);
+    const miniPlayerEntityId = playerStore.get.miniPlayerEntityId();
+    if (
+      miniPlayerEntityId &&
+      entityIdRef.current &&
+      miniPlayerEntityId === entityIdRef.current
+    ) {
+      playerStore.set.miniPlayerEntityId(undefined);
     }
-  }, [keyRef]);
+  }, [entityIdRef]);
 
   useEffect(
     () => () => {
@@ -102,17 +113,17 @@ export function Player(props: PlayerProps) {
       if (player) {
         const playing = player.state.playing;
         if (playing) {
-          playerStore.set.miniPlayerKey(keyRef.current);
+          playerStore.set.miniPlayerEntityId(entityIdRef.current);
         }
       }
     },
-    [playerRef, keyRef]
+    [playerRef, entityIdRef]
   );
 
   const handlePlay = useCallback(
     (nativeEvent: MediaPlayEvent) => {
-      if (playerStore.get.miniPlayerKey()) {
-        playerStore.set.miniPlayerKey(undefined);
+      if (playerStore.get.miniPlayerEntityId()) {
+        playerStore.set.miniPlayerEntityId(undefined);
       }
       onPlayRef.current?.(nativeEvent);
     },

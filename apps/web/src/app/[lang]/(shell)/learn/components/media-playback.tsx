@@ -5,11 +5,11 @@ import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
-import { getPlayerInstanceKey, playerStore } from '@/stores/player-store';
+import { playerStore } from '@/stores/player-store';
 import { roundOff } from '@/utils/round-off';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useRecentPlayedEntityApi } from '../api/recent-played';
 import { GetEntityItem, GetEntityParentItem } from '../types';
 import { filterEntityRelationship } from '../utils/filter-entity-relationship';
@@ -30,8 +30,6 @@ function MediaPlaybackChild({
   entityId,
   ...playerProps
 }: MediaPlaybackChildProps) {
-  const key = getPlayerInstanceKey(playerProps.assetType, playerProps.locator);
-
   const { currentProgress, updateProgress, isCurrentProgressLoading } =
     useRecentPlayedEntityApi({
       childrenEntityIds,
@@ -40,15 +38,14 @@ function MediaPlaybackChild({
     });
 
   const handleUpdateProgress = useCallback(async () => {
-    const playerRef = playerStore.get.playerRef(key);
-    const player = playerRef?.current;
+    const player = playerStore.get.playerInstance(entityId)?.ref?.current;
     if (player) {
       const percentComplete = roundOff(
         (player.currentTime / player.duration) * 100
       );
       await updateProgress(percentComplete);
     }
-  }, [updateProgress, key]);
+  }, [updateProgress, entityId]);
 
   const { enable, disable } = useRunBeforeUnload(handleUpdateProgress, {
     runOnUnmount: true,
@@ -64,8 +61,7 @@ function MediaPlaybackChild({
   }, [disable, handleUpdateProgress]);
 
   useEffect(() => {
-    const playerRef = playerStore.get.playerRef(key);
-    const player = playerRef?.current;
+    const player = playerStore.get.playerInstance(entityId)?.ref?.current;
     if (player) {
       const unsubscribe = player.subscribe(({ started, duration }) => {
         if (duration && !started && !isCurrentProgressLoading) {
@@ -77,7 +73,7 @@ function MediaPlaybackChild({
       });
       return () => unsubscribe?.();
     }
-  }, [key, currentProgress, isCurrentProgressLoading]);
+  }, [entityId, currentProgress, isCurrentProgressLoading]);
 
   const isAudioPlayback = playerProps.assetType === AssetType.AudioUrl;
 
@@ -109,6 +105,7 @@ function MediaPlaybackChild({
       >
         <Player
           {...playerProps}
+          entityId={entityId}
           storage="gd-vidstack-player"
           onPlay={handlePlay}
           onPause={handlePause}

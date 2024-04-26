@@ -1,4 +1,3 @@
-import { AssetType } from '@/API';
 import type { VidstackPlayerProps } from '@/components/player/components/vidstack-player';
 import type { MediaPlayerInstance } from '@vidstack/react';
 import { createRef, RefObject } from 'react';
@@ -14,18 +13,14 @@ type PlayerInstance = {
 
 export type PlayerStore = {
   playerInstancesMap: Record<string, PlayerInstance>;
-  miniPlayerKey: string | undefined;
+  miniPlayerEntityId: string | undefined;
   miniPlayerPosition: ControlPosition | undefined;
 };
-
-export function getPlayerInstanceKey(assetType: AssetType, locator: string) {
-  return `${assetType}-${locator}`;
-}
 
 export const playerStore = createStore('player')<PlayerStore>(
   {
     playerInstancesMap: {},
-    miniPlayerKey: undefined,
+    miniPlayerEntityId: undefined,
     miniPlayerPosition: undefined,
   },
   {
@@ -40,35 +35,32 @@ export const playerStore = createStore('player')<PlayerStore>(
     playerInstance: (key: string): PlayerInstance | undefined => {
       return get.playerInstancesMap()[key];
     },
-    playerRef: (key: string): RefObject<MediaPlayerInstance> | undefined => {
-      return get.playerInstancesMap()[key]?.ref;
-    },
     miniPlayerInstance: (): PlayerInstance | undefined => {
-      const miniPlayerKey = get.miniPlayerKey();
-      return miniPlayerKey
-        ? get.playerInstancesMap()[miniPlayerKey]
+      const miniPlayerEntityId = get.miniPlayerEntityId();
+      return miniPlayerEntityId
+        ? get.playerInstancesMap()[miniPlayerEntityId]
         : undefined;
     },
   }))
   .extendActions((_, get, api) => ({
-    initPlayer: (key: string, props: VidstackPlayerProps) => {
+    initPlayer: (entityId: string, props: VidstackPlayerProps) => {
       const playerInstancesMap = get.playerInstancesMap();
-      if (!playerInstancesMap[key]) {
-        playerInstancesMap[key] = {
+      if (!playerInstancesMap[entityId]) {
+        playerInstancesMap[entityId] = {
           node: createHtmlPortalNode(),
           ref: createRef<MediaPlayerInstance>(),
           props,
         };
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       } else {
-        playerInstancesMap[key].props = props ?? {};
+        playerInstancesMap[entityId].props = props ?? {};
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       }
     },
-    updatePlayerProps: (key: string, props: VidstackPlayerProps) => {
+    updatePlayerProps: (entityId: string, props: VidstackPlayerProps) => {
       const playerInstancesMap = get.playerInstancesMap();
-      if (playerInstancesMap[key]) {
-        playerInstancesMap[key].props = props;
+      if (playerInstancesMap[entityId]) {
+        playerInstancesMap[entityId].props = props;
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       }
     },

@@ -1,3 +1,4 @@
+import { EntityType } from '@/API';
 import {
   ListEntities,
   ListEntitiesQueryVariables,
@@ -12,7 +13,7 @@ import { MediaLayout } from '../components/media-layout';
 
 const variables: ListEntitiesQueryVariables = {
   filter: {
-    entityType: { eq: 'REPLAY' },
+    entityType: { eq: EntityType.Replay },
   },
 };
 

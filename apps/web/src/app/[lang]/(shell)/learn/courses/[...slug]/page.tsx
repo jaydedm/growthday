@@ -63,7 +63,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
       <DrawerLayout
         open
         drawerContent={
-          <MediaSidebar media={selectedLesson} parentMedia={course} />
+          <MediaSidebar entity={selectedLesson} parentEntity={course} />
         }
       >
         <MediaView entity={selectedLesson} parentEntity={course} />

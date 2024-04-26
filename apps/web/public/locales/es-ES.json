@@ -77,12 +77,13 @@
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "latestClasses": "Últimas clases",
+    "play": "Juega",
+    "resourcesTitle": "Recursos",
     "resume": "Reanudar",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
     "tabOutline": "Esquema",
-    "viewAll": "Ver todos",
-    "watchNow": "Ver ahora"
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "challenges": "Desafíos",

@@ -77,12 +77,13 @@
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
     "latestClasses": "Les derniers cours",
+    "play": "Jouez",
+    "resourcesTitle": "Ressources",
     "resume": "CV",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",
-    "viewAll": "Afficher tout",
-    "watchNow": "Regardez maintenant"
+    "viewAll": "Afficher tout"
   },
   "left-nav": {
     "challenges": "Difficultés",

@@ -18,8 +18,8 @@ const MediaNotes = dynamic(() => import('./media-notes'), {
 const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
-  parentMedia?: GetEntityParentItem;
-  media: GetEntityItem;
+  parentEntity?: GetEntityParentItem;
+  entity: GetEntityItem;
 };
 
 enum MediaTabsEnum {
@@ -28,8 +28,8 @@ enum MediaTabsEnum {
   Comments = 'comments',
 }
 
-export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
-  const hasOutline = (parentMedia?.children?.items?.length ?? 0) > 0;
+export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
+  const hasOutline = (parentEntity?.children?.items?.length ?? 0) > 0;
 
   const [value, setValue] = useState<MediaTabsEnum>(
     hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes
@@ -52,7 +52,7 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
         }}
       >
         <TabList onChange={handleChange}>
-          {hasOutline && parentMedia && (
+          {hasOutline && parentEntity && (
             <Tab
               label={<Trans id="learn.tabOutline">Outline</Trans>}
               value={MediaTabsEnum.Outline}
@@ -68,16 +68,16 @@ export function MediaSidebar({ media, parentMedia }: MediaSidebarProps) {
           />
         </TabList>
       </Box>
-      {hasOutline && parentMedia && (
+      {hasOutline && parentEntity && (
         <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Outline}>
-          <MediaOutline media={media} parentMedia={parentMedia} />
+          <MediaOutline entity={entity} parentEntity={parentEntity} />
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNotes entityId={media.id} parentReferenceId={parentMedia?.id} />
+        <MediaNotes entityId={entity.id} parentReferenceId={parentEntity?.id} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
-        <MediaComments entityId={parentMedia?.id || media.id} />
+        <MediaComments entityId={parentEntity?.id || entity.id} />
       </TabPanel>
     </TabContext>
   );

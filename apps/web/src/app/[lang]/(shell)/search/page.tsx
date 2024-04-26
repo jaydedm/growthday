@@ -1,3 +1,4 @@
+import { EntityType } from '@/API';
 import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
 import {
   ListEntities,
@@ -22,10 +23,10 @@ export default async function SearchPage(
         {
           or: [
             {
-              entityType: { eq: 'COURSE' },
+              entityType: { eq: EntityType.Course },
             },
             {
-              entityType: { eq: 'REPLAY' },
+              entityType: { eq: EntityType.Replay },
             },
           ],
         },
