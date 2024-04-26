@@ -54,5 +54,5 @@ jobs:
             --stack-name "${{inputs.stack-name}}" \
             --template-file "${{inputs.template-file}}" \
             --role-arn "$CLOUDFORMATION_EXECUTION_ROLE_ARN" \
-            --capabilities ${{inputs.capabilities}} \
-            --no-fail-on-empty-changeset
+            --no-fail-on-empty-changeset \
+            --capabilities ${{inputs.capabilities}}
