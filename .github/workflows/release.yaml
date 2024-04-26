@@ -34,25 +34,8 @@ jobs:
             - './apps/ios/**'
             android:
             - './apps/android/**'
-  bootstrap-pipeline-infrastructure:
-    needs: [changes]
-    if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
-    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
-    with:
-      template-path: ./pipeline-infrastructure/release-pipeline-bootstrap.yaml
-      stack-name: bootstrap-pipeline-infrastructure
-      environment: ${{matrix.environment}}
-    concurrency:
-      group: ${{matrix.environment}}-bootstrap-pipeline-infrastructure
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      id-token: write
-    strategy:
-      matrix:
-        environment: ['dev', 'prod']
   deploy-pipeline-infrastructure:
-    needs: [changes, bootstrap-pipeline-infrastructure]
+    needs: [changes]
     if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
     permissions:
       contents: read
@@ -63,10 +46,9 @@ jobs:
     strategy:
       matrix:
         environment: ['dev', 'prod']
-    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
     with:
-      deployment-role-export-name: MobilePipelineInfraDeploymentRoleArn
-      template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
+      template-file: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
   deploy-cdn-bucket:
@@ -85,7 +67,7 @@ jobs:
       cancel-in-progress: false
   deploy-cdn:
     if: ${{needs.changes.outputs.cdn == 'true'}}
-    needs: [deploy-cdn-bucket]
+    needs: [changes, deploy-cdn-bucket]
     uses: ./.github/workflows/sam-cloudformation-deploy.yaml
     with:
       template-file: ./cdn/cdn.yaml
