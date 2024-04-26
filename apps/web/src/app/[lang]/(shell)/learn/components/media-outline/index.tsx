@@ -37,17 +37,19 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
 
   const renderTreeItems = useCallback(
     (items: Array<GetEntityParentItem | null | undefined> | null | undefined) =>
-      compact(items).map((item) => {
-        const childItems = compact(item.children?.items);
-        const itemId = `parent#${item.id}`;
-        return childItems.length ? (
-          <OutlineTreeItemWithChild item={item} itemId={itemId} key={item.id}>
-            {renderTreeItems(childItems)}
-          </OutlineTreeItemWithChild>
-        ) : (
-          renderTreeItem(item)
-        );
-      }),
+      compact(items)
+        .sort((a, b) => a.order - b.order)
+        .map((item) => {
+          const childItems = compact(item.children?.items);
+          const itemId = `parent#${item.id}`;
+          return childItems.length ? (
+            <OutlineTreeItemWithChild item={item} itemId={itemId} key={item.id}>
+              {renderTreeItems(childItems)}
+            </OutlineTreeItemWithChild>
+          ) : (
+            renderTreeItem(item)
+          );
+        }),
     [renderTreeItem]
   );
 

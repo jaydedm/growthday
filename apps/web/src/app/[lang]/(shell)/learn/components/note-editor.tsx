@@ -54,7 +54,7 @@ export function NoteEditor({
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const { mutateAsync: createNoteMutation} = useCreateNoteMutation(
+  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(
     entityId,
     parentReferenceId
   );
@@ -109,7 +109,7 @@ export function NoteEditor({
         });
         setIsEditing(false);
       } catch (e) {
-        console.log(e);
+        console.log('error: ', e);
       }
     }
   };
@@ -125,7 +125,7 @@ export function NoteEditor({
           },
         });
       } catch (e) {
-        console.log(e);
+        console.log('error: ', e);
       }
     }
   };

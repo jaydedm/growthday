@@ -46,8 +46,6 @@ export default async function LearnPage() {
     (item) => item?.entity
   ) as ListEntityData;
 
-  console.log('recentPlayedEntities', recentPlayedEntities);
-
   return (
     <PageLayout>
       <Stack spacing={4} direction="column">

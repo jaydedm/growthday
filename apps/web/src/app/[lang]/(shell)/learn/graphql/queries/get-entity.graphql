@@ -3,7 +3,11 @@ query GetEntity(
   $filter: ModelEntityFilterInput
   $withChildren: Boolean = false
 ) {
-  entities: entitiesBySlugId(limit: 1, slugId: $slugId, filter: $filter) {
+  entities: entitiesBySlugIdAndOrder(
+    limit: 1
+    slugId: $slugId
+    filter: $filter
+  ) {
     items {
       ...EntityFields
       ...EntityPlaybackFields @skip(if: $withChildren)

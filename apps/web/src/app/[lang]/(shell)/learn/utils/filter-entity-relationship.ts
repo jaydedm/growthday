@@ -1,4 +1,5 @@
 import { EntityType } from '@/API';
+import { compact } from '@/utils/compact';
 import { GetEntityItem, GetEntityParentItem } from '../types';
 
 type EntityRelationshipFilter = {
@@ -30,8 +31,11 @@ export function filterEntityRelationship(
   }
 
   if (isParentEntityItem(input)) {
-    for (let i = 0; i < (input.children?.items.length ?? 0); i++) {
-      filterEntityRelationship(input.children?.items[i], filter, result);
+    const sortedChildren = compact(input.children?.items).sort(
+      (a, b) => (a.order = b.order)
+    );
+    for (let i = 0; i < sortedChildren.length; i++) {
+      filterEntityRelationship(sortedChildren[i], filter, result);
     }
   }
 
