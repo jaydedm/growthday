@@ -197,7 +197,7 @@
     "noQuerySubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
     "noQueryTitle": "Tem de digitar um termo de pesquisa",
     "notResultsSubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
-    "notResultsTitle": "Não foi possível encontrar resultados para {query}",
+    "notResultsTitle": "Não foi possível encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados da Pesquisa"
   },
   "settings": {
@@ -251,3 +251,4 @@
     "required": "Obrigatório"
   }
 }
+

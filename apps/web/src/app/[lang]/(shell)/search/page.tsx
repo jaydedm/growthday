@@ -59,7 +59,7 @@ export default async function SearchPage(
             ? {
                 title: (
                   <Trans id="search.notResultsTitle">
-                    We couldn&apos;t find results for {searchTerm}
+                    We couldn&apos;t find results for &quot;{searchTerm}&quot;
                   </Trans>
                 ),
                 subtitle: (

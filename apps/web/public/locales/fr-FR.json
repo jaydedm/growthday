@@ -197,7 +197,7 @@
     "noQuerySubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires ci-dessous",
     "noQueryTitle": "Vous devez saisir un terme de recherche",
     "notResultsSubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires ci-dessous",
-    "notResultsTitle": "Nous n'avons pas trouvé de résultats pour {query}",
+    "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
     "title": "Résultats de recherche"
   },
   "settings": {
@@ -251,3 +251,4 @@
     "required": "Nécessaire"
   }
 }
+

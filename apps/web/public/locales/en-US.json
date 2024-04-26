@@ -197,7 +197,7 @@
     "noQuerySubtitle": "Search again or browse from our popular topics and courses below",
     "noQueryTitle": "You have to type a search term",
     "notResultsSubtitle": "Search again or browse from our popular topics and courses below",
-    "notResultsTitle": "We couldn't find results for {query}",
+    "notResultsTitle": "We couldn't find results for \"{searchTerm}\"",
     "title": "Search Results"
   },
   "settings": {

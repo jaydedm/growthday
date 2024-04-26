@@ -197,7 +197,7 @@
     "noQuerySubtitle": "Vuelva a buscar o navegue entre nuestros temas y cursos populares a continuación",
     "noQueryTitle": "Tienes que escribir un término de búsqueda",
     "notResultsSubtitle": "Vuelva a buscar o navegue entre nuestros temas y cursos populares a continuación",
-    "notResultsTitle": "No hemos podido encontrar resultados para {query}",
+    "notResultsTitle": "No hemos podido encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados de la búsqueda"
   },
   "settings": {
@@ -251,3 +251,4 @@
     "required": "Necesario"
   }
 }
+

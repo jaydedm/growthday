@@ -15,8 +15,8 @@ import InputAdornment, {
 import { svgIconClasses } from '@mui/material/SvgIcon';
 import SearchIcon from '@mui/icons-material/Search';
 import Image from 'next/legacy/image';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { KeyboardEvent, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 const StyledTextField = styled(TextField, {
   shouldForwardProp: (propName) => propName !== 'expanded',
@@ -75,12 +75,14 @@ export type SearchBarProps = TextFieldProps & {
 };
 
 export function SearchBar({ parent_id, ...props }: SearchBarProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [visible, setVisible] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const { i18n } = useLingui();
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    const value = 'value' in e.target && e.target.value;
+    const value = inputRef.current?.value;
     if (value && e.key === 'Enter') {
       analytics.track('Search', {
         element_id: 'search',
@@ -94,6 +96,12 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
   const isSmallView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('lg')
   );
+
+  useEffect(() => {
+    if (inputRef.current && pathname !== '/search') {
+      inputRef.current.value = '';
+    }
+  }, [pathname]);
 
   return (
     <>
@@ -134,6 +142,7 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
           </IconButton>
         )}
         <StyledTextField
+          inputRef={inputRef}
           id="search"
           data-testid="search"
           defaultValue={searchParams.get('query') ?? ''}
