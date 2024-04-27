@@ -4,7 +4,7 @@ import {
   EntityVisibility,
   ImageType,
 } from "../../../__generated__/graphql";
-import { nhm } from "../../utils/nhm";
+import { toMarkdown } from "../../utils/markdown";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 import { ImageHandler } from "./image";
@@ -120,7 +120,7 @@ export class CourseLessonHandler extends SyncHandler {
       slugId: entry.titleUid,
       title: entry.title,
       order: entry.order || 0,
-      description: nhm.translate(entry.description || ""),
+      description: toMarkdown(entry.description),
       entityType: EntityType.COURSE_LESSON,
       entityVisibility: EntityVisibility.PUBLIC,
     };

@@ -4,7 +4,7 @@ import {
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
-import { nhm } from "../../utils/nhm";
+import { toMarkdown } from "../../utils/markdown";
 import { toBase64 } from "../../utils/to-base64";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
@@ -129,7 +129,7 @@ export class ReplayHandler extends SyncHandler {
       slugId: entry.nameUid,
       title: entry.name,
       order: entry.order || 0,
-      description: nhm.translate(entry.description || ""),
+      description: toMarkdown(entry.description),
       entityType: EntityType.REPLAY,
       entityVisibility: entry.retired
         ? EntityVisibility.PRIVATE

@@ -4,7 +4,7 @@ import {
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
-import { nhm } from "../../utils/nhm";
+import { toMarkdown } from "../../utils/markdown";
 import { SyncHandler } from "../sync-handler";
 import { CourseLessonHandler } from "./course-lesson";
 
@@ -27,7 +27,7 @@ export class CourseChapterHandler extends SyncHandler {
       slugId: slugify(entry.name),
       title: entry.name,
       order: entry.order || 0,
-      description: nhm.translate(entry.description || ""),
+      description: toMarkdown(entry.description),
       entityType: EntityType.COURSE_CHAPTER,
       entityVisibility: EntityVisibility.PUBLIC,
     };
