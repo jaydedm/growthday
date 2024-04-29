@@ -65,6 +65,7 @@
     "sanitize-html": "^2.13.0",
     "sass": "^1.72.0",
     "server-only": "^0.0.1",
+    "sharp": "^0.33.3",
     "slick-carousel": "^1.8.1",
     "swr": "^2.2.5",
     "use-controlled-state": "^0.0.3",

@@ -113,3 +113,6 @@ export default async function RootLayout({
     </html>
   );
 }
+
+// @ts-ignore
+export const dynamic = 'force-dynamic';

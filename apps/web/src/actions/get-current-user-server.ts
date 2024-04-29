@@ -14,7 +14,7 @@ export async function getCurrentUserServer() {
     }
     return user;
   } catch (error: any) {
-    console.log('[fetchUserAttributesServer error]', error.message);
+    console.log('[getCurrentUserServer error]', error.message);
     return null;
   }
 }

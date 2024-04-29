@@ -19,6 +19,7 @@ export const MediaCommentCreatedAtTime = ({
 
   useEffect(() => {
     recursivelyTrackTime(createdAtInfo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const recursivelyTrackTime = (createdAtInfo: CreatedAtInfo) => {
