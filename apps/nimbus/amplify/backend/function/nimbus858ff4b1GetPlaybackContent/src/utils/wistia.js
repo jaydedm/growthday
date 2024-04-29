@@ -36,7 +36,7 @@ async function getWistiaMedia(asset) {
             kind: "captions",
             label: caption.english_name,
             ...(caption.iso639_2_language_code.startsWith("en")
-              ? { default: true }
+              ? { isDefault: true }
               : {}),
           });
         }

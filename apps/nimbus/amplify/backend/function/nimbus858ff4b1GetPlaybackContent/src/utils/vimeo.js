@@ -20,7 +20,7 @@ async function getVimeoMedia(asset) {
           src: `https://player.vimeo.com${track.url}`,
           kind: track.kind,
           label: track.label,
-          ...(track.lang.startsWith("en") ? { default: true } : {}),
+          ...(track.lang.startsWith("en") ? { isDefault: true } : {}),
         });
       });
     }

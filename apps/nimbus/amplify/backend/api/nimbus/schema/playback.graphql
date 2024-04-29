@@ -5,7 +5,7 @@ type Track @aws_iam @aws_cognito_user_pools {
   content: String
   type: String
   kind: String
-  default: Boolean
+  isDefault: Boolean
 }
 
 type ThumbPreview @aws_iam @aws_cognito_user_pools {
@@ -31,5 +31,8 @@ input ModelPlaybackMediaInput {
 }
 
 type Query {
-  getPlaybackMedia(input: ModelPlaybackMediaInput!): PlaybackMedia @aws_iam @aws_cognito_user_pools @function(name: "nimbus858ff4b1GetPlaybackContent-${env}")
+  getPlaybackMedia(input: ModelPlaybackMediaInput!): PlaybackMedia
+    @aws_iam
+    @aws_cognito_user_pools
+    @function(name: "nimbus858ff4b1GetPlaybackContent-${env}")
 }

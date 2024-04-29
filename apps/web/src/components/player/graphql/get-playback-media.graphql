@@ -18,7 +18,7 @@ query GetPlaybackMedia($input: ModelPlaybackMediaInput!) {
       content
       type
       kind
-      default
+      default: isDefault
     }
   }
 }
