@@ -25,15 +25,7 @@ export default function CourseNotes({
 
   const courseLevelLessons = course?.children?.items
     .filter((entity) => entity?.entityType === EntityType.CourseLesson)
-    .sort((a, b) => {
-      if (a!.order > b!.order) {
-        return 1;
-      } else if (a!.order < b!.order) {
-        return -1;
-      } else {
-        return 0;
-      }
-    })
+    .sort((a, b) => a!.order - b!.order)
     .map((entity) => {
       const entityNotes = notes?.filter((note) => note.entityId === entity!.id);
       return { ...entity, notes: entityNotes };
@@ -41,27 +33,11 @@ export default function CourseNotes({
 
   const chapters = course?.children?.items
     .filter((entity) => entity?.entityType === EntityType.CourseChapter)
-    .sort((a, b) => {
-      if (a!.order > b!.order) {
-        return 1;
-      } else if (a!.order < b!.order) {
-        return -1;
-      } else {
-        return 0;
-      }
-    })
+    .sort((a, b) => a!.order - b!.order)
     .map((chapter) => {
       const lessons = chapter?.children?.items
         .filter((entity) => entity?.entityType === EntityType.CourseLesson)
-        .sort((a, b) => {
-          if (a!.order > b!.order) {
-            return 1;
-          } else if (a!.order < b!.order) {
-            return -1;
-          } else {
-            return 0;
-          }
-        })
+        .sort((a, b) => a!.order - b!.order)
         .map((entity) => {
           const entityNotes = notes?.filter((note) => note.entityId === entity!.id);
           return { ...entity, notes: entityNotes };
