@@ -72,8 +72,8 @@ export default function CourseNotes({
 
   const courseLevelLessonElements = (courseLevelLessons ?? [])
     .filter((lesson) => {
-      const lessonHasNotes = (lesson as any).notes.length > 0;
-      return lessonHasNotes;
+      const lessonNotes = (lesson as any).notes ?? [];
+      return lessonNotes.length > 0;
     })
     .map((lesson) => {
       const noteElements = (lesson as any).notes.map((note: Note) => {
@@ -88,7 +88,7 @@ export default function CourseNotes({
         )
       })
       return (
-        <Accordion key={lesson!.id}>
+        <Accordion key={lesson.id}>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             {lesson!.title}
           </AccordionSummary>
@@ -102,7 +102,8 @@ export default function CourseNotes({
   const chapterElements = (chapters ?? [])
     .filter((chapter) => {
       const chapterHasNotes = chapter?.children?.items.some((lesson) => {
-        return (lesson as any).notes.length > 0;
+        const lessonNotes = (lesson as any).notes ?? [];
+        return lessonNotes.length > 0;
       });
       return chapterHasNotes;
     })

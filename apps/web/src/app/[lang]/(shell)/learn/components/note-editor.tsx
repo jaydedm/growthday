@@ -23,6 +23,7 @@ import {
   useUpdateNoteMutation,
   useDeleteNoteMutation,
 } from '../api/notes';
+import { authStore } from '@/stores/auth-store';
 
 export type NoteEditorProps = {
   entityId: string;
@@ -46,6 +47,7 @@ export function NoteEditor({
   theme = 'snow',
   mode = 'edit',
 }: NoteEditorProps) {
+  const user = authStore.get.user();
   const [isEditing, setIsEditing] = useState(mode === 'edit');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const mui = useTheme();
@@ -185,6 +187,7 @@ export function NoteEditor({
                   variant="contained"
                   size="small"
                   onClick={note ? updateNote : saveNewNote}
+                  disabled={!user}
                 >
                   {note ? (
                     <Trans id="note-editor.update">Update</Trans>
@@ -262,10 +265,11 @@ export function NoteEditor({
                 setIsEditing(true);
                 setAnchorEl(null);
               }}
+              disabled={!user}
             >
               <Trans id="note-editor.edit">Edit</Trans>
             </MenuItem>
-            <MenuItem onClick={deleteNote}>
+            <MenuItem onClick={deleteNote} disabled={!user}>
               <Trans id="note-editor.delete">Delete</Trans>
             </MenuItem>
           </Menu>
