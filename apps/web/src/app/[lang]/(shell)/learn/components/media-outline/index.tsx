@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  getCurrentProgress,
+  useRecentPlayedGetApi,
+} from '@/app/[lang]/(shell)/learn/api/recent-played';
 import { OutlineTreeItem } from './outline-tree-item';
 import { OutlineTreeItemWithChild } from './outline-tree-item-with-child';
 import { authStore } from '@/stores/auth-store';
@@ -14,14 +18,23 @@ export type MediaOutlineProps = {
   entity: GetEntityItem;
 };
 
-export function MediaOutline({ parentEntity }: MediaOutlineProps) {
+export function MediaOutline({ parentEntity, entity }: MediaOutlineProps) {
+  const owner = authStore.useTracked.user()?.userId;
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { slug = [] } = useParams<{ slug: string[] | string }>();
   const activeSlugId = Array.isArray(slug) ? slug[1] : slug;
+  const { data: recentPlayed } = useRecentPlayedGetApi({
+    entityId: parentEntity?.id || entity.id,
+    owner: owner ?? '',
+  });
 
   const renderTreeItem = useCallback(
     (item: GetEntityItem) => {
       const itemId = `item#${item.slugId}`;
+      const progress = getCurrentProgress(recentPlayed?.getRecentPlayed, {
+        entityId: item.id,
+        parentEntityId: parentEntity?.id,
+      });
       return (
         <OutlineTreeItem
           item={item}
@@ -29,10 +42,11 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
           authorized={isSignedIn}
           key={item.id}
           activeSlugId={activeSlugId}
+          progress={progress}
         />
       );
     },
-    [activeSlugId, isSignedIn]
+    [activeSlugId, isSignedIn, parentEntity?.id, recentPlayed]
   );
 
   const renderTreeItems = useCallback(

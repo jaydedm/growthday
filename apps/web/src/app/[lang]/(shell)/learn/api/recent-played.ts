@@ -34,7 +34,7 @@ type ProgressEntityIdInput = {
   childrenEntityIds?: string[];
 };
 
-function getCurrentProgress(
+export function getCurrentProgress(
   input: GetRecentPlayedQuery['getRecentPlayed'],
   { parentEntityId, entityId }: ProgressEntityIdInput
 ): number {
