@@ -2,10 +2,12 @@ import { useListNoteQuery } from '../api/notes';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { NoteEditor } from './note-editor';
+import { GetEntityParentItem } from '../types';
 
 export type MediaNotesProps = {
   entityId: string;
   parentReferenceId?: string;
+  parentEntity?: GetEntityParentItem;
 };
 
 export default function MediaNotes({

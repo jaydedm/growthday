@@ -15,6 +15,10 @@ const MediaNotes = dynamic(() => import('./media-notes'), {
   ssr: false,
 });
 
+const CourseNotes = dynamic(() => import('./course-notes'), {
+  ssr: false,
+});
+
 const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
@@ -74,7 +78,18 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNotes entityId={entity.id} parentReferenceId={parentEntity?.id} />
+        {hasOutline && parentEntity ? (
+          <CourseNotes
+            entityId={entity.id}
+            parentReferenceId={parentEntity?.id}
+            course={parentEntity}
+          />
+        ) : (
+          <MediaNotes
+            entityId={entity.id}
+            parentReferenceId={parentEntity?.id}
+          />
+        )}
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
         <MediaComments entityId={parentEntity?.id || entity.id} />
