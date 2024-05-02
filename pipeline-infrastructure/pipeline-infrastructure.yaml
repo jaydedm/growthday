@@ -118,6 +118,8 @@ Resources:
       TargetKeyId: !Ref CertEncryptionKey
   MatchCertBucket:
     Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
@@ -217,4 +219,3 @@ Outputs:
     Value: !GetAtt AmplifyServiceRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyServiceRoleArn"
-# trigger build
