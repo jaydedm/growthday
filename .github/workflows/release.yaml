@@ -51,7 +51,6 @@ jobs:
       template-file: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
-      capabilities: CAPABILITY_IAM
   deploy-cdn-bucket:
     if: ${{needs.changes.outputs.cdn == 'true'}}
     needs: [changes]

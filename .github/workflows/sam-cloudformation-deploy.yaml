@@ -15,13 +15,6 @@ on:
         required: true
         type: string
         description: Environment to deploy to
-      capabilities:
-        required: false
-        type: string
-        default: ''
-        description: >-
-            List of cloudformation capabilities for the stack, separated by
-            spaces e.g. "CAPABILITY_IAM CAPABILITY_AUTO_AUTOEXPAND"
 
 jobs:
   sam-deploy:
@@ -47,12 +40,6 @@ jobs:
         run: |
           TEMPLATE_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`cloudformation-templates-bucket-name`].Value' --output text)
           echo "CLOUDFORMATION_TEMPLATE_BUCKET=${TEMPLATE_BUCKET}" >> $GITHUB_ENV
-      - name: Set Cloudformation Capabilities
-        run: |
-          if [ -n "${{inputs.capabilities}}" ]
-          then
-            echo "CLOUDFORMATION_CAPABILITIES=\"--capabilities ${{inputs.capabilities}}\"" >> $GITHUB_ENV
-          fi
       - name: Deploy ${{inputs.template-file}}
         run: |
           sam deploy \
@@ -61,4 +48,4 @@ jobs:
             --template-file "${{inputs.template-file}}" \
             --role-arn "$CLOUDFORMATION_EXECUTION_ROLE_ARN" \
             --no-fail-on-empty-changeset \
-            ${CLOUDFORMATION_CAPABILITIES}
+            --capabilities CAPABILITY_IAM
