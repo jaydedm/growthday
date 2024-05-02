@@ -1,4 +1,4 @@
-type Track @aws_iam @aws_cognito_user_pools {
+type Track {
   lang: String!
   label: String!
   src: String
@@ -8,7 +8,7 @@ type Track @aws_iam @aws_cognito_user_pools {
   isDefault: Boolean
 }
 
-type ThumbPreview @aws_iam @aws_cognito_user_pools {
+type ThumbPreview {
   width: Float!
   height: Float!
   duration: Float!
@@ -18,7 +18,7 @@ type ThumbPreview @aws_iam @aws_cognito_user_pools {
   frameCount: Int!
 }
 
-type PlaybackMedia @aws_iam @aws_cognito_user_pools {
+type PlaybackMedia {
   src: String!
   poster: String
   thumbPreview: ThumbPreview
@@ -32,7 +32,12 @@ input ModelPlaybackMediaInput {
 
 type Query {
   getPlaybackMedia(input: ModelPlaybackMediaInput!): PlaybackMedia
-    @aws_iam
-    @aws_cognito_user_pools
+    @auth(
+      rules: [
+        { allow: private, provider: iam }
+        { allow: groups, groups: ["content"] }
+        { allow: private }
+      ]
+    )
     @function(name: "nimbus858ff4b1GetPlaybackContent-${env}")
 }

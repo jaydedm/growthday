@@ -1,0 +1,10 @@
+type Journal
+  @model
+  @searchable
+  @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
+  owner: String
+    @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
+  images: [AWSURL]
+  content: AWSJSON!
+  prompt: String
+}
