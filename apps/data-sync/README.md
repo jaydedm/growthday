@@ -2,7 +2,7 @@
 
 This README will describe how to sync your own environment with GrowthDay Strapi Prod data. You can read more about Data Sync architecture and payload structure [here](https://growthday.atlassian.net/wiki/spaces/GD/pages/1768980515/Strapi+to+Appsync+Migration+Sync#API-Usage-Guide).
 
-1. From `apps/data-sync` run `npm run i`
+1. From `apps/data-sync` run `npm i`
 
 2. You will need to create a `.env` or `.env.local` with the following environment variables
 

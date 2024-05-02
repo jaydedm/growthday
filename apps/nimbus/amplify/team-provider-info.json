@@ -1,4 +1,47 @@
 {
+  "nealdev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-nimbus-nealdev-083e5-authRole",
+      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-nealdev-083e5-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-nealdev-083e5-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-nimbus-nealdev-083e5-deployment",
+      "UnauthRoleName": "amplify-nimbus-nealdev-083e5-unauthRole",
+      "StackName": "amplify-nimbus-nealdev-083e5",
+      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-nealdev-083e5/009ebcf0-03e2-11ef-9623-0affd0b5b40f",
+      "AmplifyAppId": "d185bfk6dggfpq",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-nealdev-083e5-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
+    },
+    "categories": {
+      "api": {
+        "nimbus": {
+          "OpenSearchInstanceType": "t2.small.elasticsearch"
+        }
+      },
+      "auth": {
+        "nimbus62bd805062bd8050": {},
+        "userPoolGroups": {}
+      },
+      "function": {
+        "nimbus62bd805062bd8050PreSignup": {
+          "deploymentBucketName": "amplify-nimbus-nealdev-083e5-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-6b4c6e547974384e616b-build.zip"
+        },
+        "nimbus62bd805062bd8050UserMigration": {
+          "deploymentBucketName": "amplify-nimbus-nealdev-083e5-deployment",
+          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-6450436a6b7a37396e67-build.zip"
+        },
+        "nimbus858ff4b1GetPlaybackContent": {
+          "deploymentBucketName": "amplify-nimbus-nealdev-083e5-deployment",
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-6a7242706d6f39313943-build.zip"
+        },
+        "nimbusf3024906UpdateCognitoUser": {
+          "deploymentBucketName": "amplify-nimbus-nealdev-083e5-deployment",
+          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-7a7979713674356c6936-build.zip"
+        }
+      }
+    }
+  },
   "harryydev": {
     "awscloudformation": {
       "AuthRoleName": "amplify-nimbus-harryydev-abbf4-authRole",
