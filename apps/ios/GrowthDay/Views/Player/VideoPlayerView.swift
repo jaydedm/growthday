@@ -5,127 +5,13 @@ import Combine
 
 struct VideoPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(MediaPlayerViewState.self) private var playerViewState
     @State var lastTap: Date?
-    @State var isShowingDescription = false
-    var YOffset: Double {
-        player.mode == .minimized ? 0 : 72
-    }
-    var width: CGFloat {
-        player.mode == .minimized ? 128 : UIScreen.main.bounds.width
-    }
-    var height: CGFloat  {
-        player.mode == .minimized ? 72 : UIScreen.main.bounds.width * (9/16)
-    }
     
     var body: some View {
-        VStack {
-            HStack {
-                AVPlayerView()
-                    .frame(width: width, height: height).onTapGesture { tapLocation in
-                        if (player.mode == .minimized) {
-                            withAnimation {
-                                player.mode = .inline
-                            }
-                        } else {
-                            let now = Date()
-                            guard (lastTap != nil) else { return lastTap = now }
-                            let userTappedRightSideOfVideo = tapLocation.x > 200
-                            let isDoubleTap = now.timeIntervalSince(lastTap!) < 0.3
-                            
-                            if (isDoubleTap) {
-                                if (userTappedRightSideOfVideo) {
-                                    player.seekForward()
-                                } else {
-                                    player.seekBackward()
-                                }
-                            }
-                            
-                            lastTap = now
-                        }
-                    }
-                
-                // MiniPlayer Controls
-                if (player.mode == .minimized) {
-                    VStack(alignment: .leading) {
-                        if let title = player.currentItem?.title {
-                            Text(title)
-                                .font(.caption)
-                                .bold()
-                        }
-                    }.padding([.leading, .trailing], 8)
-                        .padding([.top, .bottom], 20)
-                        .onTapGesture {
-                            withAnimation {
-                                player.mode = .inline
-                            }
-                        }
-                    Spacer()
-                    Button(action: player.togglePlayPause) {
-                        SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                            .tint(.iconPrimary)
-                    }.padding([.trailing, .leading], 12)
-                    Button(action: {
-                        player.pause()
-                        player.mode = .hidden
-                    }) {
-                        SwiftUI.Image(systemName: "xmark")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                            .tint(.iconPrimary)
-                    }.padding([.trailing, .leading], 12)
-                }
-            }
-            
-            if (player.mode == .inline) {
-                HStack {
-                    VStack(alignment: .leading) {
-                        if let title = player.currentItem?.title {
-                            Text(title)
-                                .font(.title3)
-                                .bold()
-                        }
-                        
-                        if let description = player.currentItem?.description {
-                            Text(.init(description))
-                                    .frame(height: 20)
-                                    .truncationMode(.tail)
-                                    .typography(.caption)
-                            Button("Read More") {
-                                isShowingDescription.toggle()
-                            }
-                            .typography(.caption)
-                            .sheet(isPresented: $isShowingDescription) {
-                                VStack(alignment: .leading) {
-                                    Spacer()
-                                    Text("About")
-                                        .typography(.heading3)
-                                        .padding([.leading, .trailing], 16)
-                                        .padding([.top], 16)
-                                
-                                    ScrollView {
-                                        Text(.init(description))
-                                            .typography(.caption)
-                                            .padding([.leading, .trailing], 16)
-                                    }
-                                }
-                                .presentationDetents([.medium])
-                                .presentationDragIndicator(.visible)
-                            }
-                        }
-                    }.padding([.leading, .trailing], 16)
-                        .padding([.top, .bottom], 20)
-                    Spacer()
-                }
-                PlayerControls()
-            }
-        }
-            .onRotate { newOrientation in
-                player.orientation = newOrientation
-            }
+        AVPlayerView()
+            .frame(width: playerViewState.playerViewDimensions.width, height: playerViewState.playerViewDimensions.height)
+            .offset(x: playerViewState.playerViewOffset.width, y: playerViewState.playerViewOffset.height)
     }
 }
 

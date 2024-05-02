@@ -28,9 +28,8 @@ PROVIDERS="{\
 # amplify pull complains about
 # needing the codegen models
 # but those don't compile
-amplify pull \
+echo n | amplify pull \
 --amplify $AMPLIFY \
 --providers $PROVIDERS \
 --frontend $FRONTEND \
---yes || true
 # trigger build

@@ -4,6 +4,7 @@ import AVFoundation
 class CourseLesson: Searchable, Playable {
     var id: String = ""
     var slugId: String? = ""
+    var courseSlugId: String? = nil
     var title: String
     var description: String?
     var entityType: EntityType?
@@ -18,9 +19,10 @@ class CourseLesson: Searchable, Playable {
         }
     }
     
-    init(_ lesson: any Searchable) {
-        self.id = lesson.id
-        self.slugId = lesson.slugId
+    init(_ lesson: any Searchable, courseSlugId: String?) {
+        id = lesson.id
+        slugId = lesson.slugId
+        self.courseSlugId = courseSlugId
         title = lesson.title
         description = lesson.description
         entityType = lesson.entityType
@@ -49,6 +51,15 @@ class CourseLesson: Searchable, Playable {
         titleMetadataItem.value = title as NSString
         titleMetadataItem.extendedLanguageTag = "und"
         
+        
+        let shareUrlMetadataItem = AVMutableMetadataItem()
+        if let courseSlugId = self.courseSlugId, let slugId = self.slugId {
+            shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
+            shareUrlMetadataItem.keySpace = .common
+            shareUrlMetadataItem.value = "https://app.growthday.com/learn/courses/\(courseSlugId)/\(slugId)" as (NSCopying & NSObjectProtocol)?
+            shareUrlMetadataItem.locale = Locale.current
+        }
+        
         let descriptionMetadataItem = AVMutableMetadataItem()
         descriptionMetadataItem.identifier = .commonIdentifierDescription
         
@@ -57,6 +68,6 @@ class CourseLesson: Searchable, Playable {
         }
         descriptionMetadataItem.extendedLanguageTag = "und"
         
-        return [titleMetadataItem, descriptionMetadataItem]
+        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
     }
 }

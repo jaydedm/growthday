@@ -36,11 +36,11 @@ struct Course: Searchable, Playable {
         return children.items.map {child in
             switch child.entityType {
             case .courseLesson:
-                return Outline.courseLesson(CourseLesson(child))
+                return Outline.courseLesson(CourseLesson(child, courseSlugId: slugId))
             case .courseChapter:
-                return Outline.courseChapter(CourseChapter(child))
+                return Outline.courseChapter(CourseChapter(child, courseSlugId: slugId))
             default:
-                return Outline.courseLesson(CourseLesson(child))
+                return Outline.courseLesson(CourseLesson(child, courseSlugId: slugId))
             }
         }
     }
@@ -53,9 +53,9 @@ struct Course: Searchable, Playable {
         children.items.forEach {child in
             switch child.entityType {
             case .courseLesson:
-                lessons.append(CourseLesson(child))
+                lessons.append(CourseLesson(child, courseSlugId: slugId))
             case .courseChapter:
-                CourseChapter(child).lessons.forEach { lessons.append($0) }
+                CourseChapter(child, courseSlugId: slugId).lessons.forEach { lessons.append($0) }
             default:
                 print("default: \(child) \(child.entityType)")
             }

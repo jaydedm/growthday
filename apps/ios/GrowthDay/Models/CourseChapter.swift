@@ -4,6 +4,7 @@ import AVFoundation
 struct CourseChapter: Searchable {
     var id: String = ""
     var slugId: String? = ""
+    var courseSlugId: String? = nil
     var title: String
     var description: String?
     var entityType: EntityType?
@@ -11,7 +12,7 @@ struct CourseChapter: Searchable {
     var playbackContents: PlaybackContentsResponse?
     var children: SearchableResponse?
     
-    init(_ chapter: any Searchable) {
+    init(_ chapter: any Searchable, courseSlugId: String?) {
         self.id = chapter.id
         self.slugId = chapter.slugId
         title = chapter.title
@@ -24,6 +25,6 @@ struct CourseChapter: Searchable {
     
     var lessons: [CourseLesson] {
         guard let children = children?.items else { return []}
-        return children.map { CourseLesson($0) }
+        return children.map { CourseLesson($0, courseSlugId: courseSlugId) }
     }
 }

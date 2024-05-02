@@ -9,6 +9,7 @@ import Amplify
           courses: searchEntities(filter: {entityType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
+              slugId
               title
               description
               entityType
@@ -26,6 +27,7 @@ import Amplify
               children {
                 items {
                   id
+                  slugId
                   title
                   description
                   entityType
@@ -43,6 +45,7 @@ import Amplify
                   children {
                     items {
                       id
+                      slugId
                       title
                       description
                       entityType
@@ -66,6 +69,7 @@ import Amplify
           replays: searchEntities(filter: {entityType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
             items {
               id
+              slugId
               title
               description
               entityType

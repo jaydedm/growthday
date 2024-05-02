@@ -7,7 +7,10 @@ struct AuthenticatedStack: View {
     
     var body: some View {
         ZStack(alignment: .bottom) {
-            MediaPlayerView()
+            if (player.mode != .hidden) {
+                MediaPlayerView()
+                    .zIndex(100)                
+            }
             
             TabView(selection: $selectedTab) {
                 Group {

@@ -38,7 +38,7 @@
 		5203D72E2B98E50C009101A6 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5203D7252B98E50C009101A6 /* Inter-Light.ttf */; };
 		5203D72F2B98E50C009101A6 /* Inter-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5203D7262B98E50C009101A6 /* Inter-Black.ttf */; };
 		5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5203D7312B98E643009101A6 /* GrowthDayLogo.swift */; };
-		5222C8872B6C277F003C2A0E /* PlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8862B6C277F003C2A0E /* PlayerControls.swift */; };
+		5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */; };
 		5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */; };
 		5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */; };
 		5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5229A6902B3B35DF005FE8B4 /* Assets.xcassets */; };
@@ -160,7 +160,7 @@
 		5203D7252B98E50C009101A6 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
 		5203D7262B98E50C009101A6 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
 		5203D7312B98E643009101A6 /* GrowthDayLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayLogo.swift; sourceTree = "<group>"; };
-		5222C8862B6C277F003C2A0E /* PlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControls.swift; sourceTree = "<group>"; };
+		5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerControls.swift; sourceTree = "<group>"; };
 		5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerModel.swift; sourceTree = "<group>"; };
 		5229A6892B3B35DE005FE8B4 /* GrowthDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrowthDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayApp.swift; sourceTree = "<group>"; };
@@ -319,7 +319,7 @@
 				52CC8B952B614B9B00530B76 /* MediaPlayerView.swift */,
 				52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */,
 				52CC8B9C2B63129900530B76 /* AVPlayerView.swift */,
-				5222C8862B6C277F003C2A0E /* PlayerControls.swift */,
+				5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */,
 				529694662BD9424700228F3B /* DailyFirePlayerView.swift */,
 			);
 			path = Player;
@@ -740,7 +740,7 @@
 				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
-				5222C8872B6C277F003C2A0E /* PlayerControls.swift in Sources */,
+				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,

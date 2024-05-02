@@ -6,7 +6,6 @@ import AVKit
     var currentItem: CurrentItem?
     var isPlaying = false
     var mode: PlayerMode = .hidden
-    var playbackSpeed: Float = 1.0
     var currentPosition = "00:00"
     var orientation: UIDeviceOrientation = UIDevice.current.orientation
     var currentItemObservation: NSKeyValueObservation?
@@ -21,6 +20,14 @@ import AVKit
     
     deinit {
         currentItemObservation?.invalidate()
+    }
+    
+    var playbackSpeed: Binding<Float> {
+        Binding(
+            get: { self.AVPlayerInstance.rate },
+            set: { newRate in
+                self.AVPlayerInstance.rate = newRate
+            })
     }
     
     var sliderPosition: Binding<Double> {
@@ -65,16 +72,6 @@ import AVKit
         return AVPlayerInstance.currentTime().seconds
     }
     
-    func changePlaybackSpeed() {
-        let speeds: [Float] = [1.0, 1.25, 1.5, 1.75, 2.0]
-        if let currentIndex = speeds.firstIndex(of: playbackSpeed), currentIndex + 1 < speeds.count {
-            playbackSpeed = speeds[currentIndex + 1]
-        } else {
-            playbackSpeed = speeds.first ?? 1.0
-        }
-        AVPlayerInstance.rate = playbackSpeed
-    }
-    
     func togglePlayPause() {
         if isPlaying {
             pause()
@@ -83,7 +80,7 @@ import AVKit
         }
     }
     
-    func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .inline, autoPlay: Bool = true) {
+    func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .portrait, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
             AVPlayerInstance.removeAllItems()            
@@ -117,6 +114,7 @@ import AVKit
     var title: String? = nil
     var description: String? = nil
     var duration = Double(1)
+    var shareUrl: String? = nil
     
     init(playerItem: AVPlayerItem) {
         Task {
@@ -124,17 +122,20 @@ import AVKit
                 let metadata = playerItem.externalMetadata
                 let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
                 let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
+                let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
                 
                 if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
                 if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
+                if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
             } catch {}
         }
     }
 }
 
 enum PlayerMode {
-    case inline
+    case portrait
+    case portraitFocused
+    case landscapeFocused
     case minimized
-    case fullscreen
     case hidden
 }

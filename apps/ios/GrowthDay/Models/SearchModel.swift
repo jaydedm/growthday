@@ -26,6 +26,7 @@ class SearchModel: ObservableObject {
               ) {
                 items {
                   id
+                  slugId
                   title
                   description
                   entityType
@@ -43,6 +44,7 @@ class SearchModel: ObservableObject {
                   children {
                       items {
                         id
+                        slugId
                         title
                         description
                         entityType
@@ -60,6 +62,7 @@ class SearchModel: ObservableObject {
                       children {
                           items {
                             id
+                            slugId
                             title
                             description
                             entityType

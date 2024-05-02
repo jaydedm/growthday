@@ -49,6 +49,12 @@ struct Replay: Searchable, Playable {
         titleMetadataItem.value = title as NSString
         titleMetadataItem.extendedLanguageTag = "und"
         
+        let shareUrlMetadataItem = AVMutableMetadataItem()
+        shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.keySpace = .common
+        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId ?? "")" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.locale = Locale.current
+        
         let descriptionMetadataItem = AVMutableMetadataItem()
         descriptionMetadataItem.identifier = .commonIdentifierDescription
         
@@ -57,6 +63,6 @@ struct Replay: Searchable, Playable {
         }
         descriptionMetadataItem.extendedLanguageTag = "und"
         
-        return [titleMetadataItem, descriptionMetadataItem]
+        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
     }
 }

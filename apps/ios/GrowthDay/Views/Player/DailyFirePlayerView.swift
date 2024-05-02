@@ -24,7 +24,7 @@ struct DailyFirePlayer: View {
     
     func handleExpandPlayer() {
         withAnimation {
-            player.mode = .inline            
+            player.mode = .portrait            
         }
     }
     
@@ -115,7 +115,7 @@ struct DailyFirePlayer: View {
                         .typography(.captionSemibold)
                     Spacer(minLength: 66)
                     
-                    ShareLink(item: URL(string: "https://share.growthday.com/dailyfire")!) {
+                    ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!) {
                         ShareIcon()
                             .stroke(.white, lineWidth: 1)
                             .fill(.white.opacity(0))
