@@ -118,7 +118,7 @@ Resources:
       TargetKeyId: !Ref CertEncryptionKey
   MatchCertBucket:
     Type: AWS::S3::Bucket
-    DeletionPolicy: Retain
+    DeletionPolicy: RetainExceptOnCreate
     UpdateReplacePolicy: Retain
     Properties:
       PublicAccessBlockConfiguration:
