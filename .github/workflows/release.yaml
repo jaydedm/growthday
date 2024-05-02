@@ -115,7 +115,7 @@ jobs:
       - name: Assume Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/pipeline-bootstrap-role
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/cloudformation-pipeline-execution-role
           aws-region: us-east-1
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role
@@ -204,7 +204,7 @@ jobs:
       - name: Assume Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/pipeline-bootstrap-role
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/cloudformation-pipeline-execution-role
           aws-region: us-east-1
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role

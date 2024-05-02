@@ -40,3 +40,4 @@ amplify pull \
 --frontend $FRONTEND \
 --debug \
 --yes
+# trigger build

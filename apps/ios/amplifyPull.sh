@@ -31,5 +31,5 @@ PROVIDERS="{\
 echo n | amplify pull \
 --amplify $AMPLIFY \
 --providers $PROVIDERS \
---frontend $FRONTEND \
+--frontend $FRONTEND
 # trigger build
