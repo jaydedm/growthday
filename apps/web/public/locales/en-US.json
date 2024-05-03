@@ -30,6 +30,9 @@
     "backLink": "Back",
     "brendonAI": "Brendon AI"
   },
+  "community": {
+    "title": "Community"
+  },
   "courses": {
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No courses found"

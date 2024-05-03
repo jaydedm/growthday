@@ -249,5 +249,8 @@
     "invalid-phone-number": "Should be a valid phone number",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
+  },
+  "community": {
+    "title": "Community"
   }
 }

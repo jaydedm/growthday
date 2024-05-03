@@ -249,6 +249,8 @@
     "invalid-phone-number": "Deve ser um número de telefone válido",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
+  },
+  "community": {
+    "title": "Comunidade"
   }
 }
-
