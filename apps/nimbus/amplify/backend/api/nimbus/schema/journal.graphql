@@ -1,10 +1,21 @@
+enum JournalType {
+  MORNING_MINDSET
+  EVENING_REVIEW
+  GROWTH_PROMPT
+  WEEKLY_REVIEW
+  MONTLY_REVEIW
+  CUSTOM
+}
+
 type Journal
   @model
   @searchable
   @auth(rules: [{ allow: private, provider: iam }, { allow: owner }]) {
+  date: AWSDate!
+  journalType: JournalType! @default(value: "CUSTOM")
   owner: String
     @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
-  images: [AWSURL]
-  content: AWSJSON!
-  prompt: String
+  images: [Image] @hasMany
+  customPrompts: [String]
+  responses: [String]
 }
