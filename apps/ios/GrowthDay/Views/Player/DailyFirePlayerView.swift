@@ -10,12 +10,6 @@ struct DailyFirePlayer: View {
     @State var shareCount = 320
     @State var isSharing = false
     
-    func loadDailyFire() {
-        if player.currentItem == nil {
-            player.add(dailyFire.AVPlayerItems, playerMode: .hidden, autoPlay: false)            
-        }
-    }
-    
     func handleLike() {
         withAnimation {
             likeCount = hasLikedDailyFire ? likeCount - 1 : likeCount + 1
@@ -144,7 +138,7 @@ struct DailyFirePlayer: View {
             }
             .frame(height: 190)
             .foregroundColor(.white)
-            .onAppear(perform: loadDailyFire)
+            .onAppear(perform: { dailyFire.action(context: SearchContext(player: player)) })
 
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -160,20 +154,4 @@ struct DailyFireProgressViewStyle: ProgressViewStyle {
             .tint(.white)
             .clipped()
     }
-}
-
-#Preview {
-    DailyFirePlayer(dailyFire: DailyFire(Entity(
-        id: "df1234",
-        entityType: .dailyfire,
-        slugId: "test-slug",
-        title: "Daily Fire",
-        description: "It's the daily fire",
-        publishAt: Temporal.Date(Date(), timeZone: TimeZone.current),
-        validUntil: Temporal.Date(Date(), timeZone: TimeZone.current),
-        entityVisibility: .public,
-        shareContent: nil,
-        playbackContents: nil,
-        order: 0
-    )))
 }

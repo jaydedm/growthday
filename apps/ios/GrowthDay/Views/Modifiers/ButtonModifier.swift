@@ -10,6 +10,8 @@ extension Button {
             return AnyView(self.buttonStyle(SecondaryButtonStyle()))
         case .ghost:
             return AnyView(self.buttonStyle(GhostButtonStyle()))
+        case .inline:
+            return AnyView(self.buttonStyle(InlineButtonStyle()))
         }
     }
 }
@@ -23,6 +25,8 @@ extension NavigationLink {
             return AnyView(self.buttonStyle(SecondaryButtonStyle()))
         case .ghost:
             return AnyView(self.buttonStyle(GhostButtonStyle()))
+        case .inline:
+            return AnyView(self.buttonStyle(InlineButtonStyle()))
         }
     }
 }
@@ -79,8 +83,21 @@ struct GhostButtonStyle: ButtonStyle {
     }
 }
 
+struct InlineButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration
+            .label
+            .typography(.bodySmall)
+            .scaleEffect(withAnimation {
+                configuration.isPressed ? 0.98 : 1.0
+            })
+            .foregroundStyle(Color.blue)
+    }
+}
+
 enum ButtonVariant {
     case primary
     case secondary
     case ghost
+    case inline
 }

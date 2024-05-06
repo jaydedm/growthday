@@ -2,11 +2,11 @@ import SwiftUI
 import AVKit
 
 struct LearnCard: View {
-    var item: any Playable
+    var item: any Searchable
     @Environment(MediaPlayerModel.self) private var player
     
     func handlePress() {
-        player.add(item.AVPlayerItems)
+        item.action(context: SearchContext(player: player))
     }
 
     var body: some View {

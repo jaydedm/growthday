@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct Replay: Searchable, Playable {
+struct Replay: Searchable {
     var id: String = ""
     var slugId: String = ""
     var title: String
@@ -65,5 +65,15 @@ struct Replay: Searchable, Playable {
         descriptionMetadataItem.extendedLanguageTag = "und"
         
         return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
+    }
+    
+    func action(context: SearchContext) {
+        if let player = context.player {
+            player.add(self.AVPlayerItems)
+        }
+        
+        if let homeNavigation = context.homeNavigation {
+            homeNavigation.goBack()
+        }
     }
 }

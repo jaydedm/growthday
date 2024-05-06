@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct DailyFire: Searchable, Playable {
+struct DailyFire: Searchable {
     var id: String = ""
     var slugId: String = ""
     var title: String
@@ -59,5 +59,13 @@ struct DailyFire: Searchable, Playable {
         descriptionMetadataItem.extendedLanguageTag = "und"
         
         return [titleMetadataItem, descriptionMetadataItem]
+    }
+    
+    func action(context: SearchContext) {
+        if context.player?.currentItem != nil { return }
+        
+        if let player = context.player {
+            player.add(self.AVPlayerItems, playerMode: .hidden, autoPlay: false)
+        }
     }
 }

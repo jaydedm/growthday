@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct CourseChapter: Searchable {
+struct CourseChapter {
     var id: String = ""
     var slugId: String = ""
     var courseSlugId: String? = nil

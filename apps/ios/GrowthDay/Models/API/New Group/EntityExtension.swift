@@ -6,4 +6,16 @@ import Foundation
   Ex. Recently Played
 */
 
-extension Entity: Searchable {}
+extension Entity: Searchable {
+    var imageUrl: URL? {
+        if let url = images?.first?.url {
+            return URL(string: url)
+        } else {
+            return nil
+        }
+    }
+    
+    func action(context: SearchContext) {
+        print("Entity action not implemented")
+    }
+}

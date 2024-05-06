@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-class CourseLesson: Searchable, Playable {
+class CourseLesson: Searchable {
     var id: String = ""
     var slugId: String = ""
     var courseSlugId: String? = nil
@@ -70,5 +70,9 @@ class CourseLesson: Searchable, Playable {
         descriptionMetadataItem.extendedLanguageTag = "und"
         
         return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
+    }
+    
+    func action(context: SearchContext) {
+        context.player?.add(self.AVPlayerItems)
     }
 }

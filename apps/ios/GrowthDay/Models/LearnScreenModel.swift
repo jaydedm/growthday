@@ -248,7 +248,6 @@ import Amplify
             
             switch response {
             case .success(let response):
-                print("recent response: \(response.items)")
                 recentlyPlayed = response.items
             case .failure(let errorMessage):
                 print("Failed SearchMediaQuery: \(errorMessage)")

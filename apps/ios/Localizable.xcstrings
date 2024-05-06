@@ -2202,6 +2202,9 @@
         }
       }
     },
+    "View All" : {
+
+    },
     "We couldn't find results for %@" : {
       "localizations" : {
         "en-GB" : {

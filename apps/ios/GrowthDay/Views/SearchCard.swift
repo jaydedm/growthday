@@ -2,13 +2,17 @@ import SwiftUI
 import AVKit
 
 struct SearchCard: View {
-    var item: any Playable
-    @Environment(HomeNavigation.self) private var homeNavigation
+    var item: any Searchable
+    var homeNavigation: HomeNavigation?
     @Environment(MediaPlayerModel.self) private var player
 
     func handlePress() {
-        homeNavigation.goBack()
-        player.add(item.AVPlayerItems)
+        let context = SearchContext(
+            player: player,
+            homeNavigation: homeNavigation
+        )
+        
+        item.action(context: context)
     }
     
     var body: some View {

@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct Course: Searchable, Playable {
+struct Course: Searchable {
     var id: String = ""
     var slugId: String = ""
     var title: String
@@ -64,6 +64,16 @@ struct Course: Searchable, Playable {
         
         let compactLessons = lessons.compactMap { $0.asAVPlayerItem() }
         return compactLessons
+    }
+    
+    func action(context: SearchContext) {
+        if let player = context.player {
+            player.add(self.AVPlayerItems)
+        }
+        
+        if let homeNavigation = context.homeNavigation {
+            homeNavigation.goBack()
+        }
     }
 }
     
