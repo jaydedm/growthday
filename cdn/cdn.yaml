@@ -4,6 +4,46 @@ Description: >-
   for the GrowthDay CDN
 
 Resources:
+  CdnBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: MoveToIntelligentTiering
+            Status: Enabled
+            Transition:
+              StorageClass: INTELLIGENT_TIERING
+              TransitionInDays: 1
+          # - Id: DeleteOldNonCurrentVersions
+          #   Status: Enabled
+          #   ExpiredObjectDeleteMarker: true
+          #   NoncurrentVersionExpiration:
+          #     NoncurrentDays: 1
+          #     NewerNoncurrentVersions: 1
+          - Id: Cleanup
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: application
+          Value: cdn
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
   CloudFrontOac:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
@@ -20,7 +60,7 @@ Resources:
         # ContinuousDeploymentPolicyId: !Ref ContinuousDeploymentPolicy
         Origins:
           - Id: S3CdnUse1Origin
-            DomainName: !ImportValue "cdn-bucket:CdnBucketDomainName"
+            DomainName: !GetAtt CdnBucket.DomainName
             OriginAccessControlId: !Ref CloudFrontOac
             S3OriginConfig:
               OriginAccessIdentity: ""
@@ -56,7 +96,7 @@ Resources:
         Enabled: false
         Origins:
           - Id: S3CdnUse1Origin
-            DomainName: !ImportValue "cdn-bucket:CdnBucketDomainName"
+            DomainName: !GetAtt CdnBucket.DomainName
             OriginAccessControlId: !Ref CloudFrontOac
             S3OriginConfig:
               OriginAccessIdentity: ""
@@ -99,7 +139,7 @@ Resources:
   CdnUse1BucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
-      Bucket: !ImportValue "cdn-bucket:CdnBucket"
+      Bucket: !Ref CdnBucket
       PolicyDocument:
         Statement:
           - Sid: AllowCloudFront
@@ -108,7 +148,7 @@ Resources:
               Service: cloudfront.amazonaws.com
             Action: s3:GetObject
             Resource:
-              - !Join ["/", [!ImportValue "cdn-bucket:CdnBucketArn", "*"]]
+              - !Sub "${CdnBucket.Arn}/*"
             Condition:
               ArnEquals:
                 aws:SourceArn:
@@ -121,4 +161,11 @@ Outputs:
     Value: !Ref PrimaryCdnDistribution
     Export:
       Name: !Sub ${AWS::StackName}:PrimaryCdnDistributionId
-# trigger build
+  CdnBucket:
+    Value: !Ref CdnBucket
+    Export:
+      Name: !Sub ${AWS::StackName}:CdnBucket
+  CdnBucketDomainName:
+    Value: !GetAtt CdnBucket.DomainName
+    Export:
+      Name: !Sub ${AWS::StackName}:CdnBucketDomainName

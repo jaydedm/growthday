@@ -51,23 +51,9 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
-  deploy-cdn-bucket:
-    if: ${{needs.changes.outputs.cdn == 'true'}}
-    needs: [changes]
-    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
-    with:
-      template-path: ./cdn/cdn-bucket.yaml
-      stack-name: cdn-bucket
-      environment: cdn
-    permissions:
-      contents: read
-      id-token: write
-    concurrency:
-      group: cdn-bucket
-      cancel-in-progress: false
   deploy-cdn:
     if: ${{needs.changes.outputs.cdn == 'true'}}
-    needs: [changes, deploy-cdn-bucket]
+    needs: [changes]
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       template-path: ./cdn/cdn.yaml
