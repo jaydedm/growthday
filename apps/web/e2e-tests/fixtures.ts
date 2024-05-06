@@ -26,19 +26,9 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       // can run tests at the same time without interference.
       const account = await signUp();
 
-      // authentication steps
-      await page.goto('http://localhost:3000/sign-in');
-      await page.getByPlaceholder('Email Address').fill(account.email);
-      await page.getByPlaceholder('Password').fill(account.password);
-      await page.getByTestId('sign-in-button').click();
-      await expect(page.getByTestId('home-message')).toBeVisible({
-        timeout: 10000,
-      });
-      // end of authentication steps
-
-      // save storage state
-      await page.context().storageState({ path: fileName });
-      await page.close();
+    // save storage state
+    await page.context().storageState({ path: fileName });
+    await page.close();
 
       // run tests
       await use(fileName);

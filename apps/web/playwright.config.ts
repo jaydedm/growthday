@@ -1,4 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 /**
  * Read environment variables from file.
@@ -24,32 +27,54 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'http://127.0.0.1:3000',
-
+    baseURL: process.env.NODE_ENV === 'test' ? 'https://main.d4qr81nm5drx9.amplifyapp.com/' : 'http://127.0.0.1:3000',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on-first-retry'
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome']},
+      testMatch: '*/*.spec.ts',
+      testIgnore: '*/*.mobile.spec.ts'
     },
-    // {
-    //   name: 'safari',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'mobile chromium',
+      use: {
+          ...devices['Pixel 5'],
+      },
+      testMatch: '**/*.mobile.spec.ts',
+    },
+    // Only run against dev
+    ...(process.env.NODE_ENV === 'test' ? [
+      {
+        name: 'firefox',
+        use: { ...devices['Desktop Firefox'] },
+        testMatch: '*/*.spec.ts',
+        testIgnore: '*/*.mobile.spec.ts'
+      },
+      {
+        name: 'safari',
+        use: { ...devices['Desktop Safari'] },
+        testMatch: '*/*.spec.ts',
+        testIgnore: '*/*.mobile.spec.ts'
+      },
+      {
+        name: 'mobile-safari',
+        use: {
+          ...devices['iPhone 12'],
+        },
+        testMatch: '*/*.mobile.spec.ts',
+      },
+    ] : []),
   ],
 
   /* Run your local dev server before starting the tests */
   webServer: {
     command: 'npm run start',
-    url: 'http://127.0.0.1:3000',
+    url: process.env.APP_URL || 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env.CI,
   },
 });
