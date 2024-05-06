@@ -4,256 +4,35 @@ import Amplify
 @Observable class LearnScreenModel {
     var courses: [Course] = []
     var replays: [Replay] = []
-    var recentlyPlayed: [RecentPlayed] = []
-    var document = """
-        query MyQuery {
-          courses: searchEntities(filter: {entityType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
-            items {
-              id
-              slugId
-              title
-              description
-              entityType
-              entityVisibility
-              order
-              images(filter: {imageType: {eq: BACKGROUND}}) {
-                items {
-                  id
-                  url
-                  imageType
-                }
-              }
-              playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                items {
-                  locator
-                  id
-                  title
-                  entityId
-                  assetType
-                }
-              }
-              children {
-                items {
-                  id
-                  slugId
-                  title
-                  description
-                  entityType
-                  entityVisibility
-                  order
-                  images(filter: {imageType: {eq: BACKGROUND}}) {
-                    items {
-                      id
-                      url
-                      imageType
-                    }
-                  }
-                  playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                    items {
-                      locator
-                      id
-                      title
-                      entityId
-                      assetType
-                    }
-                  }
-                  children {
-                    items {
-                      id
-                      slugId
-                      title
-                      description
-                      entityType
-                      entityVisibility
-                      order
-                      images(filter: {imageType: {eq: BACKGROUND}}) {
-                        items {
-                          id
-                          url
-                          imageType
-                        }
-                      }
-                      playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                        items {
-                          locator
-                          id
-                          title
-                          entityId
-                          assetType
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-          replays: searchEntities(filter: {entityType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
-            items {
-              id
-              slugId
-              title
-              description
-              entityType
-              entityVisibility
-              order
-              images(filter: {imageType: {eq: BACKGROUND}}) {
-                items {
-                  id
-                  url
-                  imageType
-                }
-              }
-              playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                items {
-                  locator
-                  id
-                  title
-                  entityId
-                  assetType
-                }
-              }
-            }
-          }
-        }
-    """
-    let recentPlayedOperation = "listRecentPlayeds"
-    var recentlyPlayedDocument: String { """
-        query List($owner: String) {
-          \(recentPlayedOperation)(owner: $owner) {
-            items {
-              owner
-              entityId
-              lastPlayedAt
-              playbackPercentage
-              entity {
-                id
-                slugId
-                title
-                description
-                entityType
-                entityVisibility
-                order
-                images(filter: {imageType: {eq: BACKGROUND}}) {
-                  items {
-                    id
-                    url
-                    imageType
-                  }
-                }
-                playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                  items {
-                    locator
-                    id
-                    title
-                    entityId
-                    assetType
-                  }
-                }
-                children {
-                  items {
-                    id
-                    slugId
-                    title
-                    description
-                    entityType
-                    entityVisibility
-                    order
-                    images(filter: {imageType: {eq: BACKGROUND}}) {
-                      items {
-                        id
-                        url
-                        imageType
-                      }
-                    }
-                    playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                      items {
-                        locator
-                        id
-                        title
-                        entityId
-                        assetType
-                     }
-                    }
-                    children {
-                      items {
-                        id
-                        slugId
-                        title
-                        description
-                        entityType
-                        entityVisibility
-                        order
-                        images(filter: {imageType: {eq: BACKGROUND}}) {
-                          items {
-                            id
-                            url
-                            imageType
-                          }
-                        }
-                        playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                          items {
-                            locator
-                            id
-                            title
-                            entityId
-                            assetType
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-    """
-    }
+    var recentPlayed: [RecentPlayed] = []
     
     init() {
         Task {
-            await fetchRecentlyPlayed()
-            await fetchCoursesAndReplays()
+            await (
+                fetchRecentlyPlayed(),
+                fetchCoursesAndReplays()
+            )
         }
     }
     
     func fetchCoursesAndReplays() async {
-        let request = GraphQLRequest<LearnScreenResponse>(document: document, responseType: LearnScreenResponse.self)
+        let response = await GrowthDayAPI.query(request: .getCoursesAndReplays())
         
-        do {
-            let response = try await Amplify.API.query(request: request)
-            switch response {
-            case .success(let response):
-                courses = response.courses.items.map { Course($0) }
-                replays = response.replays.items.map { Replay($0) }
-            case .failure(let errorMessage):
-                print("Failed SearchMediaQuery: \(errorMessage)")
-            }
-        } catch let error {
-            print("Error unwrapping SearchMediaQuery response: \(error)")
+        if let courseEntities = response?.courses.items {
+            courses = courseEntities.map { Course($0) }
+        }
+        
+        if let replayEntities = response?.replays.items {
+            replays = replayEntities.map { Replay($0) }
         }
     }
     
     func fetchRecentlyPlayed() async {
-        do {
-            let user = try await Amplify.Auth.getCurrentUser()
-            let request = GraphQLRequest<RecentPlayedResponse>(
-                document: recentlyPlayedDocument,
-                variables: ["owner": user.userId],
-                responseType: RecentPlayedResponse.self,
-                decodePath: recentPlayedOperation
-            )
-            let response = try await Amplify.API.query(request: request)
-            
-            switch response {
-            case .success(let response):
-                recentlyPlayed = response.items
-            case .failure(let errorMessage):
-                print("Failed SearchMediaQuery: \(errorMessage)")
-            }
-        } catch let error {
-            print("Error unwrapping SearchMediaQuery response: \(error)")
+        guard let user = await AuthSessionModel.getCurrentUser() else { return }
+        let response = await GrowthDayAPI.query(request: .getRecentPlayed(userId: user.userId))
+        
+        if let recentPlayedEntities = response?.items {
+            recentPlayed = recentPlayedEntities
         }
     }
 }

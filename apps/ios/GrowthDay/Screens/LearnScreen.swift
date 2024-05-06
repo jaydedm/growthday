@@ -6,8 +6,8 @@ struct LearnScreen: View {
     
     var body: some View {
         ScrollView(showsIndicators: false) {
-            if !learnData.recentlyPlayed.isEmpty {
-                LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning")
+            if !learnData.recentPlayed.isEmpty {
+                LearnShelf(items: learnData.recentPlayed, title: "Continue Learning", showAll: false)
             }
             LearnShelf(items: learnData.courses, title: "Courses")
             LearnShelf(items: learnData.replays, title: "Replays")

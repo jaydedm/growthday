@@ -4,6 +4,7 @@ struct LearnShelf: View {
     @Environment(LearnNavigation.self) private var navigation
     var items: [any Searchable]
     var title: String
+    var showAll: Bool = true
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -12,7 +13,7 @@ struct LearnShelf: View {
                     .typography(.heading5)
                 Spacer()
                 
-                if let entityType = items.first?.entityType {
+                if showAll, let entityType = items.first?.entityType {
                     NavigationLink("View All") {
                         ViewAllScreen(entityType: entityType)
                     }.buttonStyle(.inline)

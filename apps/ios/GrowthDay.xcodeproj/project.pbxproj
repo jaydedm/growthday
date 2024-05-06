@@ -73,6 +73,11 @@
 		52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */; };
 		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
 		529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529694662BD9424700228F3B /* DailyFirePlayerView.swift */; };
+		529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745932BE954D3005E7730 /* GrowthDayAPI.swift */; };
+		529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745952BE95731005E7730 /* GetCoursesAndReplays.swift */; };
+		5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745962BE95731005E7730 /* GetDailyFire.swift */; };
+		5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745972BE95731005E7730 /* SearchEntities.swift */; };
+		5297459D2BE958B1005E7730 /* GetRecentPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */; };
 		52A585852BE41FD500E33CE9 /* APIModelRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
@@ -210,7 +215,7 @@
 		14C4C772ED449057C75489B0 /* ContentTag+Schema.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = "ContentTag+Schema.swift"; path = "amplify/generated/models/ContentTag+Schema.swift"; sourceTree = "<group>"; };
 		183FC32EABAF6808B1990F4B /* EntityVisibility.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = EntityVisibility.swift; path = amplify/generated/models/EntityVisibility.swift; sourceTree = "<group>"; };
 		19C7FCDF4E1735A98409B25E /* ContentTag.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = ContentTag.swift; path = amplify/generated/models/ContentTag.swift; sourceTree = "<group>"; };
-		20F09847D6303028AABE1DFC /* JournalType.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
+		20F09847D6303028AABE1DFC /* JournalType.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
 		27BD2445069D472DD7233D23 /* EntityContentTag.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = EntityContentTag.swift; path = amplify/generated/models/EntityContentTag.swift; sourceTree = "<group>"; };
 		28A3A9C1D89C870E51FC3492 /* Share.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = Share.swift; path = amplify/generated/models/Share.swift; sourceTree = "<group>"; };
 		33819A16FD3BB1F0EF7F8075 /* Asset.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; name = Asset.swift; path = amplify/generated/models/Asset.swift; sourceTree = "<group>"; };
@@ -267,6 +272,11 @@
 		52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnScreenModel.swift; sourceTree = "<group>"; };
 		528E43472BAB651F00A9207D /* AnalyticsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		529694662BD9424700228F3B /* DailyFirePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyFirePlayerView.swift; sourceTree = "<group>"; };
+		529745932BE954D3005E7730 /* GrowthDayAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GrowthDayAPI.swift; sourceTree = "<group>"; };
+		529745952BE95731005E7730 /* GetCoursesAndReplays.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetCoursesAndReplays.swift; sourceTree = "<group>"; };
+		529745962BE95731005E7730 /* GetDailyFire.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetDailyFire.swift; sourceTree = "<group>"; };
+		529745972BE95731005E7730 /* SearchEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEntities.swift; sourceTree = "<group>"; };
+		5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRecentPlayed.swift; sourceTree = "<group>"; };
 		52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModelRegistry.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
@@ -573,8 +583,7 @@
 				527574D42BE523AF0070A930 /* EntityExtension.swift */,
 				527574D62BE531900070A930 /* RecentPlayedExtension.swift */,
 			);
-			name = extensions;
-			path = "New Group";
+			path = extensions;
 			sourceTree = "<group>";
 		};
 		528E43492BAB651F00A9207D /* Services */ = {
@@ -588,16 +597,28 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		529745982BE95731005E7730 /* Requests */ = {
+			isa = PBXGroup;
+			children = (
+				529745952BE95731005E7730 /* GetCoursesAndReplays.swift */,
+				529745962BE95731005E7730 /* GetDailyFire.swift */,
+				529745972BE95731005E7730 /* SearchEntities.swift */,
+				5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */,
+			);
+			path = Requests;
+			sourceTree = "<group>";
+		};
 		52A585832BE41FC500E33CE9 /* API */ = {
 			isa = PBXGroup;
 			children = (
+				529745982BE95731005E7730 /* Requests */,
 				527574D12BE51E8A0070A930 /* extensions */,
 				52F899A12BD6D86000A96BD3 /* DailyFire.swift */,
 				52F899A32BD6F93900A96BD3 /* Replay.swift */,
+				529745932BE954D3005E7730 /* GrowthDayAPI.swift */,
 				52F899A52BD6F94500A96BD3 /* Course.swift */,
 				52F899A82BD6FB2C00A96BD3 /* CourseLesson.swift */,
 				52F899AA2BD6FB3900A96BD3 /* CourseChapter.swift */,
-				527574CD2BE43CD90070A930 /* graphql */,
 				52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */,
 			);
 			path = API;
@@ -888,6 +909,7 @@
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
+				5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
@@ -937,6 +959,7 @@
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
 				52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */,
 				52A585852BE41FD500E33CE9 /* APIModelRegistry.swift in Sources */,
+				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
 				527574D52BE523AF0070A930 /* EntityExtension.swift in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
@@ -946,6 +969,7 @@
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
+				5297459D2BE958B1005E7730 /* GetRecentPlayed.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
@@ -982,6 +1006,7 @@
 				B4A77890B4A4F54C368A76AE /* Image.swift in Sources */,
 				DBA668C5F8B1334289D58F28 /* ImageType.swift in Sources */,
 				6CE54BCB9E20536B60E64428 /* Journal+Schema.swift in Sources */,
+				5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */,
 				5A5090A5784C6678DC7D8E96 /* Journal.swift in Sources */,
 				8F57EC3867E0F4B1DFF59438 /* Note+Schema.swift in Sources */,
 				655804EA0098CBE2D6F124FB /* Note.swift in Sources */,
@@ -992,6 +1017,7 @@
 				E490FD34F6A0B3E55742B879 /* Share+Schema.swift in Sources */,
 				7BFEF2894CBEFB826E80A16B /* Share.swift in Sources */,
 				E907089A501E06D75EB9E600 /* SocialMediaLinks+Schema.swift in Sources */,
+				529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */,
 				B6D3FC6F7769D26616E40339 /* SocialMediaLinks.swift in Sources */,
 				7672576EB4055A1B754DC3B9 /* ThumbPreview+Schema.swift in Sources */,
 				F3013AA1523B748C83D89498 /* ThumbPreview.swift in Sources */,

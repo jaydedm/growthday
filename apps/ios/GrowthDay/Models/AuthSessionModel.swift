@@ -68,6 +68,15 @@ import AWSCognitoAuthPlugin
         authStatus = .signedOut
         user = nil
     }
+    
+    static func getCurrentUser() async -> AuthUser? {
+        do {
+            return try await Amplify.Auth.getCurrentUser()
+        } catch {
+            print("Error fetching user: \(error)")
+            return nil
+        }    
+    }
 }
 
 enum authStatusEnum {
