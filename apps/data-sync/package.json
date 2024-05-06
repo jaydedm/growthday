@@ -46,5 +46,8 @@
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.3"
+  },
+  "overrides": {
+    "domino": "angular/domino#8f228f8862540c6ccd14f76b5a1d9bb5458618af"
   }
 }
