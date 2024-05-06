@@ -5,14 +5,18 @@ struct LearnScreen: View {
     @State var learnData = LearnScreenModel()
     
     var body: some View {
-        ScrollView {
+        ScrollView(showsIndicators: false) {
+            if !learnData.recentlyPlayed.isEmpty {
+                LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning")
+            }
             LearnShelf(items: learnData.courses, title: "Courses")
             LearnShelf(items: learnData.replays, title: "Replays")
             Spacer()
-        }.refreshable {
-            print("refreshing")
         }
         .padding()
+        .refreshable {
+            print("refreshing")
+        }
     }
 }
 

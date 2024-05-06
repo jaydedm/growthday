@@ -158,7 +158,7 @@ struct PlayerBottomControls: View {
                     Spacer()
                     
                     Button(action: { isShowingSettings.toggle() }) {
-                        Image(systemName: "gearshape")
+                        SwiftUI.Image(systemName: "gearshape")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
@@ -182,7 +182,7 @@ struct PlayerBottomControls: View {
                     }
                     
                     Button(action: toggleFullscreen) {
-                        Image(systemName: "viewfinder")
+                        SwiftUI.Image(systemName: "viewfinder")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)

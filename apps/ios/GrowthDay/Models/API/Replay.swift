@@ -1,32 +1,33 @@
 import Foundation
 import AVFoundation
+import Amplify
 
 struct Replay: Searchable, Playable {
     var id: String = ""
-    var slugId: String? = ""
+    var slugId: String = ""
     var title: String
     var description: String?
-    var entityType: EntityType?
-    var images: ImageResponse?
-    var playbackContents: PlaybackContentsResponse?
-    var children: SearchableResponse?
+    var entityType: EntityType
+    var images: List<Image>?
+    var playbackContents: List<Asset>?
+    var children: List<Entity>?
     var imageUrl: URL? {
-        if let url = images?.items.first?.url {
+        if let url = images?.first?.url {
             return URL(string: url)
         } else {
             return nil
         }
     }
     
-    init(_ searchable: any Searchable) {
-        self.id = searchable.id
-        self.slugId = searchable.slugId
-        title = searchable.title
-        description = searchable.description
-        entityType = searchable.entityType
-        images = searchable.images
-        playbackContents = searchable.playbackContents
-        children = searchable.children
+    init(_ entity: Entity) {
+        self.id = entity.id
+        self.slugId = entity.slugId
+        title = entity.title
+        description = entity.description
+        entityType = entity.entityType
+        images = entity.images
+        playbackContents = entity.playbackContents
+        children = entity.children
     }
     
     var AVPlayerItems: [AVPlayerItem?] {
@@ -34,7 +35,7 @@ struct Replay: Searchable, Playable {
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = playbackContents?.items.first?.locator,
+        guard let locator = playbackContents?.first?.locator,
               let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
             return nil
         }
@@ -52,7 +53,7 @@ struct Replay: Searchable, Playable {
         let shareUrlMetadataItem = AVMutableMetadataItem()
         shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.keySpace = .common
-        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId ?? "")" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId)" as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.locale = Locale.current
         
         let descriptionMetadataItem = AVMutableMetadataItem()

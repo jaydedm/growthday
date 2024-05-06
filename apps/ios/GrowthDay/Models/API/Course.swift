@@ -1,39 +1,40 @@
 import Foundation
 import AVFoundation
+import Amplify
 
 struct Course: Searchable, Playable {
     var id: String = ""
-    var slugId: String? = ""
+    var slugId: String = ""
     var title: String
     var description: String?
-    var entityType: EntityType?
-    var images: ImageResponse?
-    var playbackContents: PlaybackContentsResponse?
-    var children: SearchableResponse?
+    var entityType: EntityType
+    var images: List<Image>?
+    var playbackContents: List<Asset>?
+    var children: List<Entity>?
     var imageUrl: URL? {
-        if let url = images?.items.first?.url {
+        if let url = images?.first?.url {
             return URL(string: url)
         } else {
             return nil
         }
     }
     
-    init(_ course: any Searchable) {
-        self.id = course.id
-        self.slugId = course.slugId
-        title = course.title
-        description = course.description
-        entityType = course.entityType
-        images = course.images
-        playbackContents = course.playbackContents
-        children = course.children
+    init(_ entity: Entity) {
+        self.id = entity.id
+        self.slugId = entity.slugId
+        title = entity.title
+        description = entity.description
+        entityType = entity.entityType
+        images = entity.images
+        playbackContents = entity.playbackContents
+        children = entity.children
     }
     
     var outline: [Outline?] {
         guard entityType == .course else { return [] }
         guard let children = children else { return [] }
         
-        return children.items.map {child in
+        return children.map {child in
             switch child.entityType {
             case .courseLesson:
                 return Outline.courseLesson(CourseLesson(child, courseSlugId: slugId))
@@ -50,7 +51,7 @@ struct Course: Searchable, Playable {
         guard let children = children else { return [] }
         var lessons: [CourseLesson] = []
         
-        children.items.forEach {child in
+        children.forEach {child in
             switch child.entityType {
             case .courseLesson:
                 lessons.append(CourseLesson(child, courseSlugId: slugId))

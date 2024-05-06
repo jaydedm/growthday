@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 
 struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
@@ -64,7 +65,7 @@ struct DailyFirePlayer: View {
                     }
                     Spacer()
                     Button(action: handleExpandPlayer) {
-                        Image(systemName: "arrow.down.left.and.arrow.up.right")
+                        SwiftUI.Image(systemName: "arrow.down.left.and.arrow.up.right")
                             .fontWeight(.light)
                             .frame(width: 16, height: 16)
                     }
@@ -100,7 +101,7 @@ struct DailyFirePlayer: View {
                 HStack {
                     Spacer()
                     Button(action: handleLike) {
-                        Image(systemName: hasLikedDailyFire ? "heart.fill" : "heart")
+                        SwiftUI.Image(systemName: hasLikedDailyFire ? "heart.fill" : "heart")
                             .fontWeight(.light)
                             .frame(width: 20, height: 20)
                         Text("\(likeCount)")
@@ -162,13 +163,17 @@ struct DailyFireProgressViewStyle: ProgressViewStyle {
 }
 
 #Preview {
-    DailyFirePlayer(dailyFire: DailyFire(
+    DailyFirePlayer(dailyFire: DailyFire(Entity(
         id: "df1234",
-        slugId: nil,
+        entityType: .dailyfire,
+        slugId: "test-slug",
         title: "Daily Fire",
-        description: "It's the Fundamentals",
-        entityType: .dailyFire,
-        images: nil,
+        description: "It's the daily fire",
+        publishAt: Temporal.Date(Date(), timeZone: TimeZone.current),
+        validUntil: Temporal.Date(Date(), timeZone: TimeZone.current),
+        entityVisibility: .public,
+        shareContent: nil,
         playbackContents: nil,
-        children: nil))
+        order: 0
+    )))
 }

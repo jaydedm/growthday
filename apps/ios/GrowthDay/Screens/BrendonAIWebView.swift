@@ -6,7 +6,7 @@ struct BrendonAIWebView: View {
     var body: some View {
         HStack {
             Button(action: homeNavigation.goBack) {
-                Image(systemName: "chevron.left")
+                SwiftUI.Image(systemName: "chevron.left")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(height: 20)

@@ -8,6 +8,7 @@ class SearchModel: ObservableObject {
     @Published var nextToken: String?
     @Published var status: SearchStatus = .noQuery
     var total: Int?
+    var operationName = "searchEntities"
     var document = """
             query SearchQuery($limit: Int = 15, $query: String!, $nextToken: String = null) {
               searchEntities(
@@ -30,14 +31,21 @@ class SearchModel: ObservableObject {
                   title
                   description
                   entityType
+                  entityVisibility
+                  order
                   images(filter: { imageType: { eq: BACKGROUND } }) {
                     items {
+                      id
                       url
+                      imageType
                     }
                   }
                   playbackContents {
                     items {
                       locator
+                      id
+                      title
+                      entityId
                       assetType
                     }
                   }
@@ -48,32 +56,46 @@ class SearchModel: ObservableObject {
                         title
                         description
                         entityType
+                        entityVisibility
+                        order
                         images(filter: {imageType: {eq: BACKGROUND}}) {
                           items {
+                            id
                             url
+                            imageType
                           }
                         }
                       playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
                         items {
                           locator
+                          id
+                          title
+                          entityId
                           assetType
                         }
                       }
                       children {
-                          items {
-                            id
-                            slugId
-                            title
-                            description
-                            entityType
-                            images(filter: {imageType: {eq: BACKGROUND}}) {
-                              items {
-                                url
-                              }
+                        items {
+                          id
+                          slugId
+                          title
+                          description
+                          entityType
+                          entityVisibility
+                          order
+                          images(filter: {imageType: {eq: BACKGROUND}}) {
+                            items {
+                              id
+                              url
+                              imageType
                             }
+                          }
                           playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
                             items {
                               locator
+                              id
+                              title
+                              entityId
                               assetType
                             }
                           }
@@ -113,7 +135,16 @@ class SearchModel: ObservableObject {
                         return
                     }
                     
-                    self?.searchResults = response.searchEntities.items
+                    self?.searchResults = response.searchEntities.items.compactMap {
+                        switch $0.entityType {
+                        case .replay:
+                            return Replay($0)
+                        case .course:
+                            return Course($0)
+                        default:
+                            return nil
+                        }
+                    }
                     self?.total = response.searchEntities.total
                     self?.nextToken = response.searchEntities.nextToken
                     self?.status = .success
@@ -143,7 +174,14 @@ class SearchModel: ObservableObject {
             case .success(let response):
                 DispatchQueue.main.async { [weak self] in
                     response.searchEntities.items.forEach { item in
-                        self?.searchResults.append(item)
+                        switch item.entityType {
+                        case .replay:
+                            self?.searchResults.append(Replay(item))
+                        case .course:
+                            self?.searchResults.append(Course(item))
+                        default:
+                            return
+                        }
                     }
                     self?.total = response.searchEntities.total
                     self?.nextToken = response.searchEntities.nextToken

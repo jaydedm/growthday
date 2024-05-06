@@ -94,7 +94,7 @@ struct ConfirmPasswordScreen: View {
                 }
 
                 Button(action: { shouldShowPassword.toggle() }) {
-                    Image(systemName: shouldShowPassword ? "eye" : "eye.slash")
+                    SwiftUI.Image(systemName: shouldShowPassword ? "eye" : "eye.slash")
                         .frame(height: 16)
                         .accentColor(.gray)
                 }.padding(.trailing, 16)
@@ -118,7 +118,7 @@ struct ConfirmPasswordScreen: View {
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 Button(action: navigation.goBack) {
-                    Image(systemName: "chevron.left")
+                    SwiftUI.Image(systemName: "chevron.left")
                         .foregroundStyle(.accent)
                 }
             }

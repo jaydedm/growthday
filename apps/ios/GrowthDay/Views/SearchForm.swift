@@ -13,7 +13,7 @@ struct SearchForm: View {
     var body: some View {
         HStack {
             HStack {
-                Image(systemName: "magnifyingglass")
+                SwiftUI.Image(systemName: "magnifyingglass")
                     .foregroundStyle(.neutral800)
                 
                 TextField("Search Topics or Teachers", text: $formModel.query)
@@ -22,7 +22,7 @@ struct SearchForm: View {
                 
                 if showClearTextFieldButton {
                     Button(action: formModel.reset) {
-                        Image(systemName: "xmark.circle.fill").tint(.accent)
+                        SwiftUI.Image(systemName: "xmark.circle.fill").tint(.accent)
                     }
                 }
             }

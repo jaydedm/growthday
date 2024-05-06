@@ -25,7 +25,7 @@ struct SignInScreen: View {
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 Button(action: {navigation.goBack()}) {
-                    Image(systemName: "chevron.left")
+                    SwiftUI.Image(systemName: "chevron.left")
                         .foregroundStyle(.accent)
                 }
             }
@@ -129,7 +129,7 @@ struct LoginForm: View {
             Button(action: {
                 shouldShowPassword.toggle()
             }) {
-                Image(systemName: shouldShowPassword ? "eye" : "eye.slash")
+                SwiftUI.Image(systemName: shouldShowPassword ? "eye" : "eye.slash")
                     .frame(height: 16)
                     .accentColor(.gray)
             }.padding(.trailing, 16)
@@ -192,7 +192,7 @@ struct SocialButtons: View {
     var body: some View {
         Button(action: handleGoogle) {
             HStack {
-                Image("GoogleLogo")
+                SwiftUI.Image("GoogleLogo")
                     .frame(width: 20, height: 20)
                     .padding(.trailing, 12)
                 Text("Continue With Google")
@@ -202,7 +202,7 @@ struct SocialButtons: View {
         
         Button(action: handleFacebook) {
             HStack {
-                Image("FacebookLogo")
+                SwiftUI.Image("FacebookLogo")
                     .frame(width: 20, height: 20)
                     .padding(.trailing, 12)
                 Text("Continue With Facebook")

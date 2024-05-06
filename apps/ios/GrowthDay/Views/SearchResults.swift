@@ -29,7 +29,7 @@ struct SearchResults: View {
             case .success:
                 LazyVStack(alignment: .leading) {
                     ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
-                        SearchCard(item: item as! any Playable)
+                        SearchCard(item: item as! Playable)
                             .onTapGesture(perform: { handleSearchCardTap(item: item, index: index) })
                             .onAppear {
                                 if index == searchResults.count - 2 {

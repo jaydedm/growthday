@@ -3,25 +3,35 @@ import Amplify
 
 @Observable class DashboardScreenModel {
     var dailyFire: DailyFire?
-    var dailyFireDocument = """
-        query MyQuery($currentDate: String) {
-          searchEntities(filter: {entityType: {eq: "DAILYFIRE"}, publishAt: { lte: $currentDate, exists: true }}, sort: {field: publishAt}, limit: 1) {
-            nextToken
-            items {
-              title
-              description
-              publishAt
-              playbackContents {
-                items {
-                  locator
+    var operationName = "searchEntities"
+    var dailyFireDocument: String {
+      """
+          query MyQuery($currentDate: String) {
+            \(operationName)(filter: {entityType: {eq: "DAILYFIRE"}, publishAt: { lte: $currentDate, exists: true }}, sort: {field: publishAt}, limit: 1) {
+              nextToken
+              items {
+                entityType
+                id
+                slugId
+                title
+                description
+                entityVisibility
+                order
+                publishAt
+                playbackContents {
+                  items {
+                    locator
+                    id
+                    title
+                    entityId
+                    assetType
+                  }
                 }
               }
-              entityType
-              id
             }
           }
-        }
-    """
+      """
+    }
     
     init() {
         Task {
@@ -37,18 +47,19 @@ import Amplify
         let now = Date()
         let date = dateFormatter.string(from: now)
         
-        let request = GraphQLRequest<SearchEntitiesResponse>(
+        let request = GraphQLRequest<SearchableResponse>(
             document: dailyFireDocument,
             variables: ["currentDate": date],
-            responseType: SearchEntitiesResponse.self
+            responseType: SearchableResponse.self,
+            decodePath: operationName
         )
         
         do {
             let response = try await Amplify.API.query(request: request)
             switch response {
             case .success(let response):
-                if let dailyFireSearchable = response.searchEntities.items.first {
-                    dailyFire = DailyFire(dailyFireSearchable)
+                if let dailyFireEntity = response.items.first {
+                    dailyFire = DailyFire(dailyFireEntity)
                 }
             case .failure(let errorMessage):
                 print("Failed SearchMediaQuery: \(errorMessage)")

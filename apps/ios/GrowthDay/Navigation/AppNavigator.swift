@@ -12,8 +12,8 @@ struct AppNavigator: View {
             UnauthenticatedStack()
         case .signedIn:
             AuthenticatedStack().onAppear {
-                if (authSession.userId != nil) {
-                    Analytics.identify(userId: authSession.userId!)
+                if let userId = authSession.user?.userId {
+                    Analytics.identify(userId: userId)
                 }
             }
         }

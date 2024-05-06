@@ -25,7 +25,7 @@ struct DashboardScreen: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: { homeNavigation.navigate(.profile) }) {
                     HStack {
-                        Image(systemName: "person.crop.circle")
+                        SwiftUI.Image(systemName: "person.crop.circle")
                             .fontWeight(.light)
                             .frame(width: 24, height: 24)
                         Text("Hello, Striver!")
@@ -37,20 +37,20 @@ struct DashboardScreen: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 HStack {
                     Button( action: { homeNavigation.navigate(.brendonAI) }) {
-                        Image("BrendonAI")
+                        SwiftUI.Image("BrendonAI")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(height: 24)
                     }
                     .foregroundColor(Color.gray)
                     Button(action: { homeNavigation.navigate(.notifications) }) {
-                        Image(systemName: "bell")
+                        SwiftUI.Image(systemName: "bell")
                             .fontWeight(.light)
                             .frame(width: 24, height: 24)
                     }
                     .foregroundColor(Color.gray)
                     Button(action: handleSearchNavigation) {
-                        Image(systemName: "magnifyingglass")
+                        SwiftUI.Image(systemName: "magnifyingglass")
                             .fontWeight(.light)
                             .frame(width: 24, height: 24)
                     }

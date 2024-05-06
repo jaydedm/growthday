@@ -7,7 +7,7 @@ import AWSCognitoAuthPlugin
         return TestingHelper.isTesting ? MockAuthService() : Amplify.Auth
     }
     var authStatus: authStatusEnum = .initializing
-    var userId: String?
+    var user: AuthUser?
 
     
     init() {
@@ -16,7 +16,7 @@ import AWSCognitoAuthPlugin
             if (session.isSignedIn) {
                 let user = try await authService.getCurrentUser()
                 authStatus = .signedIn
-                userId = user.userId
+                self.user = user
             } else { authStatus = .signedOut }
         }
     }
@@ -31,7 +31,7 @@ import AWSCognitoAuthPlugin
         if signInResult.isSignedIn {
             let user = try await authService.getCurrentUser()
             authStatus = .signedIn
-            userId = user.userId
+            self.user = user
         }
     }
     
@@ -66,7 +66,7 @@ import AWSCognitoAuthPlugin
     func signOut() async -> () {
         _ = await authService.signOut(options: nil)
         authStatus = .signedOut
-        userId = nil
+        user = nil
     }
 }
 

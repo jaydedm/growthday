@@ -78,7 +78,7 @@ struct ForgotPasswordScreen: View {
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 Button(action: navigation.goBack) {
-                    Image(systemName: "chevron.left")
+                    SwiftUI.Image(systemName: "chevron.left")
                         .foregroundStyle(.accent)
                 }
             }

@@ -1,34 +1,35 @@
 import Foundation
 import AVFoundation
+import Amplify
 
 class CourseLesson: Searchable, Playable {
     var id: String = ""
-    var slugId: String? = ""
+    var slugId: String = ""
     var courseSlugId: String? = nil
     var title: String
     var description: String?
-    var entityType: EntityType?
-    var images: ImageResponse?
-    var playbackContents: PlaybackContentsResponse?
-    var children: SearchableResponse?
+    var entityType: EntityType
+    var images: List<Image>?
+    var playbackContents: List<Asset>?
+    var children: List<Entity>?
     var imageUrl: URL? {
-        if let url = images?.items.first?.url {
+        if let url = images?.first?.url {
             return URL(string: url)
         } else {
             return nil
         }
     }
     
-    init(_ lesson: any Searchable, courseSlugId: String?) {
-        id = lesson.id
-        slugId = lesson.slugId
+    init(_ entity: Entity, courseSlugId: String?) {
+        id = entity.id
+        slugId = entity.slugId
         self.courseSlugId = courseSlugId
-        title = lesson.title
-        description = lesson.description
-        entityType = lesson.entityType
-        images = lesson.images
-        playbackContents = lesson.playbackContents
-        children = lesson.children
+        title = entity.title
+        description = entity.description
+        entityType = entity.entityType
+        images = entity.images
+        playbackContents = entity.playbackContents
+        children = entity.children
     }
     
     var AVPlayerItems: [AVPlayerItem?] {
@@ -36,7 +37,7 @@ class CourseLesson: Searchable, Playable {
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = playbackContents?.items.first?.locator,
+        guard let locator = playbackContents?.first?.locator,
               let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
             return nil
         }
@@ -53,7 +54,7 @@ class CourseLesson: Searchable, Playable {
         
         
         let shareUrlMetadataItem = AVMutableMetadataItem()
-        if let courseSlugId = self.courseSlugId, let slugId = self.slugId {
+        if let courseSlugId = self.courseSlugId {
             shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
             shareUrlMetadataItem.keySpace = .common
             shareUrlMetadataItem.value = "https://app.growthday.com/learn/courses/\(courseSlugId)/\(slugId)" as (NSCopying & NSObjectProtocol)?
