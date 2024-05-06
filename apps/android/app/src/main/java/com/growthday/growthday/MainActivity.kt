@@ -3,6 +3,7 @@ package com.growthday.growthday
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,13 +18,16 @@ import androidx.lifecycle.lifecycleScope
 import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.styles.GrowthDayTheme
+import com.growthday.growthday.utils.CustomOrientationListener
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private val authSession: AuthSessionModel = AuthSessionModel()
+    private lateinit var orientationListener: CustomOrientationListener
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
         super.onCreate(savedInstanceState)
+        orientationListener = CustomOrientationListener(this)
 
         /** Fetch user's auth session, set in state, then compose app content */
         lifecycleScope.launch {
@@ -42,6 +46,16 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        orientationListener.enable()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        orientationListener.disable()
     }
 }
 

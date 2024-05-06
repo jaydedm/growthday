@@ -87,7 +87,7 @@ dependencies {
 
     // Core deps
     implementation("com.google.code.gson:gson:2.10.1")
-    implementation("androidx.core:core-ktx:1.13.0")
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.navigation:navigation-compose:$navVersion")
     implementation("androidx.media3:media3-exoplayer:1.3.1")

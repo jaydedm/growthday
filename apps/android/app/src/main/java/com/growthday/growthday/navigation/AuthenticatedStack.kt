@@ -2,8 +2,10 @@ package com.growthday.growthday.navigation
 
 import android.os.Bundle
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,9 +24,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -57,7 +64,9 @@ import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.screens.ViewAllScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.Identifiers
-import com.growthday.growthday.views.MediaPlayerView
+import com.growthday.growthday.views.player.MediaPlayerUIState
+import com.growthday.growthday.views.player.MediaPlayerView
+import com.growthday.growthday.views.player.PlayerMode
 
 /**
  * Builds content that should be displayed to an authenticated user
@@ -69,9 +78,9 @@ val LocalAuthNavController =
 
 @Composable
 fun AuthenticatedStack() {
-
     val navController = rememberNavController()
     val context = LocalContext.current
+    val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
 
     if (MediaPlayerModel.exoPlayer.value == null) {
         MediaPlayerModel.initialize(context)
@@ -88,8 +97,10 @@ fun AuthenticatedStack() {
     CompositionLocalProvider(
         LocalAuthNavController provides navController
     ) {
-        Box(Modifier.zIndex(1f)) {
-            MediaPlayerView()
+        if (isVisible) {
+            Box(Modifier.zIndex(1f)) {
+                MediaPlayerView()
+            }
         }
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
@@ -140,6 +151,7 @@ fun TopBar(navController: NavHostController) {
     TopAppBar(
         modifier =
         Modifier
+            .height(75.dp)
             .testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -183,7 +195,6 @@ fun TopBar(navController: NavHostController) {
                     Icon(
                         painterResource(R.drawable.account_circle),
                         stringResource(R.string.home_label),
-                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -212,6 +223,7 @@ fun BottomBar(
     )
     Surface(
         modifier = Modifier
+            .height(90.dp)
             .testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
         shadowElevation = 15.dp
     ) {

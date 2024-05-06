@@ -20,6 +20,7 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
 
 @Preview
@@ -40,7 +41,7 @@ fun MenuScreen() {
             modifier = Modifier.testTag(Identifiers.Screens.Menu.signOutButton),
             onClick = {
                 scope.launch {
-                    MediaPlayerModel.close()
+                    MediaPlayerUIState.isVisible.postValue(false)
                     MediaPlayerModel.destroy()
                     AnalyticsService.track(
                         Click(

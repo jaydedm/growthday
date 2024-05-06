@@ -60,6 +60,7 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
             error.let { it.cause?.message?.let { message -> Log.e(tag, message) } }
             status.postValue(FetchStatus.ERROR)
         }
+        dataLoading.postValue(false)
     }
 }
 
