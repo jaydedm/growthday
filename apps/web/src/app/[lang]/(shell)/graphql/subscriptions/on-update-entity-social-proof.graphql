@@ -1,0 +1,7 @@
+subscription OnUpdateEntitySocialProof($entityId: ID!) {
+  onUpdateEntitySocialProof(filter: { entityId: { eq: $entityId } }) {
+    _version
+    entityId
+    likesCount
+  }
+}

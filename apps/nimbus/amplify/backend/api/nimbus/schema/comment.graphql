@@ -44,3 +44,8 @@ enum CommentVisibility {
   VISIBLE
   HIDDEN
 }
+
+type CommentCountResponse {
+  count: Int
+  error: String
+}

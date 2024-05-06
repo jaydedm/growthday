@@ -17,7 +17,13 @@ import { InfiniteLoader } from '@/components/infinite-loader';
 import Loading from '../loading';
 import { createQueryKey } from '@/utils/create-query-key';
 
-export default function MediaComments({ entityId }: { entityId: string }) {
+export default function MediaComments({
+  entityId,
+  commentContainerStyles = {},
+}: {
+  entityId: string;
+  commentContainerStyles?: Record<string, string | number>;
+}) {
   const userProfileOwner = authStore.get.user()?.userId!;
   const graphqlClient = useGraphqlClient();
 
@@ -68,7 +74,10 @@ export default function MediaComments({ entityId }: { entityId: string }) {
     <Box sx={{ p: 2 }}>
       <CommentsEditor entityId={entityId} mode="CREATE" />
 
-      <Stack direction="column" sx={{ marginTop: '8px' }}>
+      <Stack
+        direction="column"
+        sx={{ marginTop: '8px', ...commentContainerStyles }}
+      >
         {!comments && <Loading />}
 
         {!!comments?.length && (

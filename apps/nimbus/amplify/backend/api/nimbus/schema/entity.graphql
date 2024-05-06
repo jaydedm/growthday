@@ -20,6 +20,7 @@ type Entity
   shareContent: Share @hasOne
   playbackContents: [Asset] @hasMany(indexName: "byEntity", fields: ["id"])
   images: [Image] @hasMany
+  socialProof: EntitySocialProof @hasOne(fields: ["id"])
   tags: [ContentTag] @manyToMany(relationName: "EntityContentTag")
   children: [Entity] @hasMany
   parent: [Entity] @hasMany
@@ -39,4 +40,28 @@ enum EntityVisibility {
   PUBLIC
   PRIVATE
   UNLISTED
+}
+
+type EntitySocialProof
+  @model
+  @auth(
+    rules: [
+      { allow: private, provider: iam }
+      { allow: groups, groups: ["content"] }
+      { allow: private, operations: [create, read, update] }
+      { allow: public, operations: [read] }
+    ]
+  ) {
+  entityId: ID! @primaryKey
+  entity: Entity @belongsTo(fields: ["entityId"])
+  likesCount: Int @default(value: "0")
+  likes: [UserProfile]
+    @auth(
+      rules: [
+        { allow: owner }
+        { allow: private }
+        { allow: public, operations: [read] }
+      ]
+    )
+    @manyToMany(relationName: "EntityLike")
 }

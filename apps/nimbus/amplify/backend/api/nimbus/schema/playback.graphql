@@ -29,15 +29,3 @@ input ModelPlaybackMediaInput {
   locator: String
   assetType: AssetType
 }
-
-type Query {
-  getPlaybackMedia(input: ModelPlaybackMediaInput!): PlaybackMedia
-    @auth(
-      rules: [
-        { allow: private, provider: iam }
-        { allow: groups, groups: ["content"] }
-        { allow: private }
-      ]
-    )
-    @function(name: "nimbus858ff4b1GetPlaybackContent-${env}")
-}

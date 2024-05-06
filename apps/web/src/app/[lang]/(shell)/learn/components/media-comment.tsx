@@ -93,7 +93,6 @@ export function MediaComment({
         commentLikeId: commentLike?.id!,
         currentCommentLikes: comment.likesCount,
         commentVersion: comment._version,
-        commentLikeVersion: 2,
       }),
     [
       comment._version,

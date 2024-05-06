@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "api": {
+      "nimbus": [
+        "Query"
+      ]
+    },
+    "storage": {
+      "Comment:@model(appsync)": [
+        "read"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}

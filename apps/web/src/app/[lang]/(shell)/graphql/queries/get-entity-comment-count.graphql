@@ -1,0 +1,6 @@
+query GetEntityCommentCount($entityId: String!) {
+  getCommentCountByEntityId(entityId: $entityId) {
+    count
+    error
+  }
+}

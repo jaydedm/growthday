@@ -50,6 +50,11 @@ type Comment @aws_api_key @aws_cognito_user_pools @aws_iam {
   updatedAt: AWSDateTime!
 }
 
+type CommentCountResponse {
+  count: Int
+  error: String
+}
+
 type CommentLike @aws_api_key @aws_cognito_user_pools @aws_iam {
   _deleted: Boolean
   _lastChangedAt: AWSTimestamp!
@@ -120,6 +125,7 @@ type Entity @aws_api_key @aws_cognito_user_pools @aws_iam {
   publishAt: AWSDate
   shareContent: Share
   slugId: String!
+  socialProof: EntitySocialProof
   tags(
     filter: ModelEntityContentTagFilterInput
     limit: Int
@@ -141,6 +147,38 @@ type EntityContentTag @aws_api_key @aws_cognito_user_pools @aws_iam {
   entity: Entity!
   entityId: ID!
   id: ID!
+  updatedAt: AWSDateTime!
+}
+
+type EntityLike @aws_api_key @aws_cognito_user_pools @aws_iam {
+  _deleted: Boolean
+  _lastChangedAt: AWSTimestamp!
+  _version: Int!
+  createdAt: AWSDateTime!
+  entitySocialProof: EntitySocialProof!
+  entitySocialProofEntityId: ID!
+  id: ID!
+  owner: String
+  updatedAt: AWSDateTime!
+  userProfile: UserProfile!
+  userProfileOwner: String!
+}
+
+type EntitySocialProof @aws_api_key @aws_cognito_user_pools @aws_iam {
+  _deleted: Boolean
+  _lastChangedAt: AWSTimestamp!
+  _version: Int!
+  createdAt: AWSDateTime!
+  entity: Entity
+  entityId: ID!
+  likes(
+    filter: ModelEntityLikeFilterInput
+    limit: Int
+    nextToken: String
+    sortDirection: ModelSortDirection
+  ): ModelEntityLikeConnection
+  likesCount: Int
+  owner: String
   updatedAt: AWSDateTime!
 }
 
@@ -194,6 +232,21 @@ type ModelEntityContentTagConnection
   @aws_cognito_user_pools
   @aws_iam {
   items: [EntityContentTag]!
+  nextToken: String
+  startedAt: AWSTimestamp
+}
+
+type ModelEntityLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam {
+  items: [EntityLike]!
+  nextToken: String
+  startedAt: AWSTimestamp
+}
+
+type ModelEntitySocialProofConnection
+  @aws_api_key
+  @aws_cognito_user_pools
+  @aws_iam {
+  items: [EntitySocialProof]!
   nextToken: String
   startedAt: AWSTimestamp
 }
@@ -253,6 +306,14 @@ type Mutation {
     condition: ModelEntityContentTagConditionInput
     input: CreateEntityContentTagInput!
   ): EntityContentTag @aws_cognito_user_pools @aws_iam
+  createEntityLike(
+    condition: ModelEntityLikeConditionInput
+    input: CreateEntityLikeInput!
+  ): EntityLike @aws_cognito_user_pools @aws_iam
+  createEntitySocialProof(
+    condition: ModelEntitySocialProofConditionInput
+    input: CreateEntitySocialProofInput!
+  ): EntitySocialProof @aws_cognito_user_pools @aws_iam
   createImage(
     condition: ModelImageConditionInput
     input: CreateImageInput!
@@ -296,6 +357,14 @@ type Mutation {
     condition: ModelEntityContentTagConditionInput
     input: DeleteEntityContentTagInput!
   ): EntityContentTag @aws_cognito_user_pools @aws_iam
+  deleteEntityLike(
+    condition: ModelEntityLikeConditionInput
+    input: DeleteEntityLikeInput!
+  ): EntityLike @aws_cognito_user_pools @aws_iam
+  deleteEntitySocialProof(
+    condition: ModelEntitySocialProofConditionInput
+    input: DeleteEntitySocialProofInput!
+  ): EntitySocialProof @aws_cognito_user_pools @aws_iam
   deleteImage(
     condition: ModelImageConditionInput
     input: DeleteImageInput!
@@ -342,6 +411,14 @@ type Mutation {
     condition: ModelEntityContentTagConditionInput
     input: UpdateEntityContentTagInput!
   ): EntityContentTag @aws_cognito_user_pools @aws_iam
+  updateEntityLike(
+    condition: ModelEntityLikeConditionInput
+    input: UpdateEntityLikeInput!
+  ): EntityLike @aws_cognito_user_pools @aws_iam
+  updateEntitySocialProof(
+    condition: ModelEntitySocialProofConditionInput
+    input: UpdateEntitySocialProofInput!
+  ): EntitySocialProof @aws_cognito_user_pools @aws_iam
   updateImage(
     condition: ModelImageConditionInput
     input: UpdateImageInput!
@@ -445,8 +522,25 @@ type Query {
     @aws_api_key
     @aws_cognito_user_pools
     @aws_iam
+  entityLikesByEntitySocialProofEntityId(
+    entitySocialProofEntityId: ID!
+    filter: ModelEntityLikeFilterInput
+    limit: Int
+    nextToken: String
+    sortDirection: ModelSortDirection
+  ): ModelEntityLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  entityLikesByUserProfileOwner(
+    filter: ModelEntityLikeFilterInput
+    limit: Int
+    nextToken: String
+    sortDirection: ModelSortDirection
+    userProfileOwner: String!
+  ): ModelEntityLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
   getAsset(id: ID!): Asset @aws_api_key @aws_cognito_user_pools @aws_iam
   getComment(id: ID!): Comment @aws_api_key @aws_cognito_user_pools @aws_iam
+  getCommentCountByEntityId(entityId: String!): CommentCountResponse
+    @aws_cognito_user_pools
+    @aws_iam
   getCommentLike(id: ID!): CommentLike
     @aws_api_key
     @aws_cognito_user_pools
@@ -457,6 +551,14 @@ type Query {
     @aws_iam
   getEntity(id: ID!): Entity @aws_api_key @aws_cognito_user_pools @aws_iam
   getEntityContentTag(id: ID!): EntityContentTag
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+  getEntityLike(id: ID!): EntityLike
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+  getEntitySocialProof(entityId: ID!): EntitySocialProof
     @aws_api_key
     @aws_cognito_user_pools
     @aws_iam
@@ -503,6 +605,21 @@ type Query {
     limit: Int
     nextToken: String
   ): ModelEntityContentTagConnection
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+  listEntityLikes(
+    filter: ModelEntityLikeFilterInput
+    limit: Int
+    nextToken: String
+  ): ModelEntityLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  listEntitySocialProofs(
+    entityId: ID
+    filter: ModelEntitySocialProofFilterInput
+    limit: Int
+    nextToken: String
+    sortDirection: ModelSortDirection
+  ): ModelEntitySocialProofConnection
     @aws_api_key
     @aws_cognito_user_pools
     @aws_iam
@@ -610,6 +727,21 @@ type Query {
     limit: Int
     nextToken: String
   ): ModelEntityContentTagConnection
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+  syncEntityLikes(
+    filter: ModelEntityLikeFilterInput
+    lastSync: AWSTimestamp
+    limit: Int
+    nextToken: String
+  ): ModelEntityLikeConnection @aws_api_key @aws_cognito_user_pools @aws_iam
+  syncEntitySocialProofs(
+    filter: ModelEntitySocialProofFilterInput
+    lastSync: AWSTimestamp
+    limit: Int
+    nextToken: String
+  ): ModelEntitySocialProofConnection
     @aws_api_key
     @aws_cognito_user_pools
     @aws_iam
@@ -772,6 +904,22 @@ type Subscription {
     @aws_cognito_user_pools
     @aws_iam
     @aws_subscribe(mutations: ["createEntityContentTag"])
+  onCreateEntityLike(
+    filter: ModelSubscriptionEntityLikeFilterInput
+    owner: String
+  ): EntityLike
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["createEntityLike"])
+  onCreateEntitySocialProof(
+    filter: ModelSubscriptionEntitySocialProofFilterInput
+    owner: String
+  ): EntitySocialProof
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["createEntitySocialProof"])
   onCreateImage(filter: ModelSubscriptionImageFilterInput): Image
     @aws_api_key
     @aws_cognito_user_pools
@@ -841,6 +989,22 @@ type Subscription {
     @aws_cognito_user_pools
     @aws_iam
     @aws_subscribe(mutations: ["deleteEntityContentTag"])
+  onDeleteEntityLike(
+    filter: ModelSubscriptionEntityLikeFilterInput
+    owner: String
+  ): EntityLike
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["deleteEntityLike"])
+  onDeleteEntitySocialProof(
+    filter: ModelSubscriptionEntitySocialProofFilterInput
+    owner: String
+  ): EntitySocialProof
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["deleteEntitySocialProof"])
   onDeleteImage(filter: ModelSubscriptionImageFilterInput): Image
     @aws_api_key
     @aws_cognito_user_pools
@@ -910,6 +1074,22 @@ type Subscription {
     @aws_cognito_user_pools
     @aws_iam
     @aws_subscribe(mutations: ["updateEntityContentTag"])
+  onUpdateEntityLike(
+    filter: ModelSubscriptionEntityLikeFilterInput
+    owner: String
+  ): EntityLike
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["updateEntityLike"])
+  onUpdateEntitySocialProof(
+    filter: ModelSubscriptionEntitySocialProofFilterInput
+    owner: String
+  ): EntitySocialProof
+    @aws_api_key
+    @aws_cognito_user_pools
+    @aws_iam
+    @aws_subscribe(mutations: ["updateEntitySocialProof"])
   onUpdateImage(filter: ModelSubscriptionImageFilterInput): Image
     @aws_api_key
     @aws_cognito_user_pools
@@ -973,6 +1153,12 @@ type UserProfile @aws_api_key @aws_cognito_user_pools @aws_iam {
   ): ModelCommentLikeConnection
   createdAt: AWSDateTime!
   displayName: String!
+  entityLikes(
+    filter: ModelEntityLikeFilterInput
+    limit: Int
+    nextToken: String
+    sortDirection: ModelSortDirection
+  ): ModelEntityLikeConnection
   owner: String!
   profilePic: AWSURL
   socialMediaLinks: SocialMediaLinks
@@ -1173,6 +1359,19 @@ input CreateEntityInput {
   validUntil: AWSDate
 }
 
+input CreateEntityLikeInput {
+  _version: Int
+  entitySocialProofEntityId: ID!
+  id: ID
+  userProfileOwner: String!
+}
+
+input CreateEntitySocialProofInput {
+  _version: Int
+  entityId: ID!
+  likesCount: Int
+}
+
 input CreateImageInput {
   _version: Int
   entityImagesId: ID
@@ -1248,6 +1447,16 @@ input DeleteEntityContentTagInput {
 input DeleteEntityInput {
   _version: Int
   id: ID!
+}
+
+input DeleteEntityLikeInput {
+  _version: Int
+  id: ID!
+}
+
+input DeleteEntitySocialProofInput {
+  _version: Int
+  entityId: ID!
 }
 
 input DeleteImageInput {
@@ -1432,6 +1641,55 @@ input ModelEntityFilterInput {
   slugId: ModelStringInput
   title: ModelStringInput
   validUntil: ModelStringInput
+}
+
+input ModelEntityLikeConditionInput {
+  _deleted: ModelBooleanInput
+  and: [ModelEntityLikeConditionInput]
+  createdAt: ModelStringInput
+  entitySocialProofEntityId: ModelIDInput
+  not: ModelEntityLikeConditionInput
+  or: [ModelEntityLikeConditionInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
+  userProfileOwner: ModelStringInput
+}
+
+input ModelEntityLikeFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelEntityLikeFilterInput]
+  createdAt: ModelStringInput
+  entitySocialProofEntityId: ModelIDInput
+  id: ModelIDInput
+  not: ModelEntityLikeFilterInput
+  or: [ModelEntityLikeFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
+  userProfileOwner: ModelStringInput
+}
+
+input ModelEntitySocialProofConditionInput {
+  _deleted: ModelBooleanInput
+  and: [ModelEntitySocialProofConditionInput]
+  createdAt: ModelStringInput
+  likesCount: ModelIntInput
+  not: ModelEntitySocialProofConditionInput
+  or: [ModelEntitySocialProofConditionInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
+}
+
+input ModelEntitySocialProofFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelEntitySocialProofFilterInput]
+  createdAt: ModelStringInput
+  entityId: ModelIDInput
+  id: ModelIDInput
+  likesCount: ModelIntInput
+  not: ModelEntitySocialProofFilterInput
+  or: [ModelEntitySocialProofFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelStringInput
 }
 
 input ModelEntityTypeInput {
@@ -1707,6 +1965,30 @@ input ModelSubscriptionEntityFilterInput {
   slugId: ModelSubscriptionStringInput
   title: ModelSubscriptionStringInput
   validUntil: ModelSubscriptionStringInput
+}
+
+input ModelSubscriptionEntityLikeFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelSubscriptionEntityLikeFilterInput]
+  createdAt: ModelSubscriptionStringInput
+  entitySocialProofEntityId: ModelSubscriptionIDInput
+  id: ModelSubscriptionIDInput
+  or: [ModelSubscriptionEntityLikeFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
+  userProfileOwner: ModelSubscriptionStringInput
+}
+
+input ModelSubscriptionEntitySocialProofFilterInput {
+  _deleted: ModelBooleanInput
+  and: [ModelSubscriptionEntitySocialProofFilterInput]
+  createdAt: ModelSubscriptionStringInput
+  entityId: ModelSubscriptionIDInput
+  id: ModelSubscriptionIDInput
+  likesCount: ModelSubscriptionIntInput
+  or: [ModelSubscriptionEntitySocialProofFilterInput]
+  owner: ModelStringInput
+  updatedAt: ModelSubscriptionStringInput
 }
 
 input ModelSubscriptionFloatInput {
@@ -2017,6 +2299,19 @@ input UpdateEntityInput {
   slugId: String
   title: String
   validUntil: AWSDate
+}
+
+input UpdateEntityLikeInput {
+  _version: Int
+  entitySocialProofEntityId: ID
+  id: ID!
+  userProfileOwner: String
+}
+
+input UpdateEntitySocialProofInput {
+  _version: Int
+  entityId: ID!
+  likesCount: Int
 }
 
 input UpdateImageInput {

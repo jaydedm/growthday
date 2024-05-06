@@ -61,7 +61,6 @@ export function useCreateCommentLikeMutation(
         query: CreateCommentLike,
         variables: {
           input: {
-            _version: 1,
             commentId: variables.commentId,
             userProfileOwner: variables.userProfileOwner,
           },

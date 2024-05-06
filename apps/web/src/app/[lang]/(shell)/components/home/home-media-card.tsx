@@ -11,6 +11,7 @@ import {
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
+import IconButton from '@mui/material/IconButton';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -20,6 +21,12 @@ import { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useMemo, useState } from 'react';
+import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
+import { authStore } from '@/stores/auth-store';
+import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
+import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
+import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
+import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
 
 const MediaNotes = dynamic(
   () => import('@/app/[lang]/(shell)/learn/components/media-notes'),
@@ -61,19 +68,41 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 }));
 
 /*TODO: count*/
-const COMMENTS_COUNT = 24;
 const SHARE_COUNT = 243;
-const LIKES_COUNT = 20;
-const USER_LIKE_ID = '';
 
 export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
+  const userId = authStore.get.user()?.userId;
 
   const handleChange = (_: SyntheticEvent, newValue: TabsEnum) => {
     if (newValue) {
       setValue(newValue);
     }
   };
+
+  const COMMENTS_COUNT = useEntityCommentCount(entity.id);
+  const { data: entitySocialProof } = useEntitySocialProofQuery(entity.id);
+  useOnUpdateEntitySocialProofSubscription(entity.id);
+
+  const {
+    isPending: creatingEntityLike,
+    mutateAsync: createEntityLikeMutation,
+  } = useCreateEntitySocialProofLikeMutation();
+
+  const {
+    isPending: deletingEntityLike,
+    mutateAsync: deleteEntityLikeMutation,
+  } = useDeleteEntitySocialProofLikeMutation();
+
+  const socialProofLike = useMemo(
+    () =>
+      entitySocialProof?.likes?.items.find(
+        (like) => like?.userProfileOwner === userId
+      ),
+    [entitySocialProof?.likes?.items, userId]
+  );
+
+  const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
 
   return (
     <Paper>
@@ -123,10 +152,30 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             <StyledTab
               disableRipple
               icon={
-                USER_LIKE_ID ? (
-                  <FavoriteOutlined color="secondary" fontSize="small" />
+                !!socialProofLike ? (
+                  <IconButton
+                    disabled={creatingEntityLike || deletingEntityLike}
+                    onClick={() =>
+                      deleteEntityLikeMutation({
+                        socialProof: entitySocialProof,
+                        entitySocialProofLikeId: socialProofLike.id,
+                      })
+                    }
+                  >
+                    <FavoriteOutlined color="secondary" fontSize="small" />
+                  </IconButton>
                 ) : (
-                  <FavoriteBorderOutlined fontSize="small" />
+                  <IconButton
+                    disabled={creatingEntityLike || deletingEntityLike}
+                    onClick={() =>
+                      createEntityLikeMutation({
+                        entityId: entity.id,
+                        socialProof: entitySocialProof,
+                      })
+                    }
+                  >
+                    <FavoriteBorderOutlined fontSize="small" />
+                  </IconButton>
                 )
               }
               iconPosition="start"
@@ -151,7 +200,10 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             <MediaNotes entityId={entity.id} />
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
-            <MediaComments entityId={entity.id} />
+            <MediaComments
+              entityId={entity.id}
+              commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}
+            />
           </TabPanel>
         </TabContext>
       </Stack>

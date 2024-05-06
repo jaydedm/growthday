@@ -1,0 +1,26 @@
+query GetEntitySocialProof($entityId: ID!, $userProfileOwner: String = "") {
+  getEntitySocialProof(entityId: $entityId) {
+    _version
+    entityId
+    likesCount
+    likes(
+      filter: {
+        and: [
+          { userProfileOwner: { eq: $userProfileOwner } }
+          {
+            or: [
+              { _deleted: { attributeExists: false } }
+              { _deleted: { eq: false } }
+            ]
+          }
+        ]
+      }
+    ) {
+      items {
+        _version
+        id
+        userProfileOwner
+      }
+    }
+  }
+}

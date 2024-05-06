@@ -1,0 +1,16 @@
+mutation CreateEntitySocialProofLike(
+  $entitySocialProofEntityId: ID!
+  $userProfileOwner: String!
+) {
+  createEntityLike(
+    input: {
+      entitySocialProofEntityId: $entitySocialProofEntityId
+      userProfileOwner: $userProfileOwner
+    }
+  ) {
+    id
+    _version
+    userProfileOwner
+    entitySocialProofEntityId
+  }
+}

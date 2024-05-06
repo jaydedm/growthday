@@ -1,0 +1,16 @@
+mutation MutateEntitySocialProofLikeCount(
+  $_version: Int!
+  $entityId: ID!
+  $likesCount: Int!
+  $currentLikesCount: Int!
+) {
+  updateEntitySocialProof(
+    input: { entityId: $entityId, likesCount: $likesCount, _version: $_version }
+    condition: { likesCount: { eq: $currentLikesCount } }
+  ) {
+    _version
+    _deleted
+    entityId
+    likesCount
+  }
+}

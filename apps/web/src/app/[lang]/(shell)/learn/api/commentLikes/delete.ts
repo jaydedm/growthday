@@ -33,7 +33,6 @@ export function useDeleteCommentLikeMutation(
       commentId: string;
       commentLikeId: string;
       commentVersion: number;
-      commentLikeVersion: number;
       currentCommentLikes?: number | null;
     }) => {
       const newLikesCount = variables.currentCommentLikes
@@ -62,7 +61,9 @@ export function useDeleteCommentLikeMutation(
         query: DeleteCommentLike,
         variables: {
           input: {
-            _version: variables.commentLikeVersion,
+            // we only care about version 1 comments since
+            // they're only created/destroyed and never updated
+            _version: 1,
             id: variables.commentLikeId,
           },
         },
