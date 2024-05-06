@@ -46,17 +46,17 @@ jobs:
     strategy:
       matrix:
         environment: ['dev', 'prod']
-    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      template-file: ./pipeline-infrastructure/pipeline-infrastructure.yaml
+      template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
   deploy-cdn-bucket:
     if: ${{needs.changes.outputs.cdn == 'true'}}
     needs: [changes]
-    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      template-file: ./cdn/cdn-bucket.yaml
+      template-path: ./cdn/cdn-bucket.yaml
       stack-name: cdn-bucket
       environment: cdn
     permissions:
@@ -68,9 +68,9 @@ jobs:
   deploy-cdn:
     if: ${{needs.changes.outputs.cdn == 'true'}}
     needs: [changes, deploy-cdn-bucket]
-    uses: ./.github/workflows/sam-cloudformation-deploy.yaml
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      template-file: ./cdn/cdn.yaml
+      template-path: ./cdn/cdn.yaml
       stack-name: cdn
       environment: cdn
     permissions:
