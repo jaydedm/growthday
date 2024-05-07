@@ -124,47 +124,6 @@
       }
     }
   },
-  "chrisdev": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-nimbus-chrisdev-0a69b-authRole",
-      "UnauthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-chrisdev-0a69b-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::851725370094:role/amplify-nimbus-chrisdev-0a69b-authRole",
-      "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-nimbus-chrisdev-0a69b-deployment",
-      "UnauthRoleName": "amplify-nimbus-chrisdev-0a69b-unauthRole",
-      "StackName": "amplify-nimbus-chrisdev-0a69b",
-      "StackId": "arn:aws:cloudformation:us-east-1:851725370094:stack/amplify-nimbus-chrisdev-0a69b/48148cc0-0245-11ef-8ebe-124f0b0e1d33",
-      "AmplifyAppId": "d185bfk6dggfpq",
-      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-nimbus-chrisdev-0a69b-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
-    },
-    "categories": {
-      "api": {
-        "nimbus": {}
-      },
-      "auth": {
-        "nimbus62bd805062bd8050": {},
-        "userPoolGroups": {}
-      },
-      "function": {
-        "nimbus62bd805062bd8050PreSignup": {
-          "deploymentBucketName": "amplify-nimbus-chrisdev-0a69b-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050PreSignup-6b4c6e547974384e616b-build.zip"
-        },
-        "nimbus62bd805062bd8050UserMigration": {
-          "deploymentBucketName": "amplify-nimbus-chrisdev-0a69b-deployment",
-          "s3Key": "amplify-builds/nimbus62bd805062bd8050UserMigration-6450436a6b7a37396e67-build.zip"
-        },
-        "nimbus858ff4b1GetPlaybackContent": {
-          "deploymentBucketName": "amplify-nimbus-chrisdev-0a69b-deployment",
-          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-2f51713435324d325451-build.zip"
-        },
-        "nimbusf3024906UpdateCognitoUser": {
-          "deploymentBucketName": "amplify-nimbus-chrisdev-0a69b-deployment",
-          "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-7a7979713674356c6936-build.zip"
-        }
-      }
-    }
-  },
   "matthewdev": {
     "awscloudformation": {
       "AuthRoleName": "amplify-nimbus-matthewdev-50819-authRole",
@@ -279,7 +238,7 @@
         },
         "nimbus858ff4b1GetPlaybackContent": {
           "deploymentBucketName": "amplify-nimbus-dev-17b56-deployment",
-          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-2f51713435324d325451-build.zip"
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-6a7242706d6f39313943-build.zip"
         },
         "nimbusf3024906UpdateCognitoUser": {
           "deploymentBucketName": "amplify-nimbus-dev-17b56-deployment",

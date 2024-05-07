@@ -20,7 +20,7 @@ type Entity
   shareContent: Share @hasOne
   playbackContents: [Asset] @hasMany(indexName: "byEntity", fields: ["id"])
   images: [Image] @hasMany
-  socialProof: EntitySocialProof @hasOne(fields: ["id"])
+  socialProof: EntitySocialProof @hasOne
   tags: [ContentTag] @manyToMany(relationName: "EntityContentTag")
   children: [Entity] @hasMany
   parent: [Entity] @hasMany
@@ -53,7 +53,7 @@ type EntitySocialProof
     ]
   ) {
   entityId: ID! @primaryKey
-  entity: Entity @belongsTo(fields: ["entityId"])
+  entity: Entity
   likesCount: Int @default(value: "0")
   likes: [UserProfile]
     @auth(
