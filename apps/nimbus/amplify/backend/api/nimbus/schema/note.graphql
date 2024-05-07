@@ -9,6 +9,7 @@ type Note
   entityPosition: Int
   entity: Entity @hasOne(fields: ["entityId"])
   entityId: ID @index
+  entityType: EntityType
   parentReference: Entity @hasOne(fields: ["parentReferenceId"])
   parentReferenceId: ID @index
 }
