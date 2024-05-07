@@ -1,8 +1,17 @@
 AWSTemplateFormatVersion: 2010-09-09
 Description: >-
-  This stack deploys a hosted zone, DNS records, and cloudfront infrastructure
-  for the GrowthDay CDN
+  This stack deploys a hosted zone, DNS records, and cloudfront infrastructure for the GrowthDay CDN
 
+Parameters:
+  DomainName:
+    Type: String
+    Description: The domain name for the CDN
+  HostedZoneId:
+    Type: String
+    Description: The hosted zone ID for the CDN
+  CertificateArn:
+    Type: String
+    Description: The ARN of the certificate for the CDN
 Resources:
   CdnBucket:
     Type: AWS::S3::Bucket
@@ -43,7 +52,6 @@ Resources:
           Value: !Ref AWS::StackName
         - Key: repo
           Value: https://github.com/GrowthDay/client
-
   CloudFrontOac:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
@@ -52,7 +60,6 @@ Resources:
         OriginAccessControlOriginType: s3
         SigningBehavior: always
         SigningProtocol: sigv4
-
   PrimaryCdnDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -64,10 +71,13 @@ Resources:
             OriginAccessControlId: !Ref CloudFrontOac
             S3OriginConfig:
               OriginAccessIdentity: ""
+        Aliases:
+          - !Ref DomainName
         Enabled: true
         ViewerCertificate:
-          CloudFrontDefaultCertificate: true
+          AcmCertificateArn: !Ref CertificateArn
           MinimumProtocolVersion: TLSv1.2_2021
+          SslSupportMethod: sni-only
         Comment: GrowthDay CDN
         HttpVersion: http2
         DefaultCacheBehavior:
@@ -87,7 +97,13 @@ Resources:
             - GET
             - HEAD
             - OPTIONS
-
+      Tags:
+        - Key: application
+          Value: cdn
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
   StagingCdnDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -101,8 +117,9 @@ Resources:
             S3OriginConfig:
               OriginAccessIdentity: ""
         ViewerCertificate:
-          CloudFrontDefaultCertificate: true
+          AcmCertificateArn: !Ref CertificateArn
           MinimumProtocolVersion: TLSv1.2_2021
+          SslSupportMethod: sni-only
         Comment: GrowthDay CDN
         HttpVersion: http2
         DefaultCacheBehavior:
@@ -122,6 +139,22 @@ Resources:
             - GET
             - HEAD
             - OPTIONS
+      Tags:
+        - Key: application
+          Value: cdn
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+  CdnDnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      Name: !Ref DomainName
+      Type: A
+      HostedZoneId: !Ref HostedZoneId
+      AliasTarget:
+        DNSName: !GetAtt PrimaryCdnDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2 # CloudFront Hosted Zone ID
   # ContinuousDeploymentPolicy:
   #   Type: AWS::CloudFront::ContinuousDeploymentPolicy
   #   Properties:
@@ -146,7 +179,9 @@ Resources:
             Effect: Allow
             Principal:
               Service: cloudfront.amazonaws.com
-            Action: s3:GetObject
+            Action:
+              - s3:GetObject
+              - s3:PutObject
             Resource:
               - !Sub "${CdnBucket.Arn}/*"
             Condition:
@@ -154,7 +189,6 @@ Resources:
                 aws:SourceArn:
                   - !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${PrimaryCdnDistribution}"
                   - !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${StagingCdnDistribution}"
-
 Outputs:
   PrimaryCdnDistributionId:
     Description: CDN Distribution Id

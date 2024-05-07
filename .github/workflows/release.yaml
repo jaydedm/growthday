@@ -59,6 +59,7 @@ jobs:
       template-path: ./cdn/cdn.yaml
       stack-name: cdn
       environment: cdn
+      parameter-overrides: "DomainName=cdn.growthday.com,HostedZoneId=${{vars.CDN_HOSTED_ZONE_ID}},CertificateArn=${{vars.CDN_CERTIFICATE_ARN}}"
     permissions:
       contents: read
       id-token: write
