@@ -250,6 +250,23 @@
     "password-match": "As senhas que você digitou não coincidem",
     "required": "Obrigatório"
   },
+  "notes": {
+    "title": "Notas",
+    "all": "Todos",
+    "daily-fire": "Fogo diário",
+    "courses": "Cursos",
+    "events": "Eventos",
+    "pinned": "Fixado",
+    "search-label": "Notas de pesquisa",
+    "today": "Hoje",
+    "previous-seven-days": "7 dias anteriores",
+    "previous-thirty-days": "30 dias anteriores",
+    "course": "Curso",
+    "course-chapter": "Capítulo do curso",
+    "course-lesson": "Lição do curso",
+    "replay": "Repetir",
+    "featured-video": "Vídeo em destaque"
+  },
   "community": {
     "title": "Comunidade"
   }

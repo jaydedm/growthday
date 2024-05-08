@@ -1,0 +1,13 @@
+mutation UpdateNote($input: UpdateNoteInput!) {
+  note: updateNote(input: $input) {
+    id
+    content
+    owner
+    entityPosition
+    createdAt
+    entityId
+    parentReferenceId
+    pinned
+    _version
+  }
+}

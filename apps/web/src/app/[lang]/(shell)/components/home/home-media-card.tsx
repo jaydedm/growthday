@@ -203,7 +203,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             />
           </StyledTabList>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Notes}>
-            <MediaNotes entityId={entity.id} />
+            <MediaNotes entityId={entity.id} entityType={entity.entityType} />
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
             <MediaComments

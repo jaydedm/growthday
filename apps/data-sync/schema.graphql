@@ -958,6 +958,7 @@ input CreateNoteInput {
   owner: String
   entityPosition: Int
   entityId: ID
+  entityType: EntityType
   parentReferenceId: ID
   id: ID
   _version: Int

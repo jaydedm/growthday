@@ -1,6 +1,6 @@
 'use client';
 
-import { CreateNoteInput, UpdateNoteInput } from '@/API';
+import { CreateNoteInput, EntityType, UpdateNoteInput } from '@/API';
 import { compact } from '@/utils/compact';
 import { createQueryKey } from '@/utils/create-query-key';
 import { useQueryClient } from '@tanstack/react-query';
@@ -37,6 +37,7 @@ export function useListNoteQuery(entityId: string, parentReferenceId?: string) {
 
 export function useCreateNoteMutation(
   entityId: string,
+  entityType: EntityType,
   parentReferenceId?: string
 ) {
   const queryClient = useQueryClient();
@@ -50,6 +51,7 @@ export function useCreateNoteMutation(
     {
       input: {
         entityId,
+        entityType,
         parentReferenceId: parentReferenceId || entityId,
       } as CreateNoteInput,
     },

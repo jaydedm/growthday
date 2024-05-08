@@ -117,6 +117,23 @@
     "editor-placeholder": "Add a public comment.",
     "reply": "Reply"
   },
+  "notes": {
+    "title": "Notes",
+    "all": "All",
+    "daily-fire": "Daily Fire",
+    "courses": "Courses",
+    "events": "Events",
+    "pinned": "Pinned",
+    "search-label": "Search Notes",
+    "today": "Today",
+    "previous-seven-days": "Previous 7 Days",
+    "previous-thirty-days": "Previous 30 Days",
+    "course": "Course",
+    "course-chapter": "Course Chapter",
+    "course-lesson": "Course Lesson",
+    "featured-video": "Featured Video",
+    "replay": "Replay"
+  },
   "note-editor": {
     "cancel": "Cancel",
     "delete": "Delete",

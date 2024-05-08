@@ -12,12 +12,14 @@ import { EntityType, Note } from '@/API';
 
 export type CourseNotesProps = {
   entityId: string;
+  entityType: EntityType;
   parentReferenceId?: string;
   course?: GetEntityParentItem;
 };
 
 export default function CourseNotes({
   entityId,
+  entityType,
   parentReferenceId,
   course
 }: CourseNotesProps) {
@@ -58,6 +60,7 @@ export default function CourseNotes({
             note={note}
             key={note.id}
             entityId={entityId}
+            entityType={lesson.entityType!}
             parentReferenceId={parentReferenceId}
             mode="view"
           />
@@ -96,6 +99,7 @@ export default function CourseNotes({
                 note={note}
                 key={note.id}
                 entityId={entityId}
+                entityType={lesson!.entityType!}
                 parentReferenceId={parentReferenceId}
                 mode="view"
               />
@@ -122,7 +126,11 @@ export default function CourseNotes({
 
   return (
     <Box sx={{ p: 3 }}>
-      <NoteEditor entityId={entityId} parentReferenceId={parentReferenceId} />
+      <NoteEditor
+        entityId={entityId}
+        entityType={entityType}
+        parentReferenceId={parentReferenceId}
+      />
       {courseLevelLessonElements}
       {chapterElements}
     </Box>

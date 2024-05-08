@@ -151,9 +151,10 @@ export function useGraphqlInfiniteQuery<
       >,
       'queryFn' | 'queryKey'
     >
-  > = {}
+  > = {},
+  queryKeyOverride?: QueryKey
 ) {
-  const queryKey = createQueryKey(query, variables);
+  const queryKey = queryKeyOverride ? queryKeyOverride : createQueryKey(query, variables);
   const graphqlClient = useGraphqlClient();
   return useInfiniteQuery<
     TQueryFnData,

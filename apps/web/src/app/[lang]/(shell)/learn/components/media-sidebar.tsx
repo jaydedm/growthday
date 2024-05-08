@@ -81,12 +81,14 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
         {hasOutline && parentEntity ? (
           <CourseNotes
             entityId={entity.id}
+            entityType={entity.entityType}
             parentReferenceId={parentEntity?.id}
             course={parentEntity}
           />
         ) : (
           <MediaNotes
             entityId={entity.id}
+            entityType={entity.entityType}
             parentReferenceId={parentEntity?.id}
           />
         )}

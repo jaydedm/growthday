@@ -24,9 +24,11 @@ import {
   useDeleteNoteMutation,
 } from '../api/notes';
 import { authStore } from '@/stores/auth-store';
+import { EntityType } from '@/API';
 
 export type NoteEditorProps = {
   entityId: string;
+  entityType: EntityType;
   parentReferenceId?: string;
   theme?: 'bubble' | 'snow';
   note?: ListNoteItem;
@@ -42,6 +44,7 @@ const DarkModeBox = styled(Box)(({ theme }) => ({
 
 export function NoteEditor({
   entityId,
+  entityType,
   parentReferenceId,
   note,
   theme = 'snow',
@@ -58,6 +61,7 @@ export function NoteEditor({
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
   const { mutateAsync: createNoteMutation } = useCreateNoteMutation(
     entityId,
+    entityType,
     parentReferenceId
   );
   const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(
@@ -82,6 +86,7 @@ export function NoteEditor({
     await createNoteMutation({
       input: {
         entityId,
+        entityType,
         parentReferenceId,
         content,
         entityPosition,
