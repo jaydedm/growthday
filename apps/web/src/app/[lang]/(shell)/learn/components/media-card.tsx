@@ -1,5 +1,6 @@
 'use client';
 
+import markdownToTxt from 'markdown-to-txt';
 import { useRecentPlayedListApi } from '../api/recent-played';
 import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
@@ -98,7 +99,7 @@ export function MediaCard({
                   variant="body2"
                   color="text.secondary"
                 >
-                  {entity?.description}
+                  {markdownToTxt(entity?.description ?? '')}
                 </TypographyEllipsis>
               </CardContent>
               <CardActions>

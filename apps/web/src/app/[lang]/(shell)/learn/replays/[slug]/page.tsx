@@ -1,4 +1,6 @@
 import { EntityType } from '@/API';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
+import type { Metadata } from 'next';
 import { ListComments } from '../../graphql/queries/list-comments.generated';
 import {
   GetEntity,
@@ -18,17 +20,30 @@ import { MediaView } from '../../components/media-view';
 import { ListNotes } from '../../graphql/queries/list-notes.generated';
 import { authStore } from '@/stores/auth-store';
 
-export default async function ReplayPage(props: PageProps<{ slug: string }>) {
-  const replaySlugId = props.params.slug;
-
+async function getReplay(replaySlugId: string) {
   const variables: GetEntityQueryVariables = {
     slugId: replaySlugId,
     filter: { entityType: { eq: EntityType.Replay } },
   };
-
   const replayData = await fetchGraphqlQuery(GetEntity, variables);
+  return replayData.entities?.items[0];
+}
 
-  const replay = replayData.entities?.items[0];
+export async function generateMetadata(
+  props: PageProps<{ slug: string }>
+): Promise<Metadata> {
+  const replaySlugId = props.params.slug;
+  const replay = await getReplay(replaySlugId);
+  if (replay) {
+    return generateEntityMetadata(replay);
+  }
+  return {};
+}
+
+export default async function ReplayPage(props: PageProps<{ slug: string }>) {
+  const replaySlugId = props.params.slug;
+
+  const replay = await getReplay(replaySlugId);
 
   if (!replay) {
     return notFound();

@@ -44,6 +44,41 @@ const nextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      {
+        source: '/login',
+        destination: '/sign-in',
+        permanent: false,
+      },
+      {
+        source: '/signup',
+        destination: '/sign-up',
+        permanent: false,
+      },
+      {
+        source: '/learn/dashboard/courses',
+        destination: '/learn/courses',
+        permanent: false,
+      },
+      {
+        source: '/learn/courses/continue',
+        destination: '/learn/continue',
+        permanent: false,
+      },
+      {
+        source: '/learn/course/:slug*',
+        destination: '/learn/courses/:slug*',
+        permanent: false,
+      },
+      {
+        source: '/learn/event/:slug*',
+        destination: '/learn/replays/:slug*',
+        permanent: false,
+      },
+    ]
+  },
+
   webpack: (config) => {
     config.resolve.plugins.push(new LinguiTransRscResolver());
     return config;

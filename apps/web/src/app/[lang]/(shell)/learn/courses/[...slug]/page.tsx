@@ -1,4 +1,7 @@
 import { EntityType } from '@/API';
+import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
+import type { Metadata } from 'next';
 import { ListNotesByParentId } from '../../graphql/queries/list-notes-by-parent-id.generated';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
@@ -17,56 +20,83 @@ import {
 } from '../../graphql/queries/get-entity.generated';
 import { filterEntityRelationship } from '../../utils/filter-entity-relationship';
 
-export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
-  const [courseSlugId, courseLessonSlugId] = props.params.slug;
-
+async function getCourseAndLesson(
+  courseSlugId: string,
+  courseLessonSlugId?: string
+) {
   const variables: GetEntityQueryVariables = {
     slugId: courseSlugId,
     withChildren: true,
     filter: { entityType: { eq: EntityType.Course } },
   };
-
   const courseData = await fetchGraphqlQuery(GetEntity, variables);
-
   const course = courseData.entities?.items[0];
+  let lesson: GetEntityItem | undefined;
 
-  if (!course) {
-    return notFound();
-  }
-
-  const selectedLesson = filterEntityRelationship(course, {
-    entityType: EntityType.CourseLesson,
-    slugId: courseLessonSlugId,
-  })?.[0];
-
-  if (!courseLessonSlugId || !selectedLesson) {
-    const firstLesson = filterEntityRelationship(course, {
+  if (course) {
+    lesson = filterEntityRelationship(course, {
       entityType: EntityType.CourseLesson,
+      slugId: courseLessonSlugId,
     })?.[0];
 
-    if (firstLesson) {
-      return redirect(
-        `/learn/courses/${courseSlugId}/${firstLesson.slugId}`,
-        RedirectType.replace
-      );
-    } else {
-      return notFound();
+    if (!courseLessonSlugId || !lesson) {
+      lesson = filterEntityRelationship(course, {
+        entityType: EntityType.CourseLesson,
+      })?.[0];
     }
   }
 
+  return {
+    course,
+    lesson,
+  };
+}
+
+export async function generateMetadata(
+  props: PageProps<{ slug: string[] }>
+): Promise<Metadata> {
+  const [courseSlugId, courseLessonSlugId] = props.params.slug;
+  const { course, lesson } = await getCourseAndLesson(
+    courseSlugId,
+    courseLessonSlugId
+  );
+  const entity = lesson || course;
+  if (entity) {
+    return generateEntityMetadata(entity);
+  }
+  return {};
+}
+
+export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
+  const [courseSlugId, courseLessonSlugId] = props.params.slug;
+
+  const { course, lesson } = await getCourseAndLesson(
+    courseSlugId,
+    courseLessonSlugId
+  );
+
+  if (!course || !lesson) {
+    return notFound();
+  }
+
+  if (lesson.slugId !== courseLessonSlugId) {
+    return redirect(
+      `/learn/courses/${courseSlugId}/${lesson.slugId}`,
+      RedirectType.replace
+    );
+  }
+
   await prefetchGraphqlQuery(ListNotesByParentId, {
-    entityId: selectedLesson.id,
+    entityId: lesson.id,
   });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
         open
-        drawerContent={
-          <MediaSidebar entity={selectedLesson} parentEntity={course} />
-        }
+        drawerContent={<MediaSidebar entity={lesson} parentEntity={course} />}
       >
-        <MediaView entity={selectedLesson} parentEntity={course} />
+        <MediaView entity={lesson} parentEntity={course} />
       </DrawerLayout>
     </HydrationBoundary>
   );

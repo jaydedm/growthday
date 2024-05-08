@@ -5,4 +5,15 @@ fragment EntityFields on Entity {
   title
   description
   order
+
+  shareContent {
+    title
+    description
+    images {
+      items {
+        imageType
+        url
+      }
+    }
+  }
 }
