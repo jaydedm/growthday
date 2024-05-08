@@ -153,8 +153,8 @@
               visibility 0.2s ease-in,
               opacity 0.2s ease-in;
             background-color: var(
-              --media-button-hover-bg,
-              rgb(255 255 255 / 0.2)
+              --video-sm-play-button-bg,
+              rgba(0, 0, 0, 0.6)
             );
 
             &[data-pressed] {
@@ -164,6 +164,18 @@
             }
           }
         }
+
+        &[data-visible] {
+          background-image: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.4),
+            100px,
+            transparent,
+            100%,
+            transparent
+          );
+        }
       }
     }
 
@@ -172,6 +184,19 @@
         .vds-volume-slider.vds-slider {
           margin: 12px 0 8px;
           width: 32px;
+        }
+
+        &[data-visible] {
+          background-image: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.4),
+            72px,
+            transparent,
+            calc(100% - 64px),
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.6)
+          );
         }
       }
     }
@@ -205,10 +230,12 @@
   position: relative;
   padding: 8px;
 
-  .mini-player-handle-button {
+  .mini-buttons {
+    display: flex;
+    align-items: center;
     position: absolute;
-    bottom: calc(var(--audio-player-height) - 48px);
-    right: -4px;
+    top: calc((var(--audio-player-height) * -1) + 44px);
+    right: -10px;
     z-index: 1;
   }
 
@@ -281,6 +308,7 @@
     .vds-controls {
       height: var(--media-slider-height, 40px);
       align-self: flex-end;
+      display: flex;
 
       .vds-menu.vds-settings-menu > .vds-menu-items {
         max-height: 240px;
@@ -385,12 +413,12 @@
   }
 }
 
-.mini-player-handle-button.MuiButtonBase-root.MuiIconButton-root {
+.mini-button.MuiButtonBase-root.MuiIconButton-root {
   display: none;
 }
 
 .mini-player-root {
-  .mini-player-handle-button.MuiButtonBase-root.MuiIconButton-root {
+  .mini-button.MuiButtonBase-root.MuiIconButton-root {
     display: inline-flex;
   }
 }

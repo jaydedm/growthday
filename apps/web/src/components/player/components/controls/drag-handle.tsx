@@ -1,14 +1,14 @@
-import { OpenWithOutlined } from '@mui/icons-material';
+import OpenWithOutlined from '@mui/icons-material/OpenWithOutlined';
 import IconButton from '@mui/material/IconButton';
 
 export function DragHandle() {
   return (
     <IconButton
       color="inherit"
-      size="small"
-      className="mini-player-handle-button"
+      sx={{ ml: '-4px' }}
+      className="mini-player-handle-button mini-button vds-icon"
     >
-      <OpenWithOutlined />
+      <OpenWithOutlined sx={{ fontSize: 20 }} />
     </IconButton>
   );
 }

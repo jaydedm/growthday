@@ -9,11 +9,13 @@ export function PlayerProvider() {
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   return (
     <>
-      {Object.entries(playerInstancesMap).map(([key, { ref, props, node }]) => (
-        <InPortal key={key} node={node}>
-          <VidstackPlayer {...props} playerRef={ref} />
-        </InPortal>
-      ))}
+      {Object.entries(playerInstancesMap).map(
+        ([key, { ref, props, node, pathname }]) => (
+          <InPortal key={key} node={node}>
+            <VidstackPlayer {...props} playerRef={ref} pathname={pathname} />
+          </InPortal>
+        )
+      )}
       <MiniPlayer />
     </>
   );

@@ -81,7 +81,11 @@ export function Player(props: PlayerProps) {
     };
 
     if (!playerInitialized) {
-      playerStore.set.initPlayer(entityIdRef.current, playerProps);
+      playerStore.set.initPlayer(
+        entityIdRef.current,
+        playerProps,
+        window.location.pathname
+      );
     } else {
       playerStore.set.updatePlayerProps(entityIdRef.current, playerProps);
     }

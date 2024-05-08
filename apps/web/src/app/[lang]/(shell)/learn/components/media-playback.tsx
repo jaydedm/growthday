@@ -68,10 +68,16 @@ function MediaPlaybackChild({
           if (currentProgress) {
             player.currentTime = (currentProgress / 100) * player.duration;
           }
-          // unsubscribe();
+          try {
+            unsubscribe?.();
+          } catch (e) {}
         }
       });
-      return () => unsubscribe?.();
+      return () => {
+        try {
+          unsubscribe?.();
+        } catch (e) {}
+      };
     }
   }, [entityId, currentProgress, isCurrentProgressLoading]);
 

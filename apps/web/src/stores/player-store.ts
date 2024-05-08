@@ -9,6 +9,7 @@ type PlayerInstance = {
   ref: RefObject<MediaPlayerInstance>;
   props: VidstackPlayerProps;
   node: HtmlPortalNode;
+  pathname: string;
 };
 
 export type PlayerStore = {
@@ -43,13 +44,18 @@ export const playerStore = createStore('player')<PlayerStore>(
     },
   }))
   .extendActions((_, get, api) => ({
-    initPlayer: (entityId: string, props: VidstackPlayerProps) => {
+    initPlayer: (
+      entityId: string,
+      props: VidstackPlayerProps,
+      pathname: string
+    ) => {
       const playerInstancesMap = get.playerInstancesMap();
       if (!playerInstancesMap[entityId]) {
         playerInstancesMap[entityId] = {
           node: createHtmlPortalNode(),
           ref: createRef<MediaPlayerInstance>(),
           props,
+          pathname,
         };
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       } else {

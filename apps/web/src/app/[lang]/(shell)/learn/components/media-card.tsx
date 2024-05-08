@@ -82,7 +82,7 @@ export function MediaCard({
               )}
             </AspectRatio>
           )}
-          {!compact && (
+          {(!compact || direction === 'row') && (
             <Stack flex={1} spacing={0} direction="column">
               <CardContent
                 sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}

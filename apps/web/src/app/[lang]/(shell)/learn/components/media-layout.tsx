@@ -100,7 +100,7 @@ export function MediaLayout({
                   lg: 3,
                 })}
               >
-                <MediaCard entity={entity} direction={direction} />
+                <MediaCard compact entity={entity} direction={direction} />
               </Grid>
             );
           })}

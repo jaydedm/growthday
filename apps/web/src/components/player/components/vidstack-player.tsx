@@ -1,7 +1,6 @@
 'use client';
 
 import './vidstack-player.scss';
-import { DragHandle } from '@/components/player/components/controls/drag-handle';
 import { useTheme } from '@mui/material';
 import { useCallback } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
@@ -27,6 +26,8 @@ import { BigPlayButton } from './controls/big-play-button';
 import { SettingsMenu } from './controls/settings-menu';
 import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
+import { DragHandle } from './controls/drag-handle';
+import { OpenLink } from './controls/open-link';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -34,6 +35,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   tracks?: TrackProps[];
   smallLayoutWhen?: boolean | MediaPlayerQuery;
   playerRef?: MediaPlayerProps['ref'];
+  pathname?: string;
 };
 
 /**
@@ -61,6 +63,7 @@ export function VidstackPlayer({
   playerRef,
   title,
   subtitle,
+  pathname,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -106,7 +109,12 @@ export function VidstackPlayer({
         {...layoutProps}
         smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
         slots={{
-          topControlsGroupEnd: <DragHandle />,
+          topControlsGroupEnd: (
+            <>
+              <OpenLink href={pathname} />
+              <DragHandle />
+            </>
+          ),
           smallLayout: {
             settingsMenu: <SettingsMenu placement="bottom end" />,
           },
@@ -126,7 +134,12 @@ export function VidstackPlayer({
         {...layoutProps}
         smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
         slots={{
-          afterSettingsMenu: <DragHandle />,
+          afterSettingsMenu: (
+            <div className="mini-buttons">
+              <OpenLink href={pathname} />
+              <DragHandle />
+            </div>
+          ),
           settingsMenu: <SettingsMenu />,
           afterPlayButton: (
             <>
