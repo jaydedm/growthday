@@ -1,11 +1,11 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { DeleteEntitySocialProofLike } from '../../graphql/mutations/delete-entity-social-proof-like.generated';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { MutateEntitySocialProofLikeCount } from '../../graphql/mutations/mutate-entity-social-proof-like-count.generated';
 import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-social-proof.generated';
 import { entitySocialProofQueryKey } from './read';
+import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
+import { EntityLikeMutation } from '@/API';
 
 export const useDeleteEntitySocialProofLikeMutation = () => {
   const queryClient = useQueryClient();
@@ -16,39 +16,24 @@ export const useDeleteEntitySocialProofLikeMutation = () => {
       socialProof: GetEntitySocialProofQuery['getEntitySocialProof'];
       entitySocialProofLikeId: string;
     }) => {
-      const deletedLike = await graphqlClient.graphql({
-        query: DeleteEntitySocialProofLike,
-        variables: {
-          id: data.entitySocialProofLikeId,
-          _version: 1,
-        },
-      });
-
-      if (!deletedLike?.data?.deleteEntityLike?.entitySocialProofEntityId) {
-        throw new Error(
-          `Failed to delete social proof like ${data.entitySocialProofLikeId}`
-        );
-      }
-
-      const updatedSocialProof = await graphqlClient.graphql({
-        query: MutateEntitySocialProofLikeCount,
+      const response = await graphqlClient.graphql({
+        query: UpdateEntityLikesCount,
         variables: {
           entityId: data.socialProof?.entityId!,
-          _version: data.socialProof?._version!,
           currentLikesCount: data.socialProof?.likesCount!,
-          likesCount: data.socialProof?.likesCount
-            ? data.socialProof.likesCount - 1
-            : 0,
+          likeMutation: EntityLikeMutation.Decrement,
+          entitySocialProofVersion: data.socialProof?._version!,
+          entityLikeIdToDelete: data.entitySocialProofLikeId,
         },
       });
 
-      if (!updatedSocialProof?.data?.updateEntitySocialProof?.entityId) {
+      if (response.data.updateEntityLikesCount.error || response.errors) {
         throw new Error(
-          `Failed to decrement likes counter on social proof ${data.socialProof?.entityId}`
+          `Failed to delete entity like ${data.entitySocialProofLikeId} - ${response.data.updateEntityLikesCount.error}`
         );
       }
 
-      return updatedSocialProof;
+      return response;
     },
     onMutate: (variables) => {
       const queryKey = entitySocialProofQueryKey(
@@ -63,6 +48,7 @@ export const useDeleteEntitySocialProofLikeMutation = () => {
       const newEntitySocialProof = {
         ...previousEntitySocialProof,
         _version: previousEntitySocialProof?._version! + 1,
+        likesCount: previousEntitySocialProof?.likesCount! - 1,
         likes: {
           items: [],
         },
@@ -84,21 +70,23 @@ export const useDeleteEntitySocialProofLikeMutation = () => {
       queryClient.setQueryData(queryKey, context?.previousEntitySocialProof);
     },
     onSuccess: (data, variables, context) => {
-      const newEntitySocialProof = data.data.updateEntitySocialProof;
+      const deletedLikeId =
+        data?.data?.updateEntityLikesCount?.createdOrDeletedEntityLikeId;
 
-      if (!newEntitySocialProof) return;
+      if (!deletedLikeId) return;
 
       const queryKey = entitySocialProofQueryKey(
         variables.socialProof?.entityId!
       );
 
-      queryClient.setQueryData(queryKey, {
-        ...newEntitySocialProof,
-        _version: newEntitySocialProof?._version!,
-        likes: {
-          items: [],
-        },
-      });
+      const newEntitySocialProof = {
+        ...variables.socialProof,
+        _version: context?.previousEntitySocialProof?._version! + 1,
+        likesCount: context?.previousEntitySocialProof?.likesCount! - 1,
+        likes: { items: [] },
+      };
+
+      queryClient.setQueryData(queryKey, newEntitySocialProof);
     },
   });
 };

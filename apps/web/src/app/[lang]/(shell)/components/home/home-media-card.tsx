@@ -99,7 +99,13 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
       entitySocialProof?.likes?.items.find(
         (like) => like?.userProfileOwner === userId
       ),
-    [entitySocialProof?.likes?.items, userId]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      entitySocialProof,
+      entitySocialProof?.likesCount,
+      entitySocialProof?.likes?.items,
+      userId,
+    ]
   );
 
   const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;

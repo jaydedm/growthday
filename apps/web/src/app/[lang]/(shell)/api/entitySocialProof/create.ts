@@ -1,12 +1,12 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CreateEntitySocialProofLike } from '../../graphql/mutations/create-entity-social-proof-like.generated';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { MutateEntitySocialProofLikeCount } from '../../graphql/mutations/mutate-entity-social-proof-like-count.generated';
 import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-social-proof.generated';
 import { authStore } from '@/stores/auth-store';
 import { entitySocialProofQueryKey } from './read';
+import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
+import { EntityLikeMutation } from '@/API';
 
 export const useCreateEntitySocialProofLikeMutation = () => {
   const queryClient = useQueryClient();
@@ -18,37 +18,23 @@ export const useCreateEntitySocialProofLikeMutation = () => {
       entityId: string;
       socialProof: GetEntitySocialProofQuery['getEntitySocialProof'];
     }) => {
-      const entitySocialProofLike = await graphqlClient.graphql({
-        query: CreateEntitySocialProofLike,
-        variables: {
-          userProfileOwner: userProfileOwner!,
-          entitySocialProofEntityId: data.entityId,
-        },
-      });
-
-      if (!entitySocialProofLike?.data?.createEntityLike) {
-        throw new Error(
-          `Failed to create social proof like for entity ${data.entityId}`
-        );
-      }
-
-      const updatedSocialProof = await graphqlClient.graphql({
-        query: MutateEntitySocialProofLikeCount,
+      const response = await graphqlClient.graphql({
+        query: UpdateEntityLikesCount,
         variables: {
           entityId: data.entityId,
-          _version: data.socialProof?._version!,
-          currentLikesCount: data.socialProof?.likesCount ?? 0,
-          likesCount: (data.socialProof?.likesCount ?? 0) + 1,
+          currentLikesCount: data.socialProof?.likesCount!,
+          likeMutation: EntityLikeMutation.Increment,
+          entitySocialProofVersion: data.socialProof?._version!,
         },
       });
 
-      if (!updatedSocialProof?.data?.updateEntitySocialProof?.likesCount) {
+      if (response.data.updateEntityLikesCount.error || response.errors) {
         throw new Error(
-          `Failed to increment likes count on social proof for entity ${data.entityId}`
+          `Failed to create entity like on entity ${data.entityId} - ${response.data.updateEntityLikesCount.error}`
         );
       }
 
-      return entitySocialProofLike;
+      return response;
     },
 
     onMutate: (variables) => {
@@ -67,6 +53,7 @@ export const useCreateEntitySocialProofLikeMutation = () => {
       const newEntitySocialProof = {
         ...previousEntitySocialProof,
         _version: previousEntitySocialProof?._version! + 1,
+        likesCount: previousEntitySocialProof?.likesCount! + 1,
         likes: {
           items: [newEntitySocialProofLike],
         },
@@ -83,15 +70,24 @@ export const useCreateEntitySocialProofLikeMutation = () => {
       queryClient.setQueryData(queryKey, context?.previousEntitySocialProof);
     },
     onSuccess: (data, variables, context) => {
-      const newSocialProofLike = data?.data?.createEntityLike;
+      const newLikeId =
+        data?.data?.updateEntityLikesCount?.createdOrDeletedEntityLikeId;
 
-      if (!newSocialProofLike) return;
+      if (!newLikeId) return;
 
       const newEntitySocialProof = {
         ...context.previousEntitySocialProof,
-        _version: context.previousEntitySocialProof?._version!,
+        _version: context.previousEntitySocialProof?._version! + 1,
+        likesCount: context?.previousEntitySocialProof?.likesCount! + 1,
         likes: {
-          items: [newSocialProofLike],
+          items: [
+            {
+              id: newLikeId,
+              _version: 1,
+              userProfileOwner,
+              entitySocialProofEntityId: variables.entityId,
+            },
+          ],
         },
       };
 

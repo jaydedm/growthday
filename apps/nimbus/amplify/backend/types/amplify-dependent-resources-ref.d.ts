@@ -22,6 +22,13 @@ export type AmplifyDependentResourcesAttributes = {
     }
   },
   "function": {
+    "UpdateEntityLikesCount": {
+      "Arn": "string",
+      "LambdaExecutionRole": "string",
+      "LambdaExecutionRoleArn": "string",
+      "Name": "string",
+      "Region": "string"
+    },
     "nimbus62bd805062bd8050PreSignup": {
       "Arn": "string",
       "LambdaExecutionRole": "string",

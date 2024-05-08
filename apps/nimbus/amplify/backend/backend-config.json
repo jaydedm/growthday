@@ -92,6 +92,22 @@
     }
   },
   "function": {
+    "UpdateEntityLikesCount": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "GraphQLAPIIdOutput",
+            "GraphQLAPIEndpointOutput",
+            "GraphQLAPIKeyOutput"
+          ],
+          "category": "api",
+          "resourceName": "nimbus"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
     "nimbus62bd805062bd8050PreSignup": {
       "build": true,
       "providerPlugin": "awscloudformation",
@@ -132,11 +148,19 @@
     }
   },
   "parameters": {
-    "AMPLIFY_api_nimbus_OpenSearchInstanceType": {
+    "AMPLIFY_function_UpdateEntityLikesCount_deploymentBucketName": {
       "usedBy": [
         {
-          "category": "api",
-          "resourceName": "nimbus"
+          "category": "function",
+          "resourceName": "UpdateEntityLikesCount"
+        }
+      ]
+    },
+    "AMPLIFY_function_UpdateEntityLikesCount_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "UpdateEntityLikesCount"
         }
       ]
     },

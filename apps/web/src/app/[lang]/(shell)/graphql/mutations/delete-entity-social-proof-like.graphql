@@ -1,8 +1,0 @@
-mutation DeleteEntitySocialProofLike($_version: Int!, $id: ID!) {
-  deleteEntityLike(input: { id: $id, _version: $_version }) {
-    _deleted
-    _version
-    entitySocialProofEntityId
-    userProfileOwner
-  }
-}
