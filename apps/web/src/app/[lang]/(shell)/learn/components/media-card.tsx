@@ -1,7 +1,7 @@
 'use client';
 
 import markdownToTxt from 'markdown-to-txt';
-import { useRecentPlayedListApi } from '../api/recent-played';
+import { useGetRecentPlayed } from '../api/recent-played';
 import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { alpha, styled } from '@mui/material/styles';
@@ -46,16 +46,18 @@ export function MediaCard({
   entity,
   direction: propDirection,
 }: MediaCardProps) {
+  const entityId = entity.id;
+
+  const { recentPlayed } = useGetRecentPlayed(entityId);
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
-
-  const progressPercentage = useRecentPlayedListApi(entity?.id);
 
   const mediaImage = entity ? entity.images?.items[0] : undefined;
   const href = entity ? getMediaPath(entity) : undefined;
 
   const direction = (isMobileView ? 'column' : propDirection) || 'column';
+  const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
 
   return (
     <Card>

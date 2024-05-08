@@ -1,3 +1,4 @@
+import { useGetRecentPlayed } from '@/app/[lang]/(shell)/learn/api/recent-played';
 import { treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -30,18 +31,18 @@ export type OutlineTreeItemProps = TreeItem2Props & {
   authorized: boolean;
   itemId: string;
   activeSlugId: string;
-  progress: number;
 };
 
 export function OutlineTreeItem({
   item,
   authorized,
   activeSlugId,
-  progress,
   ...props
 }: OutlineTreeItemProps) {
   const isTextCourse = !item.playbackContents?.items.length;
   const playerRef = playerStore.useTracked.playerInstance(item.id)?.ref;
+  const { recentPlayed } = useGetRecentPlayed(item.id);
+  const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
 
   const router = useRouter();
   const pathname = usePathname();
@@ -76,11 +77,11 @@ export function OutlineTreeItem({
       <OutlineTreeItemIcon
         isTextCourse={isTextCourse}
         playerRef={playerRef}
-        progress={progress}
+        progress={progressPercentage}
         authorized={authorized}
       />
     ),
-    [isTextCourse, playerRef, progress, authorized]
+    [isTextCourse, playerRef, progressPercentage, authorized]
   );
 
   return (

@@ -10,7 +10,10 @@ import { roundOff } from '@/utils/round-off';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo } from 'react';
-import { useRecentPlayedEntityApi } from '../api/recent-played';
+import {
+  useGetRecentPlayed,
+  useUpdateRecentPlayed,
+} from '../api/recent-played';
 import { GetEntityItem, GetEntityParentItem } from '../types';
 import { filterEntityRelationship } from '../utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '../utils/find-entity';
@@ -30,20 +33,22 @@ function MediaPlaybackChild({
   entityId,
   ...playerProps
 }: MediaPlaybackChildProps) {
-  const { currentProgress, updateProgress, isCurrentProgressLoading } =
-    useRecentPlayedEntityApi({
-      childrenEntityIds,
-      parentEntityId,
-      entityId,
-    });
+  const { recentPlayed, isLoading: isProgressLoading } =
+    useGetRecentPlayed(entityId);
+
+  const { updateProgress } = useUpdateRecentPlayed({
+    entityId,
+    parentEntityId,
+    childrenEntityIds,
+  });
 
   const handleUpdateProgress = useCallback(async () => {
     const player = playerStore.get.playerInstance(entityId)?.ref?.current;
     if (player) {
-      const percentComplete = roundOff(
+      const progressPercentage = roundOff(
         (player.currentTime / player.duration) * 100
       );
-      await updateProgress(percentComplete);
+      await updateProgress(progressPercentage);
     }
   }, [updateProgress, entityId]);
 
@@ -60,13 +65,15 @@ function MediaPlaybackChild({
     disable();
   }, [disable, handleUpdateProgress]);
 
+  const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
+
   useEffect(() => {
     const player = playerStore.get.playerInstance(entityId)?.ref?.current;
     if (player) {
       const unsubscribe = player.subscribe(({ started, duration }) => {
-        if (duration && !started && !isCurrentProgressLoading) {
-          if (currentProgress) {
-            player.currentTime = (currentProgress / 100) * player.duration;
+        if (duration && !started && !isProgressLoading) {
+          if (progressPercentage) {
+            player.currentTime = (progressPercentage / 100) * player.duration;
           }
           try {
             unsubscribe?.();
@@ -79,7 +86,7 @@ function MediaPlaybackChild({
         } catch (e) {}
       };
     }
-  }, [entityId, currentProgress, isCurrentProgressLoading]);
+  }, [entityId, progressPercentage, isProgressLoading]);
 
   const isAudioPlayback = playerProps.assetType === AssetType.AudioUrl;
 

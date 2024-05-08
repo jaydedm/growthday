@@ -1,5 +1,6 @@
 'use client';
 
+import { DataStore } from '@aws-amplify/datastore';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -74,6 +75,9 @@ export function SignInForm() {
       });
 
       if (isSignedIn) {
+        try {
+          await DataStore.clear();
+        } catch {}
         router.push(jsCookie.get('redirect-url') || '/');
       } else {
         throw new Error('login failed');
