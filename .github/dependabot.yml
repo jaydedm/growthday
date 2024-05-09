@@ -13,3 +13,113 @@ updates:
         update-types:
           - patch
           - minor
+
+  # Maintain dependencies for npm for nimbus
+  - package-ecosystem: 'npm'
+    directory: '/apps/nimbus'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "@GrowthDay/team-elrond"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor
+
+# Maintain dependencies for npm for web
+  - package-ecosystem: 'npm'
+    directory: '/apps/web'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "@GrowthDay/team-elrond"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor
+
+  # Maintain dependencies for npm for data-sync
+  - package-ecosystem: 'npm'
+    directory: '/apps/data-sync'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "@GrowthDay/team-elrond"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor
+
+  # Maintain dependencies for npm for nimbus
+  - package-ecosystem: 'gradle'
+    directory: '/apps/android'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "mikemeyer30"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor 
+
+  # Maintain dependencies for npm for nimbus
+  - package-ecosystem: 'swift'
+    directory: '/apps/ios'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "chriswindings"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor 
