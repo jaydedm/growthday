@@ -55,7 +55,7 @@ type EntitySocialProof
   entityId: ID! @primaryKey
   entity: Entity
   likesCount: Int
-    @auth(rules: [{ allow: private, operations: [read] }])
+    @auth(rules: [{ allow: private, operations: [create, read] }])
     @default(value: "0")
   likes: [UserProfile]
     @auth(
