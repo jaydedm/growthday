@@ -151,6 +151,10 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
 
   const deleteNote = async () => {
     try {
+      analytics.track('Click', {
+        element_id: 'notes-pin-note-button',
+        type: 'BUTTON',
+      });
       await deleteNoteMutation({
         input: {
           id: note.id,
@@ -164,6 +168,10 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   }
 
   const togglePinned = async () => {
+    analytics.track('Click', {
+      element_id: 'notes-delete-note-button',
+      type: 'BUTTON',
+    });
     await updateNote({
       id: note.id,
       pinned: note.pinned === false ? true : false,
@@ -239,6 +247,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
               </Typography>
               <Stack spacing={2}>
                 <IconButton
+                  id="notes-pin-note-button"
                   sx={{ height: 20, width: 20 }}
                   onClick={togglePinned}
                 >
@@ -249,8 +258,13 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
                   )}
                 </IconButton>
                 <IconButton
+                  id="notes-note-menu-button"
                   sx={{ height: 20, width: 20 }}
                   onClick={(event: MouseEvent<HTMLElement>) => {
+                    analytics.track('Click', {
+                      element_id: 'notes-note-menu-button',
+                      type: 'BUTTON',
+                    });
                     setAnchorEl(event.currentTarget);
                   }}
                 >
@@ -314,7 +328,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
           }}
           elevation={2}
         >
-          <MenuItem onClick={deleteNote} disabled={!user}>
+          <MenuItem id="notes-delete-note-button" onClick={deleteNote} disabled={!user}>
             <Trans id="note-editor.delete">Delete</Trans>
           </MenuItem>
         </Menu>

@@ -76,29 +76,41 @@ export function NoteEditor({
   );
 
   const saveNewNote = async () => {
-    const content = sanitizeHtml(
-      editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
-    );
-    const video = document.getElementsByTagName('video')[0];
-    const entityPosition = video
-      ? (Math.floor(video.currentTime) as number)
-      : 0;
-    await createNoteMutation({
-      input: {
-        entityId,
-        entityType,
-        parentReferenceId,
-        content,
-        entityPosition,
-        pinned: false,
-      },
-    });
-    editorRef.current!.getEditor().setContents(editorContentDefault as any);
+    try {
+      analytics.track('Click', {
+        element_id: 'note-editor-save-note-button',
+        type: 'BUTTON',
+      });
+      const content = sanitizeHtml(
+        editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
+      );
+      const video = document.getElementsByTagName('video')[0];
+      const entityPosition = video
+        ? (Math.floor(video.currentTime) as number)
+        : 0;
+      await createNoteMutation({
+        input: {
+          entityId,
+          entityType,
+          parentReferenceId,
+          content,
+          entityPosition,
+          pinned: false,
+        },
+      });
+      editorRef.current!.getEditor().setContents(editorContentDefault as any);
+    } catch (e) {
+      console.log('error saving new note: ', e);
+    }
   };
 
   const updateNote = async () => {
     if (note) {
       try {
+        analytics.track('Click', {
+          element_id: 'note-editor-update-note-button',
+          type: 'BUTTON',
+        });
         const content = sanitizeHtml(
           editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
         );
@@ -116,7 +128,7 @@ export function NoteEditor({
         });
         setIsEditing(false);
       } catch (e) {
-        console.log('error: ', e);
+        console.log('error updating note: ', e);
       }
     }
   };
@@ -124,6 +136,10 @@ export function NoteEditor({
   const deleteNote = async () => {
     if (note) {
       try {
+        analytics.track('Click', {
+          element_id: 'note-editor-delete-note-button',
+          type: 'BUTTON',
+        });
         setAnchorEl(null);
         await deleteNoteMutation({
           input: {
@@ -189,6 +205,7 @@ export function NoteEditor({
               editorRef.current?.unprivilegedEditor?.getHTML() !==
                 editorContentDefault && (
                 <Button
+                  id={note ? 'note-editor-update-note-button' : 'note-editor-save-note-button'}
                   variant="contained"
                   size="small"
                   onClick={note ? updateNote : saveNewNote}
@@ -203,9 +220,14 @@ export function NoteEditor({
               )}
             {note && (
               <Button
+                id="note-editor-cancel-button"
                 variant="text"
                 size="small"
                 onClick={() => {
+                  analytics.track('Click', {
+                    element_id: 'note-editor-cancel-button',
+                    type: 'BUTTON',
+                  });
                   setIsEditing(false);
                 }}
               >
@@ -226,8 +248,13 @@ export function NoteEditor({
             }}
           >
             <Button
+              id="note-editor-progress-button"
               variant="text"
               onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'note-editor-progress-button',
+                  type: 'BUTTON',
+                });
                 const video = document.getElementsByTagName('video')[0];
                 if (video) {
                   const isPaused = video.paused;
@@ -241,8 +268,13 @@ export function NoteEditor({
               {displayTime(note?.entityPosition)}
             </Button>
             <IconButton
+              id="note-editor-menu-button"
               size="small"
               onClick={(event: MouseEvent<HTMLElement>) => {
+                analytics.track('Click', {
+                  element_id: 'note-editor-menu-button',
+                  type: 'BUTTON',
+                });
                 setAnchorEl(event.currentTarget);
               }}
             >
@@ -266,7 +298,12 @@ export function NoteEditor({
             elevation={2}
           >
             <MenuItem
+              id="note-editor-edit-note-button"
               onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'note-editor-edit-note-button',
+                  type: 'BUTTON',
+                });
                 setIsEditing(true);
                 setAnchorEl(null);
               }}
@@ -274,7 +311,7 @@ export function NoteEditor({
             >
               <Trans id="note-editor.edit">Edit</Trans>
             </MenuItem>
-            <MenuItem onClick={deleteNote} disabled={!user}>
+            <MenuItem id="note-editor-delete-note-button" onClick={deleteNote} disabled={!user}>
               <Trans id="note-editor.delete">Delete</Trans>
             </MenuItem>
           </Menu>

@@ -82,7 +82,6 @@ export default function NoteList() {
   });
 
   const notesData = (pinnedFilter ? (data ?? []).filter(note => note.pinned === true) : (data ?? []));
-  //   .sort((a, b) => (String(b!.pinned) || "false").localeCompare(String(a!.pinned) || "false"));
 
   return (
     <Box sx={{ p: 3 }}>
@@ -105,49 +104,83 @@ export default function NoteList() {
       </Box>
       <Stack direction="row" spacing={1}>
         <Button
+          id="notes-filter-by-all-button"
           disableElevation
           variant="contained"
           color={!entityTypeFilter ? 'primary' : 'inherit'}
-          onClick={() => setEntityTypeFilter(null)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'notes-filter-by-all-button',
+              type: 'BUTTON',
+            });
+            setEntityTypeFilter(null);
+          }}
         >
           {i18n.t('notes.all')}
         </Button>
         <Button
+          id="notes-filter-by-daily-fire-button"
           disableElevation
           variant="contained"
           color={entityTypeFilter === EntityType.Dailyfire ? 'primary' : 'inherit'}
-          onClick={() => setEntityTypeFilter(EntityType.Dailyfire)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'notes-filter-by-daily-fire-button',
+              type: 'BUTTON',
+            });
+            setEntityTypeFilter(EntityType.Dailyfire);
+          }}
         >
           {i18n.t('notes.daily-fire')}
         </Button>
         <Button
+          id="notes-filter-by-courses-button"
           disableElevation
           variant="contained"
           color={entityTypeFilter === EntityType.CourseLesson ? 'primary' : 'inherit'}
-          onClick={() => setEntityTypeFilter(EntityType.CourseLesson)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'notes-filter-by-courses-button',
+              type: 'BUTTON',
+            });
+            setEntityTypeFilter(EntityType.CourseLesson);
+          }}
         >
           {i18n.t('notes.courses')}
         </Button>
         <Button
+          id="notes-filter-by-event-button"
           disableElevation
           variant="contained"
           color={entityTypeFilter === EntityType.Replay ? 'primary' : 'inherit'}
-          onClick={() => setEntityTypeFilter(EntityType.Replay)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'notes-filter-by-event-button',
+              type: 'BUTTON',
+            });
+            setEntityTypeFilter(EntityType.Replay);
+          }}
         >
           {i18n.t('notes.events')}
         </Button>
         <Button
+          id="notes-filter-by-pinned-button"
           disableElevation
           variant="contained"
           color={pinnedFilter ? 'primary' : 'inherit'}
-          onClick={() => setPinnedFilter((prev) => !prev)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'notes-filter-by-pinned-button',
+              type: 'BUTTON',
+            });
+            setPinnedFilter((prev) => !prev);
+          }}
         >
           {i18n.t('notes.pinned')}
         </Button>
       </Stack>
       <Box sx={{ mt: 2 }}>
         {notesData
-          // .sort((a, b) => (String(b!.pinned) || "false").localeCompare(String(a!.pinned) || "false"))
           .map((note, idx) => {
             return (
               <NoteListItem key={note.id} queryKey={queryKey} note={note as Note} />
