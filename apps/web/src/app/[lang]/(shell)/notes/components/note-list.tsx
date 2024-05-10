@@ -104,6 +104,7 @@ export default function NoteList() {
       </Box>
       <Stack direction="row" spacing={1}>
         <Button
+          data-testid="notes-filter-by-all-button"
           id="notes-filter-by-all-button"
           disableElevation
           variant="contained"
@@ -119,6 +120,7 @@ export default function NoteList() {
           {i18n.t('notes.all')}
         </Button>
         <Button
+          data-testid="notes-filter-by-daily-fire-button"
           id="notes-filter-by-daily-fire-button"
           disableElevation
           variant="contained"
@@ -134,6 +136,7 @@ export default function NoteList() {
           {i18n.t('notes.daily-fire')}
         </Button>
         <Button
+          data-testid="notes-filter-by-courses-button"
           id="notes-filter-by-courses-button"
           disableElevation
           variant="contained"
@@ -149,6 +152,7 @@ export default function NoteList() {
           {i18n.t('notes.courses')}
         </Button>
         <Button
+          data-testid="notes-filter-by-event-button"
           id="notes-filter-by-event-button"
           disableElevation
           variant="contained"
@@ -164,6 +168,7 @@ export default function NoteList() {
           {i18n.t('notes.events')}
         </Button>
         <Button
+          data-testid="notes-filter-by-pinned-button"
           id="notes-filter-by-pinned-button"
           disableElevation
           variant="contained"

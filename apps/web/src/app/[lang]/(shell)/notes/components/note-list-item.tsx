@@ -243,7 +243,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
           <Box sx={{ ml: 2, width: '100%' }}>
             <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' }}>
               <Typography variant="body2" component="span" sx={{ fontSize: '10px' }}>
-                {noteEntityType(note.entity?.entityType!)}
+                {noteEntityType(note.entityType!)}
               </Typography>
               <Stack spacing={2}>
                 <IconButton
