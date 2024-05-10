@@ -1,5 +1,6 @@
 {
   "app-header": {
+    "notes": "Notes",
     "sign-in": "Se connecter",
     "sign-out": "Se déconnecter"
   },
@@ -29,6 +30,9 @@
   "common": {
     "backLink": "Retour",
     "brendonAI": "Brendon AI"
+  },
+  "community": {
+    "title": "Communauté"
   },
   "courses": {
     "emptyStateSubtitle": "Parcourez nos sujets et cours populaires ci-dessous",
@@ -121,6 +125,23 @@
     "placeholder": "Rédiger des notes personnelles.",
     "save": "Sauvegarder",
     "update": "Mise à jour"
+  },
+  "notes": {
+    "all": "Tous",
+    "course": "Cours",
+    "course-chapter": "Chapitre du cours",
+    "course-lesson": "Leçon de cours",
+    "courses": "Cours",
+    "daily-fire": "Incendie quotidien",
+    "events": "Événements",
+    "featured-video": "Vidéo en vedette",
+    "pinned": "Épinglée",
+    "previous-seven-days": "7 jours précédents",
+    "previous-thirty-days": "30 jours précédents",
+    "replay": "Rediffusion",
+    "search-label": "Notes de recherche",
+    "title": "Notes",
+    "today": "Aujourd'hui"
   },
   "plan": {
     "title": "Planifier"
@@ -249,25 +270,5 @@
     "invalid-phone-number": "Devrais être un numéro de téléphone valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Requis"
-  },
-  "notes": {
-    "title": "Notes",
-    "all": "Tous",
-    "daily-fire": "Incendie quotidien",
-    "courses": "Cours",
-    "events": "Événements",
-    "pinned": "Épinglée",
-    "search-label": "Notes de recherche",
-    "today": "Aujourd'hui",
-    "previous-seven-days": "7 jours précédents",
-    "previous-thirty-days": "30 jours précédents",
-    "course": "Cours",
-    "course-chapter": "Chapitre du cours",
-    "course-lesson": "Leçon de cours",
-    "replay": "Rediffusion",
-    "featured-video": "Vidéo en vedette"
-  },
-  "community": {
-    "title": "Communauté"
   }
 }

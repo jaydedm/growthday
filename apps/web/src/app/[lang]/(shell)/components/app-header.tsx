@@ -99,6 +99,19 @@ export function AppHeader() {
 
             <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
 
+            <Button
+                variant="text"
+                id="nav-notes"
+                data-testid="nav-notes"
+                color="inherit"
+                href="/notes"
+                onClick={() => {
+                  handleClick('nav-notes');
+                }}
+              >
+                <Trans id="app-header.notes">Notes</Trans>
+              </Button>
+
             {!isSignedIn ? (
               <Button
                 variant="text"

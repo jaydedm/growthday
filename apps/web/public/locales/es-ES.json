@@ -1,5 +1,6 @@
 {
   "app-header": {
+    "notes": "Notas",
     "sign-in": "Iniciar Sesión",
     "sign-out": "Cerrar Sesión"
   },
@@ -29,6 +30,9 @@
   "common": {
     "backLink": "Atrás",
     "brendonAI": "Brendon AI"
+  },
+  "community": {
+    "title": "Comunidad"
   },
   "courses": {
     "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
@@ -121,6 +125,23 @@
     "placeholder": "Escribe notas personales.",
     "save": "Guardar",
     "update": "Actualización"
+  },
+  "notes": {
+    "all": "Todas",
+    "course": "Curso",
+    "course-chapter": "Capítulo del curso",
+    "course-lesson": "Lección del curso",
+    "courses": "Cursos",
+    "daily-fire": "Fuego diario",
+    "events": "Eventos",
+    "featured-video": "Vídeo destacado",
+    "pinned": "Inmovilizado",
+    "previous-seven-days": "7 días anteriores",
+    "previous-thirty-days": "30 días anteriores",
+    "replay": "Reproducción",
+    "search-label": "Notas de búsqueda",
+    "title": "Notas",
+    "today": "Hoy"
   },
   "plan": {
     "title": "Planear"
@@ -249,25 +270,5 @@
     "invalid-phone-number": "Debe ser un número de teléfono válido",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "notes": {
-    "title": "Notas",
-    "all": "Todas",
-    "daily-fire": "Fuego diario",
-    "courses": "Cursos",
-    "events": "Eventos",
-    "pinned": "Inmovilizado",
-    "search-label": "Notas de búsqueda",
-    "today": "Hoy",
-    "previous-seven-days": "7 días anteriores",
-    "previous-thirty-days": "30 días anteriores",
-    "course": "Curso",
-    "course-chapter": "Capítulo del curso",
-    "course-lesson": "Lección del curso",
-    "replay": "Reproducción",
-    "featured-video": "Vídeo destacado"
-  },
-  "community": {
-    "title": "Comunidad"
   }
 }

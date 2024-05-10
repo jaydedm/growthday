@@ -1,5 +1,6 @@
 {
   "app-header": {
+    "notes": "Notas",
     "sign-in": "Iniciar Sessão",
     "sign-out": "Encerrar Sessão"
   },
@@ -29,6 +30,9 @@
   "common": {
     "backLink": "Voltar",
     "brendonAI": "Brendon AI"
+  },
+  "community": {
+    "title": "Comunidade"
   },
   "courses": {
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
@@ -121,6 +125,23 @@
     "placeholder": "Escrever notas pessoais.",
     "save": "Salvar",
     "update": "Actualizar"
+  },
+  "notes": {
+    "all": "Todos",
+    "course": "Curso",
+    "course-chapter": "Capítulo da Unidade Curricular",
+    "course-lesson": "Aula do Curso",
+    "courses": "Cursos",
+    "daily-fire": "Fogo Diário",
+    "events": "Eventos",
+    "featured-video": "Vídeo em Destaque",
+    "pinned": "Afixado",
+    "previous-seven-days": "7 Dias anteriores",
+    "previous-thirty-days": "30 Dias anteriores",
+    "replay": "Replay",
+    "search-label": "Notas de Pesquisa",
+    "title": "Notas",
+    "today": "Hoje"
   },
   "plan": {
     "title": "Planear"
@@ -249,25 +270,5 @@
     "invalid-phone-number": "Deve ser um número de telefone válido",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  },
-  "notes": {
-    "title": "Notas",
-    "all": "Todos",
-    "daily-fire": "Fogo Diário",
-    "courses": "Cursos",
-    "events": "Eventos",
-    "pinned": "Afixado",
-    "search-label": "Notas de Pesquisa",
-    "today": "Hoje",
-    "previous-seven-days": "7 Dias anteriores",
-    "previous-thirty-days": "30 Dias anteriores",
-    "course": "Curso",
-    "course-chapter": "Capítulo da Unidade Curricular",
-    "course-lesson": "Aula do Curso",
-    "replay": "Replay",
-    "featured-video": "Vídeo em Destaque"
-  },
-  "community": {
-    "title": "Comunidade"
   }
 }
