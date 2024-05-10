@@ -65,7 +65,7 @@ android {
 
 dependencies {
 
-    val composeBom = platform("androidx.compose:compose-bom:2024.04.01")
+    val composeBom = platform("androidx.compose:compose-bom:2024.05.00")
     val navVersion = "2.7.7"
 
     // Compose deps
@@ -75,15 +75,15 @@ dependencies {
     implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation("androidx.compose.runtime:runtime-livedata")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
     implementation("io.coil-kt:coil-compose:2.6.0")
 
     // Amplify deps
-    implementation("com.amplifyframework:aws-api:2.14.9")
-    implementation("com.amplifyframework:aws-auth-cognito:2.14.9")
-    implementation("com.amplifyframework:aws-datastore:2.14.9")
-    implementation("com.amplifyframework:core-kotlin:2.14.9")
+    implementation("com.amplifyframework:aws-api:2.16.1")
+    implementation("com.amplifyframework:aws-auth-cognito:2.16.1")
+    implementation("com.amplifyframework:aws-datastore:2.16.1")
+    implementation("com.amplifyframework:core-kotlin:2.16.1")
 
     // Core deps
     implementation("com.google.code.gson:gson:2.10.1")
@@ -97,15 +97,15 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-    implementation("com.rudderstack.android.sdk:core:1.21.3")
-    implementation("com.github.statsig-io:android-sdk:4.24.1")
-    implementation("com.datadoghq:dd-sdk-android-rum:2.7.1")
+    implementation("com.rudderstack.android.sdk:core:1.22.0")
+    implementation("com.github.statsig-io:android-sdk:4.30.0")
+    implementation("com.datadoghq:dd-sdk-android-rum:2.9.0")
 
     // Unit test deps
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.11.1")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
-    testImplementation("io.mockk:mockk:1.13.9")
+    testImplementation("org.robolectric:robolectric:4.12.1")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
+    testImplementation("io.mockk:mockk:1.13.10")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
 
     // Integration test deps
@@ -114,7 +114,7 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.test:runner:1.5.2")
     androidTestImplementation("androidx.test.ext:junit-ktx:1.1.5")
-    androidTestImplementation("io.mockk:mockk-android:1.13.9")
+    androidTestImplementation("io.mockk:mockk-android:1.13.10")
     androidTestImplementation("androidx.test:core-ktx:1.5.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     debugImplementation("androidx.compose.ui:ui-tooling")
