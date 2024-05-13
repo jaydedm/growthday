@@ -1584,6 +1584,9 @@ type ModelEntityConnection @aws_api_key @aws_iam @aws_cognito_user_pools {
   items: [Entity]!
   nextToken: String
   startedAt: AWSTimestamp
+  entityType: EntityType
+  slugId: String
+  parent: Entity
 }
 
 input ModelEntityTypeInput {

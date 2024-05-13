@@ -57,31 +57,24 @@ export default function NoteList() {
 
   const queryKey = createQueryKey(ListAllNotes, variables);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useInfiniteQuery({
-      queryKey,
-      queryFn: async ({ pageParam }) => {
-        const response = await graphqlClient.graphql({
-          query: ListAllNotes,
-          variables: { ...variables, nextToken: pageParam },
-        });
-        if (response.errors?.length) {
-          throw response.errors;
-        }
-        return response.data;
-      },
-      initialPageParam: undefined,
-      getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
-      select: (infiniteData) => {
-        return compact(
-          infiniteData.pages.map((page) => page?.notes?.items ?? []).flat(1)
-        );
-      },
-    });
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useInfiniteQuery({
+    queryKey,
+    queryFn: async ({ pageParam }) => {
+      const response = (await graphqlClient.graphql({
+        query: ListAllNotes,
+        variables: { ...variables, nextToken: pageParam }
+      }));
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    initialPageParam: undefined,
+    getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
+    select: (infiniteData) => compact(infiniteData.pages.flatMap((page) => page?.notes?.items ?? [])),
+  });
 
-  const notesData = pinnedFilter
-    ? (data ?? []).filter((note) => note.pinned === true)
-    : data ?? [];
+  const notesData = (data ?? []).filter(note => pinnedFilter ? note.pinned === true : true);
 
   return (
     <Box sx={{ p: 3 }}>
@@ -193,7 +186,7 @@ export default function NoteList() {
         </Button>
       </Stack>
       <Box sx={{ mt: 2 }}>
-        {notesData.map((note, idx) => {
+        {notesData.map((note: any, idx: number) => {
           return (
             <NoteListItem
               key={note.id}

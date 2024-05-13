@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect, MouseEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { useQueryClient, useMutation, QueryKey } from '@tanstack/react-query';
@@ -19,13 +20,13 @@ import PushPinIcon from '@mui/icons-material/PushPin';
 import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
-import { useDebounceCallback } from 'usehooks-ts';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
 import { UpdateNote } from '../graphql/update-note.generated';
 import { DeleteNote } from '../../learn/graphql/mutations/delete-note.generated';
 import { ListAllNotesQuery } from '../graphql/list-all-notes.generated';
 import { DeleteNoteInput, EntityType, Note, UpdateNoteInput } from '@/API';
+import { useDebounceCallback } from 'usehooks-ts';
 
 const DarkModeBox = styled(Box)(({ theme }) => ({
   '& .ql-editor.ql-blank:before': {
@@ -67,7 +68,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
         queryClient.getQueryData<ListAllNotesQuery>(queryKey);
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
         const newData: any = { ...old };
-        for (let i = 0; i < newData.pages.length; i++) {
+        for (let i = 0; i < (newData.pages ?? []).length; i++) {
           const page = newData.pages[i];
           for (let j = 0; j < page.notes.items.length; j++) {
             const note = page.notes.items[j];
@@ -108,7 +109,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
 
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
         const newData = { ...old } as any;
-        for (let i = 0; i < newData.pages.length; i++) {
+        for (let i = 0; i < (newData.pages ?? []).length; i++) {
           const page = newData.pages[i];
           const newItems = [];
           for (let j = 0; j < page.notes.items.length; j++) {
@@ -195,6 +196,8 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   useEffect(() => () => debouncedUpdate.flush(), [debouncedUpdate]);
 
   const image = note.entity?.images?.items[0];
+  const courseSlugId = note.entity?.parent?.parent?.slugId ?? note.entity?.parent?.slugId;
+  const lessonUrl = `/learn/courses/${courseSlugId}/${note.entity?.slugId}`;
 
   const noteEntityType = (entityType: EntityType) => {
     let translated;
@@ -228,13 +231,15 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
       <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
           {image && (
-            <Image
-              src={image?.url}
-              width={image?.width!}
-              height={image?.height!}
-              alt={`${note.entity?.title}`}
-              style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
-            />
+            <Link href={lessonUrl} passHref>
+              <Image
+                src={image?.url}
+                width={image?.width!}
+                height={image?.height!}
+                alt={`${note.entity?.title}`}
+                style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
+              />
+            </Link>
           )}
           <Box sx={{ ml: 2, width: '100%' }}>
             <Box
@@ -254,6 +259,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
               </Typography>
               <Stack spacing={2}>
                 <IconButton
+                  data-testid="notes-pin-note-button"
                   id="notes-pin-note-button"
                   sx={{ height: 20, width: 20 }}
                   onClick={togglePinned}
@@ -265,6 +271,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
                   )}
                 </IconButton>
                 <IconButton
+                  data-testid="notes-note-menu-button"
                   id="notes-note-menu-button"
                   sx={{ height: 20, width: 20 }}
                   onClick={(event: MouseEvent<HTMLElement>) => {
@@ -287,6 +294,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
       </Box>
       <Box sx={{ p: 0, borderLeft: '5px solid', borderColor: 'divider' }}>
         <ReactQuillContainer
+          data-testid="react-quill-container"
           sx={{
             position: 'relative',
             display: 'block',
@@ -336,7 +344,12 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
           }}
           elevation={2}
         >
-          <MenuItem id="notes-delete-note-button" onClick={deleteNote} disabled={!user}>
+          <MenuItem
+            data-testid="notes-delete-note-button"
+            id="notes-delete-note-button"
+            onClick={deleteNote}
+            disabled={!user}
+          >
             <Trans id="note-editor.delete">Delete</Trans>
           </MenuItem>
         </Menu>

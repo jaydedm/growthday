@@ -33,6 +33,14 @@ query ListAllNotes(
             width
           }
         }
+        parent {
+          entityType
+          slugId
+          parent {
+            entityType
+            slugId
+          }
+        }
       }
     }
     nextToken

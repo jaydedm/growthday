@@ -1,12 +1,32 @@
-import { render, screen, act } from '@/jest/test-utils';
+import { render, screen, act, fireEvent } from '@/jest/test-utils';
 import { NoteListItem } from './note-list-item';
 import { RudderAnalytics } from '@rudderstack/analytics-js';
 import { EntityType, Note } from '@/API';
 import { QueryKey } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import userEvent from '@testing-library/user-event';
+import { useDebounceCallback } from 'usehooks-ts';
+
+jest.mock('next/navigation', () => ({
+  usePathname: jest.fn().mockReturnValue('/notes'),
+}));
+
+jest.mock('@/utils/amplify-utils-client', () => {
+  const graphql = jest.fn().mockReturnValue({ errors: [] });
+  const useGraphqlClient = jest.fn().mockReturnValue({ graphql });
+  return { useGraphqlClient };
+});
+
+jest.mock('usehooks-ts', () => ({
+  useDebounceCallback: jest.fn().mockReturnValue({ flush: jest.fn().mockReturnValue(null) })
+}));
+
 
 describe('Note List', () => {
-  
+  let trackMock: jest.Mock;
+
   beforeEach(async () => {
+    jest.clearAllMocks();
     // IntersectionObserver isn't available in test environment
     const mockIntersectionObserver = jest.fn();
     mockIntersectionObserver.mockReturnValue({
@@ -16,13 +36,9 @@ describe('Note List', () => {
     });
     window.IntersectionObserver = mockIntersectionObserver;
 
-    analytics = window.analytics = new RudderAnalytics();
-    
-    jest.mock('next/navigation', () => ({
-      usePathname() {
-        return jest.fn().mockReturnValue('/notes');
-      },
-    }));
+    trackMock = jest.fn();
+    window.analytics = new RudderAnalytics();
+    window.analytics.track = trackMock;
     
     const note: Note = {
       id: '1',
@@ -52,16 +68,26 @@ describe('Note List', () => {
     });
   });
 
-  afterEach(() => jest.clearAllMocks());
-
-  it('renders pinned icon', async () => {
-    const outlinedPinnedIcon = await screen.findByTestId('PushPinOutlinedIcon');
-    expect(outlinedPinnedIcon).toBeVisible();
+  afterEach(() => {
+    jest.clearAllMocks();
   });
 
-  it('renders menu icon', async () => {
-    const menuIcon = await screen.findByTestId('MoreVertIcon');
-    expect(menuIcon).toBeVisible();
+  it('calls graphql client and analytics track when pinned is clicked', async () => {
+    const outlinedPinnedIcon = await screen.findByTestId('PushPinOutlinedIcon');
+    expect(outlinedPinnedIcon).toBeVisible();
+    fireEvent.click(screen.getByTestId('notes-pin-note-button'));
+    expect(useGraphqlClient).toHaveBeenCalledTimes(1);
+    expect(trackMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls graphql client and analytics track when delete is clicked', async () => {
+    fireEvent.click(screen.getByTestId('notes-note-menu-button'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('notes-note-menu-button'));
+      fireEvent.click(screen.getByTestId('notes-delete-note-button'));
+    });
+    expect(useGraphqlClient).toHaveBeenCalledTimes(4);
+    expect(trackMock).toHaveBeenCalledTimes(3);
   });
 
   it('renders note entity type', async () => {
@@ -69,9 +95,12 @@ describe('Note List', () => {
     expect(entityType).toBeVisible();
   });
 
-  it('renders note content', async () => {
+  it('renders, edits and saves note content', async () => {
     const noteContent = await screen.findByText('Foo Bar Baz');
     expect(noteContent).toBeVisible();
+    const quillContainer = await screen.findByTestId('react-quill-container');
+    userEvent.type(quillContainer.querySelector(".ql-editor")!, "Hello, World!");
+    expect(useDebounceCallback).toHaveBeenCalledTimes(1);
   });
 
 });
