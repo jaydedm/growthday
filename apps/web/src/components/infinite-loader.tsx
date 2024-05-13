@@ -1,7 +1,9 @@
+'use client';
+
 import { BoxProps } from '@mui/material';
 import Box from '@mui/material/Box';
 import { useEffect, useRef } from 'react';
-import { useDebouncedCallback } from 'use-debounce';
+import { useDebounceCallback } from 'usehooks-ts';
 
 export type InfiniteLoaderProps = BoxProps & {
   isLoading?: boolean;
@@ -18,17 +20,14 @@ export function InfiniteLoader({
 }: InfiniteLoaderProps) {
   const loaderRef = useRef<HTMLDivElement>(null);
 
-  const handleObserver = useDebouncedCallback(
+  const handleObserver = useDebounceCallback(
     (entries: IntersectionObserverEntry[]) => {
       const target = entries[0];
       if (!isLoading && hasMore && target.isIntersecting) {
         loadMore?.();
       }
     },
-    200,
-    {
-      debounceOnServer: false,
-    }
+    200
   );
 
   useEffect(() => {

@@ -10,16 +10,16 @@ import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import { HomeIcon } from '@/assets/icons/home-icon';
-import { JournalIcon } from '@/assets/icons/journal-icon';
-import { LifeScoresIcon } from '@/assets/icons/life-scores-icon';
-import { PlanIcon } from '@/assets/icons/plan-icon';
-import { ChallengesIcon } from '@/assets/icons/challenges-icon';
-import { LearnIcon } from '@/assets/icons/learn-icon';
-import { CommunityIcon } from '@/assets/icons/community-icon';
-import { FeedbackIcon } from '@/assets/icons/feedback-icon';
-import { SettingsIcon } from '@/assets/icons/settings-icon';
-import { NotificationIcon } from '@/assets/icons/notification-icon';
+import { HomeIcon } from '@/assets/icons/menu/home-icon';
+import { JournalIcon } from '@/assets/icons/menu/journal-icon';
+import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
+import { PlanIcon } from '@/assets/icons/menu/plan-icon';
+import { ChallengesIcon } from '@/assets/icons/menu/challenges-icon';
+import { LearnIcon } from '@/assets/icons/menu/learn-icon';
+import { CommunityIcon } from '@/assets/icons/menu/community-icon';
+import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
+import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
+import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
 import { ComponentType, Fragment, ReactElement, useCallback } from 'react';
 
 type MenuItem = {

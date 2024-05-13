@@ -13,7 +13,7 @@ import { compact } from '@/utils/compact';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { DailyFire } from './components/home/daily-fire';
 import { FeaturedVideo } from './components/home/featured-video';
-import { FireIcon } from '@/assets/icons/fire-icon';
+import { FireIcon } from '@/assets/icons/menu/fire-icon';
 import { PageLayout } from '@/components/layouts/page-layout';
 import {
   fetchGraphqlQuery,

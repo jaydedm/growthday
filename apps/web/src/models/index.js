@@ -2,6 +2,11 @@
 import { initSchema } from '@aws-amplify/datastore';
 import { schema } from './schema';
 
+const EntityLikeMutation = {
+  "INCREMENT": "INCREMENT",
+  "DECREMENT": "DECREMENT"
+};
+
 const AssetType = {
   "AUDIO_URL": "AUDIO_URL",
   "PDF_URL": "PDF_URL",
@@ -45,11 +50,11 @@ const JournalType = {
   "EVENING_REVIEW": "EVENING_REVIEW",
   "GROWTH_PROMPT": "GROWTH_PROMPT",
   "WEEKLY_REVIEW": "WEEKLY_REVIEW",
-  "MONTLY_REVEIW": "MONTLY_REVEIW",
+  "MONTHLY_REVIEW": "MONTHLY_REVIEW",
   "CUSTOM": "CUSTOM"
 };
 
-const { Asset, Comment, ContentTag, Entity, EntitySocialProof, Image, Journal, Note, RecentPlayed, Share, UserProfile, CommentLike, EntityContentTag, EntityLike, CommentCountResponse, Track, ThumbPreview, PlaybackMedia, SocialMediaLinks } = initSchema(schema);
+const { Asset, Comment, ContentTag, Entity, EntitySocialProof, Image, Journal, Note, RecentPlayed, Share, UserProfile, CommentLike, EntityContentTag, EntityLike, UpdateEntityLikesResponse, CommentCountResponse, Track, ThumbPreview, PlaybackMedia, SocialMediaLinks } = initSchema(schema);
 
 export {
   Asset,
@@ -66,12 +71,14 @@ export {
   CommentLike,
   EntityContentTag,
   EntityLike,
+  EntityLikeMutation,
   AssetType,
   CommentVisibility,
   EntityType,
   EntityVisibility,
   ImageType,
   JournalType,
+  UpdateEntityLikesResponse,
   CommentCountResponse,
   Track,
   ThumbPreview,

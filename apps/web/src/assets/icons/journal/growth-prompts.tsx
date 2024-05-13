@@ -1,0 +1,19 @@
+import { SvgIcon, SvgIconProps } from '@mui/material';
+
+export function GrowthPromptsIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon
+      {...props}
+      sx={{ width: 24, height: 24, ...props.sx }}
+      viewBox="0 0 24 24"
+      fill="none"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M14 4H13V6C13 7.65685 14.3431 9 16 9H17V7C17 5.34315 15.6569 4 14 4ZM17 20V10H16C13.7909 10 12 8.20914 12 6V3H14C15.5702 3 16.9291 3.90478 17.5838 5.22144C18.1301 4.48059 19.0089 4 20 4H22V7C22 8.65685 20.6569 10 19 10H18V20H22.5V21H2V20H7V15H6C4.34315 15 3 13.6569 3 12V10H5C6.12981 10 7.11375 10.6246 7.62541 11.5472C7.98379 11.208 8.4676 11 9 11H11V13C11 14.1046 10.1046 15 9 15H8V20H17ZM18 9H19C20.1046 9 21 8.10457 21 7V5H20C18.8954 5 18 5.89543 18 7V9ZM5 11H4V12C4 13.1046 4.89543 14 6 14H7V13C7 11.8954 6.10457 11 5 11ZM9 14H8V13C8 12.4477 8.44772 12 9 12H10V13C10 13.5523 9.55228 14 9 14Z"
+        fill="#5B9B5A"
+      />
+    </SvgIcon>
+  );
+}

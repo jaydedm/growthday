@@ -1,0 +1,13 @@
+fragment JournalField on Journal {
+  id
+  _version
+  journalType
+  date
+  responses
+  customPrompts
+  images {
+    items {
+      url
+    }
+  }
+}

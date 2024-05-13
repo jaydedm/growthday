@@ -1,0 +1,5 @@
+mutation UpdateJournal($input: UpdateJournalInput!) {
+  journal: updateJournal(input: $input) {
+    ...JournalField
+  }
+}

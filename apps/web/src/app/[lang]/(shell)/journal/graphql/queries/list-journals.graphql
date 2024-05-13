@@ -1,0 +1,18 @@
+query ListJournals(
+  $filter: SearchableJournalFilterInput
+  $sort: [SearchableJournalSortInput]
+  $nextToken: String
+  $limit: Int = 16
+) {
+  journals: searchJournals(
+    filter: $filter
+    sort: $sort
+    nextToken: $nextToken
+    limit: $limit
+  ) {
+    items {
+      ...JournalField
+    }
+    nextToken
+  }
+}

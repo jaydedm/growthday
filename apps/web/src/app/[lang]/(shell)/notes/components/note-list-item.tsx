@@ -3,11 +3,7 @@ import { useState, useRef, useEffect, MouseEvent } from 'react';
 import Image from 'next/image';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import {
-  useQueryClient,
-  useMutation,
-  QueryKey
-} from '@tanstack/react-query';
+import { useQueryClient, useMutation, QueryKey } from '@tanstack/react-query';
 import * as changeCase from 'change-case';
 import sanitizeHtml from 'sanitize-html';
 import { useTheme } from '@mui/material';
@@ -23,7 +19,7 @@ import PushPinIcon from '@mui/icons-material/PushPin';
 import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
-import { useDebouncedCallback } from 'use-debounce';
+import { useDebounceCallback } from 'usehooks-ts';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
 import { UpdateNote } from '../graphql/update-note.generated';
@@ -41,7 +37,7 @@ const DarkModeBox = styled(Box)(({ theme }) => ({
 export type NoteListItemProps = {
   note: Note;
   queryKey: QueryKey;
-}
+};
 
 export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   const [value, setValue] = useState(note.content);
@@ -56,10 +52,10 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
 
   const { mutateAsync: updateNoteMutation } = useMutation({
     mutationFn: async (variables: { input: UpdateNoteInput }) => {
-      const response = (await graphqlClient.graphql({
+      const response = await graphqlClient.graphql({
         query: UpdateNote,
-        variables: variables as any
-      }));
+        variables: variables as any,
+      });
       if (response.errors?.length) {
         throw response.errors;
       }
@@ -67,9 +63,10 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
     },
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey });
-      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+      const previousNotes =
+        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
-        const newData: any = {...old};
+        const newData: any = { ...old };
         for (let i = 0; i < newData.pages.length; i++) {
           const page = newData.pages[i];
           for (let j = 0; j < page.notes.items.length; j++) {
@@ -95,10 +92,10 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
 
   const { mutateAsync: deleteNoteMutation } = useMutation({
     mutationFn: async (variables: { input: DeleteNoteInput }) => {
-      const response = (await graphqlClient.graphql({
+      const response = await graphqlClient.graphql({
         query: DeleteNote,
-        variables: variables as any
-      }));
+        variables: variables as any,
+      });
       if (response.errors?.length) {
         throw response.errors;
       }
@@ -131,7 +128,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
     onError: (error, updatedNote, context) => {
       console.error('Error deleting record: ', error, updatedNote);
       queryClient.setQueryData(queryKey, context?.previousNotes);
-    }
+    },
   });
 
   const updateNote = async (input: UpdateNoteInput) => {
@@ -159,13 +156,13 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
         input: {
           id: note.id,
           _version: note._version,
-        }
+        },
       });
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);
     }
-  }
+  };
 
   const togglePinned = async () => {
     analytics.track('Click', {
@@ -175,17 +172,17 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
     await updateNote({
       id: note.id,
       pinned: note.pinned === false ? true : false,
-      _version: note._version
+      _version: note._version,
     });
-  }
+  };
 
-  const debouncedUpdate = useDebouncedCallback(
+  const debouncedUpdate = useDebounceCallback(
     async (content) => {
       try {
         await updateNote({
           id: note.id,
           _version: note._version,
-          content
+          content,
         });
       } catch (e) {
         console.log('update error: ', e);
@@ -196,7 +193,6 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   );
 
   useEffect(() => () => debouncedUpdate.flush(), [debouncedUpdate]);
-
 
   const image = note.entity?.images?.items[0];
 
@@ -225,7 +221,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
         translated = '';
     }
     return changeCase.capitalCase(translated).toUpperCase();
-  }
+  };
 
   return (
     <Box sx={{ mb: 1 }}>
@@ -241,8 +237,19 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
             />
           )}
           <Box sx={{ ml: 2, width: '100%' }}>
-            <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' }}>
-              <Typography variant="body2" component="span" sx={{ fontSize: '10px' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                flexGrow: 1,
+                justifyContent: 'space-between',
+              }}
+            >
+              <Typography
+                variant="body2"
+                component="span"
+                sx={{ fontSize: '10px' }}
+              >
                 {noteEntityType(note.entityType!)}
               </Typography>
               <Stack spacing={2}>
@@ -288,7 +295,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
             borderRadius: '5px',
             '& .ql-editor': {
               fontSize: '18px',
-              color: 'text.secondary'
+              color: 'text.secondary',
             },
           }}
         >
@@ -297,8 +304,9 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
             ref={editorRef as any}
             theme="bubble"
             value={value}
-            onChange={val => {
-              const content = editorRef.current?.unprivilegedEditor?.getHTML() ?? '';
+            onChange={(val) => {
+              const content =
+                editorRef.current?.unprivilegedEditor?.getHTML() ?? '';
               setValue(content);
               debouncedUpdate(content);
             }}
@@ -334,5 +342,5 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
         </Menu>
       </Box>
     </Box>
-  )
+  );
 }

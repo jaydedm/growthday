@@ -306,7 +306,6 @@ type Note @aws_cognito_user_pools @aws_iam {
   createdAt: AWSDateTime!
   entity: Entity
   entityId: ID
-  entityType: EntityType
   entityPosition: Int
   entityType: EntityType
   id: ID!
@@ -590,7 +589,7 @@ enum JournalType {
   CUSTOM
   EVENING_REVIEW
   GROWTH_PROMPT
-  MONTLY_REVEIW
+  MONTHLY_REVIEW
   MORNING_MINDSET
   WEEKLY_REVIEW
 }
@@ -822,7 +821,6 @@ input CreateNoteInput {
   _version: Int
   content: String!
   entityId: ID
-  entityType: EntityType
   entityPosition: Int
   entityType: EntityType
   id: ID
@@ -1824,7 +1822,6 @@ input SearchableNoteFilterInput {
   content: SearchableStringFilterInput
   createdAt: SearchableStringFilterInput
   entityId: SearchableIDFilterInput
-  entityType: SearchableStringFilterInput
   entityPosition: SearchableIntFilterInput
   entityType: SearchableStringFilterInput
   id: SearchableIDFilterInput

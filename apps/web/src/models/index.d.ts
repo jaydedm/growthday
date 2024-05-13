@@ -2,6 +2,11 @@ import { ModelInit, MutableModel, __modelMeta__, ManagedIdentifier, CustomIdenti
 // @ts-ignore
 import { LazyLoading, LazyLoadingDisabled, AsyncCollection, AsyncItem } from "@aws-amplify/datastore";
 
+export enum EntityLikeMutation {
+  INCREMENT = "INCREMENT",
+  DECREMENT = "DECREMENT"
+}
+
 export enum AssetType {
   AUDIO_URL = "AUDIO_URL",
   PDF_URL = "PDF_URL",
@@ -45,9 +50,23 @@ export enum JournalType {
   EVENING_REVIEW = "EVENING_REVIEW",
   GROWTH_PROMPT = "GROWTH_PROMPT",
   WEEKLY_REVIEW = "WEEKLY_REVIEW",
-  MONTLY_REVEIW = "MONTLY_REVEIW",
+  MONTHLY_REVIEW = "MONTHLY_REVIEW",
   CUSTOM = "CUSTOM"
 }
+
+type EagerUpdateEntityLikesResponse = {
+  readonly createdOrDeletedEntityLikeId?: string | null;
+  readonly error?: string | null;
+}
+
+type LazyUpdateEntityLikesResponse = {
+  readonly createdOrDeletedEntityLikeId?: string | null;
+  readonly error?: string | null;
+}
+
+export declare type UpdateEntityLikesResponse = LazyLoading extends LazyLoadingDisabled ? EagerUpdateEntityLikesResponse : LazyUpdateEntityLikesResponse
+
+export declare const UpdateEntityLikesResponse: (new (init: ModelInit<UpdateEntityLikesResponse>) => UpdateEntityLikesResponse)
 
 type EagerCommentCountResponse = {
   readonly count?: number | null;
@@ -279,6 +298,7 @@ type EagerEntity = {
   readonly createdAt?: string | null;
   readonly updatedAt?: string | null;
   readonly entityShareContentId?: string | null;
+  readonly entitySocialProofEntityId?: string | null;
   readonly entityChildrenId?: string | null;
   readonly entityParentId?: string | null;
 }
@@ -307,6 +327,7 @@ type LazyEntity = {
   readonly createdAt?: string | null;
   readonly updatedAt?: string | null;
   readonly entityShareContentId?: string | null;
+  readonly entitySocialProofEntityId?: string | null;
   readonly entityChildrenId?: string | null;
   readonly entityParentId?: string | null;
 }
@@ -323,7 +344,6 @@ type EagerEntitySocialProof = {
     readOnlyFields: 'createdAt' | 'updatedAt';
   };
   readonly entityId: string;
-  readonly entity?: Entity | null;
   readonly likesCount?: number | null;
   readonly likes?: (EntityLike | null)[] | null;
   readonly createdAt?: string | null;
@@ -336,7 +356,6 @@ type LazyEntitySocialProof = {
     readOnlyFields: 'createdAt' | 'updatedAt';
   };
   readonly entityId: string;
-  readonly entity: AsyncItem<Entity | undefined>;
   readonly likesCount?: number | null;
   readonly likes: AsyncCollection<EntityLike>;
   readonly createdAt?: string | null;
