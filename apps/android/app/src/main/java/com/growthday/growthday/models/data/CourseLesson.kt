@@ -2,6 +2,7 @@ package com.growthday.growthday.models.data
 
 import android.net.Uri
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import com.amplifyframework.datastore.generated.model.EntityType
 
 data class CourseLesson(private val entity: Entity): Entity(), Playable {
@@ -26,9 +27,15 @@ data class CourseLesson(private val entity: Entity): Entity(), Playable {
         playbackContents?.let { content ->
             val locator: String? = if (content.items.isNotEmpty()) content.items.first().locator else null
             locator?.let {
-                mediaItem = MediaItem.fromUri(
-                    Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8")
-                )
+                val metadata = MediaMetadata.Builder()
+                    .setTitle(title)
+                    .setDescription(description)
+                    .build()
+
+                mediaItem = MediaItem.Builder()
+                    .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))
+                    .setMediaMetadata(metadata)
+                    .build()
             }
         }
         return mediaItem

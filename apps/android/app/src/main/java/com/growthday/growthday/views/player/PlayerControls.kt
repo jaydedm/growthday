@@ -2,17 +2,15 @@ package com.growthday.growthday.views.player
 
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -26,13 +24,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,6 +34,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowInsetsCompat
 import com.growthday.growthday.R
 import com.growthday.growthday.getActivity
 import com.growthday.growthday.models.MediaPlayerModel
@@ -51,15 +45,28 @@ import com.growthday.growthday.styles.typography
 @Composable
 fun PlayerControlsOverlay() {
     // TODO: Re-implement controls fade out after xMillis
-    val controlOverlayHeight by MediaPlayerUIState.controlsOverlayHeight.observeAsState(1F)
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = Color.Black.copy(alpha = 0.5f)),
         contentAlignment = Alignment.Center,
-
+        modifier = Modifier
+            .background(color = Color.Black.copy(alpha = 0.5f))
+            .aspectRatio(16F / 9F)
+            .let { baseModifier ->
+                var mod = baseModifier
+                if (currentMode == PlayerMode.LandscapeFull) {
+                    mod = mod.then(
+                            Modifier.padding(
+                                bottom = (WindowInsetsCompat.Type.navigationBars().dp + WindowInsetsCompat.Type.ime().dp)
+                            )
+                    )
+                }
+                mod
+            }
         ) {
-        Box(Modifier.fillMaxHeight(controlOverlayHeight)) {
+        Box(
+            Modifier
+                .fillMaxHeight()
+        ) {
             Row(Modifier.align(Alignment.TopCenter)) {
                 TopControls()
             }
@@ -68,8 +75,7 @@ fun PlayerControlsOverlay() {
             }
             Row(
                 Modifier
-                    .align(Alignment.BottomEnd)
-                    .height(50.dp),
+                    .align(Alignment.BottomEnd),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 BottomControls()
@@ -101,29 +107,28 @@ private fun TopControls() {
     // TODO: Share button
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val orientation = LocalConfiguration.current.orientation
-
     Row(
-        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth(),
     ) {
         IconButton(
             onClick = {
                 updatePlayerMode(orientation, currentMode)
             }) {
             Icon(
-                modifier = Modifier.fillMaxWidth(),
                 imageVector = Icons.Filled.KeyboardArrowDown,
                 contentDescription = "Toggle Miniplayer",
-                tint = MaterialTheme.colorScheme.background
+                tint = MaterialTheme.colorScheme.background,
+                modifier = Modifier.fillMaxWidth()
             )
         }
         IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
             Icon(
                 imageVector = Icons.Outlined.Settings,
-                modifier = Modifier.fillMaxWidth(),
                 contentDescription = "Close Player",
-                tint = MaterialTheme.colorScheme.background
+                tint = MaterialTheme.colorScheme.background,
+                modifier = Modifier.fillMaxWidth()
             )
         }
     }
@@ -133,21 +138,12 @@ private fun TopControls() {
 private fun CenterControls() {
     val isPlaying = MediaPlayerModel.isPlaying.observeAsState(false)
     Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceEvenly,
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceEvenly
+            .height(100.dp)
     ) {
-        // TODO: Only display if there is a previous media item?
-        IconButton(onClick = { MediaPlayerModel.previousMediaItem() }) {
-            Icon(
-                painterResource(R.drawable.skip_previous),
-                contentDescription = "Previous Media",
-                modifier = Modifier.size(32.dp),
-                tint = MaterialTheme.colorScheme.background
-            )
-        }
         IconButton(onClick = { MediaPlayerModel.seekBack() }) {
             Icon(
                 painterResource(R.drawable.rewind),
@@ -169,15 +165,6 @@ private fun CenterControls() {
                 tint = MaterialTheme.colorScheme.background
             )
         }
-        // TODO: Only display if there is a next media item?
-        IconButton(onClick = { MediaPlayerModel.nextMediaItem() }) {
-            Icon(
-                painterResource(R.drawable.skip_next),
-                contentDescription = "Next Media",
-                modifier = Modifier.size(32.dp),
-                tint = MaterialTheme.colorScheme.background
-            )
-        }
     }
 }
 
@@ -188,6 +175,7 @@ private fun BottomControls() {
         val duration = MediaPlayerModel.totalDuration.observeAsState(0L)
         val currentOrientation = LocalConfiguration.current.orientation
         val activity = LocalContext.current.getActivity() ?: return
+        val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
         Column(Modifier.padding(bottom = 8.dp)) {
             Row(
                 modifier = Modifier
@@ -226,6 +214,11 @@ private fun BottomControls() {
                             tint = MaterialTheme.colorScheme.background
                         )
                     }
+                }
+            }
+            if (currentMode == PlayerMode.LandscapeFull) {
+                Row {
+                    ProgressSlider()
                 }
             }
         }
@@ -287,7 +280,7 @@ private fun CloseButton() {
         contentAlignment = Alignment.Center
     ) {
         IconButton(onClick = {
-            MediaPlayerModel.exoPlayer.value?.stop()
+            MediaPlayerModel.session.value?.player?.stop()
             MediaPlayerUIState.reset()
         }) {
             Icon(
@@ -302,50 +295,39 @@ private fun CloseButton() {
 
 @Composable
 fun ProgressSlider() {
+    val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
+    if (!isShowingControlOverlay) return
     val videoTime = MediaPlayerModel.currentTime.observeAsState(0f)
     val duration = MediaPlayerModel.totalDuration.observeAsState(0f)
-    val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-    val progressSliderVerticalOffset by MediaPlayerUIState.progressSliderVerticalOffset.observeAsState(
-        0.dp
-    )
-    Box(
-        Modifier.offset(
-            x = 0.dp,
-            y = animateDpAsState(
-                targetValue = progressSliderVerticalOffset,
-                animationSpec = LocalAnimationSpec.current
-            ).value
+    Box {
+        Slider(
+            value = videoTime.value.toFloat(),
+            valueRange = 0F..duration.value.toFloat(),
+            onValueChange = { newVal ->
+                MediaPlayerModel.session.value?.player?.seekTo(newVal.toLong())
+            },
+            colors = SliderDefaults.colors(
+                thumbColor = MaterialTheme.colorScheme.secondary,
+                activeTrackColor = MaterialTheme.colorScheme.secondary
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp),
         )
-    ) {
+    }
+}
 
-        if (currentMode == PlayerMode.PortraitFull) {
-            LinearProgressIndicator(
-                progress = { videoTime.value.toFloat() / duration.value.toFloat() },
-                color = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-            )
-        }
-
-        if (
-            isShowingControlOverlay &&
-            (currentMode == PlayerMode.PortraitFull || currentMode == PlayerMode.LandscapeFull)
-        ) {
-            Slider(
-                value = videoTime.value.toFloat(),
-                onValueChange = { MediaPlayerModel.exoPlayer.value?.seekTo(it.toLong()) },
-                valueRange = 0F..duration.value.toFloat(),
-                colors =
-                SliderDefaults.colors(
-                    thumbColor = MaterialTheme.colorScheme.secondary,
-                    activeTrackColor = MaterialTheme.colorScheme.secondary
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp),
-            )
-        }
+@Composable
+fun PlaybackProgressIndicator() {
+    val videoTime = MediaPlayerModel.currentTime.observeAsState(0f)
+    val duration = MediaPlayerModel.totalDuration.observeAsState(0f)
+    Box {
+        LinearProgressIndicator(
+            progress = { videoTime.value.toFloat() / duration.value.toFloat() },
+            color = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+        )
     }
 }

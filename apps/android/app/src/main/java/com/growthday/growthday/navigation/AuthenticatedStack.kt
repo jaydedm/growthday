@@ -2,6 +2,7 @@ package com.growthday.growthday.navigation
 
 import android.os.Bundle
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -82,7 +83,7 @@ fun AuthenticatedStack() {
     val context = LocalContext.current
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
 
-    if (MediaPlayerModel.exoPlayer.value == null) {
+    if (MediaPlayerModel.session.value == null) {
         MediaPlayerModel.initialize(context)
     }
 
@@ -97,16 +98,16 @@ fun AuthenticatedStack() {
     CompositionLocalProvider(
         LocalAuthNavController provides navController
     ) {
-        if (isVisible) {
-            Box(Modifier.zIndex(1f)) {
-                MediaPlayerView()
-            }
-        }
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
             topBar = { TopBar(navController) }, // Update TopBar if needed
             bottomBar = { BottomBar(navController) }
         ) { paddingValues ->
+            if (isVisible) {
+                Box(Modifier.zIndex(1f)) {
+                    MediaPlayerView(paddingValues)
+                }
+            }
             NavHost(
                 modifier = Modifier.padding(paddingValues),
                 navController = navController,
