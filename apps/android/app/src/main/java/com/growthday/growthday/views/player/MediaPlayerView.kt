@@ -61,6 +61,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.media3.common.Player
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.ui.PlayerView
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.styles.TextVariant
@@ -440,7 +441,6 @@ private fun Title() {
     val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState(null)
     val title = currentMediaItem?.mediaMetadata?.title?.toString()
     val isMinimized = (mode == PlayerMode.PortraitMini) or (mode == PlayerMode.LandscapeMini)
-
     val textStyle =
         if (isMinimized)
             typography(TextVariant.Heading5)
@@ -457,6 +457,7 @@ private fun Title() {
 
 @Composable
 private fun Player() {
+
     val controlsOverlayVisible by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(0.dp)
@@ -468,6 +469,7 @@ private fun Player() {
     LaunchedEffect(isPlaying) {
         mediaSession?.player?.let {
             while (isPlaying) {
+                MediaPlayerModel.trackFrameRate()
                 MediaPlayerModel.currentTime.postValue(it.currentPosition)
                 delay(1000)
             }
@@ -501,67 +503,15 @@ private fun Player() {
                             ViewGroup.LayoutParams.MATCH_PARENT,
                         )
                     }
+                },
+                update = {
+                    it.player = mediaSession?.player
                 }
             )
         }
 
         if (controlsOverlayVisible && !isMinimized) {
             PlayerControlsOverlay()
-        }
-    }
-
-    DisposableEffect(Unit) {
-        val listener = object : Player.Listener {
-
-            override fun onPositionDiscontinuity(
-                oldPosition: Player.PositionInfo,
-                newPosition: Player.PositionInfo,
-                reason: Int
-            ) {
-                super.onPositionDiscontinuity(oldPosition, newPosition, reason)
-                MediaPlayerModel.currentTime.postValue(newPosition.positionMs.coerceAtLeast(0L))
-            }
-
-            override fun onIsPlayingChanged(isPlaying: Boolean) {
-                super.onIsPlayingChanged(isPlaying)
-                MediaPlayerModel.isPlaying.postValue(isPlaying)
-            }
-
-            override fun onPlaybackStateChanged(playbackState: Int) {
-                super.onPlaybackStateChanged(playbackState)
-                mediaSession?.player?.let {
-                    when (playbackState) {
-
-                        Player.STATE_READY -> {
-                            if (MediaPlayerModel.currentMediaItem.value != it.currentMediaItem) {
-                                MediaPlayerModel.currentTime.postValue(0L)
-                                MediaPlayerModel.currentMediaItem.postValue(it.currentMediaItem)
-                                MediaPlayerModel.totalDuration.postValue(
-                                    it.duration.coerceAtLeast(
-                                        0L
-                                    )
-                                )
-                            }
-                        }
-
-                        Player.STATE_BUFFERING -> {
-                            MediaPlayerModel.bufferedPercentage.postValue(it.bufferedPercentage)
-                        }
-
-                        Player.STATE_ENDED -> {
-                            println("ended")
-                        }
-
-                        Player.STATE_IDLE -> {
-                            println("idle")
-                        }
-                    }
-                }
-            }
-        }
-        mediaSession?.player?.addListener(listener)
-        onDispose {
-            mediaSession?.player?.removeListener(listener)
         }
     }
 }

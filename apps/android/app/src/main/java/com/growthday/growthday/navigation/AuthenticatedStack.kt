@@ -23,6 +23,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -80,12 +81,7 @@ val LocalAuthNavController =
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
-    val context = LocalContext.current
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
-
-    if (MediaPlayerModel.session.value == null) {
-        MediaPlayerModel.initialize(context)
-    }
 
     navController.addOnDestinationChangedListener { _: NavController,
                                                     navDestination: NavDestination,

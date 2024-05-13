@@ -4,6 +4,8 @@ import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.growthday.models.CustomMediaMetaData
+import com.growthday.growthday.models.VideoPlayerType
 
 data class Replay(private val entity: Entity) : Entity(), Playable {
     override val id: String = entity.id
@@ -18,26 +20,28 @@ data class Replay(private val entity: Entity) : Entity(), Playable {
     override val mediaItems: List<MediaItem?> = listOf(this.asMediaItem())
 
     override fun performAction(context: ActionContext) {
-        context.player?.add(this.mediaItems)
+        context.player?.apply {
+            reset()
+            initialize(context.appContext, this@Replay.mediaItems)
+        }
         context.navController?.popBackStack()
     }
 
-    private fun asMediaItem() : MediaItem? {
-        var mediaItem: MediaItem? = null
-        playbackContents?.let { content ->
-            val locator: String? = if (content.items.isNotEmpty()) content.items.first().locator else null
-            locator?.let {
-                val metadata = MediaMetadata.Builder()
-                    .setTitle(title)
-                    .setDescription(description)
-                    .build()
 
-                mediaItem = MediaItem.Builder()
-                    .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))
-                    .setMediaMetadata(metadata)
-                    .build()
-            }
+    private fun asMediaItem(): MediaItem? =
+        playbackContents?.items?.firstOrNull()?.locator?.let { locator ->
+            val metadata = MediaMetadata.Builder()
+                .setTitle(title)
+                .setDescription(description)
+                .build()
+
+            val customMetadata = CustomMediaMetaData(VideoPlayerType.wistia)
+
+            MediaItem.Builder()
+                .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))
+                .setMediaId(slugId ?: id)
+                .setTag(customMetadata)
+                .setMediaMetadata(metadata)
+                .build()
         }
-        return mediaItem
-    }
 }

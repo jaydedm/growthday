@@ -41,7 +41,8 @@ fun MenuScreen() {
             modifier = Modifier.testTag(Identifiers.Screens.Menu.signOutButton),
             onClick = {
                 scope.launch {
-                    MediaPlayerUIState.isVisible.postValue(false)
+                    MediaPlayerUIState.reset()
+                    MediaPlayerModel.reset()
                     MediaPlayerModel.destroy()
                     AnalyticsService.track(
                         Click(

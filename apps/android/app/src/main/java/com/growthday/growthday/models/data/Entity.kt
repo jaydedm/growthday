@@ -1,5 +1,6 @@
 package com.growthday.growthday.models.data
 
+import android.content.Context
 import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import com.amplifyframework.datastore.generated.model.EntityType
@@ -58,7 +59,7 @@ data class Image(
     val url: String
 )
 
-data class ImageResponse (
+data class ImageResponse(
     val items: List<Image>
 )
 
@@ -82,5 +83,6 @@ data class EntityResponse(
  * */
 data class ActionContext(
     val player: MediaPlayerModel? = null,
-    val navController: NavHostController? = null
+    val navController: NavHostController? = null,
+    val appContext: Context
 )

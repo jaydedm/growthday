@@ -1,5 +1,15 @@
+
 package com.growthday.growthday.services.analytics
 
+import androidx.annotation.OptIn
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Timeline
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.MediaSession
+import com.growthday.growthday.models.CustomMediaMetaData
+import com.growthday.growthday.models.PlaybackProperties
+import com.growthday.growthday.models.VideoPlayerType
 import com.rudderstack.android.sdk.core.RudderProperty
 import kotlinx.serialization.json.Json
 
@@ -9,6 +19,9 @@ interface Trackable {
     fun buildRudderProperties(): RudderProperty
 }
 
+// TODO: Learn Shelves
+// TODO: View All
+// TODO: Search / Search Button
 data class Click(
     val elementId: String,
     val type: ElementType,
@@ -35,6 +48,9 @@ data class Click(
     }
 }
 
+// TODO: Learn Shelves
+// TODO: View All
+// TODO: Search
 data class ElementVisible(
     val elementId: String,
     val type: ElementType,
@@ -57,6 +73,9 @@ data class ElementVisible(
     }
 }
 
+// TODO: Learn Shelves
+// TODO: View All
+// TODO: Search
 data class Scroll(
     val elementId: String,
     val type: InteractionType,
@@ -85,6 +104,34 @@ data class Search(
     }
 }
 
+data class PlaybackEvent(
+    val playbackProperties: PlaybackProperties
+): Trackable {
+    override var eventName: String = playbackProperties.name
+    override var properties: RudderProperty = buildRudderProperties()
+    @OptIn(UnstableApi::class)
+    override fun buildRudderProperties(): RudderProperty {
+        return RudderProperty().putValue(
+            mutableMapOf<String, Any?>().apply {
+                put("session_id", playbackProperties.sessionId)
+                put("content_asset_ids", playbackProperties.contentAssetIDs ?: "null")
+                put("position", playbackProperties.position)
+                put("total_length", playbackProperties.totalLength ?: "null")
+                put("bitrate", playbackProperties.bitrate)
+                put("framerate", playbackProperties.frameRate)
+                put("video_player", playbackProperties.videoPlayer)
+                put("sound", playbackProperties.sound)
+                put("full_screen", playbackProperties.fullScreen)
+                put("quality", playbackProperties.quality)
+                put("method", playbackProperties.method ?: "null")
+                put("livestream", playbackProperties.liveStream)
+                put("playback_delay", playbackProperties.playbackDelay ?: "null")
+        })
+    }
+}
+
+// TODO: Player Details
+// TODO: Search Button
 enum class ElementType(val value: String) {
     BUTTON("BUTTON"),
     TEXT("TEXT"),
@@ -104,4 +151,16 @@ enum class InteractionType(val value: String) {
     LongPress("Long Press"),
     Swipe("Swipe"),
     AutoScroll("Auto Scroll"),
+}
+
+enum class PlaybackEventType(val value: String) {
+    PLAYBACK_STARTED("Video Playback Started"),
+    PLAYBACK_PAUSED("Video Playback Paused"),
+    PLAYBACK_INTERRUPTED("Video Playback Interrupted"),
+    PLAYBACK_RESUMED("Video Playback Resumed"),
+    PLAYBACK_COMPLETED("Video Playback Completed"),
+    BUFFER_STARTED("Video Playback Buffer Started"),
+    BUFFER_COMPLETED("Video Playback Buffer Completed"),
+    SEEK_STARTED("Video Playback Seek Started"),
+    SEEK_COMPLETED("Video Playback Seek Completed")
 }

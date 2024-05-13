@@ -16,7 +16,10 @@ data class Course(private val entity: Entity) : Entity(), Playable {
     override val mediaItems: List<MediaItem?> = computeMediaItems()
 
     override fun performAction(context: ActionContext) {
-        context.player?.add(this.mediaItems)
+        context.player?.apply {
+            reset()
+            initialize(context.appContext, this@Course.mediaItems)
+        }
         context.navController?.popBackStack()
     }
 
@@ -25,7 +28,7 @@ data class Course(private val entity: Entity) : Entity(), Playable {
     private fun buildOutline(): List<Outline?> {
         if (entityType != EntityType.COURSE) return emptyList()
         return children?.items?.mapNotNull { child ->
-            when(child.entityType) {
+            when (child.entityType) {
                 EntityType.COURSE_LESSON -> Outline.courseLesson(CourseLesson(child))
                 EntityType.COURSE_CHAPTER -> Outline.courseChapter(CourseChapter(child))
                 else -> null
@@ -43,10 +46,12 @@ data class Course(private val entity: Entity) : Entity(), Playable {
                         child
                     )
                 )
+
                 EntityType.COURSE_CHAPTER -> {
                     val chapter = CourseChapter(child)
                     chapter.lessons.forEach { lessons.add(it) }
                 }
+
                 else -> {}
             }
         }

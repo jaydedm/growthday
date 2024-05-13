@@ -2,7 +2,7 @@ package com.growthday.growthday.models.data
 
 import com.amplifyframework.datastore.generated.model.EntityType
 
-data class CourseChapter(private val entity: Entity): Entity() {
+data class CourseChapter(private val entity: Entity) : Entity() {
     override val id: String = entity.id
     override val slugId: String? = entity.slugId
     override val title: String = entity.title

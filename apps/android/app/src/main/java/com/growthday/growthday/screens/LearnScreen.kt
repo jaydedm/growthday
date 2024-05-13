@@ -1,5 +1,6 @@
 package com.growthday.growthday.screens
 
+import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -170,13 +172,10 @@ fun ShelfHeader(entities: List<Entity>, title: String) {
 
 @Composable
 fun MediaCard(entity: Entity) {
+    val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.clickable {
-            if (entity is Playable) {
-                MediaPlayerModel.add(entity.mediaItems)
-            }
-        }
+        modifier = Modifier.clickable { onEntityClick(context, entity) }
     ) {
         SubcomposeAsyncImage(
             model = entity.imageUrl,
@@ -216,5 +215,12 @@ private fun NoContentView() {
         contentAlignment = Alignment.Center
     ) {
         Text(text = "No content") // TODO - Sad Cloud placeholder image instead
+    }
+}
+
+private fun onEntityClick(context: Context, entity: Entity) {
+    if (entity is Playable) {
+        MediaPlayerModel.reset()
+        MediaPlayerModel.initialize(context, entity.mediaItems)
     }
 }

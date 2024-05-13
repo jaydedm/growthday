@@ -280,8 +280,8 @@ private fun CloseButton() {
         contentAlignment = Alignment.Center
     ) {
         IconButton(onClick = {
-            MediaPlayerModel.session.value?.player?.stop()
             MediaPlayerUIState.reset()
+            MediaPlayerModel.reset()
         }) {
             Icon(
                 painterResource(id = R.drawable.close),
@@ -319,15 +319,16 @@ fun ProgressSlider() {
 
 @Composable
 fun PlaybackProgressIndicator() {
-    val videoTime = MediaPlayerModel.currentTime.observeAsState(0f)
-    val duration = MediaPlayerModel.totalDuration.observeAsState(0f)
+    val videoTime by MediaPlayerModel.currentTime.observeAsState(0L)
+    val duration by MediaPlayerModel.totalDuration.observeAsState(0L)
+    val progress = if (duration > 0L) (videoTime / duration).toFloat() else 0f
     Box {
         LinearProgressIndicator(
-            progress = { videoTime.value.toFloat() / duration.value.toFloat() },
-            color = MaterialTheme.colorScheme.secondary,
+            progress = { progress },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(4.dp)
+                .height(4.dp),
+            color = MaterialTheme.colorScheme.secondary,
         )
     }
 }
