@@ -57,5 +57,11 @@ export type AmplifyDependentResourcesAttributes = {
       "Name": "string",
       "Region": "string"
     }
+  },
+  "storage": {
+    "s3UserContent524239": {
+      "BucketName": "string",
+      "Region": "string"
+    }
   }
 }

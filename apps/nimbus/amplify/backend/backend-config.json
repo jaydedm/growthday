@@ -164,6 +164,14 @@
         }
       ]
     },
+    "AMPLIFY_api_nimbus_OpenSearchInstanceType": {
+      "usedBy": [
+        {
+          "category": "api",
+          "resourceName": "nimbus"
+        }
+      ]
+    },
     "AMPLIFY_function_nimbus62bd805062bd8050PreSignup_deploymentBucketName": {
       "usedBy": [
         {
@@ -229,5 +237,11 @@
       ]
     }
   },
-  "storage": {}
+  "storage": {
+    "s3UserContent524239": {
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "S3"
+    }
+  }
 }

@@ -57,7 +57,9 @@
     },
     "categories": {
       "api": {
-        "nimbus": {}
+        "nimbus": {
+          "OpenSearchInstanceType": "t2.small.elasticsearch"
+        }
       },
       "auth": {
         "nimbus62bd805062bd8050": {},
@@ -79,7 +81,11 @@
         "nimbusf3024906UpdateCognitoUser": {
           "deploymentBucketName": "amplify-nimbus-harryydev-abbf4-deployment",
           "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-7a7979713674356c6936-build.zip"
-        }
+        },
+        "UpdateEntityLikesCount": {}
+      },
+      "storage": {
+        "s3UserContent524239": {}
       }
     }
   },
