@@ -139,7 +139,6 @@ export function InitializedMDXEditor({
           ),
         }),
       ]}
-      autoFocus
       {...props}
       ref={editorRef}
     />

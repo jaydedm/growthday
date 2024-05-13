@@ -11,6 +11,7 @@ export type JournalEditorProps = {
   onChange?: (value: string) => void;
   readOnly?: boolean;
   editorRef?: LegacyRef<MDXEditorMethods>;
+  autoFocus?: boolean;
 };
 
 export function JournalEditor({
@@ -18,6 +19,7 @@ export function JournalEditor({
   onChange,
   readOnly,
   editorRef,
+  autoFocus,
 }: JournalEditorProps) {
   const { i18n } = useLingui();
 
@@ -37,6 +39,7 @@ export function JournalEditor({
     >
       <MarkdownEditor
         ref={editorRef}
+        autoFocus={autoFocus}
         readOnly={readOnly}
         placeholder={i18n.t({
           id: 'journal.createPlaceholder',

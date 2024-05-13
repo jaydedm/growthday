@@ -134,6 +134,9 @@ export function LinkList(props: ListProps) {
               <ListItemText
                 primaryTypographyProps={{
                   color,
+                  sx: {
+                    wordBreak: 'break-all',
+                  },
                 }}
                 primary={title}
               />

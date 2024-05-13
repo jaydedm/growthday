@@ -26,10 +26,10 @@ export function RenderJournal({ journal }: RenderJournalProps) {
   const questions = useMemo(
     () =>
       customPrompts?.length
-        ? customPrompts
+        ? customPrompts.map((prompt) => prompt?.trim())
         : prompt
           ? journalPromptQuestions[prompt.id].map((prompt) =>
-              prompt.message ? i18n.t(prompt) : ''
+              i18n.t(prompt)?.trim()
             )
           : [],
     [i18n, customPrompts, prompt]

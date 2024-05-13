@@ -179,27 +179,31 @@ export function CreateJournal() {
           </Button>
         )}
         <Stack direction="column" spacing={3}>
-          {questions.map((question, index) => (
-            <Stack key={`${journalType}-${index}`} direction="column">
-              {question.message && (
-                <Typography
-                  sx={index === 0 ? { pr: 12 } : {}}
-                  variant="body2"
-                  fontWeight={600}
-                >
-                  {i18n.t(question)}
-                </Typography>
-              )}
-              <JournalEditor
-                editorRef={(ref) => {
-                  editorRefMap.current[index] = ref;
-                }}
-                readOnly={isPending}
-                value={responses?.[index]}
-                onChange={(response) => handleChange(index, response)}
-              />
-            </Stack>
-          ))}
+          {questions.map((question, index) => {
+            const prompt = i18n.t(question).trim();
+            return (
+              <Stack key={`${journalType}-${index}`} direction="column">
+                {prompt && (
+                  <Typography
+                    sx={index === 0 ? { pr: 12 } : {}}
+                    variant="body2"
+                    fontWeight={600}
+                  >
+                    {prompt}
+                  </Typography>
+                )}
+                <JournalEditor
+                  autoFocus={index === 0}
+                  editorRef={(ref) => {
+                    editorRefMap.current[index] = ref;
+                  }}
+                  readOnly={isPending}
+                  value={responses?.[index]}
+                  onChange={(response) => handleChange(index, response)}
+                />
+              </Stack>
+            );
+          })}
           <Stack justifyContent="flex-end">
             <LoadingButton
               disabled={isEmptyResponse}

@@ -83,7 +83,7 @@
     "createPlaceholder": "Écrivez vos pensées...",
     "createSave": "Sauvegarder",
     "custom": {
-      "prompt1": "",
+      "prompt1": " ",
       "title": "Personnalisé"
     },
     "delete": {
@@ -422,4 +422,3 @@
     "required": "Requis"
   }
 }
-
