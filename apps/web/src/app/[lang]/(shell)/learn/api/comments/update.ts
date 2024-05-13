@@ -3,8 +3,11 @@
 import { ListCommentItem } from '@/app/[lang]/(shell)/learn/types';
 import { produce } from 'immer';
 import { createQueryKey } from '@/utils/create-query-key';
-import { InfiniteData, useQueryClient } from '@tanstack/react-query';
-import { useGraphqlMutation } from '@/utils/react-query-client';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import dottie from 'dottie';
 import { useEffect } from 'react';
@@ -13,7 +16,10 @@ import {
   ListCommentsQuery,
 } from '../../graphql/queries/list-comments.generated';
 import { OnUpdateComment } from '../../graphql/subscriptions/on-update-comment.generated';
-import { UpdateComment } from '../../graphql/mutations/update-comment.generated';
+import {
+  UpdateComment,
+  UpdateCommentMutationVariables,
+} from '../../graphql/mutations/update-comment.generated';
 
 type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
 
@@ -23,39 +29,46 @@ export function useUpdateCommentMutation(
 ) {
   const queryClient = useQueryClient();
   const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
+  const graphqlClient = useGraphqlClient();
 
-  return useGraphqlMutation(
-    UpdateComment,
-    {},
-    {
-      onMutate: async (variables) => {
-        await queryClient.cancelQueries({ queryKey });
-        const previousCommentData =
-          queryClient.getQueryData<QueryDataType>(queryKey);
+  return useMutation({
+    async mutationFn(variables: UpdateCommentMutationVariables) {
+      const response = await graphqlClient.graphql({
+        query: UpdateComment,
+        variables,
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousCommentData =
+        queryClient.getQueryData<QueryDataType>(queryKey);
 
-        const updatedComment = {
-          ...variables.input!,
-          _version: (variables.input?._version ?? 0) + 1,
-        };
+      const updatedComment = {
+        ...variables.input!,
+        _version: (variables.input?._version ?? 0) + 1,
+      };
 
-        queryClient.setQueryData<QueryDataType>(queryKey, {
-          pageParams: previousCommentData?.pageParams!,
-          pages: previousCommentData?.pages.map((page) =>
-            getUpdatedComments(page, updatedComment as ListCommentItem)
-          )!,
-        });
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: previousCommentData?.pageParams!,
+        pages: previousCommentData?.pages.map((page) =>
+          getUpdatedComments(page, updatedComment as ListCommentItem)
+        )!,
+      });
 
-        return { previousCommentData };
-      },
-      onError: (error, previousComment, context) => {
-        console.error('Error updating record: ', error, previousComment);
-        queryClient.setQueryData<QueryDataType>(
-          queryKey,
-          context?.previousCommentData
-        );
-      },
-    }
-  );
+      return { previousCommentData };
+    },
+    onError: (error, previousComment, context) => {
+      console.error('Error updating record: ', error, previousComment);
+      queryClient.setQueryData<QueryDataType>(
+        queryKey,
+        context?.previousCommentData
+      );
+    },
+  });
 }
 
 export function useOnUpdateCommentSubscription(

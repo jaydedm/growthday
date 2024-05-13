@@ -3,11 +3,13 @@
 import { AssetType } from '@/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { playerStore } from '@/stores/player-store';
-import { compact } from '@/utils/compact';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import compact from 'lodash-es/compact';
+import { createQueryKey } from '@/utils/create-query-key';
+import { useQuery } from '@tanstack/react-query';
 import { MediaPlayEvent, TrackProps } from '@vidstack/react';
 import { OutPortal } from 'react-reverse-portal';
 import { GetPlaybackMedia } from './graphql/get-playback-media.generated';
-import { useGraphqlQuery } from '@/utils/react-query-client';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { VidstackPlayerProps } from './components/vidstack-player';
 import { getVttContent } from './utils/get-vtt-content';
@@ -30,18 +32,30 @@ export function Player(props: PlayerProps) {
   const onPlayRef = useUpdatedValue(props.onPlay);
   const thumbnailRef = useRef<string>();
 
-  const { data } = useGraphqlQuery(
-    GetPlaybackMedia,
-    {
-      input: {
-        assetType,
-        locator,
-      },
+  const variables = {
+    input: {
+      assetType,
+      locator,
     },
-    {
-      select: (queryData) => queryData.playbackMedia,
-    }
-  );
+  };
+
+  const queryKey = createQueryKey(GetPlaybackMedia, variables);
+  const graphqlClient = useGraphqlClient();
+
+  const { data } = useQuery({
+    queryKey,
+    async queryFn() {
+      const response = await graphqlClient.graphql({
+        query: GetPlaybackMedia,
+        variables,
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    select: (queryData) => queryData.playbackMedia,
+  });
 
   const thumbnails = useMemo(() => {
     if (data?.thumbPreview) {

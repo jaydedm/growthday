@@ -1,6 +1,6 @@
 import { LazyRecentPlayed, RecentPlayed } from '@/models';
 import { authStore } from '@/stores/auth-store';
-import { roundOff } from '@/utils/round-off';
+import round from 'lodash-es/round';
 import { DataStore } from '@aws-amplify/datastore';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -34,7 +34,7 @@ async function calculateParentPlaybackProgress(
     0
   );
 
-  return roundOff(totalProgressPercentage / (childrenEntityIds.length ?? 1));
+  return round(totalProgressPercentage / (childrenEntityIds.length || 1), 2);
 }
 
 export function useUpdateRecentPlayed({
@@ -50,63 +50,59 @@ export function useUpdateRecentPlayed({
 
   const updateProgress = useCallback(
     async (playbackPercentage: number) => {
-      if (owner) {
-        setIsLoading(true);
-        const lastPlayedAt = new Date().toISOString();
-        if (parentEntityId) {
-          const model = recentPlayed
-            ? RecentPlayed.copyOf(recentPlayed, (draft) => {
-                draft.playbackPercentage = playbackPercentage;
-                draft.lastPlayedAt = lastPlayedAt;
-              })
-            : new RecentPlayed({
-                entityId,
-                owner,
-                playbackPercentage,
-                lastPlayedAt,
-                recentPlayedChildrenRecentPlayedEntityId: parentEntityId,
-                recentPlayedChildrenRecentPlayedOwner: owner,
-              });
+      if (!owner) return;
+      setIsLoading(true);
+      const lastPlayedAt = new Date().toISOString();
+      if (parentEntityId) {
+        const model = recentPlayed
+          ? RecentPlayed.copyOf(recentPlayed, (draft) => {
+              draft.playbackPercentage = playbackPercentage;
+              draft.lastPlayedAt = lastPlayedAt;
+            })
+          : new RecentPlayed({
+              entityId,
+              owner,
+              playbackPercentage,
+              lastPlayedAt,
+              recentPlayedChildrenRecentPlayedEntityId: parentEntityId,
+              recentPlayedChildrenRecentPlayedOwner: owner,
+            });
 
-          const parentPlaybackProgress = await calculateParentPlaybackProgress(
-            playbackPercentage,
-            parentRecentPlayed,
-            { parentEntityId, entityId, childrenEntityIds }
-          );
+        const parentPlaybackProgress = await calculateParentPlaybackProgress(
+          playbackPercentage,
+          parentRecentPlayed,
+          { parentEntityId, entityId, childrenEntityIds }
+        );
 
-          const parentModel = parentRecentPlayed
-            ? RecentPlayed.copyOf(parentRecentPlayed, (draft) => {
-                draft.playbackPercentage = parentPlaybackProgress;
-                draft.lastPlayedAt = lastPlayedAt;
-              })
-            : new RecentPlayed({
-                entityId: parentEntityId,
-                owner,
-                playbackPercentage: parentPlaybackProgress,
-                lastPlayedAt,
-              });
+        const parentModel = parentRecentPlayed
+          ? RecentPlayed.copyOf(parentRecentPlayed, (draft) => {
+              draft.playbackPercentage = parentPlaybackProgress;
+              draft.lastPlayedAt = lastPlayedAt;
+            })
+          : new RecentPlayed({
+              entityId: parentEntityId,
+              owner,
+              playbackPercentage: parentPlaybackProgress,
+              lastPlayedAt,
+            });
 
-          await Promise.all([
-            DataStore.save(model),
-            DataStore.save(parentModel),
-          ]);
-        } else {
-          const model = recentPlayed
-            ? RecentPlayed.copyOf(recentPlayed, (draft) => {
-                draft.playbackPercentage = playbackPercentage;
-                draft.lastPlayedAt = lastPlayedAt;
-              })
-            : new RecentPlayed({
-                entityId,
-                owner,
-                playbackPercentage,
-                lastPlayedAt,
-              });
+        await Promise.all([DataStore.save(model), DataStore.save(parentModel)]);
+      } else {
+        const model = recentPlayed
+          ? RecentPlayed.copyOf(recentPlayed, (draft) => {
+              draft.playbackPercentage = playbackPercentage;
+              draft.lastPlayedAt = lastPlayedAt;
+            })
+          : new RecentPlayed({
+              entityId,
+              owner,
+              playbackPercentage,
+              lastPlayedAt,
+            });
 
-          await DataStore.save(model);
-        }
-        setIsLoading(false);
+        await DataStore.save(model);
       }
+      setIsLoading(false);
     },
     [
       childrenEntityIds,

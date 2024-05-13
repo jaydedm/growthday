@@ -1,12 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  useInfiniteQuery
-} from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { createQueryKey } from '@/utils/create-query-key';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Box from '@mui/material/Box';
@@ -18,78 +16,84 @@ import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import {
   ListAllNotes,
-  ListAllNotesQueryVariables
+  ListAllNotesQueryVariables,
 } from '../graphql/list-all-notes.generated';
 import {
   EntityType,
   Note,
   SearchableNoteSortableFields,
-  SearchableSortDirection
+  SearchableSortDirection,
 } from '@/API';
 import { NoteListItem } from './note-list-item';
 
 export default function NoteList() {
   const { i18n } = useLingui();
   const [searchTerm, setSearchTerm] = useState('');
-  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(null);
+  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(
+    null
+  );
   const [pinnedFilter, setPinnedFilter] = useState(false);
   const graphqlClient = useGraphqlClient();
   let variables: ListAllNotesQueryVariables = {
     limit: 20,
     filter: {
       _deleted: {
-        ne: true
-      }
+        ne: true,
+      },
     },
     sort: [
       {
         field: SearchableNoteSortableFields.CreatedAt,
-        direction: SearchableSortDirection.Desc
+        direction: SearchableSortDirection.Desc,
       },
       {
         field: SearchableNoteSortableFields.Pinned,
-        direction: SearchableSortDirection.Desc
+        direction: SearchableSortDirection.Desc,
       },
-    ]
+    ],
   };
   if (searchTerm) variables.filter!.content = { matchPhrase: searchTerm };
   if (entityTypeFilter) variables.filter!.entityType = { eq: entityTypeFilter };
 
   const queryKey = createQueryKey(ListAllNotes, variables);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useInfiniteQuery({
-    queryKey,
-    queryFn: async ({ pageParam }) => {
-      const response = (await graphqlClient.graphql({
-        query: ListAllNotes,
-        variables: { ...variables, nextToken: pageParam }
-      }));
-      if (response.errors?.length) {
-        throw response.errors;
-      }
-      return response.data;
-    },
-    initialPageParam: undefined,
-    getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
-    select: (infiniteData) => {
-      return compact(
-        infiniteData.pages
-          .map((page) => page?.notes?.items ?? [])
-          .flat(1)
-          .flat(1)
-      )
-    },
-  });
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useInfiniteQuery({
+      queryKey,
+      queryFn: async ({ pageParam }) => {
+        const response = await graphqlClient.graphql({
+          query: ListAllNotes,
+          variables: { ...variables, nextToken: pageParam },
+        });
+        if (response.errors?.length) {
+          throw response.errors;
+        }
+        return response.data;
+      },
+      initialPageParam: undefined,
+      getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
+      select: (infiniteData) => {
+        return compact(
+          infiniteData.pages.map((page) => page?.notes?.items ?? []).flat(1)
+        );
+      },
+    });
 
-  const notesData = (pinnedFilter ? (data ?? []).filter(note => note.pinned === true) : (data ?? []));
+  const notesData = pinnedFilter
+    ? (data ?? []).filter((note) => note.pinned === true)
+    : data ?? [];
 
   return (
     <Box sx={{ p: 3 }}>
-      <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }} >
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+        }}
+      >
         <Typography data-testid="notes-title" variant="h5" component="h1">
-          <Trans id="notes.title">
-            Notes
-          </Trans>
+          <Trans id="notes.title">Notes</Trans>
         </Typography>
         <TextField
           id="notes-search"
@@ -124,7 +128,9 @@ export default function NoteList() {
           id="notes-filter-by-daily-fire-button"
           disableElevation
           variant="contained"
-          color={entityTypeFilter === EntityType.Dailyfire ? 'primary' : 'inherit'}
+          color={
+            entityTypeFilter === EntityType.Dailyfire ? 'primary' : 'inherit'
+          }
           onClick={() => {
             analytics.track('Click', {
               element_id: 'notes-filter-by-daily-fire-button',
@@ -140,7 +146,9 @@ export default function NoteList() {
           id="notes-filter-by-courses-button"
           disableElevation
           variant="contained"
-          color={entityTypeFilter === EntityType.CourseLesson ? 'primary' : 'inherit'}
+          color={
+            entityTypeFilter === EntityType.CourseLesson ? 'primary' : 'inherit'
+          }
           onClick={() => {
             analytics.track('Click', {
               element_id: 'notes-filter-by-courses-button',
@@ -185,13 +193,15 @@ export default function NoteList() {
         </Button>
       </Stack>
       <Box sx={{ mt: 2 }}>
-        {notesData
-          .map((note, idx) => {
-            return (
-              <NoteListItem key={note.id} queryKey={queryKey} note={note as Note} />
-            )
-          })
-        }
+        {notesData.map((note, idx) => {
+          return (
+            <NoteListItem
+              key={note.id}
+              queryKey={queryKey}
+              note={note as Note}
+            />
+          );
+        })}
         {!pinnedFilter && (
           <InfiniteLoader
             py={8}
@@ -202,8 +212,7 @@ export default function NoteList() {
             <Loading />
           </InfiniteLoader>
         )}
-
       </Box>
     </Box>
-  )
+  );
 }

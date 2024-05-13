@@ -1,12 +1,15 @@
 'use client';
 
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { createQueryKey } from '@/utils/create-query-key';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import {
   ListEntities,
   ListEntitiesQueryVariables,
 } from '../graphql/queries/list-entities.generated';
 import { BackLink } from '@/components/back-link';
 import { Loading } from '@/components/loading';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { PageLayout } from '@/components/layouts/page-layout';
 import Card from '@mui/material/Card';
@@ -14,7 +17,6 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
-import { useGraphqlInfiniteQuery } from '@/utils/react-query-client';
 import { MediaCard } from './media-card';
 import Grid from '@mui/material/Unstable_Grid2';
 
@@ -36,8 +38,24 @@ export function MediaLayout({
 }: MediaListProps) {
   const view = defaultView ?? 'grid';
 
+  const queryKey = createQueryKey(ListEntities, variables);
+  const graphqlClient = useGraphqlClient();
+
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useGraphqlInfiniteQuery('entities', ListEntities, variables, {
+    useInfiniteQuery({
+      queryKey,
+      async queryFn({ pageParam }: { pageParam?: string | null }) {
+        const response = await graphqlClient.graphql({
+          query: ListEntities,
+          variables: { ...variables, nextToken: pageParam },
+        });
+        if (response.errors?.length) {
+          throw response.errors;
+        }
+        return response.data;
+      },
+      initialPageParam: undefined,
+      getNextPageParam: (lastPage) => lastPage?.entities?.nextToken,
       select: (infiniteData) => {
         // removes any null items
         return compact(
@@ -45,7 +63,6 @@ export function MediaLayout({
             // map all items array
             .map((page) => page?.entities?.items ?? [])
             // flat it to depth 1 to get only array of objects
-            .flat(1)
             .flat(1)
         );
       },

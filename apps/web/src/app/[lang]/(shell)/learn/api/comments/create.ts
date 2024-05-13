@@ -3,8 +3,11 @@
 import { authStore } from '@/stores/auth-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { createQueryKey } from '@/utils/create-query-key';
-import { useGraphqlMutation } from '@/utils/react-query-client';
-import { InfiniteData, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import dottie from 'dottie';
 import { produce } from 'immer';
 import { useEffect } from 'react';
@@ -15,8 +18,10 @@ import {
 } from '../../graphql/queries/list-comments.generated';
 import { OnCreateComment } from '../../graphql/subscriptions/on-create-comment.generated';
 import { ListCommentItem } from '../../types';
-import { CreateComment } from '../../graphql/mutations/create-comment.generated';
-import { CreateCommentInput } from '@/API';
+import {
+  CreateComment,
+  CreateCommentMutationVariables,
+} from '../../graphql/mutations/create-comment.generated';
 
 type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
 
@@ -26,63 +31,71 @@ export function useCreateCommentMutation(
 ) {
   const queryClient = useQueryClient();
   const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
-  const owner = authStore.useTracked.user()?.userId;
+  const graphqlClient = useGraphqlClient();
 
-  return useGraphqlMutation(
-    CreateComment,
-    { input: { entityId, owner } as CreateCommentInput },
-    {
-      onMutate: (variables) => {
-        const previousCommentData =
-          queryClient.getQueryData<QueryDataType>(queryKey);
+  return useMutation({
+    async mutationFn(variables: CreateCommentMutationVariables) {
+      const response = await graphqlClient.graphql({
+        query: CreateComment,
+        variables: {
+          input: { entityId, owner: userProfileOwner, ...variables.input },
+        },
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: (variables) => {
+      const previousCommentData =
+        queryClient.getQueryData<QueryDataType>(queryKey);
 
-        const newComment: ListCommentItem = {
-          ...variables.input!,
-          id: v4(),
-          createdAt: new Date().toISOString(),
-          _version: (variables.input?._version ?? 0) + 1,
-        };
+      const newComment: ListCommentItem = {
+        entityId,
+        owner: userProfileOwner,
+        ...variables.input!,
+        id: v4(),
+        createdAt: new Date().toISOString(),
+        _version: (variables.input?._version ?? 0) + 1,
+      };
 
-        const newComments = getNewComments(
-          previousCommentData?.pages[0],
-          newComment
-        );
+      const newComments = getNewComments(
+        previousCommentData?.pages[0],
+        newComment
+      );
 
-        queryClient.setQueryData<QueryDataType>(queryKey, {
-          pageParams: previousCommentData?.pageParams!,
-          pages: [newComments].concat(
-            previousCommentData?.pages.slice(1) || []
-          ),
-        });
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: previousCommentData?.pageParams!,
+        pages: [newComments].concat(previousCommentData?.pages.slice(1) || []),
+      });
 
-        return { previousCommentData };
-      },
-      onError: (error, newComment, context) => {
-        console.error('Error creating comment: ', error, newComment);
-        queryClient.setQueryData<QueryDataType>(
-          queryKey,
-          context?.previousCommentData
-        );
-      },
-      onSuccess: (data, _, context) => {
-        const newMediaComment = data.comment;
+      return { previousCommentData };
+    },
+    onError: (error, newComment, context) => {
+      console.error('Error creating comment: ', error, newComment);
+      queryClient.setQueryData<QueryDataType>(
+        queryKey,
+        context?.previousCommentData
+      );
+    },
+    onSuccess: (data, _, context) => {
+      const newMediaComment = data.comment;
 
-        if (!newMediaComment) return;
+      if (!newMediaComment) return;
 
-        const newComments = getNewComments(
-          context.previousCommentData?.pages[0],
-          newMediaComment
-        );
+      const newComments = getNewComments(
+        context.previousCommentData?.pages[0],
+        newMediaComment
+      );
 
-        queryClient.setQueryData<QueryDataType>(queryKey, {
-          pageParams: context.previousCommentData?.pageParams!,
-          pages: [newComments].concat(
-            context.previousCommentData?.pages.slice(1) || []
-          ),
-        });
-      },
-    }
-  );
+      queryClient.setQueryData<QueryDataType>(queryKey, {
+        pageParams: context.previousCommentData?.pageParams!,
+        pages: [newComments].concat(
+          context.previousCommentData?.pages.slice(1) || []
+        ),
+      });
+    },
+  });
 }
 
 export function useOnCreateCommentSubscription(

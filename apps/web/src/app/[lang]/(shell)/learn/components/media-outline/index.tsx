@@ -3,7 +3,7 @@
 import { OutlineTreeItem } from './outline-tree-item';
 import { OutlineTreeItemWithChild } from './outline-tree-item-with-child';
 import { authStore } from '@/stores/auth-store';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { useParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';

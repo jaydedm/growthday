@@ -75,9 +75,6 @@ export function SignInForm() {
       });
 
       if (isSignedIn) {
-        try {
-          await DataStore.clear();
-        } catch {}
         router.push(jsCookie.get('redirect-url') || '/');
       } else {
         throw new Error('login failed');

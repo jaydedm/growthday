@@ -9,7 +9,7 @@ import {
   SearchEntityQueryVariables,
   SearchEntity,
 } from '@/app/[lang]/(shell)/learn/graphql/queries/search-entity.generated';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { DailyFire } from './components/home/daily-fire';
 import { FeaturedVideo } from './components/home/featured-video';

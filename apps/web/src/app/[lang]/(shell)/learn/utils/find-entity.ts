@@ -1,6 +1,6 @@
 import { AssetType, ImageType } from '@/API';
 import { GetEntityItem, GetEntityParentItem } from '../types';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 
 export function findEntityImages(
   entity: GetEntityItem | GetEntityParentItem | undefined,

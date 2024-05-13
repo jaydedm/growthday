@@ -1,6 +1,6 @@
 import { svgIconClasses } from '@mui/material/SvgIcon';
+import round from 'lodash-es/round';
 import { isMediaComplete } from '../../utils/is-media-complete';
-import { roundOff } from '@/utils/round-off';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import CheckIcon from '@mui/icons-material/Check';
@@ -114,8 +114,9 @@ function EntityIconWithPlayerRef({
   const [progress, setProgress] = useThrottle(() => {
     const player = playerRef?.current;
     if (player) {
-      return roundOff(
-        ((player.state.currentTime || 0) / (player.state.duration || 1)) * 100
+      return round(
+        ((player.state.currentTime || 0) / (player.state.duration || 1)) * 100,
+        2
       );
     }
     return 0;
@@ -123,7 +124,7 @@ function EntityIconWithPlayerRef({
 
   useEffect(() => {
     return playerRef?.current?.subscribe(({ currentTime, duration }) => {
-      setProgress(roundOff((currentTime / duration) * 100));
+      setProgress(round((currentTime / duration) * 100, 2));
     });
   }, [playerRef, setProgress]);
 

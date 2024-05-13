@@ -11,7 +11,7 @@ import {
   ListJournalsQuery,
   ListJournalsQueryVariables,
 } from '../graphql/queries/list-journals.generated';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { createQueryKey } from '@/utils/create-query-key';
 import {
   InfiniteData,

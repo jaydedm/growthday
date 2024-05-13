@@ -6,6 +6,7 @@ const esModules = [
   'flat',
   'change-case',
   '@mui/material/styles',
+  'lodash-es',
 ].join('|');
 
 const createJestConfig = nextJest({

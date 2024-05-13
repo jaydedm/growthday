@@ -1,6 +1,6 @@
 'use client';
 
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import 'react-quill/dist/quill.snow.css';
@@ -60,10 +60,7 @@ export default function MediaComments({
     },
     select: (infiniteData) =>
       compact(
-        infiniteData.pages
-          .map((page) => page?.comments?.items ?? [])
-          .flat(1)
-          .flat(1)
+        infiniteData.pages.map((page) => page?.comments?.items ?? []).flat(1)
       ),
     getNextPageParam: (lastPage, pages) => {
       return (lastPage as any).comments.nextToken;

@@ -6,7 +6,7 @@ import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
 import { playerStore } from '@/stores/player-store';
-import { roundOff } from '@/utils/round-off';
+import round from 'lodash-es/round';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -45,8 +45,9 @@ function MediaPlaybackChild({
   const handleUpdateProgress = useCallback(async () => {
     const player = playerStore.get.playerInstance(entityId)?.ref?.current;
     if (player) {
-      const progressPercentage = roundOff(
-        (player.currentTime / player.duration) * 100
+      const progressPercentage = round(
+        (player.currentTime / player.duration) * 100,
+        2
       );
       await updateProgress(progressPercentage);
     }

@@ -1,4 +1,4 @@
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { MediaCard } from './media-card';
 import { ListEntityData } from '../types';
 import { Carousel } from '@/components/carousel';

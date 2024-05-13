@@ -1,5 +1,5 @@
 import { EntityType } from '@/API';
-import { compact } from '@/utils/compact';
+import compact from 'lodash-es/compact';
 import { GetEntityItem, GetEntityParentItem } from '../types';
 
 type EntityRelationshipFilter = {

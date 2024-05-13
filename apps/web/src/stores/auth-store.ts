@@ -1,3 +1,4 @@
+import { DataStore } from '@aws-amplify/datastore';
 import { confirmSignIn } from 'aws-amplify/auth';
 import { StateCreator } from 'zustand';
 import { createStore } from 'zustand-x';
@@ -92,6 +93,9 @@ export const authStore = createStore('auth')<AuthStore>(
       Hub.listen('auth', async ({ payload }) => {
         switch (payload.event) {
           case 'signedIn':
+            try {
+              await DataStore.clear();
+            } catch {}
             const user = payload.data as AuthUser;
             set.userState(user);
             analytics.identify(user.userId, {
@@ -100,6 +104,9 @@ export const authStore = createStore('auth')<AuthStore>(
             void this.getUserProfileAndCreateIfNotExists(user);
             break;
           case 'signedOut':
+            try {
+              await DataStore.clear();
+            } catch {}
             set.userState(null);
             analytics.reset(true);
             break;

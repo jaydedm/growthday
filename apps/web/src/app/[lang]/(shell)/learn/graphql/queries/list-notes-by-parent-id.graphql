@@ -1,9 +1,10 @@
 query ListNotesByParentId($entityId: ID!) {
   notes: notesByParentReferenceId(
-    parentReferenceId: $entityId,
+    parentReferenceId: $entityId
+    sortDirection: ASC
     filter: {
       or: [
-        { _deleted: { eq: false }},
+        { _deleted: { eq: false } }
         { _deleted: { attributeExists: false } }
       ]
     }
@@ -20,4 +21,4 @@ query ListNotesByParentId($entityId: ID!) {
       _version
     }
   }
-} 
+}

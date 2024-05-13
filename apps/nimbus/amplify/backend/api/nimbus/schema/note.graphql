@@ -8,8 +8,13 @@ type Note
     @auth(rules: [{ allow: owner, operations: [create, read, delete] }])
   entityPosition: Int
   entity: Entity @hasOne(fields: ["entityId"])
-  entityId: ID @index
+  entityId: ID
+    @index(queryField: "notesByEntityId", sortKeyFields: ["entityPosition"])
   entityType: EntityType
   parentReference: Entity @hasOne(fields: ["parentReferenceId"])
-  parentReferenceId: ID @index
+  parentReferenceId: ID
+    @index(
+      queryField: "notesByParentReferenceId"
+      sortKeyFields: ["entityPosition"]
+    )
 }
