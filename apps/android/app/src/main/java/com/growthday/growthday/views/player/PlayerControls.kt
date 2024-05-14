@@ -37,10 +37,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import com.growthday.growthday.R
 import com.growthday.growthday.getActivity
+import com.growthday.growthday.models.CustomMediaMetaData
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.models.MediaPlayerModel.toHourMinSecString
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.ShareButton
 
 @Composable
 fun PlayerControlsOverlay() {
@@ -55,9 +57,9 @@ fun PlayerControlsOverlay() {
                 var mod = baseModifier
                 if (currentMode == PlayerMode.LandscapeFull) {
                     mod = mod.then(
-                            Modifier.padding(
-                                bottom = (WindowInsetsCompat.Type.navigationBars().dp + WindowInsetsCompat.Type.ime().dp)
-                            )
+                        Modifier.padding(
+                            bottom = (WindowInsetsCompat.Type.navigationBars().dp + WindowInsetsCompat.Type.ime().dp)
+                        )
                     )
                 }
                 mod
@@ -104,8 +106,8 @@ fun MiniPlayerControls() {
 
 @Composable
 private fun TopControls() {
-    // TODO: Share button
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState()
     val orientation = LocalConfiguration.current.orientation
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -123,13 +125,22 @@ private fun TopControls() {
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
-            Icon(
-                imageVector = Icons.Outlined.Settings,
-                contentDescription = "Close Player",
-                tint = MaterialTheme.colorScheme.background,
-                modifier = Modifier.fillMaxWidth()
-            )
+        Row {
+            currentMediaItem?.localConfiguration?.tag?.let { tag ->
+                if (tag is CustomMediaMetaData) {
+                    tag.shareUrl?.let { url ->
+                        ShareButton(url = url)
+                    }
+                }
+            }
+            IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
+                Icon(
+                    imageVector = Icons.Outlined.Settings,
+                    contentDescription = "Close Player",
+                    tint = MaterialTheme.colorScheme.background,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }

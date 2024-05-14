@@ -7,7 +7,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.models.CustomMediaMetaData
 import com.growthday.growthday.models.VideoPlayerType
 
-data class CourseLesson(private val entity: Entity) : Entity(), Playable {
+data class CourseLesson(private val entity: Entity, val courseSlugId: String? = null): Entity(), Playable {
     override val id: String = entity.id
     override val slugId: String? = entity.slugId
     override val title: String = entity.title
@@ -34,7 +34,14 @@ data class CourseLesson(private val entity: Entity) : Entity(), Playable {
                 .setDescription(description)
                 .build()
 
-            val customMetadata = CustomMediaMetaData(VideoPlayerType.wistia)
+            val customMetadata = CustomMediaMetaData(
+                videoPlayer = VideoPlayerType.wistia,
+                shareUrl = courseSlugId?.let { courseSlug ->
+                    this.slugId?.let { lessonSlug ->
+                        "https://app.growthday.com/learn/courses/${courseSlug}/${lessonSlug}"
+                    }
+                }
+            )
 
             MediaItem.Builder()
                 .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))

@@ -452,7 +452,8 @@ enum class VideoPlayerType {
 }
 
 data class CustomMediaMetaData(
-    val videoPlayer: VideoPlayerType
+    val videoPlayer: VideoPlayerType,
+    var shareUrl: String? = null
 )
 
 data class PlaybackProperties(

@@ -35,7 +35,10 @@ data class Replay(private val entity: Entity) : Entity(), Playable {
                 .setDescription(description)
                 .build()
 
-            val customMetadata = CustomMediaMetaData(VideoPlayerType.wistia)
+            val customMetadata = CustomMediaMetaData(
+                videoPlayer = VideoPlayerType.wistia,
+                shareUrl = this.slugId?.let { "https://app.growthday.com/learn/replays/${it}" }
+            )
 
             MediaItem.Builder()
                 .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))

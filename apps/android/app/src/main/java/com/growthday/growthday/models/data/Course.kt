@@ -28,9 +28,9 @@ data class Course(private val entity: Entity) : Entity(), Playable {
     private fun buildOutline(): List<Outline?> {
         if (entityType != EntityType.COURSE) return emptyList()
         return children?.items?.mapNotNull { child ->
-            when (child.entityType) {
-                EntityType.COURSE_LESSON -> Outline.courseLesson(CourseLesson(child))
-                EntityType.COURSE_CHAPTER -> Outline.courseChapter(CourseChapter(child))
+            when(child.entityType) {
+                EntityType.COURSE_LESSON -> Outline.courseLesson(CourseLesson(child, this.slugId))
+                EntityType.COURSE_CHAPTER -> Outline.courseChapter(CourseChapter(child, this.slugId))
                 else -> null
             }
         } ?: emptyList()
@@ -43,12 +43,13 @@ data class Course(private val entity: Entity) : Entity(), Playable {
             when (child.entityType) {
                 EntityType.COURSE_LESSON -> lessons.add(
                     CourseLesson(
-                        child
+                        child,
+                        this.slugId
                     )
                 )
 
                 EntityType.COURSE_CHAPTER -> {
-                    val chapter = CourseChapter(child)
+                    val chapter = CourseChapter(child, this.slugId)
                     chapter.lessons.forEach { lessons.add(it) }
                 }
 
