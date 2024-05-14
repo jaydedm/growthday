@@ -23,7 +23,7 @@ type Entity
   socialProof: EntitySocialProof @hasOne
   tags: [ContentTag] @manyToMany(relationName: "EntityContentTag")
   children: [Entity] @hasMany
-  parent: Entity @belongsTo
+#  parent: Entity @belongsTo
   order: Int! @default(value: "0")
 }
 
