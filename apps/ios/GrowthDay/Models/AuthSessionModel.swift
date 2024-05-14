@@ -36,10 +36,21 @@ import AWSCognitoAuthPlugin
     }
     
     func signUp(email: String, password: String) async throws -> () {
+        
+        let options = AuthSignUpRequest.Options(
+            userAttributes: [
+                AuthUserAttribute(AuthUserAttributeKey(rawValue: "email"), value: email)
+            ],
+            pluginOptions: AWSAuthSignUpOptions(
+                validationData: nil,
+                metadata: ["bypassCaptcha" : "true"]
+            )
+        )
+        
         let signUpResult = try await authService.signUp(
             username: email,
             password: password,
-            options: nil
+            options: options
         )
     
         if (signUpResult.isSignUpComplete) {

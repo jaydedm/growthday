@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.AuthException
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
+import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.options.AuthSignUpOptions
 import com.amplifyframework.kotlin.auth.KotlinAuthFacade
 import com.amplifyframework.kotlin.core.Amplify
@@ -55,11 +56,15 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     }
 
     suspend fun signUp(email: String, password: String): AuthException? {
-        val options = AuthSignUpOptions.builder().userAttributes(
-            mutableListOf(
-                AuthUserAttribute(AuthUserAttributeKey.email(), email),
+        val options = AWSCognitoAuthSignUpOptions.builder()
+            .userAttributes(
+                mutableListOf(
+                    AuthUserAttribute(AuthUserAttributeKey.email(), email),
+                )
             )
-        ).build()
+            .clientMetadata(mapOf("bypassCaptcha" to "true"))
+            .build()
+
         var error: AuthException? = null
         try {
             val signUpResult = auth.signUp(email, password, options)
