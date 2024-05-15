@@ -6,22 +6,18 @@ import Typography from '@mui/material/Typography';
 import { LifescoreCard } from './components/lifescore-card';
 import { useTheme } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { pageContainerStyles, pageTitleStyles } from './styles';
 
 export default function LifeScoresPage() {
   const muiTheme = useTheme();
   const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.down('lg'));
 
   return (
-    <Box
-      sx={{
-        padding: '2rem 8rem',
-      }}
-    >
+    <Box sx={pageContainerStyles}>
       <Typography
         data-testid="life-scores-title"
-        variant="h2"
-        component="h1"
-        sx={{ fontSize: '2rem', fontWeight: 600 }}
+        variant="h1"
+        sx={pageTitleStyles}
       >
         <Trans id="life-scores.title">Life Scores</Trans>
       </Typography>
@@ -38,6 +34,7 @@ export default function LifeScoresPage() {
         <LifescoreCard
           Header={<Trans id="life-scores.daily.title">Daily Habits</Trans>}
           PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
+          assessmentPageLink="/life-scores/assessments/daily"
         />
 
         <LifescoreCard
@@ -45,6 +42,7 @@ export default function LifeScoresPage() {
           PastTimeText={
             <Trans id="life-scores.weekly.time">PAST 60 DAYS</Trans>
           }
+          assessmentPageLink="/life-scores"
         />
 
         <LifescoreCard
@@ -56,6 +54,7 @@ export default function LifeScoresPage() {
           PastTimeText={
             <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
           }
+          assessmentPageLink="/life-scores"
         />
       </Box>
     </Box>

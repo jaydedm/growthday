@@ -1,3 +1,5 @@
+'use client';
+
 import CircularProgress, {
   CircularProgressProps,
 } from '@mui/material/CircularProgress';
@@ -10,14 +12,19 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import React from 'react';
+import { useRouter } from 'next/navigation';
 
 export function LifescoreCard({
   Header,
   PastTimeText,
+  assessmentPageLink,
 }: {
   Header: React.ReactNode;
   PastTimeText: React.ReactNode;
+  assessmentPageLink: string;
 }) {
+  const router = useRouter();
+
   return (
     <Box
       sx={{
@@ -92,7 +99,7 @@ export function LifescoreCard({
           <Trans id="life-scores.card.cta.text">Score yourself now</Trans>
         </Typography>
 
-        <Button>
+        <Button onClick={() => router.push(assessmentPageLink)}>
           <Trans id="life-scores.card.cta.button">Begin</Trans>
         </Button>
       </Box>
