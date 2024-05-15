@@ -252,7 +252,31 @@
     "settings": "Settings"
   },
   "life-scores": {
-    "title": "Life Scores"
+    "card": {
+      "cta": {
+        "button": "Begin",
+        "text": "Score yourself now"
+      },
+      "history": {
+        "link": "View History"
+      },
+      "score": {
+        "text": "{0, plural, one {1 Score} other {# Scores}}"
+      }
+    },
+    "daily": {
+      "time": "PAST 30 DAYS",
+      "title": "Daily Habits"
+    },
+    "monthly": {
+      "time": "PAST 6 MONTHS",
+      "title": "Monthly Whole Life Habits"
+    },
+    "title": "Life Scores",
+    "weekly": {
+      "time": "PAST 60 DAYS",
+      "title": "Weekly Review"
+    }
   },
   "media-comment": {
     "cancel": "Cancel",

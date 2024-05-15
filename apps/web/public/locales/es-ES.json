@@ -252,7 +252,31 @@
     "settings": "Ajustes"
   },
   "life-scores": {
-    "title": "Puntuaciones de vida"
+    "card": {
+      "cta": {
+        "button": "Comenzar",
+        "text": "Marque su puntuación ahora"
+      },
+      "history": {
+        "link": "Ver historial"
+      },
+      "score": {
+        "text": "{0, plural, one {1 puntuación} other {# Puntuaciones}}"
+      }
+    },
+    "daily": {
+      "time": "ÚLTIMOS 30 DÍAS",
+      "title": "Hábitos diarios"
+    },
+    "monthly": {
+      "time": "ÚLTIMOS 6 MESES",
+      "title": "Hábitos mensuales de toda la vida"
+    },
+    "title": "Puntuaciones de vida",
+    "weekly": {
+      "time": "ÚLTIMOS 60 DÍAS",
+      "title": "Revisión semanal"
+    }
   },
   "media-comment": {
     "cancel": "Cancelar",

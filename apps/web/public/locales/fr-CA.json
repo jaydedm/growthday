@@ -252,7 +252,31 @@
     "settings": "Réglages"
   },
   "life-scores": {
-    "title": "Scores de vie"
+    "card": {
+      "cta": {
+        "button": "Commencer",
+        "text": "Marquez votre score maintenant"
+      },
+      "history": {
+        "link": "Afficher l'historique"
+      },
+      "score": {
+        "text": "{0, plural, one {1 Score} other {# Scores}}"
+      }
+    },
+    "daily": {
+      "time": "30 DERNIERS JOURS",
+      "title": "Habitudes quotidiennes"
+    },
+    "monthly": {
+      "time": "6 DERNIERS MOIS",
+      "title": "Habitudes mensuelles pour toute la vie"
+    },
+    "title": "Scores de vie",
+    "weekly": {
+      "time": "60 DERNIERS JOURS",
+      "title": "Examen hebdomadaire"
+    }
   },
   "media-comment": {
     "cancel": "Annuler",
