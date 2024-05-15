@@ -9,14 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@aws-amplify/adapter-nextjs": "^1.0.17",
-    "@aws-amplify/ui-react": "^6.1.4",
+    "@aws-amplify/adapter-nextjs": "^1.1.7",
+    "@aws-amplify/ui-react": "^6.1.10",
     "aws-amplify": "^6.0.17",
-    "aws-sdk": "^2.1573.0",
-    "axios": "^1.6.7",
-    "next": "14.1.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "aws-sdk": "^2.1620.0",
+    "axios": "^1.6.8",
+    "next": "14.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@aws-sdk/client-cognito-identity-provider": "^3.529.1",
@@ -24,8 +24,8 @@
     "@types/aws-lambda": "^8.10.136",
     "@types/eslint": "^8.56.5",
     "@types/node": "^20.11.25",
-    "@types/react": "^18.2.64",
-    "@types/react-dom": "^18.2.21",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0",
     "eslint": "^8.57.0",
     "eslint-config-next": "14.1.0",
     "typescript": "^5.4.2",
