@@ -196,8 +196,6 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   useEffect(() => () => debouncedUpdate.flush(), [debouncedUpdate]);
 
   const image = note.entity?.images?.items[0];
-  const courseSlugId = note.entity?.parent?.parent?.slugId ?? note.entity?.parent?.slugId;
-  const lessonUrl = `/learn/courses/${courseSlugId}/${note.entity?.slugId}`;
 
   const noteEntityType = (entityType: EntityType) => {
     let translated;
@@ -231,15 +229,13 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
       <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
           {image && (
-            <Link href={lessonUrl} passHref>
-              <Image
-                src={image?.url}
-                width={image?.width!}
-                height={image?.height!}
-                alt={`${note.entity?.title}`}
-                style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
-              />
-            </Link>
+            <Image
+              src={image?.url}
+              width={image?.width!}
+              height={image?.height!}
+              alt={`${note.entity?.title}`}
+              style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
+            />
           )}
           <Box sx={{ ml: 2, width: '100%' }}>
             <Box

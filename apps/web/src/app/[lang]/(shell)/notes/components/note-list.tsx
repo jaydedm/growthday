@@ -99,7 +99,7 @@ export default function NoteList() {
           }}
         />
       </Box>
-      <Stack direction="row" spacing={1}>
+      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
         <Button
           data-testid="notes-filter-by-all-button"
           id="notes-filter-by-all-button"
@@ -186,6 +186,9 @@ export default function NoteList() {
         </Button>
       </Stack>
       <Box sx={{ mt: 2 }}>
+        {!isLoading && notesData.length === 0 && (
+          <Trans id="notes.no-notes">You currently have no notes.</Trans>
+        )}
         {notesData.map((note: any, idx: number) => {
           return (
             <NoteListItem
