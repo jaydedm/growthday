@@ -2,12 +2,6 @@ import { GetPlaybackMediaQuery } from '@/components/player/graphql/get-playback-
 import { ListCommentsQuery } from './graphql/queries/list-comments.generated';
 import { GetEntityQuery } from './graphql/queries/get-entity.generated';
 import { ListEntitiesQuery } from './graphql/queries/list-entities.generated';
-import { ListNotesQuery } from './graphql/queries/list-notes.generated';
-
-export type ListNotesData = NonNullable<
-  NonNullable<ListNotesQuery['notes']>['items']
->;
-export type ListNoteItem = NonNullable<ListNotesData[number]>;
 
 export type ListEntityData = NonNullable<
   NonNullable<ListEntitiesQuery['entities']>['items']

@@ -1,6 +1,7 @@
 'use client';
 
-import { useListNoteQuery } from '../api/notes';
+import compact from 'lodash-es/compact';
+import { useQuery } from '@tanstack/react-query';
 import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
@@ -8,7 +9,10 @@ import Box from '@mui/material/Box';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { NoteEditor } from './note-editor';
 import { GetEntityParentItem } from '../types';
-import { EntityType, Note } from '@/API';
+import { EntityType, Note, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+import { createQueryKey } from '@/utils/create-query-key';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { ListAllNotes, ListAllNotesQueryVariables } from '../../notes/graphql/list-all-notes.generated';
 
 export type CourseNotesProps = {
   entityId: string;
@@ -23,7 +27,45 @@ export default function CourseNotes({
   parentReferenceId,
   course
 }: CourseNotesProps) {
-  const { data: notes } = useListNoteQuery(entityId, parentReferenceId);
+
+  const variables: ListAllNotesQueryVariables = {
+    limit: 20,
+    filter: {
+      _deleted: {
+        ne: true,
+      },
+      parentReferenceId: { eq: parentReferenceId }
+    },
+    sort: [
+      {
+        field: SearchableNoteSortableFields.EntityPosition,
+        direction: SearchableSortDirection.Asc,
+      },
+      {
+        field: SearchableNoteSortableFields.Pinned,
+        direction: SearchableSortDirection.Desc,
+      },
+    ],
+  };
+
+  const query = ListAllNotes;
+  const queryKey = createQueryKey(query, variables);
+  const graphqlClient = useGraphqlClient();
+
+  const { data: notes } = useQuery({
+    queryKey,
+    queryFn: async () => {
+      const response = await graphqlClient.graphql({
+        query,
+        variables,
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    select: (data) => compact(data.notes?.items)
+  });
 
   const courseLevelLessons = course?.children?.items
     .filter((entity) => entity?.entityType === EntityType.CourseLesson)

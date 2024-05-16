@@ -54,7 +54,7 @@ const JournalType = {
   "CUSTOM": "CUSTOM"
 };
 
-const { Asset, Comment, ContentTag, Entity, EntitySocialProof, Image, Journal, Note, RecentPlayed, Share, UserProfile, CommentLike, EntityContentTag, EntityLike, UpdateEntityLikesResponse, CommentCountResponse, Track, ThumbPreview, PlaybackMedia, SocialMediaLinks } = initSchema(schema);
+const { Asset, Comment, ContentTag, Entity, EntitySocialProof, Image, Journal, DailyLifescore, WeeklyLifescore, MonthlyLifescore, Note, RecentPlayed, Share, UserProfile, CommentLike, EntityContentTag, EntityLike, UpdateEntityLikesResponse, CommentCountResponse, Track, ThumbPreview, PlaybackMedia, SocialMediaLinks } = initSchema(schema);
 
 export {
   Asset,
@@ -64,6 +64,9 @@ export {
   EntitySocialProof,
   Image,
   Journal,
+  DailyLifescore,
+  WeeklyLifescore,
+  MonthlyLifescore,
   Note,
   RecentPlayed,
   Share,

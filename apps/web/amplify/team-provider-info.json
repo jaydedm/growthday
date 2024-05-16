@@ -31,12 +31,19 @@
         },
         "nimbus858ff4b1GetPlaybackContent": {
           "deploymentBucketName": "amplify-nimbus-dev-17b56-deployment",
-          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-2f51713435324d325451-build.zip"
+          "s3Key": "amplify-builds/nimbus858ff4b1GetPlaybackContent-6a7242706d6f39313943-build.zip"
         },
         "nimbusf3024906UpdateCognitoUser": {
           "deploymentBucketName": "amplify-nimbus-dev-17b56-deployment",
           "s3Key": "amplify-builds/nimbusf3024906UpdateCognitoUser-7a7979713674356c6936-build.zip"
+        },
+        "UpdateEntityLikesCount": {
+          "deploymentBucketName": "amplify-nimbus-dev-17b56-deployment",
+          "s3Key": "amplify-builds/UpdateEntityLikesCount-754d3036647257427974-build.zip"
         }
+      },
+      "storage": {
+        "s3UserContent524239": {}
       }
     }
   }

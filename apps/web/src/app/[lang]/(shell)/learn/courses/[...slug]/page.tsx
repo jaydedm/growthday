@@ -2,13 +2,11 @@ import { EntityType } from '@/API';
 import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import type { Metadata } from 'next';
-import { ListNotesByParentId } from '../../graphql/queries/list-notes-by-parent-id.generated';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import {
   fetchGraphqlQuery,
-  getServerQueryClient,
-  prefetchGraphqlQuery,
+  getServerQueryClient
 } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { notFound, redirect, RedirectType } from 'next/navigation';
@@ -75,6 +73,7 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     courseLessonSlugId
   );
 
+  
   if (!course || !lesson) {
     return notFound();
   }
@@ -85,10 +84,6 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
       RedirectType.replace
     );
   }
-
-  await prefetchGraphqlQuery(ListNotesByParentId, {
-    entityId: lesson.id,
-  });
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

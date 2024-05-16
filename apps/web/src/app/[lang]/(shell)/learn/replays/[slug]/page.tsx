@@ -1,4 +1,4 @@
-import { EntityType } from '@/API';
+import { EntityType, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import type { Metadata } from 'next';
 import { ListComments } from '../../graphql/queries/list-comments.generated';
@@ -17,7 +17,7 @@ import { PageProps } from '@/types';
 import { notFound } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
-import { ListNotes } from '../../graphql/queries/list-notes.generated';
+import { ListAllNotes } from '../../../notes/graphql/list-all-notes.generated';
 import { authStore } from '@/stores/auth-store';
 
 async function getReplay(replaySlugId: string) {
@@ -49,7 +49,25 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
     return notFound();
   }
 
-  await prefetchGraphqlQuery(ListNotes, { entityId: replay.id });
+  await prefetchGraphqlQuery(ListAllNotes, {
+    limit: 20,
+    filter: {
+      _deleted: {
+        ne: true,
+      },
+      parentReferenceId: { eq: replay.id }
+    },
+    sort: [
+      {
+        field: SearchableNoteSortableFields.EntityPosition,
+        direction: SearchableSortDirection.Asc,
+      },
+      {
+        field: SearchableNoteSortableFields.Pinned,
+        direction: SearchableSortDirection.Desc,
+      },
+    ],
+  });
 
   const userProfileOwner = authStore.get.user()?.userId!;
   await prefetchGraphqlQuery(ListComments, {

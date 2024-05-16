@@ -293,14 +293,12 @@ type EagerEntity = {
   readonly socialProof?: EntitySocialProof | null;
   readonly tags?: (EntityContentTag | null)[] | null;
   readonly children?: (Entity | null)[] | null;
-  readonly parent?: (Entity | null)[] | null;
   readonly order: number;
   readonly createdAt?: string | null;
   readonly updatedAt?: string | null;
   readonly entityShareContentId?: string | null;
   readonly entitySocialProofEntityId?: string | null;
   readonly entityChildrenId?: string | null;
-  readonly entityParentId?: string | null;
 }
 
 type LazyEntity = {
@@ -322,14 +320,12 @@ type LazyEntity = {
   readonly socialProof: AsyncItem<EntitySocialProof | undefined>;
   readonly tags: AsyncCollection<EntityContentTag>;
   readonly children: AsyncCollection<Entity>;
-  readonly parent: AsyncCollection<Entity>;
   readonly order: number;
   readonly createdAt?: string | null;
   readonly updatedAt?: string | null;
   readonly entityShareContentId?: string | null;
   readonly entitySocialProofEntityId?: string | null;
   readonly entityChildrenId?: string | null;
-  readonly entityParentId?: string | null;
 }
 
 export declare type Entity = LazyLoading extends LazyLoadingDisabled ? EagerEntity : LazyEntity
@@ -444,6 +440,148 @@ export declare type Journal = LazyLoading extends LazyLoadingDisabled ? EagerJou
 
 export declare const Journal: (new (init: ModelInit<Journal>) => Journal) & {
   copyOf(source: Journal, mutator: (draft: MutableModel<Journal>) => MutableModel<Journal> | void): Journal;
+}
+
+type EagerDailyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<DailyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly clarityScore: number;
+  readonly energyScore: number;
+  readonly necessityScore: number;
+  readonly productivityScore: number;
+  readonly influenceScore: number;
+  readonly courageScore: number;
+  readonly movementScore: number;
+  readonly moodScore: number;
+  readonly sleepScore: number;
+  readonly nutritionScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+type LazyDailyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<DailyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly clarityScore: number;
+  readonly energyScore: number;
+  readonly necessityScore: number;
+  readonly productivityScore: number;
+  readonly influenceScore: number;
+  readonly courageScore: number;
+  readonly movementScore: number;
+  readonly moodScore: number;
+  readonly sleepScore: number;
+  readonly nutritionScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+export declare type DailyLifescore = LazyLoading extends LazyLoadingDisabled ? EagerDailyLifescore : LazyDailyLifescore
+
+export declare const DailyLifescore: (new (init: ModelInit<DailyLifescore>) => DailyLifescore) & {
+  copyOf(source: DailyLifescore, mutator: (draft: MutableModel<DailyLifescore>) => MutableModel<DailyLifescore> | void): DailyLifescore;
+}
+
+type EagerWeeklyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<WeeklyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly clarityScore: number;
+  readonly energyScore: number;
+  readonly necessityScore: number;
+  readonly productivityScore: number;
+  readonly influenceScore: number;
+  readonly courageScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+type LazyWeeklyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<WeeklyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly clarityScore: number;
+  readonly energyScore: number;
+  readonly necessityScore: number;
+  readonly productivityScore: number;
+  readonly influenceScore: number;
+  readonly courageScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+export declare type WeeklyLifescore = LazyLoading extends LazyLoadingDisabled ? EagerWeeklyLifescore : LazyWeeklyLifescore
+
+export declare const WeeklyLifescore: (new (init: ModelInit<WeeklyLifescore>) => WeeklyLifescore) & {
+  copyOf(source: WeeklyLifescore, mutator: (draft: MutableModel<WeeklyLifescore>) => MutableModel<WeeklyLifescore> | void): WeeklyLifescore;
+}
+
+type EagerMonthlyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<MonthlyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly healthScore: number;
+  readonly mentalAndEmotionalScore: number;
+  readonly partnerAndLoveScore: number;
+  readonly familyScore: number;
+  readonly friendScore: number;
+  readonly missionScore: number;
+  readonly experienceScore: number;
+  readonly spiritScore: number;
+  readonly financeScore: number;
+  readonly learningScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+type LazyMonthlyLifescore = {
+  readonly [__modelMeta__]: {
+    identifier: ManagedIdentifier<MonthlyLifescore, 'id'>;
+    readOnlyFields: 'updatedAt';
+  };
+  readonly id: string;
+  readonly healthScore: number;
+  readonly mentalAndEmotionalScore: number;
+  readonly partnerAndLoveScore: number;
+  readonly familyScore: number;
+  readonly friendScore: number;
+  readonly missionScore: number;
+  readonly experienceScore: number;
+  readonly spiritScore: number;
+  readonly financeScore: number;
+  readonly learningScore: number;
+  readonly averageScorePercentage: number;
+  readonly createdAt: string;
+  readonly owner?: string | null;
+  readonly updatedAt?: string | null;
+}
+
+export declare type MonthlyLifescore = LazyLoading extends LazyLoadingDisabled ? EagerMonthlyLifescore : LazyMonthlyLifescore
+
+export declare const MonthlyLifescore: (new (init: ModelInit<MonthlyLifescore>) => MonthlyLifescore) & {
+  copyOf(source: MonthlyLifescore, mutator: (draft: MutableModel<MonthlyLifescore>) => MutableModel<MonthlyLifescore> | void): MonthlyLifescore;
 }
 
 type EagerNote = {

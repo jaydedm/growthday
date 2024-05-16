@@ -3,6 +3,12 @@
 import { useState, useRef, MouseEvent } from 'react';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
+import dottie from 'dottie';
+import { produce } from 'immer';
+import { v4 } from 'uuid';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { createQueryKey } from '@/utils/create-query-key';
 import { useTheme } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
@@ -16,22 +22,22 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
 import 'react-quill/dist/quill.snow.css';
 import sanitizeHtml from 'sanitize-html';
-import { ListNoteItem } from '../types';
 import { Markdown } from '@/components/markdown';
-import {
-  useCreateNoteMutation,
-  useUpdateNoteMutation,
-  useDeleteNoteMutation,
-} from '../api/notes';
 import { authStore } from '@/stores/auth-store';
-import { EntityType } from '@/API';
+import { Note, EntityType, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+
+import { CreateNote, CreateNoteMutationVariables } from '../graphql/mutations/create-note.generated';
+import { UpdateNote, UpdateNoteMutationVariables } from '../graphql/mutations/update-note.generated';
+import { DeleteNote, DeleteNoteMutationVariables } from '../graphql/mutations/delete-note.generated';
+
+import { ListAllNotes, ListAllNotesQueryVariables, ListAllNotesQuery } from '../../notes/graphql/list-all-notes.generated';
 
 export type NoteEditorProps = {
   entityId: string;
   entityType: EntityType;
   parentReferenceId?: string;
   theme?: 'bubble' | 'snow';
-  note?: ListNoteItem;
+  note?: Note;
   mode?: 'view' | 'edit';
 };
 
@@ -59,21 +65,160 @@ export function NoteEditor({
   const [value, setValue] = useState(editorContentDefault);
   const editorRef = useRef<ReactQuill>();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
-  const { mutateAsync: createNoteMutation } = useCreateNoteMutation(
-    entityId,
-    entityType,
-    parentReferenceId
-  );
-  const { mutateAsync: updateNoteMutation } = useUpdateNoteMutation(
-    entityId,
-    parentReferenceId
-  );
-  const { mutateAsync: deleteNoteMutation } = useDeleteNoteMutation(
-    note?.id ?? '',
-    note?._version ?? 0,
-    entityId,
-    parentReferenceId
-  );
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const query = ListAllNotes;
+  const variables: ListAllNotesQueryVariables = {
+    limit: 20,
+    filter: {
+      _deleted: {
+        ne: true,
+      },
+      parentReferenceId: { eq: parentReferenceId || entityId }
+    },
+    sort: [
+      {
+        field: SearchableNoteSortableFields.EntityPosition,
+        direction: SearchableSortDirection.Asc,
+      },
+      {
+        field: SearchableNoteSortableFields.Pinned,
+        direction: SearchableSortDirection.Desc,
+      },
+    ],
+  };
+  const queryKey = createQueryKey(query, variables);
+
+
+  const { mutateAsync: createNoteMutation } = useMutation({
+    mutationFn: async (variables: CreateNoteMutationVariables) => {
+      const response = await graphqlClient.graphql({
+        query: CreateNote,
+        variables: {
+          input: {
+            entityId,
+            entityType,
+            parentReferenceId: parentReferenceId || entityId,
+            ...variables.input,
+          },
+        },
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+
+      queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
+        produce(old ?? {}, (draft) => {
+          dottie.set(draft, 'notes.items', draft?.notes?.items ?? []);
+          draft.notes?.items.push({
+            entityId,
+            parentReferenceId: parentReferenceId || entityId,
+            ...variables.input!,
+            id: v4(),
+            createdAt: new Date().toISOString(),
+            _version: 1,
+          });
+        })
+      );
+
+      return { previousNotes };
+    },
+    onError: (error, newNote, context) => {
+      console.error('Error saving record: ', error, newNote);
+      queryClient.setQueryData(queryKey, context?.previousNotes);
+    },
+    onSuccess: (data, _, context) => {
+      const newNote = data?.note;
+      if (newNote) {
+        queryClient.setQueryData(
+          queryKey,
+          produce(context?.previousNotes ?? {}, (draft) => {
+            dottie.set(draft, 'notes.items', draft?.notes?.items ?? []);
+            draft.notes?.items.push(newNote);
+          })
+        );
+      }
+    },
+  });
+
+  const { mutateAsync: updateNoteMutation } = useMutation({
+    mutationFn: async (variables: UpdateNoteMutationVariables) => {
+      const response = await graphqlClient.graphql({
+        query: UpdateNote,
+        variables: {
+          input: {
+            entityId,
+            parentReferenceId: parentReferenceId || entityId,
+            ...variables.input,
+          },
+        },
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+
+      queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
+        produce(old ?? {}, (draft) => {
+          dottie.set(draft, 'notes.items', draft?.notes?.items ?? []);
+          draft.notes?.items.forEach((item) => {
+            if (item && item.id === variables.input?.id) {
+              item.content = variables.input.content ?? '';
+              item.entityPosition = variables.input.entityPosition ?? 0;
+              item._version++;
+            }
+          });
+        })
+      );
+
+      return { previousNotes };
+    },
+    onError: (error, updatedNote, context) => {
+      console.error('Error updating record: ', error, updatedNote);
+      queryClient.setQueryData(queryKey, context?.previousNotes);
+    },
+  });
+
+  const { mutateAsync: deleteNoteMutation } = useMutation({
+    mutationFn: async (variables: DeleteNoteMutationVariables) => {
+      const response = await graphqlClient.graphql({
+        query: DeleteNote,
+        variables
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+
+      queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
+        produce(old ?? {}, (draft) => {
+          dottie.set(draft, 'notes.items', draft?.notes?.items ?? []);
+          draft.notes!.items = draft.notes!.items.filter(
+            (item) => item?.id !== variables.input?.id
+          );
+        })
+      );
+
+      return { previousNotes };
+    },
+    onError: (error, deletedNote, context) => {
+      console.error('Error deleting record: ', error, deletedNote);
+      queryClient.setQueryData(queryKey, context?.previousNotes);
+    },
+  });
 
   const saveNewNote = async () => {
     try {
