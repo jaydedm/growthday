@@ -1,0 +1,11 @@
+# amplify
+node_modules
+.amplify
+amplify_outputs*
+amplifyconfiguration*
+
+model-introspection.json
+API.ts
+queries.ts
+mutations.ts
+subscriptions.ts
