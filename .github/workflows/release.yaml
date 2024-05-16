@@ -13,7 +13,6 @@ jobs:
       contents: read
     outputs:
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      cdn: ${{ steps.filter.outputs.cdn }}
       # web: ${{ steps.filter.outputs.web }}
       # nimbus: ${{ steps.filter.outputs.nimbus }}
       ios: ${{ steps.filter.outputs.ios }}
@@ -28,8 +27,6 @@ jobs:
           filters: |
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
-            cdn:
-            - './cdn/**'
             ios:
             - './apps/ios/**'
             android:
@@ -51,21 +48,6 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
-  deploy-cdn:
-    if: ${{needs.changes.outputs.cdn == 'true'}}
-    needs: [changes]
-    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
-    with:
-      template-path: ./cdn/cdn.yaml
-      stack-name: cdn
-      environment: cdn
-      parameter-overrides: "DomainName=cdn.growthday.com,HostedZoneId=${{vars.CDN_HOSTED_ZONE_ID}},CertificateArn=${{vars.CDN_CERTIFICATE_ARN}}"
-    permissions:
-      contents: read
-      id-token: write
-    concurrency:
-      group: cdn
-      cancel-in-progress: false
   deploy-ios:
     # macos-latest is currently macos-12
     # so set to macos-13

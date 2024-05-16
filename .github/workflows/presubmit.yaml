@@ -14,7 +14,6 @@ jobs:
       contents: read
     outputs:
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      cdn: ${{ steps.filter.outputs.cdn}}
       web: ${{ steps.filter.outputs.web }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
       ios: ${{ steps.filter.outputs.ios }}
@@ -29,8 +28,6 @@ jobs:
           filters: |
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
-            cdn:
-              - './cdn/**'
             web:
             - './apps/web/**'
             nimbus:
@@ -43,10 +40,9 @@ jobs:
     name: Validate Cloudformation
     runs-on: ubuntu-latest
     needs: [changes]
-    #   environment: cicd
     permissions:
       contents: read
-    if: ${{ (needs.changes.outputs.pipeline-infrastructure == 'true') || (needs.changes.outputs.cdn == 'true') }}
+    if: ${{ (needs.changes.outputs.pipeline-infrastructure == 'true') }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -56,7 +52,7 @@ jobs:
       - name: Validate Template
         run: |
           set -e
-          for i in {pipeline-infrastructure,cdn}/*.yaml
+          for i in pipeline-infrastructure/*.yaml
           do
               sam validate --lint --template-file $i
           done
