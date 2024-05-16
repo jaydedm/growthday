@@ -21,19 +21,22 @@
     "tsx": "^4.10.3"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
     "@aws-amplify/backend": "^1.0.1",
     "@aws-amplify/backend-cli": "^1.0.2",
     "@parcel/watcher": "^2.4.1",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
     "aws-cdk": "^2.141.0",
     "aws-cdk-lib": "^2.141.0",
     "constructs": "^10.3.0",
     "esbuild": "^0.21.2",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.3",
     "tsx": "^4.10.2",
     "typescript": "^5.4.5"
+  },
+  "optionalDependencies": {
+    "@parcel/watcher-linux-x64-glibc": "^2.4.1"
   }
 }
