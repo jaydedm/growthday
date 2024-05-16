@@ -22,6 +22,22 @@ const backend = defineBackend({
   // storage,
 });
 
+// extract L1 CfnUserPool resources
+const { cfnUserPool } = backend.auth.resources.cfnResources;
+// use CDK's `addPropertyOverride` to modify properties directly
+cfnUserPool.addPropertyOverride("Schema", [
+  {
+    Name: "uuid",
+    AttributeDataType: "String",
+    Mutable: true,
+  },
+  {
+    Name: "profile_completed",
+    AttributeDataType: "Boolean",
+    Mutable: true,
+  },
+]);
+
 // const entityTable =
 //   backend.data.resources.cfnResources.amplifyDynamoDbTables["Entity"];
 
