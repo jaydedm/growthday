@@ -1,4 +1,5 @@
 import { defineAuth } from "@aws-amplify/backend";
+import { preSignUp } from "../functions/auth/pre-signup/resource";
 
 /**
  * Define and configure your auth resource
@@ -39,4 +40,7 @@ export const auth = defineAuth({
     },
   },
   groups: ["admin", "content"],
+  triggers: {
+    preSignUp,
+  },
 });
