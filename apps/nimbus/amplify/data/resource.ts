@@ -2,20 +2,20 @@ import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 import { assetSchema } from "./schema/asset";
 import { commentSchema } from "./schema/comment";
 import { entitySchema } from "./schema/entity";
-import { imageSchema } from "./schema/image";
 import { journalSchema } from "./schema/journal";
-import { shareContentSchema } from "./schema/share-content";
-import { userSchema } from "./schema/user";
+// import { lifescoreSchema } from "./schema/lifescore";
 import { noteSchema } from "./schema/note";
+import { recentPlayedSchema } from "./schema/recently-played";
+import { userSchema } from "./schema/user";
 
 const schema = a.combine([
-  noteSchema,
-  journalSchema,
   assetSchema,
   commentSchema,
   entitySchema,
-  //imageSchema,
-  shareContentSchema,
+  journalSchema,
+  // lifescoreSchema,
+  noteSchema,
+  recentPlayedSchema,
   userSchema,
 ]);
 

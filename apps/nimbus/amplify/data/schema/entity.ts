@@ -24,16 +24,21 @@ export const entitySchema = a.schema({
     imageType: a.ref("EntityImageType").required(),
     url: a.url().required(),
   }),
+  EntityShareContent: a.customType({
+    title: a.string().required(),
+    description: a.string().required(),
+    images: a.ref("EntityImage").array(),
+  }),
   Entity: a
     .model({
-      slugId: a.string().required(),
+      slugId: a.id().required(),
       entityType: a.ref("EntityType").required(),
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
       validUntil: a.date(),
-      entityVisibility: a.ref("EntityVisibility"), // @default(value: "PUBLIC")
-      shareContent: a.hasOne("ShareContent", "entityId"),
+      visibility: a.ref("EntityVisibility").required(),
+      shareContent: a.ref("EntityShareContent"),
       images: a.ref("EntityImage").array(),
       assets: a.hasMany("Asset", "entityId"),
       tags: a.hasMany("EntityTag", "entityId"),

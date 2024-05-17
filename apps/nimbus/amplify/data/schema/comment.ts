@@ -32,14 +32,9 @@ export const commentSchema = a.schema({
       commentParentId: a.id(),
       replies: a.hasMany("Comment", "commentParentId"),
       parent: a.belongsTo("Comment", "commentParentId"),
-      createdAt: a.datetime(),
+      createdAt: a.datetime().required(),
     })
-    .secondaryIndexes((index) => [
-      index("entityId")
-        .queryField("commentsByEntityId")
-        .sortKeys(["createdAt"])
-        .name("commentsByEntityId"),
-    ])
+    .secondaryIndexes((index) => [index("entityId").sortKeys(["createdAt"])])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),

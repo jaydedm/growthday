@@ -17,9 +17,7 @@ export const assetSchema = a.schema({
       entityId: a.id(),
       entity: a.belongsTo("Entity", "entityId"),
     })
-    .secondaryIndexes((index) => [
-      index("entityId").queryField("assetsByEntityId").name("assetsByEntityId"),
-    ])
+    .secondaryIndexes((index) => [index("entityId")])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),

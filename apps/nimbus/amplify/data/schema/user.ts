@@ -13,12 +13,7 @@ export const userSchema = a.schema({
       entity: a.belongsTo("SocialProof", "entityId"),
       userProfile: a.belongsTo("UserProfile", "userProfileId"),
     })
-    .secondaryIndexes((index) => [
-      index("entityId").queryField("likesByEntityId").name("likesByEntityId"),
-      index("userProfileId")
-        .queryField("entityLikesByUserProfileId")
-        .name("entityLikesByUserProfileId"),
-    ])
+    .secondaryIndexes((index) => [index("entityId"), index("userProfileId")])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
@@ -34,14 +29,7 @@ export const userSchema = a.schema({
       comment: a.belongsTo("Comment", "commentId"),
       userProfile: a.belongsTo("UserProfile", "userProfileId"),
     })
-    .secondaryIndexes((index) => [
-      index("commentId")
-        .queryField("likesByCommentId")
-        .name("likesByCommentId"),
-      index("userProfileId")
-        .queryField("commentLikesByUserProfileId")
-        .name("commentLikesByUserProfileId"),
-    ])
+    .secondaryIndexes((index) => [index("commentId"), index("userProfileId")])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
