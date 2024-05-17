@@ -14,17 +14,16 @@ export const assetSchema = a.schema({
       locator: a.string().required(),
       title: a.string(),
       assetType: a.ref("AssetType").required(),
-      // entityId: a.id(),
-      // entity: a.belongsTo("Entity", "entityId"),
+      entityId: a.id(),
+      entity: a.belongsTo("Entity", "entityId"),
     })
-    // .secondaryIndexes((index) => [
-    //   index("entityId").queryField("assetsByEntityId").name("assetsByEntityId"),
-    // ])
+    .secondaryIndexes((index) => [
+      index("entityId").queryField("assetsByEntityId").name("assetsByEntityId"),
+    ])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
       allow.authenticated().to(["read"]),
-
       allow.group("content"),
     ]),
 });

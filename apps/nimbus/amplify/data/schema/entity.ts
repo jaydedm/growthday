@@ -10,50 +10,69 @@ export const entitySchema = a.schema({
     "COURSE_CHAPTER",
     "COURSE",
   ]),
+  EntityImageType: a.enum([
+    "BACKGROUND",
+    "BANNER",
+    "LANDSCAPE",
+    "PORTRAIT",
+    "THUMBNAIL",
+    "TITLE",
+  ]),
+  EntityImage: a.customType({
+    height: a.integer(),
+    width: a.integer(),
+    imageType: a.ref("EntityImageType").required(),
+    url: a.url().required(),
+  }),
   Entity: a
     .model({
-      entityType: a.ref("EntityType").required(),
       slugId: a.string().required(),
+      entityType: a.ref("EntityType").required(),
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
       validUntil: a.date(),
       entityVisibility: a.ref("EntityVisibility"), // @default(value: "PUBLIC")
       shareContent: a.hasOne("ShareContent", "entityId"),
-      images: a.hasMany("Image", "entityId"),
-      playbackContents: a.hasMany("Asset", "entityId"),
-      socialProof: a.hasOne("SocialProof", "entityId"),
-      tags: a.hasMany("EntityContentTag", "entityId"),
-      comments: a.hasMany("Comment", "entityId"),
+      images: a.ref("EntityImage").array(),
+      assets: a.hasMany("Asset", "entityId"),
+      tags: a.hasMany("EntityTag", "entityId"),
       order: a.integer().default(0),
-      entityParentId: a.id(),
-      children: a.hasMany("Entity", "entityParentId"),
-      parent: a.belongsTo("Entity", "entityParentId"),
+      // ID of the root entity of a CourseLesson and Chapter
+      rootSlugId: a.id(),
+      children: a.hasOne("EntityRelations", "childId"),
+      parentId: a.id().required(),
+      parent: a.belongsTo("EntityRelations", "parentId"),
     })
-    .secondaryIndexes((index) => [
-      index("slugId")
-        .sortKeys(["order"])
-        .queryField("entityBySlugId")
-        .name("entityBySlugId"),
-    ])
+    .identifier(["slugId"])
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
       allow.authenticated().to(["read"]),
-
+      allow.group("content"),
+    ]),
+  EntityRelations: a
+    .model({
+      childId: a.id().required(),
+      parentId: a.id().required(),
+      entity: a.belongsTo("Entity", "childId"),
+      entities: a.hasMany("Entity", "parentId"),
+    })
+    .authorization((allow) => [
+      allow.guest().to(["read"]),
+      allow.publicApiKey().to(["read"]),
+      allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
   SocialProof: a
     .model({
       entityId: a.id().required(),
-      entity: a.belongsTo("Entity", "entityId"),
       likesCount: a
         .integer()
         .default(0)
         .authorization((allow) => [
           allow.guest().to(["read"]),
           allow.publicApiKey().to(["read"]),
-
           allow.authenticated(),
           allow.group("content"),
           allow.owner(),
@@ -63,7 +82,6 @@ export const entitySchema = a.schema({
         .authorization((allow) => [
           allow.guest().to(["read"]),
           allow.publicApiKey().to(["read"]),
-
           allow.authenticated(),
           allow.owner(),
         ]),
@@ -72,18 +90,31 @@ export const entitySchema = a.schema({
     .authorization((allow) => [
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
-
       allow.authenticated().to(["create", "read", "update"]),
       allow.group("content"),
     ]),
-  searchEntities: a
-    .query()
-    .returns(a.ref("Entity").array())
-    .handler(
-      a.handler.custom({
-        entry: "../resolvers/search-entity-resolver.js",
-        dataSource: "osDataSource",
-      }),
-    )
-    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()]),
+  EntityTag: a
+    .model({
+      entityId: a.id().required(),
+      tagId: a.id().required(),
+      entity: a.belongsTo("Entity", "entityId"),
+      tag: a.belongsTo("Tag", "tagId"),
+    })
+    .authorization((allow) => [
+      allow.guest().to(["read"]),
+      allow.publicApiKey().to(["read"]),
+      allow.authenticated().to(["read"]),
+      allow.group("content"),
+    ]),
+  Tag: a
+    .model({
+      name: a.string().required(),
+      entities: a.hasMany("EntityTag", "tagId"),
+    })
+    .authorization((allow) => [
+      allow.guest().to(["read"]),
+      allow.publicApiKey().to(["read"]),
+      allow.authenticated().to(["read"]),
+      allow.group("content"),
+    ]),
 });

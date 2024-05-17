@@ -50,11 +50,16 @@ export const userSchema = a.schema({
       allow.group("content"),
       allow.owner(),
     ]),
+  ProfileImage: a.customType({
+    height: a.integer(),
+    width: a.integer(),
+    url: a.url().required(),
+  }),
   UserProfile: a
     .model({
       owner: a.string().required(),
       displayName: a.string().required(),
-      profilePic: a.hasOne("Image", "userProfileId"),
+      profileImage: a.ref("ProfileImage"),
       socialMediaLinks: a.ref("SocialMediaLinks"),
       entityLikes: a.hasMany("EntityLike", "userProfileId"),
       commentLikes: a.hasMany("CommentLike", "userProfileId"),

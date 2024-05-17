@@ -1,7 +1,6 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 import { assetSchema } from "./schema/asset";
 import { commentSchema } from "./schema/comment";
-import { contentTagSchema } from "./schema/content-tag";
 import { entitySchema } from "./schema/entity";
 import { imageSchema } from "./schema/image";
 import { journalSchema } from "./schema/journal";
@@ -13,12 +12,11 @@ const schema = a.combine([
   noteSchema,
   journalSchema,
   assetSchema,
-  // commentSchema,
-  // contentTagSchema,
-  // entitySchema,
-  imageSchema,
+  commentSchema,
+  entitySchema,
+  //imageSchema,
   shareContentSchema,
-  // userSchema,
+  userSchema,
 ]);
 
 export type Schema = ClientSchema<typeof schema>;

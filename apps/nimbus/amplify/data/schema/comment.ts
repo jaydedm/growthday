@@ -11,7 +11,6 @@ export const commentSchema = a.schema({
         .authorization((allow) => [
           allow.guest().to(["read"]),
           allow.publicApiKey().to(["read"]),
-
           allow.authenticated(),
           allow.group("content"),
           allow.owner(),
@@ -21,7 +20,6 @@ export const commentSchema = a.schema({
         .authorization((allow) => [
           allow.guest().to(["read"]),
           allow.publicApiKey().to(["read"]),
-
           allow.authenticated(),
           allow.owner(),
         ]),
@@ -30,7 +28,6 @@ export const commentSchema = a.schema({
         .authorization((allow) => [allow.owner().to(["read", "delete"])]),
       author: a.belongsTo("UserProfile", "owner"),
       commentVisibility: a.ref("CommentVisibility"), // @default(value: "VISIBLE")
-      entity: a.belongsTo("Entity", "entityId"),
       entityId: a.id(),
       commentParentId: a.id(),
       replies: a.hasMany("Comment", "commentParentId"),
@@ -47,7 +44,6 @@ export const commentSchema = a.schema({
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
       allow.authenticated().to(["read"]),
-
       allow.group("content"),
       allow.owner(),
     ]),
