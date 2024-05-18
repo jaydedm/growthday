@@ -1,53 +1,42 @@
 import {
   CreateEntityInput,
-  ImageType,
+  EntityImageType,
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
 import { toMarkdown } from "../../utils/markdown";
+import { toEntityImage } from "../custom-types/entity-image";
+import { toShareContent } from "../custom-types/share-content";
 import { SyncHandler } from "../sync-handler";
-import { ContentTagHandler } from "./content-tag";
-import { CourseChapterHandler } from "./course-chapter";
-import { CourseLessonHandler } from "./course-lesson";
-import { ImageHandler } from "./image";
-import { ShareHandler } from "./share";
+import { CourseRelationshipsHandler } from "./course-relations";
+import { TagHandler } from "./tag";
 
 export class CourseHandler extends SyncHandler {
   constructor() {
-    super("Entity", {
-      hasOne: {
-        shareContent: {
-          targetKey: "entityShareContentId",
-          handler: new ShareHandler(),
+    super(
+      "Entity",
+      {
+        hasOne: {
+          relations: {
+            modelKey: "childId",
+            handler: new CourseRelationshipsHandler(),
+          },
+        },
+        manyToMany: {
+          content_tags: {
+            relationName: "EntityTag",
+            modelKey: "entityId",
+            targetKey: "tagId",
+            handler: new TagHandler(),
+          },
         },
       },
-      hasMany: {
-        chapters: {
-          modelKey: "entityChildrenId",
-          handler: new CourseChapterHandler(),
-        },
-        lessons: {
-          modelKey: "entityChildrenId",
-          handler: new CourseLessonHandler(),
-        },
-        background: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.BACKGROUND),
-        },
-        banner: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.BANNER),
-        },
-      },
-      manyToMany: {
-        content_tags: {
-          relationName: "EntityContentTag",
-          modelKey: "entityId",
-          targetKey: "contentTagId",
-          handler: new ContentTagHandler(),
-        },
-      },
-    });
+      "slugId",
+    );
+  }
+
+  getSlugId(entry: any) {
+    return entry.titleUid;
   }
 
   transformRawEntry(entry: any): any {
@@ -59,11 +48,14 @@ export class CourseHandler extends SyncHandler {
       ...entry,
     };
 
+    const rootSlugId = this.getSlugId(course);
+
     const chapters: Record<number, any> = {};
     const lessons: Record<number, any> = {};
 
     course.course_chapters?.forEach((chapter: any) => {
       chapters[chapter.id] = {
+        rootSlugId,
         ...chapter,
         lessons: {},
       };
@@ -74,41 +66,59 @@ export class CourseHandler extends SyncHandler {
       if (chapter) {
         if (!chapters[chapter.id]) {
           chapters[chapter.id] = {
+            rootSlugId,
             ...chapter,
             lessons: {},
           };
         }
-        chapters[chapter.id].lessons[lesson.id] = lesson;
+        chapters[chapter.id].lessons[lesson.id] = {
+          rootSlugId,
+          ...lesson,
+        };
       } else {
-        lessons[lesson.id] = lesson;
+        lessons[lesson.id] = { rootSlugId, ...lesson };
       }
     });
 
+    delete course.course_chapters;
+    delete course.course_lessons;
+
     const transformedEntry = {
       ...course,
-      chapters: Object.values(chapters).map((chapter) => ({
-        ...chapter,
-        lessons: Object.values(chapter.lessons),
-      })),
-      lessons: Object.values(lessons),
+      relations: {
+        parentId: rootSlugId,
+        chapters: Object.values(chapters),
+        lessons: Object.values(lessons),
+      },
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      transformedEntry,
+      JSON.stringify(transformedEntry, null, 2),
     );
     return transformedEntry;
   }
 
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
+
     return {
-      id: `course#${entry.id}`,
-      slugId: entry.titleUid,
+      slugId: this.getSlugId(entry),
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: EntityType.COURSE,
-      entityVisibility: EntityVisibility.PUBLIC,
+      type: EntityType.COURSE,
+      visibility: EntityVisibility.PUBLIC,
+      shareContent: entry.shareContent
+        ? toShareContent(entry.shareContent)
+        : null,
+      images: [
+        ...(entry.background
+          ? [toEntityImage(entry.background, EntityImageType.BACKGROUND)]
+          : []),
+        ...(entry.banner
+          ? [toEntityImage(entry.banner, EntityImageType.BANNER)]
+          : []),
+      ],
     };
   }
 }

@@ -21,7 +21,10 @@ export async function runGraphqlQuery(
   query: string,
   variables: Record<string, any> = {},
 ) {
-  console.log("Preparing to run GraphQL query", { query, variables });
+  console.log(
+    "Preparing to run GraphQL query",
+    JSON.stringify({ query, variables }, null, 2),
+  );
 
   try {
     const { data, errors } = await graphql({

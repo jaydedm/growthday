@@ -13,14 +13,12 @@ import * as url from "node:url";
 import { getBackendIdentifier } from "../utils/get-backend-identifier";
 
 const {
-  NIMBUS_ENV = "dev",
   NIMBUS_APPSYNC_API_ID = "",
   NIMBUS_APPSYNC_ENDPOINT = "",
   STRAPI_URL = "",
   STRAPI_API_KEY = "",
+  UUID_NAMESPACE = "e31b2530-812b-4e04-a3bd-a089bde1de95",
 } = process.env;
-
-const lambdaStrapiSyncRole: string = `amplify-strapi-sync-role-${NIMBUS_ENV}`;
 
 export class StrapiDataSync extends constructs.Construct {
   private readonly id: string;
@@ -123,7 +121,8 @@ export class StrapiDataSync extends constructs.Construct {
   private createSqsLambda(): lambda.IFunction {
     // Define the IAM role for sqs lambda
     const role = this.createLambdaRole(`${this.id}SqsLambdaRole`, {
-      roleName: lambdaStrapiSyncRole,
+      // roleName: lambdaStrapiSyncRole,
+      roleName: this.createName("sqs-role"),
       appsyncApiId: NIMBUS_APPSYNC_API_ID,
     });
 
@@ -140,6 +139,7 @@ export class StrapiDataSync extends constructs.Construct {
           STRAPI_API_KEY,
           APPSYNC_APP_ID: NIMBUS_APPSYNC_API_ID,
           APPSYNC_ENDPOINT: NIMBUS_APPSYNC_ENDPOINT,
+          UUID_NAMESPACE,
         },
         runtime: lambda.Runtime.NODEJS_20_X,
         timeout: cdk.Duration.seconds(120),
@@ -174,6 +174,9 @@ export class StrapiDataSync extends constructs.Construct {
       environment: {
         STRAPI_URL,
         STRAPI_API_KEY,
+        APPSYNC_APP_ID: NIMBUS_APPSYNC_API_ID,
+        APPSYNC_ENDPOINT: NIMBUS_APPSYNC_ENDPOINT,
+        UUID_NAMESPACE,
         SNS_TOPIC_ARN: this.snsTopic.topicArn,
       },
       runtime: lambda.Runtime.NODEJS_20_X,

@@ -13,7 +13,7 @@ export const assetSchema = a.schema({
     .model({
       locator: a.string().required(),
       title: a.string(),
-      assetType: a.ref("AssetType").required(),
+      type: a.ref("AssetType").required(),
       entityId: a.id(),
       entity: a.belongsTo("Entity", "entityId"),
     })

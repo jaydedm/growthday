@@ -1,100 +1,97 @@
 import {
   CreateEntityInput,
-  ImageType,
+  EntityImageType,
   EntityType,
   EntityVisibility,
 } from "../../../__generated__/graphql";
 import { toMarkdown } from "../../utils/markdown";
-import { toBase64 } from "../../utils/to-base64";
+import { toEntityImage } from "../custom-types/entity-image";
+import { toShareContent } from "../custom-types/share-content";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
-import { ContentTagHandler } from "./content-tag";
-import { ImageHandler } from "./image";
+import { TagHandler } from "./tag";
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
-    super("Entity", {
-      hasMany: {
-        background: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.BACKGROUND),
+    super(
+      "Entity",
+      {
+        hasMany: {
+          assets: {
+            modelKey: "entityId",
+            handler: new AssetHandler(),
+          },
+          worksheetContents: {
+            modelKey: "entityId",
+            handler: new AssetHandler(),
+          },
         },
-        verticalThumbnail: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.PORTRAIT),
-        },
-        dashboardThumbnail: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.LANDSCAPE),
-        },
-        thumbnail: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.THUMBNAIL),
-        },
-        playbackContents: {
-          modelKey: "entityId",
-          handler: new AssetHandler(),
-        },
-        worksheetContents: {
-          modelKey: "entityId",
-          handler: new AssetHandler(),
+        manyToMany: {
+          tags: {
+            relationName: "EntityTag",
+            modelKey: "entityId",
+            targetKey: "tagId",
+            handler: new TagHandler(),
+          },
         },
       },
-      manyToMany: {
-        contentTags: {
-          relationName: "EntityContentTag",
-          modelKey: "entityId",
-          targetKey: "contentTagId",
-          handler: new ContentTagHandler(),
-        },
-      },
-    });
+      "slugId",
+    );
+  }
+
+  getSlugId(entry: any) {
+    return entry.nameUid;
   }
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const playbackContents: any[] = [];
+    const assets: any[] = [];
+    const slugId = this.getSlugId(entry);
 
     const fileExists = (inputUrl: string) =>
-      playbackContents.some((content) => content.url === inputUrl);
+      assets.some((content) => content.url === inputUrl);
 
     // Support for wistia id
     if (entry.media?.wistiaId) {
-      playbackContents.push({
+      assets.push({
         wistiaId: entry.media.wistiaId,
+        parentId: slugId,
       });
     }
 
     // Support for vimeo id
     if (entry.media?.vimeoId) {
-      playbackContents.push({
+      assets.push({
         vimeoId: entry.media.vimeoId,
+        parentId: slugId,
       });
     }
 
     // Support for uploaded audio files
     if (entry.media?.file) {
-      playbackContents.push(entry.media.file);
+      assets.push({ ...entry.media.file, parentId: slugId });
     }
 
     // Support for external mp3 or video links
     if (entry.media?.url && !fileExists(entry.media.url)) {
-      playbackContents.push({
+      assets.push({
         url: entry.media.url,
+        parentId: slugId,
       });
     }
 
     // Support for old wistiaId
     if (
       entry.wistiaId &&
-      !playbackContents.some((content) => content.wistiaId === entry.wistiaId)
+      !assets.some((content) => content.wistiaId === entry.wistiaId)
     ) {
-      playbackContents.push({
+      assets.push({
         wistiaId: entry.wistiaId,
+        parentId: slugId,
       });
     }
 
-    const tags = [
+    const contentTags = [
       entry.guestName,
       entry.topic,
       entry.author,
@@ -103,21 +100,20 @@ export class ReplayHandler extends SyncHandler {
     ].filter(Boolean);
 
     // make unique using Set
-    const contentTags = [...new Set(tags)].map((tag) => ({
-      id: toBase64(tag),
+    const tags = [...new Set(contentTags)].map((tag) => ({
+      id: tag,
       name: tag,
     }));
 
     const transformedEntry = {
       ...entry,
-      thumbnail: entry.media?.cover || entry.thumbnail,
-      playbackContents,
-      contentTags,
+      assets,
+      tags,
     };
 
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      transformedEntry,
+      JSON.stringify(transformedEntry, null, 2),
     );
     return transformedEntry;
   }
@@ -125,17 +121,41 @@ export class ReplayHandler extends SyncHandler {
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
-      id: `replay#${entry.id}`,
-      slugId: entry.nameUid,
+      slugId: this.getSlugId(entry),
       title: entry.name,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: EntityType.REPLAY,
-      entityVisibility: entry.retired
+      type: EntityType.REPLAY,
+      visibility: entry.retired
         ? EntityVisibility.PRIVATE
         : entry.unlisted
           ? EntityVisibility.UNLISTED
           : EntityVisibility.PUBLIC,
+      shareContent: entry.shareContent
+        ? toShareContent(entry.shareContent)
+        : null,
+      images: [
+        ...(entry.background
+          ? [toEntityImage(entry.background, EntityImageType.BACKGROUND)]
+          : []),
+        ...(entry.verticalThumbnail
+          ? [toEntityImage(entry.verticalThumbnail, EntityImageType.PORTRAIT)]
+          : []),
+        ...(entry.dashboardThumbnail
+          ? [toEntityImage(entry.dashboardThumbnail, EntityImageType.LANDSCAPE)]
+          : []),
+        ...(entry.thumbnail
+          ? [toEntityImage(entry.thumbnail, EntityImageType.THUMBNAIL)]
+          : []),
+        ...(entry.media?.cover || entry.thumbnail
+          ? [
+              toEntityImage(
+                entry.media?.cover || entry.thumbnail,
+                EntityImageType.THUMBNAIL,
+              ),
+            ]
+          : []),
+      ],
     };
   }
 }

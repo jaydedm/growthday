@@ -7,10 +7,16 @@ import { Relationships } from "./types";
 export class SyncHandler {
   modelName: string;
   relationships: Relationships;
+  primaryKey: string;
 
-  constructor(modelName: string, relationships: Relationships = {}) {
+  constructor(
+    modelName: string,
+    relationships: Relationships = {},
+    primaryKey: string = "id",
+  ) {
     this.modelName = modelName;
     this.relationships = relationships;
+    this.primaryKey = primaryKey;
   }
 
   transformRawEntry(entry: any): any {
@@ -21,12 +27,14 @@ export class SyncHandler {
     return entry;
   }
 
-  async fetch(id: string) {
+  async fetch(primaryKey: string) {
     try {
-      console.log(`[${this.modelName} fetch] Fetching ID:`, id);
-      const response = (await runGraphqlQuery(this.queryForGet, { id }))[
-        `get${this.modelName}`
-      ];
+      console.log(`[${this.modelName} fetch] Fetching ID:`, primaryKey);
+      const response = (
+        await runGraphqlQuery(this.queryForGet, {
+          [this.primaryKey]: primaryKey,
+        })
+      )[`get${this.modelName}`];
       console.log(`[${this.modelName} fetch] Fetched:`, response);
       return response;
     } catch (error) {
@@ -56,7 +64,7 @@ export class SyncHandler {
     const transformedEntry = ignoreTransform
       ? { ...rawEntryInput }
       : { ...this.transform(rawEntry) };
-    const existingEntry = await this.fetch(transformedEntry.id);
+    const existingEntry = await this.fetch(transformedEntry[this.primaryKey]);
     console.log(`[${this.modelName} Starting delete]`, {
       transformedEntry,
       existingEntry,
@@ -65,11 +73,6 @@ export class SyncHandler {
       ignoreTransform,
     });
     try {
-      await this.processHasOneRelations("delete", {
-        existingEntry,
-        rawEntry,
-        transformedEntry,
-      });
       console.log(
         `[${this.modelName} delete] Deleting entry:`,
         transformedEntry,
@@ -77,12 +80,17 @@ export class SyncHandler {
       const response = (
         await runGraphqlQuery(this.queryForDelete, {
           input: {
-            id: transformedEntry.id,
-            _version: existingEntry._version,
+            [this.primaryKey]: transformedEntry[this.primaryKey],
           },
         })
       )[`delete${this.modelName}`];
       console.log(`[${this.modelName} delete] Deleted:`, response);
+      await this.processHasOneRelations("delete", {
+        existingEntry,
+        rawEntry,
+        transformedEntry,
+        response,
+      });
       await this.processHasManyRelations("delete", {
         existingEntry,
         rawEntry,
@@ -110,21 +118,22 @@ export class SyncHandler {
     }: { existingEntry: any; transformedEntry: any },
   ) {
     try {
-      await this.processHasOneRelations("update", {
-        existingEntry,
-        rawEntry,
-        transformedEntry,
-      });
       console.log(
         `[${this.modelName} update] Updating entry:`,
         transformedEntry,
       );
       const response = (
         await runGraphqlQuery(this.queryForUpdate, {
-          input: { ...transformedEntry, _version: existingEntry._version },
+          input: transformedEntry,
         })
       )[`update${this.modelName}`];
       console.log(`[${this.modelName} update] Updated:`, response);
+      await this.processHasOneRelations("update", {
+        existingEntry,
+        rawEntry,
+        transformedEntry,
+        response,
+      });
       await this.processHasManyRelations("update", {
         existingEntry,
         rawEntry,
@@ -146,10 +155,6 @@ export class SyncHandler {
 
   async create(rawEntry: any, { transformedEntry }: { transformedEntry: any }) {
     try {
-      await this.processHasOneRelations("create", {
-        rawEntry,
-        transformedEntry,
-      });
       console.log(
         `[${this.modelName} create] Creating entry:`,
         transformedEntry,
@@ -158,6 +163,11 @@ export class SyncHandler {
         await runGraphqlQuery(this.queryForCreate, { input: transformedEntry })
       )[`create${this.modelName}`];
       console.log(`[${this.modelName} create] Created:`, response);
+      await this.processHasOneRelations("create", {
+        rawEntry,
+        transformedEntry,
+        response,
+      });
       await this.processHasManyRelations("create", {
         rawEntry,
         transformedEntry,
@@ -181,7 +191,7 @@ export class SyncHandler {
       ...this.transform(rawEntry),
       ...extraProps,
     };
-    const existingEntry = await this.fetch(transformedEntry.id);
+    const existingEntry = await this.fetch(transformedEntry[this.primaryKey]);
     console.log(`[${this.modelName} Starting upsert]`, {
       transformedEntry,
       existingEntry,
@@ -207,10 +217,12 @@ export class SyncHandler {
       existingEntry,
       rawEntry,
       transformedEntry,
+      response,
     }: {
       existingEntry?: any;
       rawEntry?: any;
       transformedEntry?: any;
+      response?: any;
     } = {},
   ) {
     if (!Object.keys(this.relationships.hasOne ?? {}).length) {
@@ -222,31 +234,43 @@ export class SyncHandler {
         existingEntry,
         rawEntry,
         transformedEntry,
+        response,
       },
     );
+    const entryId = response[this.primaryKey];
     for (let sourceKey in this.relationships.hasOne) {
-      const { targetKey, handler } = this.relationships.hasOne[sourceKey];
+      const { modelKey, handler } = this.relationships.hasOne[sourceKey];
+
       const relatedRawEntry = rawEntry[sourceKey];
-      const relatedExistingEntryId = existingEntry?.[targetKey];
+      const relatedExistingEntry = (
+        await handler.list({
+          [modelKey]: { eq: entryId },
+        })
+      )[0];
+      const relatedExistingEntryId = relatedExistingEntry?.[handler.primaryKey];
 
       if (method === "delete") {
         if (relatedExistingEntryId) {
           console.log(
             `[${this.modelName} processHasOneRelations ${method}] Deleting related entry, Relationship Key: ${sourceKey}`,
             {
-              targetKey,
+              modelKey,
               relatedRawEntry,
               relatedExistingEntryId,
             },
           );
-          await handler.delete({ id: relatedExistingEntryId }, true);
-          transformedEntry[targetKey] = null;
+          await handler.delete(
+            {
+              [handler.primaryKey]: relatedExistingEntryId,
+            },
+            true,
+          );
         }
         return;
       }
 
       const relatedEntryId = relatedRawEntry
-        ? handler.transform(relatedRawEntry).id
+        ? handler.transform(relatedRawEntry)[handler.primaryKey]
         : undefined;
 
       if (
@@ -258,17 +282,21 @@ export class SyncHandler {
           `[${this.modelName} processHasOneRelations ${method}] Deleting related entry, Relationship Key: ${sourceKey}`,
           relatedExistingEntryId,
         );
-        await handler.delete({ id: relatedExistingEntryId }, true);
-        transformedEntry[targetKey] = null;
+        await handler.delete(
+          {
+            [handler.primaryKey]: relatedExistingEntryId,
+          },
+          true,
+        );
       }
 
       if (relatedRawEntry) {
+        const extraProps = { [modelKey]: entryId };
         console.log(
           `[${this.modelName} processHasOneRelations ${method}] Upserting related entry, Relationship Key: ${sourceKey}`,
-          relatedRawEntry,
+          { relatedRawEntry, extraProps },
         );
-        const relatedEntry = await handler.upsert(relatedRawEntry);
-        transformedEntry[targetKey] = relatedEntry.id;
+        await handler.upsert(relatedRawEntry, extraProps);
       }
     }
   }
@@ -295,7 +323,7 @@ export class SyncHandler {
         response,
       },
     );
-    const entryId = response.id;
+    const entryId = response[this.primaryKey];
 
     const process = async (
       modelKey: string,
@@ -306,7 +334,8 @@ export class SyncHandler {
       }[],
     ) => {
       if (entries?.length) {
-        const relatedExistingEntries = await entries[0].handler.list({
+        const handler = entries[0].handler;
+        const relatedExistingEntries = await handler.list({
           [modelKey]: { eq: entryId },
         });
 
@@ -314,7 +343,7 @@ export class SyncHandler {
           for (let relatedExistingEntry of relatedExistingEntries) {
             console.log(
               `[${this.modelName} processHasManyRelations ${method}] Deleting related entry`,
-              relatedExistingEntry.id,
+              relatedExistingEntry[handler.primaryKey],
               {
                 modelKey,
                 entryId,
@@ -322,8 +351,10 @@ export class SyncHandler {
                 relatedExistingEntry,
               },
             );
-            await entries[0].handler.delete(
-              { id: relatedExistingEntry.id },
+            await handler.delete(
+              {
+                [handler.primaryKey]: relatedExistingEntry[handler.primaryKey],
+              },
               true,
             );
           }
@@ -336,18 +367,18 @@ export class SyncHandler {
               ...all,
               ...keyBy(
                 curr.relatedRawEntries,
-                (item) => curr.handler.transform(item).id,
+                (item) => curr.handler.transform(item)[curr.handler.primaryKey],
               ),
             }),
             {},
           );
           const entriesToDelete = relatedExistingEntries.filter(
-            (entry: any) => !relatedRawEntriesMap[entry.id],
+            (entry: any) => !relatedRawEntriesMap[entry[handler.primaryKey]],
           );
           for (let relatedExistingEntry of entriesToDelete) {
             console.log(
               `[${this.modelName} processHasManyRelations ${method}] Deleting related entry`,
-              relatedExistingEntry.id,
+              relatedExistingEntry[handler.primaryKey],
               {
                 modelKey,
                 entryId,
@@ -359,7 +390,9 @@ export class SyncHandler {
               },
             );
             await entries[0].handler.delete(
-              { id: relatedExistingEntry.id },
+              {
+                [handler.primaryKey]: relatedExistingEntry[handler.primaryKey],
+              },
               true,
             );
           }
@@ -431,7 +464,7 @@ export class SyncHandler {
         response,
       },
     );
-    const entryId = response.id;
+    const entryId = response[this.primaryKey];
     const process = async (
       modelKey: string,
       entries: {
@@ -486,7 +519,7 @@ export class SyncHandler {
               ...all,
               ...keyBy(
                 curr.relatedRawEntries,
-                (item) => curr.handler.transform(item).id,
+                (item) => curr.handler.transform(item)[curr.handler.primaryKey],
               ),
             }),
             {},
@@ -534,11 +567,12 @@ export class SyncHandler {
             const existingRelationshipEntry = relationshipEntries.find(
               (relationshipEntry: any) =>
                 relationshipEntry[modelKey] === entryId &&
-                relationshipEntry[targetKey] === relatedResponse.id,
+                relationshipEntry[targetKey] ===
+                  relatedResponse[handler.primaryKey],
             );
             const relationshipEntry = {
               [modelKey]: entryId,
-              [targetKey]: relatedResponse.id,
+              [targetKey]: relatedResponse[handler.primaryKey],
               ...(existingRelationshipEntry
                 ? { id: existingRelationshipEntry.id }
                 : {}),
@@ -607,18 +641,12 @@ export class SyncHandler {
   }
 
   get queryReturnFields() {
-    return [
-      "id",
-      "_version",
-      ...Object.values(this.relationships.hasOne ?? {}).map(
-        (relationship) => relationship.targetKey,
-      ),
-    ].join("\n");
+    return [this.primaryKey].join("\n");
   }
 
   get queryForGet() {
-    return `query get${this.modelName}($id: ID!) {
-      get${this.modelName}(id: $id) {
+    return `query get${this.modelName}($${this.primaryKey}: ID!) {
+      get${this.modelName}(${this.primaryKey}: $${this.primaryKey}) {
         ${this.queryReturnFields}
       }
     }`;
@@ -666,7 +694,7 @@ export class SyncHandler {
     )}($filter: Model${relationName}FilterInput) {
       list${pluralize(relationName)}(filter: $filter, limit: 1000) {
         items {
-           ${["id", "_version", ...fields].join("\n")}
+           ${["id", ...fields].join("\n")}
         }
       }
     }`;
@@ -676,7 +704,6 @@ export class SyncHandler {
     return `mutation delete${relationName}($input: Delete${relationName}Input!) {
       delete${relationName}(input: $input) {
         id
-        _version
       }
     }`;
   }
@@ -685,7 +712,6 @@ export class SyncHandler {
     return `mutation create${relationName}($input: Create${relationName}Input!) {
       create${relationName}(input: $input) {
         id
-        _version
       }
     }`;
   }
@@ -694,7 +720,6 @@ export class SyncHandler {
     return `mutation update${relationName}($input: Update${relationName}Input!) {
       update${relationName}(input: $input) {
         id
-        _version
       }
     }`;
   }

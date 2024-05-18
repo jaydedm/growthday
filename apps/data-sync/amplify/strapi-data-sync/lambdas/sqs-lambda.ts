@@ -79,7 +79,7 @@ export const handler: SQSHandler = async (event) => {
     }
     if (data) {
       try {
-        console.log("Syncing to Strapi", data);
+        console.log("Syncing to Strapi");
         await syncToStrapi(data);
         console.log("Sync complete", data);
       } catch (error) {

@@ -19,7 +19,10 @@ export async function runGraphqlQuery(
   variables: Record<string, any> = {},
 ) {
   const requestBody = { query, variables };
-  console.log("Preparing to run GraphQL query", { query, variables });
+  console.log(
+    "Preparing to run GraphQL query",
+    JSON.stringify({ query, variables }, null, 2),
+  );
 
   const signedRequest = await sigv4.sign({
     method: "POST",

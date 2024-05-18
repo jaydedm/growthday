@@ -2,67 +2,71 @@ import {
   CreateEntityInput,
   EntityType,
   EntityVisibility,
-  ImageType,
+  EntityImageType,
 } from "../../../__generated__/graphql";
 import { toMarkdown } from "../../utils/markdown";
+import { toEntityImage } from "../custom-types/entity-image";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
-import { ImageHandler } from "./image";
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
-    super("Entity", {
-      hasMany: {
-        background: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.BACKGROUND),
-        },
-        thumbnail: {
-          modelKey: "entityImagesId",
-          handler: new ImageHandler(ImageType.THUMBNAIL),
-        },
-        playbackContents: {
-          modelKey: "entityId",
-          handler: new AssetHandler(),
-        },
-        worksheets: {
-          modelKey: "entityId",
-          handler: new AssetHandler(),
+    super(
+      "Entity",
+      {
+        hasMany: {
+          assets: {
+            modelKey: "entityId",
+            handler: new AssetHandler(),
+          },
+          worksheets: {
+            modelKey: "entityId",
+            handler: new AssetHandler(),
+          },
         },
       },
-    });
+      "slugId",
+    );
+  }
+
+  getSlugId(entry: any) {
+    return entry.titleUid;
   }
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const playbackContents: any[] = [];
+    const assets: any[] = [];
+    const slugId = this.getSlugId(entry);
 
     const fileExists = (inputUrl: string) =>
-      playbackContents.some((content) => content.url === inputUrl);
+      assets.some((content) => content.url === inputUrl);
 
     // Support for wistia id
     if (entry.media?.wistiaId) {
-      playbackContents.push({
+      assets.push({
         wistiaId: entry.media.wistiaId,
+        parentId: slugId,
       });
     }
 
     // Support for vimeo id
     if (entry.media?.vimeoId) {
-      playbackContents.push({
+      assets.push({
         vimeoId: entry.media.vimeoId,
+        parentId: slugId,
       });
     }
 
     // Support for uploaded audio files
     if (entry.media?.file) {
-      playbackContents.push(entry.media.file);
+      assets.push({ ...entry.media.file, parentId: slugId });
     }
 
     // Support for external mp3 or video links
     if (entry.media?.url && !fileExists(entry.media.url)) {
-      playbackContents.push({
+      assets.push({
         url: entry.media.url,
+        parentId: slugId,
       });
     }
 
@@ -70,24 +74,28 @@ export class CourseLessonHandler extends SyncHandler {
     if (entry.audioContents?.length) {
       entry.audioContents.forEach((audioContent: any) => {
         if (!fileExists(audioContent.url)) {
-          playbackContents.push(audioContent);
+          assets.push({ ...audioContent, parentId: slugId });
         }
       });
     }
 
     // Support for old mp3Content
     if (entry.mp3Content && !fileExists(entry.mp3Content.url)) {
-      playbackContents.push(entry.mp3Content);
+      assets.push({ ...entry.mp3Content, parentId: slugId });
     }
 
     // Support for old mp3Link
     if (entry.mp3Link && !fileExists(entry.mp3Link)) {
-      playbackContents.push({
+      assets.push({
         url: entry.mp3Link,
+        parentId: slugId,
       });
     }
 
-    const worksheets: any[] = [...(entry.worksheets || [])];
+    const worksheets: any[] = [...(entry.worksheets || [])].map((sheet) => ({
+      ...sheet,
+      parentId: slugId,
+    }));
 
     // Backward compatibility
     if (
@@ -96,19 +104,18 @@ export class CourseLessonHandler extends SyncHandler {
         (worksheet) => worksheet.url === entry.worksheetContents.url,
       )
     ) {
-      worksheets.push(entry.worksheetContents);
+      worksheets.push({ ...entry.worksheetContents, parentId: slugId });
     }
 
     const transformedEntry = {
       ...entry,
-      thumbnail: entry.media?.cover,
-      playbackContents,
+      assets,
       worksheets,
     };
 
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      transformedEntry,
+      JSON.stringify(transformedEntry, null, 2),
     );
     return transformedEntry;
   }
@@ -116,13 +123,26 @@ export class CourseLessonHandler extends SyncHandler {
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
-      id: `course_lesson#${entry.id}`,
-      slugId: entry.titleUid,
+      slugId: this.getSlugId(entry),
+      rootSlugId: entry.rootSlugId,
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: EntityType.COURSE_LESSON,
-      entityVisibility: EntityVisibility.PUBLIC,
+      type: EntityType.COURSE_LESSON,
+      visibility: EntityVisibility.PUBLIC,
+      images: [
+        ...(entry.background
+          ? [toEntityImage(entry.background, EntityImageType.BACKGROUND)]
+          : []),
+        ...(entry.media?.cover || entry.thumbnail
+          ? [
+              toEntityImage(
+                entry.media?.cover || entry.thumbnail,
+                EntityImageType.THUMBNAIL,
+              ),
+            ]
+          : []),
+      ],
     };
   }
 }

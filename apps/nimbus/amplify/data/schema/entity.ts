@@ -21,7 +21,7 @@ export const entitySchema = a.schema({
   EntityImage: a.customType({
     height: a.integer(),
     width: a.integer(),
-    imageType: a.ref("EntityImageType").required(),
+    type: a.ref("EntityImageType").required(),
     url: a.url().required(),
   }),
   EntityShareContent: a.customType({
@@ -32,7 +32,7 @@ export const entitySchema = a.schema({
   Entity: a
     .model({
       slugId: a.id().required(),
-      entityType: a.ref("EntityType").required(),
+      type: a.ref("EntityType").required(),
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
@@ -46,7 +46,7 @@ export const entitySchema = a.schema({
       // ID of the root entity of a CourseLesson and Chapter
       rootSlugId: a.id(),
       children: a.hasOne("EntityRelations", "childId"),
-      parentId: a.id().required(),
+      parentId: a.id(),
       parent: a.belongsTo("EntityRelations", "parentId"),
     })
     .identifier(["slugId"])
@@ -59,7 +59,6 @@ export const entitySchema = a.schema({
   EntityRelations: a
     .model({
       childId: a.id().required(),
-      parentId: a.id().required(),
       entity: a.belongsTo("Entity", "childId"),
       entities: a.hasMany("Entity", "parentId"),
     })

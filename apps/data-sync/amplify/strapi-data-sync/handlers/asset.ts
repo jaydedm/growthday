@@ -1,10 +1,11 @@
-import { v4 as uuidV4 } from "uuid";
+import { v5 as uuidV5 } from "uuid";
 import path from "path";
 import { AssetType, CreateAssetInput } from "../../../__generated__/graphql";
 import {
   getAssetTypeFromType,
   getAssetTypeFromUrl,
 } from "../../utils/get-asset-type";
+import { UUID_NAMESPACE } from "../../utils/uuid-namespace";
 import { SyncHandler } from "../sync-handler";
 
 export class AssetHandler extends SyncHandler {
@@ -30,7 +31,7 @@ export class AssetHandler extends SyncHandler {
       entryType = entry.file?.mime || entry.file?.type;
     }
 
-    const assetType = (
+    const type = (
       entryType
         ? getAssetTypeFromType(entryType.toLowerCase())
         : getAssetTypeFromUrl(locator).assetType
@@ -40,10 +41,10 @@ export class AssetHandler extends SyncHandler {
     const title = entry.title || entry.name || fileName || "";
 
     return {
-      id: uuidV4(),
+      id: uuidV5(entry.parentId + locator + type, UUID_NAMESPACE),
       locator,
       title,
-      assetType,
+      type,
     };
   }
 }

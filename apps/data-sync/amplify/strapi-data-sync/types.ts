@@ -28,7 +28,7 @@ export type StrapiEventData = {
 
 export type HasOneRelationship = {
   [sourceKey: string]: {
-    targetKey: string;
+    modelKey: string;
     handler: SyncHandler;
   };
 };
