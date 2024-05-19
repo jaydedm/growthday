@@ -5,19 +5,21 @@ import { entitySchema } from "./schema/entity";
 import { journalSchema } from "./schema/journal";
 // import { lifescoreSchema } from "./schema/lifescore";
 import { noteSchema } from "./schema/note";
+import { playbackMediaSchema } from "./schema/playback-media";
 import { recentPlayedSchema } from "./schema/recently-played";
 import { userSchema } from "./schema/user";
 
-const schema = a.combine([
-  assetSchema,
-  commentSchema,
-  entitySchema,
-  journalSchema,
-  // lifescoreSchema,
-  noteSchema,
-  recentPlayedSchema,
-  userSchema,
-]);
+const schema = a.schema({
+  ...assetSchema,
+  ...commentSchema,
+  ...entitySchema,
+  ...journalSchema,
+  // ...lifescoreSchema,
+  ...noteSchema,
+  ...playbackMediaSchema,
+  ...recentPlayedSchema,
+  ...userSchema,
+});
 
 export type Schema = ClientSchema<typeof schema>;
 

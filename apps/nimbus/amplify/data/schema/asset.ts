@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const assetSchema = a.schema({
+export const assetSchema = {
   AssetType: a.enum([
     "AUDIO_URL",
     "PDF_URL",
@@ -24,4 +24,4 @@ export const assetSchema = a.schema({
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
-});
+};

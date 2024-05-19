@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const userSchema = a.schema({
+export const userSchema = {
   SocialMediaLinks: a.customType({
     twitter: a.url(),
     linkedin: a.url(),
@@ -62,4 +62,4 @@ export const userSchema = a.schema({
       allow.group("content"),
       allow.owner(),
     ]),
-});
+};

@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const lifescoreSchema = a.schema({
+export const lifescoreSchema = {
   DailyLifescore: a
     .model({
       clarityScore: a.integer().required(),
@@ -59,4 +59,4 @@ export const lifescoreSchema = a.schema({
     })
     .secondaryIndexes((index) => [index("owner").sortKeys(["createdAt"])])
     .authorization((allow) => [allow.owner()]),
-});
+};

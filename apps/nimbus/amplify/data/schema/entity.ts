@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const entitySchema = a.schema({
+export const entitySchema = {
   EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
   EntityType: a.enum([
     "DAILYFIRE",
@@ -121,4 +121,4 @@ export const entitySchema = a.schema({
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
-});
+};

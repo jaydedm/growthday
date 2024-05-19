@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const journalSchema = a.schema({
+export const journalSchema = {
   JournalType: a.enum([
     "MORNING_MINDSET",
     "EVENING_REVIEW",
@@ -27,4 +27,4 @@ export const journalSchema = a.schema({
     })
     .secondaryIndexes((index) => [index("owner").sortKeys(["datetime"])])
     .authorization((allow) => [allow.owner()]),
-});
+};

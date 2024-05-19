@@ -1,0 +1,21 @@
+import type { Schema } from "../../../data/resource";
+import { getVimeoMedia } from "./vimeo";
+import { getWistiaMedia } from "./wistia";
+import { getYoutubeMedia } from "./youtube";
+
+export const handler: Schema["playbackMedia"]["functionHandler"] = async (
+  event,
+) => {
+  const { type, locator } = event.arguments ?? {};
+
+  switch (type) {
+    case "VIMEO_ID":
+      return getVimeoMedia(event.arguments);
+    case "WISTIA_ID":
+      return getWistiaMedia(event.arguments);
+    case "YOUTUBE_ID":
+      return getYoutubeMedia(event.arguments);
+    default:
+      return { src: locator };
+  }
+};

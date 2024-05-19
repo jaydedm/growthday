@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const commentSchema = a.schema({
+export const commentSchema = {
   CommentVisibility: a.enum(["VISIBLE", "HIDDEN"]),
   Comment: a
     .model({
@@ -42,4 +42,4 @@ export const commentSchema = a.schema({
       allow.group("content"),
       allow.owner(),
     ]),
-});
+};

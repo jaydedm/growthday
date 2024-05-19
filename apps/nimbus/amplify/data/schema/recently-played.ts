@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const recentPlayedSchema = a.schema({
+export const recentPlayedSchema = {
   RecentlyPlayedChild: a.customType({
     lastPlayedAt: a.datetime().required(),
     playbackPercentage: a.float().required(),
@@ -11,7 +11,7 @@ export const recentPlayedSchema = a.schema({
       lastPlayedAt: a.datetime().required(),
       playbackPercentage: a.float().required(),
       children: a.ref("RecentlyPlayedChild").array(),
-      entityType: a.string().required(),
+      entityType: a.ref("EntityType").required(),
       entityId: a.id().required(),
       owner: a
         .string()
@@ -20,4 +20,4 @@ export const recentPlayedSchema = a.schema({
     .identifier(["entityId"])
     .secondaryIndexes((index) => [index("owner").sortKeys(["lastPlayedAt"])])
     .authorization((allow) => [allow.owner()]),
-});
+};

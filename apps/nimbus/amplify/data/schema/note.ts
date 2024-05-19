@@ -1,12 +1,12 @@
 import { a } from "@aws-amplify/backend";
 
-export const noteSchema = a.schema({
+export const noteSchema = {
   Note: a
     .model({
       content: a.string().required(),
       pinned: a.boolean().required().default(false),
       entityPosition: a.integer(),
-      entityType: a.string().required(),
+      entityType: a.ref("EntityType").required(),
       entityId: a.id().required(),
       owner: a
         .string()
@@ -16,4 +16,4 @@ export const noteSchema = a.schema({
       index("entityId").sortKeys(["entityPosition"]),
     ])
     .authorization((allow) => [allow.owner()]),
-});
+};
