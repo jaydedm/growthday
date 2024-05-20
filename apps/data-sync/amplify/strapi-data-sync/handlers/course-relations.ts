@@ -1,4 +1,4 @@
-import { CreateEntityRelationsInput } from "../../../__generated__/graphql";
+import { CreateEntityRelationsInput } from "../../__generated__/API";
 import { UUID_NAMESPACE } from "../../utils/uuid-namespace";
 import { SyncHandler } from "../sync-handler";
 import { CourseChapterHandler } from "./course-chapter";

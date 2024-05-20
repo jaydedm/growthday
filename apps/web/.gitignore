@@ -81,4 +81,4 @@ src/API.ts
 # src/models
 *amplifyconfiguration*
 
-src/ui-components/
+src/__generated__

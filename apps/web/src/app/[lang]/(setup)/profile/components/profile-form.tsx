@@ -3,7 +3,7 @@
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { generateClient } from '@aws-amplify/api';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
@@ -25,10 +25,8 @@ import * as yup from 'yup';
 type ProfileFormInput = {
   name: string;
   password: string;
-  phone_number: string;
+  phoneNumber: string;
 };
-
-const client = generateClient({ authMode: 'userPool' });
 
 function validationSchemaResolver(i18n: I18n) {
   // @ts-ignore
@@ -41,7 +39,7 @@ function validationSchemaResolver(i18n: I18n) {
         /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
         i18n.t('validations.invalid-password')
       ),
-    phone_number: yup
+    phoneNumber: yup
       .string()
       .required(i18n.t('validations.required'))
       .phone(i18n.t('validations.invalid-phone-number')),
@@ -54,12 +52,13 @@ type ProfileFormProps = {
 };
 
 export function ProfileForm({ userAttributes }: ProfileFormProps) {
+  const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
   const router = useRouter();
   const formContext = useForm<ProfileFormInput>({
     defaultValues: {
       name: userAttributes?.name ?? '',
-      phone_number: userAttributes?.phone_number ?? '',
+      phoneNumber: userAttributes?.phone_number ?? '',
       password: '',
     },
     resolver: validationSchemaResolver(i18n),
@@ -72,20 +71,15 @@ export function ProfileForm({ userAttributes }: ProfileFormProps) {
         type: 'BUTTON',
       });
       snackbarStore.set.close();
-      await client.graphql({
-        query: `
-          mutation UpdateCognitoUser($input: UpdateCognitoUserInput!) {
-            updateCognitoUser(input: $input)
-          }
-        `,
-        variables: {
-          input: {
-            phone_number: data.phone_number,
-            name: data.name,
-            password: data.password,
-          },
-        },
-      });
+      const { data: response } =
+        await graphqlClient.mutations.updateCognitoUser({
+          phoneNumber: data.phoneNumber,
+          name: data.name,
+          password: data.password,
+        });
+      if (!response) {
+        throw new Error(i18n.t('auth-errors.profile-complete-error'));
+      }
       router.push('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({
@@ -123,7 +117,7 @@ export function ProfileForm({ userAttributes }: ProfileFormProps) {
               data-testid="phone-number-input"
               id="phone-number-input"
               placeholder={i18n.t('setup.phone-number-placeholder')}
-              name="phone_number"
+              name="phoneNumber"
             />
             <LoadingButton
               loading={formContext.formState.isSubmitting}

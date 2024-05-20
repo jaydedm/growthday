@@ -1,6 +1,6 @@
 'use client';
 
-import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
+import { generatePassword } from '../../utils/generate-password';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';

@@ -1,4 +1,4 @@
-import { JournalType } from '@/API';
+import { JournalType } from '@/__generated__/API';
 import { EveningReviewIcon } from '@/assets/icons/journal/evening-review';
 import { GrowthPromptsIcon } from '@/assets/icons/journal/growth-prompts';
 import { MonthlyReviewIcon } from '@/assets/icons/journal/monthly-review';
@@ -19,13 +19,13 @@ export type JournalPrompt = {
 
 export const journalPrompts: JournalPrompt[] = [
   {
-    id: JournalType.Custom,
+    id: JournalType.CUSTOM,
     icon: CustomIcon,
     title: msg({ id: 'journal.custom.title', message: 'Custom' }),
     isHidden: true,
   },
   {
-    id: JournalType.MorningMindset,
+    id: JournalType.MORNING_MINDSET,
     icon: MorningMindsetIcon,
     title: msg({
       id: 'journal.morningMindset.title',
@@ -33,7 +33,7 @@ export const journalPrompts: JournalPrompt[] = [
     }),
   },
   {
-    id: JournalType.EveningReview,
+    id: JournalType.EVENING_REVIEW,
     icon: EveningReviewIcon,
     title: msg({
       id: 'journal.eveningReview.title',
@@ -41,7 +41,7 @@ export const journalPrompts: JournalPrompt[] = [
     }),
   },
   {
-    id: JournalType.GrowthPrompt,
+    id: JournalType.GROWTH_PROMPT,
     icon: GrowthPromptsIcon,
     title: msg({
       id: 'journal.growthPrompts.title',
@@ -49,12 +49,12 @@ export const journalPrompts: JournalPrompt[] = [
     }),
   },
   {
-    id: JournalType.WeeklyReview,
+    id: JournalType.WEEKLY_REVIEW,
     icon: WeeklyReviewIcon,
     title: msg({ id: 'journal.weeklyReview.title', message: 'Weekly Review' }),
   },
   {
-    id: JournalType.MonthlyReview,
+    id: JournalType.MONTHLY_REVIEW,
     icon: MonthlyReviewIcon,
     title: msg({
       id: 'journal.monthlyReview.title',
@@ -65,7 +65,7 @@ export const journalPrompts: JournalPrompt[] = [
 
 export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
   {
-    [JournalType.MorningMindset]: [
+    [JournalType.MORNING_MINDSET]: [
       msg({
         id: 'journal.morningMindset.prompt1',
         message: `One thing I can get excited about today is ...`,
@@ -107,7 +107,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
         message: `I would know that today was a great success if at the end of the day I did, said, or felt ...`,
       }),
     ],
-    [JournalType.EveningReview]: [
+    [JournalType.EVENING_REVIEW]: [
       msg({
         id: 'journal.eveningReview.prompt1',
         message: `A moment that I really appreciated today was ...`,
@@ -133,7 +133,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
         message: `If I was my own high performance coach, I would tell myself this today ...`,
       }),
     ],
-    [JournalType.GrowthPrompt]: [
+    [JournalType.GROWTH_PROMPT]: [
       msg({
         id: 'journal.growthPrompts.prompt1',
         message: `What are your intentions for today? What received most of your focus?`,
@@ -443,7 +443,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
         message: `A productivity goal that have right now is to ... One way that I can set up my environment to be more motivating and to help me achieve my goals is to . . .`,
       }),
     ],
-    [JournalType.WeeklyReview]: [
+    [JournalType.WEEKLY_REVIEW]: [
       msg({
         id: 'journal.weeklyReview.prompt1',
         message: `3 great things that happened to me last week were ...`,
@@ -465,7 +465,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
         message: `One decision that I could have made last week to make my life better or to move ahead faster would have been ...`,
       }),
     ],
-    [JournalType.MonthlyReview]: [
+    [JournalType.MONTHLY_REVIEW]: [
       msg({
         id: 'journal.monthlyReview.prompt1',
         message: `3 great things that I made happen this past month were ...`,
@@ -495,7 +495,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
         message: `The biggest decision I made this past month that I need to stick to was ...`,
       }),
     ],
-    [JournalType.Custom]: [
+    [JournalType.CUSTOM]: [
       msg({
         id: 'journal.custom.prompt1',
         message: ``,

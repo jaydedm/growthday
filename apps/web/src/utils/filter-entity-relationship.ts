@@ -1,6 +1,9 @@
-import { EntityType } from '@/API';
+import { EntityType } from '@/__generated__/API';
 import compact from 'lodash-es/compact';
-import { GetEntityItem, GetEntityParentItem } from '../types';
+import {
+  GetEntityItem,
+  GetEntityParentItem,
+} from '@/app/[lang]/(shell)/learn/types';
 
 type EntityRelationshipFilter = {
   entityType?: EntityType;

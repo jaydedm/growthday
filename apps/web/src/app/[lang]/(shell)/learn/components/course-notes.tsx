@@ -9,10 +9,18 @@ import Box from '@mui/material/Box';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { NoteEditor } from './note-editor';
 import { GetEntityParentItem } from '../types';
-import { EntityType, Note, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+import {
+  EntityType,
+  Note,
+  SearchableNoteSortableFields,
+  SearchableSortDirection,
+} from '@/__generated__/API';
 import { createQueryKey } from '@/utils/create-query-key';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { ListAllNotes, ListAllNotesQueryVariables } from '../../notes/graphql/list-all-notes.generated';
+import {
+  ListAllNotes,
+  ListAllNotesQueryVariables,
+} from '../../notes/graphql/list-all-notes.generated';
 
 export type CourseNotesProps = {
   entityId: string;
@@ -25,16 +33,15 @@ export default function CourseNotes({
   entityId,
   entityType,
   parentReferenceId,
-  course
+  course,
 }: CourseNotesProps) {
-
   const variables: ListAllNotesQueryVariables = {
     limit: 20,
     filter: {
       _deleted: {
         ne: true,
       },
-      parentReferenceId: { eq: parentReferenceId }
+      parentReferenceId: { eq: parentReferenceId },
     },
     sort: [
       {
@@ -64,11 +71,11 @@ export default function CourseNotes({
       }
       return response.data;
     },
-    select: (data) => compact(data.notes?.items)
+    select: (data) => compact(data.notes?.items),
   });
 
   const courseLevelLessons = course?.children?.items
-    .filter((entity) => entity?.entityType === EntityType.CourseLesson)
+    .filter((entity) => entity?.entityType === EntityType.COURSE_LESSON)
     .sort((a, b) => a!.order - b!.order)
     .map((entity) => {
       const entityNotes = notes?.filter((note) => note.entityId === entity!.id);
@@ -76,14 +83,16 @@ export default function CourseNotes({
     });
 
   const chapters = course?.children?.items
-    .filter((entity) => entity?.entityType === EntityType.CourseChapter)
+    .filter((entity) => entity?.entityType === EntityType.COURSE_CHAPTER)
     .sort((a, b) => a!.order - b!.order)
     .map((chapter) => {
       const lessons = chapter?.children?.items
-        .filter((entity) => entity?.entityType === EntityType.CourseLesson)
+        .filter((entity) => entity?.entityType === EntityType.COURSE_LESSON)
         .sort((a, b) => a!.order - b!.order)
         .map((entity) => {
-          const entityNotes = notes?.filter((note) => note.entityId === entity!.id);
+          const entityNotes = notes?.filter(
+            (note) => note.entityId === entity!.id
+          );
           return { ...entity, notes: entityNotes };
         });
       chapter!.children!.items = lessons as any[];
@@ -106,18 +115,16 @@ export default function CourseNotes({
             parentReferenceId={parentReferenceId}
             mode="view"
           />
-        )
-      })
+        );
+      });
       return (
         <Accordion key={lesson.id}>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             {lesson!.title}
           </AccordionSummary>
-          <AccordionDetails>
-            {noteElements}
-          </AccordionDetails>
+          <AccordionDetails>{noteElements}</AccordionDetails>
         </Accordion>
-      )
+      );
     });
 
   const chapterElements = (chapters ?? [])
@@ -145,18 +152,16 @@ export default function CourseNotes({
                 parentReferenceId={parentReferenceId}
                 mode="view"
               />
-            )
-          })
+            );
+          });
           return (
             <Accordion key={lesson!.id}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                 {lesson!.title}
               </AccordionSummary>
-              <AccordionDetails>
-                {noteElements}
-              </AccordionDetails>
+              <AccordionDetails>{noteElements}</AccordionDetails>
             </Accordion>
-          )
+          );
         });
       return (
         <Box key={chapter!.id} sx={{ mt: 2 }}>

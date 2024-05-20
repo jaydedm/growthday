@@ -4,7 +4,7 @@ import {
   EntityType,
   SearchableEntitySortableFields,
   SearchableSortDirection,
-} from '@/API';
+} from '@/__generated__/API';
 import {
   SearchEntityQueryVariables,
   SearchEntity,
@@ -57,11 +57,11 @@ export default async function Home() {
   const [dailyfireQuery, featuredVideoQuery] = await Promise.all([
     fetchGraphqlQuery(
       SearchEntity,
-      createVariables(endOfDayTime, EntityType.Dailyfire)
+      createVariables(endOfDayTime, EntityType.DAILYFIRE)
     ),
     fetchGraphqlQuery(
       SearchEntity,
-      createVariables(endOfDayTime, EntityType.FeaturedVideo)
+      createVariables(endOfDayTime, EntityType.FEATURED_VIDEO)
     ),
   ]);
 

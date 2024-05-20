@@ -24,13 +24,31 @@ import 'react-quill/dist/quill.snow.css';
 import sanitizeHtml from 'sanitize-html';
 import { Markdown } from '@/components/markdown';
 import { authStore } from '@/stores/auth-store';
-import { Note, EntityType, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+import {
+  Note,
+  EntityType,
+  SearchableNoteSortableFields,
+  SearchableSortDirection,
+} from '@/__generated__/API';
 
-import { CreateNote, CreateNoteMutationVariables } from '../graphql/mutations/create-note.generated';
-import { UpdateNote, UpdateNoteMutationVariables } from '../graphql/mutations/update-note.generated';
-import { DeleteNote, DeleteNoteMutationVariables } from '../graphql/mutations/delete-note.generated';
+import {
+  CreateNote,
+  CreateNoteMutationVariables,
+} from '../graphql/mutations/create-note.generated';
+import {
+  UpdateNote,
+  UpdateNoteMutationVariables,
+} from '../graphql/mutations/update-note.generated';
+import {
+  DeleteNote,
+  DeleteNoteMutationVariables,
+} from '../graphql/mutations/delete-note.generated';
 
-import { ListAllNotes, ListAllNotesQueryVariables, ListAllNotesQuery } from '../../notes/graphql/list-all-notes.generated';
+import {
+  ListAllNotes,
+  ListAllNotesQueryVariables,
+  ListAllNotesQuery,
+} from '../../notes/graphql/list-all-notes.generated';
 
 export type NoteEditorProps = {
   entityId: string;
@@ -74,7 +92,7 @@ export function NoteEditor({
       _deleted: {
         ne: true,
       },
-      parentReferenceId: { eq: parentReferenceId || entityId }
+      parentReferenceId: { eq: parentReferenceId || entityId },
     },
     sort: [
       {
@@ -88,7 +106,6 @@ export function NoteEditor({
     ],
   };
   const queryKey = createQueryKey(query, variables);
-
 
   const { mutateAsync: createNoteMutation } = useMutation({
     mutationFn: async (variables: CreateNoteMutationVariables) => {
@@ -110,7 +127,8 @@ export function NoteEditor({
     },
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey });
-      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+      const previousNotes =
+        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
 
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
         produce(old ?? {}, (draft) => {
@@ -165,7 +183,8 @@ export function NoteEditor({
     },
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey });
-      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+      const previousNotes =
+        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
 
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
         produce(old ?? {}, (draft) => {
@@ -192,7 +211,7 @@ export function NoteEditor({
     mutationFn: async (variables: DeleteNoteMutationVariables) => {
       const response = await graphqlClient.graphql({
         query: DeleteNote,
-        variables
+        variables,
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -201,7 +220,8 @@ export function NoteEditor({
     },
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey });
-      const previousNotes = queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+      const previousNotes =
+        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
 
       queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) =>
         produce(old ?? {}, (draft) => {
@@ -350,7 +370,11 @@ export function NoteEditor({
               editorRef.current?.unprivilegedEditor?.getHTML() !==
                 editorContentDefault && (
                 <Button
-                  id={note ? 'note-editor-update-note-button' : 'note-editor-save-note-button'}
+                  id={
+                    note
+                      ? 'note-editor-update-note-button'
+                      : 'note-editor-save-note-button'
+                  }
                   variant="contained"
                   size="small"
                   onClick={note ? updateNote : saveNewNote}
@@ -456,7 +480,11 @@ export function NoteEditor({
             >
               <Trans id="note-editor.edit">Edit</Trans>
             </MenuItem>
-            <MenuItem id="note-editor-delete-note-button" onClick={deleteNote} disabled={!user}>
+            <MenuItem
+              id="note-editor-delete-note-button"
+              onClick={deleteNote}
+              disabled={!user}
+            >
               <Trans id="note-editor.delete">Delete</Trans>
             </MenuItem>
           </Menu>

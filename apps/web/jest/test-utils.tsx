@@ -14,9 +14,9 @@ import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/s
 import { getQueryClient } from '@/utils/react-query-client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Amplify } from 'aws-amplify';
-import config from '@/amplifyconfiguration.json';
+import outputs from '@/__generated__/amplify_outputs.json';
 
-Amplify.configure(config, { ssr: true });
+Amplify.configure(outputs, { ssr: true });
 
 type CatalogDictionary = {
   [key: string]: string | CatalogDictionary;
@@ -25,7 +25,7 @@ type CatalogDictionary = {
 const mockAnalytics = jest.fn();
 mockAnalytics.mockReturnValue({
   track: jest.fn(),
-  page: jest.fn()
+  page: jest.fn(),
 });
 (global as any).analytics = mockAnalytics as any;
 analytics = window.analytics = mockAnalytics as any;
@@ -51,9 +51,7 @@ function render(
     return (
       <I18nProvider {...setupI18nProps}>
         <QueryClientProvider client={queryClient}>
-          <CssVarsProvider theme={theme}>
-            {children}
-          </CssVarsProvider>
+          <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
         </QueryClientProvider>
       </I18nProvider>
     );

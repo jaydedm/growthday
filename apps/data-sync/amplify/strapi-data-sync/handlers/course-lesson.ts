@@ -3,7 +3,7 @@ import {
   EntityType,
   EntityVisibility,
   EntityImageType,
-} from "../../../__generated__/graphql";
+} from "../../__generated__/API";
 import { toMarkdown } from "../../utils/markdown";
 import { toEntityImage } from "../custom-types/entity-image";
 import { SyncHandler } from "../sync-handler";

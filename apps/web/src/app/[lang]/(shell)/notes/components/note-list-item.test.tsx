@@ -1,7 +1,7 @@
 import { render, screen, act, fireEvent } from '@/jest/test-utils';
 import { NoteListItem } from './note-list-item';
 import { RudderAnalytics } from '@rudderstack/analytics-js';
-import { EntityType, Note } from '@/API';
+import { EntityType, Note } from '@/__generated__/API';
 import { QueryKey } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import userEvent from '@testing-library/user-event';
@@ -18,9 +18,10 @@ jest.mock('@/utils/amplify-utils-client', () => {
 });
 
 jest.mock('usehooks-ts', () => ({
-  useDebounceCallback: jest.fn().mockReturnValue({ flush: jest.fn().mockReturnValue(null) })
+  useDebounceCallback: jest
+    .fn()
+    .mockReturnValue({ flush: jest.fn().mockReturnValue(null) }),
 }));
-
 
 describe('Note List', () => {
   let trackMock: jest.Mock;
@@ -32,14 +33,14 @@ describe('Note List', () => {
     mockIntersectionObserver.mockReturnValue({
       observe: () => null,
       unobserve: () => null,
-      disconnect: () => null
+      disconnect: () => null,
     });
     window.IntersectionObserver = mockIntersectionObserver;
 
     trackMock = jest.fn();
     window.analytics = new RudderAnalytics();
     window.analytics.track = trackMock;
-    
+
     const note: Note = {
       id: '1',
       _version: 1,
@@ -47,22 +48,22 @@ describe('Note List', () => {
       _lastChangedAt: '',
       createdAt: '',
       updatedAt: '',
-      entityType: EntityType.CourseLesson
+      entityType: EntityType.COURSE_LESSON,
     };
 
     const queryKey: QueryKey = ['notes', {}];
 
     await act(async () => {
-      render(<NoteListItem note={note} queryKey={queryKey}/>, {
+      render(<NoteListItem note={note} queryKey={queryKey} />, {
         catalog: {
-          'notes': {
-            'course': 'Course',
+          notes: {
+            course: 'Course',
             'course-chapter': 'Course Chapter',
             'course-lesson': 'Course Lesson',
             'daily-fire': 'Daily Fire',
             'featured-video': 'Featured Video',
-            'replay': 'Replay'
-          }
+            replay: 'Replay',
+          },
         },
       });
     });
@@ -99,8 +100,10 @@ describe('Note List', () => {
     const noteContent = await screen.findByText('Foo Bar Baz');
     expect(noteContent).toBeVisible();
     const quillContainer = await screen.findByTestId('react-quill-container');
-    userEvent.type(quillContainer.querySelector(".ql-editor")!, "Hello, World!");
+    userEvent.type(
+      quillContainer.querySelector('.ql-editor')!,
+      'Hello, World!'
+    );
     expect(useDebounceCallback).toHaveBeenCalledTimes(1);
   });
-
 });

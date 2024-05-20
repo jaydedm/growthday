@@ -3,7 +3,7 @@ import {
   CreateEntityInput,
   EntityType,
   EntityVisibility,
-} from "../../../__generated__/graphql";
+} from "../../__generated__/API";
 import { toMarkdown } from "../../utils/markdown";
 import { UUID_NAMESPACE } from "../../utils/uuid-namespace";
 import { toShareContent } from "../custom-types/share-content";

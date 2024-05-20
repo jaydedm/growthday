@@ -1,7 +1,4 @@
-import {
-  EntityImageInput,
-  EntityImageType,
-} from "../../../__generated__/graphql";
+import { EntityImageInput, EntityImageType } from "../../__generated__/API";
 
 export function toEntityImage(
   input: any,

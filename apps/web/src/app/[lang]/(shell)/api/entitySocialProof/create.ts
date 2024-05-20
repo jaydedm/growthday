@@ -6,7 +6,7 @@ import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-soci
 import { authStore } from '@/stores/auth-store';
 import { entitySocialProofQueryKey } from './read';
 import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
-import { EntityLikeMutation } from '@/API';
+import { EntityLikeMutation } from '@/__generated__/API';
 
 export const useCreateEntitySocialProofLikeMutation = () => {
   const queryClient = useQueryClient();

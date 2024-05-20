@@ -11,10 +11,11 @@ import * as sqs from "aws-cdk-lib/aws-sqs";
 import * as constructs from "constructs";
 import * as url from "node:url";
 import { getBackendIdentifier } from "../utils/get-backend-identifier";
+import amplifyOutput from "../__generated__/amplify_outputs.json";
+
+const APPSYNC_ENDPOINT = amplifyOutput.data.url;
 
 const {
-  NIMBUS_APPSYNC_API_ID = "",
-  NIMBUS_APPSYNC_ENDPOINT = "",
   STRAPI_URL = "",
   STRAPI_API_KEY = "",
   UUID_NAMESPACE = "e31b2530-812b-4e04-a3bd-a089bde1de95",
@@ -123,7 +124,7 @@ export class StrapiDataSync extends constructs.Construct {
     const role = this.createLambdaRole(`${this.id}SqsLambdaRole`, {
       // roleName: lambdaStrapiSyncRole,
       roleName: this.createName("sqs-role"),
-      appsyncApiId: NIMBUS_APPSYNC_API_ID,
+      appsync: true,
     });
 
     // Define the Lambda function that listens to SQS Events
@@ -137,8 +138,7 @@ export class StrapiDataSync extends constructs.Construct {
         environment: {
           STRAPI_URL,
           STRAPI_API_KEY,
-          APPSYNC_APP_ID: NIMBUS_APPSYNC_API_ID,
-          APPSYNC_ENDPOINT: NIMBUS_APPSYNC_ENDPOINT,
+          APPSYNC_ENDPOINT,
           UUID_NAMESPACE,
         },
         runtime: lambda.Runtime.NODEJS_20_X,
@@ -174,8 +174,7 @@ export class StrapiDataSync extends constructs.Construct {
       environment: {
         STRAPI_URL,
         STRAPI_API_KEY,
-        APPSYNC_APP_ID: NIMBUS_APPSYNC_API_ID,
-        APPSYNC_ENDPOINT: NIMBUS_APPSYNC_ENDPOINT,
+        APPSYNC_ENDPOINT,
         UUID_NAMESPACE,
         SNS_TOPIC_ARN: this.snsTopic.topicArn,
       },
@@ -192,8 +191,8 @@ export class StrapiDataSync extends constructs.Construct {
     {
       roleName,
       snsPublish,
-      appsyncApiId,
-    }: { snsPublish?: boolean; roleName?: string; appsyncApiId?: string } = {},
+      appsync,
+    }: { snsPublish?: boolean; roleName?: string; appsync?: boolean } = {},
   ): iam.Role {
     const role = new iam.Role(this, id, {
       assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
@@ -207,14 +206,14 @@ export class StrapiDataSync extends constructs.Construct {
       ),
     );
 
-    if (appsyncApiId) {
+    if (appsync) {
       // Add appsync policy statement to lambda role
       role.addToPolicy(
         // Define the policy statement for appsync
         new iam.PolicyStatement({
           actions: ["appsync:GraphQL"],
           resources: [
-            `arn:aws:appsync:${process.env.AWS_REGION}:${process.env.CDK_DEFAULT_ACCOUNT}:apis/${appsyncApiId}/*`,
+            `arn:aws:appsync:${process.env.AWS_REGION}:${process.env.CDK_DEFAULT_ACCOUNT}:apis/*`,
           ],
         }),
       );

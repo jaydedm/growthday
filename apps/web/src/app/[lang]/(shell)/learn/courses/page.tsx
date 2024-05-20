@@ -1,4 +1,4 @@
-import { EntityType } from '@/API';
+import { EntityType } from '@/__generated__/API';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
@@ -13,7 +13,7 @@ import {
 
 const variables: ListEntitiesQueryVariables = {
   filter: {
-    entityType: { eq: EntityType.Course },
+    entityType: { eq: EntityType.COURSE },
   },
 };
 

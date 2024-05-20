@@ -23,7 +23,7 @@ import {
   Note,
   SearchableNoteSortableFields,
   SearchableSortDirection,
-} from '@/API';
+} from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
 
 export default function NoteList() {
@@ -57,24 +57,28 @@ export default function NoteList() {
 
   const queryKey = createQueryKey(ListAllNotes, variables);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useInfiniteQuery({
-    queryKey,
-    queryFn: async ({ pageParam }) => {
-      const response = (await graphqlClient.graphql({
-        query: ListAllNotes,
-        variables: { ...variables, nextToken: pageParam }
-      }));
-      if (response.errors?.length) {
-        throw response.errors;
-      }
-      return response.data;
-    },
-    initialPageParam: undefined,
-    getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
-    select: (infiniteData) => compact(infiniteData.pages.flatMap((page) => page?.notes?.items ?? [])),
-  });
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useInfiniteQuery({
+      queryKey,
+      queryFn: async ({ pageParam }) => {
+        const response = await graphqlClient.graphql({
+          query: ListAllNotes,
+          variables: { ...variables, nextToken: pageParam },
+        });
+        if (response.errors?.length) {
+          throw response.errors;
+        }
+        return response.data;
+      },
+      initialPageParam: undefined,
+      getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
+      select: (infiniteData) =>
+        compact(infiniteData.pages.flatMap((page) => page?.notes?.items ?? [])),
+    });
 
-  const notesData = (data ?? []).filter(note => pinnedFilter ? note.pinned === true : true);
+  const notesData = (data ?? []).filter((note) =>
+    pinnedFilter ? note.pinned === true : true
+  );
 
   return (
     <Box sx={{ p: 3 }}>
@@ -122,14 +126,14 @@ export default function NoteList() {
           disableElevation
           variant="contained"
           color={
-            entityTypeFilter === EntityType.Dailyfire ? 'primary' : 'inherit'
+            entityTypeFilter === EntityType.DAILYFIRE ? 'primary' : 'inherit'
           }
           onClick={() => {
             analytics.track('Click', {
               element_id: 'notes-filter-by-daily-fire-button',
               type: 'BUTTON',
             });
-            setEntityTypeFilter(EntityType.Dailyfire);
+            setEntityTypeFilter(EntityType.DAILYFIRE);
           }}
         >
           {i18n.t('notes.daily-fire')}
@@ -140,14 +144,16 @@ export default function NoteList() {
           disableElevation
           variant="contained"
           color={
-            entityTypeFilter === EntityType.CourseLesson ? 'primary' : 'inherit'
+            entityTypeFilter === EntityType.COURSE_LESSON
+              ? 'primary'
+              : 'inherit'
           }
           onClick={() => {
             analytics.track('Click', {
               element_id: 'notes-filter-by-courses-button',
               type: 'BUTTON',
             });
-            setEntityTypeFilter(EntityType.CourseLesson);
+            setEntityTypeFilter(EntityType.COURSE_LESSON);
           }}
         >
           {i18n.t('notes.courses')}
@@ -157,13 +163,13 @@ export default function NoteList() {
           id="notes-filter-by-event-button"
           disableElevation
           variant="contained"
-          color={entityTypeFilter === EntityType.Replay ? 'primary' : 'inherit'}
+          color={entityTypeFilter === EntityType.REPLAY ? 'primary' : 'inherit'}
           onClick={() => {
             analytics.track('Click', {
               element_id: 'notes-filter-by-event-button',
               type: 'BUTTON',
             });
-            setEntityTypeFilter(EntityType.Replay);
+            setEntityTypeFilter(EntityType.REPLAY);
           }}
         >
           {i18n.t('notes.events')}

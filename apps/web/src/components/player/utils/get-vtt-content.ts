@@ -1,4 +1,4 @@
-import { ThumbPreview } from '@/API';
+import { ThumbPreview } from '@/__generated__/API';
 
 /**
  * Generates the content for a VTT (Web Video Text Tracks) file based on the provided `ThumbPreview` object.
@@ -18,7 +18,7 @@ import { ThumbPreview } from '@/API';
  *          `undefined`. This VTT content can be used directly in `<track>` elements of HTML `<video>` players to
  *          display thumbnail previews during scrubbing.
  */
-export function getVttContent(input?: ThumbPreview | null) {
+export function getVttContent(input?: Omit<ThumbPreview, '__typename'> | null) {
   if (input) {
     const { url, frameHeight, width, frameWidth, frameCount, duration } = input;
     // Calculate number of columns and rows based on the sprite dimensions and frame count

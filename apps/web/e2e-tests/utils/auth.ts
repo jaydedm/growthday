@@ -6,12 +6,12 @@ import {
   deleteUser as deleteAmplifyUser,
   getCurrentUser as getCurrentAmplifyUser,
 } from 'aws-amplify/auth';
-import config from '@/amplifyconfiguration.json';
+import outputs from '@/__generated__/amplify_outputs.json';
 import Chance from 'chance';
 import { Request } from 'playwright-core';
 import { v4 as uuidV4 } from 'uuid';
 
-Amplify.configure(config);
+Amplify.configure(outputs);
 
 const chance = new Chance();
 const password = 'Te$t1234';

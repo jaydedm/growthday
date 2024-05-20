@@ -11,7 +11,6 @@ import {
   QueryClient,
   QueryKey,
 } from '@tanstack/react-query';
-import { Variables } from 'graphql-request';
 import { GraphQLError } from 'graphql/error/GraphQLError';
 import { cache } from 'react';
 
@@ -30,7 +29,7 @@ export const getServerQueryClient = cache(
 
 function createQueryOptions<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
 >(
   query: GeneratedQuery<TVariables, TQueryFnData>,
   variables: TVariables = {} as TVariables,
@@ -58,7 +57,7 @@ function createQueryOptions<
 
 export async function fetchGraphqlQuery<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
 >(
   query: GeneratedQuery<TVariables, TQueryFnData>,
   variables: TVariables = {} as TVariables,
@@ -74,7 +73,7 @@ export async function fetchGraphqlQuery<
 
 export async function prefetchGraphqlQuery<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
 >(
   query: GeneratedQuery<TVariables, TQueryFnData>,
   variables: TVariables = {} as TVariables,
@@ -90,7 +89,7 @@ export async function prefetchGraphqlQuery<
 
 function createInfiniteQueryOptions<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
   TData = InfiniteData<TQueryFnData>,
 >(
   dataKey: string,
@@ -136,7 +135,7 @@ function createInfiniteQueryOptions<
 
 export async function fetchGraphqlInfiniteQuery<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
   TData = InfiniteData<TQueryFnData>,
 >(
   dataKey: string,
@@ -173,7 +172,7 @@ export async function fetchGraphqlInfiniteQuery<
 
 export async function prefetchGraphqlInfiniteQuery<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
   TData = InfiniteData<TQueryFnData>,
 >(
   dataKey: string,

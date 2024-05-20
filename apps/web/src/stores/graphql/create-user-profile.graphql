@@ -1,8 +1,0 @@
-mutation CreateUserProfile($input: CreateUserProfileInput!) {
-  userProfile: createUserProfile(input: $input) {
-    displayName
-    profilePic
-    owner
-    _version
-  }
-}

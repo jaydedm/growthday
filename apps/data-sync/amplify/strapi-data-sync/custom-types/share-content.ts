@@ -1,7 +1,7 @@
 import {
   EntityImageType,
   EntityShareContentInput,
-} from "../../../__generated__/graphql";
+} from "../../__generated__/API";
 import { toMarkdown } from "../../utils/markdown";
 import { toEntityImage } from "./entity-image";
 

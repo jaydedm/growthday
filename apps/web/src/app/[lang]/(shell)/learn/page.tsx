@@ -1,6 +1,6 @@
 import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import { EntityType } from '@/API';
+import { EntityType } from '@/__generated__/API';
 import { ListEntityData } from '@/app/[lang]/(shell)/learn/types';
 import { ListRecentPlayed } from './graphql/queries/list-recent-played.generated';
 import { ListEntities } from './graphql/queries/list-entities.generated';
@@ -17,12 +17,12 @@ export default async function LearnPage() {
   const [courses, replays, recentPlayed] = await Promise.all([
     fetchGraphqlQuery(ListEntities, {
       filter: {
-        entityType: { eq: EntityType.Course },
+        entityType: { eq: EntityType.COURSE },
       },
     }),
     fetchGraphqlQuery(ListEntities, {
       filter: {
-        entityType: { eq: EntityType.Replay },
+        entityType: { eq: EntityType.REPLAY },
       },
     }),
     isSignedIn
@@ -34,8 +34,8 @@ export default async function LearnPage() {
               attributeExists: false,
             },
             or: [
-              { entityId: { beginsWith: EntityType.Replay.toLowerCase() } },
-              { entityId: { beginsWith: EntityType.Course.toLowerCase() } },
+              { entityType: { eq: EntityType.REPLAY } },
+              { entityType: { eq: EntityType.COURSE } },
             ],
           },
         })

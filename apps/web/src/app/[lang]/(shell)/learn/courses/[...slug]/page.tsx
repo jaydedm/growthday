@@ -1,4 +1,4 @@
-import { EntityType } from '@/API';
+import { EntityType } from '@/__generated__/API';
 import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import type { Metadata } from 'next';
@@ -6,7 +6,7 @@ import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import {
   fetchGraphqlQuery,
-  getServerQueryClient
+  getServerQueryClient,
 } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { notFound, redirect, RedirectType } from 'next/navigation';
@@ -16,7 +16,7 @@ import {
   GetEntity,
   GetEntityQueryVariables,
 } from '../../graphql/queries/get-entity.generated';
-import { filterEntityRelationship } from '../../utils/filter-entity-relationship';
+import { filterEntityRelationship } from '../../../../../../utils/filter-entity-relationship';
 
 async function getCourseAndLesson(
   courseSlugId: string,
@@ -25,7 +25,7 @@ async function getCourseAndLesson(
   const variables: GetEntityQueryVariables = {
     slugId: courseSlugId,
     withChildren: true,
-    filter: { entityType: { eq: EntityType.Course } },
+    filter: { entityType: { eq: EntityType.COURSE } },
   };
   const courseData = await fetchGraphqlQuery(GetEntity, variables);
   const course = courseData.entities?.items[0];
@@ -33,13 +33,13 @@ async function getCourseAndLesson(
 
   if (course) {
     lesson = filterEntityRelationship(course, {
-      entityType: EntityType.CourseLesson,
+      entityType: EntityType.COURSE_LESSON,
       slugId: courseLessonSlugId,
     })?.[0];
 
     if (!courseLessonSlugId || !lesson) {
       lesson = filterEntityRelationship(course, {
-        entityType: EntityType.CourseLesson,
+        entityType: EntityType.COURSE_LESSON,
       })?.[0];
     }
   }
@@ -73,7 +73,6 @@ export default async function CoursePage(props: PageProps<{ slug: string[] }>) {
     courseLessonSlugId
   );
 
-  
   if (!course || !lesson) {
     return notFound();
   }

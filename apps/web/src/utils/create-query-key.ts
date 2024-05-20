@@ -3,11 +3,10 @@ import type {
   GeneratedSubscription,
 } from '@aws-amplify/api-graphql';
 import { QueryKey } from '@tanstack/react-query';
-import { Variables } from 'graphql-request';
 
 export function createQueryKey<
   TQueryFnData = any,
-  TVariables extends Variables = {},
+  TVariables extends Record<string, any> = {},
   TQueryKey extends QueryKey = QueryKey,
 >(
   query:

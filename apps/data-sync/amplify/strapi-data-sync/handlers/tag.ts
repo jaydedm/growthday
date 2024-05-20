@@ -1,5 +1,5 @@
 import { v5 as uuidV5 } from "uuid";
-import { CreateTagInput, EntityType } from "../../../__generated__/graphql";
+import { CreateTagInput, EntityType } from "../../__generated__/API";
 import { UUID_NAMESPACE } from "../../utils/uuid-namespace";
 import { SyncHandler } from "../sync-handler";
 

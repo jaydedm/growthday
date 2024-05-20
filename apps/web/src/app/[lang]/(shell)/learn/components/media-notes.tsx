@@ -4,10 +4,18 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { NoteEditor } from './note-editor';
 import { GetEntityParentItem } from '../types';
-import { Note, EntityType, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+import {
+  Note,
+  EntityType,
+  SearchableNoteSortableFields,
+  SearchableSortDirection,
+} from '@/__generated__/API';
 import { createQueryKey } from '@/utils/create-query-key';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { ListAllNotes, ListAllNotesQueryVariables } from '../../notes/graphql/list-all-notes.generated';
+import {
+  ListAllNotes,
+  ListAllNotesQueryVariables,
+} from '../../notes/graphql/list-all-notes.generated';
 
 export type MediaNotesProps = {
   entityId: string;
@@ -27,7 +35,7 @@ export default function MediaNotes({
       _deleted: {
         ne: true,
       },
-      parentReferenceId: { eq: entityId }
+      parentReferenceId: { eq: entityId },
     },
     sort: [
       {
@@ -56,7 +64,7 @@ export default function MediaNotes({
       }
       return response.data;
     },
-    select: (data) => compact(data.notes?.items)
+    select: (data) => compact(data.notes?.items),
   });
 
   return (

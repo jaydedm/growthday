@@ -1,10 +1,13 @@
-import { AssetType, ImageType } from '@/API';
-import { GetEntityItem, GetEntityParentItem } from '../types';
+import { AssetType, EntityImageType } from '@/__generated__/API';
+import {
+  GetEntityItem,
+  GetEntityParentItem,
+} from '@/app/[lang]/(shell)/learn/types';
 import compact from 'lodash-es/compact';
 
 export function findEntityImages(
   entity: GetEntityItem | GetEntityParentItem | undefined,
-  ...imageTypes: ImageType[]
+  ...imageTypes: EntityImageType[]
 ) {
   return compact(entity?.images?.items)
     .filter((image) => imageTypes.includes(image.imageType))

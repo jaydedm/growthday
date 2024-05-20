@@ -1,4 +1,8 @@
-import { EntityType, SearchableNoteSortableFields, SearchableSortDirection } from '@/API';
+import {
+  EntityType,
+  SearchableNoteSortableFields,
+  SearchableSortDirection,
+} from '@/__generated__/API';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import type { Metadata } from 'next';
 import { ListComments } from '../../graphql/queries/list-comments.generated';
@@ -23,7 +27,7 @@ import { authStore } from '@/stores/auth-store';
 async function getReplay(replaySlugId: string) {
   const variables: GetEntityQueryVariables = {
     slugId: replaySlugId,
-    filter: { entityType: { eq: EntityType.Replay } },
+    filter: { entityType: { eq: EntityType.REPLAY } },
   };
   const replayData = await fetchGraphqlQuery(GetEntity, variables);
   return replayData.entities?.items[0];
@@ -55,7 +59,7 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
       _deleted: {
         ne: true,
       },
-      parentReferenceId: { eq: replay.id }
+      parentReferenceId: { eq: replay.id },
     },
     sort: [
       {

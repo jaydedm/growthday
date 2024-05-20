@@ -52,6 +52,9 @@ AWS_REGION=us-east-1
 # Please add the AWS profile here
 AWS_PROFILE= 
 
+AMPLIFY_APP_ID=                                 # Amplify APP Id to pull Env for dev environment. DO NOT USE THIS if you wanna use your own sandbox account
+AMPLIFY_SANDBOX_STACK_ID=                       # Amplify Sandbox Id to pull from your sandbox env.  USE THIS if you wanna use your own sandbox account
+
 # Please add rudderstack environment variables here
 RUDDERSTACK_DATA_PLANE_URL=
 RUDDERSTACK_WRITE_KEY=

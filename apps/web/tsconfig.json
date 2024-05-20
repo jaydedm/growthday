@@ -20,7 +20,8 @@
     "paths": {
       "@/jest/*": ["./jest/*"],
       "@/*": ["./src/*"],
-      "~/*": ["./public/*"]
+      "~/*": ["./public/*"],
+      "@/schema": ["../nimbus/amplify/data/resource"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

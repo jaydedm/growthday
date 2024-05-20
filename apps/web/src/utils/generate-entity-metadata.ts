@@ -1,6 +1,6 @@
-import { ImageType } from '@/API';
+import { EntityImageType } from '@/__generated__/API';
 import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
-import { findEntityImages } from '@/app/[lang]/(shell)/learn/utils/find-entity';
+import { findEntityImages } from './find-entity';
 import markdownToTxt from 'markdown-to-txt';
 import type { Metadata } from 'next';
 
@@ -14,10 +14,10 @@ export function generateEntityMetadata(entity: GetEntityItem): Metadata {
   const image =
     findEntityImages(
       entity,
-      ImageType.Title,
-      ImageType.Landscape,
-      ImageType.Background,
-      ImageType.Thumbnail
+      EntityImageType.TITLE,
+      EntityImageType.LANDSCAPE,
+      EntityImageType.BACKGROUND,
+      EntityImageType.THUMBNAIL
     )?.[0]?.url ?? '';
 
   const APP_URL = process.env.APP_URL ?? '';

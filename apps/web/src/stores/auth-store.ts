@@ -1,22 +1,23 @@
-import { DataStore } from '@aws-amplify/datastore';
+import { getGraphqlClient } from '@/utils/amplify-utils-client';
+import type { SelectionSet } from 'aws-amplify/data';
+import { Schema } from '@/schema';
 import { confirmSignIn } from 'aws-amplify/auth';
 import { StateCreator } from 'zustand';
 import { createStore } from 'zustand-x';
 import { syncTabs } from 'zustand-sync-tabs';
 import { Hub } from 'aws-amplify/utils';
 import { AuthUser, signIn } from '@aws-amplify/auth';
-import { generateClient } from 'aws-amplify/api';
-import {
-  GetUserProfile,
-  GetUserProfileQuery,
-} from './graphql/get-user-profile.generated';
-import { CreateUserProfile } from './graphql/create-user-profile.generated';
 
-const client = generateClient();
+const selectionSet = ['displayName', 'profileImage.url'] as const;
+
+export type UserProfile = SelectionSet<
+  Schema['UserProfile']['type'],
+  typeof selectionSet
+>;
 
 export type AuthStore = {
   userState: AuthUser | null;
-  userProfile: GetUserProfileQuery['userProfile'] | null;
+  userProfile: UserProfile | null;
 };
 
 /**
@@ -93,9 +94,6 @@ export const authStore = createStore('auth')<AuthStore>(
       Hub.listen('auth', async ({ payload }) => {
         switch (payload.event) {
           case 'signedIn':
-            try {
-              await DataStore.clear();
-            } catch {}
             const user = payload.data as AuthUser;
             set.userState(user);
             analytics.identify(user.userId, {
@@ -104,9 +102,6 @@ export const authStore = createStore('auth')<AuthStore>(
             void this.getUserProfileAndCreateIfNotExists(user);
             break;
           case 'signedOut':
-            try {
-              await DataStore.clear();
-            } catch {}
             set.userState(null);
             analytics.reset(true);
             break;
@@ -114,34 +109,31 @@ export const authStore = createStore('auth')<AuthStore>(
       });
     },
 
+    // TODO: This needs to go into post signup lambda handler
     // We need to create user profiles because
     // comments rely on them to get author information
     async getUserProfileAndCreateIfNotExists(user: AuthUser) {
-      const { data } = await client.graphql({
-        query: GetUserProfile,
-        variables: {
+      const graphqlClient = getGraphqlClient();
+      const { data: userProfile } = await graphqlClient.models.UserProfile.get(
+        {
           owner: user.userId,
         },
-      });
-
-      const { userProfile } = data;
+        {
+          selectionSet,
+        }
+      );
 
       try {
         if (userProfile) {
           set.userProfile(userProfile);
         } else {
-          const {
-            data: { userProfile },
-          } = await client.graphql({
-            query: CreateUserProfile,
-            variables: {
-              input: {
-                owner: user.userId,
-                displayName: user.signInDetails?.loginId as string,
-              },
-            },
-          });
-          set.userProfile(userProfile);
+          const { data: userProfile } =
+            await graphqlClient.models.UserProfile.create({
+              owner: user.userId,
+              displayName: user.signInDetails?.loginId as string,
+            });
+          console.log('userProfile', userProfile);
+          set.userProfile(userProfile as UserProfile);
         }
       } catch (e) {
         console.error(e);

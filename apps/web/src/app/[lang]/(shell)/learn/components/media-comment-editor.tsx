@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentVisibility } from '@/API';
+import { CommentVisibility } from '@/__generated__/API';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import FormatBoldIcon from '@mui/icons-material/FormatBold';
@@ -60,7 +60,7 @@ export function CommentsEditor({
     await createCommentMutation({
       input: {
         content: sanitizedHtmlComment,
-        commentVisibility: CommentVisibility.Visible,
+        commentVisibility: CommentVisibility.VISIBLE,
         _version: 1,
       },
     });

@@ -1,4 +1,4 @@
-import { ThumbPreview } from '@/API';
+import { ThumbPreview } from '@/__generated__/API';
 import { getVttContent } from './get-vtt-content';
 
 describe('getVttContent', () => {

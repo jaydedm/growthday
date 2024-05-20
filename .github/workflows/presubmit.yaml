@@ -77,12 +77,6 @@ jobs:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: apps/web/package-lock.json
-      - name: Install dependencies
-        run: npm install
-      - name: Install Amplify CLI
-        run: npm install -g @aws-amplify/cli
-      - name: Run Playwright Install
-        run: npx playwright install --with-deps
       - name: Assume Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -99,8 +93,10 @@ jobs:
         with:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
-      - name: Amplify Pull
-        run: ./amplifyPull.sh
+      - name: Install dependencies
+        run: npm install
+      - name: Run Playwright Install
+        run: npx playwright install --with-deps
       - name: Build
         run: npm run build
       - name: Run Unit tests

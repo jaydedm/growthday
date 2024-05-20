@@ -1,8 +1,0 @@
-query GetUserProfile($owner: String!) {
-  userProfile: getUserProfile(owner: $owner) {
-    displayName
-    profilePic
-    owner
-    _version
-  }
-}

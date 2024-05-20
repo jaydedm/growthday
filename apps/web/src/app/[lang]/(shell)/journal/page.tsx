@@ -1,7 +1,7 @@
 import {
   SearchableJournalSortableFields,
   SearchableSortDirection,
-} from '@/API';
+} from '@/__generated__/API';
 import { JournalPrivacy } from './components/journal-privacy';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import {

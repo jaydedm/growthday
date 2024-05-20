@@ -3,7 +3,7 @@
 import {
   SearchableJournalSortableFields,
   SearchableSortDirection,
-} from '@/API';
+} from '@/__generated__/API';
 import { JournalType } from '@/models';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {

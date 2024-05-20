@@ -1,6 +1,6 @@
 'use client';
 
-import { AssetType, ImageType } from '@/API';
+import { AssetType, EntityImageType } from '@/__generated__/API';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
@@ -15,12 +15,15 @@ import {
   useUpdateRecentPlayed,
 } from '../api/recent-played';
 import { GetEntityItem, GetEntityParentItem } from '../types';
-import { filterEntityRelationship } from '../utils/filter-entity-relationship';
-import { findEntityAssets, findEntityImages } from '../utils/find-entity';
+import { filterEntityRelationship } from '../../../../../utils/filter-entity-relationship';
+import {
+  findEntityAssets,
+  findEntityImages,
+} from '../../../../../utils/find-entity';
 
 type MediaPlaybackChildProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'assetType'
+  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'type'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -89,7 +92,7 @@ function MediaPlaybackChild({
     }
   }, [entityId, progressPercentage, isProgressLoading]);
 
-  const isAudioPlayback = playerProps.assetType === AssetType.AudioUrl;
+  const isAudioPlayback = playerProps.type === AssetType.AUDIO_URL;
 
   return (
     <AspectRatio
@@ -144,11 +147,15 @@ export function MediaPlayback({
 }: MediaPlaybackProps) {
   const thumbnailImage = useMemo(() => {
     const image =
-      findEntityImages(entity, ImageType.Thumbnail, ImageType.Background)[0] ||
+      findEntityImages(
+        entity,
+        EntityImageType.THUMBNAIL,
+        EntityImageType.BACKGROUND
+      )[0] ||
       findEntityImages(
         parentEntity,
-        ImageType.Thumbnail,
-        ImageType.Background
+        EntityImageType.THUMBNAIL,
+        EntityImageType.BACKGROUND
       )[0];
 
     return image?.url;
@@ -157,11 +164,11 @@ export function MediaPlayback({
   const asset = useMemo(() => {
     return findEntityAssets(
       entity,
-      AssetType.VideoUrl,
-      AssetType.WistiaId,
-      AssetType.VimeoId,
-      AssetType.YoutubeId,
-      AssetType.AudioUrl
+      AssetType.VIDEO_URL,
+      AssetType.WISTIA_ID,
+      AssetType.VIMEO_ID,
+      AssetType.YOUTUBE_ID,
+      AssetType.AUDIO_URL
     )[0];
   }, [entity]);
 
@@ -173,7 +180,7 @@ export function MediaPlayback({
     [parentEntity]
   );
 
-  if (!asset?.assetType || !asset?.locator) {
+  if (!asset?.type || !asset?.locator) {
     return null;
   }
 
@@ -183,7 +190,7 @@ export function MediaPlayback({
       entityId={entity.id}
       childrenEntityIds={childrenEntityIds}
       parentEntityId={parentEntity?.id}
-      assetType={asset.assetType}
+      type={asset.type}
       locator={asset.locator}
       poster={thumbnailImage}
     />

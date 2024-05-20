@@ -1,8 +1,8 @@
-import { AssetType } from '@/API';
-import { getFileNameFromUrl } from '../utils/get-file-name-from-url';
+import { AssetType } from '@/__generated__/API';
+import { getFileNameFromUrl } from '../../../../../utils/get-file-name-from-url';
 import { Trans } from '@lingui/macro';
 import Link from '@mui/material/Link';
-import { findEntityAssets } from '../utils/find-entity';
+import { findEntityAssets } from '../../../../../utils/find-entity';
 import { BackLink } from '@/components/back-link';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Markdown } from '@/components/markdown';
@@ -19,7 +19,7 @@ export type MediaViewProps = {
 };
 
 export async function MediaView({ parentEntity, entity }: MediaViewProps) {
-  const resources = findEntityAssets(entity, AssetType.PdfUrl);
+  const resources = findEntityAssets(entity, AssetType.PDF_URL);
   return (
     <PageLayout>
       <Stack spacing={2} direction="column">

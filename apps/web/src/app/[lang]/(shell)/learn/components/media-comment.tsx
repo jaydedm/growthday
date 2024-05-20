@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { CommentVisibility } from '@/API';
+import { CommentVisibility } from '@/__generated__/API';
 import { UpdateCommentMutationVariables } from '../graphql/mutations/update-comment.generated';
 import { authStore } from '@/stores/auth-store';
 import { Plural, Trans } from '@lingui/macro';
@@ -132,7 +132,7 @@ export function MediaComment({
         entityId,
         content: sanitizedHtmlComment,
         commentRepliesId: comment.id,
-        commentVisibility: CommentVisibility.Visible,
+        commentVisibility: CommentVisibility.VISIBLE,
       },
     });
     setReplyMode(false);

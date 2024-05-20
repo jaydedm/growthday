@@ -25,7 +25,12 @@ import { authStore } from '@/stores/auth-store';
 import { UpdateNote } from '../graphql/update-note.generated';
 import { DeleteNote } from '../../learn/graphql/mutations/delete-note.generated';
 import { ListAllNotesQuery } from '../graphql/list-all-notes.generated';
-import { DeleteNoteInput, EntityType, Note, UpdateNoteInput } from '@/API';
+import {
+  DeleteNoteInput,
+  EntityType,
+  Note,
+  UpdateNoteInput,
+} from '@/__generated__/API';
 import { useDebounceCallback } from 'usehooks-ts';
 
 const DarkModeBox = styled(Box)(({ theme }) => ({
@@ -200,22 +205,22 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   const noteEntityType = (entityType: EntityType) => {
     let translated;
     switch (entityType) {
-      case EntityType.Course:
+      case EntityType.COURSE:
         translated = i18n.t('notes.course');
         break;
-      case EntityType.CourseChapter:
+      case EntityType.COURSE_CHAPTER:
         translated = i18n.t('notes.course-chapter');
         break;
-      case EntityType.CourseLesson:
+      case EntityType.COURSE_LESSON:
         translated = i18n.t('notes.course-lesson');
         break;
-      case EntityType.Dailyfire:
+      case EntityType.DAILYFIRE:
         translated = i18n.t('notes.daily-fire');
         break;
-      case EntityType.FeaturedVideo:
+      case EntityType.FEATURED_VIDEO:
         translated = i18n.t('notes.featured-video');
         break;
-      case EntityType.Replay:
+      case EntityType.REPLAY:
         translated = i18n.t('notes.replay');
         break;
       default:

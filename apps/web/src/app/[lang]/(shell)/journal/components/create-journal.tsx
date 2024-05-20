@@ -1,6 +1,6 @@
 'use client';
 
-import { JournalType } from '@/API';
+import { JournalType } from '@/__generated__/API';
 import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -63,7 +63,7 @@ export function CreateJournal() {
   );
   const [journalType, setJournalType] = useLocalStorage<JournalType>(
     'create-new-journal-type',
-    JournalType.Custom
+    JournalType.CUSTOM
   );
   const [customPrompts, setCustomPrompts] = useLocalStorage<
     MessageDescriptor[]
@@ -90,8 +90,8 @@ export function CreateJournal() {
           ref?.setMarkdown?.('');
         });
       } catch {}
-      if (input === JournalType.GrowthPrompt) {
-        const growthPrompts = journalPromptQuestions[JournalType.GrowthPrompt];
+      if (input === JournalType.GROWTH_PROMPT) {
+        const growthPrompts = journalPromptQuestions[JournalType.GROWTH_PROMPT];
         const randomIndex = Math.floor(Math.random() * growthPrompts.length);
         setCustomPrompts([growthPrompts[randomIndex]]);
         setResponses(['']);
@@ -169,11 +169,11 @@ export function CreateJournal() {
           ))}
       </StyledTabs>
       <Paper sx={{ p: 3, position: 'relative' }}>
-        {journalType !== JournalType.Custom && (
+        {journalType !== JournalType.CUSTOM && (
           <Button
             sx={{ position: 'absolute', top: 16, right: 16 }}
             variant="text"
-            onClick={() => handleTabChange(JournalType.Custom)}
+            onClick={() => handleTabChange(JournalType.CUSTOM)}
           >
             <Trans id="journal.clearPrompt">Clear Prompt</Trans>
           </Button>

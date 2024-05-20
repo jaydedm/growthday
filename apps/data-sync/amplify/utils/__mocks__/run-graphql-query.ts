@@ -5,6 +5,7 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 import fs from "fs";
 import path from "path";
 
+// TODO: Needs a fix
 const schemaString = `
 ${fs.readFileSync(
   path.resolve(__dirname, "../../../amplify_shim.graphql"),

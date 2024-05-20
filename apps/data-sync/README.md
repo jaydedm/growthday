@@ -7,12 +7,8 @@ This README will describe how to sync your own environment with GrowthDay Strapi
 2. You will need to create a `.env` or `.env.local` with the following environment variables
 
 ```bash
-  # Replace with the environment you want to sync
-  NIMBUS_ENV="elvisdev";
-  # Can be found in AppSync APIs section
-  # https://us-east-1.console.aws.amazon.com/appsync/home?region=us-east-1#/apis
-  NIMBUS_APPSYNC_API_ID="";
-  NIMBUS_APPSYNC_ENDPOINT="";
+  AMPLIFY_APP_ID=                                 # Amplify APP Id to pull Env for dev environment. DO NOT USE THIS if you wanna use your own sandbox account
+  AMPLIFY_SANDBOX_STACK_ID=                       # Amplify Sandbox Id to pull from your sandbox env.  USE THIS if you wanna use your own sandbox account
   # Can be found in data-sync Hosting -> Environment variables section
   # https://us-east-1.console.aws.amazon.com/amplify/apps/dmkj47v0mr3nu/variables
   STRAPI_URL="";

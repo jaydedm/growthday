@@ -5,18 +5,18 @@ import { createServerRunner } from '@aws-amplify/adapter-nextjs';
 import { generateServerClientUsingCookies } from '@aws-amplify/adapter-nextjs/api';
 import { AmplifyServer } from '@aws-amplify/core/internals/adapter-core';
 import { cookies } from 'next/headers';
-import config from '../amplifyconfiguration.json';
+import outputs from '@/__generated__/amplify_outputs.json';
 
 export function graphqlServerClient() {
   return generateServerClientUsingCookies({
-    config,
+    config: outputs,
     cookies,
-    authMode: getIsSignedInServer() ? 'userPool' : 'apiKey',
+    authMode: getIsSignedInServer() ? 'identityPool' : 'apiKey',
   });
 }
 
 export const { runWithAmplifyServerContext } = createServerRunner({
-  config,
+  config: outputs,
 });
 
 export function runWithAmplify<T = any>(

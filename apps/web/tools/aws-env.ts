@@ -1,10 +1,12 @@
 import { config } from 'dotenv';
 config({ path: ['.env', '.env.local'] });
 
+const defaultAwsProfile = process.env.CI ? '' : 'elrond-dev/gd-elrond';
+
 export const {
-  AWS_PROFILE = 'elrond-dev/gd-elrond',
+  AWS_PROFILE = defaultAwsProfile,
   AWS_REGION = 'us-east-1',
-  AMPLIFY_APP_ID = 'd185bfk6dggfpq',
-  AMPLIFY_ENV_NAME = 'dev',
-  APPSYNC_API_ID = 'kdkliwsxs5addhf4wv4p7unc64',
+  AMPLIFY_APP_ID = 'd9hho3eated2o',
+  AMPLIFY_BRANCH = 'main',
+  AMPLIFY_SANDBOX_STACK_ID = '',
 } = process.env;

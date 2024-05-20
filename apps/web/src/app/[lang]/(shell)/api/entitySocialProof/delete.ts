@@ -5,7 +5,7 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-social-proof.generated';
 import { entitySocialProofQueryKey } from './read';
 import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
-import { EntityLikeMutation } from '@/API';
+import { EntityLikeMutation } from '@/__generated__/API';
 
 export const useDeleteEntitySocialProofLikeMutation = () => {
   const queryClient = useQueryClient();

@@ -1,6 +1,6 @@
 import { v5 as uuidV5 } from "uuid";
 import path from "path";
-import { AssetType, CreateAssetInput } from "../../../__generated__/graphql";
+import { AssetType, CreateAssetInput } from "../../__generated__/API";
 import {
   getAssetTypeFromType,
   getAssetTypeFromUrl,

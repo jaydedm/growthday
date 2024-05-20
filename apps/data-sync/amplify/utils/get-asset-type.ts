@@ -1,4 +1,4 @@
-import { AssetType } from "../../__generated__/graphql";
+import { AssetType } from "../__generated__/API";
 
 const YOUTUBE_VIDEO_ID_REGEX =
   /(http:|https:|)(\/\/)?(www.|m.)?(youtu(be\.com|\.be|be\.googleapis\.com))\/(embed\/|watch\?v=|v\/)?([A-Za-z0-9._%-]*)(&\S+)?/i;
