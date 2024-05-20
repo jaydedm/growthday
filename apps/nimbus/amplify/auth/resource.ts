@@ -1,5 +1,6 @@
 import { defineAuth } from "@aws-amplify/backend";
 import { preSignUp } from "../functions/auth/pre-signup/resource";
+import { getResourceName } from "../utils/get-resource-name";
 import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-user/resource";
 
 /**
@@ -7,6 +8,7 @@ import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-
  * @see https://docs.amplify.aws/gen2/build-a-backend/auth
  */
 export const auth = defineAuth({
+  name: getResourceName("Auth"),
   loginWith: {
     email: true,
   },

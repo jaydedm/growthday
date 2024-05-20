@@ -1,4 +1,5 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
+import { getResourceName } from "../utils/get-resource-name";
 import { assetSchema } from "./schema/asset";
 import { cognitoUserSchema } from "./schema/cognito-user";
 import { commentSchema } from "./schema/comment";
@@ -26,6 +27,7 @@ const schema = a.schema({
 export type Schema = ClientSchema<typeof schema>;
 
 export const data = defineData({
+  name: getResourceName("Data"),
   schema,
   authorizationModes: {
     defaultAuthorizationMode: "apiKey",
