@@ -3,7 +3,7 @@ import { getVimeoMedia } from "./vimeo";
 import { getWistiaMedia } from "./wistia";
 import { getYoutubeMedia } from "./youtube";
 
-export const handler: Schema["playbackMedia"]["functionHandler"] = async (
+export const handler: Schema["getPlaybackMedia"]["functionHandler"] = async (
   event,
 ) => {
   const { type, locator } = event.arguments ?? {};

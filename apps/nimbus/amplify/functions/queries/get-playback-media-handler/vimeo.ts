@@ -5,8 +5,8 @@ import { Schema } from "../../../data/resource";
  */
 
 export async function getVimeoMedia(
-  asset: Schema["playbackMedia"]["args"],
-): Promise<Schema["playbackMedia"]["returnType"]> {
+  asset: Schema["getPlaybackMedia"]["args"],
+): Promise<Schema["getPlaybackMedia"]["returnType"]> {
   try {
     const data = await fetch(
       `https://player.vimeo.com/video/${asset.locator}/config`,
@@ -14,8 +14,9 @@ export async function getVimeoMedia(
     const poster = data?.video?.thumbs?.base;
     let thumbPreview;
     let src = "";
-    const tracks: NonNullable<Schema["playbackMedia"]["returnType"]>["tracks"] =
-      [];
+    const tracks: NonNullable<
+      Schema["getPlaybackMedia"]["returnType"]
+    >["tracks"] = [];
     if (data?.request?.text_tracks) {
       data.request.text_tracks.forEach((track: any) => {
         tracks.push({

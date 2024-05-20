@@ -5,8 +5,8 @@ import { jsonToSrt } from "./json-to-srt";
  * Fetches wistia media from incoming asset
  */
 export async function getWistiaMedia(
-  asset: Schema["playbackMedia"]["args"],
-): Promise<Schema["playbackMedia"]["returnType"]> {
+  asset: Schema["getPlaybackMedia"]["args"],
+): Promise<Schema["getPlaybackMedia"]["returnType"]> {
   const src = `https://fast.wistia.com/embed/medias/${asset.locator}.m3u8`;
   try {
     const [data, captionData] = await Promise.all([
@@ -25,8 +25,9 @@ export async function getWistiaMedia(
       (asset: any) => asset.type === "storyboard",
     );
 
-    const tracks: NonNullable<Schema["playbackMedia"]["returnType"]>["tracks"] =
-      [];
+    const tracks: NonNullable<
+      Schema["getPlaybackMedia"]["returnType"]
+    >["tracks"] = [];
     if (captionData?.captions?.length) {
       captionData.captions.forEach((caption: any) => {
         if (caption?.hash?.lines?.length) {

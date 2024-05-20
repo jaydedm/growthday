@@ -1,5 +1,6 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 import { assetSchema } from "./schema/asset";
+import { cognitoUserSchema } from "./schema/cognito-user";
 import { commentSchema } from "./schema/comment";
 import { entitySchema } from "./schema/entity";
 import { journalSchema } from "./schema/journal";
@@ -11,6 +12,7 @@ import { userSchema } from "./schema/user";
 
 const schema = a.schema({
   ...assetSchema,
+  ...cognitoUserSchema,
   ...commentSchema,
   ...entitySchema,
   ...journalSchema,

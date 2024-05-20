@@ -1,5 +1,5 @@
-import { a, defineFunction } from "@aws-amplify/backend";
-import { playbackHandler } from "../../functions/queries/playback-handler/resource";
+import { a } from "@aws-amplify/backend";
+import { getPlaybackMediaHandler } from "../../functions/queries/get-playback-media-handler/resource";
 
 export const playbackMediaSchema = {
   Track: a.customType({
@@ -22,20 +22,20 @@ export const playbackMediaSchema = {
     frameCount: a.integer().required(),
   }),
 
-  PlaybackMediaResponse: a.customType({
+  PlaybackMedia: a.customType({
     src: a.string().required(),
     poster: a.string(),
     thumbPreview: a.ref("ThumbPreview"),
     tracks: a.ref("Track").array(),
   }),
 
-  playbackMedia: a
+  getPlaybackMedia: a
     .query()
     .arguments({
       locator: a.string().required(),
       type: a.string().required(),
     })
-    .returns(a.ref("PlaybackMediaResponse"))
+    .returns(a.ref("PlaybackMedia"))
     .authorization((allow) => [allow.authenticated()])
-    .handler(a.handler.function(playbackHandler)),
+    .handler(a.handler.function(getPlaybackMediaHandler)),
 };

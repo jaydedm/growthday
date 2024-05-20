@@ -1,5 +1,6 @@
 import { defineAuth } from "@aws-amplify/backend";
 import { preSignUp } from "../functions/auth/pre-signup/resource";
+import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-user/resource";
 
 /**
  * Define and configure your auth resource
@@ -43,4 +44,9 @@ export const auth = defineAuth({
   triggers: {
     preSignUp,
   },
+  access: (allow) => [
+    allow
+      .resource(updateCognitoUserHandler)
+      .to(["updateUserAttributes", "managePasswordRecovery"]),
+  ],
 });
