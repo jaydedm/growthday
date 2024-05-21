@@ -14,9 +14,7 @@ import { useBoolean } from 'usehooks-ts';
 
 import img from '@/assets/images/journal-privacy.webp';
 
-export type JournalPrivacyDialogProps = {};
-
-export function JournalPrivacy(props: JournalPrivacyDialogProps) {
+export function JournalPrivacy() {
   const { value, setTrue, setFalse } = useBoolean();
   const { i18n } = useLingui();
 

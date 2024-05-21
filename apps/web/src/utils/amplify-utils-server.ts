@@ -6,12 +6,13 @@ import { generateServerClientUsingCookies } from '@aws-amplify/adapter-nextjs/ap
 import { AmplifyServer } from '@aws-amplify/core/internals/adapter-core';
 import { cookies } from 'next/headers';
 import outputs from '@/__generated__/amplify_outputs.json';
+import type { Schema } from '@/schema';
 
 export function graphqlServerClient() {
-  return generateServerClientUsingCookies({
+  return generateServerClientUsingCookies<Schema>({
     config: outputs,
     cookies,
-    authMode: getIsSignedInServer() ? 'identityPool' : 'apiKey',
+    authMode: getIsSignedInServer() ? 'userPool' : 'apiKey',
   });
 }
 

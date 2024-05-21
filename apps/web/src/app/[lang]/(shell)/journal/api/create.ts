@@ -1,77 +1,94 @@
-// 'use client';
+'use client';
 
-// import { ListJournalItem } from '../types';
-// import dottie from 'dottie';
-// import { produce } from 'immer';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import {
-//   CreateJournal,
-//   CreateJournalMutationVariables,
-// } from '../graphql/mutations/create-journal.generated';
-// import { listJournalsQueryKey, PaginatedListJournalsQuery } from './list';
-// import {
-//   QueryClient,
-//   QueryKey,
-//   useMutation,
-//   useQueryClient,
-// } from '@tanstack/react-query';
-// import { v4 } from 'uuid';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useLingui } from '@lingui/react';
+import {
+  QueryClient,
+  QueryKey,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
+import { produce } from 'immer';
+import set from 'lodash-es/set';
+import { v4 } from 'uuid';
+import { JournalItem, JournalsInfiniteData } from '../types';
+import { listJournalsQueryKey } from './query-options';
 
-// const addJournalToQueryData = (
-//   queryClient: QueryClient,
-//   previousJournals: [QueryKey, PaginatedListJournalsQuery | undefined][],
-//   newJournal: ListJournalItem
-// ) => {
-//   previousJournals.forEach(([queryKey, previousJournalData]) => {
-//     queryClient.setQueryData<PaginatedListJournalsQuery>(queryKey, () =>
-//       produce(previousJournalData, (draft) => {
-//         dottie.set(draft ?? {}, 'draft.pages[0].journals.items', []);
-//         draft!.pages[0].journals!.items = [
-//           newJournal,
-//           ...draft!.pages[0].journals!.items,
-//         ];
-//       })
-//     );
-//   });
-// };
+const addJournalToQueryData = (
+  queryClient: QueryClient,
+  previousJournals: [QueryKey, JournalsInfiniteData | undefined][],
+  newJournal: JournalItem
+) => {
+  previousJournals.forEach(([queryKey, previousJournalData]) => {
+    if (previousJournalData) {
+      queryClient.setQueryData<JournalsInfiniteData>(queryKey, () => {
+        return produce(
+          (previousJournalData ?? {}) as JournalsInfiniteData,
+          (draft) => {
+            const existingJournals = draft?.pages?.[0]?.journals ?? [];
+            set(draft, 'pages.0.journals', existingJournals);
+            draft.pages[0].journals = [newJournal, ...existingJournals];
+          }
+        );
+      });
+    }
+  });
+};
 
-// export function useCreateJournal() {
-//   const queryClient = useQueryClient();
-//   const graphqlClient = useGraphqlClient();
-//   const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+export function useCreateJournal() {
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+  const { i18n } = useLingui();
 
-//   return useMutation({
-//     async mutationFn(variables: CreateJournalMutationVariables) {
-//       const response = await graphqlClient.graphql({
-//         query: CreateJournal,
-//         variables,
-//       });
-//       if (response.errors?.length) {
-//         throw response.errors;
-//       }
-//       return response.data;
-//     },
-//     onMutate: (variables) => {
-//       const previousJournals =
-//         queryClient.getQueriesData<PaginatedListJournalsQuery>({ queryKey });
-//       const newJournal: ListJournalItem = {
-//         ...variables.input!,
-//         id: v4(),
-//         _version: 0,
-//       };
-//       addJournalToQueryData(queryClient, previousJournals, newJournal);
-//       return { previousJournals };
-//     },
-//     onError: (error, newJournal, context) => {
-//       console.error('Error creating journal: ', error, newJournal);
-//       context?.previousJournals.forEach(([queryKey, journalData]) => {
-//         queryClient.setQueryData(queryKey, journalData);
-//       });
-//     },
-//     onSuccess: (data, _, context) => {
-//       const newJournal = data.journal;
-//       if (!newJournal) return;
-//       addJournalToQueryData(queryClient, context.previousJournals, newJournal);
-//     },
-//   });
-// }
+  return useMutation({
+    async mutationFn(
+      input: Parameters<typeof graphqlClient.models.Journal.create>[0]
+    ) {
+      const response = await graphqlClient.models.Journal.create(input);
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: (input) => {
+      const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
+        { queryKey }
+      );
+      const newJournal = {
+        ...input,
+        id: v4(),
+      } as JournalItem;
+      addJournalToQueryData(queryClient, previousJournals, newJournal);
+      return { previousJournals };
+    },
+    onError: (error, newJournal, context) => {
+      console.error('Error creating journal: ', error, newJournal);
+      snackbarStore.set.create(
+        'error',
+        i18n.t({
+          id: 'journal.errors.create',
+          message: 'Error creating journal. Please try again later!',
+        })
+      );
+      context?.previousJournals.forEach(([queryKey, journalData]) => {
+        if (journalData) {
+          queryClient.setQueryData(queryKey, journalData);
+        }
+      });
+    },
+    onSuccess: (newJournal, _, context) => {
+      if (!newJournal) return;
+      addJournalToQueryData(
+        queryClient,
+        context.previousJournals,
+        newJournal as JournalItem
+      );
+      queryClient.invalidateQueries({
+        queryKey,
+        refetchType: 'none',
+      });
+    },
+  });
+}

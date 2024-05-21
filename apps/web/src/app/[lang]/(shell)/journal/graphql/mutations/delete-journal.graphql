@@ -1,5 +1,0 @@
-mutation DeleteJournal($input: DeleteJournalInput!) {
-  journal: deleteJournal(input: $input) {
-    ...JournalField
-  }
-}

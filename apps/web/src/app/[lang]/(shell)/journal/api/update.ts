@@ -1,81 +1,101 @@
-// 'use client';
+'use client';
 
-// import { ListJournalItem } from '../types';
-// import { produce } from 'immer';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import {
-//   UpdateJournal,
-//   UpdateJournalMutationVariables,
-// } from '../graphql/mutations/update-journal.generated';
-// import { listJournalsQueryKey, PaginatedListJournalsQuery } from './list';
-// import {
-//   QueryClient,
-//   QueryKey,
-//   useMutation,
-//   useQueryClient,
-// } from '@tanstack/react-query';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { JournalItem, JournalsInfiniteData } from '../types';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { produce } from 'immer';
+import assign from 'lodash-es/assign';
+import { listJournalsQueryKey } from './query-options';
+import {
+  QueryClient,
+  QueryKey,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 
-// const updateJournalInQueryData = (
-//   queryClient: QueryClient,
-//   previousJournals: [QueryKey, PaginatedListJournalsQuery | undefined][],
-//   updatedJournal: ListJournalItem
-// ) => {
-//   previousJournals.forEach(([queryKey, previousJournalData]) => {
-//     queryClient.setQueryData<PaginatedListJournalsQuery>(queryKey, () =>
-//       produce(previousJournalData, (draft) => {
-//         draft?.pages?.forEach((page) => {
-//           page.journals?.items.forEach((journal) => {
-//             if (journal && updatedJournal && journal.id === updatedJournal.id) {
-//               Object.assign(journal, updatedJournal);
-//             }
-//           });
-//         });
-//       })
-//     );
-//   });
-// };
+const updateJournalInQueryData = (
+  queryClient: QueryClient,
+  previousJournals: [QueryKey, JournalsInfiniteData | undefined][],
+  updatedJournal: JournalItem
+) => {
+  previousJournals.forEach(([queryKey, previousJournalData]) => {
+    if (previousJournalData) {
+      queryClient.setQueryData<JournalsInfiniteData>(queryKey, () => {
+        return produce(
+          (previousJournalData ?? {}) as JournalsInfiniteData,
+          (draft) => {
+            draft?.pages?.forEach((page) => {
+              page.journals?.forEach((journal) => {
+                if (
+                  journal &&
+                  updatedJournal &&
+                  journal.id === updatedJournal.id
+                ) {
+                  assign(journal, updatedJournal);
+                }
+              });
+            });
+          }
+        );
+      });
+    }
+  });
+};
 
-// export function useUpdateJournal() {
-//   const queryClient = useQueryClient();
-//   const graphqlClient = useGraphqlClient();
-//   const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+export function useUpdateJournal() {
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+  const { i18n } = useLingui();
 
-//   return useMutation({
-//     async mutationFn(variables: UpdateJournalMutationVariables) {
-//       const response = await graphqlClient.graphql({
-//         query: UpdateJournal,
-//         variables,
-//       });
-//       if (response.errors?.length) {
-//         throw response.errors;
-//       }
-//       return response.data;
-//     },
-//     onMutate: (variables) => {
-//       const previousJournals =
-//         queryClient.getQueriesData<PaginatedListJournalsQuery>({ queryKey });
-
-//       updateJournalInQueryData(queryClient, previousJournals, {
-//         ...variables.input,
-//         _version: (variables.input._version ?? 0) + 1,
-//       } as ListJournalItem);
-
-//       return { previousJournals };
-//     },
-//     onError: (error, updatedJournal, context) => {
-//       console.error('Error updating journal: ', error, updatedJournal);
-//       context?.previousJournals.forEach(([queryKey, journalData]) => {
-//         queryClient.setQueryData(queryKey, journalData);
-//       });
-//     },
-//     onSuccess: (data, _, context) => {
-//       const updatedJournal = data.journal;
-//       if (!updatedJournal) return;
-//       updateJournalInQueryData(
-//         queryClient,
-//         context.previousJournals,
-//         updatedJournal
-//       );
-//     },
-//   });
-// }
+  return useMutation({
+    async mutationFn(
+      input: Parameters<typeof graphqlClient.models.Journal.update>[0]
+    ) {
+      const response = await graphqlClient.models.Journal.update(input);
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: (input) => {
+      const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
+        { queryKey }
+      );
+      updateJournalInQueryData(
+        queryClient,
+        previousJournals,
+        input as JournalItem
+      );
+      return { previousJournals };
+    },
+    onError: (error, updatedJournal, context) => {
+      console.error('Error updating journal: ', error, updatedJournal);
+      snackbarStore.set.create(
+        'error',
+        i18n.t({
+          id: 'journal.errors.update',
+          message: 'Error updating journal. Please try again later!',
+        })
+      );
+      context?.previousJournals.forEach(([queryKey, journalData]) => {
+        if (journalData) {
+          queryClient.setQueryData(queryKey, journalData);
+        }
+      });
+    },
+    onSuccess: (updatedJournal, _, context) => {
+      if (!updatedJournal) return;
+      updateJournalInQueryData(
+        queryClient,
+        context.previousJournals,
+        updatedJournal as JournalItem
+      );
+      queryClient.invalidateQueries({
+        queryKey,
+        refetchType: 'none',
+      });
+    },
+  });
+}

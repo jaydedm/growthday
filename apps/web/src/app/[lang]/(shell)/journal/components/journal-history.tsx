@@ -1,7 +1,7 @@
 'use client';
 
 import { InfiniteLoader } from '@/components/infinite-loader';
-// import { JournalType } from '@/models';
+import { JournalType } from '@/__generated__/API';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { styled } from '@mui/material/styles';
 import { KeyboardEvent, useRef, useState } from 'react';
@@ -12,9 +12,9 @@ import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { JournalEmptyState } from './journal-empty-state';
-// import { JournalEntry } from './journal-entry';
+import { JournalEntry } from './journal-entry';
 import { Loading } from '@/components/loading';
-// import { useListJournals } from '../api/list';
+import { useListJournals } from '../api/list';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -32,16 +32,16 @@ export function JournalHistory() {
   const [searchTerm, setSearchTerm] = useState('');
 
   const [selectedJournalType, setSelectedJournalType] = useState<
-    '' | any // JournalType
+    '' | JournalType
   >('');
 
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useLingui();
-  // const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
-  //   useListJournals({
-  //     searchTerm,
-  //     // journalType: selectedJournalType ? selectedJournalType : undefined,
-  //   });
+  const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
+    useListJournals({
+      searchTerm,
+      journalType: selectedJournalType ? selectedJournalType : undefined,
+    });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = inputRef.current?.value ?? '';
@@ -79,7 +79,7 @@ export function JournalHistory() {
             sx={{ minWidth: 120 }}
             value={selectedJournalType}
             onChange={(e) =>
-              setSelectedJournalType(e.target.value as any) // JournalType)
+              setSelectedJournalType(e.target.value as JournalType)
             }
             SelectProps={{ displayEmpty: true }}
             size="small"
@@ -88,32 +88,33 @@ export function JournalHistory() {
             <MenuItem value="">
               <Trans id="journal.allFilter">All</Trans>
             </MenuItem>
-            {journalPrompts
-              .filter((prompt) => !prompt.isHidden)
-              .map((prompt) => (
-                <MenuItem value={prompt.id} key={prompt.id}>
-                  {i18n.t(prompt.title)}
-                </MenuItem>
-              ))}
+            {journalPrompts.map((prompt) => (
+              <MenuItem value={prompt.id} key={prompt.id}>
+                {i18n.t(prompt.title)}
+              </MenuItem>
+            ))}
           </StyledTextField>
         </Stack>
       </Stack>
-      {/* {!!data?.length ? (
+      {!!data?.length ? (
         <Stack direction="column">
           {data.map((journal) => (
             <JournalEntry journal={journal} key={journal.id} />
           ))}
           <InfiniteLoader
+            py={4}
             isLoading={isFetchingNextPage}
             hasMore={hasNextPage}
             loadMore={fetchNextPage}
-          />
+          >
+            <Loading />
+          </InfiniteLoader>
         </Stack>
       ) : isLoading ? (
         <Loading />
       ) : (
         <JournalEmptyState />
-      )} */}
+      )}
     </Stack>
   );
 }

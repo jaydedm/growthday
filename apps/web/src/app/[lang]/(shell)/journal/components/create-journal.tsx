@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useCallback, useMemo, useRef } from 'react';
 import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
-// import { useCreateJournal } from '../api/create';
+import { useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
   journalPrompts,
@@ -68,7 +68,7 @@ export function CreateJournal() {
   const [customPrompts, setCustomPrompts] = useLocalStorage<
     MessageDescriptor[]
   >('create-new-journal-custom-prompts', []);
-  // const { isPending, mutateAsync } = useCreateJournal();
+  const { isPending, mutateAsync } = useCreateJournal();
 
   const isEmptyResponse = useMemo(
     () => !responses?.some?.(Boolean),
@@ -123,20 +123,18 @@ export function CreateJournal() {
   );
 
   const handleSave = useCallback(async () => {
-    // await mutateAsync({
-    //   input: {
-    //     date: dayjs().tz().format('YYYY-MM-DD'),
-    //     journalType: journalType as any,
-    //     responses,
-    //     customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
-    //   },
-    // });
+    await mutateAsync({
+      datetime: dayjs().tz().toISOString(),
+      journalType,
+      responses,
+      customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
+    });
     resetResponses(journalType);
   }, [
     customPrompts,
     i18n,
     journalType,
-    // mutateAsync,
+    mutateAsync,
     resetResponses,
     responses,
   ]);
@@ -197,8 +195,7 @@ export function CreateJournal() {
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;
                   }}
-                  // readOnly={isPending}
-                  readOnly={true}
+                  readOnly={isPending}
                   value={responses?.[index]}
                   onChange={(response) => handleChange(index, response)}
                 />
@@ -208,8 +205,7 @@ export function CreateJournal() {
           <Stack justifyContent="flex-end">
             <LoadingButton
               disabled={isEmptyResponse}
-              // loading={isPending}
-              loading={false}
+              loading={isPending}
               onClick={handleSave}
               size="large"
             >

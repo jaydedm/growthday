@@ -1,57 +1,72 @@
-// 'use client';
+'use client';
 
-// import { produce } from 'immer';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import {
-//   DeleteJournal,
-//   DeleteJournalMutationVariables,
-// } from '../graphql/mutations/delete-journal.generated';
-// import { listJournalsQueryKey, PaginatedListJournalsQuery } from './list';
-// import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { JournalItem, JournalsInfiniteData } from '../types';
+import { produce } from 'immer';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { listJournalsQueryKey } from './query-options';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 
-// export function useDeleteJournal() {
-//   const queryClient = useQueryClient();
-//   const graphqlClient = useGraphqlClient();
-//   const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+export function useDeleteJournal() {
+  const { i18n } = useLingui();
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
 
-//   return useMutation({
-//     async mutationFn(variables: DeleteJournalMutationVariables) {
-//       const response = await graphqlClient.graphql({
-//         query: DeleteJournal,
-//         variables,
-//       });
-//       if (response.errors?.length) {
-//         throw response.errors;
-//       }
-//       return response.data;
-//     },
-//     onMutate: (variables) => {
-//       const previousJournals =
-//         queryClient.getQueriesData<PaginatedListJournalsQuery>({ queryKey });
+  return useMutation({
+    async mutationFn(
+      input: Parameters<typeof graphqlClient.models.Journal.delete>[0]
+    ) {
+      const response = await graphqlClient.models.Journal.delete(input);
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    onMutate: (input) => {
+      const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
+        { queryKey }
+      );
 
-//       previousJournals.forEach(([queryKey]) => {
-//         queryClient.setQueryData<PaginatedListJournalsQuery>(
-//           queryKey,
-//           (journalData) =>
-//             produce(journalData, (draft) => {
-//               draft?.pages.forEach((page) => {
-//                 if (page.journals?.items) {
-//                   page.journals.items = page.journals.items.filter(
-//                     (journal) => journal?.id !== variables.input.id
-//                   );
-//                 }
-//               });
-//             })
-//         );
-//       });
+      previousJournals.forEach(([queryKey, journalData]) => {
+        if (journalData) {
+          queryClient.setQueryData<JournalsInfiniteData>(queryKey, () =>
+            produce(journalData, (draft) => {
+              draft?.pages.forEach((page) => {
+                if (page.journals) {
+                  page.journals = page.journals.filter(
+                    (journal) => journal?.id !== input.id
+                  );
+                }
+              });
+            })
+          );
+        }
+      });
 
-//       return { previousJournals };
-//     },
-//     onError: (error, deletedJournal, context) => {
-//       console.error('Error deleting journal: ', error, deletedJournal);
-//       context?.previousJournals.forEach(([queryKey, journalData]) => {
-//         queryClient.setQueryData(queryKey, journalData);
-//       });
-//     },
-//   });
-// }
+      return { previousJournals };
+    },
+    onError: (error, deletedJournal, context) => {
+      console.error('Error deleting journal: ', error, deletedJournal);
+      snackbarStore.set.create(
+        'error',
+        i18n.t({
+          id: 'journal.errors.delete',
+          message: 'Error deleting journal. Please try again later!',
+        })
+      );
+      context?.previousJournals.forEach(([queryKey, journalData]) => {
+        if (journalData) {
+          queryClient.setQueryData(queryKey, journalData);
+        }
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey,
+        refetchType: 'none',
+      });
+    },
+  });
+}

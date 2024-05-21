@@ -12,7 +12,7 @@ const InitializedMDXEditor = dynamic(
     ssr: false,
     loading: (loadingProps) => {
       return (
-        <Box position="relative" minHeight={246.5}>
+        <Box position="relative" minHeight={166.5}>
           <Loading fill />
         </Box>
       );

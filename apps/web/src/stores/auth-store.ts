@@ -1,6 +1,6 @@
 import { getGraphqlClient } from '@/utils/amplify-utils-client';
 import type { SelectionSet } from 'aws-amplify/data';
-import { Schema } from '@/schema';
+import type { Schema } from '@/schema';
 import { confirmSignIn } from 'aws-amplify/auth';
 import { StateCreator } from 'zustand';
 import { createStore } from 'zustand-x';

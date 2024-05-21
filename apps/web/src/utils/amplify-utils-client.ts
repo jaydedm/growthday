@@ -3,12 +3,12 @@
 import { authStore } from '@/stores/auth-store';
 import { generateClient } from 'aws-amplify/data';
 import { useMemo } from 'react';
-import { Schema } from '@/schema';
+import type { Schema } from '@/schema';
 
 export function getGraphqlClient() {
   const isSignedIn = authStore.get.isSignedIn();
   return generateClient<Schema>({
-    authMode: isSignedIn ? 'identityPool' : 'apiKey',
+    authMode: isSignedIn ? 'userPool' : 'apiKey',
   });
 }
 
@@ -17,7 +17,7 @@ export function useGraphqlClient() {
   return useMemo(
     () =>
       generateClient<Schema>({
-        authMode: isSignedIn ? 'identityPool' : 'apiKey',
+        authMode: isSignedIn ? 'userPool' : 'apiKey',
       }),
     [isSignedIn]
   );

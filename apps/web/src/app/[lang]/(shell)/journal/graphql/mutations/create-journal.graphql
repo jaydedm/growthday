@@ -1,5 +1,0 @@
-mutation CreateJournal($input: CreateJournalInput!) {
-  journal: createJournal(input: $input) {
-    ...JournalField
-  }
-}

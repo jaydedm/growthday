@@ -1,17 +1,12 @@
+import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { graphqlServerClient } from '@/utils/amplify-utils-server';
 import {
-  // SearchableJournalSortableFields,
-  // SearchableSortDirection,
-} from '@/__generated__/API';
+  listJournalsQueryKey,
+  listJournalsVariables,
+} from './api/query-options';
 import { JournalPrivacy } from './components/journal-privacy';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-// import {
-//   ListJournals,
-//   ListJournalsQueryVariables,
-// } from './graphql/queries/list-journals.generated';
-import {
-  getServerQueryClient,
-  prefetchGraphqlInfiniteQuery,
-} from '@/utils/react-query-server';
+import { dehydrate, HydrationBoundary, QueryKey } from '@tanstack/react-query';
+import { getServerQueryClient } from '@/utils/react-query-server';
 import { JournalHistory } from './components/journal-history';
 import { CreateJournal } from './components/create-journal';
 import { PageLayout } from '@/components/layouts/page-layout';
@@ -19,21 +14,31 @@ import Stack from '@mui/material/Stack';
 import { Trans } from '@lingui/macro';
 import Typography from '@mui/material/Typography';
 
-// const variables: ListJournalsQueryVariables = {
-//   sort: [
-//     {
-//       field: SearchableJournalSortableFields.Date,
-//       direction: SearchableSortDirection.Desc,
-//     },
-//     {
-//       field: SearchableJournalSortableFields.CreatedAt,
-//       direction: SearchableSortDirection.Desc,
-//     },
-//   ],
-// };
-
 export default async function JournalPage() {
-  // await prefetchGraphqlInfiniteQuery('journals', ListJournals, variables);
+  const isSignedIn = getIsSignedInServer();
+
+  if (isSignedIn) {
+    const queryKey = listJournalsQueryKey();
+    const listOptions = listJournalsVariables();
+
+    await getServerQueryClient().prefetchInfiniteQuery({
+      initialPageParam: undefined,
+      queryKey,
+      async queryFn() {
+        const {
+          data: journals,
+          nextToken,
+          errors,
+        } = await graphqlServerClient().models.Journal.list(listOptions);
+
+        if (errors?.length) {
+          throw errors;
+        }
+
+        return { journals, nextToken };
+      },
+    });
+  }
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
