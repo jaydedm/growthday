@@ -1,92 +1,92 @@
-'use client';
+// 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-social-proof.generated';
-import { entitySocialProofQueryKey } from './read';
-import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
-import { EntityLikeMutation } from '@/__generated__/API';
+// import { useMutation, useQueryClient } from '@tanstack/react-query';
+// import { useGraphqlClient } from '@/utils/amplify-utils-client';
+// import { GetEntitySocialProofQuery } from '../../graphql/queries/get-entity-social-proof.generated';
+// import { entitySocialProofQueryKey } from './read';
+// import { UpdateEntityLikesCount } from '../../graphql/mutations/update-entity-like-count.generated';
+// import { EntityLikeMutation } from '@/__generated__/API';
 
-export const useDeleteEntitySocialProofLikeMutation = () => {
-  const queryClient = useQueryClient();
-  const graphqlClient = useGraphqlClient();
+// export const useDeleteEntitySocialProofLikeMutation = () => {
+//   const queryClient = useQueryClient();
+//   const graphqlClient = useGraphqlClient();
 
-  return useMutation({
-    mutationFn: async (data: {
-      socialProof: GetEntitySocialProofQuery['getEntitySocialProof'];
-      entitySocialProofLikeId: string;
-    }) => {
-      const response = await graphqlClient.graphql({
-        query: UpdateEntityLikesCount,
-        variables: {
-          entityId: data.socialProof?.entityId!,
-          currentLikesCount: data.socialProof?.likesCount!,
-          likeMutation: EntityLikeMutation.Decrement,
-          entitySocialProofVersion: data.socialProof?._version!,
-          entityLikeIdToDelete: data.entitySocialProofLikeId,
-        },
-      });
+//   return useMutation({
+//     mutationFn: async (data: {
+//       socialProof: GetEntitySocialProofQuery['getEntitySocialProof'];
+//       entitySocialProofLikeId: string;
+//     }) => {
+//       const response = await graphqlClient.graphql({
+//         query: UpdateEntityLikesCount,
+//         variables: {
+//           entityId: data.socialProof?.entityId!,
+//           currentLikesCount: data.socialProof?.likesCount!,
+//           likeMutation: EntityLikeMutation.Decrement,
+//           entitySocialProofVersion: data.socialProof?._version!,
+//           entityLikeIdToDelete: data.entitySocialProofLikeId,
+//         },
+//       });
 
-      if (response.data.updateEntityLikesCount.error || response.errors) {
-        throw new Error(
-          `Failed to delete entity like ${data.entitySocialProofLikeId} - ${response.data.updateEntityLikesCount.error}`
-        );
-      }
+//       if (response.data.updateEntityLikesCount.error || response.errors) {
+//         throw new Error(
+//           `Failed to delete entity like ${data.entitySocialProofLikeId} - ${response.data.updateEntityLikesCount.error}`
+//         );
+//       }
 
-      return response;
-    },
-    onMutate: (variables) => {
-      const queryKey = entitySocialProofQueryKey(
-        variables.socialProof?.entityId!
-      );
+//       return response;
+//     },
+//     onMutate: (variables) => {
+//       const queryKey = entitySocialProofQueryKey(
+//         variables.socialProof?.entityId!
+//       );
 
-      const previousEntitySocialProof =
-        queryClient.getQueryData<
-          GetEntitySocialProofQuery['getEntitySocialProof']
-        >(queryKey);
+//       const previousEntitySocialProof =
+//         queryClient.getQueryData<
+//           GetEntitySocialProofQuery['getEntitySocialProof']
+//         >(queryKey);
 
-      const newEntitySocialProof = {
-        ...previousEntitySocialProof,
-        _version: previousEntitySocialProof?._version! + 1,
-        likesCount: previousEntitySocialProof?.likesCount! - 1,
-        likes: {
-          items: [],
-        },
-      };
+//       const newEntitySocialProof = {
+//         ...previousEntitySocialProof,
+//         _version: previousEntitySocialProof?._version! + 1,
+//         likesCount: previousEntitySocialProof?.likesCount! - 1,
+//         likes: {
+//           items: [],
+//         },
+//       };
 
-      queryClient.setQueryData(queryKey, newEntitySocialProof);
+//       queryClient.setQueryData(queryKey, newEntitySocialProof);
 
-      return {
-        previousEntitySocialProof,
-      };
-    },
-    onError: (error, variables, context) => {
-      console.error(error);
+//       return {
+//         previousEntitySocialProof,
+//       };
+//     },
+//     onError: (error, variables, context) => {
+//       console.error(error);
 
-      const queryKey = entitySocialProofQueryKey(
-        variables.socialProof?.entityId!
-      );
+//       const queryKey = entitySocialProofQueryKey(
+//         variables.socialProof?.entityId!
+//       );
 
-      queryClient.setQueryData(queryKey, context?.previousEntitySocialProof);
-    },
-    onSuccess: (data, variables, context) => {
-      const deletedLikeId =
-        data?.data?.updateEntityLikesCount?.createdOrDeletedEntityLikeId;
+//       queryClient.setQueryData(queryKey, context?.previousEntitySocialProof);
+//     },
+//     onSuccess: (data, variables, context) => {
+//       const deletedLikeId =
+//         data?.data?.updateEntityLikesCount?.createdOrDeletedEntityLikeId;
 
-      if (!deletedLikeId) return;
+//       if (!deletedLikeId) return;
 
-      const queryKey = entitySocialProofQueryKey(
-        variables.socialProof?.entityId!
-      );
+//       const queryKey = entitySocialProofQueryKey(
+//         variables.socialProof?.entityId!
+//       );
 
-      const newEntitySocialProof = {
-        ...variables.socialProof,
-        _version: context?.previousEntitySocialProof?._version! + 1,
-        likesCount: context?.previousEntitySocialProof?.likesCount! - 1,
-        likes: { items: [] },
-      };
+//       const newEntitySocialProof = {
+//         ...variables.socialProof,
+//         _version: context?.previousEntitySocialProof?._version! + 1,
+//         likesCount: context?.previousEntitySocialProof?.likesCount! - 1,
+//         likes: { items: [] },
+//       };
 
-      queryClient.setQueryData(queryKey, newEntitySocialProof);
-    },
-  });
-};
+//       queryClient.setQueryData(queryKey, newEntitySocialProof);
+//     },
+//   });
+// };

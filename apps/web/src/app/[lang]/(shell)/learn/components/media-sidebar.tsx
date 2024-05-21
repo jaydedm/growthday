@@ -7,23 +7,23 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-import { GetEntityParentItem, GetEntityItem } from '../types';
+// import { GetEntityParentItem, GetEntityItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 
-const MediaNotes = dynamic(() => import('./media-notes'), {
-  ssr: false,
-});
+// const MediaNotes = dynamic(() => import('./media-notes'), {
+//   ssr: false,
+// });
 
-const CourseNotes = dynamic(() => import('./course-notes'), {
-  ssr: false,
-});
+// const CourseNotes = dynamic(() => import('./course-notes'), {
+//   ssr: false,
+// });
 
-const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
+// const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
-  parentEntity?: GetEntityParentItem;
-  entity: GetEntityItem;
+  parentEntity?: any; // GetEntityParentItem;
+  entity: any; // GetEntityItem;
 };
 
 enum MediaTabsEnum {
@@ -79,22 +79,24 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
         {hasOutline && parentEntity ? (
-          <CourseNotes
-            entityId={entity.id}
-            entityType={entity.entityType}
-            parentReferenceId={parentEntity?.id}
-            course={parentEntity}
-          />
+          // <CourseNotes
+          //   entityId={entity.id}
+          //   entityType={entity.entityType as any}
+          //   parentReferenceId={parentEntity?.id}
+          //   course={parentEntity}
+          // />
+          <></>
         ) : (
-          <MediaNotes
-            entityId={entity.id}
-            entityType={entity.entityType}
-            parentReferenceId={parentEntity?.id}
-          />
+          // <MediaNotes
+          //   entityId={entity.id}
+          //   entityType={entity.entityType as any}
+          //   parentReferenceId={parentEntity?.id}
+          // />
+          <></>
         )}
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
-        <MediaComments entityId={parentEntity?.id || entity.id} />
+        {/* <MediaComments entityId={parentEntity?.id || entity.id} /> */}
       </TabPanel>
     </TabContext>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
+// import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
 import { Plural, Trans } from '@lingui/macro';
 import {
   ChatBubbleOutlineOutlined,
@@ -21,12 +21,12 @@ import { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useMemo, useState } from 'react';
-import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
+// import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
 import { authStore } from '@/stores/auth-store';
-import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
-import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
-import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
-import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
+// import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
+// import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
+// import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
+// import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
 
 const MediaNotes = dynamic(
   () => import('@/app/[lang]/(shell)/learn/components/media-notes'),
@@ -35,15 +35,15 @@ const MediaNotes = dynamic(
   }
 );
 
-const MediaComments = dynamic(
-  () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
-  { ssr: false }
-);
+// const MediaComments = dynamic(
+//   () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
+//   { ssr: false }
+// );
 
-export type HomeMediaCardProps = {
-  entity: GetEntityItem;
-  children?: ReactNode;
-};
+// export type HomeMediaCardProps = {
+//   entity: GetEntityItem;
+//   children?: ReactNode;
+// };
 
 enum TabsEnum {
   Notes = 'notes',
@@ -70,7 +70,7 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 /*TODO: count*/
 const SHARE_COUNT = 243;
 
-export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
+export function HomeMediaCard({ entity, children }: any /* HomeMediaCardProps */) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
   const userId = authStore.get.user()?.userId;
 
@@ -80,35 +80,35 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
     }
   };
 
-  const COMMENTS_COUNT = useEntityCommentCount(entity.id);
-  const { data: entitySocialProof } = useEntitySocialProofQuery(entity.id);
-  useOnUpdateEntitySocialProofSubscription(entity.id);
+  // const COMMENTS_COUNT = useEntityCommentCount(entity.id);
+  // const { data: entitySocialProof } = useEntitySocialProofQuery(entity.id);
+  // useOnUpdateEntitySocialProofSubscription(entity.id);
 
-  const {
-    isPending: creatingEntityLike,
-    mutateAsync: createEntityLikeMutation,
-  } = useCreateEntitySocialProofLikeMutation();
+  // const {
+  //   isPending: creatingEntityLike,
+  //   mutateAsync: createEntityLikeMutation,
+  // } = useCreateEntitySocialProofLikeMutation();
 
-  const {
-    isPending: deletingEntityLike,
-    mutateAsync: deleteEntityLikeMutation,
-  } = useDeleteEntitySocialProofLikeMutation();
+  // const {
+  //   isPending: deletingEntityLike,
+  //   mutateAsync: deleteEntityLikeMutation,
+  // } = useDeleteEntitySocialProofLikeMutation();
 
-  const socialProofLike = useMemo(
-    () =>
-      entitySocialProof?.likes?.items.find(
-        (like) => like?.userProfileOwner === userId
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      entitySocialProof,
-      entitySocialProof?.likesCount,
-      entitySocialProof?.likes?.items,
-      userId,
-    ]
-  );
+  // const socialProofLike = useMemo(
+  //   () =>
+  //     entitySocialProof?.likes?.items.find(
+  //       (like) => like?.userProfileOwner === userId
+  //     ),
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  //   [
+  //     entitySocialProof,
+  //     entitySocialProof?.likesCount,
+  //     entitySocialProof?.likes?.items,
+  //     userId,
+  //   ]
+  // );
 
-  const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
+  // const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
 
   return (
     <Paper>
@@ -116,28 +116,28 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
         {children}
         <Stack px={2} py={1} alignItems="center" justifyContent="space-between">
           <Stack alignItems="center">
-            {LIKES_COUNT > 0 ? (
+            {/* {LIKES_COUNT > 0 ? (
               <FavoriteOutlined color="secondary" fontSize="small" />
             ) : (
               <FavoriteBorderOutlined fontSize="small" />
-            )}
+            )} */}
             <Typography variant="body2" color="text.secondary">
-              <Plural
+              {/* <Plural
                 id="home.likeCount"
                 value={LIKES_COUNT}
                 one="# Like"
                 other="# Likes"
-              />
+              /> */}
             </Typography>
           </Stack>
           <Stack alignItems="center">
             <Typography variant="body2" color="text.secondary">
-              <Plural
+              {/* <Plural
                 id="home.commentCount"
                 value={COMMENTS_COUNT}
                 one="# Comment"
                 other="# Comments"
-              />{' '}
+              />{' '} */}
               •{' '}
               <Plural
                 id="home.shareCount"
@@ -155,7 +155,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             variant="fullWidth"
             onChange={handleChange}
           >
-            <StyledTab
+            {/* <StyledTab
               disableRipple
               icon={
                 !!socialProofLike ? (
@@ -186,7 +186,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
               }
               iconPosition="start"
               label={<Trans id="home.tabLike">Like</Trans>}
-            />
+            /> */}
             <StyledTab
               disableRipple
               icon={<ChatBubbleOutlineOutlined fontSize="small" />}
@@ -203,13 +203,13 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             />
           </StyledTabList>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Notes}>
-            <MediaNotes entityId={entity.id} entityType={entity.entityType} />
+            <MediaNotes entityId={entity.id} entityType={entity.entityType as any} />
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
-            <MediaComments
+            {/* <MediaComments
               entityId={entity.id}
               commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}
-            />
+            /> */}
           </TabPanel>
         </TabContext>
       </Stack>

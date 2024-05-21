@@ -14,15 +14,15 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import {
-  ListAllNotes,
-  ListAllNotesQueryVariables,
-} from '../graphql/list-all-notes.generated';
+// import {
+//   ListAllNotes,
+//   ListAllNotesQueryVariables,
+// } from '../graphql/list-all-notes.generated';
 import {
   EntityType,
   Note,
-  SearchableNoteSortableFields,
-  SearchableSortDirection,
+  // SearchableNoteSortableFields,
+  // SearchableSortDirection,
 } from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
 
@@ -34,51 +34,51 @@ export default function NoteList() {
   );
   const [pinnedFilter, setPinnedFilter] = useState(false);
   const graphqlClient = useGraphqlClient();
-  let variables: ListAllNotesQueryVariables = {
+  let variables: any /* ListAllNotesQueryVariables */ = {
     limit: 20,
     filter: {
       _deleted: {
         ne: true,
       },
     },
-    sort: [
-      {
-        field: SearchableNoteSortableFields.CreatedAt,
-        direction: SearchableSortDirection.Desc,
-      },
-      {
-        field: SearchableNoteSortableFields.Pinned,
-        direction: SearchableSortDirection.Desc,
-      },
-    ],
+    // sort: [
+    //   {
+    //     field: SearchableNoteSortableFields.CreatedAt,
+    //     direction: SearchableSortDirection.Desc,
+    //   },
+    //   {
+    //     field: SearchableNoteSortableFields.Pinned,
+    //     direction: SearchableSortDirection.Desc,
+    //   },
+    // ],
   };
   if (searchTerm) variables.filter!.content = { matchPhrase: searchTerm };
   if (entityTypeFilter) variables.filter!.entityType = { eq: entityTypeFilter };
 
-  const queryKey = createQueryKey(ListAllNotes, variables);
+  // const queryKey = createQueryKey(ListAllNotes, variables);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useInfiniteQuery({
-      queryKey,
-      queryFn: async ({ pageParam }) => {
-        const response = await graphqlClient.graphql({
-          query: ListAllNotes,
-          variables: { ...variables, nextToken: pageParam },
-        });
-        if (response.errors?.length) {
-          throw response.errors;
-        }
-        return response.data;
-      },
-      initialPageParam: undefined,
-      getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
-      select: (infiniteData) =>
-        compact(infiniteData.pages.flatMap((page) => page?.notes?.items ?? [])),
-    });
+  // const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+  //   useInfiniteQuery({
+  //     queryKey,
+  //     queryFn: async ({ pageParam }) => {
+  //       const response = await graphqlClient.graphql({
+  //         query: ListAllNotes,
+  //         variables: { ...variables, nextToken: pageParam },
+  //       });
+  //       if (response.errors?.length) {
+  //         throw response.errors;
+  //       }
+  //       return response.data;
+  //     },
+  //     initialPageParam: undefined,
+  //     getNextPageParam: (lastPage) => (lastPage as any)?.notes.nextToken,
+  //     select: (infiniteData) =>
+  //       compact(infiniteData.pages.flatMap((page) => page?.notes?.items ?? [])),
+  //   });
 
-  const notesData = (data ?? []).filter((note) =>
-    pinnedFilter ? note.pinned === true : true
-  );
+  // const notesData = (data ?? []).filter((note) =>
+  //   pinnedFilter ? note.pinned === true : true
+  // );
 
   return (
     <Box sx={{ p: 3 }}>
@@ -192,10 +192,10 @@ export default function NoteList() {
         </Button>
       </Stack>
       <Box sx={{ mt: 2 }}>
-        {!isLoading && notesData.length === 0 && (
+        {/* {!isLoading && notesData.length === 0 && (
           <Trans id="notes.no-notes">You currently have no notes.</Trans>
-        )}
-        {notesData.map((note: any, idx: number) => {
+        )} */}
+        {/* {notesData.map((note: any, idx: number) => {
           return (
             <NoteListItem
               key={note.id}
@@ -203,8 +203,8 @@ export default function NoteList() {
               note={note as Note}
             />
           );
-        })}
-        {!pinnedFilter && (
+        })} */}
+        {/* {!pinnedFilter && (
           <InfiniteLoader
             py={8}
             hasMore={hasNextPage}
@@ -213,7 +213,7 @@ export default function NoteList() {
           >
             <Loading />
           </InfiniteLoader>
-        )}
+        )} */}
       </Box>
     </Box>
   );

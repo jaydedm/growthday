@@ -69,4 +69,5 @@ amplify-gradle-config.json
 amplifytools.xcconfig
 .secret-*
 **.sample
+ui-components/
 #amplify-do-not-edit-end

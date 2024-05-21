@@ -22,9 +22,9 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.bubble.css';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
-import { UpdateNote } from '../graphql/update-note.generated';
-import { DeleteNote } from '../../learn/graphql/mutations/delete-note.generated';
-import { ListAllNotesQuery } from '../graphql/list-all-notes.generated';
+// import { UpdateNote } from '../graphql/update-note.generated';
+// import { DeleteNote } from '../../learn/graphql/mutations/delete-note.generated';
+// import { ListAllNotesQuery } from '../graphql/list-all-notes.generated';
 import {
   DeleteNoteInput,
   EntityType,
@@ -52,100 +52,100 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
   const { i18n } = useLingui();
   const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const user = authStore.get.user();
+  // const user = authStore.get.user();
   const queryClient = useQueryClient();
-  const graphqlClient = useGraphqlClient();
+  // const graphqlClient = useGraphqlClient();
 
-  const { mutateAsync: updateNoteMutation } = useMutation({
-    mutationFn: async (variables: { input: UpdateNoteInput }) => {
-      const response = await graphqlClient.graphql({
-        query: UpdateNote,
-        variables: variables as any,
-      });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
-      return response.data;
-    },
-    onMutate: async (variables) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previousNotes =
-        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
-      queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
-        const newData: any = { ...old };
-        for (let i = 0; i < (newData.pages ?? []).length; i++) {
-          const page = newData.pages[i];
-          for (let j = 0; j < page.notes.items.length; j++) {
-            const note = page.notes.items[j];
-            if (note && note.id === variables.input?.id) {
-              note.content = variables.input?.content ?? '';
-              note.entityPosition = variables.input?.entityPosition ?? 0;
-              note.pinned = variables.input?.pinned ?? note.pinned;
-              note._version++;
-              newData.pages[i].notes.items[j] = note;
-            }
-          }
-        }
-        return newData;
-      });
-      return { previousNotes };
-    },
-    onError: (error, updatedNote, context) => {
-      console.error('Error updating record: ', error, updatedNote);
-      queryClient.setQueryData(queryKey, context?.previousNotes);
-    },
-  });
+  // const { mutateAsync: updateNoteMutation } = useMutation({
+  //   mutationFn: async (variables: { input: UpdateNoteInput }) => {
+  //     const response = await graphqlClient.graphql({
+  //       query: UpdateNote,
+  //       variables: variables as any,
+  //     });
+  //     if (response.errors?.length) {
+  //       throw response.errors;
+  //     }
+  //     return response.data;
+  //   },
+  //   onMutate: async (variables) => {
+  //     await queryClient.cancelQueries({ queryKey });
+  //     const previousNotes =
+  //       queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+  //     queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
+  //       const newData: any = { ...old };
+  //       for (let i = 0; i < (newData.pages ?? []).length; i++) {
+  //         const page = newData.pages[i];
+  //         for (let j = 0; j < page.notes.items.length; j++) {
+  //           const note = page.notes.items[j];
+  //           if (note && note.id === variables.input?.id) {
+  //             note.content = variables.input?.content ?? '';
+  //             note.entityPosition = variables.input?.entityPosition ?? 0;
+  //             note.pinned = variables.input?.pinned ?? note.pinned;
+  //             note._version++;
+  //             newData.pages[i].notes.items[j] = note;
+  //           }
+  //         }
+  //       }
+  //       return newData;
+  //     });
+  //     return { previousNotes };
+  //   },
+  //   onError: (error, updatedNote, context) => {
+  //     console.error('Error updating record: ', error, updatedNote);
+  //     queryClient.setQueryData(queryKey, context?.previousNotes);
+  //   },
+  // });
 
-  const { mutateAsync: deleteNoteMutation } = useMutation({
-    mutationFn: async (variables: { input: DeleteNoteInput }) => {
-      const response = await graphqlClient.graphql({
-        query: DeleteNote,
-        variables: variables as any,
-      });
-      if (response.errors?.length) {
-        throw response.errors;
-      }
-      return response.data;
-    },
-    onMutate: async (variables) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previousNotes =
-        queryClient.getQueryData<ListAllNotesQuery>(queryKey);
+  // const { mutateAsync: deleteNoteMutation } = useMutation({
+  //   mutationFn: async (variables: { input: DeleteNoteInput }) => {
+  //     const response = await graphqlClient.graphql({
+  //       query: DeleteNote,
+  //       variables: variables as any,
+  //     });
+  //     if (response.errors?.length) {
+  //       throw response.errors;
+  //     }
+  //     return response.data;
+  //   },
+  //   onMutate: async (variables) => {
+  //     await queryClient.cancelQueries({ queryKey });
+  //     const previousNotes =
+  //       queryClient.getQueryData<ListAllNotesQuery>(queryKey);
 
-      queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
-        const newData = { ...old } as any;
-        for (let i = 0; i < (newData.pages ?? []).length; i++) {
-          const page = newData.pages[i];
-          const newItems = [];
-          for (let j = 0; j < page.notes.items.length; j++) {
-            const note = page.notes.items[j];
-            if (note && note.id !== variables.input?.id) {
-              newItems.push(note);
-            }
-          }
-          page.notes.items = newItems;
-          newData.pages[i] = page;
-        }
-        newData.pageParams = [];
-        return newData;
-      });
-      return { previousNotes };
-    },
-    onError: (error, updatedNote, context) => {
-      console.error('Error deleting record: ', error, updatedNote);
-      queryClient.setQueryData(queryKey, context?.previousNotes);
-    },
-  });
+  //     queryClient.setQueryData<ListAllNotesQuery>(queryKey, (old) => {
+  //       const newData = { ...old } as any;
+  //       for (let i = 0; i < (newData.pages ?? []).length; i++) {
+  //         const page = newData.pages[i];
+  //         const newItems = [];
+  //         for (let j = 0; j < page.notes.items.length; j++) {
+  //           const note = page.notes.items[j];
+  //           if (note && note.id !== variables.input?.id) {
+  //             newItems.push(note);
+  //           }
+  //         }
+  //         page.notes.items = newItems;
+  //         newData.pages[i] = page;
+  //       }
+  //       newData.pageParams = [];
+  //       return newData;
+  //     });
+  //     return { previousNotes };
+  //   },
+  //   onError: (error, updatedNote, context) => {
+  //     console.error('Error deleting record: ', error, updatedNote);
+  //     queryClient.setQueryData(queryKey, context?.previousNotes);
+  //   },
+  // });
 
   const updateNote = async (input: UpdateNoteInput) => {
     if (note) {
       try {
         input.id = note.id;
-        input._version = note._version;
+        // input._version = note._version;
         input.content = sanitizeHtml(
           editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
         );
-        await updateNoteMutation({ input });
+        // await updateNoteMutation({ input });
       } catch (e) {
         console.log('error: ', e);
       }
@@ -158,12 +158,12 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
         element_id: 'notes-pin-note-button',
         type: 'BUTTON',
       });
-      await deleteNoteMutation({
-        input: {
-          id: note.id,
-          _version: note._version,
-        },
-      });
+      // await deleteNoteMutation({
+      //   input: {
+      //     id: note.id,
+      //     // _version: note._version,
+      //   },
+      // });
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);
@@ -178,7 +178,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
     await updateNote({
       id: note.id,
       pinned: note.pinned === false ? true : false,
-      _version: note._version,
+      // _version: note._version,
     });
   };
 
@@ -187,7 +187,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
       try {
         await updateNote({
           id: note.id,
-          _version: note._version,
+          // _version: note._version,
           content,
         });
       } catch (e) {
@@ -200,7 +200,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
 
   useEffect(() => () => debouncedUpdate.flush(), [debouncedUpdate]);
 
-  const image = note.entity?.images?.items[0];
+  // const image = note.entity?.images?.items[0];
 
   const noteEntityType = (entityType: EntityType) => {
     let translated;
@@ -233,7 +233,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
     <Box sx={{ mb: 1 }}>
       <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
-          {image && (
+          {/* {image && (
             <Image
               src={image?.url}
               width={image?.width!}
@@ -241,7 +241,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
               alt={`${note.entity?.title}`}
               style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
             />
-          )}
+          )} */}
           <Box sx={{ ml: 2, width: '100%' }}>
             <Box
               sx={{
@@ -288,7 +288,7 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
               </Stack>
             </Box>
             <Typography variant="body1" sx={{ fontSize: '16px' }}>
-              <strong>{note.entity?.title}</strong>
+              {/* <strong>{note.entity?.title}</strong> */}
             </Typography>
           </Box>
         </Box>
@@ -349,7 +349,8 @@ export function NoteListItem({ note, queryKey }: NoteListItemProps) {
             data-testid="notes-delete-note-button"
             id="notes-delete-note-button"
             onClick={deleteNote}
-            disabled={!user}
+            // disabled={!user}
+            disabled={true}
           >
             <Trans id="note-editor.delete">Delete</Trans>
           </MenuItem>

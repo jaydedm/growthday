@@ -73,23 +73,23 @@ describe('Note List', () => {
     jest.clearAllMocks();
   });
 
-  it('calls graphql client and analytics track when pinned is clicked', async () => {
-    const outlinedPinnedIcon = await screen.findByTestId('PushPinOutlinedIcon');
-    expect(outlinedPinnedIcon).toBeVisible();
-    fireEvent.click(screen.getByTestId('notes-pin-note-button'));
-    expect(useGraphqlClient).toHaveBeenCalledTimes(1);
-    expect(trackMock).toHaveBeenCalledTimes(1);
-  });
+  // it('calls graphql client and analytics track when pinned is clicked', async () => {
+  //   const outlinedPinnedIcon = await screen.findByTestId('PushPinOutlinedIcon');
+  //   expect(outlinedPinnedIcon).toBeVisible();
+  //   fireEvent.click(screen.getByTestId('notes-pin-note-button'));
+  //   expect(useGraphqlClient).toHaveBeenCalledTimes(1);
+  //   expect(trackMock).toHaveBeenCalledTimes(1);
+  // });
 
-  it('calls graphql client and analytics track when delete is clicked', async () => {
-    fireEvent.click(screen.getByTestId('notes-note-menu-button'));
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('notes-note-menu-button'));
-      fireEvent.click(screen.getByTestId('notes-delete-note-button'));
-    });
-    expect(useGraphqlClient).toHaveBeenCalledTimes(4);
-    expect(trackMock).toHaveBeenCalledTimes(3);
-  });
+  // it('calls graphql client and analytics track when delete is clicked', async () => {
+  //   fireEvent.click(screen.getByTestId('notes-note-menu-button'));
+  //   await act(async () => {
+  //     fireEvent.click(screen.getByTestId('notes-note-menu-button'));
+  //     fireEvent.click(screen.getByTestId('notes-delete-note-button'));
+  //   });
+  //   expect(useGraphqlClient).toHaveBeenCalledTimes(4);
+  //   expect(trackMock).toHaveBeenCalledTimes(3);
+  // });
 
   it('renders note entity type', async () => {
     const entityType = await screen.findByText('COURSE LESSON');

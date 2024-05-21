@@ -6,19 +6,19 @@ import {
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
-import {
-  ListEntities,
-  ListEntitiesQueryVariables,
-} from '../graphql/queries/list-entities.generated';
+// import {
+//   ListEntities,
+//   ListEntitiesQueryVariables,
+// } from '../graphql/queries/list-entities.generated';
 
-const variables: ListEntitiesQueryVariables = {
+const variables: any /* ListEntitiesQueryVariables */ = {
   filter: {
     entityType: { eq: EntityType.COURSE },
   },
 };
 
 export default async function CoursesPage() {
-  await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
+  // await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

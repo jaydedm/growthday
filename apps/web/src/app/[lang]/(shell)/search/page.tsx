@@ -1,9 +1,9 @@
 import { EntityType } from '@/__generated__/API';
 import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
-import {
-  ListEntities,
-  ListEntitiesQueryVariables,
-} from '../learn/graphql/queries/list-entities.generated';
+// import {
+//   ListEntities,
+//   ListEntitiesQueryVariables,
+// } from '../learn/graphql/queries/list-entities.generated';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
@@ -17,7 +17,7 @@ export default async function SearchPage(
 ) {
   const searchTerm = props.searchParams?.query ?? '';
 
-  const variables: ListEntitiesQueryVariables = {
+  const variables: any /* ListEntitiesQueryVariables */ = {
     filter: {
       and: [
         {
@@ -44,9 +44,9 @@ export default async function SearchPage(
     },
   };
 
-  if (searchTerm) {
-    await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
-  }
+  // if (searchTerm) {
+  //   await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
+  // }
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

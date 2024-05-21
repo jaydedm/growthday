@@ -1,8 +1,8 @@
 import { EntityType } from '@/__generated__/API';
-import {
-  ListEntities,
-  ListEntitiesQueryVariables,
-} from '../graphql/queries/list-entities.generated';
+// import {
+//   ListEntities,
+//   ListEntitiesQueryVariables,
+// } from '../graphql/queries/list-entities.generated';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
@@ -11,14 +11,14 @@ import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
 
-const variables: ListEntitiesQueryVariables = {
+const variables: any /* ListEntitiesQueryVariables */ = {
   filter: {
     entityType: { eq: EntityType.REPLAY },
   },
 };
 
 export default async function ReplaysPage() {
-  await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
+  // await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>

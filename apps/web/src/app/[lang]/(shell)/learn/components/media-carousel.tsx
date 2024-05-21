@@ -1,6 +1,6 @@
 import compact from 'lodash-es/compact';
 import { MediaCard } from './media-card';
-import { ListEntityData } from '../types';
+// import { ListEntityData } from '../types';
 import { Carousel } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -12,7 +12,7 @@ import { ReactElement, ReactNode } from 'react';
 export type MediaCarouselProps = {
   title: ReactElement;
   path?: string;
-  items?: ListEntityData | null;
+  items?: any; // ListEntityData | null;
 };
 
 export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
@@ -35,7 +35,7 @@ export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
           <Trans id="learn.viewAll">View All</Trans>
         </Link>
       )}
-      <Carousel>
+      {/* <Carousel>
         {filteredItems.map((item) => {
           return (
             <Box key={item.id} p={1}>
@@ -43,7 +43,7 @@ export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
             </Box>
           );
         })}
-      </Carousel>
+      </Carousel> */}
     </Stack>
   );
 }

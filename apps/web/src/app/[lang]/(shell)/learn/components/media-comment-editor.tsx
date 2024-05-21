@@ -28,7 +28,7 @@ import {
 } from 'react';
 import ReactQuill from 'react-quill';
 import sanitizeHtml from 'sanitize-html';
-import { useCreateCommentMutation } from '../api/comments/create';
+// import { useCreateCommentMutation } from '../api/comments/create';
 import { authStore } from '@/stores/auth-store';
 
 export function CommentsEditor({
@@ -52,20 +52,20 @@ export function CommentsEditor({
   const [value, setValue] = useState(commentContent ?? '');
   const [emojisOpen, setEmojiIsOpen] = useState(false);
   const muiTheme = useTheme();
-  const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
-    useCreateCommentMutation(entityId, userProfileId);
+  // const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
+  //   useCreateCommentMutation(entityId, userProfileId);
 
-  const submitComment = async () => {
-    const sanitizedHtmlComment = sanitizeHtml(value);
-    await createCommentMutation({
-      input: {
-        content: sanitizedHtmlComment,
-        commentVisibility: CommentVisibility.VISIBLE,
-        _version: 1,
-      },
-    });
-    setValue('');
-  };
+  // const submitComment = async () => {
+  //   const sanitizedHtmlComment = sanitizeHtml(value);
+  //   await createCommentMutation({
+  //     input: {
+  //       content: sanitizedHtmlComment,
+  //       commentVisibility: CommentVisibility.VISIBLE as any,
+  //       _version: 1,
+  //     },
+  //   });
+  //   setValue('');
+  // };
 
   const cancelStyle = {
     display: 'flex',
@@ -131,13 +131,13 @@ export function CommentsEditor({
             paddingBottom: '8px',
           }}
         >
-          <OrangeButton
+          {/* <OrangeButton
             loading={commentIsCreating}
             onClick={submitComment}
             disabled={!userProfileId}
           >
             <Trans id="media-comment.comment">Comment</Trans>
-          </OrangeButton>
+          </OrangeButton> */}
         </Box>
       )}
 

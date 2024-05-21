@@ -7,11 +7,11 @@ import compact from 'lodash-es/compact';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { useParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
-import { GetEntityParentItem, GetEntityItem } from '../../types';
+// import { GetEntityParentItem, GetEntityItem } from '../../types';
 
 export type MediaOutlineProps = {
-  parentEntity: GetEntityParentItem;
-  entity: GetEntityItem;
+  parentEntity: any; // GetEntityParentItem;
+  entity: any; // GetEntityItem;
 };
 
 export function MediaOutline({ parentEntity }: MediaOutlineProps) {
@@ -20,7 +20,7 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
   const activeSlugId = Array.isArray(slug) ? slug[1] : slug;
 
   const renderTreeItem = useCallback(
-    (item: GetEntityItem) => {
+    (item: any /* GetEntityItem */) => {
       const itemId = `item#${item.slugId}`;
       return (
         <OutlineTreeItem
@@ -36,7 +36,7 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
   );
 
   const renderTreeItems = useCallback(
-    (items: Array<GetEntityParentItem | null | undefined> | null | undefined) =>
+    (items: Array<any /*GetEntityParentItem*/ | null | undefined> | null | undefined) =>
       compact(items)
         .sort((a, b) => a.order - b.order)
         .map((item) => {
@@ -55,7 +55,7 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
 
   const defaultExpandedItems = useMemo(() => {
     let defaultExpandedItems: string[] = [];
-    parentEntity.children?.items.forEach((item) => {
+    parentEntity.children?.items.forEach((item: any) => {
       if (item) {
         const isSelected = item.children?.items.some(
           (childItem: any) => childItem?.slugId === activeSlugId
