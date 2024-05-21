@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sandbox": "npx tsx tools/sandbox.ts"
+    "sandbox": "npx tsx tools/sandbox.ts",
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +21,15 @@
     "axios": "^1.6.8",
     "next": "14.2.3",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "aws-cdk": "^2.142.1",
+    "aws-cdk-lib": "^2.142.1",
+    "aws-lambda": "^1.0.7",
+    "constructs": "^10.3.0",
+    "marked": "^12.0.2",
+    "pluralize": "^8.0.0",
+    "turndown": "^7.2.0",
+    "uuid": "^9.0.1"
   },
   "devDependencies": {
     "@aws-amplify/backend": "^1.0.2",
@@ -37,9 +46,16 @@
     "esbuild": "^0.21.3",
     "eslint": "^8.57.0",
     "eslint-config-next": "14.2.3",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "@types/aws-lambda": "^8.10.138",
+    "@types/pluralize": "^0.0.33",
+    "@types/turndown": "^5.0.4",
+    "@types/uuid": "^9.0.8"
   },
   "optionalDependencies": {
     "@parcel/watcher-linux-x64-glibc": "^2.4.1"
+  },
+  "overrides": {
+    "domino": "angular/domino#8f228f8862540c6ccd14f76b5a1d9bb5458618af"
   }
 }

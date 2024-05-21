@@ -1,9 +1,0 @@
-.amplify
-node_modules
-.idea
-.vscode
-
-amplify_outputs*
-amplifyconfiguration*
-
-amplify/__generated__

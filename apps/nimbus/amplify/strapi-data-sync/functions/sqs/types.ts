@@ -1,0 +1,85 @@
+import type { Schema } from "../../../data/resource";
+import { client } from "./client";
+import { SyncHandler } from "./sync-handler";
+
+// Strapi Typings
+export type StrapiEventEntry = {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt?: string | null;
+  [key: string]: any;
+};
+
+export enum StrapiEventEnum {
+  CREATE = "entry.create",
+  UPDATE = "entry.update",
+  PUBLISH = "entry.publish",
+  UNPUBLISH = "entry.unpublish",
+  DELETE = "entry.delete",
+}
+
+export type StrapiEventData = {
+  event: StrapiEventEnum;
+  entry: StrapiEventEntry;
+  model: string;
+  skipFetch?: boolean;
+};
+
+// Sync Handler Typings
+
+export type HasOneRelationship = {
+  [sourceKey: string]: {
+    modelKey: string;
+    handler: SyncHandler;
+  };
+};
+
+export type HasManyRelationship = {
+  [sourceKey: string]: {
+    modelKey: string;
+    handler: SyncHandler;
+  };
+};
+
+export type ManyToManyRelationship = {
+  [sourceKey: string]: {
+    modelKey: string;
+    targetKey: string;
+    relationName: string;
+    handler: SyncHandler;
+  };
+};
+
+export type Relationships = {
+  hasOne?: HasOneRelationship;
+  hasMany?: HasManyRelationship;
+  manyToMany?: ManyToManyRelationship;
+};
+
+// Schema Types
+
+export type AssetType = Schema["Asset"]["type"]["type"];
+export type EntityImageType = NonNullable<
+  NonNullable<Schema["Entity"]["type"]["images"]>[0]
+>["type"];
+export type EntityType = Schema["Entity"]["type"]["type"];
+export type EntityVisibility = Schema["Entity"]["type"]["visibility"];
+export type CreateAssetInput = NonNullable<
+  Parameters<typeof client.models.Asset.create>[0]
+>;
+export type CreateEntityInput = NonNullable<
+  Parameters<typeof client.models.Entity.create>[0]
+>;
+export type EntityImageInput = NonNullable<
+  NonNullable<CreateEntityInput["images"]>[0]
+>;
+export type EntityShareContentInput = NonNullable<
+  CreateEntityInput["shareContent"]
+>;
+export type CreateEntityRelationsInput = NonNullable<
+  Parameters<typeof client.models.EntityRelations.create>[0]
+>;
+export type CreateTagInput = NonNullable<
+  Parameters<typeof client.models.Tag.create>[0]
+>;
