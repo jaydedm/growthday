@@ -1,6 +1,6 @@
 import type { SQSHandler } from "aws-lambda";
 import { Amplify } from "aws-amplify";
-import { env } from "$amplify/env/sqs-sync-processor";
+import { env } from "$amplify/env/data-sync-sqs";
 
 const key = Object.keys(env).find((k) =>
   k.endsWith("DATA_GRAPHQL_ENDPOINT"),

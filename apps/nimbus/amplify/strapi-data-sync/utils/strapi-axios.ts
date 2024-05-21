@@ -1,9 +1,6 @@
 import axios from "axios";
 import { plural, singular } from "pluralize";
-import {
-  StrapiEventData,
-  StrapiEventEnum,
-} from "../functions/sqs-sync-processor/types";
+import { StrapiEventData, StrapiEventEnum } from "../functions/sqs/types";
 import { coerceArray } from "../../utils/coerce-array";
 
 const { STRAPI_URL = "", STRAPI_API_KEY = "" } = process.env;

@@ -1,5 +1,5 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
-import { sqsSyncProcessorHandler } from "../strapi-data-sync/functions/sqs-sync-processor/resource";
+import { dataSyncSqsHandler } from "../strapi-data-sync/functions/sqs/resource";
 import { getResourceName } from "../utils/get-resource-name";
 import { assetSchema } from "./schema/asset";
 import { cognitoUserSchema } from "./schema/cognito-user";
@@ -25,7 +25,7 @@ const schema = a
     ...recentPlayedSchema,
     ...userSchema,
   })
-  .authorization((allow) => [allow.resource(sqsSyncProcessorHandler)]);
+  .authorization((allow) => [allow.resource(dataSyncSqsHandler)]);
 
 export type Schema = ClientSchema<typeof schema>;
 
