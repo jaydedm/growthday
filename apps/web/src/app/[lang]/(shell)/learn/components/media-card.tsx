@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import markdownToTxt from 'markdown-to-txt';
 // import { useGetRecentPlayed } from '../api/recent-played';
 import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
@@ -7,7 +8,7 @@ import Stack from '@mui/material/Stack';
 import { alpha, styled } from '@mui/material/styles';
 import LinearProgress from '@mui/material/LinearProgress';
 import { getMediaPath } from '../utils/get-media-path';
-// import { ListEntityItem } from '../types';
+import { Entity } from '@/__generated__/API';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { Trans } from '@lingui/macro';
@@ -22,7 +23,7 @@ import Image from 'next/image';
 export type MediaCardProps = {
   direction?: 'row' | 'column';
   compact?: boolean;
-  entity: any; // ListEntityItem;
+  entity: Entity;
 };
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
@@ -46,18 +47,21 @@ export function MediaCard({
   entity,
   direction: propDirection,
 }: MediaCardProps) {
-  const entityId = entity.id;
 
   // const { recentPlayed } = useGetRecentPlayed(entityId);
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
 
-  const mediaImage = entity ? entity.images?.items[0] : undefined;
+  const mediaImage = entity && entity.images?.length ? entity.images[0] : undefined;
   const href = entity ? getMediaPath(entity) : undefined;
 
   const direction = (isMobileView ? 'column' : propDirection) || 'column';
   // const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
+
+  useEffect(() => {
+    console.log('entity: ', entity);
+  }, [entity])
 
   return (
     <Card>

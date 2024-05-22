@@ -1,7 +1,7 @@
 import { kebabCase } from 'change-case';
 import pluralize from 'pluralize';
-// import { ListEntityItem } from '../types';
+import { Entity } from '@/__generated__/API';
 
-export function getMediaPath(media: any /*ListEntityItem*/) {
-  return `/learn/${kebabCase(pluralize(media.entityType))}/${media.slugId}`;
+export function getMediaPath(media: Entity) {
+  return `/learn/${kebabCase(pluralize(media.type))}/${media.slugId}`;
 }
