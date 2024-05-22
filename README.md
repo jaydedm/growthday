@@ -40,34 +40,34 @@ cd client
 
 ## Install Web
 
-### Install Node Dependencies
+### Navigate to Web Root Directory
 ```
-cd apps/web && npm i
-```
-
-### Pull Web Amplify Dependencies
-```
-./amplifyPull.sh
+cd apps/web
 ```
 
-### Set Environment Variables
-Create the environment variables file:
+### Add Environment Variables
+From inside the web root directory:
 ```
-touch .env.local
+touch .env
 ```
-Set the environment variables:
+Or you can just manually create the file at /client/apps/web/.env.
+Inside the `.env` file add the following:
 ```
 APP_URL="http://localhost:3000"
-
-# Rudderstack
-RUDDERSTACK_WRITE_KEY=
-RUDDERSTACK_DATA_PLANE_URL=
-
-# Statsig
-STATSIG_SERVER_SECRET=
-STATSIG_CLIENT_API_KEY=
+AWS_PROFILE=elrond-dev/gd-elrond
+AWS_REGION=us-east-1
 ```
 
+### Assume Role
+```
+assume elrond-dev/gd-elrond
+```
+
+### Install Node Dependencies
+
+```
+npm i
+```
 
 ## Start Web App (Development)
 
