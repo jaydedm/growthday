@@ -1,8 +1,4 @@
 import { EntityType } from '@/__generated__/API';
-// import {
-//   ListEntities,
-//   ListEntitiesQueryVariables,
-// } from '../graphql/queries/list-entities.generated';
 import {
   getServerQueryClient,
   prefetchGraphqlInfiniteQuery,
@@ -10,10 +6,11 @@ import {
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
+import { ListEntitiesQueryVariables } from '@/__generated__/API';
 
-const variables: any /* ListEntitiesQueryVariables */ = {
+const variables: ListEntitiesQueryVariables = {
   filter: {
-    entityType: { eq: EntityType.REPLAY },
+    type: { eq: EntityType.REPLAY },
   },
 };
 

@@ -19,6 +19,7 @@ import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import { MediaCard } from './media-card';
 import Grid from '@mui/material/Unstable_Grid2';
+import { Entity } from '@/__generated__/API';
 
 export type MediaListProps = {
   defaultView?: 'list' | 'grid';
@@ -39,64 +40,67 @@ export function MediaLayout({
   const view = defaultView ?? 'grid';
 
   // const queryKey = createQueryKey(ListEntities, variables);
-  const graphqlClient = useGraphqlClient();
+  const queryKey = ['ListEntities', variables];
 
-  // const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-  //   useInfiniteQuery({
-  //     queryKey,
-  //     async queryFn({ pageParam }: { pageParam?: string | null }) {
-  //       const response = await graphqlClient.graphql({
-  //         query: ListEntities,
-  //         variables: { ...variables, nextToken: pageParam },
-  //       });
-  //       if (response.errors?.length) {
-  //         throw response.errors;
-  //       }
-  //       return response.data;
-  //     },
-  //     initialPageParam: undefined,
-  //     getNextPageParam: (lastPage) => lastPage?.entities?.nextToken,
-  //     select: (infiniteData) => {
-  //       // removes any null items
-  //       return compact(
-  //         infiniteData.pages
-  //           // map all items array
-  //           .map((page) => page?.entities?.items ?? [])
-  //           // flat it to depth 1 to get only array of objects
-  //           .flat(1)
-  //       );
-  //     },
-  //   });
+  const gqlClient = useGraphqlClient();
+
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useInfiniteQuery({
+      queryKey,
+      queryFn: async ({ pageParam }: { pageParam?: string | null }): Promise<any> => {
+        try {
+          const { data: entityData, nextToken } = await gqlClient.models.Entity.list({
+            ...variables,
+            nextToken: pageParam
+          });
+          return { data: entityData, nextToken };
+        } catch (e) {
+          console.log('Error during list entities query: ', e);
+        }
+      },
+      initialPageParam: undefined,
+      getNextPageParam: (lastPage) => {
+        return lastPage?.nextToken;
+      },
+      select: (infiniteData: any) => {
+        const transformedData = infiniteData.pages
+          // map all items array
+          .map((page: { data: Entity[], nextToken: string}) => page?.data ?? [])
+          // flat it to depth 1 to get only array of objects
+          .flat(1);
+        return transformedData;
+      },
+    });
 
   const direction = view === 'grid' ? 'column' : 'row';
 
-  // if (!data?.length) {
-  //   if (emptyState) {
-  //     return (
-  //       <PageLayout>
-  //         <Stack spacing={2} direction="column">
-  //           <Typography
-  //             gutterBottom
-  //             fontWeight={500}
-  //             variant="h5"
-  //             component="h1"
-  //           >
-  //             {title}
-  //           </Typography>
-  //           <Card>
-  //             <CardContent>
-  //               <Typography gutterBottom variant="h5" fontWeight={600}>
-  //                 {emptyState.title}
-  //               </Typography>
-  //               <Typography>{emptyState.subtitle}</Typography>
-  //             </CardContent>
-  //           </Card>
-  //         </Stack>
-  //       </PageLayout>
-  //     );
-  //   }
-  //   return null;
-  // }
+  if (!isLoading && !data?.length) {
+    if (emptyState) {
+      return (
+        <PageLayout>
+          <Stack spacing={2} direction="column">
+            <Typography
+              gutterBottom
+              fontWeight={500}
+              variant="h5"
+              component="h1"
+            >
+              {title}
+            </Typography>
+            <Card>
+              <CardContent>
+                <Typography gutterBottom variant="h5" fontWeight={600}>
+                  {emptyState.title}
+                </Typography>
+                <Typography>{emptyState.subtitle}</Typography>
+              </CardContent>
+            </Card>
+          </Stack>
+        </PageLayout>
+      );
+    }
+    return null;
+  }
 
   return (
     <PageLayout>
@@ -106,10 +110,10 @@ export function MediaLayout({
           {title}
         </Typography>
         <Grid container spacing={2}>
-          {/* {data.map((entity) => {
+          {(data || []).map((entity: Entity) => {
             return (
               <Grid
-                key={entity.id}
+                key={entity.slugId}
                 xs={12}
                 {...(view === 'grid' && {
                   sm: 6,
@@ -120,16 +124,16 @@ export function MediaLayout({
                 <MediaCard compact entity={entity} direction={direction} />
               </Grid>
             );
-          })} */}
+          })}
         </Grid>
-        {/* <InfiniteLoader
+        <InfiniteLoader
           py={8}
           hasMore={hasNextPage}
           loadMore={fetchNextPage}
           isLoading={isLoading || isFetchingNextPage}
         >
           <Loading />
-        </InfiniteLoader> */}
+        </InfiniteLoader>
       </Stack>
     </PageLayout>
   );
