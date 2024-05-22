@@ -6,14 +6,11 @@ import {
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
-// import {
-//   ListEntities,
-//   ListEntitiesQueryVariables,
-// } from '../graphql/queries/list-entities.generated';
+import { ListEntitiesQueryVariables } from '@/__generated__/API';
 
-const variables: any /* ListEntitiesQueryVariables */ = {
+const variables: ListEntitiesQueryVariables = {
   filter: {
-    entityType: { eq: EntityType.COURSE },
+    type: { eq: EntityType.COURSE },
   },
 };
 
