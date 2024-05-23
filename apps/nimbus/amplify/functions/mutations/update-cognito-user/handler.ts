@@ -1,5 +1,6 @@
 import { AppSyncIdentityCognito } from "aws-lambda/trigger/appsync-resolver";
 import type { Schema } from "../../../data/resource";
+import { env } from "$amplify/env/update-cognito-user";
 
 import {
   CognitoIdentityProviderClient,
@@ -8,15 +9,17 @@ import {
   AdminSetUserPasswordCommand,
   AdminSetUserPasswordCommandInput,
 } from "@aws-sdk/client-cognito-identity-provider";
+import { getEnvVarBySuffix } from "../../../utils/get-env-var-by-suffix";
 
 const client = new CognitoIdentityProviderClient();
+
+const userPoolId = getEnvVarBySuffix(env, "AUTH_USERPOOL_ID");
 
 export const handler: Schema["updateCognitoUser"]["functionHandler"] = async (
   event,
 ) => {
   const { name, phoneNumber, password } = event.arguments ?? {};
   const { username, claims } = (event.identity as AppSyncIdentityCognito) ?? {};
-  const userPoolId = process.env["AMPLIFY_AUTH_USERPOOL_ID"];
 
   if (claims?.name !== name || claims?.phone_number !== phoneNumber) {
     try {

@@ -94,7 +94,7 @@ jobs:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
       - name: Install backend dependencies
-        run: cd ../nimbus && npm install && cd ../web
+        run: cd ../nimbus && mv package.json package.json.bkp && npm install --no-save @aws-amplify/backend && mv package.json.bkp package.json && cd ../web
       - name: Install dependencies
         run: npm install
       - name: Run Playwright Install

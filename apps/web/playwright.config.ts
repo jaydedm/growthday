@@ -17,7 +17,10 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: process.env.NODE_ENV === 'test' ? 'https://main.d4qr81nm5drx9.amplifyapp.com/' : process.env.APP_URL || 'http://127.0.0.1:3000',
+    baseURL:
+      process.env.NODE_ENV === 'test'
+        ? 'https://main.d1okir3iopxxtu.amplifyapp.com/'
+        : process.env.APP_URL || 'http://127.0.0.1:3000',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     /* Set locale for browser */
@@ -32,35 +35,37 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: {...devices['Desktop Chrome']},
+      use: { ...devices['Desktop Chrome'] },
       testMatch: '*/*.spec.ts',
-      testIgnore: '*/*.mobile.spec.ts'
+      testIgnore: '*/*.mobile.spec.ts',
     },
     {
       name: 'mobile chromium',
-      use: {...devices['Pixel 5']},
+      use: { ...devices['Pixel 5'] },
       testMatch: '**/*.mobile.spec.ts',
     },
     // Only run against dev
-    ...(process.env.NODE_ENV === 'test' ? [
-      {
-        name: 'firefox',
-        use: {...devices['Desktop Firefox']},
-        testMatch: '*/*.spec.ts',
-        testIgnore: '*/*.mobile.spec.ts'
-      },
-      {
-        name: 'safari',
-        use: {...devices['Desktop Safari']},
-        testMatch: '*/*.spec.ts',
-        testIgnore: '*/*.mobile.spec.ts'
-      },
-      {
-        name: 'mobile-safari',
-        use: {...devices['iPhone 12']},
-        testMatch: '*/*.mobile.spec.ts',
-      },
-    ] : []),
+    ...(process.env.NODE_ENV === 'test'
+      ? [
+          {
+            name: 'firefox',
+            use: { ...devices['Desktop Firefox'] },
+            testMatch: '*/*.spec.ts',
+            testIgnore: '*/*.mobile.spec.ts',
+          },
+          {
+            name: 'safari',
+            use: { ...devices['Desktop Safari'] },
+            testMatch: '*/*.spec.ts',
+            testIgnore: '*/*.mobile.spec.ts',
+          },
+          {
+            name: 'mobile-safari',
+            use: { ...devices['iPhone 12'] },
+            testMatch: '*/*.mobile.spec.ts',
+          },
+        ]
+      : []),
   ],
 
   /* Run your local dev server before starting the tests */
