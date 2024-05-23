@@ -10,7 +10,7 @@ export const handler: Schema["searchNotes"]["functionHandler"] = async (
     collectionName: env.COLLECTION_NAME,
     searchArguments: event.arguments,
     modelName: "note",
-    fields: Object.keys(
+    defaultFields: Object.keys(
       searchableTableMappings.Note.template.mappings.properties,
     ),
     region: env.AWS_REGION,

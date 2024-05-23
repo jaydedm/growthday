@@ -10,7 +10,7 @@ export const handler: Schema["searchEntities"]["functionHandler"] = async (
     collectionName: env.COLLECTION_NAME,
     searchArguments: event.arguments,
     modelName: "entity",
-    fields: Object.keys(
+    defaultFields: Object.keys(
       searchableTableMappings.Entity.template.mappings.properties,
     ),
     region: env.AWS_REGION,

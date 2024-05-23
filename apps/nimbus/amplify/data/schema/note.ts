@@ -21,6 +21,7 @@ export const noteSchema = {
     .query()
     .arguments({
       query: a.string(),
+      fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
       from: a.integer(),

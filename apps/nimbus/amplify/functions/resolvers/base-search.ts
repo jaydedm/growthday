@@ -13,6 +13,7 @@ export type SearchArguments = {
   query?: Nullable<string>;
   size?: Nullable<number>;
   from?: Nullable<number>;
+  fields?: Nullable<string>[] | null;
   sortDirections?: Nullable<string>[] | null;
   sortFields?: Nullable<string>[] | null;
 };
@@ -20,7 +21,7 @@ export type SearchArguments = {
 export type BaseSearchOptions = {
   collectionName: string;
   modelName: string;
-  fields: string[];
+  defaultFields: string[];
   searchArguments?: SearchArguments;
   region: string;
 };
@@ -34,7 +35,7 @@ export type BaseSearchResult<DataType = any> = {
 export async function baseSearch<DataType = any>({
   collectionName,
   modelName,
-  fields,
+  defaultFields,
   searchArguments,
   region,
 }: BaseSearchOptions): Promise<BaseSearchResult<DataType>> {
@@ -64,7 +65,7 @@ export async function baseSearch<DataType = any>({
 
     console.log("[Arguments]: ", JSON.stringify(searchArguments ?? {}));
 
-    const { query, size, sortDirections, from, sortFields } =
+    const { query, size, fields, sortDirections, from, sortFields } =
       searchArguments ?? {};
 
     const body = {
@@ -75,7 +76,7 @@ export async function baseSearch<DataType = any>({
             query: {
               multi_match: {
                 query,
-                fields,
+                fields: fields?.length ? fields.map(Boolean) : defaultFields,
               },
             },
           }

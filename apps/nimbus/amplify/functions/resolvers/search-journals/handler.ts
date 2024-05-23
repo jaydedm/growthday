@@ -10,7 +10,7 @@ export const handler: Schema["searchJournals"]["functionHandler"] = async (
     collectionName: env.COLLECTION_NAME,
     searchArguments: event.arguments,
     modelName: "journal",
-    fields: Object.keys(
+    defaultFields: Object.keys(
       searchableTableMappings.Journal.template.mappings.properties,
     ),
     region: env.AWS_REGION,
