@@ -3,6 +3,8 @@ import { overrideAuthResources } from "./auth/overrides";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { searchEntitiesHandler } from "./functions/resolvers/search-entities/resource";
+import { searchJournalsHandler } from "./functions/resolvers/search-journals/resource";
+import { searchNotesHandler } from "./functions/resolvers/search-notes/resource";
 import { dataSyncSqsHandler } from "./strapi-data-sync/functions/sqs/resource";
 import { StrapiDataSync } from "./strapi-data-sync/resource";
 import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
@@ -19,6 +21,8 @@ const backend = defineBackend({
   dataSyncSqsHandler,
   storage,
   searchEntitiesHandler,
+  searchJournalsHandler,
+  searchNotesHandler,
 });
 
 overrideAuthResources(backend.auth.resources.cfnResources);
@@ -34,22 +38,28 @@ backend.dataSyncSqsHandler.resources.lambda.addEventSource(
   }),
 );
 
-backend.searchEntitiesHandler.resources.lambda.addToRolePolicy(
-  new iam.PolicyStatement({
-    actions: [
-      "ssm:GetParameterHistory",
-      "ssm:GetParametersByPath",
-      "ssm:GetParameters",
-      "ssm:GetParameter",
-      "ssm:DescribeParameters",
-      "aoss:*",
-    ],
-    resources: ["*"],
-  }),
-);
-
-const principals = [
-  backend.searchEntitiesHandler.resources.lambda.role?.roleArn ?? "",
+const searchLambdas = [
+  backend.searchEntitiesHandler.resources.lambda,
+  backend.searchJournalsHandler.resources.lambda,
+  backend.searchNotesHandler.resources.lambda,
 ];
+
+searchLambdas.forEach((lambda) => {
+  lambda.addToRolePolicy(
+    new iam.PolicyStatement({
+      actions: [
+        "ssm:GetParameterHistory",
+        "ssm:GetParametersByPath",
+        "ssm:GetParameters",
+        "ssm:GetParameter",
+        "ssm:DescribeParameters",
+        "aoss:*",
+      ],
+      resources: ["*"],
+    }),
+  );
+});
+
+const principals = searchLambdas.map((lambda) => lambda.role?.roleArn ?? "");
 
 createOpenSearchResources(backend, { principals });
