@@ -13,6 +13,7 @@ export type SearchArguments = {
   query?: Nullable<string>;
   size?: Nullable<number>;
   from?: Nullable<number>;
+  type?: Nullable<string>[] | null
   fields?: Nullable<string>[] | null;
   sortDirections?: Nullable<string>[] | null;
   sortFields?: Nullable<string>[] | null;
@@ -64,22 +65,49 @@ export async function baseSearch<DataType = any>({
 
     console.log("[Arguments]: ", JSON.stringify(searchArguments ?? {}));
 
-    const { query, size, fields, sortDirections, from, sortFields } =
+    const { query, size, type, fields, sortDirections, from, sortFields } =
       searchArguments ?? {};
+
+    const getFilter = () => {
+      if (type?.length) {
+        return [
+          {
+            terms: {
+              type: type
+            }
+          }
+        ]
+      }
+
+      return []
+    }
+
+    const getQuery = () => {
+      if (query) {
+        return [{
+          multi_match: {
+            query,
+            fields: fields?.length ? fields : defaultFields,
+          }
+        }]
+      }
+
+      return [{
+        match_all: {}
+      }]
+    }
 
     const body = {
       ...(size ? { size } : {}),
       ...(from ? { from } : {}),
-      ...(query
-        ? {
-            query: {
-              multi_match: {
-                query,
-                fields: fields?.length ? fields.map(Boolean) : defaultFields,
-              },
-            },
+      ...({
+        query: {
+          bool: {
+            must: getQuery(),
+            filter: getFilter()
           }
-        : {}),
+        }
+      }),
       ...(sortFields?.length
         ? {
             sort: sortFields
@@ -96,6 +124,8 @@ export async function baseSearch<DataType = any>({
           }
         : {}),
     };
+
+    console.log({body})
 
     const response = await client.search({
       index: modelName.toLowerCase(),
