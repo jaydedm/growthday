@@ -131,7 +131,6 @@ export const entitySchema = {
       sortDirections: a.string().array(),
       from: a.integer(),
       size: a.integer(),
-      nextToken: a.string(),
     })
     .returns(a.ref("Entity").required().array().required())
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])

@@ -1,6 +1,6 @@
 import type { Schema } from "../../../data/resource";
 import { env } from "$amplify/env/search-entities";
-import { searchableTableMappings } from "../../../data/schema/searchableTableMappings";
+import { defaultEntitySearchFields } from "../../../data/schema/searchableTableMappings";
 import { baseSearch } from "../base-search";
 
 export const handler: Schema["searchEntities"]["functionHandler"] = async (
@@ -10,9 +10,7 @@ export const handler: Schema["searchEntities"]["functionHandler"] = async (
     collectionName: env.COLLECTION_NAME,
     searchArguments: event.arguments,
     modelName: "entity",
-    defaultFields: Object.keys(
-      searchableTableMappings.Entity.template.mappings.properties,
-    ),
+    defaultFields: defaultEntitySearchFields,
     region: env.AWS_REGION,
   });
 

@@ -37,7 +37,6 @@ export const journalSchema = {
       sortDirections: a.string().array(),
       from: a.integer(),
       size: a.integer(),
-      nextToken: a.string(),
     })
     .returns(a.ref("Journal").required().array().required())
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])

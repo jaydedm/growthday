@@ -5,9 +5,12 @@ export const searchableTableMappings: Record<TableName, any> = {
     template: {
       mappings: {
         properties: {
-          title: { type: "text" },
           type: { type: "keyword" },
+          title: { type: "text" },
           description: { type: "text" },
+          publishAt: { type: "date" },
+          validUntil: { type: "date" },
+          visibility: { type: "keyword" },
         },
       },
     },
@@ -17,7 +20,8 @@ export const searchableTableMappings: Record<TableName, any> = {
       mappings: {
         properties: {
           content: { type: "text" },
-          entityType: { type: "text" },
+          pinned: { type: "boolean" },
+          entityType: { type: "keyword" },
         },
       },
     },
@@ -28,8 +32,13 @@ export const searchableTableMappings: Record<TableName, any> = {
         properties: {
           responses: { type: "text" },
           type: { type: "keyword" },
+          datetime: { type: "date" },
         },
       },
     },
   },
 };
+
+export const defaultEntitySearchFields = ["title", "description"];
+export const defaultJournalSearchFields = ["responses"];
+export const defaultNoteSearchFields = ["content"];

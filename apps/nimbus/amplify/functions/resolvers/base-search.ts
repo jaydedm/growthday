@@ -29,7 +29,6 @@ export type BaseSearchOptions = {
 export type BaseSearchResult<DataType = any> = {
   items: DataType[];
   total: number;
-  nextToken?: string | null;
 };
 
 export async function baseSearch<DataType = any>({
