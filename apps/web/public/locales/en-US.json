@@ -96,6 +96,11 @@
     "emptyStateImageAlt": "No journal",
     "emptyStateSubtitle": "Fill this space with your private observations, thoughts, and dreams.",
     "emptyStateTitle": "Ready to reflect?",
+    "errors": {
+      "create": "Error creating journal. Please try again later!",
+      "delete": "Error deleting journal. Please try again later!",
+      "update": "Error updating journal. Please try again later!"
+    },
     "eveningReview": {
       "prompt1": "A moment that I really appreciated today was ...",
       "prompt2": "A situation or task I handled well today was ...",
@@ -252,6 +257,50 @@
     "settings": "Settings"
   },
   "life-scores": {
+    "assessments": {
+      "daily": {
+        "step": "{assessmentStep} of 10",
+        "title": "Daily Habits"
+      },
+      "high": "High",
+      "labels": {
+        "clarity": "Clarity",
+        "courage": "Courage",
+        "energy": "Energy",
+        "influence": "Influence",
+        "mood": "Mood",
+        "movement": "Movement",
+        "necessity": "Necessity",
+        "nutrition": "Nutrition",
+        "productivity": "Productivity",
+        "sleep": "Sleep"
+      },
+      "low": "Low",
+      "prompts": {
+        "clarity": "I knew my 'why' and lived intentionally today.",
+        "courage": "I shared my real self, thoughts, and feelings today.",
+        "energy": "I managed my mental and physical energy well.",
+        "influence": "I guided or treated others well today.",
+        "mood": "I felt positive and in a good mood most of today.",
+        "movement": "I avoided being sedentary too long and got enough exercise today.",
+        "necessity": "I felt it was necessary to be my best and made success a 'must'.",
+        "nutrition": "I maintained a healthy diet today.",
+        "productivity": "I worked on things that mattered most today.",
+        "sleep": "I slept well last night and for a solid 7 to 8 hours."
+      },
+      "scores": {
+        "clarity": "Clarity",
+        "courage": "Courage",
+        "energy": "Energy",
+        "influence": "Influence",
+        "mood": "Mood",
+        "movement": "Movement",
+        "necessity": "Necessity",
+        "nutrition": "Nutrition",
+        "productivity": "Productivity",
+        "sleep": "Sleep"
+      }
+    },
     "card": {
       "cta": {
         "button": "Begin",
@@ -307,6 +356,11 @@
     "course-lesson": "Course Lesson",
     "courses": "Courses",
     "daily-fire": "Daily Fire",
+    "errors": {
+      "create": "Error creating note. Please try again later!",
+      "delete": "Error deleting note. Please try again later!",
+      "update": "Error updating note. Please try again later!"
+    },
     "events": "Events",
     "featured-video": "Featured Video",
     "no-notes": "You currently have no notes.",

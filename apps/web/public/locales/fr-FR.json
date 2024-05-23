@@ -96,6 +96,11 @@
     "emptyStateImageAlt": "Pas de journal",
     "emptyStateSubtitle": "Remplissez cet espace de vos observations, de vos pensées et de vos rêves privés.",
     "emptyStateTitle": "Prêt à réfléchir ?",
+    "errors": {
+      "create": "Erreur lors de la création du journal. Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression du journal. Veuillez réessayer plus tard !",
+      "update": "Erreur lors de la mise à jour du journal Veuillez réessayer plus tard !"
+    },
     "eveningReview": {
       "prompt1": "Un moment que j'ai vraiment apprécié aujourd'hui, c'est...",
       "prompt2": "Une situation ou une tâche que j'ai bien gérée aujourd'hui était...",
@@ -252,6 +257,50 @@
     "settings": "Réglages"
   },
   "life-scores": {
+    "assessments": {
+      "daily": {
+        "step": "{AssessmentStep} de 10",
+        "title": "Habitudes quotidiennes"
+      },
+      "high": "Haut",
+      "labels": {
+        "clarity": "Clarté",
+        "courage": "Courage",
+        "energy": "Énergie",
+        "influence": "Influence",
+        "mood": "Humeur",
+        "movement": "Mouvement",
+        "necessity": "Nécessité",
+        "nutrition": "Alimentation",
+        "productivity": "Productivité",
+        "sleep": "Dormir"
+      },
+      "low": "Faible",
+      "prompts": {
+        "clarity": "Je savais mon « pourquoi » et j'ai vécu intentionnellement aujourd'hui.",
+        "courage": "J'ai partagé mon vrai moi, mes pensées et mes sentiments aujourd'hui.",
+        "energy": "J'ai bien géré mon énergie mentale et physique.",
+        "influence": "J'ai bien guidé ou traité les autres aujourd'hui.",
+        "mood": "Je me suis sentie positive et de bonne humeur presque toute la journée.",
+        "movement": "J'ai évité la sédentarité trop longtemps et j'ai fait assez d'exercice aujourd'hui.",
+        "necessity": "J'ai estimé qu'il était nécessaire de donner le meilleur de moi-même et j'ai fait de la réussite un « must ».",
+        "nutrition": "J'ai maintenu une alimentation saine aujourd'hui.",
+        "productivity": "J'ai travaillé sur les choses qui comptaient le plus aujourd'hui.",
+        "sleep": "J'ai bien dormi la nuit dernière et pendant 7 à 8 heures."
+      },
+      "scores": {
+        "clarity": "Clarté",
+        "courage": "Courage",
+        "energy": "Énergie",
+        "influence": "Influence",
+        "mood": "Humeur",
+        "movement": "Mouvement",
+        "necessity": "Nécessité",
+        "nutrition": "Alimentation",
+        "productivity": "Productivité",
+        "sleep": "Dormir"
+      }
+    },
     "card": {
       "cta": {
         "button": "Commencer",
@@ -307,6 +356,11 @@
     "course-lesson": "Leçon du cours",
     "courses": "Cours",
     "daily-fire": "Incendie quotidien",
+    "errors": {
+      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard !",
+      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard !"
+    },
     "events": "Évènements",
     "featured-video": "Vidéo en vedette",
     "no-notes": "Vous n'avez aucune note pour le moment.",

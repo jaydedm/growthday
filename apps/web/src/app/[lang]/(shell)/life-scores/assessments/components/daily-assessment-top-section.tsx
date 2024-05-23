@@ -82,7 +82,7 @@ export function DailyAssessmentTopScoreSection() {
 
           <DoubleSidedArrow />
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            <Trans id="life-scores.assessments.low">High</Trans>
+            <Trans id="life-scores.assessments.high">High</Trans>
           </Typography>
         </Box>
       </Box>

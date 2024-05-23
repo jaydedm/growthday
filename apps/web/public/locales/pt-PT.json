@@ -96,6 +96,11 @@
     "emptyStateImageAlt": "Sem revista",
     "emptyStateSubtitle": "Preencha este espaço com as suas observações privadas, pensamentos e sonhos.",
     "emptyStateTitle": "Pronto para refletir?",
+    "errors": {
+      "create": "Erro ao criar diário. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao eliminar o diário. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar o diário. Por favor, tente novamente mais tarde!"
+    },
     "eveningReview": {
       "prompt1": "Um momento que gostei muito hoje foi...",
       "prompt2": "Uma situação ou tarefa que lidei bem hoje foi...",
@@ -252,6 +257,50 @@
     "settings": "Definições"
   },
   "life-scores": {
+    "assessments": {
+      "daily": {
+        "step": "{AssessmentStep} de 10",
+        "title": "Hábitos Diários"
+      },
+      "high": "Alto",
+      "labels": {
+        "clarity": "Clareza",
+        "courage": "Coragem",
+        "energy": "Energia",
+        "influence": "Influência",
+        "mood": "Humor",
+        "movement": "Movimento",
+        "necessity": "Necessidade",
+        "nutrition": "Nutrição",
+        "productivity": "Produtividade",
+        "sleep": "Dormir"
+      },
+      "low": "Baixo",
+      "prompts": {
+        "clarity": "Sabia o meu 'porquê' e vivi intencionalmente hoje.",
+        "courage": "Partilhei o meu verdadeiro eu, pensamentos e sentimentos hoje.",
+        "energy": "Consegui bem a minha energia mental e física.",
+        "influence": "Guiei ou tratei bem os outros hoje.",
+        "mood": "Senti-me positivo e de bom humor a maior parte do dia de hoje.",
+        "movement": "Evitei ser sedentário por demasiado tempo e fiz exercício suficiente hoje.",
+        "necessity": "Senti que era necessário dar o meu melhor e fiz do sucesso uma 'obrigação'.",
+        "nutrition": "Hoje mantive uma alimentação saudável.",
+        "productivity": "Trabalhei nas coisas que mais importavam hoje.",
+        "sleep": "Dormi bem ontem à noite e durante umas sólidas 7 a 8 horas."
+      },
+      "scores": {
+        "clarity": "Clareza",
+        "courage": "Coragem",
+        "energy": "Energia",
+        "influence": "Influência",
+        "mood": "Humor",
+        "movement": "Movimento",
+        "necessity": "Necessidade",
+        "nutrition": "Nutrição",
+        "productivity": "Produtividade",
+        "sleep": "Dormir"
+      }
+    },
     "card": {
       "cta": {
         "button": "Começar",
@@ -307,6 +356,11 @@
     "course-lesson": "Aula do Curso",
     "courses": "Cursos",
     "daily-fire": "Fogo Diário",
+    "errors": {
+      "create": "Erro ao criar nota. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao eliminar nota. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar nota. Por favor, tente novamente mais tarde!"
+    },
     "events": "Eventos",
     "featured-video": "Vídeo em Destaque",
     "no-notes": "Neste momento não tem notas.",

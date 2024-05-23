@@ -96,6 +96,11 @@
     "emptyStateImageAlt": "Sem diário",
     "emptyStateSubtitle": "Preencha esse espaço com suas observações, pensamentos e sonhos particulares.",
     "emptyStateTitle": "Pronto para refletir?",
+    "errors": {
+      "create": "Erro ao criar o diário. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao excluir o diário. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar o diário. Por favor, tente novamente mais tarde!"
+    },
     "eveningReview": {
       "prompt1": "Um momento que eu realmente apreciei hoje foi...",
       "prompt2": "Uma situação ou tarefa que lidei bem hoje foi...",
@@ -252,6 +257,50 @@
     "settings": "Configurações"
   },
   "life-scores": {
+    "assessments": {
+      "daily": {
+        "step": "{AssessmentStep} de 10",
+        "title": "Hábitos diários"
+      },
+      "high": "Alto",
+      "labels": {
+        "clarity": "Clareza",
+        "courage": "Coragem",
+        "energy": "Energia",
+        "influence": "Influência",
+        "mood": "Humor",
+        "movement": "Movimento",
+        "necessity": "necessidade",
+        "nutrition": "Nutrição",
+        "productivity": "Produtividade",
+        "sleep": "Dormir"
+      },
+      "low": "Baixo",
+      "prompts": {
+        "clarity": "Eu sabia meu “porquê” e vivi intencionalmente hoje.",
+        "courage": "Eu compartilhei meu verdadeiro eu, pensamentos e sentimentos hoje.",
+        "energy": "Eu administrei bem minha energia mental e física.",
+        "influence": "Eu guiei ou tratei bem os outros hoje.",
+        "mood": "Eu me senti positiva e de bom humor na maior parte do dia.",
+        "movement": "Evitei ficar sedentário por muito tempo e fiz exercícios suficientes hoje.",
+        "necessity": "Achei que era necessário dar o meu melhor e fiz do sucesso uma “obrigação”.",
+        "nutrition": "Eu mantive uma dieta saudável hoje.",
+        "productivity": "Eu trabalhei nas coisas que mais importavam hoje.",
+        "sleep": "Dormi bem ontem à noite e por 7 a 8 horas."
+      },
+      "scores": {
+        "clarity": "Clareza",
+        "courage": "Coragem",
+        "energy": "Energia",
+        "influence": "Influência",
+        "mood": "Humor",
+        "movement": "Movimento",
+        "necessity": "necessidade",
+        "nutrition": "Nutrição",
+        "productivity": "Produtividade",
+        "sleep": "Dormir"
+      }
+    },
     "card": {
       "cta": {
         "button": "Iniciar",
@@ -307,6 +356,11 @@
     "course-lesson": "Lição do curso",
     "courses": "Cursos",
     "daily-fire": "Fogo diário",
+    "errors": {
+      "create": "Erro ao criar nota. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao excluir a nota. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar a nota. Por favor, tente novamente mais tarde!"
+    },
     "events": "Eventos",
     "featured-video": "Vídeo em destaque",
     "no-notes": "No momento, você não tem notas.",

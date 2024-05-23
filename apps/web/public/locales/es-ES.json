@@ -96,6 +96,11 @@
     "emptyStateImageAlt": "Sin diario",
     "emptyStateSubtitle": "Llena este espacio con tus observaciones, pensamientos y sueños privados.",
     "emptyStateTitle": "¿Preparado para reflexionar?",
+    "errors": {
+      "create": "Error al crear el diario. ¡Vuelva a intentarlo más tarde!",
+      "delete": "Error al eliminar el diario. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar el diario. ¡Vuelva a intentarlo más tarde!"
+    },
     "eveningReview": {
       "prompt1": "Un momento que realmente aprecié hoy fue...",
       "prompt2": "Una situación o tarea que manejé bien hoy fue...",
@@ -252,6 +257,50 @@
     "settings": "Ajustes"
   },
   "life-scores": {
+    "assessments": {
+      "daily": {
+        "step": "{AssessmentStep} de 10",
+        "title": "Hábitos diarios"
+      },
+      "high": "Alto",
+      "labels": {
+        "clarity": "Claridad",
+        "courage": "Coraje",
+        "energy": "Energía",
+        "influence": "Influencia",
+        "mood": "Estado de ánimo",
+        "movement": "Movimiento",
+        "necessity": "Necesidad",
+        "nutrition": "Nutrición",
+        "productivity": "Productividad",
+        "sleep": "Dormir"
+      },
+      "low": "Bajo",
+      "prompts": {
+        "clarity": "Sabía mi «por qué» y hoy viví intencionalmente.",
+        "courage": "Hoy compartí mi verdadero yo, mis pensamientos y sentimientos.",
+        "energy": "Manejé bien mi energía mental y física.",
+        "influence": "Hoy he guiado o tratado bien a los demás.",
+        "mood": "Me he sentido positiva y de buen humor la mayor parte del día.",
+        "movement": "He evitado el sedentarismo durante demasiado tiempo y hoy he hecho suficiente ejercicio.",
+        "necessity": "Sentí que era necesario dar lo mejor de mí y convertí el éxito en algo «imprescindible».",
+        "nutrition": "Hoy he mantenido una dieta saludable.",
+        "productivity": "Trabajé en las cosas que más importaban hoy.",
+        "sleep": "Anoche dormí bien y durante 7 a 8 horas seguidas."
+      },
+      "scores": {
+        "clarity": "Claridad",
+        "courage": "Coraje",
+        "energy": "Energía",
+        "influence": "Influencia",
+        "mood": "Estado de ánimo",
+        "movement": "Movimiento",
+        "necessity": "Necesidad",
+        "nutrition": "Nutrición",
+        "productivity": "Productividad",
+        "sleep": "Dormir"
+      }
+    },
     "card": {
       "cta": {
         "button": "Comenzar",
@@ -307,6 +356,11 @@
     "course-lesson": "Lección del curso",
     "courses": "Cursos",
     "daily-fire": "Fuego diario",
+    "errors": {
+      "create": "Error al crear la nota. ¡Vuelve a intentarlo más tarde!",
+      "delete": "Error al eliminar la nota. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar la nota. ¡Vuelve a intentarlo más tarde!"
+    },
     "events": "Eventos",
     "featured-video": "Vídeo destacado",
     "no-notes": "En este momento no tienes notas.",
