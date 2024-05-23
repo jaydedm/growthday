@@ -1,4 +1,5 @@
 import { a } from "@aws-amplify/backend";
+import { searchNotesHandler } from "../../functions/resolvers/search-notes/resource";
 
 export const noteSchema = {
   Note: a
@@ -16,4 +17,17 @@ export const noteSchema = {
       index("entityId").sortKeys(["entityPosition"]),
     ])
     .authorization((allow) => [allow.owner()]),
+  searchNotes: a
+    .query()
+    .arguments({
+      query: a.string(),
+      sortFields: a.string().array(),
+      sortDirections: a.string().array(),
+      from: a.integer(),
+      size: a.integer(),
+      nextToken: a.string(),
+    })
+    .returns(a.ref("Note").required().array().required())
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(a.handler.function(searchNotesHandler)),
 };

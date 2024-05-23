@@ -5,7 +5,6 @@ export async function runGraphqlQuery(
   query: string,
   variables: Record<string, any> = {},
 ) {
-  const requestBody = { query, variables };
   console.log(
     "Preparing to run GraphQL query",
     JSON.stringify({ query, variables }, null, 2),

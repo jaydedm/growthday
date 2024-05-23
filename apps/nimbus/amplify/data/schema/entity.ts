@@ -1,4 +1,5 @@
-import { a } from "@aws-amplify/backend";
+import { a, defineFunction } from "@aws-amplify/backend";
+import { searchEntitiesHandler } from "../../functions/resolvers/search-entities/resource";
 
 export const entitySchema = {
   EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
@@ -121,4 +122,17 @@ export const entitySchema = {
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
+  searchEntities: a
+    .query()
+    .arguments({
+      query: a.string(),
+      sortFields: a.string().array(),
+      sortDirections: a.string().array(),
+      from: a.integer(),
+      size: a.integer(),
+      nextToken: a.string(),
+    })
+    .returns(a.ref("Entity").required().array().required())
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(a.handler.function(searchEntitiesHandler)),
 };
