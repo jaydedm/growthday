@@ -82,3 +82,8 @@ src/API.ts
 *amplifyconfiguration*
 
 src/__generated__
+
+# amplify
+.amplify
+amplify_outputs*
+amplifyconfiguration*
