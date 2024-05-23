@@ -1,45 +1,24 @@
 import { JournalType } from '@/__generated__/API';
-import { journalSelectionSet } from '../types';
+// import { journalSelectionSet } from '../types';
 import { QueryKey } from '@tanstack/react-query';
+import type { Schema } from '@/schema';
 
 export type ListJournalsFilterInput = {
-  searchTerm?: string;
-  journalType?: JournalType;
+  query?: string;
+  type?: JournalType;
 };
 
 export function listJournalsVariables({
-  journalType,
-  searchTerm,
+  type,
+  query,
 }: ListJournalsFilterInput = {}) {
   return {
-    // sort: [
-    //   {
-    //     field: SearchableJournalSortableFields.Date,
-    //     direction: SearchableSortDirection.Desc,
-    //   },
-    //   {
-    //     field: SearchableJournalSortableFields.CreatedAt,
-    //     direction: SearchableSortDirection.Desc,
-    //   },
-    // ],
-    limit: 16,
-    selectionSet: journalSelectionSet,
-    ...(searchTerm || journalType
-      ? {
-          filter: {
-            ...(searchTerm
-              ? {
-                  responses: { contains: searchTerm },
-                }
-              : {}),
-            ...(journalType
-              ? {
-                  journalType: { eq: journalType },
-                }
-              : {}),
-          },
-        }
-      : {}),
+    size: 16,
+    sortFields: ['datetime'],
+    sortDirections: ['DESC'],
+    query,
+    // selectionSet: journalSelectionSet,
+    // type
   };
 }
 

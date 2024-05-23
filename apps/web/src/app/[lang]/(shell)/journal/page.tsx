@@ -5,7 +5,7 @@ import {
   listJournalsVariables,
 } from './api/query-options';
 import { JournalPrivacy } from './components/journal-privacy';
-import { dehydrate, HydrationBoundary, QueryKey } from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { JournalHistory } from './components/journal-history';
 import { CreateJournal } from './components/create-journal';
@@ -22,20 +22,20 @@ export default async function JournalPage() {
     const listOptions = listJournalsVariables();
 
     await getServerQueryClient().prefetchInfiniteQuery({
-      initialPageParam: undefined,
+      initialPageParam: 0,
       queryKey,
-      async queryFn() {
-        const {
-          data: journals,
-          nextToken,
-          errors,
-        } = await graphqlServerClient().models.Journal.list(listOptions);
+      async queryFn({ pageParam = 0 }) {
+        const { data: journals, errors } =
+          await graphqlServerClient().queries.searchJournals(listOptions);
 
         if (errors?.length) {
           throw errors;
         }
 
-        return { journals, nextToken };
+        return {
+          journals,
+          pageParam: pageParam + listOptions.size,
+        };
       },
     });
   }

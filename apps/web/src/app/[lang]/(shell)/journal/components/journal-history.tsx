@@ -29,25 +29,19 @@ const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
 }));
 
 export function JournalHistory() {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const [selectedJournalType, setSelectedJournalType] = useState<
-    '' | JournalType
-  >('');
+  const [query, setQuery] = useState('');
+  const [type, setType] = useState<'' | JournalType>('');
 
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useLingui();
   const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useListJournals({
-      searchTerm,
-      journalType: selectedJournalType ? selectedJournalType : undefined,
-    });
+    useListJournals({ query, type: type || undefined });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = inputRef.current?.value ?? '';
     if (e.key === 'Enter') {
       e.preventDefault();
-      setSearchTerm(value);
+      setQuery(value);
     }
   };
 
@@ -60,7 +54,7 @@ export function JournalHistory() {
         <Stack alignItems="center">
           <StyledTextField
             inputRef={inputRef}
-            defaultValue={searchTerm}
+            defaultValue={query}
             onKeyDown={handleKeyDown}
             size="small"
             placeholder={i18n.t({
@@ -77,10 +71,8 @@ export function JournalHistory() {
           />
           <StyledTextField
             sx={{ minWidth: 120 }}
-            value={selectedJournalType}
-            onChange={(e) =>
-              setSelectedJournalType(e.target.value as JournalType)
-            }
+            value={type}
+            onChange={(e) => setType(e.target.value as JournalType)}
             SelectProps={{ displayEmpty: true }}
             size="small"
             select

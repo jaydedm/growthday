@@ -1,5 +1,6 @@
 'use client';
 
+import compact from 'lodash-es/compact';
 import {
   listJournalsVariables,
   ListJournalsFilterInput,
@@ -17,28 +18,31 @@ export function useListJournals(filterInput: ListJournalsFilterInput = {}) {
   const graphqlClient = useGraphqlClient();
 
   return useInfiniteQuery({
-    initialPageParam: undefined as string | undefined,
+    initialPageParam: 0,
     queryKey,
-    queryFn: async ({ pageParam }) => {
-      const {
-        data: journals,
-        nextToken,
-        errors,
-      } = await graphqlClient.models.Journal.list({
-        ...listOptions,
-        nextToken: pageParam,
-      });
+    queryFn: async ({ pageParam = 0 }) => {
+      const { data: journals, errors } =
+        await graphqlClient.queries.searchJournals({
+          ...listOptions,
+          from: pageParam,
+        });
 
       if (errors?.length) {
         throw errors;
       }
 
-      return { journals, nextToken };
+      return {
+        journals,
+        pageParam: pageParam + listOptions.size,
+      };
     },
     select: (infiniteData) =>
-      infiniteData.pages.flatMap((page) => page.journals),
+      compact(infiniteData.pages.flatMap((page) => page.journals)),
 
-    getNextPageParam: (lastPage) => lastPage?.nextToken,
+    getNextPageParam: (lastPage) =>
+      (lastPage.journals ?? []).length === listOptions.size
+        ? lastPage.pageParam
+        : undefined,
     enabled: isSignedIn,
   });
 }

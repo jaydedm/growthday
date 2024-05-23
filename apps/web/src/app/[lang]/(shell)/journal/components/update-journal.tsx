@@ -29,7 +29,7 @@ export function UpdateJournal({
   onCancelOrFinish,
   onCancel,
 }: UpdateJournalProps) {
-  const { journalType, customPrompts, id } = journal;
+  const { type, customPrompts, id } = journal;
 
   const { i18n } = useLingui();
   const [responses, setResponses] = useState<string[]>(
@@ -44,8 +44,8 @@ export function UpdateJournal({
   );
 
   const prompt = useMemo(
-    () => journalPrompts.find((prompt) => prompt.id === journalType),
-    [journalType]
+    () => journalPrompts.find((prompt) => prompt.id === type),
+    [type]
   );
 
   const questions = useMemo(
@@ -88,7 +88,7 @@ export function UpdateJournal({
   return (
     <Stack direction="column" spacing={3}>
       {questions.map((question, index) => (
-        <Stack key={`${journalType}-${index}`} direction="column">
+        <Stack key={`${type}-${index}`} direction="column">
           {question && (
             <Typography variant="body2" fontWeight={600}>
               {question}
