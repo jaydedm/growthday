@@ -1,15 +1,7 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { createQueryKey } from '@/utils/create-query-key';
-import { useInfiniteQuery } from '@tanstack/react-query';
-// import {
-//   ListEntities,
-//   ListEntitiesQueryVariables,
-// } from '../graphql/queries/list-entities.generated';
 import { BackLink } from '@/components/back-link';
 import { Loading } from '@/components/loading';
-import compact from 'lodash-es/compact';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { PageLayout } from '@/components/layouts/page-layout';
 import Card from '@mui/material/Card';
@@ -19,7 +11,8 @@ import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import { MediaCard } from './media-card';
 import Grid from '@mui/material/Unstable_Grid2';
-import { Entity } from '@/__generated__/API';
+import { useInfiniteListEntities } from '../../api/entities/list';
+import { EntityItem } from '../../api/entities/types';
 
 export type MediaListProps = {
   defaultView?: 'list' | 'grid';
@@ -39,38 +32,7 @@ export function MediaLayout({
 }: MediaListProps) {
   const view = defaultView ?? 'grid';
 
-  // const queryKey = createQueryKey(ListEntities, variables);
-  const queryKey = ['ListEntities', variables];
-
-  const gqlClient = useGraphqlClient();
-
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useInfiniteQuery({
-      queryKey,
-      queryFn: async ({ pageParam }: { pageParam?: string | null }): Promise<any> => {
-        try {
-          const { data: entityData, nextToken } = await gqlClient.models.Entity.list({
-            ...variables,
-            nextToken: pageParam
-          });
-          return { data: entityData, nextToken };
-        } catch (e) {
-          console.log('Error during list entities query: ', e);
-        }
-      },
-      initialPageParam: undefined,
-      getNextPageParam: (lastPage) => {
-        return lastPage?.nextToken;
-      },
-      select: (infiniteData: any) => {
-        const transformedData = infiniteData.pages
-          // map all items array
-          .map((page: { data: Entity[], nextToken: string}) => page?.data ?? [])
-          // flat it to depth 1 to get only array of objects
-          .flat(1);
-        return transformedData;
-      },
-    });
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useInfiniteListEntities(variables);
 
   const direction = view === 'grid' ? 'column' : 'row';
 
@@ -110,7 +72,7 @@ export function MediaLayout({
           {title}
         </Typography>
         <Grid container spacing={2}>
-          {(data || []).map((entity: Entity) => {
+          {(data || []).map((entity: EntityItem) => {
             return (
               <Grid
                 key={entity.slugId}

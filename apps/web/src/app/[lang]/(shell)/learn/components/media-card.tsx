@@ -19,11 +19,12 @@ import CardActionArea from '@mui/material/CardActionArea';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
+import { EntityItem } from '../../api/entities/types';
 
 export type MediaCardProps = {
   direction?: 'row' | 'column';
   compact?: boolean;
-  entity: Entity;
+  entity: EntityItem;
 };
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({

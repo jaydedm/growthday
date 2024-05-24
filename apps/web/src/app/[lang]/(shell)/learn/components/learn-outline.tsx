@@ -3,49 +3,21 @@
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import { MediaCarousel } from './media-carousel';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { useQuery } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
+import { useListEntities } from '../../api/entities/list';
 
 export function LearnOutline() {
-  const gqlClient = useGraphqlClient();
 
-  const courseQueryVariables = {
+  const { data: coursesData } = useListEntities({
     filter: {
       type: { eq: EntityType.COURSE },
     },
-  };
-  const courseQueryKey = ['courses', courseQueryVariables];
-  
-  const replayQueryVariables = {
+  });
+
+  const { data: replayData } = useListEntities({
     filter: {
       type: { eq: EntityType.REPLAY },
     },
-  };
-  const replayQueryKey = ['replays', replayQueryVariables];
-
-  const { data: coursesData } = useQuery({
-    queryKey: courseQueryKey,
-    queryFn: async () => {
-      const { data } = await gqlClient.models.Entity.list({
-        filter: {
-          type: { eq: EntityType.COURSE },
-        },
-      });
-      return data;
-    }
-  });
-
-  const { data: replayData } = useQuery({
-    queryKey: replayQueryKey,
-    queryFn: async () => {
-      const { data } = await gqlClient.models.Entity.list({
-        filter: {
-          type: { eq: 'REPLAY' },
-        },
-      });
-      return data;
-    }
   });
 
   const courses = coursesData || [];

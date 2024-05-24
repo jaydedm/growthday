@@ -1,5 +1,6 @@
-'use client'
+'use client';
 
+import { EntityItem } from '@/app/[lang]/(shell)/api/entities/types';
 import { useEffect } from 'react';
 import compact from 'lodash-es/compact';
 import { MediaCard } from './media-card';
@@ -10,23 +11,20 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ReactElement, ReactNode } from 'react';
-import { Entity } from '@/__generated__/API';
 
 export type MediaCarouselProps = {
   title: ReactElement;
   path?: string;
-  items?: Entity[];
+  items?: EntityItem[];
 };
 
 export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
   const filteredItems = compact(items);
-  
+
   useEffect(() => {
     console.log('items: ', items);
   }, [items]);
-  
-  
-  
+
   if (!filteredItems.length) {
     return null;
   }
