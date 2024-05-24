@@ -1,0 +1,23 @@
+{
+  "name": "nimbus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Npm project for generating Nimbus outputs/artifacts",
+  "main": "index.js",
+  "scripts": {
+    "makeconfig": "npx ampx generate outputs --out-dir ./app/src/main/res/raw --outputs-version 1",
+    "modelgen": "npx ampx generate graphql-client-code --format modelgen --model-target java --out ./app/src/main/java",
+    "sandbox": "cd ../nimbus && npx ampx sandbox --outputs-out-dir ../android/app/src/main/res/raw  && cd ../android"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-amplify/backend": "^1.0.2",
+    "@aws-amplify/backend-cli": "^1.0.3",
+    "@aws-amplify/ui-react": "^6.1.11",
+    "@aws-appsync/utils": "^1.7.0",
+    "aws-amplify": "^6.3.1",
+    "axios": "^1.6.8",
+    "tsx": "^4.10.3"
+  }
+}

@@ -6,6 +6,7 @@ import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.kotlin.core.Amplify
+import com.amplifyframework.core.configuration.AmplifyOutputs
 import com.growthday.growthday.services.DataDogService
 import com.growthday.growthday.services.StatsigService
 import com.growthday.growthday.services.analytics.AnalyticsService
@@ -27,7 +28,7 @@ class MainApplication : Application() {
         try {
             Amplify.addPlugin(AWSCognitoAuthPlugin())
             Amplify.addPlugin(AWSApiPlugin())
-            Amplify.configure(this)
+            Amplify.configure(AmplifyOutputs(R.raw.amplify_outputs), this)
         } catch (error: AmplifyException) {
             Log.e("MainApplication", "Could not initialize Amplify", error) // NON-NLS
         }

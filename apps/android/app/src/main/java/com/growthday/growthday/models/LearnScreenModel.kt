@@ -53,9 +53,13 @@ class LearnScreenModel(private val api: KotlinApiFacade = Amplify.API) {
                     GsonVariablesSerializer()
                 )
             )
-            courses.postValue(res.data.courses.items.map { Course(it) })
-            replays.postValue(res.data.replays.items.map { Replay(it) })
-            status.postValue(FetchStatus.SUCCESS)
+            if (res.data == null) {
+                status.postValue(FetchStatus.NO_RESULTS)
+            } else {
+                courses.postValue(res.data.courses.items.map { Course(it) })
+                replays.postValue(res.data.replays.items.map { Replay(it) })
+                status.postValue(FetchStatus.SUCCESS)
+            }
         } catch (error: ApiException) {
             error.let { it.cause?.message?.let { message -> Log.e(tag, message) } }
             status.postValue(FetchStatus.ERROR)
