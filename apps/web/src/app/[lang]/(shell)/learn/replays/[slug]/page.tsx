@@ -1,93 +1,65 @@
-export default async function ReplayPage() {
-  return <></>
+import {
+  GetEntityFilterInput,
+  getEntityQueryKey,
+  getEntityVariables,
+} from '@/api/entities/query-options';
+import { EntityItem } from '@/api/entities/types';
+import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { PageProps } from '@/types';
+import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
+import { getServerQueryClient } from '@/utils/react-query-server';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { MediaSidebar } from '../../components/media-sidebar';
+import { MediaView } from '../../components/media-view';
+import { Entity } from '@/__generated__/API';
+
+async function getReplay(replaySlugId: string) {
+  const variables: GetEntityFilterInput = {
+    slugId: replaySlugId,
+  };
+  return await getServerQueryClient().fetchQuery({
+    queryKey: getEntityQueryKey(variables),
+    async queryFn() {
+      const { data: entity, errors } =
+        await getServerGraphqlClient().models.Entity.get(
+          getEntityVariables(variables)
+        );
+      if (errors?.length) {
+        throw errors;
+      }
+      return entity as EntityItem;
+    },
+  });
 }
 
-// import {
-//   EntityType,
-//   SearchableNoteSortableFields,
-//   SearchableSortDirection,
-// } from '@/__generated__/API';
-// import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-// import type { Metadata } from 'next';
-// import { ListComments } from '../../graphql/queries/list-comments.generated';
-// import {
-//   GetEntity,
-//   GetEntityQueryVariables,
-// } from '../../graphql/queries/get-entity.generated';
-// import {
-//   fetchGraphqlQuery,
-//   getServerQueryClient,
-//   prefetchGraphqlQuery,
-// } from '@/utils/react-query-server';
-// import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-// import { DrawerLayout } from '@/components/layouts/drawer-layout';
-// import { PageProps } from '@/types';
-// import { notFound } from 'next/navigation';
-// import { MediaSidebar } from '../../components/media-sidebar';
-// import { MediaView } from '../../components/media-view';
-// import { ListAllNotes } from '../../../notes/graphql/list-all-notes.generated';
-// import { authStore } from '@/stores/auth-store';
+export async function generateMetadata(
+  props: PageProps<{ slug: string }>
+): Promise<Metadata> {
+  const replaySlugId = props.params.slug;
+  const replay = await getReplay(replaySlugId);
+  if (replay) {
+    return generateEntityMetadata(replay);
+  }
+  return {};
+}
 
-// async function getReplay(replaySlugId: string) {
-//   const variables: GetEntityQueryVariables = {
-//     slugId: replaySlugId,
-//     filter: { entityType: { eq: EntityType.REPLAY } },
-//   };
-//   const replayData = await fetchGraphqlQuery(GetEntity, variables);
-//   return replayData.entities?.items[0];
-// }
+export default async function ReplayPage(props: PageProps<{ slug: string }>) {
+  const replaySlugId = props.params.slug;
 
-// export async function generateMetadata(
-//   props: PageProps<{ slug: string }>
-// ): Promise<Metadata> {
-//   const replaySlugId = props.params.slug;
-//   const replay = await getReplay(replaySlugId);
-//   if (replay) {
-//     return generateEntityMetadata(replay);
-//   }
-//   return {};
-// }
+  const replay = await getReplay(replaySlugId);
 
-// export default async function ReplayPage(props: PageProps<{ slug: string }>) {
-//   const replaySlugId = props.params.slug;
+  if (!replay) {
+    return notFound();
+  }
 
-//   const replay = await getReplay(replaySlugId);
-
-//   if (!replay) {
-//     return notFound();
-//   }
-
-//   await prefetchGraphqlQuery(ListAllNotes, {
-//     limit: 20,
-//     filter: {
-//       _deleted: {
-//         ne: true,
-//       },
-//       parentReferenceId: { eq: replay.id },
-//     },
-//     sort: [
-//       {
-//         field: SearchableNoteSortableFields.EntityPosition,
-//         direction: SearchableSortDirection.Asc,
-//       },
-//       {
-//         field: SearchableNoteSortableFields.Pinned,
-//         direction: SearchableSortDirection.Desc,
-//       },
-//     ],
-//   });
-
-//   const userProfileOwner = authStore.get.user()?.userId!;
-//   await prefetchGraphqlQuery(ListComments, {
-//     entityId: replay.id,
-//     userProfileOwner,
-//   });
-
-//   return (
-//     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-//       <DrawerLayout open drawerContent={<MediaSidebar entity={replay} />}>
-//         <MediaView entity={replay} />
-//       </DrawerLayout>
-//     </HydrationBoundary>
-//   );
-// }
+  return (
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+      <DrawerLayout open drawerContent={<MediaSidebar entity={replay} />}>
+        <MediaView entity={replay} />
+      </DrawerLayout>
+    </HydrationBoundary>
+  );
+}

@@ -1,6 +1,6 @@
 'use client';
 
-// import { GetEntityItem } from '@/app/[lang]/(shell)/learn/types';
+import { EntityItem } from '@/api/entities/types';
 import { Plural, Trans } from '@lingui/macro';
 import {
   ChatBubbleOutlineOutlined,
@@ -11,7 +11,6 @@ import {
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import IconButton from '@mui/material/IconButton';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -40,10 +39,10 @@ const MediaNotes = dynamic(
 //   { ssr: false }
 // );
 
-// export type HomeMediaCardProps = {
-//   entity: GetEntityItem;
-//   children?: ReactNode;
-// };
+export type HomeMediaCardProps = {
+  entity: EntityItem;
+  children?: ReactNode;
+};
 
 enum TabsEnum {
   Notes = 'notes',
@@ -69,8 +68,10 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 
 /*TODO: count*/
 const SHARE_COUNT = 243;
+const COMMENTS_COUNT = 54;
+const LIKES_COUNT = 123;
 
-export function HomeMediaCard({ entity, children }: any /* HomeMediaCardProps */) {
+export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
   const userId = authStore.get.user()?.userId;
 
@@ -116,28 +117,28 @@ export function HomeMediaCard({ entity, children }: any /* HomeMediaCardProps */
         {children}
         <Stack px={2} py={1} alignItems="center" justifyContent="space-between">
           <Stack alignItems="center">
-            {/* {LIKES_COUNT > 0 ? (
+            {LIKES_COUNT > 0 ? (
               <FavoriteOutlined color="secondary" fontSize="small" />
             ) : (
               <FavoriteBorderOutlined fontSize="small" />
-            )} */}
+            )}
             <Typography variant="body2" color="text.secondary">
-              {/* <Plural
+              <Plural
                 id="home.likeCount"
                 value={LIKES_COUNT}
                 one="# Like"
                 other="# Likes"
-              /> */}
+              />
             </Typography>
           </Stack>
           <Stack alignItems="center">
             <Typography variant="body2" color="text.secondary">
-              {/* <Plural
+              <Plural
                 id="home.commentCount"
                 value={COMMENTS_COUNT}
                 one="# Comment"
                 other="# Comments"
-              />{' '} */}
+              />{' '}
               •{' '}
               <Plural
                 id="home.shareCount"
@@ -155,38 +156,32 @@ export function HomeMediaCard({ entity, children }: any /* HomeMediaCardProps */
             variant="fullWidth"
             onChange={handleChange}
           >
-            {/* <StyledTab
+            <StyledTab
               disableRipple
+              // disabled={creatingEntityLike || deletingEntityLike}
+              onClick={() => {
+                // if (socialProofLike) {
+                //   void deleteEntityLikeMutation({
+                //     socialProof: entitySocialProof,
+                //     entitySocialProofLikeId: socialProofLike.id,
+                //   });
+                // } else {
+                //   void createEntityLikeMutation({
+                //     entityId: entity.id,
+                //     socialProof: entitySocialProof,
+                //   });
+                // }
+              }}
               icon={
-                !!socialProofLike ? (
-                  <IconButton
-                    disabled={creatingEntityLike || deletingEntityLike}
-                    onClick={() =>
-                      deleteEntityLikeMutation({
-                        socialProof: entitySocialProof,
-                        entitySocialProofLikeId: socialProofLike.id,
-                      })
-                    }
-                  >
-                    <FavoriteOutlined color="secondary" fontSize="small" />
-                  </IconButton>
-                ) : (
-                  <IconButton
-                    disabled={creatingEntityLike || deletingEntityLike}
-                    onClick={() =>
-                      createEntityLikeMutation({
-                        entityId: entity.id,
-                        socialProof: entitySocialProof,
-                      })
-                    }
-                  >
-                    <FavoriteBorderOutlined fontSize="small" />
-                  </IconButton>
-                )
+                // socialProofLike ? (
+                <FavoriteOutlined color="secondary" fontSize="small" />
+                // ) : (
+                //   <FavoriteBorderOutlined fontSize="small" />
+                // )
               }
               iconPosition="start"
               label={<Trans id="home.tabLike">Like</Trans>}
-            /> */}
+            />
             <StyledTab
               disableRipple
               icon={<ChatBubbleOutlineOutlined fontSize="small" />}
@@ -203,13 +198,16 @@ export function HomeMediaCard({ entity, children }: any /* HomeMediaCardProps */
             />
           </StyledTabList>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Notes}>
-            <MediaNotes entityId={entity.id} entityType={entity.entityType as any} />
+            {/*<MediaNotes*/}
+            {/*  entityId={entity.id}*/}
+            {/*  entityType={entity.entityType as any}*/}
+            {/*/>*/}
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
-            {/* <MediaComments
-              entityId={entity.id}
-              commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}
-            /> */}
+            {/*<MediaComments*/}
+            {/*  entityId={entity.id}*/}
+            {/*  commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}*/}
+            {/*/>*/}
           </TabPanel>
         </TabContext>
       </Stack>

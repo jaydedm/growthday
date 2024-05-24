@@ -1,5 +1,6 @@
 'use client';
 
+import { JournalItem } from './types';
 import compact from 'lodash-es/compact';
 import {
   listJournalsVariables,
@@ -32,12 +33,12 @@ export function useListJournals(filterInput: ListJournalsFilterInput = {}) {
       }
 
       return {
-        journals,
+        journals: compact(journals) as JournalItem[],
         pageParam: pageParam + listOptions.size,
       };
     },
     select: (infiniteData) =>
-      compact(infiniteData.pages.flatMap((page) => page.journals)),
+      infiniteData.pages.flatMap((page) => page.journals),
 
     getNextPageParam: (lastPage) =>
       (lastPage.journals ?? []).length === listOptions.size

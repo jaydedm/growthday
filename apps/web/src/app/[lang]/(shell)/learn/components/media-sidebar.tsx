@@ -1,5 +1,6 @@
 'use client';
 
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import dynamic from 'next/dynamic';
 import { Trans } from '@lingui/macro';
 import { MediaOutline } from './media-outline';
@@ -22,8 +23,8 @@ import { SyntheticEvent, useState } from 'react';
 // const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
 export type MediaSidebarProps = {
-  parentEntity?: any; // GetEntityParentItem;
-  entity: any; // GetEntityItem;
+  parentEntity?: ParentEntityItem;
+  entity: EntityItem;
 };
 
 enum MediaTabsEnum {
@@ -33,7 +34,8 @@ enum MediaTabsEnum {
 }
 
 export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
-  const hasOutline = (parentEntity?.children?.items?.length ?? 0) > 0;
+  // TODO: Children fetch
+  const hasOutline = !!parentEntity?.children;
 
   const [value, setValue] = useState<MediaTabsEnum>(
     hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes

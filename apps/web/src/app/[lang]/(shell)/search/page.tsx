@@ -1,65 +1,72 @@
 import { EntityType } from '@/__generated__/API';
-import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
-// import {
-//   ListEntities,
-//   ListEntitiesQueryVariables,
-// } from '../learn/graphql/queries/list-entities.generated';
 import {
-  getServerQueryClient,
-  prefetchGraphqlInfiniteQuery,
-} from '@/utils/react-query-server';
+  SearchEntitiesFilterInput,
+  searchEntitiesQueryKey,
+  searchEntitiesVariables,
+} from '@/api/entities/query-options';
+import { SearchEntitiesQuery } from '@/api/entities/search-query';
+import { EntityItem, SearchEntityItem } from '@/api/entities/types';
+import { MediaLayout } from '@/app/[lang]/(shell)/learn/components/media-layout';
+import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
+import { getServerQueryClient } from '@/utils/react-query-server';
+import { GraphQLResult } from '@aws-amplify/api';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PageProps } from '@/types';
+import compact from 'lodash-es/compact';
 
 export default async function SearchPage(
   props: PageProps & { searchParams?: { query?: string } }
 ) {
-  const searchTerm = props.searchParams?.query ?? '';
-
-  const variables: any /* ListEntitiesQueryVariables */ = {
-    filter: {
-      and: [
-        {
-          or: [
-            {
-              entityType: { eq: EntityType.COURSE },
-            },
-            {
-              entityType: { eq: EntityType.REPLAY },
-            },
-          ],
-        },
-        {
-          or: [
-            {
-              title: { matchPhrase: searchTerm },
-            },
-            {
-              description: { matchPhrase: searchTerm },
-            },
-          ],
-        },
-      ],
-    },
+  const variables: SearchEntitiesFilterInput = {
+    query: props.searchParams?.query ?? '',
+    type: [EntityType.COURSE, EntityType.REPLAY],
   };
+  const queryClient = getServerQueryClient();
 
-  // if (searchTerm) {
-  //   await prefetchGraphqlInfiniteQuery('entities', ListEntities, variables);
-  // }
+  if (variables.query) {
+    const graphqlClient = getServerGraphqlClient();
+    const listOptions = searchEntitiesVariables(variables);
+
+    await queryClient.prefetchInfiniteQuery({
+      initialPageParam: 0,
+      queryKey: searchEntitiesQueryKey(variables),
+      async queryFn({ pageParam }) {
+        // const { data: entities, errors } =
+        //   await graphqlClient.queries.searchEntities(
+        //     searchEntitiesVariables(courseVariables)
+        //   );
+
+        // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
+        const { data, errors } = (await graphqlClient.graphql({
+          query: SearchEntitiesQuery,
+          variables: searchEntitiesVariables(variables),
+        })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
+
+        if (errors?.length) {
+          throw errors;
+        }
+        return {
+          entities: compact(data.searchEntities) as EntityItem[],
+          pageParam: pageParam + listOptions.size,
+        };
+      },
+    });
+  }
 
   return (
-    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+    <HydrationBoundary state={dehydrate(queryClient)}>
       <MediaLayout
         title={<Trans id="search.title">Search Results</Trans>}
         variables={variables}
         defaultView="list"
         emptyState={
-          searchTerm
+          variables.query
             ? {
                 title: (
                   <Trans id="search.notResultsTitle">
-                    We couldn&apos;t find results for &quot;{searchTerm}&quot;
+                    We couldn&apos;t find results for &quot;{variables.query}
+                    &quot;
                   </Trans>
                 ),
                 subtitle: (

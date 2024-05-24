@@ -12,7 +12,7 @@ import {
 import { produce } from 'immer';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
-import { JournalItem, JournalsInfiniteData } from '../types';
+import { JournalItem, JournalsInfiniteData } from './types';
 import { listJournalsQueryKey } from './query-options';
 
 const addJournalToQueryData = (

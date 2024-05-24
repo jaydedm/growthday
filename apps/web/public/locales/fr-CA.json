@@ -259,7 +259,7 @@
   "life-scores": {
     "assessments": {
       "daily": {
-        "step": "{Étape d'évaluation} de 10",
+        "step": "{assessmentStep} de 10",
         "title": "Habitudes quotidiennes"
       },
       "high": "Élevé",

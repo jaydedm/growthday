@@ -1,5 +1,7 @@
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import { graphqlServerClient } from '@/utils/amplify-utils-server';
+import { JournalItem } from './api/types';
+import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
+import compact from 'lodash-es/compact';
 import {
   listJournalsQueryKey,
   listJournalsVariables,
@@ -16,24 +18,24 @@ import Typography from '@mui/material/Typography';
 
 export default async function JournalPage() {
   const isSignedIn = getIsSignedInServer();
+  const queryClient = getServerQueryClient();
 
   if (isSignedIn) {
-    const queryKey = listJournalsQueryKey();
     const listOptions = listJournalsVariables();
 
-    await getServerQueryClient().prefetchInfiniteQuery({
+    await queryClient.prefetchInfiniteQuery({
       initialPageParam: 0,
-      queryKey,
+      queryKey: listJournalsQueryKey(),
       async queryFn({ pageParam = 0 }) {
         const { data: journals, errors } =
-          await graphqlServerClient().queries.searchJournals(listOptions);
+          await getServerGraphqlClient().queries.searchJournals(listOptions);
 
         if (errors?.length) {
           throw errors;
         }
 
         return {
-          journals,
+          journals: compact(journals) as JournalItem[],
           pageParam: pageParam + listOptions.size,
         };
       },
@@ -41,7 +43,7 @@ export default async function JournalPage() {
   }
 
   return (
-    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+    <HydrationBoundary state={dehydrate(queryClient)}>
       <PageLayout>
         <Stack spacing={3} direction="column">
           <Stack alignItems="center" justifyContent="space-between">

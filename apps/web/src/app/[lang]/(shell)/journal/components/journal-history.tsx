@@ -35,7 +35,7 @@ export function JournalHistory() {
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useLingui();
   const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useListJournals({ query, type: type || undefined });
+    useListJournals({ query, type: type ? [type] : undefined });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = inputRef.current?.value ?? '';

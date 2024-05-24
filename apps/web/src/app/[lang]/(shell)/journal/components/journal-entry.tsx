@@ -1,5 +1,5 @@
 import { RenderJournal } from './render-journal';
-import { JournalItem } from '../types';
+import { JournalItem } from '../api/types';
 import { useDeleteJournal } from '../api/delete';
 import { DeleteJournalDialog } from './delete-journal-dialog';
 import { journalPrompts } from '../constants/journal-prompts';

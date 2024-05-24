@@ -87,3 +87,5 @@ src/__generated__
 .amplify
 amplify_outputs*
 amplifyconfiguration*
+
+schema.graphql

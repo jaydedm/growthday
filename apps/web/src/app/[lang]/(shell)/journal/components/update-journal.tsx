@@ -1,7 +1,7 @@
 'use client';
 
 import { useUpdateJournal } from '../api/update';
-import { JournalItem } from '../types';
+import { JournalItem } from '../api/types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';

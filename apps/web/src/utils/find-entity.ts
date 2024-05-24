@@ -1,30 +1,35 @@
-// import { AssetType, EntityImageType } from '@/__generated__/API';
-// import {
-//   GetEntityItem,
-//   GetEntityParentItem,
-// } from '@/app/[lang]/(shell)/learn/types';
-// import compact from 'lodash-es/compact';
+import { AssetType, EntityImageType } from '@/__generated__/API';
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import compact from 'lodash-es/compact';
 
-// export function findEntityImages(
-//   entity: GetEntityItem | GetEntityParentItem | undefined,
-//   ...imageTypes: EntityImageType[]
-// ) {
-//   return compact(entity?.images?.items)
-//     .filter((image) => imageTypes.includes(image.imageType as any))
-//     .sort(
-//       (a, b) =>
-//         imageTypes.indexOf(a.imageType as any) - imageTypes.indexOf(b.imageType as any)
-//     );
-// }
+export function findEntityImages(
+  entity: ParentEntityItem | EntityItem | undefined,
+  ...imageTypes: EntityImageType[]
+) {
+  return entity?.images && Array.isArray(entity.images)
+    ? compact(entity.images)
+        .filter((image) => imageTypes.includes(image.type as EntityImageType))
+        .sort(
+          (a, b) =>
+            imageTypes.indexOf(a.type as EntityImageType) -
+            imageTypes.indexOf(b.type as EntityImageType)
+        )
+    : undefined;
+}
 
-// export function findEntityAssets(
-//   entity: GetEntityItem | undefined,
-//   ...assetTypes: AssetType[]
-// ) {
-//   return compact(entity?.playbackContents?.items)
-//     .filter((asset) => assetTypes.includes(asset.assetType as any))
-//     .sort(
-//       (a, b) =>
-//         assetTypes.indexOf(a.assetType as any) - assetTypes.indexOf(b.assetType as any)
-//     );
-// }
+export function findEntityAssets(
+  entity: EntityItem | undefined,
+  ...assetTypes: AssetType[]
+) {
+  // // TODO: Entity assets lazy load
+  // return entity?.assets && Array.isArray(entity.assets)
+  //   ? compact(entity.assets)
+  //       .filter((asset) => assetTypes.includes(asset.type as AssetType))
+  //       .sort(
+  //         (a, b) =>
+  //           assetTypes.indexOf(a.type as AssetType) -
+  //           assetTypes.indexOf(b.type as AssetType)
+  //       )
+  //   : undefined;
+  return undefined;
+}

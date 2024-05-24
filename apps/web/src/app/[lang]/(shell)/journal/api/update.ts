@@ -2,7 +2,7 @@
 
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { JournalItem, JournalsInfiniteData } from '../types';
+import { JournalItem, JournalsInfiniteData } from './types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';

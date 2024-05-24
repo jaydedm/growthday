@@ -4,19 +4,15 @@ export type ListNotesFilterInput = {
   query?: string;
 };
 
-export function listNotesVariables({
-  query,
-}: ListNotesFilterInput = {}) {
+export function listNotesVariables({ query }: ListNotesFilterInput = {}) {
   return {
-    size: 16,
+    size: 50,
     sortFields: ['createdAt'],
     sortDirections: ['DESC'],
-    query
+    ...(query ? { query } : {}),
   };
 }
 
-export function listNotesQueryKey(
-  variablesInput: ListNotesFilterInput = {}
-) {
+export function listNotesQueryKey(variablesInput: ListNotesFilterInput = {}) {
   return ['ListNotes', listNotesVariables(variablesInput)] as QueryKey;
 }

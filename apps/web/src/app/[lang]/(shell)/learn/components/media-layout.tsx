@@ -1,5 +1,7 @@
 'use client';
 
+import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
+import { useSearchEntities } from '@/api/entities/search';
 import { BackLink } from '@/components/back-link';
 import { Loading } from '@/components/loading';
 import { InfiniteLoader } from '@/components/infinite-loader';
@@ -11,13 +13,12 @@ import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import { MediaCard } from './media-card';
 import Grid from '@mui/material/Unstable_Grid2';
-import { useInfiniteListEntities } from '../../api/entities/list';
-import { EntityItem } from '../../api/entities/types';
+import { SearchEntityItem } from '@/api/entities/types';
 
 export type MediaListProps = {
   defaultView?: 'list' | 'grid';
   title: ReactNode;
-  variables: any; // Partial<ListEntitiesQueryVariables>;
+  variables: SearchEntitiesFilterInput;
   emptyState?: {
     title: ReactNode;
     subtitle: ReactNode;
@@ -32,7 +33,8 @@ export function MediaLayout({
 }: MediaListProps) {
   const view = defaultView ?? 'grid';
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useInfiniteListEntities(variables);
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useSearchEntities(variables);
 
   const direction = view === 'grid' ? 'column' : 'row';
 
@@ -72,7 +74,7 @@ export function MediaLayout({
           {title}
         </Typography>
         <Grid container spacing={2}>
-          {(data || []).map((entity: EntityItem) => {
+          {data?.map((entity: SearchEntityItem) => {
             return (
               <Grid
                 key={entity.slugId}

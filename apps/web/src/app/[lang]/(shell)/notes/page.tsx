@@ -4,10 +4,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 //   SearchableNoteSortableFields,
 //   SearchableSortDirection,
 // } from '@/__generated__/API';
-import {
-  getServerQueryClient,
-  prefetchGraphqlInfiniteQuery,
-} from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/utils/react-query-server';
 // import {
 //   ListAllNotes,
 //   ListAllNotesQueryVariables,

@@ -1,14 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
 import markdownToTxt from 'markdown-to-txt';
-// import { useGetRecentPlayed } from '../api/recent-played';
 import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { alpha, styled } from '@mui/material/styles';
 import LinearProgress from '@mui/material/LinearProgress';
 import { getMediaPath } from '../utils/get-media-path';
-import { Entity } from '@/__generated__/API';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { Trans } from '@lingui/macro';
@@ -19,12 +16,13 @@ import CardActionArea from '@mui/material/CardActionArea';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
-import { EntityItem } from '../../api/entities/types';
+import { SearchEntityItem } from '@/api/entities/types';
 
 export type MediaCardProps = {
   direction?: 'row' | 'column';
   compact?: boolean;
-  entity: EntityItem;
+  entity: SearchEntityItem;
+  playbackPercentage?: number;
 };
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
@@ -47,22 +45,18 @@ export function MediaCard({
   compact,
   entity,
   direction: propDirection,
+  playbackPercentage = 0,
 }: MediaCardProps) {
-
-  // const { recentPlayed } = useGetRecentPlayed(entityId);
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
 
-  const mediaImage = entity && entity.images?.length ? entity.images[0] : undefined;
+  const mediaImage = Array.isArray(entity.images)
+    ? entity.images[0]
+    : undefined;
   const href = entity ? getMediaPath(entity) : undefined;
 
   const direction = (isMobileView ? 'column' : propDirection) || 'column';
-  // const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
-
-  useEffect(() => {
-    console.log('entity: ', entity);
-  }, [entity])
 
   return (
     <Card>
@@ -81,12 +75,12 @@ export function MediaCard({
                 src={mediaImage.url}
                 alt={entity.title}
               />
-              {/* {progressPercentage > 0 && (
+              {playbackPercentage > 0 && (
                 <StyledLinearProgress
                   variant="determinate"
-                  value={progressPercentage}
+                  value={playbackPercentage}
                 />
-              )} */}
+              )}
             </AspectRatio>
           )}
           {(!compact || direction === 'row') && (
@@ -115,11 +109,11 @@ export function MediaCard({
                   size="small"
                   variant="text"
                 >
-                  {/* {progressPercentage > 0 ? (
+                  {playbackPercentage > 0 ? (
                     <Trans id="learn.resume">Resume</Trans>
                   ) : (
                     <Trans id="learn.play">Play</Trans>
-                  )} */}
+                  )}
                 </Button>
               </CardActions>
             </Stack>
