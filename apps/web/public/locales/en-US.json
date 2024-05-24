@@ -301,6 +301,10 @@
         "sleep": "Sleep"
       }
     },
+    "back-to-lifescores": "Go back to Lifescores",
+    "progress-bar": "Progress bar for Lifescore",
+    "scores-button-group": "Scores button group",
+    "score-button": "Score button",
     "card": {
       "cta": {
         "button": "Begin",

@@ -42,7 +42,7 @@ export default function LifeScoresPage() {
           PastTimeText={
             <Trans id="life-scores.weekly.time">PAST 60 DAYS</Trans>
           }
-          assessmentPageLink="/life-scores"
+          assessmentPageLink="/life-scores/assessments/weekly"
         />
 
         <LifescoreCard

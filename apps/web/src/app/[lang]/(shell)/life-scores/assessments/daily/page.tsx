@@ -7,6 +7,7 @@ import { AssessmentHeader } from '../components/assessment-header';
 import { DailyAssessmentTopScoreSection } from '../components/daily-assessment-top-section';
 import { DailyAssessmentBottomSection } from '../components/daily-assessment-bottom-section';
 import { lifescoresStore } from '@/stores/lifescore-store';
+import { Trans } from '@lingui/macro';
 
 export default function AssessmentPage() {
   useEffect(() => {
@@ -17,8 +18,12 @@ export default function AssessmentPage() {
 
   return (
     <Box sx={pageContainerStyles}>
-      <AssessmentHeader />
-
+      <AssessmentHeader
+        HeaderTitle={
+          <Trans id="life-scores.assessments.daily.title">Daily Habits</Trans>
+        }
+        amountOfSteps={10}
+      />
       <Box
         sx={{
           backgroundColor: 'background.paper',

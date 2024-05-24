@@ -8,8 +8,16 @@ import Link from '@mui/material/Link';
 import { pageTitleStyles } from '../../styles';
 import LinearProgress from '@mui/material/LinearProgress';
 import { lifescoresStore } from '@/stores/lifescore-store';
+import { useLingui } from '@lingui/react';
 
-export function AssessmentHeader() {
+export function AssessmentHeader({
+  HeaderTitle,
+  amountOfSteps,
+}: {
+  HeaderTitle: React.ReactNode;
+  amountOfSteps: number;
+}) {
+  const { i18n } = useLingui();
   const assessmentStep = lifescoresStore.use.assessmentStep();
 
   return (
@@ -24,12 +32,12 @@ export function AssessmentHeader() {
         <Link
           href="/life-scores"
           sx={{ color: 'black' }}
-          aria-label="Go back to Lifescores"
+          aria-label={i18n.t('life-scores.back-to-lifescores')}
         >
           <ChevronLeft fontSize="large" />
         </Link>
         <Typography variant="h1" sx={pageTitleStyles}>
-          <Trans id="life-scores.assessments.daily.title">Daily Habits</Trans>
+          {HeaderTitle}
         </Typography>
       </Box>
 
@@ -45,7 +53,7 @@ export function AssessmentHeader() {
         <LinearProgress
           variant="determinate"
           color="success"
-          value={assessmentStep * 10}
+          value={(assessmentStep / amountOfSteps) * 100}
           sx={{
             borderRadius: '16px',
             flex: 0.5,
@@ -61,7 +69,7 @@ export function AssessmentHeader() {
         >
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             <Trans id="life-scores.assessments.daily.step">
-              {assessmentStep} of 10
+              {assessmentStep} of {amountOfSteps}
             </Trans>
           </Typography>
         </Box>

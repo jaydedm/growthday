@@ -2,13 +2,11 @@
 
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import LinearProgress from '@mui/material/LinearProgress';
-import { useTheme } from '@mui/material/styles';
 import React from 'react';
 import { dailyScoreIcons } from '../../icons';
 import { DailyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
+import { ScoreProgress } from './score-progress';
 
 export function DailyAssessmentBottomSection() {
   const scores = lifescoresStore.use.scores();
@@ -119,46 +117,6 @@ export function DailyAssessmentBottomSection() {
           progress={scores[DailyScoreName.nutrition] ?? 0}
         />
       </Box>
-    </Box>
-  );
-}
-
-function ScoreProgress({
-  scoreLabel,
-  icon,
-  progress,
-}: {
-  scoreLabel: React.ReactNode;
-  icon: React.ReactNode;
-  progress: number;
-}) {
-  const theme = useTheme();
-
-  return (
-    <Box>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-        }}
-      >
-        {icon}
-        <Typography variant="body1" sx={{ fontSize: '1.1rem' }}>
-          {scoreLabel}
-        </Typography>
-      </Box>
-
-      <LinearProgress
-        variant="determinate"
-        value={progress * 20}
-        aria-label={`Progress bar for ${scoreLabel} score`}
-        sx={{
-          backgroundColor: theme.palette.grey[500],
-          borderRadius: '100px',
-          marginTop: '0.5rem',
-        }}
-      />
     </Box>
   );
 }
