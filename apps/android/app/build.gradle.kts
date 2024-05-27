@@ -100,8 +100,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.0")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("com.rudderstack.android.sdk:core:1.23.0")
-    implementation("com.github.statsig-io:android-sdk:4.30.0")
-    implementation("com.datadoghq:dd-sdk-android-rum:2.9.0")
+    implementation("com.github.statsig-io:android-sdk:4.31.0")
+    implementation("com.datadoghq:dd-sdk-android-rum:2.10.0")
 
     // Unit test deps
     testImplementation("junit:junit:4.13.2")
