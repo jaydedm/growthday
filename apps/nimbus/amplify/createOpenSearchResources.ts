@@ -8,15 +8,13 @@ import {
 } from "./data/schema/searchableTableMappings";
 import { getCdkContext } from "./utils/get-cdk-context";
 import * as osis from "aws-cdk-lib/aws-osis";
-import * as ssm from "aws-cdk-lib/aws-ssm";
 import * as logs from "aws-cdk-lib/aws-logs";
 import { RemovalPolicy } from "aws-cdk-lib";
 import { getSearchResourceName } from "./utils/get-resource-name";
 
-export function createOpenSearchResources(
-  backend: any,
-  { principals }: { principals: string[] },
-) {
+import type { Backend } from "./backend";
+
+export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
   const dataStack = Stack.of(backend.data);
 
@@ -49,6 +47,42 @@ export function createOpenSearchResources(
     const collectionName = getSearchResourceName(tableName, "collection");
     const roleName = getSearchResourceName(tableName, "pipeline-role");
 
+    const getDataAccessPolicyJson = (principals: string[] = []) => {
+      return JSON.stringify([
+        {
+          Rules: [
+            {
+              ResourceType: "index",
+              Resource: [`index/${collectionName}/*`],
+              Permission: [
+                "aoss:CreateIndex",
+                "aoss:DeleteIndex",
+                "aoss:UpdateIndex",
+                "aoss:DescribeIndex",
+                "aoss:ReadDocument",
+                "aoss:WriteDocument",
+              ],
+            },
+            {
+              ResourceType: "collection",
+              Resource: [`collection/${collectionName}`],
+              Permission: [
+                "aoss:CreateCollectionItems",
+                "aoss:DeleteCollectionItems",
+                "aoss:UpdateCollectionItems",
+                "aoss:DescribeCollectionItems",
+              ],
+            },
+          ],
+          Principal: [
+            ...principals,
+            `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
+            `arn:aws:iam::${dataStack.account}:role/${roleName}`,
+          ],
+        },
+      ]);
+    };
+
     // Create a data access policy for the OpenSearch Serverless collection
     const dataAccessPolicy = new opensearchserverless.CfnAccessPolicy(
       dataStack,
@@ -56,39 +90,7 @@ export function createOpenSearchResources(
       {
         name: getSearchResourceName(tableName, "access-policy"),
         type: "data",
-        policy: JSON.stringify([
-          {
-            Rules: [
-              {
-                ResourceType: "index",
-                Resource: [`index/${collectionName}/*`],
-                Permission: [
-                  "aoss:CreateIndex",
-                  "aoss:DeleteIndex",
-                  "aoss:UpdateIndex",
-                  "aoss:DescribeIndex",
-                  "aoss:ReadDocument",
-                  "aoss:WriteDocument",
-                ],
-              },
-              {
-                ResourceType: "collection",
-                Resource: [`collection/${collectionName}`],
-                Permission: [
-                  "aoss:CreateCollectionItems",
-                  "aoss:DeleteCollectionItems",
-                  "aoss:UpdateCollectionItems",
-                  "aoss:DescribeCollectionItems",
-                ],
-              },
-            ],
-            Principal: [
-              ...principals,
-              `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
-              `arn:aws:iam::${dataStack.account}:role/${roleName}`,
-            ],
-          },
-        ]),
+        policy: getDataAccessPolicyJson(),
       },
     );
 
@@ -301,13 +303,29 @@ export function createOpenSearchResources(
       },
     );
 
-    const parameter = new ssm.StringParameter(
-      dataStack,
-      `${tableName}OpenSearchEndpointSsm`,
+    const httpDataSource = backend.data.addHttpDataSource(
+      `${tableName}HttpDataSource`,
+      openSearchCollection.attrCollectionEndpoint,
       {
-        parameterName: `/${collectionName}/opensearch/endpoint`,
-        stringValue: openSearchCollection.attrCollectionEndpoint,
+        authorizationConfig: {
+          signingServiceName: "aoss",
+          signingRegion: region,
+        },
       },
     );
+
+    httpDataSource.grantPrincipal.addToPrincipalPolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:*"],
+        resources: ["*"],
+      }),
+    );
+
+    if (httpDataSource.ds.serviceRoleArn) {
+      dataAccessPolicy.addPropertyOverride(
+        "Policy",
+        getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn]),
+      );
+    }
   });
 }

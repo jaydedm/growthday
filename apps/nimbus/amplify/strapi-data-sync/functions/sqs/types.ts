@@ -59,11 +59,11 @@ export type Relationships = {
 
 // Schema Types
 
-export type AssetType = Schema["Asset"]["type"]["type"];
+export type AssetType = Schema["Asset"]["type"]["assetType"];
 export type EntityImageType = NonNullable<
   NonNullable<Schema["Entity"]["type"]["images"]>[0]
->["type"];
-export type EntityType = Schema["Entity"]["type"]["type"];
+>["entityImageType"];
+export type EntityType = Schema["Entity"]["type"]["entityType"];
 export type EntityVisibility = Schema["Entity"]["type"]["visibility"];
 export type CreateAssetInput = NonNullable<
   Parameters<typeof client.models.Asset.create>[0]

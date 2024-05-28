@@ -1,0 +1,75 @@
+import { util } from "@aws-appsync/utils";
+
+function getSearchParams(ctx) {
+  const { query, size, fields, sortDirections, from, sortFields, entityType } =
+    ctx.arguments || {};
+
+  const getQuery = () => {
+    if (query) {
+      return [
+        {
+          multi_match: {
+            query,
+            fields: fields?.length ? fields : ["title", "description"],
+          },
+        },
+      ];
+    }
+
+    return [{ match_all: {} }];
+  };
+
+  const getFilter = () => {
+    if (entityType) {
+      return [{ terms: { entityType } }];
+    }
+    return [];
+  };
+
+  return {
+    ...(size ? { size } : {}),
+    ...(from ? { from } : {}),
+    query: {
+      bool: {
+        must: getQuery(),
+        filter: getFilter(),
+      },
+    },
+    ...(sortFields?.length
+      ? {
+          sort: sortFields.map((sortField, index) => ({
+            [sortField]: {
+              order: sortDirections?.[index] || "ASC",
+            },
+          })),
+        }
+      : {}),
+  };
+}
+
+export function request(ctx) {
+  const body = getSearchParams(ctx);
+
+  return {
+    method: "POST",
+    resourcePath: "/note/_search",
+    params: {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body,
+    },
+  };
+}
+
+export function response(ctx) {
+  if (ctx.error) {
+    return util.error(ctx.error.message, ctx.error.type);
+  }
+  if (ctx.result.statusCode === 200) {
+    const body = JSON.parse(ctx.result.body);
+    return body.hits.hits.map((hit) => hit._source);
+  } else {
+    return util.appendError(ctx.result.body, "ctx.result.statusCode");
+  }
+}

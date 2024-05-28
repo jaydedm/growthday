@@ -5,7 +5,7 @@ export const searchableTableMappings: Record<TableName, any> = {
     template: {
       mappings: {
         properties: {
-          type: { type: "keyword" },
+          entityType: { type: "keyword" },
           title: { type: "text" },
           description: { type: "text" },
           publishAt: { type: "date" },
@@ -31,14 +31,10 @@ export const searchableTableMappings: Record<TableName, any> = {
       mappings: {
         properties: {
           responses: { type: "text" },
-          type: { type: "keyword" },
+          journalType: { type: "keyword" },
           datetime: { type: "date" },
         },
       },
     },
   },
 };
-
-export const defaultEntitySearchFields = ["title", "description"];
-export const defaultJournalSearchFields = ["responses"];
-export const defaultNoteSearchFields = ["content"];

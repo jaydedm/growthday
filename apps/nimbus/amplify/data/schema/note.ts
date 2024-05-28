@@ -1,5 +1,4 @@
 import { a } from "@aws-amplify/backend";
-import { searchNotesHandler } from "../../functions/resolvers/search-notes/resource";
 
 export const noteSchema = {
   Note: a
@@ -21,7 +20,7 @@ export const noteSchema = {
     .query()
     .arguments({
       query: a.string(),
-      type: a.string().array(),
+      entityType: a.string().array(),
       fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
@@ -30,5 +29,10 @@ export const noteSchema = {
     })
     .returns(a.ref("Note").required().array().required())
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-    .handler(a.handler.function(searchNotesHandler)),
+    .handler(
+      a.handler.custom({
+        dataSource: "NoteHttpDataSource",
+        entry: "../resolvers/search-notes.js",
+      }),
+    ),
 };

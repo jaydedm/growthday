@@ -63,7 +63,7 @@ export class DailyFireHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.subTitle),
-      type: "DAILYFIRE",
+      entityType: "DAILYFIRE",
       visibility: "PUBLIC",
       publishAt: entry.publish_at,
       shareContent: entry.shareContent

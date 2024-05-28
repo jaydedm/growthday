@@ -123,7 +123,7 @@ export class CourseLessonHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      type: "COURSE_LESSON",
+      entityType: "COURSE_LESSON",
       visibility: "PUBLIC",
       images: [
         ...(entry.background

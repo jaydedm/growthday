@@ -1,5 +1,4 @@
 import { a } from "@aws-amplify/backend";
-import { searchJournalsHandler } from "../../functions/resolvers/search-journals/resource";
 
 export const journalSchema = {
   JournalType: a.enum([
@@ -22,7 +21,7 @@ export const journalSchema = {
         .authorization((allow) => [allow.owner().to(["read", "delete"])]),
       images: a.ref("JournalImage").array(),
       datetime: a.datetime().required(),
-      type: a.ref("JournalType").required(),
+      journalType: a.ref("JournalType").required(),
       customPrompts: a.string().array(),
       responses: a.string().array(),
     })
@@ -32,7 +31,7 @@ export const journalSchema = {
     .query()
     .arguments({
       query: a.string(),
-      type: a.string().array(),
+      journalType: a.string().array(),
       fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
@@ -41,5 +40,10 @@ export const journalSchema = {
     })
     .returns(a.ref("Journal").required().array().required())
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-    .handler(a.handler.function(searchJournalsHandler)),
+    .handler(
+      a.handler.custom({
+        dataSource: "JournalHttpDataSource",
+        entry: "../resolvers/search-journals.js",
+      }),
+    ),
 };

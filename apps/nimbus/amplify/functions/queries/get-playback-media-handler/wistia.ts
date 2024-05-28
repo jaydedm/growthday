@@ -34,7 +34,7 @@ export async function getWistiaMedia(
           tracks.push({
             lang: caption.iso639_2_language_code,
             content: jsonToSrt(caption.hash.lines),
-            type: "srt",
+            trackType: "srt",
             kind: "captions",
             label: caption.english_name,
             ...(caption.iso639_2_language_code.startsWith("en")

@@ -31,7 +31,7 @@ export class AssetHandler extends SyncHandler {
       entryType = entry.file?.mime || entry.file?.type;
     }
 
-    const type = (
+    const assetType = (
       entryType
         ? getAssetTypeFromType(entryType.toLowerCase())
         : getAssetTypeFromUrl(locator).assetType
@@ -41,10 +41,10 @@ export class AssetHandler extends SyncHandler {
     const title = entry.title || entry.name || fileName || "";
 
     return {
-      id: uuidV5(entry.parentId + locator + type, UUID_NAMESPACE),
+      id: uuidV5(entry.parentId + locator + assetType, UUID_NAMESPACE),
       locator,
       title,
-      type,
+      assetType,
     };
   }
 }

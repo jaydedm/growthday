@@ -1,5 +1,4 @@
-import { a, defineFunction } from "@aws-amplify/backend";
-import { searchEntitiesHandler } from "../../functions/resolvers/search-entities/resource";
+import { a } from "@aws-amplify/backend";
 
 export const entitySchema = {
   EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
@@ -22,7 +21,7 @@ export const entitySchema = {
   EntityImage: a.customType({
     height: a.integer(),
     width: a.integer(),
-    type: a.ref("EntityImageType").required(),
+    entityImageType: a.ref("EntityImageType").required(),
     url: a.url().required(),
   }),
   EntityShareContent: a.customType({
@@ -33,7 +32,7 @@ export const entitySchema = {
   Entity: a
     .model({
       slugId: a.id().required(),
-      type: a.ref("EntityType").required(),
+      entityType: a.ref("EntityType").required(),
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
@@ -126,7 +125,7 @@ export const entitySchema = {
     .query()
     .arguments({
       query: a.string(),
-      type: a.string().array(),
+      entityType: a.string().array(),
       fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
@@ -135,5 +134,10 @@ export const entitySchema = {
     })
     .returns(a.ref("Entity").required().array().required())
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-    .handler(a.handler.function(searchEntitiesHandler)),
+    .handler(
+      a.handler.custom({
+        dataSource: "EntityHttpDataSource",
+        entry: "../resolvers/search-entities.js",
+      }),
+    ),
 };

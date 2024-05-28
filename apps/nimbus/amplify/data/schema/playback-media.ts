@@ -7,7 +7,7 @@ export const playbackMediaSchema = {
     label: a.string().required(),
     src: a.string(),
     content: a.string(),
-    type: a.string(),
+    trackType: a.string(),
     kind: a.string(),
     isDefault: a.boolean(),
   }),
@@ -33,7 +33,7 @@ export const playbackMediaSchema = {
     .query()
     .arguments({
       locator: a.string().required(),
-      type: a.string().required(),
+      assetType: a.string().required(),
     })
     .returns(a.ref("PlaybackMedia"))
     .authorization((allow) => [allow.authenticated()])

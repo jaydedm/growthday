@@ -6,9 +6,9 @@ import { getYoutubeMedia } from "./youtube";
 export const handler: Schema["getPlaybackMedia"]["functionHandler"] = async (
   event,
 ) => {
-  const { type, locator } = event.arguments ?? {};
+  const { assetType, locator } = event.arguments ?? {};
 
-  switch (type) {
+  switch (assetType) {
     case "VIMEO_ID":
       return getVimeoMedia(event.arguments);
     case "WISTIA_ID":

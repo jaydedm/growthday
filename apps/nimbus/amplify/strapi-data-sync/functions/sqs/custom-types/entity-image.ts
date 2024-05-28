@@ -2,11 +2,11 @@ import { EntityImageInput, EntityImageType } from "../types";
 
 export function toEntityImage(
   input: any,
-  type: EntityImageType,
+  entityImageType: EntityImageType,
 ): EntityImageInput {
   return {
     height: input.height,
-    type,
+    entityImageType,
     url: input.url,
     width: input.width,
   };

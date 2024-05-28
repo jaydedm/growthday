@@ -101,7 +101,7 @@ export class CourseHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      type: "COURSE",
+      entityType: "COURSE",
       visibility: "PUBLIC",
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
