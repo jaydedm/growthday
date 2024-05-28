@@ -8,6 +8,7 @@ import Button from '@mui/material/Button';
 import { WeeklyScoreName } from '../constants/score-names';
 import { Trans } from '@lingui/macro';
 import { lifescoresStore } from '@/stores/lifescore-store';
+import { useCreateWeeklyLifescoreMutation } from '../../api/create';
 
 type ScoredSubprompts = Record<string, number>;
 
@@ -25,6 +26,9 @@ export function WeeklyHabitPrompt({
   );
 
   const assessmentStep = lifescoresStore.use.assessmentStep();
+
+  const { mutateAsync: createWeeklyLifescore } =
+    useCreateWeeklyLifescoreMutation();
 
   useEffect(() => {
     setScoredSubprompts({});
@@ -44,7 +48,7 @@ export function WeeklyHabitPrompt({
     return true;
   };
 
-  const handleNextClick = () => {
+  const handleNextClick = async () => {
     setCurrentScoreNameIndex((prev) => (prev === 5 ? 0 : prev + 1));
     const averageScore = Math.ceil(
       Object.values(scoredSubprompts).reduce((acc, score) => acc + score, 0) / 5
@@ -52,6 +56,11 @@ export function WeeklyHabitPrompt({
     lifescoresStore.set.updateScore(scoreName, averageScore);
 
     const previousAssessmentStep = lifescoresStore.get.assessmentStep();
+
+    if (previousAssessmentStep === 6) {
+      await createWeeklyLifescore();
+    }
+
     lifescoresStore.set.assessmentStep(
       previousAssessmentStep === 6 ? 1 : previousAssessmentStep + 1
     );

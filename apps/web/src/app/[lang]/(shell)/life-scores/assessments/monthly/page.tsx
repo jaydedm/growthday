@@ -18,6 +18,7 @@ export default function MonthlyAssessmentPage() {
         </Trans>
       }
       AssessmentBottomSection={<MonthlyAssessmentBottomSection />}
+      page="MONTHLY"
     />
   );
 }

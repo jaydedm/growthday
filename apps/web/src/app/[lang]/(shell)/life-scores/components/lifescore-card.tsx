@@ -13,15 +13,22 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import Skeleton from '@mui/material/Skeleton';
 
 export function LifescoreCard({
   Header,
   PastTimeText,
   assessmentPageLink,
+  scorePercentage,
+  loading,
+  scoreAmount,
 }: {
   Header: React.ReactNode;
   PastTimeText: React.ReactNode;
   assessmentPageLink: string;
+  loading: boolean;
+  scorePercentage: number;
+  scoreAmount: number;
 }) {
   const router = useRouter();
 
@@ -42,7 +49,11 @@ export function LifescoreCard({
       </Typography>
 
       <Box sx={{ display: 'flex', gap: '2rem', paddingTop: '1rem' }}>
-        <CircularProgressWithLabel value={75} />
+        {!loading && !!scorePercentage && (
+          <CircularProgressWithLabel value={scorePercentage} />
+        )}
+
+        {loading && <Skeleton width={50} />}
 
         <Box>
           <Typography
@@ -60,12 +71,16 @@ export function LifescoreCard({
             variant="body1"
             sx={{ fontSize: '1.1rem', fontWeight: 600 }}
           >
-            <Plural
-              id="life-scores.card.score.text"
-              value={10}
-              one="1 Score"
-              other="# Scores"
-            />
+            {!loading && scoreAmount && (
+              <Plural
+                id="life-scores.card.score.text"
+                value={Number(scoreAmount)}
+                one="1 Score"
+                other="# Scores"
+              />
+            )}
+
+            {loading && <Skeleton />}
           </Typography>
 
           <Link sx={{ display: 'flex', paddingTop: '0.5rem' }}>
