@@ -54,7 +54,7 @@ export default function LifeScoresPage() {
           PastTimeText={
             <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
           }
-          assessmentPageLink="/life-scores"
+          assessmentPageLink="/life-scores/assessments/monthly"
         />
       </Box>
     </Box>

@@ -19,3 +19,16 @@ export enum WeeklyScoreName {
   'influence' = 'influence',
   'courage' = 'courage',
 }
+
+export enum MonthlyScoreName {
+  'health' = 'health',
+  'mentalAndEmotional' = 'mentalAndEmotional',
+  'partnerAndLove' = 'partnerAndLove',
+  'family' = 'family',
+  'friends' = 'friends',
+  'mission' = 'mission',
+  'experiences' = 'experiences',
+  'spirit' = 'spirit',
+  'finances' = 'finances',
+  'learning' = 'learning',
+}

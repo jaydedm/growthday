@@ -18,16 +18,22 @@ import { ReactNode } from 'react';
 
 export function DailyHabitPrompt({ Prompt }: { Prompt: React.ReactNode }) {
   return (
-    <Typography variant="body1" sx={{ marginTop: '0.5rem' }}>
+    <Typography
+      variant="body1"
+      sx={{ padding: '1rem 4rem', textAlign: 'center' }}
+    >
       {Prompt}
     </Typography>
   );
 }
 
-export const dailyHabits: Record<
-  DailyScoreName,
-  { Icon: ReactNode; Label: ReactNode; Prompt: ReactNode }
-> = {
+export type DailyOrMonthlyHabit = {
+  Icon: ReactNode;
+  Label: ReactNode;
+  Prompt: ReactNode;
+};
+
+export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.clarity]: {
     Icon: <OrangeHourglassIcon />,
     Label: <Trans id="life-scores.assessments.labels.clarity">Clarity</Trans>,
