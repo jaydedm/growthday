@@ -303,29 +303,29 @@ export function createOpenSearchResources(backend: Backend) {
       },
     );
 
-    const httpDataSource = backend.data.addHttpDataSource(
-      `${tableName}HttpDataSource`,
-      openSearchCollection.attrCollectionEndpoint,
-      {
-        authorizationConfig: {
-          signingServiceName: "aoss",
-          signingRegion: region,
-        },
-      },
-    );
-
-    httpDataSource.grantPrincipal.addToPrincipalPolicy(
-      new iam.PolicyStatement({
-        actions: ["aoss:*"],
-        resources: ["*"],
-      }),
-    );
-
-    if (httpDataSource.ds.serviceRoleArn) {
-      dataAccessPolicy.addPropertyOverride(
-        "Policy",
-        getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn]),
-      );
-    }
+    // const httpDataSource = backend.data.addHttpDataSource(
+    //   `${tableName}HttpDataSource`,
+    //   openSearchCollection.attrCollectionEndpoint,
+    //   {
+    //     authorizationConfig: {
+    //       signingServiceName: "aoss",
+    //       signingRegion: region,
+    //     },
+    //   },
+    // );
+    //
+    // httpDataSource.grantPrincipal.addToPrincipalPolicy(
+    //   new iam.PolicyStatement({
+    //     actions: ["aoss:*"],
+    //     resources: ["*"],
+    //   }),
+    // );
+    //
+    // if (httpDataSource.ds.serviceRoleArn) {
+    //   dataAccessPolicy.addPropertyOverride(
+    //     "Policy",
+    //     getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn]),
+    //   );
+    // }
   });
 }
