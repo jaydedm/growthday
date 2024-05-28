@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nimbus
+
+Nimbus is a backend application for GrowthDay. The primary integration point for the client with the backend is an [AppSync API](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html), which utilizes [GraphQL](https://graphql.org/) authored using [AWS Amplify](https://docs.amplify.aws/) for the vast majority of the APIs that are directly mapped to the [DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) tables associated with the data models. In addition to AppSync, Nimbus exposes our [Cognito User Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html) which are used throughout the application for authentication of the users.
+
+Additional services owned under the Nimbus stack are created using [AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/home.html):
+
+- **Data Sync** - A [Lambda service](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) used to sync data from Strapi in legacy GrowthDay 2.0 with the DynamoDB tables, using the GraphQL mutation APIs so all clients in 3.0 may receive updates via subscriptions in GraphQL.
+- **OpenSearch** - A series of [OpenSearch indexes](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html) are created to enable search on numerous tables to power the GrowthDay API service.
 
 ## Getting Started
 
-First, run the development server:
+First run npm install to get all of the dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup your environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Your sandbox will be fully functional without migrating data from strapi by setting up your environment file.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+#### Create a .env file
+
+```
+STRAPI_API_KEY=<API Key from Strapi>
+STRAPI_URL= https://strapi-v4.prod.gday-stack.com/
+```
+
+## Deploy Sandbox
+
+Then, utilize Amplify to create the sandbox environments where necessary:
+
+```bash
+npx apx sandbox
+```
+
+### Tips
+
+When running your sandbox, all changes will be hot-reloaded to push to AWS. Be cautious with how frequently you save, as your environment can end up pushing many changes to AWS queued up.
+
+## DataSync Development mode
+
+Datasync is setup so that strapi sends a webhook to activate the sync process in production.
+
+You can simulate a webhook through postman. There are a collection of postman scripts in nimbus folder at `/apps/nimbus/DataSync.postman_collection.json`
+
+1.  Setup a new environment in Postman for your sandbox
+
+In postman create a new environment, and name it accordingly.
+
+2. Add 2 variables `API_URL` and `API_KEY`.
+
+The API_URL should match your API Gateway's Invoke URL that can be found in the AWS console
+
+You need the API key and address associated with your sandbox. To get the API_KEY navigate to the [APIGateway Console](https://us-east-1.console.aws.amazon.com/apigateway/main/api-keys?api=unselected&region=us-east-1) in API Keys find the key for your sandbox or the environment you want to access. Sandboxes should all include your user name.
+
+3. Deploy your sandbox
+
+4. At this point you should go to the Lambda service on AWS and check that a few settings are present. The previous step should have generated two lambda functions.
+
+   1. You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox. Check that the following environment variables in the configuration section are filled in
+
+   ```
+   STRAPI_API_KEY=
+   STRAPI_URL=
+   ```
+
+   2. You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
+
+   ```
+    STRAPI_API_KEY=
+    STRAPI_URL=
+   ```
+
+_Make sure to fill in any values that are not already filled in._
+
+5. Trigger the data sync by hitting the API Gateway endpoint.
+
+```bash
+curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
+
+```
+
+_Make sure to replace API-GATEWAY-KEY with your key and API-GATEWAY-ENDPOINT-URL with your url_
+
+or via the Postman Collection defined here: `/apps/nimbus/DataSync.postman_collection.json`
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To deepen your understanding of the tools and technologies used in Nimbus, explore the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### AWS Amplify
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- [Amplify Documentation](https://docs.amplify.aws/): Comprehensive guide on using AWS Amplify, including setup, configuration, and advanced features.
+- [Getting Started with Amplify](https://docs.amplify.aws/start/): Step-by-step tutorials to help you get started with Amplify.
 
-## Deploy on Vercel
+### AWS AppSync
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [AppSync Documentation](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html): Learn about building scalable GraphQL APIs with AWS AppSync.
+- [AppSync GraphQL Guide](https://docs.aws.amazon.com/appsync/latest/devguide/building-a-graphql-api.html): Detailed guide on creating and managing GraphQL APIs.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### AWS Cognito
+
+- [Cognito Documentation](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html): Understand how to manage user authentication and access with Amazon Cognito.
+- [Cognito User Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html): Guide on setting up and using Cognito User Pools for user authentication.
+
+### AWS CDK
+
+- [CDK Documentation](https://docs.aws.amazon.com/cdk/latest/guide/home.html): Learn how to define cloud infrastructure using code with AWS CDK.
+- [CDK Getting Started](https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html): Quick start guide for creating your first AWS CDK application.
+
+### AWS Lambda
+
+- [Lambda Documentation](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html): Official documentation on creating and managing AWS Lambda functions.
+- [Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html): Tips and best practices for optimizing your Lambda functions.
+
+### Amazon OpenSearch Service
+
+- [OpenSearch Documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html): Detailed information on using Amazon OpenSearch Service for search and analytics.
+- [OpenSearch Indexing](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/indexing-data.html): Guide on indexing data and managing OpenSearch indices.
+
+### DynamoDB
+
+- [DynamoDB Documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html): Learn about DynamoDB, a key-value and document database.
+- [DynamoDB Best Practices](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html): Best practices for designing and managing DynamoDB tables.
+
+### GraphQL
+
+- [GraphQL Documentation](https://graphql.org/learn/): Official documentation and learning resources for GraphQL.
+- [GraphQL Best Practices](https://graphql.org/learn/best-practices/): Recommended practices for building efficient and scalable GraphQL APIs.
