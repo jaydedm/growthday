@@ -20,7 +20,7 @@ test.describe('sign in page', () => {
       email: currentUser?.signInDetails?.loginId,
       password: 'Te$t1234'
     }
-  })
+  });
 
   test('can sign in successfully', async ({ page }) => {
     await signIn(page, striver.email, striver.password);
@@ -40,6 +40,71 @@ test.describe('sign in page', () => {
   test('can see error message when password is incorrect', async ({ page }) => {
     await signIn(page, striver.email, 'incorrect');
     await expect(page.getByTestId('home-message')).not.toBeVisible();
+  });
+
+  // Test for UI/UX: Check if the input fields and sign-in button are displayed
+  test.skip('should display input fields and sign-in button', async ({ page }) => {
+    // Verify that the sign-in page displays input fields for the username and password
+  });
+
+  // Test for UI/UX: Check if sign-in button becomes active when fields are populated
+  test.skip('should activate sign-in button when fields are populated', async ({ page }) => {
+    // Check if the sign-in button becomes active when both the username and password fields are populated
+  });
+
+  // Test for UI/UX: Password visibility toggle
+  test.skip('should toggle password visibility', async ({ page }) => {
+    // Ensure that users can toggle the visibility of their password to check for typos
+  });
+
+  // Test for UI/UX: Password recovery and new account registration links
+  test.skip('should display password recovery and registration links', async ({ page }) => {
+    // Confirm that links for password recovery and new account registration are clearly available and clickable
+  });
+
+  // Test for UI/UX: Social login options
+  test.skip('should display social login options', async ({ page }) => {
+    // Verify that options for social logins (e.g., Google, Facebook) are prominently displayed
+  });
+
+  // Test for UI/UX: Responsive design
+  test.skip('should adapt seamlessly across different screen sizes', async ({ page }) => {
+    // Ensure the sign-in page adapts seamlessly across different screen sizes
+  });
+
+  // Test for functionality: Sign-in with social media accounts
+  test.skip('should sign in using social media accounts', async ({ page }) => {
+    // Test the sign-in functionality using social media accounts (e.g., Google, Facebook, Twitter)
+  });
+
+  // Test for security: HTTPS usage
+  test.skip('should use HTTPS for sign-in process', async ({ page }) => {
+    // Confirm that the sign-in process, including social logins, uses HTTPS to ensure data integrity and privacy
+  });
+
+  // Test for performance: Load time of the sign-in page
+  test.skip('should load the sign-in page within acceptable time', async ({ page }) => {
+    // Measure the load time of the sign-in page, including social login options
+  });
+
+  // Test for accessibility: WCAG 2.1 AA standards compliance
+  test.skip('should meet WCAG 2.1 AA standards', async ({ page }) => {
+    // Verify that the page, including social login buttons, meets WCAG 2.1 AA standards
+  });
+
+  // Test for accessibility: Keyboard navigation
+  test.skip('should be navigable using keyboard alone', async ({ page }) => {
+    // Ensure that the page is navigable using keyboard alone
+  });
+
+  // Test for accessibility: Screen reader compatibility
+  test.skip('should be compatible with screen readers', async ({ page }) => {
+    // Confirm compatibility with screen readers to ensure usability for visually impaired users
+  });
+
+  // Test for metrics: Track interactions and events
+  test.skip('should track interactions and events on the login page', async ({ page }) => {
+    // Verify that interactions with the login page, including social login attempts, are tracked and monitored appropriately
   });
 
 });
