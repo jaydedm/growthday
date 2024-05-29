@@ -1,0 +1,151 @@
+'use client';
+
+import { EntityType } from '@/__generated__/API';
+import {
+  getRecentlyPlayedQueryKey,
+  getRecentlyPlayedVariables,
+  RecentlyPlayedFilterInput,
+} from './query-options';
+import { RecentlyPlayedItem } from './types';
+import { authStore } from '@/stores/auth-store';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { keyBy } from 'lodash-es';
+import round from 'lodash-es/round';
+import { useGetRecentlyPlayed } from './get';
+
+type UpdateRecentlyPlayedInput = {
+  entityId: string;
+  entityType: EntityType;
+  parentEntityId?: string;
+  childrenEntityIds?: string[];
+};
+
+function calculateParentPlaybackProgress(
+  playbackPercentage: number = 0,
+  input: RecentlyPlayedItem | undefined,
+  lastPlayedAt: string,
+  { childrenEntityIds = [], entityId }: UpdateRecentlyPlayedInput
+) {
+  const inputChildrenMap = keyBy(input?.children, 'entityId');
+
+  const updatedChildren = childrenEntityIds.map((id) => {
+    const child = inputChildrenMap[id]
+      ? { ...inputChildrenMap[id] }
+      : {
+          entityId: id,
+          lastPlayedAt,
+          playbackPercentage: 0,
+        };
+    if (id === entityId) {
+      child.playbackPercentage = playbackPercentage;
+    }
+    return child;
+  });
+
+  const totalProgressPercentage = updatedChildren.reduce((total, item) => {
+    return total + (item?.playbackPercentage ?? 0);
+  }, 0);
+
+  const averagePlaybackPercentage = round(
+    totalProgressPercentage / (updatedChildren.length || 1),
+    2
+  );
+
+  return {
+    averagePlaybackPercentage,
+    updatedChildren,
+  };
+}
+
+export function useUpdateRecentlyPlayed({
+  childrenEntityIds,
+  parentEntityId,
+  entityId,
+  entityType,
+}: UpdateRecentlyPlayedInput) {
+  const owner = authStore.useTracked.user()?.userId;
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const filterInput: RecentlyPlayedFilterInput = {
+    parentEntityId,
+    entityId,
+  };
+  const variables = getRecentlyPlayedVariables(filterInput);
+  const queryKey = getRecentlyPlayedQueryKey(filterInput);
+  const { data: recentPlayed } = useGetRecentlyPlayed(filterInput);
+
+  return useMutation({
+    async mutationFn(playbackPercentage: number) {
+      if (!owner) return null;
+
+      const lastPlayedAt = new Date().toISOString();
+
+      const input = {
+        lastPlayedAt,
+        entityId: variables.entityId,
+        entityType,
+      } as Parameters<
+        | typeof graphqlClient.models.RecentlyPlayed.update
+        | typeof graphqlClient.models.RecentlyPlayed.create
+      >[0];
+
+      if (parentEntityId) {
+        const { updatedChildren, averagePlaybackPercentage } =
+          calculateParentPlaybackProgress(
+            playbackPercentage,
+            recentPlayed,
+            lastPlayedAt,
+            {
+              childrenEntityIds,
+              parentEntityId,
+              entityId,
+              entityType,
+            }
+          );
+        input.playbackPercentage = averagePlaybackPercentage;
+        input.children = updatedChildren as any;
+      } else {
+        input.playbackPercentage = playbackPercentage;
+        input.children = [];
+      }
+
+      if (recentPlayed) {
+        const response = await graphqlClient.models.RecentlyPlayed.update(
+          input as Parameters<
+            typeof graphqlClient.models.RecentlyPlayed.update
+          >[0]
+        );
+        if (response.errors?.length) {
+          throw response.errors;
+        }
+        return response.data;
+      } else {
+        input.owner = owner;
+        const response = await graphqlClient.models.RecentlyPlayed.create(
+          input as Parameters<
+            typeof graphqlClient.models.RecentlyPlayed.create
+          >[0]
+        );
+        if (response.errors?.length) {
+          throw response.errors;
+        }
+        return response.data;
+      }
+    },
+    onSuccess: (updatedRecentlyPlayed) => {
+      if (updatedRecentlyPlayed) {
+        try {
+          queryClient.setQueryData<RecentlyPlayedItem>(
+            queryKey,
+            updatedRecentlyPlayed as RecentlyPlayedItem
+          );
+        } catch {}
+      }
+      queryClient.invalidateQueries({
+        queryKey,
+        refetchType: 'none',
+      });
+    },
+  });
+}

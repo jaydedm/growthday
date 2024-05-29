@@ -1,4 +1,5 @@
 import { EntityItem } from '@/api/entities/types';
+import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -40,9 +41,11 @@ export function OutlineTreeItem({
 }: OutlineTreeItemProps) {
   const isTextCourse = !item.assets.length;
   const playerRef = playerStore.useTracked.playerInstance(item.slugId)?.ref;
-  // const { recentPlayed } = useGetRecentPlayed(item.id);
-  // const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
-  const progressPercentage = 0;
+  const { recentPlayed } = useGetRecentlyPlayed({
+    parentEntityId: item.rootSlugId,
+    entityId: item.slugId,
+  });
+  const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
 
   const router = useRouter();
   const pathname = usePathname();
