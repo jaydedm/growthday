@@ -5,6 +5,7 @@ test.describe('Plan Buy Flow', () => {
   test.beforeEach(async ({ page, userData }) => {
     await page.goto('/sign-up');
     await page.getByPlaceholder('Email Address').fill(userData.email);
+    await page.getByPlaceholder('Password').fill(userData.password);
     await page.getByTestId('sign-up-button').click();
     await page.waitForURL('/plan');
   });

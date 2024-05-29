@@ -10,7 +10,9 @@ export const noteSchema = {
       entityId: a.id().required(),
       owner: a
         .string()
-        .authorization((allow) => [allow.owner().to(["read", "delete"])]),
+        .authorization((allow) => [
+          allow.owner().to(["create", "read", "delete"]),
+        ]),
     })
     .secondaryIndexes((index) => [
       index("entityId").sortKeys(["entityPosition"]),

@@ -92,7 +92,6 @@
       "dialogContent": "By deleting this journal entry you'll loose one GrowthCoin, would you like to proceed? This can't be undone.",
       "dialogTitle": "Delete journal entry?"
     },
-    "dropdownPlaceholder": "All",
     "emptyStateImageAlt": "No journal",
     "emptyStateSubtitle": "Fill this space with your private observations, thoughts, and dreams.",
     "emptyStateTitle": "Ready to reflect?",
@@ -232,7 +231,6 @@
   },
   "learn": {
     "classesTitle": "Latest Classes",
-    "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "latestClasses": "Latest Classes",
@@ -276,6 +274,33 @@
         "sleep": "Sleep"
       },
       "low": "Low",
+      "monthly": {
+        "labels": {
+          "experiences": "Experiences",
+          "family": "Family",
+          "finances": "Finances",
+          "friends": "Friends",
+          "health": "Health",
+          "learning": "Learning",
+          "mental-and-emotional": "Mental & Emotional",
+          "mission": "Mission",
+          "partner-and-love": "Partner & Love",
+          "spirit": "Spirit"
+        },
+        "prompts": {
+          "experiences": "I plan special experiences – trips, adventures, nights out, time to connect or disconnect – so that I enjoy life. I give enough time to the things I love in life, including hobbies, interests, and non-work goals and adventures.",
+          "family": "I'm present with my family. I create a deep connection and fun and positive energy with the family members that I keep in contact with. It's evident that I love my family and I'm doing my best for them. I try to forgive their mistakes and be compassionate with them.",
+          "finances": "I am being responsible in how I spend my money. I'm saving money for my future. I'm learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I've built and earned.",
+          "friends": "My immediate social circle of friends brings connection, fun, and positive energy into my life. I seek out positive people and I do my best to bring positive energy and real authenticity into all my relationships. I spend enough time with friends.",
+          "health": "I regularly take care of myself so that I can feel my best. I want my overall physical and emotional health (my well-being) to be primed and optimized to make me feel energetic and strong each day. I strive to eat well, sleep well, and work out so that I have the physical vibrancy and stamina to enjoy life and deal with its challenges and opportunities.",
+          "learning": "I'm curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I've created a personalized curriculum for myself so that I can develop the skills needed to succeed.",
+          "mental-and-emotional": "I keep a positive outlook and attitude. I'm cultivating a sense of joy and peace in my life so that I can experience positive emotions and relationships. I take care of myself by being mindful to the energy, focus, and emotions I really want to experience and generate in life.",
+          "mission": "I feel clear, energized, and fulfilled by my work and contributions to the world. I believe my work or day's effort adds real value and is a true reflection of my best efforts and contributions. I am truly engaged and excited by what I'm doing – it feels like a mission, calling, or purpose.",
+          "partner-and-love": "I feel a consistently deep, trusting, appreciative, soulful, loving connection with my significant other. I am patient, respectful, and attentive to my partner's needs. (If single) I live each day through my heart and demonstrate compassion and love for others.",
+          "spirit": "I feel connected to the present moment and vitally alive in my spirit. I am congruent with my beliefs and behaviors and I keep my faith and values at the forefront of my decisions and daily actions."
+        },
+        "title": "Monthly Whole Life"
+      },
       "prompts": {
         "clarity": "I knew my 'why' and lived intentionally today.",
         "courage": "I shared my real self, thoughts, and feelings today.",
@@ -292,19 +317,94 @@
         "clarity": "Clarity",
         "courage": "Courage",
         "energy": "Energy",
+        "experiences": "Experiences",
+        "family": "Family",
+        "finances": "Finances",
+        "friends": "Friends",
+        "health": "Health",
         "influence": "Influence",
+        "learning": "Learning",
+        "mentalAndEmotional": "Mental & Emotional",
+        "mission": "Mission",
         "mood": "Mood",
         "movement": "Movement",
         "necessity": "Necessity",
         "nutrition": "Nutrition",
+        "partnerAndLove": "Partner & Love",
         "productivity": "Productivity",
-        "sleep": "Sleep"
+        "sleep": "Sleep",
+        "spirit": "Spirit"
+      },
+      "weekly": {
+        "next-prompt": "Next",
+        "prompts": {
+          "clarity": {
+            "1": "I was intentional in how I acted this week",
+            "2": "I knew the feelings I wanted to generate this week",
+            "3": "I stayed focused as much as I wanted to",
+            "4": "I made this week meaningful",
+            "5": "I determined something I can get better at this week"
+          },
+          "courage": {
+            "1": "I dealt with fear or unknowns well this week.",
+            "2": "I shared my real self with others this week.",
+            "3": "I tried to stay confident this week.",
+            "4": "I responded well and quickly to life's challenges.",
+            "5": "I took action despite work or risk."
+          },
+          "energy": {
+            "1": "I managed my energy well this week",
+            "2": "I chose to bring joy to this week",
+            "3": "I recharged throughout the week to stay energized",
+            "4": "I worked out this week",
+            "5": "I wound down well this week so I can sleep well"
+          },
+          "influence": {
+            "1": "I was a role model this week.",
+            "2": "I guided others to thinking well this week.",
+            "3": "I challenged someone to grow this week.",
+            "4": "I worked on myself this week.",
+            "5": "I demonstrated caring for others this week."
+          },
+          "necessity": {
+            "1": "I was emotionally committed to excellence this week.",
+            "2": "I knew my 'why' this week and worked for it.",
+            "3": "I cared about serving others this week.",
+            "4": "I hit my deadlines and finished my duties this week.",
+            "5": "I managed my self-talk to stay on my A-game."
+          },
+          "productivity": {
+            "1": "I worked on things that mattered most this week.",
+            "2": "I progressed a major dream or goal this week.",
+            "3": "I avoided distractions well this week.",
+            "4": "I set intentions before each major activity this week.",
+            "5": "I fully engaged and enjoyed my efforts this week."
+          }
+        },
+        "title": "Weekly Review",
+        "top-section": {
+          "clarity": {
+            "title": "Seek Clarity"
+          },
+          "courage": {
+            "title": "Demonstrate courage"
+          },
+          "energy": {
+            "title": "Generate energy"
+          },
+          "influence": {
+            "title": "Develop influence"
+          },
+          "necessity": {
+            "title": "Raise necessity"
+          },
+          "productivity": {
+            "title": "Increase productivity"
+          }
+        }
       }
     },
     "back-to-lifescores": "Go back to Lifescores",
-    "progress-bar": "Progress bar for Lifescore",
-    "scores-button-group": "Scores button group",
-    "score-button": "Score button",
     "card": {
       "cta": {
         "button": "Begin",
@@ -325,6 +425,9 @@
       "time": "PAST 6 MONTHS",
       "title": "Monthly Whole Life Habits"
     },
+    "progress-bar": "Progress bar for Lifescore",
+    "score-button": "Score button",
+    "scores-button-group": "Scores button group",
     "title": "Life Scores",
     "weekly": {
       "time": "PAST 60 DAYS",
@@ -333,14 +436,12 @@
   },
   "media-comment": {
     "cancel": "Cancel",
-    "comment": "Comment",
     "created-at-days-ago": "{0, plural, one {1 day ago} other {# days ago}}",
     "created-at-hours-ago": "{0, plural, one {1 hour ago} other {# hours ago}}",
     "created-at-minutes-ago": "{0, plural, one {1 minute ago} other {# minutes ago}}",
     "created-at-months-ago": "{0, plural, one {1 month ago} other {# months ago}}",
     "created-at-seconds-ago": "{0, plural, one {1 second ago} other {# seconds ago}}",
     "created-at-years-ago": "{0, plural, one {1 year ago} other {# years ago}}",
-    "delete": "Delete",
     "edit": "Edit",
     "editor-placeholder": "Add a public comment.",
     "reply": "Reply"
@@ -369,12 +470,9 @@
     "featured-video": "Featured Video",
     "no-notes": "You currently have no notes.",
     "pinned": "Pinned",
-    "previous-seven-days": "Previous 7 Days",
-    "previous-thirty-days": "Previous 30 Days",
     "replay": "Replay",
     "search-label": "Search Notes",
-    "title": "Notes",
-    "today": "Today"
+    "title": "Notes"
   },
   "plan": {
     "title": "Plan"
@@ -490,6 +588,7 @@
     "h1": "What's your email",
     "login-cta": "Already have an account? <0>Log in</0>",
     "or": "Or",
+    "password-placeholder": "Password",
     "sign-up-button": "Sign Up",
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },

@@ -1,6 +1,5 @@
 'use client';
 
-import { generatePassword } from '../../utils/generate-password';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
@@ -22,11 +21,17 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
-import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
+import {
+  FormContainer,
+  PasswordElement,
+  TextFieldElement,
+  useForm,
+} from 'react-hook-form-mui';
 import * as yup from 'yup';
 
 type SignUpFormInput = {
   email: string;
+  password: string;
 };
 
 function validationSchemaResolver(i18n: I18n) {
@@ -35,6 +40,13 @@ function validationSchemaResolver(i18n: I18n) {
       .string()
       .email(i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required')),
+    password: yup
+      .string()
+      .required(i18n.t('validations.required'))
+      .matches(
+        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
+        i18n.t('validations.invalid-password')
+      ),
   });
   return yupResolver(schema);
 }
@@ -68,7 +80,7 @@ export function SignUpForm() {
 
       const signUpOutput = await signUp({
         username: data.email,
-        password: generatePassword(),
+        password: data.password,
         options: {
           autoSignIn: true,
           userAttributes: {
@@ -168,6 +180,19 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
+                  type: 'TEXT',
+                });
+              }}
+            />
+            <PasswordElement
+              id="password-input"
+              data-testid="password-input"
+              name="password"
+              placeholder={i18n.t('sign-up.password-placeholder')}
+              margin="normal"
+              onClick={() => {
+                analytics.track('Click', {
+                  element_id: 'password-input',
                   type: 'TEXT',
                 });
               }}

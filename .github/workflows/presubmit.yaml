@@ -96,7 +96,7 @@ jobs:
       - name: Install backend dependencies
         run: cd ../nimbus && mv package.json package.json.bkp && npm install --no-save @aws-amplify/backend && mv package.json.bkp package.json && cd ../web
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Run Playwright Install
         run: npx playwright install --with-deps
       - name: Build
@@ -143,7 +143,7 @@ jobs:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Run npm lint
         run: npm run lint
   android-build:

@@ -11,16 +11,16 @@ export const test = baseTest.extend<{
 }>({
   userData: async ({}, use, testInfo) => {
     const email = chance.email({ domain: 'mailinator.com', length: 8 });
-    await use({ email, password: '', isSignedIn: false });
+    await use({ email, password: 'Te$t1234', isSignedIn: false });
   },
   page: async ({ page, userData, browser }, use, testInfo) => {
-    await page.route('**/*', async (route, request) => {
-      if (isSignupRequest(request)) {
-        const postData = request.postDataJSON();
-        userData.password = postData.Password;
-      }
-      await route.continue();
-    });
+    // await page.route('**/*', async (route, request) => {
+    //   if (isSignupRequest(request)) {
+    //     const postData = request.postDataJSON();
+    //     userData.password = postData.Password;
+    //   }
+    //   await route.continue();
+    // });
     await use(page);
     await page.close();
 

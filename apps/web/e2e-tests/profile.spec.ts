@@ -4,6 +4,7 @@ test.describe('Profile Flow', () => {
   test.beforeEach(async ({ page, userData }) => {
     await page.goto('/sign-up');
     await page.getByPlaceholder('Email Address').fill(userData.email);
+    await page.getByPlaceholder('Password').fill(userData.password);
     await page.getByTestId('sign-up-button').click();
     await page.waitForURL('/plan');
   });
@@ -14,7 +15,9 @@ test.describe('Profile Flow', () => {
     await expect(page.getByText('Required')).toHaveCount(3);
   });
 
-  test.skip('should show error for invalid password format', async ({ page }) => {
+  test.skip('should show error for invalid password format', async ({
+    page,
+  }) => {
     await page.goto('/profile');
     await page.getByPlaceholder('Create Password').fill('123'); // Assuming this is an invalid password format
     await page.getByTestId('complete-profile-button').click();
@@ -40,8 +43,6 @@ test.describe('Profile Flow', () => {
     page,
     userData,
   }) => {
-    userData.password = 'Te$t1234';
-
     await page.goto('/profile');
     await page.getByPlaceholder('Full Name').fill('Test User');
     await page.getByPlaceholder('Create Password').fill(userData.password);

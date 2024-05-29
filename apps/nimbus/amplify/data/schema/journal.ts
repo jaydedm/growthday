@@ -18,7 +18,9 @@ export const journalSchema = {
     .model({
       owner: a
         .string()
-        .authorization((allow) => [allow.owner().to(["read", "delete"])]),
+        .authorization((allow) => [
+          allow.owner().to(["create", "read", "delete"]),
+        ]),
       images: a.ref("JournalImage").array(),
       datetime: a.datetime().required(),
       journalType: a.ref("JournalType").required(),

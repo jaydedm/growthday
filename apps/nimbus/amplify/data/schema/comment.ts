@@ -25,7 +25,9 @@ export const commentSchema = {
         ]),
       owner: a
         .string()
-        .authorization((allow) => [allow.owner().to(["read", "delete"])]),
+        .authorization((allow) => [
+          allow.owner().to(["create", "read", "delete"]),
+        ]),
       author: a.belongsTo("UserProfile", "owner"),
       commentVisibility: a.ref("CommentVisibility"), // @default(value: "VISIBLE")
       entityId: a.id(),

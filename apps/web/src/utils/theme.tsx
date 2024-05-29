@@ -127,6 +127,13 @@ const baseThemeOptions: ThemeOptions = {
         },
       },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        input: {
+          padding: '14px',
+        },
+      },
+    },
     MuiTreeItem: {
       styleOverrides: {
         label: {

@@ -14,11 +14,11 @@ import { v4 as uuidV4 } from 'uuid';
 Amplify.configure(outputs);
 
 const chance = new Chance();
-const password = 'Te$t1234';
 
-export async function signUp(inputEmail?: string) {
+export async function signUp(inputEmail?: string, inputPassword?: string) {
   const email =
     inputEmail || chance.email({ domain: 'mailinator.com', length: 8 });
+  const password = inputPassword || 'Te$t1234';
   try {
     const { userId } = await amplifySignUp({
       username: email,

@@ -92,7 +92,6 @@
       "dialogContent": "Ao excluir esta entrada do diário, você perderá uma GrowthCoin. Gostaria de continuar? Isso não pode ser desfeito.",
       "dialogTitle": "Excluir entrada do diário?"
     },
-    "dropdownPlaceholder": "Todos",
     "emptyStateImageAlt": "Sem diário",
     "emptyStateSubtitle": "Preencha esse espaço com suas observações, pensamentos e sonhos particulares.",
     "emptyStateTitle": "Pronto para refletir?",
@@ -232,7 +231,6 @@
   },
   "learn": {
     "classesTitle": "Últimas aulas",
-    "continueLearningTitle": "Continue aprendendo",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "latestClasses": "Últimas aulas",
@@ -276,6 +274,33 @@
         "sleep": "Dormir"
       },
       "low": "Baixo",
+      "monthly": {
+        "labels": {
+          "experiences": "Experiências",
+          "family": "Família",
+          "finances": "Finanças",
+          "friends": "Amigos",
+          "health": "Saúde",
+          "learning": "Aprendendo",
+          "mental-and-emotional": "Mental e emocional",
+          "mission": "Missão",
+          "partner-and-love": "Parceiro e amor",
+          "spirit": "Espírito"
+        },
+        "prompts": {
+          "experiences": "Eu planejo experiências especiais — viagens, aventuras, saídas noturnas, tempo para me conectar ou desconectar — para que eu aproveite a vida. Eu dediquei tempo suficiente às coisas que amo na vida, incluindo hobbies, interesses, metas e aventuras não profissionais.",
+          "family": "Estou presente com minha família. Eu crio uma conexão profunda e uma energia divertida e positiva com os membros da família com quem mantenho contato. É evidente que amo minha família e estou fazendo o melhor por ela. Eu tento perdoar seus erros e ser compassivo com eles.",
+          "finances": "Estou sendo responsável pela forma como gasto meu dinheiro. Estou economizando dinheiro para o meu futuro. Estou aprendendo as habilidades necessárias para desenvolver minha capacidade de ganhar ainda mais. Estou feliz com meu estilo de vida e me permito aproveitar o que construí e ganhei.",
+          "friends": "Meu círculo social imediato de amigos traz conexão, diversão e energia positiva para minha vida. Eu procuro pessoas positivas e faço o meu melhor para trazer energia positiva e autenticidade real a todos os meus relacionamentos. Eu passo bastante tempo com amigos.",
+          "health": "Eu me cuido regularmente para me sentir melhor. Quero que minha saúde física e emocional geral (meu bem-estar) seja preparada e otimizada para que eu me sinta enérgica e forte a cada dia. Eu me esforço para comer bem, dormir bem e me exercitar para ter a vibração física e a resistência para aproveitar a vida e lidar com seus desafios e oportunidades.",
+          "learning": "Sou curioso e presto atenção ao mundo ao meu redor para que eu possa aprender coisas novas. Eu faço perguntas. Eu procuro descobrir coisas novas sobre mim e sobre os outros. Eu criei um currículo personalizado para mim, para que eu possa desenvolver as habilidades necessárias para ter sucesso.",
+          "mental-and-emotional": "Eu mantenho uma perspectiva e uma atitude positivas. Estou cultivando uma sensação de alegria e paz em minha vida para que eu possa experimentar emoções e relacionamentos positivos. Eu me cuido prestando atenção à energia, ao foco e às emoções que realmente quero experimentar e gerar na vida.",
+          "mission": "Eu me sinto clara, energizada e realizada com meu trabalho e contribuições para o mundo. Acredito que meu trabalho ou esforço diário agrega valor real e é um verdadeiro reflexo dos meus melhores esforços e contribuições. Estou realmente engajado e entusiasmado com o que estou fazendo — parece uma missão, um chamado ou um propósito.",
+          "partner-and-love": "Sinto uma conexão consistentemente profunda, confiante, apreciativa, comovente e amorosa com minha cara-metade. Sou paciente, respeitoso e atento às necessidades do meu parceiro. (Se solteiro) Eu vivo cada dia com meu coração e demonstro compaixão e amor pelos outros.",
+          "spirit": "Eu me sinto conectada ao momento presente e vitalmente viva em meu espírito. Sou congruente com minhas crenças e comportamentos e mantenho minha fé e valores na vanguarda de minhas decisões e ações diárias."
+        },
+        "title": "Vida inteira mensal"
+      },
       "prompts": {
         "clarity": "Eu sabia meu “porquê” e vivi intencionalmente hoje.",
         "courage": "Eu compartilhei meu verdadeiro eu, pensamentos e sentimentos hoje.",
@@ -292,15 +317,94 @@
         "clarity": "Clareza",
         "courage": "Coragem",
         "energy": "Energia",
+        "experiences": "Experiências",
+        "family": "Família",
+        "finances": "Finanças",
+        "friends": "Amigos",
+        "health": "Saúde",
         "influence": "Influência",
+        "learning": "Aprendendo",
+        "mentalAndEmotional": "Mental e emocional",
+        "mission": "Missão",
         "mood": "Humor",
         "movement": "Movimento",
         "necessity": "necessidade",
         "nutrition": "Nutrição",
+        "partnerAndLove": "Parceiro e amor",
         "productivity": "Produtividade",
-        "sleep": "Dormir"
+        "sleep": "Dormir",
+        "spirit": "Espírito"
+      },
+      "weekly": {
+        "next-prompt": "Próximo",
+        "prompts": {
+          "clarity": {
+            "1": "Fui intencional na forma como agi esta semana",
+            "2": "Eu sabia os sentimentos que queria gerar esta semana",
+            "3": "Eu mantive o foco o quanto eu queria",
+            "4": "Eu tornei esta semana significativa",
+            "5": "Eu determinei algo em que posso melhorar esta semana"
+          },
+          "courage": {
+            "1": "Eu lidei bem com o medo ou com as incógnitas esta semana.",
+            "2": "Eu compartilhei meu verdadeiro eu com outras pessoas esta semana.",
+            "3": "Eu tentei me manter confiante esta semana.",
+            "4": "Eu respondi bem e rapidamente aos desafios da vida.",
+            "5": "Eu agi apesar do trabalho ou do risco."
+          },
+          "energy": {
+            "1": "Eu administrei bem minha energia esta semana",
+            "2": "Eu escolhi trazer alegria para esta semana",
+            "3": "Eu recarrego durante a semana para me manter energizado",
+            "4": "Eu malhei esta semana",
+            "5": "Eu me acalmei bem esta semana para poder dormir bem"
+          },
+          "influence": {
+            "1": "Eu fui um modelo esta semana.",
+            "2": "Eu guiei outras pessoas a pensarem bem esta semana.",
+            "3": "Eu desafiei alguém a crescer esta semana.",
+            "4": "Eu trabalhei em mim mesma esta semana.",
+            "5": "Eu demonstrei cuidar de outras pessoas esta semana."
+          },
+          "necessity": {
+            "1": "Eu estava emocionalmente comprometido com a excelência nesta semana.",
+            "2": "Eu sabia meu “porquê” esta semana e trabalhei para isso.",
+            "3": "Eu me preocupei em servir aos outros esta semana.",
+            "4": "Cumpri meus prazos e terminei minhas tarefas esta semana.",
+            "5": "Consegui minha conversa interna para continuar no meu melhor jogo."
+          },
+          "productivity": {
+            "1": "Eu trabalhei nas coisas que mais importaram nesta semana.",
+            "2": "Eu desenvolvi um grande sonho ou meta esta semana.",
+            "3": "Eu evitei bem as distrações esta semana.",
+            "4": "Eu defini intenções antes de cada atividade importante desta semana.",
+            "5": "Eu me envolvi totalmente e aproveitei meus esforços nesta semana."
+          }
+        },
+        "title": "Revisão semanal",
+        "top-section": {
+          "clarity": {
+            "title": "Busque clareza"
+          },
+          "courage": {
+            "title": "Demonstre coragem"
+          },
+          "energy": {
+            "title": "Gere energia"
+          },
+          "influence": {
+            "title": "Desenvolva influência"
+          },
+          "necessity": {
+            "title": "Aumentar a necessidade"
+          },
+          "productivity": {
+            "title": "Aumente a produtividade"
+          }
+        }
       }
     },
+    "back-to-lifescores": "Voltar para Lifescores",
     "card": {
       "cta": {
         "button": "Iniciar",
@@ -321,6 +425,9 @@
       "time": "ÚLTIMOS 6 MESES",
       "title": "Hábitos mensais de toda a vida"
     },
+    "progress-bar": "Barra de progresso para Lifescore",
+    "score-button": "Botão de pontuação",
+    "scores-button-group": "Grupo de botões de pontuações",
     "title": "Pontuações de vida",
     "weekly": {
       "time": "ÚLTIMOS 60 DIAS",
@@ -329,14 +436,12 @@
   },
   "media-comment": {
     "cancel": "Cancelar",
-    "comment": "Comentário",
     "created-at-days-ago": "{0, plural, one {1 dia atrás} other {# dias atrás}}",
     "created-at-hours-ago": "{0, plural, one {1 hora atrás} other {# horas atrás}}",
     "created-at-minutes-ago": "{0, plural, one {1 minuto atrás} other {# minutos atrás}}",
     "created-at-months-ago": "{0, plural, one {1 mês atrás} other {# meses atrás}}",
     "created-at-seconds-ago": "{0, plural, one {1 segundo atrás} other {# segundos atrás}}",
     "created-at-years-ago": "{0, plural, one {1 ano atrás} other {# anos atrás}}",
-    "delete": "Excluir",
     "edit": "Editar",
     "editor-placeholder": "Adicione um comentário público.",
     "reply": "Responder"
@@ -365,12 +470,9 @@
     "featured-video": "Vídeo em destaque",
     "no-notes": "No momento, você não tem notas.",
     "pinned": "Fixado",
-    "previous-seven-days": "7 dias anteriores",
-    "previous-thirty-days": "30 dias anteriores",
     "replay": "Repetir",
     "search-label": "Notas de pesquisa",
-    "title": "Notas",
-    "today": "Hoje"
+    "title": "Notas"
   },
   "plan": {
     "title": "Planejar"
@@ -486,6 +588,7 @@
     "h1": "Qual é o seu e-mail",
     "login-cta": "Já tem uma conta? <0>Faça o login</0>",
     "or": "Ou",
+    "password-placeholder": "Senha",
     "sign-up-button": "Cadastre-se",
     "spam-warning": "Você está a um passo de um crescimento extraordinário em sua vida. Cancele a assinatura a qualquer momento. Ao se registrar, você concorda com nossos <0>termos de uso</0> e <1>política de privacidade</1>."
   },

@@ -23,10 +23,9 @@ export function LowHighIcon({
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         <Trans id="life-scores.assessments.low">Low</Trans>
       </Typography>
-
       <DoubleSidedArrow />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        <Trans id="life-scores.assessments.low">High</Trans>
+        <Trans id="life-scores.assessments.high">High</Trans>
       </Typography>
     </Box>
   );
