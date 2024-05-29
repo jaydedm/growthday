@@ -232,14 +232,14 @@ Outputs:
     Value: !GetAtt AmplifyBuildPipelineRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyBuildPipelineRoleArn"
-  AmplifyPipelinePullRoleName:
+  AmplifyPullPipelineRoleName:
     Value: !Ref AmplifyPipelinePullRole
     Export:
-      Name: !Sub "${AWS::StackName}:AmplifyPipelinePullRoleName"
-  AmplifyPipelinePullRoleArn:
+      Name: !Sub "${AWS::StackName}:AmplifyPullPipelineRoleName"
+  AmplifyPullPipelineRoleArn:
     Value: !GetAtt AmplifyPipelinePullRole.Arn
     Export:
-      Name: !Sub "${AWS::StackName}:AmplifyPipelinePullRoleArn"
+      Name: !Sub "${AWS::StackName}:AmplifyPullPipelineRoleArn"
   AmplifyServiceRoleName:
     Value: !Ref AmplifyServiceRole
     Export:
