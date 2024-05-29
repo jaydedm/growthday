@@ -21,7 +21,7 @@ export const entitySchema = {
   EntityImage: a.customType({
     height: a.integer(),
     width: a.integer(),
-    entityImageType: a.ref("EntityImageType").required(),
+    imageType: a.ref("EntityImageType").required(),
     url: a.url().required(),
   }),
   EntityShareContent: a.customType({
