@@ -1,3 +1,4 @@
+import { getEntity } from '@/api/entities/get';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
@@ -7,13 +8,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MediaSidebar } from '../../components/media-sidebar';
 import { MediaView } from '../../components/media-view';
-import { getReplay } from '@/api/entities/get-replay';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
-  const replaySlugId = props.params.slug;
-  const replay = await getReplay(replaySlugId);
+  const slugId = props.params.slug;
+  const replay = await getEntity({ slugId });
   if (replay) {
     return generateEntityMetadata(replay);
   }
@@ -21,9 +21,8 @@ export async function generateMetadata(
 }
 
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
-  const replaySlugId = props.params.slug;
-
-  const replay = await getReplay(replaySlugId);
+  const slugId = props.params.slug;
+  const replay = await getEntity({ slugId });
 
   if (!replay) {
     return notFound();

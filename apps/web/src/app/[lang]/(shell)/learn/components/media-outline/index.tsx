@@ -1,33 +1,36 @@
 'use client';
 
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { coerceArray } from '@/utils/coerce-array';
+import { isParentEntityItem } from '@/utils/filter-entity-relationship';
+import sortBy from 'lodash-es/sortBy';
 import { OutlineTreeItem } from './outline-tree-item';
 import { OutlineTreeItemWithChild } from './outline-tree-item-with-child';
 import { authStore } from '@/stores/auth-store';
-import compact from 'lodash-es/compact';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 import { useParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
-// import { GetEntityParentItem, GetEntityItem } from '../../types';
+import compact from 'lodash-es/compact';
+import last from 'lodash-es/last';
 
 export type MediaOutlineProps = {
-  parentEntity: any; // GetEntityParentItem;
-  entity: any; // GetEntityItem;
+  parentEntity: ParentEntityItem;
 };
 
 export function MediaOutline({ parentEntity }: MediaOutlineProps) {
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { slug = [] } = useParams<{ slug: string[] | string }>();
-  const activeSlugId = Array.isArray(slug) ? slug[1] : slug;
+  const activeSlugId = last(coerceArray(slug));
 
   const renderTreeItem = useCallback(
-    (item: any /* GetEntityItem */) => {
+    (item: EntityItem) => {
       const itemId = `item#${item.slugId}`;
       return (
         <OutlineTreeItem
           item={item}
           itemId={itemId}
           authorized={isSignedIn}
-          key={item.id}
+          key={item.slugId}
           activeSlugId={activeSlugId}
         />
       );
@@ -36,37 +39,47 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
   );
 
   const renderTreeItems = useCallback(
-    (items: Array<any /*GetEntityParentItem*/ | null | undefined> | null | undefined) =>
-      compact(items)
-        .sort((a, b) => a.order - b.order)
-        .map((item) => {
-          const childItems = compact(item.children?.items);
-          const itemId = `parent#${item.id}`;
-          return childItems.length ? (
-            <OutlineTreeItemWithChild item={item} itemId={itemId} key={item.id}>
-              {renderTreeItems(childItems)}
+    (items: Array<ParentEntityItem | null | undefined> | null | undefined) => {
+      const sortedItems = sortBy(compact(items), 'order');
+      // @ts-ignore
+      return sortedItems.map((item) => {
+        if (isParentEntityItem(item)) {
+          const childItems = compact(item.children?.entities);
+          const itemId = `parent#${item.slugId}`;
+          return (
+            <OutlineTreeItemWithChild
+              item={item}
+              itemId={itemId}
+              key={item.slugId}
+            >
+              {renderTreeItems(
+                childItems as unknown as Array<
+                  ParentEntityItem | null | undefined
+                >
+              )}
             </OutlineTreeItemWithChild>
-          ) : (
-            renderTreeItem(item)
           );
-        }),
+        }
+        return renderTreeItem(item);
+      });
+    },
     [renderTreeItem]
   );
 
   const defaultExpandedItems = useMemo(() => {
     let defaultExpandedItems: string[] = [];
-    parentEntity.children?.items.forEach((item: any) => {
+    parentEntity.children?.entities.forEach((item) => {
       if (item) {
-        const isSelected = item.children?.items.some(
-          (childItem: any) => childItem?.slugId === activeSlugId
+        const isSelected = item.children?.entities.some(
+          (childItem) => childItem?.slugId === activeSlugId
         );
         if (isSelected) {
-          defaultExpandedItems.push(`parent#${item.id}`);
+          defaultExpandedItems.push(`parent#${item.slugId}`);
         }
       }
     });
     return defaultExpandedItems;
-  }, [parentEntity.children?.items, activeSlugId]);
+  }, [parentEntity.children?.entities, activeSlugId]);
 
   return (
     <SimpleTreeView
@@ -76,7 +89,11 @@ export function MediaOutline({ parentEntity }: MediaOutlineProps) {
       defaultExpandedItems={defaultExpandedItems}
       defaultSelectedItems={`item#${activeSlugId}`}
     >
-      {renderTreeItems(parentEntity.children?.items)}
+      {renderTreeItems(
+        parentEntity.children?.entities as unknown as Array<
+          ParentEntityItem | null | undefined
+        >
+      )}
     </SimpleTreeView>
   );
 }

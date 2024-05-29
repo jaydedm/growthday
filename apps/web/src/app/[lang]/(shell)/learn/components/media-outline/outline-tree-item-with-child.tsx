@@ -1,5 +1,5 @@
+import { ParentEntityItem } from '@/api/entities/types';
 import { TreeItem2, TreeItem2Props } from '@mui/x-tree-view/TreeItem2';
-// import { GetEntityParentItem } from '../../types';
 import { styled } from '@mui/material/styles';
 import { treeItemClasses } from '@mui/x-tree-view/TreeItem';
 
@@ -15,7 +15,7 @@ const StyledTreeItemWithChild = styled(TreeItem2)(({ theme }) => ({
 }));
 
 export type OutlineTreeItemWithChildProps = TreeItem2Props & {
-  item: any; // GetEntityParentItem;
+  item: ParentEntityItem;
   itemId: string;
 };
 

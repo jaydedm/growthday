@@ -1,14 +1,15 @@
 import { EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import compact from 'lodash-es/compact';
+import sortBy from 'lodash-es/sortBy';
 
 type EntityRelationshipFilter = {
-  type?: EntityType;
+  entityType?: EntityType;
   slugId?: string;
   withoutChildren?: boolean;
 };
 
-function isParentEntityItem(
+export function isParentEntityItem(
   input: ParentEntityItem | EntityItem | undefined | null
 ): input is ParentEntityItem {
   return !!(input && 'children' in input && input.children);
@@ -21,22 +22,23 @@ export function filterEntityRelationship(
 ): EntityItem[] {
   if (
     input &&
-    (!filter.type || input.type === filter.type) &&
+    (!filter.entityType || input.entityType === filter.entityType) &&
     (!filter.slugId || input.slugId === filter.slugId) &&
     (!filter.withoutChildren || !isParentEntityItem(input))
   ) {
-    result.push(input as any /* TODO: Determine source of type discrepancy */);
+    result.push(input as EntityItem);
   }
 
-  // // TODO: Entity relation children
-  // if (isParentEntityItem(input)) {
-  //   const sortedChildren = compact(input.children?.entities).sort(
-  //     (a, b) => (a.order = b.order)
-  //   );
-  //   for (let i = 0; i < sortedChildren.length; i++) {
-  //     filterEntityRelationship(sortedChildren[i], filter, result);
-  //   }
-  // }
+  if (isParentEntityItem(input)) {
+    const sortedChildren = sortBy(compact(input.children?.entities), 'order');
+    for (let i = 0; i < sortedChildren.length; i++) {
+      filterEntityRelationship(
+        sortedChildren[i] as unknown as ParentEntityItem | EntityItem,
+        filter,
+        result
+      );
+    }
+  }
 
   return result;
 }

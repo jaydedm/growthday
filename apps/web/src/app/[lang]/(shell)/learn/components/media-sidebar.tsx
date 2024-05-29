@@ -34,8 +34,7 @@ enum MediaTabsEnum {
 }
 
 export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
-  // TODO: Children fetch
-  const hasOutline = !!parentEntity?.children;
+  const hasOutline = !!parentEntity?.children?.entities?.length;
 
   const [value, setValue] = useState<MediaTabsEnum>(
     hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes
@@ -76,7 +75,7 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
       </Box>
       {hasOutline && parentEntity && (
         <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Outline}>
-          <MediaOutline entity={entity} parentEntity={parentEntity} />
+          <MediaOutline parentEntity={parentEntity} />
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>

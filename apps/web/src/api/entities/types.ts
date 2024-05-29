@@ -1,48 +1,91 @@
 import type { Schema } from '@/schema';
-import { Nullable, OverridePathToArray } from '@/types';
+import { OverridePathToArray } from '@/types';
 import { SelectionSet } from 'aws-amplify/data';
 
+// Parent selection set and types is used for case like courses, have children like chapter and lessons.
+// This entity type itself does not contain any media, and is called as parent entity, while the children may have assets
 export const parentEntitySelectionSet = [
+  // entity fields
   'slugId',
-  'type',
+  'entityType',
   'title',
   'description',
   'order',
-  'shareContent.title',
-  'shareContent.description',
-  'shareContent.images.type',
-  'shareContent.images.url',
-  'images.type',
-  'images.url',
-  'assets.*',
-  'assets.type.*',
-  'children.entities.*',
-] as const;
+  'images.*',
+  'shareContent.*',
 
+  // entity children relations fields
+  'children.entities.slugId',
+  'children.entities.entityType.*',
+  'children.entities.title',
+  'children.entities.description',
+  'children.entities.order',
+  'children.entities.rootSlugId',
+  'children.entities.images.*',
+  'children.entities.shareContent.*',
+  'children.entities.assets.id',
+  'children.entities.assets.locator',
+  'children.entities.assets.title',
+  'children.entities.assets.assetType.*',
+
+  // entity children - children relations fields
+  'children.entities.children.entities.slugId',
+  'children.entities.children.entities.entityType.*',
+  'children.entities.children.entities.title',
+  'children.entities.children.entities.description',
+  'children.entities.children.entities.order',
+  'children.entities.children.entities.rootSlugId',
+  'children.entities.children.entities.images.*',
+  'children.entities.children.entities.shareContent.*',
+  'children.entities.children.entities.assets.id',
+  'children.entities.children.entities.assets.locator',
+  'children.entities.children.entities.assets.title',
+  'children.entities.children.entities.assets.assetType.*',
+] as const;
 export type ParentEntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof parentEntitySelectionSet>,
+  | 'images'
+  | 'shareContent.images'
+  | 'children.entities.images'
+  | 'children.entities.shareContent.images'
+  | 'children.entities.children.entities.images'
+  | 'children.entities.children.entities.shareContent.images'
+>;
+
+// Entity selection set and types is used for all entities with media, like lessons, replays, daily fire,
+// featured video etc.
+export const entitySelectionSet = [
+  'slugId',
+  'entityType',
+  'title',
+  'description',
+  'order',
+  'rootSlugId',
+  'images.*',
+  'shareContent.*',
+  'assets.id',
+  'assets.locator',
+  'assets.title',
+  'assets.assetType.*',
+] as const;
+export type EntityItem = OverridePathToArray<
+  SelectionSet<Schema['Entity']['type'], typeof entitySelectionSet>,
   'images' | 'shareContent.images'
 >;
 
-// TODO: Determine source of type discrepancy below
-export type EntityItem = Schema['Entity']['type'] // Omit<ParentEntityItem, 'children'>;
-
+// Search entity selection set and types is used mostly for listing entity items through search query
+// We shall be avoiding any calls to assets or children or any connections to make this performant
 export const searchEntitySelectionSet = [
   'slugId',
-  'type',
+  'entityType',
   'title',
   'description',
   'order',
-  'shareContent.title',
-  'shareContent.description',
-  'shareContent.images.type',
-  'shareContent.images.url',
-  'images.type',
-  'images.url',
+  'publishAt',
+  'images.*',
 ] as const;
-
 // SelectionSet generates incorrect types for custom array fields. thereby it needs to be overwritten to array type
 export type SearchEntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof searchEntitySelectionSet>,
-  'images' | 'shareContent.images'
+  'images'
 >;

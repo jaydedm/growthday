@@ -1,17 +1,9 @@
 import { EntityType } from '@/__generated__/API';
-import {
-  GetEntityFilterInput,
-  getEntityQueryKey,
-  getEntityVariables,
-} from '@/api/entities/query-options';
-import {
-  EntityItem,
-  ParentEntityItem,
-  parentEntitySelectionSet,
-} from '@/api/entities/types';
+import { getParentEntity } from '@/api/entities/get';
+
+import { EntityItem } from '@/api/entities/types';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
@@ -25,35 +17,19 @@ async function getCourseAndLesson(
   courseSlugId: string,
   courseLessonSlugId?: string
 ) {
-  const variables: GetEntityFilterInput = {
-    slugId: courseSlugId,
-  };
-  const course = await getServerQueryClient().fetchQuery({
-    queryKey: getEntityQueryKey(variables),
-    async queryFn() {
-      const { data: entity, errors } =
-        await getServerGraphqlClient().models.Entity.get(
-          getEntityVariables(variables),
-          { selectionSet: parentEntitySelectionSet }
-        );
-      if (errors?.length) {
-        throw errors;
-      }
-      return entity as ParentEntityItem;
-    },
-  });
+  const course = await getParentEntity({ slugId: courseSlugId });
 
   let lesson: EntityItem | undefined;
 
   if (course) {
     lesson = filterEntityRelationship(course, {
-      type: EntityType.COURSE_LESSON,
+      entityType: EntityType.COURSE_LESSON,
       slugId: courseLessonSlugId,
     })?.[0];
 
     if (!courseLessonSlugId || !lesson) {
       lesson = filterEntityRelationship(course, {
-        type: EntityType.COURSE_LESSON,
+        entityType: EntityType.COURSE_LESSON,
       })?.[0];
     }
   }

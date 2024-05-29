@@ -14,7 +14,7 @@ import TextField from '@mui/material/TextField';
 import { JournalEmptyState } from './journal-empty-state';
 import { JournalEntry } from './journal-entry';
 import { Loading } from '@/components/loading';
-import { useListJournals } from '../api/list';
+import { useSearchJournals } from '../api/search';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -30,12 +30,15 @@ const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
 
 export function JournalHistory() {
   const [query, setQuery] = useState('');
-  const [type, setType] = useState<'' | JournalType>('');
+  const [journalType, setJournalType] = useState<'' | JournalType>('');
 
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useLingui();
   const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useListJournals({ query, type: type ? [type] : undefined });
+    useSearchJournals({
+      query,
+      journalType: journalType ? [journalType] : undefined,
+    });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = inputRef.current?.value ?? '';
@@ -71,8 +74,8 @@ export function JournalHistory() {
           />
           <StyledTextField
             sx={{ minWidth: 120 }}
-            value={type}
-            onChange={(e) => setType(e.target.value as JournalType)}
+            value={journalType}
+            onChange={(e) => setJournalType(e.target.value as JournalType)}
             SelectProps={{ displayEmpty: true }}
             size="small"
             select

@@ -14,12 +14,12 @@ export type RenderJournalProps = {
 };
 
 export function RenderJournal({ journal }: RenderJournalProps) {
-  const { type, customPrompts, responses } = journal;
+  const { journalType, customPrompts, responses } = journal;
   const { i18n } = useLingui();
 
   const prompt = useMemo(
-    () => journalPrompts.find((prompt) => prompt.id === type),
-    [type]
+    () => journalPrompts.find((prompt) => prompt.id === journalType),
+    [journalType]
   );
 
   const questions = useMemo(

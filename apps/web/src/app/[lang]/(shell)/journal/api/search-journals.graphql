@@ -1,0 +1,30 @@
+query SearchJournals(
+  $query: String
+  $journalType: [String]
+  $size: Int
+  $fields: [String]
+  $from: Int
+  $sortDirections: [String]
+  $sortFields: [String]
+) {
+  searchJournals(
+    query: $query
+    journalType: $journalType
+    size: $size
+    fields: $fields
+    from: $from
+    sortDirections: $sortDirections
+    sortFields: $sortFields
+  ) {
+    id
+    journalType
+    datetime
+    responses
+    customPrompts
+    images {
+      height
+      width
+      s3Key
+    }
+  }
+}

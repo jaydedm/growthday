@@ -46,45 +46,45 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
                 </Typography>
                 <Markdown color="text.secondary">{entity.description}</Markdown>
               </Stack>
-              {/*{resources.length > 0 && (*/}
-              {/*  <Stack*/}
-              {/*    direction="column"*/}
-              {/*    sx={{*/}
-              {/*      flex: {*/}
-              {/*        xs: '0 0 100%',*/}
-              {/*        lg: '0 0 220px',*/}
-              {/*      },*/}
-              {/*      borderLeftColor: 'divider',*/}
-              {/*      borderLeftStyle: 'solid',*/}
-              {/*      pl: {*/}
-              {/*        xs: 0,*/}
-              {/*        lg: 2,*/}
-              {/*      },*/}
-              {/*      borderLeftWidth: {*/}
-              {/*        xs: 0,*/}
-              {/*        lg: '1px',*/}
-              {/*      },*/}
-              {/*    }}*/}
-              {/*  >*/}
-              {/*    <Typography fontWeight={600}>*/}
-              {/*      <Trans id="learn.resourcesTitle">Resources</Trans>*/}
-              {/*    </Typography>*/}
-              {/*    {resources.map((resource) => {*/}
-              {/*      const filename = getFileNameFromUrl(resource.locator);*/}
-              {/*      return (*/}
-              {/*        <Link*/}
-              {/*          key={resource.id}*/}
-              {/*          fontWeight={500}*/}
-              {/*          variant="subtitle2"*/}
-              {/*          href={resource.locator}*/}
-              {/*          target="_blank"*/}
-              {/*        >*/}
-              {/*          {resource.title || filename}*/}
-              {/*        </Link>*/}
-              {/*      );*/}
-              {/*    })}*/}
-              {/*  </Stack>*/}
-              {/*)}*/}
+              {resources.length > 0 && (
+                <Stack
+                  direction="column"
+                  sx={{
+                    flex: {
+                      xs: '0 0 100%',
+                      lg: '0 0 220px',
+                    },
+                    borderLeftColor: 'divider',
+                    borderLeftStyle: 'solid',
+                    pl: {
+                      xs: 0,
+                      lg: 2,
+                    },
+                    borderLeftWidth: {
+                      xs: 0,
+                      lg: '1px',
+                    },
+                  }}
+                >
+                  <Typography fontWeight={600}>
+                    <Trans id="learn.resourcesTitle">Resources</Trans>
+                  </Typography>
+                  {resources.map((resource) => {
+                    const filename = getFileNameFromUrl(resource.locator);
+                    return (
+                      <Link
+                        key={resource.id}
+                        fontWeight={500}
+                        variant="subtitle2"
+                        href={resource.locator}
+                        target="_blank"
+                      >
+                        {resource.title || filename}
+                      </Link>
+                    );
+                  })}
+                </Stack>
+              )}
             </Stack>
           </CardContent>
         </Card>

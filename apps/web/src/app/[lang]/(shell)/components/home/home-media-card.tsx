@@ -27,12 +27,12 @@ import { authStore } from '@/stores/auth-store';
 // import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
 // import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
 
-const MediaNotes = dynamic(
-  () => import('@/app/[lang]/(shell)/learn/components/media-notes'),
-  {
-    ssr: false,
-  }
-);
+// const MediaNotes = dynamic(
+//   () => import('@/app/[lang]/(shell)/learn/components/media-notes'),
+//   {
+//     ssr: false,
+//   }
+// );
 
 // const MediaComments = dynamic(
 //   () => import('@/app/[lang]/(shell)/learn/components/media-comments'),

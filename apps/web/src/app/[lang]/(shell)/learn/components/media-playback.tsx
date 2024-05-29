@@ -5,22 +5,15 @@ import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
-import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
-import { playerStore } from '@/stores/player-store';
-import round from 'lodash-es/round';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo } from 'react';
-// import {
-//   useGetRecentPlayed,
-//   useUpdateRecentPlayed,
-// } from '../api/recent-played';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 
 type MediaPlaybackChildProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'type'
+  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'assetType'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -89,7 +82,7 @@ function MediaPlaybackChild({
   //   }
   // }, [entityId, progressPercentage, isProgressLoading]);
 
-  const isAudioPlayback = playerProps.type === AssetType.AUDIO_URL;
+  const isAudioPlayback = playerProps.assetType === AssetType.AUDIO_URL;
 
   return (
     <AspectRatio
@@ -142,55 +135,54 @@ export function MediaPlayback({
   entity,
   ...playerProps
 }: MediaPlaybackProps) {
-  // const thumbnailImage = useMemo(() => {
-  //   const image =
-  //     findEntityImages(
-  //       entity,
-  //       EntityImageType.THUMBNAIL,
-  //       EntityImageType.BACKGROUND
-  //     )[0] ||
-  //     findEntityImages(
-  //       parentEntity,
-  //       EntityImageType.THUMBNAIL,
-  //       EntityImageType.BACKGROUND
-  //     )[0];
-  //
-  //   return image?.url;
-  // }, [entity, parentEntity]);
-  //
-  // const asset = useMemo(() => {
-  //   return findEntityAssets(
-  //     entity,
-  //     AssetType.VIDEO_URL,
-  //     AssetType.WISTIA_ID,
-  //     AssetType.VIMEO_ID,
-  //     AssetType.YOUTUBE_ID,
-  //     AssetType.AUDIO_URL
-  //   )[0];
-  // }, [entity]);
-  //
-  // const childrenEntityIds = useMemo(
-  //   () =>
-  //     filterEntityRelationship(parentEntity, {
-  //       withoutChildren: true,
-  //     }).map((item) => item.id),
-  //   [parentEntity]
-  // );
-  //
-  // if (!asset?.type || !asset?.locator) {
-  //   return null;
-  // }
-  //
-  // return (
-  //   <MediaPlaybackChild
-  //     {...playerProps}
-  //     entityId={entity.slugId}
-  //     childrenEntityIds={childrenEntityIds}
-  //     parentEntityId={parentEntity?.slugId}
-  //     type={asset.type}
-  //     locator={asset.locator}
-  //     poster={thumbnailImage}
-  //   />
-  // );
-  return null;
+  const thumbnailImage = useMemo(() => {
+    const image =
+      findEntityImages(
+        entity,
+        EntityImageType.THUMBNAIL,
+        EntityImageType.BACKGROUND
+      )[0] ||
+      findEntityImages(
+        parentEntity,
+        EntityImageType.THUMBNAIL,
+        EntityImageType.BACKGROUND
+      )[0];
+
+    return image?.url;
+  }, [entity, parentEntity]);
+
+  const asset = useMemo(() => {
+    return findEntityAssets(
+      entity,
+      AssetType.VIDEO_URL,
+      AssetType.WISTIA_ID,
+      AssetType.VIMEO_ID,
+      AssetType.YOUTUBE_ID,
+      AssetType.AUDIO_URL
+    )[0];
+  }, [entity]);
+
+  const childrenEntityIds = useMemo(
+    () =>
+      filterEntityRelationship(parentEntity, {
+        withoutChildren: true,
+      }).map((item) => item.slugId),
+    [parentEntity]
+  );
+
+  if (!asset?.assetType || !asset?.locator) {
+    return null;
+  }
+
+  return (
+    <MediaPlaybackChild
+      {...playerProps}
+      entityId={entity.slugId}
+      childrenEntityIds={childrenEntityIds}
+      parentEntityId={parentEntity?.slugId}
+      assetType={asset.assetType as unknown as AssetType}
+      locator={asset.locator}
+      poster={thumbnailImage}
+    />
+  );
 }

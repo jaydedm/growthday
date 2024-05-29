@@ -3,7 +3,7 @@ import { EntityType } from '@/__generated__/API';
 
 export type SearchEntitiesFilterInput = {
   query?: string;
-  type?: EntityType[];
+  entityType?: EntityType[];
   sortFields?: string[];
   sortDirections?: string[];
   size?: number;
@@ -11,7 +11,7 @@ export type SearchEntitiesFilterInput = {
 
 export function searchEntitiesVariables({
   query,
-  type,
+  entityType,
   size,
   sortDirections,
   sortFields,
@@ -21,7 +21,7 @@ export function searchEntitiesVariables({
     sortFields: sortFields || ['order'],
     sortDirections: sortDirections || ['ASC'],
     ...(query ? { query } : {}),
-    ...(type?.length ? { type } : {}),
+    ...(entityType?.length ? { entityType } : {}),
   };
 }
 

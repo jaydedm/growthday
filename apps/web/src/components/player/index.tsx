@@ -15,12 +15,12 @@ import { createBlobUrl } from '@/utils/create-blob-url';
 
 export type PlayerProps = VidstackPlayerProps & {
   entityId: string;
-  type: AssetType;
+  assetType: AssetType;
   locator: string;
 };
 
 export function Player(props: PlayerProps) {
-  const { type, locator } = props;
+  const { assetType, locator } = props;
   const entityIdRef = useUpdatedValue(props.entityId);
   const playerInstance = playerStore.useTracked.playerInstance(
     entityIdRef.current
@@ -30,20 +30,13 @@ export function Player(props: PlayerProps) {
   const onPlayRef = useUpdatedValue(props.onPlay);
   const thumbnailRef = useRef<string>();
 
-  const variables = {
-    input: {
-      type,
-      locator,
-    },
-  };
-
   const graphqlClient = useGraphqlClient();
 
   const { data } = useQuery({
-    queryKey: ['getPlaybackMedia', { type, locator }],
+    queryKey: ['getPlaybackMedia', { assetType, locator }],
     async queryFn() {
       const { data, errors } = await graphqlClient.queries.getPlaybackMedia({
-        type,
+        assetType,
         locator,
       });
       if (errors?.length) {
@@ -79,12 +72,12 @@ export function Player(props: PlayerProps) {
   );
 
   useEffect(() => {
-    const { type, locator, entityId, ...restProps } = props;
+    const { assetType, locator, entityId, ...restProps } = props;
     const playerProps: VidstackPlayerProps = {
       ...restProps,
       thumbnails: props.thumbnails || thumbnails,
       viewType:
-        props.viewType || type === AssetType.AUDIO_URL ? 'audio' : 'video',
+        props.viewType || assetType === AssetType.AUDIO_URL ? 'audio' : 'video',
       poster: props.poster || data?.poster || '',
       src: props.src || data?.src || '',
       tracks: props.tracks || (tracks as TrackProps[]),
@@ -100,7 +93,7 @@ export function Player(props: PlayerProps) {
       playerStore.set.updatePlayerProps(entityIdRef.current, playerProps);
     }
   }, [
-    type,
+    assetType,
     data?.poster,
     data?.src,
     playerInitialized,

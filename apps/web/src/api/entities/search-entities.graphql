@@ -1,0 +1,32 @@
+query SearchEntities(
+  $query: String
+  $entityType: [String]
+  $size: Int
+  $fields: [String]
+  $from: Int
+  $sortDirections: [String]
+  $sortFields: [String]
+) {
+  searchEntities(
+    query: $query
+    entityType: $entityType
+    size: $size
+    fields: $fields
+    from: $from
+    sortDirections: $sortDirections
+    sortFields: $sortFields
+  ) {
+    slugId
+    entityType
+    title
+    description
+    order
+    publishAt
+    images {
+      height
+      width
+      imageType
+      url
+    }
+  }
+}

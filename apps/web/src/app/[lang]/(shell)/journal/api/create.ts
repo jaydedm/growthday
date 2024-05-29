@@ -13,7 +13,7 @@ import { produce } from 'immer';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
 import { JournalItem, JournalsInfiniteData } from './types';
-import { listJournalsQueryKey } from './query-options';
+import { searchJournalsQueryKey } from './query-options';
 
 const addJournalToQueryData = (
   queryClient: QueryClient,
@@ -39,7 +39,7 @@ const addJournalToQueryData = (
 export function useCreateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
   const { i18n } = useLingui();
 
   return useMutation({

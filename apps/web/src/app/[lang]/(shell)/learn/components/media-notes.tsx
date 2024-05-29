@@ -10,7 +10,7 @@ import {
   // SearchableNoteSortableFields,
   // SearchableSortDirection,
 } from '@/__generated__/API';
-import { createQueryKey } from '@/utils/create-query-key';
+// import { createQueryKey } from '@/utils/create-query-key';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 // import {
 //   ListAllNotes,

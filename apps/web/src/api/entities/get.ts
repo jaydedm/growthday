@@ -1,31 +1,58 @@
-'use client';
+'use server';
 
-import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import {
-  getEntityVariables,
   GetEntityFilterInput,
   getEntityQueryKey,
+  getEntityVariables,
 } from './query-options';
+import {
+  EntityItem,
+  entitySelectionSet,
+  ParentEntityItem,
+  parentEntitySelectionSet,
+} from './types';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { useQuery } from '@tanstack/react-query';
-
-export function useGetEntity(filterInput: GetEntityFilterInput) {
+export async function getEntity(filterInput: GetEntityFilterInput) {
   const queryKey = getEntityQueryKey(filterInput);
   const getOptions = getEntityVariables(filterInput);
-  const graphqlClient = useGraphqlClient();
+  const graphqlClient = getServerGraphqlClient();
 
-  return useQuery({
+  const queryClient = getServerQueryClient();
+
+  return queryClient.fetchQuery({
     queryKey,
-    queryFn: async () => {
-      const { data: entity, errors } =
-        await graphqlClient.models.Entity.get(getOptions);
-
+    async queryFn() {
+      const { data: entity, errors } = await graphqlClient.models.Entity.get(
+        getOptions,
+        { selectionSet: entitySelectionSet }
+      );
       if (errors?.length) {
         throw errors;
       }
+      return entity as EntityItem;
+    },
+  });
+}
 
-      return entity;
+export async function getParentEntity(filterInput: GetEntityFilterInput) {
+  const queryKey = getEntityQueryKey(filterInput);
+  const getOptions = getEntityVariables(filterInput);
+  const queryClient = getServerQueryClient();
+  const graphqlClient = getServerGraphqlClient();
+
+  return queryClient.fetchQuery({
+    queryKey,
+    async queryFn() {
+      const { data: entity, errors } = await graphqlClient.models.Entity.get(
+        getOptions,
+        { selectionSet: parentEntitySelectionSet }
+      );
+      if (errors?.length) {
+        throw errors;
+      }
+      return entity as ParentEntityItem;
     },
   });
 }

@@ -43,8 +43,8 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   const { value: updateMode, setValue: setUpdateMode } = useBoolean();
 
   const prompt = useMemo(
-    () => journalPrompts.find((prompt) => prompt.id === journal.type),
-    [journal.type]
+    () => journalPrompts.find((prompt) => prompt.id === journal.journalType),
+    [journal.journalType]
   );
 
   const onDelete = async () => {

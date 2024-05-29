@@ -6,7 +6,7 @@ import { JournalItem, JournalsInfiniteData } from './types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
-import { listJournalsQueryKey } from './query-options';
+import { searchJournalsQueryKey } from './query-options';
 import {
   QueryClient,
   QueryKey,
@@ -46,7 +46,7 @@ const updateJournalInQueryData = (
 export function useUpdateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
   const { i18n } = useLingui();
 
   return useMutation({

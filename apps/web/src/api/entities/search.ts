@@ -1,7 +1,7 @@
 'use client';
 
-import { SearchEntitiesQuery } from '@/api/entities/search-query';
-import { SearchEntityItem } from '@/api/entities/types';
+import SearchEntitiesQuery from './search-entities.graphql';
+import { SearchEntityItem } from './types';
 import { GraphQLResult } from '@aws-amplify/api-graphql';
 import compact from 'lodash-es/compact';
 import {
@@ -16,7 +16,6 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 export function useSearchEntities(filterInput: SearchEntitiesFilterInput = {}) {
   const queryKey = searchEntitiesQueryKey(filterInput);
   const listOptions = searchEntitiesVariables(filterInput);
-
   const graphqlClient = useGraphqlClient();
 
   return useInfiniteQuery({
@@ -49,11 +48,9 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput = {}) {
     select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.entities)),
 
-    getNextPageParam: (lastPage) => {
-      console.log('lastPage', lastPage);
-      return (lastPage.entities ?? []).length === listOptions.size
+    getNextPageParam: (lastPage) =>
+      (lastPage.entities ?? []).length === listOptions.size
         ? lastPage.pageParam
-        : undefined;
-    },
+        : undefined,
   });
 }

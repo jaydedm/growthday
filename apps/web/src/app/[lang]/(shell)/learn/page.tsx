@@ -1,80 +1,30 @@
 import { EntityType } from '@/__generated__/API';
-import { SearchEntitiesQuery } from '@/api/entities/search-query';
-import { GraphQLResult } from '@aws-amplify/api';
+import { searchEntities } from '@/api/entities/search-server';
+import { getServerQueryClient } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { EntityItem, SearchEntityItem } from '@/api/entities/types';
-import {
-  SearchEntitiesFilterInput,
-  searchEntitiesQueryKey,
-  searchEntitiesVariables,
-} from '@/api/entities/query-options';
+import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
 import { MediaCarousel } from './components/media-carousel';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
-import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
-import compact from 'lodash-es/compact';
-
-// import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
-// import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-// import { ListRecentPlayed } from './graphql/queries/list-recent-played.generated';
 
 const courseVariables: SearchEntitiesFilterInput = {
-  type: [EntityType.COURSE],
+  entityType: [EntityType.COURSE],
 };
 
 const replayVariables: SearchEntitiesFilterInput = {
-  type: [EntityType.REPLAY],
+  entityType: [EntityType.REPLAY],
 };
 
 export default async function LearnPage() {
-  const queryClient = getServerQueryClient();
-  const graphqlClient = getServerGraphqlClient();
+  // const queryClient = getServerQueryClient();
+  // const graphqlClient = getServerGraphqlClient();
   // const authSession = await fetchAuthSessionServer();
   // const isSignedIn = getIsSignedInServer();
 
   const [courses, replays /* recentPlayed */] = await Promise.all([
-    queryClient.fetchQuery({
-      queryKey: searchEntitiesQueryKey(courseVariables),
-      async queryFn() {
-        // const { data: entities, errors } =
-        //   await graphqlClient.queries.searchEntities(
-        //     searchEntitiesVariables(courseVariables)
-        //   );
-
-        // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-        const { data, errors } = (await graphqlClient.graphql({
-          query: SearchEntitiesQuery,
-          variables: searchEntitiesVariables(courseVariables),
-        })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
-
-        if (errors?.length) {
-          throw errors;
-        }
-        return compact(data.searchEntities) as SearchEntityItem[];
-      },
-    }),
-    queryClient.fetchQuery({
-      queryKey: searchEntitiesQueryKey(replayVariables),
-      async queryFn() {
-        // const { data: entities, errors } =
-        //   await graphqlClient.queries.searchEntities(
-        //     searchEntitiesVariables(replayVariables)
-        //   );
-
-        // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-        const { data, errors } = (await graphqlClient.graphql({
-          query: SearchEntitiesQuery,
-          variables: searchEntitiesVariables(replayVariables),
-        })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
-
-        if (errors?.length) {
-          throw errors;
-        }
-        return compact(data.searchEntities) as SearchEntityItem[];
-      },
-    }),
+    searchEntities(courseVariables),
+    searchEntities(replayVariables),
     // isSignedIn
     //   ? fetchGraphqlQuery(ListRecentPlayed, {
     //       owner: authSession.userSub ?? '',
@@ -97,7 +47,7 @@ export default async function LearnPage() {
   // ) as ListEntityData;
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Stack spacing={4} direction="column">
           <Stack spacing={4} direction="column">

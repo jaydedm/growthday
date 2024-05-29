@@ -7,23 +7,32 @@ class LinguiTransRscResolver {
     const target = resolver.ensureHook('resolve');
     resolver
       .getHook('resolve')
-      .tapAsync('LinguiTransRscResolver', (request, resolveContext, callback) => {
+      .tapAsync(
+        'LinguiTransRscResolver',
+        (request, resolveContext, callback) => {
+          if (request.request === TRANS_VIRTUAL_MODULE_NAME) {
+            const req = {
+              ...request,
+              request:
+                request.context.issuerLayer === 'rsc'
+                  ? // RSC Version without Context
+                    path.resolve('./src/i18n/server/trans-server.tsx')
+                  : // Regular version
+                    '@lingui/react',
+            };
 
-        if (request.request === TRANS_VIRTUAL_MODULE_NAME) {
-          const req = {
-            ...request,
-            request: request.context.issuerLayer === 'rsc'
-              // RSC Version without Context
-              ? path.resolve('./src/i18n/server/trans-server.tsx')
-              // Regular version
-              : '@lingui/react',
-          };
+            return resolver.doResolve(
+              target,
+              req,
+              null,
+              resolveContext,
+              callback
+            );
+          }
 
-          return resolver.doResolve(target, req, null, resolveContext, callback);
+          callback();
         }
-
-        callback();
-      });
+      );
   }
 }
 
@@ -32,15 +41,18 @@ const nextConfig = {
   reactStrictMode: false,
   // disable next js image optimization and accept images as is
   images: {
-    unoptimized: true
+    unoptimized: true,
   },
   experimental: {
     swcPlugins: [
-      ['@lingui/swc-plugin', {
-        'runtimeModules': {
-          'trans': [TRANS_VIRTUAL_MODULE_NAME, 'Trans'],
+      [
+        '@lingui/swc-plugin',
+        {
+          runtimeModules: {
+            trans: [TRANS_VIRTUAL_MODULE_NAME, 'Trans'],
+          },
         },
-      }],
+      ],
     ],
   },
 
@@ -76,13 +88,18 @@ const nextConfig = {
         destination: '/learn/replays/:slug*',
         permanent: false,
       },
-    ]
+    ];
   },
 
   webpack: (config) => {
     config.resolve.plugins.push(new LinguiTransRscResolver());
+    config.module.rules.push({
+      test: /\.(graphql|gql)/,
+      exclude: /node_modules/,
+      loader: 'graphql-tag/loader',
+    });
     return config;
   },
-}
+};
 
-export default nextConfig
+export default nextConfig;

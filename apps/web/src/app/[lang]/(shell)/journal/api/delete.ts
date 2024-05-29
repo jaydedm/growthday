@@ -5,14 +5,14 @@ import { useLingui } from '@lingui/react';
 import { JournalItem, JournalsInfiniteData } from './types';
 import { produce } from 'immer';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { listJournalsQueryKey } from './query-options';
+import { searchJournalsQueryKey } from './query-options';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 
 export function useDeleteJournal() {
   const { i18n } = useLingui();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
 
   return useMutation({
     async mutationFn(

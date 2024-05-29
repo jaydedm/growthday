@@ -1,11 +1,5 @@
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import { JournalItem } from './api/types';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
-import compact from 'lodash-es/compact';
-import {
-  listJournalsQueryKey,
-  listJournalsVariables,
-} from './api/query-options';
+import { searchJournals } from './api/search-server';
 import { JournalPrivacy } from './components/journal-privacy';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
@@ -18,32 +12,13 @@ import Typography from '@mui/material/Typography';
 
 export default async function JournalPage() {
   const isSignedIn = getIsSignedInServer();
-  const queryClient = getServerQueryClient();
 
   if (isSignedIn) {
-    const listOptions = listJournalsVariables();
-
-    await queryClient.prefetchInfiniteQuery({
-      initialPageParam: 0,
-      queryKey: listJournalsQueryKey(),
-      async queryFn({ pageParam = 0 }) {
-        const { data: journals, errors } =
-          await getServerGraphqlClient().queries.searchJournals(listOptions);
-
-        if (errors?.length) {
-          throw errors;
-        }
-
-        return {
-          journals: compact(journals) as JournalItem[],
-          pageParam: pageParam + listOptions.size,
-        };
-      },
-    });
+    await searchJournals();
   }
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Stack spacing={3} direction="column">
           <Stack alignItems="center" justifyContent="space-between">

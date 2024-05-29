@@ -1,18 +1,13 @@
 import { EntityType } from '@/__generated__/API';
 import { fetchUserAttributesServer } from '@/actions/fetch-user-attributes-server';
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import {
-  SearchEntitiesFilterInput,
-  searchEntitiesQueryKey,
-  searchEntitiesVariables,
-} from '@/api/entities/query-options';
-import { SearchEntitiesQuery } from '@/api/entities/search-query';
-import { EntityItem, SearchEntityItem } from '@/api/entities/types';
+import { getEntity } from '@/api/entities/get';
+import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
+import { searchEntities } from '@/api/entities/search-server';
 import { FireIcon } from '@/assets/icons/menu/fire-icon';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
-import { GraphQLResult } from '@aws-amplify/api';
 import { Trans } from '@lingui/macro';
 import Timeline from '@mui/lab/Timeline';
 import Stack from '@mui/material/Stack';
@@ -27,10 +22,10 @@ import { FeaturedVideo } from './components/home/featured-video';
 
 function createVariables(
   endOfDayTime: string,
-  type: EntityType[]
+  entityType: EntityType[]
 ): SearchEntitiesFilterInput {
   return {
-    type,
+    entityType,
     sortFields: ['publishAt'],
   };
 }
@@ -42,62 +37,33 @@ export default async function Home() {
 
   const timezone = user?.zoneinfo ?? 'UTC';
   const endOfDayTime = dayjs().tz(timezone).endOf('d').toISOString();
+  const filterInput: SearchEntitiesFilterInput = {
+    entityType: [EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO],
+    sortFields: ['publishAt'],
+  };
 
-  // const dailyfireVariables = createVariables(endOfDayTime, [
-  //   EntityType.DAILYFIRE,
-  // ]);
-  // const featuredVideoVariables = createVariables(endOfDayTime, [
-  //   EntityType.FEATURED_VIDEO,
-  // ]);
-  //
-  // const [dailyFires, featuredVideos /* recentPlayed */] = await Promise.all([
-  //   queryClient.fetchQuery({
-  //     queryKey: searchEntitiesQueryKey(dailyfireVariables),
-  //     async queryFn() {
-  //       // const { data: entities, errors } =
-  //       //   await graphqlClient.queries.searchEntities(
-  //       //     searchEntitiesVariables(courseVariables)
-  //       //   );
-  //
-  //       // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-  //       const { data, errors } = (await graphqlClient.graphql({
-  //         query: SearchEntitiesQuery,
-  //         variables: searchEntitiesVariables(dailyfireVariables),
-  //       })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
-  //
-  //       if (errors?.length) {
-  //         throw errors;
-  //       }
-  //       return compact(data.searchEntities) as SearchEntityItem[];
-  //     },
-  //   }),
-  //   queryClient.fetchQuery({
-  //     queryKey: searchEntitiesQueryKey(featuredVideoVariables),
-  //     async queryFn() {
-  //       // const { data: entities, errors } =
-  //       //   await graphqlClient.queries.searchEntities(
-  //       //     searchEntitiesVariables(courseVariables)
-  //       //   );
-  //
-  //       // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-  //       const { data, errors } = (await graphqlClient.graphql({
-  //         query: SearchEntitiesQuery,
-  //         variables: searchEntitiesVariables(featuredVideoVariables),
-  //       })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
-  //
-  //       if (errors?.length) {
-  //         throw errors;
-  //       }
-  //       return compact(data.searchEntities) as SearchEntityItem[];
-  //     },
-  //   }),
-  // ]);
-  //
-  // const dailyfire = dailyFires?.[0];
-  // const featuredVideo = featuredVideos?.[0];
-  // const todoCount = compact([featuredVideo, dailyfire]).length;
+  const entities = await searchEntities(filterInput);
+  // TODO: move this to search entity query as a filter type
+  const filteredEntities = entities.filter(
+    (entity) => entity.publishAt && entity.publishAt <= endOfDayTime
+  );
 
-  const todoCount = 2;
+  const dailyFireSlugId = filteredEntities.find(
+    (entity) => entity.entityType === EntityType.DAILYFIRE
+  )?.slugId;
+
+  const featuredVideoSlugId = filteredEntities.find(
+    (entity) => entity.entityType === EntityType.FEATURED_VIDEO
+  )?.slugId;
+
+  const [dailyfire, featuredVideo] = await Promise.all([
+    dailyFireSlugId ? getEntity({ slugId: dailyFireSlugId }) : undefined,
+    featuredVideoSlugId
+      ? getEntity({ slugId: featuredVideoSlugId })
+      : undefined,
+  ]);
+
+  const todoCount = compact([featuredVideo, dailyfire]).length;
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -117,8 +83,8 @@ export default async function Home() {
           </Stack>
         </Stack>
         <Timeline>
-          {/*{dailyfire && <DailyFire entity={dailyfire} />}*/}
-          {/*{featuredVideo && <FeaturedVideo entity={featuredVideo} />}*/}
+          {dailyfire && <DailyFire entity={dailyfire} />}
+          {featuredVideo && <FeaturedVideo entity={featuredVideo} />}
         </Timeline>
       </PageLayout>
     </HydrationBoundary>

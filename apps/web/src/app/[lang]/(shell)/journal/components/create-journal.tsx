@@ -61,7 +61,7 @@ export function CreateJournal() {
     'create-new-journal',
     []
   );
-  const [type, setType] = useLocalStorage<JournalType>(
+  const [journalType, setJournalType] = useLocalStorage<JournalType>(
     'create-new-journal-type',
     JournalType.CUSTOM
   );
@@ -77,8 +77,10 @@ export function CreateJournal() {
 
   const questions = useMemo(
     () =>
-      customPrompts?.length ? customPrompts : journalPromptQuestions[type],
-    [customPrompts, type]
+      customPrompts?.length
+        ? customPrompts
+        : journalPromptQuestions[journalType],
+    [customPrompts, journalType]
   );
 
   const resetResponses = useCallback(
@@ -113,22 +115,29 @@ export function CreateJournal() {
           })
         )
       ) {
-        setType(newJournalType);
+        setJournalType(newJournalType);
         resetResponses(newJournalType);
       }
     },
-    [i18n, isEmptyResponse, resetResponses, setType]
+    [i18n, isEmptyResponse, resetResponses, setJournalType]
   );
 
   const handleSave = useCallback(async () => {
     await mutateAsync({
       datetime: dayjs().tz().toISOString(),
-      type,
+      journalType,
       responses,
       customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
     });
-    resetResponses(type);
-  }, [customPrompts, i18n, type, mutateAsync, resetResponses, responses]);
+    resetResponses(journalType);
+  }, [
+    customPrompts,
+    i18n,
+    journalType,
+    mutateAsync,
+    resetResponses,
+    responses,
+  ]);
 
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
@@ -143,7 +152,7 @@ export function CreateJournal() {
 
   return (
     <Stack direction="column">
-      <StyledTabs value={type} variant="scrollable" scrollButtons="auto">
+      <StyledTabs value={journalType} variant="scrollable" scrollButtons="auto">
         {journalPrompts
           .filter((tab) => !tab.isHidden)
           .map(({ title, icon: Icon, id }) => (
@@ -158,7 +167,7 @@ export function CreateJournal() {
           ))}
       </StyledTabs>
       <Paper sx={{ p: 3, position: 'relative' }}>
-        {type !== JournalType.CUSTOM && (
+        {journalType !== JournalType.CUSTOM && (
           <Button
             sx={{ position: 'absolute', top: 16, right: 16 }}
             variant="text"
@@ -171,7 +180,7 @@ export function CreateJournal() {
           {questions.map((question, index) => {
             const prompt = i18n.t(question).trim();
             return (
-              <Stack key={`${type}-${index}`} direction="column">
+              <Stack key={`${journalType}-${index}`} direction="column">
                 {prompt && (
                   <Typography
                     sx={index === 0 ? { pr: 12 } : {}}

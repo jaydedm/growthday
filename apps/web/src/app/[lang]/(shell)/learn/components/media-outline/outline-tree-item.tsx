@@ -1,9 +1,8 @@
-// import { useGetRecentPlayed } from '@/app/[lang]/(shell)/learn/api/recent-played';
+import { EntityItem } from '@/api/entities/types';
 import { treeItemClasses } from '@mui/x-tree-view/TreeItem';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { playerStore } from '@/stores/player-store';
-// import { GetEntityItem } from '../../types';
 import { styled } from '@mui/material/styles';
 import { TreeItem2, TreeItem2Props } from '@mui/x-tree-view/TreeItem2';
 import { OutlineTreeItemIcon } from './outline-tree-item-icon';
@@ -27,10 +26,10 @@ const StyledTreeItem = styled(TreeItem2)(({ theme }) => ({
 }));
 
 export type OutlineTreeItemProps = TreeItem2Props & {
-  item: any; // GetEntityItem;
+  item: EntityItem;
   authorized: boolean;
   itemId: string;
-  activeSlugId: string;
+  activeSlugId?: string;
 };
 
 export function OutlineTreeItem({
@@ -39,14 +38,15 @@ export function OutlineTreeItem({
   activeSlugId,
   ...props
 }: OutlineTreeItemProps) {
-  const isTextCourse = !item.playbackContents?.items.length;
-  const playerRef = playerStore.useTracked.playerInstance(item.id)?.ref;
+  const isTextCourse = !item.assets.length;
+  const playerRef = playerStore.useTracked.playerInstance(item.slugId)?.ref;
   // const { recentPlayed } = useGetRecentPlayed(item.id);
   // const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
+  const progressPercentage = 0;
 
   const router = useRouter();
   const pathname = usePathname();
-  const newPathname = pathname.replace(activeSlugId, item.slugId);
+  const newPathname = pathname.replace(activeSlugId ?? '', item.slugId);
   const isActive = activeSlugId === item.slugId;
 
   const handleMouseEnter = () => {
@@ -77,12 +77,11 @@ export function OutlineTreeItem({
       <OutlineTreeItemIcon
         isTextCourse={isTextCourse}
         playerRef={playerRef}
-        progress={ 0 } // progressPercentage}
+        progress={progressPercentage}
         authorized={authorized}
       />
     ),
-    // [isTextCourse, playerRef, progressPercentage, authorized]
-    [isTextCourse, playerRef, authorized]
+    [isTextCourse, playerRef, progressPercentage, authorized]
   );
 
   return (

@@ -1,53 +1,19 @@
 import { EntityType } from '@/__generated__/API';
-import {
-  SearchEntitiesFilterInput,
-  searchEntitiesQueryKey,
-  searchEntitiesVariables,
-} from '@/api/entities/query-options';
-import { SearchEntitiesQuery } from '@/api/entities/search-query';
-import { EntityItem, SearchEntityItem } from '@/api/entities/types';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
+import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
+import { searchEntities } from '@/api/entities/search-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
-import { GraphQLResult } from '@aws-amplify/api';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import compact from 'lodash-es/compact';
 import { MediaLayout } from '../components/media-layout';
 
-const variables: SearchEntitiesFilterInput = { type: [EntityType.COURSE] };
+const variables: SearchEntitiesFilterInput = {
+  entityType: [EntityType.COURSE],
+};
 
 export default async function CoursesPage() {
-  const queryClient = getServerQueryClient();
-  const graphqlClient = getServerGraphqlClient();
-  const listOptions = searchEntitiesVariables(variables);
-
-  await queryClient.prefetchInfiniteQuery({
-    initialPageParam: 0,
-    queryKey: searchEntitiesQueryKey(variables),
-    async queryFn({ pageParam }) {
-      // const { data: entities, errors } =
-      //   await graphqlClient.queries.searchEntities(
-      //     searchEntitiesVariables(courseVariables)
-      //   );
-
-      // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-      const { data, errors } = (await graphqlClient.graphql({
-        query: SearchEntitiesQuery,
-        variables: searchEntitiesVariables(variables),
-      })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
-
-      if (errors?.length) {
-        throw errors;
-      }
-      return {
-        entities: compact(data.searchEntities) as EntityItem[],
-        pageParam: pageParam + listOptions.size,
-      };
-    },
-  });
-
+  await searchEntities(variables);
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <MediaLayout
         title={<Trans id="learn.coursesTitle">Courses</Trans>}
         variables={variables}
