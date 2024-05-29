@@ -1,50 +1,42 @@
 package com.growthday.growthday.models.data
 
-import android.net.Uri
 import androidx.media3.common.MediaItem
-import androidx.media3.common.MediaMetadata
+import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.growthday.models.CustomMediaMetaData
-import com.growthday.growthday.models.VideoPlayerType
+import com.amplifyframework.datastore.generated.model.EntityVisibility
+import com.growthday.growthday.models.CustomTag
 
-data class Replay(private val entity: Entity) : Entity(), Playable {
-    override val id: String = entity.id
-    override val slugId: String? = entity.slugId
+data class Replay(private val entity: Entity) : Entity(), Searchable {
     override val title: String = entity.title
-    override val description: String? = entity.description
-    override val entityType: EntityType? = entity.entityType
-    override val images: ImageResponse? = entity.images
-    override val playbackContents: PlaybackContents? = entity.playbackContents
-    override val children: EntityResponse? = entity.children
+    override val entityType: EntityType = entity.entityType
+    override val description: String = entity.description
+    override val visibility: EntityVisibility = entity.visibility
+    override val slugId: String = entity.slugId
+    override val images: List<EntityImage>? = entity.images
     override val imageUrl: String? = entity.imageUrl
-    override val mediaItems: List<MediaItem?> = listOf(this.asMediaItem())
+    override var mediaItems: List<MediaItem?> = emptyList()
+    override var assets = entity.assets
 
-    override fun performAction(context: ActionContext) {
+    override suspend fun act(context: ActionContext) {
         context.player?.apply {
-            reset()
-            initialize(context.appContext, this@Replay.mediaItems)
+            assets?.map {
+                it.asMediaItem()?.buildUpon()?.setMediaMetadata(
+                    buildMetadata(this@Replay)
+                )?.setTag(
+                    CustomTag(
+                        videoPlayer = it.videoPlayerType(),
+                        shareUrl = shareUrl
+                    )
+                )?.build()
+            }?.apply {
+                if (isNotEmpty()) {
+                    reset()
+                    initialize(
+                        context.appContext,
+                        this.mapNotNull { it }
+                    )
+                }
+            }
         }
-        context.navController?.popBackStack()
     }
-
-
-    private fun asMediaItem(): MediaItem? =
-        playbackContents?.items?.firstOrNull()?.locator?.let { locator ->
-            val metadata = MediaMetadata.Builder()
-                .setTitle(title)
-                .setDescription(description)
-                .build()
-
-            val customMetadata = CustomMediaMetaData(
-                videoPlayer = VideoPlayerType.wistia,
-                shareUrl = this.slugId?.let { "https://app.growthday.com/learn/replays/${it}" }
-            )
-
-            MediaItem.Builder()
-                .setUri(Uri.parse("https://fast.wistia.com/embed/medias/${locator}.m3u8"))
-                .setMediaId(slugId ?: id)
-                .setTag(customMetadata)
-                .setMediaMetadata(metadata)
-                .build()
-        }
 }

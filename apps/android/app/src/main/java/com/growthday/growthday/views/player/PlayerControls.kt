@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import com.growthday.growthday.R
 import com.growthday.growthday.getActivity
-import com.growthday.growthday.models.CustomMediaMetaData
+import com.growthday.growthday.models.CustomTag
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.models.MediaPlayerModel.toHourMinSecString
 import com.growthday.growthday.styles.TextVariant
@@ -127,7 +127,7 @@ private fun TopControls() {
         }
         Row {
             currentMediaItem?.localConfiguration?.tag?.let { tag ->
-                if (tag is CustomMediaMetaData) {
+                if (tag is CustomTag) {
                     tag.shareUrl?.let { url ->
                         ShareButton(url = url)
                     }

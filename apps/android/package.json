@@ -5,9 +5,10 @@
   "description": "Npm project for generating Nimbus outputs/artifacts",
   "main": "index.js",
   "scripts": {
-    "makeconfig": "npx ampx generate outputs --out-dir ./app/src/main/res/raw --outputs-version 1",
-    "modelgen": "npx ampx generate graphql-client-code --format modelgen --model-target java --out ./app/src/main/java",
-    "sandbox": "cd ../nimbus && npx ampx sandbox --outputs-out-dir ../android/app/src/main/res/raw  && cd ../android"
+    "makeconfig": "npx ampx generate outputs --branch main --out-dir ./app/src/main/res/raw --outputs-version 1",
+    "modelgen": "npx ampx generate graphql-client-code --branch main --format modelgen --model-target java --out ./app/src/main/java",
+    "sandbox": "cd ../nimbus && npx ampx sandbox --outputs-out-dir ../android/app/src/main/res/raw  && cd ../android",
+    "sandbox-modelgen": "npx ampx generate graphql-client-code --format modelgen --model-target java --out ./app/src/main/java"
   },
   "author": "",
   "license": "ISC",

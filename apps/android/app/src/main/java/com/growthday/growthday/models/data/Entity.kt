@@ -1,31 +1,44 @@
 package com.growthday.growthday.models.data
 
 import android.content.Context
+import android.net.Uri
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.navigation.NavHostController
+import com.amplifyframework.datastore.generated.model.Asset
+import com.amplifyframework.datastore.generated.model.AssetType
+import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.growthday.growthday.models.MediaPlayerModel
+import com.growthday.growthday.models.VideoPlayerType
 
 open class Entity(
-    open val id: String = "",
-    open val slugId: String? = null,
     open val title: String = "",
-    open val description: String? = null,
-    open val entityType: EntityType? = null,
-    open val images: ImageResponse? = null,
-    open val playbackContents: PlaybackContents? = null,
-    open val children: EntityResponse? = null,
+    open val entityType: EntityType = EntityType.COURSE,
+    open val description: String = "",
+    open val visibility: EntityVisibility = EntityVisibility.UNLISTED,
+    open val slugId: String = "",
+    open val rootSlugId: String? = null,
+    open val order: Int = 0,
+    open val images: List<EntityImage>? = null,
+    open var assets: List<Asset>? = null,
+    open var children: List<Entity>? = null
 ) {
+    open suspend fun act(context: ActionContext) {}
+    open val imageUrl: String? by lazy {
+        images?.firstOrNull()?.url
+    }
 
-    /**
-     * Invoked when an entity is tapped - Uses ActionContext object
-     * to handle the action.
-     * */
-    open fun performAction(context: ActionContext) {}
-    open val imageUrl: String? by lazy { generateImageUrl() }
-
-    protected open fun generateImageUrl(): String? {
-        return images?.items?.firstOrNull()?.url
+    protected open val shareUrl: String by lazy {
+        when (entityType) {
+            EntityType.COURSE -> ""
+            EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$slugId"
+            EntityType.DAILYFIRE -> ""
+            EntityType.FEATURED_VIDEO -> ""
+            EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootSlugId/$slugId"
+            EntityType.COURSE_CHAPTER -> ""
+        }
     }
 
     /**
@@ -41,18 +54,44 @@ open class Entity(
             EntityType.FEATURED_VIDEO -> TODO()
             EntityType.COURSE_LESSON -> CourseLesson(this)
             EntityType.COURSE_CHAPTER -> CourseChapter(this)
-            null -> throw IllegalArgumentException("Entity type must not be null")
+        }
+    }
+}
+
+interface Searchable {
+    var mediaItems: List<MediaItem?>
+
+    fun buildMetadata(entity: Entity): MediaMetadata {
+        return MediaMetadata.Builder()
+            .setTitle(entity.title)
+            .setArtworkUri(Uri.parse(entity.images?.firstOrNull()?.url ?: ""))
+            .setDescription(entity.description)
+            .build()
+    }
+
+    fun Asset.asMediaItem(): MediaItem? {
+        return when (this.assetType) {
+            AssetType.AUDIO_URL -> this.locator
+            AssetType.VIDEO_URL -> null
+            AssetType.VIMEO_ID -> null
+            AssetType.WISTIA_ID -> "https://fast.wistia.com/embed/medias/${this.locator}.m3u8"
+            AssetType.YOUTUBE_ID -> null
+            else -> null
+        }?.let { url ->
+            MediaItem.Builder()
+                .setUri(Uri.parse(url))
+                .build()
         }
     }
 
-
-}
-
-interface Playable {
-    val id: String
-    val title: String
-    val mediaItems: List<MediaItem?>
-    val description: String?
+    fun Asset.videoPlayerType(): VideoPlayerType {
+        return when (this.assetType) {
+            AssetType.VIMEO_ID -> VideoPlayerType.vimeo
+            AssetType.WISTIA_ID -> VideoPlayerType.wistia
+            AssetType.YOUTUBE_ID -> VideoPlayerType.youtube
+            else -> VideoPlayerType.unknown
+        }
+    }
 }
 
 data class Image(

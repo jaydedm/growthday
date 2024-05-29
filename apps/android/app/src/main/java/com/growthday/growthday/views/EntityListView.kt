@@ -57,19 +57,22 @@ fun EntityListView(
 @Composable
 fun EntityCard(entity: Entity) {
     val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .height(125.dp)
             .clickable {
-                entity.performAction(
-                    ActionContext(
-                        MediaPlayerModel,
-                        navController,
-                        context
+                scope.launch {
+                    entity.act(
+                        ActionContext(
+                            player = MediaPlayerModel,
+                            appContext = context
+                        )
                     )
-                )
+                    navController.popBackStack()
+                }
             }
     ) {
         SubcomposeAsyncImage(

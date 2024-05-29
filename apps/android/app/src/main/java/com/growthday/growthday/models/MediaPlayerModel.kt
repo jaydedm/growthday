@@ -136,7 +136,8 @@ object MediaPlayerModel {
             override fun onTracksChanged(eventTime: AnalyticsListener.EventTime, tracks: Tracks) {
                 super.onTracksChanged(eventTime, tracks)
                 if (tracks.isEmpty) return
-                currentTime.postValue(0L)
+                currentTime.postValue(player.currentPosition.coerceAtLeast(0L))
+                totalDuration.postValue(player.duration.coerceAtLeast(0L))
                 currentMediaItem.postValue(player.currentMediaItem)
             }
 
@@ -273,7 +274,7 @@ object MediaPlayerModel {
                 eventTime: AnalyticsListener.EventTime,
                 playbackSuppressionReason: Int
             ) {
-                val message = when(playbackSuppressionReason) {
+                val message = when (playbackSuppressionReason) {
                     0 -> "Unknown"
                     1 -> "Audio focus loss"
                     2 -> "Unsuitable Audio Route"
@@ -315,7 +316,7 @@ object MediaPlayerModel {
             val playbackTime = getPlaybackTime(mediaSession.player)
             val currentMediaItem = mediaSession.player.currentMediaItem
             val videoPlayer =
-                (currentMediaItem?.localConfiguration?.tag as? CustomMediaMetaData)?.videoPlayer
+                (currentMediaItem?.localConfiguration?.tag as? CustomTag)?.videoPlayer
                     ?: VideoPlayerType.unknown
             val assetIDs: List<String> = currentMediaItems.value
                 .orEmpty()
@@ -434,7 +435,9 @@ enum class PlaybackSpeedOptions(val value: Float) {
         } else {
             val hours = TimeUnit.MILLISECONDS.toHours(this)
             val minutes = TimeUnit.MILLISECONDS.toMinutes(this) - TimeUnit.HOURS.toMinutes(hours)
-            val seconds = TimeUnit.MILLISECONDS.toSeconds(this) - TimeUnit.MINUTES.toSeconds(TimeUnit.MILLISECONDS.toMinutes(this))
+            val seconds = TimeUnit.MILLISECONDS.toSeconds(this) - TimeUnit.MINUTES.toSeconds(
+                TimeUnit.MILLISECONDS.toMinutes(this)
+            )
 
             if (hours > 0) {
                 String.format("%02d:%02d:%02d", hours, minutes, seconds)
@@ -448,10 +451,11 @@ enum class PlaybackSpeedOptions(val value: Float) {
 enum class VideoPlayerType {
     vimeo,
     wistia,
+    youtube,
     unknown
 }
 
-data class CustomMediaMetaData(
+data class CustomTag(
     val videoPlayer: VideoPlayerType,
     var shareUrl: String? = null
 )

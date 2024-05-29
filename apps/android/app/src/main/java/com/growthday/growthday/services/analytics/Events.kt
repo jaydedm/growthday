@@ -2,14 +2,8 @@
 package com.growthday.growthday.services.analytics
 
 import androidx.annotation.OptIn
-import androidx.media3.common.C
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.session.MediaSession
-import com.growthday.growthday.models.CustomMediaMetaData
 import com.growthday.growthday.models.PlaybackProperties
-import com.growthday.growthday.models.VideoPlayerType
 import com.rudderstack.android.sdk.core.RudderProperty
 import kotlinx.serialization.json.Json
 

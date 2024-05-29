@@ -1,6 +1,5 @@
 package com.growthday.growthday.screens
 
-import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,9 +36,9 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
 import com.growthday.growthday.models.MediaPlayerModel
+import com.growthday.growthday.models.data.ActionContext
 import com.growthday.growthday.models.data.Entity
 import com.growthday.growthday.models.data.FetchStatus
-import com.growthday.growthday.models.data.Playable
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
@@ -58,7 +57,8 @@ fun LearnScreen() {
     val learnModel = LearnScreenModel()
     val courses = learnModel.courses.observeAsState()
     val replays = learnModel.replays.observeAsState()
-    val status = learnModel.status.observeAsState()
+    val courseFetchStatus = learnModel.courseFetchStatus.observeAsState()
+    val replayFetchStatus = learnModel.replayFetchStatus.observeAsState()
 
     CompositionLocalProvider(
         LocalLearnModel provides learnModel,
@@ -84,7 +84,7 @@ fun LearnScreen() {
                                 entities = it,
                                 title = stringResource(id = R.string.courses)
                             )
-                            when(status.value) {
+                            when(courseFetchStatus.value) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
                                 FetchStatus.SUCCESS ->
@@ -102,7 +102,7 @@ fun LearnScreen() {
                                 entities = it,
                                 title = stringResource(id = R.string.replays)
                             )
-                            when(status.value) {
+                            when(replayFetchStatus.value) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
                                 FetchStatus.SUCCESS ->
@@ -151,7 +151,7 @@ fun ShelfHeader(entities: List<Entity>, title: String) {
             textAlign = TextAlign.Left
         )
         if (status.value == FetchStatus.SUCCESS && entities.isNotEmpty()) {
-            val entityType = entities.first().entityType?.name
+            val entityType = entities.first().entityType.name
             Button(
                 modifier = Modifier
                     .height(35.dp),
@@ -172,10 +172,20 @@ fun ShelfHeader(entities: List<Entity>, title: String) {
 
 @Composable
 fun MediaCard(entity: Entity) {
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.clickable { onEntityClick(context, entity) }
+        modifier = Modifier.clickable {
+            scope.launch {
+                entity.act(
+                    ActionContext(
+                        player = MediaPlayerModel,
+                        appContext = context
+                    )
+                )
+            }
+        }
     ) {
         SubcomposeAsyncImage(
             model = entity.imageUrl,
@@ -215,12 +225,5 @@ private fun NoContentView() {
         contentAlignment = Alignment.Center
     ) {
         Text(text = "No content") // TODO - Sad Cloud placeholder image instead
-    }
-}
-
-private fun onEntityClick(context: Context, entity: Entity) {
-    if (entity is Playable) {
-        MediaPlayerModel.reset()
-        MediaPlayerModel.initialize(context, entity.mediaItems)
     }
 }
