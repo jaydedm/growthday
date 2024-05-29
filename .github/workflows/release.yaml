@@ -216,6 +216,9 @@ jobs:
   nimbus-deploy-dev:
     needs: [changes]
     if: ${{needs.changes.outputs.nimbus == 'true'}}
+    concurrency:
+        group: dev-nimbus-deploy
+        cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/nimbus
@@ -224,6 +227,9 @@ jobs:
       build-backend: 'true'
   nimbus-deploy-prod:
     needs: [nimbus-deploy-dev]
+    concurrency:
+        group: prod-nimbus-deploy
+        cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/nimbus
@@ -232,6 +238,9 @@ jobs:
       build-backend: 'true'
   web-deploy-dev:
     needs: [changes]
+    concurrency:
+        group: dev-web-deploy
+        cancel-in-progress: false
     if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
@@ -240,6 +249,9 @@ jobs:
       webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
   web-deploy-prod:
     needs: [web-deploy-dev]
+    concurrency:
+        group: dev-web-deploy
+        cancel-in-progress: false
     if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
