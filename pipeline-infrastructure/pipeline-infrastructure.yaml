@@ -207,6 +207,14 @@ Resources:
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/AdministratorAccess-Amplify
         - arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess
+      Policies:
+        - PolicyName: AmplifyBuildExtraPermissions
+          PolicyDocument:
+            Version: 2012-10-17
+            Statement:
+              - Effect: Allow
+                Action: sts:AssumeRole
+                Resource: '{{resolve:ssm:/deployment/cdk-bootstrap-role}}'
 Outputs:
   MatchCertBucket:
     Value: !Ref MatchCertBucket
