@@ -1,10 +1,8 @@
 AWSTemplateFormatVersion: 2010-09-09
 Description: >-
-  This CloudFormation template deploys infrastructure needed
-  by the mobile CI/CD pipeline
-
+  This CloudFormation template deploys infrastructure needed by the GrowthDay 3.0 CI/CD pipelines
 Resources:
-  AmplifyPipelineRole:
+  AmplifyPipelinePullRole:
     Type: AWS::IAM::Role
     Properties:
       AssumeRolePolicyDocument:
@@ -23,7 +21,7 @@ Resources:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
       Path: /deployment-roles/
       ManagedPolicyArns:
-        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
+        - "arn:aws:iam::aws:policy/AdministratorAccess-Amplify"
   FastlaneMatchRole:
     Type: AWS::IAM::Role
     Properties:
@@ -42,7 +40,7 @@ Resources:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
       ManagedPolicyArns:
-        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
+        - "arn:aws:iam::aws:policy/AdministratorAccess-Amplify"
   CertEncryptionKey:
     Type: AWS::KMS::Key
     Properties:
@@ -110,7 +108,7 @@ Resources:
               AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/org-automation"
             Action:
               - kms:DescribeKey
-            Resource: "*" 
+            Resource: "*"
   CertKeyAlias:
     Type: AWS::KMS::Alias
     Properties:
@@ -170,10 +168,10 @@ Resources:
             Action:
               - sts:AssumeRole
       ManagedPolicyArns:
-        - 'arn:aws:iam::aws:policy/AdministratorAccess-Amplify'
+        - "arn:aws:iam::aws:policy/AdministratorAccess-Amplify"
         # The AmplifyBackendDeployFullAccess policy has some permissions
         # that for some reason aren't in the AdministratorAccess-Amplify policy
-        - 'arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess'
+        - "arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess"
   AdditionalAmplifyAppCognitoPolicy:
     Type: AWS::IAM::Policy
     Properties:
@@ -185,10 +183,30 @@ Resources:
             Action:
               - cognito-idp:AddCustomAttributes
               - cognito-idp:UpdateUserPoolClient
-            Resource: '*'
+            Resource: "*"
       Roles:
         - !Ref AmplifyServiceRole
-
+  AmplifyBuildPipelineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !ImportValue "GithubOIDCProviderArn"
+            Action:
+              - sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:sub:
+                  - "repo:GrowthDay/client:environment:dev"
+                  - "repo:GrowthDay/client:environment:prod"
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+      Path: /deployment-roles/
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AdministratorAccess-Amplify
+        - arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess
 Outputs:
   MatchCertBucket:
     Value: !Ref MatchCertBucket
@@ -206,14 +224,22 @@ Outputs:
     Value: !GetAtt FastlaneMatchRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:MobilePipelineRoleArn"
-  AmplifyPipelineRoleName:
-    Value: !Ref AmplifyPipelineRole
+  AmplifyBuildPipelineRoleName:
+    Value: !Ref AmplifyBuildPipelineRole
     Export:
-      Name: !Sub "${AWS::StackName}:AmplifyPipelineRoleName"
-  AmplifyPipelineRoleArn:
-    Value: !GetAtt AmplifyPipelineRole.Arn
+      Name: !Sub "${AWS::StackName}:AmplifyBuildPipelineRoleName"
+  AmplifyBuildPipelineRoleArn:
+    Value: !GetAtt AmplifyBuildPipelineRole.Arn
     Export:
-      Name: !Sub "${AWS::StackName}:AmplifyPipelineRoleArn"
+      Name: !Sub "${AWS::StackName}:AmplifyBuildPipelineRoleArn"
+  AmplifyPipelinePullRoleName:
+    Value: !Ref AmplifyPipelinePullRole
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyPipelinePullRoleName"
+  AmplifyPipelinePullRoleArn:
+    Value: !GetAtt AmplifyPipelinePullRole.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}:AmplifyPipelinePullRoleArn"
   AmplifyServiceRoleName:
     Value: !Ref AmplifyServiceRole
     Export:

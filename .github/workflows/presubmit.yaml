@@ -85,7 +85,7 @@ jobs:
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role
         run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPipelineRoleArn`].Value' --output text)
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
@@ -134,7 +134,7 @@ jobs:
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role
         run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPipelineRoleArn`].Value' --output text)
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
@@ -194,7 +194,7 @@ jobs:
       - name: Lookup Amplify Pipeline Role
         id: get-amplify-pipeline-role
         run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPipelineRoleArn`].Value' --output text)
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
