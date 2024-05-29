@@ -33,7 +33,6 @@ jobs:
     environment: ${{inputs.environment}}
     steps:
       - name: Checkout Code
-        if: ${{inputs.build-backend == 'true'}}
         uses: actions/checkout@v4
       - name: Setup Node
         if: ${{inputs.build-backend == 'true'}}
