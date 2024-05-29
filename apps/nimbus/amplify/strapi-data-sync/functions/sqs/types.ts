@@ -62,7 +62,7 @@ export type Relationships = {
 export type AssetType = Schema["Asset"]["type"]["assetType"];
 export type EntityImageType = NonNullable<
   NonNullable<Schema["Entity"]["type"]["images"]>[0]
->["entityImageType"];
+>["imageType"];
 export type EntityType = Schema["Entity"]["type"]["entityType"];
 export type EntityVisibility = Schema["Entity"]["type"]["visibility"];
 export type CreateAssetInput = NonNullable<
