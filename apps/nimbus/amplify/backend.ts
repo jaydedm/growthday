@@ -33,4 +33,4 @@ backend.dataSyncSqsHandler.resources.lambda.addEventSource(
   }),
 );
 
-createOpenSearchResources(backend);
+// createOpenSearchResources(backend);
