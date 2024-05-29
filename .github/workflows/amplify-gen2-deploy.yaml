@@ -1,0 +1,68 @@
+on:
+  workflow_call:
+    inputs:
+      project-path:
+        type: string
+        description: Base directory of the Amplify gen2 project
+        required: true
+      environment:
+        type: string
+        description: Environment to deploy to
+        required: true
+      webhook-url:
+        type: string
+        description: Webhook URL to trigger frontend builds
+        required: true
+      build-backend:
+        type: string
+        description: Flag to build the project backend resources
+        required: false
+        default: 'false'
+jobs:
+  amplify-deploy:
+    name: Amplify Gen2 Deploy
+    runs-on: ubuntu-latest
+    env:
+      CI: '1'
+    defaults:
+      run:
+        working-directory: ${{inputs.project-path}}
+    environment: ${{inputs.environment}}
+    steps:
+      - name: Checkout Code
+        if: ${{inputs.build-backend == 'true'}}
+        uses: actions/checkout@v4
+      - name: Setup Node
+        if: ${{inputs.build-backend == 'true'}}
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache-dependency-path: ${{inputs.project-path}}/package-lock.json
+      - name: Assume Lookup Exports Role
+        if: ${{inputs.build-backend == 'true'}}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+          aws-region: us-east-1
+      - name: Lookup Amplify Build Role
+        id: get-amplify-pipeline-role
+        if: ${{inputs.build-backend == 'true'}}
+        run: |
+          AMPLIFY_BUILD_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyBuildPipelineRoleArn`].Value' --output text)
+          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        if: ${{inputs.build-backend == 'true'}}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+          aws-region: us-east-1
+      - name: Install dependencies
+        if: ${{inputs.build-backend == 'true'}}
+        run: npm ci
+      - name: Deploy Backend Resources
+        if: ${{inputs.build-backend == 'true'}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
+      - name: Deploy Frontend Resources
+        run: |
+          curl -XPOST -d '{}' -H 'Content-Type: application/json' '${{inputs.webhook-url}}'

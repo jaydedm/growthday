@@ -12,25 +12,29 @@ jobs:
     permissions:
       contents: read
     outputs:
-      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      # web: ${{ steps.filter.outputs.web }}
-      # nimbus: ${{ steps.filter.outputs.nimbus }}
-      ios: ${{ steps.filter.outputs.ios }}
       android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+      nimbus: ${{ steps.filter.outputs.nimbus }}
+      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
+      web: ${{ steps.filter.outputs.web }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
         id: filter
         with:
           # required to get the action to not use Github's API
-          token: ''
+          token: ""
           filters: |
-            pipeline-infrastructure:
-            - './pipeline-infrastructure/**'
-            ios:
-            - './apps/ios/**'
             android:
             - './apps/android/**'
+            ios:
+            - './apps/ios/**'
+            nimbus:
+            - './apps/nimbus/**'
+            pipeline-infrastructure:
+            - './pipeline-infrastructure/**'
+            web:
+            - './apps/web/**'
   deploy-pipeline-infrastructure:
     needs: [changes]
     if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
@@ -42,7 +46,7 @@ jobs:
       cancel-in-progress: false
     strategy:
       matrix:
-        environment: ['dev', 'prod']
+        environment: ["dev", "prod"]
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
@@ -71,12 +75,12 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
+          ruby-version: "3.2"
           bundler-cache: true
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
       - name: List Xcode installations
         run: sudo ls -1 /Applications | grep "Xcode"
       - name: Install Amplify CLI
@@ -119,7 +123,7 @@ jobs:
           APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
           APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
           STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
-          CI: '1'
+          CI: "1"
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
       - name: Update Build Number Variable
@@ -155,19 +159,19 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
+          ruby-version: "3.2"
           bundler-cache: true
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           java-version: 17
           distribution: corretto
-          cache: 'gradle'
-          cache-dependency-path: 'apps/android/app/build.gradle.kts'
+          cache: "gradle"
+          cache-dependency-path: "apps/android/app/build.gradle.kts"
       - name: Install Amplify CLI
         run: npm install -g @aws-amplify/cli
       - name: Assume Bootstrap Role
@@ -209,3 +213,36 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           PLAY_STORE_KEY_JSON_PATH: ${{ steps.service_account_json_file.outputs.filePath }}
           STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
+  nimbus-deploy-dev:
+    needs: [changes]
+    if: ${{needs.changes.outputs.nimbus == 'true'}}
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/nimbus
+      environment: dev
+      webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
+      build-backend: 'true'
+  nimbus-deploy-prod:
+    needs: [nimbus-deploy-dev]
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/nimbus
+      environment: prod
+      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
+      build-backend: 'true'
+  web-deploy-dev:
+    needs: [changes]
+    if: ${{needs.changes.outputs.web == 'true'}}
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/web
+      environment: dev
+      webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
+  web-deploy-prod:
+    needs: [web-deploy-dev]
+    if: ${{needs.changes.outputs.web == 'true'}}
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/web
+      environment: prod
+      webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
