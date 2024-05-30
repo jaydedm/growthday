@@ -11,7 +11,7 @@ export const noteSchema = {
       owner: a
         .string()
         .authorization((allow) => [
-          allow.owner().to(["create", "read", "delete"]),
+          allow.owner().to(["create", "read", "update", "delete"]),
         ]),
     })
     .secondaryIndexes((index) => [
