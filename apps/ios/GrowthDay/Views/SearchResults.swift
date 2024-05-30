@@ -7,19 +7,19 @@ struct SearchResults: View {
     @Environment(HomeNavigation.self) private var homeNavigation
     
     func handleSearchCardTap(item: any Searchable, index: Int) {
-        Analytics.track(
-            event: Click(
-                id: item.id,
-                type: .card,
-                index: index,
-                parentId: "Search Results",
-                name: item.title,
-                context: [
-                    "collection": item.entityType as Any,
-                    "link": item.slugId as Any
-                ]
-            )
-        )
+//        Analytics.track(
+//            event: Click(
+//                id: item.slugId,
+//                type: .card,
+//                index: index,
+//                parentId: "Search Results",
+//                name: item.title,
+//                context: [
+//                    "collection": item.entityType as Any,
+//                    "link": item.slugId as Any
+//                ]
+//            )
+//        )
     }
     
     var body: some View {
@@ -29,7 +29,7 @@ struct SearchResults: View {
                 EmptyView()
             case .success:
                 LazyVStack(alignment: .leading) {
-                    ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
+                    ForEach(Array(searchResults.enumerated()), id: \.element.slugId) { index, item in
                         SearchCard(item: item, homeNavigation: homeNavigation)
                             .onTapGesture(perform: { handleSearchCardTap(item: item, index: index) })
                             .onAppear {

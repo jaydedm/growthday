@@ -5,112 +5,36 @@ extension GraphQLRequest {
     static func getCoursesAndReplays() -> GraphQLRequest<LearnScreenResponse> {
         let document = """
             query MyQuery {
-              courses: searchEntities(filter: {entityType: {eq: "COURSE"}}, sort: {field: title, direction: asc}, limit: 40) {
-                items {
-                  id
-                  slugId
-                  title
-                  description
-                  entityType
-                  entityVisibility
-                  order
-                  images(filter: {imageType: {eq: BACKGROUND}}) {
-                    items {
-                      id
-                      url
-                      imageType
-                    }
-                  }
-                  playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                    items {
-                      locator
-                      id
-                      title
-                      entityId
-                      assetType
-                    }
-                  }
-                  children {
-                    items {
-                      id
-                      slugId
-                      title
-                      description
-                      entityType
-                      entityVisibility
-                      order
-                      images(filter: {imageType: {eq: BACKGROUND}}) {
-                        items {
-                          id
-                          url
-                          imageType
-                        }
-                      }
-                      playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                        items {
-                          locator
-                          id
-                          title
-                          entityId
-                          assetType
-                        }
-                      }
-                      children {
-                        items {
-                          id
-                          slugId
-                          title
-                          description
-                          entityType
-                          entityVisibility
-                          order
-                          images(filter: {imageType: {eq: BACKGROUND}}) {
-                            items {
-                              id
-                              url
-                              imageType
-                            }
-                          }
-                          playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                            items {
-                              locator
-                              id
-                              title
-                              entityId
-                              assetType
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
+              courses: searchEntities(entityType: ["COURSE"], size: 10) {
+                description
+                rootSlugId
+                entityType
+                slugId
+                title
+                order
+                visibility
+                images {
+                  url
+                  imageType
                 }
               }
-              replays: searchEntities(filter: {entityType: {eq: "REPLAY"}}, sort: {field: title, direction: asc}, limit: 40) {
-                items {
-                  id
-                  slugId
-                  title
-                  description
-                  entityType
-                  entityVisibility
-                  order
-                  images(filter: {imageType: {eq: BACKGROUND}}) {
-                    items {
-                      id
-                      url
-                      imageType
-                    }
+              replays: searchEntities(entityType: ["REPLAY"], size: 10) {
+                description
+                rootSlugId
+                entityType
+                slugId
+                title
+                visibility
+                assets {
+                  items {
+                    id
+                    locator
+                    assetType
                   }
-                  playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                    items {
-                      locator
-                      id
-                      title
-                      entityId
-                      assetType
-                    }
-                  }
+                }
+                images {
+                  url
+                  imageType
                 }
               }
             }

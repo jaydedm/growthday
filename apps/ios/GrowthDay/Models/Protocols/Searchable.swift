@@ -2,16 +2,25 @@ import Foundation
 import Amplify
 
 protocol Searchable: Codable {
-    var id: String { get }
+    var visibility: EntityVisibility { get }
+    var rootSlugId: String? { get }
     var slugId: String { get }
     var title: String { get }
     var description: String? { get }
     var entityType: EntityType { get }
-    var images: List<Image>? { get }
-    var playbackContents: List<Asset>? { get }
-    var children: List<Entity>? { get }
+    var images: [EntityImage?]? { get }
     var imageUrl: URL? { get }
-    func action(context: SearchContext)
+    func action(context: SearchContext) async
+}
+
+extension Searchable {
+    var imageUrl: URL? {
+        if let url = images?.first?.unsafelyUnwrapped.url {
+            return URL(string: url)
+        } else {
+            return nil
+        }
+    }
 }
 
 struct SearchContext {
@@ -25,7 +34,5 @@ struct SearchEntitiesResponse: Codable {
 }
 
 struct SearchableResponse: Codable {
-    var nextToken: String?
-    var items: [Entity]
-    var total: Int?
+    var searchEntities: [Entity]
 }

@@ -6,13 +6,13 @@ struct SearchCard: View {
     var homeNavigation: HomeNavigation?
     @Environment(MediaPlayerModel.self) private var player
 
-    func handlePress() {
+    func handlePress() async {
         let context = SearchContext(
             player: player,
             homeNavigation: homeNavigation
         )
         
-        item.action(context: context)
+        await item.action(context: context)
     }
     
     var body: some View {
@@ -20,7 +20,7 @@ struct SearchCard: View {
         
         HStack {
             if let url = item.imageUrl {
-            Button(action: handlePress) {
+                Button(action: { Task { await handlePress() } }) {
                 ZStack {
                     AsyncImage(url: url) { phase in
                            switch phase {

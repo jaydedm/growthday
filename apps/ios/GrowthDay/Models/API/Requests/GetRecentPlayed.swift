@@ -2,12 +2,12 @@ import Foundation
 import Amplify
 
 extension GraphQLRequest {
-    static func getRecentPlayed(userId: String) -> GraphQLRequest<RecentPlayedResponse> {
-        let recentPlayedOperation = "listRecentPlayeds"
+    static func getRecentPlayed(userId: String) -> GraphQLRequest<RecentlyPlayedResponse> {
+        let recentlyPlayedOperation = "listRecentPlayeds"
         var recentlyPlayedDocument: String {
           """
             query List($owner: String) {
-              \(recentPlayedOperation)(owner: $owner) {
+              \(recentlyPlayedOperation)(owner: $owner) {
                 items {
                   owner
                   entityId
@@ -98,11 +98,11 @@ extension GraphQLRequest {
         """
         }
         
-        return GraphQLRequest<RecentPlayedResponse>(
+        return GraphQLRequest<RecentlyPlayedResponse>(
             document: recentlyPlayedDocument,
             variables: ["owner": userId],
-            responseType: RecentPlayedResponse.self,
-            decodePath: recentPlayedOperation
+            responseType: RecentlyPlayedResponse.self,
+            decodePath: recentlyPlayedOperation
         )
     }
 }

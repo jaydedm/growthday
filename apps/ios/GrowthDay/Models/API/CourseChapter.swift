@@ -3,29 +3,30 @@ import AVFoundation
 import Amplify
 
 struct CourseChapter {
-    var id: String = ""
     var slugId: String = ""
-    var courseSlugId: String? = nil
     var title: String
+    var order: Int
     var description: String?
     var entityType: EntityType
-    var images: List<Image>?
-    var playbackContents: List<Asset>?
-    var children: List<Entity>?
+    var images: [EntityImage?]?
+    var rootSlugId: String?
+    var children: CourseChildrenRelationship?
     
-    init(_ entity: Entity, courseSlugId: String?) {
-        self.id = entity.id
-        self.slugId = entity.slugId
-        title = entity.title
-        description = entity.description
-        entityType = entity.entityType
-        images = entity.images
-        playbackContents = entity.playbackContents
-        children = entity.children
+    init(_ courseEntity: CourseEntity) {
+        self.slugId = courseEntity.slugId
+        self.title = courseEntity.title
+        self.description = courseEntity.description
+        self.entityType = courseEntity.entityType
+        self.images = courseEntity.images
+        self.rootSlugId = courseEntity.rootSlugId
+        self.children = courseEntity.children
+        self.order = courseEntity.order
     }
     
     var lessons: [CourseLesson] {
-        guard let children = children else { return []}
-        return children.map { CourseLesson($0, courseSlugId: courseSlugId) }
+        guard let children = children?.entities.items else { return [] }
+        return children.map {
+            return CourseLesson($0)
+        }
     }
 }

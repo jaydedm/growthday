@@ -1,0 +1,26 @@
+{
+  "name": "growthday-ios",
+  "version": "1.0.0",
+  "description": "Growthday iOS App",
+  "main": "index.js",
+  "scripts": {
+    "codegen": "npx ampx generate graphql-client-code --out ./amplify/generated/models --format modelgen --model-target swift --app-id d9hho3eated2o --branch",
+    "configure": "npx ampx generate outputs --app-id d9hho3eated2o --branch",
+    "sandbox": "npx ampx sandbox"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GrowthDay/client.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GrowthDay/client/issues"
+  },
+  "homepage": "https://github.com/GrowthDay/client#readme",
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.0.2",
+    "@aws-amplify/backend-cli": "^1.0.3",
+    "typescript": "^5.4.5"
+  }
+}

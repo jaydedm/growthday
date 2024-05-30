@@ -30,17 +30,17 @@ struct Feed: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading) {
-                ForEach(Array(feedModel.feedItems.enumerated()), id: \.element.id) { index, item in
-                    SearchCard(item: item)
-                        .onAppear {
-                            if index == feedModel.feedItems.count - 2 {
-                                Task {
-                                    await feedModel.fetchFeedItems()
-                                }
-                            }
-                        }
-                        .padding(.bottom, 8)
-                }
+//                ForEach(Array(feedModel.feedItems.enumerated()), id: \.element.id) { index, item in
+//                    SearchCard(item: item)
+//                        .onAppear {
+//                            if index == feedModel.feedItems.count - 2 {
+//                                Task {
+//                                    await feedModel.fetchFeedItems()
+//                                }
+//                            }
+//                        }
+//                        .padding(.bottom, 8)
+//                }
             }.padding()
         }
     }
@@ -159,41 +159,41 @@ struct Feed: View {
             return
         }
         
-        do {
-            let request = GraphQLRequest<SearchResponse>(
-                document: document,
-                variables: ["entityType": entityQueryType, "limit": 30, "nextToken": self.nextToken as Any],
-                responseType: SearchResponse.self
-            )
-            
-            let response = try await Amplify.API.query(request: request)
-            
-            switch response {
-            case .success(let response):
-                DispatchQueue.main.async { [weak self] in
-                    if response.searchEntities.items.isEmpty {
-                        return
-                    }
+//        do {
+//            let request = GraphQLRequest<SearchResponse>(
+//                document: document,
+//                variables: ["entityType": entityQueryType, "limit": 30, "nextToken": self.nextToken as Any],
+//                responseType: SearchResponse.self
+//            )
+//            
+//            let response = try await Amplify.API.query(request: request)
+//            
+//            switch response {
+//            case .success(let response):
+//                DispatchQueue.main.async { [weak self] in
+//                    if response.searchEntities.items.isEmpty {
+//                        return
+//                    }
                     
-                    response.searchEntities.items.forEach {item in
-                        switch item.entityType {
-                        case .replay:
-                            self?.feedItems.append(Replay(item))
-                        case .course:
-                            self?.feedItems.append(Course(item))
-                        default:
-                            self?.feedItems.append(item)
-                        }
-                    }
+//                    response.searchEntities.items.forEach {item in
+//                        switch item.entityType {
+//                        case .replay:
+//                            self?.feedItems.append(Replay(item))
+//                        case .course:
+//                            self?.feedItems.append(Course(item))
+//                        default:
+//                            self?.feedItems.append(item)
+//                        }
+//                    }
 
-                    self?.total = response.searchEntities.total
-                    self?.nextToken = response.searchEntities.nextToken
-                }
-            case .failure(let errorMessage):
-                print("Failed SearchMediaQuery: \(errorMessage)")
-            }
-        } catch let error {
-            print("Error unwrapping SearchMediaQuery response: \(error)")
-        }
+//                    self?.total = response.searchEntities.total
+//                    self?.nextToken = response.searchEntities.nextToken
+//                }
+//            case .failure(let errorMessage):
+//                print("Failed SearchMediaQuery: \(errorMessage)")
+//            }
+//        } catch let error {
+//            print("Error unwrapping SearchMediaQuery response: \(error)")
+//        }
     }
 }

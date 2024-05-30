@@ -4,12 +4,12 @@ import Amplify
 @Observable class LearnScreenModel {
     var courses: [Course] = []
     var replays: [Replay] = []
-    var recentPlayed: [RecentPlayed] = []
+    var recentPlayed: [RecentlyPlayed] = []
     
     init() {
         Task {
             await (
-                fetchRecentlyPlayed(),
+//                fetchRecentlyPlayed(),
                 fetchCoursesAndReplays()
             )
         }
@@ -18,30 +18,30 @@ import Amplify
     func fetchCoursesAndReplays() async {
         let response = await GrowthDayAPI.query(request: .getCoursesAndReplays())
         
-        if let courseEntities = response?.courses.items {
-            courses = courseEntities.map { Course($0) }
+        if let courseResults = response?.courses {
+            courses = courseResults
         }
         
-        if let replayEntities = response?.replays.items {
-            replays = replayEntities.map { Replay($0) }
+        if let replayResults = response?.replays {
+            replays = replayResults
         }
     }
     
     func fetchRecentlyPlayed() async {
         guard let user = await AuthSessionModel.getCurrentUser() else { return }
-        let response = await GrowthDayAPI.query(request: .getRecentPlayed(userId: user.userId))
+//        let response = await GrowthDayAPI.query(request: .getRecentlyPlayed(userId: user.userId))
         
-        if let recentPlayedEntities = response?.items {
-            recentPlayed = recentPlayedEntities
-        }
+//        if let recentPlayedEntities = response?.items {
+//            recentPlayed = recentPlayedEntities
+//        }
     }
 }
 
-struct RecentPlayedResponse: Codable {
-    var items: [RecentPlayed]
+struct RecentlyPlayedResponse: Codable {
+    var items: [RecentlyPlayed]
 }
 
 struct LearnScreenResponse: Codable {
-    var courses: SearchableResponse
-    var replays: SearchableResponse
+    var courses: [Course]
+    var replays: [Replay]
 }

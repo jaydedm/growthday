@@ -13,17 +13,17 @@ struct LearnShelf: View {
                     .typography(.heading5)
                 Spacer()
                 
-                if showAll, let entityType = items.first?.entityType {
-                    NavigationLink("View All") {
-                        ViewAllScreen(entityType: entityType)
-                    }.buttonStyle(.inline)
-                }
+//                if showAll, let entityType = items.first?.entityType {
+//                    NavigationLink("View All") {
+//                        ViewAllScreen(entityType: entityType)
+//                    }.buttonStyle(.inline)
+//                }
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: .none) {
-                    ForEach(items, id: \.id) { item in
-                        LearnCard(item: item)
+                    ForEach(items.indices, id: \.self) { index in
+                        LearnCard(item: items[index])
                     }
                 }
             }.frame(height: 161)
