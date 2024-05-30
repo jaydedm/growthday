@@ -20,13 +20,15 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
     queryKey,
     queryFn: async () => {
       const { data, errors } =
-        await graphqlClient.models.RecentlyPlayed.get(variables);
+        await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByEntityId(
+          variables
+        );
 
       if (errors?.length) {
         throw errors;
       }
 
-      return data as RecentlyPlayedItem;
+      return (data[0] || null) as RecentlyPlayedItem | null;
     },
     enabled: isSignedIn,
   });

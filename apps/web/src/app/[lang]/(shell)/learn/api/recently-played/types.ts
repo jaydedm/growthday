@@ -3,6 +3,7 @@ import { OverridePathToArray } from '@/types';
 import { SelectionSet } from 'aws-amplify/data';
 
 export const recentlyPlayedSelectionSet = [
+  'id',
   'lastPlayedAt',
   'playbackPercentage',
   'children.*',

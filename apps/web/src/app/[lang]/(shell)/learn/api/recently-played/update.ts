@@ -23,7 +23,7 @@ type UpdateRecentlyPlayedInput = {
 
 function calculateParentPlaybackProgress(
   playbackPercentage: number = 0,
-  input: RecentlyPlayedItem | undefined,
+  input: RecentlyPlayedItem | undefined | null,
   lastPlayedAt: string,
   { childrenEntityIds = [], entityId }: UpdateRecentlyPlayedInput
 ) {
@@ -111,6 +111,7 @@ export function useUpdateRecentlyPlayed({
       }
 
       if (recentPlayed) {
+        input.id = recentPlayed.id;
         const response = await graphqlClient.models.RecentlyPlayed.update(
           input as Parameters<
             typeof graphqlClient.models.RecentlyPlayed.update
