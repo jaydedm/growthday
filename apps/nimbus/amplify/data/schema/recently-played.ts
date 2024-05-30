@@ -19,7 +19,9 @@ export const recentlyPlayedSchema = {
           allow.owner().to(["create", "read", "delete"]),
         ]),
     })
-    .identifier(["entityId"])
-    .secondaryIndexes((index) => [index("owner").sortKeys(["lastPlayedAt"])])
+    .secondaryIndexes((index) => [
+      index("entityId"),
+      index("owner").sortKeys(["lastPlayedAt"]),
+    ])
     .authorization((allow) => [allow.owner()]),
 };
