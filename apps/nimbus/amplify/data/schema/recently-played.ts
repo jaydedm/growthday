@@ -1,6 +1,6 @@
 import { a } from "@aws-amplify/backend";
 
-export const recentPlayedSchema = {
+export const recentlyPlayedSchema = {
   RecentlyPlayedChild: a.customType({
     lastPlayedAt: a.datetime().required(),
     playbackPercentage: a.float().required(),

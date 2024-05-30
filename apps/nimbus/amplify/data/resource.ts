@@ -9,7 +9,7 @@ import { journalSchema } from "./schema/journal";
 import { lifescoreSchema } from "./schema/lifescore";
 import { noteSchema } from "./schema/note";
 import { playbackMediaSchema } from "./schema/playback-media";
-import { recentPlayedSchema } from "./schema/recently-played";
+import { recentlyPlayedSchema } from "./schema/recently-played";
 import { userSchema } from "./schema/user";
 
 const schema = a
@@ -22,7 +22,7 @@ const schema = a
     ...lifescoreSchema,
     ...noteSchema,
     ...playbackMediaSchema,
-    ...recentPlayedSchema,
+    ...recentlyPlayedSchema,
     ...userSchema,
   })
   .authorization((allow) => [allow.resource(dataSyncSqsHandler)]);

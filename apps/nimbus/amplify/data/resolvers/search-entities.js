@@ -20,10 +20,12 @@ function getSearchParams(ctx) {
   };
 
   const getFilter = () => {
+    const filter = [];
+    filter.push({ terms: { visibility: ["PUBLIC"] } });
     if (entityType) {
-      return [{ terms: { entityType } }];
+      filter.push({ terms: { entityType } });
     }
-    return [];
+    return filter;
   };
 
   return {

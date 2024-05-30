@@ -20,10 +20,12 @@ function getSearchParams(ctx) {
   };
 
   const getFilter = () => {
+    const filter = [];
+    filter.push({ terms: { owner: [ctx.identity.sub] } });
     if (entityType) {
-      return [{ terms: { entityType } }];
+      filter.push({ terms: { entityType } });
     }
-    return [];
+    return filter;
   };
 
   return {
@@ -48,6 +50,9 @@ function getSearchParams(ctx) {
 }
 
 export function request(ctx) {
+  if (!ctx.identity || !ctx.identity.sub) {
+    return util.unauthorized();
+  }
   const body = getSearchParams(ctx);
 
   return {
