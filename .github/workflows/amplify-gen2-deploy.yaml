@@ -65,6 +65,9 @@ jobs:
         run: npm ci
       - name: Deploy Backend Resources
         if: ${{inputs.build-backend == 'true'}}
+        env:
+            STRAPI_URL: ${{vars.STRAPI_URL}}
+            STRAPI_API_KEY: ${{secrets.STRAPI_API_KEY}}
         run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
       - name: Deploy Frontend Resources
         run: |
