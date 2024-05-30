@@ -158,8 +158,8 @@ jobs:
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/apps/android/Gemfile
       AMPLIFY_APP_ID: ${{vars.AMPLIFY_APP_ID}}
-      AMPLIFY_ENVIRONMENT: ${{vars.AMPLIFY_ENVIRONMENT}}
       STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
+      CI: '1'
     defaults:
       run:
         working-directory: apps/android
