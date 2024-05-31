@@ -2,6 +2,26 @@ import { test, expect } from './fixtures-auth';
 
 test.describe('Journal', () => {
 
+  test('should load journal page successfully', async ({ page }) => {
+    await page.goto('/journal');
+    await page.waitForURL('/journal');
+    await expect(page.url()).toContain('/journal');
+
+    await expect(page.getByTestId('journal-title')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Morning Mindset' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Evening Review' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Growth Prompts' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Weekly Review' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Monthly Review' })).toBeVisible();
+
+    // Not checking RTE for now, will we be keeping this RTE?
+
+    await expect(page.getByRole('heading', { name: 'Activity' })).toBeVisible();
+    await expect(page.getByPlaceholder('Search', { exact: true })).toBeVisible();
+    await expect(page.getByLabel('All')).toBeVisible();
+    await expect(page.locator('.MuiCardContent-root')).toBeVisible();
+  });
+
   // Test for Free-Form Journaling
   test.skip('should display a blank free-form entry form at the top of the journal section', async ({ page }) => {
     // Verify that a blank free-form entry form is displayed at the top of the journal section

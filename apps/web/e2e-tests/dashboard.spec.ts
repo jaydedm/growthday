@@ -2,6 +2,16 @@ import { test, expect } from './fixtures-auth';
 
 test.describe('Dashboard', () => {
 
+  test('should load dashboard page', async ({ page }) => {
+    // Verify that the dashboard page loads successfully
+    await page.goto('/');
+    await page.waitForURL('/');
+    await expect(page.getByTestId('home-message')).toBeVisible();
+
+    await expect(page.getByLabel('Audio Player')).toBeVisible();
+    await expect(page.locator('[aria-label="Video Player"]')).toBeVisible();
+  });
+  
   // Test for basic navigation
   test.skip('should have clearly labeled sections for daily fire and featured video content', async ({ page }) => {
     // Verify that the dashboard includes clearly labeled sections for daily fire and featured video content

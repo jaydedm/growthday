@@ -1,24 +1,63 @@
-import { test, expect } from './fixtures-auth';
+import exp from 'constants';
+import { test, expect} from './fixtures-auth';
+import { ex } from '@vidstack/react/types/vidstack-react.js';
 
 test.describe('Side Bar Navigation', () => {
 
-  // Test for accessing main features
-  test.skip('should display all main features with icons and labels', async ({ page }) => {
-    // Ensure the side navigation bar displays all main features like Home, Journal, Life Scores, Plan, Challenges, Learn, and Community with their icons and labels
-  });
+// Define the navigation items and their expected URLs
+// Would we rather use a page object model?
+const navItems = [
+  { id: '#nav-home', name: 'Home', url: '/' },
+  { id: '#nav-journal', name: 'Journal', url: '/journal' },
+  { id: '#nav-life-scores', name: 'Life Scores', url: '/life-scores' },
+  { id: '#nav-plan', name: 'Plan', url: '/plans' },
+  { id: '#nav-challenges', name: 'Challenges', url: '/challenges' },
+  { id: '#nav-learn', name: 'Learn', url: '/learn' },
+  { id: '#nav-community', name: 'Community', url: '/community' },
+  { id: '#nav-feedback', name: 'Feedback', url: '/feedback' },
+  { id: '#nav-settings', name: 'Settings', url: '/settings' },
+  { id: '#nav-notifications', name: 'Notifications', url: '/notifications' },
+];
 
-  test.skip('should navigate to the correct section when clicking on each main feature', async ({ page }) => {
-    // Test that clicking on each main feature in the side navigation bar navigates to the correct section of the web app
-  });
+test.describe('Navigation visibility tests', () => {
+  for (const item of navItems) {
+    test(`should display and define ${item.name} in side navigation`, async ({ page }) => {
+      // Navigate to the home page
+      await page.goto('/');
+      
+      // Ensure the URL is correct
+      await page.waitForURL('/');
+      
+      // Wait for the navigation to be visible
+      await page.waitForSelector('[data-testid="left-nav"]');
+      
+      // Check the visibility and existence of the navigation item
+      await expect(page.locator(item.id)).toBeVisible();
+      await expect(page.getByRole('link', { name: item.name })).toBeDefined();
+    });
+  }
+});
 
-  // Test for accessing utility functions
-  test.skip('should display utility icons for Notifications, Settings, and Feedback at the bottom of the side navigation bar', async ({ page }) => {
-    // Check that utility icons for Notifications, Settings, and Feedback are visible at the bottom of the side navigation bar
-  });
-
-  test.skip('should open the corresponding panel or form when clicking on each utility icon', async ({ page }) => {
-    // Verify that clicking on each utility icon opens the corresponding panel or form
-  });
+test.describe('Navigation URL tests', () => {
+  for (const item of navItems) {
+    test(`should navigate to ${item.url} when ${item.name} is clicked`, async ({ page }) => {
+      // Navigate to the home page
+      await page.goto('/');
+      
+      // Ensure the URL is correct
+      await page.waitForURL('/');
+      
+      // Click on the navigation item
+      await page.click(item.id);
+      
+      // Wait for the URL to change to the expected URL
+      await page.waitForURL(item.url);
+      
+      // Assert that the URL contains the expected path
+      expect(page.url()).toContain(item.url);
+    });
+  }
+});
 
   // Test for responsive side navigation
   test.skip('should retain icons but hide labels as the browser window narrows', async ({ page }) => {

@@ -2,6 +2,14 @@ import { test, expect } from './fixtures-auth';
 
 test.describe('Planner 2.0', () => {
 
+  test('should load plan page', async ({ page }) => {
+    // Verify that the plan page loads successfully
+    await page.goto('/plans');
+    await page.waitForURL('/plans');
+    await expect(page.url()).toContain('/plans');
+    await expect(page.getByTestId('plan-title')).toBeDefined();
+  });
+  
   // Test for Creating a New Plan
   test.skip('should have "New Plan" feature accessible from the main navigation', async ({ page }) => {
     // Ensure the "New Plan" feature is accessible from the main navigation

@@ -2,6 +2,15 @@ import { test, expect } from './fixtures-auth';
 
 test.describe('Challenge', () => {
 
+  // Test for Viewing Challenge Page
+   test('should load challenge page', async ({ page }) => {
+    // Verify that the challenge page loads successfully
+    await page.goto('/challenges');
+    await page.waitForURL('/challenges');
+    await expect(page.url()).toContain('/challenges');
+    await expect(page.getByTestId('challenge-title')).toBeDefined();
+  });
+
   // Test for Joining a Challenge
   test.skip('should display available challenges on the challenge landing page', async ({ page }) => {
     // Verify that the challenge landing page displays available challenges

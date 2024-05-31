@@ -2,6 +2,18 @@ import { test, expect } from './fixtures-auth';
 
 test.describe('Life Score', () => {
 
+  // Test for Viewing Life Score Page
+  test('should load life score page', async ({ page }) => {
+    // Verify that the life score page loads successfully
+    await page.goto('/life-scores');
+    await page.waitForURL('/life-scores');
+    await expect(page.url()).toContain('/life-scores');
+    await expect(page.getByTestId('life-scores-title')).toBeDefined();
+    await expect(page.getByText('Daily HabitsPAST 30 DAYS0View')).toBeDefined();
+    await expect(page.getByText('Weekly ReviewPAST 60')).toBeDefined();
+    await expect(page.getByText('Monthly Whole Life HabitsPAST')).toBeDefined();
+  });
+
   // Test for Initial Daily Habits Life Score Submission during Onboarding
   test.skip('should guide new users to the onboarding process including Daily Life Score submission', async ({ page }) => {
     // Verify that new users are automatically guided to the onboarding process after sign-up, which includes the Daily Life Score submission
