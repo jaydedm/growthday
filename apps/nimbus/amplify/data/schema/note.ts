@@ -18,23 +18,23 @@ export const noteSchema = {
       index("entityId").sortKeys(["entityPosition"]),
     ])
     .authorization((allow) => [allow.owner()]),
-  // searchNotes: a
-  //   .query()
-  //   .arguments({
-  //     query: a.string(),
-  //     entityType: a.string().array(),
-  //     fields: a.string().array(),
-  //     sortFields: a.string().array(),
-  //     sortDirections: a.string().array(),
-  //     from: a.integer(),
-  //     size: a.integer(),
-  //   })
-  //   .returns(a.ref("Note").required().array().required())
-  //   .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-  //   .handler(
-  //     a.handler.custom({
-  //       dataSource: "NoteHttpDataSource",
-  //       entry: "../resolvers/search-notes.js",
-  //     }),
-  //   ),
+  searchNotes: a
+    .query()
+    .arguments({
+      query: a.string(),
+      entityType: a.string().array(),
+      fields: a.string().array(),
+      sortFields: a.string().array(),
+      sortDirections: a.string().array(),
+      from: a.integer(),
+      size: a.integer(),
+    })
+    .returns(a.ref("Note").required().array().required())
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: "NoteHttpDataSource",
+        entry: "../resolvers/search-notes.js",
+      }),
+    ),
 };

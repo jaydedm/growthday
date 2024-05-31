@@ -10,7 +10,7 @@ function getSearchParams(ctx) {
         {
           multi_match: {
             query,
-            fields: fields?.length ? fields : ["title", "description"],
+            fields: fields?.length ? fields : ["content"],
           },
         },
       ];
