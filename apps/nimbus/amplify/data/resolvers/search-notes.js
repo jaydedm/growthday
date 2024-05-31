@@ -21,7 +21,9 @@ function getSearchParams(ctx) {
 
   const getFilter = () => {
     const filter = [];
-    filter.push({ terms: { owner: [ctx.identity.sub] } });
+    filter.push({
+      terms: { owner: [ctx.identity.sub] },
+    });
     if (entityType) {
       filter.push({ terms: { entityType } });
     }
