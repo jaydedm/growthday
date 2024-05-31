@@ -22,7 +22,12 @@ function getSearchParams(ctx) {
   const getFilter = () => {
     const filter = [];
     filter.push({
-      terms: { owner: [ctx.identity.sub] },
+      terms: {
+        owner: [
+          ctx.identity.sub,
+          `${ctx.identity.sub}::${ctx.identity.username}`,
+        ],
+      },
     });
     if (journalType) {
       filter.push({ terms: { journalType } });
@@ -52,7 +57,7 @@ function getSearchParams(ctx) {
 }
 
 export function request(ctx) {
-  if (!ctx.identity || !ctx.identity.sub) {
+  if (!ctx.identity || !ctx.identity.sub || !ctx.identity.username) {
     return util.unauthorized();
   }
   const body = getSearchParams(ctx);
