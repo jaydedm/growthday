@@ -16,12 +16,16 @@ import CardActionArea from '@mui/material/CardActionArea';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
-import { SearchEntityItem } from '@/api/entities/types';
+import {
+  EntityItem,
+  ParentEntityItem,
+  SearchEntityItem,
+} from '@/api/entities/types';
 
 export type MediaCardProps = {
   direction?: 'row' | 'column';
   compact?: boolean;
-  entity: SearchEntityItem;
+  entity: SearchEntityItem | EntityItem;
   playbackPercentage?: number;
 };
 

@@ -1,5 +1,7 @@
 import { EntityType } from '@/__generated__/API';
 import { searchEntities } from '@/api/entities/search-server';
+import { keyBy } from 'lodash-es';
+import { listRecentlyPlayedWithEntities } from './api/recently-played/list-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
@@ -17,48 +19,32 @@ const replayVariables: SearchEntitiesFilterInput = {
 };
 
 export default async function LearnPage() {
-  // const queryClient = getServerQueryClient();
-  // const graphqlClient = getServerGraphqlClient();
-  // const authSession = await fetchAuthSessionServer();
-  // const isSignedIn = getIsSignedInServer();
-
-  const [courses, replays /* recentPlayed */] = await Promise.all([
+  const [courses, replays, recentPlayedWithEntities] = await Promise.all([
     searchEntities(courseVariables),
     searchEntities(replayVariables),
-    // isSignedIn
-    //   ? fetchGraphqlQuery(ListRecentPlayed, {
-    //       owner: authSession.userSub ?? '',
-    //       withEntity: true,
-    //       filter: {
-    //         recentPlayedChildrenRecentPlayedEntityId: {
-    //           attributeExists: false,
-    //         },
-    //         // or: [
-    //         //   { entityType: { eq: EntityType.REPLAY } },
-    //         //   { entityType: { eq: EntityType.COURSE } },
-    //         // ],
-    //       },
-    //     })
-    //   : undefined,
+    listRecentlyPlayedWithEntities(),
   ]);
 
-  // const recentPlayedEntities = recentPlayed?.listRecentPlayed?.items.map(
-  //   (item) => item?.entity
-  // ) as ListEntityData;
+  const playbackPercentageMap =
+    recentPlayedWithEntities.recentlyPlayed?.reduce<Record<string, number>>(
+      (prev, curr) => ({ ...prev, [curr.entityId]: curr.playbackPercentage }),
+      {}
+    ) ?? {};
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Stack spacing={4} direction="column">
           <Stack spacing={4} direction="column">
-            {/*<MediaCarousel*/}
-            {/*  title={*/}
-            {/*    <Trans id="learn.continueLearningTitle">*/}
-            {/*      Continue Learning*/}
-            {/*    </Trans>*/}
-            {/*  }*/}
-            {/*  items={recentPlayedEntities}*/}
-            {/*/>*/}
+            <MediaCarousel
+              title={
+                <Trans id="learn.continueLearningTitle">
+                  Continue Learning
+                </Trans>
+              }
+              items={recentPlayedWithEntities.entities}
+              playbackPercentageMap={playbackPercentageMap}
+            />
             <MediaCarousel
               data-testid="courses-carousel"
               path="/learn/courses"
