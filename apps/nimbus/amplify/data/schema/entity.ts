@@ -121,6 +121,32 @@ export const entitySchema = {
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
+  searchHitEntity: a.customType({
+    _index: a.string(),
+    _id: a.string(),
+    _score: a.float(),
+    _source: a.customType({
+      createdAt: a.datetime(),
+      images: a.ref("EntityImage").array(),
+      slugId: a.string(),
+      visibility: a.string(),
+      entityType: a.string(),
+      rootSlugId: a.string(),
+      description: a.string(),
+      title: a.string(),
+      parentId: a.string(),
+      order: a.integer(),
+      updatedAt: a.datetime(),
+      publishAt: a.datetime(),
+      validUntil: a.datetime(),
+    }),
+  }),
+  searchResults: a.customType({
+    took: a.integer(),
+    total: a.integer(),
+    hits: a.ref("searchHitEntity").array(),
+    suggest: a.string(),
+  }),
   searchEntities: a
     .query()
     .arguments({
@@ -138,6 +164,6 @@ export const entitySchema = {
       a.handler.custom({
         dataSource: "EntityHttpDataSource",
         entry: "../resolvers/search-entities.js",
-      }),
+      })
     ),
 };
