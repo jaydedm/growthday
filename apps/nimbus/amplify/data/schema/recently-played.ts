@@ -12,7 +12,7 @@ export const recentlyPlayedSchema = {
       playbackPercentage: a.float().required(),
       children: a.ref("RecentlyPlayedChild").array(),
       entityType: a.ref("EntityType").required(),
-      images: a.ref("EntityImage").required(),
+      images: a.ref("EntityImage").array().required(),
       entityId: a.id().required(),
       owner: a
         .string()
