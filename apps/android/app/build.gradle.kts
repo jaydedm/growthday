@@ -72,7 +72,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation("androidx.compose.runtime:runtime-livedata")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.1")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
@@ -87,7 +87,7 @@ dependencies {
     // Core deps
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.navigation:navigation-compose:$navVersion")
     implementation("androidx.media3:media3-exoplayer:1.3.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
@@ -95,11 +95,11 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.3.1")
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.0")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.1")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-    implementation("com.rudderstack.android.sdk:core:1.23.0")
+    implementation("com.rudderstack.android.sdk:core:1.23.1")
     implementation("com.github.statsig-io:android-sdk:4.31.0")
-    implementation("com.datadoghq:dd-sdk-android-rum:2.10.0")
+    implementation("com.datadoghq:dd-sdk-android-rum:2.10.1")
 
     // Unit test deps
     testImplementation("junit:junit:4.13.2")
