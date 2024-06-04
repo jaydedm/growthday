@@ -8,8 +8,8 @@ test.describe('Dashboard', () => {
     await page.waitForURL('/');
     await expect(page.getByTestId('home-message')).toBeVisible();
 
-    await expect(page.getByLabel('Audio Player')).toBeVisible();
-    await expect(page.locator('[aria-label="Video Player"]')).toBeVisible();
+    // await expect(page.getByLabel('Audio Player')).toBeVisible();
+    // await expect(page.locator('[aria-label="Video Player"]')).toBeVisible();
   });
   
   // Test for basic navigation

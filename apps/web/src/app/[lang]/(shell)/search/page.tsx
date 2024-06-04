@@ -11,8 +11,7 @@ export default async function SearchPage(
   props: PageProps & { searchParams?: { query?: string } }
 ) {
   const variables: SearchEntitiesFilterInput = {
-    query: props.searchParams?.query ?? '',
-    entityType: [EntityType.COURSE, EntityType.REPLAY],
+    query: props.searchParams?.query ?? ''
   };
   if (variables.query) {
     await searchEntities(variables);

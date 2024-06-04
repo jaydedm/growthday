@@ -1,32 +1,41 @@
+
+
 query SearchEntities(
-  $query: String
-  $entityType: [String]
-  $size: Int
-  $fields: [String]
-  $from: Int
-  $sortDirections: [String]
-  $sortFields: [String]
+  $query: String!
+  $pageSize: Int
+  $pageStart: Int
+  $enableSuggestions: Boolean
 ) {
   searchEntities(
-    query: $query
-    entityType: $entityType
-    size: $size
-    fields: $fields
-    from: $from
-    sortDirections: $sortDirections
-    sortFields: $sortFields
+    query: $query, 
+    pageStart: $pageStart, 
+    pageSize: $pageSize, 
+    enableSuggestions: $enableSuggestions
   ) {
-    slugId
-    entityType
-    title
-    description
-    order
-    publishAt
-    images {
-      height
-      width
-      imageType
-      url
+    took
+    total
+    suggest
+    hits {
+      _source {
+        createdAt
+        description
+        entityType
+        order
+        parentId
+        publishAt
+        rootSlugId
+        slugId
+        title
+        updatedAt
+        validUntil
+        visibility
+        images {
+          height
+          imageType
+          url
+          width
+        }
+      }
     }
   }
 }

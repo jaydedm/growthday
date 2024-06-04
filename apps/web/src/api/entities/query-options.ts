@@ -2,32 +2,27 @@ import { QueryKey } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
 
 export type SearchEntitiesFilterInput = {
-  query?: string;
-  entityType?: EntityType[];
-  sortFields?: string[];
-  sortDirections?: string[];
-  size?: number;
+  query: string;
+  pageSize?: number;
+  pageStart?: number;
+  enableSuggestions?: boolean;
 };
 
 export function searchEntitiesVariables({
   query,
-  entityType,
-  size,
-  sortDirections,
-  sortFields,
-}: SearchEntitiesFilterInput = {}) {
+  pageSize,
+  pageStart,
+  enableSuggestions,
+}: SearchEntitiesFilterInput) {
   return {
-    size: size || 50,
-    sortFields: sortFields || ['order'],
-    sortDirections: sortDirections || ['ASC'],
-    ...(query ? { query } : {}),
-    ...(entityType?.length ? { entityType } : {}),
+    query,
+    pageSize: pageSize || 50,
+    pageStart: pageStart || 0,
+    enableSuggestions: enableSuggestions || true
   };
 }
 
-export function searchEntitiesQueryKey(
-  variablesInput: SearchEntitiesFilterInput = {}
-) {
+export function searchEntitiesQueryKey(variablesInput: SearchEntitiesFilterInput) {
   return [
     'SearchEntities',
     searchEntitiesVariables(variablesInput),

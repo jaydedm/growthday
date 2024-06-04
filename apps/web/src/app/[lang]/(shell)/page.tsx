@@ -20,50 +20,46 @@ import compact from 'lodash-es/compact';
 import { DailyFire } from './components/home/daily-fire';
 import { FeaturedVideo } from './components/home/featured-video';
 
-function createVariables(
-  endOfDayTime: string,
-  entityType: EntityType[]
-): SearchEntitiesFilterInput {
-  return {
-    entityType,
-    sortFields: ['publishAt'],
-  };
-}
-
 export default async function Home() {
   const queryClient = getServerQueryClient();
-  const graphqlClient = getServerGraphqlClient();
   const user = getIsSignedInServer() ? await fetchUserAttributesServer() : null;
+  
+  /* After doing breaking changes to migrate Daily Fire and Featured Video
+  to by their own calls to listEntityByType custom query,
+  the logic below needs to be rewritten to pull daily fire 
+  and featured video. Leaving the legacy fetch below for 
+  easy reference */ 
 
-  const timezone = user?.zoneinfo ?? 'UTC';
-  const endOfDayTime = dayjs().tz(timezone).endOf('d').toISOString();
-  const filterInput: SearchEntitiesFilterInput = {
-    entityType: [EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO],
-    sortFields: ['publishAt'],
-  };
+  // const timezone = user?.zoneinfo ?? 'UTC';
+  // const endOfDayTime = dayjs().tz(timezone).endOf('d').toISOString();
+  // const filterInput: SearchEntitiesFilterInput = {
+  //   entityType: [EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO],
+  //   sortFields: ['publishAt'],
+  // };
 
-  const entities = await searchEntities(filterInput);
+  
+  // const entities = await searchEntities(filterInput);
   // TODO: move this to search entity query as a filter type
-  const filteredEntities = entities.filter(
-    (entity) => entity.publishAt && entity.publishAt <= endOfDayTime
-  );
+  // const filteredEntities = entities.filter(
+  //   (entity) => entity.publishAt && entity.publishAt <= endOfDayTime
+  // );
 
-  const dailyFireSlugId = filteredEntities.find(
-    (entity) => entity.entityType === EntityType.DAILYFIRE
-  )?.slugId;
+  // const dailyFireSlugId = filteredEntities.find(
+  //   (entity) => entity.entityType === EntityType.DAILYFIRE
+  // )?.slugId;
 
-  const featuredVideoSlugId = filteredEntities.find(
-    (entity) => entity.entityType === EntityType.FEATURED_VIDEO
-  )?.slugId;
+  // const featuredVideoSlugId = filteredEntities.find(
+  //   (entity) => entity.entityType === EntityType.FEATURED_VIDEO
+  // )?.slugId;
 
-  const [dailyfire, featuredVideo] = await Promise.all([
-    dailyFireSlugId ? getEntity({ slugId: dailyFireSlugId }) : undefined,
-    featuredVideoSlugId
-      ? getEntity({ slugId: featuredVideoSlugId })
-      : undefined,
-  ]);
+  // const [dailyfire, featuredVideo] = await Promise.all([
+  //   dailyFireSlugId ? getEntity({ slugId: dailyFireSlugId }) : undefined,
+  //   featuredVideoSlugId
+  //     ? getEntity({ slugId: featuredVideoSlugId })
+  //     : undefined,
+  // ]);
 
-  const todoCount = compact([featuredVideo, dailyfire]).length;
+  // const todoCount = compact([featuredVideo, dailyfire]).length;
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -79,12 +75,13 @@ export default async function Home() {
             >
               <Trans id="home.message">Your day of growth</Trans>
             </Typography>
-            <FireIcon>{todoCount}</FireIcon>
+            <FireIcon>{0}</FireIcon>
           </Stack>
         </Stack>
         <Timeline>
-          {dailyfire && <DailyFire entity={dailyfire} />}
-          {featuredVideo && <FeaturedVideo entity={featuredVideo} />}
+          {/* Commenting this out until DF and FV are pulled from custom query resolvers... */}
+          {/* {dailyfire && <DailyFire entity={dailyfire} />} */}
+          {/* {featuredVideo && <FeaturedVideo entity={featuredVideo} />} */}
         </Timeline>
       </PageLayout>
     </HydrationBoundary>

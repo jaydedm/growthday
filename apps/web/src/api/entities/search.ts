@@ -13,7 +13,7 @@ import {
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-export function useSearchEntities(filterInput: SearchEntitiesFilterInput = {}) {
+export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
   const queryKey = searchEntitiesQueryKey(filterInput);
   const listOptions = searchEntitiesVariables(filterInput);
   const graphqlClient = useGraphqlClient();
@@ -42,14 +42,14 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput = {}) {
 
       return {
         entities: compact(data.searchEntities) as SearchEntityItem[],
-        pageParam: pageParam + listOptions.size,
+        pageParam: pageParam + listOptions.pageSize,
       };
     },
     select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.entities)),
 
     getNextPageParam: (lastPage) =>
-      (lastPage.entities ?? []).length === listOptions.size
+      (lastPage.entities ?? []).length === listOptions.pageSize
         ? lastPage.pageParam
         : undefined,
   });

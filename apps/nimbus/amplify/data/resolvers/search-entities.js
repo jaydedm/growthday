@@ -1,54 +1,77 @@
 import { util } from "@aws-appsync/utils";
 
+/**
+ * Generates the search parameters for an AWS AppSync request based on the
+ * context arguments.
+ *
+ * @param {object} ctx - The context object provided by AWS AppSync.
+ * @param {object} ctx.arguments - The arguments passed to the function.
+ * @param {string} ctx.arguments.query - The query string for the search.
+ * @param {number} [ctx.arguments.pageSize] - The number of search results to return.
+ * @param {number} [ctx.arguments.pageStart] - The starting index of search results.
+ * @param {boolean} [ctx.arguments.enableSuggestions] - Flag to enable spell check suggestions.
+ * @returns {object} The search parameters including query and optional suggestion configuration.
+ */
 function getSearchParams(ctx) {
-  const { query, size, fields, sortDirections, from, sortFields, entityType } =
+  const { query, pageSize, pageStart, enableSuggestions } =
     ctx.arguments || {};
 
-  const getQuery = () => {
-    if (query) {
-      return [
+  /**
+   * Constructs the Elasticsearch query.
+   *
+   * @returns {object} The query object.
+   */
+  const getQuery = () => ({
+    bool: {
+      must: {
+        query_string: {
+          query: query,
+        },
+      },
+      filter: [
         {
-          multi_match: {
-            query,
-            fields: fields?.length ? fields : ["title", "description"],
+          terms: {
+            entityType: ["COURSE", "COURSE_LESSON", "REPLAY"],
           },
         },
-      ];
-    }
+        {
+          terms: {
+            visibility: ["PUBLIC"],
+          },
+        },
+      ],
+    },
+  });
 
-    return [{ match_all: {} }];
-  };
-
-  const getFilter = () => {
-    const filter = [];
-    filter.push({ terms: { visibility: ["PUBLIC"] } });
-    if (entityType) {
-      filter.push({ terms: { entityType } });
-    }
-    return filter;
-  };
-
-  return {
-    ...(size ? { size } : {}),
-    ...(from ? { from } : {}),
-    query: {
-      bool: {
-        must: getQuery(),
-        filter: getFilter(),
+  /**
+   * Constructs the Elasticsearch suggestion configuration.
+   *
+   * @returns {object} The suggestion object.
+   */
+  const getSuggest = () => ({
+    "spell-check": {
+      text: query,
+      term: {
+        field: "description",
       },
     },
-    ...(sortFields?.length
-      ? {
-          sort: sortFields.map((sortField, index) => ({
-            [sortField]: {
-              order: sortDirections?.[index] || "ASC",
-            },
-          })),
-        }
-      : {}),
+  });
+
+  // Combine query, optional suggestions, and pagination parameters
+  return {
+    ...(pageSize && { size: pageSize }),
+    ...(pageStart && { from: pageStart }),
+    query: getQuery(),
+    ...(enableSuggestions && { suggest: getSuggest() }),
   };
 }
 
+/**
+ * Generates the request object for an AWS AppSync Elasticsearch request.
+ *
+ * @param {object} ctx - The context object provided by AWS AppSync.
+ * @returns {object} The request object containing method, resourcePath, and parameters.
+ */
 export function request(ctx) {
   const body = getSearchParams(ctx);
 
@@ -64,13 +87,36 @@ export function request(ctx) {
   };
 }
 
+/**
+ * Processes the response from the AWS AppSync Elasticsearch request.
+ *
+ * @param {object} ctx - The context object provided by AWS AppSync.
+ * @returns {object} The processed response or error.
+ */
 export function response(ctx) {
   if (ctx.error) {
     return util.error(ctx.error.message, ctx.error.type);
   }
+
   if (ctx.result.statusCode === 200) {
     const body = JSON.parse(ctx.result.body);
-    return body.hits.hits.map((hit) => hit._source);
+    const spellCheckSuggestions = body.suggest?.["spell-check"];
+    let suggestionText = null;
+
+    // Extract a suggestion if available
+    if (
+      spellCheckSuggestions?.length > 0 &&
+      spellCheckSuggestions[0].options.length > 0
+    ) {
+      suggestionText = spellCheckSuggestions[0].options[0].text;
+    }
+
+    return {
+      took: body.took,
+      total: body.hits.total.value,
+      hits: body.hits.hits,
+      suggest: suggestionText,
+    };
   } else {
     return util.appendError(ctx.result.body, "ctx.result.statusCode");
   }

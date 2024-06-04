@@ -13,7 +13,7 @@ import {
 } from './query-options';
 
 export async function searchEntities(
-  filterInput: SearchEntitiesFilterInput = {}
+  filterInput: SearchEntitiesFilterInput
 ) {
   const queryKey = searchEntitiesQueryKey(filterInput);
   const listOptions = searchEntitiesVariables(filterInput);
@@ -45,7 +45,7 @@ export async function searchEntities(
 
       return {
         entities: compact(data.searchEntities) as SearchEntityItem[],
-        pageParam: pageParam + listOptions.size,
+        pageParam: pageParam + listOptions.pageSize,
       };
     },
   });

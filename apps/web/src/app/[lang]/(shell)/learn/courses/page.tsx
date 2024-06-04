@@ -6,17 +6,17 @@ import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { MediaLayout } from '../components/media-layout';
 
-const variables: SearchEntitiesFilterInput = {
-  entityType: [EntityType.COURSE],
-};
+// const variables: SearchEntitiesFilterInput = {
+//   entityType: [EntityType.COURSE],
+// };
 
 export default async function CoursesPage() {
-  await searchEntities(variables);
+  // await searchEntities(variables);
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <MediaLayout
         title={<Trans id="learn.coursesTitle">Courses</Trans>}
-        variables={variables}
+        variables={{ query: "temp" }}
         emptyState={{
           title: <Trans id="courses.emptyStateTitle">No courses found</Trans>,
           subtitle: (

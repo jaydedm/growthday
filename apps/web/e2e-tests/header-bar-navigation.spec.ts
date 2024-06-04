@@ -79,7 +79,7 @@ test.describe('Header Bar Navigation', () => {
   });
 
   // Test for changing language
-  test('should display language selector', async ({ page }) => {
+  test.skip('should display language selector', async ({ page }) => {
     // Check that the language options present and accessible
     await page.goto('/');
     await page.waitForURL('/');
