@@ -41,7 +41,7 @@ export const journalSchema = {
       size: a.integer(),
     })
     .returns(a.ref("Journal").required().array().required())
-    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .authorization((allow) => [allow.authenticated()])
     .handler(
       a.handler.custom({
         dataSource: "JournalHttpDataSource",

@@ -30,7 +30,7 @@ export const noteSchema = {
       size: a.integer(),
     })
     .returns(a.ref("Note").required().array().required())
-    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .authorization((allow) => [allow.authenticated()])
     .handler(
       a.handler.custom({
         dataSource: "NoteHttpDataSource",
