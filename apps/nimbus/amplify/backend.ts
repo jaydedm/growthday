@@ -1,4 +1,3 @@
-import "dotenv/config";
 import { defineBackend } from "@aws-amplify/backend";
 import { overrideAuthResources } from "./auth/overrides";
 import { auth } from "./auth/resource";

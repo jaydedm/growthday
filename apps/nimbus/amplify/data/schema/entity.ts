@@ -1,5 +1,4 @@
 import { a } from "@aws-amplify/backend";
-import { Visibility } from "aws-cdk-lib/aws-appsync";
 
 export const entitySchema = {
   EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
@@ -57,9 +56,7 @@ export const entitySchema = {
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ])
-    .secondaryIndexes((index) => [
-      index("entityType").sortKeys(["publishAt"]),
-    ]),
+    .secondaryIndexes((index) => [index("entityType").sortKeys(["publishAt"])]),
   EntityRelations: a
     .model({
       childId: a.id().required(),
@@ -178,6 +175,6 @@ export const entitySchema = {
       a.handler.custom({
         dataSource: "EntityHttpDataSource",
         entry: "../resolvers/search-entities.js",
-      })
+      }),
     ),
 };
