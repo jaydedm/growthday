@@ -1,8 +1,5 @@
 import { I18n, setupI18n } from '@lingui/core';
-import {
-  getI18nContextInternal,
-  setI18nContextInternal,
-} from './i18n-server-context-internal';
+import { getI18n, setI18n } from '@lingui/react/server';
 import { loadCatalog } from './load-catalog';
 import { I18nSetupData } from '../types';
 import { cache } from 'react';
@@ -13,8 +10,8 @@ export const getI18nServer = cache(async (locale: string) => {
     locale,
     messages: { [locale]: catalog },
   });
-  if (!getI18nContextInternal()) {
-    setI18nContextInternal(i18n);
+  if (!getI18n()) {
+    setI18n(i18n);
   }
   return i18n;
 });
