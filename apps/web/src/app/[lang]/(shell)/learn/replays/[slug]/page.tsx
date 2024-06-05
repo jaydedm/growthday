@@ -1,4 +1,4 @@
-import { getEntity } from '@/api/entities/get';
+import { getEntity } from '@/api/entities/get-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';

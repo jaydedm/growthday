@@ -1,6 +1,4 @@
-'use client';
-
-import { EntityItem, SearchEntityItem } from '@/api/entities/types';
+import { ListEntityItem } from '@/api/entities/types';
 import { Carousel } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -13,16 +11,10 @@ import { MediaCard } from './media-card';
 export type MediaCarouselProps = {
   title: ReactElement;
   path?: string;
-  items?: (SearchEntityItem | EntityItem)[];
-  playbackPercentageMap?: Record<string, number>;
+  items?: ListEntityItem[];
 };
 
-export function MediaCarousel({
-  title,
-  items,
-  path,
-  playbackPercentageMap,
-}: MediaCarouselProps) {
+export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
   if (!items?.length) {
     return null;
   }
@@ -42,17 +34,11 @@ export function MediaCarousel({
         </Link>
       )}
       <Carousel>
-        {items.map((item) => {
-          return (
-            <Box key={item.slugId} p={1}>
-              <MediaCard
-                compact
-                entity={item}
-                playbackPercentage={playbackPercentageMap?.[item.slugId]}
-              />
-            </Box>
-          );
-        })}
+        {items.map((item) => (
+          <Box key={item.slugId} p={1}>
+            <MediaCard entity={item} />
+          </Box>
+        ))}
       </Carousel>
     </Stack>
   );

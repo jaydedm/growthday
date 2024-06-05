@@ -1,128 +1,60 @@
-'use client';
-
-import markdownToTxt from 'markdown-to-txt';
-import { linearProgressClasses, Theme, useMediaQuery } from '@mui/material';
-import Stack from '@mui/material/Stack';
-import { alpha, styled } from '@mui/material/styles';
-import LinearProgress from '@mui/material/LinearProgress';
-import { getMediaPath } from '../utils/get-media-path';
-import { AspectRatio } from '@/components/aspect-ratio';
+import { EntityImageType } from '@/__generated__/API';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
-import { Trans } from '@lingui/macro';
-import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
-import Button from '@mui/material/Button';
+import { findEntityImages } from '@/utils/find-entity';
+import { getEntityPath } from '@/utils/get-entity-path';
+import { AspectRatio } from '@/components/aspect-ratio';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
 import Image from 'next/image';
-import {
-  EntityItem,
-  ParentEntityItem,
-  SearchEntityItem,
-} from '@/api/entities/types';
+import { ListEntityItem } from '@/api/entities/types';
 
 export type MediaCardProps = {
-  direction?: 'row' | 'column';
-  compact?: boolean;
-  entity: SearchEntityItem | EntityItem;
-  playbackPercentage?: number;
+  entity: ListEntityItem;
 };
 
-const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
-  position: 'absolute',
-  left: 4,
-  bottom: 2,
-  right: 4,
-  zIndex: 1,
-  borderRadius: 8,
-  height: 3,
-  [`&.${linearProgressClasses.root}`]: {
-    backgroundColor: alpha(theme.palette.common.white, 0.5),
-  },
-  [`& .${linearProgressClasses.bar}`]: {
-    backgroundColor: theme.palette.common.white,
-  },
-}));
-
-export function MediaCard({
-  compact,
-  entity,
-  direction: propDirection,
-  playbackPercentage = 0,
-}: MediaCardProps) {
-  const isMobileView = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('md')
-  );
-
+export function MediaCard({ entity }: MediaCardProps) {
   const mediaImage = Array.isArray(entity.images)
-    ? entity.images[0]
+    ? findEntityImages(
+        entity,
+        EntityImageType.TITLE,
+        EntityImageType.BACKGROUND,
+        EntityImageType.THUMBNAIL,
+        EntityImageType.LANDSCAPE,
+        EntityImageType.PORTRAIT
+      )[0] || entity.images[0]
     : undefined;
-  const href = entity ? getMediaPath(entity) : undefined;
 
-  const direction = (isMobileView ? 'column' : propDirection) || 'column';
+  const href = entity ? getEntityPath(entity) : undefined;
 
   return (
     <Card>
       <CardActionArea disabled={!entity} href={href ?? ''}>
-        <Stack spacing={0} direction={direction}>
-          {mediaImage && (
-            <AspectRatio
+        <AspectRatio sx={{ flexShrink: 0 }}>
+          {mediaImage ? (
+            <Image
+              fill
+              style={{ objectFit: 'contain' }}
+              src={mediaImage.url}
+              alt={entity.title}
+            />
+          ) : (
+            <TypographyEllipsis
+              variant="h6"
+              rows={3}
               sx={{
-                width: direction === 'row' ? 296 : undefined,
-                flexShrink: 0,
+                fontWeight: 'medium',
+                textAlign: 'center',
+                minWidth: 'calc(100% - 32px)',
+                position: 'absolute',
+                left: '50%',
+                top: '50%',
+                transform: 'translate(-50%, -50%)',
               }}
             >
-              <Image
-                fill
-                style={{ objectFit: 'contain' }}
-                src={mediaImage.url}
-                alt={entity.title}
-              />
-              {playbackPercentage > 0 && (
-                <StyledLinearProgress
-                  variant="determinate"
-                  value={playbackPercentage}
-                />
-              )}
-            </AspectRatio>
+              {entity.title}
+            </TypographyEllipsis>
           )}
-          {(!compact || direction === 'row') && (
-            <Stack flex={1} spacing={0} direction="column">
-              <CardContent
-                sx={{ minHeight: direction === 'row' ? 120 : 132, pb: 0.5 }}
-              >
-                <TypographyEllipsis
-                  rows={direction === 'row' ? 1 : 2}
-                  gutterBottom
-                  variant="h6"
-                >
-                  {entity?.title}
-                </TypographyEllipsis>
-                <TypographyEllipsis
-                  rows={direction === 'row' ? 3 : 2}
-                  variant="body2"
-                  color="text.secondary"
-                >
-                  {markdownToTxt(entity?.description ?? '')}
-                </TypographyEllipsis>
-              </CardContent>
-              <CardActions>
-                <Button
-                  startIcon={<PlayCircleRoundedIcon />}
-                  size="small"
-                  variant="text"
-                >
-                  {playbackPercentage > 0 ? (
-                    <Trans id="learn.resume">Resume</Trans>
-                  ) : (
-                    <Trans id="learn.play">Play</Trans>
-                  )}
-                </Button>
-              </CardActions>
-            </Stack>
-          )}
-        </Stack>
+        </AspectRatio>
       </CardActionArea>
     </Card>
   );

@@ -1,5 +1,9 @@
-import { QueryKey } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
+import {
+  ModelSortDirection,
+  StringFilter,
+} from '@aws-amplify/data-schema/runtime';
+import { QueryKey } from '@tanstack/react-query';
 
 export type SearchEntitiesFilterInput = {
   query: string;
@@ -16,17 +20,40 @@ export function searchEntitiesVariables({
 }: SearchEntitiesFilterInput) {
   return {
     query,
-    pageSize: pageSize || 50,
+    pageSize: pageSize || 48,
     pageStart: pageStart || 0,
-    enableSuggestions: enableSuggestions || true
+    enableSuggestions: enableSuggestions || true,
   };
 }
 
-export function searchEntitiesQueryKey(variablesInput: SearchEntitiesFilterInput) {
+export function searchEntitiesQueryKey(
+  variablesInput: SearchEntitiesFilterInput
+) {
   return [
     'SearchEntities',
     searchEntitiesVariables(variablesInput),
   ] as QueryKey;
+}
+
+export type ListEntitiesFilterInput = {
+  limit?: number;
+  entityType: EntityType;
+  publishAt?: StringFilter;
+  sortDirection?: ModelSortDirection;
+};
+
+export function listEntitiesVariables({
+  limit,
+  ...rest
+}: ListEntitiesFilterInput) {
+  return {
+    ...rest,
+    limit: limit || 48,
+  };
+}
+
+export function listEntitiesQueryKey(filterInput: ListEntitiesFilterInput) {
+  return ['ListEntities', listEntitiesVariables(filterInput)] as QueryKey;
 }
 
 export type GetEntityFilterInput = {

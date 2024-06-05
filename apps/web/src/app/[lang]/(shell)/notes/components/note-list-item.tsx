@@ -1,11 +1,12 @@
 'use client';
+import { getEntityPath } from '@/utils/get-entity-path';
 import { useState, useRef, useEffect, MouseEvent, LegacyRef } from 'react';
 import { MDXEditorMethods } from '@mdxeditor/editor';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import * as changeCase from 'change-case';
+import capitalize from 'lodash-es/capitalize';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
@@ -24,8 +25,6 @@ import { useDebounceCallback } from 'usehooks-ts';
 import { NoteEditor } from '../../learn/components/note-editor';
 import { Markdown } from '@/components/markdown';
 import sanitize from 'sanitize-html';
-import { getEntity } from '@/api/entities/get';
-import { EntityItem } from '@/api/entities/types';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { NoteItem } from '../types';
 
@@ -64,35 +63,32 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
     await updateNote({
       ...note,
       pinned: note.pinned === false ? true : false,
-      owner: note.owner!
+      owner: note.owner!,
     });
   };
 
-  const handleChange = useDebounceCallback(
-    async (content) => {
-      try {
-        await updateNote({
-          ...note,
-          content,
-          owner: note.owner!
-        });
-      } catch (e) {
-        console.log('update error: ', e);
-      }
-    },
-    1000
-  );
-
-  const { data: entity, isLoading: entityLoading } = useGetEntity({ slugId: note.entityId });
-
-  const image = entity && (entity?.images as any).length ? (entity?.images as any)[0] : null;
-
-  const getUrl = () => {
-    if (entity?.rootSlugId) {
-      return `/learn/courses/${entity.rootSlugId}/${entity.slugId}`;
+  const handleChange = useDebounceCallback(async (content) => {
+    try {
+      await updateNote({
+        ...note,
+        content,
+        owner: note.owner!,
+      });
+    } catch (e) {
+      console.log('update error: ', e);
     }
-    return `/learn/replays/${entity?.slugId}`;
-  }
+  }, 1000);
+
+  const { data: entity, isLoading: entityLoading } = useGetEntity({
+    slugId: note.entityId,
+  });
+
+  const image =
+    entity && (entity?.images as any).length
+      ? (entity?.images as any)[0]
+      : null;
+
+  const getUrl = () => getEntityPath(entity);
 
   const noteEntityType = (entityType: EntityType) => {
     let translated;
@@ -118,7 +114,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
       default:
         translated = '';
     }
-    return changeCase.capitalCase(translated).toUpperCase();
+    return capitalize(translated).toUpperCase();
   };
 
   useEffect(() => () => handleChange.flush(), [handleChange]);
@@ -203,8 +199,14 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
           />
         </Box>
       ) : (
-        <Box data-testid="note-preview-container" sx={{ mt: 1, p: 2, borderLeft: '5px solid', borderColor: 'divider' }}  onClick={() => onClick()}>
-          <Markdown sx={{ minHeight: '50px' }}>{sanitize(note.content)}</Markdown>
+        <Box
+          data-testid="note-preview-container"
+          sx={{ mt: 1, p: 2, borderLeft: '5px solid', borderColor: 'divider' }}
+          onClick={() => onClick()}
+        >
+          <Markdown sx={{ minHeight: '50px' }}>
+            {sanitize(note.content)}
+          </Markdown>
         </Box>
       )}
 
@@ -231,7 +233,6 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
           <Trans id="note-editor.delete">Delete</Trans>
         </MenuItem>
       </Menu>
-
     </Box>
   );
 }

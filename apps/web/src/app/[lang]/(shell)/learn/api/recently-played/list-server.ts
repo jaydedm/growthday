@@ -2,7 +2,7 @@
 
 import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import { getEntity } from '@/api/entities/get';
+import { getEntity } from '@/api/entities/get-server';
 import { EntityItem } from '@/api/entities/types';
 import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';

@@ -11,6 +11,7 @@ export const parentEntitySelectionSet = [
   'title',
   'description',
   'order',
+  'rootSlugId',
   'images.*',
   'shareContent.*',
 
@@ -68,24 +69,30 @@ export const entitySelectionSet = [
   'assets.title',
   'assets.assetType.*',
 ] as const;
+
 export type EntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof entitySelectionSet>,
   'images' | 'shareContent.images'
 >;
 
-// Search entity selection set and types is used mostly for listing entity items through search query
-// We shall be avoiding any calls to assets or children or any connections to make this performant
-export const searchEntitySelectionSet = [
+// List selection set and types is used for listing entity cards
+export const listEntitySelectionSet = [
   'slugId',
   'entityType',
   'title',
-  'description',
   'order',
-  'publishAt',
+  'rootSlugId',
   'images.*',
 ] as const;
-// SelectionSet generates incorrect types for custom array fields. thereby it needs to be overwritten to array type
-export type SearchEntityItem = OverridePathToArray<
-  SelectionSet<Schema['Entity']['type'], typeof searchEntitySelectionSet>,
+export type ListEntityItem = OverridePathToArray<
+  SelectionSet<Schema['Entity']['type'], typeof listEntitySelectionSet>,
   'images'
+>;
+
+export type SearchEntityItem = NonNullable<
+  NonNullable<
+    NonNullable<
+      NonNullable<Schema['searchEntities']['returnType']>['hits']
+    >[number]
+  >['_source']
 >;

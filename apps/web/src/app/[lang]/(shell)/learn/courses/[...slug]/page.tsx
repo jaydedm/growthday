@@ -1,5 +1,5 @@
 import { EntityType } from '@/__generated__/API';
-import { getParentEntity } from '@/api/entities/get';
+import { getParentEntity } from '@/api/entities/get-server';
 
 import { EntityItem } from '@/api/entities/types';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';

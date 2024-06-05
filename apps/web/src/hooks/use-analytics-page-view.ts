@@ -1,11 +1,11 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { capitalCase } from 'change-case';
+import capitalize from 'lodash-es/capitalize';
 
 export function useAnalyticsPageView() {
   const pathname = usePathname();
   useEffect(() => {
-    const category = pathname === '/' ? 'Home' : capitalCase(pathname);
+    const category = pathname === '/' ? 'Home' : capitalize(pathname);
     analytics.page(category);
   }, [pathname]);
 }

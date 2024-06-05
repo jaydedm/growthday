@@ -1,8 +1,6 @@
 'use client';
 
-import SearchEntitiesQuery from './search-entities.graphql';
 import { SearchEntityItem } from './types';
-import { GraphQLResult } from '@aws-amplify/api-graphql';
 import compact from 'lodash-es/compact';
 import {
   searchEntitiesVariables,
@@ -22,26 +20,19 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
     initialPageParam: 0,
     queryKey,
     queryFn: async ({ pageParam = 0 }) => {
-      // const { data: entities, errors } =
-      //   await graphqlClient.queries.searchEntities({
-      //     ...listOptions,
-      //     from: pageParam,
-      //   });
-      // TODO: Switch back to searchEntities query when selectionSet with custom queries is available in aws sdk
-      const { data, errors } = (await graphqlClient.graphql({
-        query: SearchEntitiesQuery,
-        variables: {
-          ...listOptions,
-          from: pageParam,
-        },
-      })) as GraphQLResult<{ searchEntities: SearchEntityItem[] }>;
+      const { data, errors } = await graphqlClient.queries.searchEntities({
+        ...listOptions,
+        pageStart: pageParam,
+      });
 
       if (errors?.length) {
         throw errors;
       }
 
       return {
-        entities: compact(data.searchEntities) as SearchEntityItem[],
+        entities: compact(
+          data?.hits?.map((hit) => hit?._source)
+        ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
       };
     },

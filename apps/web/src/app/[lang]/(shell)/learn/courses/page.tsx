@@ -1,22 +1,20 @@
 import { EntityType } from '@/__generated__/API';
-import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
-import { searchEntities } from '@/api/entities/search-server';
+import { listEntities } from '@/api/entities/list-server';
+import { ListEntitiesFilterInput } from '@/api/entities/query-options';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { MediaLayout } from '../components/media-layout';
+import { MediaGridLayout } from '../components/media-grid-layout';
 
-// const variables: SearchEntitiesFilterInput = {
-//   entityType: [EntityType.COURSE],
-// };
+const variables: ListEntitiesFilterInput = { entityType: EntityType.COURSE };
 
 export default async function CoursesPage() {
-  // await searchEntities(variables);
+  await listEntities(variables);
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <MediaLayout
+      <MediaGridLayout
         title={<Trans id="learn.coursesTitle">Courses</Trans>}
-        variables={{ query: "temp" }}
+        variables={variables}
         emptyState={{
           title: <Trans id="courses.emptyStateTitle">No courses found</Trans>,
           subtitle: (

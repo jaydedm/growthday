@@ -1,7 +1,7 @@
 'use client';
 
-import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
-import { useSearchEntities } from '@/api/entities/search';
+import { useListEntities } from '@/api/entities/list';
+import { ListEntitiesFilterInput } from '@/api/entities/query-options';
 import { BackLink } from '@/components/back-link';
 import { Loading } from '@/components/loading';
 import { InfiniteLoader } from '@/components/infinite-loader';
@@ -13,30 +13,24 @@ import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import { MediaCard } from './media-card';
 import Grid from '@mui/material/Unstable_Grid2';
-import { SearchEntityItem } from '@/api/entities/types';
+import { ListEntityItem } from '@/api/entities/types';
 
-export type MediaListProps = {
-  defaultView?: 'list' | 'grid';
+export type MediaGridLayoutProps = {
   title: ReactNode;
-  variables: SearchEntitiesFilterInput;
+  variables: ListEntitiesFilterInput;
   emptyState?: {
     title: ReactNode;
     subtitle: ReactNode;
   };
 };
 
-export function MediaLayout({
+export function MediaGridLayout({
   title,
   emptyState,
-  defaultView,
   variables,
-}: MediaListProps) {
-  const view = defaultView ?? 'grid';
-
+}: MediaGridLayoutProps) {
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useSearchEntities(variables);
-
-  const direction = view === 'grid' ? 'column' : 'row';
+    useListEntities(variables);
 
   if (!isLoading && !data?.length) {
     if (emptyState) {
@@ -74,21 +68,11 @@ export function MediaLayout({
           {title}
         </Typography>
         <Grid container spacing={2}>
-          {data?.map((entity: SearchEntityItem) => {
-            return (
-              <Grid
-                key={entity.slugId}
-                xs={12}
-                {...(view === 'grid' && {
-                  sm: 6,
-                  md: 4,
-                  lg: 3,
-                })}
-              >
-                <MediaCard compact entity={entity} direction={direction} />
-              </Grid>
-            );
-          })}
+          {data?.map((entity: ListEntityItem) => (
+            <Grid key={entity.slugId} xs={12} sm={6} md={4} lg={3}>
+              <MediaCard entity={entity} />
+            </Grid>
+          ))}
         </Grid>
         <InfiniteLoader
           py={8}
