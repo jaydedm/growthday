@@ -138,7 +138,7 @@ export const entitySchema = {
       parentId: a.string(),
       order: a.integer(),
       updatedAt: a.datetime(),
-      publishAt: a.datetime(),
+      publishAt: a.date(),
       validUntil: a.datetime(),
     }),
   }),

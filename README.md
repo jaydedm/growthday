@@ -1,13 +1,5 @@
 # GrowthDay 3.0
 
-## CLI Dependencies
-
-### pnpm
-
-```
-npm i -g pnpm
-```
-
 ### AWS CLI
 
 ```
@@ -162,39 +154,4 @@ In code
 
 ```typescript
 const foo = process.env["FOO"];
-```
-
-### For `apps/backend` stack
-
-#### Secrets used
-
-```
-keycloak-url
-keycloak-realm
-keycloak-client-id
-keycloak-client-secret
-keycloak-admin-client-id
-keycloak-admin-client-secret
-```
-
-#### Env variables used
-
-```
-STRAPI_SYNC_LAMBDA_ROLE // keep it same as `apps/data-sync` stack
-```
-
-### For `apps/data-sync` stack
-
-#### Secrets used
-
-```
-appsync-app-id // from `apps/backend` stack
-appsync-endpoint // from `apps/backend` stack
-```
-
-
-#### Env variables used
-
-```
-STRAPI_SYNC_LAMBDA_ROLE // keep it same as `apps/backend` stack
 ```
