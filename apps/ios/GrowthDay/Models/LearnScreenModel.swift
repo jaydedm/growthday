@@ -18,11 +18,11 @@ import Amplify
     func fetchCoursesAndReplays() async {
         let response = await GrowthDayAPI.query(request: .getCoursesAndReplays())
         
-        if let courseResults = response?.courses {
+        if let courseResults = response?.courses.items {
             courses = courseResults
         }
         
-        if let replayResults = response?.replays {
+        if let replayResults = response?.replays.items {
             replays = replayResults
         }
     }
@@ -39,9 +39,4 @@ import Amplify
 
 struct RecentlyPlayedResponse: Codable {
     var items: [RecentlyPlayed]
-}
-
-struct LearnScreenResponse: Codable {
-    var courses: [Course]
-    var replays: [Replay]
 }
