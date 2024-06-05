@@ -121,6 +121,7 @@ export class ReplayHandler extends SyncHandler {
       order: entry.order || 0,
       description: toMarkdown(entry.description),
       entityType: "REPLAY",
+      publishAt: entry.publishedAt.slice(0, 10),
       visibility: entry.retired
         ? "PRIVATE"
         : entry.unlisted

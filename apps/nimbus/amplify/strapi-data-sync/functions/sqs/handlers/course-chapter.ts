@@ -47,6 +47,7 @@ export class CourseChapterHandler extends SyncHandler {
       description: toMarkdown(entry.description),
       entityType: "COURSE_CHAPTER",
       visibility: "PUBLIC",
+      publishAt: entry.publishedAt.slice(0, 10),
     };
   }
 }

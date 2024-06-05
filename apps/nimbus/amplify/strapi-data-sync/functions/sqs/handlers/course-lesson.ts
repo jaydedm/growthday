@@ -125,6 +125,7 @@ export class CourseLessonHandler extends SyncHandler {
       description: toMarkdown(entry.description),
       entityType: "COURSE_LESSON",
       visibility: "PUBLIC",
+      publishAt: entry.publishedAt.slice(0, 10),
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, "BACKGROUND")]

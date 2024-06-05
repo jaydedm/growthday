@@ -56,6 +56,9 @@ export const entitySchema = {
       allow.publicApiKey().to(["read"]),
       allow.authenticated().to(["read"]),
       allow.group("content"),
+    ])
+    .secondaryIndexes((index) => [
+      index("entityType").sortKeys(["publishAt"]),
     ]),
   EntityRelations: a
     .model({

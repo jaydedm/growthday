@@ -28,7 +28,6 @@ export class SyncHandler {
   }
 
   async fetch(primaryKey: string) {
-    try {
       console.log(`[${this.modelName} fetch] Fetching ID:`, primaryKey);
       const response = (
         await runGraphqlQuery(this.queryForGet, {
@@ -37,24 +36,15 @@ export class SyncHandler {
       )[`get${this.modelName}`];
       console.log(`[${this.modelName} fetch] Fetched:`, response);
       return response;
-    } catch (error) {
-      console.error(`[${this.modelName} fetch] Error fetching:`, error);
-      return undefined;
-    }
   }
 
   async list(filter: any) {
-    try {
       console.log(`[${this.modelName} list] Listing filters:`, filter);
       const response = (await runGraphqlQuery(this.queryForList, { filter }))[
         `list${pluralize(this.modelName)}`
       ]["items"];
       console.log(`[${this.modelName} list] Listed:`, response);
       return response;
-    } catch (error) {
-      console.error(`[${this.modelName} list] Error listing:`, error);
-      return undefined;
-    }
   }
 
   async delete(rawEntryInput: any, ignoreTransform?: boolean) {
@@ -72,7 +62,6 @@ export class SyncHandler {
       rawEntryInput,
       ignoreTransform,
     });
-    try {
       console.log(
         `[${this.modelName} delete] Deleting entry:`,
         transformedEntry,
@@ -104,10 +93,6 @@ export class SyncHandler {
         response,
       });
       return response;
-    } catch (error) {
-      console.error(`[${this.modelName} delete] Error deleting:`, error);
-      return undefined;
-    }
   }
 
   async update(
@@ -117,72 +102,62 @@ export class SyncHandler {
       transformedEntry,
     }: { existingEntry: any; transformedEntry: any },
   ) {
-    try {
-      console.log(
-        `[${this.modelName} update] Updating entry:`,
-        transformedEntry,
-      );
-      const response = (
-        await runGraphqlQuery(this.queryForUpdate, {
-          input: transformedEntry,
-        })
-      )[`update${this.modelName}`];
-      console.log(`[${this.modelName} update] Updated:`, response);
-      await this.processHasOneRelations("update", {
-        existingEntry,
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      await this.processHasManyRelations("update", {
-        existingEntry,
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      await this.processManyToManyRelations("update", {
-        existingEntry,
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      return response;
-    } catch (error) {
-      console.error(`[${this.modelName} update] Error updating:`, error);
-      return undefined;
-    }
+    console.log(
+      `[${this.modelName} update] Updating entry:`,
+      transformedEntry,
+    );
+    const response = (
+      await runGraphqlQuery(this.queryForUpdate, {
+        input: transformedEntry,
+      })
+    )[`update${this.modelName}`];
+    console.log(`[${this.modelName} update] Updated:`, response);
+    await this.processHasOneRelations("update", {
+      existingEntry,
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    await this.processHasManyRelations("update", {
+      existingEntry,
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    await this.processManyToManyRelations("update", {
+      existingEntry,
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    return response;
   }
 
   async create(rawEntry: any, { transformedEntry }: { transformedEntry: any }) {
-    try {
-      console.log(
-        `[${this.modelName} create] Creating entry:`,
-        transformedEntry,
-      );
-      const response = (
-        await runGraphqlQuery(this.queryForCreate, { input: transformedEntry })
-      )[`create${this.modelName}`];
-      console.log(`[${this.modelName} create] Created:`, response);
-      await this.processHasOneRelations("create", {
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      await this.processHasManyRelations("create", {
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      await this.processManyToManyRelations("create", {
-        rawEntry,
-        transformedEntry,
-        response,
-      });
-      return response;
-    } catch (error) {
-      console.error(`[${this.modelName} create] Error creating:`, error);
-      return undefined;
-    }
+    console.log(
+      `[${this.modelName} create] Creating entry:`,
+      transformedEntry,
+    );
+    const response = (
+      await runGraphqlQuery(this.queryForCreate, { input: transformedEntry })
+    )[`create${this.modelName}`];
+    console.log(`[${this.modelName} create] Created:`, response);
+    await this.processHasOneRelations("create", {
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    await this.processHasManyRelations("create", {
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    await this.processManyToManyRelations("create", {
+      rawEntry,
+      transformedEntry,
+      response,
+    });
+    return response;
   }
 
   async upsert(rawEntryInput: any, extraProps: any = {}) {
@@ -199,16 +174,10 @@ export class SyncHandler {
       rawEntryInput,
       extraProps,
     });
-    try {
-      return existingEntry
-        ? this.update(rawEntry, { existingEntry, transformedEntry })
-        : this.create(rawEntry, { transformedEntry });
-    } catch (error) {
-      console.error(
-        `[${this.modelName} upsert] failed to upsert entry: ${error}`,
-      );
-      return undefined;
-    }
+
+    return existingEntry
+      ? this.update(rawEntry, { existingEntry, transformedEntry })
+      : this.create(rawEntry, { transformedEntry });
   }
 
   async processHasOneRelations(
