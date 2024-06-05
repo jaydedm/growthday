@@ -28,7 +28,7 @@ export async function signUp(inputEmail?: string, inputPassword?: string) {
         userAttributes: {
           email,
           zoneinfo: 'America/New_York',
-          locale: 'en-US',
+          locale: 'en',
           'custom:uuid': uuidV4(),
         },
         validationData: {},

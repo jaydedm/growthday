@@ -21,17 +21,17 @@ describe('useChangeLocale', () => {
     window.location.search = '';
 
     const changeLocale = renderHook(() => useChangeLocale()).result.current;
-    changeLocale('fr-FR');
+    changeLocale('fr');
 
-    expect(mockReplace).toHaveBeenCalledWith('/fr-FR/current-page');
+    expect(mockReplace).toHaveBeenCalledWith('/fr/current-page');
   });
   it('should change locale using current pathname and search', () => {
     window.location.pathname = '/current-page';
     window.location.search = '?query=123';
 
     const changeLocale = renderHook(() => useChangeLocale()).result.current;
-    changeLocale('fr-FR');
+    changeLocale('fr');
 
-    expect(mockReplace).toHaveBeenCalledWith('/fr-FR/current-page?query=123');
+    expect(mockReplace).toHaveBeenCalledWith('/fr/current-page?query=123');
   });
 });

@@ -24,9 +24,9 @@ describe('getI18nServer', () => {
     (loadCatalog as jest.Mock).mockResolvedValue(mockCatalog);
     (getI18nContextInternal as jest.Mock).mockReturnValue(undefined);
 
-    const i18n = await getI18nServer('en-US');
+    const i18n = await getI18nServer('en');
 
-    expect(loadCatalog).toHaveBeenCalledWith('en-US');
+    expect(loadCatalog).toHaveBeenCalledWith('en');
     expect(setI18nContextInternal).toHaveBeenCalledWith(i18n);
     expect(i18n.messages).toEqual(mockCatalog);
   });
@@ -35,7 +35,7 @@ describe('getI18nServer', () => {
     const existingI18n = new I18n({});
     (getI18nContextInternal as jest.Mock).mockReturnValue(existingI18n);
 
-    await getI18nServer('en-US');
+    await getI18nServer('en');
 
     expect(setI18nContextInternal).not.toHaveBeenCalled();
   });
@@ -45,9 +45,7 @@ describe('getI18nServer', () => {
       new Error('Failed to load catalog')
     );
 
-    await expect(getI18nServer('en-US')).rejects.toThrow(
-      'Failed to load catalog'
-    );
+    await expect(getI18nServer('en')).rejects.toThrow('Failed to load catalog');
   });
 });
 
@@ -58,50 +56,50 @@ describe('getI18nServerData', () => {
 
   it('should extract data from an I18n instance', () => {
     const mockI18n = new I18n({
-      locale: 'en-US',
+      locale: 'en',
       messages: {
-        'en-US': { hello: 'Hello' },
+        en: { hello: 'Hello' },
       },
     });
 
     const data = getI18nServerData(mockI18n);
 
     expect(data).toEqual({
-      locale: 'en-US',
-      messages: { 'en-US': { hello: 'Hello' } },
+      locale: 'en',
+      messages: { en: { hello: 'Hello' } },
     });
   });
 
   it('should handle empty messages correctly', () => {
     const mockI18n = new I18n({
-      locale: 'en-US',
+      locale: 'en',
       messages: {},
     });
 
     const data = getI18nServerData(mockI18n);
 
     expect(data).toEqual({
-      locale: 'en-US',
+      locale: 'en',
       messages: {
-        'en-US': {},
+        en: {},
       },
     });
   });
 
   it('should return only the current locale messages', () => {
     const mockI18n = new I18n({
-      locale: 'en-US',
+      locale: 'en',
       messages: {
-        'en-US': { hello: 'Hello' },
-        'fr-FR': { hello: 'Bonjour' },
+        en: { hello: 'Hello' },
+        fr: { hello: 'Bonjour' },
       },
     });
 
     const data = getI18nServerData(mockI18n);
 
     expect(data).toEqual({
-      locale: 'en-US',
-      messages: { 'en-US': { hello: 'Hello' } },
+      locale: 'en',
+      messages: { en: { hello: 'Hello' } },
     });
   });
 });

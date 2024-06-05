@@ -27,7 +27,7 @@ jest.mock('react-google-recaptcha', () => {
 });
 
 jest.mock('@/i18n', () => ({
-  useCurrentLocale: jest.fn().mockReturnValue('en-US'),
+  useCurrentLocale: jest.fn().mockReturnValue('en'),
 }));
 
 describe('useRecaptcha', () => {

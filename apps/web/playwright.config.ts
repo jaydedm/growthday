@@ -30,7 +30,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     /* Set locale for browser */
-    locale: 'en-US',
+    locale: 'en',
     /* Set browser headers for i18n */
     extraHTTPHeaders: {
       'Accept-Language': 'en-US,en;q=0.9',
