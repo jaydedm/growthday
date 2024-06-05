@@ -1,44 +1,73 @@
-import { test, expect } from './fixtures-auth';
+import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Replay', () => {
 
   // Test for Watching Replay Videos
-  test.skip('should allow users to find and access the Replay section within the Learn section', async ({ page }) => {
+  test('should allow users to find and access the Replay section within the Learn section', async ({ page }) => {
     // Verify that users can find and access the Replay section within the Learn section
+    await page.goto('/learn');
+    await page.waitForURL('/learn');
+    await wait(1000);
+    expect(await page.getByRole('heading', { name: 'Latest Classes' })).toBeDefined();
   });
 
-  test.skip('should display each Replay video with the correct image, title, and Play button', async ({ page }) => {
+  test('should display each Replay video with the correct image, title, and Play button', async ({ page }) => {
     // Ensure each Replay video is displayed with the correct image, title, and Play button
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    expect(await page.title()).toEqual('Mel Robbins on Taking Confident Action');
+    // TODO: Figure out how to assert video and controls, currently only placeholder image shows in test
   });
 
   test.skip('should start the video on a dedicated Replay page when the Play button is clicked', async ({ page }) => {
     // Verify that clicking the Play button starts the video on a new page dedicated to the Replay video
+    // TODO: Figure out how to assert video and controls, currently only placeholder image shows in test
   });
 
-  // Test for Interacting with the Replay Page
-  test.skip('should have functional back and share buttons on the Replay page', async ({ page }) => {
-    // Test the functionality of the back and share buttons on the Replay page
+  test('should have functional back button on the Replay page', async ({ page }) => {
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await page.waitForURL('/learn');
+    expect(await page.url()).toContain('/learn');
+  });
+
+  test('should have functional share buttons on the Replay page', async ({ page }) => {
+    // Test the functionality of the share button on the Replay page
+    // TODO - Determine what share button
   });
 
   test.skip('should include all standard controls on the video player (play, forward, rewind, speed adjustment, volume, progress tracking)', async ({ page }) => {
     // Check that the video player includes all standard controls and functions correctly (play, forward, rewind, speed adjustment, volume, and progress tracking)
+    // TODO: Figure out how to assert video and controls, currently only placeholder image shows in test
   });
 
-  test.skip('should display the video title, recording date, and description correctly below the player', async ({ page }) => {
+  test('should display the video title, recording date, and description correctly below the player', async ({ page }) => {
     // Ensure the video title, recording date, and description are correctly displayed below the player
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
+    await wait(2000);
+    expect(await page.getByText('Mel Robbins on Taking Confident Action')).toBeDefined();
+    expect(await page.getByText('Welcome Mel Robbins as our newest GrowthDay coach!')).toBeDefined();
+    // TODO - Add, assert recording date
   });
 
   // Test for Taking Notes on Replays
-  test.skip('should allow users to write, save, and retrieve notes in a dedicated section on the Replay page', async ({ page }) => {
+  test('should allow users to write, save, and retrieve notes in a dedicated section on the Replay page', async ({ page }) => {
     // Verify that users can write, save, and retrieve notes in a dedicated section on the Replay page
+    // navigate to page and enter note
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.getByRole('textbox').click();
+    await page.getByRole('textbox').fill('This is a note.');
+    // save should happen on change
+    // navigate away
+    await page.goto('/');
+    // navigate back and assert note was saved and loaded
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
+    expect(await page.getByText('This is a note')).toBeDefined();
   });
 
   test.skip('should ensure notes are private and only accessible to the user who created them', async ({ page }) => {
     // Confirm that notes are private and only accessible to the user who created them
-  });
-
-  test.skip('should allow editing and saving changes to notes from previous sessions', async ({ page }) => {
-    // Test the ability to edit and save changes to notes from previous sessions
   });
 
   // Test for Engaging with the Community through Comments

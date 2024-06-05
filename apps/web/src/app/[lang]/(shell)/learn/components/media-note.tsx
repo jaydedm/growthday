@@ -1,0 +1,78 @@
+'use client'
+
+import { useEffect, useRef, LegacyRef } from 'react';
+import { NoteEditor } from './note-editor';
+import { MDXEditorMethods } from '@mdxeditor/editor';
+import { useListNotes } from '@/api/notes/list';
+import { useParams } from 'next/navigation';
+import { useDebounceCallback } from 'usehooks-ts';
+import {
+  EntityType,
+  ListNotesQueryVariables,
+} from '@/__generated__/API';
+import { listNotesByEntityQueryKey } from '@/api/notes/query-options';
+import { useCreateNote } from '@/api/notes/create';
+import { useUpdateNote } from '@/api/notes/update';
+
+export default function MediaNote() {
+  const { slug } = useParams<{ slug: string }>();
+  const isCourse = Array.isArray(slug);
+  const editorRef = useRef<MDXEditorMethods>();
+
+  const listNotesVariables: ListNotesQueryVariables = {
+    filter: {
+      entityId: { eq: isCourse ? slug[1] : slug }
+    }
+  };
+  const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
+ 
+  const { data: notes } = useListNotes(listNotesVariables);
+  const note = notes ? notes[0] : null;
+
+  const { mutateAsync: createNote } = useCreateNote(listNotesQueryKey);
+  const { mutateAsync: updateNote } = useUpdateNote(listNotesQueryKey);
+
+  const handleChange = useDebounceCallback(
+    async (newValue: string) => {
+      if (note) {
+        await updateNote({
+          ...note,
+          content: newValue
+        } as any);
+        return;
+      }
+
+      if (!note && newValue.length > 0) {
+        await createNote({
+          entityId: isCourse ? slug[1] : slug,
+          entityType: EntityType.REPLAY,
+          content: newValue,
+          pinned: false
+        });
+        return;
+      }
+
+      return;
+    },
+    1000
+  );
+
+  useEffect(() => {
+    if (editorRef.current) {
+      const currentEditorContent = editorRef.current.getMarkdown();
+      if (!currentEditorContent) {
+        editorRef.current.setMarkdown(note?.content || '');
+      }
+    }
+  }, [note]);
+
+  return (
+    <>
+      <NoteEditor
+        editorRef={editorRef as LegacyRef<MDXEditorMethods>}
+        value={note?.content}
+        onChange={handleChange}
+      />
+    </>
+  )
+}

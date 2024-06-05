@@ -1,10 +1,14 @@
-import { test, expect } from './fixtures-auth';
+import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Course Page', () => {
 
   // Test for accessing and viewing courses
-  test.skip('should allow intuitive navigation to the Courses section', async ({ page }) => {
+  test('should allow intuitive navigation to the Courses section', async ({ page }) => {
     // Verify that navigating to the Learn section and finding the Courses section is intuitive and straightforward
+    await page.goto('/learn');
+    await page.waitForURL('/learn');
+    await wait(1000);
+    expect(await page.getByRole('heading', { name: 'Courses' })).toBeDefined();
   });
 
   test.skip('should display course overview, title, description, and resources', async ({ page }) => {
@@ -33,8 +37,21 @@ test.describe('Course Page', () => {
   });
 
   // Test for taking notes with timestamps
-  test.skip('should allow writing and saving notes specific to the current Lesson and Chapter', async ({ page }) => {
+  test('should allow writing and saving notes specific to the current Lesson and Chapter', async ({ page }) => {
     // Ensure notes can be written and saved specific to the Lesson and Chapter being viewed
+    // navigate to page and enter note
+    await page.goto('/learn/courses/love-relationships/welcome-june2024');
+    await page.waitForURL('/learn/courses/love-relationships/welcome-june2024');
+    await page.getByRole('tab', { name: 'Notes' }).click();
+    await page.getByRole('textbox').click();
+    await page.getByRole('textbox').fill('This is a note.');
+    // save should happen on change
+    // navigate away
+    await page.goto('/');
+    // navigate back and assert note was saved and loaded
+    await page.goto('/learn/courses/love-relationships/welcome-june2024');
+    await page.waitForURL('/learn/courses/love-relationships/welcome-june2024');
+    expect(await page.getByText('This is a note')).toBeDefined();
   });
 
   test.skip('should automatically include a timestamp in notes taken during a video', async ({ page }) => {

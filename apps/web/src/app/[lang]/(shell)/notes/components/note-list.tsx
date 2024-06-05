@@ -11,21 +11,23 @@ import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import {
-  EntityType,
-  Note,
+  EntityType
 } from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
 import { useListNotes } from '../api/list';
+import { NoteItem } from '../types';
 
 export default function NoteList() {
   const { i18n } = useLingui();
   const [query, setQuery] = useState('');
-  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(
-    null
-  );
+  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(null);
   const [pinnedFilter, setPinnedFilter] = useState(false);
+  const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
 
-  const { data: notesData, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } = useListNotes({ query });
+  const { data: notesData, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } = useListNotes({
+    query,
+    entityType: entityTypeFilter ? entityTypeFilter : undefined
+  });
 
   const notes = (notesData ?? []).filter((note) =>
     pinnedFilter ? note.pinned === true : true
@@ -52,9 +54,10 @@ export default function NoteList() {
           onChange={(e) => {
             setQuery(e.target.value);
           }}
+          sx={{ height: '10px !important' }}
         />
       </Box>
-      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+      <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
         <Button
           data-testid="notes-filter-by-all-button"
           id="notes-filter-by-all-button"
@@ -142,15 +145,19 @@ export default function NoteList() {
           {i18n.t('notes.pinned')}
         </Button>
       </Stack>
-      <Box sx={{ mt: 2 }}>
+      <Stack direction="column" sx={{ mt: 2 }} spacing={2}>
         {!isLoading && notes.length === 0 && (
           <Trans id="notes.no-notes">You currently have no notes.</Trans>
         )}
-        {notes.map((note: any, idx: number) => {
+        {notes.map((note: NoteItem) => {
           return (
             <NoteListItem
+              onClick={() => {
+                setSelectedNote(note);
+              }}
               key={note.id}
-              note={note as Note}
+              note={note}
+              selected={note.id === selectedNote?.id}
             />
           );
         })}
@@ -164,7 +171,7 @@ export default function NoteList() {
             <Loading />
           </InfiniteLoader>
         )}
-      </Box>
+      </Stack>
     </Box>
   );
 }

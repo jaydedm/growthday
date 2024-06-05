@@ -5,6 +5,10 @@ import 'dotenv/config';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  timeout: 60000,
+  expect: {
+    timeout: 30000
+  },
   testDir: './e2e-tests',
   /* Run tests in files in parallel */
   fullyParallel: true,

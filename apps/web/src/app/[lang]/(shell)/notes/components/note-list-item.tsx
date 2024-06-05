@@ -1,71 +1,52 @@
 'use client';
-import { useState, useRef, useEffect, MouseEvent } from 'react';
-// import Image from 'next/image';
-// import Link from 'next/link';
+import { useState, useRef, useEffect, MouseEvent, LegacyRef } from 'react';
+import { MDXEditorMethods } from '@mdxeditor/editor';
+import Image from 'next/image';
+import Link from 'next/link';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import * as changeCase from 'change-case';
-import sanitizeHtml from 'sanitize-html';
-import { useTheme } from '@mui/material';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import MenuIcon from '@mui/icons-material/MoreVert';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.bubble.css';
 import { authStore } from '@/stores/auth-store';
 import { useUpdateNote } from '../api/update';
 import { useDeleteNote } from '../api/delete';
 import { EntityType, Note } from '@/__generated__/API';
 import { useDebounceCallback } from 'usehooks-ts';
-
-const DarkModeBox = styled(Box)(({ theme }) => ({
-  '& .ql-editor.ql-blank:before': {
-    color: theme.palette.text.secondary,
-  },
-  borderColor: theme.palette.grey[50],
-}));
+import { NoteEditor } from '../../learn/components/note-editor';
+import { Markdown } from '@/components/markdown';
+import sanitize from 'sanitize-html';
+import { getEntity } from '@/api/entities/get';
+import { EntityItem } from '@/api/entities/types';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { NoteItem } from '../types';
 
 export type NoteListItemProps = {
-  note: Note;
+  note: NoteItem;
+  selected: boolean;
+  onClick: () => void;
 };
 
-export function NoteListItem({ note }: NoteListItemProps) {
-  const [value, setValue] = useState(note.content);
-  const editorRef = useRef<ReactQuill>();
-  const mui = useTheme();
+export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
   const { i18n } = useLingui();
-  const ReactQuillContainer = mui.palette.mode === 'light' ? Box : DarkModeBox;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const isSignedIn = authStore.useTracked.isSignedIn();
-
-  const { mutateAsync: updateNoteMutation } = useUpdateNote();
+  const editorRef = useRef<MDXEditorMethods>();
+  const { mutateAsync: updateNote } = useUpdateNote();
   const { mutateAsync: deleteNoteMutation } = useDeleteNote();
-
-  const updateNote = async (input: any) => {
-    if (note) {
-      try {
-        input.id = note.id;
-        input.content = sanitizeHtml(
-          editorRef.current?.unprivilegedEditor?.getHTML() ?? ''
-        );
-        await updateNoteMutation(input);
-      } catch (e) {
-        console.log('error: ', e);
-      }
-    }
-  };
 
   const deleteNote = async () => {
     try {
       analytics.track('Click', {
-        element_id: 'notes-pin-note-button',
+        element_id: 'notes-delete-note-button',
         type: 'BUTTON',
       });
       await deleteNoteMutation({ id: note.id });
@@ -77,34 +58,41 @@ export function NoteListItem({ note }: NoteListItemProps) {
 
   const togglePinned = async () => {
     analytics.track('Click', {
-      element_id: 'notes-delete-note-button',
+      element_id: 'notes-pin-note-button',
       type: 'BUTTON',
     });
     await updateNote({
-      id: note.id,
+      ...note,
       pinned: note.pinned === false ? true : false,
+      owner: note.owner!
     });
   };
 
-  const debouncedUpdate = useDebounceCallback(
+  const handleChange = useDebounceCallback(
     async (content) => {
       try {
         await updateNote({
-          id: note.id,
+          ...note,
           content,
+          owner: note.owner!
         });
       } catch (e) {
         console.log('update error: ', e);
       }
     },
-    500,
-    { maxWait: 2000 }
+    1000
   );
 
-  useEffect(() => () => debouncedUpdate.flush(), [debouncedUpdate]);
+  const { data: entity, isLoading: entityLoading } = useGetEntity({ slugId: note.entityId });
 
-  // TODO: Add second query to populate entity
-  // const image = note.entity?.images?.items[0];
+  const image = entity && (entity?.images as any).length ? (entity?.images as any)[0] : null;
+
+  const getUrl = () => {
+    if (entity?.rootSlugId) {
+      return `/learn/courses/${entity.rootSlugId}/${entity.slugId}`;
+    }
+    return `/learn/replays/${entity?.slugId}`;
+  }
 
   const noteEntityType = (entityType: EntityType) => {
     let translated;
@@ -133,19 +121,26 @@ export function NoteListItem({ note }: NoteListItemProps) {
     return changeCase.capitalCase(translated).toUpperCase();
   };
 
+  useEffect(() => () => handleChange.flush(), [handleChange]);
+
   return (
-    <Box sx={{ mb: 1 }}>
+    <Box>
       <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
-          {/* {image && (
-            <Image
-              src={image?.url}
-              width={image?.width!}
-              height={image?.height!}
-              alt={`${note.entity?.title}`}
-              style={{ width: '108px', height: 'auto', marginBottom: '8px' }}
-            />
-          )} */}
+          {note && note.entityId && entityLoading && (
+            <Skeleton variant="rectangular" width={120} height={60} />
+          )}
+          {image && (
+            <Link href={getUrl()!} passHref>
+              <Image
+                src={image?.url}
+                width={image?.width}
+                height={image?.height}
+                alt={`${entity?.title}`}
+                style={{ width: '108px', height: 'auto' }}
+              />
+            </Link>
+          )}
           <Box sx={{ ml: 2, width: '100%' }}>
             <Box
               sx={{
@@ -160,7 +155,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
                 component="span"
                 sx={{ fontSize: '10px' }}
               >
-                {noteEntityType(note.entityType!)}
+                {noteEntityType(note.entityType! as any)}
               </Typography>
               <Stack spacing={2}>
                 <IconButton
@@ -192,73 +187,51 @@ export function NoteListItem({ note }: NoteListItemProps) {
               </Stack>
             </Box>
             <Typography variant="body1" sx={{ fontSize: '16px' }}>
-              {/* <strong>{note.entity?.title}</strong> */}
+              <strong>{entity?.title}</strong>
             </Typography>
           </Box>
         </Box>
       </Box>
-      <Box sx={{ p: 0, borderLeft: '5px solid', borderColor: 'divider' }}>
-        <ReactQuillContainer
-          data-testid="react-quill-container"
-          sx={{
-            position: 'relative',
-            display: 'block',
-            px: 0,
-            pb: 3,
-            borderRadius: '5px',
-            '& .ql-editor': {
-              fontSize: '18px',
-              color: 'text.secondary',
-            },
-          }}
-        >
-          <ReactQuill
-            id="react-quill"
-            ref={editorRef as any}
-            theme="bubble"
-            value={value}
-            onChange={(val) => {
-              const content =
-                editorRef.current?.unprivilegedEditor?.getHTML() ?? '';
-              setValue(content);
-              debouncedUpdate(content);
-            }}
-            placeholder={i18n.t('note-editor.placeholder')}
-            modules={{
-              toolbar: {
-                container: [
-                  ['bold', 'italic', 'underline'],
-                  [{ list: 'ordered' }, { list: 'bullet' }],
-                  ['link'],
-                ],
-              },
-            }}
+
+      {selected ? (
+        <Box data-testid="note-editor-container" sx={{ mt: 1 }}>
+          <NoteEditor
+            editorRef={editorRef as LegacyRef<MDXEditorMethods>}
+            value={note?.content}
+            onChange={handleChange}
+            containerSx={{ minHeight: 'auto', maxHeight: 'auto' }}
           />
-        </ReactQuillContainer>
-        <Menu
-          anchorEl={anchorEl}
-          open={Boolean(anchorEl)}
-          onClose={() => setAnchorEl(null)}
-          anchorOrigin={{
-            vertical: 'top',
-            horizontal: 'left',
-          }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'left',
-          }}
-          elevation={2}
+        </Box>
+      ) : (
+        <Box data-testid="note-preview-container" sx={{ mt: 1, p: 2, borderLeft: '5px solid', borderColor: 'divider' }}  onClick={() => onClick()}>
+          <Markdown sx={{ minHeight: '50px' }}>{sanitize(note.content)}</Markdown>
+        </Box>
+      )}
+
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={() => setAnchorEl(null)}
+        anchorOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        elevation={2}
+      >
+        <MenuItem
+          data-testid="notes-delete-note-button"
+          id="notes-delete-note-button"
+          onClick={deleteNote}
+          disabled={!isSignedIn}
         >
-          <MenuItem
-            data-testid="notes-delete-note-button"
-            id="notes-delete-note-button"
-            onClick={deleteNote}
-            disabled={!isSignedIn}
-          >
-            <Trans id="note-editor.delete">Delete</Trans>
-          </MenuItem>
-        </Menu>
-      </Box>
+          <Trans id="note-editor.delete">Delete</Trans>
+        </MenuItem>
+      </Menu>
+
     </Box>
   );
 }

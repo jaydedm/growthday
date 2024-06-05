@@ -25,6 +25,7 @@ export function useListNotes(filterInput: ListNotesFilterInput = {}) {
       const { data: notes, errors } =
         await graphqlClient.queries.searchNotes({
           ...listOptions,
+          entityType: filterInput.entityType as any, // TODO: Fix Type Error: Type 'EntityType | undefined' is not assignable to type 'Nullable<string>[] | null | undefined'
           from: pageParam,
         });
 

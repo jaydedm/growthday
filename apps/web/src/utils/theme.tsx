@@ -127,13 +127,13 @@ const baseThemeOptions: ThemeOptions = {
         },
       },
     },
-    MuiOutlinedInput: {
-      styleOverrides: {
-        input: {
-          padding: '14px',
-        },
-      },
-    },
+    // MuiOutlinedInput: {
+    //   styleOverrides: {
+    //     input: {
+    //       padding: '14px', // TODO: Is there a way to restrict this padding to not apply to size="small"
+    //     },
+    //   },
+    // },
     MuiTreeItem: {
       styleOverrides: {
         label: {

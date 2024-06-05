@@ -5,6 +5,10 @@ import { signUp, deleteUser } from './utils/auth';
 
 export * from '@playwright/test';
 
+export async function wait(ms: number = 500) {
+  return await new Promise(r => setTimeout(r, ms));
+}
+
 export const test = baseTest.extend<{}, { workerStorageState: string }>({
   // Use the same storage state for all tests in this worker.
   storageState: ({ workerStorageState }, use) => use(workerStorageState),

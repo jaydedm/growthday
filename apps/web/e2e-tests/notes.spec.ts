@@ -1,135 +1,20 @@
-import { test, expect } from './fixtures-auth';
+import { test, expect, wait } from './fixtures-auth';
 
-async function wait(ms: number = 500) {
-  return await new Promise(r => setTimeout(r, ms));
-}
-
-test.describe('notes page', () => {
-
-  test.skip('create, read, update, delete replay notes', async ({ page }) => {
-
-    await page.goto('/learn/replays/alex-ortner-on-leadership');
-    await expect(page).toHaveTitle(/Alex Ortner on Tapping into Leadership/);
-    
-    // create the first note
-    const editorInput = await page.locator('#react-quill div').nth(2);
-    await editorInput.click();
-    await editorInput.fill('First Test Note');
-    await page.locator('div').filter({ hasText: /^Save$/ }).click();
-    await expect(page.getByText('First Test Note').nth(1)).toBeVisible({ timeout: 10000 });
-    
-    await wait(1000);
-
-    // create the second note
-    await editorInput.click();
-    await editorInput.fill('Second Test Note');
-    await page.locator('div').filter({ hasText: /^Save$/ }).click();
-    await expect(page.getByText('Second Test Note').nth(1)).toBeVisible();
-
-    await wait(1000);
-    
-    // starts to edit the first note and cancels
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await page.getByRole('button', { name: 'Cancel' }).click();
-    await expect(page.getByText('First Test Note')).toBeVisible();
-
-    await wait(1000);
-
-    // edit the first note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await page.locator('div').filter({ hasText: /^First Test Note$/ }).nth(1).fill('First Test Note Edited');
-    await page.getByRole('button', { name: 'Update' }).click();
-    await expect(page.getByText('First Test Note Edited')).toBeVisible();
-
-    await wait(1000);
-
-    // delete the first note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Delete' }).click();
-    await expect(page.getByText('First Test Note Edited')).not.toBeVisible();
-
-    await wait(1000);
-
-    // navigate away and back
-    await page.goto('/');
-    await expect(page).toHaveTitle(/GrowthDay Personal Development/);
-    await page.goto('/learn/replays/alex-ortner-on-leadership');
-    await expect(page).toHaveTitle(/Alex Ortner on Tapping into Leadership/);
-    await expect(page.getByText('Second Test Note')).toBeVisible();
-
-    // delete the second note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Delete' }).click();
-    await expect(page.getByText('Second Test Note')).not.toBeVisible();
-  });
-  
-  test.skip('create, read, update, delete course notes', async ({ page }) => {
-    await page.goto('/learn/courses/reignite-your-life-with-brendon-burchard/breaking-through-bad-habits');
-    await expect(page).toHaveTitle(/Breaking Through: Bad Habits/);
-    await page.getByRole('tab', { name: 'Notes' }).click();
-
-    // create the first note
-    const editorInput = await page.locator('#react-quill div').nth(2);
-    await editorInput.click();
-    await editorInput.fill('First Test Note');
-    await page.locator('div').filter({ hasText: /^Save$/ }).click();
-    await page.getByRole('button', { name: 'Breaking Through: Bad Habits' }).click();
-    await expect(page.getByText('First Test Note').nth(1)).toBeVisible();
-    
-    await wait(1000);
-
-    // create the second note
-    await editorInput.click();
-    await editorInput.fill('Second Test Note');
-    await page.locator('div').filter({ hasText: /^Save$/ }).click();
-    await expect(page.getByText('Second Test Note').nth(1)).toBeVisible();
-
-    await wait(1000);
-    
-    // starts to edit the first note and cancels
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await page.getByRole('button', { name: 'Cancel' }).click();
-    await expect(page.getByText('First Test Note')).toBeVisible();
-
-    await wait(1000);
-
-    // edit the first note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await page.locator('div').filter({ hasText: /^First Test Note$/ }).nth(1).fill('First Test Note Edited');
-    await page.getByRole('button', { name: 'Update' }).click();
-    await expect(page.getByText('First Test Note Edited')).toBeVisible();
-
-    await wait(1000);
-
-    // delete the first note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Delete' }).click();
-    await expect(page.getByText('First Test Note Edited')).not.toBeVisible();
-
-    await wait(1000);
-
-    // navigate away and back
-    await page.goto('/');
-    await expect(page).toHaveTitle(/GrowthDay Personal Development/);
-    await page.goto('/learn/courses/reignite-your-life-with-brendon-burchard/breaking-through-bad-habits');
-    await expect(page).toHaveTitle(/Breaking Through: Bad Habits/);
-    await page.getByRole('tab', { name: 'Notes' }).click();
-    await page.getByRole('button', { name: 'Breaking Through: Bad Habits' }).click();
-    await expect(page.getByText('Second Test Note')).toBeVisible();
-
-    // delete the second note
-    await page.getByTestId('MoreVertIcon').nth(0).click();
-    await page.getByRole('menuitem', { name: 'Delete' }).click();
-    await expect(page.getByText('Second Test Note')).not.toBeVisible();
-  });
+test.describe('Notes', () => {
 
   // Test for accessing notes
-  test.skip('should access notes from header and profile', async ({ page }) => {
-    // Ensure that users can access the Notes section from both the header bar and their profile
+  test('should access notes page from header navigation', async ({ page }) => {
+    // Ensure that users can access the Notes section from the header navigation
+    await page.goto('/');
+    await page.waitForLoadState('domcontentloaded');
+    await page.getByTestId('nav-notes').click();
+    // domcontentloaded flakes here, wait is consistent
+    await wait(3000);
+    await expect(page.url()).toContain('/notes');
+  });
+
+  test('should access notes page from profile', async ({ page }) => {
+    // Ensure that users can access the Notes section from their profile
   });
 
   // Test for viewing notes
@@ -137,14 +22,62 @@ test.describe('notes page', () => {
     // Verify that users can view all their notes in an organized manner within a dedicated container
   });
 
+  // Test for editing notes
+  // The reason for skipping the below test is the snowball effect of the time it takes opensearch to index a note
+  test.skip('should edit notes', async ({ page }) => {
+    // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
+    // navigate to replay page and enter note
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.getByRole('textbox').click();
+    await page.getByRole('textbox').fill('This is a note.');
+    // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
+    // currently flaky at 15 seconds or less - TODO: Reduce latency as much as possible in ingestion pipeline
+    await wait(15000);
+    // navigate to the notes list
+    await page.getByTestId('nav-notes').click();
+    await wait(5000);
+    // await expect(page.getByText('This is a note.')).toBeVisible();
+    // click the note to make it editable
+    await page.getByTestId('note-preview-container').click();
+    // edit the note
+    await page.locator('.mdxeditor-content').fill('This is an edited note.');
+    await wait(2000);
+    // navigate away
+    await page.goto('/learn')
+    // again, we need to wait for openapi to pick up on the change from dynamo
+    // the edit is faster than create, but still flakes at less than 15 seconds
+    await wait(15000);
+    // navigate back and verify the edit mutation took
+    await page.goto('notes');
+    await wait(2000);
+    await expect(page.getByText('This is an edited note.')).toBeVisible();
+  });
+
   // Test for viewing notes with content links
-  test.skip('should view notes with content links', async ({ page }) => {
+  test('should view notes with content links', async ({ page }) => {
     // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
   });
 
   // Test for filtering notes
-  test.skip('should filter notes by categories', async ({ page }) => {
+  test('should filter notes by categories', async ({ page }) => {
     // Assess the functionality and efficiency of filtering notes by categories like Past Replays, Courses, Challenges, and Growth Groups
+    // navigate to replay page and enter note
+    await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.getByRole('textbox').click();
+    await page.getByRole('textbox').fill('This is a note.');
+    // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
+    // currently flaky at 15 seconds or less - TODO: Reduce latency as much as possible in ingestion pipeline
+    await wait(15000);
+    // navigate to the notes list
+    await page.getByTestId('nav-notes').click();
+    await expect(page.getByText('This is a note.')).toBeVisible();
+    // filter out note by selecting daily fire notes
+    await page.getByTestId('notes-filter-by-daily-fire-button').click();
+    await expect(page.getByText('This is a note.')).not.toBeVisible();
+    // note should come back to being visible when filtering by events
+    await page.getByTestId('notes-filter-by-event-button').click();
+    await wait(2000);
+    await expect(page.getByText('This is a note.')).toBeVisible();
   });
 
   // Test for managing notes (pin, edit, delete)

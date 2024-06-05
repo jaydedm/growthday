@@ -8,17 +8,12 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-// import { GetEntityParentItem, GetEntityItem } from '../types';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 
-// const MediaNotes = dynamic(() => import('./media-notes'), {
-//   ssr: false,
-// });
-
-// const CourseNotes = dynamic(() => import('./course-notes'), {
-//   ssr: false,
-// });
+const MediaNote = dynamic(() => import('./media-note'), {
+  ssr: false,
+});
 
 // const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
 
@@ -79,22 +74,7 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        {hasOutline && parentEntity ? (
-          // <CourseNotes
-          //   entityId={entity.id}
-          //   entityType={entity.entityType as any}
-          //   parentReferenceId={parentEntity?.id}
-          //   course={parentEntity}
-          // />
-          <></>
-        ) : (
-          // <MediaNotes
-          //   entityId={entity.id}
-          //   entityType={entity.entityType as any}
-          //   parentReferenceId={parentEntity?.id}
-          // />
-          <></>
-        )}
+        <MediaNote />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
         {/* <MediaComments entityId={parentEntity?.id || entity.id} /> */}
