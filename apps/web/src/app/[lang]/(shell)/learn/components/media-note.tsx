@@ -45,7 +45,7 @@ export default function MediaNote() {
       if (!note && newValue.length > 0) {
         await createNote({
           entityId: isCourse ? slug[1] : slug,
-          entityType: EntityType.REPLAY,
+          entityType: isCourse ? EntityType.COURSE_LESSON : EntityType.REPLAY,
           content: newValue,
           pinned: false
         });
