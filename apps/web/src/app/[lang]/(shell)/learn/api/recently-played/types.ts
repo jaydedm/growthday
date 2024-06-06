@@ -9,6 +9,7 @@ export const recentlyPlayedSelectionSet = [
   'children.*',
   'entityType',
   'entityId',
+  'images.*',
 ] as const;
 
 export type RecentlyPlayedItem = OverridePathToArray<
@@ -16,16 +17,21 @@ export type RecentlyPlayedItem = OverridePathToArray<
     Schema['RecentlyPlayed']['type'],
     typeof recentlyPlayedSelectionSet
   >,
-  'children'
+  'children' | 'images'
 >;
 
 export const listRecentlyPlayedSelectionSet = [
   'id',
   'playbackPercentage',
   'entityId',
+  'entityType',
+  'images.*',
 ] as const;
 
-export type ListRecentlyPlayedItem = SelectionSet<
-  Schema['RecentlyPlayed']['type'],
-  typeof listRecentlyPlayedSelectionSet
+export type ListRecentlyPlayedItem = OverridePathToArray<
+  SelectionSet<
+    Schema['RecentlyPlayed']['type'],
+    typeof listRecentlyPlayedSelectionSet
+  >,
+  'images'
 >;

@@ -35,9 +35,15 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
           data?.hits?.map((hit) => hit?._source)
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
+        total: data?.total ?? 0,
+        suggest: data?.suggest,
       };
     },
   });
 
-  return data.pages.flatMap((page) => page.entities);
+  return {
+    entities: data.pages.flatMap((page) => page.entities),
+    total: data.pages?.[0]?.total ?? 0,
+    suggest: data.pages?.[0]?.suggest,
+  };
 }

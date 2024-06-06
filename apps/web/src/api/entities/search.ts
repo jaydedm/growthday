@@ -34,14 +34,17 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
           data?.hits?.map((hit) => hit?._source)
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
+        total: data?.total ?? 0,
+        suggest: data?.suggest,
       };
     },
-    select: (infiniteData) =>
-      compact(infiniteData.pages.flatMap((page) => page.entities)),
+    select: (infiniteData) => ({
+      entities: infiniteData.pages.flatMap((page) => page.entities),
+      total: infiniteData.pages?.[0]?.total ?? 0,
+      suggest: infiniteData.pages?.[0]?.suggest,
+    }),
 
     getNextPageParam: (lastPage) =>
-      (lastPage.entities ?? []).length === listOptions.pageSize
-        ? lastPage.pageParam
-        : undefined,
+      lastPage.total > lastPage.pageParam ? lastPage.pageParam : undefined,
   });
 }

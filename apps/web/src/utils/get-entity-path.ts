@@ -11,7 +11,7 @@ export function getEntityPath(
   entity?: ListEntityItem | SearchEntityItem | ParentEntityItem | EntityItem
 ) {
   if (entity?.entityType) {
-    if (entity.rootSlugId) {
+    if (entity.rootSlugId && entity.rootSlugId !== entity.slugId) {
       return `/learn/${kebabCase(pluralize(entity.entityType))}/${entity.rootSlugId}/${entity.slugId}`;
     }
     return `/learn/${kebabCase(pluralize(entity.entityType))}/${entity.slugId}`;

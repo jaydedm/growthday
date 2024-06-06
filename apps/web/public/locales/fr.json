@@ -454,12 +454,20 @@
     "save": "Enregistrer",
     "update": "Mettre à jour"
   },
+  "note": {
+    "errors": {
+      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard !",
+      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard !"
+    }
+  },
   "notes": {
     "all": "Tous",
     "course": "Cours",
     "course-chapter": "Chapitre du cours",
     "course-lesson": "Leçon du cours",
     "courses": "Cours",
+    "createPlaceholder": "Rédigez vos notes personnelles...",
     "daily-fire": "Incendie quotidien",
     "errors": {
       "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard !",
@@ -550,6 +558,7 @@
     "noQueryTitle": "Vous devez saisir un terme de recherche",
     "notResultsSubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires ci-dessous",
     "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
+    "sugestion": "Vouliez-vous dire <0>{suggestion}</0>?",
     "title": "Résultats de recherche"
   },
   "settings": {

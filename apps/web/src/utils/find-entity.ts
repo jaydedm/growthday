@@ -3,12 +3,18 @@ import {
   EntityItem,
   ListEntityItem,
   ParentEntityItem,
+  SearchEntityItem,
 } from '@/api/entities/types';
 import sortBy from 'lodash-es/sortBy';
 import compact from 'lodash-es/compact';
 
 export function findEntityImages(
-  entity: ListEntityItem | ParentEntityItem | EntityItem | undefined,
+  entity:
+    | ListEntityItem
+    | ParentEntityItem
+    | EntityItem
+    | SearchEntityItem
+    | undefined,
   ...imageTypes: EntityImageType[]
 ) {
   if (entity?.images && Array.isArray(entity.images)) {

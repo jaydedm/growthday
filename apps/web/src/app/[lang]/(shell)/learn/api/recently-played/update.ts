@@ -1,6 +1,7 @@
 'use client';
 
 import { EntityType } from '@/__generated__/API';
+import { EntityItem } from '@/api/entities/types';
 import {
   getRecentlyPlayedQueryKey,
   getRecentlyPlayedVariables,
@@ -19,15 +20,22 @@ type UpdateRecentlyPlayedInput = {
   entityType: EntityType;
   parentEntityId?: string;
   childrenEntityIds?: string[];
+  images: EntityItem['images'];
 };
 
 function calculateParentPlaybackProgress(
   playbackPercentage: number = 0,
   input: RecentlyPlayedItem | undefined | null,
   lastPlayedAt: string,
-  { childrenEntityIds = [], entityId }: UpdateRecentlyPlayedInput
+  {
+    childrenEntityIds = [],
+    entityId,
+  }: Pick<UpdateRecentlyPlayedInput, 'childrenEntityIds' | 'entityId'>
 ) {
-  const inputChildrenMap = keyBy(input?.children, 'entityId');
+  const inputChildrenMap = keyBy(
+    Array.isArray(input?.children) ? input.children : [],
+    'entityId'
+  );
 
   const updatedChildren = childrenEntityIds.map((id) => {
     const child = inputChildrenMap[id]
@@ -63,6 +71,7 @@ export function useUpdateRecentlyPlayed({
   parentEntityId,
   entityId,
   entityType,
+  images,
 }: UpdateRecentlyPlayedInput) {
   const owner = authStore.useTracked.user()?.userId;
   const queryClient = useQueryClient();
@@ -85,6 +94,7 @@ export function useUpdateRecentlyPlayed({
         lastPlayedAt,
         entityId: variables.entityId,
         entityType,
+        images,
       } as Parameters<
         | typeof graphqlClient.models.RecentlyPlayed.update
         | typeof graphqlClient.models.RecentlyPlayed.create
@@ -98,9 +108,7 @@ export function useUpdateRecentlyPlayed({
             lastPlayedAt,
             {
               childrenEntityIds,
-              parentEntityId,
               entityId,
-              entityType,
             }
           );
         input.playbackPercentage = averagePlaybackPercentage;

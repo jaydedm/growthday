@@ -7,12 +7,14 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
 import { ListEntityItem } from '@/api/entities/types';
+import { ReactNode } from 'react';
 
 export type MediaCardProps = {
   entity: ListEntityItem;
+  children?: ReactNode;
 };
 
-export function MediaCard({ entity }: MediaCardProps) {
+export function MediaCard({ entity, children }: MediaCardProps) {
   const mediaImage = Array.isArray(entity.images)
     ? findEntityImages(
         entity,
@@ -28,7 +30,7 @@ export function MediaCard({ entity }: MediaCardProps) {
 
   return (
     <Card>
-      <CardActionArea disabled={!entity} href={href ?? ''}>
+      <CardActionArea href={href ?? ''}>
         <AspectRatio sx={{ flexShrink: 0 }}>
           {mediaImage ? (
             <Image
@@ -55,6 +57,7 @@ export function MediaCard({ entity }: MediaCardProps) {
             </TypographyEllipsis>
           )}
         </AspectRatio>
+        {children}
       </CardActionArea>
     </Card>
   );

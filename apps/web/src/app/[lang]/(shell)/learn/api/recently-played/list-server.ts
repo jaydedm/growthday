@@ -2,8 +2,6 @@
 
 import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
-import { getEntity } from '@/api/entities/get-server';
-import { EntityItem } from '@/api/entities/types';
 import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { listRecentlyPlayedQueryKey } from './query-options';
@@ -12,24 +10,17 @@ import {
   listRecentlyPlayedSelectionSet,
 } from './types';
 
-export async function listRecentlyPlayedWithEntities(): Promise<{
-  entities: EntityItem[];
-  recentlyPlayed: ListRecentlyPlayedItem[];
-}> {
+export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
   const isSignedIn = getIsSignedInServer();
 
-  if (!isSignedIn)
-    return {
-      entities: [],
-      recentlyPlayed: [],
-    };
+  if (!isSignedIn) return [];
 
   const authSession = await fetchAuthSessionServer();
 
   const graphqlClient = getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  const recentlyPlayed = await queryClient.fetchQuery({
+  return queryClient.fetchQuery({
     queryKey: listRecentlyPlayedQueryKey(),
     queryFn: async () => {
       const { data, errors } =
@@ -38,6 +29,7 @@ export async function listRecentlyPlayedWithEntities(): Promise<{
             owner: authSession.userSub ?? '',
           },
           {
+            limit: 48,
             filter: {
               or: [
                 {
@@ -60,13 +52,4 @@ export async function listRecentlyPlayedWithEntities(): Promise<{
       return data as unknown as ListRecentlyPlayedItem[];
     },
   });
-
-  const entities = await Promise.all(
-    recentlyPlayed.map(({ entityId }) => getEntity({ slugId: entityId }))
-  );
-
-  return {
-    entities,
-    recentlyPlayed,
-  };
 }

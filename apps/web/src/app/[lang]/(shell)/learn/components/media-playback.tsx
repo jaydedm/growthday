@@ -24,6 +24,7 @@ type MediaPlaybackChildProps = Pick<
   parentEntityId?: string;
   entityId: string;
   entityType: EntityType;
+  images: EntityItem['images'];
 };
 
 function MediaPlaybackChild({
@@ -31,6 +32,7 @@ function MediaPlaybackChild({
   parentEntityId,
   entityId,
   entityType,
+  images,
   ...playerProps
 }: MediaPlaybackChildProps) {
   const { recentPlayed, isLoading: isProgressLoading } = useGetRecentlyPlayed({
@@ -43,6 +45,7 @@ function MediaPlaybackChild({
     parentEntityId,
     childrenEntityIds,
     entityType,
+    images,
   });
 
   const handleUpdateProgress = useCallback(async () => {
@@ -189,6 +192,7 @@ export function MediaPlayback({
   return (
     <MediaPlaybackChild
       {...playerProps}
+      images={parentEntity?.images || entity.images}
       entityType={
         (parentEntity?.entityType || entity.entityType) as unknown as EntityType
       }

@@ -1,6 +1,6 @@
 'use client';
 
-import { RecentlyPlayedItem } from './types';
+import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 import {
   getRecentlyPlayedQueryKey,
   RecentlyPlayedFilterInput,
@@ -21,22 +21,27 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
     queryFn: async () => {
       const { data, errors } =
         await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByEntityId(
-          variables
+          variables,
+          {
+            selectionSet: recentlyPlayedSelectionSet,
+          }
         );
 
       if (errors?.length) {
         throw errors;
       }
 
-      return (data[0] || null) as RecentlyPlayedItem | null;
+      return (data[0] || null) as unknown as RecentlyPlayedItem | null;
     },
     enabled: isSignedIn,
   });
 
   const recentPlayed = filterInput.parentEntityId
-    ? result.data?.children.find(
-        (child) => child?.entityId === filterInput.entityId
-      )
+    ? Array.isArray(result.data?.children)
+      ? result.data.children.find(
+          (child) => child?.entityId === filterInput.entityId
+        )
+      : undefined
     : result.data;
 
   return { ...result, recentPlayed };

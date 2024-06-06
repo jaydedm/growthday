@@ -454,12 +454,20 @@
     "save": "Save",
     "update": "Update"
   },
+  "note": {
+    "errors": {
+      "create": "Error creating note. Please try again later!",
+      "delete": "Error deleting note. Please try again later!",
+      "update": "Error updating note. Please try again later!"
+    }
+  },
   "notes": {
     "all": "All",
     "course": "Course",
     "course-chapter": "Course Chapter",
     "course-lesson": "Course Lesson",
     "courses": "Courses",
+    "createPlaceholder": "Write your personal notes...",
     "daily-fire": "Daily Fire",
     "errors": {
       "create": "Error creating note. Please try again later!",
@@ -550,6 +558,7 @@
     "noQueryTitle": "You have to type a search term",
     "notResultsSubtitle": "Search again or browse from our popular topics and courses below",
     "notResultsTitle": "We couldn't find results for \"{searchTerm}\"",
+    "sugestion": "Did you mean <0>{suggestion}</0>?",
     "title": "Search Results"
   },
   "settings": {
