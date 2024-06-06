@@ -2,7 +2,6 @@ import Foundation
 import Amplify
 
 protocol Searchable: Codable {
-    var visibility: EntityVisibility { get }
     var rootSlugId: String? { get }
     var slugId: String { get }
     var title: String { get }

@@ -4,12 +4,15 @@ import Amplify
 @Observable class LearnScreenModel {
     var courses: [Course] = []
     var replays: [Replay] = []
-    var recentPlayed: [RecentlyPlayed] = []
+    var recentlyPlayed: [RecentlyPlayed] = []
     
     init() {
         Task {
+            await fetchRecentlyPlayed()
+        }
+        
+        Task {
             await (
-//                fetchRecentlyPlayed(),
                 fetchCoursesAndReplays()
             )
         }
@@ -28,15 +31,10 @@ import Amplify
     }
     
     func fetchRecentlyPlayed() async {
-        guard let user = await AuthSessionModel.getCurrentUser() else { return }
-//        let response = await GrowthDayAPI.query(request: .getRecentlyPlayed(userId: user.userId))
+        let response = await GrowthDayAPI.query(request: .getRecentlyPlayed())
         
-//        if let recentPlayedEntities = response?.items {
-//            recentPlayed = recentPlayedEntities
-//        }
+        if let recentlyPlayedEntities = response {
+            recentlyPlayed = recentlyPlayedEntities.items
+        }
     }
-}
-
-struct RecentlyPlayedResponse: Codable {
-    var items: [RecentlyPlayed]
 }

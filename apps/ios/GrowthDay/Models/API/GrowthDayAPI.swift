@@ -9,7 +9,7 @@ struct GrowthDayAPI {
             case .success(let responseData):
                 return responseData
             case .failure(let errorMessage):
-                print("Error fetching API data: \(errorMessage.underlyingError)")
+                print("Error fetching API data: \(errorMessage)")
                 return nil
             }
         } catch {

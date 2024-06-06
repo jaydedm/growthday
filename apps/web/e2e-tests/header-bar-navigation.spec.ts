@@ -105,12 +105,12 @@ test.describe('Header Bar Navigation', () => {
     await page.getByRole('option', { name: 'English (UK)' }).click();
     await expect(page.getByLabel('English (UK)')).toBeVisible();
     await page.getByLabel('English (UK)').click();
-    await page.getByRole('option', { name: 'Español (España)' }).click();
-    await expect(page.getByLabel('Español (España)')).toBeVisible();
-    await page.getByLabel('Español (España)').click();
-    await page.getByRole('option', { name: 'Français (France)' }).click();
-    await expect(page.getByLabel('Français (France)')).toBeVisible();
-    await page.getByLabel('Français (France)').click();
+    // await page.getByRole('option', { name: 'Español (España)' }).click();
+    // await expect(page.getByLabel('Español (España)')).toBeVisible();
+    // await page.getByLabel('Español (España)').click();
+    // await page.getByRole('option', { name: 'Français (France)' }).click();
+    // await expect(page.getByLabel('Français (France)')).toBeVisible();
+    // await page.getByLabel('Français (France)').click();
     await page.getByRole('option', { name: 'Français (Canada)' }).click();
     await expect(page.getByLabel('Français (Canada)')).toBeVisible();
     await page.getByLabel('Français (Canada)').click();

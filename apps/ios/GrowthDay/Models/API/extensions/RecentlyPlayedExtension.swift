@@ -2,73 +2,47 @@ import Foundation
 import AVFoundation
 import Amplify
 
-//extension RecentlyPlayed: Searchable {
-//    var slugId: String {
-//        entity?.slugId ?? ""
-//    }
-//    
-//    var description: String? {
-//        entity?.description ?? ""
-//    }
-//    
-//    var entityType: EntityType {
-//        entity?.entityType ?? EntityType.replay
-//    }
-//    
-//    var images: List<Image>? {
-//        entity?.images
-//    }
-//    
-//    var playbackContents: List<Asset>? {
-//        entity?.playbackContents
-//    }
-//    
-//    var children: List<Entity>? {
-//        entity?.children
-//    }
-//    
-//    func action(context: SearchContext) {
-//        if let player = context.player {
-//            player.add(AVPlayerItems)
-//        }
-//    }
-//    
-//    var id: String {
-//        get {
-//            self.entityId
-//        }
-//    }
-//    
-//    var imageUrl: URL? {
-//        if let url = entity?.images?.first?.url {
-//            return (URL(string: url))
-//        } else {
-//            return nil
-//        }
-//    }
-//    
-//    var title: String {
-//        if let title = entity?.title {
-//            return title
-//        } else {
-//            return ""
-//        }
-//    }
-//    
-//    var AVPlayerItems: [AVPlayerItem?] {
-//        var playerItems: [AVPlayerItem?] = []
-//        
-//        if let entity = entity {
-//            switch entity.entityType {
-//            case .replay:
-//                playerItems = Replay(entity).AVPlayerItems
-//            case .course:
-//                playerItems = Course(entity).AVPlayerItems
-//            default:
-//                playerItems = []
-//            }
-//        }
-//        
-//        return playerItems
-//    }
-//}
+extension RecentlyPlayed: Searchable {
+    var rootSlugId: String? { nil }
+    var description: String? { nil }
+    var slugId: String { entityId }
+    var title: String { "" }
+    var imageUrl: URL? {
+        if let image = images?.first {
+            guard let url = image?.url else { return nil }
+            return URL(string: url)
+        } else { return nil }
+    }
+    
+    func action(context: SearchContext) async {
+        guard let player = context.player else { return }
+        
+        let items = await AVPlayerItems()
+        
+        if !items.isEmpty {
+            player.add(await AVPlayerItems())
+        }
+    }
+    
+    
+    func AVPlayerItems() async -> [AVPlayerItem?] {
+        var playerItems: [AVPlayerItem?] = []
+        
+        
+        switch entityType {
+        case .replay:
+            guard let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId))
+                else { return [] }
+            playerItems = Replay(from: entity).AVPlayerItems
+        case .course:
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId))
+            else { return [] }
+            playerItems = Course(from: entity).AVPlayerItems
+            default:
+                return []
+        }
+        
+        
+        return playerItems
+    }
+}

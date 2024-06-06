@@ -68,7 +68,7 @@
 		529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745952BE95731005E7730 /* GetCoursesAndReplays.swift */; };
 		5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745962BE95731005E7730 /* GetDailyFire.swift */; };
 		5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745972BE95731005E7730 /* SearchEntities.swift */; };
-		5297459D2BE958B1005E7730 /* GetRecentPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */; };
+		5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */; };
 		52A585852BE41FD500E33CE9 /* APIModelRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
@@ -160,6 +160,7 @@
 		52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */; };
 		52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */; };
 		52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */; };
+		52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D522D12C11DB52007D7ECA /* GetEntity.swift */; };
 		52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */; };
 		52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5722BDAA70B0054493C /* ChatIcon.swift */; };
 		52E1F5752BDAA7490054493C /* ShareIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5742BDAA7490054493C /* ShareIcon.swift */; };
@@ -261,7 +262,7 @@
 		529745952BE95731005E7730 /* GetCoursesAndReplays.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetCoursesAndReplays.swift; sourceTree = "<group>"; };
 		529745962BE95731005E7730 /* GetDailyFire.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetDailyFire.swift; sourceTree = "<group>"; };
 		529745972BE95731005E7730 /* SearchEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEntities.swift; sourceTree = "<group>"; };
-		5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRecentPlayed.swift; sourceTree = "<group>"; };
+		5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRecentlyPlayed.swift; sourceTree = "<group>"; };
 		52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModelRegistry.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
@@ -344,6 +345,7 @@
 		52D357792BB07CF600E7B881 /* ForgotPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
+		52D522D12C11DB52007D7ECA /* GetEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetEntity.swift; sourceTree = "<group>"; };
 		52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreenModel.swift; sourceTree = "<group>"; };
 		52E1F5722BDAA70B0054493C /* ChatIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIcon.swift; sourceTree = "<group>"; };
 		52E1F5742BDAA7490054493C /* ShareIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareIcon.swift; sourceTree = "<group>"; };
@@ -645,9 +647,10 @@
 				529745952BE95731005E7730 /* GetCoursesAndReplays.swift */,
 				529745962BE95731005E7730 /* GetDailyFire.swift */,
 				529745972BE95731005E7730 /* SearchEntities.swift */,
-				5297459C2BE958B1005E7730 /* GetRecentPlayed.swift */,
+				5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */,
 				52B3AE0B2C077B740086F801 /* GetPlaybackMedia.swift */,
 				52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */,
+				52D522D12C11DB52007D7ECA /* GetEntity.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -958,6 +961,7 @@
 				52B3ADE72C0767870086F801 /* SocialMediaLinks.swift in Sources */,
 				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
 				52B3AE002C0767870086F801 /* EntityLike.swift in Sources */,
+				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52B3ADE02C0767870086F801 /* ThumbPreview.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52B3ADE82C0767870086F801 /* EntityTag.swift in Sources */,
@@ -1046,7 +1050,7 @@
 				52B3ADF82C0767870086F801 /* SocialProof+Schema.swift in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
-				5297459D2BE958B1005E7730 /* GetRecentPlayed.swift in Sources */,
+				5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				52B3ADEA2C0767870086F801 /* Note+Schema.swift in Sources */,

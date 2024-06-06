@@ -12,6 +12,7 @@ struct Course: Searchable {
     var entityType: EntityType
     var images: [EntityImage?]?
     var assets: Items<Asset>?
+    var children: CourseChildrenRelationship?
     
 //    var outline: [Outline?] {
 //        guard entityType == .course else { return [] }
@@ -28,12 +29,23 @@ struct Course: Searchable {
 //            }
 //        }
 //    }
+    
+    init(from entity: CourseEntity) {
+        self.visibility = entity.visibility
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.assets = entity.assets
+        self.order = entity.order
+        self.children = entity.children
+    }
         
-    func AVPlayerItems() async -> [AVPlayerItem?] {
-        let course = await GrowthDayAPI.query(request: .getCourse(id: self.slugId))
-
+    var AVPlayerItems: [AVPlayerItem?] {
         guard entityType == .course else { return [] }
-        guard let children = course?.children else { return [] }
+        guard let children else { return [] }
         var lessons: [CourseLesson] = []
         
         children.entities.items.forEach {child in
@@ -54,7 +66,10 @@ struct Course: Searchable {
     
     func action(context: SearchContext) async {
         if let player = context.player {
-            player.add(await AVPlayerItems())
+            player.mode = .portrait
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId)) else { return }
+            let instance = Course(from: entity)
+            player.add(instance.AVPlayerItems)
         }
 //        
 //        if let homeNavigation = context.homeNavigation {

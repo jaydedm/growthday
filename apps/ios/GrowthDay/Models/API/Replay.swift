@@ -2,10 +2,6 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct AssetsResponse: Codable {
-    var items: [Asset]?
-}
-
 struct Replay: Searchable {
     var visibility: EntityVisibility
     var slugId: String = ""
@@ -14,20 +10,34 @@ struct Replay: Searchable {
     var entityType: EntityType
     var images: [EntityImage?]?
     var rootSlugId: String?
-    var assets: AssetsResponse?
+    var assets: Items<Asset>?
     
     var AVPlayerItems: [AVPlayerItem?] {
-        return [self.asAVPlayerItem()]
+        if let item = self.asAVPlayerItem() {
+            return [item]
+        } else { return [] }
+        
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = assets?.items?.first?.locator,
+        guard let locator = assets?.items.first?.locator,
               let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
             return nil
         }
         let playerItem = AVPlayerItem(url: itemUrl)
         playerItem.externalMetadata = externalMetadata()
         return playerItem
+    }
+    
+    init(from entity: EntityWithoutChildren) {
+        self.visibility = entity.visibility
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.assets = entity.assets
     }
     
     func externalMetadata() -> [AVMetadataItem] {

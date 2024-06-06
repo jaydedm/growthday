@@ -18,13 +18,15 @@ struct LearnShelf: View {
 //                        ViewAllScreen(entityType: entityType)
 //                    }.buttonStyle(.inline)
 //                }
-            }
+            }.padding(.leading)
             
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: .none) {
+                    Spacer().frame(width: 12)
                     ForEach(items.indices, id: \.self) { index in
                         LearnCard(item: items[index])
                     }
+                    Spacer().frame(width: 12)
                 }
             }.frame(height: 161)
         }.padding(.bottom, 36)

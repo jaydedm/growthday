@@ -1,0 +1,28 @@
+// swiftlint:disable all
+import Amplify
+import Foundation
+
+// Contains the set of classes that conforms to the `Model` protocol. 
+
+final public class AmplifyModels: AmplifyModelRegistration {
+  public let version: String = "1963e674d990b07a3bca5503c173ea5c"
+  
+  public func registerModels(registry: ModelRegistry.Type) {
+    ModelRegistry.register(modelType: Asset.self)
+    ModelRegistry.register(modelType: Comment.self)
+    ModelRegistry.register(modelType: Entity.self)
+    ModelRegistry.register(modelType: EntityRelations.self)
+    ModelRegistry.register(modelType: SocialProof.self)
+    ModelRegistry.register(modelType: EntityTag.self)
+    ModelRegistry.register(modelType: Tag.self)
+    ModelRegistry.register(modelType: Journal.self)
+    ModelRegistry.register(modelType: DailyLifescore.self)
+    ModelRegistry.register(modelType: WeeklyLifescore.self)
+    ModelRegistry.register(modelType: MonthlyLifescore.self)
+    ModelRegistry.register(modelType: Note.self)
+    ModelRegistry.register(modelType: RecentlyPlayed.self)
+    ModelRegistry.register(modelType: EntityLike.self)
+    ModelRegistry.register(modelType: CommentLike.self)
+    ModelRegistry.register(modelType: UserProfile.self)
+  }
+}

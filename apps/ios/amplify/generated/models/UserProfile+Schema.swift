@@ -1,0 +1,90 @@
+// swiftlint:disable all
+import Amplify
+import Foundation
+
+extension UserProfile {
+  // MARK: - CodingKeys 
+   public enum CodingKeys: String, ModelKey {
+    case owner
+    case displayName
+    case profileImage
+    case socialMediaLinks
+    case entityLikes
+    case commentLikes
+    case comments
+    case createdAt
+    case updatedAt
+  }
+  
+  public static let keys = CodingKeys.self
+  //  MARK: - ModelSchema 
+  
+  public static let schema = defineSchema { model in
+    let userProfile = UserProfile.keys
+    
+    model.authRules = [
+      rule(allow: .public, provider: .iam, operations: [.read]),
+      rule(allow: .public, provider: .apiKey, operations: [.read]),
+      rule(allow: .private, operations: [.read]),
+      rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
+      rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
+    ]
+    
+    model.listPluralName = "UserProfiles"
+    model.syncPluralName = "UserProfiles"
+    
+    model.attributes(
+      .index(fields: ["owner"], name: nil),
+      .primaryKey(fields: [userProfile.owner])
+    )
+    
+    model.fields(
+      .field(userProfile.owner, is: .required, ofType: .string),
+      .field(userProfile.displayName, is: .required, ofType: .string),
+      .field(userProfile.profileImage, is: .optional, ofType: .embedded(type: ProfileImage.self)),
+      .field(userProfile.socialMediaLinks, is: .optional, ofType: .embedded(type: SocialMediaLinks.self)),
+      .hasMany(userProfile.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.userProfile]),
+      .hasMany(userProfile.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.userProfile]),
+      .hasMany(userProfile.comments, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.author]),
+      .field(userProfile.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
+      .field(userProfile.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
+    )
+    }
+    public class Path: ModelPath<UserProfile> { }
+    
+    public static var rootPath: PropertyContainerPath? { Path() }
+}
+
+extension UserProfile: ModelIdentifiable {
+  public typealias IdentifierFormat = ModelIdentifierFormat.Custom
+  public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
+}
+
+extension UserProfile.IdentifierProtocol {
+  public static func identifier(owner: String) -> Self {
+    .make(fields:[(name: "owner", value: owner)])
+  }
+}
+extension ModelPath where ModelType == UserProfile {
+  public var owner: FieldPath<String>   {
+      string("owner") 
+    }
+  public var displayName: FieldPath<String>   {
+      string("displayName") 
+    }
+  public var entityLikes: ModelPath<EntityLike>   {
+      EntityLike.Path(name: "entityLikes", isCollection: true, parent: self) 
+    }
+  public var commentLikes: ModelPath<CommentLike>   {
+      CommentLike.Path(name: "commentLikes", isCollection: true, parent: self) 
+    }
+  public var comments: ModelPath<Comment>   {
+      Comment.Path(name: "comments", isCollection: true, parent: self) 
+    }
+  public var createdAt: FieldPath<Temporal.DateTime>   {
+      datetime("createdAt") 
+    }
+  public var updatedAt: FieldPath<Temporal.DateTime>   {
+      datetime("updatedAt") 
+    }
+}
