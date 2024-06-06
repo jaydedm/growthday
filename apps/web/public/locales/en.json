@@ -231,6 +231,7 @@
   },
   "learn": {
     "classesTitle": "Latest Classes",
+    "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "latestClasses": "Latest Classes",
@@ -477,6 +478,7 @@
     "events": "Events",
     "featured-video": "Featured Video",
     "no-notes": "You currently have no notes.",
+    "no-results": "No search results for <0>\"{query}\"</0>",
     "pinned": "Pinned",
     "replay": "Replay",
     "search-label": "Search Notes",

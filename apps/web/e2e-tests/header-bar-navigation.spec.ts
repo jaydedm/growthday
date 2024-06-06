@@ -8,6 +8,7 @@ test.describe('Header Bar Navigation', () => {
     // Verify that the GrowthDay logo is visible on the far left of the top navigation bar
     await page.goto('/');
     await page.waitForURL('/');
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.getByTestId('app-header').getByRole('link').first()).toBeDefined();
   });
 
@@ -15,12 +16,14 @@ test.describe('Header Bar Navigation', () => {
     //Go to page that isn't the homepage
     await page.goto('/learn');
     await page.waitForURL('/learn');
+    await page.waitForLoadState('domcontentloaded');
 
     //Click on the logo
     await page.getByTestId('app-header').getByRole('link').first().click();
 
     //Wait for the URL to change to the expected URL
     await page.waitForURL('/');
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.getByTestId('home-message')).toBeVisible();
   });
 
@@ -41,11 +44,13 @@ test.describe('Header Bar Navigation', () => {
   test('should display the AI button and functional', async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
+    await page.waitForLoadState('domcontentloaded');
 
     await expect(page.locator('#brendon-ai-button')).toBeVisible();
 
     await page.locator('#brendon-ai-button').click();
-    await  page.waitForURL('/ai/brendon');
+    await page.waitForURL('/ai/brendon');
+    await page.waitForLoadState('domcontentloaded');
   });
 
   test.skip('should ensure AI features work as expected', async ({ page }) => {
@@ -83,6 +88,7 @@ test.describe('Header Bar Navigation', () => {
     // Check that the language options present and accessible
     await page.goto('/');
     await page.waitForURL('/');
+    await page.waitForLoadState('domcontentloaded');
 
     /*Languages
     English (US)
@@ -120,7 +126,7 @@ test.describe('Header Bar Navigation', () => {
     // Verify that the color mode switcher is visible and accessible
     await page.goto('/');
     await page.waitForURL('/');
-
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.locator('#color-mode-toggle')).toBeVisible();
   });
 
@@ -128,10 +134,11 @@ test.describe('Header Bar Navigation', () => {
   test('should display Notes link and notes page should open when clicked', async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
-
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.getByTestId('nav-notes')).toBeVisible();
     await page.getByTestId('nav-notes').click();
     await page.waitForURL('/notes');
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.url()).toContain('/notes');
   });
 
@@ -153,10 +160,11 @@ test.describe('Header Bar Navigation', () => {
     // Signout first to ensure the Sign-in button is visible
     await page.goto('/');
     await page.waitForURL('/');
-    await page.locator('[data-testid="nav-sign-out"]').click();
+    await page.waitForLoadState('domcontentloaded');
+    await page.getByTestId('nav-sign-out').click();
 
     //TODO: Redirects are not in place yet, will remain on the same page
-    await expect(page.locator('[data-testid="nav-sign-in"]')).toBeVisible();
+    await expect(page.getByTestId('nav-sign-in')).toBeVisible();
   });
 
   test('should navigate to the sign-in page when clicking the Sign-in button', async ({ page }) => {
@@ -165,11 +173,13 @@ test.describe('Header Bar Navigation', () => {
     //Signout first to ensure the Sign-in button is visible
     await page.goto('/');
     await page.waitForURL('/');
-    await page.locator('[data-testid="nav-sign-out"]').click();
+    await page.waitForLoadState('domcontentloaded');
+    await page.getByTestId('nav-sign-out').click();
 
     //Click on the Sign-in button
-    await page.locator('[data-testid="nav-sign-in"]').click();
+    await page.getByTestId('nav-sign-in').click();
     await page.waitForURL('/sign-in');
+    await page.waitForLoadState('domcontentloaded');
 
     //Verify that the URL is correct
     await expect(page.url()).toContain('/sign-in');
@@ -179,7 +189,8 @@ test.describe('Header Bar Navigation', () => {
     // Ensure the Sign-out button is visible to authenticated users
     await page.goto('/');
     await page.waitForURL('/');
-    await expect(page.locator('[data-testid="nav-sign-out"]')).toBeVisible();
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.getByTestId('nav-sign-out')).toBeVisible();
   });
 
   test('should sign out the user when clicking the Sign-out button', async ({ page }) => {
@@ -187,10 +198,11 @@ test.describe('Header Bar Navigation', () => {
 
     await page.goto('/');
     await page.waitForURL('/');
-    await page.locator('[data-testid="nav-sign-out"]').click();
+    await page.waitForLoadState('domcontentloaded');
+    await page.getByTestId('nav-sign-out').click();
 
     //TODO: Redirects are not in place yet, will remain on the same page
-    await expect(page.locator('[data-testid="nav-sign-in"]')).toBeVisible();
+    await expect(page.getByTestId('nav-sign-in')).toBeVisible();
   });
 
   // Test for managing profile and settings

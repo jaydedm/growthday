@@ -6,11 +6,10 @@ test.describe('Notes', () => {
   test('should access notes page from header navigation', async ({ page }) => {
     // Ensure that users can access the Notes section from the header navigation
     await page.goto('/');
+    await page.waitForURL('/');
     await page.waitForLoadState('domcontentloaded');
     await page.getByTestId('nav-notes').click();
-    // domcontentloaded flakes here, wait is consistent
-    await wait(3000);
-    await expect(page.url()).toContain('/notes');
+    await page.waitForURL('/notes');
   });
 
   test.skip('should access notes page from profile', async ({ page }) => {
@@ -28,6 +27,8 @@ test.describe('Notes', () => {
     // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
     // navigate to replay page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox').click();
     await page.getByRole('textbox').fill('This is a note.');
     // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
@@ -44,11 +45,15 @@ test.describe('Notes', () => {
     await wait(2000);
     // navigate away
     await page.goto('/learn')
+    await page.waitForURL('/learn');
+    await page.waitForLoadState('domcontentloaded');
     // again, we need to wait for openapi to pick up on the change from dynamo
     // the edit is faster than create, but still flakes at less than 15 seconds
     await wait(15000);
     // navigate back and verify the edit mutation took
     await page.goto('notes');
+    await page.waitForURL('/notes');
+    await page.waitForLoadState('domcontentloaded');
     await wait(2000);
     await expect(page.getByText('This is an edited note.')).toBeVisible();
   });
@@ -63,6 +68,8 @@ test.describe('Notes', () => {
     // Assess the functionality and efficiency of filtering notes by categories like Past Replays, Courses, Challenges, and Growth Groups
     // navigate to replay page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
+    await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox').click();
     await page.getByRole('textbox').fill('This is a note.');
     // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
@@ -70,6 +77,8 @@ test.describe('Notes', () => {
     await wait(15000);
     // navigate to the notes list
     await page.getByTestId('nav-notes').click();
+    await page.waitForURL('/notes');
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.getByText('This is a note.')).toBeVisible();
     // filter out note by selecting daily fire notes
     await page.getByTestId('notes-filter-by-daily-fire-button').click();

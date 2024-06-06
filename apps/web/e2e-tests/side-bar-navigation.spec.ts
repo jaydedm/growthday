@@ -54,7 +54,7 @@ test.describe('Navigation URL tests', () => {
       await page.waitForURL(item.url);
       
       // Assert that the URL contains the expected path
-      expect(page.url()).toContain(item.url);
+      await expect(page.url()).toContain(item.url);
     });
   }
 });

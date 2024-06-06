@@ -33,12 +33,14 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
 
       const baseURL = process.env.APP_URL || 'http://127.0.0.1:3000';
       await page.goto(`${baseURL}/sign-in`);
+      await page.waitForURL(`${baseURL}/sign-in`);
+      await page.waitForLoadState('domcontentloaded');
       await page.getByPlaceholder('Email Address').fill(account.email);
       await page.getByPlaceholder('Password').fill(account.password);
       await page.getByTestId('sign-in-button').click();
-      await expect(page.getByTestId('home-message')).toBeVisible({
-        timeout: 10000,
-      });
+      await page.waitForURL(`${baseURL}/`);
+      await page.waitForLoadState('domcontentloaded');
+      await expect(page.getByTestId('home-message')).toBeVisible();
       // end of authentication steps
 
       // save storage state

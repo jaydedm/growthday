@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Box from '@mui/material/Box';
@@ -20,6 +20,7 @@ import { NoteListItem } from './note-list-item';
 import { useListNotes } from '../api/list';
 import { NoteItem } from '../types';
 import noteLogo from './note-logo.svg';
+import noSearchResults from './no-search-results.svg';
 
 export default function NoteList() {
   const { i18n } = useLingui();
@@ -150,7 +151,7 @@ export default function NoteList() {
         </Button>
       </Stack>
       <Paper sx={{ mt: 2 }}>
-        {!isLoading && notes.length === 0 && (
+        {!isLoading && query.length === 0 && notes.length === 0 && (
           <Box
             sx={{
               height: '360px',
@@ -175,6 +176,35 @@ export default function NoteList() {
               />
               <Typography align='center' sx={{ mt: 1 }}>
                 <Trans id="notes.no-notes">You currently have no notes.</Trans>
+              </Typography>
+            </Box>
+          </Box>
+        )}
+        {!isLoading && query.length > 0 && notes.length === 0 && (
+          <Box
+            sx={{
+              height: '360px',
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+            <Box
+              sx={{
+                width: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+              }}>
+              <Image
+                src={noSearchResults}
+                width={180}
+                height={180}
+                alt={'Notes Icon'}
+                style={{ width: '180px', height: 'auto' }}
+              />
+              <Typography align='center' sx={{ mt: 1 }}>
+              <Trans id="notes.no-results">No search results for <strong>&quot;{query}&quot;</strong></Trans>
               </Typography>
             </Box>
           </Box>
