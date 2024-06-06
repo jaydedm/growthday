@@ -13,7 +13,7 @@ test.describe('Notes', () => {
     await expect(page.url()).toContain('/notes');
   });
 
-  test('should access notes page from profile', async ({ page }) => {
+  test.skip('should access notes page from profile', async ({ page }) => {
     // Ensure that users can access the Notes section from their profile
   });
 

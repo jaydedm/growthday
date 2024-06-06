@@ -20,7 +20,7 @@ import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
 import { authStore } from '@/stores/auth-store';
 import { useUpdateNote } from '../api/update';
 import { useDeleteNote } from '../api/delete';
-import { EntityType, Note } from '@/__generated__/API';
+import { EntityType } from '@/__generated__/API';
 import { useDebounceCallback } from 'usehooks-ts';
 import { NoteEditor } from '../../learn/components/note-editor';
 import { Markdown } from '@/components/markdown';
@@ -120,7 +120,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
   useEffect(() => () => handleChange.flush(), [handleChange]);
 
   return (
-    <Box>
+    <Box sx={{ p: 2 }}>
       <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1 }}>
           {note && note.entityId && entityLoading && (

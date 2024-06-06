@@ -1,10 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
@@ -16,6 +19,7 @@ import {
 import { NoteListItem } from './note-list-item';
 import { useListNotes } from '../api/list';
 import { NoteItem } from '../types';
+import noteLogo from './note-logo.svg';
 
 export default function NoteList() {
   const { i18n } = useLingui();
@@ -54,9 +58,9 @@ export default function NoteList() {
           onChange={(e) => {
             setQuery(e.target.value);
           }}
-          sx={{ height: '10px !important' }}
         />
       </Box>
+
       <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
         <Button
           data-testid="notes-filter-by-all-button"
@@ -145,20 +149,49 @@ export default function NoteList() {
           {i18n.t('notes.pinned')}
         </Button>
       </Stack>
-      <Stack direction="column" sx={{ mt: 2 }} spacing={2}>
+      <Paper sx={{ mt: 2 }}>
         {!isLoading && notes.length === 0 && (
-          <Trans id="notes.no-notes">You currently have no notes.</Trans>
+          <Box
+            sx={{
+              height: '360px',
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+            <Box
+              sx={{
+                width: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+              }}>
+              <Image
+                src={noteLogo}
+                width={180}
+                height={180}
+                alt={'Notes Icon'}
+                style={{ width: '180px', height: 'auto' }}
+              />
+              <Typography align='center' sx={{ mt: 1 }}>
+                <Trans id="notes.no-notes">You currently have no notes.</Trans>
+              </Typography>
+            </Box>
+          </Box>
         )}
-        {notes.map((note: NoteItem) => {
+        {notes.map((note: NoteItem, idx: number) => {
           return (
-            <NoteListItem
-              onClick={() => {
-                setSelectedNote(note);
-              }}
-              key={note.id}
-              note={note}
-              selected={note.id === selectedNote?.id}
-            />
+            <>
+              <NoteListItem
+                onClick={() => {
+                  setSelectedNote(note);
+                }}
+                key={note.id}
+                note={note}
+                selected={note.id === selectedNote?.id}
+              />
+              {idx < notes.length && <Divider />}
+            </>
           );
         })}
         {!pinnedFilter && (
@@ -171,7 +204,8 @@ export default function NoteList() {
             <Loading />
           </InfiniteLoader>
         )}
-      </Stack>
+
+      </Paper>
     </Box>
   );
 }
