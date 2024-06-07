@@ -6,11 +6,11 @@ import Amplify
     
     init() {
         Task {
-//            let response = await GrowthDayAPI.query(request: .getDailyFire())
+            let response = await GrowthDayAPI.query(request: .getDailyFire())
             
-//            if let dailyFireEntity = response?.searchEntities.items.first {
-//                dailyFire = await DailyFire(dailyFireEntity)
-//            }
+            if let dailyFireResponse = response?.items.first {
+                dailyFire = dailyFireResponse
+            }
         }
     }
 }

@@ -2,28 +2,22 @@ import Foundation
 import Amplify
 
 extension GraphQLRequest {
-    static func getDailyFire() -> GraphQLRequest<SearchEntitiesResponse> {
-        var operationName = "searchEntities"
+    /// Query extension to fetch the latest Daily Fire.
+    static func getDailyFire() -> GraphQLRequest<Items<DailyFire>> {
+        let operationName = "listEntityByEntityTypeAndPublishAt"
         var document: String {
           """
-              query MyQuery($currentDate: String) {
-                \(operationName)(filter: {entityType: {eq: "DAILYFIRE"}, publishAt: { lte: $currentDate, exists: true }}, sort: {field: publishAt}, limit: 1) {
-                  nextToken
+              query GetDailyFire {
+                listEntityByEntityTypeAndPublishAt(entityType: DAILYFIRE, sortDirection: DESC, limit: 5) {
                   items {
+                    description
                     entityType
-                    id
                     slugId
                     title
-                    description
-                    entityVisibility
-                    order
-                    publishAt
-                    playbackContents {
+                    assets {
                       items {
                         locator
                         id
-                        title
-                        entityId
                         assetType
                       }
                     }
@@ -33,17 +27,10 @@ extension GraphQLRequest {
           """
         }
         
-        let timezone = TimeZone.current
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        dateFormatter.timeZone = TimeZone.current
-        let now = Date()
-        let date = dateFormatter.string(from: now)
-        
-        return GraphQLRequest<SearchEntitiesResponse>(
+        return GraphQLRequest<Items<DailyFire>>(
             document: document,
-            variables: ["currentDate": date],
-            responseType: SearchEntitiesResponse.self
+            responseType: Items<DailyFire>.self,
+            decodePath: operationName
         )
     }
 }

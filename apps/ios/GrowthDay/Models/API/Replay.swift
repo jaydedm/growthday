@@ -16,7 +16,6 @@ struct Replay: Searchable {
         if let item = self.asAVPlayerItem() {
             return [item]
         } else { return [] }
-        
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {

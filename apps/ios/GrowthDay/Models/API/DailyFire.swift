@@ -3,22 +3,23 @@ import AVFoundation
 import Amplify
 
 struct DailyFire: Searchable {
-    var visibility: EntityVisibility
     var slugId: String = ""
     var title: String
     var description: String?
     var entityType: EntityType
     var images: [EntityImage?]?
-    var assets: List<Asset>?
+    var assets: Items<Asset>?
     var children: EntityRelations?
     var rootSlugId: String?
     
     var AVPlayerItems: [AVPlayerItem?] {
-        return [self.asAVPlayerItem()].compactMap {$0}
+        if let item = self.asAVPlayerItem() {
+            return [item]
+        } else { return [] }
     }
     
     func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = assets?.first?.locator,
+        guard let locator = assets?.items.first?.locator,
               let itemUrl = URL(string: locator) else {
             return nil
         }
