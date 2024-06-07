@@ -202,6 +202,8 @@ jobs:
           aws-region: us-east-1
       - name: Generate Amplify outputs
         run: npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir ./app/src/main/res/raw --outputs-version 1
+      - name: Generate Amplify models
+        run: npx ampx generate graphql-client-code --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --format modelgen --model-target java --out ./app/src/main/java
       - name: Decode Service Account Key JSON File
         uses: timheuer/base64-to-file@v1
         id: service_account_json_file
