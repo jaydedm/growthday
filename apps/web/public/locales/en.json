@@ -237,7 +237,6 @@
     "latestClasses": "Latest Classes",
     "play": "Play",
     "resourcesTitle": "Resources",
-    "resume": "Resume",
     "tabComments": "Comments",
     "tabNotes": "Notes",
     "tabOutline": "Outline",
@@ -448,12 +447,7 @@
     "reply": "Reply"
   },
   "note-editor": {
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "edit": "Edit",
-    "placeholder": "Write personal notes.",
-    "save": "Save",
-    "update": "Update"
+    "delete": "Delete"
   },
   "note": {
     "errors": {
@@ -556,11 +550,11 @@
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",
-    "noQuerySubtitle": "Search again or browse from our popular topics and courses below",
     "noQueryTitle": "You have to type a search term",
-    "notResultsSubtitle": "Search again or browse from our popular topics and courses below",
+    "notResultsSubtitle": "Search again or browse from our popular topics and courses",
     "notResultsTitle": "We couldn't find results for \"{searchTerm}\"",
-    "sugestion": "Did you mean <0>{suggestion}</0>?",
+    "originalResult": "You originally searched <0>{actualQuery}</0>",
+    "showingResults": "You're seeing results for <0>{query}</0>",
     "title": "Search Results"
   },
   "settings": {

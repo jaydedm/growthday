@@ -21,10 +21,22 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
     initialPageParam: 0,
     queryKey,
     queryFn: async ({ pageParam = 0 }) => {
-      const { data, errors } = await graphqlClient.queries.searchEntities({
+      let { data, errors } = await graphqlClient.queries.searchEntities({
         ...listOptions,
         pageStart: pageParam,
       });
+
+      const suggest = data?.suggest;
+
+      if (suggest) {
+        const updatedResults = await graphqlClient.queries.searchEntities({
+          ...listOptions,
+          query: suggest,
+          pageStart: pageParam,
+        });
+        data = updatedResults.data;
+        errors = updatedResults.errors;
+      }
 
       if (errors?.length) {
         throw errors;
@@ -36,7 +48,7 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
         total: data?.total ?? 0,
-        suggest: data?.suggest,
+        suggest,
       };
     },
   });

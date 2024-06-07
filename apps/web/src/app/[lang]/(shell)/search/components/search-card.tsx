@@ -55,7 +55,7 @@ export function SearchCard({ entity }: SearchItemProps) {
             >
               <Image
                 fill
-                style={{ objectFit: 'contain' }}
+                style={{ objectFit: 'contain', borderRadius: 6 }}
                 src={mediaImage.url}
                 alt={entity.title ?? ''}
               />

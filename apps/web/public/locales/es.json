@@ -237,7 +237,6 @@
     "latestClasses": "Últimas clases",
     "play": "Juega",
     "resourcesTitle": "Recursos",
-    "resume": "Reanudar",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
     "tabOutline": "Esquema",
@@ -448,12 +447,7 @@
     "reply": "Responder"
   },
   "note-editor": {
-    "cancel": "Cancelar",
-    "delete": "Borrar",
-    "edit": "Editar",
-    "placeholder": "Escribe notas personales.",
-    "save": "Guardar",
-    "update": "Actualización"
+    "delete": "Borrar"
   },
   "note": {
     "errors": {
@@ -556,11 +550,11 @@
   },
   "search": {
     "inputPlaceholder": "Buscar temas para profesores",
-    "noQuerySubtitle": "Vuelva a buscar o navegue entre nuestros temas y cursos populares a continuación",
     "noQueryTitle": "Tienes que escribir un término de búsqueda",
-    "notResultsSubtitle": "Vuelva a buscar o navegue entre nuestros temas y cursos populares a continuación",
+    "notResultsSubtitle": "Vuelva a buscar o navegue entre nuestros temas y cursos populares",
     "notResultsTitle": "No hemos podido encontrar resultados para \"{searchTerm}\"",
-    "sugestion": "¿Querías decir <0>{suggestion}</0>?",
+    "originalResult": "Has buscado originalmente <0>{actualQuery}</0>",
+    "showingResults": "Estás viendo los resultados de <0>{query}</0>",
     "title": "Resultados de la búsqueda"
   },
   "settings": {

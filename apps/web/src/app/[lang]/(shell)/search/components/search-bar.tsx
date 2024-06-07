@@ -80,6 +80,7 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const query = searchParams.get('query') ?? '';
   const { i18n } = useLingui();
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = inputRef.current?.value;
@@ -98,10 +99,10 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
   );
 
   useEffect(() => {
-    if (inputRef.current && pathname !== '/search') {
-      inputRef.current.value = '';
+    if (inputRef.current) {
+      inputRef.current.value = query;
     }
-  }, [pathname]);
+  }, [pathname, query]);
 
   return (
     <>
@@ -145,7 +146,7 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
           inputRef={inputRef}
           id="search"
           data-testid="search"
-          defaultValue={searchParams.get('query') ?? ''}
+          defaultValue={query}
           onKeyDown={handleKeyDown}
           type="search"
           placeholder={i18n.t('search.inputPlaceholder')}

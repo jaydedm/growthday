@@ -237,7 +237,6 @@
     "latestClasses": "Últimas Aulas",
     "play": "Jogar",
     "resourcesTitle": "Recursos",
-    "resume": "Currículo",
     "tabComments": "Comentários",
     "tabNotes": "Notas",
     "tabOutline": "Esboço",
@@ -448,12 +447,7 @@
     "reply": "Responder"
   },
   "note-editor": {
-    "cancel": "Cancelar",
-    "delete": "Eliminar",
-    "edit": "Editar",
-    "placeholder": "Escrever notas pessoais.",
-    "save": "Salvar",
-    "update": "Actualizar"
+    "delete": "Eliminar"
   },
   "note": {
     "errors": {
@@ -556,11 +550,11 @@
   },
   "search": {
     "inputPlaceholder": "Pesquisar Tópicos ou Professores",
-    "noQuerySubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
     "noQueryTitle": "Tem de digitar um termo de pesquisa",
-    "notResultsSubtitle": "Pesquise novamente ou navegue nos nossos tópicos e cursos populares abaixo",
+    "notResultsSubtitle": "Pesquise novamente ou navegue em nossos tópicos e cursos populares",
     "notResultsTitle": "Não foi possível encontrar resultados para \"{searchTerm}\"",
-    "sugestion": "Você quis dizer <0>{suggestion}</0>?",
+    "originalResult": "Você pesquisou originalmente em <0>{actualQuery}</0>",
+    "showingResults": "Você está vendo resultados para <0>{query}</0>",
     "title": "Resultados da Pesquisa"
   },
   "settings": {

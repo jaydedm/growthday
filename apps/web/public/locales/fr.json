@@ -237,7 +237,6 @@
     "latestClasses": "Les derniers cours",
     "play": "Jouez",
     "resourcesTitle": "Ressources",
-    "resume": "CV",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",
@@ -448,12 +447,7 @@
     "reply": "Réponse"
   },
   "note-editor": {
-    "cancel": "Annuler",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "placeholder": "Rédigez des notes personnelles.",
-    "save": "Enregistrer",
-    "update": "Mettre à jour"
+    "delete": "Supprimer"
   },
   "note": {
     "errors": {
@@ -556,11 +550,11 @@
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets pour les enseignants",
-    "noQuerySubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires ci-dessous",
     "noQueryTitle": "Vous devez saisir un terme de recherche",
-    "notResultsSubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires ci-dessous",
+    "notResultsSubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires",
     "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
-    "sugestion": "Vouliez-vous dire <0>{suggestion}</0>?",
+    "originalResult": "Vous avez initialement recherché <0>{actualQuery}</0>",
+    "showingResults": "Vous voyez des résultats pour <0>{query}</0>",
     "title": "Résultats de recherche"
   },
   "settings": {

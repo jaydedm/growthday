@@ -9,21 +9,52 @@ import {
 } from './query-options';
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useInfiniteQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 
 export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
   const queryKey = searchEntitiesQueryKey(filterInput);
   const listOptions = searchEntitiesVariables(filterInput);
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
 
   return useInfiniteQuery({
     initialPageParam: 0,
     queryKey,
     queryFn: async ({ pageParam = 0 }) => {
-      const { data, errors } = await graphqlClient.queries.searchEntities({
+      const existingData = queryClient.getQueryData<
+        InfiniteData<
+          {
+            entities: SearchEntityItem[];
+            pageParam: number;
+            total: number;
+            suggest: string | null;
+          },
+          number
+        >
+      >(queryKey);
+
+      let suggest = existingData?.pages?.[0]?.suggest;
+
+      let { data, errors } = await graphqlClient.queries.searchEntities({
         ...listOptions,
+        query: suggest || listOptions.query,
         pageStart: pageParam,
       });
+
+      if (data?.suggest) {
+        suggest = data?.suggest;
+        const updatedResults = await graphqlClient.queries.searchEntities({
+          ...listOptions,
+          query: suggest,
+          pageStart: pageParam,
+        });
+        data = updatedResults.data;
+        errors = updatedResults.errors;
+      }
 
       if (errors?.length) {
         throw errors;
@@ -35,7 +66,7 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
         total: data?.total ?? 0,
-        suggest: data?.suggest,
+        suggest,
       };
     },
     select: (infiniteData) => ({
