@@ -123,3 +123,45 @@ updates:
         update-types:
           - patch
           - minor 
+
+  - package-ecosystem: 'bundler'
+    directory: '/apps/ios/fastlane'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+          - major
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor
+          - major
+
+  - package-ecosystem: 'bundler'
+    directory: '/apps/android/fastlane'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - patch
+          - minor
+          - major
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - patch
+          - minor
+          - major
