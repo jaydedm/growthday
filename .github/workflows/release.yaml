@@ -129,6 +129,8 @@ jobs:
           CI: "1"
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
+          XCODE_VERSION: ${{vars.XCODE_VERSION}}
+          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: ${{vars.XCODEBUILD_SETTINGS_TIMEOUT}}
       - name: Update Build Number Variable
         run: |
           set -e
