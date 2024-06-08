@@ -89,3 +89,5 @@ amplify_outputs*
 amplifyconfiguration*
 
 schema.graphql
+
+.lighthouseci
