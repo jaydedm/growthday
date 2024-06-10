@@ -1,5 +1,5 @@
 import { ex } from '@vidstack/react/types/vidstack-react.js';
-import { test, expect } from './fixtures-auth';
+import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Daily Fire', () => {
 
@@ -258,8 +258,23 @@ test.describe('Daily Fire', () => {
     // Check for moderation of appropriate content
   });
 
-  test.skip('should support private, saved, and editable notes', async ({ page }) => {
-    // Verify that notes are private, saved, and editable
+  test('should support private, saved, and editable notes', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForURL('/');
+    // enter note
+    await page.getByRole('tab', { name: 'Notes' }).first().click();
+    await page.getByLabel('editable markdown').getByRole('paragraph').click();
+    await page.getByLabel('editable markdown').fill('This is a note');
+    await wait(3000);
+    // navigate away
+    await page.goto('/learn');
+    await page.waitForURL('/learn');
+    // navigate back
+    await page.goto('/');
+    await page.waitForURL('/');
+    await page.getByRole('tab', { name: 'Notes' }).first().click();
+    // note should be visible as proof of save
+    await expect(page.getByText('This is a note')).toBeVisible();
   });
 
 });

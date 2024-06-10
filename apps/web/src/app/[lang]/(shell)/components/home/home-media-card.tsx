@@ -22,22 +22,22 @@ import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useMemo, useState } from 'react';
 // import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
 import { authStore } from '@/stores/auth-store';
+import MediaNote from '../../learn/components/media-note';
+// import DailyFireNote from '../../learn/components/daily-fire-note';
 // import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
 // import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
 // import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
 // import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
 
-// const MediaNotes = dynamic(
-//   () => import('@/app/[lang]/(shell)/learn/components/media-notes'),
-//   {
-//     ssr: false,
-//   }
-// );
-
 // const MediaComments = dynamic(
 //   () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
 //   { ssr: false }
 // );
+
+const DailyFireNote = dynamic(
+  () => import('../../learn/components/daily-fire-note'),
+  { ssr: false }
+);
 
 export type HomeMediaCardProps = {
   entity: EntityItem;
@@ -198,10 +198,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             />
           </StyledTabList>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Notes}>
-            {/*<MediaNotes*/}
-            {/*  entityId={entity.id}*/}
-            {/*  entityType={entity.entityType as any}*/}
-            {/*/>*/}
+            <DailyFireNote entity={entity} />
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
             {/*<MediaComments*/}
