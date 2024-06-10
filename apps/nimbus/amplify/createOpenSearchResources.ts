@@ -1,52 +1,95 @@
-import { Stack } from "aws-cdk-lib";
+import { Duration, Stack } from "aws-cdk-lib";
 import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as opensearchserverless from "aws-cdk-lib/aws-opensearchserverless";
 import * as iam from "aws-cdk-lib/aws-iam";
-import {
-  searchableTableMappings,
-  searchableTables,
-} from "./data/schema/searchableTableMappings";
+import { searchableTables } from "./data/schema/searchableTableMappings";
 import { getCdkContext } from "./utils/get-cdk-context";
-import * as osis from "aws-cdk-lib/aws-osis";
-import * as logs from "aws-cdk-lib/aws-logs";
-import { RemovalPolicy } from "aws-cdk-lib";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
+import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
 import { getSearchResourceName } from "./utils/get-resource-name";
-
 import type { Backend } from "./backend";
 
 export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
   const dataStack = Stack.of(backend.data);
-
   const envName = getCdkContext().name;
 
   searchableTables.forEach((tableName) => {
-    const table =
+    const tableWrapper =
       backend.data.resources.cfnResources.amplifyDynamoDbTables[tableName];
 
     // Check if the table resource is defined
-    if (!table) {
+    if (!tableWrapper) {
       console.log(
         "amplifyDynamoDbTables:",
-        backend.data.resources.cfnResources.amplifyDynamoDbTables,
+        backend.data.resources.cfnResources.amplifyDynamoDbTables
       );
       console.log(`Table resource for ${tableName} is not defined`);
       return;
     }
 
     // Update table settings
-    table.pointInTimeRecoveryEnabled = true;
-
-    table.streamSpecification = {
+    tableWrapper.pointInTimeRecoveryEnabled = true;
+    tableWrapper.streamSpecification = {
       streamViewType: dynamodb.StreamViewType.NEW_IMAGE,
     };
 
     // Get the DynamoDB table ARN and name
-    const tableArn = backend.data.resources.tables[tableName].tableArn;
-    const tableDbName = backend.data.resources.tables[tableName].tableName;
-    const collectionName = getSearchResourceName(tableName, "collection");
-    const roleName = getSearchResourceName(tableName, "pipeline-role");
+    const table = backend.data.resources.tables[tableName];
 
+    // Create an OpenSearch Serverless collection
+    const collectionName = getSearchResourceName(tableName, "collection");
+    const openSearchCollection = new opensearchserverless.CfnCollection(
+      dataStack,
+      `${tableName}OpenSearchCollection`,
+      {
+        name: collectionName,
+        type: "SEARCH",
+        description: `Collection to hold data for ${tableName}`,
+      }
+    );
+
+    // Get the region
+    const region = dataStack.region;
+    const ddb_streaming_function = new PythonFunction(
+      dataStack,
+      `${tableName}DDBStreamingFunction`,
+      {
+        entry: "amplify/functions/ddb_python_streaming_function/",
+        runtime: lambda.Runtime.PYTHON_3_11,
+        handler: "lambda_handler",
+        index: "python_streaming_function.py",
+        environment: {
+          OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
+          OPENSEARCH_REGION: region,
+          DEBUG: "1", // Set as per your need
+          OPENSEARCH_USE_EXTERNAL_VERSIONING: "true",
+        },
+        memorySize: 512,
+        timeout: Duration.seconds(60),
+      }
+    );
+
+    // Grant the Lambda function read permissions on the DynamoDB stream
+    ddb_streaming_function.addEventSource(
+      new lambdaEventSources.DynamoEventSource(table, {
+        startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+        batchSize: 5,
+        bisectBatchOnError: true,
+        retryAttempts: 10,
+      })
+    );
+
+    // Add necessary IAM policies to the Lambda function
+    ddb_streaming_function.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:APIAccessAll"],
+        resources: [`${openSearchCollection.attrArn}`],
+      })
+    );
+
+    const lambdaRoleName = ddb_streaming_function.role?.roleName;
     const getDataAccessPolicyJson = (principals: string[] = []) => {
       return JSON.stringify([
         {
@@ -77,7 +120,7 @@ export function createOpenSearchResources(backend: Backend) {
           Principal: [
             ...principals,
             `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
-            `arn:aws:iam::${dataStack.account}:role/${roleName}`,
+            `arn:aws:iam::${dataStack.account}:role/${lambdaRoleName}`,
           ],
         },
       ]);
@@ -91,7 +134,7 @@ export function createOpenSearchResources(backend: Backend) {
         name: getSearchResourceName(tableName, "access-policy"),
         type: "data",
         policy: getDataAccessPolicyJson(),
-      },
+      }
     );
 
     // Create an encryption policy for the OpenSearch Serverless collection
@@ -110,7 +153,7 @@ export function createOpenSearchResources(backend: Backend) {
           ],
           AWSOwnedKey: true,
         }),
-      },
+      }
     );
 
     // Create a network policy for the OpenSearch Serverless collection
@@ -135,174 +178,15 @@ export function createOpenSearchResources(backend: Backend) {
             AllowFromPublic: true,
           },
         ]),
-      },
+      }
     );
 
-    // Create an OpenSearch Serverless collection
-    const openSearchCollection = new opensearchserverless.CfnCollection(
-      dataStack,
-      `${tableName}OpenSearchCollection`,
-      {
-        name: collectionName,
-        type: "SEARCH",
-        description: `Collection to hold data for ${tableName}`,
-      },
-    );
     // Make sure the collection depends on the encryption policy and network policy
     openSearchCollection.node.addDependency(encryptionPolicy);
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
 
-    // Get the S3Bucket ARN and Name
-    const s3BucketArn = backend.storage.resources.bucket.bucketArn;
-    const s3BucketName = backend.storage.resources.bucket.bucketName;
-
-    // Get the region
-    const region = dataStack.region;
-
-    // Create an IAM role for OpenSearch Serverless integration
-    const openSearchIntegrationPipelineRole = new iam.Role(
-      dataStack,
-      `${tableName}OpenSearchIntegrationPipelineRole`,
-      {
-        roleName: roleName,
-        assumedBy: new iam.ServicePrincipal("osis-pipelines.amazonaws.com"),
-        inlinePolicies: {
-          openSearchPipelinePolicy: new iam.PolicyDocument({
-            statements: [
-              new iam.PolicyStatement({
-                sid: "allowRunExportJob",
-                effect: iam.Effect.ALLOW,
-                actions: [
-                  "dynamodb:DescribeTable",
-                  "dynamodb:DescribeContinuousBackups",
-                  "dynamodb:ExportTableToPointInTime",
-                ],
-                resources: [tableArn],
-              }),
-              new iam.PolicyStatement({
-                sid: "allowCheckExportJob",
-                effect: iam.Effect.ALLOW,
-                actions: ["dynamodb:DescribeExport"],
-                resources: [`${tableArn}/export/*`],
-              }),
-              new iam.PolicyStatement({
-                sid: "allowReadFromStream",
-                effect: iam.Effect.ALLOW,
-                actions: [
-                  "dynamodb:DescribeStream",
-                  "dynamodb:GetRecords",
-                  "dynamodb:GetShardIterator",
-                ],
-                resources: [`${tableArn}/stream/*`],
-              }),
-              new iam.PolicyStatement({
-                sid: "allowReadAndWriteToS3ForExport",
-                effect: iam.Effect.ALLOW,
-                actions: [
-                  "s3:GetObject",
-                  "s3:AbortMultipartUpload",
-                  "s3:PutObject",
-                  "s3:PutObjectAcl",
-                ],
-                resources: [`${s3BucketArn}/${tableDbName}/*`],
-              }),
-              new iam.PolicyStatement({
-                sid: "allowPipelineIngestion",
-                effect: iam.Effect.ALLOW,
-                actions: ["aoss:BatchGetCollection", "aoss:APIAccessAll"],
-                resources: [`${openSearchCollection.attrArn}`],
-              }),
-              new iam.PolicyStatement({
-                sid: "manageSecurityPolicy",
-                effect: iam.Effect.ALLOW,
-                actions: [
-                  "aoss:CreateSecurityPolicy",
-                  "aoss:GetSecurityPolicy",
-                  "aoss:UpdateSecurityPolicy",
-                ],
-                resources: ["*"],
-                conditions: {
-                  StringEquals: {
-                    "aoss:collection": openSearchCollection.name,
-                  },
-                },
-              }),
-            ],
-          }),
-        },
-        managedPolicies: [
-          iam.ManagedPolicy.fromAwsManagedPolicyName(
-            "AmazonOpenSearchIngestionFullAccess",
-          ),
-        ],
-      },
-    );
-
-    // OpenSearch Serverless template definition
-    const openSearchTemplate = `
-    version: "2"
-    dynamodb-pipeline:
-      source:
-        dynamodb:
-          acknowledgments: true
-          tables:
-            - table_arn: "${tableArn}"
-              stream:
-                start_position: "LATEST"
-              export:
-                s3_bucket: "${s3BucketName}"
-                s3_region: "${region}"
-                s3_prefix: "${tableDbName}/"
-          aws:
-            sts_role_arn: "${openSearchIntegrationPipelineRole.roleArn}"
-            region: "${region}"
-      sink:
-        - opensearch:
-            hosts:
-              - "${openSearchCollection.attrCollectionEndpoint}"
-            index: "${tableName.toLowerCase()}"
-            index_type: "custom"
-            template_content: |
-              ${JSON.stringify(searchableTableMappings[tableName])}
-            document_id: '\${getMetadata("primary_key")}'
-            action: '\${getMetadata("opensearch_action")}'
-            document_version: '\${getMetadata("document_version")}'
-            document_version_type: "external"
-            bulk_size: 4
-            aws:
-              serverless: true
-              sts_role_arn: "${openSearchIntegrationPipelineRole.roleArn}"
-              region: "${region}"
-    `;
-
-    const logGroup = new logs.LogGroup(dataStack, `${tableName}LogGroup`, {
-      logGroupName: `/aws/vendedlogs/OpenSearchService/pipelines/${tableName}-${envName}/1`,
-      removalPolicy: RemovalPolicy.DESTROY,
-    });
-
-    // Create an OpenSearch Ingestion Service pipeline
-    const cfnPipeline = new osis.CfnPipeline(
-      dataStack,
-      `${tableName}OSIPipeline`,
-      {
-        maxUnits: 4,
-        minUnits: 1,
-        pipelineConfigurationBody: openSearchTemplate,
-        pipelineName: getSearchResourceName(
-          tableName,
-          "dynamodb-integration",
-          28,
-        ),
-        logPublishingOptions: {
-          isLoggingEnabled: true,
-          cloudWatchLogDestination: {
-            logGroup: logGroup.logGroupName,
-          },
-        },
-      },
-    );
-
+    // Add Opensearch as a source for AppSync
     const httpDataSource = backend.data.addHttpDataSource(
       `${tableName}HttpDataSource`,
       openSearchCollection.attrCollectionEndpoint,
@@ -311,20 +195,20 @@ export function createOpenSearchResources(backend: Backend) {
           signingServiceName: "aoss",
           signingRegion: region,
         },
-      },
+      }
     );
 
     httpDataSource.grantPrincipal.addToPrincipalPolicy(
       new iam.PolicyStatement({
         actions: ["aoss:*"],
         resources: ["*"],
-      }),
+      })
     );
 
     if (httpDataSource.ds.serviceRoleArn) {
       dataAccessPolicy.addPropertyOverride(
         "Policy",
-        getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn]),
+        getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn])
       );
     }
   });

@@ -30,8 +30,8 @@ STRAPI_URL= https://strapi-v4.prod.gday-stack.com/
 
 Then, utilize Amplify to create the sandbox environments where necessary:
 
-```bash
-npx apx sandbox
+``
+
 ```
 
 ### Tips
@@ -60,17 +60,21 @@ You need the API key and address associated with your sandbox. To get the API_KE
 
    1. You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox. Check that the following environment variables in the configuration section are filled in
 
-   ```
-   STRAPI_API_KEY=
-   STRAPI_URL=
-   ```
+```
 
-   2. You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
+STRAPI_API_KEY=
+STRAPI_URL=
 
-   ```
+```
+
+2. You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
+
+```
+
     STRAPI_API_KEY=
     STRAPI_URL=
-   ```
+
+````
 
 _Make sure to fill in any values that are not already filled in._
 
@@ -79,7 +83,7 @@ _Make sure to fill in any values that are not already filled in._
 ```bash
 curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
 
-```
+````
 
 _Make sure to replace API-GATEWAY-KEY with your key and API-GATEWAY-ENDPOINT-URL with your url_
 
