@@ -47,7 +47,7 @@ fun ViewAllScreen(entityType: EntityType) {
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        viewAllModel.getEntitiesByType(entityType)
+        viewAllModel.initialize(entityType)
     }
 
     CompositionLocalProvider(
@@ -62,7 +62,7 @@ fun ViewAllScreen(entityType: EntityType) {
                 Modifier.padding(vertical = 10.dp)
             ) {
                 Header()
-                when(status.value) {
+                when (status.value) {
                     FetchStatus.LOADING_DATA ->
                         Box(
                             modifier = Modifier.fillMaxSize(),
@@ -70,6 +70,7 @@ fun ViewAllScreen(entityType: EntityType) {
                         ) {
                             CircularProgressIndicator()
                         }
+
                     FetchStatus.SUCCESS ->
                         EntityListView(
                             entities = entities.value,
@@ -79,6 +80,7 @@ fun ViewAllScreen(entityType: EntityType) {
                                 }
                             }
                         )
+
                     else ->
                         Box(
                             modifier = Modifier.fillMaxSize(),

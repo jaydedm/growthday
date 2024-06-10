@@ -39,7 +39,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -60,12 +59,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.MutableLiveData
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.ui.PlayerView
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.ShimmerLoadingIndicator
 import kotlinx.coroutines.delay
 
 val LocalAnimationSpec = compositionLocalOf { tween<Dp>(durationMillis = 200) }
@@ -317,36 +315,42 @@ private fun PortraitPlayerDetails() {
     var descriptionExpanded by remember { mutableStateOf(false) }
     val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState(null)
     val scrollableState = rememberScrollState()
-    Column(Modifier.padding(horizontal = 10.dp)) {
-        Row(Modifier.fillMaxWidth()) {
-            Title()
-        }
-        Spacer(Modifier.padding(6.dp))
-        Row(
-            Modifier
-                .heightIn(max = 500.dp)
-                .verticalScroll(scrollableState)
-        ) {
-            Text(
-                text = currentMediaItem?.mediaMetadata?.description.toString(),
-                style = typography(TextVariant.BodySmall),
-                overflow = TextOverflow.Ellipsis,
-                maxLines = animateIntAsState(
-                    targetValue = if (descriptionExpanded) 3000 else 1,
-                ).value,
-            )
-        }
-        Spacer(Modifier.padding(2.dp))
+    currentMediaItem.apply {
+        if (this != null) {
+            Column(Modifier.padding(horizontal = 10.dp)) {
+                Row(Modifier.fillMaxWidth()) {
+                    Title()
+                }
+                Spacer(Modifier.padding(6.dp))
+                Row(
+                    Modifier
+                        .heightIn(max = 500.dp)
+                        .verticalScroll(scrollableState)
+                ) {
+                    Text(
+                        text = currentMediaItem?.mediaMetadata?.description.toString(),
+                        style = typography(TextVariant.BodySmall),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = animateIntAsState(
+                            targetValue = if (descriptionExpanded) 3000 else 1,
+                        ).value,
+                    )
+                }
+                Spacer(Modifier.padding(2.dp))
 
-        Row {
-            Text(
-                text = if (descriptionExpanded) "View Less" else "View More",
-                color = MaterialTheme.colorScheme.primary,
-                style = typography(TextVariant.BodySmall),
-                textAlign = TextAlign.Right,
-                modifier = Modifier
-                    .clickable { descriptionExpanded = !descriptionExpanded }
-            )
+                Row {
+                    Text(
+                        text = if (descriptionExpanded) "View Less" else "View More",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = typography(TextVariant.BodySmall),
+                        textAlign = TextAlign.Right,
+                        modifier = Modifier
+                            .clickable { descriptionExpanded = !descriptionExpanded }
+                    )
+                }
+            }
+        } else {
+            ShimmerLoadingIndicator()
         }
     }
 }

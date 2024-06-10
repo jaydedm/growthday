@@ -2,41 +2,48 @@ package com.growthday.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
+import com.growthday.growthday.models.data.Course
 import com.growthday.growthday.models.data.Entity
+import com.growthday.growthday.models.data.Replay
+import com.growthday.growthday.services.api.Items
 
 fun getBrowseContent(limit: Int = 20): SimpleGraphQLRequest<BrowseContentResponse> {
     val queryDocument = (
         "query AllBrowseContent {" +
-            "replays: searchEntities(entityType: [\"REPLAY\"], size: $limit) {" +
-                "title," +
-                "entityType," +
-                "description," +
-                "visibility," +
-                "slugId," +
-                "assets {" +
-                    "items {" +
-                        "assetType," +
-                        "locator" +
+            "replays: listEntityByEntityTypeAndPublishAt(entityType: REPLAY, sortDirection: DESC, limit: $limit) {" +
+                "items {" +
+                    "title," +
+                    "entityType," +
+                    "description," +
+                    "visibility," +
+                    "slugId," +
+                    "assets {" +
+                        "items {" +
+                            "assetType," +
+                            "locator" +
+                        "}" +
+                    "}" +
+                    "images {" +
+                        "width," +
+                        "height," +
+                        "imageType," +
+                        "url" +
                     "}" +
                 "}" +
-                "images {" +
-                    "width," +
-                    "height," +
-                    "imageType," +
-                    "url" +
-                "}" +
             "}" +
-            "courses: searchEntities(entityType: [\"COURSE\"], size: $limit) {" +
-                "title," +
-                "entityType," +
-                "description," +
-                "visibility," +
-                "slugId," +
-                "images {" +
-                    "width," +
-                    "height," +
-                    "imageType," +
-                    "url" +
+            "courses: listEntityByEntityTypeAndPublishAt(entityType: COURSE, sortDirection: DESC, limit: $limit) {" +
+                "items {" +
+                    "title," +
+                    "entityType," +
+                    "description," +
+                    "visibility," +
+                    "slugId," +
+                    "images {" +
+                        "width," +
+                        "height," +
+                        "imageType," +
+                        "url" +
+                    "}" +
                 "}" +
             "}" +
         "}"
@@ -49,6 +56,6 @@ fun getBrowseContent(limit: Int = 20): SimpleGraphQLRequest<BrowseContentRespons
 }
 
 data class BrowseContentResponse(
-    var replays: List<Entity>,
-    var courses: List<Entity>
+    var replays: Items<Entity>,
+    var courses: Items<Entity>
 )

@@ -1,8 +1,6 @@
 package com.growthday.growthday.models
 
 import androidx.lifecycle.MutableLiveData
-import com.amplifyframework.api.aws.GsonVariablesSerializer
-import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.growthday.growthday.models.data.Course
 import com.growthday.growthday.models.data.Entity
 import com.growthday.growthday.models.data.FetchStatus
@@ -24,26 +22,28 @@ class LearnScreenModel {
                 replayFetchStatus.postValue(FetchStatus.ERROR)
             } else {
                 courses.let {
-                    when(it) {
+                    when (it) {
                         emptyList<Entity>() -> {
                             courseFetchStatus.postValue(FetchStatus.NO_RESULTS)
                         }
+
                         else -> {
                             this@LearnScreenModel.courses.postValue(
-                                it.map { entity ->  Course(entity) }
+                                it.items.map { entity -> Course(entity) }
                             )
                             courseFetchStatus.postValue(FetchStatus.SUCCESS)
                         }
                     }
                 }
                 replays.let {
-                    when(it) {
+                    when (it.items) {
                         emptyList<Entity>() -> {
                             replayFetchStatus.postValue(FetchStatus.NO_RESULTS)
                         }
+
                         else -> {
                             this@LearnScreenModel.replays.postValue(
-                                it.map { entity ->  Replay(entity) }
+                                it.items.map { entity -> Replay(entity) }
                             )
                             replayFetchStatus.postValue(FetchStatus.SUCCESS)
                         }

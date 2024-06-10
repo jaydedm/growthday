@@ -5,6 +5,8 @@ import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.growthday.growthday.models.CustomTag
+import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.requests.listEntityAssets
 
 data class Replay(private val entity: Entity) : Entity(), Searchable {
     override val title: String = entity.title
@@ -18,6 +20,9 @@ data class Replay(private val entity: Entity) : Entity(), Searchable {
     override var assets = entity.assets
 
     override suspend fun act(context: ActionContext) {
+        if (assets == null) {
+            assets = GrowthDayAPI.query(listEntityAssets(slugId))?.assets?.items
+        }
         context.player?.apply {
             assets?.map {
                 it.asMediaItem()?.buildUpon()?.setMediaMetadata(

@@ -246,8 +246,7 @@ private fun LogInButton() {
         type = ButtonType.Primary,
         onClick = {
             scope.launch {
-                val error = authSession.signIn(email.value, password.value)
-                when (error) {
+                when (val error = authSession.signIn(email.value, password.value)) {
                     null -> {
                         AnalyticsService.track(
                             Click(

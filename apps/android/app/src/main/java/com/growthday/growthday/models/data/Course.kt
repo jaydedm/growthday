@@ -4,7 +4,7 @@ import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.services.api.GrowthDayAPI
-import com.growthday.growthday.services.api.requests.getCourseContent
+import com.growthday.growthday.services.api.requests.getCourse
 
 data class Course(private val entity: Entity) : Entity(), Searchable {
     override val slugId: String = entity.slugId
@@ -17,12 +17,22 @@ data class Course(private val entity: Entity) : Entity(), Searchable {
 
     override suspend fun act(context: ActionContext) {
         context.player?.apply {
-            GrowthDayAPI.query(getCourseContent(slugId))?.let {
+            if (children != null) {
                 reset()
                 initialize(
                     context.appContext,
-                    computeMediaItems(it.course.children.entities.items)
+                    computeMediaItems(children!!)
                 )
+            } else {
+                GrowthDayAPI.query(getCourse(slugId))?.let { res ->
+                    res.course.children?.entities?.items?.let { childEntities ->
+                        reset()
+                        initialize(
+                            context.appContext,
+                            computeMediaItems(childEntities.map { Entity(it) })
+                        )
+                    }
+                }
             }
         }
     }
@@ -34,7 +44,7 @@ data class Course(private val entity: Entity) : Entity(), Searchable {
                     listOf(CourseLesson(it).mediaItems.firstOrNull())
 
                 EntityType.COURSE_CHAPTER ->
-                    CourseChapter(entity).lessons.flatMap { lesson ->
+                    CourseChapter(it).lessons.flatMap { lesson ->
                         lesson.mediaItems
                     }
 

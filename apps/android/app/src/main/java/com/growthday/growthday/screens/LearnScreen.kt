@@ -57,8 +57,8 @@ fun LearnScreen() {
     val learnModel = LearnScreenModel()
     val courses = learnModel.courses.observeAsState()
     val replays = learnModel.replays.observeAsState()
-    val courseFetchStatus = learnModel.courseFetchStatus.observeAsState()
-    val replayFetchStatus = learnModel.replayFetchStatus.observeAsState()
+    val courseFetchStatus = learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val replayFetchStatus = learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     CompositionLocalProvider(
         LocalLearnModel provides learnModel,
@@ -82,13 +82,16 @@ fun LearnScreen() {
                         Column(Modifier.padding(horizontal = 8.dp)) {
                             ShelfHeader(
                                 entities = it,
-                                title = stringResource(id = R.string.courses)
+                                title = stringResource(id = R.string.courses),
+                                status = courseFetchStatus.value
                             )
-                            when(courseFetchStatus.value) {
+                            when (courseFetchStatus.value) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
+
                                 FetchStatus.SUCCESS ->
                                     LearnShelf(entities = it)
+
                                 else ->
                                     NoContentView()
                             }
@@ -100,13 +103,16 @@ fun LearnScreen() {
                         Column(Modifier.padding(horizontal = 8.dp)) {
                             ShelfHeader(
                                 entities = it,
-                                title = stringResource(id = R.string.replays)
+                                title = stringResource(id = R.string.replays),
+                                status = replayFetchStatus.value
                             )
-                            when(replayFetchStatus.value) {
+                            when (replayFetchStatus.value) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
+
                                 FetchStatus.SUCCESS ->
                                     LearnShelf(entities = it)
+
                                 else ->
                                     NoContentView()
                             }
@@ -133,10 +139,9 @@ fun LearnShelf(entities: List<Entity>) {
 }
 
 @Composable
-fun ShelfHeader(entities: List<Entity>, title: String) {
+fun ShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
     val navController = LocalAuthNavController.current
     val learnModel = LocalLearnModel.current
-    val status = learnModel.status.observeAsState()
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier
@@ -150,7 +155,7 @@ fun ShelfHeader(entities: List<Entity>, title: String) {
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )
-        if (status.value == FetchStatus.SUCCESS && entities.isNotEmpty()) {
+        if (status == FetchStatus.SUCCESS && entities.isNotEmpty()) {
             val entityType = entities.first().entityType.name
             Button(
                 modifier = Modifier

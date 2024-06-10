@@ -2,9 +2,12 @@ package com.growthday.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.growthday.growthday.models.data.Entity
+import com.amplifyframework.datastore.generated.model.Asset
+import com.amplifyframework.datastore.generated.model.EntityImage
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.EntityVisibility
 
-fun getCourseContent(slugId: String): SimpleGraphQLRequest<GetCourseContentResponse> {
+fun getCourse(slugId: String): SimpleGraphQLRequest<GetCourseResponse> {
     val queryDocument = (
         "query GetCourseContent {" +
             "course: getEntity(slugId: \"$slugId\") {" +
@@ -58,28 +61,59 @@ fun getCourseContent(slugId: String): SimpleGraphQLRequest<GetCourseContentRespo
                         "}" +
                     "}" +
                 "}" +
+                "title," +
+                "entityType," +
+                "description," +
+                "visibility," +
+                "slugId," +
+                "rootSlugId," +
+                "order," +
+                "images {" +
+                    "height," +
+                    "imageType," +
+                    "url," +
+                    "width," +
+                "}" +
+                "assets {" +
+                    "items {" +
+                        "assetType," +
+                        "locator" +
+                    "}" +
+                "}" +
             "}" +
         "}"
     )
-    return SimpleGraphQLRequest<GetCourseContentResponse> (
+    return SimpleGraphQLRequest<GetCourseResponse> (
         queryDocument,
-        GetCourseContentResponse::class.java,
+        GetCourseResponse::class.java,
         GsonVariablesSerializer()
     )
 }
 
-data class GetCourseContentResponse(
-    val course: Children
+data class GetCourseResponse(
+    val course: CourseEntity
+)
+
+data class CourseEntity(
+    val children: Children?,
+    val entityType: EntityType,
+    val description: String,
+    val order: Int,
+    val rootSlugId: String?,
+    val slugId: String,
+    val title: String,
+    val images: List<EntityImage>?,
+    val visibility: EntityVisibility,
+    val assets: Assets?
 ) {
     data class Children(
-        val children: Entities
+        val entities: Items
     ) {
-        data class Entities(
-            val entities: Items
-        ) {
-            data class Items(
-                val items: List<Entity>
-            )
-        }
+        data class Items(
+            val items: List<CourseEntity>
+        )
     }
+    data class Assets(
+        val items: List<Asset>
+    )
 }

@@ -186,8 +186,7 @@ fun SignUpButton() {
             ),
         onClick = {
             scope.launch {
-                val error = authSessionModel.signUp(email.value, password.value)
-                when (error) {
+                when (val error = authSessionModel.signUp(email.value, password.value)) {
                     null -> {}
                     is UsernameExistsException -> {
                         passwordError.value = null

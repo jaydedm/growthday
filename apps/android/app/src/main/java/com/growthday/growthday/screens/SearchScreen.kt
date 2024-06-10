@@ -27,8 +27,6 @@ import androidx.compose.ui.unit.dp
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchModel
 import com.growthday.growthday.models.data.FetchStatus
-import com.growthday.growthday.styles.TextVariant
-import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.EntityListView
 import com.growthday.growthday.views.modifiers.TextField
@@ -144,9 +142,7 @@ fun SearchResultList() {
                     entities = searchResultState.value,
                     getNextBatch = {
                         scope.launch {
-                            searchModel.nextPage(
-                                token = searchModel.nextToken.value
-                            )
+                            searchModel.nextPage()
                         }
                     }
                 )

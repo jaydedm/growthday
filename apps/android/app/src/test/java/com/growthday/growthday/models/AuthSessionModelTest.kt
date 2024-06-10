@@ -11,6 +11,7 @@ import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.exceptions.InvalidStateException
 import com.amplifyframework.auth.options.AuthSignUpOptions
 import com.amplifyframework.auth.result.AuthResetPasswordResult
@@ -43,11 +44,14 @@ class AuthSessionModelTest {
     private val email = "test@example.com"
     private val password = "password123"
     private val testUserId = "testUserId"
-    private val mockSignupOptions = AuthSignUpOptions.builder().userAttributes(
-        mutableListOf(
-            AuthUserAttribute(AuthUserAttributeKey.email(), email),
+    private val mockSignupOptions = AWSCognitoAuthSignUpOptions.builder()
+        .userAttributes(
+            mutableListOf(
+                AuthUserAttribute(AuthUserAttributeKey.email(), email),
+            )
         )
-    ).build()
+        .clientMetadata(mapOf("bypassCaptcha" to "true"))
+        .build()
 
     @get:Rule
     val instantExecutorRule = InstantTaskExecutorRule()

@@ -12,6 +12,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.models.VideoPlayerType
+import com.growthday.growthday.services.api.requests.CourseEntity
 
 open class Entity(
     open val title: String = "",
@@ -32,28 +33,37 @@ open class Entity(
 
     protected open val shareUrl: String by lazy {
         when (entityType) {
-            EntityType.COURSE -> ""
             EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$slugId"
-            EntityType.DAILYFIRE -> ""
-            EntityType.FEATURED_VIDEO -> ""
             EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootSlugId/$slugId"
-            EntityType.COURSE_CHAPTER -> ""
+            else -> ""
         }
     }
 
+    constructor(courseEntity: CourseEntity) : this(
+        title = courseEntity.title,
+        entityType = courseEntity.entityType,
+        description = courseEntity.description,
+        visibility = courseEntity.visibility,
+        slugId = courseEntity.slugId,
+        rootSlugId = courseEntity.rootSlugId,
+        order = courseEntity.order,
+        images = courseEntity.images,
+        assets = courseEntity.assets?.items,
+        children = courseEntity.children?.entities?.items?.map { Entity(it) }
+    )
+
     /**
      * Converts the generic Entity into whichever concrete type
-     * (Challenge, Cource, etc.), based on its entityType
+     * (Challenge, Course, etc.), based on its entityType
      * @see EntityType
      * */
-    fun transform(): Entity {
+    fun transform(): Entity? {
         return when (this.entityType) {
             EntityType.COURSE -> Course(this)
             EntityType.REPLAY -> Replay(this)
-            EntityType.DAILYFIRE -> TODO()
-            EntityType.FEATURED_VIDEO -> TODO()
             EntityType.COURSE_LESSON -> CourseLesson(this)
             EntityType.COURSE_CHAPTER -> CourseChapter(this)
+            else -> null
         }
     }
 }
@@ -93,29 +103,6 @@ interface Searchable {
         }
     }
 }
-
-data class Image(
-    val url: String
-)
-
-data class ImageResponse(
-    val items: List<Image>
-)
-
-data class PlaybackContent(
-    val locator: String?,
-    val assetType: String?
-)
-
-data class PlaybackContents(
-    val items: List<PlaybackContent>
-)
-
-data class EntityResponse(
-    val nextToken: String?,
-    val items: List<Entity>,
-    val total: Int?
-)
 
 /**
  * Context object to be provided to a passed Entity's performAction

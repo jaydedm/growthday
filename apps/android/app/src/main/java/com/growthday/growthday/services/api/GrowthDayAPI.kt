@@ -20,8 +20,10 @@ object GrowthDayAPI {
                 else -> null
             }
         } catch (e: ApiException) {
-            Log.e(TAG, e.message.toString())
+            Log.e(TAG, e.toString())
             null
         }
     }
 }
+
+data class Items<T>(val items: List<T>)

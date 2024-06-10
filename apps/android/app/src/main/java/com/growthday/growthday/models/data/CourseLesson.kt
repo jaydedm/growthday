@@ -5,6 +5,8 @@ import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.models.CustomTag
+import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.requests.getCourse
 
 data class CourseLesson(private val entity: Entity) : Entity(), Searchable {
     override val slugId: String = entity.slugId
@@ -29,6 +31,12 @@ data class CourseLesson(private val entity: Entity) : Entity(), Searchable {
                     )
                 )?.build()
             }
+        }
+    }
+
+    override suspend fun act(context: ActionContext) {
+        GrowthDayAPI.query(getCourse(rootSlugId!!))?.let { res ->
+            Course(Entity(res.course)).act(context)
         }
     }
 }
