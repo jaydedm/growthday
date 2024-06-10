@@ -94,6 +94,22 @@ test.describe('Notes', () => {
     // Confirm that users can pin, edit, and delete notes effectively
   });
 
+  // Test for accessing daily fire notes
+  test('should access daily fire notes easily', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForURL('/');
+    // enter note
+    await page.getByRole('tab', { name: 'Notes' }).first().click();
+    await page.getByLabel('editable markdown').getByRole('paragraph').click();
+    await page.getByLabel('editable markdown').fill('This is a daily fire note.');
+    await wait(10000);
+    await page.goto('/notes');
+    await page.waitForURL('/notes');
+    await page.getByTestId('notes-filter-by-daily-fire-button').click();
+    await wait(2000);
+    await expect(page.getByText('This is a daily fire note.')).toBeVisible();
+  });
+
   // Test for accessing pinned notes
   test.skip('should access pinned notes easily', async ({ page }) => {
     // Check that pinned notes are easily accessible and can be managed (pinned/unpinned) directly from a dedicated section

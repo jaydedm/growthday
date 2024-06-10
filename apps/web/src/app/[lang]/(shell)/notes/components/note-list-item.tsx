@@ -22,7 +22,7 @@ import { useUpdateNote } from '../api/update';
 import { useDeleteNote } from '../api/delete';
 import { EntityType } from '@/__generated__/API';
 import { useDebounceCallback } from 'usehooks-ts';
-import { NoteEditor } from '../../learn/components/note-editor';
+import { NoteEditor } from './note-editor';
 import { Markdown } from '@/components/markdown';
 import sanitize from 'sanitize-html';
 import { useGetEntity } from '@/api/entities/use-get-entity';
@@ -84,7 +84,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
   });
 
   const image =
-    entity && (entity?.images as any).length
+    entity && (entity?.images as any || []).length
       ? (entity?.images as any)[0]
       : null;
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, LegacyRef } from 'react';
-import { NoteEditor } from './note-editor';
+import { NoteEditor } from '../../notes/components/note-editor';
 import { MDXEditorMethods } from '@mdxeditor/editor';
 import { useListNotes } from '@/api/notes/list';
 import { useParams } from 'next/navigation';
@@ -65,6 +65,8 @@ export default function MediaNote() {
       }
     }
   }, [note]);
+
+  useEffect(() => () => handleChange.flush(), [handleChange]);
 
   return (
     <>

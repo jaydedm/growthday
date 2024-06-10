@@ -22,7 +22,6 @@ import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useMemo, useState } from 'react';
 // import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
 import { authStore } from '@/stores/auth-store';
-import MediaNote from '../../learn/components/media-note';
 // import DailyFireNote from '../../learn/components/daily-fire-note';
 // import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
 // import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
@@ -35,7 +34,7 @@ import MediaNote from '../../learn/components/media-note';
 // );
 
 const DailyFireNote = dynamic(
-  () => import('../../learn/components/daily-fire-note'),
+  () => import('../../notes/components/daily-fire-note'),
   { ssr: false }
 );
 
