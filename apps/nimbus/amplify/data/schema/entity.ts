@@ -122,59 +122,59 @@ export const entitySchema = {
       allow.authenticated().to(["read"]),
       allow.group("content"),
     ]),
-  searchHitEntity: a.customType({
-    _index: a.string(),
-    _id: a.string(),
-    _score: a.float(),
-    _source: a.customType({
-      createdAt: a.datetime(),
-      images: a.ref("EntityImage").array(),
-      slugId: a.string(),
-      visibility: a.string(),
-      entityType: a.string(),
-      rootSlugId: a.string(),
-      description: a.string(),
-      title: a.string(),
-      parentId: a.string(),
-      order: a.integer(),
-      updatedAt: a.datetime(),
-      publishAt: a.date(),
-      validUntil: a.datetime(),
-    }),
-  }),
-  searchResults: a.customType({
-    took: a.integer(),
-    total: a.integer(),
-    hits: a.ref("searchHitEntity").array(),
-    suggest: a.string(),
-  }),
-  /**
-   * Intended for usage as the full string query.
-   * Used for a query_string based search for COURSES, COURSE_LESSONS, REPLAYS, ETC.
-   * This will suppress private, unreleased content.
-   *
-   * If there are no results, please check suggestions for a "Did you mean" response.
-   *
-   * @param {Object} args - The arguments for the search query.
-   * @param {string} args.query - The search query string to be used in the query_string search. Example: "introduction to productivity"
-   * @param {number} [args.pageSize] - The number of results to return per page. Example: 10
-   * @param {number} [args.pageStart] - The starting point for pagination. Example: 0 for the first page, 10 for the second page if pageSize is 10.
-   * @param {boolean} [args.enableSuggestions] - Whether to enable suggestions in case of no results.
-   */
-  searchEntities: a
-    .query()
-    .arguments({
-      query: a.string().required(),
-      pageSize: a.integer(),
-      pageStart: a.integer(),
-      enableSuggestions: a.boolean(),
-    })
-    .returns(a.ref("searchResults"))
-    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-    .handler(
-      a.handler.custom({
-        dataSource: "EntityHttpDataSource",
-        entry: "../resolvers/search-entities.js",
-      }),
-    ),
+  // searchHitEntity: a.customType({
+  //   _index: a.string(),
+  //   _id: a.string(),
+  //   _score: a.float(),
+  //   _source: a.customType({
+  //     createdAt: a.datetime(),
+  //     images: a.ref("EntityImage").array(),
+  //     slugId: a.string(),
+  //     visibility: a.string(),
+  //     entityType: a.string(),
+  //     rootSlugId: a.string(),
+  //     description: a.string(),
+  //     title: a.string(),
+  //     parentId: a.string(),
+  //     order: a.integer(),
+  //     updatedAt: a.datetime(),
+  //     publishAt: a.date(),
+  //     validUntil: a.datetime(),
+  //   }),
+  // }),
+  // searchResults: a.customType({
+  //   took: a.integer(),
+  //   total: a.integer(),
+  //   hits: a.ref("searchHitEntity").array(),
+  //   suggest: a.string(),
+  // }),
+  // /**
+  //  * Intended for usage as the full string query.
+  //  * Used for a query_string based search for COURSES, COURSE_LESSONS, REPLAYS, ETC.
+  //  * This will suppress private, unreleased content.
+  //  *
+  //  * If there are no results, please check suggestions for a "Did you mean" response.
+  //  *
+  //  * @param {Object} args - The arguments for the search query.
+  //  * @param {string} args.query - The search query string to be used in the query_string search. Example: "introduction to productivity"
+  //  * @param {number} [args.pageSize] - The number of results to return per page. Example: 10
+  //  * @param {number} [args.pageStart] - The starting point for pagination. Example: 0 for the first page, 10 for the second page if pageSize is 10.
+  //  * @param {boolean} [args.enableSuggestions] - Whether to enable suggestions in case of no results.
+  //  */
+  // searchEntities: a
+  //   .query()
+  //   .arguments({
+  //     query: a.string().required(),
+  //     pageSize: a.integer(),
+  //     pageStart: a.integer(),
+  //     enableSuggestions: a.boolean(),
+  //   })
+  //   .returns(a.ref("searchResults"))
+  //   .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+  //   .handler(
+  //     a.handler.custom({
+  //       dataSource: "EntityHttpDataSource",
+  //       entry: "../resolvers/search-entities.js",
+  //     }),
+  //   ),
 };
