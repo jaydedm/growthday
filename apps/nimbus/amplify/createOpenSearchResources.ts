@@ -3,7 +3,6 @@ import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as opensearchserverless from "aws-cdk-lib/aws-opensearchserverless";
 import * as iam from "aws-cdk-lib/aws-iam";
 import { searchableTables } from "./data/schema/searchableTableMappings";
-import { getCdkContext } from "./utils/get-cdk-context";
 import * as lambda from "aws-cdk-lib/aws-lambda";
 import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
 import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
@@ -13,7 +12,6 @@ import type { Backend } from "./backend";
 export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
   const dataStack = Stack.of(backend.data);
-  const envName = getCdkContext().name;
 
   searchableTables.forEach((tableName) => {
     const tableWrapper =
@@ -23,7 +21,7 @@ export function createOpenSearchResources(backend: Backend) {
     if (!tableWrapper) {
       console.log(
         "amplifyDynamoDbTables:",
-        backend.data.resources.cfnResources.amplifyDynamoDbTables
+        backend.data.resources.cfnResources.amplifyDynamoDbTables,
       );
       console.log(`Table resource for ${tableName} is not defined`);
       return;
@@ -47,12 +45,13 @@ export function createOpenSearchResources(backend: Backend) {
         name: collectionName,
         type: "SEARCH",
         description: `Collection to hold data for ${tableName}`,
-      }
+      },
     );
 
     // Get the region
     const region = dataStack.region;
-    const ddb_streaming_function = new PythonFunction(
+
+    const ddbStreamingFunction = new PythonFunction(
       dataStack,
       `${tableName}DDBStreamingFunction`,
       {
@@ -68,63 +67,46 @@ export function createOpenSearchResources(backend: Backend) {
         },
         memorySize: 512,
         timeout: Duration.seconds(60),
-      }
+      },
     );
 
+    ddbStreamingFunction.role!.addToPrincipalPolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:APIAccessAll"],
+        resources: [`${openSearchCollection.attrArn}`],
+      }),
+    );
+
+    ddbStreamingFunction.node.addDependency(table);
+
     // Grant the Lambda function read permissions on the DynamoDB stream
-    ddb_streaming_function.addEventSource(
+    ddbStreamingFunction.addEventSource(
       new lambdaEventSources.DynamoEventSource(table, {
         startingPosition: lambda.StartingPosition.TRIM_HORIZON,
         batchSize: 5,
         bisectBatchOnError: true,
         retryAttempts: 10,
-      })
+      }),
     );
 
-    // Add necessary IAM policies to the Lambda function
-    ddb_streaming_function.addToRolePolicy(
-      new iam.PolicyStatement({
-        actions: ["aoss:APIAccessAll"],
-        resources: [`${openSearchCollection.attrArn}`],
-      })
-    );
-
-    const lambdaRoleName = ddb_streaming_function.role?.roleName;
-    const getDataAccessPolicyJson = (principals: string[] = []) => {
-      return JSON.stringify([
-        {
-          Rules: [
-            {
-              ResourceType: "index",
-              Resource: [`index/${collectionName}/*`],
-              Permission: [
-                "aoss:CreateIndex",
-                "aoss:DeleteIndex",
-                "aoss:UpdateIndex",
-                "aoss:DescribeIndex",
-                "aoss:ReadDocument",
-                "aoss:WriteDocument",
-              ],
-            },
-            {
-              ResourceType: "collection",
-              Resource: [`collection/${collectionName}`],
-              Permission: [
-                "aoss:CreateCollectionItems",
-                "aoss:DeleteCollectionItems",
-                "aoss:UpdateCollectionItems",
-                "aoss:DescribeCollectionItems",
-              ],
-            },
-          ],
-          Principal: [
-            ...principals,
-            `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
-            `arn:aws:iam::${dataStack.account}:role/${lambdaRoleName}`,
-          ],
+    // Add Opensearch as a source for AppSync
+    const httpDataSource = backend.data.addHttpDataSource(
+      `${tableName}HttpDataSource`,
+      openSearchCollection.attrCollectionEndpoint,
+      {
+        authorizationConfig: {
+          signingServiceName: "aoss",
+          signingRegion: region,
         },
-      ]);
-    };
+      },
+    );
+
+    httpDataSource.grantPrincipal.addToPrincipalPolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:*"],
+        resources: ["*"],
+      }),
+    );
 
     // Create a data access policy for the OpenSearch Serverless collection
     const dataAccessPolicy = new opensearchserverless.CfnAccessPolicy(
@@ -133,8 +115,40 @@ export function createOpenSearchResources(backend: Backend) {
       {
         name: getSearchResourceName(tableName, "access-policy"),
         type: "data",
-        policy: getDataAccessPolicyJson(),
-      }
+        policy: JSON.stringify([
+          {
+            Rules: [
+              {
+                ResourceType: "index",
+                Resource: [`index/${collectionName}/*`],
+                Permission: [
+                  "aoss:CreateIndex",
+                  "aoss:DeleteIndex",
+                  "aoss:UpdateIndex",
+                  "aoss:DescribeIndex",
+                  "aoss:ReadDocument",
+                  "aoss:WriteDocument",
+                ],
+              },
+              {
+                ResourceType: "collection",
+                Resource: [`collection/${collectionName}`],
+                Permission: [
+                  "aoss:CreateCollectionItems",
+                  "aoss:DeleteCollectionItems",
+                  "aoss:UpdateCollectionItems",
+                  "aoss:DescribeCollectionItems",
+                ],
+              },
+            ],
+            Principal: [
+              httpDataSource.ds.serviceRoleArn,
+              ddbStreamingFunction.role?.roleArn,
+              `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
+            ],
+          },
+        ]),
+      },
     );
 
     // Create an encryption policy for the OpenSearch Serverless collection
@@ -153,7 +167,7 @@ export function createOpenSearchResources(backend: Backend) {
           ],
           AWSOwnedKey: true,
         }),
-      }
+      },
     );
 
     // Create a network policy for the OpenSearch Serverless collection
@@ -178,38 +192,12 @@ export function createOpenSearchResources(backend: Backend) {
             AllowFromPublic: true,
           },
         ]),
-      }
+      },
     );
 
     // Make sure the collection depends on the encryption policy and network policy
     openSearchCollection.node.addDependency(encryptionPolicy);
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
-
-    // Add Opensearch as a source for AppSync
-    const httpDataSource = backend.data.addHttpDataSource(
-      `${tableName}HttpDataSource`,
-      openSearchCollection.attrCollectionEndpoint,
-      {
-        authorizationConfig: {
-          signingServiceName: "aoss",
-          signingRegion: region,
-        },
-      }
-    );
-
-    httpDataSource.grantPrincipal.addToPrincipalPolicy(
-      new iam.PolicyStatement({
-        actions: ["aoss:*"],
-        resources: ["*"],
-      })
-    );
-
-    if (httpDataSource.ds.serviceRoleArn) {
-      dataAccessPolicy.addPropertyOverride(
-        "Policy",
-        getDataAccessPolicyJson([httpDataSource.ds.serviceRoleArn])
-      );
-    }
   });
 }
