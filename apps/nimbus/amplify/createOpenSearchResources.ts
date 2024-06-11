@@ -79,15 +79,15 @@ export function createOpenSearchResources(backend: Backend) {
 
     ddbStreamingFunction.node.addDependency(table);
 
-    // Grant the Lambda function read permissions on the DynamoDB stream
-    ddbStreamingFunction.addEventSource(
-      new lambdaEventSources.DynamoEventSource(table, {
-        startingPosition: lambda.StartingPosition.TRIM_HORIZON,
-        batchSize: 5,
-        bisectBatchOnError: true,
-        retryAttempts: 10,
-      }),
-    );
+    // // Grant the Lambda function read permissions on the DynamoDB stream
+    // ddbStreamingFunction.addEventSource(
+    //   new lambdaEventSources.DynamoEventSource(table, {
+    //     startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+    //     batchSize: 5,
+    //     bisectBatchOnError: true,
+    //     retryAttempts: 10,
+    //   }),
+    // );
 
     // Add Opensearch as a source for AppSync
     const httpDataSource = backend.data.addHttpDataSource(
