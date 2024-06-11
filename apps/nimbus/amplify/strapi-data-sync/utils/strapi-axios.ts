@@ -1,16 +1,63 @@
-import axios from "axios";
+import axios, { AxiosInstance } from "axios";
 import { plural, singular } from "pluralize";
 import { StrapiEventData, StrapiEventEnum } from "../functions/sqs/types";
 import { coerceArray } from "../../utils/coerce-array";
+import { SSMClient, GetParametersCommand } from "@aws-sdk/client-ssm";
 
-const { STRAPI_URL = "", STRAPI_API_KEY = "" } = process.env;
+let STRAPI_URL = "";
+let STRAPI_API_KEY = "";
+let strapiAxiosInstance: AxiosInstance;
 
-const strapiAxios = axios.create({
-  baseURL: `${STRAPI_URL}/api`,
-  headers: {
-    Authorization: `Bearer ${STRAPI_API_KEY}`,
-  },
+const ssmClient = new SSMClient();
+const command = new GetParametersCommand({
+  Names: [
+    "/amplify/strapi-data-sync/strapi-api-url",
+    "/amplify/strapi-data-sync/strapi-api-key",
+  ],
 });
+
+async function getStrapiAxiosInstance() {
+  if (strapiAxiosInstance) {
+    return strapiAxiosInstance;
+  }
+  if (!STRAPI_URL || !STRAPI_API_KEY) {
+    const result = await ssmClient.send(command);
+    result.Parameters?.forEach((parameter) => {
+      switch (parameter.Name) {
+        case "/amplify/strapi-data-sync/strapi-api-url":
+          STRAPI_URL = parameter.Value ?? "";
+          break;
+        case "/amplify/strapi-data-sync/strapi-api-key":
+          STRAPI_API_KEY = parameter.Value ?? "";
+          break;
+      }
+    });
+  }
+  if (STRAPI_URL && STRAPI_API_KEY) {
+    strapiAxiosInstance = axios.create({
+      baseURL: `${STRAPI_URL}/api`,
+      headers: {
+        Authorization: `Bearer ${STRAPI_API_KEY}`,
+      },
+    });
+
+    strapiAxiosInstance.interceptors.request.use((config) => {
+      console.log(`Fetching data from Strapi at ${config.url}`);
+      return config;
+    });
+
+    strapiAxiosInstance.interceptors.response.use(undefined, (error) => {
+      console.error(`Error fetching data from Strapi: ${error}`);
+      return Promise.reject(Error(`Failed to fetch from Strapi: ${error}`));
+    });
+  }
+  if (!strapiAxiosInstance) {
+    throw new Error(
+      'Strapi url and api key not set in parameter store. Please set parameter store values at path: "/amplify/strapi-data-sync/strapi-api-url" and "/amplify/strapi-data-sync/strapi-api-key"',
+    );
+  }
+  return strapiAxiosInstance;
+}
 
 export const strapiModelMap = {
   collection: [
@@ -94,16 +141,6 @@ export function isSingleCollectionType(model: string) {
   return strapiModelMap.single.includes(model);
 }
 
-strapiAxios.interceptors.request.use((config) => {
-  console.log(`Fetching data from Strapi at ${config.url}`);
-  return config;
-});
-
-strapiAxios.interceptors.response.use(undefined, (error) => {
-  console.error(`Error fetching data from Strapi: ${error}`);
-  return Promise.reject(Error(`Failed to fetch from Strapi: ${error}`));
-});
-
 export function createStrapiEvent(
   entry: any,
   model: string,
@@ -129,6 +166,7 @@ async function fetchPaginatedStrapiItems(
   url: string,
   page = 1,
 ): Promise<any[]> {
+  const strapiAxios = await getStrapiAxiosInstance();
   const { data } = await strapiAxios.get(url, {
     params: {
       populate: 0,
@@ -146,6 +184,7 @@ async function fetchPaginatedStrapiItems(
 }
 
 async function fetchSingleStrapiItem(url: string): Promise<any> {
+  const strapiAxios = await getStrapiAxiosInstance();
   const { data } = await strapiAxios.get(url, {
     params: {
       populate: "deep,4",

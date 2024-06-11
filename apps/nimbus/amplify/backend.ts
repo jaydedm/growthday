@@ -2,9 +2,11 @@ import { defineBackend } from "@aws-amplify/backend";
 import { overrideAuthResources } from "./auth/overrides";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
-import { dataSyncSqsHandler } from "./strapi-data-sync/functions/sqs/resource";
+import {
+  dataSyncSqsHandler,
+  overrideSqsHandlerResource,
+} from "./strapi-data-sync/functions/sqs/resource";
 import { StrapiDataSync } from "./strapi-data-sync/resource";
-import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
 import { createOpenSearchResources } from "./createOpenSearchResources";
 
 /**
@@ -22,13 +24,12 @@ overrideAuthResources(backend.auth.resources.cfnResources);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack("StrapiDataSyncStack"),
-  "StrapiDataSync"
+  "StrapiDataSync",
 );
 
-backend.dataSyncSqsHandler.resources.lambda.addEventSource(
-  new lambdaEventSources.SqsEventSource(strapiDataSync.sqsQueue, {
-    batchSize: 1,
-  })
+overrideSqsHandlerResource(
+  backend.dataSyncSqsHandler.resources.lambda,
+  strapiDataSync.sqsQueue,
 );
 
 createOpenSearchResources(backend);

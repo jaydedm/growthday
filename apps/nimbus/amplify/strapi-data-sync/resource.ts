@@ -6,7 +6,6 @@ import * as lambda from "aws-cdk-lib/aws-lambda";
 import * as nodeJsLambda from "aws-cdk-lib/aws-lambda-nodejs";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
-import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as sqs from "aws-cdk-lib/aws-sqs";
 import * as constructs from "constructs";
 import * as url from "node:url";
@@ -18,15 +17,11 @@ export class StrapiDataSync extends constructs.Construct {
   readonly snsTopic: sns.Topic;
   readonly sqsQueue: sqs.Queue;
   readonly snsPublisherHandler: lambda.IFunction;
-  readonly strapiApiUrl: ssm.IStringParameter;
-  readonly strapiApiKey: ssm.IStringParameter;
 
   constructor(scope: constructs.Construct, id: string) {
     super(scope, id);
     this.id = id;
 
-    this.strapiApiUrl = ssm.StringParameter.fromStringParameterName(this, 'strapiApiUrl', '/amplify/strapi-data-sync/strapi-api-url');
-    this.strapiApiKey = ssm.StringParameter.fromStringParameterName(this, 'strapiApiKey', '/amplify/strapi-data-sync/strapi-api-key');
     // Initialize SQS resources including a dead letter queue
     this.sqsQueue = this.createSqsResources();
     // Setup an SNS topic and subscribe the SQS queue to it
@@ -129,6 +124,20 @@ export class StrapiDataSync extends constructs.Construct {
       }),
     );
 
+    role.addToPolicy(
+      // Define the policy statement for parameter store
+      new iam.PolicyStatement({
+        actions: [
+          "ssm:GetParameterHistory",
+          "ssm:GetParametersByPath",
+          "ssm:GetParameters",
+          "ssm:GetParameter",
+          "ssm:DescribeParameters",
+        ],
+        resources: ["*"],
+      }),
+    );
+
     // Define the Lambda function that listens to sync collection requests and publishing to sns topic
     return new nodeJsLambda.NodejsFunction(
       this,
@@ -138,8 +147,6 @@ export class StrapiDataSync extends constructs.Construct {
           new URL("functions/sns-publisher/handler.ts", import.meta.url),
         ),
         environment: {
-          STRAPI_URL: this.strapiApiUrl.stringValue,
-          STRAPI_API_KEY: this.strapiApiKey.stringValue,
           SNS_TOPIC_ARN: this.snsTopic.topicArn,
         },
         runtime: lambda.Runtime.NODEJS_20_X,
