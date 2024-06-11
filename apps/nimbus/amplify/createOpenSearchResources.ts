@@ -21,7 +21,7 @@ export function createOpenSearchResources(backend: Backend) {
     if (!tableWrapper) {
       console.log(
         "amplifyDynamoDbTables:",
-        backend.data.resources.cfnResources.amplifyDynamoDbTables,
+        backend.data.resources.cfnResources.amplifyDynamoDbTables
       );
       console.log(`Table resource for ${tableName} is not defined`);
       return;
@@ -45,7 +45,7 @@ export function createOpenSearchResources(backend: Backend) {
         name: collectionName,
         type: "SEARCH",
         description: `Collection to hold data for ${tableName}`,
-      },
+      }
     );
 
     // Get the region
@@ -67,27 +67,27 @@ export function createOpenSearchResources(backend: Backend) {
         },
         memorySize: 512,
         timeout: Duration.seconds(60),
-      },
+      }
     );
 
     ddbStreamingFunction.role!.addToPrincipalPolicy(
       new iam.PolicyStatement({
         actions: ["aoss:APIAccessAll"],
         resources: [`${openSearchCollection.attrArn}`],
-      }),
+      })
     );
 
     ddbStreamingFunction.node.addDependency(table);
 
     // // Grant the Lambda function read permissions on the DynamoDB stream
-    // ddbStreamingFunction.addEventSource(
-    //   new lambdaEventSources.DynamoEventSource(table, {
-    //     startingPosition: lambda.StartingPosition.TRIM_HORIZON,
-    //     batchSize: 5,
-    //     bisectBatchOnError: true,
-    //     retryAttempts: 10,
-    //   }),
-    // );
+    ddbStreamingFunction.addEventSource(
+      new lambdaEventSources.DynamoEventSource(table, {
+        startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+        batchSize: 5,
+        bisectBatchOnError: true,
+        retryAttempts: 10,
+      })
+    );
 
     // Add Opensearch as a source for AppSync
     const httpDataSource = backend.data.addHttpDataSource(
@@ -98,14 +98,14 @@ export function createOpenSearchResources(backend: Backend) {
           signingServiceName: "aoss",
           signingRegion: region,
         },
-      },
+      }
     );
 
     httpDataSource.grantPrincipal.addToPrincipalPolicy(
       new iam.PolicyStatement({
         actions: ["aoss:*"],
         resources: ["*"],
-      }),
+      })
     );
 
     // Create a data access policy for the OpenSearch Serverless collection
@@ -148,7 +148,7 @@ export function createOpenSearchResources(backend: Backend) {
             ],
           },
         ]),
-      },
+      }
     );
 
     // Create an encryption policy for the OpenSearch Serverless collection
@@ -167,7 +167,7 @@ export function createOpenSearchResources(backend: Backend) {
           ],
           AWSOwnedKey: true,
         }),
-      },
+      }
     );
 
     // Create a network policy for the OpenSearch Serverless collection
@@ -192,7 +192,7 @@ export function createOpenSearchResources(backend: Backend) {
             AllowFromPublic: true,
           },
         ]),
-      },
+      }
     );
 
     // Make sure the collection depends on the encryption policy and network policy
