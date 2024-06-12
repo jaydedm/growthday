@@ -1,11 +1,12 @@
-import { Duration, Stack } from "aws-cdk-lib";
+import { CustomResource, Duration, Stack } from "aws-cdk-lib";
 import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as opensearchserverless from "aws-cdk-lib/aws-opensearchserverless";
 import * as iam from "aws-cdk-lib/aws-iam";
 import { searchableTables } from "./data/schema/searchableTableMappings";
 import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as nodeJsLambda from "aws-cdk-lib/aws-lambda-nodejs";
+import url from "node:url";
 import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
-// import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
 import { getSearchResourceName } from "./utils/get-resource-name";
 import type { Backend } from "./backend";
 
@@ -13,7 +14,8 @@ import {
   AwsCustomResource,
   AwsCustomResourcePolicy,
   AwsSdkCall,
-  PhysicalResourceId
+  PhysicalResourceId,
+  Provider
 } from "aws-cdk-lib/custom-resources";
 
 export function createOpenSearchResources(backend: Backend) {
@@ -116,6 +118,32 @@ export function createOpenSearchResources(backend: Backend) {
       })
     );
 
+    const createIndexFunction = new nodeJsLambda.NodejsFunction(
+      dataStack,
+      `${tableName}CreateIndexFunction`,
+      {
+        entry: url.fileURLToPath(
+          new URL(
+            "functions/opensearch/create-index/handler.ts",
+            import.meta.url
+          )
+        ),
+        environment: {
+          DYNAMODB_TABLE_NAME: tableName,
+          OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
+          OPENSEARCH_REGION: region
+        },
+        runtime: lambda.Runtime.NODEJS_20_X
+      }
+    );
+
+    createIndexFunction.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:*"],
+        resources: ["*"]
+      })
+    );
+
     // Create a data access policy for the OpenSearch Serverless collection
     const dataAccessPolicy = new opensearchserverless.CfnAccessPolicy(
       dataStack,
@@ -152,6 +180,7 @@ export function createOpenSearchResources(backend: Backend) {
             Principal: [
               httpDataSource.ds.serviceRoleArn,
               ddbStreamingFunction.role?.roleArn,
+              createIndexFunction.role?.roleArn,
               `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`
             ]
           }
@@ -207,6 +236,15 @@ export function createOpenSearchResources(backend: Backend) {
     openSearchCollection.node.addDependency(encryptionPolicy);
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
+
+    const provider = new Provider(dataStack, `${tableName}ProviderLambda`, {
+      onEventHandler: createIndexFunction
+    });
+    provider.node.addDependency(openSearchCollection);
+
+    new CustomResource(dataStack, `${tableName}CustomResourceServiceToken`, {
+      serviceToken: provider.serviceToken
+    });
 
     const awsSdkCall: AwsSdkCall = {
       action: "listStreams",
