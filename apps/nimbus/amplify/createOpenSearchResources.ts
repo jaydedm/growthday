@@ -87,7 +87,9 @@ export function createOpenSearchResources(backend: Backend) {
     // );
 
     // Grant the Lambda function read permissions on the DynamoDB stream
-    table.grantStream(ddbStreamingFunction);
+    table.grantTableListStreams(ddbStreamingFunction);
+    table.grantReadData(ddbStreamingFunction);
+    table.grantStreamRead(ddbStreamingFunction);
     ddbStreamingFunction.addEventSourceMapping(
       `${tableName}EventSourceMappingTableStream`,
       {
