@@ -9,9 +9,17 @@ import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
 import { getSearchResourceName } from "./utils/get-resource-name";
 import type { Backend } from "./backend";
 
+import {
+  AwsCustomResource,
+  AwsCustomResourcePolicy,
+  AwsSdkCall,
+  PhysicalResourceId
+} from "aws-cdk-lib/custom-resources";
+
 export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
   const dataStack = Stack.of(backend.data);
+  const streamSourceStatus: Record<string, boolean> = {};
 
   searchableTables.forEach((tableName) => {
     const tableWrapper =
@@ -70,43 +78,23 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    ddbStreamingFunction.role!.addToPrincipalPolicy(
+    ddbStreamingFunction.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ["aoss:APIAccessAll"],
+        resources: [openSearchCollection.attrArn]
+      })
+    );
+
+    ddbStreamingFunction.addToRolePolicy(
       new iam.PolicyStatement({
         actions: [
-          "aoss:APIAccessAll",
           "dynamodb:GetRecords",
           "dynamodb:GetShardIterator",
           "dynamodb:DescribeStream",
           "dynamodb:ListStreams"
         ],
-        resources: [`${openSearchCollection.attrArn}`, table.tableArn]
+        resources: [`${table.tableArn}/*`]
       })
-    );
-
-    // // Grant the Lambda function read permissions on the DynamoDB stream
-    // ddbStreamingFunction.addEventSource(
-    //   new lambdaEventSources.DynamoEventSource(table, {
-    //     startingPosition: lambda.StartingPosition.LATEST,
-    //     batchSize: 5,
-    //     bisectBatchOnError: true,
-    //     retryAttempts: 10,
-    //   }),
-    // );
-
-    // Grant the Lambda function read permissions on the DynamoDB stream
-    table.grantTableListStreams(ddbStreamingFunction);
-    table.grantReadData(ddbStreamingFunction);
-    table.grantStreamRead(ddbStreamingFunction);
-    ddbStreamingFunction.addEventSourceMapping(
-      `${tableName}EventSourceMappingTableStream`,
-      {
-        eventSourceArn: table.tableStreamArn,
-        maxBatchingWindow: Duration.seconds(1),
-        startingPosition: lambda.StartingPosition.LATEST,
-        batchSize: 5,
-        bisectBatchOnError: true,
-        retryAttempts: 10
-      }
     );
 
     // Add Opensearch as a source for AppSync
@@ -219,5 +207,46 @@ export function createOpenSearchResources(backend: Backend) {
     openSearchCollection.node.addDependency(encryptionPolicy);
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
+
+    const awsSdkCall: AwsSdkCall = {
+      action: "listStreams",
+      service: "DynamoDBStreams",
+      region,
+      parameters: { TableName: table.tableName },
+      physicalResourceId: PhysicalResourceId.of(
+        `${table.tableName}-ListStreams`
+      )
+    };
+
+    const res = new AwsCustomResource(
+      dataStack,
+      `${tableName}AWSCustomResourceStream`,
+      {
+        policy: AwsCustomResourcePolicy.fromStatements([
+          new iam.PolicyStatement({
+            actions: ["dynamodb:*"],
+            resources: [`${table.tableArn}/*`]
+          })
+        ]),
+        onCreate: awsSdkCall,
+        onUpdate: awsSdkCall
+      }
+    );
+
+    const tableStreamArn = res.getResponseField("Streams.0.StreamArn");
+
+    if (tableStreamArn && !streamSourceStatus[tableStreamArn]) {
+      streamSourceStatus[tableStreamArn] = true;
+      ddbStreamingFunction.addEventSourceMapping(
+        `${tableName}EventSourceMappingTableStream`,
+        {
+          eventSourceArn: tableStreamArn,
+          startingPosition: lambda.StartingPosition.LATEST,
+          batchSize: 5,
+          bisectBatchOnError: true,
+          retryAttempts: 10
+        }
+      );
+    }
   });
 }

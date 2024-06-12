@@ -1,3 +1,4 @@
 {
-  "acknowledged-issue-numbers": [30241]
+  "acknowledged-issue-numbers": [30241],
+  "@aws-cdk/customresources:installLatestAwsSdkDefault": true
 }
