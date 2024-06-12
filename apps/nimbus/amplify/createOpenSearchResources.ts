@@ -30,7 +30,7 @@ export function createOpenSearchResources(backend: Backend) {
     // Update table settings
     tableWrapper.pointInTimeRecoveryEnabled = true;
     tableWrapper.streamSpecification = {
-      streamViewType: dynamodb.StreamViewType.NEW_IMAGE,
+      streamViewType: dynamodb.StreamViewType.NEW_IMAGE
     };
 
     // Get the DynamoDB table ARN and name
@@ -44,7 +44,7 @@ export function createOpenSearchResources(backend: Backend) {
       {
         name: collectionName,
         type: "SEARCH",
-        description: `Collection to hold data for ${tableName}`,
+        description: `Collection to hold data for ${tableName}`
       }
     );
 
@@ -63,17 +63,17 @@ export function createOpenSearchResources(backend: Backend) {
           OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
           OPENSEARCH_REGION: region,
           DEBUG: "1", // Set as per your need
-          OPENSEARCH_USE_EXTERNAL_VERSIONING: "true",
+          OPENSEARCH_USE_EXTERNAL_VERSIONING: "true"
         },
         memorySize: 512,
-        timeout: Duration.seconds(60),
+        timeout: Duration.seconds(60)
       }
     );
 
     ddbStreamingFunction.role!.addToPrincipalPolicy(
       new iam.PolicyStatement({
         actions: ["aoss:APIAccessAll"],
-        resources: [`${openSearchCollection.attrArn}`],
+        resources: [`${openSearchCollection.attrArn}`]
       })
     );
 
@@ -82,10 +82,10 @@ export function createOpenSearchResources(backend: Backend) {
     // // Grant the Lambda function read permissions on the DynamoDB stream
     ddbStreamingFunction.addEventSource(
       new lambdaEventSources.DynamoEventSource(table, {
-        startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+        startingPosition: lambda.StartingPosition.LATEST,
         batchSize: 5,
         bisectBatchOnError: true,
-        retryAttempts: 10,
+        retryAttempts: 10
       })
     );
 
@@ -96,15 +96,15 @@ export function createOpenSearchResources(backend: Backend) {
       {
         authorizationConfig: {
           signingServiceName: "aoss",
-          signingRegion: region,
-        },
+          signingRegion: region
+        }
       }
     );
 
     httpDataSource.grantPrincipal.addToPrincipalPolicy(
       new iam.PolicyStatement({
         actions: ["aoss:*"],
-        resources: ["*"],
+        resources: ["*"]
       })
     );
 
@@ -127,8 +127,8 @@ export function createOpenSearchResources(backend: Backend) {
                   "aoss:UpdateIndex",
                   "aoss:DescribeIndex",
                   "aoss:ReadDocument",
-                  "aoss:WriteDocument",
-                ],
+                  "aoss:WriteDocument"
+                ]
               },
               {
                 ResourceType: "collection",
@@ -137,17 +137,17 @@ export function createOpenSearchResources(backend: Backend) {
                   "aoss:CreateCollectionItems",
                   "aoss:DeleteCollectionItems",
                   "aoss:UpdateCollectionItems",
-                  "aoss:DescribeCollectionItems",
-                ],
-              },
+                  "aoss:DescribeCollectionItems"
+                ]
+              }
             ],
             Principal: [
               httpDataSource.ds.serviceRoleArn,
               ddbStreamingFunction.role?.roleArn,
-              `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`,
-            ],
-          },
-        ]),
+              `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`
+            ]
+          }
+        ])
       }
     );
 
@@ -162,11 +162,11 @@ export function createOpenSearchResources(backend: Backend) {
           Rules: [
             {
               ResourceType: "collection",
-              Resource: [`collection/${collectionName}`],
-            },
+              Resource: [`collection/${collectionName}`]
+            }
           ],
-          AWSOwnedKey: true,
-        }),
+          AWSOwnedKey: true
+        })
       }
     );
 
@@ -182,16 +182,16 @@ export function createOpenSearchResources(backend: Backend) {
             Rules: [
               {
                 ResourceType: "collection",
-                Resource: [`collection/${collectionName}`],
+                Resource: [`collection/${collectionName}`]
               },
               {
                 ResourceType: "dashboard",
-                Resource: [`collection/${collectionName}`],
-              },
+                Resource: [`collection/${collectionName}`]
+              }
             ],
-            AllowFromPublic: true,
-          },
-        ]),
+            AllowFromPublic: true
+          }
+        ])
       }
     );
 
