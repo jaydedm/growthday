@@ -5,7 +5,6 @@ import * as iam from "aws-cdk-lib/aws-iam";
 import { searchableTables } from "./data/schema/searchableTableMappings";
 import * as lambda from "aws-cdk-lib/aws-lambda";
 import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
-import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
 import { getSearchResourceName } from "./utils/get-resource-name";
 import type { Backend } from "./backend";
 
@@ -77,16 +76,28 @@ export function createOpenSearchResources(backend: Backend) {
       })
     );
 
-    ddbStreamingFunction.node.addDependency(table);
-
     // // Grant the Lambda function read permissions on the DynamoDB stream
-    ddbStreamingFunction.addEventSource(
-      new lambdaEventSources.DynamoEventSource(table, {
+    // ddbStreamingFunction.addEventSource(
+    //   new lambdaEventSources.DynamoEventSource(table, {
+    //     startingPosition: lambda.StartingPosition.LATEST,
+    //     batchSize: 5,
+    //     bisectBatchOnError: true,
+    //     retryAttempts: 10,
+    //   }),
+    // );
+
+    // Grant the Lambda function read permissions on the DynamoDB stream
+    table.grantStream(ddbStreamingFunction);
+    ddbStreamingFunction.addEventSourceMapping(
+      `${tableName}EventSourceMappingTableStream`,
+      {
+        eventSourceArn: table.tableStreamArn,
+        maxBatchingWindow: Duration.seconds(1),
         startingPosition: lambda.StartingPosition.LATEST,
         batchSize: 5,
         bisectBatchOnError: true,
         retryAttempts: 10
-      })
+      }
     );
 
     // Add Opensearch as a source for AppSync
