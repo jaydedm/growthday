@@ -72,3 +72,4 @@ amplifytools.xcconfig
 ui-components/
 #amplify-do-not-edit-end
 apps/android/app/src/main/res/raw/amplify_outputs.json
+apps/android/.idea/kotlinc.xml

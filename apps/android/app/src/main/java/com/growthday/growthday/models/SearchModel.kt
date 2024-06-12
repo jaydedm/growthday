@@ -5,12 +5,12 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.api.ApiException
-import com.growthday.growthday.models.data.Entity
-import com.growthday.growthday.models.data.FetchStatus
+import com.amplifyframework.datastore.generated.model.Entity
+import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Search
 import com.growthday.growthday.services.api.GrowthDayAPI
-import com.growthday.growthday.services.api.requests.searchEntitiesRequest
+import com.growthday.growthday.services.api.queries.searchEntitiesRequest
 import kotlinx.coroutines.Job
 
 class SearchModel {
@@ -46,7 +46,7 @@ class SearchModel {
                 } else {
                     val currentResults = searchResults.value
                     val updatedResults = currentResults?.plus(
-                        it.result.hits.mapNotNull { hit -> hit._source.transform() }
+                        it.result.hits.map { hit -> hit._source }
                     )
                     status.postValue(FetchStatus.SUCCESS)
                     resultPage.postValue(resultPage.value?.plus(1))
@@ -70,7 +70,7 @@ class SearchModel {
                 ?.let {
                     val currentResults = searchResults.value
                     val updatedResults = currentResults?.plus(
-                        it.result.hits.mapNotNull { hit -> hit._source.transform() }
+                        it.result.hits.map { hit -> hit._source }
                     )
                     status.postValue(FetchStatus.SUCCESS)
                     resultPage.postValue(resultPage.value?.plus(1))

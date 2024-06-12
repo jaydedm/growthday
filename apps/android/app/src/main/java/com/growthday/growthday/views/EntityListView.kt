@@ -23,9 +23,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
+import com.amplifyframework.datastore.generated.model.Entity
 import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.data.ActionContext
-import com.growthday.growthday.models.data.Entity
+import com.growthday.growthday.models.extensions.ActionContext
+import com.growthday.growthday.models.extensions.act
+import com.growthday.growthday.models.extensions.getImageUrl
 import com.growthday.growthday.navigation.LocalAuthNavController
 import kotlinx.coroutines.launch
 
@@ -76,7 +78,7 @@ fun EntityCard(entity: Entity) {
             }
     ) {
         SubcomposeAsyncImage(
-            model = entity.imageUrl,
+            model = entity.getImageUrl(),
             loading = { CircularProgressIndicator() },
             error = { /* TODO */ },
             success = {

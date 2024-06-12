@@ -60,6 +60,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.media3.ui.PlayerView
+import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
@@ -471,6 +472,7 @@ private fun Player() {
         (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
 
     LaunchedEffect(isPlaying) {
+        // TODO: This will not fire when backgrounded
         mediaSession?.player?.let {
             while (isPlaying) {
                 MediaPlayerModel.trackFrameRate()

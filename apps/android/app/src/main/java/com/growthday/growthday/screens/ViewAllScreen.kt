@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.R
 import com.growthday.growthday.models.ViewAllEntitiesModel
-import com.growthday.growthday.models.data.FetchStatus
+import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography

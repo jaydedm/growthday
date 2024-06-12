@@ -33,12 +33,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
+import com.amplifyframework.datastore.generated.model.Entity
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
 import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.data.ActionContext
-import com.growthday.growthday.models.data.Entity
-import com.growthday.growthday.models.data.FetchStatus
+import com.growthday.growthday.models.extensions.ActionContext
+import com.growthday.growthday.services.api.FetchStatus
+import com.growthday.growthday.models.extensions.act
+import com.growthday.growthday.models.extensions.getImageUrl
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
@@ -141,7 +143,6 @@ fun LearnShelf(entities: List<Entity>) {
 @Composable
 fun ShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
     val navController = LocalAuthNavController.current
-    val learnModel = LocalLearnModel.current
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier
@@ -193,7 +194,7 @@ fun MediaCard(entity: Entity) {
         }
     ) {
         SubcomposeAsyncImage(
-            model = entity.imageUrl,
+            model = entity.getImageUrl(),
             error = { /* TODO */ },
             success = {
                 SubcomposeAsyncImageContent(

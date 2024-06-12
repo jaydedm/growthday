@@ -14,15 +14,23 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.session.MediaSession
+import com.amplifyframework.datastore.generated.model.EntityImage
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.PlaybackEvent
 import com.growthday.growthday.services.analytics.PlaybackEventType
+import com.growthday.growthday.services.api.mutations.createRecentlyPlayed
+import com.growthday.growthday.services.api.mutations.updateRecentlyPlayed
+import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.queries.listRecentlyPlayedByEntityId
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.PlayerMode
+import java.time.LocalDateTime
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 
+// TODO: PlaybackProgressModel - Will contain tools to manage playback progress and analytics triggers for playback events
 object MediaPlayerModel {
     private val tag = "MediaPlayerModel"
 
@@ -128,6 +136,26 @@ object MediaPlayerModel {
         }
     }
 
+//    suspend fun recordRecentlyPlayed() {
+//        getRecentlyPlayedInput()?.let { input ->
+//            listRecentlyPlayedByEntityId(input.entityId)?.apply {
+//                if (this.isEmpty()) {
+//                    createRecentlyPlayed(input)
+//                } else {
+//                    updateRecentlyPlayed(input)
+//                }
+//            }
+//        }
+//    }
+
+//    private fun getRecentlyPlayedInput(): RecentlyPlayedInput? {
+//        return currentMediaItem.value?.let {
+//            it.localConfiguration?.tag?.let { tag ->
+//                (tag as CustomTag).recentlyPlayedInput
+//            }
+//        }
+//    }
+
     @OptIn(UnstableApi::class)
     private fun getAnalyticsListener(player: Player): AnalyticsListener {
         return object : AnalyticsListener {
@@ -138,7 +166,7 @@ object MediaPlayerModel {
                 if (tracks.isEmpty) return
                 currentTime.postValue(player.currentPosition.coerceAtLeast(0L))
                 totalDuration.postValue(player.duration.coerceAtLeast(0L))
-                currentMediaItem.postValue(player.currentMediaItem)
+                currentMediaItem.value = player.currentMediaItem
             }
 
             @OptIn(UnstableApi::class)
@@ -317,7 +345,7 @@ object MediaPlayerModel {
             val currentMediaItem = mediaSession.player.currentMediaItem
             val videoPlayer =
                 (currentMediaItem?.localConfiguration?.tag as? CustomTag)?.videoPlayer
-                    ?: VideoPlayerType.unknown
+                    ?: "unknown"
             val assetIDs: List<String> = currentMediaItems.value
                 .orEmpty()
                 .mapNotNull { item -> item?.mediaId }
@@ -330,7 +358,7 @@ object MediaPlayerModel {
                 totalLength = playbackTime.totalLength,
                 bitrate = playbackQuality.bitrate,
                 frameRate = averageFrameRate.value ?: 0,
-                videoPlayer = videoPlayer.name,
+                videoPlayer = videoPlayer,
                 sound = mediaSession.player.volume.toInt(), // TODO: Fetch via context, not exoplayer
                 fullScreen = (MediaPlayerUIState.mode.value == PlayerMode.LandscapeFull),
                 quality = playbackQuality.resolution,
@@ -430,6 +458,7 @@ enum class PlaybackSpeedOptions(val value: Float) {
     }
 
     fun Long.toHourMinSecString(): String {
+        val test = LocalDateTime.now()
         return if (this == 0L) {
             "00:00"
         } else {
@@ -448,16 +477,17 @@ enum class PlaybackSpeedOptions(val value: Float) {
     }
 }
 
-enum class VideoPlayerType {
-    vimeo,
-    wistia,
-    youtube,
-    unknown
-}
-
 data class CustomTag(
-    val videoPlayer: VideoPlayerType,
-    var shareUrl: String? = null
+    val videoPlayer: String,
+    var shareUrl: String? = null,
+    var recentlyPlayedInput: RecentlyPlayedInput? = null
+)
+
+data class RecentlyPlayedInput(
+    val entityId: String, // slugId
+    val entityType: EntityType,
+    val images: List<EntityImage>?,
+    val lastPlayedAt: LocalDateTime
 )
 
 data class PlaybackProperties(

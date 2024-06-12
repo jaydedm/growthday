@@ -26,7 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchModel
-import com.growthday.growthday.models.data.FetchStatus
+import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.EntityListView
 import com.growthday.growthday.views.modifiers.TextField

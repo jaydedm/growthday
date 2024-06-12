@@ -79,12 +79,13 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.6.0")
 
     // Amplify deps
-    implementation("com.amplifyframework:aws-api:2.17.0")
-    implementation("com.amplifyframework:aws-auth-cognito:2.17.0")
-    implementation("com.amplifyframework:aws-datastore:2.17.0")
-    implementation("com.amplifyframework:core-kotlin:2.17.0")
+    implementation("com.amplifyframework:aws-api:2.18.0")
+    implementation("com.amplifyframework:aws-auth-cognito:2.18.0")
+    implementation("com.amplifyframework:aws-datastore:2.18.0")
+    implementation("com.amplifyframework:core-kotlin:2.18.0")
 
     // Core deps
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")

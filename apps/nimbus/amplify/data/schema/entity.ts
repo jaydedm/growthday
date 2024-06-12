@@ -1,4 +1,5 @@
 import { a } from "@aws-amplify/backend";
+import { Visibility } from "aws-cdk-lib/aws-appsync";
 
 export const entitySchema = {
   EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
@@ -175,6 +176,6 @@ export const entitySchema = {
       a.handler.custom({
         dataSource: "EntityHttpDataSource",
         entry: "../resolvers/search-entities.js",
-      }),
+      })
     ),
 };

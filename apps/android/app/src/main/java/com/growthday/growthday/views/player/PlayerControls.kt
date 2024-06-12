@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,6 +44,7 @@ import com.growthday.growthday.models.MediaPlayerModel.toHourMinSecString
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.ShareButton
+import kotlinx.coroutines.launch
 
 @Composable
 fun PlayerControlsOverlay() {
@@ -241,12 +243,19 @@ private fun PauseButton() {
     val mode by MediaPlayerUIState.mode.observeAsState()
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
     var color = MaterialTheme.colorScheme.background
+    val scope = rememberCoroutineScope()
     var size = 120.dp
     if (isMinimized) {
         color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
-    IconButton(onClick = { MediaPlayerModel.pause() }) {
+    IconButton(
+        onClick = {
+            scope.launch {
+                MediaPlayerModel.pause()
+            }
+        }
+    ) {
         Icon(
             painterResource(R.drawable.pause_mini),
             modifier = Modifier.size(size),

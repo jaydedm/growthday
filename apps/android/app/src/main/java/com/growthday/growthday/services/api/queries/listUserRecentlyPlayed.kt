@@ -1,0 +1,38 @@
+package com.growthday.growthday.services.api.queries
+
+import com.amplifyframework.api.aws.AuthorizationType
+import com.amplifyframework.api.aws.SelectionSet
+import com.amplifyframework.api.graphql.PaginatedResult
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.growthday.services.api.CustomQueryOperation
+import com.growthday.growthday.services.api.GrowthDayAPI
+
+suspend fun listUserRecentlyPlayed(limit: Int = 20): List<RecentlyPlayed> {
+    val req = GrowthDayAPI.buildBaseListRequest<RecentlyPlayed>().newBuilder()
+        .operation(CustomQueryOperation.LIST_RECENTLY_PLAYED_BY_OWNER_AND_LAST_PLAYED_AT)
+        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+        .variable("limit", "Int", limit)
+            .selectionSet(
+                SelectionSet(" ",
+                    hashSetOf(
+                        SelectionSet("items",
+                            hashSetOf(
+                                SelectionSet("entityId"),
+                                SelectionSet("entityType"),
+                                SelectionSet("playbackPercentage"),
+                                SelectionSet("images",
+                                    hashSetOf(
+                                        SelectionSet("imageType"),
+                                        SelectionSet("height"),
+                                        SelectionSet("width"),
+                                        SelectionSet("url"),
+                                    )
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        .build<PaginatedResult<RecentlyPlayed>>()
+    return GrowthDayAPI.query(req)?.items?.toList() ?: emptyList()
+}

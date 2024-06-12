@@ -1,8 +1,8 @@
-package com.growthday.growthday.services.api.requests
+package com.growthday.growthday.services.api.queries
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.growthday.growthday.models.data.Entity
+import com.amplifyframework.datastore.generated.model.Entity
 
 fun searchEntitiesRequest(limit: Int, query: String, offset: Int): SimpleGraphQLRequest<SearchResponse> {
     val queryDocument = (
