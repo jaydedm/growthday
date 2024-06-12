@@ -85,7 +85,7 @@ dependencies {
     implementation("com.amplifyframework:core-kotlin:2.18.0")
 
     // Core deps
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
@@ -99,7 +99,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.1")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("com.rudderstack.android.sdk:core:1.23.1")
-    implementation("com.github.statsig-io:android-sdk:4.31.0")
+    implementation("com.github.statsig-io:android-sdk:4.32.1")
     implementation("com.datadoghq:dd-sdk-android-rum:2.10.1")
 
     // Unit test deps
