@@ -71,8 +71,14 @@ export function createOpenSearchResources(backend: Backend) {
 
     ddbStreamingFunction.role!.addToPrincipalPolicy(
       new iam.PolicyStatement({
-        actions: ["aoss:APIAccessAll"],
-        resources: [`${openSearchCollection.attrArn}`]
+        actions: [
+          "aoss:APIAccessAll",
+          "dynamodb:GetRecords",
+          "dynamodb:GetShardIterator",
+          "dynamodb:DescribeStream",
+          "dynamodb:ListStreams"
+        ],
+        resources: [`${openSearchCollection.attrArn}`, table.tableArn]
       })
     );
 
