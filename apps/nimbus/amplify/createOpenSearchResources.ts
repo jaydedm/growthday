@@ -5,6 +5,7 @@ import * as iam from "aws-cdk-lib/aws-iam";
 import { searchableTables } from "./data/schema/searchableTableMappings";
 import * as lambda from "aws-cdk-lib/aws-lambda";
 import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
+// import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
 import { getSearchResourceName } from "./utils/get-resource-name";
 import type { Backend } from "./backend";
 
