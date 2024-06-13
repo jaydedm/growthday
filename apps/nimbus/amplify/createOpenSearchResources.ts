@@ -21,7 +21,6 @@ import {
 export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
   const dataStack = Stack.of(backend.data);
-  const streamSourceStatus: Record<string, boolean> = {};
 
   searchableTables.forEach((tableName) => {
     const tableWrapper =
@@ -252,7 +251,7 @@ export function createOpenSearchResources(backend: Backend) {
       region,
       parameters: { TableName: table.tableName },
       physicalResourceId: PhysicalResourceId.of(
-        `${table.tableName}-ListStreams`
+        `${table.tableStreamArn}-ListStreams`
       )
     };
 
@@ -273,18 +272,15 @@ export function createOpenSearchResources(backend: Backend) {
 
     const tableStreamArn = res.getResponseField("Streams.0.StreamArn");
 
-    if (tableStreamArn && !streamSourceStatus[tableStreamArn]) {
-      streamSourceStatus[tableStreamArn] = true;
-      ddbStreamingFunction.addEventSourceMapping(
-        `${tableName}EventSourceMappingTableStream`,
-        {
-          eventSourceArn: tableStreamArn,
-          startingPosition: lambda.StartingPosition.LATEST,
-          batchSize: 5,
-          bisectBatchOnError: true,
-          retryAttempts: 10
-        }
-      );
-    }
+    ddbStreamingFunction.addEventSourceMapping(
+      `${tableName}EventSourceMappingTableStream`,
+      {
+        eventSourceArn: tableStreamArn,
+        startingPosition: lambda.StartingPosition.LATEST,
+        batchSize: 5,
+        bisectBatchOnError: true,
+        retryAttempts: 10
+      }
+    );
   });
 }
