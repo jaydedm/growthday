@@ -8,7 +8,7 @@ import { useParams } from 'next/navigation';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   EntityType,
-  ListNotesQueryVariables,
+  ListNoteByEntityIdAndEntityPositionQueryVariables
 } from '@/__generated__/API';
 import { listNotesByEntityQueryKey } from '@/api/notes/query-options';
 import { useCreateNote } from '@/api/notes/create';
@@ -19,10 +19,8 @@ export default function MediaNote() {
   const isCourse = Array.isArray(slug);
   const editorRef = useRef<MDXEditorMethods>();
 
-  const listNotesVariables: ListNotesQueryVariables = {
-    filter: {
-      entityId: { eq: isCourse ? slug[1] : slug }
-    }
+  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables = {
+    entityId: isCourse ? slug[1] : slug
   };
   const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
  
@@ -46,6 +44,7 @@ export default function MediaNote() {
         await createNote({
           entityId: isCourse ? slug[1] : slug,
           entityType: isCourse ? EntityType.COURSE_LESSON : EntityType.REPLAY,
+          entityPosition: 0,
           content: newValue,
           pinned: false
         });

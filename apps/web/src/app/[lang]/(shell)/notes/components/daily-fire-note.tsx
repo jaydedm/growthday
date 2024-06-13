@@ -7,7 +7,7 @@ import { useListNotes } from '@/api/notes/list';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   EntityType,
-  ListNotesQueryVariables
+  ListNoteByEntityIdAndEntityPositionQueryVariables
 } from '@/__generated__/API';
 import { listNotesByEntityQueryKey } from '@/api/notes/query-options';
 import { useCreateNote } from '@/api/notes/create';
@@ -21,10 +21,8 @@ export type DailyFireNoteProps = {
 export default function DailyFireNote({ entity }: DailyFireNoteProps) {
   const editorRef = useRef<MDXEditorMethods>();
 
-  const listNotesVariables: ListNotesQueryVariables = {
-    filter: {
-      entityId: { eq:  entity.slugId }
-    }
+  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables = {
+    entityId: entity.slugId
   };
   const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
  
@@ -48,6 +46,7 @@ export default function DailyFireNote({ entity }: DailyFireNoteProps) {
         await createNote({
           entityId: entity.slugId,
           entityType: EntityType.DAILYFIRE,
+          entityPosition: 0,
           content: newValue,
           pinned: false
         });
@@ -67,6 +66,8 @@ export default function DailyFireNote({ entity }: DailyFireNoteProps) {
       }
     }
   }, [note]);
+
+  useEffect(() => () => handleChange.flush(), [handleChange]);
 
   return (
     <>

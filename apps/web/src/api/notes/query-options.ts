@@ -1,7 +1,7 @@
 import { QueryKey } from '@tanstack/react-query';
-import { ListNotesQueryVariables, ListNoteByEntityIdAndEntityPositionQueryVariables } from '@/__generated__/API';
+import { ListNoteByEntityIdAndEntityPositionQueryVariables, ListNotesQueryVariables } from '@/__generated__/API';
 
-export function listNotesByEntityQueryKey(variables: ListNoteByEntityIdAndEntityPositionQueryVariables | ListNotesQueryVariables) {
+export function listNotesByEntityQueryKey(variables: ListNoteByEntityIdAndEntityPositionQueryVariables) {
   return ['ListNotes', variables] as QueryKey;
 }
 
