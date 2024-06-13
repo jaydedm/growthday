@@ -82,7 +82,7 @@
     "@aws-amplify/backend": "^1.0.3",
     "@aws-amplify/backend-cli": "^1.0.4",
     "@aws-amplify/cli-extensibility-helper": "^3.0.30",
-    "@aws-amplify/data-schema": "^1.2.8",
+    "@aws-amplify/data-schema": "1.2.8",
     "@aws-sdk/client-translate": "^3.588.0",
     "@aws-sdk/credential-providers": "^3.588.0",
     "@lhci/cli": "^0.13.0",
@@ -127,5 +127,8 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.11.2",
     "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "@aws-amplify/data-schema": "1.2.8"
   }
 }
