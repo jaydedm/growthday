@@ -11,8 +11,9 @@ struct Replay: Searchable, Playable {
     var images: [EntityImage?]?
     var rootSlugId: String?
     var assets: Items<Asset>?
-    
-    init(from entity: EntityWithoutChildren) {
+    var playbackPercentage: Double?
+
+    init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility
         self.slugId = entity.slugId
         self.title = entity.title
@@ -21,16 +22,17 @@ struct Replay: Searchable, Playable {
         self.images = entity.images
         self.rootSlugId = entity.rootSlugId
         self.assets = entity.assets
+        self.playbackPercentage = playbackPercentage
     }
-    
+
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
-        
+
         if let locator = assets?.items.first?.locator {
             player.add([self.asAVPlayerItem()])
         } else {
             if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)) {
-                player.add([Replay(from: entity).asAVPlayerItem()])                
+                player.add([Replay(from: entity).asAVPlayerItem()])
             }
         }
     }

@@ -11,6 +11,8 @@ struct DailyFire: Searchable, Playable {
     var assets: Items<Asset>?
     var children: EntityRelations?
     var rootSlugId: String?
+    var playbackPercentage: Double?
+
     
     var AVPlayerItems: [AVPlayerItem?] {
         if let item = self.asAVPlayerItem() {

@@ -9,10 +9,12 @@ import AVKit
     var currentPosition = "00:00"
     var orientation: UIDeviceOrientation = UIDevice.current.orientation
     var currentItemObservation: NSKeyValueObservation?
+    var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
     
     init() {
         addCurrentItemObserver()
+        addCurrentItemStatusObserver()
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback)
         } catch {}
@@ -20,6 +22,7 @@ import AVKit
     
     deinit {
         currentItemObservation?.invalidate()
+        currentItemStatusObservation?.invalidate()
     }
     
     var playbackSpeed: Binding<Float> {
@@ -83,14 +86,43 @@ import AVKit
     func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .portrait, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
-            AVPlayerInstance.removeAllItems()            
+            AVPlayerInstance.removeAllItems()
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
-            if autoPlay { self.play() }
             self.mode = playerMode
+            if autoPlay { self.play() }
+        }
+    }
+
+    
+    private func getAVPlayerItemStartTime(item: AVPlayerItem) async -> CMTime {
+        do {
+            let playbackPercentageItems = item.externalMetadata.filter { $0.key as? String == "playbackPercentage" }
+            if let playbackPercentageValue = try await playbackPercentageItems.first?.load(.value) as? Double {
+                let seekTime = item.duration.seconds * (playbackPercentageValue / 100.0)
+                return CMTime(seconds: seekTime, preferredTimescale: 600)
+            }
+        } catch {}
+        
+        return CMTime(seconds: 0, preferredTimescale: 600)
+    }
+    
+    private func addCurrentItemStatusObserver() {
+        self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {[weak self] player, status in
+            if player.currentItem?.status == .readyToPlay,
+                let currentItem = player.currentItem,
+                let duration = player.currentItem?.duration {
+                guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
+                
+                Task {
+                    if let time = await self?.getAVPlayerItemStartTime(item: currentItem) {
+                        await self?.AVPlayerInstance.seek(to: time)
+                    }
+                }
+            }
         }
     }
     
-    func addCurrentItemObserver() {
+    private func addCurrentItemObserver() {
         self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {[weak self] item, change in
             if let newItem = change.newValue as? AVPlayerItem {
                 self?.currentItem = CurrentItem(playerItem: newItem)
@@ -98,7 +130,7 @@ import AVKit
         }
     }
     
-    func addPlaybackIntervalObserver() {
+    private func addPlaybackIntervalObserver() {
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             withAnimation {

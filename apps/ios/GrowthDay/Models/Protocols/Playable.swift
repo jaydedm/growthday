@@ -7,7 +7,8 @@ protocol Playable {
     var title: String { get }
     var description: String? { get }
     var assets: Items<Asset>? { get }
-    
+    var playbackPercentage: Double? { get }
+
     func asAVPlayerItem() -> AVPlayerItem?
 }
 
@@ -55,6 +56,15 @@ extension Playable {
         }
         descriptionMetadataItem.extendedLanguageTag = "und"
         
-        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem]
+
+        // Playback Percentage Metadata
+        let playbackPercentageMetadataItem = AVMutableMetadataItem()
+        playbackPercentageMetadataItem.key = "playbackPercentage" as (NSCopying & NSObjectProtocol)?
+        playbackPercentageMetadataItem.keySpace = .common
+        playbackPercentageMetadataItem.value = (playbackPercentage ?? 0) as NSNumber
+        playbackPercentageMetadataItem.locale = Locale.current
+        
+        
+        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem]
     }
 }

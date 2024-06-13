@@ -13,36 +13,36 @@ extension RecentlyPlayed: Searchable {
             return URL(string: url)
         } else { return nil }
     }
-    
+
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
-        
+
         let items = await AVPlayerItems()
-        
+
         if !items.isEmpty {
             player.add(await AVPlayerItems())
         }
     }
-    
-    
+
+
     func AVPlayerItems() async -> [AVPlayerItem?] {
         var playerItems: [AVPlayerItem?] = []
-        
-        
+
+
         switch entityType {
         case .replay:
             guard let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId))
-                else { return [] }
-            playerItems.append(Replay(from: entity).asAVPlayerItem())
+            else { return [] }
+            playerItems.append(Replay(from: entity, playbackPercentage: self.playbackPercentage).asAVPlayerItem())
         case .course:
             guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId))
             else { return [] }
-            playerItems = Course(from: entity).AVPlayerItems
-            default:
-                return []
+            playerItems = Course(from: entity, recentlyPlayedLessons: self.children).AVPlayerItems
+        default:
+            return []
         }
-        
-        
+
+
         return playerItems
     }
 }
