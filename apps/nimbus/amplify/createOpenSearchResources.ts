@@ -40,7 +40,7 @@ export function createOpenSearchResources(backend: Backend) {
     // Update table settings
     tableWrapper.pointInTimeRecoveryEnabled = true;
     tableWrapper.streamSpecification = {
-      streamViewType: dynamodb.StreamViewType.NEW_IMAGE
+      streamViewType: dynamodb.StreamViewType.NEW_AND_OLD_IMAGES
     };
 
     // Get the DynamoDB table ARN and name

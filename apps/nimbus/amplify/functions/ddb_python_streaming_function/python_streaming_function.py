@@ -5,7 +5,6 @@ import os
 import time
 import traceback
 from urllib.parse import urlparse, quote
-import requests
 
 from botocore.auth import SigV4Auth
 from botocore.awsrequest import AWSRequest
@@ -77,6 +76,7 @@ def post_data_to_opensearch(payload, region, creds, host, path, method='POST', p
     )
 
     response = client.bulk(body=payload)
+    logger.debug('Response: %s', response)
     if 200 <= response.status_code <= 299:
         return response.content
     else:
@@ -119,6 +119,7 @@ def post_to_opensearch(payload):
                 logger.info('OpenSearch post successful, took=%sms', opensearch_ret['took'])
             break  # Sending to OpenSearch was ok, break retry loop
         except Searchable_Exception as e:
+            logger.debug("Handling Exception: %s", e)
             if 500 <= e.status_code <= 599:
                 retries += 1  # Candidate for retry
             else:
