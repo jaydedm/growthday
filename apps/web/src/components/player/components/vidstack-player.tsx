@@ -5,10 +5,12 @@ import { useTheme } from '@mui/material';
 import { useCallback } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
 import {
+  isHLSProvider,
   MediaPlayer,
   MediaPlayerProps,
   MediaPlayerQuery,
   MediaProvider,
+  MediaProviderAdapter,
   Track,
   TrackProps,
 } from '@vidstack/react';
@@ -37,6 +39,17 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   playerRef?: MediaPlayerProps['ref'];
   pathname?: string;
 };
+
+function onProviderChange(provider: MediaProviderAdapter | null) {
+  // vidstack reference: https://www.vidstack.io/docs/player/api/providers/hls?styling=default-theme#configuring
+  // hls.js reference: https://github.com/video-dev/hls.js/blob/master/docs/API.md#fine-tuning
+  if (isHLSProvider(provider)) {
+    provider.config = {
+      maxBufferLength: 5, // Buffer only a few seconds in advance
+      maxMaxBufferLength: 20, // Maximum buffer limit which player will never cross
+    };
+  }
+}
 
 /**
  * Renders a Vidstack media player component with customizable properties and layout configurations.
@@ -102,7 +115,12 @@ export function VidstackPlayer({
   };
 
   return (
-    <MediaPlayer src="" {...props} ref={playerRef}>
+    <MediaPlayer
+      src=""
+      onProviderChange={onProviderChange}
+      {...props}
+      ref={playerRef}
+    >
       <MediaProvider />
       {tracks?.map((track) => <Track key={track.lang} {...track} />)}
       <DefaultVideoLayout
