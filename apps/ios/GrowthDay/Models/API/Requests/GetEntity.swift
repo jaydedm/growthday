@@ -4,7 +4,7 @@ import Amplify
 extension GraphQLRequest {
     static func getEntity(id: String) -> GraphQLRequest<EntityWithoutChildren> {
         let document = """
-            query MyQuery4($slugId: ID!) {
+            query MyQuery($slugId: ID!) {
               getEntity(slugId: $slugId) {
                 entityType
                 description

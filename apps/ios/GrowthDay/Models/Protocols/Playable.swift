@@ -2,8 +2,59 @@ import Foundation
 import AVFoundation
 
 protocol Playable {
-    var id: String { get }
+    var slugId: String { get }
     var imageUrl: URL? { get }
     var title: String { get }
-    var AVPlayerItems: [AVPlayerItem?] { get }
+    var description: String? { get }
+    var assets: Items<Asset>? { get }
+    
+    func asAVPlayerItem() -> AVPlayerItem?
+}
+
+extension Playable {
+    /// Get AVPlayerItems for the current model.
+    /// Default implementation assumes media content is coming from Wistia.
+    func asAVPlayerItem() -> AVPlayerItem? {
+        guard let locator = assets?.items.first?.locator,
+              let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
+            return nil
+        }
+        let playerItem = AVPlayerItem(url: itemUrl)
+        playerItem.externalMetadata = externalMetadata()
+        return playerItem
+    }
+    
+    /// Creates AVMetadataItems for Playable Models
+    func externalMetadata() -> [AVMetadataItem] {
+        
+        /// Title Metadata
+        let titleMetadataItem = AVMutableMetadataItem()
+        titleMetadataItem.identifier = .commonIdentifierTitle
+        titleMetadataItem.value = title as NSString
+        titleMetadataItem.extendedLanguageTag = "und"
+        
+        /// ID Metadata
+        let idMetadataItem = AVMutableMetadataItem()
+        idMetadataItem.identifier = .commonIdentifierAssetIdentifier
+        idMetadataItem.value = slugId as NSString
+        idMetadataItem.extendedLanguageTag = "und"
+        
+        /// Share Metadata
+        let shareUrlMetadataItem = AVMutableMetadataItem()
+        shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.keySpace = .common
+        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId)" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.locale = Locale.current
+        
+        /// Description Metadata
+        let descriptionMetadataItem = AVMutableMetadataItem()
+        descriptionMetadataItem.identifier = .commonIdentifierDescription
+        
+        if let description = description {
+            descriptionMetadataItem.value = description as NSString
+        }
+        descriptionMetadataItem.extendedLanguageTag = "und"
+        
+        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem]
+    }
 }

@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct Replay: Searchable {
+struct Replay: Searchable, Playable {
     var visibility: EntityVisibility
     var slugId: String = ""
     var title: String
@@ -11,22 +11,6 @@ struct Replay: Searchable {
     var images: [EntityImage?]?
     var rootSlugId: String?
     var assets: Items<Asset>?
-    
-    var AVPlayerItems: [AVPlayerItem?] {
-        if let item = self.asAVPlayerItem() {
-            return [item]
-        } else { return [] }
-    }
-    
-    func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = assets?.items.first?.locator,
-              let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
-            return nil
-        }
-        let playerItem = AVPlayerItem(url: itemUrl)
-        playerItem.externalMetadata = externalMetadata()
-        return playerItem
-    }
     
     init(from entity: EntityWithoutChildren) {
         self.visibility = entity.visibility
@@ -39,36 +23,15 @@ struct Replay: Searchable {
         self.assets = entity.assets
     }
     
-    func externalMetadata() -> [AVMetadataItem] {
-        let titleMetadataItem = AVMutableMetadataItem()
-        titleMetadataItem.identifier = .commonIdentifierTitle
-        titleMetadataItem.value = title as NSString
-        titleMetadataItem.extendedLanguageTag = "und"
+    func action(context: SearchContext) async {
+        guard let player = context.player else { return }
         
-        let shareUrlMetadataItem = AVMutableMetadataItem()
-        shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
-        shareUrlMetadataItem.keySpace = .common
-        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId)" as (NSCopying & NSObjectProtocol)?
-        shareUrlMetadataItem.locale = Locale.current
-        
-        let descriptionMetadataItem = AVMutableMetadataItem()
-        descriptionMetadataItem.identifier = .commonIdentifierDescription
-        
-        if let description = description {
-            descriptionMetadataItem.value = description as NSString
+        if let locator = assets?.items.first?.locator {
+            player.add([self.asAVPlayerItem()])
+        } else {
+            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)) {
+                player.add([Replay(from: entity).asAVPlayerItem()])                
+            }
         }
-        descriptionMetadataItem.extendedLanguageTag = "und"
-        
-        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
-    }
-    
-    func action(context: SearchContext) {
-        if let player = context.player {
-            player.add(self.AVPlayerItems)
-        }
-//        
-//        if let homeNavigation = context.homeNavigation {
-//            homeNavigation.goBack()
-//        }
     }
 }

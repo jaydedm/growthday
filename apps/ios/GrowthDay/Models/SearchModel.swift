@@ -5,7 +5,7 @@ class SearchModel: ObservableObject {
     @Published var query = ""
     @Published var debouncedQuery = ""
     @Published var searchResults: [any Searchable] = []
-    @Published var nextToken: String?
+    @Published var resultCount: Int = 0
     @Published var status: SearchStatus = .noQuery
     var total: Int?
     
@@ -15,75 +15,81 @@ class SearchModel: ObservableObject {
             .assign(to: &$debouncedQuery)
     }
     
-    func search(query: String, limit: Int? = 30, nextToken: String? = nil) async {
-//        let response = await GrowthDayAPI.query(request: .searchEntities(query: query, limit: limit, nextToken: nextToken))
-        
-//        if let searchResponse = response?.searchEntities {
-//            DispatchQueue.main.async { [weak self] in
-//                if searchResponse.items.isEmpty {
-//                    self?.trackSearch(query: query, resultCount: 0)
-//                    self?.status = .noResults
-//                    return
-//                }
-//                
-//                self?.searchResults = searchResponse.items.compactMap {
-//                    switch $0.entityType {
-////                    case .replay:
-////                        return Replay($0)
-////                    case .course:
-////                        return Course($0)
-//                    default:
-//                        return nil
-//                    }
-//                }
-//                
-//                self?.total = searchResponse.total
-//                self?.nextToken = searchResponse.nextToken
-//                self?.status = .success
-//                self?.trackSearch(query: query, resultCount: searchResponse.total!)
-//                self?.trackResults(results: searchResponse.items)
-//            }
-//        }
+    func search(query: String, limit: Int? = 30) async {
+        if let searchResponse = await GrowthDayAPI.query(request: .searchEntities(query: query, pageStart: 0, pageSize: limit)) {
+            DispatchQueue.main.async { [weak self] in
+                guard searchResponse.hits != nil, let hits = searchResponse.hits else { return }
+                
+                if hits.isEmpty {
+                    self?.trackSearch(query: query, resultCount: 0)
+                    self?.status = .noResults
+                    return
+                }
+                
+                self?.searchResults = hits.compactMap {
+                    switch $0?._source.entityType {
+                    case .replay:
+                        return Replay(from: $0!._source)
+                    case .course:
+                        return Course(from: $0!._source)
+                    case .courseLesson:
+                        return CourseLesson(from: $0!._source)
+                    default:
+                        return nil
+                    }
+                }
+                
+                self?.total = searchResponse.total
+                self?.status = .success
+                self?.trackSearch(query: query, resultCount: searchResponse.total!)
+                self?.trackResults(results: hits)
+            }
+        } else {
+            DispatchQueue.main.async { [weak self] in
+                self?.status = .noResults
+            }
+        }
     }
     
-    func nextPage(query: String, limit: Int? = 15, nextToken: String? = nil) async {
-//        if (self.total == self.searchResults.count) { return }
-//        let response = await GrowthDayAPI.query(request: .searchEntities(query: query, limit: limit, nextToken: nextToken))
-//        
-//        if let searchResponse = response?.searchEntities {
-//            DispatchQueue.main.async { [weak self] in
-//                searchResponse.items.forEach { item in
-//                    switch item.entityType {
-////                    case .replay:
-////                        self?.searchResults.append(Replay(item))
-////                    case .course:
-////                        self?.searchResults.append(Course(item))
-//                    default:
-//                        return
-//                    }
-//                }
-//                
-//                self?.total = searchResponse.total
-//                self?.nextToken = searchResponse.nextToken
-//                self?.status = .success
-//                self?.trackResults(results: searchResponse.items)
-//            }
-//        }
+    func nextPage(query: String, limit: Int? = 15) async {
+        if (self.total == self.searchResults.count) { return }
+        let response = await GrowthDayAPI.query(request: .searchEntities(query: query, pageStart: resultCount, pageSize: limit))
+
+        if let searchResponse = response {
+            DispatchQueue.main.async { [weak self] in
+                searchResponse.hits?.forEach {
+                    switch $0?._source.entityType {
+                    case .replay:
+                        self?.searchResults.append(Replay(from: $0!._source))
+                    case .course:
+                        self?.searchResults.append(Course(from: $0!._source))
+                    default:
+                        return
+                    }
+                }
+                
+                self?.total = searchResponse.total
+                self?.resultCount += limit ?? 15
+                self?.status = .success
+                self?.trackResults(results: searchResponse.hits ?? [])
+            }
+        }
     }
     
     func trackSearch(query: String, resultCount: Int) {
         Analytics.track(event: Search(queryContent: query, resultCount: resultCount))
     }
     
-    func trackResults(results: [Searchable]) {
+    func trackResults(results: [SearchHits?]) {
+        guard !results.isEmpty else { return }
         results.enumerated().forEach { index, result in
             Analytics.track(
                 event: ElementVisible(
-                    id: result.slugId, 
+                    id: result?._source.slugId ?? "",
                     type: .card,
                     index: index,
                     parentId: "Search Results",
-                    name: result.title
+                    name: result?._source.title ?? ""
                 )
             )
         }
@@ -92,7 +98,7 @@ class SearchModel: ObservableObject {
     func reset() {
         self.query = ""
         self.debouncedQuery = ""
-        self.nextToken = nil
+        self.resultCount = 0
         self.total = nil
         self.status = .noQuery
     }
@@ -103,8 +109,4 @@ enum SearchStatus {
     case loadingResults
     case success
     case noResults
-}
-
-struct SearchResponse: Codable {
-    let searchEntities: SearchableResponse
 }

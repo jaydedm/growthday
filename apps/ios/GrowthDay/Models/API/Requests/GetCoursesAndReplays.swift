@@ -28,13 +28,6 @@ extension GraphQLRequest {
                     slugId
                     title
                     visibility
-                    assets {
-                      items {
-                        id
-                        locator
-                        assetType
-                      }
-                    }
                     images {
                       url
                       imageType

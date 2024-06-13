@@ -13,12 +13,12 @@ struct LearnShelf: View {
                     .typography(.heading5)
                 Spacer()
                 
-//                if showAll, let entityType = items.first?.entityType {
-//                    NavigationLink("View All") {
-//                        ViewAllScreen(entityType: entityType)
-//                    }.buttonStyle(.inline)
-//                }
-            }.padding(.leading)
+                if showAll, let entityType = items.first?.entityType {
+                    NavigationLink("View All") {
+                        ViewAllScreen(entityType: entityType)
+                    }.buttonStyle(.inline)
+                }
+            }.padding([.leading, .trailing])
             
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: .none) {

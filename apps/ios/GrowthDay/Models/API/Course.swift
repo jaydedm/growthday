@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct Course: Searchable {
+struct Course: Searchable, Playable {
     var visibility: EntityVisibility
     var order: Int
     var rootSlugId: String?
@@ -30,6 +30,7 @@ struct Course: Searchable {
 //        }
 //    }
     
+    /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity) {
         self.visibility = entity.visibility
         self.slugId = entity.slugId
@@ -42,6 +43,19 @@ struct Course: Searchable {
         self.order = entity.order
         self.children = entity.children
     }
+    
+    /// Initializer for showing shallow representations of a course in Search and Learn UI.
+    init(from entity: EntityWithoutChildren) {
+        self.visibility = entity.visibility
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.assets = entity.assets
+        self.order = entity.order
+    }
         
     var AVPlayerItems: [AVPlayerItem?] {
         guard entityType == .course else { return [] }
@@ -51,7 +65,7 @@ struct Course: Searchable {
         children.entities.items.forEach {child in
             switch child.entityType {
             case .courseLesson:
-                lessons.append(CourseLesson(child))
+                lessons.append(CourseLesson(from: child))
             case .courseChapter:
                 CourseChapter(child).lessons.forEach { lessons.append($0) }
             default:
@@ -71,10 +85,6 @@ struct Course: Searchable {
             let instance = Course(from: entity)
             player.add(instance.AVPlayerItems)
         }
-//        
-//        if let homeNavigation = context.homeNavigation {
-//            homeNavigation.goBack()
-//        }
     }
 }
     

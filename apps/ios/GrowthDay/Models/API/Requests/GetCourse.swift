@@ -83,6 +83,7 @@ struct CourseChildrenRelationship: Codable {
 }
 
 struct Items<T: Codable>: Codable {
+    var nextToken: String?
     var items: [T]
 }
 

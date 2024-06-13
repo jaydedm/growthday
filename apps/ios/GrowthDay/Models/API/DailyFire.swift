@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct DailyFire: Searchable {
+struct DailyFire: Searchable, Playable {
     var slugId: String = ""
     var title: String
     var description: String?
@@ -26,23 +26,6 @@ struct DailyFire: Searchable {
         let playerItem = AVPlayerItem(url: itemUrl)
         playerItem.externalMetadata = externalMetadata()
         return playerItem
-    }
-    
-    func externalMetadata() -> [AVMetadataItem] {
-        let titleMetadataItem = AVMutableMetadataItem()
-        titleMetadataItem.identifier = .commonIdentifierTitle
-        titleMetadataItem.value = title as NSString
-        titleMetadataItem.extendedLanguageTag = "und"
-        
-        let descriptionMetadataItem = AVMutableMetadataItem()
-        descriptionMetadataItem.identifier = .commonIdentifierDescription
-        
-        if let description = description {
-            descriptionMetadataItem.value = description as NSString
-        }
-        descriptionMetadataItem.extendedLanguageTag = "und"
-        
-        return [titleMetadataItem, descriptionMetadataItem]
     }
     
     func action(context: SearchContext) {

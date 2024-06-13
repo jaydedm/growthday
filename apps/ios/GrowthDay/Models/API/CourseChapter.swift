@@ -26,7 +26,7 @@ struct CourseChapter {
     var lessons: [CourseLesson] {
         guard let children = children?.entities.items else { return [] }
         return children.map {
-            return CourseLesson($0)
+            return CourseLesson(from: $0)
         }
     }
 }

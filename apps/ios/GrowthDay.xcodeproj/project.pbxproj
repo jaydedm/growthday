@@ -69,7 +69,7 @@
 		5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745962BE95731005E7730 /* GetDailyFire.swift */; };
 		5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745972BE95731005E7730 /* SearchEntities.swift */; };
 		5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */; };
-		52A585852BE41FD500E33CE9 /* APIModelRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */; };
+		52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
 		52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */; };
@@ -290,7 +290,7 @@
 		529745962BE95731005E7730 /* GetDailyFire.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetDailyFire.swift; sourceTree = "<group>"; };
 		529745972BE95731005E7730 /* SearchEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEntities.swift; sourceTree = "<group>"; };
 		5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRecentlyPlayed.swift; sourceTree = "<group>"; };
-		52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModelRegistry.swift; sourceTree = "<group>"; };
+		52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListEntitiesByEntityTypeAndPublishAt.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
 		52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpScreen.swift; sourceTree = "<group>"; };
@@ -705,6 +705,7 @@
 				52B3AE0B2C077B740086F801 /* GetPlaybackMedia.swift */,
 				52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */,
 				52D522D12C11DB52007D7ECA /* GetEntity.swift */,
+				52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -720,7 +721,6 @@
 				52F899A52BD6F94500A96BD3 /* Course.swift */,
 				52F899A82BD6FB2C00A96BD3 /* CourseLesson.swift */,
 				52F899AA2BD6FB3900A96BD3 /* CourseChapter.swift */,
-				52A585842BE41FD500E33CE9 /* APIModelRegistry.swift */,
 			);
 			path = API;
 			sourceTree = "<group>";
@@ -1115,7 +1115,6 @@
 				52B3AE072C0767870086F801 /* UserProfile.swift in Sources */,
 				52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */,
 				52B3ADD02C0767870086F801 /* WeeklyLifescore.swift in Sources */,
-				52A585852BE41FD500E33CE9 /* APIModelRegistry.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				52B3AE0C2C077B740086F801 /* GetPlaybackMedia.swift in Sources */,
 				52B3AE042C0767870086F801 /* Tag.swift in Sources */,
@@ -1124,6 +1123,7 @@
 				03512FB4FEF656602094F31A /* (null) in Sources */,
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */,
 				52B3ADD22C0767870086F801 /* Journal+Schema.swift in Sources */,
 				52B3ADF12C0767870086F801 /* PlaybackMediaResponse+Schema.swift in Sources */,
 				52B3ADD82C0767870086F801 /* Comment.swift in Sources */,

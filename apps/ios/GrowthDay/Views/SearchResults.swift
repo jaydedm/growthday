@@ -7,19 +7,19 @@ struct SearchResults: View {
     @Environment(HomeNavigation.self) private var homeNavigation
     
     func handleSearchCardTap(item: any Searchable, index: Int) {
-//        Analytics.track(
-//            event: Click(
-//                id: item.slugId,
-//                type: .card,
-//                index: index,
-//                parentId: "Search Results",
-//                name: item.title,
-//                context: [
-//                    "collection": item.entityType as Any,
-//                    "link": item.slugId as Any
-//                ]
-//            )
-//        )
+        Analytics.track(
+            event: Click(
+                id: item.slugId,
+                type: .card,
+                index: index,
+                parentId: "Search Results",
+                name: item.title,
+                context: [
+                    "collection": item.entityType as Any,
+                    "link": item.slugId as Any
+                ]
+            )
+        )
     }
     
     var body: some View {
@@ -35,7 +35,7 @@ struct SearchResults: View {
                             .onAppear {
                                 if index == searchResults.count - 2 {
                                     Task {
-                                        await formModel.nextPage(query: formModel.query, nextToken: formModel.nextToken)
+                                        await formModel.nextPage(query: formModel.query)
                                     }
                                 }
                             }

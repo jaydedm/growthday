@@ -2,112 +2,60 @@ import Foundation
 import Amplify
 
 extension GraphQLRequest {
-    static func searchEntities(query: String, limit: Int? = 15, nextToken: String? = nil) -> GraphQLRequest<SearchResponse> {
+    static func searchEntities(query: String, pageStart: Int? = 0, pageSize: Int? = 15, enableSuggestions: Bool = false) -> GraphQLRequest<SearchEntitiesResponse> {
+        let operationName = "searchEntities"
         let document = """
-            query SearchQuery($limit: Int = 15, $query: String!, $nextToken: String = null) {
-              searchEntities(
-                limit: $limit
-                filter: {
-                  and: [
-                    {
-                      or: [{ entityType: { eq: "REPLAY" } }, { entityType: { eq: "COURSE" } }]
-                    }
-                    {
-                      or: [{ title: { matchPhrase: $query } }, { description: { matchPhrase: $query } }]
-                    }
-                  ]
-                },
-                nextToken: $nextToken
-              ) {
-                items {
-                  id
-                  slugId
-                  title
-                  description
-                  entityType
-                  entityVisibility
-                  order
-                  images(filter: { imageType: { eq: BACKGROUND } }) {
-                    items {
-                      id
+            query SearchEntities($query: String!, $pageStart: Int = 0, $pageSize: Int = 10, $enableSuggestions: Boolean = false) {
+              \(operationName)(query: $query, pageStart: $pageStart, pageSize: $pageSize, enableSuggestions: $enableSuggestions) {
+                suggest
+                took
+                total
+                hits {
+                  _source {
+                    title
+                    slugId
+                    order
+                    rootSlugId
+                    entityType
+                    visibility
+                    images {
                       url
                       imageType
                     }
                   }
-                  playbackContents {
-                    items {
-                      locator
-                      id
-                      title
-                      entityId
-                      assetType
-                    }
-                  }
-                  children {
-                      items {
-                        id
-                        slugId
-                        title
-                        description
-                        entityType
-                        entityVisibility
-                        order
-                        images(filter: {imageType: {eq: BACKGROUND}}) {
-                          items {
-                            id
-                            url
-                            imageType
-                          }
-                        }
-                      playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                        items {
-                          locator
-                          id
-                          title
-                          entityId
-                          assetType
-                        }
-                      }
-                      children {
-                        items {
-                          id
-                          slugId
-                          title
-                          description
-                          entityType
-                          entityVisibility
-                          order
-                          images(filter: {imageType: {eq: BACKGROUND}}) {
-                            items {
-                              id
-                              url
-                              imageType
-                            }
-                          }
-                          playbackContents(filter: {assetType: {eq: WISTIA_ID}}) {
-                            items {
-                              locator
-                              id
-                              title
-                              entityId
-                              assetType
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
                 }
-                nextToken
-                total
               }
             }
         """
         
-        return GraphQLRequest<SearchResponse>(
+        return GraphQLRequest<SearchEntitiesResponse>(
             document: document,
-            variables: ["query": query, "limit": limit as Any, "nextToken": nextToken as Any],
-            responseType: SearchResponse.self
+            variables: [
+                "query": query,
+                "pageStart": pageStart as Any,
+                "pageSize": pageSize as Any,
+                "enableSuggestions": enableSuggestions
+            ],
+            responseType: SearchEntitiesResponse.self,
+            decodePath: operationName
         )
     }
+}
+
+struct SearchHits: Codable {
+    var _id: String?
+    var _index: String?
+    var _score: Float?
+    var _source: EntityWithoutChildren
+}
+
+struct SearchEntitiesResponse: Codable {
+    var hits: [SearchHits?]?
+    var suggest: String?
+    var took: Int?
+    var total: Int?
+}
+
+struct SearchableResponse: Codable {
+    var searchEntities: [Entity]
 }

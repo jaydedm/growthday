@@ -33,7 +33,7 @@ extension RecentlyPlayed: Searchable {
         case .replay:
             guard let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId))
                 else { return [] }
-            playerItems = Replay(from: entity).AVPlayerItems
+            playerItems.append(Replay(from: entity).asAVPlayerItem())
         case .course:
             guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId))
             else { return [] }

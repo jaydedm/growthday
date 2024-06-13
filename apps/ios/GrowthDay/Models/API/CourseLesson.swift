@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-class CourseLesson: Searchable {
+class CourseLesson: Searchable, Playable {
     var visibility: EntityVisibility
     var slugId: String = ""
     var title: String
@@ -13,59 +13,57 @@ class CourseLesson: Searchable {
     var assets: Items<Asset>?
     var rootSlugId: String?
     
-    init(_ courseEntity: CourseEntity) {
-        self.slugId = courseEntity.slugId
-        self.title = courseEntity.title
-        self.description = courseEntity.description
-        self.entityType = courseEntity.entityType
-        self.images = courseEntity.images
-        self.rootSlugId = courseEntity.rootSlugId
-        self.order = courseEntity.order
-        self.assets = courseEntity.assets
-        self.visibility = courseEntity.visibility
+    init(from entity: EntityWithoutChildren) {
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.order = entity.order
+        self.assets = entity.assets
+        self.visibility = entity.visibility
     }
     
-    var AVPlayerItems: [AVPlayerItem?] {
-        return [self.asAVPlayerItem()].compactMap {$0}
+    
+    init(from entity: CourseEntity) {
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.order = entity.order
+        self.assets = entity.assets
+        self.visibility = entity.visibility
     }
     
-    func asAVPlayerItem() -> AVPlayerItem? {
-        guard let locator = assets?.items.first?.locator,
-              let itemUrl = URL(string: "https://fast.wistia.com/embed/medias/\(locator).m3u8") else {
-            return nil
+    func action(context: SearchContext) async {
+        if let player = context.player, let id = rootSlugId {
+            /// Trigger player animation to load state
+            player.mode = .portrait
+            
+            /// Get the full course from API, then sort by order.
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id)) else { return }
+            let instance = Course(from: entity)
+            guard var lessons = instance.children?.entities.items else { return }
+            lessons.sort { $0.order < $1.order }
+            
+            
+            /// Make the tapped course lesson the first in the playlist
+            let index = lessons.firstIndex(where: { $0.slugId == slugId })
+            let nextLessons = lessons.filter { $0.entityType == .courseLesson && $0.order > index ?? 0 }
+
+            /// Load the lessons into the player
+            var nextAVPlayerItems: [AVPlayerItem?] = []
+            
+            for lesson in nextLessons {
+                if let lessonAVPlayerItem = await CourseLesson(from: lesson).asAVPlayerItem() {
+                    nextAVPlayerItems.append(lessonAVPlayerItem)
+                }
+            }
+                
+            player.add(nextAVPlayerItems)
         }
-        let playerItem = AVPlayerItem(url: itemUrl)
-        playerItem.externalMetadata = externalMetadata()
-        return playerItem
-    }
-    
-    func externalMetadata() -> [AVMetadataItem] {
-        let titleMetadataItem = AVMutableMetadataItem()
-        titleMetadataItem.identifier = .commonIdentifierTitle
-        titleMetadataItem.value = title as NSString
-        titleMetadataItem.extendedLanguageTag = "und"
-        
-        
-        let shareUrlMetadataItem = AVMutableMetadataItem()
-        if let courseSlugId = self.rootSlugId {
-            shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
-            shareUrlMetadataItem.keySpace = .common
-            shareUrlMetadataItem.value = "https://app.growthday.com/learn/courses/\(courseSlugId)/\(slugId)" as (NSCopying & NSObjectProtocol)?
-            shareUrlMetadataItem.locale = Locale.current
-        }
-        
-        let descriptionMetadataItem = AVMutableMetadataItem()
-        descriptionMetadataItem.identifier = .commonIdentifierDescription
-        
-        if let description = description {
-            descriptionMetadataItem.value = description as NSString
-        }
-        descriptionMetadataItem.extendedLanguageTag = "und"
-        
-        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem]
-    }
-    
-    func action(context: SearchContext) {
-        context.player?.add(self.AVPlayerItems)
     }
 }
