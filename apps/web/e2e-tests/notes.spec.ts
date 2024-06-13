@@ -1,4 +1,38 @@
-import { test, expect, wait } from './fixtures-auth';
+import { test, expect, wait, Page } from './fixtures-auth';
+
+/**
+ * Retry assertion that a note is visible to account for opensearch indexing latency.
+ * @param page browser page
+ * @param path url to reload after each attempt
+ * @param content the note content to assert for
+ * @param interval the interval in which to timeout when note content isn't present
+ * @param attemptMax max number attempts to make before test failure
+ */
+async function retryNoteVisibility(
+  page: Page,
+  path: string,
+  content: string,
+  interval: number,
+  attemptMax: number
+) {
+  let notePresent = false;
+  let attemptCount = 0;
+
+  while (!notePresent && attemptCount < attemptMax) {
+    attemptCount++;
+    await page.goto(path);
+    await page.waitForURL(path);
+    await page.waitForLoadState('domcontentloaded');
+    try {
+      await expect(page.getByText(content)).toBeVisible({ timeout: interval });
+      notePresent = true;
+    } catch (e) {
+      // prevent test failure on single iteration
+    } finally {
+      console.log(`note visibility attempt ${attemptCount} at approximately ${attemptCount * (interval / 1000)} seconds: `, String(notePresent));
+    }
+  }
+}
 
 test.describe('Notes', () => {
 
@@ -22,8 +56,7 @@ test.describe('Notes', () => {
   });
 
   // Test for editing notes
-  // The reason for skipping the below test is the snowball effect of the time it takes opensearch to index a note
-  test.skip('should edit notes', async ({ page }) => {
+  test('should edit notes', async ({ page }) => {
     // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
     // navigate to replay page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
@@ -31,35 +64,27 @@ test.describe('Notes', () => {
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox').click();
     await page.getByRole('textbox').fill('This is a note.');
-    // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
-    // currently flaky at 15 seconds or less - TODO: Reduce latency as much as possible in ingestion pipeline
-    await wait(15000);
-    // navigate to the notes list
-    await page.getByTestId('nav-notes').click();
-    await wait(5000);
-    // await expect(page.getByText('This is a note.')).toBeVisible();
+    await wait(2000);
+
+    // retry note visibility to account for opensearch latency
+    await retryNoteVisibility(page, '/notes', 'This is a note.', 2000, 10);
+
+    await expect(page.getByText('This is a note.')).toBeVisible();
+    
     // click the note to make it editable
     await page.getByTestId('note-preview-container').click();
+    
     // edit the note
     await page.locator('.mdxeditor-content').fill('This is an edited note.');
     await wait(2000);
-    // navigate away
-    await page.goto('/learn')
-    await page.waitForURL('/learn');
-    await page.waitForLoadState('domcontentloaded');
-    // again, we need to wait for openapi to pick up on the change from dynamo
-    // the edit is faster than create, but still flakes at less than 15 seconds
-    await wait(15000);
-    // navigate back and verify the edit mutation took
-    await page.goto('notes');
-    await page.waitForURL('/notes');
-    await page.waitForLoadState('domcontentloaded');
-    await wait(2000);
+
+    // retry note visibility to account for opensearch latency
+    await retryNoteVisibility(page, '/notes', 'This is an edited note.', 2000, 10);
     await expect(page.getByText('This is an edited note.')).toBeVisible();
   });
 
   // Test for viewing notes with content links
-  test('should view notes with content links', async ({ page }) => {
+  test.skip('should view notes with content links', async ({ page }) => {
     // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
   });
 
@@ -72,17 +97,16 @@ test.describe('Notes', () => {
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox').click();
     await page.getByRole('textbox').fill('This is a note.');
-    // the note saves on change, then we wait for the dynamo change to be picked up by opensearch
-    // currently flaky at 15 seconds or less - TODO: Reduce latency as much as possible in ingestion pipeline
-    await wait(15000);
-    // navigate to the notes list
-    await page.getByTestId('nav-notes').click();
-    await page.waitForURL('/notes');
-    await page.waitForLoadState('domcontentloaded');
+    await wait(2000);
+
+    // retry note visibility to account for opensearch latency
+    await retryNoteVisibility(page, '/notes', 'This is a note.', 2000, 10);
     await expect(page.getByText('This is a note.')).toBeVisible();
+
     // filter out note by selecting daily fire notes
     await page.getByTestId('notes-filter-by-daily-fire-button').click();
     await expect(page.getByText('This is a note.')).not.toBeVisible();
+
     // note should come back to being visible when filtering by events
     await page.getByTestId('notes-filter-by-event-button').click();
     await wait(2000);
@@ -102,9 +126,11 @@ test.describe('Notes', () => {
     await page.getByRole('tab', { name: 'Notes' }).first().click();
     await page.getByLabel('editable markdown').getByRole('paragraph').click();
     await page.getByLabel('editable markdown').fill('This is a daily fire note.');
-    await wait(10000);
-    await page.goto('/notes');
-    await page.waitForURL('/notes');
+    await wait(3000);
+
+    // retry note visibility to account for opensearch latency
+    await retryNoteVisibility(page, '/notes', 'This is a daily fire note.', 2000, 10);
+
     await page.getByTestId('notes-filter-by-daily-fire-button').click();
     await wait(2000);
     await expect(page.getByText('This is a daily fire note.')).toBeVisible();
