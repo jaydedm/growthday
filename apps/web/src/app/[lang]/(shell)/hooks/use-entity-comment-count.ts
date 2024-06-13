@@ -12,7 +12,7 @@
 //   const graphqlClient = useGraphqlClient();
 //   const queryClient = useQueryClient();
 
-//   const userProfileOwner = authStore.get.user()?.userId;
+//   const userProfileOwner = authStore.useTracked.userId();
 
 //   const queryKey = useMemo(() => [entityId, 'commentCount'], [entityId]);
 

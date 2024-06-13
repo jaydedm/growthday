@@ -24,7 +24,7 @@
 //   entityId: string;
 //   commentContainerStyles?: Record<string, string | number>;
 // }) {
-//   const userProfileOwner = authStore.get.user()?.userId!;
+//   const userProfileOwner = authStore.useTracked.userId();
 //   const graphqlClient = useGraphqlClient();
 
 //   useOnCreateCommentSubscription(entityId, userProfileOwner);

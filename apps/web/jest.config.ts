@@ -22,6 +22,7 @@ const config: Config = {
   moduleDirectories: ['node_modules'],
   modulePathIgnorePatterns: ['<rootDir>/amplify/'],
   moduleNameMapper: {
+    '#node-web-compat': './node-web-compat-node.js',
     '^@/jest/(.*)$': '<rootDir>/jest/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^~/(.*)$': '<rootDir>/public/$1',

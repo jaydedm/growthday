@@ -13,7 +13,7 @@ import {
 export async function listEntities(filterInput: ListEntitiesFilterInput) {
   const queryKey = listEntitiesQueryKey(filterInput);
   const variables = listEntitiesVariables(filterInput);
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
   const data = await queryClient.fetchInfiniteQuery({

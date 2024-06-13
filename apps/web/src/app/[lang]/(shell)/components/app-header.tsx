@@ -6,7 +6,6 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import { ButtonBase, drawerClasses, modalClasses } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import jsCookie from 'js-cookie';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
@@ -100,17 +99,17 @@ export function AppHeader() {
             <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
 
             <Button
-                variant="text"
-                id="nav-notes"
-                data-testid="nav-notes"
-                color="inherit"
-                href="/notes"
-                onClick={() => {
-                  handleClick('nav-notes');
-                }}
-              >
-                <Trans id="app-header.notes">Notes</Trans>
-              </Button>
+              variant="text"
+              id="nav-notes"
+              data-testid="nav-notes"
+              color="inherit"
+              href="/notes"
+              onClick={() => {
+                handleClick('nav-notes');
+              }}
+            >
+              <Trans id="app-header.notes">Notes</Trans>
+            </Button>
 
             {!isSignedIn ? (
               <Button

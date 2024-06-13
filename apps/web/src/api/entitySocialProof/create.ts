@@ -11,7 +11,7 @@
 // export const useCreateEntitySocialProofLikeMutation = () => {
 //   const queryClient = useQueryClient();
 //   const graphqlClient = useGraphqlClient();
-//   const userProfileOwner = authStore.get.user()?.userId;
+//   const userProfileOwner = authStore.useTracked.userId();
 
 //   return useMutation({
 //     mutationFn: async (data: {

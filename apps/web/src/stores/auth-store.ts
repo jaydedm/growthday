@@ -1,23 +1,14 @@
-import { getGraphqlClient } from '@/utils/amplify-utils-client';
-import type { SelectionSet } from 'aws-amplify/data';
-import type { Schema } from '@/schema';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { User } from '@/types';
 import { confirmSignIn } from 'aws-amplify/auth';
 import { StateCreator } from 'zustand';
 import { createStore } from 'zustand-x';
 import { syncTabs } from 'zustand-sync-tabs';
 import { Hub } from 'aws-amplify/utils';
-import { AuthUser, signIn } from '@aws-amplify/auth';
-
-const selectionSet = ['displayName', 'profileImage.url'] as const;
-
-export type UserProfile = SelectionSet<
-  Schema['UserProfile']['type'],
-  typeof selectionSet
->;
+import { signIn } from '@aws-amplify/auth';
 
 export type AuthStore = {
-  userState: AuthUser | null;
-  userProfile: UserProfile | null;
+  userState: User | null;
 };
 
 /**
@@ -32,6 +23,7 @@ export type AuthStore = {
  *
  * Selectors:
  * - `user()`: Retrieves the current user state.
+ * - `userId()`: Retrieves the current user id.
  * - `isSignedIn()`: Determines if a user is currently signed in.
  *
  * Actions:
@@ -55,7 +47,6 @@ export type AuthStore = {
 export const authStore = createStore('auth')<AuthStore>(
   {
     userState: null,
-    userProfile: null,
   },
   {
     middlewares: [
@@ -67,6 +58,9 @@ export const authStore = createStore('auth')<AuthStore>(
   .extendSelectors((state, get) => ({
     user() {
       return get.userState();
+    },
+    userId() {
+      return get.userState()?.sub;
     },
     isSignedIn() {
       return !!get.userState();
@@ -94,12 +88,11 @@ export const authStore = createStore('auth')<AuthStore>(
       Hub.listen('auth', async ({ payload }) => {
         switch (payload.event) {
           case 'signedIn':
-            const user = payload.data as AuthUser;
-            set.userState(user);
-            analytics.identify(user.userId, {
-              email: user.signInDetails?.loginId,
-            });
-            void this.getUserProfileAndCreateIfNotExists(user);
+            const user = await getCurrentUserServer();
+            if (user) {
+              set.userState(user);
+              analytics.identify(user.sub, { email: user.email });
+            }
             break;
           case 'signedOut':
             set.userState(null);
@@ -107,36 +100,5 @@ export const authStore = createStore('auth')<AuthStore>(
             break;
         }
       });
-    },
-
-    // TODO: This needs to go into post signup lambda handler
-    // We need to create user profiles because
-    // comments rely on them to get author information
-    async getUserProfileAndCreateIfNotExists(user: AuthUser) {
-      const graphqlClient = getGraphqlClient();
-      const { data: userProfile } = await graphqlClient.models.UserProfile.get(
-        {
-          owner: user.userId,
-        },
-        {
-          selectionSet,
-        }
-      );
-
-      try {
-        if (userProfile) {
-          set.userProfile(userProfile);
-        } else {
-          const { data: userProfile } =
-            await graphqlClient.models.UserProfile.create({
-              owner: user.userId,
-              displayName: user.signInDetails?.loginId as string,
-            });
-          console.log('userProfile', userProfile);
-          set.userProfile(userProfile as UserProfile);
-        }
-      } catch (e) {
-        console.error(e);
-      }
     },
   }));

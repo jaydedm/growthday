@@ -89,7 +89,7 @@
 //           if (!deletedComment) return;
 //           // if current user is author then cache is
 //           // updated via useDeleteCommentMutation
-//           if (deletedComment.author?.owner === authStore.get.user()?.userId)
+//           if (deletedComment.author?.owner === authStore.get.userId())
 //             return;
 
 //           const previousCommentData =

@@ -1,11 +1,11 @@
-import { fetchUserAttributesServer } from '@/actions/fetch-user-attributes-server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { Trans } from '@lingui/macro';
 import { ProfileForm } from './components/profile-form';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 export default async function Profile() {
-  const userAttributes = await fetchUserAttributesServer();
+  const user = await getCurrentUserServer();
   return (
     <>
       <Stack direction="column">
@@ -19,7 +19,7 @@ export default async function Profile() {
           </Trans>
         </Typography>
       </Stack>
-      <ProfileForm userAttributes={userAttributes} />
+      <ProfileForm user={user} />
     </>
   );
 }

@@ -17,7 +17,7 @@ import {
 export async function getEntity(filterInput: GetEntityFilterInput) {
   const queryKey = getEntityQueryKey(filterInput);
   const getOptions = getEntityVariables(filterInput);
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
 
   const queryClient = getServerQueryClient();
 
@@ -40,7 +40,7 @@ export async function getParentEntity(filterInput: GetEntityFilterInput) {
   const queryKey = getEntityQueryKey(filterInput);
   const getOptions = getEntityVariables(filterInput);
   const queryClient = getServerQueryClient();
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
 
   return queryClient.fetchQuery({
     queryKey,

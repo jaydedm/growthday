@@ -17,7 +17,7 @@ export async function searchJournals(
 ) {
   const queryKey = searchJournalsQueryKey(filterInput);
   const listOptions = searchJournalsVariables(filterInput);
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
 
   const queryClient = getServerQueryClient();
 

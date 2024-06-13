@@ -30,7 +30,7 @@
 //   entityId: string;
 //   comment: ListCommentItem;
 // }) {
-//   const userProfileId = authStore.get.user()?.userId!;
+//   const userProfileId = authStore.useTracked.userId();
 //   const muiTheme = useTheme();
 //   const [editMode, setEditMode] = useState(false);
 //   const [replyMode, setReplyMode] = useState(false);

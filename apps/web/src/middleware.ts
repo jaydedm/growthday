@@ -1,4 +1,4 @@
-import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
+import { getAuthTokenServer } from '@/actions/get-auth-token-server';
 import { i18nConfig } from '@/i18n/config';
 import { i18nRouter } from 'next-i18n-router';
 import { NextRequest } from 'next/server';
@@ -13,8 +13,8 @@ export async function middleware(request: NextRequest) {
   }
   nextResponse.headers.set('x-pathname', pathname);
 
-  const authSession = await fetchAuthSessionServer();
-  nextResponse.headers.set('x-authenticated', `${!!authSession.tokens}`);
+  const authToken = await getAuthTokenServer();
+  nextResponse.headers.set('x-authenticated', `${!!authToken}`);
 
   return nextResponse;
 }

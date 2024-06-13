@@ -120,7 +120,7 @@
 //           if (!newMediaComment) return;
 //           // if current user is author then cache is
 //           // updated via useCreateMediaCommentMutation
-//           if (newMediaComment.author?.owner === authStore.get.user()?.userId)
+//           if (newMediaComment.author?.owner === authStore.get.userId())
 //             return;
 
 //           const previousCommentData =

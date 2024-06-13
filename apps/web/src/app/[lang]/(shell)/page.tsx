@@ -1,6 +1,5 @@
 import { EntityType, ModelSortDirection } from '@/__generated__/API';
-import { fetchUserAttributesServer } from '@/actions/fetch-user-attributes-server';
-import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getEntity } from '@/api/entities/get-server';
 import { listEntities } from '@/api/entities/list-server';
 import { ListEntitiesFilterInput } from '@/api/entities/query-options';
@@ -21,7 +20,7 @@ import { FeaturedVideo } from './components/home/featured-video';
 
 export default async function Home() {
   const queryClient = getServerQueryClient();
-  const user = getIsSignedInServer() ? await fetchUserAttributesServer() : null;
+  const user = await getCurrentUserServer();
 
   const timezone = user?.zoneinfo ?? 'UTC';
   const endOfDayTime = dayjs().tz(timezone).endOf('d').toISOString();

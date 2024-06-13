@@ -10,45 +10,53 @@ import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-
 export const auth = defineAuth({
   name: getResourceName("Auth"),
   loginWith: {
-    email: true,
+    email: true
   },
   userAttributes: {
-    email: {
-      mutable: true,
-      required: true,
-    },
     address: {
       mutable: true,
-      required: false,
+      required: false
     },
-    locale: {
+    email: {
       mutable: true,
-      required: false,
+      required: true
+    },
+    familyName: {
+      mutable: true,
+      required: false
+    },
+    fullname: {
+      mutable: true,
+      required: false
     },
     givenName: {
       mutable: true,
-      required: false,
+      required: false
+    },
+    locale: {
+      mutable: true,
+      required: false
     },
     phoneNumber: {
       mutable: true,
-      required: false,
+      required: false
     },
     profilePicture: {
       mutable: true,
-      required: false,
+      required: false
     },
     timezone: {
       mutable: true,
-      required: false,
-    },
+      required: false
+    }
   },
   groups: ["admin", "content"],
   triggers: {
-    preSignUp,
+    preSignUp
   },
   access: (allow) => [
     allow
       .resource(updateCognitoUserHandler)
-      .to(["updateUserAttributes", "managePasswordRecovery"]),
-  ],
+      .to(["updateUserAttributes", "managePasswordRecovery"])
+  ]
 });

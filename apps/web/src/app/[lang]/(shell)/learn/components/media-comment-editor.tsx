@@ -46,7 +46,7 @@ export function CommentsEditor({
   onSubmitHandler?: (comment: string) => void;
   onSubmitLoading?: boolean;
 }) {
-  const userProfileId = authStore.get.user()?.userId!;
+  const userProfileId = authStore.useTracked.userId();
   const { i18n } = useLingui();
   const editorRef = useRef<ReactQuill>();
   const [value, setValue] = useState(commentContent ?? '');

@@ -72,7 +72,7 @@ const LIKES_COUNT = 123;
 
 export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
-  const userId = authStore.get.user()?.userId;
+  const userId = authStore.useTracked.userId();
 
   const handleChange = (_: SyntheticEvent, newValue: TabsEnum) => {
     if (newValue) {

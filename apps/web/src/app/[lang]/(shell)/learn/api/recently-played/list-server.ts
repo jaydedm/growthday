@@ -1,7 +1,6 @@
 'use server';
 
-import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
-import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { listRecentlyPlayedQueryKey } from './query-options';
@@ -11,13 +10,11 @@ import {
 } from './types';
 
 export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
-  const isSignedIn = getIsSignedInServer();
+  const user = await getCurrentUserServer();
 
-  if (!isSignedIn) return [];
+  if (!user) return [];
 
-  const authSession = await fetchAuthSessionServer();
-
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
   return queryClient.fetchQuery({
@@ -26,7 +23,7 @@ export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
       const { data, errors } =
         await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByOwnerAndLastPlayedAt(
           {
-            owner: authSession.userSub ?? '',
+            owner: user.sub,
           },
           {
             limit: 48,

@@ -16,7 +16,7 @@
 
 // export const useEntitySocialProofQuery = (entityId: string) => {
 //   const graphqlClient = useGraphqlClient();
-//   const userProfileOwner = authStore.get.user()?.userId;
+//   const userProfileOwner = authStore.useTracked.userId();
 
 //   return useQuery({
 //     queryKey: entitySocialProofQueryKey(entityId),

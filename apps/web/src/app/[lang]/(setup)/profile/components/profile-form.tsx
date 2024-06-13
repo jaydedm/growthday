@@ -3,8 +3,8 @@
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { User } from '@/types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -48,17 +48,17 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 type ProfileFormProps = {
-  userAttributes?: FetchUserAttributesOutput | null;
+  user?: User | null;
 };
 
-export function ProfileForm({ userAttributes }: ProfileFormProps) {
+export function ProfileForm({ user }: ProfileFormProps) {
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
   const router = useRouter();
   const formContext = useForm<ProfileFormInput>({
     defaultValues: {
-      name: userAttributes?.name ?? '',
-      phoneNumber: userAttributes?.phone_number ?? '',
+      name: user?.name ?? '',
+      phoneNumber: user?.phone_number ?? '',
       password: '',
     },
     resolver: validationSchemaResolver(i18n),

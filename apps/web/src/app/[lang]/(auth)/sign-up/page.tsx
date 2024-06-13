@@ -1,10 +1,10 @@
-import { fetchAuthSessionServer } from '@/actions/fetch-auth-session-server';
+import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
 import { redirect } from 'next/navigation';
 import { SignUpForm } from './components/sign-up-form';
 
 export default async function SignUp() {
-  const authSession = await fetchAuthSessionServer();
-  if (authSession.tokens) {
+  const isSignedIn = getIsSignedInServer();
+  if (isSignedIn) {
     return redirect('/');
   }
   return <SignUpForm />;

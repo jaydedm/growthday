@@ -1,13 +1,14 @@
 'use client';
 
+import { getAuthTokenServer } from '@/actions/get-auth-token-server';
 import { PlayerProvider } from '@/components/player/components/player-provider';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
+import { User } from '@/types';
 import { InitializeDataDog } from '@/utils/initialize-datadog';
-import { AuthUser } from '@aws-amplify/auth';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getInitColorSchemeScript } from '@mui/material/styles';
 import { ReactNode } from 'react';
@@ -22,13 +23,28 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
 import '@/utils/extend-dayjs';
 
-Amplify.configure(outputs, { ssr: true });
+Amplify.configure(outputs, {
+  ssr: true,
+  API: {
+    GraphQL: {
+      headers: async () => {
+        const token = await getAuthTokenServer();
+        if (token) {
+          return {
+            Authorization: `Bearer ${token}`,
+          };
+        }
+        return {};
+      },
+    },
+  },
+});
 
 type ProvidersProps = {
   children: ReactNode;
   colorMode: 'light' | 'dark';
   i18nSetupData: I18nSetupData;
-  user: AuthUser | null;
+  user: User | null;
 };
 
 /*

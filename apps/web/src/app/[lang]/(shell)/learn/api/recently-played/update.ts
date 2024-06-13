@@ -73,7 +73,7 @@ export function useUpdateRecentlyPlayed({
   entityType,
   images,
 }: UpdateRecentlyPlayedInput) {
-  const owner = authStore.useTracked.user()?.userId;
+  const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const filterInput: RecentlyPlayedFilterInput = {

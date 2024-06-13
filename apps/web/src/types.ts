@@ -23,3 +23,38 @@ export type OverridePathToArray<
     ? Omit<T, F> & { [P in F]: OverridePathToArray<T[F], R> }
     : T
   : { [P in keyof T]: P extends Extract<K, keyof T> ? T[P][] : T[P] };
+
+export type User = {
+  // identification attributes
+  'cognito:username': string;
+  sub: string;
+
+  // custom attributes
+  'custom:profile_completed'?: string;
+  'custom:uuid'?: string;
+
+  // standard mandatory attributes
+  email: string;
+
+  // standard optional attributes
+  address?: string;
+  email_verified?: boolean;
+  family_name?: string;
+  given_name?: string;
+  locale?: string;
+  name?: string;
+  phone_number?: string;
+  phone_number_verified?: boolean;
+  picture?: string;
+  zoneinfo?: string;
+
+  // standard attributes not-enabled in nimbus yet
+  birthdate?: string;
+  gender?: string;
+  middle_name?: string;
+  nickname?: string;
+  preferred_username?: string;
+  profile?: string;
+  updated_at?: string;
+  website?: string;
+};

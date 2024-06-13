@@ -13,7 +13,7 @@ import {
 export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
   const queryKey = searchEntitiesQueryKey(filterInput);
   const listOptions = searchEntitiesVariables(filterInput);
-  const graphqlClient = getServerGraphqlClient();
+  const graphqlClient = await getServerGraphqlClient();
 
   const queryClient = getServerQueryClient();
 
