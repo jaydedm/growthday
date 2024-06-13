@@ -65,7 +65,7 @@ const baseThemeOptions: ThemeOptions = {
             color: 'text.primary',
             fontSize: '14px',
             '&:hover': {
-              backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : '#CCC',
+              backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.grey[300],
               color: theme.palette.mode === 'dark' ? '#FFF' : 'text.primary'
             },
             '&.Mui-selected': {
