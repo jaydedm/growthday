@@ -55,6 +55,26 @@ const baseThemeOptions: ThemeOptions = {
           borderRadius: 24,
         },
       },
+      variants: [
+        {
+          props: { variant: 'filter' },
+          style: ({ theme }) => ({
+            height: '44px',
+            borderRadius: '6px',
+            backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#FFF',
+            color: 'text.primary',
+            fontSize: '14px',
+            '&:hover': {
+              backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : '#CCC',
+              color: theme.palette.mode === 'dark' ? '#FFF' : 'text.primary'
+            },
+            '&.Mui-selected': {
+              backgroundColor: '#000',
+              color: '#FFF'
+            }
+          }),
+        },
+      ]
     },
     MuiButtonBase: {
       defaultProps: {
