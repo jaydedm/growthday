@@ -1,5 +1,14 @@
 {
   "app-header": {
+    "aria": {
+      "color-mode-toggle": "Alternar modo de color",
+      "home": "Inicio",
+      "language-switcher": "Conmutador de idiomas",
+      "menu": "Menú",
+      "navigation-drawer": "Cajón de navegación",
+      "notes": "",
+      "search": "Búsqueda"
+    },
     "notes": "Notas",
     "sign-in": "Iniciar Sesión",
     "sign-out": "Cerrar Sesión"
@@ -26,6 +35,12 @@
   },
   "challenges": {
     "title": "Desafíos"
+  },
+  "color-mode-toggle": {
+    "aria": {
+      "dark-mode": "Cambiar al modo oscuro",
+      "light-mode": "Cambiar al modo de luz"
+    }
   },
   "common": {
     "backLink": "Atrás",
@@ -227,6 +242,12 @@
       "prompt4": "Dos cosas que aprendí sobre los demás (pareja, seres queridos, amigos, equipo, clientes, etc.) incluyen...",
       "prompt5": "Una decisión que podría haber tomado la semana pasada para mejorar mi vida o avanzar más rápido habría sido...",
       "title": "Revisión semanal"
+    }
+  },
+  "language-switcher": {
+    "aria": {
+      "language-switcher": "Conmutador de idiomas",
+      "select-language": "Seleccione idioma"
     }
   },
   "learn": {

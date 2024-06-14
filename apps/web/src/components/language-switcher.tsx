@@ -1,5 +1,6 @@
 'use client';
 
+import { useLingui } from '@lingui/react';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { FormControlProps, selectClasses, SelectProps } from '@mui/material';
@@ -13,6 +14,7 @@ export function LanguageSwitcher({
 }: Partial<SelectProps<string>> & {
   formControlProps?: FormControlProps;
 }) {
+  const { i18n } = useLingui();
   const currentLocale = useCurrentLocale();
   const changeLocale = useChangeLocale();
 
@@ -25,12 +27,17 @@ export function LanguageSwitcher({
   };
 
   return (
-    <FormControl variant="standard" {...formControlProps}>
+    <FormControl
+      variant="standard"
+      {...formControlProps}
+      aria-label={i18n.t('language-switcher.aria.language-switcher')}
+    >
       <Select
         disableUnderline
         id="lang-select"
         value={currentLocale}
         onChange={handleLangChange}
+        aria-label={i18n.t('language-switcher.aria.select-language')}
         {...props}
         sx={{
           fontSize: '0.7em',
@@ -41,7 +48,7 @@ export function LanguageSwitcher({
         }}
       >
         {i18nConfig.locales.map((locale) => (
-          <MenuItem dense key={locale} value={locale}>
+          <MenuItem dense key={locale} value={locale} aria-label={localeNameMap[locale]}>
             {localeNameMap[locale]}
           </MenuItem>
         ))}

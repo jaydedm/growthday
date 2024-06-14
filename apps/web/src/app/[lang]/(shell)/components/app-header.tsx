@@ -1,5 +1,6 @@
 'use client';
 
+import { useLingui } from '@lingui/react';
 import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
 import { ColorModeToggle } from '@/components/color-mode-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -19,6 +20,7 @@ import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
 
 export function AppHeader() {
+  const { i18n } = useLingui();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isSignedIn = authStore.useTracked.isSignedIn();
 
@@ -49,7 +51,7 @@ export function AppHeader() {
               id="nav-drawer-toggle"
               edge="start"
               color="inherit"
-              aria-label="menu"
+              aria-label={i18n.t('app-header.aria.menu')}
               sx={{
                 display: {
                   xs: 'flex',
@@ -67,7 +69,7 @@ export function AppHeader() {
             >
               <MenuIcon />
             </IconButton>
-            <ButtonBase href="/">
+            <ButtonBase href="/" aria-label={i18n.t('app-header.aria.home')}>
               <GrowthDayLogoWithText
                 color="inherit"
                 sx={{
@@ -83,20 +85,24 @@ export function AppHeader() {
               />
             </ButtonBase>
 
-            <SearchBar parent_id="app-header" />
+            <SearchBar parent_id="app-header" aria-label={i18n.t('app-header.aria.search')} />
 
             <LanguageSwitcher
               formControlProps={{
                 sx: {
                   display: { xs: 'none', sm: 'block' },
                 },
+                'aria-label': i18n.t('app-header.aria.language-switcher'),
               }}
               sx={{
                 fontSize: '0.875rem',
               }}
             />
 
-            <ColorModeToggle sx={{ display: { xs: 'none', sm: 'block' } }} />
+            <ColorModeToggle
+              sx={{ display: { xs: 'none', sm: 'block' } }}
+              aria-label={i18n.t('app-header.aria.color-mode-toggle')}
+            />
 
             <Button
               variant="text"
@@ -107,6 +113,7 @@ export function AppHeader() {
               onClick={() => {
                 handleClick('nav-notes');
               }}
+              aria-label={i18n.t('app-header.notes')}
             >
               <Trans id="app-header.notes">Notes</Trans>
             </Button>
@@ -121,6 +128,7 @@ export function AppHeader() {
                 onClick={() => {
                   handleClick('nav-sign-in');
                 }}
+                aria-label={i18n.t('app-header.sign-in')}
               >
                 <Trans id="app-header.sign-in">Sign In</Trans>
               </Button>
@@ -134,6 +142,7 @@ export function AppHeader() {
                 onClick={() => {
                   handleClick('nav-sign-out');
                 }}
+                aria-label={i18n.t('app-header.sign-out')}
               >
                 <Trans id="app-header.sign-out">Sign Out</Trans>
               </Button>
@@ -150,6 +159,7 @@ export function AppHeader() {
             { top: 64, height: 'calc(100vh - 64px)' },
           [`.${drawerClasses.paper}`]: { py: 2 },
         }}
+        aria-label={i18n.t('app-header.aria.navigation-drawer')}
       >
         <LinkList onClick={() => setDrawerOpen((prev) => !prev)} />
       </Drawer>

@@ -1,5 +1,13 @@
 {
   "app-header": {
+    "aria": {
+      "color-mode-toggle": "Color Mode Toggle",
+      "home": "Home",
+      "language-switcher": "Language Switcher",
+      "menu": "Menu",
+      "navigation-drawer": "Navigation Drawer",
+      "search": "Search"
+    },
     "notes": "Notes",
     "sign-in": "Sign In",
     "sign-out": "Sign Out"
@@ -26,6 +34,12 @@
   },
   "challenges": {
     "title": "Challenges"
+  },
+  "color-mode-toggle": {
+    "aria": {
+      "dark-mode": "Switch to dark mode",
+      "light-mode": "Switch to light mode"
+    }
   },
   "common": {
     "backLink": "Back",
@@ -227,6 +241,12 @@
       "prompt4": "2 things I learned about others – partner, loved ones, friends, team, customers, etc. – include ...",
       "prompt5": "One decision that I could have made last week to make my life better or to move ahead faster would have been ...",
       "title": "Weekly Review"
+    }
+  },
+  "language-switcher": {
+    "aria": {
+      "language-switcher": "Language Switcher",
+      "select-language": "Select Language"
     }
   },
   "learn": {

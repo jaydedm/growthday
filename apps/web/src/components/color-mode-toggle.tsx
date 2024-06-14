@@ -1,5 +1,6 @@
 'use client';
 
+import { useLingui } from '@lingui/react';
 import { appStore } from '@/stores/app-store';
 import { ButtonProps, useColorScheme } from '@mui/material';
 import Button from '@mui/material/Button';
@@ -10,6 +11,7 @@ import { MouseEvent } from 'react';
 type ColorModeToggleProps = ButtonProps;
 
 export function ColorModeToggle(props: ColorModeToggleProps) {
+  const { i18n } = useLingui();
   const { setMode } = useColorScheme();
 
   const isDarkMode = appStore.useTracked.isDarkMode();
@@ -35,6 +37,7 @@ export function ColorModeToggle(props: ColorModeToggleProps) {
       color="inherit"
       {...props}
       onClick={changeMode}
+      aria-label={isDarkMode ? i18n.t('color-mode-toggle.aria.light-mode') : i18n.t('color-mode-toggle.aria.dark-mode')}
       sx={{
         minWidth: 0,
         p: 0.5,
@@ -42,7 +45,7 @@ export function ColorModeToggle(props: ColorModeToggleProps) {
         ...props.sx,
       }}
     >
-      <Icon />
+      <Icon aria-hidden="true" />
     </Button>
   );
 }
