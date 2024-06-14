@@ -156,6 +156,8 @@ export function SignInForm() {
               type="email"
               placeholder={i18n.t('sign-in.email-placeholder')}
               margin="normal"
+              aria-label={i18n.t('sign-in.email-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
@@ -169,6 +171,8 @@ export function SignInForm() {
               name="password"
               placeholder={i18n.t('sign-in.password-placeholder')}
               margin="normal"
+              aria-label={i18n.t('sign-in.password-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
@@ -187,6 +191,7 @@ export function SignInForm() {
                   type: 'BUTTON',
                 });
               }}
+              sx={{ alignSelf: 'flex-start' }}
             >
               <Trans id="sign-in.forgot-password-link">
                 Forgot your password?
@@ -229,6 +234,7 @@ export function SignInForm() {
               color: 'text.primary',
             }}
             onClick={handleSignInWithGoogle}
+            aria-label={i18n.t('sign-in.google-sign-in-button')}
           >
             <Trans id="sign-in.google-sign-in-button">
               Continue With Google
@@ -247,6 +253,7 @@ export function SignInForm() {
               color: 'text.primary',
             }}
             onClick={handleSignInWithFacebook}
+            aria-label={i18n.t('sign-in.facebook-sign-in-button')}
           >
             <Trans id="sign-in.facebook-sign-in-button">
               Continue With Facebook
