@@ -1,19 +1,8 @@
 import 'server-only';
+import outputs from '@/__generated__/amplify_outputs.json';
 
 import { createServerRunner } from '@aws-amplify/adapter-nextjs';
-import { AmplifyServer } from '@aws-amplify/core/internals/adapter-core';
-import { cookies } from 'next/headers';
-import outputs from '@/__generated__/amplify_outputs.json';
 
 export const { runWithAmplifyServerContext } = createServerRunner({
   config: outputs,
 });
-
-export function runWithAmplify<T = any>(
-  callback: (contextSpec: AmplifyServer.ContextSpec) => Promise<T>
-) {
-  return runWithAmplifyServerContext({
-    nextServerContext: { cookies },
-    operation: async (contextSpec) => callback(contextSpec),
-  });
-}

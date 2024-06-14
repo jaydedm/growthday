@@ -13,7 +13,10 @@ export async function middleware(request: NextRequest) {
   }
   nextResponse.headers.set('x-pathname', pathname);
 
-  const authToken = await getAuthTokenServer();
+  const authToken = await getAuthTokenServer({
+    request,
+    response: nextResponse,
+  });
   nextResponse.headers.set('x-authenticated', `${!!authToken}`);
 
   return nextResponse;

@@ -1,17 +1,35 @@
 'use server';
 
-import { runWithAmplify } from '@/utils/run-with-amplify';
-import { ConsoleLogger } from '@aws-amplify/core';
-import { fetchAuthSession } from 'aws-amplify/auth/server';
-import { cookies } from 'next/headers';
-import { jwtDecode } from 'jwt-decode';
 import outputs from '@/__generated__/amplify_outputs.json';
+import { runWithAmplifyServerContext } from '@/utils/run-with-amplify';
+import { NextServer } from '@aws-amplify/adapter-nextjs';
+import { ConsoleLogger } from '@aws-amplify/core';
 
-const logger = new ConsoleLogger('[getAuthTokenServer]', 'INFO');
+import { fetchAuthSession } from 'aws-amplify/auth/server';
+import { jwtDecode } from 'jwt-decode';
+import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
+import { RequestCookies } from 'next/dist/server/web/spec-extension/cookies';
+import { cookies } from 'next/headers';
 
-export async function getAuthTokenServer() {
+const logger = new ConsoleLogger('[getAuthTokenServer]', 'DEBUG');
+
+export async function getAuthTokenServer(
+  nextServerContext: NextServer.Context = { cookies }
+) {
   try {
-    const cookieStore = cookies();
+    let cookieStore: ReadonlyRequestCookies | RequestCookies | undefined;
+
+    if ('cookies' in nextServerContext) {
+      cookieStore = nextServerContext.cookies();
+    } else if ('request' in nextServerContext) {
+      cookieStore = nextServerContext.request.cookies as RequestCookies;
+    }
+
+    if (!cookieStore) {
+      logger.warn('no cookie store found');
+      return;
+    }
+
     let idToken = cookieStore
       .getAll()
       .filter(
@@ -23,7 +41,7 @@ export async function getAuthTokenServer() {
 
     if (!idToken) {
       logger.warn('no token found, user not logged in');
-      return null;
+      return;
     }
 
     const parsedToken = jwtDecode(idToken);
@@ -33,15 +51,17 @@ export async function getAuthTokenServer() {
 
     if (isExpired) {
       logger.debug('token expired, refreshing');
-      const authSession = await runWithAmplify((contextSpec) =>
-        fetchAuthSession(contextSpec, { forceRefresh: true })
-      );
+      const authSession = await runWithAmplifyServerContext({
+        nextServerContext,
+        operation: (contextSpec) =>
+          fetchAuthSession(contextSpec, { forceRefresh: true }),
+      });
 
       logger.debug('authSession', authSession);
 
       if (!authSession.tokens?.idToken) {
         logger.warn('no token found after refresh');
-        return null;
+        return;
       }
 
       idToken = authSession.tokens.idToken.toString();
@@ -51,6 +71,6 @@ export async function getAuthTokenServer() {
     return idToken;
   } catch (error: any) {
     logger.error('error', error.message);
-    return null;
+    return;
   }
 }
