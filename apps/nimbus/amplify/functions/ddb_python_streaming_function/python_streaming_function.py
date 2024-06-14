@@ -3,69 +3,55 @@ import json
 import logging
 import os
 import time
-import traceback
-from urllib.parse import urlparse, quote
+from typing import Any, Dict
+from urllib.parse import urlparse
 
-from botocore.auth import SigV4Auth
-from botocore.awsrequest import AWSRequest
-from botocore.credentials import get_credentials
-from botocore.session import get_session
+import boto3
+from aws_lambda_powertools import Tracer
+from aws_lambda_powertools.utilities.typing import LambdaContext
 from boto3.dynamodb.types import TypeDeserializer
 from opensearchpy import OpenSearch, RequestsHttpConnection, AWSV4SignerAuth
-import boto3
 
-# The following parameters are required to configure the OpenSearch cluster
+# Environment variables
 OPENSEARCH_ENDPOINT = os.environ['OPENSEARCH_ENDPOINT']
 OPENSEARCH_REGION = os.environ['OPENSEARCH_REGION']
-DEBUG = True if os.environ['DEBUG'] == "1" else False
-OPENSEARCH_USE_EXTERNAL_VERSIONING = True if os.environ['OPENSEARCH_USE_EXTERNAL_VERSIONING'] == "true" else False
-
-# Multiple mapping types in an index is deprecated in OpenSearch ver 7.10+. Default to _doc.
+DEBUG = os.environ.get('DEBUG', '0') == "1"
+OPENSEARCH_USE_EXTERNAL_VERSIONING = os.environ.get('OPENSEARCH_USE_EXTERNAL_VERSIONING', 'false') == "true"
 DOC_TYPE = '_doc'
-OPENSEARCH_MAX_RETRIES = 3 # Max number of retries for exponential backoff
+OPENSEARCH_MAX_RETRIES = 3
 
+# Initialize AWS Lambda Powertools utilities
 logger = logging.getLogger()
+tracer = Tracer()
 logger.setLevel(logging.DEBUG if DEBUG else logging.INFO)
 logger.info("Streaming to OpenSearch")
 
-# custom encoder changes
-# - sets to lists
 class DDBTypesEncoder(json.JSONEncoder):
-    def default(self, obj):
+    def default(self, obj: Any) -> Any:
         if isinstance(obj, set):
             return list(obj)
-        return json.JSONEncoder.default(self, obj)
+        return super().default(obj)
 
-# Subclass of boto's TypeDeserializer for DynamoDB to adjust for DynamoDB Stream format.
 class StreamTypeDeserializer(TypeDeserializer):
-    def _deserialize_n(self, value):
+    def _deserialize_n(self, value: str) -> Any:
         val = float(value)
-        if (val.is_integer()):
-            return int(value)
-        else:
-            return val
+        return int(value) if val.is_integer() else val
 
-    def _deserialize_b(self, value):
-        return value  # Already in Base64
+    def _deserialize_b(self, value: str) -> str:
+        return value
 
-class Searchable_Exception(Exception):
-    '''Capture status_code from request'''
-    status_code = 0
-    payload = ''
-
-    def __init__(self, status_code, payload):
+class SearchableException(Exception):
+    def __init__(self, status_code: int, payload: str):
         self.status_code = status_code
         self.payload = payload
-        Exception.__init__(self, f'Searchable_Exception: status_code={status_code}, payload={payload}')
+        super().__init__(f'SearchableException: status_code={status_code}, payload={payload}')
 
-# Low-level POST data to Amazon OpenSearch Service generating a SigV4 signed request
-def post_data_to_opensearch(payload, region, creds, host, path, method='POST', proto='https://'):
-    '''Post data to OpenSearch endpoint with SigV4 signed http headers'''
+@tracer.capture_method
+def post_data_to_opensearch(payload: str, region: str, host: str) -> Dict[str, Any]:
     service = 'aoss'
     credentials = boto3.Session().get_credentials()
     auth = AWSV4SignerAuth(credentials, region, service)
 
-    # create an opensearch client and use the request-signer
     client = OpenSearch(
         hosts=[{'host': host, 'port': 443}],
         http_auth=auth,
@@ -76,61 +62,44 @@ def post_data_to_opensearch(payload, region, creds, host, path, method='POST', p
     )
 
     response = client.bulk(body=payload)
-    logger.debug('Response: %s', response)
-    if 200 <= response.status_code <= 299:
-        return response.content
-    else:
-        raise Searchable_Exception(response.status_code, response.content)
+    return response
 
-# High-level POST data to Amazon OpenSearch Service with exponential backoff
-def post_to_opensearch(payload):
-    '''Post data to OpenSearch cluster with exponential backoff'''
+@tracer.capture_method
+def post_to_opensearch(payload: str) -> None:
     logger.debug('Payload: %s', payload)
-    # Get aws_region and credentials to post signed URL to OpenSearch
     opensearch_region = OPENSEARCH_REGION or os.environ['AWS_REGION']
-    session = get_session()  # Use the default session initialization
-    creds = get_credentials(session)
     opensearch_url = urlparse(OPENSEARCH_ENDPOINT)
-    # Extract the domain name in OPENSEARCH_ENDPOINT
     opensearch_endpoint = opensearch_url.netloc or opensearch_url.path
 
-    # Post data with exponential backoff
     retries = 0
     while retries < OPENSEARCH_MAX_RETRIES:
         if retries > 0:
-            seconds = (2 ** retries) * .1
+            seconds = (2 ** retries) * 0.1
             logger.debug('Waiting for %.1f seconds', seconds)
             time.sleep(seconds)
 
         try:
-            opensearch_ret_str = post_data_to_opensearch(
-                payload, opensearch_region, creds, opensearch_endpoint, '/_bulk')
-            logger.debug('Return from OpenSearch: %s', opensearch_ret_str)
-            opensearch_ret = json.loads(opensearch_ret_str)
+            opensearch_ret = post_data_to_opensearch(
+                payload, opensearch_region, opensearch_endpoint)
 
-            if opensearch_ret['errors']:
-                logger.error(
-                    'OpenSearch post unsuccessful, errors present, took=%sms', opensearch_ret['took'])
-                # Filter errors
-                opensearch_errors = [item for item in opensearch_ret['items']
-                                     if item.get('index', {}).get('error')]
+            if opensearch_ret.get('errors'):
+                logger.error('OpenSearch post unsuccessful, errors present, took=%sms', opensearch_ret.get('took'))
+                opensearch_errors = [item for item in opensearch_ret['items'] if item.get('index', {}).get('error')]
                 logger.error('List of items with errors: %s', json.dumps(opensearch_errors))
             else:
-                logger.info('OpenSearch post successful, took=%sms', opensearch_ret['took'])
-            break  # Sending to OpenSearch was ok, break retry loop
-        except Searchable_Exception as e:
+                logger.info('OpenSearch post successful, took=%sms', opensearch_ret.get('took'))
+            break
+        except SearchableException as e:
             logger.debug("Handling Exception: %s", e)
             if 500 <= e.status_code <= 599:
-                retries += 1  # Candidate for retry
+                retries += 1
             else:
-                raise  # Stop retrying, re-raise exception
+                raise
 
-# Extracts the DynamoDB table from an ARN
-def get_table_name_from_arn(arn):
+def get_table_name_from_arn(arn: str) -> str:
     return arn.split(':')[5].split('/')[1]
 
-# Compute a compound doc index from the key(s) of the object in lexicographic order: "k1=key_val1|k2=key_val2"
-def compute_doc_index(keys_raw, deserializer, formatIndex=False):
+def compute_doc_index(keys_raw: Dict[str, Any], deserializer: TypeDeserializer, formatIndex: bool = False) -> str:
     index = []
     for key in sorted(keys_raw):
         if formatIndex:
@@ -139,16 +108,17 @@ def compute_doc_index(keys_raw, deserializer, formatIndex=False):
             index.append(deserializer.deserialize(keys_raw[key]))
     return '|'.join(map(str, index))
 
-def _lambda_handler(event, context):
-    logger.debug('Event: %s', event)
+@tracer.capture_lambda_handler
+def lambda_handler(event: Dict[str, Any], context: LambdaContext) -> None:
+    logger.debug('Event: %s', json.dumps(event, indent=2))
     records = event['Records']
 
     ddb_deserializer = StreamTypeDeserializer()
-    opensearch_actions = []  # Items to be added/updated/removed from OpenSearch - for bulk API
+    opensearch_actions = []
     cnt_insert = cnt_modify = cnt_remove = 0
 
     for record in records:
-        logger.debug('Record: %s', record)
+        logger.debug('Record: %s', json.dumps(record, indent=2))
         if record.get('eventSource') == 'aws:dynamodb':
             ddb = record['dynamodb']
             ddb_table_name = get_table_name_from_arn(record['eventSourceARN'])
@@ -163,22 +133,22 @@ def _lambda_handler(event, context):
 
         doc_table = ddb_table_name.lower()
         doc_table_parts = doc_table.split('-')
-        doc_opensearch_index_name = doc_table_parts[0] if len(doc_table_parts) > 0 else doc_table
+        doc_opensearch_index_name = doc_table_parts[0] if doc_table_parts else doc_table
 
-        event_name = record['eventName'].upper()  # INSERT, MODIFY, REMOVE
+        event_name = record['eventName'].upper()
         logger.debug('doc_table=%s, event_name=%s, seq=%s', doc_table, event_name, doc_seq)
 
         if event_name == 'AWS:KINESIS:RECORD':
             event_name = 'INSERT'
 
-        is_ddb_insert_or_update = (event_name == 'INSERT') or (event_name == 'MODIFY')
+        is_ddb_insert_or_update = event_name in ('INSERT', 'MODIFY')
         is_ddb_delete = event_name == 'REMOVE'
         image_name = 'NewImage' if is_ddb_insert_or_update else 'OldImage'
 
         if image_name not in ddb:
-            logger.warning('Cannot process stream if it does not contain ' + image_name)
+            logger.warning('Cannot process stream if it does not contain %s', image_name)
             continue
-        logger.debug(image_name + ': %s', ddb[image_name])
+        logger.debug('%s: %s', image_name, ddb[image_name])
         doc_fields = ddb_deserializer.deserialize({'M': ddb[image_name]})
 
         if OPENSEARCH_USE_EXTERNAL_VERSIONING and event_name == 'MODIFY' and '_deleted' in doc_fields and doc_fields['_deleted']:
@@ -213,8 +183,7 @@ def _lambda_handler(event, context):
             opensearch_actions.append(json.dumps(action))
             opensearch_actions.append(json.dumps(doc_fields, cls=DDBTypesEncoder))
             if 'id' in doc_fields and event_name == 'MODIFY':
-                action = {'delete': {'_index': doc_opensearch_index_name,
-                    '_id': compute_doc_index(ddb['Keys'], ddb_deserializer, True)}}
+                action = {'delete': {'_index': doc_opensearch_index_name, '_id': compute_doc_index(ddb['Keys'], ddb_deserializer, True)}}
                 opensearch_actions.append(json.dumps(action))
         elif is_ddb_delete:
             action = {'delete': {'_index': doc_opensearch_index_name, '_id': doc_id}}
@@ -225,15 +194,8 @@ def _lambda_handler(event, context):
                 ])
             opensearch_actions.append(json.dumps(action))
 
-    opensearch_actions.append('')  # Add one empty line to force final \n
+    opensearch_actions.append('')
     opensearch_payload = '\n'.join(opensearch_actions)
     logger.info('Posting to OpenSearch: inserts=%s updates=%s deletes=%s, total_lines=%s, bytes_total=%s',
                 cnt_insert, cnt_modify, cnt_remove, len(opensearch_actions) - 1, len(opensearch_payload))
-    post_to_opensearch(opensearch_payload)  # Post to OpenSearch with exponential backoff
-
-# Global lambda handler - catches all exceptions to avoid dead letter in the DynamoDB Stream
-def lambda_handler(event, context):
-    try:
-        return _lambda_handler(event, context)
-    except Exception:
-        logger.error(traceback.format_exc())
+    post_to_opensearch(opensearch_payload)

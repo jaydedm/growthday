@@ -5,3 +5,4 @@ python-dateutil==2.9.0.post0
 six==1.16.0
 opensearch-py==2.6.0
 aws-xray-sdk==2.14.0
+aws_lambda_powertools==2.38.1

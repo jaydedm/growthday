@@ -65,13 +65,13 @@ export function createOpenSearchResources(backend: Backend) {
       `${tableName}DDBStreamingFunction`,
       {
         entry: "amplify/functions/ddb_python_streaming_function/",
-        runtime: lambda.Runtime.PYTHON_3_11,
+        runtime: lambda.Runtime.PYTHON_3_12,
         handler: "lambda_handler",
         index: "python_streaming_function.py",
         environment: {
           OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
           OPENSEARCH_REGION: region,
-          DEBUG: "1", // Set as per your need
+          DEBUG: "0", // Set as per your need
           OPENSEARCH_USE_EXTERNAL_VERSIONING: "true"
         },
         memorySize: 512,
