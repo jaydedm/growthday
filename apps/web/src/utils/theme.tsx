@@ -69,8 +69,8 @@ const baseThemeOptions: ThemeOptions = {
               color: theme.palette.mode === 'dark' ? '#FFF' : 'text.primary'
             },
             '&.Mui-selected': {
-              backgroundColor: '#000',
-              color: '#FFF'
+              backgroundColor: theme.palette.mode === 'dark' ? '#FFF' : '#000',
+              color: theme.palette.mode === 'dark' ? '#000' : '#FFF'
             }
           }),
         },
