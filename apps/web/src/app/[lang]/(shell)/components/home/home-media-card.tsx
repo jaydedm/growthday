@@ -173,7 +173,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
               iconPosition="start"
               label={
                 entityLike ? (
-                  <Trans id="home.tabunLike">Unlike</Trans>
+                  <Trans id="home.tabUnlike">Unlike</Trans>
                 ) : (
                   <Trans id="home.tabLike">Like</Trans>
                 )
