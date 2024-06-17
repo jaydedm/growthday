@@ -1,21 +1,21 @@
-import { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
-import { SNS } from "aws-sdk";
-import { getStrapiEvents, strapiModels } from "../../utils/strapi-axios";
-import { StrapiEventEnum } from "./types";
+import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
+import { SNSClient, PublishCommand } from '@aws-sdk/client-sns';
+import { getStrapiEvents, strapiModels } from '../../utils/strapi-axios';
+import { StrapiEventEnum } from './types';
 
-const { SNS_TOPIC_ARN = "" } = process.env;
+const { SNS_TOPIC_ARN = '' } = process.env;
 
-const sns = new SNS();
+const snsClient = new SNSClient();
 
 async function publishToSns(topicArn: string, item: any) {
   console.log(`Publishing to SNS Topic ARN: ${topicArn}`);
   try {
-    return sns
-      .publish({
+    return snsClient.send(
+      new PublishCommand({
         TopicArn: topicArn,
         Message: JSON.stringify(item),
       })
-      .promise();
+    );
   } catch (error) {
     console.error(`Error publishing to SNS: ${error}`);
     throw error;
@@ -23,7 +23,7 @@ async function publishToSns(topicArn: string, item: any) {
 }
 
 export const handler = async (
-  event: APIGatewayProxyEvent,
+  event: APIGatewayProxyEvent
 ): Promise<APIGatewayProxyResult> => {
   const requestBody = event.body ? JSON.parse(event.body) : {};
   const model: string | undefined = requestBody.model;
@@ -31,22 +31,22 @@ export const handler = async (
   const eventType: StrapiEventEnum | undefined = requestBody.eventType;
 
   if (!model) {
-    console.log("model is required but was not provided.");
+    console.log('model is required but was not provided.');
     return {
       statusCode: 400,
       body: JSON.stringify({
-        message: "model is required",
+        message: 'model is required',
         models: strapiModels,
       }),
     };
   }
 
   if (!strapiModels.includes(model)) {
-    console.log("model is invalid ", model);
+    console.log('model is invalid ', model);
     return {
       statusCode: 400,
       body: JSON.stringify({
-        message: "model is invalid",
+        message: 'model is invalid',
         models: strapiModels,
       }),
     };
@@ -71,7 +71,7 @@ export const handler = async (
       statusCode: 500,
       body: JSON.stringify({
         message: `Error processing items from model ${model}`,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: error instanceof Error ? error.message : 'Unknown error',
       }),
     };
   }

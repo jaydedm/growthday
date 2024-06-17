@@ -21,6 +21,7 @@
     "@aws-sdk/client-dynamodb": "^3.592.0",
     "@aws-sdk/client-dynamodb-streams": "^3.596.0",
     "@aws-sdk/client-opensearch": "^3.592.0",
+    "@aws-sdk/client-sns": "^3.598.0",
     "@aws-sdk/client-ssm": "^3.592.0",
     "@aws-sdk/credential-provider-node": "^3.583.0",
     "@opensearch-project/opensearch": "^2.9.0",
