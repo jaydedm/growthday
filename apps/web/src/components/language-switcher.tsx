@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
@@ -17,6 +18,7 @@ export function LanguageSwitcher({
   const { i18n } = useLingui();
   const currentLocale = useCurrentLocale();
   const changeLocale = useChangeLocale();
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics.track('Click', {
@@ -26,10 +28,19 @@ export function LanguageSwitcher({
     changeLocale(event.target.value);
   };
 
+  const handleOpen = () => {
+    setIsOpen(true);
+  };
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
   return (
     <FormControl
       variant="standard"
       {...formControlProps}
+      role="form"
       aria-label={i18n.t('language-switcher.aria.language-switcher')}
     >
       <Select
@@ -37,7 +48,11 @@ export function LanguageSwitcher({
         id="lang-select"
         value={currentLocale}
         onChange={handleLangChange}
-        aria-label={i18n.t('language-switcher.aria.select-language')}
+        onOpen={handleOpen}
+        onClose={handleClose}
+        role="combobox"
+        aria-expanded={isOpen}
+        aria-controls="lang-select-options"
         {...props}
         sx={{
           fontSize: '0.7em',
@@ -46,9 +61,20 @@ export function LanguageSwitcher({
           },
           ...props.sx,
         }}
+        SelectDisplayProps={{
+          "aria-label": i18n.t('language-switcher.aria.select-language')
+        }}
+        MenuProps={{
+          id: 'lang-select-options',
+        }}
       >
         {i18nConfig.locales.map((locale) => (
-          <MenuItem dense key={locale} value={locale} aria-label={localeNameMap[locale]}>
+          <MenuItem
+            dense
+            key={locale}
+            value={locale}
+            aria-label={localeNameMap[locale]}
+          >
             {localeNameMap[locale]}
           </MenuItem>
         ))}
