@@ -13,11 +13,16 @@ export const userSchema = {
       entity: a.belongsTo("SocialProof", "entityId"),
       userProfile: a.belongsTo("UserProfile", "userProfileId"),
     })
-    .secondaryIndexes((index) => [index("entityId"), index("userProfileId")])
+    .secondaryIndexes((index) => [
+      // It should be possible to check if a user like a certain post by entityId and userProfileId
+      // Hence combined index with has key entityId and sort key on userProfileId
+      index("entityId").sortKeys(["userProfileId"]),
+      index("userProfileId"),
+    ])
     .authorization((allow) => [
+      allow.authenticated().to(["read"]),
       allow.guest().to(["read"]),
       allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
 
       allow.group("content"),
       allow.owner(),

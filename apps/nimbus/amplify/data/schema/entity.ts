@@ -73,6 +73,8 @@ export const entitySchema = {
   SocialProof: a
     .model({
       entityId: a.id().required(),
+      // Versioning used for transactional update to social proof via lambda
+      version: a.integer().default(1),
       likesCount: a
         .integer()
         .default(0)

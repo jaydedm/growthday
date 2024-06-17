@@ -8,6 +8,7 @@ import {
 } from "./strapi-data-sync/functions/sqs/resource";
 import { StrapiDataSync } from "./strapi-data-sync/resource";
 import { createOpenSearchResources } from "./createOpenSearchResources";
+import { createSocialProofStreamingResources } from "./functions/dynamodb/social-proof/create-social-proof-streaming-resources";
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -24,12 +25,17 @@ overrideAuthResources(backend.auth.resources.cfnResources);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack("StrapiDataSyncStack"),
-  "StrapiDataSync",
+  "StrapiDataSync"
 );
 
 overrideSqsHandlerResource(
   backend.dataSyncSqsHandler.resources.lambda,
-  strapiDataSync.sqsQueue,
+  strapiDataSync.sqsQueue
 );
 
+// Create lambdas needed for updating social proof for entities
+// Flow is async and social proof is updated by lambdas triggered by
+// Dynamodb event for like/comment/share. Lambda needs the dynamodb resource
+// to exist before creation and hence is created later via CDK
+createSocialProofStreamingResources(backend);
 createOpenSearchResources(backend);

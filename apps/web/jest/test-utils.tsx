@@ -27,8 +27,8 @@ mockAnalytics.mockReturnValue({
   track: jest.fn(),
   page: jest.fn(),
 });
-(global as any).analytics = mockAnalytics as any;
-analytics = window.analytics = mockAnalytics as any;
+(global as any).analytics = mockAnalytics() as any;
+analytics = window.analytics = mockAnalytics() as any;
 
 function render(
   ui: ReactNode,

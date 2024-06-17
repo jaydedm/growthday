@@ -42,7 +42,7 @@
     "@tanstack/react-query": "^5.40.0",
     "@vidstack/react": "^1.11.21",
     "amazon-cognito-identity-js": "^6.3.12",
-    "aws-amplify": "^6.3.4",
+    "aws-amplify": "6.3.5",
     "chance": "^1.1.11",
     "dayjs": "^1.11.11",
     "dotenv": "^16.0.0",
