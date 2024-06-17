@@ -31,7 +31,12 @@ export function WeeklyAssessmentTopScoreSection() {
           borderRadius: '16px 16px 0 0',
         }}
       >
-        <Typography variant="h2" sx={{ fontSize: '1.5rem', fontWeight: 700 }}>
+        <Typography
+          id="lifescore-weekly-assessment-metric"
+          data-testid="lifescore-weekly-assessment-metric"
+          variant="h2"
+          sx={{ fontSize: '1.5rem', fontWeight: 700 }}
+        >
           {weeklyHabits[currentScoreName].Title}
         </Typography>
 

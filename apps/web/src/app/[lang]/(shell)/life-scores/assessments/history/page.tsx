@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { Trans } from '@lingui/macro';
-import { Box, FormControl, MenuItem, Select, IconButton, Typography, useTheme } from '@mui/material';
+import { Box, FormControl, MenuItem, Select, IconButton, Typography, useTheme, SelectChangeEvent } from '@mui/material';
 import { LineChart } from '@mui/x-charts/LineChart';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -33,7 +33,6 @@ export default function LifescoreHistoryPage() {
 
   const getLifescoreMetric = (lifescore: Lifescore, lifescoreMetric: string) => {
 
-    console.log({ lifescore, lifescoreMetric });
     if (lifescoreMetric === "all") return lifescore.averageScorePercentage;
 
     const metricKey = lifescoreMetric + 'Score';
@@ -72,6 +71,36 @@ export default function LifescoreHistoryPage() {
     return Object.entries(metrics);
   }, [lifescores, lifescoreType]);
 
+  const changeLifescoreMetric = (e: SelectChangeEvent<string>) => {
+    const metric = e.target.value;
+
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        lifescoreType,
+        metric,
+        element_id: 'lifescore-metric-filter',
+        type: 'BUTTON',
+      });
+    }
+
+    setLifescoreMetricFilter(metric);
+  }
+
+  const changeTimeRange = (e: SelectChangeEvent<number>) => {
+    const timeRange = e.target.value as number;
+
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        lifescoreType,
+        timeRange,
+        element_id: 'time-range-filter',
+        type: 'BUTTON',
+      });
+    }
+
+    setDayRangeFilter(timeRange);
+  }
+
   return (
     <Box sx={{ padding: '2rem 12rem' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 0' }}>
@@ -85,7 +114,7 @@ export default function LifescoreHistoryPage() {
         </Typography>
         <FormControl sx={{ zIndex: 10 }}>
           <Select
-            id="lifescore-metric-filter"
+            id="lifescore-type-filter"
             value={lifescoreType}
             onChange={(e) => updateLifescoreType(e.target.value as LifescoreType)}
             sx={{
@@ -134,7 +163,7 @@ export default function LifescoreHistoryPage() {
               <Select
                 id="lifescore-metric-filter"
                 value={lifescoreMetricFilter}
-                onChange={(e) => setLifescoreMetricFilter(e.target.value)}
+                onChange={changeLifescoreMetric}
                 sx={{
                   '& .MuiSelect-select': {
                     paddingTop: '6px',
@@ -157,7 +186,7 @@ export default function LifescoreHistoryPage() {
               <Select
                 id="time-range-filter"
                 value={dayRangeFilter}
-                onChange={(e) => setDayRangeFilter(Number(e.target.value))}
+                onChange={changeTimeRange}
                 sx={{
                   '& .MuiSelect-select': {
                     paddingTop: '6px',
@@ -172,7 +201,7 @@ export default function LifescoreHistoryPage() {
                 <MenuItem value={90}><Trans id="life-scores.assessements.time-filters.90days">3 Months</Trans></MenuItem>
                 <MenuItem value={180}><Trans id="life-scores.assessements.time-filters.180days">6 Months</Trans></MenuItem>
                 <MenuItem value={365}><Trans id="life-scores.assessements.time-filters.365days">12 Months</Trans></MenuItem>
-                <MenuItem value={'custom'}><Trans id="life-scores.assessements.time-filters.custom">Custom</Trans></MenuItem>
+                <MenuItem disabled value={'custom'}><Trans id="life-scores.assessements.time-filters.custom">Custom</Trans></MenuItem>
               </Select>
             </FormControl>
           </Box>

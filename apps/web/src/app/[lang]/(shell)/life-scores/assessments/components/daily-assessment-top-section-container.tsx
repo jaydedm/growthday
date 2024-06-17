@@ -38,6 +38,8 @@ export function AssessmentTopScoreSectionContainer({
       >
         {habit.Icon}
         <Typography
+          id="lifescore-daily-and-monthly-assessment-metric-label"
+          data-testid="lifescore-daily-and-monthly-assessment-metric-label"
           variant="h3"
           sx={{ fontSize: '1.5rem', fontWeight: 600, marginTop: '1rem' }}
         >

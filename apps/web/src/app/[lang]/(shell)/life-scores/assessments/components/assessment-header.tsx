@@ -67,7 +67,12 @@ export function AssessmentHeader({
             borderRadius: '6px',
           }}
         >
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          <Typography
+            id="lifescore-assessment-step"
+            data-testid="lifescore-assessment-step"
+            variant="body2"
+            sx={{ color: 'text.secondary' }}
+          >
             <Trans id="life-scores.assessments.daily.step">
               {assessmentStep} of {amountOfSteps}
             </Trans>

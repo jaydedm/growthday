@@ -11,26 +11,25 @@ import { AssessmentTopScoreSectionContainer } from '../components/daily-assessme
 import { DailyOrMonthlyHabit } from '../constants/daily-habits';
 import { DailyScoreName, MonthlyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { useRouter } from 'next/navigation';
 import {
   useCreateDailyLifescoreMutation,
   useCreateMonthlyLifescoreMutation,
 } from '../../api/create';
+import { LifescoreType } from '../constants/labels';
 
 export function DailyAndMonthlyAssessmentPage({
   habits,
   ScoreName,
   HeaderTitle,
   AssessmentBottomSection,
-  page,
+  lifescoreType
 }: {
   habits: Record<string, DailyOrMonthlyHabit>;
   ScoreName: typeof DailyScoreName | typeof MonthlyScoreName;
   HeaderTitle: React.ReactNode;
   AssessmentBottomSection: React.ReactElement;
-  page: 'DAILY' | 'MONTHLY';
+  lifescoreType: Exclude<LifescoreType, 'weekly'>
 }) {
-  const router = useRouter();
   const scoresNames = Object.values(ScoreName) as Array<
     DailyScoreName | MonthlyScoreName
   >;
@@ -67,7 +66,16 @@ export function DailyAndMonthlyAssessmentPage({
         lifescoresStore.set.assessmentStep(newScoreNameIndex + 1);
 
         if (prevScoreNameIndex === 9) {
-          if (page === 'DAILY') {
+          if (window.analytics) {
+            window.analytics.track('Click', {
+              element_id: 'lifescore-button-group',
+              type: 'BUTTON',
+              lifescoreType: lifescoreType,
+              description: `${lifescoreType[0].toUpperCase() + lifescoreType.slice(1)} Assessment Completed`,
+            });
+          }
+
+          if (lifescoreType === "daily") {
             createDailyLifescore();
           } else {
             createMonthlyLifescore();
@@ -81,7 +89,7 @@ export function DailyAndMonthlyAssessmentPage({
       createDailyLifescore,
       createMonthlyLifescore,
       currentScoreName,
-      page,
+      lifescoreType,
       scoresNames.length,
     ]
   );

@@ -35,6 +35,28 @@ export function LifescoreCard({
 }) {
   const router = useRouter();
 
+  const beginAssessment = () => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        lifescoreType,
+        element_id: 'begin-assessment-button',
+        type: 'BUTTON',
+      });
+    }
+
+    router.push(assessmentPageLink);
+  }
+
+  const trackHistoryVisit = () => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        lifescoreType,
+        element_id: 'lifescore-history-link',
+        type: 'LINK',
+      });
+    }
+  }
+
   return (
     <Box
       sx={{
@@ -87,8 +109,12 @@ export function LifescoreCard({
           </Typography>
 
           <Link
+            id="lifescore-history-link"
+            data-testid="lifescore-history-link"
             href={`/life-scores/assessments/history?initialLifescoreType=${lifescoreType}`}
-            sx={{ display: 'flex', paddingTop: '0.5rem' }}>
+            sx={{ display: 'flex', paddingTop: '0.5rem' }}
+            onClick={trackHistoryVisit}
+          >
             <Typography
               variant="body2"
               sx={{ fontSize: '1rem', textWrap: 'noWrap' }}
@@ -119,7 +145,7 @@ export function LifescoreCard({
           <Trans id="life-scores.card.cta.text">Score yourself now</Trans>
         </Typography>
 
-        <Button onClick={() => router.push(assessmentPageLink)}>
+        <Button id="begin-assessment-button" onClick={beginAssessment}>
           <Trans id="life-scores.card.cta.button">Begin</Trans>
         </Button>
       </Box>

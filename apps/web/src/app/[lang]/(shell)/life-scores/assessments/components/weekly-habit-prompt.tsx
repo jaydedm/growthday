@@ -58,6 +58,14 @@ export function WeeklyHabitPrompt({
     const previousAssessmentStep = lifescoresStore.get.assessmentStep();
 
     if (previousAssessmentStep === 6) {
+      if (window.analytics) {
+        window.analytics.track('Click', {
+          element_id: 'weekly-assessment-button',
+          type: 'BUTTON',
+          lifescoreType: 'weekly',
+          description: `Weekly Assessment Completed`,
+        });
+      }
       await createWeeklyLifescore();
     }
 
@@ -109,6 +117,8 @@ export function WeeklyHabitPrompt({
         sx={{ display: 'flex', justifyContent: 'flex-end', padding: '1rem' }}
       >
         <Button
+          id="weekly-assessment-next-button"
+          data-testid="weekly-assessment-next-button"
           disabled={!readyToClickNext(scoredSubprompts)}
           variant="text"
           color="primary"

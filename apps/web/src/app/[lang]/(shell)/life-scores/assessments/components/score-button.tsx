@@ -61,6 +61,8 @@ export function ScoreButtonGroup({
 
   return (
     <ToggleButtonGroup
+      id="lifescore-button-group"
+      data-testid="lifescore-button-group"
       value={score}
       exclusive
       onChange={(_, score) => setScore((prev) => (score ? score : prev))}

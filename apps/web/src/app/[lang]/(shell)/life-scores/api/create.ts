@@ -28,7 +28,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -49,7 +49,7 @@ export const useCreateDailyLifescoreMutation = () => {
       queryClient.invalidateQueries({
         queryKey: dailyLifescoreQueryKey,
       });
-      router.replace('/life-scores');
+      router.replace('/life-scores/assessments/history?initialLifescoreType=daily');
     },
     onError: (err) => {
       console.error(err);
@@ -71,7 +71,7 @@ export const useCreateWeeklyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.WeeklyLifescore.create({
@@ -88,7 +88,7 @@ export const useCreateWeeklyLifescoreMutation = () => {
       queryClient.invalidateQueries({
         queryKey: weeklyLifescoreQueryKey,
       });
-      router.replace('/life-scores');
+      router.replace('/life-scores/assessments/history?initialLifescoreType=weekly');
     },
     onError: (err) => {
       console.error(err);
@@ -110,7 +110,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({
@@ -131,7 +131,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       queryClient.invalidateQueries({
         queryKey: monthlyLifescoresQueryKey,
       });
-      router.replace('/life-scores');
+      router.replace('/life-scores/assessments/history?initialLifescoreType=monthly');
     },
     onError: (err) => {
       console.error(err);
