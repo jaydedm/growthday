@@ -85,7 +85,8 @@
     "shareCount": "{SHARE_COUNT, plural, one {# Compartir} other {# Acciones}}",
     "tabComments": "Comentarios",
     "tabLike": "Me gusta",
-    "tabNotes": "Notas"
+    "tabNotes": "Notas",
+    "tabUnlike": "A diferencia"
   },
   "journal": {
     "action": {
