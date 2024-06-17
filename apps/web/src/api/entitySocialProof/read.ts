@@ -1,8 +1,7 @@
 'use client';
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Entity } from '@/__generated__/API';
 import { SelectionSet } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
@@ -33,42 +32,6 @@ export function upsertSocialProofLikeCount(
 
 export const useEntitySocialProofQuery = (entityId: string) => {
   const graphqlClient = useGraphqlClient();
-  const queryClient = useQueryClient();
-
-  useEffect(() => {
-    // Subscribe to current entity ID
-    const subscriptionFilter = {
-      entityId: { eq: entityId },
-    };
-
-    const updateStore = (data: SocialProofQueryResponse) =>
-      queryClient.setQueryData<SocialProofQueryResponse>(
-        entitySocialProofQueryKey(data.entityId),
-        data
-      );
-
-    // Listen to create social proof for this entity ID
-    const createSubscription = graphqlClient.models.SocialProof.onCreate({
-      selectionSet: socialProofSelectionSet,
-      filter: subscriptionFilter,
-    }).subscribe({
-      next: updateStore,
-    });
-
-    // Listen to update social proof for this entity ID
-    const deleteSubscription = graphqlClient.models.SocialProof.onUpdate({
-      selectionSet: socialProofSelectionSet,
-      filter: subscriptionFilter,
-    }).subscribe({
-      next: updateStore,
-    });
-
-    return () => {
-      // Unsubscribe on unmont
-      createSubscription.unsubscribe();
-      deleteSubscription.unsubscribe();
-    };
-  }, [entityId, graphqlClient.models.SocialProof, queryClient]);
 
   return useQuery({
     queryKey: entitySocialProofQueryKey(entityId),
