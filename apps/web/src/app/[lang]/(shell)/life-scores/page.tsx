@@ -12,6 +12,7 @@ import {
   useMonthlyScoreData,
   useWeeklyScoreData,
 } from './api/read';
+import { lifescoreTypeLabels } from './assessments/constants/labels';
 
 export default function LifeScoresPage() {
   const muiTheme = useTheme();
@@ -44,7 +45,8 @@ export default function LifeScoresPage() {
         }}
       >
         <LifescoreCard
-          Header={<Trans id="life-scores.daily.title">Daily Habits</Trans>}
+          lifescoreType="daily"
+          Header={lifescoreTypeLabels.daily}
           PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
           assessmentPageLink="/life-scores/assessments/daily"
           loading={dailyScoreIsLoading}
@@ -53,7 +55,8 @@ export default function LifeScoresPage() {
         />
 
         <LifescoreCard
-          Header={<Trans id="life-scores.weekly.title">Weekly Review</Trans>}
+          lifescoreType="weekly"
+          Header={lifescoreTypeLabels.weekly}
           PastTimeText={
             <Trans id="life-scores.weekly.time">PAST 60 DAYS</Trans>
           }
@@ -64,11 +67,8 @@ export default function LifeScoresPage() {
         />
 
         <LifescoreCard
-          Header={
-            <Trans id="life-scores.monthly.title">
-              Monthly Whole Life Habits
-            </Trans>
-          }
+          lifescoreType="monthly"
+          Header={lifescoreTypeLabels.monthly}
           PastTimeText={
             <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
           }

@@ -3,9 +3,13 @@ import type { Client } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { authStore } from '@/stores/auth-store';
+import { DailyLifescore, MonthlyLifescore, WeeklyLifescore } from '@/__generated__/API';
+import { LifescoreType, Lifescores } from '../assessments/constants/labels';
+import dayjs from 'dayjs';
 
 const getDailyLifescoreData = async (graphqlClient: Client<Schema>) => {
-  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const thirtyDaysAgo = dayjs().startOf('day').subtract(30, 'day').toISOString();
 
   const res = await graphqlClient.models.DailyLifescore.list({
     limit: 10000,
@@ -19,7 +23,7 @@ const getDailyLifescoreData = async (graphqlClient: Client<Schema>) => {
 };
 
 const getWeeklyLifescoreData = async (graphqlClient: Client<Schema>) => {
-  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const thirtyDaysAgo = dayjs().startOf('day').subtract(30, 'day').toISOString();
 
   const res = await graphqlClient.models.WeeklyLifescore.list({
     limit: 10000,
@@ -33,7 +37,7 @@ const getWeeklyLifescoreData = async (graphqlClient: Client<Schema>) => {
 };
 
 const getMonthlyLifescoreData = async (graphqlClient: Client<Schema>) => {
-  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const thirtyDaysAgo = dayjs().startOf('day').subtract(30, 'day').toISOString();
 
   const res = await graphqlClient.models.MonthlyLifescore.list({
     limit: 10000,
@@ -64,10 +68,8 @@ const getScoreData = async (
   const averageScore = Math.ceil(
     (data.reduce((acc, score) => acc + score.averageScorePercentage, 0) /
       MAX_SCORE) *
-      100
+    100
   );
-
-  console.log(`AVE SCORE - ${averageScore}`);
 
   return { averageScore, scoreAmount: data.length };
 };
@@ -104,3 +106,40 @@ export const useMonthlyScoreData = () => {
     queryFn: () => getScoreData(graphqlClient, 'MonthlyLifescore'),
   });
 };
+
+export const useLifescoreHistory = (lifescoreType: LifescoreType, dayRangeFilter: number) => {
+
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.get.user()?.sub;
+
+  return useQuery({
+    queryKey: ['lifescore-history', lifescoreType, dayRangeFilter],
+    queryFn: async () => {
+
+      let data: Lifescores;
+      const fromDate = dayjs().startOf('day').subtract(dayRangeFilter, 'day').toISOString();
+
+      const args = {
+        owner: `${userId}::${userId}`,
+        createdAt: { ge: fromDate }
+      };
+      const opts = { sortDirection: 'ASC' as 'ASC' | 'DESC' };
+
+      if (lifescoreType === "daily") {
+        const res = await graphqlClient.models.DailyLifescore.listDailyLifescoreByOwnerAndCreatedAt(args, opts);
+        data = res.data as Array<DailyLifescore>;
+      }
+      else if (lifescoreType === "weekly") {
+        const res = await graphqlClient.models.WeeklyLifescore.listWeeklyLifescoreByOwnerAndCreatedAt(args, opts);
+        data = res.data as Array<WeeklyLifescore>;
+      }
+      else {
+        const res = await graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByOwnerAndCreatedAt(args, opts);
+        data = res.data as Array<MonthlyLifescore>;
+      }
+
+      return data;
+    }
+  });
+}
+

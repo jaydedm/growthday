@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import Skeleton from '@mui/material/Skeleton';
+import { LifescoreType } from '../assessments/constants/labels';
 
 export function LifescoreCard({
   Header,
@@ -22,6 +23,7 @@ export function LifescoreCard({
   scorePercentage,
   loading,
   scoreAmount,
+  lifescoreType
 }: {
   Header: React.ReactNode;
   PastTimeText: React.ReactNode;
@@ -29,6 +31,7 @@ export function LifescoreCard({
   loading: boolean;
   scorePercentage: number;
   scoreAmount: number;
+  lifescoreType: LifescoreType;
 }) {
   const router = useRouter();
 
@@ -83,7 +86,9 @@ export function LifescoreCard({
             {loading && <Skeleton />}
           </Typography>
 
-          <Link sx={{ display: 'flex', paddingTop: '0.5rem' }}>
+          <Link
+            href={`/life-scores/assessments/history?initialLifescoreType=${lifescoreType}`}
+            sx={{ display: 'flex', paddingTop: '0.5rem' }}>
             <Typography
               variant="body2"
               sx={{ fontSize: '1rem', textWrap: 'noWrap' }}
@@ -118,7 +123,7 @@ export function LifescoreCard({
           <Trans id="life-scores.card.cta.button">Begin</Trans>
         </Button>
       </Box>
-    </Box>
+    </Box >
   );
 }
 

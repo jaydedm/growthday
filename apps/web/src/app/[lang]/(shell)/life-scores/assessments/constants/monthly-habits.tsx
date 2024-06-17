@@ -1,6 +1,5 @@
 'use client';
 
-import { ReactNode } from 'react';
 import { MonthlyScoreName } from './score-names';
 import {
   OrangeExperiencesIcon,
@@ -16,12 +15,13 @@ import {
 } from '../../icons';
 import { Trans } from '@lingui/macro';
 import { DailyHabitPrompt, DailyOrMonthlyHabit } from './daily-habits';
+import { monthlyLifescoreLabels } from './labels';
 
 export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.health]: {
     Icon: <OrangeHealthIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.health">Health</Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.health]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -41,9 +41,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.mentalAndEmotional]: {
     Icon: <OrangeMentalAndEmotionalIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.mental-and-emotional">
-        Mental & Emotional
-      </Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.mentalAndEmotional]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -62,9 +60,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.partnerAndLove]: {
     Icon: <OrangePartnerAndLoveIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.partner-and-love">
-        Partner & Love
-      </Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.partnerAndLove]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -82,7 +78,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.family]: {
     Icon: <OrangeFamilyIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.family">Family</Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.family]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -101,7 +97,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.friends]: {
     Icon: <OrangeFriendsIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.friends">Friends</Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.friends]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -119,7 +115,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.mission]: {
     Icon: <OrangeMissionIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.mission">Mission</Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.mission]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -138,9 +134,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.experiences]: {
     Icon: <OrangeExperiencesIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.experiences">
-        Experiences
-      </Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.experiences]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -158,7 +152,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.spirit]: {
     Icon: <OrangeSpiritIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.spirit">Spirit</Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.spirit]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -175,9 +169,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.finances]: {
     Icon: <OrangeFinancesIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.finances">
-        Finances
-      </Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.finances]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -195,9 +187,7 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.learning]: {
     Icon: <OrangeLearningIcon />,
     Label: (
-      <Trans id="life-scores.assessments.monthly.labels.learning">
-        Learning
-      </Trans>
+      monthlyLifescoreLabels[MonthlyScoreName.learning]
     ),
     Prompt: (
       <DailyHabitPrompt

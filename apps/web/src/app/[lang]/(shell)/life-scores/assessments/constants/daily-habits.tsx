@@ -15,6 +15,7 @@ import {
   OrangeWhistleIcon,
 } from '../../icons';
 import { ReactNode } from 'react';
+import { dailyLifescoreLabels } from './labels';
 
 export function DailyHabitPrompt({ Prompt }: { Prompt: React.ReactNode }) {
   return (
@@ -36,7 +37,7 @@ export type DailyOrMonthlyHabit = {
 export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.clarity]: {
     Icon: <OrangeHourglassIcon />,
-    Label: <Trans id="life-scores.assessments.labels.clarity">Clarity</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.clarity],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -49,7 +50,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   },
   [DailyScoreName.energy]: {
     Icon: <OrangeLightningIcon />,
-    Label: <Trans id="life-scores.assessments.labels.energy">Energy</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.energy],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -63,7 +64,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.necessity]: {
     Icon: <OrangeMedalIcon />,
     Label: (
-      <Trans id="life-scores.assessments.labels.necessity">Necessity</Trans>
+      dailyLifescoreLabels[DailyScoreName.necessity]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -79,9 +80,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.productivity]: {
     Icon: <OrangeGearIcon />,
     Label: (
-      <Trans id="life-scores.assessments.labels.productivity">
-        Productivity
-      </Trans>
+      dailyLifescoreLabels[DailyScoreName.productivity]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -96,7 +95,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.influence]: {
     Icon: <OrangeWhistleIcon />,
     Label: (
-      <Trans id="life-scores.assessments.labels.influence">Influence</Trans>
+      dailyLifescoreLabels[DailyScoreName.influence]
     ),
     Prompt: (
       <DailyHabitPrompt
@@ -110,7 +109,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   },
   [DailyScoreName.courage]: {
     Icon: <OrangeShieldIcon />,
-    Label: <Trans id="life-scores.assessments.labels.courage">Courage</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.courage],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -123,7 +122,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   },
   [DailyScoreName.movement]: {
     Icon: <OrangeMovementIcon />,
-    Label: <Trans id="life-scores.assessments.labels.movement">Movement</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.movement],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -136,7 +135,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   },
   [DailyScoreName.mood]: {
     Icon: <OrangeMoodIcon />,
-    Label: <Trans id="life-scores.assessments.labels.mood">Mood</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.mood],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -149,7 +148,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   },
   [DailyScoreName.sleep]: {
     Icon: <OrangeMoonIcon />,
-    Label: <Trans id="life-scores.assessments.labels.sleep">Sleep</Trans>,
+    Label: dailyLifescoreLabels[DailyScoreName.sleep],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -163,7 +162,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
   [DailyScoreName.nutrition]: {
     Icon: <OrangeAppleIcon />,
     Label: (
-      <Trans id="life-scores.assessments.labels.nutrition">Nutrition</Trans>
+      dailyLifescoreLabels[DailyScoreName.nutrition]
     ),
     Prompt: (
       <DailyHabitPrompt
