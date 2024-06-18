@@ -53,6 +53,49 @@
     "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
     "emptyStateTitle": "No se ha encontrado ningún curso"
   },
+  "editor": {
+    "createLink": {
+      "cancelTooltip": "Cancelar cambio",
+      "saveTooltip": "Establecer URL",
+      "title": "Título",
+      "url": "URL",
+      "urlPlaceholder": "Selecciona o pega una URL"
+    },
+    "dialogControls": {
+      "cancel": "Cancelar",
+      "save": "Guardar"
+    },
+    "linkPreview": {
+      "copied": "¡Copiado!",
+      "copyToClipboard": "Copiar al portapapeles",
+      "edit": "Editar la URL del enlace",
+      "open": "Abrir {url} en una ventana nueva",
+      "remove": "Eliminar enlace"
+    },
+    "toolbar": {
+      "blockTypeSelect": {
+        "placeholder": "Tipo de bloque",
+        "selectBlockTypeTooltip": "Selecciona el tipo de bloque"
+      },
+      "blockTypes": {
+        "heading": "Título {level}",
+        "paragraph": "Apartado",
+        "quote": "Cita"
+      },
+      "bold": "En negrita",
+      "bulletedList": "Lista con viñetas",
+      "checkList": "Lista de verificación",
+      "image": "Insertar imagen",
+      "italic": "Cursiva",
+      "link": "Crear enlace",
+      "numberedList": "Lista numerada",
+      "removeBold": "Eliminar negrita",
+      "removeItalic": "Eliminar cursiva",
+      "removeUnderline": "Subrayar",
+      "thematicBreak": "Insertar pausa temática",
+      "underline": "Eliminar subrayado"
+    }
+  },
   "error": {
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
   },

@@ -21,7 +21,7 @@
     "account-exists-error": "Un compte avec cette adresse e-mail existe déjà.",
     "auto-sign-in-exception": "La connexion automatique a échoué. Veuillez vous connecter manuellement.",
     "captcha-missing-error": "Veuillez compléter le CAPTCHA",
-    "captcha-verification-error": "La vérification du CAPTCHA a échoué. Veuillez réessayer !",
+    "captcha-verification-error": "La vérification du CAPTCHA a échoué. Veuillez réessayer!",
     "forbidden-error": "Accès refusé. Vous n'êtes pas autorisé à effectuer cette action.",
     "incorrect-username-password-error": "Nom d'utilisateur ou mot de passe incorrect.",
     "internal-error-exception": "Une erreur interne s'est produite. Veuillez réessayer ultérieurement.",
@@ -53,8 +53,51 @@
     "emptyStateSubtitle": "Parcourez nos sujets et cours les plus populaires ci-dessous",
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
+  "editor": {
+    "createLink": {
+      "cancelTooltip": "Annuler le changement",
+      "saveTooltip": "Définir l'URL",
+      "title": "Titre",
+      "url": "URL",
+      "urlPlaceholder": "Sélectionnez ou collez une URL"
+    },
+    "dialogControls": {
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "linkPreview": {
+      "copied": "Copié!",
+      "copyToClipboard": "Copier dans le presse-papiers",
+      "edit": "Modifier l'URL du lien",
+      "open": "Ouvrir {url} dans une nouvelle fenêtre",
+      "remove": "Supprimer le lien"
+    },
+    "toolbar": {
+      "blockTypeSelect": {
+        "placeholder": "Type de bloc",
+        "selectBlockTypeTooltip": "Sélectionnez le type de bloc"
+      },
+      "blockTypes": {
+        "heading": "Titre {level}",
+        "paragraph": "Paragraphe",
+        "quote": "Citation"
+      },
+      "bold": "AUDACIEUX",
+      "bulletedList": "Liste à puces",
+      "checkList": "Liste de contrôle",
+      "image": "Insérer une image",
+      "italic": "Italique",
+      "link": "Créer un lien",
+      "numberedList": "Liste numérotée",
+      "removeBold": "Supprimer le gras",
+      "removeItalic": "Supprimer l'italique",
+      "removeUnderline": "Souligner",
+      "thematicBreak": "Insérer une pause thématique",
+      "underline": "Supprimer le soulignement"
+    }
+  },
   "error": {
-    "something-went-wrong": "Quelque chose s'est mal passé ! Veuillez réessayer."
+    "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
   },
   "feedback": {
     "title": "Feedback"
@@ -105,16 +148,16 @@
     "delete": {
       "dialogCancelText": "Annuler",
       "dialogConfirmText": "Oui, supprimer l'entrée",
-      "dialogContent": "En supprimant cette entrée de journal, vous perdrez un GrowthCoin. Voulez-vous continuer ? Cela ne peut pas être annulé.",
-      "dialogTitle": "Supprimer une entrée de journal ?"
+      "dialogContent": "En supprimant cette entrée de journal, vous perdrez un GrowthCoin. Voulez-vous continuer? Cela ne peut pas être annulé.",
+      "dialogTitle": "Supprimer une entrée de journal?"
     },
     "emptyStateImageAlt": "Pas de journal",
     "emptyStateSubtitle": "Remplissez cet espace de vos observations, de vos pensées et de vos rêves privés.",
-    "emptyStateTitle": "Prêt à réfléchir ?",
+    "emptyStateTitle": "Prêt à réfléchir?",
     "errors": {
-      "create": "Erreur lors de la création du journal. Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression du journal. Veuillez réessayer plus tard !",
-      "update": "Erreur lors de la mise à jour du journal Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création du journal. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression du journal. Veuillez réessayer plus tard!",
+      "update": "Erreur lors de la mise à jour du journal Veuillez réessayer plus tard!"
     },
     "eveningReview": {
       "prompt1": "Un moment que j'ai vraiment apprécié aujourd'hui, c'est...",
@@ -126,14 +169,14 @@
       "title": "Bilan de la soirée"
     },
     "growthPrompts": {
-      "prompt1": "Quelles sont tes intentions pour aujourd'hui ? Qu'est-ce qui a le plus retenu votre attention ?",
-      "prompt10": "Qu'avez-vous appris sur quelqu'un aujourd'hui, ou qu'est-ce que vous appréciez à ce stade de votre vie ?",
+      "prompt1": "Quelles sont tes intentions pour aujourd'hui? Qu'est-ce qui a le plus retenu votre attention?",
+      "prompt10": "Qu'avez-vous appris sur quelqu'un aujourd'hui, ou qu'est-ce que vous appréciez à ce stade de votre vie?",
       "prompt11": "Si vous pouviez décrire mon avenir idéal en 2 à 4 paragraphes, voici comment je le décrirais...",
       "prompt12": "Si je pouvais décrire le genre de personne que je veux être en 3 mots, ces mots seraient...",
       "prompt13": "Une personne que je dois contacter, diriger, soigner ou pour laquelle je dois travailler dur en ce jour est... et ce qu'elle attend de moi, et comment je peux me présenter pour elle, c'est...",
       "prompt14": "Un cadeau surprise, une note ou une marque de reconnaissance que je pourrais offrir à quelqu'un que j'aime ou que j'aime est...",
       "prompt15": "Vivre avec détermination, à ce stade de ma vie, signifie que...",
-      "prompt16": "Ce qui me rend le plus confiante, c'est... et la façon dont j' « active » la confiance quand j'en ai besoin est...",
+      "prompt16": "Ce qui me rend le plus confiante, c'est... et la façon dont j' «active» la confiance quand j'en ai besoin est...",
       "prompt17": "Voici quelques habitudes que je dois adopter (ou mieux adopter) pour avoir plus d'énergie mentale et physique au quotidien, notamment...",
       "prompt18": "Un événement ou une situation à venir qui pourrait me stresser si je ne me prépare pas bien ou si je ne me rappelle pas d'être intentionnelle et de contrôler mes pensées et mes sentiments est...",
       "prompt19": "Une action que je pourrais prendre aujourd'hui pour apporter une réelle valeur à quelqu'un que j'aime, que j'aime ou que je dirige serait...",
@@ -181,7 +224,7 @@
       "prompt57": "Certains domaines de ma vie où je me sens trop engagée en tant que leader sont...",
       "prompt58": "Si je voulais ajouter plus de jeu et d'émotions positives à ma relation la plus importante, je pourrais le faire en...",
       "prompt59": "Je me sens très chanceuse dans ces domaines de ma vie en ce moment...",
-      "prompt6": "Que se passe-t-il dans ta vie aujourd'hui ? À quoi penses-tu, ressens-tu ou ressens-tu ? Comment se portent votre santé, votre carrière, vos relations et votre humeur ?",
+      "prompt6": "Que se passe-t-il dans ta vie aujourd'hui? À quoi penses-tu, ressens-tu ou ressens-tu? Comment se portent votre santé, votre carrière, vos relations et votre humeur?",
       "prompt60": "Afin d'atteindre mes objectifs et de manifester ma vie idéale, je vais devoir me montrer chaque jour sous le meilleur de moi-même. Quand je fais de mon mieux, quand je suis dans ma meilleure forme, c'est à ce moment-là que je pense, ressens ou me comporte de cette façon...",
       "prompt61": "Si je voulais me sentir plus heureuse et épanouie dans ma vie de tous les jours, il faudrait que ces choses changent...",
       "prompt62": "Les choses sur lesquelles je dois être encore plus constante pour être plus heureuse et atteindre de meilleures performances incluent...",
@@ -192,7 +235,7 @@
       "prompt67": "Si je donnais des conseils à quelqu'un dans ma situation de vie en ce moment, je lui dirais de... {''}",
       "prompt68": "Quand j'y pense vraiment, je veux vraiment que ma vie représente...",
       "prompt69": "Une fois récemment, mes suppositions sur quelque chose étaient fausses, c'est... Ce que j'ai appris de cette expérience, c'est que...",
-      "prompt7": "Quelles décisions avez-vous prises ? Comment se passent les choses ? Quelles émotions vous sont venues aujourd'hui ?",
+      "prompt7": "Quelles décisions avez-vous prises? Comment se passent les choses? Quelles émotions vous sont venues aujourd'hui?",
       "prompt70": "Quelqu'un qui a fait face à des défis similaires à moi, mais qui a trouvé le moyen de se montrer à la hauteur est... Ce que j'admire vraiment chez cette personne, c'est...",
       "prompt71": "Une habitude que j'ai remarquée chez les personnes qui réussissent est la façon dont elles... L'une des façons dont je peux apprendre d'eux est d'être plus...",
       "prompt72": "Une habitude que j'ai remarquée chez les gens extrêmement heureux est la façon dont ils... L'une des façons dont je peux apprendre d'eux est d'être plus...",
@@ -201,8 +244,8 @@
       "prompt75": "L'un des objectifs de productivité que je me suis fixés à l'heure actuelle est de... L'une des façons de configurer mon environnement pour qu'il soit moins distrayant et pour m'aider à atteindre mes objectifs est de...",
       "prompt76": "Un objectif de forme physique ou de santé que je me suis fixé en ce moment est de... L'une des façons de créer mon environnement pour qu'il soit plus motivant et m'aide à atteindre mes objectifs est de...",
       "prompt77": "L'un des objectifs de productivité que je me suis fixés à l'heure actuelle est de... L'une des façons de créer mon environnement pour qu'il soit plus motivant et m'aide à atteindre mes objectifs est de...",
-      "prompt8": "Quelles habitudes ont amélioré votre journée ? Quels points forts avez-vous démontrés aujourd'hui ?",
-      "prompt9": "Quelles tâches ou quels objectifs avez-vous atteints et qui vous plaisent ?",
+      "prompt8": "Quelles habitudes ont amélioré votre journée? Quels points forts avez-vous démontrés aujourd'hui?",
+      "prompt9": "Quelles tâches ou quels objectifs avez-vous atteints et qui vous plaisent?",
       "title": "Invitations de croissance"
     },
     "historyTitle": "Activité",
@@ -231,10 +274,10 @@
     },
     "privacyDescription": "Nous prenons très au sérieux le respect de votre vie privée. C'est pourquoi nous avons conçu GrowthDay avec une sécurité à toute épreuve afin de garantir que vos informations personnelles ne vous appartiennent qu'à vous.",
     "privacyLink": "Comment nous protégeons vos informations",
-    "privacyTitle": "100 % privé",
+    "privacyTitle": "100% privé",
     "searchPlaceholder": "Rechercher",
     "title": "Journal",
-    "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer ?",
+    "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer?",
     "update": "Mettre à jour",
     "weeklyReview": {
       "prompt1": "3 grandes choses qui me sont arrivées la semaine dernière sont...",
@@ -339,13 +382,13 @@
         "title": "Vie complète mensuelle"
       },
       "prompts": {
-        "clarity": "Je savais mon « pourquoi » et j'ai vécu intentionnellement aujourd'hui.",
+        "clarity": "Je savais mon «pourquoi» et j'ai vécu intentionnellement aujourd'hui.",
         "courage": "J'ai partagé mon vrai moi, mes pensées et mes sentiments aujourd'hui.",
         "energy": "J'ai bien géré mon énergie mentale et physique.",
         "influence": "J'ai bien guidé ou traité les autres aujourd'hui.",
         "mood": "Je me suis sentie positive et de bonne humeur presque toute la journée.",
         "movement": "J'ai évité la sédentarité trop longtemps et j'ai fait assez d'exercice aujourd'hui.",
-        "necessity": "J'ai estimé qu'il était nécessaire de donner le meilleur de moi-même et j'ai fait de la réussite un « must ».",
+        "necessity": "J'ai estimé qu'il était nécessaire de donner le meilleur de moi-même et j'ai fait de la réussite un «must».",
         "nutrition": "J'ai maintenu une alimentation saine aujourd'hui.",
         "productivity": "J'ai travaillé sur les choses qui comptaient le plus aujourd'hui.",
         "sleep": "J'ai bien dormi la nuit dernière et pendant 7 à 8 heures."
@@ -406,7 +449,7 @@
           },
           "necessity": {
             "1": "Cette semaine, je me suis engagée émotionnellement en faveur de l'excellence.",
-            "2": "J'ai compris mon « pourquoi » cette semaine et j'ai travaillé pour y parvenir.",
+            "2": "J'ai compris mon «pourquoi» cette semaine et j'ai travaillé pour y parvenir.",
             "3": "J'ai eu à cœur de servir les autres cette semaine.",
             "4": "J'ai respecté mes délais et j'ai terminé mes tâches cette semaine.",
             "5": "J'ai réussi à parler de moi-même pour rester au top de ma forme."
@@ -442,7 +485,7 @@
         }
       }
     },
-    "back-to-lifescores": "Retourner à : Lifescores",
+    "back-to-lifescores": "Retourner à: Lifescores",
     "card": {
       "cta": {
         "button": "Commencer",
@@ -489,9 +532,9 @@
   },
   "note": {
     "errors": {
-      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard !",
-      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard!",
+      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
     }
   },
   "notes": {
@@ -503,9 +546,9 @@
     "createPlaceholder": "Rédigez vos notes personnelles...",
     "daily-fire": "Incendie quotidien",
     "errors": {
-      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard !",
-      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard!",
+      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
     },
     "events": "Évènements",
     "featured-video": "Vidéo en vedette",
@@ -604,7 +647,7 @@
     "title": "Réglages"
   },
   "setup": {
-    "complete-profile-cta": "Oui ! Participez à GrowthDay !",
+    "complete-profile-cta": "Oui! Participez à GrowthDay!",
     "credit-card-placeholder": "Carte de crédit",
     "email-placeholder": "Adresse e-mail",
     "free-trail-cta": "Commencez l'essai gratuit",
@@ -612,9 +655,9 @@
     "name-placeholder": "Nom complet",
     "password-placeholder": "Créer un mot de passe",
     "phone-number-placeholder": "Numéro de téléphone",
-    "step-2-subtitle": "Devenez membre #1 au monde pour votre croissance personnelle et votre réussite !",
+    "step-2-subtitle": "Devenez membre #1 au monde pour votre croissance personnelle et votre réussite!",
     "step-2-title": "Étape 2",
-    "step-3-subtitle": "Complétez maintenant votre profil pour accéder à l'application et accéder à votre adhésion et à vos bonus !",
+    "step-3-subtitle": "Complétez maintenant votre profil pour accéder à l'application et accéder à votre adhésion et à vos bonus!",
     "step-3-title": "Étape 3"
   },
   "sign-in": {
@@ -634,7 +677,7 @@
     "facebook-sign-up-button": "Continuez avec Facebook",
     "google-sign-up-button": "Continuez avec Google",
     "h1": "Quel est ton e-mail",
-    "login-cta": "Vous avez déjà un compte ? <0>Connectez-vous</0>",
+    "login-cta": "Vous avez déjà un compte? <0>Connectez-vous</0>",
     "or": "Ou",
     "password-placeholder": "Mot de passe",
     "sign-up-button": "INSCRIVEZ-VOUS",

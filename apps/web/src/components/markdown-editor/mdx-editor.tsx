@@ -22,6 +22,7 @@ import {
 import { styled } from '@mui/material/styles';
 import { clsx } from 'clsx';
 import type { ForwardedRef } from 'react';
+import { useMdxEditorTranslations } from './use-mdx-editor-translations';
 import '@mdxeditor/editor/style.css';
 
 const StyledMDXEditor = styled(MDXEditor)(
@@ -111,10 +112,12 @@ export function InitializedMDXEditor({
   editorRef,
   ...props
 }: { editorRef: ForwardedRef<MDXEditorMethods> | null } & MDXEditorProps) {
+  const translation = useMdxEditorTranslations();
   return (
     <StyledMDXEditor
       className={clsx(props.readOnly && 'mdxeditor-readonly')}
       contentEditableClassName="mdxeditor-content"
+      translation={translation}
       plugins={[
         headingsPlugin(),
         listsPlugin(),

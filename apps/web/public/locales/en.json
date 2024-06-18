@@ -52,6 +52,49 @@
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No courses found"
   },
+  "editor": {
+    "createLink": {
+      "cancelTooltip": "Cancel Change",
+      "saveTooltip": "Set URL",
+      "title": "Title",
+      "url": "URL",
+      "urlPlaceholder": "Select or paste an URL"
+    },
+    "dialogControls": {
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "linkPreview": {
+      "copied": "Copied!",
+      "copyToClipboard": "Copy to clipboard",
+      "edit": "Edit link URL",
+      "open": "Open {url} in new window",
+      "remove": "Remove link"
+    },
+    "toolbar": {
+      "blockTypeSelect": {
+        "placeholder": "Block type",
+        "selectBlockTypeTooltip": "Select block type"
+      },
+      "blockTypes": {
+        "heading": "Heading {level}",
+        "paragraph": "Paragraph",
+        "quote": "Quote"
+      },
+      "bold": "Bold",
+      "bulletedList": "Bulleted list",
+      "checkList": "Check list",
+      "image": "Insert image",
+      "italic": "Italic",
+      "link": "Create link",
+      "numberedList": "Numbered list",
+      "removeBold": "Remove bold",
+      "removeItalic": "Remove italic",
+      "removeUnderline": "Underline",
+      "thematicBreak": "Insert thematic break",
+      "underline": "Remove underline"
+    }
+  },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },
