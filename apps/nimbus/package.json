@@ -24,7 +24,7 @@
     "@aws-sdk/client-opensearch": "^3.592.0",
     "@aws-sdk/client-sns": "^3.598.0",
     "@aws-sdk/client-ssm": "^3.592.0",
-    "@aws-sdk/credential-provider-node": "^3.583.0",
+    "@aws-sdk/credential-provider-node": "^3.598.0",
     "@opensearch-project/opensearch": "^2.9.0",
     "aws-amplify": "6.3.5",
     "aws-cdk": "^2.145.0",
