@@ -10,9 +10,6 @@ updates:
     groups:
       production-dependencies:
         dependency-type: "production"
-        update-types:
-          - patch
-          - minor
 
   # Maintain dependencies for npm for nimbus
   - package-ecosystem: 'npm'
@@ -24,17 +21,6 @@ updates:
       interval: 'weekly'
     reviewers:
       - "@GrowthDay/team-elrond"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor
 
 # Maintain dependencies for npm for web
   - package-ecosystem: 'npm'
@@ -46,17 +32,6 @@ updates:
       interval: 'weekly'
     reviewers:
       - "@GrowthDay/team-elrond"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor
 
   # Maintain dependencies for npm for data-sync
   - package-ecosystem: 'npm'
@@ -68,17 +43,6 @@ updates:
       interval: 'weekly'
     reviewers:
       - "@GrowthDay/team-elrond"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor
 
   # Maintain dependencies for npm for nimbus
   - package-ecosystem: 'gradle'
@@ -90,17 +54,6 @@ updates:
       interval: 'weekly'
     reviewers:
       - "mikemeyer30"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor 
 
   # Maintain dependencies for npm for nimbus
   - package-ecosystem: 'swift'
@@ -112,17 +65,6 @@ updates:
       interval: 'weekly'
     reviewers:
       - "chriswindings"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor 
 
   - package-ecosystem: 'bundler'
     directory: '/apps/ios/fastlane'
@@ -131,19 +73,6 @@ updates:
       - dependency-type: "all"
     schedule:
       interval: 'weekly'
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-          - major
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor
-          - major
 
   - package-ecosystem: 'bundler'
     directory: '/apps/android/fastlane'
@@ -152,16 +81,3 @@ updates:
       - dependency-type: "all"
     schedule:
       interval: 'weekly'
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - patch
-          - minor
-          - major
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - patch
-          - minor
-          - major
