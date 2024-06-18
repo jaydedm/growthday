@@ -6,7 +6,7 @@ final class AuthSessionTest: XCTestCase {
     func testInitialization() {
         let authSession = AuthSessionModel()
         XCTAssertEqual(authSession.authStatus, .initializing, "Initial user status should be 'initializing'")
-        XCTAssertNil(authSession.userId, "Initial user ID should be nil")
+        XCTAssertNil(authSession.user?.userId, "Initial user ID should be nil")
     }
 
     func testSignInSuccess() async {
@@ -21,7 +21,7 @@ final class AuthSessionTest: XCTestCase {
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedIn, "User status should be 'signedIn' after successful sign-in")
-        XCTAssertNotNil(authSession.userId, "User ID should not be nil after successful sign-in")
+        XCTAssertNotNil(authSession.user?.userId, "User ID should not be nil after successful sign-in")
     }
 
     func testSignInFailure() async {
@@ -36,7 +36,7 @@ final class AuthSessionTest: XCTestCase {
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should remain 'signedOut' after failed sign-in")
-        XCTAssertNil(authSession.userId, "User ID should be nil after failed sign-in")
+        XCTAssertNil(authSession.user?.userId, "User ID should be nil after failed sign-in")
     }
     
     func testSignUpSuccess() async {
@@ -51,7 +51,7 @@ final class AuthSessionTest: XCTestCase {
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedIn, "User status should be 'signedIn' after successful sign-up")
-        XCTAssertNotNil(authSession.userId, "User ID should not be nil after successful sign-up")
+        XCTAssertNotNil(authSession.user?.userId, "User ID should not be nil after successful sign-up")
     }
     
     func testSignUpFailure() async {
@@ -66,7 +66,7 @@ final class AuthSessionTest: XCTestCase {
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should be 'signedOut' after failed sign-up")
-        XCTAssertNil(authSession.userId, "User ID should be nil after failed sign-up")
+        XCTAssertNil(authSession.user?.userId, "User ID should be nil after failed sign-up")
     }
     
     func testSignOut() async {
@@ -82,6 +82,6 @@ final class AuthSessionTest: XCTestCase {
         
         // Assert
         XCTAssertEqual(authSession.authStatus, .signedOut, "User status should be 'signedOut' after sign-out")
-        XCTAssertNil(authSession.userId, "User ID should be nil after sign-out")
+        XCTAssertNil(authSession.user?.userId, "User ID should be nil after sign-out")
     }
 }

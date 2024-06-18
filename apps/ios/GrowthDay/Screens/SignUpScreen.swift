@@ -8,6 +8,9 @@ struct SignUpScreen: View {
     var body: some View {
         Spacer()
         VStack {
+            Text("⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations.")
+                .typography(.bodySmall).padding()
+            Spacer()
             Form {
                 TextField("Email", text: $email)
                     .accessibilityIdentifier(Identifiers.Screens.SignUp.emailField)
@@ -25,6 +28,7 @@ struct SignUpScreen: View {
                 try await authSession.signUp(email: email, password: password)
             }
         }.accessibilityIdentifier(Identifiers.Screens.SignUp.submitButton)
+        Spacer()
     }
 }
 
