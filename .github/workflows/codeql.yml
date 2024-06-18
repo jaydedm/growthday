@@ -52,7 +52,7 @@ jobs:
       uses: actions/setup-java@v3
       with:
         distribution: 'zulu'
-        java-version: '11'
+        java-version: '22'
 
     - name: Set up Android SDK
       if: matrix.language == 'java-kotlin'
