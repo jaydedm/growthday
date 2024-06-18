@@ -17,14 +17,13 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
-import {
-  FormContainer,
-  TextFieldElement,
-  useForm,
-} from 'react-hook-form-mui';
+import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
 import { authStore } from '@/stores/auth-store';
+import outputs from '@/__generated__/amplify_outputs.json';
+
+const identityProviders = outputs.auth.oauth.identity_providers;
 
 type SignInFormInput = {
   email: string;
@@ -74,7 +73,7 @@ export function SignInForm() {
       });
 
       if (isSignedIn) {
-        router.push(jsCookie.get('redirect-url') || '/');
+        router.replace(jsCookie.get('redirect-url') || '/');
       } else {
         throw new Error('login failed');
       }
@@ -118,6 +117,9 @@ export function SignInForm() {
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
+
+  const isGoogleAuthEnabled = identityProviders.includes('GOOGLE');
+  const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
 
   return (
     <>
@@ -209,55 +211,61 @@ export function SignInForm() {
             <Trans id="sign-in.sign-in-button">Log In</Trans>
           </LoadingButton>
 
-          <Stack direction="row" spacing={1} my={3}>
-            <Box py={1.25} flex={1}>
-              <Divider />
-            </Box>
-            <Typography color="text.secondary" px={1} variant="body2">
-              <Trans id="sign-in.or">Or</Trans>
-            </Typography>
-            <Box py={1.25} flex={1}>
-              <Divider />
-            </Box>
-          </Stack>
+          {(isGoogleAuthEnabled || isFacebookAuthEnabled) && (
+            <Stack direction="row" spacing={1} my={3}>
+              <Box py={1.25} flex={1}>
+                <Divider />
+              </Box>
+              <Typography color="text.secondary" px={1} variant="body2">
+                <Trans id="sign-in.or">Or</Trans>
+              </Typography>
+              <Box py={1.25} flex={1}>
+                <Divider />
+              </Box>
+            </Stack>
+          )}
 
-          <Button
-            id="google-sign-in-button"
-            data-testid="google-sign-in-button"
-            variant="outlined"
-            size="large"
-            fullWidth
-            startIcon={<GoogleLogo />}
-            sx={{
-              borderColor: 'action.disabled',
-              color: 'text.primary',
-            }}
-            onClick={handleSignInWithGoogle}
-            aria-label={i18n.t('sign-in.google-sign-in-button')}
-          >
-            <Trans id="sign-in.google-sign-in-button">
-              Continue With Google
-            </Trans>
-          </Button>
+          {isGoogleAuthEnabled && (
+            <Button
+              id="google-sign-in-button"
+              data-testid="google-sign-in-button"
+              variant="outlined"
+              size="large"
+              fullWidth
+              startIcon={<GoogleLogo />}
+              sx={{
+                borderColor: 'action.disabled',
+                color: 'text.primary',
+              }}
+              onClick={handleSignInWithGoogle}
+              aria-label={i18n.t('sign-in.google-sign-in-button')}
+            >
+              <Trans id="sign-in.google-sign-in-button">
+                Continue With Google
+              </Trans>
+            </Button>
+          )}
 
-          <Button
-            id="facebook-sign-in-button"
-            data-testid="facebook-sign-in-button"
-            variant="outlined"
-            size="large"
-            fullWidth
-            startIcon={<FacebookLogo />}
-            sx={{
-              borderColor: 'action.disabled',
-              color: 'text.primary',
-            }}
-            onClick={handleSignInWithFacebook}
-            aria-label={i18n.t('sign-in.facebook-sign-in-button')}
-          >
-            <Trans id="sign-in.facebook-sign-in-button">
-              Continue With Facebook
-            </Trans>
-          </Button>
+          {isFacebookAuthEnabled && (
+            <Button
+              id="facebook-sign-in-button"
+              data-testid="facebook-sign-in-button"
+              variant="outlined"
+              size="large"
+              fullWidth
+              startIcon={<FacebookLogo />}
+              sx={{
+                borderColor: 'action.disabled',
+                color: 'text.primary',
+              }}
+              onClick={handleSignInWithFacebook}
+              aria-label={i18n.t('sign-in.facebook-sign-in-button')}
+            >
+              <Trans id="sign-in.facebook-sign-in-button">
+                Continue With Facebook
+              </Trans>
+            </Button>
+          )}
         </Stack>
       </FormContainer>
     </>

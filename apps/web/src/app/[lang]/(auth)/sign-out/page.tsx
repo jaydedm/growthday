@@ -17,7 +17,7 @@ export default function SignOut() {
         await signOut();
         analytics.track('Sign Out');
       } catch (e) {}
-      router.replace(jsCookie.get('redirect-url') || '/');
+      router.replace('/sign-in');
     };
     void initialize();
   }, [router]);

@@ -1,5 +1,6 @@
 'use client';
 
+import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
@@ -28,6 +29,8 @@ import {
 } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
+
+const identityProviders = outputs.auth.oauth.identity_providers;
 
 type SignUpFormInput = {
   email: string;
@@ -152,6 +155,9 @@ export function SignUpForm() {
     }
   };
 
+  const isGoogleAuthEnabled = identityProviders.includes('GOOGLE');
+  const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
+
   return (
     <>
       <Stack spacing={0.5} direction="column">
@@ -234,51 +240,60 @@ export function SignUpForm() {
           >
             <Trans id="sign-up.sign-up-button">Sign Up</Trans>
           </LoadingButton>
-          <Stack direction="row" spacing={1} my={3}>
-            <Box py={1.25} flex={1}>
-              <Divider />
-            </Box>
-            <Typography color="text.secondary" px={1} variant="body2">
-              <Trans id="sign-up.or">Or</Trans>
-            </Typography>
-            <Box py={1.25} flex={1}>
-              <Divider />
-            </Box>
-          </Stack>
-          <Button
-            data-testid="google-sign-up-button"
-            id="google-sign-up-button"
-            variant="outlined"
-            size="large"
-            fullWidth
-            startIcon={<GoogleLogo />}
-            sx={{
-              borderColor: 'action.disabled',
-              color: 'text.primary',
-            }}
-            onClick={handleSignUpWithGoogle}
-          >
-            <Trans id="sign-up.google-sign-up-button">
-              Continue With Google
-            </Trans>
-          </Button>
-          <Button
-            data-testid="facebook-sign-up-button"
-            id="facebook-sign-up-button"
-            variant="outlined"
-            size="large"
-            fullWidth
-            startIcon={<FacebookLogo />}
-            sx={{
-              borderColor: 'action.disabled',
-              color: 'text.primary',
-            }}
-            onClick={handleSignUpWithFacebook}
-          >
-            <Trans id="sign-up.facebook-sign-up-button">
-              Continue With Facebook
-            </Trans>
-          </Button>
+
+          {(isGoogleAuthEnabled || isFacebookAuthEnabled) && (
+            <Stack direction="row" spacing={1} my={3}>
+              <Box py={1.25} flex={1}>
+                <Divider />
+              </Box>
+              <Typography color="text.secondary" px={1} variant="body2">
+                <Trans id="sign-up.or">Or</Trans>
+              </Typography>
+              <Box py={1.25} flex={1}>
+                <Divider />
+              </Box>
+            </Stack>
+          )}
+
+          {isGoogleAuthEnabled && (
+            <Button
+              data-testid="google-sign-up-button"
+              id="google-sign-up-button"
+              variant="outlined"
+              size="large"
+              fullWidth
+              startIcon={<GoogleLogo />}
+              sx={{
+                borderColor: 'action.disabled',
+                color: 'text.primary',
+              }}
+              onClick={handleSignUpWithGoogle}
+            >
+              <Trans id="sign-up.google-sign-up-button">
+                Continue With Google
+              </Trans>
+            </Button>
+          )}
+
+          {isFacebookAuthEnabled && (
+            <Button
+              data-testid="facebook-sign-up-button"
+              id="facebook-sign-up-button"
+              variant="outlined"
+              size="large"
+              fullWidth
+              startIcon={<FacebookLogo />}
+              sx={{
+                borderColor: 'action.disabled',
+                color: 'text.primary',
+              }}
+              onClick={handleSignUpWithFacebook}
+            >
+              <Trans id="sign-up.facebook-sign-up-button">
+                Continue With Facebook
+              </Trans>
+            </Button>
+          )}
         </Stack>
         {recaptchaElement}
       </FormContainer>
