@@ -15,28 +15,47 @@ First run npm install to get all of the dependencies:
 npm i
 ```
 
+### Add Environment Variables
+
+```
+touch .env
+```
+
+Or you can just manually create the file at /client/apps/nimbus/.env.
+Inside the `.env` file add the following:
+
+```
+AWS_PROFILE=elrond-dev/gd-elrond
+AWS_REGION=us-east-1
+```
+
 ## Setup your environment
 
 Your sandbox will be fully functional without migrating data from strapi by setting up your environment file.
 
-#### Create a .env file
+#### Setup necessary secrets
+
+Grab secrets from the [confluence doc](https://growthday.atlassian.net/wiki/spaces/G3/pages/1886650379/Social+login+providers+client+id+secrets). Set all of them up one by one.
+See the example command below.
 
 ```
-STRAPI_API_KEY=<API Key from Strapi>
-STRAPI_URL= https://strapi-v4.prod.gday-stack.com/
+npx ampx sandbox secret set GOOGLE_CLIENT_ID --profile elrond-dev/gd-elrond
 ```
 
 ## Deploy Sandbox
 
 Then, utilize Amplify to create the sandbox environments where necessary:
 
-``
-
-```
-
 ### Tips
 
-When running your sandbox, all changes will be hot-reloaded to push to AWS. Be cautious with how frequently you save, as your environment can end up pushing many changes to AWS queued up.
+When running your sandbox, all changes will be hot-reloaded by default to push to AWS. Be cautious with how frequently you save, as your environment can end up pushing many changes to AWS queued up.
+If you do not want to hot-reload, and deploy once, add '--once' argument to the command.
+
+Eg:
+
+```bash
+npx ampx sandbox --profile elrond-dev/gd-elrond --once
+```
 
 ## DataSync Development mode
 
@@ -46,46 +65,28 @@ You can simulate a webhook through postman. There are a collection of postman sc
 
 1.  Setup a new environment in Postman for your sandbox
 
-In postman create a new environment, and name it accordingly.
+    In postman create a new environment, and name it accordingly.
 
-2. Add 2 variables `API_URL` and `API_KEY`.
+2.  Add 2 variables `API_URL` and `API_KEY`.
 
-The API_URL should match your API Gateway's Invoke URL that can be found in the AWS console
+    The API_URL should match your API Gateway's Invoke URL that can be found in the AWS console
 
-You need the API key and address associated with your sandbox. To get the API_KEY navigate to the [APIGateway Console](https://us-east-1.console.aws.amazon.com/apigateway/main/api-keys?api=unselected&region=us-east-1) in API Keys find the key for your sandbox or the environment you want to access. Sandboxes should all include your user name.
+    You need the API key and address associated with your sandbox. To get the API_KEY navigate to the [APIGateway Console](https://us-east-1.console.aws.amazon.com/apigateway/main/api-keys?api=unselected&region=us-east-1) in API Keys find the key for your sandbox or the environment you want to access. Sandboxes should all include your user name.
 
-3. Deploy your sandbox
+3.  Deploy your sandbox
 
-4. At this point you should go to the Lambda service on AWS and check that a few settings are present. The previous step should have generated two lambda functions.
+4.  At this point you should go to the Lambda service on AWS and check that a few settings are present. The previous step should have generated two lambda functions.
 
-   1. You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox. Check that the following environment variables in the configuration section are filled in
+    1.  You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox.
+    2.  You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
 
-```
+5.  Trigger the data sync by hitting the API Gateway endpoint.
 
-STRAPI_API_KEY=
-STRAPI_URL=
+    ```bash
+    curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
+    ```
 
-```
-
-2. You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
-
-```
-
-    STRAPI_API_KEY=
-    STRAPI_URL=
-
-````
-
-_Make sure to fill in any values that are not already filled in._
-
-5. Trigger the data sync by hitting the API Gateway endpoint.
-
-```bash
-curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
-
-````
-
-_Make sure to replace API-GATEWAY-KEY with your key and API-GATEWAY-ENDPOINT-URL with your url_
+_Make sure to replace `API-GATEWAY-KEY` with your key and `API-GATEWAY-ENDPOINT-URL` with your url_
 
 or via the Postman Collection defined here: `/apps/nimbus/DataSync.postman_collection.json`
 

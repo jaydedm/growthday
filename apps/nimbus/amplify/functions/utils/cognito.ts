@@ -1,0 +1,135 @@
+import {
+  CognitoIdentityProviderClient,
+  ListUsersCommand,
+  AdminLinkProviderForUserCommand,
+  AdminCreateUserCommand,
+  AdminSetUserPasswordCommand,
+  UserType,
+  AdminUpdateUserAttributesCommand,
+  AttributeType
+} from "@aws-sdk/client-cognito-identity-provider";
+
+const cognitoIdentityProviderClient = new CognitoIdentityProviderClient();
+
+export async function setUserPassword({
+  userPoolId,
+  username,
+  password
+}: {
+  userPoolId: string;
+  username?: string;
+  password?: string;
+}) {
+  const adminChangePasswordCommand = new AdminSetUserPasswordCommand({
+    UserPoolId: userPoolId,
+    Username: username,
+    Password: password,
+    Permanent: true
+  });
+
+  return await cognitoIdentityProviderClient.send(adminChangePasswordCommand);
+}
+
+export async function createUser(
+  {
+    userPoolId,
+    email
+  }: {
+    userPoolId: string;
+    email: string;
+  },
+  attributes: Record<string, string> = {}
+) {
+  const userAttributes: AttributeType[] = Object.keys(attributes)
+    .map((key) => {
+      return {
+        Name: key,
+        Value: attributes[key]
+      };
+    })
+    .filter((attribute) => attribute.Value);
+
+  const adminCreateUserCommand = new AdminCreateUserCommand({
+    UserPoolId: userPoolId,
+    MessageAction: "SUPPRESS", // don't send email to the user
+    Username: email,
+    UserAttributes: userAttributes
+  });
+
+  const { User } = await cognitoIdentityProviderClient.send(
+    adminCreateUserCommand
+  );
+  return User;
+}
+
+export async function linkSocialAccount({
+  userPoolId,
+  cognitoUsername,
+  providerName,
+  providerUserId
+}: {
+  userPoolId: string;
+  cognitoUsername?: string;
+  providerName: string;
+  providerUserId: string;
+}) {
+  const linkProviderForUserCommand = new AdminLinkProviderForUserCommand({
+    UserPoolId: userPoolId,
+    DestinationUser: {
+      ProviderName: "Cognito", // Cognito is the default provider
+      ProviderAttributeValue: cognitoUsername // this is the username of the user
+    },
+    SourceUser: {
+      ProviderName: providerName, // Google or Facebook (first letter capitalized)
+      ProviderAttributeName: "Cognito_Subject", // Cognito_Subject is the default attribute name
+      ProviderAttributeValue: providerUserId // this is the value of the provider
+    }
+  });
+
+  return await cognitoIdentityProviderClient.send(linkProviderForUserCommand);
+}
+
+export async function findUserByEmail({
+  userPoolId,
+  email
+}: {
+  email: string;
+  userPoolId: string;
+}): Promise<UserType | undefined> {
+  const listUsersCommand = new ListUsersCommand({
+    UserPoolId: userPoolId,
+    AttributesToGet: ["email"],
+    Filter: `email = "${email}"`,
+    Limit: 1
+  });
+
+  const { Users } = await cognitoIdentityProviderClient.send(listUsersCommand);
+
+  return Users?.[0];
+}
+
+export async function updateUserAttributes(
+  { userPoolId, username }: { userPoolId: string; username?: string },
+  attributes: Record<string, string> = {}
+) {
+  const userAttributes: AttributeType[] = Object.keys(attributes)
+    .map((key) => {
+      return {
+        Name: key,
+        Value: attributes[key]
+      };
+    })
+    .filter((attribute) => attribute.Value);
+
+  const adminUpdateUserAttributesCommand = new AdminUpdateUserAttributesCommand(
+    {
+      UserPoolId: userPoolId,
+      Username: username,
+      UserAttributes: userAttributes
+    }
+  );
+
+  return await cognitoIdentityProviderClient.send(
+    adminUpdateUserAttributesCommand
+  );
+}

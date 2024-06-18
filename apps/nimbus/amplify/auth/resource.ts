@@ -1,7 +1,10 @@
-import { defineAuth } from "@aws-amplify/backend";
+import { defineAuth, secret } from "@aws-amplify/backend";
+import { postAuthentication } from "../functions/auth/post-authentication/resource";
 import { preSignUp } from "../functions/auth/pre-signup/resource";
 import { getResourceName } from "../utils/get-resource-name";
 import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-user/resource";
+
+const { APP_URL = "http://localhost:3000" } = process.env;
 
 /**
  * Define and configure your auth resource
@@ -10,7 +13,36 @@ import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-
 export const auth = defineAuth({
   name: getResourceName("Auth"),
   loginWith: {
-    email: true
+    email: true,
+    externalProviders: {
+      google: {
+        clientId: secret("GOOGLE_CLIENT_ID"),
+        clientSecret: secret("GOOGLE_CLIENT_SECRET"),
+        scopes: ["openid", "email", "profile"],
+        attributeMapping: {
+          email: "email",
+          familyName: "family_name",
+          givenName: "given_name",
+          fullname: "name",
+          profilePicture: "picture"
+        }
+      },
+      facebook: {
+        clientId: secret("FACEBOOK_CLIENT_ID"),
+        clientSecret: secret("FACEBOOK_CLIENT_SECRET"),
+        scopes: ["email", "public_profile"],
+        attributeMapping: {
+          email: "email",
+          familyName: "last_name",
+          givenName: "first_name",
+          fullname: "name",
+          profilePicture: "picture"
+        }
+      },
+      callbackUrls: ["growthday-elrond://callback", `${APP_URL}/sign-in/callback`],
+      logoutUrls: ["growthday-elrond://sign-out", `${APP_URL}/sign-out`],
+      scopes: ["EMAIL", "PHONE", "PROFILE", "COGNITO_ADMIN", "OPENID"]
+    }
   },
   userAttributes: {
     address: {
@@ -52,11 +84,14 @@ export const auth = defineAuth({
   },
   groups: ["admin", "content"],
   triggers: {
-    preSignUp
+    preSignUp,
+    postAuthentication
   },
   access: (allow) => [
     allow
       .resource(updateCognitoUserHandler)
-      .to(["updateUserAttributes", "managePasswordRecovery"])
+      .to(["updateUserAttributes", "managePasswordRecovery"]),
+    allow.resource(preSignUp).to(["manageUsers", "managePasswordRecovery"]),
+    allow.resource(postAuthentication).to(["updateUserAttributes"])
   ]
 });

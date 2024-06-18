@@ -2,9 +2,11 @@ import { defineBackend } from "@aws-amplify/backend";
 import { overrideAuthResources } from "./auth/overrides";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
+import { overridePreSignUpResource } from "./functions/auth/pre-signup/overrides";
+import { preSignUp } from "./functions/auth/pre-signup/resource";
 import {
   dataSyncSqsHandler,
-  overrideSqsHandlerResource,
+  overrideSqsHandlerResource
 } from "./strapi-data-sync/functions/sqs/resource";
 import { StrapiDataSync } from "./strapi-data-sync/resource";
 import { createOpenSearchResources } from "./createOpenSearchResources";
@@ -17,11 +19,13 @@ const backend = defineBackend({
   auth,
   data,
   dataSyncSqsHandler,
+  preSignUp
 });
 
 export type Backend = typeof backend;
 
 overrideAuthResources(backend.auth.resources.cfnResources);
+overridePreSignUpResource(backend.preSignUp.resources.lambda);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack("StrapiDataSyncStack"),

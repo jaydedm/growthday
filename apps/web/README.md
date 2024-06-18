@@ -21,20 +21,36 @@ Welcome to GrowthDay's Web Client repository. This project is bootstrapped with 
 
 ## 🚴 Getting Started
 
-To contribute to the GrowthDay Web Platform, start by cloning the repository and setting up your local development environment:
+To contribute to the GrowthDay Web Platform, start by setting up your local development environment:
 
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/GrowthDay/client.git
    ```
-   
-2. **Install dependencies**:
+
+2. **Add Environment Variables**:
+    ```bash
+    touch .env
+    ```
+    Or you can just manually create the file at /client/apps/web/.env.
+    Inside the `.env` file add the following:
+    ```
+    APP_URL="http://localhost:3000"
+    AWS_PROFILE=elrond-dev/gd-elrond
+    AWS_REGION=us-east-1
+    ```
+
+3. **Assume Role**:
+    ```
+    assume elrond-dev/gd-elrond
+    ```
+
+4. **Install dependencies**:
    ```bash
-   cd client/web
    npm install
    ```
    
-3. **Run the development servery**:
+5. **Run the development servery**:
    ```bash
    npm run dev
    ```
@@ -48,12 +64,9 @@ To ensure the application runs correctly in your local development environment, 
 ```plaintext
 APP_URL=http://localhost:3000
 AWS_REGION=us-east-1
+AWS_PROFILE=elrond-dev/gd-elrond
 
-# Please add the AWS profile here
-AWS_PROFILE= 
-
-AMPLIFY_APP_ID=                                 # Amplify APP Id to pull Env for dev environment. DO NOT USE THIS if you wanna use your own sandbox account
-AMPLIFY_SANDBOX_STACK_ID=                       # Amplify Sandbox Id to pull from your sandbox env.  USE THIS if you wanna use your own sandbox account
+# AMPLIFY_SANDBOX_STACK_ID=                       # (Optional) Amplify Sandbox Id to pull from your sandbox env.  USE THIS if you wanna use your own sandbox account
 
 # Please add rudderstack environment variables here
 RUDDERSTACK_DATA_PLANE_URL=
