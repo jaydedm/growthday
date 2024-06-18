@@ -62,6 +62,7 @@ fun SignUpScreen() {
             modifier = Modifier
                 .fillMaxHeight(),
         ) {
+            Text("⚠\uFE0F The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations.")
             SignUpForm()
         }
     }
