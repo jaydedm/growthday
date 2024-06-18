@@ -3,6 +3,7 @@
 import { listItemButtonClasses, SvgIconProps } from '@mui/material';
 import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import List, { ListProps } from '@mui/material/List';
@@ -28,79 +29,92 @@ type MenuItem = {
   title: ReactElement;
   Icon: ComponentType<SvgIconProps>;
   divider?: boolean;
+  ariaLabel: string;
 };
-
-const topMenuItems: MenuItem[] = [
-  {
-    id: 'nav-home',
-    href: '/',
-    Icon: HomeIcon,
-    title: <Trans id="left-nav.home">Home</Trans>,
-  },
-  {
-    id: 'nav-journal',
-    href: '/journal',
-    Icon: JournalIcon,
-    title: <Trans id="left-nav.journal">Journal</Trans>,
-  },
-  {
-    id: 'nav-life-scores',
-    href: '/life-scores',
-    Icon: LifeScoresIcon,
-    title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
-  },
-  {
-    id: 'nav-plan',
-    href: '/plans',
-    Icon: PlanIcon,
-    title: <Trans id="left-nav.plan">Plan</Trans>,
-  },
-  {
-    id: 'nav-challenges',
-    href: '/challenges',
-    Icon: ChallengesIcon,
-    title: <Trans id="left-nav.challenges">Challenges</Trans>,
-  },
-  {
-    id: 'nav-learn',
-    href: '/learn',
-    Icon: LearnIcon,
-    title: <Trans id="left-nav.learn">Learn</Trans>,
-  },
-  {
-    id: 'nav-community',
-    href: '/community',
-    Icon: CommunityIcon,
-    title: <Trans id="left-nav.community">Community</Trans>,
-  },
-];
-const bottomMenuItems: MenuItem[] = [
-  {
-    id: 'nav-feedback',
-    href: '/feedback',
-    Icon: FeedbackIcon,
-    title: <Trans id="left-nav.feedback">Feedback</Trans>,
-  },
-  {
-    id: 'nav-settings',
-    href: '/settings',
-    Icon: SettingsIcon,
-    title: <Trans id="left-nav.settings">Settings</Trans>,
-    divider: true,
-  },
-  {
-    id: 'nav-notifications',
-    href: '/notifications',
-    Icon: NotificationIcon,
-    title: <Trans id="left-nav.notifications">Notifications</Trans>,
-  },
-];
 
 export function LinkList(props: ListProps) {
   const pathname = usePathname();
+  const { i18n } = useLingui();
+
+  const topMenuItems: MenuItem[] = [
+    {
+      id: 'nav-home',
+      href: '/',
+      Icon: HomeIcon,
+      title: <Trans id="left-nav.home">Home</Trans>,
+      ariaLabel: i18n.t('left-nav.home')
+    },
+    {
+      id: 'nav-journal',
+      href: '/journal',
+      Icon: JournalIcon,
+      title: <Trans id="left-nav.journal">Journal</Trans>,
+      ariaLabel: i18n.t('left-nav.journal')
+    },
+    {
+      id: 'nav-life-scores',
+      href: '/life-scores',
+      Icon: LifeScoresIcon,
+      title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
+      ariaLabel: i18n.t('left-nav.life-scores')
+    },
+    {
+      id: 'nav-plan',
+      href: '/plans',
+      Icon: PlanIcon,
+      title: <Trans id="left-nav.plan">Plan</Trans>,
+      ariaLabel: i18n.t('left-nav.plan')
+    },
+    {
+      id: 'nav-challenges',
+      href: '/challenges',
+      Icon: ChallengesIcon,
+      title: <Trans id="left-nav.challenges">Challenges</Trans>,
+      ariaLabel: i18n.t('left-nav.challenges')
+    },
+    {
+      id: 'nav-learn',
+      href: '/learn',
+      Icon: LearnIcon,
+      title: <Trans id="left-nav.learn">Learn</Trans>,
+      ariaLabel: i18n.t('left-nav.learn')
+    },
+    {
+      id: 'nav-community',
+      href: '/community',
+      Icon: CommunityIcon,
+      title: <Trans id="left-nav.community">Community</Trans>,
+      ariaLabel: i18n.t('left-nav.community')
+    },
+  ];
+
+  const bottomMenuItems: MenuItem[] = [
+    {
+      id: 'nav-feedback',
+      href: '/feedback',
+      Icon: FeedbackIcon,
+      title: <Trans id="left-nav.feedback">Feedback</Trans>,
+      ariaLabel: i18n.t('left-nav.feedback')
+    },
+    {
+      id: 'nav-settings',
+      href: '/settings',
+      Icon: SettingsIcon,
+      title: <Trans id="left-nav.settings">Settings</Trans>,
+      ariaLabel: i18n.t('left-nav.settings'),
+      divider: true,
+    },
+    {
+      id: 'nav-notifications',
+      href: '/notifications',
+      Icon: NotificationIcon,
+      title: <Trans id="left-nav.notifications">Notifications</Trans>,
+      ariaLabel: i18n.t('left-nav.notifications')
+    },
+  ];
 
   const renderMenuItem = useCallback(
-    ({ Icon, id, href, title, divider }: MenuItem) => {
+    ({ Icon, id, href, title, divider, ariaLabel }: MenuItem) => {
       const selected =
         href === '/' ? pathname === href : pathname.startsWith(href);
       const color = selected ? 'secondary' : undefined;
@@ -115,10 +129,10 @@ export function LinkList(props: ListProps) {
                 borderRadius: 1,
                 px: 1.5,
                 [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
-                  {
-                    backgroundColor:
-                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))',
-                  },
+                {
+                  backgroundColor:
+                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))',
+                },
               }}
               onClick={() => {
                 analytics.track('Click', {
@@ -127,9 +141,10 @@ export function LinkList(props: ListProps) {
                   type: 'BUTTON',
                 });
               }}
+              aria-label={ariaLabel}
             >
               <ListItemIcon>
-                <Icon color={color} />
+                <Icon color={color} aria-hidden="true" />
               </ListItemIcon>
               <ListItemText
                 primaryTypographyProps={{

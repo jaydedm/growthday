@@ -265,6 +265,9 @@
     "viewAll": "Ver todos"
   },
   "left-nav": {
+    "aria": {
+      "left-navigation": "Navegación izquierda"
+    },
     "challenges": "Desafíos",
     "community": "Comunidad",
     "feedback": "Retroalimentación",

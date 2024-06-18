@@ -18,7 +18,7 @@ test.describe('Journal', () => {
 
     await expect(page.getByRole('heading', { name: 'Activity' })).toBeVisible();
     await expect(page.getByPlaceholder('Search', { exact: true })).toBeVisible();
-    await expect(page.getByLabel('All')).toBeVisible();
+    await expect(page.getByLabel('All').last()).toBeVisible();
     await expect(page.locator('.MuiCardContent-root')).toBeVisible();
   });
 
