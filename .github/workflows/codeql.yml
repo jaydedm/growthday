@@ -75,11 +75,11 @@ jobs:
 
     - name: Grant execute permission for gradlew
       if: matrix.language == 'java-kotlin'
-      run: chmod +x ./gradlew
+      run: chmod +x apps/android/gradlew
 
     - name: Build with Gradle
       if: matrix.language == 'java-kotlin'
-      run: ./gradlew -p apps/android build
+      run: apps/android/gradlew -p apps/android build 
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3
