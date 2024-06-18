@@ -280,12 +280,24 @@
     "settings": "Definições"
   },
   "life-scores": {
+    "assessements": {
+      "all": "Todos",
+      "time-filters": {
+        "180days": "6 meses",
+        "30days": "30 dias",
+        "365days": "12 meses",
+        "7days": "7 dias",
+        "90days": "3 meses",
+        "custom": "Personalizado"
+      }
+    },
     "assessments": {
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Hábitos Diários"
       },
       "high": "Alto",
+      "history": "História",
       "labels": {
         "clarity": "Clareza",
         "courage": "Coragem",
@@ -360,6 +372,7 @@
         "sleep": "Dormir",
         "spirit": "Spirit"
       },
+      "trendline": "Linhas de tendência",
       "weekly": {
         "next-prompt": "Seguinte",
         "prompts": {
@@ -502,6 +515,11 @@
     "replay": "Replay",
     "search-label": "Notas de Pesquisa",
     "title": "Notas"
+  },
+  "password-element": {
+    "aria": {
+      "password-visibility-toggle": "Alternar a visibilidade da senha"
+    }
   },
   "plan": {
     "title": "Planear"

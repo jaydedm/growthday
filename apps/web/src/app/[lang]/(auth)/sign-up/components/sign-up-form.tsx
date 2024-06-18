@@ -23,10 +23,10 @@ import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
 import {
   FormContainer,
-  PasswordElement,
   TextFieldElement,
   useForm,
 } from 'react-hook-form-mui';
+import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
 
 type SignUpFormInput = {

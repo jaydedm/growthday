@@ -19,10 +19,10 @@ import { GoogleLogo } from '@/assets/logos/google-logo';
 import { FacebookLogo } from '@/assets/logos/facebook-logo';
 import {
   FormContainer,
-  PasswordElement,
   TextFieldElement,
   useForm,
 } from 'react-hook-form-mui';
+import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
 import { authStore } from '@/stores/auth-store';
 
@@ -171,7 +171,6 @@ export function SignInForm() {
               name="password"
               placeholder={i18n.t('sign-in.password-placeholder')}
               margin="normal"
-              aria-label={i18n.t('sign-in.password-placeholder')}
               required
               onClick={() => {
                 analytics.track('Click', {
