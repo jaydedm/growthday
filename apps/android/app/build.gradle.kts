@@ -80,7 +80,7 @@ dependencies {
 
     // Amplify deps
     implementation("com.amplifyframework:aws-api:2.19.0")
-    implementation("com.amplifyframework:aws-auth-cognito:2.18.0")
+    implementation("com.amplifyframework:aws-auth-cognito:2.19.0")
     implementation("com.amplifyframework:aws-datastore:2.18.0")
     implementation("com.amplifyframework:core-kotlin:2.18.0")
 
