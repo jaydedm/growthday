@@ -4,6 +4,7 @@ import Amplify
 
 class CourseLesson: Searchable, Playable {
     var visibility: EntityVisibility
+    var id: String
     var slugId: String = ""
     var title: String
     var order: Int
@@ -15,6 +16,7 @@ class CourseLesson: Searchable, Playable {
     var playbackPercentage: Double?
 
     init(from entity: EntityWithoutChildren) {
+        self.id = entity.slugId
         self.slugId = entity.slugId
         self.title = entity.title
         self.description = entity.description
@@ -28,6 +30,7 @@ class CourseLesson: Searchable, Playable {
 
 
     init(from entity: CourseEntity, playbackPercentage: Double? = 0) {
+        self.id = entity.slugId
         self.slugId = entity.slugId
         self.title = entity.title
         self.description = entity.description

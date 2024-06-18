@@ -57,7 +57,7 @@ extension Playable {
         descriptionMetadataItem.extendedLanguageTag = "und"
         
 
-        // Playback Percentage Metadata
+        /// Playback Percentage Metadata
         let playbackPercentageMetadataItem = AVMutableMetadataItem()
         playbackPercentageMetadataItem.key = "playbackPercentage" as (NSCopying & NSObjectProtocol)?
         playbackPercentageMetadataItem.keySpace = .common

@@ -584,6 +584,17 @@
             {
               "type": "key",
               "properties": {
+                "name": "entitiesByEntityTypeAndPublishAt",
+                "queryField": "listEntityByEntityTypeAndPublishAt",
+                "fields": [
+                  "entityType",
+                  "publishAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
                 "name": "gsi-EntityRelations.entities",
                 "fields": [
                   "parentId"
@@ -1776,6 +1787,13 @@
         "RecentlyPlayed": {
           "name": "RecentlyPlayed",
           "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
             "lastPlayedAt": {
               "name": "lastPlayedAt",
               "isArray": false,
@@ -1808,6 +1826,16 @@
               },
               "isRequired": true,
               "attributes": []
+            },
+            "images": {
+              "name": "images",
+              "isArray": true,
+              "type": {
+                "nonModel": "EntityImage"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
             },
             "entityId": {
               "name": "entityId",
@@ -1850,6 +1878,8 @@
             {
               "type": "key",
               "properties": {
+                "name": "recentlyPlayedsByEntityId",
+                "queryField": "listRecentlyPlayedByEntityId",
                 "fields": [
                   "entityId"
                 ]
@@ -1887,8 +1917,8 @@
             }
           ],
           "primaryKeyInfo": {
-            "isCustomPrimaryKey": true,
-            "primaryKeyFieldName": "entityId",
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
             "sortKeyFieldNames": []
           }
         },
@@ -2510,6 +2540,77 @@
             }
           }
         },
+        "searchHitEntity": {
+          "name": "searchHitEntity",
+          "fields": {
+            "_index": {
+              "name": "_index",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "_id": {
+              "name": "_id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "_score": {
+              "name": "_score",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "_source": {
+              "name": "_source",
+              "isArray": false,
+              "type": {
+                "nonModel": "SearchHitEntity_source"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "searchResults": {
+          "name": "searchResults",
+          "fields": {
+            "took": {
+              "name": "took",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "total": {
+              "name": "total",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "hits": {
+              "name": "hits",
+              "isArray": true,
+              "type": {
+                "nonModel": "searchHitEntity"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "suggest": {
+              "name": "suggest",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
         "JournalImage": {
           "name": "JournalImage",
           "fields": {
@@ -2759,62 +2860,138 @@
               "attributes": []
             }
           }
+        },
+        "SearchHitEntity_source": {
+          "name": "SearchHitEntity_source",
+          "fields": {
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "images": {
+              "name": "images",
+              "isArray": true,
+              "type": {
+                "nonModel": "EntityImage"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "slugId": {
+              "name": "slugId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "visibility": {
+              "name": "visibility",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "rootSlugId": {
+              "name": "rootSlugId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "order": {
+              "name": "order",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "publishAt": {
+              "name": "publishAt",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": false,
+              "attributes": []
+            },
+            "validUntil": {
+              "name": "validUntil",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
         }
       },
       "queries": {
         "searchEntities": {
           "name": "searchEntities",
-          "isArray": true,
+          "isArray": false,
           "type": {
-            "model": "Entity"
+            "nonModel": "searchResults"
           },
-          "isRequired": true,
-          "isArrayNullable": false,
+          "isRequired": false,
           "arguments": {
             "query": {
               "name": "query",
               "isArray": false,
               "type": "String",
-              "isRequired": false
+              "isRequired": true
             },
-            "entityType": {
-              "name": "entityType",
-              "isArray": true,
-              "type": "String",
-              "isRequired": false,
-              "isArrayNullable": true
-            },
-            "fields": {
-              "name": "fields",
-              "isArray": true,
-              "type": "String",
-              "isRequired": false,
-              "isArrayNullable": true
-            },
-            "sortFields": {
-              "name": "sortFields",
-              "isArray": true,
-              "type": "String",
-              "isRequired": false,
-              "isArrayNullable": true
-            },
-            "sortDirections": {
-              "name": "sortDirections",
-              "isArray": true,
-              "type": "String",
-              "isRequired": false,
-              "isArrayNullable": true
-            },
-            "from": {
-              "name": "from",
+            "pageSize": {
+              "name": "pageSize",
               "isArray": false,
               "type": "Int",
               "isRequired": false
             },
-            "size": {
-              "name": "size",
+            "pageStart": {
+              "name": "pageStart",
               "isArray": false,
               "type": "Int",
+              "isRequired": false
+            },
+            "enableSuggestions": {
+              "name": "enableSuggestions",
+              "isArray": false,
+              "type": "Boolean",
               "isRequired": false
             }
           }
@@ -2985,10 +3162,6 @@
         }
       }
     }
-  },
-  "storage": {
-    "aws_region": "us-east-1",
-    "bucket_name": "amplify-d9hho3eated2o-mai-mainopensearchbackupbuck-kirvktsvncng"
   },
   "version": "1"
 }

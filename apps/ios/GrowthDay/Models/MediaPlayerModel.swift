@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 import AVKit
 
 @Observable class MediaPlayerModel {
@@ -11,6 +12,7 @@ import AVKit
     var currentItemObservation: NSKeyValueObservation?
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
+    var progress = Progress()
     
     init() {
         addCurrentItemObserver()
@@ -106,6 +108,7 @@ import AVKit
         return CMTime(seconds: 0, preferredTimescale: 600)
     }
     
+    /// Listen to `currentItem` status changes. Responsible for seeking to last progress on `currentItem` before playing.
     private func addCurrentItemStatusObserver() {
         self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {[weak self] player, status in
             if player.currentItem?.status == .readyToPlay,
@@ -122,21 +125,35 @@ import AVKit
         }
     }
     
+    /// Update the `currentItem` when it changes in the player
     private func addCurrentItemObserver() {
         self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {[weak self] item, change in
             if let newItem = change.newValue as? AVPlayerItem {
                 self?.currentItem = CurrentItem(playerItem: newItem)
+                Task { await self?.progress.create(newItem)}
             }
         }
     }
     
+    /// Callback fired each second while player is playing.
+    /// Used to update the current time in the `MediaPlayerView`
+    /// Used to update progress every 15 seconds
     private func addPlaybackIntervalObserver() {
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             withAnimation {
+                /// Update Current Position for UI
                 guard let currentItemDuration = self.AVPlayerInstance.currentItem?.duration else { return }
                 if currentItemDuration.seconds.isFinite { self.currentItem?.duration = currentItemDuration.seconds }
                 self.currentPosition = formatTime(seconds: time.seconds)
+                
+                /// Update progress every 15 seconds
+                guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
+                guard let duration = self.currentItem?.duration else { return }
+                
+                Task {
+                    await self.progress.update((time.seconds / duration) * 100)
+                }
             }
         }
     }

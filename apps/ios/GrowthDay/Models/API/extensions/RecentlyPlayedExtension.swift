@@ -13,6 +13,25 @@ extension RecentlyPlayed: Searchable {
             return URL(string: url)
         } else { return nil }
     }
+    
+    /// Initializer for Entities, used by the `Progress` class to perform mutations
+    init(from entity: EntityWithoutChildren) {
+        self.lastPlayedAt = Temporal.DateTime.now()
+        self.playbackPercentage = 0
+        self.children = nil
+        self.images = nil
+        self.id = UUID().uuidString
+        self.owner = nil
+        
+        switch entity.entityType {
+        case .courseLesson:
+            self.entityId = entity.rootSlugId ?? ""
+            self.entityType = .course
+        default:
+            self.entityId = entity.slugId
+            self.entityType = entity.entityType
+        }
+    }
 
     func action(context: SearchContext) async {
         guard let player = context.player else { return }

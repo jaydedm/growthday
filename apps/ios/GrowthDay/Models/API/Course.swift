@@ -3,6 +3,7 @@ import AVFoundation
 import Amplify
 
 struct Course: Searchable, Playable {
+    var id: String { slugId }
     var visibility: EntityVisibility
     var order: Int
     var rootSlugId: String?
@@ -60,8 +61,8 @@ struct Course: Searchable, Playable {
         self.assets = entity.assets
         self.order = entity.order
     }
-
-    var AVPlayerItems: [AVPlayerItem?] {
+    
+    var lessons: [CourseLesson] {
         guard entityType == .course else { return [] }
         guard let children else { return [] }
         var lessons: [CourseLesson] = []
@@ -85,8 +86,11 @@ struct Course: Searchable, Playable {
                 print("default: \(child) \(child.entityType)")
             }
         }
+        
+        return lessons.sorted(by: { $0.order < $1.order })
+    }
 
-        lessons.sort { $0.order < $1.order }
+    var AVPlayerItems: [AVPlayerItem?] {
         if let recentlyPlayedLessons = recentlyPlayedLessons, !recentlyPlayedLessons.isEmpty {
 
             // Find the most recent lesson

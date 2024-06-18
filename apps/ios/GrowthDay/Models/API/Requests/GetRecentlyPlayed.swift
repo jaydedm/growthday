@@ -3,27 +3,28 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func getRecentlyPlayed() async -> GraphQLRequest<Items<RecentlyPlayed>> {
+    static func getRecentlyPlayed(entityId: String) async -> GraphQLRequest<Items<RecentlyPlayed>> {
         let user = await AuthSessionModel.getCurrentUser()
         var recentlyPlayedDocument: String {
           """
-            query MyQuery($owner: String!) {
-              listRecentlyPlayedByOwnerAndLastPlayedAt(owner: $owner, sortDirection: DESC) {
+            query MyQuery2($entityId: ID!) {
+              listRecentlyPlayedByEntityId(entityId: $entityId) {
                 items {
                   id
-                  owner
-                  entityId
                   entityType
-                  lastPlayedAt
-                  playbackPercentage
-                  images {
-                    imageType
-                    url
-                  }
+                  updatedAt
+                  entityId
                   children {
                     entityId
                     lastPlayedAt
                     playbackPercentage
+                  }
+                  owner
+                  playbackPercentage
+                  lastPlayedAt
+                  images {
+                    imageType
+                    url
                   }
                 }
               }
@@ -33,9 +34,9 @@ extension GraphQLRequest {
         
         return GraphQLRequest<Items<RecentlyPlayed>>(
             document: recentlyPlayedDocument,
-            variables: ["owner": user?.userId as Any],
+            variables: ["entityId": entityId, "owner": "\(user?.userId ?? "")::\(user?.userId ?? "")" as Any],
             responseType: Items<RecentlyPlayed>.self,
-            decodePath: "listRecentlyPlayedByOwnerAndLastPlayedAt",
+            decodePath: "listRecentlyPlayedByEntityId",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }

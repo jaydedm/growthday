@@ -3,6 +3,7 @@ import AVFoundation
 import Amplify
 
 struct Replay: Searchable, Playable {
+    var id: String { slugId }
     var visibility: EntityVisibility
     var slugId: String = ""
     var title: String
