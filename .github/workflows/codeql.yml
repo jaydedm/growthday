@@ -81,12 +81,6 @@ jobs:
       if: matrix.language == 'java-kotlin'
       run: apps/android/gradlew -p apps/android build 
 
-    - name: Update iOS Deployment Target
-      if: matrix.language == 'swift'
-      run: |
-        plutil -replace IPHONEOS_DEPLOYMENT_TARGET -string "17.0" apps/ios/GrowthDay.xcodeproj/project.pbxproj
-
-
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3
       with:
