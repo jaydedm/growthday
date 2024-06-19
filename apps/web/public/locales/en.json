@@ -679,6 +679,11 @@
     "trial-cta": "New to GrowthDay? <0>Start your free trial</0>"
   },
   "sign-up": {
+    "aria": {
+      "log-in": "Log in",
+      "privacy-policy": "privacy policy",
+      "terms-of-use": "terms of use"
+    },
     "email-placeholder": "Email Address",
     "facebook-sign-up-button": "Continue With Facebook",
     "google-sign-up-button": "Continue With Google",

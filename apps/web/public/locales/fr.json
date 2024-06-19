@@ -680,12 +680,19 @@
     "trial-cta": "Vous êtes nouveau à GrowthDay? <0>Commencez votre essai gratuit</0>"
   },
   "sign-up": {
+    "aria": {
+      "log-in": "Connectez-vous",
+      "privacy-policy": "politique de confidentialité",
+      "terms-of-use": "conditions d'utilisation"
+    },
+    "email": "",
     "email-placeholder": "Adresse e-mail",
     "facebook-sign-up-button": "Continuez avec Facebook",
     "google-sign-up-button": "Continuez avec Google",
     "h1": "Quel est ton e-mail",
     "login-cta": "Vous avez déjà un compte? <0>Connectez-vous</0>",
     "or": "Ou",
+    "password": "",
     "password-placeholder": "Mot de passe",
     "sign-up-button": "INSCRIVEZ-VOUS",
     "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."

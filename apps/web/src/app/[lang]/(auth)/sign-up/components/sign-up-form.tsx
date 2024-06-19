@@ -167,7 +167,12 @@ export function SignUpForm() {
         <Typography color="text.secondary" variant="body2">
           <Trans id="sign-up.login-cta">
             Already have an account?{' '}
-            <Link color="text.secondary" underline="always" href="/sign-in">
+            <Link
+              color="text.secondary"
+              underline="always"
+              href="/sign-in"
+              aria-label={i18n.t('sign-up.aria.log-in')}
+            >
               Log in
             </Link>
           </Trans>
@@ -183,6 +188,8 @@ export function SignUpForm() {
               type="email"
               placeholder={i18n.t('sign-up.email-placeholder')}
               margin="normal"
+              aria-label={i18n.t('sign-up.email-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
@@ -196,6 +203,8 @@ export function SignUpForm() {
               name="password"
               placeholder={i18n.t('sign-up.password-placeholder')}
               margin="normal"
+              aria-label={i18n.t('sign-up.password-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
@@ -215,6 +224,7 @@ export function SignUpForm() {
                   color="text.secondary"
                   underline="always"
                   href="https://growthday.com/terms"
+                  aria-label={i18n.t('sign-up.aria.terms-of-use')}
                 >
                   terms of use
                 </Link>{' '}
@@ -223,6 +233,7 @@ export function SignUpForm() {
                   color="text.secondary"
                   underline="always"
                   href="https://growthday.com/privacy"
+                  aria-label={i18n.t('sign-up.aria.privacy-policy')}
                 >
                   privacy policy
                 </Link>
@@ -237,10 +248,10 @@ export function SignUpForm() {
             type="submit"
             size="large"
             fullWidth
+            aria-label={i18n.t('sign-up.sign-up-button')}
           >
             <Trans id="sign-up.sign-up-button">Sign Up</Trans>
           </LoadingButton>
-
           {(isGoogleAuthEnabled || isFacebookAuthEnabled) && (
             <Stack direction="row" spacing={1} my={3}>
               <Box py={1.25} flex={1}>
@@ -254,7 +265,6 @@ export function SignUpForm() {
               </Box>
             </Stack>
           )}
-
           {isGoogleAuthEnabled && (
             <Button
               data-testid="google-sign-up-button"
@@ -268,6 +278,7 @@ export function SignUpForm() {
                 color: 'text.primary',
               }}
               onClick={handleSignUpWithGoogle}
+              aria-label={i18n.t('sign-up.google-sign-up-button')}
             >
               <Trans id="sign-up.google-sign-up-button">
                 Continue With Google
@@ -288,6 +299,7 @@ export function SignUpForm() {
                 color: 'text.primary',
               }}
               onClick={handleSignUpWithFacebook}
+              aria-label={i18n.t('sign-up.facebook-sign-up-button')}
             >
               <Trans id="sign-up.facebook-sign-up-button">
                 Continue With Facebook
