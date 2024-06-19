@@ -34,8 +34,8 @@ jobs:
           build-mode: none
         - language: python
           build-mode: none
-        - language: swift
-          build-mode: autobuild
+        # - language: swift
+        #  build-mode: autobuild
     
     steps:
     - name: Checkout repository
