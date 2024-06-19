@@ -67,6 +67,7 @@ jobs:
         if: ${{inputs.build-backend == 'true'}}
         env:
             APP_URL: ${{vars.APP_URL}}
+            APP_SCHEME: ${{vars.APP_SCHEME}}
         run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
       - name: Deploy Frontend Resources
         run: |

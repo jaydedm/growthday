@@ -1,47 +1,56 @@
-import { defineAuth, secret } from "@aws-amplify/backend";
-import { postAuthentication } from "../functions/auth/post-authentication/resource";
-import { preSignUp } from "../functions/auth/pre-signup/resource";
-import { getResourceName } from "../utils/get-resource-name";
-import { updateCognitoUserHandler } from "../functions/mutations/update-cognito-user/resource";
+import { defineAuth, secret } from '@aws-amplify/backend';
+import { postAuthentication } from '../functions/auth/post-authentication/resource';
+import { preSignUp } from '../functions/auth/pre-signup/resource';
+import { getResourceName } from '../utils/get-resource-name';
+import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
 
-const { APP_URL = "http://localhost:3000" } = process.env;
+const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
+  process.env;
 
 /**
  * Define and configure your auth resource
  * @see https://docs.amplify.aws/gen2/build-a-backend/auth
  */
 export const auth = defineAuth({
-  name: getResourceName("Auth"),
+  name: getResourceName('Auth'),
   loginWith: {
     email: true,
     externalProviders: {
       google: {
-        clientId: secret("GOOGLE_CLIENT_ID"),
-        clientSecret: secret("GOOGLE_CLIENT_SECRET"),
-        scopes: ["openid", "email", "profile"],
+        clientId: secret('GOOGLE_CLIENT_ID'),
+        clientSecret: secret('GOOGLE_CLIENT_SECRET'),
+        scopes: ['openid', 'email', 'profile'],
         attributeMapping: {
-          email: "email",
-          familyName: "family_name",
-          givenName: "given_name",
-          fullname: "name",
-          profilePicture: "picture"
+          email: 'email',
+          familyName: 'family_name',
+          givenName: 'given_name',
+          fullname: 'name',
+          profilePicture: 'picture'
         }
       },
       facebook: {
-        clientId: secret("FACEBOOK_CLIENT_ID"),
-        clientSecret: secret("FACEBOOK_CLIENT_SECRET"),
-        scopes: ["email", "public_profile"],
+        clientId: secret('FACEBOOK_CLIENT_ID'),
+        clientSecret: secret('FACEBOOK_CLIENT_SECRET'),
+        scopes: ['email', 'public_profile'],
         attributeMapping: {
-          email: "email",
-          familyName: "last_name",
-          givenName: "first_name",
-          fullname: "name",
-          profilePicture: "picture"
+          email: 'email',
+          familyName: 'last_name',
+          givenName: 'first_name',
+          fullname: 'name',
+          profilePicture: 'picture'
         }
       },
-      callbackUrls: ["growthday-elrond://callback", `${APP_URL}/sign-in/callback`],
-      logoutUrls: ["growthday-elrond://sign-out", `${APP_URL}/sign-out`],
-      scopes: ["EMAIL", "PHONE", "PROFILE", "COGNITO_ADMIN", "OPENID"]
+      callbackUrls: [
+        ...APP_SCHEME.split(',').map((scheme) => `${scheme.trim()}://callback`),
+        ...APP_URL.split(',').map(
+          (domain) => `${domain.trim()}/sign-in/callback`
+        )
+      ],
+      logoutUrls: [
+        ...APP_SCHEME.split(',').map((scheme) => `${scheme.trim()}://sign-out`),
+        ...APP_URL.split(',').map((domain) => `${domain.trim()}/sign-out`)
+      ],
+      scopes: ['EMAIL', 'PHONE', 'PROFILE', 'COGNITO_ADMIN', 'OPENID']
     }
   },
   userAttributes: {
@@ -82,7 +91,7 @@ export const auth = defineAuth({
       required: false
     }
   },
-  groups: ["admin", "content"],
+  groups: ['admin', 'content'],
   triggers: {
     preSignUp,
     postAuthentication
@@ -90,8 +99,8 @@ export const auth = defineAuth({
   access: (allow) => [
     allow
       .resource(updateCognitoUserHandler)
-      .to(["updateUserAttributes", "managePasswordRecovery"]),
-    allow.resource(preSignUp).to(["manageUsers", "managePasswordRecovery"]),
-    allow.resource(postAuthentication).to(["updateUserAttributes"])
+      .to(['updateUserAttributes', 'managePasswordRecovery']),
+    allow.resource(preSignUp).to(['manageUsers', 'managePasswordRecovery']),
+    allow.resource(postAuthentication).to(['updateUserAttributes'])
   ]
 });
