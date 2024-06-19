@@ -138,6 +138,10 @@
     "tabNotes": "Remarques",
     "tabUnlike": "Contrairement à"
   },
+  "imageUpload": {
+    "error": "Échec du chargement",
+    "retry": "Réessayez"
+  },
   "journal": {
     "action": {
       "delete": "Supprimer",

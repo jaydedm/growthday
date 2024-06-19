@@ -11,6 +11,7 @@ import {
 import { StrapiDataSync } from "./strapi-data-sync/resource";
 import { createOpenSearchResources } from "./createOpenSearchResources";
 import { createSocialProofStreamingResources } from "./functions/dynamodb/social-proof/create-social-proof-streaming-resources";
+import { storage } from "./storage/resource";
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -19,7 +20,8 @@ const backend = defineBackend({
   auth,
   data,
   dataSyncSqsHandler,
-  preSignUp
+  preSignUp,
+  storage
 });
 
 export type Backend = typeof backend;

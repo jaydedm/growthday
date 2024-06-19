@@ -137,6 +137,10 @@
     "tabNotes": "Notes",
     "tabUnlike": "Unlike"
   },
+  "imageUpload": {
+    "error": "Upload Failed",
+    "retry": "Retry"
+  },
   "journal": {
     "action": {
       "delete": "Delete",

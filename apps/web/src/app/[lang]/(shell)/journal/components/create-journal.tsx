@@ -1,6 +1,6 @@
 'use client';
 
-import { JournalType } from '@/__generated__/API';
+import { JournalImageInput, JournalType } from '@/__generated__/API';
 import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -22,6 +22,7 @@ import {
   journalPrompts,
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
+import { ImageUploadList } from '@/components/image-upload-list';
 
 export const StyledTab = styled(Tab)(
   ({ theme: { palette, shape, shadows, overlays, spacing } }) => ({
@@ -68,6 +69,10 @@ export function CreateJournal() {
   const [customPrompts, setCustomPrompts] = useLocalStorage<
     MessageDescriptor[]
   >('create-new-journal-custom-prompts', []);
+  const [images, setImages] = useLocalStorage<JournalImageInput[]>(
+    'create-new-journal-images',
+    []
+  );
   const { isPending, mutateAsync } = useCreateJournal();
 
   const isEmptyResponse = useMemo(
@@ -128,15 +133,19 @@ export function CreateJournal() {
       journalType,
       responses,
       customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
+      images,
     });
+    setImages([]);
     resetResponses(journalType);
   }, [
-    customPrompts,
-    i18n,
-    journalType,
     mutateAsync,
-    resetResponses,
+    journalType,
     responses,
+    customPrompts,
+    images,
+    setImages,
+    resetResponses,
+    i18n,
   ]);
 
   const handleChange = useDebounceCallback(
@@ -202,6 +211,11 @@ export function CreateJournal() {
               </Stack>
             );
           })}
+          <ImageUploadList
+            feature="journal"
+            value={images}
+            onChange={setImages}
+          />
           <Stack justifyContent="flex-end">
             <LoadingButton
               disabled={isEmptyResponse}

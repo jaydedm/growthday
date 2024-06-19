@@ -1,5 +1,7 @@
 'use client';
 
+import { JournalImageInput } from '@/__generated__/API';
+import compact from 'lodash-es/compact';
 import { useUpdateJournal } from '../api/update';
 import { JournalItem } from '../api/types';
 import { Trans } from '@lingui/macro';
@@ -15,6 +17,7 @@ import {
   journalPrompts,
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
+import { ImageUploadList } from '@/components/image-upload-list';
 
 type UpdateJournalProps = {
   journal: JournalItem;
@@ -34,6 +37,9 @@ export function UpdateJournal({
   const { i18n } = useLingui();
   const [responses, setResponses] = useState<string[]>(
     (journal.responses?.slice() ?? []) as string[]
+  );
+  const [images, setImages] = useState<JournalImageInput[]>(
+    compact(journal.images)
   );
 
   const { isPending, mutateAsync } = useUpdateJournal();
@@ -64,10 +70,11 @@ export function UpdateJournal({
     await mutateAsync({
       id,
       responses,
+      images,
     });
     onFinish?.();
     onCancelOrFinish?.();
-  }, [id, mutateAsync, onCancelOrFinish, onFinish, responses]);
+  }, [id, images, mutateAsync, onCancelOrFinish, onFinish, responses]);
 
   const handleCancel = async () => {
     onCancel?.();
@@ -101,6 +108,7 @@ export function UpdateJournal({
           />
         </Stack>
       ))}
+      <ImageUploadList feature="journal" value={images} onChange={setImages} />
       <Stack justifyContent="flex-end">
         <Button
           disabled={isEmptyResponse || isPending}

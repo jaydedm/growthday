@@ -138,6 +138,10 @@
     "tabNotes": "Notas",
     "tabUnlike": "A diferencia"
   },
+  "imageUpload": {
+    "error": "No se pudo cargar",
+    "retry": "Reintentar"
+  },
   "journal": {
     "action": {
       "delete": "Borrar",

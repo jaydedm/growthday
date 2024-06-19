@@ -1,4 +1,5 @@
 import Stack from '@mui/material/Stack';
+import compact from 'lodash-es/compact';
 import {
   journalPromptQuestions,
   journalPrompts,
@@ -8,6 +9,7 @@ import { useMemo } from 'react';
 import { JournalItem } from '../api/types';
 import { Markdown } from '@/components/markdown';
 import Typography from '@mui/material/Typography';
+import { ImageUploadList } from '@/components/image-upload-list';
 
 export type RenderJournalProps = {
   journal: JournalItem;
@@ -34,16 +36,21 @@ export function RenderJournal({ journal }: RenderJournalProps) {
     [i18n, customPrompts, prompt]
   );
 
-  return responses?.map((response, index) =>
-    response ? (
-      <Stack key={index} direction="column">
-        {questions[index] && (
-          <Typography variant="body2" fontWeight={600} gutterBottom>
-            {questions[index]}
-          </Typography>
-        )}
-        <Markdown>{response}</Markdown>
-      </Stack>
-    ) : null
+  return (
+    <Stack direction="column" spacing={3}>
+      {responses?.map((response, index) =>
+        response ? (
+          <Stack key={index} direction="column">
+            {questions[index] && (
+              <Typography variant="body2" fontWeight={600} gutterBottom>
+                {questions[index]}
+              </Typography>
+            )}
+            <Markdown>{response}</Markdown>
+          </Stack>
+        ) : null
+      )}
+      <ImageUploadList feature="journal" value={compact(journal.images)} />
+    </Stack>
   );
 }
