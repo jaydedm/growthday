@@ -102,6 +102,13 @@
     "title": "Feedback"
   },
   "forgot-password": {
+    "aria": {
+      "back-to-sign-in": "Back to sign in",
+      "change-email": "Change email",
+      "contact-support": "Contact support",
+      "send-code": "Send verification code",
+      "submit": "Submit verification code and reset password"
+    },
     "code-placeholder": "6-digit code",
     "confirm-password-placeholder": "Confirm password",
     "email-placeholder": "Email Address",

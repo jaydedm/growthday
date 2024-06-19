@@ -85,6 +85,8 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
             type="email"
             placeholder={i18n.t('forgot-password.email-placeholder')}
             margin="normal"
+            aria-label={i18n.t('forgot-password.email-placeholder')}
+            required
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',
@@ -100,6 +102,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               type="submit"
               size="large"
               fullWidth
+              aria-label={i18n.t('forgot-password.aria.send-code')}
             >
               <Trans id="forgot-password.send-code-button">Next</Trans>
             </LoadingButton>
@@ -117,6 +120,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
                   type: 'BUTTON',
                 });
               }}
+              aria-label={i18n.t('forgot-password.aria.back-to-sign-in')}
             >
               <Trans id="forgot-password.forgot-password-back-button">
                 Back

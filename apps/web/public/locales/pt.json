@@ -103,6 +103,13 @@
     "title": "Feedback"
   },
   "forgot-password": {
+    "aria": {
+      "back-to-sign-in": "Voltar para fazer login",
+      "change-email": "Alterar e-mail",
+      "contact-support": "Contate o suporte",
+      "send-code": "Enviar código de verificação",
+      "submit": "Envie o código de verificação e redefina a senha"
+    },
     "code-placeholder": "código de 6 dígitos",
     "confirm-password-placeholder": "Confirmar palavra-passe",
     "email-placeholder": "Endereço de correio electrónico",

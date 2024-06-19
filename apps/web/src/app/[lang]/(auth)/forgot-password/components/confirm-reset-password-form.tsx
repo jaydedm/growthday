@@ -129,7 +129,7 @@ export function ConfirmResetPasswordForm({
         <Typography color="text.secondary" variant="body2">
           <Trans id="forgot-password.enter-code-text">
             Check {email} for a verification code.{' '}
-            <Link color="text.secondary" underline="always" onClick={onReset}>
+            <Link color="text.secondary" underline="always" onClick={onReset} aria-label={i18n.t('forgot-password.aria.change-email')}>
               Change
             </Link>
           </Trans>
@@ -148,6 +148,8 @@ export function ConfirmResetPasswordForm({
               name="confirmationCode"
               inputProps={{ maxlength: 6 }}
               placeholder={i18n.t('forgot-password.code-placeholder')}
+              aria-label={i18n.t('forgot-password.code-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'code-input',
@@ -162,6 +164,7 @@ export function ConfirmResetPasswordForm({
               color="text.secondary"
               underline="always"
               onClick={handleResendCode}
+              aria-label={i18n.t('forgot-password.resend-code-button')}
             >
               <Trans id="forgot-password.resend-code-button">Resend code</Trans>
             </Link>
@@ -172,6 +175,8 @@ export function ConfirmResetPasswordForm({
               data-testid="new-password-input"
               placeholder={i18n.t('forgot-password.new-password-placeholder')}
               name="newPassword"
+              aria-label={i18n.t('forgot-password.new-password-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'new-password-input',
@@ -183,10 +188,10 @@ export function ConfirmResetPasswordForm({
             <PasswordElement
               id="confirm-password-input"
               data-testid="confirm-password-input"
-              placeholder={i18n.t(
-                'forgot-password.confirm-password-placeholder'
-              )}
+              placeholder={i18n.t('forgot-password.confirm-password-placeholder')}
               name="confirmNewPassword"
+              aria-label={i18n.t('forgot-password.confirm-password-placeholder')}
+              required
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'confirm-password-input',
@@ -202,6 +207,7 @@ export function ConfirmResetPasswordForm({
             type="submit"
             size="large"
             fullWidth
+            aria-label={i18n.t('forgot-password.aria.submit')}
           >
             <Trans id="forgot-password.submit-code-button">Submit</Trans>
           </LoadingButton>
@@ -212,7 +218,7 @@ export function ConfirmResetPasswordForm({
           It&apos;s also possible that the email may arrive in your spam folder.
           If you still are having problems accessing your account please reach
           out to{' '}
-          <Link href="mailto:support@growthday.com">
+          <Link href="mailto:support@growthday.com" aria-label={i18n.t('forgot-password.aria.contact-support')}>
             support@growthday.com.
           </Link>
         </Trans>

@@ -103,6 +103,13 @@
     "title": "Retroalimentación"
   },
   "forgot-password": {
+    "aria": {
+      "back-to-sign-in": "Volver a iniciar sesión",
+      "change-email": "Cambiar correo electrónico",
+      "contact-support": "Contactar con el soporte",
+      "send-code": "Enviar código de verificación",
+      "submit": "Enviar el código de verificación y restablecer la contraseña"
+    },
     "code-placeholder": "Código de 6 dígitos",
     "confirm-password-placeholder": "Confirmar contraseña",
     "email-placeholder": "Dirección de correo electrónico",
