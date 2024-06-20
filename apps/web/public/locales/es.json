@@ -52,6 +52,11 @@
     "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
     "emptyStateTitle": "No se ha encontrado ningún curso"
   },
+  "drawer-layout": {
+    "aria": {
+      "toggle-drawer": "Cajón de palanca"
+    }
+  },
   "editor": {
     "admonitions": {
       "caution": "Precaución",

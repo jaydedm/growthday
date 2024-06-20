@@ -52,6 +52,11 @@
     "emptyStateSubtitle": "Parcourez nos sujets et cours les plus populaires ci-dessous",
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
+  "drawer-layout": {
+    "aria": {
+      "toggle-drawer": "Tiroir à bascule"
+    }
+  },
   "editor": {
     "admonitions": {
       "caution": "Attention",

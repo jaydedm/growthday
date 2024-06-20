@@ -1,5 +1,6 @@
 'use client';
 
+import { useLingui } from '@lingui/react';
 import { DrawerProps, Hidden, ModalProps } from '@mui/material';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
@@ -129,6 +130,7 @@ export function DrawerLayout({
   ...props
 }: DrawerLayoutProps) {
   const [open, setOpen] = useControlledState(props.open ?? false);
+  const { i18n } = useLingui();
 
   const toggleDrawer = () => {
     setOpen((state) => !state);
@@ -162,6 +164,7 @@ export function DrawerLayout({
           color="primary"
           size="small"
           onClick={toggleDrawer}
+          aria-label={i18n.t('drawer-layout.aria.toggle-drawer')}
         >
           <StyledChevronLeftIcon open={open} anchor={anchor} />
         </StyledIconButton>

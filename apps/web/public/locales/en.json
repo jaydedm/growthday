@@ -52,6 +52,11 @@
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No courses found"
   },
+  "drawer-layout": {
+    "aria": {
+      "toggle-drawer": "Toggle drawer"
+    }
+  },
   "editor": {
     "admonitions": {
       "caution": "Caution",

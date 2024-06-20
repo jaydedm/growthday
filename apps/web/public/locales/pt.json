@@ -52,6 +52,11 @@
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados cursos"
   },
+  "drawer-layout": {
+    "aria": {
+      "toggle-drawer": "Alternar gaveta"
+    }
+  },
   "editor": {
     "admonitions": {
       "caution": "Cuidado",
