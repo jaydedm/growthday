@@ -20,6 +20,31 @@
       "require_uppercase": true,
       "require_symbols": true
     },
+    "oauth": {
+      "identity_providers": [
+        "GOOGLE",
+        "FACEBOOK"
+      ],
+      "redirect_sign_in_uri": [
+        "growthday-elrond://callback",
+        "https://main.d1okir3iopxxtu.amplifyapp.com/sign-in/callback",
+        "http://localhost:3000/sign-in/callback"
+      ],
+      "redirect_sign_out_uri": [
+        "growthday-elrond://sign-out",
+        "https://main.d1okir3iopxxtu.amplifyapp.com/sign-out",
+        "http://localhost:3000/sign-out"
+      ],
+      "response_type": "code",
+      "scopes": [
+        "email",
+        "phone",
+        "profile",
+        "aws.cognito.signin.user.admin",
+        "openid"
+      ],
+      "domain": "c1fba8a61cda3ddd921b.auth.us-east-1.amazoncognito.com"
+    },
     "unauthenticated_identities_enabled": true
   },
   "data": {
@@ -777,6 +802,13 @@
               "isArray": false,
               "type": "ID",
               "isRequired": true,
+              "attributes": []
+            },
+            "version": {
+              "name": "version",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
               "attributes": []
             },
             "likesCount": {
@@ -2003,10 +2035,11 @@
             {
               "type": "key",
               "properties": {
-                "name": "entityLikesByEntityId",
-                "queryField": "listEntityLikeByEntityId",
+                "name": "entityLikesByEntityIdAndUserProfileId",
+                "queryField": "listEntityLikeByEntityIdAndUserProfileId",
                 "fields": [
-                  "entityId"
+                  "entityId",
+                  "userProfileId"
                 ]
               }
             },
@@ -2025,6 +2058,12 @@
               "properties": {
                 "rules": [
                   {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
                     "allow": "public",
                     "provider": "iam",
                     "operations": [
@@ -2034,12 +2073,6 @@
                   {
                     "allow": "public",
                     "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "private",
                     "operations": [
                       "read"
                     ]
@@ -3162,6 +3195,10 @@
         }
       }
     }
+  },
+  "storage": {
+    "aws_region": "us-east-1",
+    "bucket_name": "amplify-d9hho3eated2o-mai-usercontentbucket9b51065-wb130z0y9tya"
   },
   "version": "1"
 }

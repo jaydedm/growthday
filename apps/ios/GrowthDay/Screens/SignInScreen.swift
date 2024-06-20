@@ -17,8 +17,7 @@ struct SignInScreen: View {
         
         VStack(alignment: .leading) {
             LoginForm()
-            TextDivider(text: "Or")
-            SocialButtons()
+            SocialSignInButtons()
         }
         .padding([.leading, .trailing], 24)
         .navigationBarBackButtonHidden(true)
@@ -146,71 +145,6 @@ struct LoginForm: View {
     }
 }
 
-struct TextDivider: View {
-    var text: String
-    
-    var body: some View {
-        HStack {
-            Spacer()
-            VStack {
-                Divider()
-            }
-            Spacer()
-                .frame(width: 10)
-            Text(text)
-                .foregroundColor(.gray)
-                .font(.body)
-            Spacer()
-                .frame(width: 10)
-            VStack {
-                Divider()
-            }
-            Spacer()
-        }
-        .frame(maxWidth: .infinity)
-        .padding()
-    }
-}
-
-struct SocialButtons: View {
-    func handleGoogle() {
-        Analytics.track(event: Click(
-            id: Identifiers.Screens.SignIn.googleSignInButton,
-            type: .button,
-            name: "Continue with Google"
-        ))
-    }
-    
-    func handleFacebook() {
-        Analytics.track(event: Click(
-            id: Identifiers.Screens.SignIn.facebookSignInButton,
-            type: .button,
-            name: "Continue with Facebook"
-        ))
-    }
-    
-    var body: some View {
-        Button(action: handleGoogle) {
-            HStack {
-                SwiftUI.Image("GoogleLogo")
-                    .frame(width: 20, height: 20)
-                    .padding(.trailing, 12)
-                Text("Continue With Google")
-            }
-        }
-        .buttonStyle(.secondary)
-        
-        Button(action: handleFacebook) {
-            HStack {
-                SwiftUI.Image("FacebookLogo")
-                    .frame(width: 20, height: 20)
-                    .padding(.trailing, 12)
-                Text("Continue With Facebook")
-            }
-        }
-        .buttonStyle(.secondary)
-    }
-}
 
 
 #Preview {

@@ -190,6 +190,9 @@
 		52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CC2BC032650000BC4D /* SearchCard.swift */; };
 		52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CE2BC032A20000BC4D /* SearchForm.swift */; };
 		52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58D02BC034480000BC4D /* SearchResults.swift */; };
+		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
+		7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */; };
+		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
 		F9CC598A2BBF418800A98343 /* GrowthDayE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9CC59892BBF418800A98343 /* GrowthDayE2ETests.swift */; };
 		F9CC59922BBF466600A98343 /* TestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10D12B66F91F002403B2 /* TestUtils.swift */; };
@@ -409,6 +412,9 @@
 		52FC58CC2BC032650000BC4D /* SearchCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCard.swift; sourceTree = "<group>"; };
 		52FC58CE2BC032A20000BC4D /* SearchForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchForm.swift; sourceTree = "<group>"; };
 		52FC58D02BC034480000BC4D /* SearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResults.swift; sourceTree = "<group>"; };
+		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
+		7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplifyConfiguration.swift; sourceTree = "<group>"; };
+		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9CC59892BBF418800A98343 /* GrowthDayE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayE2ETests.swift; sourceTree = "<group>"; };
@@ -656,6 +662,7 @@
 				5229A6902B3B35DF005FE8B4 /* Assets.xcassets */,
 				5229A6922B3B35DF005FE8B4 /* GrowthDay.entitlements */,
 				C0206F952BB64129000B987F /* LaunchScreen.storyboard */,
+				7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */,
 			);
 			path = GrowthDay;
 			sourceTree = "<group>";
@@ -763,6 +770,8 @@
 				52FC58D02BC034480000BC4D /* SearchResults.swift */,
 				52767D5C2BBF46E400E04C96 /* LearnShelf.swift */,
 				52767D5E2BBF49EF00E04C96 /* LearnCard.swift */,
+				7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */,
+				7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1061,6 +1070,7 @@
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
 				52A94F452C2063EC00ADDB13 /* Journal+Schema.swift in Sources */,
 				52A94F482C2063EC00ADDB13 /* EntityRelations.swift in Sources */,
+				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				52A94F542C2063EC00ADDB13 /* EntityShareContent.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
@@ -1168,6 +1178,7 @@
 				52A94F4E2C2063EC00ADDB13 /* MonthlyLifescore+Schema.swift in Sources */,
 				52A94F642C2063EC00ADDB13 /* PlaybackMediaResponse.swift in Sources */,
 				52A94F432C2063EC00ADDB13 /* UserProfile.swift in Sources */,
+				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				52A94F632C2063EC00ADDB13 /* EntityLike+Schema.swift in Sources */,
 				52A94F342C2063EC00ADDB13 /* Journal.swift in Sources */,
@@ -1193,6 +1204,7 @@
 				52A94F292C2063EC00ADDB13 /* SocialProof.swift in Sources */,
 				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
 				52A94F3D2C2063EC00ADDB13 /* searchHitEntity+Schema.swift in Sources */,
 				52A94F2D2C2063EC00ADDB13 /* Entity.swift in Sources */,

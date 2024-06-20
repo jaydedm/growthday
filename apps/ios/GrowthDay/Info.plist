@@ -14,5 +14,14 @@
 		<string>Inter-ExtraBold.ttf</string>
 		<string>Inter-Black.ttf</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+       <array>
+           <dict>
+               <key>CFBundleURLSchemes</key>
+               <array>
+                   <string>growthday-elrond</string>
+               </array>
+           </dict>
+       </array>
 </dict>
 </plist>
