@@ -46,7 +46,10 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     suspend fun signIn(email: String, password: String): AuthException? {
         var error: AuthException? = null
         try {
-            val signInResult = auth.signIn(email, password)
+            val options = AWSCognitoAuthSignInOptions.builder()
+                .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+                .build()
+            val signInResult = auth.signIn(email, password, options)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
