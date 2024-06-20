@@ -1,13 +1,18 @@
 package com.growthday.growthday.models
 
+import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.AuthException
+import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
+import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
+import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.kotlin.auth.KotlinAuthFacade
 import com.amplifyframework.kotlin.core.Amplify
+
 
 class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
 
@@ -42,6 +47,22 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
         var error: AuthException? = null
         try {
             val signInResult = auth.signIn(email, password)
+            if (signInResult.isSignedIn) {
+                val user = auth.getCurrentUser()
+                authStatus.postValue(AuthStatus.SIGNED_IN)
+                userId.postValue(user.userId)
+            }
+        } catch (e: AuthException) {
+            Log.e(tag, "Failed to sign in: $e") // NON-NLS
+            error = e
+        }
+        return error
+    }
+
+    suspend fun socialSignIn(authProvider: AuthProvider, callingActivity: Activity): AuthException? {
+        var error: AuthException? = null
+        try {
+            val signInResult = auth.signInWithSocialWebUI(authProvider,callingActivity)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
                 authStatus.postValue(AuthStatus.SIGNED_IN)

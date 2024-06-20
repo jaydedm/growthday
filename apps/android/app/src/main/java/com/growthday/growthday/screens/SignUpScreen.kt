@@ -1,5 +1,7 @@
 package com.growthday.growthday.screens
 
+import SocialSignInButton
+import TextDivider
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.cognito.exceptions.service.UsernameExistsException
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
@@ -79,7 +82,22 @@ private fun SignUpForm() {
         PasswordField()
         Spacer(modifier = Modifier.height(16.dp))
         SignUpButton()
+
     }
+    TextDivider(stringResource(R.string.or))
+    SocialSignInButton(
+        authProvider = AuthProvider.google(),
+        iconId = R.drawable.ic_sso_google,
+        buttonTextId = R.string.continue_with_google,
+        elementId = Identifiers.Screens.SignIn.googleSsoButton
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    SocialSignInButton(
+        authProvider = AuthProvider.facebook(),
+        iconId = R.drawable.ic_sso_facebook,
+        buttonTextId = R.string.continue_with_facebook,
+        elementId = Identifiers.Screens.SignIn.facebookSsoButton
+    )
 }
 
 @Composable

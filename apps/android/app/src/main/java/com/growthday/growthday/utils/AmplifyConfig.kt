@@ -1,0 +1,51 @@
+package com.growthday.growthday.utils
+import android.app.Application
+import android.util.Log
+import com.amplifyframework.AmplifyException
+import com.amplifyframework.api.aws.AWSApiPlugin
+import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
+import com.amplifyframework.kotlin.core.Amplify
+import com.amplifyframework.core.configuration.AmplifyOutputs
+import com.growthday.growthday.R
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.InputStream
+
+object AmplifyConfig {
+    fun initialize(application: Application) {
+        try {
+            // Load the JSON from the resource file
+            val inputStream: InputStream = application.resources.openRawResource(R.raw.amplify_outputs)
+            val json = inputStream.bufferedReader().use { it.readText() }
+            val amplifyConfig = JSONObject(json)
+
+            // Check if 'auth' and 'oauth' objects are present and not empty
+            if (amplifyConfig.has("auth")) {
+                val authConfig = amplifyConfig.getJSONObject("auth")
+                if (authConfig.has("oauth")) {
+                    val oauthConfig = authConfig.getJSONObject("oauth")
+
+                    // Replace redirect_sign_in_uri with a single value so that Social Signin redirects back to the app
+                    val newRedirectSignInUri = JSONArray()
+                    newRedirectSignInUri.put("growthday-elrond://callback")
+                    oauthConfig.put("redirect_sign_in_uri", newRedirectSignInUri)
+
+                    // Replace redirect_sign_out_uri with a single value
+                    val newRedirectSignOutUri = JSONArray()
+                    newRedirectSignOutUri.put("growthday-elrond://sign-out")
+                    oauthConfig.put("redirect_sign_out_uri", newRedirectSignOutUri)
+                } else {
+                    Log.i("AmplifyConfig", "'oauth' key not found in 'auth' configuration")
+                }
+            } else {
+                Log.i("AmplifyConfig", "'auth' key not found in Amplify configuration")
+            }
+
+            Amplify.addPlugin(AWSCognitoAuthPlugin())
+            Amplify.addPlugin(AWSApiPlugin())
+            Amplify.configure(AmplifyOutputs(amplifyConfig.toString()), application)
+        } catch (error: AmplifyException) {
+            Log.e("AmplifyConfig", "Could not initialize Amplify", error) // NON-NLS
+        }
+    }
+}
