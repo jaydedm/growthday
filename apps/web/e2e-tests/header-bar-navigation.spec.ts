@@ -87,21 +87,27 @@ test.describe('Header Bar Navigation', () => {
     // Check that the language options present and accessible
     /*
       Languages:
-      English
-      Español
-      Français
-      Português
+      English (US)
+      English (UK)
+      Español (España)
+      Français (France)
+      Français (Canada)
+      Português (Portugal)
+      Português (Brasil)
     */
-    await expect(page.getByLabel('English')).toBeVisible();
-    await page.getByLabel('English').click();
-    await page.getByRole('option', { name: 'Español' }).click();
-    await expect(page.getByLabel('Español')).toBeVisible();
-    await page.getByLabel('Español').click();
-    await page.getByRole('option', { name: 'Français' }).click();
-    await expect(page.getByLabel('Français')).toBeVisible();
-    await page.getByLabel('Français').click();
-    await page.getByRole('option', { name: 'Português' }).click();
-    await expect(page.getByLabel('Português')).toBeVisible();
+    await expect(page.getByLabel('English (US)')).toBeVisible();
+    await page.getByLabel('English (US)').click();
+    await page.getByRole('option', { name: 'English (UK)' }).click();
+    await expect(page.getByLabel('English (UK)')).toBeVisible();
+    await page.getByLabel('English (UK)').click();
+    await page.getByRole('option', { name: 'Français (Canada)' }).click();
+    await expect(page.getByLabel('Français (Canada)')).toBeVisible();
+    await page.getByLabel('Français (Canada)').click();
+    await page.getByRole('option', { name: 'Português (Portugal)' }).click();
+    await expect(page.getByLabel('Português (Portugal)')).toBeVisible();
+    await page.getByLabel('Português (Portugal)').click();
+    await page.getByRole('option', { name: 'Português (Brasil)' }).click();
+    await expect(page.getByLabel('Português (Brasil)')).toBeVisible();
   });
 
   // Test for upgrading subscription

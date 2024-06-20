@@ -21,6 +21,7 @@ import { InitializeRudderstack } from '@/utils/initialize-rudderstack';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
+import { WebVitals } from '@/components/web-vitals';
 import '@/utils/extend-dayjs';
 
 Amplify.configure(outputs, {
@@ -82,6 +83,7 @@ export function Providers({
           <QueryClientProvider client={queryClient}>
             <CssVarsProvider defaultMode={colorMode} theme={theme}>
               <CssBaseline />
+              <WebVitals />
               {children}
               <PlayerProvider />
               <AppSnackbar />
