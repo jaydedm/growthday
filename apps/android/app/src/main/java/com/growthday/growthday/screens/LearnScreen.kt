@@ -19,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -31,16 +33,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.growthday.LocalAuthSession
+import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LearnScreenModel
-import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.extensions.ActionContext
+import com.growthday.growthday.extensions.ActionContext
 import com.growthday.growthday.services.api.FetchStatus
-import com.growthday.growthday.models.extensions.act
-import com.growthday.growthday.models.extensions.getImageUrl
+import com.growthday.growthday.extensions.act
+import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.styles.TextVariant
@@ -48,6 +53,7 @@ import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonType
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 val LocalLearnModel =
@@ -56,18 +62,15 @@ val LocalLearnModel =
 @Preview
 @Composable
 fun LearnScreen() {
-    val learnModel = LearnScreenModel()
-    val courses = learnModel.courses.observeAsState()
-    val replays = learnModel.replays.observeAsState()
-    val courseFetchStatus = learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
-    val replayFetchStatus = learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val learnModel: LearnScreenModel = viewModel()
+    val courses by learnModel.courses.observeAsState()
+    val replays by learnModel.replays.observeAsState()
+    val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     CompositionLocalProvider(
         LocalLearnModel provides learnModel,
     ) {
-        LaunchedEffect(Unit) {
-            learnModel.initialize()
-        }
         Box(
             Modifier
                 .fillMaxSize()
@@ -80,19 +83,22 @@ fun LearnScreen() {
                     .fillMaxSize()
             ) {
                 item {
-                    courses.value?.let {
+                    RecentlyPlayedShelf()
+                }
+                item {
+                    courses?.let {
                         Column(Modifier.padding(horizontal = 8.dp)) {
-                            ShelfHeader(
+                            EntityShelfHeader(
                                 entities = it,
                                 title = stringResource(id = R.string.courses),
-                                status = courseFetchStatus.value
+                                status = courseFetchStatus
                             )
-                            when (courseFetchStatus.value) {
+                            when (courseFetchStatus) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
 
                                 FetchStatus.SUCCESS ->
-                                    LearnShelf(entities = it)
+                                    EntityShelf(entities = it)
 
                                 else ->
                                     NoContentView()
@@ -101,19 +107,19 @@ fun LearnScreen() {
                     }
                 }
                 item {
-                    replays.value?.let {
+                    replays?.let {
                         Column(Modifier.padding(horizontal = 8.dp)) {
-                            ShelfHeader(
+                            EntityShelfHeader(
                                 entities = it,
                                 title = stringResource(id = R.string.replays),
-                                status = replayFetchStatus.value
+                                status = replayFetchStatus
                             )
-                            when (replayFetchStatus.value) {
+                            when (replayFetchStatus) {
                                 FetchStatus.LOADING_DATA ->
                                     LoadingIndicator()
 
                                 FetchStatus.SUCCESS ->
-                                    LearnShelf(entities = it)
+                                    EntityShelf(entities = it)
 
                                 else ->
                                     NoContentView()
@@ -127,7 +133,7 @@ fun LearnScreen() {
 }
 
 @Composable
-fun LearnShelf(entities: List<Entity>) {
+fun EntityShelf(entities: List<Entity>) {
     LazyRow(
         Modifier
             .height(180.dp)
@@ -135,13 +141,48 @@ fun LearnShelf(entities: List<Entity>) {
         horizontalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         items(count = entities.size) {
-            MediaCard(entity = entities[it])
+            EntityCard(entity = entities[it])
         }
     }
 }
 
 @Composable
-fun ShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
+fun RecentlyPlayedShelf() {
+    val learnModel = LocalLearnModel.current
+    val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
+    recentlyPlayed.let { recentlyPlayedItems ->
+        if (recentlyPlayedItems.isNotEmpty()) {
+            Column(Modifier.padding(horizontal = 8.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.continue_watching),
+                        style = typography(TextVariant.Heading3),
+                        textAlign = TextAlign.Left
+                    )
+                }
+                LazyRow(
+                    Modifier
+                        .height(180.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(15.dp)
+                ) {
+                    items(count = recentlyPlayedItems.size) {
+                        RecentlyPlayedCard(recentlyPlayed = recentlyPlayedItems[it])
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
@@ -177,8 +218,9 @@ fun ShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
 }
 
 @Composable
-fun MediaCard(entity: Entity) {
+fun EntityCard(entity: Entity) {
     val scope = rememberCoroutineScope()
+    val playerModel = LocalMediaPlayerViewModel.current
     val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,
@@ -186,7 +228,7 @@ fun MediaCard(entity: Entity) {
             scope.launch {
                 entity.act(
                     ActionContext(
-                        player = MediaPlayerModel,
+                        playerModel = playerModel,
                         appContext = context
                     )
                 )
@@ -204,6 +246,39 @@ fun MediaCard(entity: Entity) {
                 )
             },
             contentDescription = entity.description
+        )
+    }
+}
+
+@Composable
+fun RecentlyPlayedCard(recentlyPlayed: RecentlyPlayed) {
+    val scope = rememberCoroutineScope()
+    val playerModel = LocalMediaPlayerViewModel.current
+    val context = LocalContext.current
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.clickable {
+            scope.launch {
+                recentlyPlayed.act(
+                    ActionContext(
+                        playerModel = playerModel,
+                        appContext = context
+                    )
+                )
+            }
+        }
+    ) {
+        SubcomposeAsyncImage(
+            model = recentlyPlayed.getImageUrl(),
+            error = { /* TODO */ },
+            success = {
+                SubcomposeAsyncImageContent(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp)),
+                )
+            },
+            contentDescription = "TODO" // TODO
         )
     }
 }

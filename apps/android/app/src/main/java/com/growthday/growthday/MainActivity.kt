@@ -1,12 +1,13 @@
 package com.growthday.growthday
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -15,8 +16,13 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.MoreExecutors
 import com.growthday.growthday.models.AuthSessionModel
+import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.navigation.AppNavigator
+import com.growthday.growthday.services.MediaPlayerService
 import com.growthday.growthday.styles.GrowthDayTheme
 import com.growthday.growthday.utils.CustomOrientationListener
 import kotlinx.coroutines.launch
@@ -24,12 +30,29 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     private val authSession: AuthSessionModel = AuthSessionModel()
     private lateinit var orientationListener: CustomOrientationListener
+    private val mediaPlayerViewModel: MediaPlayerViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
         super.onCreate(savedInstanceState)
         orientationListener = CustomOrientationListener(this)
 
-        /** Fetch user's auth session, set in state, then compose app content */
+        // Create the mediaController and attach it to the MediaPlayerViewModel
+        val mediaSessionToken =
+            SessionToken(
+                this.applicationContext,
+                ComponentName(
+                    this.applicationContext,
+                    MediaPlayerService::class.java
+                )
+            )
+        val mediaControllerFuture =
+            MediaController.Builder(applicationContext, mediaSessionToken).buildAsync()
+        mediaControllerFuture.addListener({
+            mediaPlayerViewModel.mediaController = mediaControllerFuture.get()
+        }, MoreExecutors.directExecutor())
+
+        // Fetch user's auth session, set in state, then compose app content
         lifecycleScope.launch {
             setContent {
                 GrowthDayTheme {
@@ -39,6 +62,7 @@ class MainActivity : AppCompatActivity() {
                     ) {
                         CompositionLocalProvider(
                             LocalAuthSession provides authSession,
+                            LocalMediaPlayerViewModel provides mediaPlayerViewModel
                         ) {
                             AppNavigator()
                         }
@@ -61,6 +85,8 @@ class MainActivity : AppCompatActivity() {
 
 val LocalAuthSession =
     compositionLocalOf<AuthSessionModel> { error("No AuthSessionModel provided") }
+val LocalMediaPlayerViewModel =
+    compositionLocalOf<MediaPlayerViewModel> { error("No MediaPlayerViewModel provided") }
 
 // Exposes current activity via application context
 fun Context.getActivity(): Activity? {

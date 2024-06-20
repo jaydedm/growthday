@@ -1,9 +1,8 @@
-
 package com.growthday.growthday.services.analytics
 
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
-import com.growthday.growthday.models.PlaybackProperties
+import com.growthday.growthday.models.mediaPlayer.PlaybackProperties
 import com.rudderstack.android.sdk.core.RudderProperty
 import kotlinx.serialization.json.Json
 
@@ -100,9 +99,10 @@ data class Search(
 
 data class PlaybackEvent(
     val playbackProperties: PlaybackProperties
-): Trackable {
+) : Trackable {
     override var eventName: String = playbackProperties.name
     override var properties: RudderProperty = buildRudderProperties()
+
     @OptIn(UnstableApi::class)
     override fun buildRudderProperties(): RudderProperty {
         return RudderProperty().putValue(
@@ -120,7 +120,7 @@ data class PlaybackEvent(
                 put("method", playbackProperties.method ?: "null")
                 put("livestream", playbackProperties.liveStream)
                 put("playback_delay", playbackProperties.playbackDelay ?: "null")
-        })
+            })
     }
 }
 

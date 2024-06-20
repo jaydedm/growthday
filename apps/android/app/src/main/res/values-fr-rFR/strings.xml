@@ -70,4 +70,5 @@
   <string name="replays">Rediffusions</string>
     <string name="something_went_wrong">Une erreur s\'est produite, veuillez réessayer</string>
   <string name="view_all">Afficher tout</string>
+    <string name="continue_watching">Continuer à regarder</string>
 </resources>

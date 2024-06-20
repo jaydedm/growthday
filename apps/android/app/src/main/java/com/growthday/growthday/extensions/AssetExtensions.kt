@@ -1,10 +1,13 @@
-package com.growthday.growthday.models.extensions
+package com.growthday.growthday.extensions
 
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
 
+/**
+ * Converts an [Asset] to a [MediaItem]
+ */
 fun Asset.asMediaItem(): MediaItem? {
     return when (this.assetType) {
         AssetType.AUDIO_URL -> null

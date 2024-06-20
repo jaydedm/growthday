@@ -7,7 +7,7 @@ import com.growthday.growthday.services.api.CustomQueryOperation
 import com.growthday.growthday.services.api.GrowthDayAPI
 
 suspend fun listRecentlyPlayedByEntityId(entityId: String): List<RecentlyPlayed>? {
-    val req = GrowthDayAPI.buildBaseListRequest<RecentlyPlayed>().newBuilder()
+    val req = GrowthDayAPI.buildBaseCustomListRequest<RecentlyPlayed>().newBuilder()
         .operation(CustomQueryOperation.LIST_RECENTLY_PLAYED_BY_ENTITY_ID)
         .variable("entityId", "ID!", entityId)
         .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)

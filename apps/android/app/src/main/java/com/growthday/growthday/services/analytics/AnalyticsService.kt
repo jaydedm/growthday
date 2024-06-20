@@ -7,6 +7,7 @@ import com.rudderstack.android.sdk.core.RudderTraits
 import com.statsig.androidsdk.Statsig
 import org.jetbrains.annotations.NonNls
 
+// TODO: Events should not be triggered on lifecycle change (ie, screen rotation)
 object AnalyticsService {
     private lateinit var analytics: RudderClient
 

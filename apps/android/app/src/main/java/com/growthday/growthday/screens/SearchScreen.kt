@@ -28,7 +28,7 @@ import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchModel
 import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.utils.Identifiers
-import com.growthday.growthday.views.EntityListView
+import com.growthday.growthday.views.EntityInfiniteScrollView
 import com.growthday.growthday.views.modifiers.TextField
 import com.growthday.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
 import com.growthday.growthday.views.modifiers.TextFieldType
@@ -138,7 +138,7 @@ fun SearchResultList() {
             }
 
             FetchStatus.SUCCESS ->
-                EntityListView(
+                EntityInfiniteScrollView(
                     entities = searchResultState.value,
                     getNextBatch = {
                         scope.launch {

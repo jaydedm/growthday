@@ -70,4 +70,5 @@
   <string name="replays">Gravações</string>
     <string name="something_went_wrong">Algo deu errado, tente novamente</string>
   <string name="view_all">Exibir tudo</string>
+    <string name="continue_watching">Continue assistindo</string>
 </resources>

@@ -24,15 +24,15 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
-import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.extensions.ActionContext
-import com.growthday.growthday.models.extensions.act
-import com.growthday.growthday.models.extensions.getImageUrl
+import com.growthday.growthday.LocalMediaPlayerViewModel
+import com.growthday.growthday.extensions.ActionContext
+import com.growthday.growthday.extensions.act
+import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.navigation.LocalAuthNavController
 import kotlinx.coroutines.launch
 
 @Composable
-fun EntityListView(
+fun EntityInfiniteScrollView(
     entities: List<Entity>?,
     getNextBatch: suspend () -> Unit,
 ) {
@@ -43,7 +43,7 @@ fun EntityListView(
         ) {
             entities?.let { items ->
                 itemsIndexed(items) { index, item ->
-                    EntityCard(entity = item).apply {
+                    EntityInfiniteScrollCard(entity = item).apply {
                         if (index == entities.size - 5) {
                             scope.launch {
                                 getNextBatch()
@@ -57,8 +57,9 @@ fun EntityListView(
 }
 
 @Composable
-fun EntityCard(entity: Entity) {
+fun EntityInfiniteScrollCard(entity: Entity) {
     val navController = LocalAuthNavController.current
+    val playerModel = LocalMediaPlayerViewModel.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     Row(
@@ -69,7 +70,7 @@ fun EntityCard(entity: Entity) {
                 scope.launch {
                     entity.act(
                         ActionContext(
-                            player = MediaPlayerModel,
+                            playerModel = playerModel,
                             appContext = context
                         )
                     )

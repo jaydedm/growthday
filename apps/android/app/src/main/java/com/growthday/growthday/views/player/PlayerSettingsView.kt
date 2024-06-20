@@ -36,9 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
-import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.PlaybackSpeedOptions
+import com.growthday.growthday.models.mediaPlayer.PlaybackSpeedOptions
 
 @Composable
 fun SettingsDialog() {
@@ -84,7 +84,8 @@ fun SettingsDialog() {
 
 @Composable
 private fun SpeedSelectButton(onTap: (SettingsContent) -> Unit) {
-    val currentSpeed = MediaPlayerModel.playbackSpeed.observeAsState()
+    val playerModel = LocalMediaPlayerViewModel.current
+    val currentSpeed by playerModel.playbackSpeed.observeAsState(PlaybackSpeedOptions.x1)
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -130,7 +131,8 @@ private fun SpeedSelectButton(onTap: (SettingsContent) -> Unit) {
 
 @Composable
 private fun SpeedSettings(onBack: () -> Unit) {
-    val currentSpeed = MediaPlayerModel.playbackSpeed.observeAsState()
+    val playerModel = LocalMediaPlayerViewModel.current
+    val currentSpeed by playerModel.playbackSpeed.observeAsState()
     Row {
         IconButton(onClick = { onBack() }) {
             Icon(
@@ -148,13 +150,13 @@ private fun SpeedSettings(onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(40.dp)
-                .clickable { MediaPlayerModel.setPlaybackSpeed(speed) }
+                .clickable { playerModel.setPlaybackSpeed(speed) }
         ) {
             Row(
                 horizontalArrangement = Arrangement.End,
                 modifier = Modifier.fillMaxWidth(0.3F)
             ) {
-                if (currentSpeed.value == speed) {
+                if (currentSpeed == speed) {
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = "Close Player",

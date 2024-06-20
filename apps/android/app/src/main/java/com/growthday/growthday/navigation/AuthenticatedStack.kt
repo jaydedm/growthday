@@ -54,7 +54,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.R
-import com.growthday.growthday.models.MediaPlayerModel
 import com.growthday.growthday.screens.BrendonAIWebView
 import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
@@ -77,6 +76,7 @@ import com.growthday.growthday.views.player.PlayerMode
 
 val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
+
 
 @Composable
 fun AuthenticatedStack() {
@@ -291,8 +291,10 @@ private fun GetIcon(route: String) {
 }
 
 fun NavHostController.handleNavigation(route: String) {
-    navigate(route) {
-        restoreState = true
-        launchSingleTop = true
+    if (currentDestination?.route != route) {
+        navigate(route) {
+            launchSingleTop = true
+            restoreState = true
+        }
     }
 }

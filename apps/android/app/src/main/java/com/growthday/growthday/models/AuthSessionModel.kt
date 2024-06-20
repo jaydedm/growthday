@@ -4,6 +4,7 @@ import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.AuthException
+import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
@@ -15,6 +16,11 @@ import com.amplifyframework.kotlin.core.Amplify
 
 
 class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
+    companion object {
+        suspend fun getUser(): AuthUser {
+            return Amplify.Auth.getCurrentUser()
+        }
+    }
 
     private val tag = "AuthSessionModel"
 

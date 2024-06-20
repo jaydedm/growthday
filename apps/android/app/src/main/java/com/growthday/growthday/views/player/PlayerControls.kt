@@ -36,11 +36,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
+import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.getActivity
-import com.growthday.growthday.models.CustomTag
-import com.growthday.growthday.models.MediaPlayerModel
-import com.growthday.growthday.models.MediaPlayerModel.toHourMinSecString
+import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.extensions.toHourMinSecString
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.ShareButton
@@ -66,7 +66,7 @@ fun PlayerControlsOverlay() {
                 }
                 mod
             }
-        ) {
+    ) {
         Box(
             Modifier
                 .fillMaxHeight()
@@ -90,13 +90,14 @@ fun PlayerControlsOverlay() {
 
 @Composable
 fun MiniPlayerControls() {
-    val isPlaying = MediaPlayerModel.isPlaying.observeAsState(false)
+    val playerModel = LocalMediaPlayerViewModel.current
+    val isPlaying by playerModel.isPlaying.observeAsState(false)
     Box {
         Row(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (isPlaying.value) {
+            if (isPlaying) {
                 PauseButton()
             } else {
                 PlayButton()
@@ -108,9 +109,10 @@ fun MiniPlayerControls() {
 
 @Composable
 private fun TopControls() {
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-    val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState()
+    val playerModel = LocalMediaPlayerViewModel.current
     val orientation = LocalConfiguration.current.orientation
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -128,12 +130,8 @@ private fun TopControls() {
             )
         }
         Row {
-            currentMediaItem?.localConfiguration?.tag?.let { tag ->
-                if (tag is CustomTag) {
-                    tag.shareUrl?.let { url ->
-                        ShareButton(url = url)
-                    }
-                }
+            currentMediaItem?.getCustomMetadata()?.shareUrl?.let {
+                ShareButton(url = it)
             }
             IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
                 Icon(
@@ -149,7 +147,8 @@ private fun TopControls() {
 
 @Composable
 private fun CenterControls() {
-    val isPlaying = MediaPlayerModel.isPlaying.observeAsState(false)
+    val playerModel = LocalMediaPlayerViewModel.current
+    val isPlaying by playerModel.isPlaying.observeAsState(false)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -157,7 +156,7 @@ private fun CenterControls() {
             .fillMaxWidth()
             .height(100.dp)
     ) {
-        IconButton(onClick = { MediaPlayerModel.seekBack() }) {
+        IconButton(onClick = { playerModel.seekBack() }) {
             Icon(
                 painterResource(R.drawable.rewind),
                 contentDescription = "Rewind",
@@ -165,12 +164,12 @@ private fun CenterControls() {
                 tint = MaterialTheme.colorScheme.background
             )
         }
-        if (isPlaying.value) {
+        if (isPlaying) {
             PauseButton()
         } else {
             PlayButton()
         }
-        IconButton(onClick = { MediaPlayerModel.seekForward() }) {
+        IconButton(onClick = { playerModel.seekForward() }) {
             Icon(
                 painterResource(R.drawable.fast_forward),
                 contentDescription = "Fast Forward",
@@ -183,12 +182,13 @@ private fun CenterControls() {
 
 @Composable
 private fun BottomControls() {
+    val playerModel = LocalMediaPlayerViewModel.current
+    val currentTime by playerModel.currentPosition.observeAsState(0L)
+    val duration by playerModel.mediaItemDuration.observeAsState(0L)
+    val currentOrientation = LocalConfiguration.current.orientation
+    val activity = LocalContext.current.getActivity() ?: return
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     Row {
-        val currentTime = MediaPlayerModel.currentTime.observeAsState(0L)
-        val duration = MediaPlayerModel.totalDuration.observeAsState(0L)
-        val currentOrientation = LocalConfiguration.current.orientation
-        val activity = LocalContext.current.getActivity() ?: return
-        val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
         Column(Modifier.padding(bottom = 8.dp)) {
             Row(
                 modifier = Modifier
@@ -198,7 +198,7 @@ private fun BottomControls() {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${currentTime.value.toHourMinSecString()} / ${duration.value.toHourMinSecString()}",
+                    text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
                     color = MaterialTheme.colorScheme.background,
                     style = typography(TextVariant.Caption)
                 )
@@ -240,6 +240,7 @@ private fun BottomControls() {
 
 @Composable
 private fun PauseButton() {
+    val playerModel = LocalMediaPlayerViewModel.current
     val mode by MediaPlayerUIState.mode.observeAsState()
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
     var color = MaterialTheme.colorScheme.background
@@ -252,7 +253,7 @@ private fun PauseButton() {
     IconButton(
         onClick = {
             scope.launch {
-                MediaPlayerModel.pause()
+                playerModel.pause()
             }
         }
     ) {
@@ -268,6 +269,7 @@ private fun PauseButton() {
 @Composable
 private fun PlayButton() {
     val mode by MediaPlayerUIState.mode.observeAsState()
+    val playerModel = LocalMediaPlayerViewModel.current
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
     var color = MaterialTheme.colorScheme.background
     var size = 120.dp
@@ -275,7 +277,7 @@ private fun PlayButton() {
         color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
-    IconButton(onClick = { MediaPlayerModel.play() }) {
+    IconButton(onClick = { playerModel.play() }) {
         Icon(
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
@@ -287,6 +289,7 @@ private fun PlayButton() {
 
 @Composable
 private fun CloseButton() {
+    val playerModel = LocalMediaPlayerViewModel.current
     val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
     val tintColor =
@@ -301,7 +304,7 @@ private fun CloseButton() {
     ) {
         IconButton(onClick = {
             MediaPlayerUIState.reset()
-            MediaPlayerModel.reset()
+            playerModel.close()
         }) {
             Icon(
                 painterResource(id = R.drawable.close),
@@ -317,14 +320,15 @@ private fun CloseButton() {
 fun ProgressSlider() {
     val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
     if (!isShowingControlOverlay) return
-    val videoTime = MediaPlayerModel.currentTime.observeAsState(0f)
-    val duration = MediaPlayerModel.totalDuration.observeAsState(0f)
+    val playerModel = LocalMediaPlayerViewModel.current
+    val videoTime by playerModel.currentPosition.observeAsState(0f)
+    val duration by playerModel.mediaItemDuration.observeAsState(0f)
     Box {
         Slider(
-            value = videoTime.value.toFloat(),
-            valueRange = 0F..duration.value.toFloat(),
+            value = videoTime.toFloat(),
+            valueRange = 0F..duration.toFloat(),
             onValueChange = { newVal ->
-                MediaPlayerModel.session.value?.player?.seekTo(newVal.toLong())
+                playerModel.seekTo(newVal.toLong()) //TODO: Fix - Laggy, as we're updating position on main thread (player must be accessed on main thread)
             },
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.secondary,
@@ -339,9 +343,10 @@ fun ProgressSlider() {
 
 @Composable
 fun PlaybackProgressIndicator() {
-    val videoTime by MediaPlayerModel.currentTime.observeAsState(0L)
-    val duration by MediaPlayerModel.totalDuration.observeAsState(0L)
-    val progress = if (duration > 0L) (videoTime / duration).toFloat() else 0f
+    val playerModel = LocalMediaPlayerViewModel.current
+    val currentPosition by playerModel.currentPosition.observeAsState(0L)
+    val duration by playerModel.mediaItemDuration.observeAsState(0L)
+    val progress = if (duration > 0L) (currentPosition / duration).toFloat() else 0f
     Box {
         LinearProgressIndicator(
             progress = { progress },

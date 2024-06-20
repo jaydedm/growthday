@@ -60,12 +60,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.media3.ui.PlayerView
-import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.models.MediaPlayerModel
+import com.growthday.growthday.LocalMediaPlayerViewModel
+import com.growthday.growthday.services.MediaPlayerService
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.ShimmerLoadingIndicator
-import kotlinx.coroutines.delay
 
 val LocalAnimationSpec = compositionLocalOf { tween<Dp>(durationMillis = 200) }
 
@@ -313,8 +312,9 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
 
 @Composable
 private fun PortraitPlayerDetails() {
+    val playerModel = LocalMediaPlayerViewModel.current
     var descriptionExpanded by remember { mutableStateOf(false) }
-    val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState(null)
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val scrollableState = rememberScrollState()
     currentMediaItem.apply {
         if (this != null) {
@@ -442,8 +442,9 @@ fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
 
 @Composable
 private fun Title() {
+    val playerModel = LocalMediaPlayerViewModel.current
     val mode by MediaPlayerUIState.mode.observeAsState()
-    val currentMediaItem by MediaPlayerModel.currentMediaItem.observeAsState(null)
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val title = currentMediaItem?.mediaMetadata?.title?.toString()
     val isMinimized = (mode == PlayerMode.PortraitMini) or (mode == PlayerMode.LandscapeMini)
     val textStyle =
@@ -462,25 +463,11 @@ private fun Title() {
 
 @Composable
 private fun Player() {
-
     val controlsOverlayVisible by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(0.dp)
-    val isPlaying by MediaPlayerModel.isPlaying.observeAsState(false)
-    val mediaSession by MediaPlayerModel.session.observeAsState()
     val isMinimized =
         (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
-
-    LaunchedEffect(isPlaying) {
-        // TODO: This will not fire when backgrounded
-        mediaSession?.player?.let {
-            while (isPlaying) {
-                MediaPlayerModel.trackFrameRate()
-                MediaPlayerModel.currentTime.postValue(it.currentPosition)
-                delay(1000)
-            }
-        }
-    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -502,7 +489,7 @@ private fun Player() {
             AndroidView(
                 factory = { ctx ->
                     PlayerView(ctx).apply {
-                        player = mediaSession?.player
+                        player = MediaPlayerService.mediaSession?.player
                         useController = false
                         layoutParams = FrameLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -511,7 +498,7 @@ private fun Player() {
                     }
                 },
                 update = {
-                    it.player = mediaSession?.player
+                    it.player = MediaPlayerService.mediaSession?.player
                 }
             )
         }

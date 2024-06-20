@@ -32,7 +32,7 @@ import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.views.EntityListView
+import com.growthday.growthday.views.EntityInfiniteScrollView
 import kotlinx.coroutines.launch
 
 val LocalViewAllModel = compositionLocalOf<ViewAllEntitiesModel> {
@@ -72,7 +72,7 @@ fun ViewAllScreen(entityType: EntityType) {
                         }
 
                     FetchStatus.SUCCESS ->
-                        EntityListView(
+                        EntityInfiniteScrollView(
                             entities = entities.value,
                             getNextBatch = {
                                 scope.launch {
