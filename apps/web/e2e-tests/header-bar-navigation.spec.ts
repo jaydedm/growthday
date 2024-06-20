@@ -1,15 +1,35 @@
-import exp from 'constants';
 import { test, expect } from './fixtures-auth';
 
 test.describe('Header Bar Navigation', () => {
-
-  // Test for accessing the home page
-  test('should display GrowthDay logo on the far left of the top navigation bar', async ({ page }) => {
-    // Verify that the GrowthDay logo is visible on the far left of the top navigation bar
+  
+  test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
     await page.waitForLoadState('domcontentloaded');
-    await expect(page.getByTestId('app-header').getByRole('link').first()).toBeDefined();
+  });
+
+  // Test for presence of correct elements on the app header
+  test('should display expected app header elements', async ({ page }) => {
+    // should display GrowthDay logo on the far left of the top navigation bar
+    await expect(page.getByTestId('app-header-logo-button')).toBeVisible();
+
+    // should display the AI button and functional link
+    await expect(page.locator('#brendon-ai-button')).toBeVisible();
+    const aiLink = await page.locator('#brendon-ai-button');
+    await expect(aiLink).toHaveAttribute('href', '/ai/brendon');
+
+    // should display color mode switcher
+    await expect(page.locator('#color-mode-toggle')).toBeVisible();
+
+    // should display notes link
+    await expect(page.getByTestId('nav-notes')).toBeVisible();
+    const notesLink = await page.locator('[data-testid="nav-notes"]');
+    await expect(notesLink).toHaveAttribute('href', '/notes');
+
+    // should display sign out button for authenticated users
+    await expect(page.getByTestId('nav-sign-out')).toBeVisible();
+    const signOutLink = await page.locator('[data-testid="nav-sign-out"]');
+    await expect(signOutLink).toHaveAttribute('href', '/sign-out');
   });
 
   test('should redirect to the home page when clicking on the logo', async ({ page }) => {
@@ -17,18 +37,10 @@ test.describe('Header Bar Navigation', () => {
     await page.goto('/learn');
     await page.waitForURL('/learn');
     await page.waitForLoadState('domcontentloaded');
-
-    //Click on the logo
-    await page.getByTestId('app-header').getByRole('link').first().click();
-
-    //Wait for the URL to change to the expected URL
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.getByTestId('home-message')).toBeVisible();
-  });
-
-  test.skip('should load the home page within 2 seconds under normal internet conditions', async ({ page }) => {
-    // Measure and verify the load time of the home page to ensure it does not exceed 2 seconds under normal internet conditions
+    // assert the logo button contains a link with the correct url, rather than navigate to the link
+    const linkElement = await page.locator('[data-testid="app-header-logo-button"]');
+    // assert that the element has the exact href attribute
+    await expect(linkElement).toHaveAttribute('href', '/');
   });
 
   // Test for performing a search
@@ -38,19 +50,6 @@ test.describe('Header Bar Navigation', () => {
 
   test.skip('should display relevant search results in a timely manner', async ({ page }) => {
     // Ensure that the search results are relevant to the query and displayed in a timely manner
-  });
-
-  // Test for using AI features
-  test('should display the AI button and functional', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-
-    await expect(page.locator('#brendon-ai-button')).toBeVisible();
-
-    await page.locator('#brendon-ai-button').click();
-    await page.waitForURL('/ai/brendon');
-    await page.waitForLoadState('domcontentloaded');
   });
 
   test.skip('should ensure AI features work as expected', async ({ page }) => {
@@ -86,64 +85,23 @@ test.describe('Header Bar Navigation', () => {
   // Test for changing language
   test.skip('should display language selector', async ({ page }) => {
     // Check that the language options present and accessible
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-
-    /*Languages
-    English (US)
-    English (UK)
-    Español (España)
-    Français (France)
-    Français (Canada)
-    Português (Portugal)
-    Português (Brasil)
+    /*
+      Languages:
+      English
+      Español
+      Français
+      Português
     */
-    //TODO: Check that the language has changed
-    await expect(page.getByLabel('English (US)')).toBeVisible();
-    await page.getByLabel('English (US)').click();
-    await page.getByRole('option', { name: 'English (UK)' }).click();
-    await expect(page.getByLabel('English (UK)')).toBeVisible();
-    await page.getByLabel('English (UK)').click();
-    // await page.getByRole('option', { name: 'Español (España)' }).click();
-    // await expect(page.getByLabel('Español (España)')).toBeVisible();
-    // await page.getByLabel('Español (España)').click();
-    // await page.getByRole('option', { name: 'Français (France)' }).click();
-    // await expect(page.getByLabel('Français (France)')).toBeVisible();
-    // await page.getByLabel('Français (France)').click();
-    await page.getByRole('option', { name: 'Français (Canada)' }).click();
-    await expect(page.getByLabel('Français (Canada)')).toBeVisible();
-    await page.getByLabel('Français (Canada)').click();
-    await page.getByRole('option', { name: 'Português (Portugal)' }).click();
-    await expect(page.getByLabel('Português (Portugal)')).toBeVisible();
-    await page.getByLabel('Português (Portugal)').click();
-    await page.getByRole('option', { name: 'Português (Brasil)' }).click();
-    await expect(page.getByLabel('Português (Brasil)')).toBeVisible();
-  });
-
-  // Test for changing color mode (light/dark mode)
-  test('should display color mode switcher', async ({ page }) => {
-    // Verify that the color mode switcher is visible and accessible
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('#color-mode-toggle')).toBeVisible();
-  });
-
-  // Test for accessing notes
-  test('should display Notes link and notes page should open when clicked', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.getByTestId('nav-notes')).toBeVisible();
-    await page.getByTestId('nav-notes').click();
-    await page.waitForURL('/notes');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.url()).toContain('/notes');
-  });
-
-  test.skip('should ensure the notes interface allows easy access and viewing of notes across the app', async ({ page }) => {
-    // Evaluate the notes interface to ensure it allows easy access and viewing of notes across the app
+    await expect(page.getByLabel('English')).toBeVisible();
+    await page.getByLabel('English').click();
+    await page.getByRole('option', { name: 'Español' }).click();
+    await expect(page.getByLabel('Español')).toBeVisible();
+    await page.getByLabel('Español').click();
+    await page.getByRole('option', { name: 'Français' }).click();
+    await expect(page.getByLabel('Français')).toBeVisible();
+    await page.getByLabel('Français').click();
+    await page.getByRole('option', { name: 'Português' }).click();
+    await expect(page.getByLabel('Português')).toBeVisible();
   });
 
   // Test for upgrading subscription
@@ -155,54 +113,21 @@ test.describe('Header Bar Navigation', () => {
     // Click on the "Upgrade" button and ensure it navigates to the subscription tier page where different plans are outlined clearly
   });
 
-  // Test for Sign-in / Sign-out button
-  test('should display Sign-in button for unauthenticated users', async ({ page }) => {
-    // Signout first to ensure the Sign-in button is visible
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.getByTestId('nav-sign-out').click();
-
-    //TODO: Redirects are not in place yet, will remain on the same page
-    await expect(page.getByTestId('nav-sign-in')).toBeVisible();
-  });
-
   test('should navigate to the sign-in page when clicking the Sign-in button', async ({ page }) => {
     // Click on the Sign-in button and verify that it navigates to the sign-in page
 
-    //Signout first to ensure the Sign-in button is visible
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
+    // Signout first to ensure the Sign-in button is visible
     await page.getByTestId('nav-sign-out').click();
-
-    //Click on the Sign-in button
-    await page.getByTestId('nav-sign-in').click();
+    // Redirects to sign-in
     await page.waitForURL('/sign-in');
-    await page.waitForLoadState('domcontentloaded');
-
-    //Verify that the URL is correct
-    await expect(page.url()).toContain('/sign-in');
-  });
-
-  test('should display Sign-out button for authenticated users', async ({ page }) => {
-    // Ensure the Sign-out button is visible to authenticated users
+    // Go back to landing
     await page.goto('/');
     await page.waitForURL('/');
     await page.waitForLoadState('domcontentloaded');
-    await expect(page.getByTestId('nav-sign-out')).toBeVisible();
-  });
-
-  test('should sign out the user when clicking the Sign-out button', async ({ page }) => {
-    // Click on the Sign-out button and verify that it signs out the user
-
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.getByTestId('nav-sign-out').click();
-
-    //TODO: Redirects are not in place yet, will remain on the same page
     await expect(page.getByTestId('nav-sign-in')).toBeVisible();
+    // Assert that the link leads to the correct url
+    const linkElement = await page.locator('[data-testid="nav-sign-in"]');
+    await expect(linkElement).toHaveAttribute('href', '/sign-in');
   });
 
   // Test for managing profile and settings

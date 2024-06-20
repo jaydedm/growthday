@@ -69,7 +69,7 @@ export function AppHeader() {
             >
               <MenuIcon />
             </IconButton>
-            <ButtonBase href="/" aria-label={i18n.t('app-header.aria.home')}>
+            <ButtonBase data-testid="app-header-logo-button" href="/" aria-label={i18n.t('app-header.aria.home')}>
               <GrowthDayLogoWithText
                 color="inherit"
                 sx={{

@@ -1,14 +1,7 @@
 import { planData } from '@/app/[lang]/(setup)/plan/components/plan-data';
-import { test, expect } from './fixtures-unauth';
+import { test, expect } from './fixtures-auth';
 
 test.describe('Plan Buy Flow', () => {
-  test.beforeEach(async ({ page, userData }) => {
-    await page.goto('/sign-up');
-    await page.getByPlaceholder('Email Address').fill(userData.email);
-    await page.getByPlaceholder('Password').fill(userData.password);
-    await page.getByTestId('sign-up-button').click();
-    await page.waitForURL('/plan');
-  });
 
   test('should allow user to select subscription plans', async ({ page }) => {
     await page.goto('/plan');
@@ -41,7 +34,7 @@ test.describe('Plan Buy Flow', () => {
     await page.goto('/plan');
     await page.getByTestId('logout-button').click();
     await page.waitForURL('/sign-out');
-    await page.waitForURL('/');
+    await page.waitForURL('/sign-in');
   });
 
   test('should start subscription and take user to /profile page', async ({

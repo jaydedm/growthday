@@ -6,7 +6,6 @@
       "language-switcher": "Conmutador de idiomas",
       "menu": "Menú",
       "navigation-drawer": "Cajón de navegación",
-      "notes": "",
       "search": "Búsqueda"
     },
     "notes": "Notas",
@@ -54,6 +53,22 @@
     "emptyStateTitle": "No se ha encontrado ningún curso"
   },
   "editor": {
+    "admonitions": {
+      "caution": "Precaución",
+      "changeType": "Selecciona el tipo de amonestación",
+      "danger": "Peligro",
+      "info": "Información",
+      "note": "Nota",
+      "placeholder": "Tipo de amonestación",
+      "tip": "Sugerencia"
+    },
+    "codeBlock": {
+      "language": "Lenguaje de bloques de código",
+      "selectLanguage": "Seleccione el idioma del bloque de código"
+    },
+    "contentArea": {
+      "editableMarkdown": "markdown editable"
+    },
     "createLink": {
       "cancelTooltip": "Cancelar cambio",
       "saveTooltip": "Establecer URL",
@@ -65,6 +80,15 @@
       "cancel": "Cancelar",
       "save": "Guardar"
     },
+    "frontmatterEditor": {
+      "addEntry": "Añadir entrada",
+      "key": "Clave",
+      "title": "Editar la portada del documento",
+      "value": "Valor"
+    },
+    "imageEditor": {
+      "editImage": "Editar imagen"
+    },
     "linkPreview": {
       "copied": "¡Copiado!",
       "copyToClipboard": "Copiar al portapapeles",
@@ -72,7 +96,23 @@
       "open": "Abrir {url} en una ventana nueva",
       "remove": "Eliminar enlace"
     },
+    "table": {
+      "alignCenter": "Alinear el centro",
+      "alignLeft": "Alinear a la izquierda",
+      "alignRight": "Alinear a la derecha",
+      "columnMenu": "Menú de columnas",
+      "deleteColumn": "Eliminar esta columna",
+      "deleteRow": "Eliminar esta fila",
+      "deleteTable": "Eliminar tabla",
+      "insertColumnLeft": "Inserta una columna a la izquierda de esta",
+      "insertColumnRight": "Inserte una columna a la derecha de esta",
+      "insertRowAbove": "Inserta una fila por encima de esta",
+      "insertRowBelow": "Inserta una fila debajo de esta",
+      "rowMenu": "Menú de filas",
+      "textAlignment": "Alineación de texto"
+    },
     "toolbar": {
+      "admonition": "Inserte una amonestación",
       "blockTypeSelect": {
         "placeholder": "Tipo de bloque",
         "selectBlockTypeTooltip": "Selecciona el tipo de bloque"
@@ -85,15 +125,36 @@
       "bold": "En negrita",
       "bulletedList": "Lista con viñetas",
       "checkList": "Lista de verificación",
+      "codeBlock": "Insertar bloque de código",
+      "deleteSandpack": "Eliminar este bloque de código",
+      "diffMode": "Modo Diff",
+      "editFrontmatter": "Editar portada",
       "image": "Insertar imagen",
+      "inlineCode": "Formato de código en línea",
+      "insertFrontmatter": "Insertar portada",
+      "insertSandpack": "Inserte Sandpack",
       "italic": "Cursiva",
       "link": "Crear enlace",
       "numberedList": "Lista numerada",
+      "redo": "Rehacer {{shortcut}}",
       "removeBold": "Eliminar negrita",
+      "removeInlineCode": "Eliminar formato de código",
       "removeItalic": "Eliminar cursiva",
       "removeUnderline": "Subrayar",
+      "richText": "Texto enriquecido",
+      "source": "Modo fuente",
+      "table": "Insertar tabla",
       "thematicBreak": "Insertar pausa temática",
-      "underline": "Eliminar subrayado"
+      "toggleGroup": "alternar grupo",
+      "underline": "Eliminar subrayado",
+      "undo": "Deshacer {{shortcut}}"
+    },
+    "uploadImage": {
+      "addViaUrlInstructions": "O agrega una imagen desde una URL:",
+      "alt": "Alt:",
+      "autoCompletePlaceholder": "Selecciona o pega una imagen src",
+      "title": "Título:",
+      "uploadInstructions": "Sube una imagen desde tu dispositivo:"
     }
   },
   "error": {
@@ -672,6 +733,9 @@
     "step-3-title": "Paso 3"
   },
   "sign-in": {
+    "callback": {
+      "message": "Iniciando sesión..."
+    },
     "copyright": "© Día del Crecimiento de 2024. Todos los derechos reservados.",
     "email-placeholder": "Dirección de correo electrónico",
     "facebook-sign-in-button": "Continuar con Facebook",
@@ -689,14 +753,12 @@
       "privacy-policy": "política de privacidad",
       "terms-of-use": "condiciones de uso"
     },
-    "email": "",
     "email-placeholder": "Dirección de correo electrónico",
     "facebook-sign-up-button": "Continuar con Facebook",
     "google-sign-up-button": "Continuar con Google",
     "h1": "¿Cuál es tu correo electrónico?",
     "login-cta": "¿Ya tienes una cuenta? <0>Iniciar sesión</0>",
     "or": "O",
-    "password": "",
     "password-placeholder": "Contraseña",
     "sign-up-button": "Inscríbase",
     "spam-warning": "Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestras <0>condiciones de uso</0> y <1>política de privacidad</1>."

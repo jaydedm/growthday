@@ -6,7 +6,6 @@
       "language-switcher": "Seletor de idioma",
       "menu": "Menu",
       "navigation-drawer": "Gaveta de navegação",
-      "notes": "",
       "search": "Pesquisar"
     },
     "notes": "Notas",
@@ -54,6 +53,22 @@
     "emptyStateTitle": "Não foram encontrados cursos"
   },
   "editor": {
+    "admonitions": {
+      "caution": "Cuidado",
+      "changeType": "Selecione o tipo de advertência",
+      "danger": "Perigo",
+      "info": "Informações",
+      "note": "Nota",
+      "placeholder": "Tipo de advertência",
+      "tip": "Dica"
+    },
+    "codeBlock": {
+      "language": "Linguagem do bloco de código",
+      "selectLanguage": "Selecione o idioma do bloco de código"
+    },
+    "contentArea": {
+      "editableMarkdown": "marcação editável"
+    },
     "createLink": {
       "cancelTooltip": "Cancelar alteração",
       "saveTooltip": "Definir URL",
@@ -65,6 +80,15 @@
       "cancel": "Cancelar",
       "save": "Salvar"
     },
+    "frontmatterEditor": {
+      "addEntry": "Adicionar entrada",
+      "key": "Chave",
+      "title": "Editar capa do documento",
+      "value": "Valor"
+    },
+    "imageEditor": {
+      "editImage": "Editar imagem"
+    },
     "linkPreview": {
       "copied": "Copiado!",
       "copyToClipboard": "Copiar para a área de transferência",
@@ -72,7 +96,23 @@
       "open": "Abrir {url} numa nova janela",
       "remove": "Remover link"
     },
+    "table": {
+      "alignCenter": "Alinhar o centro",
+      "alignLeft": "Alinhar à esquerda",
+      "alignRight": "Alinhar à direita",
+      "columnMenu": "Menu de colunas",
+      "deleteColumn": "Excluir esta coluna",
+      "deleteRow": "Excluir esta linha",
+      "deleteTable": "Excluir tabela",
+      "insertColumnLeft": "Insira uma coluna à esquerda desta",
+      "insertColumnRight": "Insira uma coluna à direita desta",
+      "insertRowAbove": "Insira uma linha acima desta",
+      "insertRowBelow": "Insira uma linha abaixo desta",
+      "rowMenu": "Menu de linhas",
+      "textAlignment": "Alinhamento de texto"
+    },
     "toolbar": {
+      "admonition": "Inserir advertência",
       "blockTypeSelect": {
         "placeholder": "Tipo de bloco",
         "selectBlockTypeTooltip": "Selecionar tipo de bloco"
@@ -85,15 +125,36 @@
       "bold": "Negrito",
       "bulletedList": "Lista com boletins",
       "checkList": "Lista de verificação",
+      "codeBlock": "Inserir bloco de código",
+      "deleteSandpack": "Excluir este bloco de código",
+      "diffMode": "Modo Diff",
+      "editFrontmatter": "Editar frontmatter",
       "image": "Inserir imagem",
+      "inlineCode": "Formato de código embutido",
+      "insertFrontmatter": "Inserir material frontal",
+      "insertSandpack": "Inserir pacote de areia",
       "italic": "Itálico",
       "link": "Criar link",
       "numberedList": "Lista numerada",
+      "redo": "Refazer {{shortcut}}",
       "removeBold": "Remover negrito",
+      "removeInlineCode": "Remover formato de código",
       "removeItalic": "Remover itálico",
       "removeUnderline": "Sublinhar",
+      "richText": "Texto rico",
+      "source": "Modo de origem",
+      "table": "Inserir tabela",
       "thematicBreak": "Inserir quebra temática",
-      "underline": "Remover sublinhado"
+      "toggleGroup": "alternar grupo",
+      "underline": "Remover sublinhado",
+      "undo": "Desfazer {{shortcut}}"
+    },
+    "uploadImage": {
+      "addViaUrlInstructions": "Ou adicione uma imagem de um URL:",
+      "alt": "Alternativo:",
+      "autoCompletePlaceholder": "Selecionar ou colar uma imagem src",
+      "title": "Título:",
+      "uploadInstructions": "Faça upload de uma imagem do seu dispositivo:"
     }
   },
   "error": {
@@ -672,6 +733,9 @@
     "step-3-title": "Passo 3"
   },
   "sign-in": {
+    "callback": {
+      "message": "Fazendo login..."
+    },
     "copyright": "© 2024 Dia do Crescimento. Todos os Direitos Reservados.",
     "email-placeholder": "Endereço de correio electrónico",
     "facebook-sign-in-button": "Continuar com o Facebook",
@@ -689,14 +753,12 @@
       "privacy-policy": "política de privacidade",
       "terms-of-use": "termos de uso"
     },
-    "email": "",
     "email-placeholder": "Endereço de correio electrónico",
     "facebook-sign-up-button": "Continuar com o Facebook",
     "google-sign-up-button": "Continuar com o Google",
     "h1": "Qual é o seu e-mail",
     "login-cta": "Já tem uma conta? <0>Iniciar sessão</0>",
     "or": "Ou",
-    "password": "",
     "password-placeholder": "Palavra-passe",
     "sign-up-button": "Inscrever-se",
     "spam-warning": "Está a um passo de um crescimento extraordinário na sua vida. Cancelar a subscrição a qualquer momento. Ao registar-se, concorda com os nossos <0>termos de utilização</0> e <1>política de privacidade</1>."

@@ -6,7 +6,6 @@
       "language-switcher": "Sélecteur de langue",
       "menu": "Menu",
       "navigation-drawer": "Tiroir de navigation",
-      "notes": "",
       "search": "Rechercher"
     },
     "notes": "Remarques",
@@ -54,6 +53,22 @@
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
   "editor": {
+    "admonitions": {
+      "caution": "Attention",
+      "changeType": "Sélectionnez le type d'avertissement",
+      "danger": "Danger",
+      "info": "Infos",
+      "note": "Remarque",
+      "placeholder": "Type d'avertissement",
+      "tip": "Astuce"
+    },
+    "codeBlock": {
+      "language": "Langage des blocs de code",
+      "selectLanguage": "Sélectionnez la langue du bloc de code"
+    },
+    "contentArea": {
+      "editableMarkdown": "markdown modifiable"
+    },
     "createLink": {
       "cancelTooltip": "Annuler le changement",
       "saveTooltip": "Définir l'URL",
@@ -65,6 +80,15 @@
       "cancel": "Annuler",
       "save": "Enregistrer"
     },
+    "frontmatterEditor": {
+      "addEntry": "Ajouter une entrée",
+      "key": "Clé",
+      "title": "Modifier la page d'accueil du document",
+      "value": "Valeur"
+    },
+    "imageEditor": {
+      "editImage": "Modifier l'image"
+    },
     "linkPreview": {
       "copied": "Copié!",
       "copyToClipboard": "Copier dans le presse-papiers",
@@ -72,7 +96,23 @@
       "open": "Ouvrir {url} dans une nouvelle fenêtre",
       "remove": "Supprimer le lien"
     },
+    "table": {
+      "alignCenter": "Aligner le centre",
+      "alignLeft": "Aligner à gauche",
+      "alignRight": "Aligner à droite",
+      "columnMenu": "Menu de colonne",
+      "deleteColumn": "Supprimer cette colonne",
+      "deleteRow": "Supprimer cette ligne",
+      "deleteTable": "Supprimer le tableau",
+      "insertColumnLeft": "Insérez une colonne à gauche de celle-ci",
+      "insertColumnRight": "Insérer une colonne à droite de celle-ci",
+      "insertRowAbove": "Insérez une ligne au-dessus de celle-ci",
+      "insertRowBelow": "Insérez une ligne en dessous de celle-ci",
+      "rowMenu": "Menu des lignes",
+      "textAlignment": "Alignement du texte"
+    },
     "toolbar": {
+      "admonition": "Insérer une admonition",
       "blockTypeSelect": {
         "placeholder": "Type de bloc",
         "selectBlockTypeTooltip": "Sélectionnez le type de bloc"
@@ -85,15 +125,36 @@
       "bold": "AUDACIEUX",
       "bulletedList": "Liste à puces",
       "checkList": "Liste de contrôle",
+      "codeBlock": "Insérer un bloc de code",
+      "deleteSandpack": "Supprimer ce bloc de code",
+      "diffMode": "Mode Diff",
+      "editFrontmatter": "Modifier le frontmatter",
       "image": "Insérer une image",
+      "inlineCode": "Format de code en ligne",
+      "insertFrontmatter": "Insérer le texte de couverture",
+      "insertSandpack": "Insérer un sac à sable",
       "italic": "Italique",
       "link": "Créer un lien",
       "numberedList": "Liste numérotée",
+      "redo": "Rétablir {{shortcut}}",
       "removeBold": "Supprimer le gras",
+      "removeInlineCode": "Supprimer le format de code",
       "removeItalic": "Supprimer l'italique",
       "removeUnderline": "Souligner",
+      "richText": "Texte enrichi",
+      "source": "Mode source",
+      "table": "Insérer un tableau",
       "thematicBreak": "Insérer une pause thématique",
-      "underline": "Supprimer le soulignement"
+      "toggleGroup": "basculer entre les groupes",
+      "underline": "Supprimer le soulignement",
+      "undo": "Annuler {{shortcut}}"
+    },
+    "uploadImage": {
+      "addViaUrlInstructions": "Ou ajoutez une image à partir d'une URL :",
+      "alt": "Alt :",
+      "autoCompletePlaceholder": "Sélectionnez ou collez une image src",
+      "title": "Titre :",
+      "uploadInstructions": "Téléchargez une image depuis votre appareil :"
     }
   },
   "error": {
@@ -672,6 +733,9 @@
     "step-3-title": "Étape 3"
   },
   "sign-in": {
+    "callback": {
+      "message": "Se connecter..."
+    },
     "copyright": "© Journée de la croissance 2024. Tous droits réservés.",
     "email-placeholder": "Adresse e-mail",
     "facebook-sign-in-button": "Continuez avec Facebook",
@@ -689,14 +753,12 @@
       "privacy-policy": "politique de confidentialité",
       "terms-of-use": "conditions d'utilisation"
     },
-    "email": "",
     "email-placeholder": "Adresse e-mail",
     "facebook-sign-up-button": "Continuez avec Facebook",
     "google-sign-up-button": "Continuez avec Google",
     "h1": "Quel est ton e-mail",
     "login-cta": "Vous avez déjà un compte? <0>Connectez-vous</0>",
     "or": "Ou",
-    "password": "",
     "password-placeholder": "Mot de passe",
     "sign-up-button": "INSCRIVEZ-VOUS",
     "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."

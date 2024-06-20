@@ -53,6 +53,22 @@
     "emptyStateTitle": "No courses found"
   },
   "editor": {
+    "admonitions": {
+      "caution": "Caution",
+      "changeType": "Select admonition type",
+      "danger": "Danger",
+      "info": "Info",
+      "note": "Note",
+      "placeholder": "Admonition type",
+      "tip": "Tip"
+    },
+    "codeBlock": {
+      "language": "Code block language",
+      "selectLanguage": "Select code block language"
+    },
+    "contentArea": {
+      "editableMarkdown": "editable markdown"
+    },
     "createLink": {
       "cancelTooltip": "Cancel Change",
       "saveTooltip": "Set URL",
@@ -64,6 +80,15 @@
       "cancel": "Cancel",
       "save": "Save"
     },
+    "frontmatterEditor": {
+      "addEntry": "Add entry",
+      "key": "Key",
+      "title": "Edit document frontmatter",
+      "value": "Value"
+    },
+    "imageEditor": {
+      "editImage": "Edit image"
+    },
     "linkPreview": {
       "copied": "Copied!",
       "copyToClipboard": "Copy to clipboard",
@@ -71,7 +96,23 @@
       "open": "Open {url} in new window",
       "remove": "Remove link"
     },
+    "table": {
+      "alignCenter": "Align center",
+      "alignLeft": "Align left",
+      "alignRight": "Align right",
+      "columnMenu": "Column menu",
+      "deleteColumn": "Delete this column",
+      "deleteRow": "Delete this row",
+      "deleteTable": "Delete table",
+      "insertColumnLeft": "Insert a column to the left of this one",
+      "insertColumnRight": "Insert a column to the right of this one",
+      "insertRowAbove": "Insert a row above this one",
+      "insertRowBelow": "Insert a row below this one",
+      "rowMenu": "Row menu",
+      "textAlignment": "Text alignment"
+    },
     "toolbar": {
+      "admonition": "Insert Admonition",
       "blockTypeSelect": {
         "placeholder": "Block type",
         "selectBlockTypeTooltip": "Select block type"
@@ -84,15 +125,36 @@
       "bold": "Bold",
       "bulletedList": "Bulleted list",
       "checkList": "Check list",
+      "codeBlock": "Insert Code Block",
+      "deleteSandpack": "Delete this code block",
+      "diffMode": "Diff mode",
+      "editFrontmatter": "Edit frontmatter",
       "image": "Insert image",
+      "inlineCode": "Inline code format",
+      "insertFrontmatter": "Insert frontmatter",
+      "insertSandpack": "Insert Sandpack",
       "italic": "Italic",
       "link": "Create link",
       "numberedList": "Numbered list",
+      "redo": "Redo {{shortcut}}",
       "removeBold": "Remove bold",
+      "removeInlineCode": "Remove code format",
       "removeItalic": "Remove italic",
       "removeUnderline": "Underline",
+      "richText": "Rich text",
+      "source": "Source mode",
+      "table": "Insert Table",
       "thematicBreak": "Insert thematic break",
-      "underline": "Remove underline"
+      "toggleGroup": "toggle group",
+      "underline": "Remove underline",
+      "undo": "Undo {{shortcut}}"
+    },
+    "uploadImage": {
+      "addViaUrlInstructions": "Or add an image from an URL:",
+      "alt": "Alt:",
+      "autoCompletePlaceholder": "Select or paste an image src",
+      "title": "Title:",
+      "uploadInstructions": "Upload an image from your device:"
     }
   },
   "error": {
@@ -671,6 +733,9 @@
     "step-3-title": "Step 3"
   },
   "sign-in": {
+    "callback": {
+      "message": "Signing in..."
+    },
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
     "facebook-sign-in-button": "Continue With Facebook",
