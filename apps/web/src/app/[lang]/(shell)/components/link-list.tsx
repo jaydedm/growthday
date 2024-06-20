@@ -157,7 +157,7 @@ export function LinkList(props: ListProps) {
               />
             </ListItemButton>
           </ListItem>
-          {divider && <Divider sx={{ my: 1 }} />}
+          {divider && <Divider component="li" role="listitem" sx={{ my: 1 }} />}
         </Fragment>
       );
     },
@@ -177,7 +177,7 @@ export function LinkList(props: ListProps) {
       }}
     >
       {topMenuItems.map(renderMenuItem)}
-      <Box sx={{ flexGrow: 1 }} />
+      <Box component="li" sx={{ flexGrow: 1 }} />
       {bottomMenuItems.map(renderMenuItem)}
     </List>
   );

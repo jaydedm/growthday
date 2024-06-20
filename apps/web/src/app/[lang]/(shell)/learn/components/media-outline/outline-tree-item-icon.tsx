@@ -1,3 +1,6 @@
+'use client';
+
+import { useLingui } from '@lingui/react';
 import { svgIconClasses } from '@mui/material/SvgIcon';
 import round from 'lodash-es/round';
 import { isMediaComplete } from '../../utils/is-media-complete';
@@ -78,6 +81,7 @@ function EntityIcon({
   playing,
   isTextCourse,
 }: OutlineTreeItemIconProps) {
+  const { i18n } = useLingui();
   const completed = isMediaComplete(progress) && !playing;
 
   const Icon = authorized
@@ -98,6 +102,7 @@ function EntityIcon({
         size={32}
         value={progress}
         variant="determinate"
+        aria-label={i18n.t('course-outline.aria.video-progress')}
       />
       <Icon />
     </IconContainer>

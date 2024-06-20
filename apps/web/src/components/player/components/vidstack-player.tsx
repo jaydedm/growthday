@@ -105,7 +105,7 @@ export function VidstackPlayer({
     noAudioGain: true,
     children: (
       <>
-        {props.poster && <Poster className="vds-poster" src={props.poster} />}
+        {props.poster && <Poster className="vds-poster" src={props.poster} alt={title || ""}/>}
         <span className="vds-heading">
           {title && <span className="vds-heading-title">{title}</span>}
           {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}

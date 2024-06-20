@@ -48,6 +48,11 @@
   "community": {
     "title": "Comunidade"
   },
+  "course-outline": {
+    "aria": {
+      "video-progress": "Progresso do vídeo"
+    }
+  },
   "courses": {
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados cursos"
