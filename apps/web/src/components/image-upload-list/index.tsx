@@ -4,12 +4,14 @@ import { ImageList } from '@mui/material';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { ImageAdd } from './image-add';
 import { ImageUploadItem, UploadedImage } from './image-upload-item';
+import { remove } from '@aws-amplify/storage';
 
 export type ImageUploadListProps = {
   feature: string;
   value: UploadedImage[];
   access?: 'private' | 'protected';
   onChange?: Dispatch<SetStateAction<UploadedImage[]>>;
+  skipDelete?: boolean;
 };
 
 export function ImageUploadList({
@@ -17,6 +19,7 @@ export function ImageUploadList({
   access,
   value,
   onChange,
+  skipDelete,
 }: ImageUploadListProps) {
   const [imageFiles, setImageFiles] = useState<ImageFile[]>([]);
 
@@ -39,7 +42,9 @@ export function ImageUploadList({
   };
 
   const handleRemove = async (uploadedImage: UploadedImage) => {
-    // TODO: remove image from s3 bucket
+    if (!skipDelete) {
+      void remove({ path: uploadedImage.s3Key });
+    }
     onChange?.((existingUploadedImages) =>
       existingUploadedImages.filter(
         (image) => image.s3Key !== uploadedImage.s3Key

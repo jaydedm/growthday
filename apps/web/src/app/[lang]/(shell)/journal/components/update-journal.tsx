@@ -1,6 +1,8 @@
 'use client';
 
 import { JournalImageInput } from '@/__generated__/API';
+import { remove } from '@aws-amplify/storage';
+import differenceBy from 'lodash-es/differenceBy';
 import compact from 'lodash-es/compact';
 import { useUpdateJournal } from '../api/update';
 import { JournalItem } from '../api/types';
@@ -72,9 +74,27 @@ export function UpdateJournal({
       responses,
       images,
     });
+    const deletedImages = differenceBy(
+      compact(journal.images),
+      images,
+      's3Key'
+    );
+    if (deletedImages.length) {
+      void Promise.all(
+        deletedImages.map((image) => remove({ path: image.s3Key }))
+      );
+    }
     onFinish?.();
     onCancelOrFinish?.();
-  }, [id, images, mutateAsync, onCancelOrFinish, onFinish, responses]);
+  }, [
+    id,
+    images,
+    journal.images,
+    mutateAsync,
+    onCancelOrFinish,
+    onFinish,
+    responses,
+  ]);
 
   const handleCancel = async () => {
     onCancel?.();
@@ -108,7 +128,12 @@ export function UpdateJournal({
           />
         </Stack>
       ))}
-      <ImageUploadList feature="journal" value={images} onChange={setImages} />
+      <ImageUploadList
+        skipDelete
+        feature="journal"
+        value={images}
+        onChange={setImages}
+      />
       <Stack justifyContent="flex-end">
         <Button
           disabled={isEmptyResponse || isPending}
