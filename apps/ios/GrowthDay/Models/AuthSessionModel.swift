@@ -22,10 +22,12 @@ import AWSCognitoAuthPlugin
     }
 
     func signIn(email: String, password: String) async throws -> () {
+        let option = AWSAuthSignInOptions(authFlowType: .userPassword)
+
         let signInResult = try await authService.signIn(
             username: email,
             password: password,
-            options: nil
+            options: AuthSignInRequest.Options(pluginOptions: option)
         )
 
         if signInResult.isSignedIn {
