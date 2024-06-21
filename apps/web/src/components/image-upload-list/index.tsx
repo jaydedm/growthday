@@ -1,10 +1,18 @@
 import { ImageItem } from '@/components/image-upload-list/image-item';
+import { useResponsiveValues } from '@/hooks/use-responsive-values';
 import { ImageFile } from '@/utils/compress-image';
 import { ImageList } from '@mui/material';
+import dynamic from 'next/dynamic';
 import { Dispatch, SetStateAction, useState } from 'react';
+import { useBoolean } from 'usehooks-ts';
 import { ImageAdd } from './image-add';
 import { ImageUploadItem, UploadedImage } from './image-upload-item';
 import { remove } from '@aws-amplify/storage';
+
+const ImageLightbox = dynamic(
+  () => import('@/components/image-lightbox').then((mod) => mod.ImageLightbox),
+  { ssr: false }
+);
 
 export type ImageUploadListProps = {
   feature: string;
@@ -21,7 +29,18 @@ export function ImageUploadList({
   onChange,
   skipDelete,
 }: ImageUploadListProps) {
+  const {
+    value: isLightBoxOpen,
+    setTrue: openLightbox,
+    setFalse: closeLightBox,
+  } = useBoolean();
+  const [imageIndex, setImageIndex] = useState(0);
   const [imageFiles, setImageFiles] = useState<ImageFile[]>([]);
+  const cols = useResponsiveValues({
+    mobile: 3,
+    tablet: 6,
+    desktop: 10,
+  });
 
   const handleAddImageFile = (newImages: ImageFile[]) => {
     setImageFiles((existingImages) => [...existingImages, ...newImages]);
@@ -60,10 +79,14 @@ export function ImageUploadList({
 
   return (
     <div>
-      <ImageList sx={{ py: 0.5 }} variant="masonry" cols={8} gap={12}>
+      <ImageList sx={{ py: 0.5 }} variant="masonry" cols={cols} gap={12}>
         {!readOnly && <ImageAdd onAdd={handleAddImageFile} />}
-        {value?.map((image) => (
+        {value.map((image, index) => (
           <ImageItem
+            onClick={() => {
+              setImageIndex(index);
+              openLightbox();
+            }}
             s3Key={image.s3Key}
             key={image.s3Key}
             height={image.height}
@@ -81,6 +104,14 @@ export function ImageUploadList({
             onRemove={() => handleRemoveImageFile(imageFile.id)}
           />
         ))}
+        {value.length > 0 && isLightBoxOpen && (
+          <ImageLightbox
+            images={value}
+            open={isLightBoxOpen}
+            close={closeLightBox}
+            index={imageIndex}
+          />
+        )}
       </ImageList>
     </div>
   );

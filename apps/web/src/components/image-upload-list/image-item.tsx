@@ -1,25 +1,20 @@
 import { AspectRatio } from '@/components/aspect-ratio';
-import { getUrl } from '@aws-amplify/storage';
+import { S3Image } from '@/components/s3-image';
 import { DeleteOutlined } from '@mui/icons-material';
 import { iconButtonClasses, ImageListItem } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
-import { styled } from '@mui/material/styles';
-import { ReactNode, useEffect, useState } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 
 export type ImageItemProps = {
   s3Key?: string;
   src?: string;
   onRemove?: () => void;
   children?: ReactNode;
+  onClick?: (event: MouseEvent<HTMLLIElement>) => void;
 
   width?: number | null;
   height?: number | null;
 };
-
-const StyledImage = styled('img')(({ theme }) => ({
-  display: 'block',
-  width: '100%',
-}));
 
 export function ImageItem({
   onRemove,
@@ -28,20 +23,11 @@ export function ImageItem({
   s3Key,
   width,
   height,
+  onClick,
 }: ImageItemProps) {
-  const [imgSrc, setImgSrc] = useState(src || '');
-
-  useEffect(() => {
-    if (s3Key) {
-      (async () => {
-        const { url } = await getUrl({ path: s3Key });
-        setImgSrc(url.href);
-      })();
-    }
-  }, [s3Key]);
-
   return (
     <ImageListItem
+      onClick={onClick}
       sx={{
         overflow: 'hidden',
         borderRadius: 1,
@@ -54,6 +40,12 @@ export function ImageItem({
         },
       }}
     >
+      <AspectRatio
+        bgcolor="var(--slate-5)"
+        {...(width && height ? { ratio: [width, height] } : {})}
+      >
+        <S3Image src={src} s3Key={s3Key} />
+      </AspectRatio>
       {children}
       {onRemove && (
         <IconButton
@@ -76,12 +68,6 @@ export function ImageItem({
           <DeleteOutlined fontSize="small" />
         </IconButton>
       )}
-      <AspectRatio
-        bgcolor="var(--slate-5)"
-        {...(width && height ? { ratio: [width, height] } : {})}
-      >
-        <StyledImage src={imgSrc} alt="" />
-      </AspectRatio>
     </ImageListItem>
   );
 }

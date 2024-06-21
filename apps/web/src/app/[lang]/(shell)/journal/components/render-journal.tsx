@@ -1,3 +1,4 @@
+import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
 import Stack from '@mui/material/Stack';
 import compact from 'lodash-es/compact';
 import {
