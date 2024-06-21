@@ -129,7 +129,7 @@ import AVKit
             guard let newItem = change.newValue as? AVPlayerItem else { return }
             self.currentItem = CurrentItem(playerItem: newItem)
             self.createNowPlayingInfo()
-            Task { await self?.progress.create(newItem)}
+            Task { await self.progress.create(newItem)}
         }
     }
     
