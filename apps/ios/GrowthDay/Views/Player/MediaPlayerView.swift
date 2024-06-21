@@ -51,6 +51,8 @@ struct MediaPlayerView: View {
                 // Notes and comments
                 DetailsContainer {
                     MediaDetails()
+                    MediaActionsTabView()
+                    Spacer()
                 }
             }
             .environment(viewState)
@@ -514,7 +516,6 @@ struct MediaDetails: View {
                 }
                 .padding([.leading, .trailing], 16)
                 .padding([.top, .bottom], 20)
-                Spacer()
             }
         }
     }

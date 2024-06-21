@@ -487,6 +487,9 @@
         }
       }
     },
+    "Chat" : {
+
+    },
     "Check %@ for a verification code." : {
       "localizations" : {
         "en-GB" : {
@@ -1688,6 +1691,9 @@
         }
       }
     },
+    "Notes" : {
+
+    },
     "Notification Center" : {
       "localizations" : {
         "en-GB" : {
@@ -1727,6 +1733,9 @@
           }
         }
       }
+    },
+    "Outline" : {
+
     },
     "Password" : {
       "localizations" : {

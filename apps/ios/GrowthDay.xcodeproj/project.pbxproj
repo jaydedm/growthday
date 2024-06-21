@@ -49,6 +49,7 @@
 		522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */; };
 		522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1C2BB6309300AA87B4 /* WebView.swift */; };
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
+		52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52491E762C25B33D00300158 /* MediaActionsTabView.swift */; };
 		524218122C21DAB700B50942 /* NowPlayableCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524218112C21DAB700B50942 /* NowPlayableCommands.swift */; };
 		524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524218132C21E2D000B50942 /* MediaPlayerExtension.swift */; };
 		524218162C21EBC000B50942 /* NowPlayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524218152C21EBC000B50942 /* NowPlayable.swift */; };
@@ -285,6 +286,7 @@
 		522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
 		522B6C1C2BB6309300AA87B4 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
+		52491E762C25B33D00300158 /* MediaActionsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaActionsTabView.swift; sourceTree = "<group>"; };
 		524218112C21DAB700B50942 /* NowPlayableCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayableCommands.swift; sourceTree = "<group>"; };
 		524218132C21E2D000B50942 /* MediaPlayerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerExtension.swift; sourceTree = "<group>"; };
 		524218152C21EBC000B50942 /* NowPlayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayable.swift; sourceTree = "<group>"; };
@@ -614,6 +616,7 @@
 				52CC8B9C2B63129900530B76 /* AVPlayerView.swift */,
 				5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */,
 				529694662BD9424700228F3B /* DailyFirePlayerView.swift */,
+				52491E762C25B33D00300158 /* MediaActionsTabView.swift */,
 			);
 			path = Player;
 			sourceTree = "<group>";
@@ -1122,6 +1125,9 @@
 				52A94F2C2C2063EC00ADDB13 /* WeeklyLifescore+Schema.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
+				52B3ADF62C0767870086F801 /* RecentlyPlayedChild+Schema.swift in Sources */,
+				52B3ADD42C0767870086F801 /* RecentlyPlayed.swift in Sources */,
+				52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,

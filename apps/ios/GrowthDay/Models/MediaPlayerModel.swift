@@ -164,22 +164,23 @@ import AVKit
 
 @Observable class CurrentItem {
     var title: String? = nil
+    var entityType: EntityType = .replay
     var description: String? = nil
     var duration = Double(1)
     var shareUrl: String? = nil
     
     init(playerItem: AVPlayerItem) {
         Task {
-            do {
-                let metadata = playerItem.externalMetadata
-                let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
-                let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
-                let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
-                
-                if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
-                if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
-                if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
-            } catch {}
+            let metadata = playerItem.externalMetadata
+            let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
+            let entityTypeItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
+            let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
+            let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
+            
+            if let title = try? await titleItems.first?.load(.value) as? String { self.title = title }
+            if let entityType = try? await entityTypeItems.first?.load(.value) as? String { self.entityType = EntityType(rawValue: entityType)! }
+            if let description = try? await descriptionItems.first?.load(.value) as? String { self.description = description }
+            if let shareUrl = try? await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
         }
     }
 }

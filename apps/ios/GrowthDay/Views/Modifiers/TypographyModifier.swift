@@ -59,7 +59,7 @@ let textVariantStyles: [textVariant: TextStyle] = [
     .heading2: TextStyle(size: 24, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 8),
     .heading3: TextStyle(size: 20, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 0),
     .heading4: TextStyle(size: 18, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 6),
-    .heading5: TextStyle(size: 16, fontFamily: "Inter-ExtraBold", fontWeight: .bold, lineSpacing: 6),
+    .heading5: TextStyle(size: 16, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 6),
     .heading6: TextStyle(size: 14, fontFamily: "Inter-Bold", fontWeight: .bold, lineSpacing: 4),
 ]
 

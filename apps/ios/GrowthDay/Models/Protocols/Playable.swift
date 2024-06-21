@@ -3,6 +3,7 @@ import AVFoundation
 
 protocol Playable {
     var slugId: String { get }
+    var entityType: EntityType { get }
     var imageUrl: URL? { get }
     var title: String { get }
     var description: String? { get }
@@ -40,6 +41,12 @@ extension Playable {
         idMetadataItem.value = slugId as NSString
         idMetadataItem.extendedLanguageTag = "und"
         
+        /// Entity Type Metadata
+        let entityTypeMetadataItem = AVMutableMetadataItem()
+        entityTypeMetadataItem.identifier = .commonIdentifierType
+        entityTypeMetadataItem.value = entityType.rawValue as NSString
+        entityTypeMetadataItem.extendedLanguageTag = "und"
+        
         /// Share Metadata
         let shareUrlMetadataItem = AVMutableMetadataItem()
         shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
@@ -65,6 +72,6 @@ extension Playable {
         playbackPercentageMetadataItem.locale = Locale.current
         
         
-        return [titleMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem]
+        return [titleMetadataItem, entityTypeMetadataItem, descriptionMetadataItem, shareUrlMetadataItem, idMetadataItem, playbackPercentageMetadataItem]
     }
 }
