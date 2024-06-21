@@ -17,9 +17,8 @@ import AVKit
     init() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.playback)
-        } catch {}
+        initializeAudioSession()
+        setUpRemoteTransportControls()
     }
     
     deinit {
@@ -63,14 +62,18 @@ import AVKit
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
         let newPosition = CMTimeAdd(currentTime, seekTime)
-        AVPlayerInstance.seek(to: newPosition)
+        AVPlayerInstance.seek(to: newPosition) {_ in 
+            self.updateNowPlayingInfo()
+        }
     }
     
     func seekBackward(seconds: Double = 15) {
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
         let newPosition = CMTimeSubtract(currentTime, seekTime)
-        AVPlayerInstance.seek(to: newPosition)
+        AVPlayerInstance.seek(to: newPosition) {_ in
+            self.updateNowPlayingInfo()
+        }
     }
     
     func currentTimeInSeconds() -> Double  {
@@ -95,31 +98,26 @@ import AVKit
         }
     }
 
-    
+    /// Reads the Start Time from metadata. Defaults to 0.
     private func getAVPlayerItemStartTime(item: AVPlayerItem) async -> CMTime {
-        do {
-            let playbackPercentageItems = item.externalMetadata.filter { $0.key as? String == "playbackPercentage" }
-            if let playbackPercentageValue = try await playbackPercentageItems.first?.load(.value) as? Double {
-                let seekTime = item.duration.seconds * (playbackPercentageValue / 100.0)
-                return CMTime(seconds: seekTime, preferredTimescale: 600)
-            }
-        } catch {}
-        
-        return CMTime(seconds: 0, preferredTimescale: 600)
+        let playbackPercentageItems = item.externalMetadata.filter { $0.key as? String == "playbackPercentage" }
+        guard let playbackPercentageValue = try? await playbackPercentageItems.first?.load(.value) as? Double else { return CMTime(seconds: 0, preferredTimescale: 600) }
+        let seekTime = item.duration.seconds * (playbackPercentageValue / 100.0)
+        return CMTime(seconds: seekTime, preferredTimescale: 600)
     }
     
     /// Listen to `currentItem` status changes. Responsible for seeking to last progress on `currentItem` before playing.
     private func addCurrentItemStatusObserver() {
-        self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {[weak self] player, status in
+        self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {player, status in
             if player.currentItem?.status == .readyToPlay,
                 let currentItem = player.currentItem,
                 let duration = player.currentItem?.duration {
                 guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
+                self.createNowPlayingInfo()
                 
                 Task {
-                    if let time = await self?.getAVPlayerItemStartTime(item: currentItem) {
-                        await self?.AVPlayerInstance.seek(to: time)
-                    }
+                    let time = await self.getAVPlayerItemStartTime(item: currentItem)
+                    await self.AVPlayerInstance.seek(to: time)
                 }
             }
         }
@@ -127,11 +125,11 @@ import AVKit
     
     /// Update the `currentItem` when it changes in the player
     private func addCurrentItemObserver() {
-        self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {[weak self] item, change in
-            if let newItem = change.newValue as? AVPlayerItem {
-                self?.currentItem = CurrentItem(playerItem: newItem)
-                Task { await self?.progress.create(newItem)}
-            }
+        self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {item, change in
+            guard let newItem = change.newValue as? AVPlayerItem else { return }
+            self.currentItem = CurrentItem(playerItem: newItem)
+            self.createNowPlayingInfo()
+            Task { await self?.progress.create(newItem)}
         }
     }
     
@@ -142,9 +140,8 @@ import AVKit
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             withAnimation {
-                /// Update Current Position for UI
-                guard let currentItemDuration = self.AVPlayerInstance.currentItem?.duration else { return }
-                if currentItemDuration.seconds.isFinite { self.currentItem?.duration = currentItemDuration.seconds }
+                guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
+                self.currentItem?.duration = duration.seconds
                 self.currentPosition = formatTime(seconds: time.seconds)
                 
                 /// Update progress every 15 seconds
@@ -156,6 +153,12 @@ import AVKit
                 }
             }
         }
+    }
+    
+    /// Init audio session with configuration to handle background playback
+    private func initializeAudioSession() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+        try? AVAudioSession.sharedInstance().setActive(true)
     }
 }
 
