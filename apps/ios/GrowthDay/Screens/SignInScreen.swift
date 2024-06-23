@@ -10,6 +10,8 @@ struct SignInScreen: View {
             type: .button,
             name: "Start your free trial"
         ))
+        
+        navigation.navigate(screen: .signUp)
     }
     
     var body: some View {
