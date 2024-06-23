@@ -296,7 +296,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                         enter = fadeIn(),
                         exit = ExitTransition.None
                     ) {
-                        PortraitPlayerDetails()
+                        PlayerDetailsView()
                     }
                 }
             }
@@ -306,52 +306,6 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
             ) {
                 MiniPlayerContentView(maxWidth, maxLandscapeMiniPlayerWidth, minHeight)
             }
-        }
-    }
-}
-
-@Composable
-private fun PortraitPlayerDetails() {
-    val playerModel = LocalMediaPlayerViewModel.current
-    var descriptionExpanded by remember { mutableStateOf(false) }
-    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val scrollableState = rememberScrollState()
-    currentMediaItem.apply {
-        if (this != null) {
-            Column(Modifier.padding(horizontal = 10.dp)) {
-                Row(Modifier.fillMaxWidth()) {
-                    Title()
-                }
-                Spacer(Modifier.padding(6.dp))
-                Row(
-                    Modifier
-                        .heightIn(max = 500.dp)
-                        .verticalScroll(scrollableState)
-                ) {
-                    Text(
-                        text = currentMediaItem?.mediaMetadata?.description.toString(),
-                        style = typography(TextVariant.BodySmall),
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = animateIntAsState(
-                            targetValue = if (descriptionExpanded) 3000 else 1,
-                        ).value,
-                    )
-                }
-                Spacer(Modifier.padding(2.dp))
-
-                Row {
-                    Text(
-                        text = if (descriptionExpanded) "View Less" else "View More",
-                        color = MaterialTheme.colorScheme.primary,
-                        style = typography(TextVariant.BodySmall),
-                        textAlign = TextAlign.Right,
-                        modifier = Modifier
-                            .clickable { descriptionExpanded = !descriptionExpanded }
-                    )
-                }
-            }
-        } else {
-            ShimmerLoadingIndicator()
         }
     }
 }
@@ -437,27 +391,6 @@ fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
 
             else -> {}
         }
-    }
-}
-
-@Composable
-private fun Title() {
-    val playerModel = LocalMediaPlayerViewModel.current
-    val mode by MediaPlayerUIState.mode.observeAsState()
-    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val title = currentMediaItem?.mediaMetadata?.title?.toString()
-    val isMinimized = (mode == PlayerMode.PortraitMini) or (mode == PlayerMode.LandscapeMini)
-    val textStyle =
-        if (isMinimized)
-            typography(TextVariant.Heading5)
-        else
-            typography(TextVariant.Heading3)
-
-    title?.let {
-        Text(
-            text = title,
-            style = textStyle
-        )
     }
 }
 
