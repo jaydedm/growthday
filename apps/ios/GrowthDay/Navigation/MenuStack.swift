@@ -1,7 +1,13 @@
 import SwiftUI
 
 struct MenuStack: View {
+    @Environment(AuthSessionModel.self) private var authSession
+    
     var body: some View {
-        Text("Menu").accessibilityIdentifier(Identifiers.Screens.Menu.title)
+        Button("Sign Out") {
+            Task {
+                await authSession.signOut()
+            }
+        }
     }
 }
