@@ -28,14 +28,14 @@ final class SignInUITests: XCTestCase {
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
-        signInEmailField.typeText(MockSuccessCreds.email)
+        signInEmailField.typeText(MockSuccessCreds.email+"\n")
         signInPasswordField.tap()
-        signInPasswordField.typeText(MockSuccessCreds.password)
+        signInPasswordField.typeText(MockSuccessCreds.password+"\n")
         signInSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[Identifiers.Screens.Dashboard.userIdText]
-        XCTAssert(userIdText.exists, "On sign-in success, user should be taken to dashboard")
+        let welcomeMessage = app.buttons[Identifiers.Screens.Dashboard.welcomeMessage]
+        XCTAssert(welcomeMessage.exists, "On sign-in success, user should be taken to dashboard")
     }
     
     func testSignInFailure() throws {
@@ -49,14 +49,14 @@ final class SignInUITests: XCTestCase {
         // Act
         signInNavLink.tap()
         signInEmailField.tap()
-        signInEmailField.typeText("invalid@email.com")
+        signInEmailField.typeText("invalid@email.com"+"\n")
         signInPasswordField.tap()
-        signInPasswordField.typeText("badPassword")
+        signInPasswordField.typeText("badPassword"+"\n")
         signInSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[Identifiers.Screens.Dashboard.userIdText]
-        XCTAssertFalse(userIdText.exists)
+        let welcomeMessage = app.buttons[Identifiers.Screens.Dashboard.welcomeMessage]
+        XCTAssertFalse(welcomeMessage.exists)
         XCTAssert(signInEmailField.exists)
         XCTAssert(signInPasswordField.exists, "On sign-in failure, user should remain on sign in screen")
     }
@@ -65,11 +65,13 @@ final class SignInUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "1"]
         app.launch()
-        let signOutButton = app.buttons[Identifiers.Screens.Dashboard.signOutButton]
+        let signOutButton = app.buttons[Identifiers.Screens.Menu.signOutButton]
         let signUpNavLink = app.buttons[Identifiers.Screens.Welcome.PickPlanButton]
         let signInNavLink = app.buttons[Identifiers.Screens.Welcome.SignInButton]
+        let menuButton = app.tabBars.buttons[Identifiers.MainTabNavigator.menu]
         
         // Act
+        menuButton.tap()
         signOutButton.tap()
         
         // Assert

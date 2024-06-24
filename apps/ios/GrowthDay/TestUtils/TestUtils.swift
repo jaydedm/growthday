@@ -27,6 +27,7 @@ struct Identifiers {
         
         enum Menu {
             static let title = "Menu"
+            static let signOutButton = "sign-out-button"
         }
         
         enum Welcome {
@@ -57,8 +58,7 @@ struct Identifiers {
         
         enum Dashboard {
             static let title = "Home"
-            static let signOutButton = "sign-out-button"
-            static let userIdText = "userIdText"
+            static let welcomeMessage = "Hello, Striver!"
         }
         
         enum ForgotPassword {

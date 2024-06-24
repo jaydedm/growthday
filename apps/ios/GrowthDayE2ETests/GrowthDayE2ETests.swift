@@ -22,13 +22,16 @@ final class GrowthDayE2ETests: XCTestCase {
     }
     
     func isLoggedIn(app: XCUIApplication) -> Bool {
-        return app.buttons[Identifiers.Screens.Dashboard.signOutButton].exists
+        return app.tabBars.buttons[Identifiers.MainTabNavigator.menu].exists
     }
     
     func signOut(app: XCUIApplication) {
-        let signOutButton = app.buttons[Identifiers.Screens.Dashboard.signOutButton]
-        if signOutButton.exists {
-            signOutButton.tap()
+        let signOutButton = app.buttons[Identifiers.Screens.Menu.signOutButton]
+        if app.tabBars.buttons[Identifiers.MainTabNavigator.menu].exists {
+            app.tabBars.buttons[Identifiers.MainTabNavigator.menu].tap()
+            if signOutButton.exists {
+                signOutButton.tap()
+            }
         }
     }
 
@@ -49,8 +52,9 @@ final class GrowthDayE2ETests: XCTestCase {
         signInSubmitButton.tap()
 
         // Assert
+        let welcomeMessage = app.buttons[Identifiers.Screens.Dashboard.welcomeMessage]
         let predicate = NSPredicate(format: "exists==true")
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: app.staticTexts[Identifiers.Screens.Dashboard.userIdText])
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: welcomeMessage)
         let result = XCTWaiter.wait(for: [expectation], timeout: 3)
         XCTAssertEqual(result, .completed, "On sign-in success, user should be taken to dashboard")
     }

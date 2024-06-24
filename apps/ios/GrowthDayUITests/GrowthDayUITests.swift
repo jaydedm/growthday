@@ -27,13 +27,13 @@ final class GrowthDayUITests: XCTestCase {
         // Act
         signUpNavLink.tap()
         signUpEmailField.tap()
-        signUpEmailField.typeText(MockSuccessCreds.email)
+        signUpEmailField.typeText(MockSuccessCreds.email+"\n")
         signUpPasswordField.tap()
-        signUpPasswordField.typeText(MockSuccessCreds.password)
+        signUpPasswordField.typeText(MockSuccessCreds.password+"\n")
         signUpSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[Identifiers.Screens.Dashboard.userIdText]
+        let userIdText = app.tabBars.buttons["Home"]
         XCTAssert(userIdText.exists, "On sign-up success, user should be signed in and taken to Dashboard")
     }
     
@@ -49,13 +49,13 @@ final class GrowthDayUITests: XCTestCase {
         // Act
         signUpNavLink.tap()
         signUpEmailField.tap()
-        signUpEmailField.typeText("invalid@email.com")
+        signUpEmailField.typeText("invalid@email.com"+"\n")
         signUpPasswordField.tap()
-        signUpPasswordField.typeText("badPassword")
+        signUpPasswordField.typeText("badPassword"+"\n")
         signUpSubmitButton.tap()
         
         // Assert
-        let userIdText = app.staticTexts[Identifiers.Screens.Dashboard.userIdText]
+        let userIdText = app.tabBars.buttons["Home"]
         XCTAssertFalse(userIdText.exists)
         XCTAssert(signUpEmailField.exists)
         XCTAssert(signUpPasswordField.exists, "On sign-up failure, user should remain on sign up screen.")
@@ -81,11 +81,12 @@ final class GrowthDayUITests: XCTestCase {
         XCTAssert(searchScreen.exists, "Should navigate to search screen")
         
         menuButton.tap()
-        let menuScreen = app.staticTexts[Identifiers.Screens.Menu.title]
-        XCTAssert(menuScreen.exists, "Should navigate to menu screen")
+        let signOutButton = app.buttons[Identifiers.Screens.Menu.signOutButton]
+        XCTAssert(signOutButton.exists, "Should navigate to menu screen")
         
         homeButton.tap()
-        let userIdText = app.staticTexts[Identifiers.Screens.Dashboard.userIdText]
-        XCTAssert(userIdText.exists, "Should navigate to dashboard screen")
+        let welcomeMessage = app.buttons["Hello, Striver!"]
+        XCTAssert(welcomeMessage.exists, "Should navigate to dashboard screen")
+        
     }
 }
