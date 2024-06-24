@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,14 +29,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.growthday.growthday.LocalMediaPlayerViewModel
+import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.MediaNote
 import com.growthday.growthday.views.ShimmerLoadingIndicator
+import keyboardAsState
 
 @Composable
 fun PlayerDetailsView() {
@@ -44,46 +49,50 @@ fun PlayerDetailsView() {
     val scrollableState = rememberScrollState()
     val descriptionExpanded = remember { mutableStateOf(false) }
     val descriptionViewMaxHeightPx = with(LocalDensity.current) { 140.dp.roundToPx() }
+    val keyboard by keyboardAsState()
+
 
     currentMediaItem?.apply {
         Column(Modifier.padding(horizontal = 10.dp)) {
-            Row(Modifier.fillMaxWidth()) {
-                Title()
+            if(keyboard == Keyboard.Closed) {
+                Row(Modifier.fillMaxWidth()) {
+                    Title()
+                }
+                Spacer(Modifier.padding(6.dp))
+                Row(
+                    Modifier
+                        .heightIn(max = descriptionViewMaxHeightPx.dp)
+                        .verticalScroll(scrollableState)
+                ) {
+                    Text(
+                        text = currentMediaItem?.mediaMetadata?.description.toString(),
+                        style = typography(TextVariant.BodySmall),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = animateIntAsState(
+                            targetValue = if (descriptionExpanded.value) 3000 else 1,
+                            animationSpec = tween(
+                                durationMillis = 175,
+                                delayMillis = 0
+                            )
+                        ).value,
+                    )
+                }
+                Spacer(Modifier.padding(2.dp))
+                Row {
+                    Text(
+                        text = if (descriptionExpanded.value) "View Less" else "View More",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = typography(TextVariant.BodySmall),
+                        textAlign = TextAlign.Right,
+                        modifier = Modifier
+                            .clickable {
+                                descriptionExpanded.value = !descriptionExpanded.value
+                            }
+                    )
+                }
+                Spacer(Modifier.padding(2.dp))
             }
-            Spacer(Modifier.padding(6.dp))
-            Row(
-                Modifier
-                    .heightIn(max = descriptionViewMaxHeightPx.dp)
-                    .verticalScroll(scrollableState)
-            ) {
-                Text(
-                    text = currentMediaItem?.mediaMetadata?.description.toString(),
-                    style = typography(TextVariant.BodySmall),
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = animateIntAsState(
-                        targetValue = if (descriptionExpanded.value) 3000 else 1,
-                        animationSpec = tween(
-                            durationMillis = 175,
-                            delayMillis = 0
-                        )
-                    ).value,
-                )
-            }
-            Spacer(Modifier.padding(2.dp))
-            Row {
-                Text(
-                    text = if (descriptionExpanded.value) "View Less" else "View More",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = typography(TextVariant.BodySmall),
-                    textAlign = TextAlign.Right,
-                    modifier = Modifier
-                        .clickable {
-                            descriptionExpanded.value = !descriptionExpanded.value
-                        }
-                )
-            }
-            Spacer(Modifier.padding(2.dp))
-            ContentDetails(descriptionExpanded)
+                ContentDetails(descriptionExpanded)
         }
     } ?: ShimmerLoadingIndicator()
 }
@@ -189,17 +198,26 @@ private fun CommentsDetailsPanel() {
 
 @Composable
 private fun NotesDetailsPanel() {
+    val playerModel = LocalMediaPlayerViewModel.current
+
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+
     Row(
         Modifier
             .fillMaxWidth()
             .fillMaxHeight(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.Start
+
     ) {
-        Text(
-            modifier = Modifier.padding(8.dp),
-            text = "Notes"
-        )
+        if(currentMediaItem?.mediaId != null) {
+            currentMediaItem?.getCustomMetadata()?.let { meta ->
+                MediaNote(
+                    entityId = currentMediaItem!!.mediaId,
+                    entityType = meta.entityType
+                )
+            }
+        }
     }
 }
 

@@ -56,7 +56,8 @@ object GrowthDayAPI {
 enum class CustomQueryOperation : Operation {
     LIST_RECENTLY_PLAYED_BY_ENTITY_ID,
     LIST_RECENTLY_PLAYED_BY_OWNER_AND_LAST_PLAYED_AT,
-    LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT;
+    LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT,
+    LIST_NOTE_BY_ENTITY_ID_AND_ENTITY_POSITION;
 
     override fun getOperationType(): OperationType {
         return OperationType.QUERY

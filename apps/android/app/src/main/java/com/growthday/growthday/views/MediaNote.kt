@@ -1,0 +1,83 @@
+package com.growthday.growthday.views
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.growthday.utils.useDebounce
+import com.growthday.growthday.models.NoteViewModel
+
+@Composable
+fun MediaNote(
+    entityId: String,
+    entityType: EntityType
+) {
+    // Create a new instance of NoteViewModel when the entityId changes
+    val viewModel: NoteViewModel = viewModel(key = entityId) {
+        NoteViewModel()
+    }
+
+    // Collect the state of note content, loading, and saving from the ViewModel
+    val noteContent by viewModel.noteContent.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+
+    // Load note content when the entityId changes
+    LaunchedEffect(entityId) {
+        viewModel.loadNoteContent(entityId)
+    }
+
+    // Debounce the note content changes to avoid frequent save operations
+    val debouncedNoteContent = noteContent.useDebounce(1000L) {
+        viewModel.saveNote(entityId, entityType)
+    }
+
+    // Main UI layout
+    Column {
+        if (isLoading) {
+            // Display a loading indicator while the note is being loaded
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.fillMaxWidth().padding(top=16.dp)
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        } else {
+            // Display the note content for editing
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .padding(all = 8.dp)
+            ) {
+                // Placeholder text when the note content is empty
+                if (noteContent.isEmpty()) {
+                    Text(
+                        text = "Enter your note here",
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                // Basic text field for editing the note content
+                BasicTextField(
+                    value = noteContent,
+                    onValueChange = {
+                        // Update the note content in the ViewModel and trigger the debounce effect
+                        viewModel.updateNoteContent(it)
+                        debouncedNoteContent
+                    },
+                    singleLine = false,
+                    modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(bottom = 16.dp).imePadding()
+                        .navigationBarsPadding()
+                )
+            }
+        }
+    }
+}
