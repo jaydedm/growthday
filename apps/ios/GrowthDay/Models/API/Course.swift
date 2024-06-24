@@ -17,23 +17,6 @@ struct Course: Searchable, Playable {
     var recentlyPlayedLessons: [RecentlyPlayedChild?]?
     var playbackPercentage: Double?
 
-
-//    var outline: [Outline?] {
-//        guard entityType == .course else { return [] }
-//        guard let children = children else { return [] }
-//
-//        return children.entities?.elements.map {child in
-//            switch child.entityType {
-//            case .courseLesson:
-//                return Outline.courseLesson(CourseLesson(child, courseSlugId: slugId))
-//            case .courseChapter:
-//                return Outline.courseChapter(CourseChapter(child, courseSlugId: slugId))
-//            default:
-//                return Outline.courseLesson(CourseLesson(child, courseSlugId: slugId))
-//            }
-//        }
-//    }
-
     /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {
         self.visibility = entity.visibility
@@ -89,6 +72,15 @@ struct Course: Searchable, Playable {
         
         return lessons.sorted(by: { $0.order < $1.order })
     }
+    
+    /// Returns AVPlayerItems for a course starting at a single lesson.
+    /// Used when changing course lessons from the outline
+    func AVPlayerItems(from lesson: CourseLesson) -> [AVPlayerItem] {
+        let lessons = self.lessons
+        let filteredLessons = lessons.filter { $0.order >= lesson.order }
+        let compactLessons = filteredLessons.compactMap { $0.asAVPlayerItem() }
+        return  compactLessons
+    }
 
     var AVPlayerItems: [AVPlayerItem?] {
         if let recentlyPlayedLessons = recentlyPlayedLessons, !recentlyPlayedLessons.isEmpty {
@@ -121,9 +113,4 @@ struct Course: Searchable, Playable {
             player.add(instance.AVPlayerItems)
         }
     }
-}
-
-enum Outline {
-    case courseChapter(CourseChapter)
-    case courseLesson(CourseLesson)
 }

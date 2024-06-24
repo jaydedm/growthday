@@ -35,18 +35,17 @@ extension RecentlyPlayed: Searchable {
 
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
-
+        player.mode = .portrait
         let items = await AVPlayerItems()
 
         if !items.isEmpty {
-            player.add(await AVPlayerItems())
+            player.add(items)
         }
     }
 
 
     func AVPlayerItems() async -> [AVPlayerItem?] {
         var playerItems: [AVPlayerItem?] = []
-
 
         switch entityType {
         case .replay:
@@ -60,7 +59,6 @@ extension RecentlyPlayed: Searchable {
         default:
             return []
         }
-
 
         return playerItems
     }

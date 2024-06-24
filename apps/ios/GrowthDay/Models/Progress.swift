@@ -14,7 +14,7 @@ class Progress {
     /// For replay, the item will be recentlyPlayed. For courses, item will be recentlyPlayed.children
     func create(_ item: AVPlayerItem) async {
         let existingRecentlyPlayed = await getRecentlyPlayed(for: item)
-
+        
         /// Handle `RecentlyPlayed` creation for newly started courses and replays.
         if existingRecentlyPlayed == nil, let currentEntity {
             switch currentEntity.entityType {
@@ -42,7 +42,7 @@ class Progress {
         }
         
         /// Handle creation of progress for `Course Lessons`
-        guard var existingRecentlyPlayed else { return }
+        guard existingRecentlyPlayed != nil else { return }
         if !courseLessonHasProgress() && currentEntity?.entityType == .courseLesson {
             recentlyPlayed?.children?.append(RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: 0, entityId: currentEntity?.slugId))
             
@@ -73,13 +73,28 @@ class Progress {
         }
     }
     
+    /// Checks the current instance of RecentlyPlayed to see if a lesson with this ID has been completed.
+    func isCourseLessonComplete(id: String) -> Bool {
+        let lessonProgress = forCourseLesson(id: id)
+        return lessonProgress > 0.95
+    }
+    
+    func forCourseLesson(id: String) -> Double {
+        if let lessonProgress = recentlyPlayed?.children?.first(where: { $0?.entityId == id }),
+           let playbackPercentage = lessonProgress?.playbackPercentage {
+            return playbackPercentage / 100
+        }
+        
+        return Double(0)
+    }
+    
     private func courseLessonHasProgress() -> Bool {
         guard let progress = self.recentlyPlayed?.children?.filter({ $0?.entityId == currentEntity?.slugId}) else { return false }
         return !progress.isEmpty
     }
     
     private func updateCoursePlaybackProgress() async {
-        guard var currentEntity, let courseId = currentEntity.rootSlugId else { return }
+        guard let currentEntity, let courseId = currentEntity.rootSlugId else { return }
         guard currentEntity.entityType == .courseLesson else { return }
         guard let course = await GrowthDayAPI.query(request: .getCourse(id: courseId)) else { return }
         let totalLessonCount = Course(from: course).lessons.count
@@ -105,7 +120,7 @@ class Progress {
             self.recentlyPlayed = recentlyPlayed.items.first
             return recentlyPlayed.items.first
         } else { return nil }
-
+        
     }
     
     private func getId(for item: AVPlayerItem) async -> String? {

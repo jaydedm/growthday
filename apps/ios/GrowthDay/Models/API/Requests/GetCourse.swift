@@ -87,12 +87,13 @@ struct Items<T: Codable>: Codable {
     var items: [T]
 }
 
-struct CourseEntity: Codable {
+struct CourseEntity: Codable, Identifiable {
     var children: CourseChildrenRelationship?
     var entityType: EntityType
     var description: String?
     var order: Int
     var rootSlugId: String?
+    var id: String { slugId }
     var slugId: String
     var title: String
     var images: [EntityImage?]?

@@ -150,7 +150,7 @@ struct PlayerBottomControls: View {
             VStack {
                 Spacer()
                 HStack {
-                    Text(player.currentPosition)
+                    Text(formatTime(seconds: player.currentPosition))
                     
                     Text("/")
                         .foregroundStyle(.white.opacity(0.5))

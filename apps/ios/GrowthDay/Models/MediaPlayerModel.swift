@@ -7,7 +7,7 @@ import AVKit
     var currentItem: CurrentItem?
     var isPlaying = false
     var mode: PlayerMode = .hidden
-    var currentPosition = "00:00"
+    var currentPosition = Double(0)
     var orientation: UIDeviceOrientation = UIDevice.current.orientation
     var currentItemObservation: NSKeyValueObservation?
     var currentItemStatusObservation: NSKeyValueObservation?
@@ -142,7 +142,7 @@ import AVKit
             withAnimation {
                 guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
                 self.currentItem?.duration = duration.seconds
-                self.currentPosition = formatTime(seconds: time.seconds)
+                self.currentPosition = time.seconds
                 
                 /// Update progress every 15 seconds
                 guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
@@ -164,6 +164,7 @@ import AVKit
 
 @Observable class CurrentItem {
     var title: String? = nil
+    var entityId: String? = nil
     var entityType: EntityType = .replay
     var description: String? = nil
     var duration = Double(1)
@@ -172,11 +173,13 @@ import AVKit
     init(playerItem: AVPlayerItem) {
         Task {
             let metadata = playerItem.externalMetadata
+            let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
             let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
             let entityTypeItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
             let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
             let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
             
+            if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
             if let title = try? await titleItems.first?.load(.value) as? String { self.title = title }
             if let entityType = try? await entityTypeItems.first?.load(.value) as? String { self.entityType = EntityType(rawValue: entityType)! }
             if let description = try? await descriptionItems.first?.load(.value) as? String { self.description = description }

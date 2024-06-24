@@ -9,7 +9,7 @@ struct MediaActionsTabView: View {
             TabBar()
             
             TabView(selection: $activeTab) {
-                OutlineView()
+                CourseOutlineView()
                     .tag(MediaActions.outline)
                     
                 ChatView()
@@ -87,16 +87,7 @@ struct MediaActionsTabView: View {
     }
 }
 
-/// Begin placeholder views for Outline, Chat, and Notes
-struct OutlineView: View {
-    var body: some View {
-        VStack {
-            Text("Outline")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
-}
-
+/// Begin placeholder views for Chat, and Notes
 struct ChatView: View {
     var body: some View {
         VStack {
