@@ -59,11 +59,11 @@ export function LinkList(props: ListProps) {
       ariaLabel: i18n.t('left-nav.life-scores')
     },
     {
-      id: 'nav-plan',
-      href: '/plans',
+      id: 'nav-checklists',
+      href: '/checklists',
       Icon: PlanIcon,
-      title: <Trans id="left-nav.plan">Plan</Trans>,
-      ariaLabel: i18n.t('left-nav.plan')
+      title: <Trans id="left-nav.checklists">Checklists</Trans>,
+      ariaLabel: i18n.t('left-nav.checklists')
     },
     {
       id: 'nav-challenges',

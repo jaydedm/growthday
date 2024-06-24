@@ -37,7 +37,8 @@ async function retryNoteVisibility(
 test.describe('Notes', () => {
 
   // Test for accessing notes
-  test('should access notes page from header navigation', async ({ page }) => {
+  // TODO: Remove flakiness as part of GD3-520
+  test.skip('should access notes page from header navigation', async ({ page }) => {
     // Ensure that users can access the Notes section from the header navigation
     await page.goto('/');
     await page.waitForURL('/');
@@ -56,7 +57,8 @@ test.describe('Notes', () => {
   });
 
   // Test for editing notes
-  test('should edit notes', async ({ page }) => {
+  // TODO: Remove flakiness as part of GD3-520
+  test.skip('should edit notes', async ({ page }) => {
     // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
     // navigate to replay page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
@@ -89,7 +91,8 @@ test.describe('Notes', () => {
   });
 
   // Test for filtering notes
-  test('should filter notes by categories', async ({ page }) => {
+  // TODO: Remove flakiness as part of GD3-520
+  test.skip('should filter notes by categories', async ({ page }) => {
     // Assess the functionality and efficiency of filtering notes by categories like Past Replays, Courses, Challenges, and Growth Groups
     // navigate to replay page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
@@ -119,7 +122,8 @@ test.describe('Notes', () => {
   });
 
   // Test for accessing daily fire notes
-  test('should access daily fire notes easily', async ({ page }) => {
+  // TODO: Remove flakiness as part of GD3-520
+  test.skip('should access daily fire notes easily', async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
     // enter note

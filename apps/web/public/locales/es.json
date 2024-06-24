@@ -35,6 +35,13 @@
   "challenges": {
     "title": "Desafíos"
   },
+  "checklists": {
+    "meta": {
+      "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
+      "title": "Listas de verificación | Growthday Personal Development"
+    },
+    "page-heading": "Listas de verificación"
+  },
   "color-mode-toggle": {
     "aria": {
       "dark-mode": "Cambiar al modo oscuro",
@@ -394,6 +401,7 @@
       "left-navigation": "Navegación izquierda"
     },
     "challenges": "Desafíos",
+    "checklists": "Listas de verificación",
     "community": "Comunidad",
     "feedback": "Retroalimentación",
     "home": "Inicio",
@@ -401,7 +409,6 @@
     "learn": "Aprenda",
     "life-scores": "Puntuaciones de vida",
     "notifications": "Notificaciones",
-    "plan": "Planear",
     "settings": "Ajustes"
   },
   "life-scores": {
