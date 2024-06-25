@@ -134,8 +134,9 @@ fun AuthenticatedStack() {
                 ) { SearchScreen() }
                 dialog(
                     route = Screen.BrendonAIWebView.route,
-                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-                ) { BrendonAIWebView() }
+                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
+                ) {
+                    BrendonAIWebView() }
             }
         }
     }
