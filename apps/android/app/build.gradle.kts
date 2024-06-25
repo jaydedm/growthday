@@ -77,17 +77,17 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation("androidx.compose.runtime:runtime-livedata")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.2")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("io.coil-kt:coil-compose:2.6.0")
 
     // Amplify deps
-    implementation("com.amplifyframework:aws-api:2.19.0")
-    implementation("com.amplifyframework:aws-auth-cognito:2.19.0")
-    implementation("com.amplifyframework:aws-datastore:2.18.0")
-    implementation("com.amplifyframework:core-kotlin:2.19.0")
+    implementation("com.amplifyframework:aws-api:2.19.1")
+    implementation("com.amplifyframework:aws-auth-cognito:2.19.1")
+    implementation("com.amplifyframework:aws-datastore:2.19.1")
+    implementation("com.amplifyframework:core-kotlin:2.19.1")
 
     // Core deps
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
@@ -105,7 +105,7 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("com.rudderstack.android.sdk:core:1.23.1")
     implementation("com.github.statsig-io:android-sdk:4.32.1")
-    implementation("com.datadoghq:dd-sdk-android-rum:2.10.1")
+    implementation("com.datadoghq:dd-sdk-android-rum:2.11.0")
 
     // Unit test deps
     testImplementation("junit:junit:4.13.2")
