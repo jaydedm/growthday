@@ -810,5 +810,11 @@
     "invalid-phone-number": "Should be a valid phone number",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
+  },
+  "weekly-calendar": {
+    "aria": {
+      "next-week": "Show next week",
+      "previous-week": "Show previous week"
+    }
   }
 }

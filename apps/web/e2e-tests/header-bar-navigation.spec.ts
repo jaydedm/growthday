@@ -83,6 +83,7 @@ test.describe('Header Bar Navigation', () => {
   });
 
   // Test for changing language
+  // TODO: remove flakiness
   test.skip('should display language selector', async ({ page }) => {
     // Check that the language options present and accessible
     /*
