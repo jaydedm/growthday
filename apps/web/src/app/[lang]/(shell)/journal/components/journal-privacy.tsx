@@ -8,6 +8,7 @@ import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
 import { useBoolean } from 'usehooks-ts';
@@ -25,9 +26,12 @@ export function JournalPrivacy() {
 
   return (
     <>
-      <IconButton onClick={setTrue} color="secondary">
-        <VerifiedUser />
-      </IconButton>
+      <Tooltip title={i18n.t('journal.aria.privacy-information')}>
+        <IconButton
+          onClick={setTrue} color="secondary">
+          <VerifiedUser />
+        </IconButton>
+      </Tooltip>
       <Dialog open={value} onClose={setFalse}>
         <IconButton
           sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}
@@ -35,6 +39,7 @@ export function JournalPrivacy() {
         >
           <CloseOutlined />
         </IconButton>
+
         <DialogContent>
           <Stack
             sx={{ textAlign: 'center' }}

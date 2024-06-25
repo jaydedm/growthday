@@ -226,6 +226,10 @@
       "edit": "Edit"
     },
     "allFilter": "All",
+    "aria": {
+      "filter-label": "Filter by",
+      "privacy-information": "Privacy information"
+    },
     "cancel": "Cancel",
     "clearPrompt": "Clear Prompt",
     "createPlaceholder": "Write your thoughts...",

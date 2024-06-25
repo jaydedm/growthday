@@ -226,6 +226,10 @@
       "edit": "Modifier"
     },
     "allFilter": "Tous",
+    "aria": {
+      "filter-label": "Filtrer par",
+      "privacy-information": "Informations sur la confidentialité"
+    },
     "cancel": "Annuler",
     "clearPrompt": "Effacer l'invite",
     "createPlaceholder": "Écrivez vos pensées...",

@@ -4,7 +4,7 @@ import { InfiniteLoader } from '@/components/infinite-loader';
 import { JournalType } from '@/__generated__/API';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { styled } from '@mui/material/styles';
-import { KeyboardEvent, useRef, useState } from 'react';
+import { CSSProperties, KeyboardEvent, useRef, useState } from 'react';
 import { journalPrompts } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
 import { SearchOutlined } from '@mui/icons-material';
@@ -18,6 +18,7 @@ import { useSearchJournals } from '../api/search';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { visuallyHidden } from '@mui/utils';
 
 const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
   [`.${outlinedInputClasses.root}`]: {
@@ -79,6 +80,10 @@ export function JournalHistory() {
             SelectProps={{ displayEmpty: true }}
             size="small"
             select
+            label={i18n.t('journal.aria.filter-label')}
+            InputLabelProps={{
+              style: visuallyHidden,
+            }}
           >
             <MenuItem value="">
               <Trans id="journal.allFilter">All</Trans>
