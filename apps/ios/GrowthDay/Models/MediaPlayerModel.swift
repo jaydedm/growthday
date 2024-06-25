@@ -163,7 +163,6 @@ import AVKit
 
 @Observable class CurrentItem {
     var title: String? = nil
-    var entityType: EntityType = .replay
     var description: String? = nil
     var duration = Double(1)
     var shareUrl: String? = nil
