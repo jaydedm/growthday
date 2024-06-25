@@ -133,7 +133,10 @@ def lambda_handler(event: Dict[str, Any], context: LambdaContext) -> None:
 
         doc_table = ddb_table_name.lower()
         doc_table_parts = doc_table.split('-')
+        # Use indexName if present, otherwise extract from table parts or table itself
         doc_opensearch_index_name = doc_table_parts[0] if doc_table_parts else doc_table
+        if 'indexName' in record:
+            doc_opensearch_index_name = record['indexName']
 
         event_name = record['eventName'].upper()
         logger.debug('doc_table=%s, event_name=%s, seq=%s', doc_table, event_name, doc_seq)

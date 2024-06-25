@@ -1,14 +1,14 @@
-import { CustomResource, Duration, Stack } from "aws-cdk-lib";
-import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
-import * as opensearchserverless from "aws-cdk-lib/aws-opensearchserverless";
-import * as iam from "aws-cdk-lib/aws-iam";
-import { searchableTables } from "./data/schema/searchableTableMappings";
-import * as lambda from "aws-cdk-lib/aws-lambda";
-import * as nodeJsLambda from "aws-cdk-lib/aws-lambda-nodejs";
-import url from "node:url";
-import { PythonFunction } from "@aws-cdk/aws-lambda-python-alpha";
-import { getSearchResourceName } from "./utils/get-resource-name";
-import type { Backend } from "./backend";
+import { CustomResource, Duration, Stack } from 'aws-cdk-lib';
+import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+import * as opensearchserverless from 'aws-cdk-lib/aws-opensearchserverless';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import { searchableTables } from './data/schema/searchableTableMappings';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import url from 'node:url';
+import { PythonFunction } from '@aws-cdk/aws-lambda-python-alpha';
+import { getSearchResourceName } from './utils/get-resource-name';
+import type { Backend } from './backend';
 
 import {
   AwsCustomResource,
@@ -16,7 +16,7 @@ import {
   AwsSdkCall,
   PhysicalResourceId,
   Provider
-} from "aws-cdk-lib/custom-resources";
+} from 'aws-cdk-lib/custom-resources';
 
 export function createOpenSearchResources(backend: Backend) {
   // Get the data stack
@@ -29,7 +29,7 @@ export function createOpenSearchResources(backend: Backend) {
     // Check if the table resource is defined
     if (!tableWrapper) {
       console.log(
-        "amplifyDynamoDbTables:",
+        'amplifyDynamoDbTables:',
         backend.data.resources.cfnResources.amplifyDynamoDbTables
       );
       console.log(`Table resource for ${tableName} is not defined`);
@@ -46,13 +46,13 @@ export function createOpenSearchResources(backend: Backend) {
     const table = backend.data.resources.tables[tableName];
 
     // Create an OpenSearch Serverless collection
-    const collectionName = getSearchResourceName(tableName, "collection");
+    const collectionName = getSearchResourceName(tableName, 'collection');
     const openSearchCollection = new opensearchserverless.CfnCollection(
       dataStack,
       `${tableName}OpenSearchCollection`,
       {
         name: collectionName,
-        type: "SEARCH",
+        type: 'SEARCH',
         description: `Collection to hold data for ${tableName}`
       }
     );
@@ -64,15 +64,15 @@ export function createOpenSearchResources(backend: Backend) {
       dataStack,
       `${tableName}DDBStreamingFunction`,
       {
-        entry: "amplify/functions/ddb_python_streaming_function/",
+        entry: 'amplify/functions/ddb_python_streaming_function/',
         runtime: lambda.Runtime.PYTHON_3_12,
-        handler: "lambda_handler",
-        index: "python_streaming_function.py",
+        handler: 'lambda_handler',
+        index: 'python_streaming_function.py',
         environment: {
           OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
           OPENSEARCH_REGION: region,
-          DEBUG: "0", // Set as per your need
-          OPENSEARCH_USE_EXTERNAL_VERSIONING: "true"
+          DEBUG: '0', // Set as per your need
+          OPENSEARCH_USE_EXTERNAL_VERSIONING: 'true'
         },
         memorySize: 512,
         timeout: Duration.seconds(60)
@@ -81,7 +81,7 @@ export function createOpenSearchResources(backend: Backend) {
 
     ddbStreamingFunction.addToRolePolicy(
       new iam.PolicyStatement({
-        actions: ["aoss:APIAccessAll"],
+        actions: ['aoss:APIAccessAll'],
         resources: [openSearchCollection.attrArn]
       })
     );
@@ -89,12 +89,12 @@ export function createOpenSearchResources(backend: Backend) {
     ddbStreamingFunction.addToRolePolicy(
       new iam.PolicyStatement({
         actions: [
-          "dynamodb:GetRecords",
-          "dynamodb:GetShardIterator",
-          "dynamodb:DescribeStream",
-          "dynamodb:ListStreams"
+          'dynamodb:GetRecords',
+          'dynamodb:GetShardIterator',
+          'dynamodb:DescribeStream',
+          'dynamodb:ListStreams'
         ],
-        resources: [`${table.tableArn}/*`]
+        resources: [table.tableArn, `${table.tableArn}/*`]
       })
     );
 
@@ -104,7 +104,7 @@ export function createOpenSearchResources(backend: Backend) {
       openSearchCollection.attrCollectionEndpoint,
       {
         authorizationConfig: {
-          signingServiceName: "aoss",
+          signingServiceName: 'aoss',
           signingRegion: region
         }
       }
@@ -112,34 +112,57 @@ export function createOpenSearchResources(backend: Backend) {
 
     httpDataSource.grantPrincipal.addToPrincipalPolicy(
       new iam.PolicyStatement({
-        actions: ["aoss:*"],
-        resources: ["*"]
+        actions: ['aoss:*'],
+        resources: [
+          openSearchCollection.attrArn,
+          `${openSearchCollection.attrArn}/*`
+        ]
       })
     );
 
-    const createIndexFunction = new nodeJsLambda.NodejsFunction(
+    const updateIndexFunction = new nodeJsLambda.NodejsFunction(
       dataStack,
-      `${tableName}CreateIndexFunction`,
+      `${tableName}UpdateIndexFunction`,
       {
         entry: url.fileURLToPath(
           new URL(
-            "functions/opensearch/create-index/handler.ts",
+            'functions/opensearch/update-index/handler.ts',
             import.meta.url
           )
         ),
         environment: {
-          DYNAMODB_TABLE_NAME: tableName,
           OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
-          OPENSEARCH_REGION: region
+          DYNAMODB_TABLE_NAME: table.tableName,
+          COLLECTION_NAME: tableName,
+          STREAMING_LAMBDA_ARN: ddbStreamingFunction.functionArn
         },
-        runtime: lambda.Runtime.NODEJS_20_X
+        runtime: lambda.Runtime.NODEJS_20_X,
+        // Keeping this high for tables having thousands of records
+        timeout: Duration.minutes(5)
       }
     );
 
-    createIndexFunction.addToRolePolicy(
+    updateIndexFunction.addToRolePolicy(
       new iam.PolicyStatement({
-        actions: ["aoss:*"],
-        resources: ["*"]
+        actions: ['aoss:*'],
+        resources: [
+          openSearchCollection.attrArn,
+          `${openSearchCollection.attrArn}/*`
+        ]
+      })
+    );
+
+    updateIndexFunction.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['dynamodb:DescribeTable', 'dynamodb:Scan'],
+        resources: [table.tableArn, `${table.tableArn}/*`]
+      })
+    );
+
+    updateIndexFunction.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['lambda:InvokeFunction'],
+        resources: [ddbStreamingFunction.functionArn]
       })
     );
 
@@ -148,38 +171,38 @@ export function createOpenSearchResources(backend: Backend) {
       dataStack,
       `${tableName}DataAccessPolicy`,
       {
-        name: getSearchResourceName(tableName, "access-policy"),
-        type: "data",
+        name: getSearchResourceName(tableName, 'access-policy'),
+        type: 'data',
         policy: JSON.stringify([
           {
             Rules: [
               {
-                ResourceType: "index",
+                ResourceType: 'index',
                 Resource: [`index/${collectionName}/*`],
                 Permission: [
-                  "aoss:CreateIndex",
-                  "aoss:DeleteIndex",
-                  "aoss:UpdateIndex",
-                  "aoss:DescribeIndex",
-                  "aoss:ReadDocument",
-                  "aoss:WriteDocument"
+                  'aoss:CreateIndex',
+                  'aoss:DeleteIndex',
+                  'aoss:UpdateIndex',
+                  'aoss:DescribeIndex',
+                  'aoss:ReadDocument',
+                  'aoss:WriteDocument'
                 ]
               },
               {
-                ResourceType: "collection",
+                ResourceType: 'collection',
                 Resource: [`collection/${collectionName}`],
                 Permission: [
-                  "aoss:CreateCollectionItems",
-                  "aoss:DeleteCollectionItems",
-                  "aoss:UpdateCollectionItems",
-                  "aoss:DescribeCollectionItems"
+                  'aoss:CreateCollectionItems',
+                  'aoss:DeleteCollectionItems',
+                  'aoss:UpdateCollectionItems',
+                  'aoss:DescribeCollectionItems'
                 ]
               }
             ],
             Principal: [
               httpDataSource.ds.serviceRoleArn,
               ddbStreamingFunction.role?.roleArn,
-              createIndexFunction.role?.roleArn,
+              updateIndexFunction.role?.roleArn,
               `arn:aws:iam::${dataStack.account}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_gd-elrond_56f84d3f663b30e8`
             ]
           }
@@ -192,12 +215,12 @@ export function createOpenSearchResources(backend: Backend) {
       dataStack,
       `${tableName}EncryptionPolicy`,
       {
-        name: getSearchResourceName(tableName, "encryption-policy"),
-        type: "encryption",
+        name: getSearchResourceName(tableName, 'encryption-policy'),
+        type: 'encryption',
         policy: JSON.stringify({
           Rules: [
             {
-              ResourceType: "collection",
+              ResourceType: 'collection',
               Resource: [`collection/${collectionName}`]
             }
           ],
@@ -211,17 +234,17 @@ export function createOpenSearchResources(backend: Backend) {
       dataStack,
       `${tableName}NetworkPolicy`,
       {
-        name: getSearchResourceName(tableName, "network-policy"),
-        type: "network",
+        name: getSearchResourceName(tableName, 'network-policy'),
+        type: 'network',
         policy: JSON.stringify([
           {
             Rules: [
               {
-                ResourceType: "collection",
+                ResourceType: 'collection',
                 Resource: [`collection/${collectionName}`]
               },
               {
-                ResourceType: "dashboard",
+                ResourceType: 'dashboard',
                 Resource: [`collection/${collectionName}`]
               }
             ],
@@ -236,33 +259,25 @@ export function createOpenSearchResources(backend: Backend) {
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
 
-    const provider = new Provider(dataStack, `${tableName}ProviderLambda`, {
-      onEventHandler: createIndexFunction
-    });
-    provider.node.addDependency(openSearchCollection);
-
-    new CustomResource(dataStack, `${tableName}CustomResourceServiceToken`, {
-      serviceToken: provider.serviceToken
-    });
-
     const awsSdkCall: AwsSdkCall = {
-      action: "listStreams",
-      service: "DynamoDBStreams",
+      action: 'listStreams',
+      service: 'DynamoDBStreams',
       region,
-      parameters: { TableName: table.tableName },
-      physicalResourceId: PhysicalResourceId.of(
-        `${table.tableStreamArn}-ListStreams`
-      )
+      parameters: {
+        TableName: table.tableName,
+        TableStream: table.tableStreamArn
+      },
+      physicalResourceId: PhysicalResourceId.of(`${tableName}-ListStreams`)
     };
 
-    const res = new AwsCustomResource(
+    const customResource = new AwsCustomResource(
       dataStack,
       `${tableName}AWSCustomResourceStream`,
       {
         policy: AwsCustomResourcePolicy.fromStatements([
           new iam.PolicyStatement({
-            actions: ["dynamodb:*"],
-            resources: [`${table.tableArn}/*`]
+            actions: ['dynamodb:*'],
+            resources: [table.tableArn, `${table.tableArn}/*`]
           })
         ]),
         onCreate: awsSdkCall,
@@ -270,7 +285,9 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    const tableStreamArn = res.getResponseField("Streams.0.StreamArn");
+    const tableStreamArn = customResource.getResponseField(
+      'Streams.0.StreamArn'
+    );
 
     ddbStreamingFunction.addEventSourceMapping(
       `${tableName}EventSourceMappingTableStream`,
@@ -282,5 +299,18 @@ export function createOpenSearchResources(backend: Backend) {
         retryAttempts: 10
       }
     );
+
+    const version = updateIndexFunction.currentVersion.version;
+    const provider = new Provider(dataStack, `${tableName}ProviderLambda`, {
+      onEventHandler: updateIndexFunction
+    });
+    provider.node.addDependency(openSearchCollection);
+
+    new CustomResource(dataStack, `${tableName}CustomResourceServiceToken`, {
+      serviceToken: provider.serviceToken,
+      properties: {
+        Version: version
+      }
+    });
   });
 }

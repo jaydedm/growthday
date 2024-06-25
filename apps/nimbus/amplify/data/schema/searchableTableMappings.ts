@@ -1,28 +1,33 @@
-export const searchableTables = ["Entity", "Note", "Journal"];
+import { MappingTypeMapping } from '@opensearch-project/opensearch/api/types';
+
+export const searchableTables = ['Entity', 'Note', 'Journal'];
 export type TableName = (typeof searchableTables)[number];
-export const searchableTableMappings: Record<TableName, any> = {
+export const searchableTableMappings: Record<
+  TableName,
+  MappingTypeMapping['properties']
+> = {
   Entity: {
-    entityType: { type: "keyword" },
-    title: { type: "text" },
-    description: { type: "text" },
-    publishAt: { type: "date" },
-    validUntil: { type: "date" },
-    visibility: { type: "keyword" },
-    slugId: { type: "keyword" },
-    images: { type: "nested" }
+    entityType: { type: 'keyword' },
+    title: { type: 'text' },
+    description: { type: 'text' },
+    publishAt: { type: 'date' },
+    validUntil: { type: 'date' },
+    visibility: { type: 'keyword' },
+    slugId: { type: 'keyword' },
+    images: { type: 'nested' }
   },
   Note: {
-    content: { type: "text" },
-    pinned: { type: "boolean" },
-    entityType: { type: "keyword" },
-    owner: { type: "keyword" },
-    entityId: { type: "keyword" }
+    content: { type: 'text' },
+    pinned: { type: 'boolean' },
+    entityType: { type: 'keyword' },
+    owner: { type: 'keyword' },
+    entityId: { type: 'keyword' }
   },
   Journal: {
-    responses: { type: "text" },
-    journalType: { type: "keyword" },
-    datetime: { type: "date" },
-    owner: { type: "keyword" },
-    images: { type: "nested" }
+    responses: { type: 'text' },
+    journalType: { type: 'keyword' },
+    datetime: { type: 'date' },
+    owner: { type: 'keyword' },
+    images: { type: 'nested' }
   }
 };
