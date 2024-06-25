@@ -1691,9 +1691,6 @@
         }
       }
     },
-    "Notes" : {
-
-    },
     "Notification Center" : {
       "localizations" : {
         "en-GB" : {
@@ -2173,6 +2170,9 @@
           }
         }
       }
+    },
+    "Start taking notes" : {
+
     },
     "Start your free trial" : {
       "localizations" : {

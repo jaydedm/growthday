@@ -3,11 +3,12 @@ import SwiftUI
 struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
     @State private var viewState = MediaPlayerViewState()
-    
+    @State private var increaseMediaActionSpace: Bool = false
+
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                
+
                 // Background for Focused Modes
                 Rectangle()
                     .fill(.black)
@@ -19,7 +20,7 @@ struct MediaPlayerView: View {
                     )
                     .offset(y: 10)
                     .zIndex(2)
-                
+
                 PlayerContainer {
                     Group {
                         Rectangle()
@@ -30,36 +31,40 @@ struct MediaPlayerView: View {
                             )
                             .offset(x: viewState.playerViewOffset.width)
                             .zIndex(3)
-                        
+
                         PlayerTopControls()
                             .zIndex(4)
-                        
+
                         PlayerControls()
                             .zIndex(4)
-                        
+
                         PlayerBottomControls()
                             .zIndex(4)
                     }.opacity(viewState.isShowingControls ? 1 : 0)
-                    
+
                     VideoPlayerView()
                         .zIndex(2)
-                    
+
                     MiniplayerControls()
                         .zIndex(1)
                 }
-                
+
                 // Notes and comments
                 DetailsContainer {
-                    MediaDetails()
+                    if increaseMediaActionSpace == false {
+                        MediaDetails()
+                    }
                     MediaActionsTabView()
                     Spacer()
                 }
             }
+            .environment(\.increaseMediaActionSpace, $increaseMediaActionSpace)
             .environment(viewState)
             .frame(
                 width: viewState.safeAreaDimensions.width,
                 height: viewState.safeAreaDimensions.height
             )
+            .ignoresSafeArea(increaseMediaActionSpace == true ? .all : [])
             .onAppear(perform: {
                 viewState.safeAreaDimensions = geometry.size
                 viewState.updateMode(playerMode: player.mode)
@@ -69,7 +74,7 @@ struct MediaPlayerView: View {
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 }
-                
+
                 if newOrientation.isPortrait {
                     player.mode = .portraitFocused
                 }
@@ -85,7 +90,7 @@ struct MediaPlayerView: View {
 
 struct PlayerTopControls: View {
     @Environment(MediaPlayerModel.self) private var player
-    
+
     var body: some View {
         if (player.mode == .minimized) { EmptyView() } else {
             VStack {
@@ -97,9 +102,9 @@ struct PlayerTopControls: View {
                     }) {
                         SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                     }.zIndex(10)
-                    
+
                     Spacer()
-                    
+
                     if let shareUrl = player.currentItem?.shareUrl {
                         ShareLink(item: URL(string: shareUrl)!) {
                             ShareIcon()
@@ -108,7 +113,7 @@ struct PlayerTopControls: View {
                                 .padding(.trailing, 20)
                         }
                     }
-                    
+
                     Button(action: {
                         withAnimation {
                             player.pause()
@@ -124,7 +129,7 @@ struct PlayerTopControls: View {
                 Spacer()
             }
         }
-        
+
     }
 }
 
@@ -132,7 +137,7 @@ struct PlayerBottomControls: View {
     @Environment(MediaPlayerModel.self) var player
     @Environment(MediaPlayerViewState.self) var viewState
     @State var isShowingSettings = false
-    
+
     func toggleFullscreen() {
         if player.mode == .portrait {
             withAnimation {
@@ -144,21 +149,20 @@ struct PlayerBottomControls: View {
             }
         }
     }
-    
+
     var body: some View {
         if player.mode == .minimized { EmptyView() } else {
             VStack {
                 Spacer()
                 HStack {
                     Text(formatTime(seconds: player.currentPosition))
-                    
                     Text("/")
                         .foregroundStyle(.white.opacity(0.5))
-                    
+
                     Text(formatTime(seconds: player.currentItem?.duration ?? 1))
                         .foregroundStyle(.white.opacity(0.5))
                     Spacer()
-                    
+
                     Button(action: { isShowingSettings.toggle() }) {
                         SwiftUI.Image(systemName: "gearshape")
                             .resizable()
@@ -182,7 +186,7 @@ struct PlayerBottomControls: View {
                             .presentationDragIndicator(.visible)
                         }
                     }
-                    
+
                     Button(action: toggleFullscreen) {
                         SwiftUI.Image(systemName: "viewfinder")
                             .resizable()
@@ -218,25 +222,25 @@ struct PlayerBottomControls: View {
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-    
+
     var initialDragOffset: CGFloat? = nil
     var lastVideoPlayerTap: Date?
-    
+
     var playerContainerOffset = CGSize.zero
     var playerContainerRotation = Double(0)
     var playerContainerDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-    
+
     var playerViewOffset = CGSize.zero
     var playerViewDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.width * (9/16)
     )
-    
+
     var detailsViewOffset = CGSize.zero
-    
+
     func updateMode(playerMode: PlayerMode) {
         switch playerMode {
         case .portrait:
@@ -345,29 +349,29 @@ struct PlayerContainer<Content: View>: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Environment(MediaPlayerModel.self) private var player
     let content: Content
-    
+
     init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-    
+
     func handlePlayerTap() {
         let now = Date()
         viewState.lastVideoPlayerTap = now
-        
+
         if (player.mode == .minimized) {
             withAnimation {
                 player.mode = .portrait
             }
             return
         }
-        
+
         withAnimation {
             viewState.isShowingControls.toggle()
         }
-            
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)
-            
+
             withAnimation {
                 if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
                     viewState.isShowingControls = false
@@ -375,12 +379,12 @@ struct PlayerContainer<Content: View>: View {
             }
         }
     }
-    
+
     var handlePlayerDrag: some Gesture {
         DragGesture()
             .onChanged { drag in
                 if (player.mode == .minimized) { return }
-                
+
                 if (viewState.initialDragOffset == nil) {
                     viewState.initialDragOffset = viewState.playerViewOffset.height
                 }
@@ -392,7 +396,7 @@ struct PlayerContainer<Content: View>: View {
             }
             .onEnded { drag in
                 if (player.mode == .minimized) { return }
-                
+
                 if player.mode == .portrait {
                     if drag.translation.height > 50 {
                         withAnimation {
@@ -405,7 +409,7 @@ struct PlayerContainer<Content: View>: View {
                         }
                     }
                 }
-                
+
                 if player.mode == .portraitFocused {
                     if drag.translation.height < -50 {
                         withAnimation {
@@ -420,7 +424,7 @@ struct PlayerContainer<Content: View>: View {
                 }
             }
         }
-    
+
     var body: some View {
         ZStack(alignment: .center) {
             content
@@ -446,11 +450,11 @@ struct PlayerContainer<Content: View>: View {
 struct DetailsContainer<Content: View>: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     let content: Content
-    
+
     init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-    
+
     var body: some View {
         ZStack {
             VStack {
@@ -474,7 +478,7 @@ struct DetailsContainer<Content: View>: View {
 struct MediaDetails: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var isShowingDescription = false
-    
+
     var body: some View {
         if (player.mode == .portrait) {
             HStack {
@@ -523,7 +527,7 @@ struct MediaDetails: View {
 
 struct MiniplayerControls: View {
     @Environment(MediaPlayerModel.self) private var player
-    
+
     var body: some View {
         HStack {
             Spacer(minLength: 128)
@@ -550,6 +554,18 @@ struct MiniplayerControls: View {
                     .foregroundStyle(.iconPrimary)
             }.padding([.trailing, .leading], 12)
         }
+    }
+}
+
+
+struct IncreaseMediaActionSpaceKey: EnvironmentKey {
+    static let defaultValue: Binding<Bool>? = nil
+}
+
+extension EnvironmentValues {
+    var increaseMediaActionSpace: Binding<Bool>? {
+        get { self[IncreaseMediaActionSpaceKey.self] }
+        set { self[IncreaseMediaActionSpaceKey.self] = newValue }
     }
 }
 

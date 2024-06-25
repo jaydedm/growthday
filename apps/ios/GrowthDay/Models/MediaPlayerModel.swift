@@ -13,19 +13,19 @@ import AVKit
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
     var progress = Progress()
-    
+
     init() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
         initializeAudioSession()
         setUpRemoteTransportControls()
     }
-    
+
     deinit {
         currentItemObservation?.invalidate()
         currentItemStatusObservation?.invalidate()
     }
-    
+
     var playbackSpeed: Binding<Float> {
         Binding(
             get: { self.AVPlayerInstance.rate },
@@ -33,7 +33,7 @@ import AVKit
                 self.AVPlayerInstance.rate = newRate
             })
     }
-    
+
     var sliderPosition: Binding<Double> {
         Binding(
             get: { self.AVPlayerInstance.currentTime().seconds },
@@ -42,13 +42,13 @@ import AVKit
                 self.AVPlayerInstance.seek(to: newTime)
             })
     }
-    
+
     func play() {
         AVPlayerInstance.play()
         isPlaying = true
         addPlaybackIntervalObserver()
     }
-    
+
     func pause() {
         AVPlayerInstance.pause()
         isPlaying = false
@@ -57,16 +57,16 @@ import AVKit
             intervalObservation = nil
         }
     }
-    
+
     func seekForward(seconds: Double = 15) {
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
         let newPosition = CMTimeAdd(currentTime, seekTime)
-        AVPlayerInstance.seek(to: newPosition) {_ in 
+        AVPlayerInstance.seek(to: newPosition) {_ in
             self.updateNowPlayingInfo()
         }
     }
-    
+
     func seekBackward(seconds: Double = 15) {
         let currentTime = AVPlayerInstance.currentTime()
         let seekTime = CMTimeMakeWithSeconds(seconds, preferredTimescale: currentTime.timescale)
@@ -75,11 +75,11 @@ import AVKit
             self.updateNowPlayingInfo()
         }
     }
-    
+
     func currentTimeInSeconds() -> Double  {
         return AVPlayerInstance.currentTime().seconds
     }
-    
+
     func togglePlayPause() {
         if isPlaying {
             pause()
@@ -87,7 +87,7 @@ import AVKit
             play()
         }
     }
-    
+
     func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .portrait, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
@@ -105,7 +105,7 @@ import AVKit
         let seekTime = item.duration.seconds * (playbackPercentageValue / 100.0)
         return CMTime(seconds: seekTime, preferredTimescale: 600)
     }
-    
+
     /// Listen to `currentItem` status changes. Responsible for seeking to last progress on `currentItem` before playing.
     private func addCurrentItemStatusObserver() {
         self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {player, status in
@@ -114,7 +114,7 @@ import AVKit
                 let duration = player.currentItem?.duration {
                 guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
                 self.createNowPlayingInfo()
-                
+
                 Task {
                     let time = await self.getAVPlayerItemStartTime(item: currentItem)
                     await self.AVPlayerInstance.seek(to: time)
@@ -122,7 +122,7 @@ import AVKit
             }
         }
     }
-    
+
     /// Update the `currentItem` when it changes in the player
     private func addCurrentItemObserver() {
         self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {item, change in
@@ -132,7 +132,7 @@ import AVKit
             Task { await self.progress.create(newItem)}
         }
     }
-    
+
     /// Callback fired each second while player is playing.
     /// Used to update the current time in the `MediaPlayerView`
     /// Used to update progress every 15 seconds
@@ -143,18 +143,17 @@ import AVKit
                 guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
                 self.currentItem?.duration = duration.seconds
                 self.currentPosition = time.seconds
-                
                 /// Update progress every 15 seconds
                 guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
                 guard let duration = self.currentItem?.duration else { return }
-                
+
                 Task {
                     await self.progress.update((time.seconds / duration) * 100)
                 }
             }
         }
     }
-    
+
     /// Init audio session with configuration to handle background playback
     private func initializeAudioSession() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
@@ -164,26 +163,31 @@ import AVKit
 
 @Observable class CurrentItem {
     var title: String? = nil
-    var entityId: String? = nil
     var entityType: EntityType = .replay
     var description: String? = nil
     var duration = Double(1)
     var shareUrl: String? = nil
-    
+    var entityId: String? = nil
+    var entityType: EntityType? = nil
+
     init(playerItem: AVPlayerItem) {
         Task {
-            let metadata = playerItem.externalMetadata
-            let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
-            let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
-            let entityTypeItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
-            let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
-            let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
-            
-            if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
-            if let title = try? await titleItems.first?.load(.value) as? String { self.title = title }
-            if let entityType = try? await entityTypeItems.first?.load(.value) as? String { self.entityType = EntityType(rawValue: entityType)! }
-            if let description = try? await descriptionItems.first?.load(.value) as? String { self.description = description }
-            if let shareUrl = try? await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
+            do {
+                let metadata = playerItem.externalMetadata
+                let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
+                let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
+                let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
+                let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
+                let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
+
+                if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
+                if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
+                if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
+                if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
+                if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String)
+                }
+
+            } catch {}
         }
     }
 }

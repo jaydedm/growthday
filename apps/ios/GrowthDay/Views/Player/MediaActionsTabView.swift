@@ -11,13 +11,10 @@ struct MediaActionsTabView: View {
             TabView(selection: $activeTab) {
                 CourseOutlineView()
                     .tag(MediaActions.outline)
-                    
                 ChatView()
                     .tag(MediaActions.comments)
-                    
                 NotesView()
                     .tag(MediaActions.notes)
-                    
             }.tabViewStyle(.page(indexDisplayMode: .never))
         }
     }
@@ -98,10 +95,14 @@ struct ChatView: View {
 }
 
 struct NotesView: View {
+    @Environment(MediaPlayerModel.self) private var player
+    
     var body: some View {
         VStack {
-            Text("Notes")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if let currentItem = player.currentItem,
+               let entityId = currentItem.entityId,
+               let entityType = currentItem.entityType {
+                MediaNoteView(entityId: entityId, entityType: entityType)}
         }
     }
 }
