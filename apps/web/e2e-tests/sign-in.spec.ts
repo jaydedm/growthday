@@ -1,7 +1,8 @@
 import { test, expect } from './fixtures';
 import { getCurrentUser, signOut } from './utils/auth';
 import { Page } from '@playwright/test';
-import AxeBuilder, {} from "@axe-core/playwright";
+import {} from "@axe-core/playwright";
+import { analyzeAccessibility } from './utils/analyzeAccessibility';
 
 const wait = 30000;
 
@@ -93,46 +94,7 @@ test.describe('sign in page', () => {
     await page.goto('/');
     await page.waitForURL('/');
     
-    await test.step('Check accessibility', async () => {
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa"])
-        // match rules used in Lighthouse
-        .withRules(["accesskeys",
-          "aria-allowed-role",
-          "aria-conditional-attr",
-          "aria-deprecated-role",
-          "aria-dialog-name",
-          "aria-prohibited-attr",
-          "aria-treeitem-name",
-          "aria-text",
-          "color-contrast",
-          "empty-heading",
-          "heading-order",
-          "html-xml-lang-mismatch",
-          "identical-links-same-purpose",
-          "image-redundant-alt",
-          "input-button-name",
-          "label-content-name-mismatch",
-          "landmark-one-main",
-          "link-in-text-block",
-          "meta-viewport",
-          "select-name",
-          "skip-link",
-          "tabindex",
-          "table-duplicate-name",
-          "table-fake-caption",
-          "target-size",
-          "td-has-header"])
-        .analyze();
-
-        // Attach the scan results to the test
-        await testInfo.attach("accessibility-scan-results", {
-          body: JSON.stringify(results.violations, null, 2),
-          contentType: "application/json",
-        })
-
-      expect(results.violations).toHaveLength(2); // GOAL: 0 violations
-    });
+    await analyzeAccessibility(page, testInfo, 2);
   });
 
   // Test for accessibility: Keyboard navigation
@@ -151,3 +113,5 @@ test.describe('sign in page', () => {
   });
 
 });
+
+
