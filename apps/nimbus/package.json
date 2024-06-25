@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "sandbox": "npx tsx tools/sandbox.ts",
+    "sandbox-secrets": "npx tsx tools/sandbox-secrets.ts",
     "test": "jest"
   },
   "keywords": [],

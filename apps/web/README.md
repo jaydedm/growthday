@@ -50,7 +50,7 @@ To contribute to the GrowthDay Web Platform, start by setting up your local deve
    npm install
    ```
    
-5. **Run the development servery**:
+5. **Run the development server**:
    ```bash
    npm run dev
    ```

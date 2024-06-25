@@ -35,12 +35,49 @@ Your sandbox will be fully functional without migrating data from strapi by sett
 
 #### Setup necessary secrets
 
-Grab secrets from the [confluence doc](https://growthday.atlassian.net/wiki/spaces/G3/pages/1886650379/Social+login+providers+client+id+secrets). Set all of them up one by one.
-See the example command below.
+Grab secrets from the [confluence doc](https://growthday.atlassian.net/wiki/spaces/G3/pages/1886650379/Social+login+providers+client+id+secrets).
 
-```
+You can either set them up one by one by using the command below:
+
+```bash
 npx ampx sandbox secret set GOOGLE_CLIENT_ID --profile elrond-dev/gd-elrond
 ```
+
+Or you can set the secrets in one go using the steps below:
+
+1. **Prepare Secrets**:
+
+   ```bash
+   cp env.secrets.sample .env.secrets
+   ```
+
+   Or you can just manually create the file at /client/apps/nimbus/.env.secrets
+   Inside the `.env.secrets` file add secrets from the [confluence doc](https://growthday.atlassian.net/wiki/spaces/G3/pages/1886650379/Social+login+providers+client+id+secrets).:
+
+   ```
+   # Facebook
+
+   FACEBOOK_CLIENT_ID="xxxxxxx"
+   FACEBOOK_CLIENT_SECRET="xxxxxxx"
+
+   # Google
+   GOOGLE_CLIENT_ID="xxxxxxx"
+   GOOGLE_CLIENT_SECRET="xxxxxxx"
+   ```
+
+2. **Assume Role**:
+
+   ```
+   assume elrond-dev/gd-elrond
+   ```
+
+3. **Run the script to setup secrets**:
+
+   ```bash
+   npm run set-sandbox-secrets
+   ```
+
+You should be good to go now 🚀
 
 ## Deploy Sandbox
 
