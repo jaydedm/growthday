@@ -6,7 +6,7 @@ import { DailyScoreName, MonthlyScoreName } from './score-names';
 import { DailyLifescore, MonthlyLifescore, WeeklyLifescore } from "@/__generated__/API";
 
 export type LifescoreType = 'daily' | 'weekly' | 'monthly';
-export type Lifescore = DailyLifescore | WeeklyLifescore | MonthlyLifescore;
+export type Lifescore = (DailyLifescore | WeeklyLifescore | MonthlyLifescore) & { previousLifescore?: Lifescore };
 export type Lifescores = Array<Lifescore>;
 
 export const weeklyLifescoreLabels = {

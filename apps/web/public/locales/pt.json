@@ -416,6 +416,7 @@
     "settings": "Definições"
   },
   "life-scores": {
+    "april": "{dia} de abril",
     "assessements": {
       "all": "Todos",
       "time-filters": {
@@ -428,6 +429,8 @@
       }
     },
     "assessments": {
+      "average-improvement": "Suas pontuações melhoraram {0} desde sua última vez.",
+      "average-score": "PONTUAÇÃO MÉDIA",
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Hábitos Diários"
@@ -578,6 +581,7 @@
         }
       }
     },
+    "august": "{dia} de agosto",
     "back-to-lifescores": "Voltar a Lifescores",
     "card": {
       "cta": {
@@ -595,18 +599,30 @@
       "time": "ÚLTIMOS 30 DIAS",
       "title": "Hábitos Diários"
     },
+    "december": "{dia} de dezembro",
+    "delete": "Tem certeza de que deseja excluir este lifescore?",
+    "february": "{dia} de fevereiro",
+    "january": "{dia} de janeiro",
+    "july": "{dia} de julho",
+    "june": "{dia} de junho",
+    "march": "{dia} de março",
+    "may": "{dia} de maio",
     "monthly": {
       "time": "ÚLTIMOS 6 MESES",
       "title": "Hábitos Mensais de Toda a Vida"
     },
+    "november": "{dia} de novembro",
+    "october": "{dia} de outubro",
     "progress-bar": "Barra de progresso para Lifescore",
     "score-button": "Botão de pontuação",
     "scores-button-group": "Grupo de botões de pontuações",
+    "september": "{dia} de setembro",
     "title": "Pontuações de vida",
     "weekly": {
       "time": "ÚLTIMOS 60 DIAS",
       "title": "Revisão Semanal"
-    }
+    },
+    "write-journal": "Escrever entrada no diário"
   },
   "media-comment": {
     "cancel": "Cancelar",

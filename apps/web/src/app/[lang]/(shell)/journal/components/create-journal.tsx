@@ -55,7 +55,15 @@ const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
   },
 }));
 
-export function CreateJournal() {
+type CreateJournalProps = {
+  hideJournalPrompts?: boolean;
+  paperContainerStyles?: Record<string, string | number>;
+}
+
+export function CreateJournal({
+  hideJournalPrompts,
+  paperContainerStyles = {},
+}: CreateJournalProps) {
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, MDXEditorMethods | null>>({});
   const [responses, setResponses] = useLocalStorage<string[]>(
@@ -94,7 +102,7 @@ export function CreateJournal() {
         Object.values(editorRefMap.current).forEach((ref) => {
           ref?.setMarkdown?.('');
         });
-      } catch {}
+      } catch { }
       if (input === JournalType.GROWTH_PROMPT) {
         const growthPrompts = journalPromptQuestions[JournalType.GROWTH_PROMPT];
         const randomIndex = Math.floor(Math.random() * growthPrompts.length);
@@ -161,21 +169,23 @@ export function CreateJournal() {
 
   return (
     <Stack direction="column">
-      <StyledTabs value={journalType} variant="scrollable" scrollButtons="auto">
-        {journalPrompts
-          .filter((tab) => !tab.isHidden)
-          .map(({ title, icon: Icon, id }) => (
-            <StyledTab
-              key={id}
-              value={id}
-              onClick={() => handleTabChange(id)}
-              icon={<Icon />}
-              iconPosition="start"
-              label={i18n.t(title)}
-            />
-          ))}
-      </StyledTabs>
-      <Paper sx={{ p: 3, position: 'relative' }}>
+      {!hideJournalPrompts && (
+        <StyledTabs value={journalType} variant="scrollable" scrollButtons="auto">
+          {journalPrompts
+            .filter((tab) => !tab.isHidden)
+            .map(({ title, icon: Icon, id }) => (
+              <StyledTab
+                key={id}
+                value={id}
+                onClick={() => handleTabChange(id)}
+                icon={<Icon />}
+                iconPosition="start"
+                label={i18n.t(title)}
+              />
+            ))}
+        </StyledTabs>
+      )}
+      <Paper sx={{ p: 3, position: 'relative', ...paperContainerStyles }}>
         {journalType !== JournalType.CUSTOM && (
           <Button
             sx={{ position: 'absolute', top: 16, right: 16 }}

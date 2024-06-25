@@ -5,10 +5,12 @@ import Typography from '@mui/material/Typography';
 import React from 'react';
 import { LowHighIcon } from './LowHighIcon';
 import { ScoreButtonGroup } from './score-button';
+import { Loading } from '@/components/loading';
 
 export function AssessmentTopScoreSectionContainer({
   onScoreClick,
   habit,
+  creatingLifescore,
 }: {
   onScoreClick: (scoreValue: number) => void;
   habit: {
@@ -16,6 +18,7 @@ export function AssessmentTopScoreSectionContainer({
     Label: React.ReactNode;
     Prompt: React.ReactNode;
   };
+  creatingLifescore: boolean;
 }) {
   return (
     <Box
@@ -47,7 +50,12 @@ export function AssessmentTopScoreSectionContainer({
         </Typography>
 
         {habit.Prompt}
-        <ScoreButtonGroup onClick={onScoreClick} sx={{ marginTop: '1.5rem' }} />
+
+        {creatingLifescore && <Loading />}
+        {!creatingLifescore && (
+          <ScoreButtonGroup onClick={onScoreClick} sx={{ marginTop: '1.5rem' }} />
+        )}
+
         <LowHighIcon sx={{ marginTop: '1.5rem' }} />
       </Box>
     </Box>

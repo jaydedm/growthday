@@ -107,13 +107,18 @@ export const useMonthlyScoreData = () => {
   });
 };
 
+export const lifescoreHistoryQueryKeyPrefix = 'lifescore-history';
+export const getLifescoreHistoryQueryKey = (lifescoreType: LifescoreType, dayRangeFilter: number) => (
+  [lifescoreHistoryQueryKeyPrefix, lifescoreType, dayRangeFilter]
+);
+
 export const useLifescoreHistory = (lifescoreType: LifescoreType, dayRangeFilter: number) => {
 
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
 
   return useQuery({
-    queryKey: ['lifescore-history', lifescoreType, dayRangeFilter],
+    queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
     queryFn: async () => {
 
       let data: Lifescores;
@@ -137,6 +142,16 @@ export const useLifescoreHistory = (lifescoreType: LifescoreType, dayRangeFilter
         const res = await graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByOwnerAndCreatedAt(args, opts);
         data = res.data as Array<MonthlyLifescore>;
       }
+
+      data.map((lifescore, index, lifescores) => {
+        // Store a reference to previous lifescore to compute
+        // percent increase/decrease relative to previous lifescore
+        if (index !== 0) {
+          lifescore.previousLifescore = lifescores[index - 1];
+        }
+
+        return lifescore;
+      });
 
       return data;
     }

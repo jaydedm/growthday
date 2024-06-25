@@ -153,7 +153,7 @@ export function LifescoreCard({
   );
 }
 
-function CircularProgressWithLabel(
+export function CircularProgressWithLabel(
   props: CircularProgressProps & { value: number }
 ) {
   return (

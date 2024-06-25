@@ -1,6 +1,6 @@
 import { test, expect, Page } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
-
+import AxeBuilder, { } from "@axe-core/playwright";
 
 test.describe('Life Score', () => {
   // Test for Viewing Life Score Page
@@ -28,11 +28,9 @@ test.describe('Life Score', () => {
       await expectTenCategoriesWithClearRatings(page, lifescoreMetrics);
     });
 
-    // TODO: Remove flakiness
-    test.skip('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({ page }) => {
+    test('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({ page }) => {
       await expectFunctionalProgressBar(page, lifescoreMetrics);
       await page.waitForURL('/life-scores/assessments/history?initialLifescoreType=daily');
-      await page.waitForLoadState('domcontentloaded');
       expect(page.url()).toContain('/life-scores/assessments/history?initialLifescoreType=daily');
     });
   });
@@ -203,8 +201,51 @@ test.describe('Life Score', () => {
   test('should meet WCAG 2.1 A and AA standards', async ({ page }, testInfo) => {
     await page.goto('/life-scores');
     await page.waitForURL('/life-scores');
-    
+
+
     await analyzeAccessibility(page, testInfo, 3);
+
+
+    await test.step('Check accessibility', async () => {
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa"])
+        // match rules used in Lighthouse
+        .withRules(["accesskeys",
+          "aria-allowed-role",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-dialog-name",
+          "aria-prohibited-attr",
+          "aria-treeitem-name",
+          "aria-text",
+          "color-contrast",
+          "empty-heading",
+          "heading-order",
+          "html-xml-lang-mismatch",
+          "identical-links-same-purpose",
+          "image-redundant-alt",
+          "input-button-name",
+          "label-content-name-mismatch",
+          "landmark-one-main",
+          "link-in-text-block",
+          "meta-viewport",
+          "select-name",
+          "skip-link",
+          "tabindex",
+          "table-duplicate-name",
+          "table-fake-caption",
+          "target-size",
+          "td-has-header"])
+        .analyze();
+
+      // Attach the scan results to the test
+      await testInfo.attach("accessibility-scan-results", {
+        body: JSON.stringify(results.violations, null, 2),
+        contentType: "application/json",
+      })
+
+      expect(results.violations).toHaveLength(3); // GOAL: 0 violations
+    });
   });
 
 });

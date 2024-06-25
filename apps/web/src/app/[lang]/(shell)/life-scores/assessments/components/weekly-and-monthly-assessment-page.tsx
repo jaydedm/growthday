@@ -30,6 +30,7 @@ export function DailyAndMonthlyAssessmentPage({
   AssessmentBottomSection: React.ReactElement;
   lifescoreType: Exclude<LifescoreType, 'weekly'>
 }) {
+  const [creatingLifescore, setCreatingLifescore] = useState(false);
   const scoresNames = Object.values(ScoreName) as Array<
     DailyScoreName | MonthlyScoreName
   >;
@@ -63,8 +64,6 @@ export function DailyAndMonthlyAssessmentPage({
             ? prevScoreNameIndex + 1
             : 0;
 
-        lifescoresStore.set.assessmentStep(newScoreNameIndex + 1);
-
         if (prevScoreNameIndex === 9) {
           if (window.analytics) {
             window.analytics.track('Click', {
@@ -75,11 +74,18 @@ export function DailyAndMonthlyAssessmentPage({
             });
           }
 
+          setCreatingLifescore(true);
+
           if (lifescoreType === "daily") {
             createDailyLifescore();
           } else {
             createMonthlyLifescore();
           }
+
+          return prevScoreNameIndex;
+        }
+        else {
+          lifescoresStore.set.assessmentStep(newScoreNameIndex + 1);
         }
 
         return newScoreNameIndex;
@@ -102,6 +108,7 @@ export function DailyAndMonthlyAssessmentPage({
         <AssessmentTopScoreSectionContainer
           onScoreClick={onScoreClick}
           habit={habits[currentScoreName]}
+          creatingLifescore={creatingLifescore}
         />
 
         {/* <DailyAssessmentBottomSection /> */}

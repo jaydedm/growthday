@@ -11,6 +11,7 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useRouter } from 'next/navigation';
 import {
   dailyLifescoreQueryKey,
+  lifescoreHistoryQueryKeyPrefix,
   monthlyLifescoresQueryKey,
   weeklyLifescoreQueryKey,
 } from './read';
@@ -46,14 +47,22 @@ export const useCreateDailyLifescoreMutation = () => {
         createdAt: new Date().toISOString(),
       });
 
-      queryClient.invalidateQueries({
-        queryKey: dailyLifescoreQueryKey,
-      });
-      router.replace('/life-scores/assessments/history?initialLifescoreType=daily');
+      await Promise.allSettled([
+        queryClient.removeQueries({
+          queryKey: dailyLifescoreQueryKey,
+        }),
+        queryClient.removeQueries({
+          queryKey: [lifescoreHistoryQueryKeyPrefix],
+        }),
+      ]);
+
     },
     onError: (err) => {
       console.error(err);
     },
+    onSettled: () => {
+      router.replace('/life-scores/assessments/history?initialLifescoreType=daily');
+    }
   });
 };
 
@@ -128,13 +137,20 @@ export const useCreateMonthlyLifescoreMutation = () => {
         learningScore: scores[MonthlyScoreName.learning],
       });
 
-      queryClient.invalidateQueries({
-        queryKey: monthlyLifescoresQueryKey,
-      });
-      router.replace('/life-scores/assessments/history?initialLifescoreType=monthly');
+      await Promise.allSettled([
+        queryClient.removeQueries({
+          queryKey: monthlyLifescoresQueryKey,
+        }),
+        queryClient.removeQueries({
+          queryKey: [lifescoreHistoryQueryKeyPrefix],
+        }),
+      ]);
     },
     onError: (err) => {
       console.error(err);
     },
+    onSettled: () => {
+      router.replace('/life-scores/assessments/history?initialLifescoreType=monthly');
+    }
   });
 };

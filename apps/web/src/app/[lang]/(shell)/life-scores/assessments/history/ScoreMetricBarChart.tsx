@@ -1,0 +1,267 @@
+'use client';
+
+import React, { useMemo } from 'react';
+import { Box, Typography, useTheme } from '@mui/material';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { BarChart, BarItem, BarLabelProps } from '@mui/x-charts/BarChart';
+import { Lifescore } from '../constants/labels';
+import dayjs from 'dayjs';
+import { Trans } from '@lingui/macro';
+
+type LifescoreMetricBarChartProps = {
+  lifescore: Lifescore;
+  lifescoreMetrics: Array<[string, React.ReactNode]>;
+  width: number;
+  height: number;
+};
+
+export function LifescoreMetricBarChart({
+  lifescore,
+  lifescoreMetrics,
+  width,
+  height,
+}: LifescoreMetricBarChartProps) {
+  const muiTheme = useTheme();
+
+  const convert5ScoreScaleTo100ScoreScale = (fiveScaleScore: number) =>
+    Math.ceil((fiveScaleScore / 5) * 100);
+
+  const data = useMemo(
+    () =>
+      lifescoreMetrics.map(([metricKey, metricLabel]) => {
+        let currentScore = Number(
+          lifescore[(metricKey + 'Score') as keyof Lifescore]
+        );
+        let previousScore: number | null = null;
+        let unalteredPreviousScore: number | null = null;
+        let percentDifference: number | null = null;
+
+        if (lifescore.previousLifescore) {
+          previousScore =
+            Number(
+              lifescore.previousLifescore[
+                (metricKey + 'Score') as keyof Lifescore
+              ]
+            ) ?? null;
+          percentDifference = Math.ceil(
+            ((currentScore - previousScore) / previousScore) * 100
+          );
+          previousScore = convert5ScoreScaleTo100ScoreScale(previousScore);
+          unalteredPreviousScore = previousScore;
+        }
+
+        currentScore = convert5ScoreScaleTo100ScoreScale(currentScore);
+
+        // stacked bars are additive so this hack makes sure
+        // that the stacked bars display at the appropriate values
+        if (previousScore && currentScore > previousScore) {
+          previousScore = null;
+        } else if (previousScore && !(currentScore > previousScore)) {
+          previousScore -= currentScore;
+        }
+
+        return {
+          metric: (metricLabel as any).props.message,
+          currentScore,
+          previousScore,
+          unalteredPreviousScore,
+          percentDifference,
+        };
+      }),
+    [lifescore, lifescoreMetrics]
+  );
+
+  const barLabelRenderer = (barItem: BarItem) => {
+    if (!barItem.value) return;
+    const previousScore = data[barItem.dataIndex].previousScore ?? -Infinity;
+    const unalteredPreviousScore =
+      data[barItem.dataIndex].unalteredPreviousScore ?? -Infinity;
+    const currentScore = data[barItem.dataIndex].currentScore;
+    const value = barItem.value;
+
+    if (value === currentScore && value >= unalteredPreviousScore) {
+      return data[barItem.dataIndex]?.percentDifference?.toString();
+    } else if (value === previousScore && value < unalteredPreviousScore) {
+      return data[barItem.dataIndex]?.percentDifference?.toString();
+    }
+
+    return null;
+  };
+
+  return (
+    <BarChart
+      axisHighlight={{ x: 'none', y: 'none' }}
+      dataset={data}
+      // 110 max instead of 100 to give extra space to bar labels sitting at above 100
+      yAxis={[{ min: 0, max: 110 }]}
+      series={[
+        { dataKey: 'currentScore', stack: 'lifescores' },
+        { dataKey: 'previousScore', stack: 'lifescores' },
+      ]}
+      barLabel={barLabelRenderer}
+      slots={{ barLabel: BarLabel }}
+      tooltip={{ trigger: 'none' }}
+      xAxis={[
+        // @ts-ignore for some reason typescript thinks that categoryGapRatio does not exist
+        { scaleType: 'band', dataKey: 'metric', categoryGapRatio: 0.5 },
+      ]}
+      grid={{ horizontal: true }}
+      sx={{
+        '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
+          {
+            stroke: 'none',
+          },
+        '.MuiChartsAxis-directionX line': {
+          stroke: muiTheme.palette.text.disabled,
+        },
+        tspan: {
+          fill: muiTheme.palette.text.disabled,
+        },
+        '.MuiAreaElement-root': {
+          fill: 'url(#gradient)',
+        },
+        '& .MuiChartsGrid-line': {
+          strokeDasharray: '5, 5',
+        },
+        '& .MuiBarElement-root': {
+          rx: '5',
+          ry: '5',
+        },
+        '& .MuiBarElement-root.MuiBarElement-series-auto-generated-id-0': {
+          stroke: muiTheme.palette.info.main,
+          strokeWidth: '1',
+          fill: 'url(#lifescore-metric-barchart-gradient)',
+        },
+        '& .MuiBarElement-root.MuiBarElement-series-auto-generated-id-1': {
+          fill: muiTheme.palette.grey[200],
+        },
+      }}
+      width={width}
+      height={height}
+    >
+      <defs>
+        <linearGradient
+          id="lifescore-metric-barchart-gradient"
+          x1="0%"
+          y1="0%"
+          x2="0%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            style={{
+              stopColor: muiTheme.palette.primary.light,
+            }}
+          />
+          <stop
+            offset="100%"
+            style={{
+              stopColor: muiTheme.palette.primary.contrastText,
+            }}
+          />
+        </linearGradient>
+      </defs>
+    </BarChart>
+  );
+}
+
+const BarLabel = (props: BarLabelProps) => {
+  const muiTheme = useTheme();
+
+  const percentDifference = props.children as string;
+  const isPositive = percentDifference[0] !== '-';
+
+  // @ts-ignore
+  const posX = props.style?.x?.animation?.to - 3;
+  const posY =
+    // @ts-ignore
+    props.style.y.animation.to - props.style.height.animation.to / 2 - 10;
+
+  if (!posX || !posY) return null;
+
+  const positiveColor = muiTheme.palette.success.main;
+  const negativeColor = muiTheme.palette.grey[600];
+
+  return (
+    <>
+      <text
+        x={posX}
+        y={posY}
+        fill={isPositive ? positiveColor : negativeColor}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={12}
+      >
+        {props.children}%
+      </text>
+      <svg
+        x={+posX + 5 + 2 * percentDifference.length}
+        y={+posY - 9}
+        width={20}
+        height={20}
+      >
+        {isPositive && <ArrowDropUpIcon sx={{ color: positiveColor }} />}
+        {!isPositive && <ArrowDropDownIcon sx={{ color: negativeColor }} />}
+      </svg>
+    </>
+  );
+};
+
+export function LifescoreMetricBarChartLegend({
+  lifescore,
+}: {
+  lifescore: Lifescore;
+}) {
+  const muiTheme = useTheme();
+
+  const { light, contrastText } = muiTheme.palette.primary;
+
+  const currentDate = useMemo(
+    () => dayjs(lifescore.createdAt).format('MMMM D'),
+    [lifescore]
+  );
+  const previousDate = useMemo(() => {
+    if (!lifescore.previousLifescore) return;
+
+    return dayjs(lifescore.previousLifescore.createdAt).format('MMMM D');
+  }, [lifescore]);
+
+  return (
+    <legend>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '1rem',
+        }}
+      >
+        <Box sx={{ display: 'flex', gap: '0.5rem' }}>
+          <Box
+            sx={{
+              width: '1.5rem',
+              height: '1.5rem',
+              borderRadius: '5px',
+              border: `1px solid ${muiTheme.palette.info.main}`,
+              background: `background: linear-gradient(180deg, ${light} 0%, ${contrastText} 100%)`,
+            }}
+          ></Box>
+          <Typography>{currentDate}</Typography>
+        </Box>
+        {lifescore.previousLifescore && (
+          <Box sx={{ display: 'flex', gap: '0.5rem' }}>
+            <Box
+              sx={{
+                width: '1.5rem',
+                height: '1.5rem',
+                borderRadius: '5px',
+                background: muiTheme.palette.grey[200],
+              }}
+            ></Box>
+            <Typography>{previousDate}</Typography>
+          </Box>
+        )}
+      </Box>
+    </legend>
+  );
+}

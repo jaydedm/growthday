@@ -416,6 +416,7 @@
     "settings": "Réglages"
   },
   "life-scores": {
+    "april": "avril {jour}",
     "assessements": {
       "all": "Tous",
       "time-filters": {
@@ -428,6 +429,8 @@
       }
     },
     "assessments": {
+      "average-improvement": "Vos scores se sont améliorés de {0} depuis votre dernière fois.",
+      "average-score": "SCORE MOYEN",
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Habitudes quotidiennes"
@@ -578,6 +581,7 @@
         }
       }
     },
+    "august": "{jour} d'août",
     "back-to-lifescores": "Retourner à: Lifescores",
     "card": {
       "cta": {
@@ -595,18 +599,30 @@
       "time": "30 DERNIERS JOURS",
       "title": "Habitudes quotidiennes"
     },
+    "december": "Décembre {jour}",
+    "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie ?",
+    "february": "Février {jour}",
+    "january": "janvier {jour}",
+    "july": "juillet {jour}",
+    "june": "{jour} de juin",
+    "march": "{jour} de mars",
+    "may": "{jour} de mai",
     "monthly": {
       "time": "6 DERNIERS MOIS",
       "title": "Habitudes mensuelles pour toute la vie"
     },
+    "november": "Novembre {jour}",
+    "october": "octobre {jour}",
     "progress-bar": "Barre de progression pour Lifescore",
     "score-button": "Bouton Score",
     "scores-button-group": "Groupe de boutons Scores",
+    "september": "Septembre {jour}",
     "title": "Scores de vie",
     "weekly": {
       "time": "60 DERNIERS JOURS",
       "title": "Revue hebdomadaire"
-    }
+    },
+    "write-journal": "Écrire une entrée de journal"
   },
   "media-comment": {
     "cancel": "Annuler",

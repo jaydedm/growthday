@@ -416,6 +416,7 @@
     "settings": "Settings"
   },
   "life-scores": {
+    "april": "April {day}",
     "assessements": {
       "all": "All",
       "time-filters": {
@@ -428,6 +429,8 @@
       }
     },
     "assessments": {
+      "average-improvement": "Your scores have improved {0} since your last time.",
+      "average-score": "AVG SCORE",
       "daily": {
         "step": "{assessmentStep} of 10",
         "title": "Daily Habits"
@@ -578,6 +581,7 @@
         }
       }
     },
+    "august": "August {day}",
     "back-to-lifescores": "Go back to Lifescores",
     "card": {
       "cta": {
@@ -595,18 +599,30 @@
       "time": "PAST 30 DAYS",
       "title": "Daily Habits"
     },
+    "december": "December {day}",
+    "delete": "Are you sure you want to delete this lifescore?",
+    "february": "February {day}",
+    "january": "January {day}",
+    "july": "July {day}",
+    "june": "June {day}",
+    "march": "March {day}",
+    "may": "May {day}",
     "monthly": {
       "time": "PAST 6 MONTHS",
       "title": "Monthly Whole Life Habits"
     },
+    "november": "November {day}",
+    "october": "October {day}",
     "progress-bar": "Progress bar for Lifescore",
     "score-button": "Score button",
     "scores-button-group": "Scores button group",
+    "september": "September {day}",
     "title": "Life Scores",
     "weekly": {
       "time": "PAST 60 DAYS",
       "title": "Weekly Review"
-    }
+    },
+    "write-journal": "Write Journal Entry"
   },
   "media-comment": {
     "cancel": "Cancel",
