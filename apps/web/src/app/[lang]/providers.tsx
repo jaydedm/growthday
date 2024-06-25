@@ -9,6 +9,7 @@ import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import { InitializeDataDog } from '@/utils/initialize-datadog';
+import { InitializeDayjs } from '@/utils/initialize-dayjs';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getInitColorSchemeScript } from '@mui/material/styles';
 import { ReactNode } from 'react';
@@ -22,7 +23,7 @@ import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/s
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
 import { WebVitals } from '@/components/web-vitals';
-import '@/utils/extend-dayjs';
+import '@/utils/initialize-dayjs';
 
 Amplify.configure(outputs, {
   ssr: true,
@@ -46,6 +47,7 @@ type ProvidersProps = {
   colorMode: 'light' | 'dark';
   i18nSetupData: I18nSetupData;
   user: User | null;
+  lang: string;
 };
 
 /*
@@ -59,6 +61,7 @@ export function Providers({
   colorMode,
   i18nSetupData,
   user,
+  lang,
 }: ProvidersProps) {
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
@@ -78,6 +81,7 @@ export function Providers({
       {getInitColorSchemeScript({ defaultMode: colorMode })}
       <InitializeDataDog />
       <InitializeRudderstack />
+      <InitializeDayjs lang={lang} />
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>

@@ -4,6 +4,7 @@ import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { LayoutProps } from '@/types';
+import { InitializeDayjs, setupDayjsLocale } from '@/utils/initialize-dayjs';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
@@ -55,6 +56,7 @@ export default async function RootLayout({
     getI18nServer(lang),
     getCurrentUserServer(),
     getColorModeServer(),
+    setupDayjsLocale(lang),
   ]);
 
   const i18nSetupData = getI18nServerData(i18n);
@@ -102,6 +104,7 @@ export default async function RootLayout({
       </head>
       <body className={inter.className}>
         <Providers
+          lang={lang}
           user={user}
           i18nSetupData={i18nSetupData}
           colorMode={colorMode}
