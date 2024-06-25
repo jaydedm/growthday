@@ -1,3 +1,4 @@
+import { UserType } from "@aws-sdk/client-cognito-identity-provider";
 import { PreSignUpTriggerHandler } from "aws-lambda";
 import {
   createUser,
@@ -9,6 +10,7 @@ import { env } from "$amplify/env/pre-sign-up";
 import { Logger } from "@aws-lambda-powertools/logger";
 import { LogLevel } from "@aws-lambda-powertools/logger/types";
 import { generatePassword } from "../../utils/generate-password";
+import { checkKeycloakUserExists } from "../../utils/keycloak";
 
 const logger = new Logger({
   serviceName: "PreSignUpTrigger",
@@ -69,137 +71,178 @@ function parseProviderInfo(userName: string): [string, string] {
 }
 
 export const handler: PreSignUpTriggerHandler = async (event) => {
-  // const parameters = await fetchParameters([
-  //   // "keycloak-admin-client-id",
-  //   // "keycloak-admin-client-secret",
-  //   // "keycloak-realm",
-  //   // "keycloak-url",
-  // //   "recaptcha-secret",
-  // ]);
-
-  // Run only for organic signup, skip anything done with user migration or admin api.
-  //   if (event.triggerSource === "PreSignUp_SignUp") {
-  // const email = event.request?.userAttributes?.email?.toLowerCase();
-  // if (email) {
-  //   const { userExists } = await checkKeycloakUserExists(parameters, email);
-  //   if (userExists) {
-  //     throw new Error("ACCOUNT_EXISTS_ERROR");
-  //   }
-  // }
-
-  // Couldn't find a better way to skip captcha. Currently it is sent in client metadata from the clint itself.
-  //     if (!event.request?.clientMetadata?.bypassCaptcha) {
-  //       const captcha = event.request.validationData?.captcha;
-  //       if (!captcha) {
-  //         throw new Error("CAPTCHA_MISSING_ERROR");
-  //       }
-  //       const response = await axios.post(
-  //         `https://www.google.com/recaptcha/api/siteverify?secret=${parameters["recaptcha-secret"]}&response=${captcha}`,
-  //         {}
-  //       );
-  //       if (!response?.data?.success) {
-  //         throw new Error("CAPTCHA_VERIFICATION_ERROR");
-  //       }
-  //     }
-  //   }
-
-  logger.info("Handling pre-sign-up event", { userName: event.userName });
+  logger.info("Handling pre-sign-up event", {
+    userName: event.userName,
+    source: event.triggerSource
+  });
   logger.debug("Event", { event });
 
   const { triggerSource, userPoolId, userName, request } = event;
 
-  // Note: triggerSource can be either PreSignUp_SignUp or PreSignUp_ExternalProvider or PreSignUp_AdminCreateUser depending on how the user signed up
-  // incase signup is done with email and password then triggerSource is PreSignUp_SignUp
-  // incase signup is done with Google then triggerSource is PreSignUp_ExternalProvider
-  // incase admin creates the user through API or cognito dashboard then triggerSource is PreSignUp_AdminCreateUser
+  const {
+    userAttributes: { email, given_name, family_name, picture, name }
+  } = request;
 
   switch (triggerSource) {
     case "PreSignUp_ExternalProvider": {
-      // If a user signed up with an external provider, then we need to link the social account to the user pool.
-      const {
-        userAttributes: { email, given_name, family_name, picture, name }
-      } = request;
+      let userExists = false;
+      try {
+        userExists = (await checkKeycloakUserExists(email)).userExists;
+      } catch (error: any) {
+        logger.error("Error checking Keycloak user existence", {
+          errorMessage: error.message,
+          errorStack: error.stack,
+          username: event.userName
+        });
+        throw error;
+      }
 
-      // if the user is found then we link the social account to the user pool
-      const user = await findUserByEmail({ email, userPoolId });
+      if (userExists) {
+        throw new Error("ACCOUNT_EXISTS_ERROR");
+      }
+
+      let user: UserType | undefined;
+
+      try {
+        user = await findUserByEmail({ email, userPoolId });
+      } catch (error: any) {
+        logger.error("Error finding user", {
+          errorMessage: error.message,
+          errorStack: error.stack,
+          user
+        });
+        throw error;
+      }
 
       const [providerName, providerUserId] = parseProviderInfo(userName);
 
-      // if the user is found then we link the social account to the user pool
       if (user) {
-        logger.info("user found", {
+        logger.info("User found, linking social account", {
           user,
           providerName,
           providerUserId
         });
 
-        const linkSocialAccountResponse = await linkSocialAccount({
-          userPoolId,
-          cognitoUsername: user.Username,
-          providerName: providerName,
-          providerUserId: providerUserId
-        });
-
-        logger.info("social account linked", {
-          response: linkSocialAccountResponse
-        });
-
-        // return the event to continue the signup process
-        return event;
-      } else {
-        // if the user is not found then we need to create the user in the user pool
-        logger.info("user not found");
-
-        // 1. create a native cognito account
-        const newUser = await createUser(
-          {
+        try {
+          const linkSocialAccountResponse = await linkSocialAccount({
             userPoolId,
-            email
-          },
-          {
-            given_name,
-            family_name,
-            name,
-            email,
-            picture: getProfilePictureUrl(picture),
-            email_verified: "true"
-          }
-        );
+            cognitoUsername: user.Username,
+            providerName: providerName,
+            providerUserId: providerUserId
+          });
 
-        if (!newUser) {
-          logger.error("Failed to create user");
-          throw new Error("Failed to create user");
+          logger.info("Social account linked", {
+            response: linkSocialAccountResponse
+          });
+        } catch (error: any) {
+          logger.error("Error linking social account", {
+            errorMessage: error.message,
+            errorStack: error.stack,
+            user,
+            providerName,
+            providerUserId
+          });
+          throw error;
         }
 
-        logger.info("new user account created", { newUser });
+        return event;
+      } else {
+        logger.info("User not found, creating new user");
 
-        // 2. change the password, to change status from FORCE_CHANGE_PASSWORD to CONFIRMED
-        const setUserPasswordResponse = await setUserPassword({
-          userPoolId,
-          username: newUser.Username,
-          password: generatePassword()
-        });
+        let newUser: UserType | undefined;
 
-        logger.info("new password set for the account", {
-          response: setUserPasswordResponse
-        });
+        try {
+          newUser = await createUser(
+            {
+              userPoolId,
+              email
+            },
+            {
+              given_name,
+              family_name,
+              name,
+              email,
+              picture: getProfilePictureUrl(picture),
+              email_verified: "true"
+            }
+          );
 
-        // 3. merge the social and the native accounts
-        const linkSocialAccountResponse = await linkSocialAccount({
-          userPoolId,
-          cognitoUsername: newUser.Username,
-          providerName,
-          providerUserId
-        });
+          if (!newUser) {
+            throw new Error("Failed to create user");
+          }
 
-        logger.info("social account linked", {
-          response: linkSocialAccountResponse
-        });
+          logger.info("New user account created", { newUser });
+        } catch (error: any) {
+          logger.error("Error creating new user", {
+            errorMessage: error.message,
+            errorStack: error.stack,
+            email
+          });
+          throw error;
+        }
+
+        try {
+          const setUserPasswordResponse = await setUserPassword({
+            userPoolId,
+            username: newUser.Username,
+            password: generatePassword()
+          });
+
+          logger.info("New password set for the account", {
+            response: setUserPasswordResponse
+          });
+        } catch (error: any) {
+          logger.error("Error setting password for new user", {
+            errorMessage: error.message,
+            errorStack: error.stack,
+            newUser
+          });
+          throw error;
+        }
+
+        try {
+          const linkSocialAccountResponse = await linkSocialAccount({
+            userPoolId,
+            cognitoUsername: newUser.Username,
+            providerName,
+            providerUserId
+          });
+
+          logger.info("Social account linked", {
+            response: linkSocialAccountResponse
+          });
+        } catch (error: any) {
+          logger.error("Error linking social account for new user", {
+            errorMessage: error.message,
+            errorStack: error.stack,
+            newUser,
+            providerName,
+            providerUserId
+          });
+          throw error;
+        }
       }
+
       break;
     }
 
     case "PreSignUp_SignUp": {
+      let userExists = false;
+      try {
+        userExists = (await checkKeycloakUserExists(email)).userExists;
+      } catch (error: any) {
+        logger.error("Error checking Keycloak user existence", {
+          errorMessage: error.message,
+          errorStack: error.stack,
+          username: event.userName
+        });
+        throw error;
+      }
+
+      if (userExists) {
+        throw new Error("ACCOUNT_EXISTS_ERROR");
+      }
+
       // set the email_verified to true so that the user doesn't have to verify the email
       // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
       event.response.autoConfirmUser = true;

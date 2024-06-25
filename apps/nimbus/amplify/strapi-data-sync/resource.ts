@@ -17,10 +17,12 @@ export class StrapiDataSync extends constructs.Construct {
   readonly snsTopic: sns.Topic;
   readonly sqsQueue: sqs.Queue;
   readonly snsPublisherHandler: lambda.IFunction;
+  readonly stack: cdk.Stack;
 
   constructor(scope: constructs.Construct, id: string) {
     super(scope, id);
     this.id = id;
+    this.stack = cdk.Stack.of(this);
 
     // Initialize SQS resources including a dead letter queue
     this.sqsQueue = this.createSqsResources();
@@ -41,7 +43,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Define the SQS Dead Letter Queue
     const deadLetterQueue = new sqs.Queue(this, `${this.id}DeadLetterQueue`, {
       queueName: this.createName("DeadLetterQueue"),
-      retentionPeriod: cdk.Duration.days(7),
+      retentionPeriod: cdk.Duration.days(7)
     });
 
     // Define the SQS Queue
@@ -50,8 +52,8 @@ export class StrapiDataSync extends constructs.Construct {
       visibilityTimeout: cdk.Duration.seconds(120),
       deadLetterQueue: {
         maxReceiveCount: 1,
-        queue: deadLetterQueue,
-      },
+        queue: deadLetterQueue
+      }
     });
   }
 
@@ -59,14 +61,14 @@ export class StrapiDataSync extends constructs.Construct {
   createSnsTopic(): sns.Topic {
     // Define the SNS Topic
     const topic = new sns.Topic(this, `${this.id}Topic`, {
-      topicName: this.createName("Topic"),
+      topicName: this.createName("Topic")
     });
 
     // Subscribe SQS to SNS
     topic.addSubscription(
       new subscriptions.SqsSubscription(this.sqsQueue, {
-        rawMessageDelivery: true,
-      }),
+        rawMessageDelivery: true
+      })
     );
 
     return topic;
@@ -76,17 +78,17 @@ export class StrapiDataSync extends constructs.Construct {
   createApiGateway(): apiGateway.RestApi {
     // Define the API Gateway
     const api = new apiGateway.RestApi(this, `${this.id}Api`, {
-      restApiName: this.createName("Api"),
+      restApiName: this.createName("Api")
     });
 
     // Add an API Key
     const apiKey = new apiGateway.ApiKey(this, `${this.id}ApiKey`, {
-      apiKeyName: this.createName("ApiKey"),
+      apiKeyName: this.createName("ApiKey")
     });
 
     // Create a usage plan
     const usagePlan = new apiGateway.UsagePlan(this, `${this.id}UsagePlan`, {
-      name: this.createName("UsagePlan"),
+      name: this.createName("UsagePlan")
     });
 
     // Associate usage plan with API Key
@@ -95,7 +97,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Associate the Usage Plan with the API Stage
     usagePlan.addApiStage({
       api: api,
-      stage: api.deploymentStage,
+      stage: api.deploymentStage
     });
 
     return api;
@@ -106,22 +108,22 @@ export class StrapiDataSync extends constructs.Construct {
     // Define the IAM role for sync lambda
     const role = new iam.Role(this, `${this.id}SnsPublisherHandlerRole`, {
       assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
-      roleName: this.createName("SnsPublisherHandlerRole"),
+      roleName: this.createName("SnsPublisherHandlerRole")
     });
 
     // Add basic lambda execution policy statement to lambda role
     role.addManagedPolicy(
       iam.ManagedPolicy.fromAwsManagedPolicyName(
-        "service-role/AWSLambdaBasicExecutionRole",
-      ),
+        "service-role/AWSLambdaBasicExecutionRole"
+      )
     );
 
     role.addToPolicy(
       // Define the policy statement for sns publishing
       new iam.PolicyStatement({
         actions: ["sns:Publish"],
-        resources: [this.snsTopic.topicArn],
-      }),
+        resources: [this.snsTopic.topicArn]
+      })
     );
 
     role.addToPolicy(
@@ -132,10 +134,12 @@ export class StrapiDataSync extends constructs.Construct {
           "ssm:GetParametersByPath",
           "ssm:GetParameters",
           "ssm:GetParameter",
-          "ssm:DescribeParameters",
+          "ssm:DescribeParameters"
         ],
-        resources: ["*"],
-      }),
+        resources: [
+          `arn:aws:ssm:${this.stack.region}:${this.stack.account}:parameter/amplify/*`
+        ]
+      })
     );
 
     // Define the Lambda function that listens to sync collection requests and publishing to sns topic
@@ -144,16 +148,16 @@ export class StrapiDataSync extends constructs.Construct {
       `${this.id}SnsPublisherHandler`,
       {
         entry: url.fileURLToPath(
-          new URL("functions/sns-publisher/handler.ts", import.meta.url),
+          new URL("functions/sns-publisher/handler.ts", import.meta.url)
         ),
         environment: {
-          SNS_TOPIC_ARN: this.snsTopic.topicArn,
+          SNS_TOPIC_ARN: this.snsTopic.topicArn
         },
         runtime: lambda.Runtime.NODEJS_20_X,
         timeout: cdk.Duration.seconds(120),
         role,
-        functionName: this.createName("SnsPublisherHandler"),
-      },
+        functionName: this.createName("SnsPublisherHandler")
+      }
     );
   }
 
@@ -162,7 +166,7 @@ export class StrapiDataSync extends constructs.Construct {
     // Define an API Gateway role with permissions to publish to SNS
     const role = new iam.Role(this, `${this.id}SnsApiGatewayRole`, {
       assumedBy: new iam.ServicePrincipal("apigateway.amazonaws.com"),
-      roleName: this.createName("ApiSns"),
+      roleName: this.createName("ApiSns")
     });
     this.snsTopic.grantPublish(role);
 
@@ -176,12 +180,12 @@ export class StrapiDataSync extends constructs.Construct {
         integrationResponses: [{ statusCode: "200" }],
         requestParameters: {
           "integration.request.header.Content-Type":
-            "'application/x-www-form-urlencoded'",
+            "'application/x-www-form-urlencoded'"
         },
         requestTemplates: {
-          "application/json": `Action=Publish&TopicArn=$util.urlEncode('${this.snsTopic.topicArn}')&Message=$util.urlEncode($input.body)`,
-        },
-      },
+          "application/json": `Action=Publish&TopicArn=$util.urlEncode('${this.snsTopic.topicArn}')&Message=$util.urlEncode($input.body)`
+        }
+      }
     });
 
     // Add a new resource for the webhook and configure the POST method
@@ -189,7 +193,7 @@ export class StrapiDataSync extends constructs.Construct {
 
     resource.addMethod("POST", snsIntegration, {
       methodResponses: [{ statusCode: "200" }],
-      apiKeyRequired: true,
+      apiKeyRequired: true
     });
   }
 
@@ -204,8 +208,8 @@ export class StrapiDataSync extends constructs.Construct {
       "POST",
       new apiGateway.LambdaIntegration(this.snsPublisherHandler),
       {
-        apiKeyRequired: true, // Set to true if you require an API key for this endpoint
-      },
+        apiKeyRequired: true // Set to true if you require an API key for this endpoint
+      }
     );
   }
 

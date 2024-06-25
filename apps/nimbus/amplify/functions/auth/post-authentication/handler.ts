@@ -11,7 +11,8 @@ const logger = new Logger({
 
 export const handler: PostAuthenticationTriggerHandler = async (event) => {
   logger.info("Processing new authentication event", {
-    username: event.userName
+    username: event.userName,
+    source: event.triggerSource
   });
   logger.debug("event:", { event });
 
