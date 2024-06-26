@@ -7,6 +7,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.navigation.NavHostController
 import com.amplifyframework.core.model.LazyModelList
+import com.amplifyframework.core.model.LazyModelReference
 import com.amplifyframework.core.model.LoadedModelList
 import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.Asset
@@ -15,12 +16,15 @@ import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityRelations
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.growthday.models.mediaPlayer.MediaPlayerProgressListener.Companion.LESSON_COMPLETION_THRESHOLD
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
+import com.growthday.growthday.services.api.queries.listRecentlyPlayedByEntityId
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.PlayerMode
 
 suspend fun Entity.act(context: ActionContext) {
+    context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
@@ -33,12 +37,23 @@ suspend fun Entity.act(context: ActionContext) {
                 slugId = rootSlugId,
                 withChildren = true
             )?.let { course ->
-                (course.children as LoadedModelReference).value?.entities.let { childList ->
-                    (childList as LoadedModelList).items.sortedBy { it.order }
-                        .flatMap { childEntity ->
-                            val lessonMediaItems = childEntity.getMediaItems()
-                            lessonMediaItems.subList((this.order - 1), lessonMediaItems.size)
-                        }
+                course.getChildList().sortedBy { it.order }.let { childList ->
+                    val recentlyPlayed = listRecentlyPlayedByEntityId(course.slugId)?.firstOrNull()
+
+                    // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                    val recentlyPlayedMap = recentlyPlayed?.children?.associateBy { it.entityId }
+
+                    // Build list of completed lesson ids
+                    val completedLessonIds = recentlyPlayed?.children
+                        ?.filter { it.playbackPercentage > LESSON_COMPLETION_THRESHOLD }
+                        ?.map { it.entityId }
+                        .orEmpty()
+
+                    childList.flatMap { childEntity ->
+                        val lessonMediaItems = childEntity.getMediaItems()
+                        lessonMediaItems.subList((this.order - 1), lessonMediaItems.size)
+                            .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                    }
                 }
             }
         }
@@ -48,16 +63,28 @@ suspend fun Entity.act(context: ActionContext) {
                 slugId = slugId,
                 withChildren = true
             )?.let { course ->
-                (course.children as LoadedModelReference).value?.entities.let { childList ->
-                    (childList as LoadedModelList).items.sortedBy { it.order }
-                        .flatMap { childEntity ->
-                            childEntity.getMediaItems()
+                // TODO: Need to add a complete flag to RecentlyPlayed model, compute completion status per media item.. 93% on longer videos could be many minutes of unviewed content when marking something as complete
+                course.getChildList().sortedBy { it.order }.let { childList ->
+                    val recentlyPlayed = listRecentlyPlayedByEntityId(course.slugId)?.firstOrNull()
 
-                        }
+                    // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                    val recentlyPlayedMap = recentlyPlayed?.children?.associateBy { it.entityId }
+
+                    // Build list of completed lesson ids
+                    val completedLessonIds = recentlyPlayed?.children
+                        ?.filter { it.playbackPercentage in LESSON_COMPLETION_THRESHOLD..100.0 }
+                        ?.map { it.entityId }
+                        .orEmpty()
+
+                    // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                    childList.flatMap { childEntity ->
+                        childEntity.getMediaItems(recentlyPlayed)
+                    }
+                        .filter { it.mediaId !in completedLessonIds }
+                        .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
                 }
             }
         }
-
         else -> emptyList()
     }?.apply {
         if (isNotEmpty()) {
@@ -116,7 +143,7 @@ suspend fun Entity.getMediaItems(recentlyPlayed: RecentlyPlayed? = null): List<M
  * Fetches assets for the entity if assets is a LazyModelList,
  * otherwise returns assets from the LoadedModelList
  * */
-private suspend fun Entity.fetchAssets(): List<Asset> {
+suspend fun Entity.fetchAssets(): List<Asset> {
     return when (val assetList = assets) {
         is LazyModelList -> {
             val loadedAssets = mutableListOf<Asset>()
@@ -150,8 +177,8 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
         putString("shareUrl", getShareUrl())
     }
 
-    recentlyPlayed?.let {
-        val progress = when (entityType) {
+    val progress = recentlyPlayed?.let {
+        when (entityType) {
             EntityType.REPLAY -> {
                 it.playbackPercentage
             }
@@ -163,11 +190,13 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
 
             else -> 0.0
         }
-        customMetadata.putDouble("playbackPercentage", progress)
-    }
+    } ?: 0.0
+
+    customMetadata.putDouble("playbackPercentage", progress)
 
     val metadata = MediaMetadata.Builder()
         .setTitle(title)
+        .setTrackNumber(order ?: 0)
         .setExtras(customMetadata)
         .setArtworkUri(Uri.parse(images?.firstOrNull()?.url ?: ""))
         .setDescription(description)
@@ -178,6 +207,42 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
         ?.setMediaMetadata(metadata)
         ?.build()
     return mediaItem
+}
+
+/**
+ * [Entity.getChildList] either fetches the children (in the event they are not yet loaded, ie, [LazyModelReference],
+ * or returns loaded children from the [LoadedModelReference]
+ *
+ * @return A list of child entities, sorted by their `order` property if applicable; empty list otherwise
+ */
+suspend fun Entity.getChildList(): List<Entity> {
+    val childList = children?.let {
+        when (it) {
+            is LazyModelReference -> {
+                it.fetchModel()?.entities
+            }
+
+            is LoadedModelReference -> {
+                it.value?.entities
+            }
+        }
+    }
+    return when (childList) {
+        is LazyModelList -> {
+            val loadedChildren = mutableListOf<Entity>()
+            var page = childList.fetchPage()
+            loadedChildren.addAll(page.items)
+            while (page.hasNextPage) {
+                val nextToken = page.nextToken
+                page = childList.fetchPage(nextToken)
+                loadedChildren.addAll(page.items)
+            }
+            loadedChildren.sortedBy { it.order }
+        }
+
+        is LoadedModelList -> childList.items
+        else -> emptyList()
+    }
 }
 
 /**
@@ -197,5 +262,5 @@ data class CustomMetadata(
     val entityType: EntityType,
     val playbackPercentage: Double,
     val videoPlayer: AssetType,
-    val shareUrl: String?
+    val shareUrl: String?,
 )

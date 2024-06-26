@@ -1,14 +1,14 @@
 package com.growthday.growthday.extensions
 
-import com.amplifyframework.core.model.LoadedModelList
-import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.growthday.models.mediaPlayer.MediaPlayerProgressListener.Companion.LESSON_COMPLETION_THRESHOLD
 import com.growthday.growthday.services.api.queries.getEntity
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.PlayerMode
 
 suspend fun RecentlyPlayed.act(context: ActionContext) {
+    context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
@@ -17,17 +17,22 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
                 slugId = entityId,
                 withChildren = true
             )?.let { course ->
-                val mediaItems =
-                    (course.children as LoadedModelReference).value?.entities.let { childList ->
-                        (childList as LoadedModelList).items.sortedBy { it.order }
-                            .flatMap { childEntity ->
-                                childEntity.getMediaItems(this)
-                            }
-                    }
+                val childList = course.getChildList().sortedBy { it.order }
 
-                val lastPlayedAtId = this.children?.sortedBy { it.lastPlayedAt }?.last()?.entityId
-                val lastPlayedAtIndex = mediaItems.indexOfFirst { it.mediaId == lastPlayedAtId }
-                mediaItems.subList(lastPlayedAtIndex, (mediaItems.size))
+                // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                val recentlyPlayedMap = this.children.associateBy { it.entityId }
+
+                // Build list of completed lesson ids
+                val completedLessonIds = this.children
+                    .filter { it.playbackPercentage > LESSON_COMPLETION_THRESHOLD }
+                    .map { it.entityId }
+
+                // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                childList.flatMap { childEntity ->
+                    childEntity.getMediaItems(this)
+                }
+                    .filter { it.mediaId !in completedLessonIds }
+                    .sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
             }
         }
 

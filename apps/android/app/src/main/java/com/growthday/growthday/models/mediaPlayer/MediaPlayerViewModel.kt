@@ -4,10 +4,18 @@ import androidx.annotation.OptIn
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asFlow
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.growthday.extensions.getMediaItems
+import com.growthday.growthday.services.api.queries.getEntity
 import com.growthday.growthday.views.player.MediaPlayerUIState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 class MediaPlayerViewModel : ViewModel() {
     var mediaController: MediaController? = null
@@ -16,6 +24,21 @@ class MediaPlayerViewModel : ViewModel() {
     val currentPosition: LiveData<Long> = MediaPlaybackStatusListener.currentPosition
     val currentMediaItem: LiveData<MediaItem?> = MediaPlaybackStatusListener.currentMediaItem
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
+    val recentlyPlayed: LiveData<RecentlyPlayed?> =
+        MediaPlayerProgressListener.recentlyPlayed
+    private val currentMediaItems: LiveData<List<MediaItem>> =
+        MediaPlaybackStatusListener.currentMediaItems
+
+    companion object {
+        var instance: MediaPlayerViewModel? = null
+        private fun registerInstance(instance: MediaPlayerViewModel) {
+            MediaPlayerViewModel.instance = instance
+        }
+    }
+
+    init {
+        registerInstance(this)
+    }
 
     fun add(mediaItems: List<MediaItem?>, autoPlay: Boolean = true) {
         mediaController?.apply {
@@ -24,6 +47,29 @@ class MediaPlayerViewModel : ViewModel() {
             setMediaItems(mediaItems.filterNotNull())
             playWhenReady = autoPlay
             prepare()
+        }
+    }
+
+    suspend fun changeTrack(newMediaId: String) {
+        mediaController?.apply {
+            currentMediaItems.value?.let { mediaItems ->
+                val existingItemIndex = mediaItems.indexOfFirst { it.mediaId == newMediaId }
+                if (existingItemIndex != -1) {
+                    seekTo(existingItemIndex, 0)
+                } else {
+                    getEntity(newMediaId)?.getMediaItems()?.firstOrNull()?.let { newMediaItem ->
+                        val insertIndex = mediaItems.indexOfFirst {
+                            (it.mediaMetadata.trackNumber
+                                ?: Int.MIN_VALUE) > (newMediaItem.mediaMetadata.trackNumber
+                                ?: Int.MIN_VALUE)
+                        }.let { index ->
+                            if (index == -1) mediaItems.size else index // If no larger order found, insert at the end
+                        }
+                        addMediaItem(insertIndex, newMediaItem)
+                        seekTo(insertIndex, 0)
+                    }
+                }
+            }
         }
     }
 
@@ -63,7 +109,7 @@ class MediaPlayerViewModel : ViewModel() {
     }
 
     @OptIn(UnstableApi::class)
-    fun close() {
+    fun stop() {
         mediaController?.apply {
             stop()
             clearMediaItems()

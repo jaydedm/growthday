@@ -43,7 +43,7 @@ fun MenuScreen() {
             onClick = {
                 scope.launch {
                     MediaPlayerUIState.reset()
-                    playerModel.close()
+                    playerModel.stop()
                     AnalyticsService.track(
                         Click(
                             elementId = Identifiers.Screens.Menu.signOutButton,

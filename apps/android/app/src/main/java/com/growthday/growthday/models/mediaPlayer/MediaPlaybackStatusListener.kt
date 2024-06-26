@@ -6,6 +6,7 @@ import androidx.lifecycle.asFlow
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
+import com.growthday.growthday.extensions.getCurrentMediaItems
 import com.growthday.growthday.services.MediaPlayerService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,10 +28,12 @@ class MediaPlaybackStatusListener : Player.Listener {
         private val _mediaItemDuration = MutableLiveData(0L)
         private val _currentPosition = MutableLiveData(0L)
         private val _currentMediaItem = MutableLiveData<MediaItem?>(null)
+        private val _currentMediaItems = MutableLiveData<List<MediaItem>>(emptyList())
         val isPlaying: LiveData<Boolean> = _isPlaying
         val mediaItemDuration: LiveData<Long> = _mediaItemDuration
         val currentPosition: LiveData<Long> = _currentPosition
         val currentMediaItem: LiveData<MediaItem?> = _currentMediaItem
+        val currentMediaItems: LiveData<List<MediaItem>> = _currentMediaItems
     }
 
     init {
@@ -53,6 +56,7 @@ class MediaPlaybackStatusListener : Player.Listener {
         // Updates the media item duration and the current media item when tracks change
         if (events.contains(Player.EVENT_TRACKS_CHANGED)) {
             _currentMediaItem.postValue(player.currentMediaItem)
+            _currentMediaItems.postValue(player.getCurrentMediaItems())
         }
 
         if (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)) {

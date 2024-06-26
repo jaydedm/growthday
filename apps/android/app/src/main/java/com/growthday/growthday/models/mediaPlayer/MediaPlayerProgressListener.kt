@@ -1,5 +1,7 @@
 package com.growthday.growthday.models.mediaPlayer
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
@@ -25,15 +27,21 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
+
+
 /**
  * [MediaPlayerProgressListener] is responsible for creating and updating RecentlyPlayed entries
  * */
 class MediaPlayerProgressListener(private val player: Player) : Player.Listener {
     private var recordRecentlyPlayedJob: Job? = null
-    private var recentlyPlayed: RecentlyPlayed? = null
     private var currentMediaItem: MediaItem? = null
     private var currentMediaItems: List<MediaItem?> = emptyList()
     private var isPlaying = false
+    companion object {
+        const val LESSON_COMPLETION_THRESHOLD = 95.0
+        private val _recentlyPlayed = MutableLiveData<RecentlyPlayed?>(null)
+        val recentlyPlayed: LiveData<RecentlyPlayed?> = _recentlyPlayed
+    }
 
     /***
      * Called when the playback state changes.
@@ -48,6 +56,39 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
                 isPlaying = false
                 recordRecentlyPlayedJob?.cancel()
                 recordRecentlyPlayedJob = null
+            }
+        }
+    }
+
+    /**
+     * When user seeks to a new position, we update the local recentlyPlayed state
+     * with the new playbackPercentage
+     *
+     * @see [Player.Listener.onPositionDiscontinuity]
+     */
+    override fun onPositionDiscontinuity(
+        oldPosition: Player.PositionInfo,
+        newPosition: Player.PositionInfo,
+        reason: Int
+    ) {
+        super.onPositionDiscontinuity(oldPosition, newPosition, reason)
+        if (reason == Player.DISCONTINUITY_REASON_SEEK && isPlaying && oldPosition.mediaItemIndex == newPosition.mediaItemIndex) {
+            recentlyPlayed.value?.let {
+                if (it.children.isEmpty()) {
+                    _recentlyPlayed.postValue(
+                        it.copyOfBuilder()
+                            .playbackPercentage(getCurrentPlaybackPercentage())
+                            .build()
+                    )
+                } else {
+                    val updatedLessons = updateRecentlyPlayedCourseLessons(it.children)
+                    _recentlyPlayed.postValue(
+                        it.copyOfBuilder()
+                            .children(updatedLessons)
+                            .playbackPercentage(computeCourseProgress(updatedLessons))
+                            .build()
+                    )
+                }
             }
         }
     }
@@ -88,7 +129,7 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
         currentMediaItems = player.getCurrentMediaItems()
-        player.apply {
+        player.apply { // TODO: Should this seek be done in playback status listener?
             currentMediaItem?.getCustomMetadata()?.playbackPercentage?.let {
                 if (it > 0.0) {
                     val playbackPercentage = it / 100
@@ -136,9 +177,9 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
     private suspend fun recordRecentlyPlayedCourse() {
         currentMediaItem?.apply {
             getCustomMetadata()?.parentId?.let {
-                if (recentlyPlayed?.entityId != it) {
+                if (recentlyPlayed.value?.entityId != it) {
                     listRecentlyPlayedByEntityId(it)?.firstOrNull()?.let { existingRecentlyPlayed ->
-                        recentlyPlayed = existingRecentlyPlayed
+                        _recentlyPlayed.value = existingRecentlyPlayed
                         updateCoursePlaybackProgress()
                     } ?: createRecentlyPlayedCourse(courseId = it, lessonId = mediaId)
                 } else {
@@ -159,9 +200,9 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
      */
     private suspend fun recordRecentlyPlayedReplay() {
         currentMediaItem?.apply {
-            if (recentlyPlayed?.entityId != mediaId) {
+            if (recentlyPlayed.value?.entityId != mediaId) {
                 listRecentlyPlayedByEntityId(mediaId)?.firstOrNull()?.let {
-                    recentlyPlayed = it
+                    _recentlyPlayed.value = it
                     updateReplayPlaybackProgress()
                 } ?: createRecentlyPlayedReplay(replayId = mediaId)
             } else {
@@ -202,7 +243,9 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
                 lastPlayedAt = lastPlayedAt,
                 playbackPercentage = 0.0
             )
-            recentlyPlayed = createRecentlyPlayed(input)
+            createRecentlyPlayed(input)?.let {
+                _recentlyPlayed.postValue(it)
+            }
         }
     }
 
@@ -226,7 +269,9 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
                 lastPlayedAt = computeLastPlayedAt(),
                 playbackPercentage = getCurrentPlaybackPercentage()
             )
-            recentlyPlayed = createRecentlyPlayed(input)
+            createRecentlyPlayed(input)?.let {
+                _recentlyPlayed.postValue(it)
+            }
         }
     }
 
@@ -237,7 +282,7 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
      * Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateReplayPlaybackProgress() {
-        recentlyPlayed?.let {
+        recentlyPlayed.value?.let {
             val input = UpdateRecentlyPlayedInput(
                 images = it.images,
                 entityType = it.entityType,
@@ -247,7 +292,7 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
                 id = it.id
             )
             updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                recentlyPlayed = updatedRecentlyPlayed
+                _recentlyPlayed.postValue(updatedRecentlyPlayed)
             }
         }
 
@@ -260,20 +305,9 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
      *  Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateCoursePlaybackProgress() {
-        recentlyPlayed?.let {
+        recentlyPlayed.value?.let {
             val lastPlayedAt = computeLastPlayedAt()
-            val updatedLessons = it.children.map { recentLesson ->
-                if (recentLesson.entityId == currentMediaItem?.mediaId) {
-                    // Update the existing lesson
-                    recentLesson.copyOfBuilder()
-                        .lastPlayedAt(lastPlayedAt)
-                        .playbackPercentage(getCurrentPlaybackPercentage())
-                        .build()
-                } else {
-                    // Return the lesson unchanged
-                    recentLesson
-                }
-            }.toMutableList()
+            val updatedLessons = updateRecentlyPlayedCourseLessons(it.children).toMutableList()
 
             // Check if the currentMediaItem needs to be added as a new lesson
             if (currentMediaItem != null && it.children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
@@ -298,7 +332,31 @@ class MediaPlayerProgressListener(private val player: Player) : Player.Listener 
                 id = it.id
             )
             updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                recentlyPlayed = updatedRecentlyPlayed
+                _recentlyPlayed.postValue(updatedRecentlyPlayed)
+            }
+        }
+    }
+
+    /**
+     *  [updateRecentlyPlayedCourseLessons] is a utility function that updates the [RecentlyPlayedChild]
+     *  for the currentMediaItem.
+     *
+     *  It will update the playbackPercentage and lastPlayedAt fields of the existing lesson
+     *
+     *  @param lessons A list of [RecentlyPlayedChild]
+     *  @return A list of [RecentlyPlayedChild] with the updated lesson
+     */
+    private fun updateRecentlyPlayedCourseLessons(lessons: List<RecentlyPlayedChild>): List<RecentlyPlayedChild> {
+        return lessons.map { recentLesson ->
+            if (recentLesson.entityId == currentMediaItem?.mediaId) {
+                // Update the existing lesson
+                recentLesson.copyOfBuilder()
+                    .lastPlayedAt(computeLastPlayedAt())
+                    .playbackPercentage(getCurrentPlaybackPercentage())
+                    .build()
+            } else {
+                // Return the lesson unchanged
+                recentLesson
             }
         }
     }

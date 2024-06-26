@@ -304,7 +304,7 @@ private fun CloseButton() {
     ) {
         IconButton(onClick = {
             MediaPlayerUIState.reset()
-            playerModel.close()
+            playerModel.stop()
         }) {
             Icon(
                 painterResource(id = R.drawable.close),
