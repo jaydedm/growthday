@@ -74,7 +74,7 @@ Or you can set the secrets in one go using the steps below:
 3. **Run the script to setup secrets**:
 
    ```bash
-   npm run set-sandbox-secrets
+   npm run sandbox-secrets
    ```
 
 You should be good to go now 🚀
