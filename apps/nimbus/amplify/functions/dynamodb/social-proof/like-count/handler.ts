@@ -1,25 +1,19 @@
 import type { DynamoDBBatchResponse, DynamoDBStreamHandler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { GraphQLError } from 'graphql/error/GraphQLError';
-import { appsyncClient } from './appsync-client';
+import { appsyncClient } from '../appsync-client';
 import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
-} from './graphql';
+} from '../graphql';
+import { SocialProofSelectedSet } from '../types';
 
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
   logLevel: 'INFO',
-  serviceName: 'update-social-proof-stream-handler'
+  serviceName: 'social-proof-likes-count-stream-handler'
 });
-
-// Social proof object fetched from appsync
-type SocialProofSelectedSet = {
-  entityId: string;
-  likesCount: number;
-  version: number;
-};
 
 /**
  * Handler for processing DynamoDB stream events and updating social proof data.
@@ -86,7 +80,9 @@ export const handler: DynamoDBStreamHandler = async (event) => {
           // Create new social proof if it doesn't exist
           const createResult = await appsyncClient.graphql({
             query: createSocialProofMutation,
-            variables: { entityId, likesCount: increment }
+            variables: {
+              input: { entityId, likesCount: increment }
+            }
           });
           if ('errors' in createResult && createResult.errors?.length) {
             throw createResult.errors;
@@ -103,10 +99,16 @@ export const handler: DynamoDBStreamHandler = async (event) => {
           const updateResult = await appsyncClient.graphql({
             query: updateSocialProofMutation,
             variables: {
-              entityId,
-              newLikesCount: newCount,
-              version: socialProof.version,
-              newVersion: newVersion
+              condition: {
+                version: {
+                  eq: socialProof.version
+                }
+              },
+              input: {
+                entityId,
+                likesCount: newCount,
+                version: newVersion
+              }
             }
           });
 

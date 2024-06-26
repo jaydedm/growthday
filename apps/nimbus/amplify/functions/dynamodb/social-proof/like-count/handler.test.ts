@@ -4,10 +4,10 @@ import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
-} from './graphql';
+} from '../graphql';
 
 // Mocking the AppSync client to simulate GraphQL responses.
-jest.mock('./appsync-client', () => {
+jest.mock('../appsync-client', () => {
   return {
     appsyncClient: {
       graphql: jest.fn()
@@ -24,8 +24,8 @@ describe('Social Proof Like Count Handler', () => {
 
   // Reset the mock before each test to ensure a clean state
   beforeEach(() => {
-    const mockAppSyncClient: typeof import('./appsync-client') =
-      jest.requireMock('./appsync-client');
+    const mockAppSyncClient: typeof import('../appsync-client') =
+      jest.requireMock('../appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
   });
@@ -68,7 +68,7 @@ describe('Social Proof Like Count Handler', () => {
     // Verify that the creates a new social proof with 1 like count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { entityId: 'entity-id-1', likesCount: 1 }
+      variables: { input: { entityId: 'entity-id-1', likesCount: 1 } }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -120,10 +120,16 @@ describe('Social Proof Like Count Handler', () => {
     expect(mockGraphql).toHaveBeenCalledWith({
       query: updateSocialProofMutation,
       variables: {
-        entityId: 'entity-id-2',
-        newLikesCount: 2,
-        version: 1,
-        newVersion: 2
+        condition: {
+          version: {
+            eq: 1
+          }
+        },
+        input: {
+          entityId: 'entity-id-2',
+          likesCount: 2,
+          version: 2
+        }
       }
     });
 
@@ -176,10 +182,16 @@ describe('Social Proof Like Count Handler', () => {
     expect(mockGraphql).toHaveBeenCalledWith({
       query: updateSocialProofMutation,
       variables: {
-        entityId: 'entity-id-4',
-        newLikesCount: 0,
-        version: 1,
-        newVersion: 2
+        condition: {
+          version: {
+            eq: 1
+          }
+        },
+        input: {
+          entityId: 'entity-id-4',
+          likesCount: 0,
+          version: 2
+        }
       }
     });
 

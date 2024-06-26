@@ -1,74 +1,73 @@
-import { a } from "@aws-amplify/backend";
-import { Visibility } from "aws-cdk-lib/aws-appsync";
+import { a } from '@aws-amplify/backend';
 
 export const entitySchema = {
-  EntityVisibility: a.enum(["PUBLIC", "PRIVATE", "UNLISTED"]),
+  EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
   EntityType: a.enum([
-    "DAILYFIRE",
-    "REPLAY",
-    "FEATURED_VIDEO",
-    "COURSE_LESSON",
-    "COURSE_CHAPTER",
-    "COURSE",
+    'DAILYFIRE',
+    'REPLAY',
+    'FEATURED_VIDEO',
+    'COURSE_LESSON',
+    'COURSE_CHAPTER',
+    'COURSE'
   ]),
   EntityImageType: a.enum([
-    "BACKGROUND",
-    "BANNER",
-    "LANDSCAPE",
-    "PORTRAIT",
-    "THUMBNAIL",
-    "TITLE",
+    'BACKGROUND',
+    'BANNER',
+    'LANDSCAPE',
+    'PORTRAIT',
+    'THUMBNAIL',
+    'TITLE'
   ]),
   EntityImage: a.customType({
     height: a.integer(),
     width: a.integer(),
-    imageType: a.ref("EntityImageType").required(),
-    url: a.url().required(),
+    imageType: a.ref('EntityImageType').required(),
+    url: a.url().required()
   }),
   EntityShareContent: a.customType({
     title: a.string().required(),
     description: a.string().required(),
-    images: a.ref("EntityImage").array(),
+    images: a.ref('EntityImage').array()
   }),
   Entity: a
     .model({
       slugId: a.id().required(),
-      entityType: a.ref("EntityType").required(),
+      entityType: a.ref('EntityType').required(),
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
       validUntil: a.date(),
-      visibility: a.ref("EntityVisibility").required(),
-      shareContent: a.ref("EntityShareContent"),
-      images: a.ref("EntityImage").array(),
-      assets: a.hasMany("Asset", "entityId"),
-      tags: a.hasMany("EntityTag", "entityId"),
+      visibility: a.ref('EntityVisibility').required(),
+      shareContent: a.ref('EntityShareContent'),
+      images: a.ref('EntityImage').array(),
+      assets: a.hasMany('Asset', 'entityId'),
+      tags: a.hasMany('EntityTag', 'entityId'),
       order: a.integer().default(0),
       // ID of the root entity of a CourseLesson and Chapter
       rootSlugId: a.id(),
-      children: a.hasOne("EntityRelations", "childId"),
+      children: a.hasOne('EntityRelations', 'childId'),
       parentId: a.id(),
-      parent: a.belongsTo("EntityRelations", "parentId"),
+      parent: a.belongsTo('EntityRelations', 'parentId')
     })
-    .identifier(["slugId"])
+    .identifier(['slugId'])
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
-      allow.group("content"),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
     ])
-    .secondaryIndexes((index) => [index("entityType").sortKeys(["publishAt"])]),
+    .secondaryIndexes((index) => [index('entityType').sortKeys(['publishAt'])]),
   EntityRelations: a
     .model({
       childId: a.id().required(),
-      entity: a.belongsTo("Entity", "childId"),
-      entities: a.hasMany("Entity", "parentId"),
+      entity: a.belongsTo('Entity', 'childId'),
+      entities: a.hasMany('Entity', 'parentId')
     })
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
-      allow.group("content"),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
     ]),
   SocialProof: a
     .model({
@@ -79,51 +78,71 @@ export const entitySchema = {
         .integer()
         .default(0)
         .authorization((allow) => [
-          allow.guest().to(["read"]),
-          allow.publicApiKey().to(["read"]),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
           allow.authenticated(),
-          allow.group("content"),
-          allow.owner(),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      commentsCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.authenticated(),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      sharesCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.authenticated(),
+          allow.group('content'),
+          allow.owner()
         ]),
       likes: a
-        .hasMany("EntityLike", "entityId")
+        .hasMany('EntityLike', 'entityId')
         .authorization((allow) => [
-          allow.guest().to(["read"]),
-          allow.publicApiKey().to(["read"]),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
           allow.authenticated(),
-          allow.owner(),
-        ]),
+          allow.owner()
+        ])
     })
-    .identifier(["entityId"])
+    .identifier(['entityId'])
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["create", "read", "update"]),
-      allow.group("content"),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['create', 'read', 'update']),
+      allow.group('content')
     ]),
   EntityTag: a
     .model({
       entityId: a.id().required(),
       tagId: a.id().required(),
-      entity: a.belongsTo("Entity", "entityId"),
-      tag: a.belongsTo("Tag", "tagId"),
+      entity: a.belongsTo('Entity', 'entityId'),
+      tag: a.belongsTo('Tag', 'tagId')
     })
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
-      allow.group("content"),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
     ]),
   Tag: a
     .model({
       name: a.string().required(),
-      entities: a.hasMany("EntityTag", "tagId"),
+      entities: a.hasMany('EntityTag', 'tagId')
     })
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
-      allow.group("content"),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
     ]),
   searchHitEntity: a.customType({
     _index: a.string(),
@@ -131,7 +150,7 @@ export const entitySchema = {
     _score: a.float(),
     _source: a.customType({
       createdAt: a.datetime(),
-      images: a.ref("EntityImage").array(),
+      images: a.ref('EntityImage').array(),
       slugId: a.string(),
       visibility: a.string(),
       entityType: a.string(),
@@ -142,14 +161,14 @@ export const entitySchema = {
       order: a.integer(),
       updatedAt: a.datetime(),
       publishAt: a.date(),
-      validUntil: a.datetime(),
-    }),
+      validUntil: a.datetime()
+    })
   }),
   searchResults: a.customType({
     took: a.integer(),
     total: a.integer(),
-    hits: a.ref("searchHitEntity").array(),
-    suggest: a.string(),
+    hits: a.ref('searchHitEntity').array(),
+    suggest: a.string()
   }),
   /**
    * Intended for usage as the full string query.
@@ -170,14 +189,14 @@ export const entitySchema = {
       query: a.string().required(),
       pageSize: a.integer(),
       pageStart: a.integer(),
-      enableSuggestions: a.boolean(),
+      enableSuggestions: a.boolean()
     })
-    .returns(a.ref("searchResults"))
+    .returns(a.ref('searchResults'))
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
     .handler(
       a.handler.custom({
-        dataSource: "EntityHttpDataSource",
-        entry: "../resolvers/search-entities.js",
+        dataSource: 'EntityHttpDataSource',
+        entry: '../resolvers/search-entities.js'
       })
-    ),
+    )
 };

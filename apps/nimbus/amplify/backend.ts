@@ -10,7 +10,7 @@ import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/ove
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { createOpenSearchResources } from './createOpenSearchResources';
-import { createSocialProofStreamingResources } from './functions/dynamodb/social-proof/create-social-proof-streaming-resources';
+import { createDynamodbStreamingResources } from './functions/dynamodb/create-dynamodb-streaming-resources';
 import { storage } from './storage/resource';
 
 /**
@@ -41,9 +41,8 @@ overrideSqsHandlerResource(
   strapiDataSync.sqsQueue
 );
 
-// Create lambdas needed for updating social proof for entities
-// Flow is async and social proof is updated by lambdas triggered by
-// Dynamodb event for like/comment/share. Lambda needs the dynamodb resource
-// to exist before creation and hence is created later via CDK
-createSocialProofStreamingResources(backend);
+// Create lambdas that rely on dynamodb as event source
+// Lambda needs the dynamodb resource to exist before creation
+// and hence is created later via CDK
+createDynamodbStreamingResources(backend);
 createOpenSearchResources(backend);

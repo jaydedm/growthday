@@ -1,9 +1,10 @@
 // Query to get the social proof for an entity ID
 export const getSocialProofQuery = `
-  query GetSocialProofs($entityId: ID!) {
+  query GetSocialProof($entityId: ID!) {
     getSocialProof(entityId: $entityId) {
       entityId
       likesCount
+      commentsCount
       version
     }
   }
@@ -11,21 +12,23 @@ export const getSocialProofQuery = `
 
 // Query to create a social proof with given likes count for an entity
 export const createSocialProofMutation = `
-  mutation CreateSocialProof($entityId: ID!, $likesCount: Int!) {
-    createSocialProof(input: {entityId: $entityId, likesCount: $likesCount}) {
+  mutation CreateSocialProof($input: CreateSocialProofInput!) {
+    createSocialProof(input: $input) {
       entityId
       version
       likesCount
+      commentsCount
     }
   }
 `;
 
 // Query to update a social proof with given likes count for an entity
 export const updateSocialProofMutation = `
-  mutation UpdateSocialProof($entityId: ID!, $newLikesCount: Int!, $version: Int!, $newVersion: Int!) {
-    updateSocialProof(condition: {version: {eq: $version}}, input: {entityId: $entityId, likesCount: $newLikesCount, version: $newVersion}) {
+  mutation UpdateSocialProof($condition: ModelSocialProofConditionInput!, $input: UpdateSocialProofInput!) {
+    updateSocialProof(condition: $condition, input: $input) {
       entityId
       likesCount
+      commentsCount
       version
     }
   }
