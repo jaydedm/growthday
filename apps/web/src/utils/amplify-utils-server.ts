@@ -10,7 +10,7 @@ export async function getServerGraphqlClient() {
   return generateServerClientUsingCookies<Schema>({
     config: outputs,
     cookies,
-    authMode: authToken ? 'userPool' : 'apiKey',
+    authMode: authToken ? 'identityPool' : 'apiKey',
     authToken,
   });
 }

@@ -10,7 +10,7 @@ export function useGraphqlClient() {
   return useMemo(
     () =>
       generateClient<Schema>({
-        authMode: isSignedIn ? 'userPool' : 'apiKey',
+        authMode: isSignedIn ? 'identityPool' : 'apiKey',
       }),
     [isSignedIn]
   );
