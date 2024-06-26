@@ -24,25 +24,6 @@ export const lifescoreSchema = {
     .secondaryIndexes((index) => [index("owner").sortKeys(["createdAt"])])
     .authorization((allow) => [allow.owner()]),
 
-  WeeklyLifescore: a
-    .model({
-      clarityScore: a.integer().required(),
-      energyScore: a.integer().required(),
-      necessityScore: a.integer().required(),
-      productivityScore: a.integer().required(),
-      influenceScore: a.integer().required(),
-      courageScore: a.integer().required(),
-      averageScorePercentage: a.integer().required(),
-      createdAt: a.datetime().required(),
-      owner: a
-        .string()
-        .authorization((allow) => [
-          allow.owner().to(["create", "read", "delete"]),
-        ]),
-    })
-    .secondaryIndexes((index) => [index("owner").sortKeys(["createdAt"])])
-    .authorization((allow) => [allow.owner()]),
-
   MonthlyLifescore: a
     .model({
       healthScore: a.integer().required(),

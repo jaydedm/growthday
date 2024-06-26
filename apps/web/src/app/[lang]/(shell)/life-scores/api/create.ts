@@ -5,7 +5,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   DailyScoreName,
   MonthlyScoreName,
-  WeeklyScoreName,
 } from '../assessments/constants/score-names';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useRouter } from 'next/navigation';
@@ -13,7 +12,6 @@ import {
   dailyLifescoreQueryKey,
   lifescoreHistoryQueryKeyPrefix,
   monthlyLifescoresQueryKey,
-  weeklyLifescoreQueryKey,
 } from './read';
 
 export const useCreateDailyLifescoreMutation = () => {
@@ -29,7 +27,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -55,52 +53,14 @@ export const useCreateDailyLifescoreMutation = () => {
           queryKey: [lifescoreHistoryQueryKeyPrefix],
         }),
       ]);
-
     },
     onError: (err) => {
       console.error(err);
     },
     onSettled: () => {
-      router.replace('/life-scores/assessments/history?initialLifescoreType=daily');
-    }
-  });
-};
-
-export const useCreateWeeklyLifescoreMutation = () => {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const graphqlClient = useGraphqlClient();
-
-  return useMutation({
-    mutationFn: async () => {
-      const scores = lifescoresStore.get.scores();
-      const MAX_SCORE = 5 * 6;
-
-      const averageScorePercentage = Math.ceil(
-        (Object.values(scores).reduce((acc, score) => acc + score, 0) /
-          MAX_SCORE) *
-        100
+      router.replace(
+        '/life-scores/assessments/history?initialLifescoreType=daily'
       );
-
-      await graphqlClient.models.WeeklyLifescore.create({
-        averageScorePercentage,
-        createdAt: new Date().toISOString(),
-        clarityScore: scores[WeeklyScoreName.clarity],
-        energyScore: scores[WeeklyScoreName.energy],
-        necessityScore: scores[WeeklyScoreName.necessity],
-        productivityScore: scores[WeeklyScoreName.productivity],
-        influenceScore: scores[WeeklyScoreName.influence],
-        courageScore: scores[WeeklyScoreName.courage],
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: weeklyLifescoreQueryKey,
-      });
-      router.replace('/life-scores/assessments/history?initialLifescoreType=weekly');
-    },
-    onError: (err) => {
-      console.error(err);
     },
   });
 };
@@ -119,7 +79,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({
@@ -150,7 +110,9 @@ export const useCreateMonthlyLifescoreMutation = () => {
       console.error(err);
     },
     onSettled: () => {
-      router.replace('/life-scores/assessments/history?initialLifescoreType=monthly');
-    }
+      router.replace(
+        '/life-scores/assessments/history?initialLifescoreType=monthly'
+      );
+    },
   });
 };

@@ -7,11 +7,7 @@ import { LifescoreCard } from './components/lifescore-card';
 import { useTheme } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { pageContainerStyles, pageTitleStyles } from './styles';
-import {
-  useDailyScoreData,
-  useMonthlyScoreData,
-  useWeeklyScoreData,
-} from './api/read';
+import { useDailyScoreData, useMonthlyScoreData } from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 
 export default function LifeScoresPage() {
@@ -20,8 +16,7 @@ export default function LifeScoresPage() {
 
   const { data: dailyScoreData, isLoading: dailyScoreIsLoading } =
     useDailyScoreData();
-  const { data: weeklyScoreData, isLoading: weeklyScoreIsLoading } =
-    useWeeklyScoreData();
+
   const { data: monthlyScoreData, isLoading: monthlyScoreIsLoading } =
     useMonthlyScoreData();
 
@@ -52,18 +47,6 @@ export default function LifeScoresPage() {
           loading={dailyScoreIsLoading}
           scorePercentage={dailyScoreData?.averageScore! || 0}
           scoreAmount={dailyScoreData?.scoreAmount!}
-        />
-
-        <LifescoreCard
-          lifescoreType="weekly"
-          Header={lifescoreTypeLabels.weekly}
-          PastTimeText={
-            <Trans id="life-scores.weekly.time">PAST 60 DAYS</Trans>
-          }
-          assessmentPageLink="/life-scores/assessments/weekly"
-          loading={weeklyScoreIsLoading}
-          scorePercentage={weeklyScoreData?.averageScore! || 0}
-          scoreAmount={weeklyScoreData?.scoreAmount!}
         />
 
         <LifescoreCard

@@ -6,8 +6,8 @@ import {
   pageContainerStyles,
 } from '../../styles';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AssessmentHeader } from '../components/assessment-header';
-import { AssessmentTopScoreSectionContainer } from '../components/daily-assessment-top-section-container';
+import { AssessmentHeader } from './assessment-header';
+import { AssessmentTopScoreSectionContainer } from './daily-assessment-top-section-container';
 import { DailyOrMonthlyHabit } from '../constants/daily-habits';
 import { DailyScoreName, MonthlyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
@@ -22,13 +22,13 @@ export function DailyAndMonthlyAssessmentPage({
   ScoreName,
   HeaderTitle,
   AssessmentBottomSection,
-  lifescoreType
+  lifescoreType,
 }: {
   habits: Record<string, DailyOrMonthlyHabit>;
   ScoreName: typeof DailyScoreName | typeof MonthlyScoreName;
   HeaderTitle: React.ReactNode;
   AssessmentBottomSection: React.ReactElement;
-  lifescoreType: Exclude<LifescoreType, 'weekly'>
+  lifescoreType: LifescoreType;
 }) {
   const [creatingLifescore, setCreatingLifescore] = useState(false);
   const scoresNames = Object.values(ScoreName) as Array<
@@ -76,15 +76,14 @@ export function DailyAndMonthlyAssessmentPage({
 
           setCreatingLifescore(true);
 
-          if (lifescoreType === "daily") {
+          if (lifescoreType === 'daily') {
             createDailyLifescore();
           } else {
             createMonthlyLifescore();
           }
 
           return prevScoreNameIndex;
-        }
-        else {
+        } else {
           lifescoresStore.set.assessmentStep(newScoreNameIndex + 1);
         }
 

@@ -8,7 +8,6 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import {
   dailyLifescoreLabels,
   monthlyLifescoreLabels,
-  weeklyLifescoreLabels,
 } from '../constants/labels';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
@@ -37,13 +36,9 @@ export default function LifescoreHistoryPage() {
 
     let metrics: Record<string, React.ReactNode>;
 
-    if (lifescoreType === "daily") {
+    if (lifescoreType === 'daily') {
       metrics = dailyLifescoreLabels;
-    }
-    else if (lifescoreType === "weekly") {
-      metrics = weeklyLifescoreLabels;
-    }
-    else {
+    } else {
       metrics = monthlyLifescoreLabels;
     }
 
@@ -64,9 +59,7 @@ export default function LifescoreHistoryPage() {
           <IconButton onClick={() => router.push('/life-scores')}>
             <ChevronLeftIcon sx={{ fontSize: '2rem' }} />
           </IconButton>
-          <Trans id='life-scores.assessments.history'>
-            History
-          </Trans>
+          <Trans id="life-scores.assessments.history">History</Trans>
         </Typography>
 
         <HistoryFilters />
