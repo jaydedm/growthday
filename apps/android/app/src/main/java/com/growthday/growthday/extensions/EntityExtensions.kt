@@ -17,8 +17,12 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
+import com.growthday.growthday.views.player.MediaPlayerUIState
+import com.growthday.growthday.views.player.PlayerMode
 
 suspend fun Entity.act(context: ActionContext) {
+    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.REPLAY -> {
             getMediaItems()
@@ -70,6 +74,7 @@ fun Entity.getShareUrl(): String {
     return when (entityType) {
         EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$slugId"
         EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootSlugId/$slugId"
+        EntityType.DAILYFIRE -> "https://app.growthday.com/dailyfire"
         else -> ""
     }
 }
@@ -96,7 +101,7 @@ suspend fun Entity.getMediaItems(recentlyPlayed: RecentlyPlayed? = null): List<M
             }
         }
 
-        EntityType.COURSE_LESSON, EntityType.REPLAY -> {
+        EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE -> {
             fetchAssets().mapNotNull { asset ->
                 prepareMediaItem(asset, recentlyPlayed)
             }
@@ -183,7 +188,6 @@ data class ActionContext(
     val navController: NavHostController? = null,
     val appContext: Context
 )
-
 
 /**
  * Custom metadata object, created with values from MediaItemMetadata.extras

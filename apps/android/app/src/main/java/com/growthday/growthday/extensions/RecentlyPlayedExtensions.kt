@@ -5,9 +5,12 @@ import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.services.api.queries.getEntity
+import com.growthday.growthday.views.player.MediaPlayerUIState
+import com.growthday.growthday.views.player.PlayerMode
 
 suspend fun RecentlyPlayed.act(context: ActionContext) {
-    println(this)
+    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.COURSE -> {
             getEntity(

@@ -6,13 +6,14 @@ import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.services.api.CustomQueryOperation
 import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.ModelSortDirection
 
-suspend fun listEntitiesByType(type: EntityType, limit: Int): PaginatedResult<Entity>? {
+suspend fun listEntitiesByType(type: EntityType, limit: Int, sortDirection: ModelSortDirection = ModelSortDirection.DESC): PaginatedResult<Entity>? {
     val req = GrowthDayAPI.buildBaseCustomListRequest<Entity>().newBuilder()
         .operation(CustomQueryOperation.LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT)
         .variable("entityType", "EntityType!", type)
         .variable("limit", "Int", limit)
-        .variable("sortDirection", "ModelSortDirection", "DESC")
+        .variable("sortDirection", "ModelSortDirection", sortDirection.name)
         .selectionSet(
             SelectionSet(
                 " ",

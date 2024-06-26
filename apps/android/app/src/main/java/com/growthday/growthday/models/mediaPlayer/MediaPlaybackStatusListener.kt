@@ -52,8 +52,14 @@ class MediaPlaybackStatusListener : Player.Listener {
 
         // Updates the media item duration and the current media item when tracks change
         if (events.contains(Player.EVENT_TRACKS_CHANGED)) {
-            _mediaItemDuration.postValue(player.duration.coerceAtLeast(0L))
             _currentMediaItem.postValue(player.currentMediaItem)
+        }
+
+        if (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)) {
+            if (player.playbackState == Player.STATE_READY) {
+                _mediaItemDuration.postValue(player.duration.coerceAtLeast(0L))
+                _currentPosition.postValue(player.currentPosition.coerceAtLeast(0L))
+            }
         }
     }
 
@@ -86,7 +92,9 @@ class MediaPlaybackStatusListener : Player.Listener {
         reason: Int
     ) {
         super.onPositionDiscontinuity(oldPosition, newPosition, reason)
-        _currentPosition.postValue(newPosition.positionMs)
+        if (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.positionMs > 0) {
+            _currentPosition.postValue(newPosition.positionMs)
+        }
     }
 
 

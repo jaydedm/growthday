@@ -342,7 +342,7 @@ fun ProgressSlider() {
 }
 
 @Composable
-fun PlaybackProgressIndicator() {
+fun PlaybackProgressIndicator(modifier: Modifier) {
     val playerModel = LocalMediaPlayerViewModel.current
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
@@ -350,9 +350,8 @@ fun PlaybackProgressIndicator() {
     Box {
         LinearProgressIndicator(
             progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp),
+            modifier = modifier
+                .fillMaxWidth(),
             color = MaterialTheme.colorScheme.secondary,
         )
     }

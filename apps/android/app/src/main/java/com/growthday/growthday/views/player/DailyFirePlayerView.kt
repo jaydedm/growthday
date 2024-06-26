@@ -1,0 +1,267 @@
+package com.growthday.growthday.views.player
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.growthday.LocalMediaPlayerViewModel
+import com.growthday.growthday.R
+import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.extensions.getMediaItems
+import com.growthday.growthday.extensions.getShareUrl
+import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.ShareButton
+import kotlinx.coroutines.launch
+
+@Composable
+fun DailyFirePlayer(dailyFire: Entity) {
+    val playerModel = LocalMediaPlayerViewModel.current
+    val isPlaying by playerModel.isPlaying.observeAsState(false)
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
+    val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
+
+    LaunchedEffect(currentMediaItem) {
+        if (mediaItemType != EntityType.DAILYFIRE && !isPlaying) {
+            val mediaItems = dailyFire.getMediaItems()
+            playerModel.add(
+                mediaItems,
+                autoPlay = false
+            )
+        }
+    }
+
+    val colors = CardColors(
+        MaterialTheme.colorScheme.secondary,
+        MaterialTheme.colorScheme.background,
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.primary
+    )
+
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth(),
+        colors = colors,
+    ) {
+        Column {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 14.dp)
+            ) {
+
+                // Daily Fire header & player expansion icon button
+                Text(
+                    text = "Daily Fire",
+                    style = typography(textVariant = TextVariant.Heading5),
+                )
+                IconButton(onClick = {
+                    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+                    MediaPlayerUIState.isVisible.postValue(true)
+                }) {
+                    Icon(
+                        painterResource(R.drawable.maximize),
+                        contentDescription = "Open Media Player",
+                        tint = MaterialTheme.colorScheme.background,
+                        modifier = Modifier
+                            .size(24.dp)
+                    )
+                }
+            }
+
+            // Title
+            Row(modifier = Modifier.padding(horizontal = 14.dp)) {
+                val title = dailyFire.title
+                Text(
+                    text = title,
+                    style = typography(textVariant = TextVariant.Body)
+                )
+            }
+
+
+            // Play button and Daily Fire Duration
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .height(30.dp)
+            ) {
+                PlayPauseButton(mediaItemType, isPlaying)
+                DurationIndicator(mediaItemType, mediaItemDuration)
+            }
+
+            ProgressIndicator(mediaItemType)
+
+            // Action buttons
+            Row(
+                horizontalArrangement = Arrangement.SpaceAround,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                    .height(30.dp)
+            ) {
+                LikeButton()
+                CommentButton()
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ShareButton(dailyFire.getShareUrl())
+                    Text(text = "32")
+                }
+            }
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Button(
+                    onClick = { /*TODO*/ },
+                    colors = getButtonColors()
+                ) {
+                    Text(text = "Join us LIVE today!")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
+    val playerModel = LocalMediaPlayerViewModel.current
+
+    Button(
+        onClick = { playerModel.togglePlayPause() },
+        colors = getButtonColors(),
+        contentPadding = PaddingValues(start = 5.dp, end = 10.dp),
+    ) {
+        if (!isPlaying || mediaItemType != EntityType.DAILYFIRE) {
+            Icon(
+                imageVector = Icons.Filled.PlayArrow,
+                contentDescription = "Play Daily Fire"
+            )
+            Spacer(modifier = Modifier.padding(horizontal = 2.dp))
+            Text(
+                text = "Play",
+                style = typography(textVariant = TextVariant.Body)
+            )
+        } else {
+            Icon(
+                painterResource(id = R.drawable.pause_mini),
+                contentDescription = "Pause Daily Fire"
+            )
+        }
+    }
+}
+
+@Composable
+private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Long) {
+    if (mediaItemType == EntityType.DAILYFIRE && mediaItemDuration > 0) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.clock),
+                contentDescription = "Daily Fire Duration Icon",
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = mediaItemDuration.toHourMinSecString(),
+                style = typography(textVariant = TextVariant.BodySmall)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LikeButton() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = { /*TODO*/ }) {
+            Icon(Icons.Outlined.FavoriteBorder, contentDescription = "Like Daily Fire Icon")
+        }
+        Text(text = "672")
+    }
+}
+
+@Composable
+private fun CommentButton() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = { /*TODO*/ }) {
+            Icon(
+                painterResource(id = R.drawable.comment),
+                contentDescription = "Comment on Daily Fire Icon"
+            )
+        }
+        Text(text = "24")
+    }
+}
+
+@Composable
+private fun getButtonColors(): ButtonColors {
+    return ButtonColors(
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.background,
+        disabledContainerColor = Color.Transparent,
+        disabledContentColor = Color.Transparent
+    )
+}
+
+@Composable
+private fun ProgressIndicator(mediaItemType: EntityType?) {
+    if (mediaItemType == EntityType.DAILYFIRE) {
+        PlaybackProgressIndicator(
+            Modifier
+                .height(2.dp)
+                .padding(horizontal = 14.dp)
+        )
+    } else {
+        HorizontalDivider(modifier = Modifier.padding(horizontal = 14.dp))
+    }
+}

@@ -10,10 +10,10 @@ import com.amplifyframework.datastore.generated.model.AssetType
  */
 fun Asset.asMediaItem(): MediaItem? {
     return when (this.assetType) {
-        AssetType.AUDIO_URL -> null
+        AssetType.AUDIO_URL -> locator
         AssetType.VIDEO_URL -> null
         AssetType.VIMEO_ID -> null
-        AssetType.WISTIA_ID -> "https://fast.wistia.com/embed/medias/${this.locator}.m3u8"
+        AssetType.WISTIA_ID -> "https://fast.wistia.com/embed/medias/${locator}.m3u8"
         AssetType.YOUTUBE_ID -> null
         else -> null
     }?.let { url ->

@@ -63,3 +63,8 @@ enum class CustomQueryOperation : Operation {
         return OperationType.QUERY
     }
 }
+
+enum class ModelSortDirection {
+    ASC,
+    DESC
+}

@@ -17,20 +17,21 @@ class MediaPlayerViewModel : ViewModel() {
     val currentMediaItem: LiveData<MediaItem?> = MediaPlaybackStatusListener.currentMediaItem
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
 
-    fun add(mediaItems: List<MediaItem?>) {
+    fun add(mediaItems: List<MediaItem?>, autoPlay: Boolean = true) {
         mediaController?.apply {
             stop()
             clearMediaItems()
-            MediaPlayerUIState.apply {
-                isVisible.value?.let { visible ->
-                    if (!visible) {
-                        isVisible.postValue(true)
-                    }
-                }
-            }
             setMediaItems(mediaItems.filterNotNull())
-            playWhenReady = true
+            playWhenReady = autoPlay
             prepare()
+        }
+    }
+
+    fun togglePlayPause() {
+        if (isPlaying.value == true) {
+            pause()
+        } else {
+            play()
         }
     }
 

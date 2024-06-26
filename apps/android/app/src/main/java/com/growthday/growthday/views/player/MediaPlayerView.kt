@@ -285,7 +285,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                 Column {
                     Player()
                     Box {
-                        PlaybackProgressIndicator()
+                        PlaybackProgressIndicator(Modifier.height(4.dp))
                         if (currentMode == PlayerMode.PortraitFull) {
                             ProgressSlider()
                         }
