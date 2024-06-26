@@ -191,6 +191,7 @@ export function MediaPlayback({
 
   return (
     <MediaPlaybackChild
+      title={entity.title}
       {...playerProps}
       images={parentEntity?.images || entity.images}
       entityType={
