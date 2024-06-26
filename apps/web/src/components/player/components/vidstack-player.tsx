@@ -30,6 +30,7 @@ import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
 import { DragHandle } from './controls/drag-handle';
 import { OpenLink } from './controls/open-link';
+import { CloseButton } from './controls/close-button';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -105,7 +106,9 @@ export function VidstackPlayer({
     noAudioGain: true,
     children: (
       <>
-        {props.poster && <Poster className="vds-poster" src={props.poster} alt={title || ""}/>}
+        {props.poster && (
+          <Poster className="vds-poster" src={props.poster} alt={title || ''} />
+        )}
         <span className="vds-heading">
           {title && <span className="vds-heading-title">{title}</span>}
           {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}
@@ -131,6 +134,7 @@ export function VidstackPlayer({
             <>
               <OpenLink href={pathname} />
               <DragHandle />
+              <CloseButton />
             </>
           ),
           smallLayout: {
@@ -156,6 +160,7 @@ export function VidstackPlayer({
             <div className="mini-buttons">
               <OpenLink href={pathname} />
               <DragHandle />
+              <CloseButton />
             </div>
           ),
           settingsMenu: <SettingsMenu />,
