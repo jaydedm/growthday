@@ -1,6 +1,6 @@
 import { test, expect, Page } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import AxeBuilder, { } from "@axe-core/playwright";
+import * as Performance from './utils/evaluatePerformance';
 
 test.describe('Life Score', () => {
   // Test for Viewing Life Score Page
@@ -202,49 +202,51 @@ test.describe('Life Score', () => {
     await page.goto('/life-scores');
     await page.waitForURL('/life-scores');
 
-
     await analyzeAccessibility(page, testInfo, 3);
+  });
 
-
-    await test.step('Check accessibility', async () => {
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa"])
-        // match rules used in Lighthouse
-        .withRules(["accesskeys",
-          "aria-allowed-role",
-          "aria-conditional-attr",
-          "aria-deprecated-role",
-          "aria-dialog-name",
-          "aria-prohibited-attr",
-          "aria-treeitem-name",
-          "aria-text",
-          "color-contrast",
-          "empty-heading",
-          "heading-order",
-          "html-xml-lang-mismatch",
-          "identical-links-same-purpose",
-          "image-redundant-alt",
-          "input-button-name",
-          "label-content-name-mismatch",
-          "landmark-one-main",
-          "link-in-text-block",
-          "meta-viewport",
-          "select-name",
-          "skip-link",
-          "tabindex",
-          "table-duplicate-name",
-          "table-fake-caption",
-          "target-size",
-          "td-has-header"])
-        .analyze();
-
-      // Attach the scan results to the test
-      await testInfo.attach("accessibility-scan-results", {
-        body: JSON.stringify(results.violations, null, 2),
-        contentType: "application/json",
-      })
-
-      expect(results.violations).toHaveLength(3); // GOAL: 0 violations
+  //Performance Related tests
+  test('should validate performance metrics for the life score page', async ({ page }) => {
+    await page.goto('/life-scores');
+  
+    // Load time
+    await test.step('Load time should be acceptable', async () => {
+      await Performance.evaluateLoadTime(page, 6000); //TODO: Reduce
+    });
+  
+    // Resource timing
+    await test.step('Resource timing should be acceptable', async () => {
+      await Performance.evaluateResourcePerformance(page, 1500); //TODO: Reduce
+    });
+  
+    // Paint timing
+    await test.step('Paint timing should be acceptable', async () => {
+      await Performance.evaluatePaintTiming(page, 2000); //TODO: Reduce
+    });
+  
+    // Largest contentful paint
+    await test.step('Largest contentful paint should be acceptable', async () => {
+      await Performance.evaluateLargestContentfulPaint(page);
+    });
+  
+    // Cumulative layout shift
+    await test.step('Cumulative layout shift should be acceptable', async () => {
+      await Performance.evaluateCumulativeLayoutShift(page);
+    });
+  
+    // Long tasks
+    await test.step('Long tasks should be acceptable', async () => {
+      await Performance.evaluateLongTaskPerformance(page);
+    });
+  
+    // Reduce unused JavaScript
+    await test.step('Unused JavaScript should be minimal', async () => {
+      await Performance.evaluateUnusedJSResources(page);
+    });
+  
+    // Reduce unused CSS
+    await test.step('Unused CSS should be minimal', async () => {
+      await Performance.evaluateUnusedCSS(page);
     });
   });
 

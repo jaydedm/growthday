@@ -16,6 +16,7 @@ amplify/backend
 
 # testing
 /coverage
+/reports
 
 # next.js
 /.next/

@@ -64,6 +64,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      pull-requests: write
     defaults:
       run:
         working-directory: apps/web
@@ -105,6 +106,19 @@ jobs:
         run: npm run test
       - name: Run E2E tests
         run: npm run e2e
+      - name: Upload Playwright Report
+        id: upload-pw-report
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/reports/playwright-report
+      - name: Comment PR with Playwright Report Link
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: Playwright Report
+          recreate: true
+          message: 'Playwright report is available [here](${{steps.upload-pw-report.outputs.artifact-url}}).'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   web-lint:
     name: Web Lint
     runs-on: ubuntu-latest

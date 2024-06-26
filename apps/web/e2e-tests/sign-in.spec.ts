@@ -3,6 +3,7 @@ import { getCurrentUser, signOut } from './utils/auth';
 import { Page } from '@playwright/test';
 import {} from "@axe-core/playwright";
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
+import * as Performance from './utils/evaluatePerformance';
 
 const wait = 30000;
 
@@ -112,6 +113,60 @@ test.describe('sign in page', () => {
     // Verify that interactions with the login page, including social login attempts, are tracked and monitored appropriately
   });
 
+
+  //Performance Related tests
+  test('should validate performance metrics for the sign-in page', async ({ page }) => {
+    await page.goto('/sign-in');
+  
+    // Load time
+    await test.step('Load time should be acceptable', async () => {
+      await Performance.evaluateLoadTime(page, 2000); //TODO: Reduce
+    });
+  
+    // Resource timing
+    await test.step('Resource timing should be acceptable', async () => {
+      await Performance.evaluateResourcePerformance(page, 1500);
+    });
+  
+    // Paint timing
+    await test.step('Paint timing should be acceptable', async () => {
+      await Performance.evaluatePaintTiming(page);
+    });
+  
+    // Largest contentful paint
+    await test.step('Largest contentful paint should be acceptable', async () => {
+      await Performance.evaluateLargestContentfulPaint(page);
+    });
+  
+    // Cumulative layout shift
+    await test.step('Cumulative layout shift should be acceptable', async () => {
+      await Performance.evaluateCumulativeLayoutShift(page);
+    });
+  
+    // Long tasks
+    await test.step('Long tasks should be acceptable', async () => {
+      await Performance.evaluateLongTaskPerformance(page);
+    });
+  
+    // Reduce unused JavaScript
+    await test.step('Unused JavaScript should be minimal', async () => {
+      await Performance.evaluateUnusedJSResources(page);
+    });
+  
+    // Reduce unused CSS
+    await test.step('Unused CSS should be minimal', async () => {
+      await Performance.evaluateUnusedCSS(page);
+    });
+  });
+
+  // Site speed test with slow 3G network
+  // Skipping for now due to slow execution time
+  test('Site speed on slow 3G should be acceptable', async ({ page }) => {
+    const downloadThroughput = 1100 * 1024 / 8; // 1.1 Mbps
+    const uploadThroughput = 300 * 1024 / 8; // 300 Kbps
+    const latency = 400; // 400ms
+    const goalLoadTime = 50000; // Artificially high - Adjust the expected value based on goals
+    await Performance.simulateSlowNetwork(page, downloadThroughput, uploadThroughput, latency, '/sign-in', goalLoadTime);
+  });
+  
 });
-
-

@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
-
+import * as Performance from './utils/evaluatePerformance';
 
 test.describe('User Settings', () => {
 
@@ -80,6 +80,51 @@ test.describe('User Settings', () => {
     await page.waitForURL('/settings');
 
     await analyzeAccessibility(page, testInfo, 2);
+  });
+
+  //Performance Related tests
+  test('should validate performance metrics for the user settings page', async ({ page }) => {
+    await page.goto('/settings');
+  
+    // Load time
+    await test.step('Load time should be acceptable', async () => {
+      await Performance.evaluateLoadTime(page, 4000); //TODO: Reduce
+    });
+  
+    // Resource timing
+    await test.step('Resource timing should be acceptable', async () => {
+      await Performance.evaluateResourcePerformance(page);
+    });
+  
+    // Paint timing
+    await test.step('Paint timing should be acceptable', async () => {
+      await Performance.evaluatePaintTiming(page);
+    });
+  
+    // Largest contentful paint
+    await test.step('Largest contentful paint should be acceptable', async () => {
+      await Performance.evaluateLargestContentfulPaint(page);
+    });
+  
+    // Cumulative layout shift
+    await test.step('Cumulative layout shift should be acceptable', async () => {
+      await Performance.evaluateCumulativeLayoutShift(page);
+    });
+  
+    // Long tasks
+    await test.step('Long tasks should be acceptable', async () => {
+      await Performance.evaluateLongTaskPerformance(page);
+    });
+  
+    // Reduce unused JavaScript
+    await test.step('Unused JavaScript should be minimal', async () => {
+      await Performance.evaluateUnusedJSResources(page);
+    });
+  
+    // Reduce unused CSS
+    await test.step('Unused CSS should be minimal', async () => {
+      await Performance.evaluateUnusedCSS(page);
+    });
   });
 
 });

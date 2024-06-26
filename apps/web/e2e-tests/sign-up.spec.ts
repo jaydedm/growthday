@@ -2,7 +2,7 @@ import { Page } from 'playwright-core';
 import { test, expect } from './fixtures-unauth';
 import { isSignupRequest, signUp } from './utils/auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
-
+import * as Performance from './utils/evaluatePerformance';
 
 function checkIfSignupRequestMade(
   page: Page,
@@ -157,5 +157,50 @@ test.describe('User Signup Flow', () => {
     await page.waitForURL('/sign-up');
 
     await analyzeAccessibility(page, testInfo, 2);
+  });
+
+  //Performance Related tests
+  test('should validate performance metrics for the sign-up page', async ({ page }) => {
+    await page.goto('/sign-up');
+  
+    // Load time
+    await test.step('Load time should be acceptable', async () => {
+      await Performance.evaluateLoadTime(page, 3000); //TODO: Reduce
+    });
+  
+    // Resource timing
+    await test.step('Resource timing should be acceptable', async () => {
+      await Performance.evaluateResourcePerformance(page);
+    });
+  
+    // Paint timing
+    await test.step('Paint timing should be acceptable', async () => {
+      await Performance.evaluatePaintTiming(page);
+    });
+  
+    // Largest contentful paint
+    await test.step('Largest contentful paint should be acceptable', async () => {
+      await Performance.evaluateLargestContentfulPaint(page);
+    });
+  
+    // Cumulative layout shift
+    await test.step('Cumulative layout shift should be acceptable', async () => {
+      await Performance.evaluateCumulativeLayoutShift(page);
+    });
+  
+    // Long tasks
+    await test.step('Long tasks should be acceptable', async () => {
+      await Performance.evaluateLongTaskPerformance(page);
+    });
+  
+    // Reduce unused JavaScript
+    await test.step('Unused JavaScript should be minimal', async () => {
+      await Performance.evaluateUnusedJSResources(page);
+    });
+  
+    // Reduce unused CSS
+    await test.step('Unused CSS should be minimal', async () => {
+      await Performance.evaluateUnusedCSS(page);
+    });
   });
 });

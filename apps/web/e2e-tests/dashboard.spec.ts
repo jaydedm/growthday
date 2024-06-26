@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
+import * as Performance from './utils/evaluatePerformance';
 
 test.describe('Dashboard', () => {
 
@@ -120,6 +121,51 @@ test.describe('Dashboard', () => {
 
   test.skip('should function correctly across different browsers, devices, and operating systems', async ({ page }) => {
     // Compatibility Testing: Ensure that the dashboard functions correctly across different browsers, devices, and operating systems
+  });
+
+  //Performance Related tests
+  test('should validate performance metrics for the dashboard page', async ({ page }) => {
+    await page.goto('/');
+  
+    // Load time
+    await test.step('Load time should be acceptable', async () => {
+      await Performance.evaluateLoadTime(page, 7200); //TODO: Reduce
+    });
+  
+    // Resource timing
+    await test.step('Resource timing should be acceptable', async () => {
+      await Performance.evaluateResourcePerformance(page, 1750); //TODO: Reduce
+    });
+  
+    // Paint timing
+    await test.step('Paint timing should be acceptable', async () => {
+      await Performance.evaluatePaintTiming(page, 5000, 5000); //TODO: Reduce
+    });
+  
+    // Largest contentful paint
+    await test.step('Largest contentful paint should be acceptable', async () => {
+      await Performance.evaluateLargestContentfulPaint(page, 5000); //TODO: Reduce
+    });
+  
+    // Cumulative layout shift
+    await test.step('Cumulative layout shift should be acceptable', async () => {
+      await Performance.evaluateCumulativeLayoutShift(page);
+    });
+  
+    // Long tasks
+    await test.step('Long tasks should be acceptable', async () => {
+      await Performance.evaluateLongTaskPerformance(page);
+    });
+  
+    // Reduce unused JavaScript
+    await test.step('Unused JavaScript should be minimal', async () => {
+      await Performance.evaluateUnusedJSResources(page);
+    });
+  
+    // Reduce unused CSS
+    await test.step('Unused CSS should be minimal', async () => {
+      await Performance.evaluateUnusedCSS(page);
+    });
   });
 
 });
