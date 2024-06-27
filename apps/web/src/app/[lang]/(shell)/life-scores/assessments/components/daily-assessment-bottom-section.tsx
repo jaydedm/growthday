@@ -12,7 +12,17 @@ export function DailyAssessmentBottomSection() {
   const scores = lifescoresStore.use.scores();
 
   return (
-    <Box sx={{ display: 'flex', padding: '2rem 4rem', gap: '4rem' }}>
+    <Box
+      sx={(theme) => ({
+        display: 'flex',
+        padding: '2rem 4rem',
+        gap: '4rem',
+        [theme.breakpoints.down('md')]: {
+          flexDirection: 'column',
+          gap: '1rem',
+          padding: '1rem 2rem',
+        }
+      })}>
       <Box
         sx={{
           display: 'flex',

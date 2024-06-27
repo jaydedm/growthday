@@ -1,6 +1,11 @@
-export const pageContainerStyles = {
+import { Theme } from "@mui/material/styles";
+
+export const pageContainerStyles = (theme: Theme) => ({
   padding: '2rem 8rem',
-};
+  [theme.breakpoints.down('md')]: {
+    padding: '2rem 2rem',
+  }
+});
 
 export const pageTitleStyles = { fontSize: '2rem', fontWeight: 600 };
 

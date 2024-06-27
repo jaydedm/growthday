@@ -22,13 +22,19 @@ export function AssessmentHeader({
 
   return (
     <Box
-      sx={{
+      sx={(theme) => ({
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-      }}
+        [theme.breakpoints.down('md')]: {
+          flexDirection: 'column',
+        },
+      })}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <Box sx={(theme) => ({
+        display: 'flex',
+        alignItems: 'center',
+      })}>
         <Link
           href="/life-scores"
           sx={{ color: 'black' }}
@@ -42,22 +48,30 @@ export function AssessmentHeader({
       </Box>
 
       <Box
-        sx={{
+        sx={(theme) => ({
           display: 'flex',
           justifyContent: 'flex-end',
           alignItems: 'center',
           gap: '1rem',
           width: '50%',
-        }}
+          [theme.breakpoints.down('md')]: {
+            width: '100%',
+            justifyContent: 'center',
+            marginTop: '0.5rem',
+          },
+        })}
       >
         <LinearProgress
           variant="determinate"
           color="success"
           value={(assessmentStep / amountOfSteps) * 100}
-          sx={{
+          sx={(theme) => ({
             borderRadius: '16px',
             flex: 0.5,
-          }}
+            [theme.breakpoints.down('md')]: {
+              width: '100%',
+            }
+          })}
         />
 
         <Box

@@ -72,6 +72,7 @@ export function ScoreButtonGroup({
         sx={{
           display: 'flex',
           gap: '0.8rem',
+          flexWrap: 'wrap',
           ...sx,
         }}
       >

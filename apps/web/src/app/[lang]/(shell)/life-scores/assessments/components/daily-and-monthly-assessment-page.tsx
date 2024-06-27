@@ -110,7 +110,6 @@ export function DailyAndMonthlyAssessmentPage({
           creatingLifescore={creatingLifescore}
         />
 
-        {/* <DailyAssessmentBottomSection /> */}
         {React.cloneElement(AssessmentBottomSection)}
       </Box>
     </Box>

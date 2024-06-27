@@ -12,7 +12,17 @@ export function MonthlyAssessmentBottomSection() {
   const scores = lifescoresStore.use.scores();
 
   return (
-    <Box sx={{ display: 'flex', padding: '2rem 4rem', gap: '4rem' }}>
+    <Box
+      sx={(theme) => ({
+        display: 'flex',
+        padding: '2rem 4rem',
+        gap: '4rem',
+        [theme.breakpoints.down('md')]: {
+          flexDirection: 'column',
+          padding: '2rem',
+          gap: '1rem',
+        }
+      })}>
       <Box
         sx={{
           display: 'flex',

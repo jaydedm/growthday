@@ -21,7 +21,13 @@ export function DailyHabitPrompt({ Prompt }: { Prompt: React.ReactNode }) {
   return (
     <Typography
       variant="body1"
-      sx={{ padding: '1rem 4rem', textAlign: 'center' }}
+      sx={(theme) => ({
+        padding: '1rem 4rem',
+        textAlign: 'center',
+        [theme.breakpoints.down('md')]: {
+          padding: '1rem 0',
+        }
+      })}
     >
       {Prompt}
     </Typography>
