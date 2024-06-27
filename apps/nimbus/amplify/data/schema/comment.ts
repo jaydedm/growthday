@@ -6,6 +6,9 @@ export const commentSchema = {
     .model({
       id: a.id(),
       content: a.string().required(),
+      parentId: a.id().required(),
+      parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
+      type: a.enum(['COMMENT', 'REPLY']),
       // Add versioning for appsync level transaction
       version: a.integer().default(1),
       likesCount: a
@@ -32,21 +35,13 @@ export const commentSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ]),
       author: a.belongsTo('UserProfile', 'owner'),
-      commentVisibility: a.ref('CommentVisibility'), // @default(value: "VISIBLE")
-      entityId: a.id(),
-      commentParentId: a.id(),
-      replies: a.hasMany('Comment', 'commentParentId'),
-      replyDepth: a.integer().required(),
-      parent: a.belongsTo('Comment', 'commentParentId'),
+      visibility: a.ref('CommentVisibility'), // @default(value: "VISIBLE")
+      replies: a.hasMany('Comment', 'parentId'),
+      parent: a.belongsTo('Comment', 'parentId'),
       createdAt: a.datetime().required(),
-      // Allow comment content to be redacted - useful when we don't want to delete the comment object
-      // Needed for preserving replies for the client. Soft delete the comment
-      deletedAt: a.datetime()
     })
     .secondaryIndexes((index) => [
-      index('entityId').sortKeys(['replyDepth', 'createdAt']),
-      // Allow fetching by parent ID for accurate pagination
-      index('commentParentId').sortKeys(['createdAt'])
+      index('type').sortKeys(['createdAt', 'parentId']).name("byType").queryField("listCommentByType"),
     ])
     .authorization((allow) => [
       allow.guest().to(['read']),
