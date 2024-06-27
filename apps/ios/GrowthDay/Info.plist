@@ -25,6 +25,12 @@
          </array>
      </dict>
   </array>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>This app uses access to microphone to support Brendon AI call</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>This app uses access to photo gallery to upload pictures</string>
+  <key>NSCameraUsageDescription</key>
+  <string>This app uses access to camera to upload pictures</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
