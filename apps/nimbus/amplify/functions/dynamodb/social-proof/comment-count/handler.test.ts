@@ -39,7 +39,7 @@ describe('Social Proof Comments Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-1' }
+              parentId: { S: 'entity-id-1' }
             },
             SequenceNumber: '1'
           }
@@ -62,13 +62,13 @@ describe('Social Proof Comments Count Handler', () => {
     // Verify that the handler fetches the social proof for the inserted entity
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-1' }
+      variables: { parentId: 'entity-id-1' }
     });
 
     // Verify that the creates a new social proof with 1 comment count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { entityId: 'entity-id-1', commentsCount: 1 } }
+      variables: { input: { parentId: 'entity-id-1', commentsCount: 1 } }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -84,7 +84,7 @@ describe('Social Proof Comments Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-2' }
+              parentId: { S: 'entity-id-2' }
             },
             SequenceNumber: '2'
           }
@@ -98,7 +98,7 @@ describe('Social Proof Comments Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-2',
+              parentId: 'entity-id-2',
               commentsCount: 1,
               likesCount: 0,
               version: 1
@@ -114,7 +114,7 @@ describe('Social Proof Comments Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-2' }
+      variables: { parentId: 'entity-id-2' }
     });
 
     // Verify that the handler calls the update with correct new count and version
@@ -127,7 +127,7 @@ describe('Social Proof Comments Count Handler', () => {
           }
         },
         input: {
-          entityId: 'entity-id-2',
+          parentId: 'entity-id-2',
           commentsCount: 2,
           version: 2
         }
@@ -147,7 +147,7 @@ describe('Social Proof Comments Count Handler', () => {
           eventName: 'REMOVE',
           dynamodb: {
             OldImage: {
-              entityId: { S: 'entity-id-4' }
+              parentId: { S: 'entity-id-4' }
             },
             SequenceNumber: '4'
           }
@@ -161,7 +161,7 @@ describe('Social Proof Comments Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-4',
+              parentId: 'entity-id-4',
               commentsCount: 1,
               likesCount: 0,
               version: 1
@@ -177,7 +177,7 @@ describe('Social Proof Comments Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-4' }
+      variables: { parentId: 'entity-id-4' }
     });
 
     // Verify that the handler calls the update with correct new count and version
@@ -190,7 +190,7 @@ describe('Social Proof Comments Count Handler', () => {
           }
         },
         input: {
-          entityId: 'entity-id-4',
+          parentId: 'entity-id-4',
           commentsCount: 0,
           version: 2
         }
@@ -209,7 +209,7 @@ describe('Social Proof Comments Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-3' }
+              parentId: { S: 'entity-id-3' }
             },
             SequenceNumber: '3'
           }
@@ -227,7 +227,7 @@ describe('Social Proof Comments Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-3' }
+      variables: { parentId: 'entity-id-3' }
     });
 
     // Verify that the handler returns a batchItemFailures array containing the sequence number

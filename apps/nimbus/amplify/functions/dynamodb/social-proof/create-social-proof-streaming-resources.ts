@@ -10,36 +10,47 @@ import url from 'node:url';
  * @param backend - amplify backend for the application
  */
 export function createSocialProofStreamingResources(backend: Backend) {
-  // Table for events to trigger social proof like update handler
+  // Table for events to trigger social proof entity like update handler
   const entityLikeTable = backend.data.resources.tables['EntityLike'];
-  // Table for events to trigger social proof like update handler
+  // Table for events to trigger social proof comment like update handler
+  const commentLikeTable = backend.data.resources.tables['CommentLike'];
+  // Table for events to trigger social proof comment update handler
   const commentTable = backend.data.resources.tables['Comment'];
 
   // Name of the stack of resources
   const stack = backend.createStack('UpdateSocialProof');
-  // Id for the likes count handler stack
-  const likesCountUpdaterId = 'LikesCountUpdateHandler';
-  // Id for the comments count handler stack
-  const commentsCountUpdaterId = 'CommentsCountUpdateHandler';
 
   // Lambda resource to update social proof likes count
-  const updateSocialProofLikesHandler = new SocialProofHandler(
+  const socialProofEntityLikesHandler = new SocialProofHandler(
     stack,
-    likesCountUpdaterId,
+    'EntityLikesCountUpdateHandler',
     {
       sourceTable: entityLikeTable,
       graphqlUrl: backend.data.graphqlUrl,
       handlerUrl: url.fileURLToPath(
-        new URL('like-count/handler.ts', import.meta.url)
+        new URL('entity-like-count/handler.ts', import.meta.url)
+      ),
+      graphqlApi: backend.data.resources.graphqlApi
+    }
+  );
+
+  const socialProofCommentLikesHandler = new SocialProofHandler(
+    stack,
+    'CommentLikesCountUpdateHandler',
+    {
+      sourceTable: entityLikeTable,
+      graphqlUrl: backend.data.graphqlUrl,
+      handlerUrl: url.fileURLToPath(
+        new URL('comment-like-count/handler.ts', import.meta.url)
       ),
       graphqlApi: backend.data.resources.graphqlApi
     }
   );
 
   // Lambda resource to update social proof comments count
-  const updateSocialProofCommentsHandler = new SocialProofHandler(
+  const socialProofCommentsHandlerHandler = new SocialProofHandler(
     stack,
-    commentsCountUpdaterId,
+    'CommentsCountUpdateHandler',
     {
       sourceTable: commentTable,
       graphqlUrl: backend.data.graphqlUrl,
@@ -50,20 +61,30 @@ export function createSocialProofStreamingResources(backend: Backend) {
     }
   );
 
-  // Attach the entity like table as trigger source for the lambda
-  updateSocialProofLikesHandler.handler.addEventSource(
+  // Attach the entity like table as trigger source for the entity like lambda
+  socialProofEntityLikesHandler.handler.addEventSource(
     new lambdaEventSources.DynamoEventSource(entityLikeTable, {
-      startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+      startingPosition: lambda.StartingPosition.LATEST,
       batchSize: 5,
       bisectBatchOnError: true,
       retryAttempts: 10
     })
   );
 
-  // Attach the comments table as trigger source for the lambda
-  updateSocialProofCommentsHandler.handler.addEventSource(
+  // Attach the comment like table as trigger source for the comment like lambda
+  socialProofCommentLikesHandler.handler.addEventSource(
+    new lambdaEventSources.DynamoEventSource(commentLikeTable, {
+      startingPosition: lambda.StartingPosition.LATEST,
+      batchSize: 5,
+      bisectBatchOnError: true,
+      retryAttempts: 10
+    })
+  );
+
+  // Attach the comments table as trigger source for the comment replies and entity comment lambda
+  socialProofCommentsHandlerHandler.handler.addEventSource(
     new lambdaEventSources.DynamoEventSource(commentTable, {
-      startingPosition: lambda.StartingPosition.TRIM_HORIZON,
+      startingPosition: lambda.StartingPosition.LATEST,
       batchSize: 5,
       bisectBatchOnError: true,
       retryAttempts: 10

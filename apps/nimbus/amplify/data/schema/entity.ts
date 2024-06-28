@@ -69,57 +69,6 @@ export const entitySchema = {
       allow.authenticated().to(['read']),
       allow.group('content')
     ]),
-  SocialProof: a
-    .model({
-      entityId: a.id().required(),
-      // Versioning used for transactional update to social proof via lambda
-      version: a.integer().default(1),
-      likesCount: a
-        .integer()
-        .default(0)
-        .authorization((allow) => [
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.authenticated(),
-          allow.group('content'),
-          allow.owner()
-        ]),
-      commentsCount: a
-        .integer()
-        .default(0)
-        .authorization((allow) => [
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.authenticated(),
-          allow.group('content'),
-          allow.owner()
-        ]),
-      sharesCount: a
-        .integer()
-        .default(0)
-        .authorization((allow) => [
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.authenticated(),
-          allow.group('content'),
-          allow.owner()
-        ]),
-      likes: a
-        .hasMany('EntityLike', 'entityId')
-        .authorization((allow) => [
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.authenticated(),
-          allow.owner()
-        ])
-    })
-    .identifier(['entityId'])
-    .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
-      allow.authenticated().to(['create', 'read', 'update']),
-      allow.group('content')
-    ]),
   EntityTag: a
     .model({
       entityId: a.id().required(),

@@ -10,7 +10,7 @@ export const userSchema = {
     .model({
       entityId: a.id().required(),
       userProfileId: a.id().required(),
-      entity: a.belongsTo('SocialProof', 'entityId'),
+      socialProof: a.belongsTo('SocialProof', 'entityId'),
       userProfile: a.belongsTo('UserProfile', 'userProfileId')
     })
     .secondaryIndexes((index) => [
@@ -31,7 +31,7 @@ export const userSchema = {
     .model({
       commentId: a.id().required(),
       userProfileId: a.id().required(),
-      comment: a.belongsTo('Comment', 'commentId'),
+      socialProof: a.belongsTo('SocialProof', 'commentId'),
       userProfile: a.belongsTo('UserProfile', 'userProfileId')
     })
     .secondaryIndexes((index) => [

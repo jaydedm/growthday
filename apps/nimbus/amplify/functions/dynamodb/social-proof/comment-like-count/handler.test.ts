@@ -6,7 +6,7 @@ import {
   updateSocialProofMutation
 } from '../graphql';
 
-// Mocking the AppSync client to simulate GraphQL responses.
+// Mocking the AppSync client to simulate GraphQL responses
 jest.mock('../appsync-client', () => {
   return {
     appsyncClient: {
@@ -15,7 +15,7 @@ jest.mock('../appsync-client', () => {
   };
 });
 
-describe('Social Proof Like Count Handler', () => {
+describe('Social Proof Comments Like Count Handler', () => {
   // Define a mock for the graphql method of the appsyncClient
   let mockGraphql: jest.Mock<
     { data: Record<string, any> },
@@ -39,7 +39,7 @@ describe('Social Proof Like Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-1' }
+              commentId: { S: 'entity-id-1' }
             },
             SequenceNumber: '1'
           }
@@ -62,13 +62,13 @@ describe('Social Proof Like Count Handler', () => {
     // Verify that the handler fetches the social proof for the inserted entity
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-1' }
+      variables: { parentId: 'entity-id-1' }
     });
 
-    // Verify that the creates a new social proof with 1 like count
+    // Verify that the creates a new social proof with 1 comment count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { entityId: 'entity-id-1', likesCount: 1 } }
+      variables: { input: { parentId: 'entity-id-1', likesCount: 1 } }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -84,7 +84,7 @@ describe('Social Proof Like Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-2' }
+              commentId: { S: 'entity-id-2' }
             },
             SequenceNumber: '2'
           }
@@ -98,7 +98,8 @@ describe('Social Proof Like Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-2',
+              parentId: 'entity-id-2',
+              commentsCount: 0,
               likesCount: 1,
               version: 1
             }
@@ -113,7 +114,7 @@ describe('Social Proof Like Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-2' }
+      variables: { parentId: 'entity-id-2' }
     });
 
     // Verify that the handler calls the update with correct new count and version
@@ -126,7 +127,7 @@ describe('Social Proof Like Count Handler', () => {
           }
         },
         input: {
-          entityId: 'entity-id-2',
+          parentId: 'entity-id-2',
           likesCount: 2,
           version: 2
         }
@@ -146,7 +147,7 @@ describe('Social Proof Like Count Handler', () => {
           eventName: 'REMOVE',
           dynamodb: {
             OldImage: {
-              entityId: { S: 'entity-id-4' }
+              commentId: { S: 'entity-id-4' }
             },
             SequenceNumber: '4'
           }
@@ -162,6 +163,7 @@ describe('Social Proof Like Count Handler', () => {
             getSocialProof: {
               entityId: 'entity-id-4',
               likesCount: 1,
+              commentsCount: 0,
               version: 1
             }
           }
@@ -175,7 +177,7 @@ describe('Social Proof Like Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-4' }
+      variables: { parentId: 'entity-id-4' }
     });
 
     // Verify that the handler calls the update with correct new count and version
@@ -188,7 +190,7 @@ describe('Social Proof Like Count Handler', () => {
           }
         },
         input: {
-          entityId: 'entity-id-4',
+          parentId: 'entity-id-4',
           likesCount: 0,
           version: 2
         }
@@ -207,7 +209,7 @@ describe('Social Proof Like Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-3' }
+              commentId: { S: 'entity-id-3' }
             },
             SequenceNumber: '3'
           }
@@ -225,7 +227,7 @@ describe('Social Proof Like Count Handler', () => {
 
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
-      variables: { entityId: 'entity-id-3' }
+      variables: { parentId: 'entity-id-3' }
     });
 
     // Verify that the handler returns a batchItemFailures array containing the sequence number

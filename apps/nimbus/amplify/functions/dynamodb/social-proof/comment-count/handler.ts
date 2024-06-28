@@ -1,18 +1,12 @@
 import type { DynamoDBBatchResponse, DynamoDBStreamHandler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { GraphQLError } from 'graphql/error/GraphQLError';
-import { appsyncClient } from '../appsync-client';
-import {
-  createSocialProofMutation,
-  getSocialProofQuery,
-  updateSocialProofMutation
-} from '../graphql';
-import { SocialProofSelectedSet } from '../types';
+import { updateSocialProof } from '../utils/updateSocialProof';
 
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
   logLevel: 'INFO',
-  serviceName: 'social-proof-comments-count-stream-handler'
+  serviceName: 'comments-count-stream-handler'
 });
 
 /**
@@ -30,7 +24,7 @@ export const handler: DynamoDBStreamHandler = async (event) => {
     logger.info(`Processing record: ${record.eventID}`);
     logger.info(`Event Type: ${record.eventName}`);
 
-    let entityId = null;
+    let parentId = null;
     let increment = 0;
 
     // Determine if the record is an INSERT or REMOVE event
@@ -40,84 +34,27 @@ export const handler: DynamoDBStreamHandler = async (event) => {
       logger.info(
         `Insert operation with new Image: ${JSON.stringify(newImage)}`
       );
-      entityId = newImage?.entityId?.S;
+      parentId = newImage?.parentId?.S;
       increment = 1;
     } else if (record.eventName === 'REMOVE') {
       const oldImage = record.dynamodb?.OldImage;
       logger.info(
         `Delete operation with old Image: ${JSON.stringify(oldImage)}`
       );
-      entityId = oldImage?.entityId?.S;
+      parentId = oldImage?.parentId?.S;
       increment = -1;
     }
 
-    logger.info(`Updating ${entityId} by adding ${increment} to comment count`);
+    logger.info(`Updating ${parentId} by adding ${increment} to comment count`);
     try {
-      if (entityId) {
-        // Query the current social proof data
-        const getResult = await appsyncClient.graphql({
-          query: getSocialProofQuery,
-          variables: { entityId }
-        });
-        logger.info(`Social proof query result: ${JSON.stringify(getResult)}`);
-
-        // Assert that response is of graphql result type and not graphql subscription type
-        if (!('data' in getResult)) {
-          continue;
-        }
-
-        if ('errors' in getResult && getResult.errors?.length) {
-          throw getResult.errors;
-        }
-
-        const socialProof: SocialProofSelectedSet | null =
-          getResult.data.getSocialProof;
-
-        if (!socialProof) {
-          logger.info(
-            `Creating new social proof with likesCount = ${increment}`
-          );
-          // Create new social proof if it doesn't exist
-          const createResult = await appsyncClient.graphql({
-            query: createSocialProofMutation,
-            variables: { input: { entityId, commentsCount: increment } }
-          });
-          if ('errors' in createResult && createResult.errors?.length) {
-            throw createResult.errors;
-          }
-        } else {
-          const newVersion = (socialProof.version ?? 0) + 1;
-          const newCount = (socialProof.commentsCount ?? 0) + increment;
-          logger.info(
-            `Updating social proof with ${socialProof.version} with commentsCount ${socialProof.likesCount} to version ${newVersion} with commentsCount ${newCount}`
-          );
-          // Update existing social proof via application level transaction
-          // Select entry with previous option and increment version
-          // Update fails if the version was updated in the meanwhile
-          const updateResult = await appsyncClient.graphql({
-            query: updateSocialProofMutation,
-            variables: {
-              condition: {
-                version: {
-                  eq: socialProof.version
-                }
-              },
-              input: {
-                entityId,
-                commentsCount: newCount,
-                version: newVersion
-              }
-            }
-          });
-
-          if ('errors' in updateResult && updateResult.errors?.length) {
-            throw updateResult.errors;
-          }
-        }
+      if (parentId) {
+        await updateSocialProof(parentId, logger, (old) => ({
+          commentsCount: (old?.commentsCount ?? 0) + increment
+        }));
       }
     } catch (e) {
       logger.error(
-        `Could not update comments count for entity ID ${entityId} due to error: ${
+        `Could not update comments count for entity ID ${parentId} due to error: ${
           e instanceof GraphQLError ? JSON.stringify(e) : e
         }`
       );

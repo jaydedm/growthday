@@ -1,6 +1,5 @@
 import type { Backend } from '../../backend';
 import { createSocialProofStreamingResources } from './social-proof/create-social-proof-streaming-resources';
-import { createCommentLikesCountStreamingResource } from './comment-like-count/create-comment-likes-count-streaming-resource';
 
 /**
  * Function to create and attach lambdas related to different dynamodb streaming use cases
@@ -8,5 +7,4 @@ import { createCommentLikesCountStreamingResource } from './comment-like-count/c
  */
 export function createDynamodbStreamingResources(backend: Backend) {
   createSocialProofStreamingResources(backend);
-  createCommentLikesCountStreamingResource(backend);
 }

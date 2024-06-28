@@ -1,8 +1,8 @@
 // Query to get the social proof for an entity ID
 export const getSocialProofQuery = `
-  query GetSocialProof($entityId: ID!) {
-    getSocialProof(entityId: $entityId) {
-      entityId
+  query GetSocialProof($parentId: ID!) {
+    getSocialProof(parentId: $parentId) {
+      parentId
       likesCount
       commentsCount
       version
@@ -14,7 +14,7 @@ export const getSocialProofQuery = `
 export const createSocialProofMutation = `
   mutation CreateSocialProof($input: CreateSocialProofInput!) {
     createSocialProof(input: $input) {
-      entityId
+      parentId
       version
       likesCount
       commentsCount
@@ -26,7 +26,7 @@ export const createSocialProofMutation = `
 export const updateSocialProofMutation = `
   mutation UpdateSocialProof($condition: ModelSocialProofConditionInput!, $input: UpdateSocialProofInput!) {
     updateSocialProof(condition: $condition, input: $input) {
-      entityId
+      parentId
       likesCount
       commentsCount
       version
