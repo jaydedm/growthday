@@ -6,7 +6,7 @@ extension EntityLike {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case entity
+    case socialProof
     case userProfile
     case createdAt
     case updatedAt
@@ -19,9 +19,9 @@ extension EntityLike {
     let entityLike = EntityLike.keys
     
     model.authRules = [
+      rule(allow: .private, operations: [.read]),
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
-      rule(allow: .private, operations: [.read]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
       rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
@@ -30,14 +30,14 @@ extension EntityLike {
     model.syncPluralName = "EntityLikes"
     
     model.attributes(
-      .index(fields: ["entityId"], name: "entityLikesByEntityId"),
+      .index(fields: ["entityId", "userProfileId"], name: "entityLikesByEntityIdAndUserProfileId"),
       .index(fields: ["userProfileId"], name: "entityLikesByUserProfileId"),
       .primaryKey(fields: [entityLike.id])
     )
     
     model.fields(
       .field(entityLike.id, is: .required, ofType: .string),
-      .belongsTo(entityLike.entity, is: .optional, ofType: SocialProof.self, targetNames: ["entityId"]),
+      .belongsTo(entityLike.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["entityId"]),
       .belongsTo(entityLike.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
       .field(entityLike.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(entityLike.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -56,8 +56,8 @@ extension ModelPath where ModelType == EntityLike {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var entity: ModelPath<SocialProof>   {
-      SocialProof.Path(name: "entity", parent: self) 
+  public var socialProof: ModelPath<SocialProof>   {
+      SocialProof.Path(name: "socialProof", parent: self) 
     }
   public var userProfile: ModelPath<UserProfile>   {
       UserProfile.Path(name: "userProfile", parent: self) 

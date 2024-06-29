@@ -3,29 +3,49 @@ import Amplify
 import Foundation
 
 public struct SocialProof: Model {
-  public let entityId: String
+  public let parentId: String
+  public var version: Int?
   public var likesCount: Int?
-  public var likes: List<EntityLike>?
+  public var commentsCount: Int?
+  public var sharesCount: Int?
+  public var entityLikes: List<EntityLike>?
+  public var commentLikes: List<CommentLike>?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
-  
-  public init(entityId: String,
+
+  public init(parentId: String,
+      version: Int? = nil,
       likesCount: Int? = nil,
-      likes: List<EntityLike>? = []) {
-    self.init(entityId: entityId,
+      commentsCount: Int? = nil,
+      sharesCount: Int? = nil,
+      entityLikes: List<EntityLike>? = [],
+      commentLikes: List<CommentLike>? = []) {
+    self.init(parentId: parentId,
+      version: version,
       likesCount: likesCount,
-      likes: likes,
+      commentsCount: commentsCount,
+      sharesCount: sharesCount,
+      entityLikes: entityLikes,
+      commentLikes: commentLikes,
       createdAt: nil,
       updatedAt: nil)
   }
-  internal init(entityId: String,
+  internal init(parentId: String,
+      version: Int? = nil,
       likesCount: Int? = nil,
-      likes: List<EntityLike>? = [],
+      commentsCount: Int? = nil,
+      sharesCount: Int? = nil,
+      entityLikes: List<EntityLike>? = [],
+      commentLikes: List<CommentLike>? = [],
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
-      self.entityId = entityId
+      self.parentId = parentId
+      self.version = version
       self.likesCount = likesCount
-      self.likes = likes
+      self.commentsCount = commentsCount
+      self.sharesCount = sharesCount
+      self.entityLikes = entityLikes
+      self.commentLikes = commentLikes
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }

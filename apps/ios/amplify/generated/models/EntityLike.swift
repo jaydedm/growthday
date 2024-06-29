@@ -4,10 +4,10 @@ import Foundation
 
 public struct EntityLike: Model {
   public let id: String
-  internal var _entity: LazyReference<SocialProof>
-  public var entity: SocialProof?   {
+  internal var _socialProof: LazyReference<SocialProof>
+  public var socialProof: SocialProof?   {
       get async throws { 
-        try await _entity.get()
+        try await _socialProof.get()
       } 
     }
   internal var _userProfile: LazyReference<UserProfile>
@@ -20,27 +20,27 @@ public struct EntityLike: Model {
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
-      entity: SocialProof? = nil,
+      socialProof: SocialProof? = nil,
       userProfile: UserProfile? = nil) {
     self.init(id: id,
-      entity: entity,
+      socialProof: socialProof,
       userProfile: userProfile,
       createdAt: nil,
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
-      entity: SocialProof? = nil,
+      socialProof: SocialProof? = nil,
       userProfile: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
-      self._entity = LazyReference(entity)
+      self._socialProof = LazyReference(socialProof)
       self._userProfile = LazyReference(userProfile)
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }
-  public mutating func setEntity(_ entity: SocialProof? = nil) {
-    self._entity = LazyReference(entity)
+  public mutating func setSocialProof(_ socialProof: SocialProof? = nil) {
+    self._socialProof = LazyReference(socialProof)
   }
   public mutating func setUserProfile(_ userProfile: UserProfile? = nil) {
     self._userProfile = LazyReference(userProfile)
@@ -48,7 +48,7 @@ public struct EntityLike: Model {
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
-      _entity = try values.decodeIfPresent(LazyReference<SocialProof>.self, forKey: .entity) ?? LazyReference(identifiers: nil)
+      _socialProof = try values.decodeIfPresent(LazyReference<SocialProof>.self, forKey: .socialProof) ?? LazyReference(identifiers: nil)
       _userProfile = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .userProfile) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
@@ -56,7 +56,7 @@ public struct EntityLike: Model {
   public func encode(to encoder: Encoder) throws {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
-      try container.encode(_entity, forKey: .entity)
+      try container.encode(_socialProof, forKey: .socialProof)
       try container.encode(_userProfile, forKey: .userProfile)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)

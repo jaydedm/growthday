@@ -90,6 +90,7 @@ struct MediaPlayerView: View {
 
 struct PlayerTopControls: View {
     @Environment(MediaPlayerModel.self) private var player
+    private var socialProofModel = SocialProofModel()
 
     var body: some View {
         if (player.mode == .minimized) { EmptyView() } else {
@@ -105,13 +106,16 @@ struct PlayerTopControls: View {
 
                     Spacer()
 
-                    if let shareUrl = player.currentItem?.shareUrl {
-                        ShareLink(item: URL(string: shareUrl)!) {
+                    if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
+                    {
+                        ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                             ShareIcon()
                                 .stroke(.white)
                                 .frame(width: 24, height: 24)
                                 .padding(.trailing, 20)
-                        }
+                        }.simultaneousGesture(TapGesture().onEnded {
+                            handleShareIconTapped(entityId: entityId)
+                        })
                     }
 
                     Button(action: {
@@ -130,6 +134,17 @@ struct PlayerTopControls: View {
             }
         }
 
+    }
+
+    func handleShareIconTapped(entityId: String) {
+        Analytics.track(event: Click(
+            id: entityId,
+            type: .button,
+            name: "Share"
+        ))
+        Task {
+            await socialProofModel.incrementShareCount(parentId: entityId)
+        }
     }
 }
 

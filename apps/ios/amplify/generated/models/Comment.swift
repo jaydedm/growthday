@@ -5,43 +5,43 @@ import Foundation
 public struct Comment: Model {
   public let id: String
   public var content: String
-  public var likesCount: Int?
-  public var likes: List<CommentLike>?
+  public var parentType: CommentParentType?
+  public var type: CommentType?
+  public var version: Int?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
-      get async throws { 
+      get async throws {
         try await _author.get()
-      } 
+      }
     }
-  public var commentVisibility: CommentVisibility?
-  public var entityId: String?
+  public var visibility: CommentVisibility?
   public var replies: List<Comment>?
   internal var _parent: LazyReference<Comment>
   public var parent: Comment?   {
-      get async throws { 
+      get async throws {
         try await _parent.get()
-      } 
+      }
     }
   public var createdAt: Temporal.DateTime
   public var updatedAt: Temporal.DateTime?
-  
+
   public init(id: String = UUID().uuidString,
       content: String,
-      likesCount: Int? = nil,
-      likes: List<CommentLike>? = [],
+      parentType: CommentParentType? = nil,
+      type: CommentType? = nil,
+      version: Int? = nil,
       author: UserProfile? = nil,
-      commentVisibility: CommentVisibility? = nil,
-      entityId: String? = nil,
+      visibility: CommentVisibility? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime) {
     self.init(id: id,
       content: content,
-      likesCount: likesCount,
-      likes: likes,
+      parentType: parentType,
+      type: type,
+      version: version,
       author: author,
-      commentVisibility: commentVisibility,
-      entityId: entityId,
+      visibility: visibility,
       replies: replies,
       parent: parent,
       createdAt: createdAt,
@@ -49,22 +49,22 @@ public struct Comment: Model {
   }
   internal init(id: String = UUID().uuidString,
       content: String,
-      likesCount: Int? = nil,
-      likes: List<CommentLike>? = [],
+      parentType: CommentParentType? = nil,
+      type: CommentType? = nil,
+      version: Int? = nil,
       author: UserProfile? = nil,
-      commentVisibility: CommentVisibility? = nil,
-      entityId: String? = nil,
+      visibility: CommentVisibility? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
-      self.likesCount = likesCount
-      self.likes = likes
+      self.parentType = parentType
+      self.type = type
+      self.version = version
       self._author = LazyReference(author)
-      self.commentVisibility = commentVisibility
-      self.entityId = entityId
+      self.visibility = visibility
       self.replies = replies
       self._parent = LazyReference(parent)
       self.createdAt = createdAt
@@ -80,11 +80,11 @@ public struct Comment: Model {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
       content = try values.decode(String.self, forKey: .content)
-      likesCount = try? values.decode(Int?.self, forKey: .likesCount)
-      likes = try values.decodeIfPresent(List<CommentLike>?.self, forKey: .likes) ?? .init()
+      parentType = try? values.decode(CommentParentType?.self, forKey: .parentType)
+      type = try? values.decode(CommentType?.self, forKey: .type)
+      version = try? values.decode(Int?.self, forKey: .version)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
-      commentVisibility = try? values.decode(CommentVisibility?.self, forKey: .commentVisibility)
-      entityId = try? values.decode(String?.self, forKey: .entityId)
+      visibility = try? values.decode(CommentVisibility?.self, forKey: .visibility)
       replies = try values.decodeIfPresent(List<Comment>?.self, forKey: .replies) ?? .init()
       _parent = try values.decodeIfPresent(LazyReference<Comment>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       createdAt = try values.decode(Temporal.DateTime.self, forKey: .createdAt)
@@ -94,11 +94,11 @@ public struct Comment: Model {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
       try container.encode(content, forKey: .content)
-      try container.encode(likesCount, forKey: .likesCount)
-      try container.encode(likes, forKey: .likes)
+      try container.encode(parentType, forKey: .parentType)
+      try container.encode(type, forKey: .type)
+      try container.encode(version, forKey: .version)
       try container.encode(_author, forKey: .author)
-      try container.encode(commentVisibility, forKey: .commentVisibility)
-      try container.encode(entityId, forKey: .entityId)
+      try container.encode(visibility, forKey: .visibility)
       try container.encode(replies, forKey: .replies)
       try container.encode(_parent, forKey: .parent)
       try container.encode(createdAt, forKey: .createdAt)

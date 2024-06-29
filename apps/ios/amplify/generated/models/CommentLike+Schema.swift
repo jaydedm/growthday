@@ -6,7 +6,7 @@ extension CommentLike {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case comment
+    case socialProof
     case userProfile
     case createdAt
     case updatedAt
@@ -30,14 +30,14 @@ extension CommentLike {
     model.syncPluralName = "CommentLikes"
     
     model.attributes(
-      .index(fields: ["commentId"], name: "commentLikesByCommentId"),
+      .index(fields: ["commentId", "userProfileId"], name: "commentLikesByCommentIdAndUserProfileId"),
       .index(fields: ["userProfileId"], name: "commentLikesByUserProfileId"),
       .primaryKey(fields: [commentLike.id])
     )
     
     model.fields(
       .field(commentLike.id, is: .required, ofType: .string),
-      .belongsTo(commentLike.comment, is: .optional, ofType: Comment.self, targetNames: ["commentId"]),
+      .belongsTo(commentLike.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["commentId"]),
       .belongsTo(commentLike.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
       .field(commentLike.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(commentLike.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -56,8 +56,8 @@ extension ModelPath where ModelType == CommentLike {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var comment: ModelPath<Comment>   {
-      Comment.Path(name: "comment", parent: self) 
+  public var socialProof: ModelPath<SocialProof>   {
+      SocialProof.Path(name: "socialProof", parent: self) 
     }
   public var userProfile: ModelPath<UserProfile>   {
       UserProfile.Path(name: "userProfile", parent: self) 

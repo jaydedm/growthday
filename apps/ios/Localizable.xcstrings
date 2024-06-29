@@ -1411,6 +1411,46 @@
         }
       }
     },
+    "Listen to Brendon Burchard's Daily Life Coaching Audio!" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen to Brendon Burchard's Daily Life Coaching Audio!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Escuche el audio de entrenamiento de la vida diaria de Brendon Burchard!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoutez l'audio de coaching de vie quotidienne de Brendon Burchard !"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoutez l'audio de coaching de la vie quotidienne de Brendon Burchard !"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouça o áudio do Daily Life Coaching de Brendon Burchard!"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouça o áudio do Daily Life Coaching de Brendon Burchard!"
+          }
+        }
+      }
+    },
     "LIVE Classes Every Week" : {
       "localizations" : {
         "en-GB" : {
@@ -2172,7 +2212,44 @@
       }
     },
     "Start taking notes" : {
-
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start taking notes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza a tomar notas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencez à prendre des notes"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer à prendre des notes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comece a fazer anotações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar a tomar notas"
+          }
+        }
+      }
     },
     "Start your free trial" : {
       "localizations" : {

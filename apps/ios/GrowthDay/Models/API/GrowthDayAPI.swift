@@ -2,7 +2,7 @@ import Foundation
 import AWSPluginsCore
 import Amplify
 
-struct GrowthDayAPI {    
+struct GrowthDayAPI {
     static func query<R: Decodable>(request: GraphQLRequest<R>) async -> R? {
         do {
             let response = try await Amplify.API.query(request: request)
@@ -18,7 +18,7 @@ struct GrowthDayAPI {
             return nil
         }
     }
-    
+
     static func mutate<R: Decodable>(request: GraphQLRequest<R>) async -> R? {
             do {
                 let response = try await Amplify.API.mutate(request: request)

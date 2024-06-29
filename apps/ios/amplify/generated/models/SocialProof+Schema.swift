@@ -3,46 +3,54 @@ import Amplify
 import Foundation
 
 extension SocialProof {
-  // MARK: - CodingKeys 
+  // MARK: - CodingKeys
    public enum CodingKeys: String, ModelKey {
-    case entityId
+    case parentId
+    case version
     case likesCount
-    case likes
+    case commentsCount
+    case sharesCount
+    case entityLikes
+    case commentLikes
     case createdAt
     case updatedAt
   }
-  
+
   public static let keys = CodingKeys.self
-  //  MARK: - ModelSchema 
-  
+  //  MARK: - ModelSchema
+
   public static let schema = defineSchema { model in
     let socialProof = SocialProof.keys
-    
+
     model.authRules = [
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
       rule(allow: .private, operations: [.create, .read, .update]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
-    
+
     model.listPluralName = "SocialProofs"
     model.syncPluralName = "SocialProofs"
-    
+
     model.attributes(
-      .index(fields: ["entityId"], name: nil),
-      .primaryKey(fields: [socialProof.entityId])
+      .index(fields: ["parentId"], name: nil),
+      .primaryKey(fields: [socialProof.parentId])
     )
-    
+
     model.fields(
-      .field(socialProof.entityId, is: .required, ofType: .string),
+      .field(socialProof.parentId, is: .required, ofType: .string),
+      .field(socialProof.version, is: .optional, ofType: .int),
       .field(socialProof.likesCount, is: .optional, ofType: .int),
-      .hasMany(socialProof.likes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.entity]),
+      .field(socialProof.commentsCount, is: .optional, ofType: .int),
+      .field(socialProof.sharesCount, is: .optional, ofType: .int),
+      .hasMany(socialProof.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.socialProof]),
+      .hasMany(socialProof.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.socialProof]),
       .field(socialProof.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(socialProof.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }
     public class Path: ModelPath<SocialProof> { }
-    
+
     public static var rootPath: PropertyContainerPath? { Path() }
 }
 
@@ -52,24 +60,36 @@ extension SocialProof: ModelIdentifiable {
 }
 
 extension SocialProof.IdentifierProtocol {
-  public static func identifier(entityId: String) -> Self {
-    .make(fields:[(name: "entityId", value: entityId)])
+  public static func identifier(parentId: String) -> Self {
+    .make(fields:[(name: "parentId", value: parentId)])
   }
 }
 extension ModelPath where ModelType == SocialProof {
-  public var entityId: FieldPath<String>   {
-      string("entityId") 
+  public var parentId: FieldPath<String>   {
+      string("parentId")
+    }
+  public var version: FieldPath<Int>   {
+      int("version")
     }
   public var likesCount: FieldPath<Int>   {
-      int("likesCount") 
+      int("likesCount")
     }
-  public var likes: ModelPath<EntityLike>   {
-      EntityLike.Path(name: "likes", isCollection: true, parent: self) 
+  public var commentsCount: FieldPath<Int>   {
+      int("commentsCount")
+    }
+  public var sharesCount: FieldPath<Int>   {
+      int("sharesCount")
+    }
+  public var entityLikes: ModelPath<EntityLike>   {
+      EntityLike.Path(name: "entityLikes", isCollection: true, parent: self)
+    }
+  public var commentLikes: ModelPath<CommentLike>   {
+      CommentLike.Path(name: "commentLikes", isCollection: true, parent: self)
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
-      datetime("createdAt") 
+      datetime("createdAt")
     }
   public var updatedAt: FieldPath<Temporal.DateTime>   {
-      datetime("updatedAt") 
+      datetime("updatedAt")
     }
 }

@@ -3,7 +3,7 @@ import Amplify
 import Foundation
 
 extension Entity {
-  // MARK: - CodingKeys 
+  // MARK: - CodingKeys
    public enum CodingKeys: String, ModelKey {
     case slugId
     case entityType
@@ -23,29 +23,29 @@ extension Entity {
     case createdAt
     case updatedAt
   }
-  
+
   public static let keys = CodingKeys.self
-  //  MARK: - ModelSchema 
-  
+  //  MARK: - ModelSchema
+
   public static let schema = defineSchema { model in
     let entity = Entity.keys
-    
+
     model.authRules = [
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
       rule(allow: .private, operations: [.read]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
-    
+
     model.listPluralName = "Entities"
     model.syncPluralName = "Entities"
-    
+
     model.attributes(
       .index(fields: ["slugId"], name: nil),
       .index(fields: ["entityType", "publishAt"], name: "entitiesByEntityTypeAndPublishAt"),
       .primaryKey(fields: [entity.slugId])
     )
-    
+
     model.fields(
       .field(entity.slugId, is: .required, ofType: .string),
       .field(entity.entityType, is: .required, ofType: .enum(type: EntityType.self)),
@@ -67,7 +67,7 @@ extension Entity {
     )
     }
     public class Path: ModelPath<Entity> { }
-    
+
     public static var rootPath: PropertyContainerPath? { Path() }
 }
 
@@ -83,42 +83,42 @@ extension Entity.IdentifierProtocol {
 }
 extension ModelPath where ModelType == Entity {
   public var slugId: FieldPath<String>   {
-      string("slugId") 
+      string("slugId")
     }
   public var title: FieldPath<String>   {
-      string("title") 
+      string("title")
     }
   public var description: FieldPath<String>   {
-      string("description") 
+      string("description")
     }
   public var publishAt: FieldPath<Temporal.Date>   {
-      date("publishAt") 
+      date("publishAt")
     }
   public var validUntil: FieldPath<Temporal.Date>   {
-      date("validUntil") 
+      date("validUntil")
     }
   public var assets: ModelPath<Asset>   {
-      Asset.Path(name: "assets", isCollection: true, parent: self) 
+      Asset.Path(name: "assets", isCollection: true, parent: self)
     }
   public var tags: ModelPath<EntityTag>   {
-      EntityTag.Path(name: "tags", isCollection: true, parent: self) 
+      EntityTag.Path(name: "tags", isCollection: true, parent: self)
     }
   public var order: FieldPath<Int>   {
-      int("order") 
+      int("order")
     }
   public var rootSlugId: FieldPath<String>   {
-      string("rootSlugId") 
+      string("rootSlugId")
     }
   public var children: ModelPath<EntityRelations>   {
-      EntityRelations.Path(name: "children", parent: self) 
+      EntityRelations.Path(name: "children", parent: self)
     }
   public var parent: ModelPath<EntityRelations>   {
-      EntityRelations.Path(name: "parent", parent: self) 
+      EntityRelations.Path(name: "parent", parent: self)
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
-      datetime("createdAt") 
+      datetime("createdAt")
     }
   public var updatedAt: FieldPath<Temporal.DateTime>   {
-      datetime("updatedAt") 
+      datetime("updatedAt")
     }
 }
