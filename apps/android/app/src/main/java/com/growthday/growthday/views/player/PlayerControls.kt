@@ -1,5 +1,6 @@
 package com.growthday.growthday.views.player
 
+import SocialProofViewModel
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -36,11 +37,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.getActivity
 import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.ShareButton
@@ -113,6 +118,8 @@ private fun TopControls() {
     val orientation = LocalConfiguration.current.orientation
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState()
+    val socialProofViewModel: SocialProofViewModel = viewModel()
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -130,8 +137,26 @@ private fun TopControls() {
             )
         }
         Row {
-            currentMediaItem?.getCustomMetadata()?.shareUrl?.let {
-                ShareButton(url = it)
+            currentMediaItem?.let { mediaItem ->
+                mediaItem.mediaId.let { mediaId ->
+                    mediaItem.getCustomMetadata()?.shareUrl?.let { shareUrl ->
+                        ShareButton(
+                            url = shareUrl,
+                            title = mediaItem.mediaMetadata.title.toString(),
+                            image = mediaItem.mediaMetadata.artworkUri.toString(),
+                            onClick = {
+                                AnalyticsService.track(
+                                    Click(
+                                        elementId = mediaId,
+                                        type = ElementType.BUTTON,
+                                        name = "Share"
+                                    )
+                                )
+                                socialProofViewModel.incrementShareCount(mediaId)
+                            }
+                        )
+                    }
+                }
             }
             IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
                 Icon(

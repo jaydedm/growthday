@@ -8,9 +8,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.growthday.R
 import com.growthday.growthday.utils.useDebounce
 import com.growthday.growthday.models.NoteViewModel
 
@@ -61,7 +63,7 @@ fun MediaNote(
                 // Placeholder text when the note content is empty
                 if (noteContent.isEmpty()) {
                     Text(
-                        text = "Enter your note here",
+                        text = stringResource(R.string.notes_placeholder),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }

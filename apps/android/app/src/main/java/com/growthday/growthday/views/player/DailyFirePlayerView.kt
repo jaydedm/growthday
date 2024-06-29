@@ -1,5 +1,6 @@
 package com.growthday.growthday.views.player
 
+import SocialProofViewModel
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,16 +36,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.extensions.getMediaItems
 import com.growthday.growthday.extensions.getShareUrl
 import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.ShareButton
 import kotlinx.coroutines.launch
 
@@ -54,6 +62,12 @@ fun DailyFirePlayer(dailyFire: Entity) {
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
     val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
+    val socialProofViewModel: SocialProofViewModel = viewModel()
+
+
+    LaunchedEffect(dailyFire.slugId) {
+        socialProofViewModel.loadSocialProof(dailyFire.slugId)
+    }
 
     LaunchedEffect(currentMediaItem) {
         if (mediaItemType != EntityType.DAILYFIRE && !isPlaying) {
@@ -144,8 +158,22 @@ fun DailyFirePlayer(dailyFire: Entity) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    ShareButton(dailyFire.getShareUrl())
-                    Text(text = "32")
+                    ShareButton(
+                        url = dailyFire.getShareUrl(),
+                        title = stringResource(R.string.daily_fire_share_title),
+                        image = dailyFire.getImageUrl(),
+                        onClick = {
+                            AnalyticsService.track(
+                                Click(
+                                    elementId = dailyFire.slugId,
+                                    type = ElementType.BUTTON,
+                                    name = "Share"
+                                )
+                            )
+                            socialProofViewModel.incrementShareCount(dailyFire.slugId)
+                        }
+                    )
+                    Text(text = (socialProofViewModel.socialProof?.sharesCount?.takeIf { it != 0 }?.toString() ?: ""))
                 }
             }
 

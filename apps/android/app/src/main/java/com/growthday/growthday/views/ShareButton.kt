@@ -13,9 +13,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun ShareButton(url: String) {
+fun ShareButton(
+    url: String,
+    title: String? = null,
+    image: String? = null,
+    onClick: (() -> Unit)? = null
+) {
     val context = LocalContext.current
-    IconButton(onClick = { shareContent(context, url) }) {
+    IconButton(onClick = {
+        shareContent(context, url, title, image);
+        if(onClick != null){
+            onClick()
+        }
+    }) {
         Icon(
             imageVector = Icons.Outlined.Share,
             contentDescription = "Share content",
@@ -25,11 +35,24 @@ fun ShareButton(url: String) {
     }
 }
 
-private fun shareContent(context: Context, shareUrl: String) {
+private fun shareContent(
+    context: Context,
+    shareUrl: String,
+    shareTitle: String?,
+    shareImage: String?
+) {
     val sendIntent: Intent = Intent().apply {
         action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_TEXT, shareUrl)
         type = "text/plain"
+
+        putExtra(Intent.EXTRA_TEXT, shareUrl)
+        putExtra("EXTRA_URL", shareUrl)
+        shareTitle?.let {
+            putExtra(Intent.EXTRA_TITLE, it)
+        }
+        shareImage?.let {
+            putExtra(Intent.EXTRA_STREAM, it)
+        }
     }
     val shareIntent = Intent.createChooser(sendIntent, null)
     context.startActivity(shareIntent)

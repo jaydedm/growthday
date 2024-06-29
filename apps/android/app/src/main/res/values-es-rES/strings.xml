@@ -71,4 +71,6 @@
     <string name="something_went_wrong">Algo salió mal, inténtalo de nuevo</string>
   <string name="view_all">Ver todos</string>
     <string name="continue_watching">Seguir viendo</string>
+  <string name="daily_fire_share_title">¡Escuche el audio de entrenamiento de la vida diaria de Brendon Burchard!</string>
+  <string name="notes_placeholder">¡Empieza a tomar notas</string>
 </resources>
