@@ -17,7 +17,7 @@ import { Trans } from '@lingui/macro';
 import { useLifescoreType } from './useLifescoreType';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import dayjs from 'dayjs';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { CreateJournal } from '../../../journal/components/create-journal';
 import { useDeleteLifescore } from '../../api/delete';
 import { useLingui } from '@lingui/react';
@@ -53,6 +53,14 @@ export function ScoreActivityCard({
     dayjs(dateString).format('MMM D, YYYY [at] h:mm A');
 
   const handleDeleteLifescore = (id: string) => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        element_id: 'lifescore-delete-button',
+        type: 'BUTTON',
+        description: 'Delete button clicked (pre-confirmation)',
+      });
+    }
+
     if (
       window.confirm(
         i18n.t({
@@ -61,13 +69,46 @@ export function ScoreActivityCard({
         })
       )
     ) {
+      if (window.analytics) {
+        window.analytics.track('Click', {
+          element_id: 'lifescore-delete-button',
+          type: 'BUTTON',
+          description: 'Delete button clicked (post-confirmation)',
+        });
+      }
+
       setDeletingLifescore(true);
       deleteLifescore({ id });
     }
   };
 
+  const toggleAccordion = (_: any, expanded: boolean) => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        expanded,
+        element_id: 'lifescore-activity-card',
+        type: 'BUTTON',
+      });
+    }
+  }
+
+  const toggleJournalEditor = () => setShowJournalEditor((prev) => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        element_id: 'lifescore-activity-journal-button',
+        type: 'BUTTON',
+        expanded: !prev,
+      });
+    }
+
+    return !prev;
+  });
+
+
   return (
     <Accordion
+      id="lifescore-activity-card"
+      onChange={toggleAccordion}
       sx={{
         borderRadius: '10px',
         '&::before': {
@@ -119,8 +160,9 @@ export function ScoreActivityCard({
           }}
         >
           <Button
+            id="lifescore-activity-journal-button"
             variant="outlined"
-            onClick={() => setShowJournalEditor((prev) => !prev)}
+            onClick={toggleJournalEditor}
           >
             <CreateIcon sx={{ marginRight: '0.5rem' }} />
             <Typography variant="body1" sx={{ fontSize: '0.9rem' }}>
@@ -130,7 +172,7 @@ export function ScoreActivityCard({
 
           {deletingLifescore && <Loading />}
           {!deletingLifescore && (
-            <IconButton onClick={() => handleDeleteLifescore(lifescore.id)}>
+            <IconButton id="lifescore-delete-button" onClick={() => handleDeleteLifescore(lifescore.id)}>
               <DeleteOutlineIcon />
             </IconButton>
           )}
