@@ -585,7 +585,7 @@
     "back-to-lifescores": "Go back to Lifescores",
     "card": {
       "cta": {
-        "button": "Begin",
+        "button": "Take Assessment",
         "text": "Score yourself now"
       },
       "history": {
@@ -609,7 +609,7 @@
     "may": "May {day}",
     "monthly": {
       "time": "PAST 6 MONTHS",
-      "title": "Monthly Whole Life Habits"
+      "title": "Whole Life"
     },
     "november": "November {day}",
     "october": "October {day}",

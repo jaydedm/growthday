@@ -7,24 +7,30 @@ import Link from '@mui/material/Link';
 import { Plural } from '@lingui/macro';
 import { ChevronRight } from '@mui/icons-material';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Skeleton from '@mui/material/Skeleton';
-import { LifescoreType } from '../assessments/constants/labels';
+import { LifescoreType, Lifescores } from '../assessments/constants/labels';
+import dayjs from 'dayjs';
+import LifescoreHistoryGraph from '../assessments/history/graph';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 
 export function LifescoreCard({
+  lifescores,
   Header,
   PastTimeText,
   assessmentPageLink,
   scorePercentage,
   loading,
   scoreAmount,
-  lifescoreType
+  lifescoreType,
 }: {
+  lifescores: Lifescores | undefined;
   Header: React.ReactNode;
   PastTimeText: React.ReactNode;
   assessmentPageLink: string;
@@ -45,7 +51,7 @@ export function LifescoreCard({
     }
 
     router.push(assessmentPageLink);
-  }
+  };
 
   const trackHistoryVisit = () => {
     if (window.analytics) {
@@ -55,7 +61,58 @@ export function LifescoreCard({
         type: 'LINK',
       });
     }
-  }
+  };
+
+  const getCurrentDate = () => {
+    if (lifescoreType === 'daily') {
+      return dayjs().format('MMMM D, YYYY');
+    }
+
+    return dayjs().format('MMMM YYYY');
+  };
+
+  const mostRecentLifescorePercentChange = useMemo(() => {
+    if (!lifescores) return;
+
+    const mostRecentLifescore = lifescores[lifescores.length - 1];
+    const previousLifescore = mostRecentLifescore.previousLifescore;
+
+    if (!previousLifescore) return;
+
+    const percentDifference = Math.ceil(
+      ((mostRecentLifescore.averageScorePercentage -
+        previousLifescore.averageScorePercentage) /
+        previousLifescore.averageScorePercentage) *
+        100
+    );
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', paddingLeft: '1rem' }}>
+        <Typography
+          variant="body1"
+          sx={(theme) => ({
+            fontSize: '0.8rem',
+            color:
+              percentDifference > 0
+                ? theme.palette.success.main
+                : theme.palette.grey[600],
+          })}
+        >
+          {percentDifference}%
+        </Typography>
+        {percentDifference > 0 && (
+          <ArrowDropUpIcon
+            sx={(theme) => ({ color: theme.palette.success.main })}
+          />
+        )}
+        {percentDifference < 0 && (
+          <ArrowDropDownIcon
+            sx={(theme) => ({ color: theme.palette.grey[600] })}
+          />
+        )}
+      </Box>
+    );
+  }, [lifescores]);
 
   return (
     <Box
@@ -66,90 +123,156 @@ export function LifescoreCard({
         padding: '1rem',
       }}
     >
-      <Typography
-        variant="h3"
-        sx={{ fontSize: '1.2rem', fontWeight: 600, textWrap: 'nowrap' }}
-      >
-        {Header}
-      </Typography>
-
-      <Box sx={{ display: 'flex', gap: '2rem', paddingTop: '1rem' }}>
-        {!loading && !!scorePercentage && (
-          <CircularProgressWithLabel value={scorePercentage} />
-        )}
-
-        {loading && <Skeleton width={50} />}
-
-        <Box>
-          <Typography
-            variant="body1"
-            sx={{
-              fontSize: '1rem',
-              color: 'text.secondary',
-              textWrap: 'nowrap',
-            }}
-          >
-            {PastTimeText}
-          </Typography>
-
-          <Typography
-            variant="body1"
-            sx={{ fontSize: '1.1rem', fontWeight: 600 }}
-          >
-            {!loading && scoreAmount && (
-              <Plural
-                id="life-scores.card.score.text"
-                value={Number(scoreAmount)}
-                one="1 Score"
-                other="# Scores"
-              />
-            )}
-
-            {loading && <Skeleton />}
-          </Typography>
-
-          <Link
-            id="lifescore-history-link"
-            data-testid="lifescore-history-link"
-            href={`/life-scores/assessments/history?initialLifescoreType=${lifescoreType}`}
-            sx={{ display: 'flex', paddingTop: '0.5rem' }}
-            onClick={trackHistoryVisit}
-          >
-            <Typography
-              variant="body2"
-              sx={{ fontSize: '1rem', textWrap: 'noWrap' }}
-            >
-              <Trans id="life-scores.card.history.link">View History</Trans>
-            </Typography>
-            <ChevronRight />
-          </Link>
-        </Box>
-      </Box>
-
-      <Divider
-        sx={{
-          margin: '1rem 0',
-          width: 'calc(100% + 2rem)',
-          transform: 'translateX(-1rem)',
-        }}
-      />
-
       <Box
-        sx={{
+        sx={(theme) => ({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-        }}
+          [theme.breakpoints.down('sm')]: {
+            flexDirection: 'column',
+            gap: '1rem',
+          },
+        })}
       >
-        <Typography variant="body1" sx={{ fontWeight: '500' }}>
-          <Trans id="life-scores.card.cta.text">Score yourself now</Trans>
+        <Typography
+          variant="h3"
+          sx={{ fontSize: '1.2rem', fontWeight: 600, textWrap: 'nowrap' }}
+        >
+          {Header}
         </Typography>
 
-        <Button id="begin-assessment-button" onClick={beginAssessment}>
-          <Trans id="life-scores.card.cta.button">Begin</Trans>
-        </Button>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+            <CalendarTodayIcon
+              sx={{ fontSize: '1rem', color: 'text.disabled' }}
+            />
+            <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+              {getCurrentDate()}
+            </Typography>
+          </Box>
+          <Button id="begin-assessment-button" onClick={beginAssessment}>
+            <Trans id="life-scores.card.cta.button">Take Assessment</Trans>
+          </Button>
+        </Box>
       </Box>
-    </Box >
+
+      <Box
+        sx={(theme) => ({
+          display: 'flex',
+          padding: '1rem',
+          marginTop: '1rem',
+          background: theme.palette.background.default,
+          borderRadius: '10px',
+          height: '13rem',
+          [theme.breakpoints.down('lg')]: {
+            flexDirection: 'column',
+            height: '20rem',
+          },
+        })}
+      >
+        <Box
+          sx={(theme) => ({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '2rem',
+            [theme.breakpoints.down('lg')]: {
+              justifyContent: 'center',
+            },
+          })}
+        >
+          {!loading && !!scorePercentage && (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+              }}
+            >
+              <CircularProgressWithLabel value={scorePercentage} />
+              {mostRecentLifescorePercentChange}
+            </Box>
+          )}
+
+          {loading && <Skeleton width={50} height={100} />}
+
+          <Box
+            sx={(theme) => ({ background: theme.palette.background.default })}
+          >
+            <Typography
+              variant="body1"
+              sx={{
+                fontSize: '0.8rem',
+                fontWeight: 500,
+                color: 'text.secondary',
+                textWrap: 'nowrap',
+              }}
+            >
+              {PastTimeText}
+            </Typography>
+
+            <Typography
+              variant="body1"
+              sx={{ fontSize: '1.1rem', fontWeight: 600 }}
+            >
+              {!loading && scoreAmount && (
+                <Plural
+                  id="life-scores.card.score.text"
+                  value={Number(scoreAmount)}
+                  one="1 Score"
+                  other="# Scores"
+                />
+              )}
+
+              {loading && <Skeleton />}
+            </Typography>
+
+            <Link
+              id="lifescore-history-link"
+              data-testid="lifescore-history-link"
+              href={`/life-scores/assessments/history?initialLifescoreType=${lifescoreType}`}
+              sx={(theme) => ({
+                display: 'flex',
+                paddingTop: '0.5rem',
+                color: theme.palette.text.primary,
+              })}
+              onClick={trackHistoryVisit}
+            >
+              <Typography
+                variant="body2"
+                sx={{ fontSize: '1rem', textWrap: 'noWrap' }}
+              >
+                <Trans id="life-scores.card.history.link">View History</Trans>
+              </Typography>
+              <ChevronRight />
+            </Link>
+          </Box>
+        </Box>
+
+        <Box sx={{ flex: 1 }}>
+          <LifescoreHistoryGraph
+            lifescores={lifescores}
+            lifescoresIsLoading={loading}
+            lifescoresFailedToLoad={false}
+            containerStyles={(theme) => ({
+              background: 'none',
+              padding: 0,
+            })}
+            chartContainerStyles={(theme) => ({
+              height: '14rem',
+            })}
+            chartStyles={(theme) => ({
+              top: '-2rem',
+              right: '-3rem',
+              [theme.breakpoints.down('lg')]: {
+                right: '-1rem',
+              },
+            })}
+          />
+        </Box>
+      </Box>
+    </Box>
   );
 }
 

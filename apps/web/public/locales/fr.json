@@ -585,7 +585,7 @@
     "back-to-lifescores": "Retourner à: Lifescores",
     "card": {
       "cta": {
-        "button": "Commencer",
+        "button": "Effectuez une évaluation",
         "text": "Marquez-vous dès maintenant"
       },
       "history": {
@@ -609,7 +609,7 @@
     "may": "{jour} de mai",
     "monthly": {
       "time": "6 DERNIERS MOIS",
-      "title": "Habitudes mensuelles pour toute la vie"
+      "title": "Toute la vie"
     },
     "november": "Novembre {jour}",
     "october": "octobre {jour}",

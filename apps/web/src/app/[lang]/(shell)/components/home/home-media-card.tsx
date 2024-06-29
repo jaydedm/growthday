@@ -21,10 +21,10 @@ import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
 // import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
-import { useEntitySocialProofQuery } from '@/api/entitySocialProof/read';
+// import { useEntitySocialProofQuery } from '@/api/entitySocialProof/read';
 import { useGetUserEntityLike } from '@/api/entityLike/read';
-import { useCreateEntityLike } from '@/api/entityLike/create';
-import { useDeleteEntityLike } from '@/api/entityLike/delete';
+// import { useCreateEntityLike } from '@/api/entityLike/create';
+// import { useDeleteEntityLike } from '@/api/entityLike/delete';
 // import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
 // import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
 // import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
@@ -83,36 +83,37 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
   // const COMMENTS_COUNT = useEntityCommentCount(entity.id);
 
   // Get social proof
-  const { data: entitySocialProof } = useEntitySocialProofQuery(entity.slugId);
+  // const { data: entitySocialProof } = useEntitySocialProofQuery(entity.slugId);
   // Likes count
-  const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
+  // const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
+  const LIKES_COUNT = 0;
 
   // Check if the user has liked this entity
-  const { data: entityLike } = useGetUserEntityLike(entity.slugId);
+  // const { data: entityLike } = useGetUserEntityLike(entity.slugId);
+  //
+  // // Add or remove entity like
+  // const { mutate: createLike, isPending: creatingEntityLike } =
+  //   useCreateEntityLike();
+  // const { mutate: deleteLike, isPending: deletingEntityLike } =
+  //   useDeleteEntityLike();
 
-  // Add or remove entity like
-  const { mutate: createLike, isPending: creatingEntityLike } =
-    useCreateEntityLike();
-  const { mutate: deleteLike, isPending: deletingEntityLike } =
-    useDeleteEntityLike();
-
-  const handleLikeToggle = useCallback(async () => {
-    if (entityLike) {
-      analytics.track('Click', {
-        element_id: 'unlike-button',
-        parent_id: entity.slugId,
-        type: 'BUTTON',
-      });
-      deleteLike({ id: entityLike.id, entityId: entity.slugId });
-    } else {
-      analytics.track('Click', {
-        element_id: 'like-button',
-        parent_id: entity.slugId,
-        type: 'BUTTON',
-      });
-      createLike({ entityId: entity.slugId });
-    }
-  }, [entityLike, entity.slugId, deleteLike, createLike]);
+  // const handleLikeToggle = useCallback(async () => {
+  //   if (entityLike) {
+  //     analytics.track('Click', {
+  //       element_id: 'unlike-button',
+  //       parent_id: entity.slugId,
+  //       type: 'BUTTON',
+  //     });
+  //     deleteLike({ id: entityLike.id, entityId: entity.slugId });
+  //   } else {
+  //     analytics.track('Click', {
+  //       element_id: 'like-button',
+  //       parent_id: entity.slugId,
+  //       type: 'BUTTON',
+  //     });
+  //     createLike({ entityId: entity.slugId });
+  //   }
+  // }, [entityLike, entity.slugId, deleteLike, createLike]);
 
   return (
     <Paper>
@@ -161,23 +162,23 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
           >
             <StyledTab
               disableRipple
-              disabled={creatingEntityLike || deletingEntityLike}
-              onClick={handleLikeToggle}
-              icon={
-                entityLike ? (
-                  <FavoriteOutlined color="secondary" fontSize="small" />
-                ) : (
-                  <FavoriteBorderOutlined fontSize="small" />
-                )
-              }
+              // disabled={creatingEntityLike || deletingEntityLike}
+              // onClick={handleLikeToggle}
+              // icon={
+              //   entityLike ? (
+              //     <FavoriteOutlined color="secondary" fontSize="small" />
+              //   ) : (
+              //     <FavoriteBorderOutlined fontSize="small" />
+              //   )
+              // }
               iconPosition="start"
-              label={
-                entityLike ? (
-                  <Trans id="home.tabUnlike">Unlike</Trans>
-                ) : (
-                  <Trans id="home.tabLike">Like</Trans>
-                )
-              }
+            // label={
+            //   entityLike ? (
+            //     <Trans id="home.tabUnlike">Unlike</Trans>
+            //   ) : (
+            //     <Trans id="home.tabLike">Like</Trans>
+            //   )
+            // }
             />
             <StyledTab
               disableRipple

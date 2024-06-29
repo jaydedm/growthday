@@ -4,21 +4,30 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { LifescoreCard } from './components/lifescore-card';
-import { useTheme } from '@mui/material';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { pageContainerStyles, pageTitleStyles } from './styles';
-import { useDailyScoreData, useMonthlyScoreData } from './api/read';
+import {
+  useDailyScoreData,
+  useLifescoreHistory,
+  useMonthlyScoreData,
+} from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 
 export default function LifeScoresPage() {
-  const muiTheme = useTheme();
-  const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.down('lg'));
+  const daysWorthOfDailyLifescoresToRetrieve = 30;
 
   const { data: dailyScoreData, isLoading: dailyScoreIsLoading } =
     useDailyScoreData();
 
+  const { data: dailyLifescores, isLoading: dailyLifescoresIsLoading } =
+    useLifescoreHistory('daily', daysWorthOfDailyLifescoresToRetrieve);
+
   const { data: monthlyScoreData, isLoading: monthlyScoreIsLoading } =
     useMonthlyScoreData();
+
+  const daysWorthOfWholeLifeLifescoresToRetrieve = 30 * 6;
+
+  const { data: wholeLifeLifescores, isLoading: wholeLifeLifescoresIsLoading } =
+    useLifescoreHistory('monthly', daysWorthOfWholeLifeLifescoresToRetrieve);
 
   return (
     <Box sx={pageContainerStyles}>
@@ -34,29 +43,31 @@ export default function LifeScoresPage() {
         sx={{
           display: 'flex',
           gap: '1rem',
-          flexDirection: belowLgBreakpoint ? 'column' : 'row',
+          flexDirection: 'column',
           justifyContent: 'space-between',
           paddingTop: '2rem',
         }}
       >
         <LifescoreCard
+          lifescores={dailyLifescores}
           lifescoreType="daily"
           Header={lifescoreTypeLabels.daily}
           PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
           assessmentPageLink="/life-scores/assessments/daily"
-          loading={dailyScoreIsLoading}
+          loading={dailyScoreIsLoading || dailyLifescoresIsLoading}
           scorePercentage={dailyScoreData?.averageScore! || 0}
           scoreAmount={dailyScoreData?.scoreAmount!}
         />
 
         <LifescoreCard
+          lifescores={wholeLifeLifescores}
           lifescoreType="monthly"
           Header={lifescoreTypeLabels.monthly}
           PastTimeText={
             <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
           }
           assessmentPageLink="/life-scores/assessments/monthly"
-          loading={monthlyScoreIsLoading}
+          loading={monthlyScoreIsLoading || wholeLifeLifescoresIsLoading}
           scorePercentage={monthlyScoreData?.averageScore! || 0}
           scoreAmount={monthlyScoreData?.scoreAmount!}
         />

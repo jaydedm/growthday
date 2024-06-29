@@ -70,155 +70,155 @@ describe('Home Media Card', () => {
     expect(getByTestId('child')).toBeInTheDocument();
   });
 
-  it('should handle like and unlike correctly', async () => {
-    const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
-      jest.requireMock('@/utils/amplify-utils-client');
-    const mockCreateEntityLike = useGraphqlClient().models.EntityLike
-      .create as jest.Mock;
-    const mockDeleteEntityLike = useGraphqlClient().models.EntityLike
-      .delete as jest.Mock;
-    const mockSocialProof = useGraphqlClient().models.SocialProof
-      .get as jest.Mock;
-    // Type checker warns about depth of type instantiation
-    // @ts-ignore
-    const mockListLikes = useGraphqlClient().models.EntityLike
-      .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
+  // it('should handle like and unlike correctly', async () => {
+  //   const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
+  //     jest.requireMock('@/utils/amplify-utils-client');
+  //   const mockCreateEntityLike = useGraphqlClient().models.EntityLike
+  //     .create as jest.Mock;
+  //   const mockDeleteEntityLike = useGraphqlClient().models.EntityLike
+  //     .delete as jest.Mock;
+  //   const mockSocialProof = useGraphqlClient().models.SocialProof
+  //     .get as jest.Mock;
+  //   // Type checker warns about depth of type instantiation
+  //   // @ts-ignore
+  //   const mockListLikes = useGraphqlClient().models.EntityLike
+  //     .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
+  //
+  //   mockListLikes.mockResolvedValue({
+  //     data: [],
+  //   });
+  //
+  //   mockSocialProof.mockResolvedValue({
+  //     data: null,
+  //   });
+  //
+  //   mockCreateEntityLike.mockResolvedValue({
+  //     data: {
+  //       id: 'like-id',
+  //       entityId: entity.slugId,
+  //       userProfileId: 'user-id',
+  //     },
+  //   });
+  //
+  //   mockDeleteEntityLike.mockResolvedValue({});
+  //
+  //   const user = userEvent.setup();
+  //
+  //   render(<HomeMediaCard entity={entity} />);
+  //
+  //   await waitFor(() => {
+  //     expect(queryClient.isFetching()).toBe(0);
+  //   });
+  //
+  //   const likeButton = screen.getByRole('tab', { name: 'Like' });
+  //   expect(screen.getByText('0 Likes')).toBeInTheDocument();
+  //
+  //   // Like the entity
+  //   // Social proof is null in store at this point
+  //   await user.click(likeButton);
+  //   expect(screen.getByText('1 Like')).toBeInTheDocument();
+  //   expect(likeButton).toHaveTextContent('Unlike');
+  //
+  //   // unlike the entity
+  //   // Social proof has like count = 1
+  //   await user.click(likeButton);
+  //
+  //   expect(screen.getByText('0 Likes')).toBeInTheDocument();
+  //   expect(likeButton).toHaveTextContent('Like');
+  //
+  //   // Like the entity again
+  //   // Social proof has like count = 0
+  //   await user.click(likeButton);
+  //   expect(screen.getByText('1 Like')).toBeInTheDocument();
+  //   expect(likeButton).toHaveTextContent('Unlike');
+  // });
 
-    mockListLikes.mockResolvedValue({
-      data: [],
-    });
-
-    mockSocialProof.mockResolvedValue({
-      data: null,
-    });
-
-    mockCreateEntityLike.mockResolvedValue({
-      data: {
-        id: 'like-id',
-        entityId: entity.slugId,
-        userProfileId: 'user-id',
-      },
-    });
-
-    mockDeleteEntityLike.mockResolvedValue({});
-
-    const user = userEvent.setup();
-
-    render(<HomeMediaCard entity={entity} />);
-
-    await waitFor(() => {
-      expect(queryClient.isFetching()).toBe(0);
-    });
-
-    const likeButton = screen.getByRole('tab', { name: 'Like' });
-    expect(screen.getByText('0 Likes')).toBeInTheDocument();
-
-    // Like the entity
-    // Social proof is null in store at this point
-    await user.click(likeButton);
-    expect(screen.getByText('1 Like')).toBeInTheDocument();
-    expect(likeButton).toHaveTextContent('Unlike');
-
-    // unlike the entity
-    // Social proof has like count = 1
-    await user.click(likeButton);
-
-    expect(screen.getByText('0 Likes')).toBeInTheDocument();
-    expect(likeButton).toHaveTextContent('Like');
-
-    // Like the entity again
-    // Social proof has like count = 0
-    await user.click(likeButton);
-    expect(screen.getByText('1 Like')).toBeInTheDocument();
-    expect(likeButton).toHaveTextContent('Unlike');
-  });
-
-  it('should rollback update for like error', async () => {
-    const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
-      jest.requireMock('@/utils/amplify-utils-client');
-    const mockCreateEntityLike = useGraphqlClient().models.EntityLike
-      .create as jest.Mock;
-    const mockSocialProof = useGraphqlClient().models.SocialProof
-      .get as jest.Mock;
-
-    // @ts-ignore
-    const mockListLikes = useGraphqlClient().models.EntityLike
-      .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
-
-    mockListLikes.mockResolvedValue({
-      data: [],
-    });
-
-    mockSocialProof.mockResolvedValue({
-      data: null,
-    });
-
-    mockCreateEntityLike.mockRejectedValue(new GraphQLError('Failed'));
-
-    const user = userEvent.setup();
-
-    render(<HomeMediaCard entity={entity} />);
-
-    await waitFor(() => {
-      expect(queryClient.isFetching()).toBe(0);
-    });
-
-    const likeButton = screen.getByRole('tab', { name: 'Like' });
-    expect(screen.getByText('0 Likes')).toBeInTheDocument();
-
-    // Like the entity
-    // Social proof is null in store at this point
-    await user.click(likeButton);
-    // Optimistic update
-    expect(screen.getByText('0 Likes')).toBeInTheDocument();
-  });
-
-  it('should rollback update for unlike error', async () => {
-    const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
-      jest.requireMock('@/utils/amplify-utils-client');
-    const mockDeleteLike = useGraphqlClient().models.EntityLike
-      .delete as jest.Mock;
-    const mockSocialProof = useGraphqlClient().models.SocialProof
-      .get as jest.Mock;
-
-    // @ts-ignore
-    const mockListLikes = useGraphqlClient().models.EntityLike
-      .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
-
-    const entityLike = {
-      id: 'like-id',
-      entityId: entity.slugId,
-      userProfileId: 'user-id',
-    };
-
-    mockListLikes.mockResolvedValue({
-      data: [entityLike],
-    });
-
-    mockSocialProof.mockResolvedValue({
-      data: {
-        entityId: entityLike.entityId,
-        likesCount: 1,
-      },
-    });
-
-    mockDeleteLike.mockRejectedValue(new GraphQLError('Failed'));
-
-    const user = userEvent.setup();
-
-    render(<HomeMediaCard entity={entity} />);
-
-    await waitFor(() => {
-      expect(queryClient.isFetching()).toBe(0);
-    });
-
-    const unlikeButton = screen.getByRole('tab', { name: 'Unlike' });
-    expect(screen.getByText('1 Like')).toBeInTheDocument();
-
-    // Like the entity
-    // Social proof is null in store at this point
-    await user.click(unlikeButton);
-    // Optimistic update
-    expect(screen.getByText('1 Like')).toBeInTheDocument();
-  });
+  // it('should rollback update for like error', async () => {
+  //   const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
+  //     jest.requireMock('@/utils/amplify-utils-client');
+  //   const mockCreateEntityLike = useGraphqlClient().models.EntityLike
+  //     .create as jest.Mock;
+  //   const mockSocialProof = useGraphqlClient().models.SocialProof
+  //     .get as jest.Mock;
+  //
+  //   // @ts-ignore
+  //   const mockListLikes = useGraphqlClient().models.EntityLike
+  //     .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
+  //
+  //   mockListLikes.mockResolvedValue({
+  //     data: [],
+  //   });
+  //
+  //   mockSocialProof.mockResolvedValue({
+  //     data: null,
+  //   });
+  //
+  //   mockCreateEntityLike.mockRejectedValue(new GraphQLError('Failed'));
+  //
+  //   const user = userEvent.setup();
+  //
+  //   render(<HomeMediaCard entity={entity} />);
+  //
+  //   await waitFor(() => {
+  //     expect(queryClient.isFetching()).toBe(0);
+  //   });
+  //
+  //   const likeButton = screen.getByRole('tab', { name: 'Like' });
+  //   expect(screen.getByText('0 Likes')).toBeInTheDocument();
+  //
+  //   // Like the entity
+  //   // Social proof is null in store at this point
+  //   await user.click(likeButton);
+  //   // Optimistic update
+  //   expect(screen.getByText('0 Likes')).toBeInTheDocument();
+  // });
+  //
+  // it('should rollback update for unlike error', async () => {
+  //   const { useGraphqlClient }: typeof import('@/utils/amplify-utils-client') =
+  //     jest.requireMock('@/utils/amplify-utils-client');
+  //   const mockDeleteLike = useGraphqlClient().models.EntityLike
+  //     .delete as jest.Mock;
+  //   const mockSocialProof = useGraphqlClient().models.SocialProof
+  //     .get as jest.Mock;
+  //
+  //   // @ts-ignore
+  //   const mockListLikes = useGraphqlClient().models.EntityLike
+  //     .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
+  //
+  //   const entityLike = {
+  //     id: 'like-id',
+  //     entityId: entity.slugId,
+  //     userProfileId: 'user-id',
+  //   };
+  //
+  //   mockListLikes.mockResolvedValue({
+  //     data: [entityLike],
+  //   });
+  //
+  //   mockSocialProof.mockResolvedValue({
+  //     data: {
+  //       entityId: entityLike.entityId,
+  //       likesCount: 1,
+  //     },
+  //   });
+  //
+  //   mockDeleteLike.mockRejectedValue(new GraphQLError('Failed'));
+  //
+  //   const user = userEvent.setup();
+  //
+  //   render(<HomeMediaCard entity={entity} />);
+  //
+  //   await waitFor(() => {
+  //     expect(queryClient.isFetching()).toBe(0);
+  //   });
+  //
+  //   const unlikeButton = screen.getByRole('tab', { name: 'Unlike' });
+  //   expect(screen.getByText('1 Like')).toBeInTheDocument();
+  //
+  //   // Like the entity
+  //   // Social proof is null in store at this point
+  //   await user.click(unlikeButton);
+  //   // Optimistic update
+  //   expect(screen.getByText('1 Like')).toBeInTheDocument();
+  // });
 });

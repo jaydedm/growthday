@@ -1,47 +1,42 @@
 'use client';
 import { useMemo } from 'react';
-import { Trans } from '@lingui/macro';
-import {
-  Box,
-  FormControl,
-  MenuItem,
-  Select,
-  SelectChangeEvent,
-  Skeleton,
-  Typography,
-  useTheme,
-} from '@mui/material';
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Box, useTheme } from '@mui/material';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { Lifescore, Lifescores } from '../constants/labels';
 import dayjs from 'dayjs';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { useLifescoreType } from './useLifescoreType';
-import { CircularProgressWithLabel } from '../../components/lifescore-card';
+import { Theme } from '@mui/material/styles';
+
+type ThemeStyles = (
+  theme: Theme
+) => Record<string, string | number | Record<string, string | number>>;
 
 type HistoryGraphProps = {
   lifescores: Lifescores | undefined;
   lifescoresIsLoading: boolean;
   lifescoresFailedToLoad: boolean;
-  lifescoreMetrics: Array<
-    [lifescoreType: string, translatedLabel: React.ReactNode]
-  >;
+  containerStyles?: ThemeStyles;
+  chartContainerStyles?: ThemeStyles;
+  chartStyles?: ThemeStyles;
+  HistoryGraphHeader?: React.ReactNode;
+  HistoryGraphFooter?: React.ReactNode;
 };
 
 export default function LifescoreHistoryGraph({
   lifescores,
   lifescoresIsLoading,
   lifescoresFailedToLoad,
-  lifescoreMetrics,
+  containerStyles = () => ({}),
+  chartContainerStyles = () => ({}),
+  chartStyles = () => ({}),
+  HistoryGraphHeader,
+  HistoryGraphFooter,
 }: HistoryGraphProps) {
   const theme = useTheme();
 
-  const mostRecentLifescore = lifescores?.[lifescores.length - 1];
-  const lifescoreType = useLifescoreType();
+  const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
   const lifescoreMetricFilter =
     lifescoresStore.use.lifescoreMetricHistoryFilter();
-  const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
 
   const getLifescoreMetric = (
     lifescore: Lifescore,
@@ -54,21 +49,6 @@ export default function LifescoreHistoryGraph({
     const normalizedMetric = Math.ceil((metricValue / 5) * 100);
 
     return normalizedMetric;
-  };
-
-  const changeLifescoreMetric = (e: SelectChangeEvent<string>) => {
-    const metric = e.target.value;
-
-    if (window.analytics) {
-      window.analytics.track('Click', {
-        lifescoreType,
-        metric,
-        element_id: 'lifescore-metric-filter',
-        type: 'BUTTON',
-      });
-    }
-
-    lifescoresStore.set.lifescoreMetricHistoryFilter(metric);
   };
 
   const getLifescoreXYCoordinates = (
@@ -86,110 +66,23 @@ export default function LifescoreHistoryGraph({
     [lifescores, lifescoreMetricFilter, lifescoreDataIsChanging]
   );
 
-  const getMostRecentLifescorePercentDifference = (
-    mostRecentLifescore: Lifescore
-  ) => {
-    if (!mostRecentLifescore.previousLifescore) return;
-
-    const currAve = mostRecentLifescore.averageScorePercentage;
-    const prevAve =
-      mostRecentLifescore.previousLifescore.averageScorePercentage;
-    const percentDifference = Math.ceil(((currAve - prevAve) / prevAve) * 100);
-    const icon =
-      percentDifference > 0 ? (
-        <ArrowDropUpIcon
-          viewBox="0 0 8 8"
-          sx={{
-            color: theme.palette.success.main,
-            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' },
-          }}
-        />
-      ) : (
-        <ArrowDropDownIcon
-          viewBox="0 0 8 8"
-          sx={{
-            color: theme.palette.error.main,
-            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' },
-          }}
-        />
-      );
-
-    return (
-      <>
-        <span
-          style={{
-            color:
-              percentDifference > 0
-                ? theme.palette.success.main
-                : theme.palette.error.main,
-          }}
-        >
-          {percentDifference}%
-        </span>
-        {icon}
-      </>
-    );
-  };
-
   return (
     <Box
-      sx={{
+      sx={(theme) => ({
         background: theme.palette.background.paper,
         padding: '2rem',
-      }}
+        ...containerStyles(theme),
+      })}
     >
       <Box
         sx={{
           height: '400px',
           position: 'relative',
           borderRadius: '10px',
+          ...chartContainerStyles(theme),
         }}
       >
-        <Box
-          sx={{
-            position: 'absolute',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            width: '100%',
-            padding: '1rem 1rem',
-          }}
-        >
-          <Typography
-            variant="h2"
-            sx={{
-              fontSize: '1.5rem',
-              fontWeight: 500,
-            }}
-          >
-            <Trans id="life-scores.assessments.trendline">Trendlines</Trans>
-          </Typography>
-
-          <FormControl sx={{ zIndex: 10, paddingRight: '2rem' }}>
-            <Select
-              id="lifescore-metric-filter"
-              value={lifescoreMetricFilter}
-              onChange={changeLifescoreMetric}
-              sx={{
-                '& .MuiSelect-select': {
-                  paddingTop: '6px',
-                  paddingRight: '30px !important',
-                  paddingBottom: '6px',
-                  paddingLeft: '14px',
-                },
-              }}
-            >
-              <MenuItem key="all" value="all">
-                <Trans id="life-scores.assessements.all">All</Trans>
-              </MenuItem>
-              {lifescoreMetrics.map(([scoreKey, scoreName]) => (
-                <MenuItem key={scoreKey} value={scoreKey}>
-                  {scoreName}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Box>
+        {!!HistoryGraphHeader && <>{HistoryGraphHeader}</>}
         <LineChart
           dataset={lifescoresFailedToLoad ? [] : lifescoreXYCoordinates}
           loading={lifescoresIsLoading}
@@ -214,7 +107,7 @@ export default function LifescoreHistoryGraph({
             },
           ]}
           grid={{ horizontal: true }}
-          sx={{
+          sx={(theme) => ({
             position: 'absolute',
             top: '2rem',
             '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
@@ -230,7 +123,8 @@ export default function LifescoreHistoryGraph({
             '.MuiAreaElement-root': {
               fill: 'url(#lifescore-history-graph-gradient)',
             },
-          }}
+            ...chartStyles(theme),
+          })}
         >
           <defs>
             <linearGradient
@@ -256,50 +150,7 @@ export default function LifescoreHistoryGraph({
           </defs>
         </LineChart>
       </Box>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          background: theme.palette.background.default,
-          marginTop: '2rem',
-          padding: '1rem',
-          borderRadius: '10px',
-        }}
-      >
-        {lifescoresIsLoading && <Skeleton variant="rounded" height={100} />}
-        {mostRecentLifescore && (
-          <>
-            <CircularProgressWithLabel
-              value={mostRecentLifescore.averageScorePercentage}
-            />
-            <Box>
-              <Typography
-                variant="body1"
-                sx={{
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  color: 'text.disabled',
-                }}
-              >
-                <Trans id="life-scores.assessments.average-score">
-                  AVG SCORE
-                </Trans>
-              </Typography>
-              <Typography
-                variant="h4"
-                sx={{ fontSize: '1rem', fontWeight: 500 }}
-              >
-                <Trans id="life-scores.assessments.average-improvement">
-                  Your scores have improved{' '}
-                  {getMostRecentLifescorePercentDifference(mostRecentLifescore)}{' '}
-                  since your last time.
-                </Trans>
-              </Typography>
-            </Box>
-          </>
-        )}
-      </Box>
+      {!!HistoryGraphFooter && <>{HistoryGraphFooter}</>}
     </Box>
   );
 }
