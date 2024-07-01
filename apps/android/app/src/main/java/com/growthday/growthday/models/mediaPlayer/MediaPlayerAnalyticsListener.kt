@@ -348,7 +348,7 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
             val playbackQuality = getPlaybackQuality()
             val playbackTime =
                 currentTimeline.getPlaybackTime(currentMediaItemIndex, currentPosition)
-            val videoPlayer = currentMediaItem?.getCustomMetadata()?.videoPlayer?.name?.split("_")
+            val videoPlayer = currentMediaItem?.getCustomMetadata()?.assetType?.name?.split("_")
                 ?.first()?.lowercase()
                 ?: "unknown"
             val assetIDs: List<String> = getCurrentMediaItems().map { item -> item.mediaId }

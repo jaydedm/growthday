@@ -97,7 +97,7 @@ fun MediaItem.getCustomMetadata(): CustomMetadata? {
                 parentId = mediaMetadata.extras?.getString("parentId"),
                 entityType = it,
                 playbackPercentage = mediaMetadata.extras?.getDouble("playbackPercentage") ?: 0.0,
-                videoPlayer = mediaMetadata.extras?.getString("videoPlayer")
+                assetType = mediaMetadata.extras?.getString("assetType")
                     ?.let { type -> AssetType.valueOf(type) } ?: AssetType.VIDEO_URL,
                 shareUrl = mediaMetadata.extras?.getString("shareUrl"),
             )

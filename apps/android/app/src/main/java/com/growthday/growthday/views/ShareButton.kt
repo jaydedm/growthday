@@ -2,7 +2,6 @@ package com.growthday.growthday.views
 
 import android.content.Context
 import android.content.Intent
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Icon
@@ -14,10 +13,11 @@ import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun ShareButton(
+    modifier: Modifier? = Modifier,
     url: String,
     title: String? = null,
     image: String? = null,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     IconButton(onClick = {
@@ -30,7 +30,7 @@ fun ShareButton(
             imageVector = Icons.Outlined.Share,
             contentDescription = "Share content",
             tint = MaterialTheme.colorScheme.background,
-            modifier = Modifier.fillMaxWidth()
+            modifier = modifier ?: Modifier
         )
     }
 }

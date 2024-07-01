@@ -24,13 +24,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.LocalMediaPlayerViewModel
+import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.MediaActionsTabView
 import com.growthday.growthday.views.ShimmerLoadingIndicator
+import dev.jeziellago.compose.markdowntext.MarkdownText
 import keyboardAsState
 
 @Composable
@@ -42,7 +44,7 @@ fun PlayerDetailsView() {
 
     currentMediaItem?.apply {
         Column(Modifier.padding(horizontal = 10.dp)) {
-            if (keyboard == Keyboard.Closed) {
+            if (keyboard == Keyboard.Closed && currentMediaItem?.getCustomMetadata()?.entityType != EntityType.DAILYFIRE) {
                 val description = mediaMetadata.description
                 Title()
                 Spacer(Modifier.padding(2.dp))
@@ -95,17 +97,11 @@ private fun Description(description: String, expanded: MutableState<Boolean>) {
             .heightIn(max = descriptionViewMaxHeightPx.dp)
             .verticalScroll(scrollableState)
     ) {
-        Text(
-            text = description,
+        MarkdownText(
+            markdown = description,
             style = typography(TextVariant.BodySmall),
-            overflow = TextOverflow.Ellipsis,
-            maxLines = animateIntAsState(
-                targetValue = if (expanded.value) 3000 else 1,
-                animationSpec = tween(
-                    durationMillis = 175,
-                    delayMillis = 0
-                )
-            ).value,
+            maxLines = if (expanded.value) 3000 else 1,
+            truncateOnTextOverflow = true
         )
     }
     Spacer(Modifier.padding(2.dp))

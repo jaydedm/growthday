@@ -144,7 +144,6 @@ fun TopBar(navController: NavHostController) {
     TopAppBar(
         modifier =
         Modifier
-            .height(75.dp)
             .testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -216,7 +215,6 @@ fun BottomBar(
     )
     Surface(
         modifier = Modifier
-            .height(90.dp)
             .testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
         shadowElevation = 15.dp
     ) {

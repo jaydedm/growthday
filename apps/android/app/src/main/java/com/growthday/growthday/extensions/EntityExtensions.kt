@@ -174,7 +174,7 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
     val customMetadata = Bundle().apply {
         putString("parentId", parentId)
         putString("entityType", entityType.name)
-        putString("videoPlayer", asset.assetType.name)
+        putString("assetType", asset.assetType.name)
         putString("shareUrl", getShareUrl())
     }
 
@@ -263,6 +263,6 @@ data class CustomMetadata(
     val parentId: String?,
     val entityType: EntityType,
     val playbackPercentage: Double,
-    val videoPlayer: AssetType,
+    val assetType: AssetType,
     val shareUrl: String?,
 )

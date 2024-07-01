@@ -1,12 +1,17 @@
 package com.growthday.growthday.views.player
 
 import SocialProofViewModel
-import androidx.compose.foundation.clickable
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,10 +34,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,9 +57,11 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.dailyFireDarkOrange
+import com.growthday.growthday.styles.dailyFirelightOrange
 import com.growthday.growthday.styles.typography
-import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.ShareButton
+import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.launch
 
 val LocalDailyFire = compositionLocalOf<Entity?> { error("No Daily Fire provided") }
@@ -64,7 +72,9 @@ fun DailyFirePlayer(dailyFire: Entity) {
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
+    val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
+    val showDashboardPlayer = !isVisible || mediaItemType != EntityType.DAILYFIRE
     val socialProofViewModel: SocialProofViewModel = viewModel()
 
 
@@ -79,96 +89,164 @@ fun DailyFirePlayer(dailyFire: Entity) {
         MaterialTheme.colorScheme.primary
     )
 
+
     CompositionLocalProvider(
         LocalDailyFire provides dailyFire
     ) {
-        ElevatedCard(
-            modifier = Modifier
-                .fillMaxWidth(),
-            colors = colors,
+        AnimatedVisibility(
+            visible = showDashboardPlayer,
+            enter = fadeIn(),
+            exit = fadeOut()
         ) {
-            Column {
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                colors = colors
+            ) {
+                Column {
 
-                // Daily Fire header & player expansion icon button
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 14.dp)
-                ) {
-                    Text(
-                        text = "Daily Fire",
-                        style = typography(textVariant = TextVariant.Heading5),
-                    )
-                    ExpandButton(
-                        mediaItemType = mediaItemType,
-                        isPlaying = isPlaying
-                    )
-                }
-
-
-                // Play button and Daily Fire Duration
-                Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                        .height(30.dp)
-                ) {
-                    PlayPauseButton(mediaItemType, isPlaying)
-                    DurationIndicator(mediaItemType, mediaItemDuration)
-                }
-
-                ProgressIndicator(mediaItemType)
-
-                // Action buttons
-                Row(
-                    horizontalArrangement = Arrangement.SpaceAround,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                        .height(30.dp)
-                ) {
-                    LikeButton()
-                    CommentButton()
+                    // Title, Description & player expansion icon button
                     Row(
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 14.dp)
                     ) {
-                        ShareButton(
-                            url = dailyFire.getShareUrl(),
-                            title = stringResource(R.string.daily_fire_share_title),
-                            image = dailyFire.getImageUrl(),
-                            onClick = {
-                                AnalyticsService.track(
-                                    Click(
-                                        elementId = dailyFire.slugId,
-                                        type = ElementType.BUTTON,
-                                        name = "Share"
+
+                        Column(modifier = Modifier.padding(top = 14.dp)) {
+                            Text(
+                                text = dailyFire.title,
+                                style = typography(textVariant = TextVariant.Heading5),
+                            )
+                            MarkdownText(markdown = dailyFire.description)
+                        }
+                        ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
+                    }
+
+                    // Play button and Daily Fire Duration
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp)
+                            .height(30.dp)
+                    ) {
+                        PlayPauseButton(mediaItemType, isPlaying)
+                        DurationIndicator(mediaItemType, mediaItemDuration)
+                    }
+
+                    ProgressIndicator(mediaItemType)
+
+                    // Like, Comment, and Share buttons
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceAround,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                            .height(30.dp)
+                    ) {
+                        LikeButton()
+                        CommentButton()
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ShareButton(
+                                url = dailyFire.getShareUrl(),
+                                title = stringResource(R.string.daily_fire_share_title),
+                                image = dailyFire.getImageUrl(),
+                                onClick = {
+                                    AnalyticsService.track(
+                                        Click(
+                                            elementId = dailyFire.slugId,
+                                            type = ElementType.BUTTON,
+                                            name = "Share"
+                                        )
                                     )
-                                )
-                                socialProofViewModel.incrementShareCount(dailyFire.slugId)
-                            }
+                                    socialProofViewModel.incrementShareCount(dailyFire.slugId)
+                                }
+                            )
+                            Text(text = (socialProofViewModel.socialProof?.sharesCount?.takeIf { it != 0 }
+                                ?.toString() ?: ""))
+                        }
+                    }
+
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
+                    )
+
+                    JoinUsLiveButton()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun FullScreenDailyFirePlayer() {
+    val playerModel = LocalMediaPlayerViewModel.current
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val description = currentMediaItem?.mediaMetadata?.description.toString()
+    val title = currentMediaItem?.mediaMetadata?.title.toString()
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val isMinimized =
+        (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
+    val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+
+
+    if (!isMinimized) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = listOf(dailyFireDarkOrange, dailyFirelightOrange),
+                        start = Offset(0f, 0f),
+                        end = Offset.Infinite
+                    )
+                )
+                .let {
+                    var mod = it
+                    if (mode == PlayerMode.PortraitFull) {
+                        mod = mod.then(
+                            Modifier.aspectRatio(16f / 9f)
                         )
-                        Text(text = (socialProofViewModel.socialProof?.sharesCount?.takeIf { it != 0 }?.toString() ?: ""))
+                    }
+                    mod
+                }
+        ) {
+            Column(
+                Modifier
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                TopControls()
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    Column(
+                        modifier = Modifier.padding(top = 20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = title,
+                            style = typography(TextVariant.Heading5),
+                            color = MaterialTheme.colorScheme.background
+                        )
+                        MarkdownText(
+                            markdown = description,
+                            style =
+                            typography(TextVariant.BodySmall)
+                                .copy(color = MaterialTheme.colorScheme.background),
+                        )
                     }
                 }
-
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    Button(
-                        onClick = { /*TODO*/ },
-                        colors = getButtonColors()
-                    ) {
-                        Text(text = "Join us LIVE today!")
+                CenterControls()
+                BottomControls()
+                currentMediaItem?.let {
+                    Box {
+                        PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
+                        ProgressSlider()
                     }
                 }
             }
@@ -240,18 +318,14 @@ private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
     Button(
         onClick = { scope.launch { handlePlayPause() } },
         colors = getButtonColors(),
-        contentPadding = PaddingValues(start = 5.dp, end = 10.dp),
+        contentPadding = PaddingValues(start = 0.dp, end = 0.dp),
     ) {
         if (!isPlaying || mediaItemType != EntityType.DAILYFIRE) {
             Icon(
                 imageVector = Icons.Filled.PlayArrow,
                 contentDescription = "Play Daily Fire"
             )
-            Spacer(modifier = Modifier.padding(horizontal = 2.dp))
-            Text(
-                text = "Play",
-                style = typography(textVariant = TextVariant.Body)
-            )
+
         } else {
             Icon(
                 painterResource(id = R.drawable.pause_mini),
@@ -305,6 +379,32 @@ private fun CommentButton() {
             )
         }
         Text(text = "24")
+    }
+}
+
+@Composable
+fun JoinUsLiveButton() {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        dailyFireDarkOrange,
+                        dailyFirelightOrange
+                    ),
+                    start = Offset(0f, 0f),
+                    end = Offset.Infinite
+                )
+            ),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Button(
+            onClick = { /*TODO*/ },
+            colors = getButtonColors()
+        ) {
+            Text(text = "Join us LIVE today!")
+        }
     }
 }
 

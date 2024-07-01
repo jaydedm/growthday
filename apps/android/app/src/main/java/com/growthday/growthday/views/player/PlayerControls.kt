@@ -54,23 +54,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun PlayerControlsOverlay() {
     // TODO: Re-implement controls fade out after xMillis
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .background(color = Color.Black.copy(alpha = 0.5f))
             .aspectRatio(16F / 9F)
-            .let { baseModifier ->
-                var mod = baseModifier
-                if (currentMode == PlayerMode.LandscapeFull) {
-                    mod = mod.then(
-                        Modifier.padding(
-                            bottom = (WindowInsetsCompat.Type.navigationBars().dp + WindowInsetsCompat.Type.ime().dp)
-                        )
-                    )
-                }
-                mod
-            }
     ) {
         Box(
             Modifier
@@ -113,29 +101,30 @@ fun MiniPlayerControls() {
 }
 
 @Composable
-private fun TopControls() {
+fun TopControls() {
     val playerModel = LocalMediaPlayerViewModel.current
-    val orientation = LocalConfiguration.current.orientation
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState()
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val socialProofViewModel: SocialProofViewModel = viewModel()
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .let { baseModifier ->
+                var mod = baseModifier
+                if (currentMode == PlayerMode.LandscapeFull) {
+                    mod = mod.then(
+                        Modifier.padding(
+                            top = WindowInsetsCompat.Type.ime().dp + 20.dp
+                        )
+                    )
+                }
+                mod
+            },
     ) {
-        IconButton(
-            onClick = {
-                updatePlayerMode(orientation, currentMode)
-            }) {
-            Icon(
-                imageVector = Icons.Filled.KeyboardArrowDown,
-                contentDescription = "Toggle Miniplayer",
-                tint = MaterialTheme.colorScheme.background,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+        MinimizeButton()
         Row {
             currentMediaItem?.let { mediaItem ->
                 mediaItem.mediaId.let { mediaId ->
@@ -166,12 +155,13 @@ private fun TopControls() {
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+            CloseButton()
         }
     }
 }
 
 @Composable
-private fun CenterControls() {
+fun CenterControls() {
     val playerModel = LocalMediaPlayerViewModel.current
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     Row(
@@ -206,19 +196,33 @@ private fun CenterControls() {
 }
 
 @Composable
-private fun BottomControls() {
+fun BottomControls() {
     val playerModel = LocalMediaPlayerViewModel.current
     val currentTime by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
-    val currentOrientation = LocalConfiguration.current.orientation
-    val activity = LocalContext.current.getActivity() ?: return
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-    Row {
-        Column(Modifier.padding(bottom = 8.dp)) {
+    val bottomPaddingDp = WindowInsetsCompat.Type.systemGestures().dp + 20.dp
+
+    Row(
+        modifier = Modifier
+            .padding(bottom = 8.dp)
+            .let { baseModifier ->
+                var mod = baseModifier
+                if (currentMode == PlayerMode.LandscapeFull) {
+                    mod = mod.then(
+                        Modifier.padding(
+                            bottom = bottomPaddingDp
+                        )
+                    )
+                }
+                mod
+            }
+    ) {
+        Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
+                    .padding(start = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -227,31 +231,13 @@ private fun BottomControls() {
                     color = MaterialTheme.colorScheme.background,
                     style = typography(TextVariant.Caption)
                 )
-                IconButton(
-                    onClick = {
-                        if (currentOrientation == Configuration.ORIENTATION_PORTRAIT) {
-                            activity.requestedOrientation =
-                                ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                        } else {
-                            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                        }
-                    }
-                ) {
-                    if (currentOrientation == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT) {
-                        Icon(
-                            painterResource(R.drawable.fullscreen),
-                            contentDescription = "Enter Fullscreen",
-                            modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.background
-                        )
-                    } else {
-                        Icon(
-                            painterResource(R.drawable.fullscreen_exit),
-                            contentDescription = "Exit Fullscreen",
-                            modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.background
-                        )
-                    }
+                Row {
+                    SettingsButton(
+                        Modifier.size(24.dp)
+                    )
+                    ToggleFullScreenButton(
+                        Modifier.size(28.dp)
+                    )
                 }
             }
             if (currentMode == PlayerMode.LandscapeFull) {
@@ -260,6 +246,68 @@ private fun BottomControls() {
                 }
             }
         }
+    }
+}
+
+@Composable
+fun ToggleFullScreenButton(modifier: Modifier? = Modifier) {
+    val currentOrientation = LocalConfiguration.current.orientation
+    val activity = LocalContext.current.getActivity() ?: return
+    IconButton(
+        onClick = {
+            if (currentOrientation == Configuration.ORIENTATION_PORTRAIT) {
+                activity.requestedOrientation =
+                    ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            } else {
+                activity.requestedOrientation =
+                    ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            }
+        }
+    ) {
+        if (currentOrientation == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT) {
+            Icon(
+                painterResource(R.drawable.fullscreen),
+                contentDescription = "Enter Fullscreen",
+                modifier = modifier ?: Modifier,
+                tint = MaterialTheme.colorScheme.background
+            )
+        } else {
+            Icon(
+                painterResource(R.drawable.fullscreen_exit),
+                contentDescription = "Exit Fullscreen",
+                modifier = modifier ?: Modifier,
+                tint = MaterialTheme.colorScheme.background
+            )
+        }
+    }
+}
+
+@Composable
+fun MinimizeButton() {
+    val orientation = LocalConfiguration.current.orientation
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    IconButton(
+        onClick = {
+            updatePlayerMode(orientation, currentMode)
+        }) {
+        Icon(
+            imageVector = Icons.Filled.KeyboardArrowDown,
+            contentDescription = "Toggle Miniplayer",
+            tint = MaterialTheme.colorScheme.background,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+fun SettingsButton(modifier: Modifier? = Modifier) {
+    IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
+        Icon(
+            imageVector = Icons.Outlined.Settings,
+            contentDescription = "Close Player",
+            tint = MaterialTheme.colorScheme.background,
+            modifier = modifier ?: Modifier
+        )
     }
 }
 
@@ -313,7 +361,7 @@ private fun PlayButton() {
 }
 
 @Composable
-private fun CloseButton() {
+fun CloseButton() {
     val playerModel = LocalMediaPlayerViewModel.current
     val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
@@ -348,22 +396,20 @@ fun ProgressSlider() {
     val playerModel = LocalMediaPlayerViewModel.current
     val videoTime by playerModel.currentPosition.observeAsState(0f)
     val duration by playerModel.mediaItemDuration.observeAsState(0f)
-    Box {
-        Slider(
-            value = videoTime.toFloat(),
-            valueRange = 0F..duration.toFloat(),
-            onValueChange = { newVal ->
-                playerModel.seekTo(newVal.toLong()) //TODO: Fix - Laggy, as we're updating position on main thread (player must be accessed on main thread)
-            },
-            colors = SliderDefaults.colors(
-                thumbColor = MaterialTheme.colorScheme.secondary,
-                activeTrackColor = MaterialTheme.colorScheme.secondary
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp),
-        )
-    }
+    Slider(
+        value = videoTime.toFloat(),
+        valueRange = 0F..duration.toFloat(),
+        onValueChange = { newVal ->
+            playerModel.seekTo(newVal.toLong())
+        },
+        colors = SliderDefaults.colors(
+            thumbColor = MaterialTheme.colorScheme.secondary,
+            activeTrackColor = MaterialTheme.colorScheme.secondary
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(4.dp),
+    )
 }
 
 @Composable
@@ -371,7 +417,7 @@ fun PlaybackProgressIndicator(modifier: Modifier) {
     val playerModel = LocalMediaPlayerViewModel.current
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
-    val progress = if (duration > 0L) (currentPosition / duration).toFloat() else 0f
+    val progress = if (duration > 0L) (currentPosition.toFloat() / duration) else 0f
     Box {
         LinearProgressIndicator(
             progress = { progress },
