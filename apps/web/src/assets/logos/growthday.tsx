@@ -1,6 +1,6 @@
 import { SvgIcon, SvgIconProps } from '@mui/material';
 
-export function GrowthDayLogoWithText(props: SvgIconProps) {
+export function GrowthDayLogo(props: SvgIconProps) {
   return (
     <SvgIcon
       color="secondary"

@@ -2,7 +2,7 @@ import { LayoutProps } from '@/types';
 import { LogoutButton } from './components/logout-button';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
+import { GrowthDayLogo } from '@/assets/logos/growthday';
 
 export default async function SetupLayout({ children }: LayoutProps) {
   return (
@@ -30,7 +30,7 @@ export default async function SetupLayout({ children }: LayoutProps) {
         direction="column"
       >
         <Box textAlign="center">
-          <GrowthDayLogoWithText />
+          <GrowthDayLogo />
         </Box>
         {children}
       </Stack>

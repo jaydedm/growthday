@@ -14,7 +14,7 @@ import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
-import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
+import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
@@ -69,8 +69,12 @@ export function AppHeader() {
             >
               <MenuIcon />
             </IconButton>
-            <ButtonBase data-testid="app-header-logo-button" href="/" aria-label={i18n.t('app-header.aria.home')}>
-              <GrowthDayLogoWithText
+            <ButtonBase
+              data-testid="app-header-logo-button"
+              href="/"
+              aria-label={i18n.t('app-header.aria.home')}
+            >
+              <GrowthDayLogo
                 color="inherit"
                 sx={{
                   height: {
@@ -85,7 +89,10 @@ export function AppHeader() {
               />
             </ButtonBase>
 
-            <SearchBar parent_id="app-header" aria-label={i18n.t('app-header.aria.search')} />
+            <SearchBar
+              parent_id="app-header"
+              aria-label={i18n.t('app-header.aria.search')}
+            />
 
             <LanguageSwitcher
               formControlProps={{

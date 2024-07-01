@@ -1,6 +1,8 @@
 'use client';
 
 import { EntityItem } from '@/api/entities/types';
+import { SocialShareButton } from '@/components/social-share/social-share-button';
+import { authStore } from '@/stores/auth-store';
 import { Plural, Trans } from '@lingui/macro';
 import {
   ChatBubbleOutlineOutlined,
@@ -18,6 +20,7 @@ import { styled } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
 import { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
+import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
 import { useGetSocialProof } from '@/api/socialProof/read';
@@ -39,6 +42,7 @@ const DailyFireNote = dynamic(
 export type HomeMediaCardProps = {
   entity: EntityItem;
   children?: ReactNode;
+  sharePathname?: string;
 };
 
 enum TabsEnum {
@@ -64,9 +68,14 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 }));
 
 /*TODO: count*/
-const SHARE_COUNT = 243;
+const SHARES_COUNT = 243;
 
-export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
+export function HomeMediaCard({
+  entity,
+  children,
+  sharePathname,
+}: HomeMediaCardProps) {
+  const user = authStore.get.user();
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
 
   const handleChange = (_: SyntheticEvent, newValue: TabsEnum) => {
@@ -128,6 +137,13 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
                 other="# Likes"
               />
             </Typography>
+            {sharePathname && (
+              <SocialShareButton
+                pathname={`/${sharePathname}?dt=${dayjs.tz().format('DDMMYY')}${user?.zoneinfo ? `&tz=${user.zoneinfo}` : ``}`}
+                title={entity.title}
+                entityId={entity.slugId}
+              />
+            )}
           </Stack>
           <Stack alignItems="center">
             <Typography variant="body2" color="text.secondary">
@@ -140,7 +156,7 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
               •{' '}
               <Plural
                 id="home.shareCount"
-                value={SHARE_COUNT}
+                value={SHARES_COUNT}
                 one="# Share"
                 other="# Shares"
               />

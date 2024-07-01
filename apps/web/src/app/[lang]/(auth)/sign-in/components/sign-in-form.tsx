@@ -6,6 +6,7 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { signInWithRedirect } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
@@ -15,8 +16,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { GoogleLogo } from '@/assets/logos/google-logo';
-import { FacebookLogo } from '@/assets/logos/facebook-logo';
+import facebookLogo from '@/assets/logos/facebook.webp';
+import googleLogo from '@/assets/logos/google.webp';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
@@ -232,7 +233,14 @@ export function SignInForm() {
               variant="outlined"
               size="large"
               fullWidth
-              startIcon={<GoogleLogo />}
+              startIcon={
+                <Image
+                  width={20}
+                  height={20}
+                  src={googleLogo}
+                  alt={i18n.t('sign-in.google-logo')}
+                />
+              }
               sx={{
                 borderColor: 'action.disabled',
                 color: 'text.primary',
@@ -253,7 +261,14 @@ export function SignInForm() {
               variant="outlined"
               size="large"
               fullWidth
-              startIcon={<FacebookLogo />}
+              startIcon={
+                <Image
+                  width={20}
+                  height={20}
+                  src={facebookLogo}
+                  alt={i18n.t('sign-in.facebook-logo')}
+                />
+              }
               sx={{
                 borderColor: 'action.disabled',
                 color: 'text.primary',

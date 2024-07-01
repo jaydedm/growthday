@@ -50,6 +50,98 @@ const nextConfig = {
         destination: '/learn/replays/:slug*',
         permanent: false,
       },
+      {
+        source: '/dailyfire',
+        destination: `/?share=DAILYFIRE&dt=:dt&tz=:tz`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'dt',
+            value: '(?<dt>.*)',
+          },
+          {
+            type: 'query',
+            key: 'tz',
+            value: '(?<tz>.*)',
+          },
+        ],
+      },
+      {
+        source: '/dailyfire',
+        destination: `/?share=DAILYFIRE&dt=:dt`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'dt',
+            value: '(?<dt>.*)',
+          },
+        ],
+      },
+      {
+        source: '/dailyfire',
+        destination: `/?share=DAILYFIRE&tz=:tz`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'tz',
+            value: '(?<tz>.*)',
+          },
+        ],
+      },
+      {
+        source: '/dailyfire',
+        destination: `/?share=DAILYFIRE`,
+        permanent: false,
+      },
+      {
+        source: '/featured',
+        destination: `/?share=FEATURED_VIDEO&dt=:dt&tz=:tz`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'dt',
+            value: '(?<dt>.*)',
+          },
+          {
+            type: 'query',
+            key: 'tz',
+            value: '(?<tz>.*)',
+          },
+        ],
+      },
+      {
+        source: '/featured',
+        destination: `/?share=FEATURED_VIDEO&dt=:dt`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'dt',
+            value: '(?<dt>.*)',
+          },
+        ],
+      },
+      {
+        source: '/featured',
+        destination: `/?share=FEATURED_VIDEO&tz=:tz`,
+        permanent: false,
+        has: [
+          {
+            type: 'query',
+            key: 'tz',
+            value: '(?<tz>.*)',
+          },
+        ],
+      },
+      {
+        source: '/featured',
+        destination: `/?share=FEATURED_VIDEO`,
+        permanent: false,
+      },
     ];
   },
 

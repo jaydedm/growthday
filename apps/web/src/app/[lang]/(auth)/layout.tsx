@@ -2,7 +2,7 @@ import { LayoutProps } from '@/types';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Unstable_Grid2';
 import Stack from '@mui/material/Stack';
-import { GrowthDayLogoWithText } from '@/assets/logos/growthday-logo-with-text';
+import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { AuthFooter } from './components/auth-footer';
 import { AuthCarousel } from './components/auth-carousel';
 
@@ -26,7 +26,7 @@ export default async function AuthLayout({ children }: LayoutProps) {
             maxWidth="100%"
             direction="column"
           >
-            <GrowthDayLogoWithText />
+            <GrowthDayLogo />
             {children}
           </Stack>
           <Box py={2} />

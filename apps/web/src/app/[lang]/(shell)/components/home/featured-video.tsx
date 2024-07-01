@@ -5,7 +5,7 @@ import { HomeMediaCard, HomeMediaCardProps } from './home-media-card';
 export function FeaturedVideo({ entity }: HomeMediaCardProps) {
   return (
     <HomeTimelineItem>
-      <HomeMediaCard entity={entity}>
+      <HomeMediaCard sharePathname="/featured" entity={entity}>
         <MediaPlayback entity={entity} />
       </HomeMediaCard>
     </HomeTimelineItem>

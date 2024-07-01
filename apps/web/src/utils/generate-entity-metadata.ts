@@ -1,5 +1,6 @@
 import { EntityImageType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { staticImages } from '@/utils/static-images';
 import { findEntityImages } from './find-entity';
 import markdownToTxt from 'markdown-to-txt';
 import type { Metadata } from 'next';
@@ -13,7 +14,7 @@ export function generateEntityMetadata(
     entity.shareContent?.description || entity.description || ''
   );
 
-  const image =
+  let image =
     findEntityImages(
       entity,
       EntityImageType.TITLE,
@@ -21,6 +22,10 @@ export function generateEntityMetadata(
       EntityImageType.BACKGROUND,
       EntityImageType.THUMBNAIL
     )?.[0]?.url ?? '';
+
+  if (!image) {
+    image = staticImages.socialShare[entity.entityType];
+  }
 
   const APP_URL = process.env.APP_URL ?? '';
 

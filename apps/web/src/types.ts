@@ -7,10 +7,11 @@ export type LayoutProps<T extends {} = {}> = {
   children: ReactNode;
 };
 
-export type PageProps<T extends {} = {}> = {
-  params: T & {
+export type PageProps<Params extends {} = {}, SearchParams extends {} = {}> = {
+  params: Params & {
     lang: string;
   };
+  searchParams: SearchParams;
 };
 
 export type Nullable<T> = T | null | undefined;

@@ -50,7 +50,8 @@
   },
   "common": {
     "backLink": "Back",
-    "brendonAI": "Brendon AI"
+    "brendonAI": "Brendon AI",
+    "share": "Share"
   },
   "community": {
     "title": "Community"
@@ -210,7 +211,7 @@
     "dailyFire": "Daily Fire",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
     "message": "Your day of growth",
-    "shareCount": "{SHARE_COUNT, plural, one {# Share} other {# Shares}}",
+    "shareCount": "{SHARES_COUNT, plural, one {# Share} other {# Shares}}",
     "tabComments": "Comments",
     "tabLike": "Like",
     "tabNotes": "Notes",
@@ -779,8 +780,10 @@
     },
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
+    "facebook-logo": "Facebook Logo",
     "facebook-sign-in-button": "Continue With Facebook",
     "forgot-password-link": "Forgot your password?",
+    "google-logo": "Google Logo",
     "google-sign-in-button": "Continue With Google",
     "h1": "Log into your account",
     "or": "Or",
@@ -795,7 +798,9 @@
       "terms-of-use": "terms of use"
     },
     "email-placeholder": "Email Address",
+    "facebook-logo": "Facebook Logo",
     "facebook-sign-up-button": "Continue With Facebook",
+    "google-logo": "Google Logo",
     "google-sign-up-button": "Continue With Google",
     "h1": "What's your email",
     "login-cta": "Already have an account? <0>Log in</0>",
@@ -806,6 +811,19 @@
   },
   "signOut": {
     "message": "Signing out..."
+  },
+  "social-share": {
+    "copy-link": "Copy Link",
+    "facebook-logo": "Facebook Logo",
+    "link-copied": "Link copied to your clipboard!",
+    "linkedin-logo": "LinkedIn Logo",
+    "share-on-email": "Share on Email",
+    "share-on-facebook": "Share on Facebook",
+    "share-on-linkedin": "Share on LinkedIn",
+    "share-on-whatsapp": "Share on Whatsapp",
+    "share-on-x": "Share on X",
+    "whatsapp-logo": "Whatsapp Logo",
+    "x-logo": "X Logo"
   },
   "validations": {
     "character-length": "Should be {length} characters",

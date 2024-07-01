@@ -5,7 +5,8 @@ import { listEntities } from '@/api/entities/list-server';
 import { ListEntitiesFilterInput } from '@/api/entities/query-options';
 import { FireIcon } from '@/assets/icons/menu/fire-icon';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { setupDayjsLocale } from '@/utils/initialize-dayjs';
+import { PageProps } from '@/types';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import Timeline from '@mui/lab/Timeline';
@@ -16,44 +17,71 @@ import '@/utils/initialize-dayjs';
 
 import dayjs from 'dayjs';
 import compact from 'lodash-es/compact';
+import type { Metadata } from 'next';
 import { DailyFire } from './components/home/daily-fire';
 import { FeaturedVideo } from './components/home/featured-video';
 
+async function getDashboardEntity(
+  entityType: EntityType,
+  date?: string,
+  timezone?: string
+) {
+  if (!timezone) {
+    const user = await getCurrentUserServer();
+    timezone = user?.zoneinfo ?? 'UTC';
+  }
+
+  const endOfDayTime = date
+    ? dayjs.tz(date, 'DDMMYY', timezone).endOf('d').toISOString()
+    : dayjs().tz(timezone).endOf('d').toISOString();
+
+  const filterInput: ListEntitiesFilterInput = {
+    entityType,
+    sortDirection: ModelSortDirection.DESC,
+    limit: 1,
+    publishAt: { le: endOfDayTime },
+  };
+  const slugId = (await listEntities(filterInput))?.[0]?.slugId;
+  return slugId ? getEntity({ slugId }) : undefined;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps<
+  {},
+  { share?: EntityType; dt?: string; tz?: string }
+>): Promise<Metadata> {
+  if (searchParams.share) {
+    const entity = await getDashboardEntity(
+      searchParams.share,
+      searchParams.dt,
+      searchParams.tz
+    );
+    if (entity) {
+      return generateEntityMetadata(entity);
+    }
+  }
+  return {};
+}
+
 export default async function Home() {
-  const queryClient = getServerQueryClient();
-  const user = await getCurrentUserServer();
-
-  const timezone = user?.zoneinfo ?? 'UTC';
-  const endOfDayTime = dayjs().tz(timezone).endOf('d').toISOString();
-  const dailyFireFilterInput: ListEntitiesFilterInput = {
-    entityType: EntityType.DAILYFIRE,
-    sortDirection: ModelSortDirection.DESC,
-    limit: 1,
-    publishAt: { le: endOfDayTime },
-  };
-  const featuredVideoFilterInput: ListEntitiesFilterInput = {
-    entityType: EntityType.FEATURED_VIDEO,
-    sortDirection: ModelSortDirection.DESC,
-    limit: 1,
-    publishAt: { le: endOfDayTime },
-  };
-
-  const [dailyFireSlugId, featuredVideoSlugId] = await Promise.all([
-    (await listEntities(dailyFireFilterInput))?.[0]?.slugId,
-    (await listEntities(featuredVideoFilterInput))?.[0]?.slugId,
+  const [dailyfireResult, featuredVideoResult] = await Promise.allSettled([
+    getDashboardEntity(EntityType.DAILYFIRE),
+    getDashboardEntity(EntityType.FEATURED_VIDEO),
   ]);
 
-  const [dailyfire, featuredVideo] = await Promise.all([
-    dailyFireSlugId ? getEntity({ slugId: dailyFireSlugId }) : undefined,
-    featuredVideoSlugId
-      ? getEntity({ slugId: featuredVideoSlugId })
-      : undefined,
-  ]);
+  const dailyfire =
+    dailyfireResult.status === 'fulfilled' ? dailyfireResult.value : undefined;
+
+  const featuredVideo =
+    featuredVideoResult.status === 'fulfilled'
+      ? featuredVideoResult.value
+      : undefined;
 
   const todoCount = compact([featuredVideo, dailyfire]).length;
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Stack spacing={2} direction="column">
           <Stack spacing={2} justifyContent="space-between">

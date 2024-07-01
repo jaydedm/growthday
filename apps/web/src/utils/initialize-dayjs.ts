@@ -13,6 +13,7 @@ import dayOfYear from 'dayjs/plugin/dayOfYear';
 import timezone from 'dayjs/plugin/timezone';
 import calendar from 'dayjs/plugin/calendar';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 import dayjs from 'dayjs';
 
 dayjs.extend(relativeTime);
@@ -29,6 +30,7 @@ dayjs.extend(isSameOrBefore);
 dayjs.extend(timezone);
 dayjs.extend(calendar);
 dayjs.extend(localizedFormat);
+dayjs.extend(customParseFormat);
 
 const locales: Record<string, Promise<ILocale>> = {
   en: import('dayjs/locale/en'),

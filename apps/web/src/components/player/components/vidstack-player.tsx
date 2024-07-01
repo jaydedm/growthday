@@ -47,7 +47,7 @@ function onProviderChange(provider: MediaProviderAdapter | null) {
   if (isHLSProvider(provider)) {
     provider.config = {
       maxBufferLength: 5, // Buffer only a few seconds in advance
-      maxMaxBufferLength: 20, // Maximum buffer limit which player will never cross
+      maxMaxBufferLength: 10, // Maximum buffer limit which player will never cross
     };
   }
 }

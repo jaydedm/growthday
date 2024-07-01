@@ -4,6 +4,7 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
+import Image from 'next/image';
 import { v4 as uuidV4 } from 'uuid';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
@@ -20,13 +21,9 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { GoogleLogo } from '@/assets/logos/google-logo';
-import { FacebookLogo } from '@/assets/logos/facebook-logo';
-import {
-  FormContainer,
-  TextFieldElement,
-  useForm,
-} from 'react-hook-form-mui';
+import googleLogo from '@/assets/logos/google.webp';
+import facebookLogo from '@/assets/logos/facebook.webp';
+import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
 
@@ -272,7 +269,14 @@ export function SignUpForm() {
               variant="outlined"
               size="large"
               fullWidth
-              startIcon={<GoogleLogo />}
+              startIcon={
+                <Image
+                  width={20}
+                  height={20}
+                  src={googleLogo}
+                  alt={i18n.t('sign-up.google-logo')}
+                />
+              }
               sx={{
                 borderColor: 'action.disabled',
                 color: 'text.primary',
@@ -293,7 +297,14 @@ export function SignUpForm() {
               variant="outlined"
               size="large"
               fullWidth
-              startIcon={<FacebookLogo />}
+              startIcon={
+                <Image
+                  width={20}
+                  height={20}
+                  src={facebookLogo}
+                  alt={i18n.t('sign-up.facebook-logo')}
+                />
+              }
               sx={{
                 borderColor: 'action.disabled',
                 color: 'text.primary',
