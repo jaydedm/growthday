@@ -196,6 +196,7 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
 
     val metadata = MediaMetadata.Builder()
         .setTitle(title)
+        .setArtist(" ") // TODO: Implement custom lockscreen media player notification, for now just hiding this so it doesn't show 'Unknown'
         .setTrackNumber(order ?: 0)
         .setExtras(customMetadata)
         .setArtworkUri(Uri.parse(images?.firstOrNull()?.url ?: ""))
