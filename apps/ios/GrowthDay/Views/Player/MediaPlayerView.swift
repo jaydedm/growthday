@@ -3,24 +3,22 @@ import SwiftUI
 struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
     @State private var viewState = MediaPlayerViewState()
-    @State private var increaseMediaActionSpace: Bool = false
-
+    
     var body: some View {
         GeometryReader { geometry in
+            
+            // Background for Focused Modes
             ZStack {
-
-                // Background for Focused Modes
                 Rectangle()
                     .fill(.black)
                     .ignoresSafeArea(.all)
                     .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
                     .opacity(
-                        player.mode == .landscapeFocused ||
-                        player.mode == .portraitFocused ? 1 : 0
+                        player.mode == .minimized ? 0 : 1
                     )
                     .offset(y: 10)
                     .zIndex(2)
-
+                
                 PlayerContainer {
                     Group {
                         Rectangle()
@@ -31,40 +29,34 @@ struct MediaPlayerView: View {
                             )
                             .offset(x: viewState.playerViewOffset.width)
                             .zIndex(3)
-
+                        
                         PlayerTopControls()
                             .zIndex(4)
-
+                        
                         PlayerControls()
                             .zIndex(4)
-
+                        
                         PlayerBottomControls()
                             .zIndex(4)
                     }.opacity(viewState.isShowingControls ? 1 : 0)
-
+                    
                     VideoPlayerView()
                         .zIndex(2)
-
+                    
                     MiniplayerControls()
                         .zIndex(1)
                 }
-
-                // Notes and comments
-                DetailsContainer {
-                    if increaseMediaActionSpace == false {
-                        MediaDetails()
-                    }
-                    MediaActionsTabView()
-                    Spacer()
-                }
+                .zIndex(3)
             }
-            .environment(\.increaseMediaActionSpace, $increaseMediaActionSpace)
+            .sheet(isPresented: $viewState.isPlayerDetailPresented) {
+                MediaDetails()
+                MediaActionsTabView()
+            }
             .environment(viewState)
             .frame(
                 width: viewState.safeAreaDimensions.width,
                 height: viewState.safeAreaDimensions.height
             )
-            .ignoresSafeArea(increaseMediaActionSpace == true ? .all : [])
             .onAppear(perform: {
                 viewState.safeAreaDimensions = geometry.size
                 viewState.updateMode(playerMode: player.mode)
@@ -74,7 +66,7 @@ struct MediaPlayerView: View {
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 }
-
+                
                 if newOrientation.isPortrait {
                     player.mode = .portraitFocused
                 }
@@ -84,6 +76,7 @@ struct MediaPlayerView: View {
                 viewState.updateMode(playerMode: player.mode)
             }
             .transition(.move(edge: .bottom))
+            
         }
     }
 }
@@ -103,7 +96,7 @@ struct PlayerTopControls: View {
                     }) {
                         SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                     }.zIndex(10)
-
+                    
                     Spacer()
 
                     if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
@@ -117,7 +110,7 @@ struct PlayerTopControls: View {
                             handleShareIconTapped(entityId: entityId)
                         })
                     }
-
+                    
                     Button(action: {
                         withAnimation {
                             player.pause()
@@ -133,7 +126,7 @@ struct PlayerTopControls: View {
                 Spacer()
             }
         }
-
+        
     }
 
     func handleShareIconTapped(entityId: String) {
@@ -152,7 +145,7 @@ struct PlayerBottomControls: View {
     @Environment(MediaPlayerModel.self) var player
     @Environment(MediaPlayerViewState.self) var viewState
     @State var isShowingSettings = false
-
+    
     func toggleFullscreen() {
         if player.mode == .portrait {
             withAnimation {
@@ -164,7 +157,7 @@ struct PlayerBottomControls: View {
             }
         }
     }
-
+    
     var body: some View {
         if player.mode == .minimized { EmptyView() } else {
             VStack {
@@ -173,11 +166,11 @@ struct PlayerBottomControls: View {
                     Text(formatTime(seconds: player.currentPosition))
                     Text("/")
                         .foregroundStyle(.white.opacity(0.5))
-
+                    
                     Text(formatTime(seconds: player.currentItem?.duration ?? 1))
                         .foregroundStyle(.white.opacity(0.5))
                     Spacer()
-
+                    
                     Button(action: { isShowingSettings.toggle() }) {
                         SwiftUI.Image(systemName: "gearshape")
                             .resizable()
@@ -198,10 +191,11 @@ struct PlayerBottomControls: View {
                             .typography(.bodySmall)
                             .foregroundStyle(.textSecondary)
                             .presentationDetents([.height(100), .medium])
+                            .presentationBackgroundInteraction(.enabled)
                             .presentationDragIndicator(.visible)
                         }
                     }
-
+                    
                     Button(action: toggleFullscreen) {
                         SwiftUI.Image(systemName: "viewfinder")
                             .resizable()
@@ -213,7 +207,7 @@ struct PlayerBottomControls: View {
                 }
                 .typography(.caption)
                 .padding([.leading, .trailing], 12)
-
+                
                 if let duration = player.currentItem?.duration {
                     Slider(value: player.sliderPosition, in: 0...(duration))
                         .frame(height: 8)
@@ -232,34 +226,45 @@ struct PlayerBottomControls: View {
 }
 
 @Observable class MediaPlayerViewState {
+    var activeTab: MediaActions = .outline
+    var activeTabBinding: Binding<MediaActions> {
+            Binding(
+                get: { self.activeTab },
+                set: { self.activeTab = $0 }
+            )
+        }
     var isShowingControls = false
     var safeAreaDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-
+    
     var initialDragOffset: CGFloat? = nil
     var lastVideoPlayerTap: Date?
-
+    
     var playerContainerOffset = CGSize.zero
     var playerContainerRotation = Double(0)
     var playerContainerDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-
+    
+    var isPlayerDetailPresented: Bool = false
     var playerViewOffset = CGSize.zero
     var playerViewDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.width * (9/16)
     )
-
-    var detailsViewOffset = CGSize.zero
-
+    
+    var isShowingDetails = false
+    var detailsViewHeight = CGFloat(
+        UIScreen.main.bounds.height - UIScreen.main.bounds.width * (9/16) - 8
+    )
+    
     func updateMode(playerMode: PlayerMode) {
         switch playerMode {
         case .portrait:
-            withAnimation {
+            withAnimation(.snappy) {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -277,13 +282,14 @@ struct PlayerBottomControls: View {
                     width: 0,
                     height: 0
                 )
-                detailsViewOffset = CGSize(
-                    width: playerContainerDimensions.width,
-                    height: playerContainerDimensions.height / 2
+                detailsViewHeight = CGFloat(
+                    safeAreaDimensions.height - playerContainerDimensions.height - 8
                 )
+                isShowingDetails = true
+                isPlayerDetailPresented = true
             }
         case .portraitFocused:
-            withAnimation {
+            withAnimation(.snappy) {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -301,13 +307,11 @@ struct PlayerBottomControls: View {
                     width: 0,
                     height: 0
                 )
-                detailsViewOffset = CGSize(
-                    width: playerContainerDimensions.width,
-                    height: UIScreen.main.bounds.height
-                )
+                isShowingDetails = false
+                isPlayerDetailPresented = false
             }
         case .landscapeFocused:
-            withAnimation {
+            withAnimation(.snappy) {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -325,9 +329,11 @@ struct PlayerBottomControls: View {
                     width: 0,
                     height: 0
                 )
+                isShowingDetails = false
+                isPlayerDetailPresented = false
             }
         case .minimized:
-            withAnimation {
+            withAnimation(.snappy) {
                 isShowingControls = false
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
@@ -346,10 +352,8 @@ struct PlayerBottomControls: View {
                     width: -safeAreaDimensions.width / 2 + playerViewDimensions.width / 2,
                     height: 0
                 )
-                detailsViewOffset = CGSize(
-                    width: playerContainerDimensions.width,
-                    height: UIScreen.main.bounds.height
-                )
+                isShowingDetails = false
+                isPlayerDetailPresented = false
             }
         default:
             playerContainerDimensions = CGSize(
@@ -364,29 +368,29 @@ struct PlayerContainer<Content: View>: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Environment(MediaPlayerModel.self) private var player
     let content: Content
-
+    
     init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-
+    
     func handlePlayerTap() {
         let now = Date()
         viewState.lastVideoPlayerTap = now
-
+        
         if (player.mode == .minimized) {
             withAnimation {
                 player.mode = .portrait
             }
             return
         }
-
+        
         withAnimation {
             viewState.isShowingControls.toggle()
         }
-
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)
-
+            
             withAnimation {
                 if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
                     viewState.isShowingControls = false
@@ -394,58 +398,12 @@ struct PlayerContainer<Content: View>: View {
             }
         }
     }
-
-    var handlePlayerDrag: some Gesture {
-        DragGesture()
-            .onChanged { drag in
-                if (player.mode == .minimized) { return }
-
-                if (viewState.initialDragOffset == nil) {
-                    viewState.initialDragOffset = viewState.playerViewOffset.height
-                }
-
-                withAnimation {
-                    viewState.playerContainerOffset.height = -viewState.safeAreaDimensions.height / 2 + viewState.playerContainerDimensions.height / 2 + drag.translation.height
-                    viewState.detailsViewOffset.height = viewState.playerContainerDimensions.height / 2 + drag.translation.height
-                }
-            }
-            .onEnded { drag in
-                if (player.mode == .minimized) { return }
-
-                if player.mode == .portrait {
-                    if drag.translation.height > 50 {
-                        withAnimation {
-                            player.mode = .portraitFocused
-                        }
-                    } else {
-                        withAnimation {
-                            viewState.playerContainerOffset.height = -viewState.safeAreaDimensions.height / 2 + viewState.playerContainerDimensions.height / 2
-                            viewState.detailsViewOffset.height = viewState.playerContainerDimensions.height / 2
-                        }
-                    }
-                }
-
-                if player.mode == .portraitFocused {
-                    if drag.translation.height < -50 {
-                        withAnimation {
-                            player.mode = .portrait
-                        }
-                    } else {
-                        withAnimation {
-                            viewState.playerViewOffset.height = 0
-                            viewState.detailsViewOffset.height = UIScreen.main.bounds.height
-                        }
-                    }
-                }
-            }
-        }
-
+    
     var body: some View {
         ZStack(alignment: .center) {
             content
         }
         .onAppear(perform: handlePlayerTap)
-        .zIndex(3)
         .rotationEffect(Angle(degrees: viewState.playerContainerRotation))
         .background(.backgroundSecondary.opacity(player.mode == .minimized ? 1 : 0))
         .frame(
@@ -457,58 +415,29 @@ struct PlayerContainer<Content: View>: View {
             y: viewState.playerContainerOffset.height
         )
         .onTapGesture(perform: handlePlayerTap)
-        .gesture(handlePlayerDrag)
         .foregroundStyle(.white)
-    }
-}
-
-struct DetailsContainer<Content: View>: View {
-    @Environment(MediaPlayerViewState.self) private var viewState
-    let content: Content
-
-    init(@ViewBuilder content: () -> Content) {
-        self.content = content()
-    }
-
-    var body: some View {
-        ZStack {
-            VStack {
-                content
-                Spacer()
-            }
-            .frame(width: viewState.safeAreaDimensions.width)
-            .background(.backgroundSecondary)
-        }
-        .zIndex(1)
-        .background(.blue)
-        .opacity(2 - Double(viewState.playerViewOffset.height / 50))
-        .offset(y: viewState.detailsViewOffset.height)
-        .frame(
-            width: viewState.safeAreaDimensions.width,
-            height: viewState.safeAreaDimensions.height - viewState.playerContainerDimensions.height
-        )
     }
 }
 
 struct MediaDetails: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(MediaPlayerViewState.self) private var viewState
     @State var isShowingDescription = false
-
+    
     var body: some View {
-        if (player.mode == .portrait) {
-            HStack {
+        if (viewState.isShowingDetails) {
                 VStack(alignment: .leading) {
                     if let title = player.currentItem?.title {
                         Text(title)
                             .typography(.heading3)
                     }
-
+                    
                     if let description = player.currentItem?.description {
                         Text(.init(description))
-                                .frame(height: 20)
-                                .truncationMode(.tail)
-                                .typography(.caption)
-                                .foregroundStyle(.textSecondary)
+                            .frame(height: 20)
+                            .truncationMode(.tail)
+                            .typography(.caption)
+                            .foregroundStyle(.textSecondary)
                         Button("Read More") {
                             isShowingDescription.toggle()
                         }
@@ -521,7 +450,7 @@ struct MediaDetails: View {
                                     .typography(.heading3)
                                     .padding([.leading, .trailing], 16)
                                     .padding([.top], 16)
-
+                                
                                 ScrollView {
                                     Text(.init(description))
                                         .typography(.caption)
@@ -529,20 +458,20 @@ struct MediaDetails: View {
                                 }
                             }
                             .presentationDetents([.medium])
+                            .presentationBackgroundInteraction(.enabled)
                             .presentationDragIndicator(.visible)
                         }
                     }
-                }
+            }
                 .padding([.leading, .trailing], 16)
                 .padding([.top, .bottom], 20)
-            }
         }
     }
 }
 
 struct MiniplayerControls: View {
     @Environment(MediaPlayerModel.self) private var player
-
+    
     var body: some View {
         HStack {
             Spacer(minLength: 128)
@@ -553,7 +482,7 @@ struct MiniplayerControls: View {
                         .foregroundStyle(.textPrimary)
                 }
             }.padding([.leading, .trailing], 8)
-            .padding([.top, .bottom], 20)
+                .padding([.top, .bottom], 20)
             Spacer()
             Button(action: player.togglePlayPause) {
                 SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")

@@ -2,20 +2,25 @@ import Foundation
 import SwiftUI
 
 struct MediaActionsTabView: View {
-    @State private var activeTab: MediaActions = .outline
+    @Environment(MediaPlayerViewState.self) private var viewState
+    @Environment(MediaPlayerModel.self) private var player
     
     var body: some View {
-        VStack {
+        VStack(spacing: 0) {
             TabBar()
             
-            TabView(selection: $activeTab) {
+            TabView(selection: viewState.activeTabBinding) {
                 CourseOutlineView()
                     .tag(MediaActions.outline)
                 ChatView()
                     .tag(MediaActions.comments)
                 NotesView()
                     .tag(MediaActions.notes)
-            }.tabViewStyle(.page(indexDisplayMode: .never))
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .presentationDetents([.height(viewState.detailsViewHeight)])
+            .interactiveDismissDisabled()
+            .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
         }
     }
     
@@ -25,14 +30,14 @@ struct MediaActionsTabView: View {
             GeometryReader {
                 let width = $0.size.width
                 let borderWidth = width / CGFloat(MediaActions.allCases.count)
-                let selectedTabIndex = CGFloat(MediaActions.allCases.firstIndex(of: activeTab) ?? 1)
+                let selectedTabIndex = CGFloat(MediaActions.allCases.firstIndex(of: viewState.activeTab) ?? 1)
                 
                 /// Tab items
                 VStack {
                     Spacer()
                     HStack(spacing: 0) {
                         ForEach(MediaActions.allCases, id: \.rawValue) {tab in
-                            let isSelected = activeTab == tab
+                            let isSelected = viewState.activeTab == tab
                             let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
                             
                             Text(tab.rawValue)
@@ -42,7 +47,9 @@ struct MediaActionsTabView: View {
                                 .frame(maxWidth: .infinity)
                                 .onTapGesture {
                                     withAnimation(.snappy) {
-                                        activeTab = tab
+                                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to:nil, from:nil, for:nil)
+                                        viewState.activeTab = tab
+                                        viewState.isShowingDetails = true
                                     }
                                 }
                         }
@@ -88,8 +95,7 @@ struct MediaActionsTabView: View {
 struct ChatView: View {
     var body: some View {
         VStack {
-            Text("Chat")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            CommentListView()
         }
     }
 }
@@ -111,8 +117,4 @@ enum MediaActions: String, CaseIterable {
     case outline = "Outline"
     case comments = "Comments"
     case notes = "Notes"
-}
-
-#Preview {
-    MediaActionsTabView()
 }

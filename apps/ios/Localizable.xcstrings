@@ -244,6 +244,9 @@
         }
       }
     },
+    "3 Days Ago" : {
+
+    },
     "6 Digit-Code" : {
       "localizations" : {
         "en-GB" : {
@@ -326,6 +329,9 @@
     },
     "Account Already Exists" : {
       "extractionState" : "manual"
+    },
+    "Add a comment..." : {
+
     },
     "Back" : {
       "localizations" : {
@@ -488,7 +494,15 @@
       }
     },
     "Chat" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discuter"
+          }
+        }
+      }
     },
     "Check %@ for a verification code." : {
       "localizations" : {
@@ -529,6 +543,9 @@
           }
         }
       }
+    },
+    "Chris Windings" : {
+
     },
     "Community" : {
       "localizations" : {
@@ -2290,6 +2307,9 @@
           }
         }
       }
+    },
+    "This is a test comment. I am sharing thoughts that are probably going to require multiple lines. It's a pretty good thought imo." : {
+
     },
     "View All" : {
 

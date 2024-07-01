@@ -3,6 +3,7 @@ import SwiftUI
 
 struct CourseOutlineView: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(MediaPlayerViewState.self) private var viewState
     @State private var courseEntity: CourseEntity? = nil
     @State private var expandedSections: [String:Bool] = [:]
     
@@ -13,6 +14,22 @@ struct CourseOutlineView: View {
         
         guard let courseId = courseLesson?.rootSlugId else { return }
         courseEntity = await GrowthDayAPI.query(request: .getCourse(id: courseId))
+    }
+    
+    func refreshOutline(proxy: ScrollViewProxy) {
+        if let entityId = player.currentItem?.entityId {
+            Task {
+                if (courseEntity == nil) {
+                    await fetchCourse()
+                }
+                expandActiveChapter(activeLessonId: entityId)
+                DispatchQueue.main.asyncAfter(deadline: .now()) {
+                    withAnimation(.snappy) {
+                        proxy.scrollTo(entityId, anchor: .top)
+                    }
+                }
+            }
+        }
     }
     
     func isSectionExpanded(id: String) -> Binding<Bool> {
@@ -115,10 +132,11 @@ struct CourseOutlineView: View {
             Text(lessonEntity.title)
                 .typography(.bodySmall)
                 .foregroundStyle(fontColor)
+            Spacer()
         }
         .id(lessonEntity.slugId)
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
+        .padding([.leading, .trailing], 16)
+        .padding(.bottom, 24)
         .onTapGesture { handleLessonTap(lessonEntity) }
     }
     
@@ -142,6 +160,8 @@ struct CourseOutlineView: View {
                             .fontWeight(.thin)
                             .foregroundStyle(.blue)
                     }
+                    .padding([.leading, .trailing], 16)
+                    .padding([.top, .bottom], 12)
                 }
             )
             .id(chapterEntity.slugId)
@@ -155,7 +175,7 @@ struct CourseOutlineView: View {
     
     var body: some View {
         ScrollViewReader { proxy in
-            List {
+            ScrollView {
                 if let sortedChaptersAndLessons = courseEntity?.children?.entities.items.sorted(by: { $0.order < $1.order }) {
                     ForEach(sortedChaptersAndLessons, id: \.slugId) { entity in
                         switch entity.entityType {
@@ -167,21 +187,12 @@ struct CourseOutlineView: View {
                     }
                 }
             }
-            .onChange(of: player.currentItem?.entityId) {
-                if let entityId = player.currentItem?.entityId {
-                    Task {
-                        if (courseEntity == nil) {
-                            await fetchCourse()
-                        }
-                        expandActiveChapter(activeLessonId: entityId)
-                        DispatchQueue.main.asyncAfter(deadline: .now()) {
-                            withAnimation(.snappy) {
-                                proxy.scrollTo(entityId, anchor: .top)
-                            }
-                        }
-                    }
-                }
-            }
+            .scrollDismissesKeyboard(.immediately)
+            .presentationDetents([.height(viewState.detailsViewHeight)])
+            .interactiveDismissDisabled()
+            .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
+            .onAppear { refreshOutline(proxy: proxy) }
+            .onChange(of: player.currentItem?.entityId, perform: {_ in refreshOutline(proxy: proxy) })
             .listStyle(.plain)
         }
     }
