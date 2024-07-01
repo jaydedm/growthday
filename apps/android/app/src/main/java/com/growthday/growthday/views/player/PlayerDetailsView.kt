@@ -1,10 +1,9 @@
 package com.growthday.growthday.views.player
 
+import Keyboard
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,17 +22,14 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.growthday.growthday.LocalMediaPlayerViewModel
-import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.MediaActionsTabView
-import com.growthday.growthday.views.MediaNote
 import com.growthday.growthday.views.ShimmerLoadingIndicator
 import keyboardAsState
 
@@ -46,7 +42,7 @@ fun PlayerDetailsView() {
 
     currentMediaItem?.apply {
         Column(Modifier.padding(horizontal = 10.dp)) {
-            if(keyboard == Keyboard.Closed) {
+            if (keyboard == Keyboard.Closed) {
                 val description = mediaMetadata.description
                 Title()
                 Spacer(Modifier.padding(2.dp))

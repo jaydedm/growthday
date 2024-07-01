@@ -4,18 +4,12 @@ import androidx.annotation.OptIn
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.asFlow
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.extensions.getMediaItems
 import com.growthday.growthday.services.api.queries.getEntity
-import com.growthday.growthday.views.player.MediaPlayerUIState
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 
 class MediaPlayerViewModel : ViewModel() {
     var mediaController: MediaController? = null

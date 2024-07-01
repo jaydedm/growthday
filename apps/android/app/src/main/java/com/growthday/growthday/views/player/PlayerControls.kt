@@ -40,9 +40,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
-import com.growthday.growthday.getActivity
 import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.getActivity
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType

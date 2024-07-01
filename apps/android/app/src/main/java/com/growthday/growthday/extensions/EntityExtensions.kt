@@ -85,6 +85,7 @@ suspend fun Entity.act(context: ActionContext) {
                 }
             }
         }
+
         else -> emptyList()
     }?.apply {
         if (isNotEmpty()) {
