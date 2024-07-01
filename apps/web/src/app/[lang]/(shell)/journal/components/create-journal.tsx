@@ -58,7 +58,7 @@ const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
 type CreateJournalProps = {
   hideJournalPrompts?: boolean;
   paperContainerStyles?: Record<string, string | number>;
-}
+};
 
 export function CreateJournal({
   hideJournalPrompts,
@@ -102,7 +102,7 @@ export function CreateJournal({
         Object.values(editorRefMap.current).forEach((ref) => {
           ref?.setMarkdown?.('');
         });
-      } catch { }
+      } catch {}
       if (input === JournalType.GROWTH_PROMPT) {
         const growthPrompts = journalPromptQuestions[JournalType.GROWTH_PROMPT];
         const randomIndex = Math.floor(Math.random() * growthPrompts.length);
@@ -170,7 +170,11 @@ export function CreateJournal({
   return (
     <Stack direction="column">
       {!hideJournalPrompts && (
-        <StyledTabs value={journalType} variant="scrollable" scrollButtons="auto">
+        <StyledTabs
+          value={journalType}
+          variant="scrollable"
+          scrollButtons="auto"
+        >
           {journalPrompts
             .filter((tab) => !tab.isHidden)
             .map(({ title, icon: Icon, id }) => (
@@ -228,7 +232,7 @@ export function CreateJournal({
           />
           <Stack justifyContent="flex-end">
             <LoadingButton
-              disabled={isEmptyResponse}
+              {...(isEmptyResponse && { disabled: true })}
               loading={isPending}
               onClick={handleSave}
               size="large"

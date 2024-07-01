@@ -144,6 +144,9 @@ export function InitializedMDXEditor({
       ]}
       {...props}
       ref={editorRef}
+      onChange={(value) =>
+        props.onChange?.((value || '').replace(/&#x20;/g, ' ').trim())
+      }
     />
   );
 }
