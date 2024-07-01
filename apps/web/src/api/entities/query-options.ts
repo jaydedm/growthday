@@ -34,6 +34,29 @@ export function searchEntitiesQueryKey(
     searchEntitiesVariables(variablesInput),
   ] as QueryKey;
 }
+export type SearchAutocompleteFilterInput = {
+  query: string;
+  pageSize?: number;
+};
+
+export function searchAutocompleteVariables({
+  query,
+  pageSize,
+}: SearchAutocompleteFilterInput) {
+  return {
+    query,
+    pageSize: pageSize || 3,
+  };
+}
+
+export function searchAutocompleteQueryKey(
+  variablesInput: SearchAutocompleteFilterInput
+) {
+  return [
+    'SearchAutocomplete',
+    searchAutocompleteVariables(variablesInput),
+  ] as QueryKey;
+}
 
 export type ListEntitiesFilterInput = {
   limit?: number;

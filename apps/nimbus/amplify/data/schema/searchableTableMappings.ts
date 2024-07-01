@@ -8,7 +8,7 @@ export const searchableTableMappings: Record<
 > = {
   Entity: {
     entityType: { type: 'keyword' },
-    title: { type: 'text' },
+    title: { type: 'search_as_you_type' },
     description: { type: 'text' },
     publishAt: { type: 'date' },
     validUntil: { type: 'date' },

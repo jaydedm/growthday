@@ -1,4 +1,4 @@
-import { util } from "@aws-appsync/utils";
+import { util } from '@aws-appsync/utils';
 
 /**
  * Generates the search parameters for an AWS AppSync request based on the
@@ -10,10 +10,11 @@ import { util } from "@aws-appsync/utils";
  * @param {number} [ctx.arguments.pageSize] - The number of search results to return.
  * @param {number} [ctx.arguments.pageStart] - The starting index of search results.
  * @param {boolean} [ctx.arguments.enableSuggestions] - Flag to enable spell check suggestions.
+ * @param {boolean} [ctx.arguments.enableAutocomplete] - Flag to enable search as you type..
  * @returns {object} The search parameters including query and optional suggestion configuration.
  */
 function getSearchParams(ctx) {
-  const { query, pageSize, pageStart, enableSuggestions } =
+  const { query, pageSize, pageStart, enableSuggestions, enableAutocomplete } =
     ctx.arguments || {};
 
   /**
@@ -21,26 +22,37 @@ function getSearchParams(ctx) {
    *
    * @returns {object} The query object.
    */
-  const getQuery = () => ({
+  const getAutocompleteQuery = () => ({
+    match_phrase_prefix: {
+      title: query
+    }
+  });
+
+  /**
+   * Constructs the Elasticsearch query.
+   *
+   * @returns {object} The query object.
+   */
+  const getSearchQuery = () => ({
     bool: {
       must: {
         query_string: {
-          query: query,
-        },
+          query: query
+        }
       },
       filter: [
         {
           terms: {
-            entityType: ["COURSE", "COURSE_LESSON", "REPLAY"],
-          },
+            entityType: ['COURSE', 'COURSE_LESSON', 'REPLAY']
+          }
         },
         {
           terms: {
-            visibility: ["PUBLIC"],
-          },
-        },
-      ],
-    },
+            visibility: ['PUBLIC']
+          }
+        }
+      ]
+    }
   });
 
   /**
@@ -49,20 +61,20 @@ function getSearchParams(ctx) {
    * @returns {object} The suggestion object.
    */
   const getSuggest = () => ({
-    "spell-check": {
+    'spell-check': {
       text: query,
       term: {
-        field: "description",
-      },
-    },
+        field: 'description'
+      }
+    }
   });
 
   // Combine query, optional suggestions, and pagination parameters
   return {
     ...(pageSize && { size: pageSize }),
     ...(pageStart && { from: pageStart }),
-    query: getQuery(),
-    ...(enableSuggestions && { suggest: getSuggest() }),
+    query: enableAutocomplete ? getAutocompleteQuery() : getSearchQuery(),
+    ...(enableSuggestions && { suggest: getSuggest() })
   };
 }
 
@@ -76,14 +88,14 @@ export function request(ctx) {
   const body = getSearchParams(ctx);
 
   return {
-    method: "POST",
-    resourcePath: "/entity/_search",
+    method: 'POST',
+    resourcePath: '/entity/_search',
     params: {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json'
       },
-      body,
-    },
+      body
+    }
   };
 }
 
@@ -100,7 +112,7 @@ export function response(ctx) {
 
   if (ctx.result.statusCode === 200) {
     const body = JSON.parse(ctx.result.body);
-    const spellCheckSuggestions = body.suggest?.["spell-check"];
+    const spellCheckSuggestions = body.suggest?.['spell-check'];
     let suggestionText = null;
 
     // Extract a suggestion if available
@@ -115,9 +127,9 @@ export function response(ctx) {
       took: body.took,
       total: body.hits.total.value,
       hits: body.hits.hits,
-      suggest: suggestionText,
+      suggest: suggestionText
     };
   } else {
-    return util.appendError(ctx.result.body, "ctx.result.statusCode");
+    return util.appendError(ctx.result.body, 'ctx.result.statusCode');
   }
 }

@@ -1,8 +1,17 @@
+import { useSearchAutocomplete } from '@/api/entities/search-autocomplete';
+import { SearchEntityItem } from '@/api/entities/types';
 import brendonAI from '@/assets/icons/brendon-ai.webp';
+import { Nullable } from '@/types';
+import { getEntityPath } from '@/utils/get-entity-path';
 import { absoluteFill } from '@/utils/styles';
 import { useLingui } from '@lingui/react';
+import {
+  AutocompleteChangeDetails,
+  AutocompleteChangeReason,
+  AutocompleteValue,
+} from '@mui/base/useAutocomplete/useAutocomplete';
 import { ChevronLeft, SearchOutlined } from '@mui/icons-material';
-import { TextFieldProps, Theme, useMediaQuery } from '@mui/material';
+import { Autocomplete, Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
@@ -16,7 +25,10 @@ import { svgIconClasses } from '@mui/material/SvgIcon';
 import SearchIcon from '@mui/icons-material/Search';
 import Image from 'next/legacy/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { SyntheticEvent, useEffect, useRef, useState } from 'react';
+import parse from 'autosuggest-highlight/parse';
+import match from 'autosuggest-highlight/match';
+import { useDebounceValue } from 'usehooks-ts';
 
 const StyledTextField = styled(TextField, {
   shouldForwardProp: (propName) => propName !== 'expanded',
@@ -70,30 +82,52 @@ const StyledTextField = styled(TextField, {
   },
 }));
 
-export type SearchBarProps = TextFieldProps & {
+export type SearchBarProps = {
+  'aria-label': string;
   parent_id: string;
 };
 
-export function SearchBar({ parent_id, ...props }: SearchBarProps) {
+export function SearchBar(props: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [visible, setVisible] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const query = searchParams.get('query') ?? '';
   const { i18n } = useLingui();
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    const value = inputRef.current?.value;
-    if (value && e.key === 'Enter') {
+
+  const query = searchParams.get('query') ?? '';
+  const [debouncedValue, setValue] = useDebounceValue('', 500);
+
+  const { data: autocompleteOptions = [] } = useSearchAutocomplete({
+    query: debouncedValue,
+  });
+
+  const handleSearch = (
+    event: SyntheticEvent,
+    value: AutocompleteValue<Nullable<SearchEntityItem>, false, false, true>,
+    reason: AutocompleteChangeReason,
+    details?: AutocompleteChangeDetails<SearchEntityItem>
+  ) => {
+    if (details?.option && reason === 'selectOption') {
+      event.preventDefault();
       analytics.track('Search', {
         element_id: 'search',
-        parent_id,
+        parent_id: props.parent_id,
         type: 'BUTTON',
       });
-      e.preventDefault();
+      router.push(getEntityPath(details.option));
+    }
+    if (reason === 'createOption') {
+      event.preventDefault();
+      analytics.track('Search', {
+        element_id: 'search',
+        parent_id: props.parent_id,
+        type: 'BUTTON',
+      });
       router.push(`/search?query=${value}`);
     }
   };
+
   const isSmallView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('lg')
   );
@@ -142,26 +176,18 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
             <ChevronLeft />
           </IconButton>
         )}
-        <StyledTextField
-          inputRef={inputRef}
-          id="search"
-          data-testid="search"
-          defaultValue={query}
-          onKeyDown={handleKeyDown}
-          type="search"
-          placeholder={i18n.t('search.inputPlaceholder')}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
+        <Autocomplete
+          freeSolo
+          options={autocompleteOptions}
+          filterOptions={(x) => x}
+          onInputChange={(event, newInputValue, reason) => {
+            setValue(reason === 'input' ? newInputValue : '');
           }}
-          size="small"
-          color="secondary"
-          margin="none"
-          {...props}
-          expanded={visible && isSmallView}
+          getOptionLabel={(option) =>
+            (typeof option === 'string' ? option : option.title) as string
+          }
+          ref={inputRef}
+          onChange={handleSearch}
           sx={{
             flex: 1,
             width: {
@@ -172,8 +198,50 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
               xs: visible ? 'flex' : 'none',
               lg: 'flex',
             },
-            ...props.sx,
           }}
+          renderOption={(props, option, { inputValue }) => {
+            const matches = match(option.title || '', inputValue, {
+              insideWords: true,
+            });
+            const parts = parse(option.title || '', matches);
+            return (
+              <li {...props}>
+                <div>
+                  {parts.map((part, index) => (
+                    <span
+                      key={index}
+                      style={{
+                        fontWeight: part.highlight ? 700 : 400,
+                      }}
+                    >
+                      {part.text}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            );
+          }}
+          renderInput={(params) => (
+            <StyledTextField
+              {...params}
+              id="search"
+              data-testid="search"
+              placeholder={i18n.t('search.inputPlaceholder')}
+              InputProps={{
+                ...params.InputProps,
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon />
+                  </InputAdornment>
+                ),
+              }}
+              size="small"
+              color="secondary"
+              margin="none"
+              aria-label={props['aria-label']}
+              expanded={visible && isSmallView}
+            />
+          )}
         />
         <IconButton
           id="brendon-ai-button"
@@ -181,7 +249,7 @@ export function SearchBar({ parent_id, ...props }: SearchBarProps) {
           onClick={() => {
             analytics.track('Click', {
               element_id: 'brendon-ai-button',
-              parent_id,
+              parent_id: props.parent_id,
               type: 'BUTTON',
             });
           }}

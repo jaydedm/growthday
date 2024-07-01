@@ -1,4 +1,5 @@
 import { a } from '@aws-amplify/backend';
+import { Visibility } from 'aws-cdk-lib/aws-appsync';
 
 export const entitySchema = {
   EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
@@ -131,6 +132,7 @@ export const entitySchema = {
    * @param {number} [args.pageSize] - The number of results to return per page. Example: 10
    * @param {number} [args.pageStart] - The starting point for pagination. Example: 0 for the first page, 10 for the second page if pageSize is 10.
    * @param {boolean} [args.enableSuggestions] - Whether to enable suggestions in case of no results.
+   * @param {boolean} [args.autocomplete] - Whether to give autocompletion in results.
    */
   searchEntities: a
     .query()
@@ -138,7 +140,8 @@ export const entitySchema = {
       query: a.string().required(),
       pageSize: a.integer(),
       pageStart: a.integer(),
-      enableSuggestions: a.boolean()
+      enableSuggestions: a.boolean(),
+      enableAutocomplete: a.boolean()
     })
     .returns(a.ref('searchResults'))
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
