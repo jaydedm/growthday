@@ -1,197 +1,143 @@
-// 'use client';
+'use client';
 
-// import { createQueryKey } from '@/utils/create-query-key';
-// import {
-//   InfiniteData,
-//   useMutation,
-//   useQueryClient,
-// } from '@tanstack/react-query';
-// import {
-//   ListComments,
-//   ListCommentsQuery,
-// } from '../../graphql/queries/list-comments.generated';
-// import { CreateCommentLike } from '../../graphql/mutations/create-comment-like.generated';
-// import { produce } from 'immer';
-// import dottie from 'dottie';
-// import { v4 } from 'uuid';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import { MutateCommentLikeCount } from '../../graphql/mutations/mutate-comment-like-count.generated';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { authStore } from '@/stores/auth-store';
+import { CreateCommentLikeInput } from '@/__generated__/API';
+import {
+  CommentLikeSelectionSetResponse,
+  getUserCommentLikeQueryKey,
+} from '@/app/[lang]/(shell)/learn/api/commentLikes/read';
+import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { getSocialProofQueryKey } from '@/api/socialProof/read';
+import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
 
-// type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
+export type CreateCommentLikeMutationInput = Pick<
+  CreateCommentLikeInput,
+  'commentId'
+>;
 
-// export function useCreateCommentLikeMutation(
-//   entityId: string,
-//   userProfileOwner: string
-// ) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListComments, {
-//     entityId,
-//     userProfileOwner,
-//   });
-//   const graphqlClient = useGraphqlClient();
+/**
+ * Custom React hook for creating a comment like.
+ *
+ * @returns Mutation for creating comment like
+ */
+export function useCreateCommentLike() {
+  const graphql = useGraphqlClient();
+  const queryClient = useQueryClient();
+  const userProfileId = authStore.useTracked.userId();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
-//   return useMutation({
-//     mutationFn: async (variables: {
-//       commentId: string;
-//       userProfileOwner: string;
-//       _version: number;
-//       currentCommentLikes?: number | null;
-//     }) => {
-//       const newLikesCount = (variables.currentCommentLikes ?? 0) + 1;
+  /**
+   * Mutation function to create a comment like.
+   *
+   * @param payload - The payload containing the comment ID.
+   * @returns The response data or null
+   */
+  return useMutation({
+    async mutationFn(payload: CreateCommentLikeMutationInput) {
+      if (!userProfileId) {
+        return null;
+      }
+      const response = await graphql.models.CommentLike.create({
+        commentId: payload.commentId,
+        userProfileId,
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data;
+    },
+    async onMutate(payload) {
+      if (!userProfileId) {
+        // Return null if userProfileId is not available
+        return null;
+      }
+      const commentLikeQueryKey = getUserCommentLikeQueryKey(payload.commentId);
+      const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
-//       const commentData = await graphqlClient.graphql({
-//         query: MutateCommentLikeCount,
-//         variables: {
-//           input: {
-//             id: variables.commentId,
-//             likesCount: newLikesCount,
-//             _version: variables._version,
-//           },
-//           currentCommentLikes: variables.currentCommentLikes ?? 0,
-//         },
-//       });
+      // Cancel any outgoing queries for comment like and comment list
+      const likeQueryCancel = queryClient.cancelQueries({
+        queryKey: commentLikeQueryKey,
+      });
+      const socialProofQueryCancel = queryClient.cancelQueries({
+        queryKey: socialProofQueryKey,
+      });
 
-//       if (!commentData?.data?.updatedComment) {
-//         throw new Error(
-//           `Failed to increment comment like count on comment ${variables.commentId}`
-//         );
-//       }
+      await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
 
-//       const likesData = await graphqlClient.graphql({
-//         query: CreateCommentLike,
-//         variables: {
-//           input: {
-//             commentId: variables.commentId,
-//             userProfileOwner: variables.userProfileOwner,
-//           },
-//         },
-//       });
+      // Get the previous cache data for comment like
+      const previousCommentLike =
+        queryClient.getQueryData<CommentLikeSelectionSetResponse | null>(
+          commentLikeQueryKey
+        );
+      const previousSocialProof =
+        queryClient.getQueryData<InfiniteCommentsPaginatedResponse>(
+          socialProofQueryKey
+        );
+      // Optimistically update the cache for comment like
+      queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
+        commentLikeQueryKey,
+        {
+          userProfileId,
+          id: `${payload.commentId}-like-id`,
+          commentId: payload.commentId,
+        }
+      );
+      // Optimistically update the cache for comment like count
+      updateSocialProof(payload.commentId, (old) => ({
+        likesCount: (old?.likesCount ?? 0) + 1,
+      }));
 
-//       if (!likesData?.data?.createCommentLike) {
-//         throw new Error(
-//           `Failed to create comment like on comment ${variables.commentId}`
-//         );
-//       }
+      return { previousCommentLike, previousSocialProof };
+    },
+    /**
+     * Rollback the cache updates in case of an error.
+     *
+     * @param _ - The error object.
+     * @param payload - The payload containing the comment ID.
+     * @param context - The context containing previous cache data.
+     */
+    onError(_, payload, context) {
+      if (context) {
+        const commentLikeQueryKey = getUserCommentLikeQueryKey(
+          payload.commentId
+        );
+        const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
-//       return {
-//         newCommentLikeCount: newLikesCount,
-//         newCommentLikeId: likesData.data.createCommentLike.id,
-//         newCommentVersion: (variables._version ?? 0) + 1,
-//       };
-//     },
-
-//     onMutate: (variables) => {
-//       const previousCommentData =
-//         queryClient.getQueryData<QueryDataType>(queryKey);
-
-//       const newCommentLike = {
-//         id: v4(),
-//         userProfileOwner: variables.userProfileOwner,
-//         commentId: variables.commentId,
-//         _version: 2,
-//       };
-
-//       const comments = getNewCommentLikes(
-//         previousCommentData?.pages[0],
-//         newCommentLike,
-//         (variables.currentCommentLikes ?? 0) + 1,
-//         (variables._version ?? 0) + 1
-//       );
-
-//       queryClient.setQueryData<QueryDataType>(queryKey, {
-//         pageParams: previousCommentData?.pageParams!,
-//         pages: [comments].concat(previousCommentData?.pages.slice(1) ?? []),
-//       });
-
-//       return { previousCommentData };
-//     },
-//     onError: (error, variables, context) => {
-//       const e = error as { errors?: Array<{ errorType: string }> };
-
-//       if (
-//         e.errors?.[0].errorType === 'DynamoDB:ConditionalCheckFailedException'
-//       ) {
-//         console.error(
-//           `Comment like count out of sync - ${variables.commentId}`
-//         );
-//       }
-
-//       queryClient.setQueryData<QueryDataType>(
-//         queryKey,
-//         context?.previousCommentData
-//       );
-//     },
-//     onSuccess: (data, variables, context) => {
-//       if (!data?.newCommentLikeCount || !data.newCommentLikeId) return;
-
-//       const newCommentLike = {
-//         id: data.newCommentLikeId,
-//         userProfileOwner: variables.userProfileOwner,
-//         commentId: variables.commentId,
-//         _version: variables._version,
-//       };
-
-//       const comments = getNewCommentLikes(
-//         context.previousCommentData?.pages[0],
-//         newCommentLike,
-//         data.newCommentLikeCount,
-//         data.newCommentVersion
-//       );
-
-//       queryClient.setQueryData<QueryDataType>(queryKey, {
-//         pageParams: context.previousCommentData?.pageParams!,
-//         pages: [comments].concat(
-//           context.previousCommentData?.pages.slice(1) ?? []
-//         ),
-//       });
-//     },
-//   });
-// }
-
-// const getNewCommentLikes = (
-//   previousComments: ListCommentsQuery | undefined,
-//   newCommentLike: {
-//     id: string;
-//     commentId: string;
-//     userProfileOwner: string;
-//     _version: number;
-//   },
-//   newCommentLikeCount: number,
-//   newCommentVersion: number
-// ) =>
-//   produce(previousComments ?? {}, (previousComments) => {
-//     dottie.set(
-//       previousComments,
-//       'comments.items',
-//       previousComments.comments?.items ?? []
-//     );
-//     const parentComments = previousComments.comments?.items!;
-
-//     for (const comment of parentComments) {
-//       if (comment?.id === newCommentLike.commentId) {
-//         dottie.set(comment, 'likes.items', comment.likes?.items ?? [], {
-//           force: true,
-//         });
-//         comment.likes?.items.push(newCommentLike);
-//         comment.likesCount = newCommentLikeCount;
-//         comment._version = newCommentVersion;
-//         return;
-//       }
-
-//       dottie.set(comment ?? {}, 'replies.items', comment?.replies?.items ?? []);
-
-//       const replies = comment!.replies!.items;
-
-//       for (const reply of replies) {
-//         if (reply?.id === newCommentLike.commentId) {
-//           dottie.set(reply, 'likes.items', reply.likes?.items ?? [], {
-//             force: true,
-//           });
-//           reply.likes?.items.push(newCommentLike);
-//           reply.likesCount = newCommentLikeCount;
-//           reply._version = newCommentVersion;
-//           return;
-//         }
-//       }
-//     }
-//   });
+        // Rollback to the previous state in case of an error
+        queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
+          commentLikeQueryKey,
+          context.previousCommentLike
+        );
+        queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+          socialProofQueryKey,
+          context.previousSocialProof
+        );
+      }
+    },
+    /**
+     * Update the cache with the response data on successful mutation.
+     *
+     * @param response - The response data from the mutation.
+     * @returns Returns null if response is not available.
+     */
+    onSuccess(response) {
+      if (!response) {
+        return null;
+      }
+      const commentLikeQueryKey = getUserCommentLikeQueryKey(
+        response.commentId
+      );
+      // Update the cache with the response data
+      queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
+        commentLikeQueryKey,
+        {
+          userProfileId: response.userProfileId,
+          id: response.id,
+          commentId: response.commentId,
+        }
+      );
+    },
+  });
+}

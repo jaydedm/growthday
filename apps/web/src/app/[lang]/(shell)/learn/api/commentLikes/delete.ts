@@ -1,162 +1,114 @@
-// 'use client';
+import { CommentLike, DeleteCommentLikeInput } from '@/__generated__/API';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import {
+  CommentLikeSelectionSetResponse,
+  getUserCommentLikeQueryKey,
+} from '@/app/[lang]/(shell)/learn/api/commentLikes/read';
+import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { getSocialProofQueryKey } from '@/api/socialProof/read';
+import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
 
-// import { createQueryKey } from '@/utils/create-query-key';
-// import {
-//   InfiniteData,
-//   useMutation,
-//   useQueryClient,
-// } from '@tanstack/react-query';
-// import {
-//   ListComments,
-//   ListCommentsQuery,
-// } from '../../graphql/queries/list-comments.generated';
-// import { produce } from 'immer';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import { MutateCommentLikeCount } from '../../graphql/mutations/mutate-comment-like-count.generated';
-// import { DeleteCommentLike } from '../../graphql/mutations/delete-comment-like.generated';
+/**
+ * Type definition for the variables required to delete a comment like.
+ * Extends DeleteECommentLikeInput and includes the comment id & parent id.
+ */
+export type DeleteCommentLikeVariables = DeleteCommentLikeInput &
+  Pick<CommentLike, 'commentId'>;
+/**
+ * Custom hook to delete a comment like.
+ * Utilizes useMutation from react-query to handle the mutation.
+ *
+ * @returns - The mutation object returned by useMutation.
+ */
+export function useDeleteCommentLike() {
+  const graphql = useGraphqlClient();
+  const queryClient = useQueryClient();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
-// type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
+  /**
+   * Mutation function to delete a comment like.
+   *
+   * @param payload - The variables required to delete the comment like.
+   */
+  return useMutation({
+    async mutationFn(payload: DeleteCommentLikeVariables) {
+      const response = await graphql.models.CommentLike.delete({
+        id: payload.id,
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+    },
+    /**
+     * Function to handle optimistic updates before the mutation is fired.
+     *
+     * @param payload - The variables required to delete the comment like.
+     * @returns - The previous state of the comment like and comments list with likes count
+     */
+    async onMutate(payload) {
+      const commentLikeQueryKey = getUserCommentLikeQueryKey(payload.commentId);
+      const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
-// export function useDeleteCommentLikeMutation(
-//   entityId: string,
-//   userProfileOwner: string
-// ) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListComments, {
-//     entityId,
-//     userProfileOwner,
-//   });
-//   const graphqlClient = useGraphqlClient();
+      // Cancel any outgoing queries for the comment likes and comments list
+      const likeQueryCancel = queryClient.cancelQueries({
+        queryKey: commentLikeQueryKey,
+      });
+      const socialProofQueryCancel = queryClient.cancelQueries({
+        queryKey: socialProofQueryKey,
+      });
 
-//   return useMutation({
-//     mutationFn: async (variables: {
-//       commentId: string;
-//       commentLikeId: string;
-//       commentVersion: number;
-//       currentCommentLikes?: number | null;
-//     }) => {
-//       const newLikesCount = variables.currentCommentLikes
-//         ? variables.currentCommentLikes - 1
-//         : 0;
+      await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
 
-//       const commentData = await graphqlClient.graphql({
-//         query: MutateCommentLikeCount,
-//         variables: {
-//           input: {
-//             id: variables.commentId,
-//             likesCount: newLikesCount,
-//             _version: variables.commentVersion,
-//           },
-//           currentCommentLikes: variables.currentCommentLikes ?? 0,
-//         },
-//       });
+      // Get the previous state of the comment likes and comments list
+      const previousCommentLike =
+        queryClient.getQueryData<CommentLikeSelectionSetResponse | null>(
+          commentLikeQueryKey
+        );
 
-//       if (!commentData?.data?.updatedComment) {
-//         throw new Error(
-//           `Failed to decrement comment like count on comment ${variables.commentId}`
-//         );
-//       }
+      const previousSocialProof =
+        queryClient.getQueryData<InfiniteCommentsPaginatedResponse>(
+          socialProofQueryKey
+        );
 
-//       const likesData = await graphqlClient.graphql({
-//         query: DeleteCommentLike,
-//         variables: {
-//           input: {
-//             // we only care about version 1 comments since
-//             // they're only created/destroyed and never updated
-//             _version: 1,
-//             id: variables.commentLikeId,
-//           },
-//         },
-//       });
+      // Optimistically remove comment like
+      queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
+        commentLikeQueryKey,
+        null
+      );
 
-//       if (!likesData?.data?.deletedCommentLike) {
-//         throw new Error(
-//           `Failed to delete comment like ${variables.commentLikeId} on comment ${variables.commentId}`
-//         );
-//       }
+      // Optimistically update the cache for comment like count
+      updateSocialProof(payload.commentId, (old) => ({
+        likesCount: (old?.likesCount ?? 0) - 1,
+      }));
 
-//       return {
-//         newCommentLikeCount: commentData.data.updatedComment.likesCount,
-//         deletedCommentLikeId: likesData.data.deletedCommentLike.id,
-//         newCommentVersion: (variables.commentVersion ?? 0) + 1,
-//       };
-//     },
+      return { previousCommentLike, previousSocialProof };
+    },
+    /**
+     * Function to handle errors during the mutation.
+     *
+     * @param _ - The error object.
+     * @param payload - The variables required to delete the comment like.
+     * @param context - The context object containing the previous state.
+     */
+    onError(_, payload, context) {
+      if (context) {
+        const commentLikeQueryKey = getUserCommentLikeQueryKey(
+          payload.commentId
+        );
 
-//     onMutate: (variables) => {
-//       const previousCommentData =
-//         queryClient.getQueryData<QueryDataType>(queryKey);
+        const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
-//       queryClient.setQueryData<QueryDataType>(queryKey, {
-//         pageParams: previousCommentData?.pageParams!,
-//         pages: previousCommentData?.pages.map((page) =>
-//           getFreshCommentLikes(
-//             page,
-//             variables.commentLikeId,
-//             (variables.commentVersion ?? 0) + 1
-//           )
-//         )!,
-//       });
-
-//       return { previousCommentData };
-//     },
-//     onError: (error, variables, context) => {
-//       const e = error as { errors?: Array<{ errorType: string }> };
-
-//       if (
-//         e.errors?.[0].errorType === 'DynamoDB:ConditionalCheckFailedException'
-//       ) {
-//         console.error(
-//           `Comment like count out of sync - ${variables.commentId}`
-//         );
-//       }
-
-//       queryClient.setQueryData<QueryDataType>(
-//         queryKey,
-//         context?.previousCommentData
-//       );
-//     },
-//   });
-// }
-
-// const getFreshCommentLikes = (
-//   previousComments: ListCommentsQuery | undefined,
-//   deletedCommentLikeId: string,
-//   newCommentVersion: number
-// ) =>
-//   produce(previousComments ?? {}, (previousComments) => {
-//     const parentComments = previousComments.comments?.items ?? [];
-
-//     for (const comment of parentComments) {
-//       const commentLikes = comment?.likes?.items ?? [];
-
-//       for (let i = 0; i < commentLikes.length; i++) {
-//         const like = commentLikes[i];
-
-//         if (like?.id === deletedCommentLikeId) {
-//           comment!.likesCount = comment?.likesCount
-//             ? comment.likesCount - 1
-//             : 0;
-//           comment!._version = newCommentVersion;
-//           commentLikes.splice(i, 1);
-//           return;
-//         }
-//       }
-
-//       const replies = comment?.replies?.items ?? [];
-
-//       for (const reply of replies) {
-//         const replyLikes = reply?.likes?.items ?? [];
-
-//         for (let j = 0; j < replyLikes.length; j++) {
-//           const like = replyLikes[j];
-
-//           if (like?.id === deletedCommentLikeId) {
-//             reply!.likesCount = reply?.likesCount ? reply.likesCount - 1 : 0;
-//             reply!._version = newCommentVersion;
-//             replyLikes.splice(j, 1);
-//             return;
-//           }
-//         }
-//       }
-//     }
-//   });
+        // Rollback to the previous state in case of an error
+        queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
+          commentLikeQueryKey,
+          context.previousCommentLike
+        );
+        queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+          socialProofQueryKey,
+          context.previousSocialProof
+        );
+      }
+    },
+  });
+}

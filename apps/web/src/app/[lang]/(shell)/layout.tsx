@@ -8,7 +8,9 @@ export default async function ShellLayout({ children }: LayoutProps) {
     <>
       <AppHeader />
       <LeftNav />
-      <Box sx={{ pl: { xs: '0px', sm: '200px' } }}>{children}</Box>
+      <Box component={'main'} sx={{ pl: { xs: '0px', sm: '200px' } }}>
+        {children}
+      </Box>
     </>
   );
 }

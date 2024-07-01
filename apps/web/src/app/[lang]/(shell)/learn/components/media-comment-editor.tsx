@@ -1,71 +1,67 @@
 'use client';
 
-import { CommentVisibility } from '@/__generated__/API';
+import { MarkdownEditor } from '@/components/markdown-editor';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import FormatBoldIcon from '@mui/icons-material/FormatBold';
-import FormatItalicIcon from '@mui/icons-material/FormatItalic';
-import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
-import ImageIcon from '@mui/icons-material/Image';
-import InsertLinkIcon from '@mui/icons-material/InsertLink';
-import HappyFaceIcon from '@mui/icons-material/SentimentSatisfiedAlt';
+import { MDXEditorMethods } from '@mdxeditor/editor';
 import LoadingButton, { LoadingButtonProps } from '@mui/lab/LoadingButton';
 import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
-import IconButton from '@mui/material/IconButton';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import EmojiPicker, { EmojiClickData } from 'emoji-picker-react';
-import {
-  ChangeEvent,
-  Dispatch,
-  RefObject,
-  SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import ReactQuill from 'react-quill';
-import sanitizeHtml from 'sanitize-html';
-// import { useCreateCommentMutation } from '../api/comments/create';
+import { useRef, useState } from 'react';
+import { useCreateCommentMutation } from '../api/comments/create';
 import { authStore } from '@/stores/auth-store';
+import { CommentParentType, CommentType } from '@/__generated__/API';
 
 export function CommentsEditor({
-  entityId,
+  parentId,
+  commentParentType,
   commentContent,
   mode,
   onCancelHandler,
   onSubmitHandler,
   onSubmitLoading,
 }: {
-  entityId: string;
+  parentId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
   commentContent?: string; // for edit mode
+  commentParentType?: CommentParentType | null;
   onCancelHandler?: () => void;
   onSubmitHandler?: (comment: string) => void;
   onSubmitLoading?: boolean;
 }) {
+  const editorRef = useRef<MDXEditorMethods>(null);
   const userProfileId = authStore.useTracked.userId();
   const { i18n } = useLingui();
-  const editorRef = useRef<ReactQuill>();
   const [value, setValue] = useState(commentContent ?? '');
-  const [emojisOpen, setEmojiIsOpen] = useState(false);
   const muiTheme = useTheme();
-  // const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
-  //   useCreateCommentMutation(entityId, userProfileId);
+  const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
+    useCreateCommentMutation({
+      onSuccess() {
+        setValue('');
+      },
+    });
 
-  // const submitComment = async () => {
-  //   const sanitizedHtmlComment = sanitizeHtml(value);
-  //   await createCommentMutation({
-  //     input: {
-  //       content: sanitizedHtmlComment,
-  //       commentVisibility: CommentVisibility.VISIBLE as any,
-  //       _version: 1,
-  //     },
-  //   });
-  //   setValue('');
-  // };
+  const isEmpty = !value?.length;
+  const submitComment = async () => {
+    analytics.track('Click', {
+      element_id: 'create-comment-submit-button',
+      parent_id: parentId,
+      type: 'BUTTON',
+    });
+    if (isEmpty) {
+      return;
+    }
+    await createCommentMutation({
+      content: value,
+      parentId: parentId,
+      type: CommentType.COMMENT,
+      parentType: commentParentType,
+    });
+    setValue('');
+    editorRef.current?.setMarkdown?.('');
+  };
 
   const cancelStyle = {
     display: 'flex',
@@ -85,40 +81,13 @@ export function CommentsEditor({
         color: muiTheme.palette.text.primary,
         backgroundColor: muiTheme.palette.background.default,
         borderRadius: '10px',
-        '& .ql-container.ql-snow, & .ql-toolbar.ql-snow ': {
-          border: '0px',
-        },
-        '& .ql-container': {
-          height: '75px',
-        },
-        '& .ql-editor.ql-blank::before': {
-          fontStyle: 'normal',
-          fontSize: '16px',
-          opacity: 0.6,
-          color: muiTheme.palette.text.primary,
-        },
-        '& .ql-tooltip': {
-          transform: 'translateX(25%) !important',
-        },
       }}
     >
-      <ReactQuill
-        ref={editorRef as any}
-        theme="snow"
-        value={value}
+      <MarkdownEditor
+        ref={editorRef}
+        markdown={value}
         onChange={setValue}
         placeholder={i18n.t('media-comment.editor-placeholder')}
-        modules={{
-          toolbar: {
-            container: '#comments-custom-toolbar',
-          },
-        }}
-      />
-
-      <Divider sx={{ opacity: 0.5, margin: '8px 0' }} />
-      <CustomToolbar
-        editorRef={editorRef as RefObject<ReactQuill>}
-        setEmojiIsOpen={setEmojiIsOpen}
       />
 
       <Divider sx={{ opacity: 0.5, margin: '8px 0' }} />
@@ -131,13 +100,13 @@ export function CommentsEditor({
             paddingBottom: '8px',
           }}
         >
-          {/* <OrangeButton
+          <OrangeButton
             loading={commentIsCreating}
             onClick={submitComment}
-            disabled={!userProfileId}
+            disabled={!userProfileId || isEmpty}
           >
             <Trans id="media-comment.comment">Comment</Trans>
-          </OrangeButton> */}
+          </OrangeButton>
         </Box>
       )}
 
@@ -148,7 +117,10 @@ export function CommentsEditor({
           </Typography>
           <OrangeButton
             loading={onSubmitLoading}
-            onClick={() => onSubmitHandler?.(value)}
+            disabled={!userProfileId || isEmpty}
+            onClick={() => {
+              onSubmitHandler?.(value);
+            }}
           >
             <Trans id="media-comment.reply">Reply</Trans>
           </OrangeButton>
@@ -161,6 +133,7 @@ export function CommentsEditor({
             <Trans id="media-comment.cancel">Cancel</Trans>
           </Typography>
           <OrangeButton
+            disabled={!userProfileId || isEmpty}
             loading={onSubmitLoading}
             onClick={() => onSubmitHandler?.(value)}
           >
@@ -168,143 +141,7 @@ export function CommentsEditor({
           </OrangeButton>
         </Box>
       )}
-
-      {emojisOpen && (
-        <>
-          <Divider sx={{ opacity: 0.5, marginBottom: '8px' }} />
-
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              '& aside': {
-                background: 'transparent',
-                border: 'none',
-              },
-              '& h2': {
-                background: 'transparent',
-              },
-            }}
-          >
-            <EmojiPicker
-              searchDisabled={true}
-              skinTonesDisabled={true}
-              previewConfig={{
-                showPreview: false,
-              }}
-              onEmojiClick={(emoji: EmojiClickData) => {
-                editorRef.current?.editor?.insertText(
-                  value.length,
-                  emoji.emoji
-                );
-              }}
-            />
-          </Box>
-        </>
-      )}
     </Box>
-  );
-}
-
-function CustomToolbar({
-  editorRef,
-  setEmojiIsOpen,
-}: {
-  editorRef: RefObject<ReactQuill>;
-  setEmojiIsOpen: Dispatch<SetStateAction<boolean>>;
-}) {
-  const [imageObjectUrls, setImageObjectUrls] = useState<Array<string>>([]);
-  const imageInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    return () => {
-      for (const imageObjectUrl of imageObjectUrls) {
-        URL.revokeObjectURL(imageObjectUrl);
-      }
-    };
-  }, [imageObjectUrls]);
-
-  const onFormatIconClick = (
-    format: 'bold' | 'italic' | 'blockquote' | 'link'
-  ) => {
-    const editor = editorRef.current?.editor;
-    if (!editor) return;
-
-    const { index, length } = editor.getSelection(true);
-    const isFormatted = editor.getFormat(index, length)[format];
-
-    if (length === 0) {
-      editor.format(format, !isFormatted);
-    } else {
-      editor.formatText(index, length, format, !isFormatted);
-    }
-  };
-
-  const onBoldIconClick = () => onFormatIconClick('bold');
-  const onItalicIconClick = () => onFormatIconClick('italic');
-  const onQuoteIconClick = () => onFormatIconClick('blockquote');
-  const onLinkIconClick = () => onFormatIconClick('link');
-
-  const onFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const editor = editorRef.current?.editor;
-    const file = e.target.files?.[0];
-
-    if (!file || !editor) return;
-
-    const imageObjectUrl = URL.createObjectURL(file);
-    setImageObjectUrls((prevState) => [...prevState, imageObjectUrl]);
-
-    editor.insertEmbed(
-      (editorRef.current?.value?.length as number) || 0,
-      'image',
-      imageObjectUrl
-    );
-  };
-
-  return (
-    <>
-      <input
-        ref={imageInputRef}
-        type="file"
-        style={{ display: 'none' }}
-        onChange={onFileUpload}
-      />
-
-      <Box id="comments-custom-toolbar">
-        <Stack direction="row" sx={{ justifyContent: 'space-around' }}>
-          <IconButton
-            aria-label="Emoji picker"
-            onClick={() => setEmojiIsOpen((prevState) => !prevState)}
-          >
-            <HappyFaceIcon />
-          </IconButton>
-          <IconButton
-            aria-label="Upload image"
-            onClick={() => imageInputRef.current?.click()}
-          >
-            <ImageIcon />
-          </IconButton>
-          <IconButton
-            aria-label="Make text into link"
-            onClick={onLinkIconClick}
-          >
-            <InsertLinkIcon />
-          </IconButton>
-          <IconButton aria-label="Make text bold" onClick={onBoldIconClick}>
-            <FormatBoldIcon />
-          </IconButton>
-          <IconButton aria-label="Make text italic" onClick={onItalicIconClick}>
-            <FormatItalicIcon />
-          </IconButton>
-          <IconButton
-            aria-label="Insert block quote"
-            onClick={onQuoteIconClick}
-          >
-            <FormatQuoteIcon />
-          </IconButton>
-        </Stack>
-      </Box>
-    </>
   );
 }
 

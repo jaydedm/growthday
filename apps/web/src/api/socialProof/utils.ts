@@ -1,0 +1,36 @@
+import { SocialProof } from '@/__generated__/API';
+import {
+  getSocialProofQueryKey,
+  SocialProofQueryResponse,
+} from '@/api/socialProof/read';
+import { useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
+
+export type SocialProofUpdate = Partial<
+  Pick<SocialProof, 'likesCount' | 'commentsCount'>
+>;
+
+export function useUpdateSocialProofInStore() {
+  const queryClient = useQueryClient();
+
+  return useCallback(
+    (
+      parentId: SocialProof['parentId'],
+      updater: (old: SocialProofQueryResponse | undefined) => SocialProofUpdate
+    ) => {
+      queryClient.setQueryData<SocialProofQueryResponse | undefined>(
+        getSocialProofQueryKey(parentId),
+        (old) => {
+          return {
+            parentId,
+            likesCount: old?.likesCount ?? 0,
+            commentsCount: old?.commentsCount ?? 0,
+            version: (old?.version ?? 0) + 1,
+            ...updater(old),
+          };
+        }
+      );
+    },
+    [queryClient]
+  );
+}

@@ -10,8 +10,12 @@ import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
+import { CommentParentType } from '@/__generated__/API';
 
 const MediaNote = dynamic(() => import('./media-note'), {
+  ssr: false,
+});
+const MediaComments = dynamic(() => import('./media-comments'), {
   ssr: false,
 });
 
@@ -77,7 +81,10 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
         <MediaNote />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
-        {/* <MediaComments entityId={parentEntity?.id || entity.id} /> */}
+        <MediaComments
+          parentType={CommentParentType.ENTITY}
+          parentId={entity.slugId}
+        />
       </TabPanel>
     </TabContext>
   );

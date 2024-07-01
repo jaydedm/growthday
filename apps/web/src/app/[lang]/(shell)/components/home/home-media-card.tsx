@@ -20,20 +20,16 @@ import { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
-// import { useEntityCommentCount } from '../../hooks/use-entity-comment-count';
-// import { useEntitySocialProofQuery } from '@/api/entitySocialProof/read';
+import { useGetSocialProof } from '@/api/socialProof/read';
 import { useGetUserEntityLike } from '@/api/entityLike/read';
-// import { useCreateEntityLike } from '@/api/entityLike/create';
-// import { useDeleteEntityLike } from '@/api/entityLike/delete';
-// import { useCreateEntitySocialProofLikeMutation } from '../../api/entitySocialProof/create';
-// import { useDeleteEntitySocialProofLikeMutation } from '../../api/entitySocialProof/delete';
-// import { useEntitySocialProofQuery } from '../../api/entitySocialProof/read';
-// import { useOnUpdateEntitySocialProofSubscription } from '../../api/entitySocialProof/update';
+import { useCreateEntityLike } from '@/api/entityLike/create';
+import { useDeleteEntityLike } from '@/api/entityLike/delete';
+import { CommentParentType } from '@/__generated__/API';
 
-// const MediaComments = dynamic(
-//   () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
-//   { ssr: false }
-// );
+const MediaComments = dynamic(
+  () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
+  { ssr: false }
+);
 
 const DailyFireNote = dynamic(
   () => import('../../notes/components/daily-fire-note'),
@@ -69,7 +65,6 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 
 /*TODO: count*/
 const SHARE_COUNT = 243;
-const COMMENTS_COUNT = 54;
 
 export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
@@ -80,40 +75,39 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
     }
   };
 
-  // const COMMENTS_COUNT = useEntityCommentCount(entity.id);
-
   // Get social proof
-  // const { data: entitySocialProof } = useEntitySocialProofQuery(entity.slugId);
+  const { data: entitySocialProof } = useGetSocialProof(entity.slugId);
+
   // Likes count
-  // const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
-  const LIKES_COUNT = 0;
+  const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
+  const COMMENTS_COUNT = entitySocialProof?.commentsCount ?? 0;
 
   // Check if the user has liked this entity
-  // const { data: entityLike } = useGetUserEntityLike(entity.slugId);
-  //
-  // // Add or remove entity like
-  // const { mutate: createLike, isPending: creatingEntityLike } =
-  //   useCreateEntityLike();
-  // const { mutate: deleteLike, isPending: deletingEntityLike } =
-  //   useDeleteEntityLike();
+  const { data: entityLike } = useGetUserEntityLike(entity.slugId);
 
-  // const handleLikeToggle = useCallback(async () => {
-  //   if (entityLike) {
-  //     analytics.track('Click', {
-  //       element_id: 'unlike-button',
-  //       parent_id: entity.slugId,
-  //       type: 'BUTTON',
-  //     });
-  //     deleteLike({ id: entityLike.id, entityId: entity.slugId });
-  //   } else {
-  //     analytics.track('Click', {
-  //       element_id: 'like-button',
-  //       parent_id: entity.slugId,
-  //       type: 'BUTTON',
-  //     });
-  //     createLike({ entityId: entity.slugId });
-  //   }
-  // }, [entityLike, entity.slugId, deleteLike, createLike]);
+  // Add or remove entity like
+  const { mutate: createLike, isPending: creatingEntityLike } =
+    useCreateEntityLike();
+  const { mutate: deleteLike, isPending: deletingEntityLike } =
+    useDeleteEntityLike();
+
+  const handleLikeToggle = useCallback(async () => {
+    if (entityLike) {
+      analytics.track('Click', {
+        element_id: 'unlike-button',
+        parent_id: entity.slugId,
+        type: 'BUTTON',
+      });
+      deleteLike({ id: entityLike.id, entityId: entity.slugId });
+    } else {
+      analytics.track('Click', {
+        element_id: 'like-button',
+        parent_id: entity.slugId,
+        type: 'BUTTON',
+      });
+      createLike({ entityId: entity.slugId });
+    }
+  }, [entityLike, entity.slugId, deleteLike, createLike]);
 
   return (
     <Paper>
@@ -162,23 +156,23 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
           >
             <StyledTab
               disableRipple
-              // disabled={creatingEntityLike || deletingEntityLike}
-              // onClick={handleLikeToggle}
-              // icon={
-              //   entityLike ? (
-              //     <FavoriteOutlined color="secondary" fontSize="small" />
-              //   ) : (
-              //     <FavoriteBorderOutlined fontSize="small" />
-              //   )
-              // }
+              disabled={creatingEntityLike || deletingEntityLike}
+              onClick={handleLikeToggle}
+              icon={
+                entityLike ? (
+                  <FavoriteOutlined color="secondary" fontSize="small" />
+                ) : (
+                  <FavoriteBorderOutlined fontSize="small" />
+                )
+              }
               iconPosition="start"
-            // label={
-            //   entityLike ? (
-            //     <Trans id="home.tabUnlike">Unlike</Trans>
-            //   ) : (
-            //     <Trans id="home.tabLike">Like</Trans>
-            //   )
-            // }
+              label={
+                entityLike ? (
+                  <Trans id="home.tabUnlike">Unlike</Trans>
+                ) : (
+                  <Trans id="home.tabLike">Like</Trans>
+                )
+              }
             />
             <StyledTab
               disableRipple
@@ -199,10 +193,11 @@ export function HomeMediaCard({ entity, children }: HomeMediaCardProps) {
             <DailyFireNote entity={entity} />
           </TabPanel>
           <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
-            {/*<MediaComments*/}
-            {/*  entityId={entity.id}*/}
-            {/*  commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}*/}
-            {/*/>*/}
+            <MediaComments
+              parentType={CommentParentType.ENTITY}
+              parentId={entity.slugId}
+              commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}
+            />
           </TabPanel>
         </TabContext>
       </Stack>

@@ -10,7 +10,10 @@ export function useGraphqlClient() {
   return useMemo(
     () =>
       generateClient<Schema>({
-        authMode: isSignedIn ? 'identityPool' : 'apiKey',
+        // Should be user pool - not identity pool
+        // GraphQL subscriptions do not work with current version of appsync client
+        // And identity pool
+        authMode: isSignedIn ? 'userPool' : 'apiKey',
       }),
     [isSignedIn]
   );

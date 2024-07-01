@@ -40,7 +40,6 @@ export async function listEntities(filterInput: ListEntitiesFilterInput) {
       if (errors?.length) {
         throw errors;
       }
-
       return {
         entities: compact(entities) as unknown as ListEntityItem[],
         pageParam: nextToken,

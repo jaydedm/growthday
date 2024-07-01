@@ -1,173 +1,147 @@
-// 'use client';
+'use client';
 
-// import { authStore } from '@/stores/auth-store';
-// import { useGraphqlClient } from '@/utils/amplify-utils-client';
-// import { createQueryKey } from '@/utils/create-query-key';
-// import {
-//   InfiniteData,
-//   useMutation,
-//   useQueryClient,
-// } from '@tanstack/react-query';
-// import dottie from 'dottie';
-// import { produce } from 'immer';
-// import { useEffect } from 'react';
-// import { v4 } from 'uuid';
-// import {
-//   ListComments,
-//   ListCommentsQuery,
-// } from '../../graphql/queries/list-comments.generated';
-// import { OnCreateComment } from '../../graphql/subscriptions/on-create-comment.generated';
-// import { ListCommentItem } from '../../types';
-// import {
-//   CreateComment,
-//   CreateCommentMutationVariables,
-// } from '../../graphql/mutations/create-comment.generated';
+import { authStore } from '@/stores/auth-store';
+import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { produce } from 'immer';
+import { CommentType, CreateCommentInput, Entity } from '@/__generated__/API';
+import dayjs from 'dayjs';
+import {
+  CommentSelectionSetResponse,
+  InfiniteCommentsPaginatedResponse,
+  ListCommentsQueryKey,
+  listCommentsSelectionSet,
+} from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { useCallback, useEffect } from 'react';
+import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
 
-// type QueryDataType = InfiniteData<ListCommentsQuery, unknown> | undefined;
+export type CreateCommentMutationInput = Pick<
+  CreateCommentInput,
+  'parentId' | 'content' | 'type' | 'parentType'
+>;
 
-// export function useCreateCommentMutation(
-//   entityId: string,
-//   userProfileOwner: string
-// ) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
-//   const graphqlClient = useGraphqlClient();
+/**
+ * Custom hook to add a new comment to the store (React Query cache).
+ * It updates both the comments list and social proof count.
+ *
+ * @returns Function to add a new comment to the store.
+ */
+function useAddCommentToStore() {
+  const queryClient = useQueryClient();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
-//   return useMutation({
-//     async mutationFn(variables: CreateCommentMutationVariables) {
-//       const response = await graphqlClient.graphql({
-//         query: CreateComment,
-//         variables: {
-//           input: { entityId, owner: userProfileOwner, ...variables.input },
-//         },
-//       });
-//       if (response.errors?.length) {
-//         throw response.errors;
-//       }
-//       return response.data;
-//     },
-//     onMutate: (variables) => {
-//       const previousCommentData =
-//         queryClient.getQueryData<QueryDataType>(queryKey);
+  return useCallback(
+    (newComment: CommentSelectionSetResponse) => {
+      const parentId = newComment.parentId;
+      const type = newComment.type ?? CommentType.COMMENT;
+      if (!parentId) {
+        return;
+      }
+      // Update the comments list query with the new comment
+      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+        ListCommentsQueryKey({ parentId, type }),
+        (old) => {
+          if (!old) {
+            return old;
+          }
+          // Add the new comment to the beginning of the comments list
+          return produce(old, (draft) => {
+            const firstPage = draft.pages.at(0);
+            if (firstPage) {
+              firstPage.comments.unshift(newComment);
+            }
+          });
+        }
+      );
 
-//       const newComment: ListCommentItem = {
-//         entityId,
-//         owner: userProfileOwner,
-//         ...variables.input!,
-//         id: v4(),
-//         createdAt: new Date().toISOString(),
-//         _version: (variables.input?._version ?? 0) + 1,
-//       };
+      updateSocialProof(parentId, (old) => ({
+        commentsCount: (old?.commentsCount ?? 0) + 1,
+      }));
+    },
+    [queryClient, updateSocialProof]
+  );
+}
 
-//       const newComments = getNewComments(
-//         previousCommentData?.pages[0],
-//         newComment
-//       );
+type CreateCommentMutationOptions = {
+  onSuccess?(): void;
+};
 
-//       queryClient.setQueryData<QueryDataType>(queryKey, {
-//         pageParams: previousCommentData?.pageParams!,
-//         pages: [newComments].concat(previousCommentData?.pages.slice(1) || []),
-//       });
+/**
+ * Custom hook to create a new comment using GraphQL mutation.
+ *
+ * @param options - Optional success callback.
+ * @returns React Query mutation object.
+ */
+export function useCreateCommentMutation(
+  options: CreateCommentMutationOptions = {}
+) {
+  const graphqlClient = useGraphqlClient();
+  const addCommentToStore = useAddCommentToStore();
 
-//       return { previousCommentData };
-//     },
-//     onError: (error, newComment, context) => {
-//       console.error('Error creating comment: ', error, newComment);
-//       queryClient.setQueryData<QueryDataType>(
-//         queryKey,
-//         context?.previousCommentData
-//       );
-//     },
-//     onSuccess: (data, _, context) => {
-//       const newMediaComment = data.comment;
+  return useMutation({
+    async mutationFn(variables: CreateCommentMutationInput) {
+      // Perform the GraphQL mutation to create a new comment
+      const response = await graphqlClient.models.Comment.create({
+        ...variables,
+        createdAt: dayjs().toISOString(),
+      });
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+      return response.data as unknown as CommentSelectionSetResponse;
+    },
+    onSuccess: (data) => {
+      if (!data) {
+        return;
+      }
+      // Update the store with the new comment data if the mutation succeeds
+      addCommentToStore(data);
+      options.onSuccess?.();
+    },
+  });
+}
 
-//       if (!newMediaComment) return;
+/**
+ * Custom hook to subscribe to new comments for a specific entity.
+ * Updates the store with new comments received via subscription.
+ *
+ * @param entityId - The ID of the entity to subscribe to.
+ */
+export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
+  const queryClient = useQueryClient();
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId();
+  const addCommentToStore = useAddCommentToStore();
 
-//       const newComments = getNewComments(
-//         context.previousCommentData?.pages[0],
-//         newMediaComment
-//       );
+  useEffect(() => {
+    // Subscribe to new comments for the given entity ID
+    const subscription = graphqlClient.models.Comment.onCreate({
+      selectionSet: listCommentsSelectionSet,
+      filter: {
+        parentId: {
+          eq: entityId,
+        },
+      },
+    }).subscribe({
+      next: (payload) => {
+        const comment = payload as unknown as CommentSelectionSetResponse;
+        // Ignore comments created by the current user
+        if (comment.owner === userId) return;
 
-//       queryClient.setQueryData<QueryDataType>(queryKey, {
-//         pageParams: context.previousCommentData?.pageParams!,
-//         pages: [newComments].concat(
-//           context.previousCommentData?.pages.slice(1) || []
-//         ),
-//       });
-//     },
-//   });
-// }
+        // Add the new comment to the store
+        addCommentToStore(comment);
+      },
+    });
 
-// export function useOnCreateCommentSubscription(
-//   entityId: string,
-//   userProfileOwner: string
-// ) {
-//   const queryClient = useQueryClient();
-//   const queryKey = createQueryKey(ListComments, { entityId, userProfileOwner });
-//   const graphqlClient = useGraphqlClient();
-
-//   useEffect(() => {
-//     if (!graphqlClient || !entityId) return;
-
-//     const subscription = graphqlClient
-//       .graphql({
-//         query: OnCreateComment,
-//         variables: { entityId, userProfileOwner },
-//       })
-//       .subscribe({
-//         next: ({ data }) => {
-//           const newMediaComment = data.comment;
-//           if (!newMediaComment) return;
-//           // if current user is author then cache is
-//           // updated via useCreateMediaCommentMutation
-//           if (newMediaComment.author?.owner === authStore.get.userId())
-//             return;
-
-//           const previousCommentData =
-//             queryClient.getQueryData<QueryDataType>(queryKey);
-
-//           const newComments = getNewComments(
-//             previousCommentData?.pages[0],
-//             newMediaComment
-//           );
-
-//           queryClient.setQueryData<QueryDataType>(queryKey, {
-//             pageParams: previousCommentData?.pageParams!,
-//             pages: [newComments].concat(
-//               previousCommentData?.pages.slice(1) || []
-//             ),
-//           });
-//         },
-//         error: (error) => {
-//           console.error(error);
-//         },
-//       });
-
-//     return () => {
-//       subscription.unsubscribe();
-//     };
-//   }, [graphqlClient, entityId, queryClient, queryKey, userProfileOwner]);
-// }
-
-// const getNewComments = (
-//   previousComments: ListCommentsQuery | undefined,
-//   newComment: ListCommentItem
-// ) =>
-//   produce(previousComments ?? {}, (previousComments) => {
-//     dottie.set(
-//       previousComments,
-//       'comments.items',
-//       previousComments?.comments?.items ?? []
-//     );
-
-//     if (newComment?.commentRepliesId) {
-//       previousComments?.comments?.items.forEach((comment) => {
-//         if (comment?.id === newComment.commentRepliesId) {
-//           dottie.set(comment!, 'replies.items', comment?.replies?.items ?? []);
-//           comment?.replies?.items.unshift(newComment);
-//         }
-//       });
-//     } else {
-//       previousComments.comments?.items.unshift(newComment);
-//     }
-//   });
+    return () => {
+      // Cleanup the subscription on component unmount
+      subscription.unsubscribe();
+    };
+  }, [
+    addCommentToStore,
+    entityId,
+    graphqlClient.models.Comment,
+    queryClient,
+    userId,
+  ]);
+}

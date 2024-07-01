@@ -68,7 +68,6 @@
     "react-hook-form": "^7.52.0",
     "react-hook-form-mui": "^7.0.0",
     "react-phone-number-input": "^3.4.3",
-    "react-quill": "^2.0.0",
     "react-reverse-portal": "^2.1.2",
     "sanitize-html": "^2.13.0",
     "server-only": "^0.0.1",

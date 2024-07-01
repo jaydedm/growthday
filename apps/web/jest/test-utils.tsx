@@ -60,6 +60,16 @@ function render(
 }
 
 const getById = queryByAttribute.bind(null, 'id');
+// Mock intersection observer - used in infinite loading across the app
+window.IntersectionObserver = jest.fn(() => ({
+  observe: jest.fn(),
+  unobserve: jest.fn(),
+  disconnect: jest.fn(),
+  takeRecords: jest.fn(),
+  root: null,
+  rootMargin: '0',
+  thresholds: [0],
+}));
 
 export * from '@testing-library/react';
 export { render, getById };

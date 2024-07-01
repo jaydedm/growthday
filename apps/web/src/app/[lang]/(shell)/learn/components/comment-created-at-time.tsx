@@ -3,7 +3,7 @@ import { Plural } from '@lingui/macro';
 import { useState, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
 
-type CreatedAtInfo = {
+export type CreatedAtInfo = {
   time: number;
   timeUnit: 'seconds' | 'minutes' | 'hours' | 'days' | 'months' | 'years';
 };
@@ -104,13 +104,13 @@ const getCreatedAtInfo = (createdAtDate: string) => {
 
   const times = { seconds, minutes, hours, days, months, years };
 
-  let time = 0;
-  let timeUnit = '';
+  let time: CreatedAtInfo['time'] = 0;
+  let timeUnit: CreatedAtInfo['timeUnit'] = 'seconds';
 
   for (const [unit, value] of Object.entries(times)) {
     if (value >= 1) {
       time = Math.floor(value);
-      timeUnit = unit;
+      timeUnit = unit as CreatedAtInfo['timeUnit'];
     }
   }
 
