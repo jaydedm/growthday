@@ -12,7 +12,7 @@ import { playbackMediaSchema } from './schema/playback-media';
 import { recentlyPlayedSchema } from './schema/recently-played';
 import { userSchema } from './schema/user';
 import { socialProofSchema } from './schema/social-proof';
-import { taskSchema } from './schema/task';
+import { todoSchema } from './schema/todo';
 
 const schema = a
   .schema({
@@ -25,7 +25,7 @@ const schema = a
     ...noteSchema,
     ...playbackMediaSchema,
     ...recentlyPlayedSchema,
-    ...taskSchema,
+    ...todoSchema,
     ...userSchema,
     ...socialProofSchema
   })
