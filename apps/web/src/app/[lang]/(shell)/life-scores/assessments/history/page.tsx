@@ -1,7 +1,6 @@
 'use client';
 
 import { Box, FormControl, IconButton, MenuItem, Select, SelectChangeEvent, Skeleton, Typography, useTheme } from '@mui/material';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import LifescoreHistoryGraph from './graph';
 import { Trans } from '@lingui/macro';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
@@ -20,14 +19,13 @@ import { ScoreActivityCard } from './ScoreActivityCard';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
+import { pageContainerStyles } from '../../styles';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
-  const muiTheme = useTheme();
   const lifescoreType = useLifescoreType();
   const dayRangeFilter = lifescoresStore.use.dayRangeHistoryFilter();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
-  const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.down('lg'));
 
   const {
     data: lifescores,
@@ -52,14 +50,18 @@ export default function LifescoreHistoryPage() {
   }, [lifescores, lifescoreType]);
 
   return (
-    <Box sx={{ padding: belowLgBreakpoint ? '2rem 6rem' : '2rem 12rem' }}>
+    <Box sx={pageContainerStyles}>
       <Box
-        sx={{
+        sx={(theme) => ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '1rem 0',
-        }}
+          [theme.breakpoints.down('sm')]: {
+            flexDirection: 'column',
+            gap: '0.5rem',
+          },
+        })}
       >
         <Typography variant="h1" sx={{ fontSize: '2rem', fontWeight: 600 }}>
           <IconButton onClick={() => router.push('/life-scores')}>
@@ -242,6 +244,9 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
       </>
     );
   };
+
+  if (!lifescoresIsLoading && !mostRecentLifescore) return null;
+
   return (
     <Box
       sx={(theme) => ({

@@ -16,10 +16,10 @@ export enum MonthlyScoreName {
   'mentalAndEmotional' = 'mentalAndEmotional',
   'partnerAndLove' = 'partnerAndLove',
   'family' = 'family',
-  'friends' = 'friends',
+  'friends' = 'friend',
   'mission' = 'mission',
-  'experiences' = 'experiences',
+  'experiences' = 'experience',
   'spirit' = 'spirit',
-  'finances' = 'finances',
+  'finances' = 'finance',
   'learning' = 'learning',
 }

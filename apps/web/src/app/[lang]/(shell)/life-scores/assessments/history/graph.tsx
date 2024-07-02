@@ -104,6 +104,7 @@ export default function LifescoreHistoryGraph({
               dataKey: 'y',
               color: theme.palette.primary.main,
               area: true,
+              valueFormatter: (value) => value + '%',
             },
           ]}
           grid={{ horizontal: true }}
@@ -111,9 +112,9 @@ export default function LifescoreHistoryGraph({
             position: 'absolute',
             top: '2rem',
             '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
-              {
-                stroke: 'none',
-              },
+            {
+              stroke: 'none',
+            },
             '.MuiChartsAxis-directionX line': {
               stroke: theme.palette.text.disabled,
             },
