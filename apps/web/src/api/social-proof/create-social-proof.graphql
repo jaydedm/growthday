@@ -1,0 +1,9 @@
+mutation CreateSocialProof($input: CreateSocialProofInput!) {
+  createSocialProof(input: $input) {
+    parentId
+    version
+    sharesCount
+    likesCount
+    commentsCount
+  }
+}

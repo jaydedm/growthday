@@ -13,7 +13,7 @@ import {
   listCommentsSelectionSet,
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { useCallback, useEffect } from 'react';
-import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,

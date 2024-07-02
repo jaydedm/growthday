@@ -42,6 +42,7 @@ module.exports = async () => {
     ...nextJestConfig,
     transform: {
       ...nextJestConfig.transform,
+      '^.+\\.(gql|graphql)$': '@graphql-tools/jest-transform',
       '^.+\\.(js|jsx|ts|tsx|mjs)$': [
         'babel-jest',
         { presets: ['next/babel'], plugins: ['macros'] },

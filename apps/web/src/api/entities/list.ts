@@ -27,7 +27,7 @@ export function useListEntities(filterInput: ListEntitiesFilterInput) {
       } = await graphqlClient.models.Entity.listEntityByEntityTypeAndPublishAt(
         {
           entityType: variables.entityType,
-          publishAt: variables.publishAt,
+          publishAt: variables.publishAt as any,
         },
         {
           limit: variables.limit,

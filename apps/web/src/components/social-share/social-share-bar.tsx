@@ -1,23 +1,28 @@
 'use client';
 
+import { useUpdateShareCount } from '@/api/share-count/update';
 import facebookLogo from '@/assets/logos/facebook.webp';
 import linkedinLogo from '@/assets/logos/linkedin.webp';
 import whatsappLogo from '@/assets/logos/whatsapp.webp';
 import xLogo from '@/assets/logos/x.webp';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import { InputBase, inputBaseClasses } from '@mui/material';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
-import Tooltip from '@mui/material/Tooltip';
+import { styled } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import { visuallyHidden } from '@mui/utils';
 import kebabCase from 'lodash-es/kebabCase';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ForwardedRef, forwardRef } from 'react';
+import urlJoin from 'proper-url-join';
 
 import {
-  EmailShareButton,
   FacebookShareButton,
   LinkedinShareButton,
   TwitterShareButton,
@@ -27,34 +32,46 @@ import {
 export type SocialShareBarProps = {
   entityId?: string;
   title?: string;
-  body?: string;
+  description?: string;
   pathname?: string;
   onShare?: (medium: string) => void;
 };
 
-function SocialShareBarInternal(
-  {
-    entityId,
-    title,
-    body,
-    pathname: inputPathname,
-    onShare,
-  }: SocialShareBarProps,
-  ref: ForwardedRef<HTMLDivElement>
-) {
+const FilledInput = styled(InputBase)(({ theme }) => ({
+  paddingRight: theme.spacing(1),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.palette.action.focus,
+  [`& .${inputBaseClasses.input}`]: {
+    padding: theme.spacing(1.5, 1, 1.5, 2),
+  },
+}));
+
+export function SocialShareBar({
+  entityId,
+  title,
+  description,
+  pathname: inputPathname,
+  onShare,
+}: SocialShareBarProps) {
+  const { mutate } = useUpdateShareCount();
   const { i18n } = useLingui();
   const pathname = usePathname();
-  const url =
-    (typeof window !== 'undefined' ? window.location.origin : '') +
-    (inputPathname || pathname);
+  const url = urlJoin(
+    typeof window !== 'undefined' ? window.location.origin : '',
+    inputPathname || pathname
+  );
 
-  let content = (title ? `${title}\n` : '') + (body ? `${body}\n\n` : '');
+  let content =
+    (title ? `${title}\n` : '') + (description ? `${description}\n\n` : '');
   if (!content.trim()) {
     content = '';
   }
-  const emailBody = encodeURIComponent(content + url);
+  const body = encodeURIComponent(content + url);
 
   const handleClick = (medium: string) => {
+    if (entityId) {
+      mutate(entityId);
+    }
     onShare?.(medium);
     analytics.track('Click', {
       element_id: `${kebabCase(medium)}-share-button`,
@@ -68,90 +85,147 @@ function SocialShareBarInternal(
   };
 
   return (
-    <Stack ref={ref} p={1} direction="row">
-      <Tooltip title={i18n.t('social-share.share-on-email')}>
-        <IconButton
-          component={EmailShareButton}
-          resetButtonStyle={false}
-          url={url}
-          subject={title}
-          body={emailBody}
-          onClick={() => handleClick('Email')}
+    <Stack spacing={3} direction="column">
+      <Typography variant="h6">
+        <Trans id="common.share">Share</Trans>
+      </Typography>
+      <Stack>
+        <Stack
+          spacing={0}
+          alignItems="center"
+          justifyContent="center"
+          direction="column"
         >
-          <EmailOutlinedIcon />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={i18n.t('social-share.copy-link')}>
-        <IconButton onClick={() => handleClick('Copy Link')}>
-          <ContentCopyOutlinedIcon />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={i18n.t('social-share.share-on-facebook')}>
-        <IconButton
-          component={FacebookShareButton}
-          resetButtonStyle={false}
-          url={url}
-          onClick={() => handleClick('Facebook')}
+          <IconButton
+            component={WhatsappShareButton}
+            resetButtonStyle={false}
+            url={url}
+            title={content}
+            onClick={() => handleClick('Whatsapp')}
+          >
+            <Image
+              width={48}
+              height={48}
+              src={whatsappLogo}
+              alt={i18n.t('social-share.whatsapp-logo')}
+            />
+          </IconButton>
+          <Typography variant="body2">
+            <Trans id="social-share.whatsapp">Whatsapp</Trans>
+          </Typography>
+        </Stack>
+        <Stack
+          spacing={0}
+          alignItems="center"
+          justifyContent="center"
+          direction="column"
         >
-          <Image
-            width={24}
-            height={24}
-            src={facebookLogo}
-            alt={i18n.t('social-share.facebook-logo')}
-          />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={i18n.t('social-share.share-on-x')}>
-        <IconButton
-          component={TwitterShareButton}
-          resetButtonStyle={false}
-          url={url}
-          title={content}
-          onClick={() => handleClick('X')}
+          <IconButton
+            component={TwitterShareButton}
+            resetButtonStyle={false}
+            url={url}
+            title={content}
+            onClick={() => handleClick('X')}
+          >
+            <Image
+              width={48}
+              height={48}
+              src={xLogo}
+              alt={i18n.t('social-share.x-logo')}
+            />
+          </IconButton>
+          <Typography variant="body2">
+            <Trans id="social-share.x">X</Trans>
+          </Typography>
+        </Stack>
+        <Stack
+          spacing={0}
+          alignItems="center"
+          justifyContent="center"
+          direction="column"
         >
-          <Image
-            width={24}
-            height={24}
-            src={xLogo}
-            alt={i18n.t('social-share.x-logo')}
-          />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={i18n.t('social-share.share-on-whatsapp')}>
-        <IconButton
-          component={WhatsappShareButton}
-          resetButtonStyle={false}
-          url={url}
-          title={content}
-          onClick={() => handleClick('Whatsapp')}
+          <IconButton
+            component={FacebookShareButton}
+            resetButtonStyle={false}
+            url={url}
+            onClick={() => handleClick('Facebook')}
+          >
+            <Image
+              width={48}
+              height={48}
+              src={facebookLogo}
+              alt={i18n.t('social-share.facebook-logo')}
+            />
+          </IconButton>
+          <Typography variant="body2">
+            <Trans id="social-share.facebook">Facebook</Trans>
+          </Typography>
+        </Stack>
+        <Stack
+          spacing={0}
+          alignItems="center"
+          justifyContent="center"
+          direction="column"
         >
-          <Image
-            width={24}
-            height={24}
-            src={whatsappLogo}
-            alt={i18n.t('social-share.whatsapp-logo')}
-          />
-        </IconButton>
-      </Tooltip>
-      <Tooltip title={i18n.t('social-share.share-on-linkedin')}>
-        <IconButton
-          component={LinkedinShareButton}
-          resetButtonStyle={false}
-          url={url}
-          summary={body}
-          title={title}
-          onClick={() => handleClick('LinkedIn')}
+          <IconButton
+            component={LinkedinShareButton}
+            resetButtonStyle={false}
+            url={url}
+            summary={description}
+            title={title}
+            onClick={() => handleClick('LinkedIn')}
+          >
+            <Image
+              width={48}
+              height={48}
+              src={linkedinLogo}
+              alt={i18n.t('social-share.linkedin-logo')}
+            />
+          </IconButton>
+          <Typography variant="body2">
+            <Trans id="social-share.linkedin">LinkedIn</Trans>
+          </Typography>
+        </Stack>
+        <Stack
+          spacing={0}
+          alignItems="center"
+          justifyContent="center"
+          direction="column"
         >
-          <Image
-            width={24}
-            height={24}
-            src={linkedinLogo}
-            alt={i18n.t('social-share.linkedin-logo')}
-          />
-        </IconButton>
-      </Tooltip>
+          <IconButton
+            target="hidden-iframe-mail-share"
+            href={`mailto:?subject=${title}&body=${body}`}
+            onClick={() => handleClick('Email')}
+          >
+            <EmailOutlinedIcon sx={{ width: 48, height: 48 }} />
+          </IconButton>
+          <Typography variant="body2">
+            <Trans id="social-share.email">Email</Trans>
+          </Typography>
+        </Stack>
+        <iframe
+          title="hidden-iframe-mail-share"
+          name="hidden-iframe-mail-share"
+          style={visuallyHidden}
+        />
+      </Stack>
+      <Stack>
+        <FilledInput
+          readOnly
+          fullWidth
+          value={url}
+          inputProps={{
+            onClick: (event) => (event.target as HTMLInputElement).select(),
+          }}
+          endAdornment={
+            <InputAdornment position="end" variant="outlined">
+              <Button variant="text" onClick={() => handleClick('Copy Link')}>
+                <Trans id="social-share.copy">COPY</Trans>
+              </Button>
+            </InputAdornment>
+          }
+        />
+      </Stack>
     </Stack>
   );
 }
-
-export const SocialShareBar = forwardRef(SocialShareBarInternal);

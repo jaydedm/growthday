@@ -1,5 +1,0 @@
-mutation DeleteNote($input: DeleteNoteInput!) {
-  note: deleteNote(input: $input) {
-    id
-  }
-}

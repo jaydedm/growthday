@@ -10,6 +10,10 @@ function makeQueryClient() {
         refetchOnWindowFocus: false,
         retry: false,
       },
+      mutations: {
+        retry: false,
+        retryDelay: (failureCount) => 2 ** failureCount * 1000,
+      },
     },
   });
 }

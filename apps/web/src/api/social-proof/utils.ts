@@ -2,12 +2,12 @@ import { SocialProof } from '@/__generated__/API';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse,
-} from '@/api/socialProof/read';
+} from '@/api/social-proof/read';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
 export type SocialProofUpdate = Partial<
-  Pick<SocialProof, 'likesCount' | 'commentsCount'>
+  Pick<SocialProof, 'sharesCount' | 'likesCount' | 'commentsCount'>
 >;
 
 export function useUpdateSocialProofInStore() {
@@ -25,6 +25,7 @@ export function useUpdateSocialProofInStore() {
             parentId,
             likesCount: old?.likesCount ?? 0,
             commentsCount: old?.commentsCount ?? 0,
+            sharesCount: old?.sharesCount ?? 0,
             version: (old?.version ?? 0) + 1,
             ...updater(old),
           };

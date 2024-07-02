@@ -11,9 +11,10 @@ export const getSocialProofQueryKey = (parentId: SocialProof['parentId']) => [
   parentId,
 ];
 
-const socialProofSelectionSet = [
+export const socialProofSelectionSet = [
   'likesCount',
   'commentsCount',
+  'sharesCount',
   'parentId',
   'version',
 ] as const;

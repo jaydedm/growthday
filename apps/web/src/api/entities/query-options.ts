@@ -1,8 +1,8 @@
-import { EntityType } from '@/__generated__/API';
 import {
+  EntityType,
+  ModelStringInput,
   ModelSortDirection,
-  StringFilter,
-} from '@aws-amplify/data-schema/runtime';
+} from '@/__generated__/API';
 import { QueryKey } from '@tanstack/react-query';
 
 export type SearchEntitiesFilterInput = {
@@ -61,7 +61,7 @@ export function searchAutocompleteQueryKey(
 export type ListEntitiesFilterInput = {
   limit?: number;
   entityType: EntityType;
-  publishAt?: StringFilter;
+  publishAt?: ModelStringInput;
   sortDirection?: ModelSortDirection;
 };
 

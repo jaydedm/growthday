@@ -23,10 +23,10 @@ import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
-import { useGetSocialProof } from '@/api/socialProof/read';
-import { useGetUserEntityLike } from '@/api/entityLike/read';
-import { useCreateEntityLike } from '@/api/entityLike/create';
-import { useDeleteEntityLike } from '@/api/entityLike/delete';
+import { useGetSocialProof } from '@/api/social-proof/read';
+import { useGetUserEntityLike } from '@/api/entity-like/read';
+import { useCreateEntityLike } from '@/api/entity-like/create';
+import { useDeleteEntityLike } from '@/api/entity-like/delete';
 import { CommentParentType } from '@/__generated__/API';
 
 const MediaComments = dynamic(
@@ -67,9 +67,6 @@ const StyledTab = styled(Tab)(({ theme }) => ({
   },
 }));
 
-/*TODO: count*/
-const SHARES_COUNT = 243;
-
 export function HomeMediaCard({
   entity,
   children,
@@ -90,6 +87,8 @@ export function HomeMediaCard({
   // Likes count
   const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
   const COMMENTS_COUNT = entitySocialProof?.commentsCount ?? 0;
+
+  const SHARES_COUNT = entitySocialProof?.sharesCount ?? 0;
 
   // Check if the user has liked this entity
   const { data: entityLike } = useGetUserEntityLike(entity.slugId);

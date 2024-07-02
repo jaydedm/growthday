@@ -4,12 +4,12 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {
   EntityLikeSelectionSetResponse,
   getUserEntityLikeQueryKey,
-} from '@/api/entityLike/read';
+} from '@/api/entity-like/read';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse,
-} from '@/api/socialProof/read';
-import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
+} from '@/api/social-proof/read';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 /**
  * Type definition for the variables required to delete an entity like.

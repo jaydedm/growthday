@@ -370,6 +370,10 @@
     "privacyLink": "How we protect your information",
     "privacyTitle": "100% private",
     "searchPlaceholder": "Search",
+    "share": {
+      "description": "Let us guide you to success with over 100 research-backed journaling prompts for greater self-awareness, positivity and growth!",
+      "title": "The World's Best Digital Mindset Journal for Greater Self-Awareness"
+    },
     "title": "Journal",
     "unsavedWarning": "By switching your prompt, all written content will be removed. Would you like to proceed?",
     "update": "Update",
@@ -417,7 +421,6 @@
     "settings": "Settings"
   },
   "life-scores": {
-    "april": "April {day}",
     "assessements": {
       "all": "All",
       "time-filters": {
@@ -512,82 +515,12 @@
         "sleep": "Sleep",
         "spirit": "Spirit"
       },
-      "trendline": "Trendlines",
-      "weekly": {
-        "next-prompt": "Next",
-        "prompts": {
-          "clarity": {
-            "1": "I was intentional in how I acted this week",
-            "2": "I knew the feelings I wanted to generate this week",
-            "3": "I stayed focused as much as I wanted to",
-            "4": "I made this week meaningful",
-            "5": "I determined something I can get better at this week"
-          },
-          "courage": {
-            "1": "I dealt with fear or unknowns well this week.",
-            "2": "I shared my real self with others this week.",
-            "3": "I tried to stay confident this week.",
-            "4": "I responded well and quickly to life's challenges.",
-            "5": "I took action despite work or risk."
-          },
-          "energy": {
-            "1": "I managed my energy well this week",
-            "2": "I chose to bring joy to this week",
-            "3": "I recharged throughout the week to stay energized",
-            "4": "I worked out this week",
-            "5": "I wound down well this week so I can sleep well"
-          },
-          "influence": {
-            "1": "I was a role model this week.",
-            "2": "I guided others to thinking well this week.",
-            "3": "I challenged someone to grow this week.",
-            "4": "I worked on myself this week.",
-            "5": "I demonstrated caring for others this week."
-          },
-          "necessity": {
-            "1": "I was emotionally committed to excellence this week.",
-            "2": "I knew my 'why' this week and worked for it.",
-            "3": "I cared about serving others this week.",
-            "4": "I hit my deadlines and finished my duties this week.",
-            "5": "I managed my self-talk to stay on my A-game."
-          },
-          "productivity": {
-            "1": "I worked on things that mattered most this week.",
-            "2": "I progressed a major dream or goal this week.",
-            "3": "I avoided distractions well this week.",
-            "4": "I set intentions before each major activity this week.",
-            "5": "I fully engaged and enjoyed my efforts this week."
-          }
-        },
-        "title": "Weekly Review",
-        "top-section": {
-          "clarity": {
-            "title": "Seek Clarity"
-          },
-          "courage": {
-            "title": "Demonstrate courage"
-          },
-          "energy": {
-            "title": "Generate energy"
-          },
-          "influence": {
-            "title": "Develop influence"
-          },
-          "necessity": {
-            "title": "Raise necessity"
-          },
-          "productivity": {
-            "title": "Increase productivity"
-          }
-        }
-      }
+      "trendline": "Trendlines"
     },
-    "august": "August {day}",
     "back-to-lifescores": "Go back to Lifescores",
     "card": {
       "cta": {
-        "button": "Take Assessment",
-        "text": "Score yourself now"
+        "button": "Take Assessment"
       },
       "history": {
         "link": "View History"
@@ -600,29 +533,15 @@
       "time": "PAST 30 DAYS",
       "title": "Daily Habits"
     },
-    "december": "December {day}",
     "delete": "Are you sure you want to delete this lifescore?",
-    "february": "February {day}",
-    "january": "January {day}",
-    "july": "July {day}",
-    "june": "June {day}",
-    "march": "March {day}",
-    "may": "May {day}",
     "monthly": {
       "time": "PAST 6 MONTHS",
       "title": "Whole Life"
     },
-    "november": "November {day}",
-    "october": "October {day}",
     "progress-bar": "Progress bar for Lifescore",
     "score-button": "Score button",
     "scores-button-group": "Scores button group",
-    "september": "September {day}",
     "title": "Life Scores",
-    "weekly": {
-      "time": "PAST 60 DAYS",
-      "title": "Weekly Review"
-    },
     "write-journal": "Write Journal Entry"
   },
   "media-comment": {
@@ -635,7 +554,6 @@
     "created-at-seconds-ago": "{0, plural, one {1 second ago} other {# seconds ago}}",
     "created-at-years-ago": "{0, plural, one {1 year ago} other {# years ago}}",
     "delete": "Delete",
-    "deletedLabel": "Deleted Comment",
     "edit": "Edit",
     "editor-placeholder": "Add a public comment.",
     "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
@@ -813,16 +731,16 @@
     "message": "Signing out..."
   },
   "social-share": {
-    "copy-link": "Copy Link",
+    "copy": "COPY",
+    "email": "Email",
+    "facebook": "Facebook",
     "facebook-logo": "Facebook Logo",
     "link-copied": "Link copied to your clipboard!",
+    "linkedin": "LinkedIn",
     "linkedin-logo": "LinkedIn Logo",
-    "share-on-email": "Share on Email",
-    "share-on-facebook": "Share on Facebook",
-    "share-on-linkedin": "Share on LinkedIn",
-    "share-on-whatsapp": "Share on Whatsapp",
-    "share-on-x": "Share on X",
+    "whatsapp": "Whatsapp",
     "whatsapp-logo": "Whatsapp Logo",
+    "x": "X",
     "x-logo": "X Logo"
   },
   "validations": {

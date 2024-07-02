@@ -14,11 +14,11 @@ import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comm
 import { MediaCommentUpdate } from '@/app/[lang]/(shell)/learn/components/media-comment-update';
 import IconButton from '@mui/material/IconButton';
 import { MediaCommentAddReply } from '@/app/[lang]/(shell)/learn/components/media-comment-add-reply';
-import { useGetUserCommentLike } from '@/app/[lang]/(shell)/learn/api/commentLikes/read';
-import { useCreateCommentLike } from '@/app/[lang]/(shell)/learn/api/commentLikes/create';
-import { useDeleteCommentLike } from '@/app/[lang]/(shell)/learn/api/commentLikes/delete';
+import { useGetUserCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
+import { useCreateCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/create';
+import { useDeleteCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/delete';
 import { MediaCommentReplies } from '@/app/[lang]/(shell)/learn/components/media-comment-replies';
-import { useGetSocialProof } from '@/api/socialProof/read';
+import { useGetSocialProof } from '@/api/social-proof/read';
 import { CommentType } from '@/__generated__/API';
 import { useDeleteCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/delete';
 
@@ -268,4 +268,3 @@ export function MediaComment({ comment }: MediaCommentProps) {
     </>
   );
 }
-

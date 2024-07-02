@@ -370,6 +370,10 @@
     "privacyLink": "Como protegemos as suas informações",
     "privacyTitle": "100% privado",
     "searchPlaceholder": "Pesquisa",
+    "share": {
+      "description": "Deixe-nos guiá-lo para o sucesso com mais de 100 dicas de diário apoiadas por pesquisas para maior autoconsciência, positividade e crescimento!",
+      "title": "O melhor diário de mentalidade digital do mundo para maior autoconsciência"
+    },
     "title": "Revista",
     "unsavedWarning": "Ao mudar o seu prompt, todo o conteúdo escrito será removido. Gostaria de prosseguir?",
     "update": "Actualizar",
@@ -417,7 +421,6 @@
     "settings": "Definições"
   },
   "life-scores": {
-    "april": "{dia} de abril",
     "assessements": {
       "all": "Todos",
       "time-filters": {
@@ -512,82 +515,12 @@
         "sleep": "Dormir",
         "spirit": "Spirit"
       },
-      "trendline": "Linhas de tendência",
-      "weekly": {
-        "next-prompt": "Seguinte",
-        "prompts": {
-          "clarity": {
-            "1": "Fui intencional na forma como agi esta semana",
-            "2": "Sabia os sentimentos que queria gerar esta semana",
-            "3": "Fiquei focado tanto quanto queria",
-            "4": "Fiz esta semana significativa",
-            "5": "Determinei algo em que posso melhorar esta semana"
-          },
-          "courage": {
-            "1": "Esta semana lidei bem com o medo ou as incógnitas.",
-            "2": "Compartilhei o meu verdadeiro eu com os outros esta semana.",
-            "3": "Tentei manter-me confiante esta semana.",
-            "4": "Respondi bem e rapidamente aos desafios da vida.",
-            "5": "Agi apesar do trabalho ou do risco."
-          },
-          "energy": {
-            "1": "Esta semana geri bem a minha energia.",
-            "2": "Escolhi trazer alegria para esta semana",
-            "3": "Recarregei ao longo da semana para ficar energizado",
-            "4": "Trabalhei esta semana",
-            "5": "Fiquei bem esta semana para poder dormir bem"
-          },
-          "influence": {
-            "1": "Fui um modelo esta semana.",
-            "2": "Guiei outros a pensar bem esta semana.",
-            "3": "Desafiei alguém a crescer esta semana.",
-            "4": "Trabalhei comigo mesma esta semana.",
-            "5": "Demonstrei cuidar dos outros esta semana."
-          },
-          "necessity": {
-            "1": "Esta semana estive emocionalmente comprometido com a excelência.",
-            "2": "Sabia o meu 'porquê' esta semana e trabalhei para isso.",
-            "3": "Presidia servir os outros esta semana.",
-            "4": "Atingi os meus prazos e terminei as minhas funções esta semana.",
-            "5": "Consegui a minha conversa intermitente para continuar no meu A-game."
-          },
-          "productivity": {
-            "1": "Trabalhei nas coisas que mais importaram esta semana.",
-            "2": "Progredi um grande sonho ou objetivo esta semana.",
-            "3": "Evitei bem as distrações esta semana.",
-            "4": "Estabeleci intenções antes de cada actividade importante esta semana.",
-            "5": "Envolvei-me plenamente e gostei dos meus esforços esta semana."
-          }
-        },
-        "title": "Revisão Semanal",
-        "top-section": {
-          "clarity": {
-            "title": "Busque Clareza"
-          },
-          "courage": {
-            "title": "Demonstrar coragem"
-          },
-          "energy": {
-            "title": "Gerar energia"
-          },
-          "influence": {
-            "title": "Desenvolver influência"
-          },
-          "necessity": {
-            "title": "Aumentar a necessidade"
-          },
-          "productivity": {
-            "title": "Aumentar a produtividade"
-          }
-        }
-      }
+      "trendline": "Linhas de tendência"
     },
-    "august": "{dia} de agosto",
     "back-to-lifescores": "Voltar a Lifescores",
     "card": {
       "cta": {
-        "button": "Faça uma avaliação",
-        "text": "Marque-se agora"
+        "button": "Faça uma avaliação"
       },
       "history": {
         "link": "Ver Histórico"
@@ -600,29 +533,15 @@
       "time": "ÚLTIMOS 30 DIAS",
       "title": "Hábitos Diários"
     },
-    "december": "{dia} de dezembro",
     "delete": "Tem certeza de que deseja excluir este lifescore?",
-    "february": "{dia} de fevereiro",
-    "january": "{dia} de janeiro",
-    "july": "{dia} de julho",
-    "june": "{dia} de junho",
-    "march": "{dia} de março",
-    "may": "{dia} de maio",
     "monthly": {
       "time": "ÚLTIMOS 6 MESES",
       "title": "Vida inteira"
     },
-    "november": "{dia} de novembro",
-    "october": "{dia} de outubro",
     "progress-bar": "Barra de progresso para Lifescore",
     "score-button": "Botão de pontuação",
     "scores-button-group": "Grupo de botões de pontuações",
-    "september": "{dia} de setembro",
     "title": "Pontuações de vida",
-    "weekly": {
-      "time": "ÚLTIMOS 60 DIAS",
-      "title": "Revisão Semanal"
-    },
     "write-journal": "Escrever entrada no diário"
   },
   "media-comment": {
@@ -635,7 +554,6 @@
     "created-at-seconds-ago": "{0, plural, one {1 segundo atrás} other {# segundos atrás}}",
     "created-at-years-ago": "{0, plural, one {1 ano atrás} other {# anos atrás}}",
     "delete": "Excluir",
-    "deletedLabel": "Comentário excluído",
     "edit": "Editar",
     "editor-placeholder": "Adicionar um comentário público.",
     "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
@@ -813,16 +731,16 @@
     "message": "Terminar sessão..."
   },
   "social-share": {
-    "copy-link": "Copiar link",
+    "copy": "COPIAR",
+    "email": "E-mail",
+    "facebook": "Facebook",
     "facebook-logo": "Logotipo do Facebook",
     "link-copied": "Link copiado para sua prancheta!",
+    "linkedin": "LinkedIn",
     "linkedin-logo": "Logo do LinkedIn",
-    "share-on-email": "Compartilhar no e-mail",
-    "share-on-facebook": "Compartilhe no Facebook",
-    "share-on-linkedin": "Compartilhe no LinkedIn",
-    "share-on-whatsapp": "Compartilhe no Whatsapp",
-    "share-on-x": "Compartilhe no X",
+    "whatsapp": "Whatsapp",
     "whatsapp-logo": "Logotipo Whatsapp",
+    "x": "X",
     "x-logo": "Logotipo X"
   },
   "validations": {

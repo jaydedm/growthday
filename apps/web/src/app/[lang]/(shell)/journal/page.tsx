@@ -1,4 +1,9 @@
 import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { SocialShareButton } from '@/components/social-share/social-share-button';
+import { getI18nServer } from '@/i18n/server/i18n-server';
+import { PageProps } from '@/types';
+import { staticImages } from '@/utils/static-images';
+import type { Metadata } from 'next';
 import { searchJournals } from './api/search-server';
 import { JournalPrivacy } from './components/journal-privacy';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
@@ -10,8 +15,34 @@ import Stack from '@mui/material/Stack';
 import { Trans } from '@lingui/macro';
 import Typography from '@mui/material/Typography';
 
-export default async function JournalPage() {
+const { APP_URL } = process.env;
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const i18n = await getI18nServer(params.lang);
+  const title = i18n.t('journal.share.title');
+  const description = i18n.t('journal.share.description');
+  return {
+    title,
+    description,
+    metadataBase: APP_URL ? new URL(APP_URL) : null,
+    openGraph: {
+      title,
+      description,
+      images: [staticImages.socialShare.JOURNAL],
+    },
+    twitter: {
+      title,
+      description,
+      images: [staticImages.socialShare.JOURNAL],
+    },
+  };
+}
+
+export default async function JournalPage({ params }: PageProps) {
   const isSignedIn = getIsSignedInServer();
+  const i18n = await getI18nServer(params.lang);
 
   if (isSignedIn) {
     await searchJournals();
@@ -25,7 +56,13 @@ export default async function JournalPage() {
             <Typography data-testid="journal-title" variant="h5" component="h1">
               <Trans id="journal.title">Journal</Trans>
             </Typography>
-            <JournalPrivacy />
+            <Stack alignItems="center">
+              <SocialShareButton
+                title={i18n.t('journal.share.title')}
+                description={i18n.t('journal.share.description')}
+              />
+              <JournalPrivacy />
+            </Stack>
           </Stack>
           <CreateJournal />
           <JournalHistory />

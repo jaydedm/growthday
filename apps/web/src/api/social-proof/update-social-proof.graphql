@@ -1,0 +1,12 @@
+mutation UpdateSocialProof(
+  $input: UpdateSocialProofInput!
+  $condition: ModelSocialProofConditionInput
+) {
+  updateSocialProof(input: $input, condition: $condition) {
+    parentId
+    version
+    sharesCount
+    likesCount
+    commentsCount
+  }
+}

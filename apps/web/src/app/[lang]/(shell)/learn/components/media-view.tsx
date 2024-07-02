@@ -1,5 +1,7 @@
 import { AssetType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { SocialShareButton } from '@/components/social-share/social-share-button';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getFileNameFromUrl } from '@/utils/get-file-name-from-url';
 import { Trans } from '@lingui/macro';
 import Link from '@mui/material/Link';
@@ -20,12 +22,17 @@ export type MediaViewProps = {
 
 export async function MediaView({ parentEntity, entity }: MediaViewProps) {
   const resources = findEntityAssets(entity, AssetType.PDF_URL);
+  const { title, description } = generateEntityMetadata(entity);
   return (
     <PageLayout>
       <Stack spacing={2} direction="column">
-        <div>
+        <Stack alignItems="center" justifyContent="space-between">
           <BackLink href="/learn" />
-        </div>
+          <SocialShareButton
+            title={title as string}
+            description={description as string}
+          />
+        </Stack>
         {parentEntity && (
           <Typography fontWeight={500} variant="h5" component="h1">
             {parentEntity?.title}

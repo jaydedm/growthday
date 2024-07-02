@@ -1,3 +1,4 @@
+import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { RenderJournal } from './render-journal';
 import { JournalItem } from '../api/types';
 import { useDeleteJournal } from '../api/delete';
@@ -15,13 +16,14 @@ import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { useMemo } from 'react';
+import { useMemo, MouseEvent } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledTab } from './create-journal';
 import {
   usePopupState,
   bindTrigger,
   bindMenu,
+  bindDialog,
 } from 'material-ui-popup-state/hooks';
 import { UpdateJournal } from './update-journal';
 
@@ -35,11 +37,9 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   const popupState = usePopupState({
     variant: 'popover',
   });
-  const {
-    value: deleteModal,
-    setTrue: openDeleteModal,
-    setFalse: closeDeleteModal,
-  } = useBoolean();
+  const dialogState = usePopupState({
+    variant: 'dialog',
+  });
   const { value: updateMode, setValue: setUpdateMode } = useBoolean();
 
   const prompt = useMemo(
@@ -48,7 +48,7 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   );
 
   const onDelete = async () => {
-    closeDeleteModal();
+    dialogState.close();
     await deleteJournal({
       id: journal.id,
     });
@@ -59,18 +59,14 @@ export function JournalEntry({ journal }: JournalEntryProps) {
     popupState.close();
   };
 
-  const handleDeleteClick = () => {
-    openDeleteModal();
+  const handleDeleteClick = (event: MouseEvent<HTMLButtonElement>) => {
+    dialogState.open(event);
     popupState.close();
   };
 
   return (
     <>
-      <DeleteJournalDialog
-        onDelete={onDelete}
-        open={deleteModal}
-        onClose={closeDeleteModal}
-      />
+      <DeleteJournalDialog onDelete={onDelete} {...bindDialog(dialogState)} />
       <Card>
         <CardContent>
           <Stack spacing={2}>
@@ -92,7 +88,11 @@ export function JournalEntry({ journal }: JournalEntryProps) {
                     iconPosition="start"
                     label={i18n.t(prompt.title)}
                   />
-                  <Stack>
+                  <Stack alignItems="center" justifyContent="space-between">
+                    <SocialShareButton
+                      title={i18n.t('journal.share.title')}
+                      description={i18n.t('journal.share.description')}
+                    />
                     <IconButton size="small" {...bindTrigger(popupState)}>
                       <MoreHorizOutlined fontSize="small" />
                     </IconButton>
@@ -100,7 +100,11 @@ export function JournalEntry({ journal }: JournalEntryProps) {
                       <MenuItem onClick={handleUpdateClick}>
                         <Trans id="journal.action.edit">Edit</Trans>
                       </MenuItem>
-                      <MenuItem onClick={handleDeleteClick}>
+                      <MenuItem
+                        component="button"
+                        {...bindTrigger(dialogState)}
+                        onClick={handleDeleteClick}
+                      >
                         <Trans id="journal.action.delete">Delete</Trans>
                       </MenuItem>
                     </Menu>

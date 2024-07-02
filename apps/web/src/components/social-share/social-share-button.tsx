@@ -4,14 +4,13 @@ import {
   SocialShareBar,
   SocialShareBarProps,
 } from '@/components/social-share/social-share-bar';
-import { Trans } from '@lingui/macro';
 import ReplyRoundedIcon from '@mui/icons-material/ReplyRounded';
-import { ClickAwayListener, Grow, Popper } from '@mui/material';
-import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import IconButton from '@mui/material/IconButton';
 import { SxProps, Theme } from '@mui/material/styles';
 import {
-  bindPopper,
+  bindDialog,
   bindTrigger,
   usePopupState,
 } from 'material-ui-popup-state/hooks';
@@ -25,55 +24,29 @@ export function SocialShareButton({
   sx,
   ...socialShareBarProps
 }: SocialShareButtonProps) {
-  const popupState = usePopupState({
-    variant: 'popper',
+  const dialogState = usePopupState({
+    variant: 'dialog',
   });
 
   useEffect(() => {
-    if (popupState.isOpen) {
+    if (dialogState.isOpen) {
       analytics.track('Click', {
         element_id: 'social-share-button',
         type: 'BUTTON',
       });
     }
-  }, [popupState.isOpen]);
+  }, [dialogState.isOpen]);
 
   return (
     <>
-      <Button
-        size="small"
-        variant="text"
-        color="inherit"
-        sx={sx}
-        {...bindTrigger(popupState)}
-      >
+      <IconButton size="small" sx={sx} {...bindTrigger(dialogState)}>
         <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
-        <Trans id="common.share">Share</Trans>
-      </Button>
-      <Popper
-        {...bindPopper(popupState)}
-        role={undefined}
-        placement="bottom-start"
-        transition
-        disablePortal
-        sx={{ zIndex: 1000 }}
-      >
-        {({ TransitionProps, placement }) => (
-          <Grow
-            {...TransitionProps}
-            style={{
-              transformOrigin:
-                placement === 'bottom-start' ? 'left top' : 'left bottom',
-            }}
-          >
-            <Paper onClick={popupState.close} elevation={2}>
-              <ClickAwayListener onClickAway={popupState.close}>
-                <SocialShareBar {...socialShareBarProps} />
-              </ClickAwayListener>
-            </Paper>
-          </Grow>
-        )}
-      </Popper>
+      </IconButton>
+      <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>
+        <DialogContent>
+          <SocialShareBar {...socialShareBarProps} />
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

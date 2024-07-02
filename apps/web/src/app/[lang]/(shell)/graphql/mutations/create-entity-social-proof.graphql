@@ -1,7 +1,0 @@
-mutation CreateEntitySocialProof($entityId: ID!) {
-  createEntitySocialProof(input: { entityId: $entityId }) {
-    _version
-    entityId
-    likesCount
-  }
-}

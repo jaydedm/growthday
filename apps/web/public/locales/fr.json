@@ -370,6 +370,10 @@
     "privacyLink": "Comment nous protégeons vos informations",
     "privacyTitle": "100% privé",
     "searchPlaceholder": "Rechercher",
+    "share": {
+      "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance !",
+      "title": "Le meilleur journal numérique sur l'état d'esprit au monde pour une meilleure conscience de soi"
+    },
     "title": "Journal",
     "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer?",
     "update": "Mettre à jour",
@@ -417,7 +421,6 @@
     "settings": "Réglages"
   },
   "life-scores": {
-    "april": "avril {jour}",
     "assessements": {
       "all": "Tous",
       "time-filters": {
@@ -512,82 +515,12 @@
         "sleep": "Dormir",
         "spirit": "Esprit"
       },
-      "trendline": "Lignes de tendance",
-      "weekly": {
-        "next-prompt": "Suivant",
-        "prompts": {
-          "clarity": {
-            "1": "J'ai agi intentionnellement cette semaine.",
-            "2": "Je savais les sentiments que je voulais susciter cette semaine",
-            "3": "Je suis restée concentrée autant que je le voulais",
-            "4": "J'ai donné du sens à cette semaine.",
-            "5": "J'ai déterminé quelque chose que je pourrais améliorer cette semaine."
-          },
-          "courage": {
-            "1": "J'ai bien géré la peur ou les inconnues cette semaine.",
-            "2": "J'ai partagé ma vraie personnalité avec les autres cette semaine.",
-            "3": "J'ai essayé de rester confiante cette semaine.",
-            "4": "J'ai répondu rapidement et efficacement aux défis de la vie.",
-            "5": "J'ai agi malgré le travail ou les risques."
-          },
-          "energy": {
-            "1": "J'ai bien géré mon énergie cette semaine",
-            "2": "J'ai choisi d'apporter de la joie à cette semaine",
-            "3": "Je me suis rechargée tout au long de la semaine pour rester en forme",
-            "4": "Je me suis entraîné cette semaine",
-            "5": "Je me suis bien reposé cette semaine pour bien dormir"
-          },
-          "influence": {
-            "1": "J'ai été un modèle cette semaine.",
-            "2": "J'ai incité les autres à bien réfléchir cette semaine.",
-            "3": "J'ai mis quelqu'un au défi de grandir cette semaine.",
-            "4": "J'ai travaillé sur moi-même cette semaine.",
-            "5": "J'ai démontré que je prenais soin des autres cette semaine."
-          },
-          "necessity": {
-            "1": "Cette semaine, je me suis engagée émotionnellement en faveur de l'excellence.",
-            "2": "J'ai compris mon «pourquoi» cette semaine et j'ai travaillé pour y parvenir.",
-            "3": "J'ai eu à cœur de servir les autres cette semaine.",
-            "4": "J'ai respecté mes délais et j'ai terminé mes tâches cette semaine.",
-            "5": "J'ai réussi à parler de moi-même pour rester au top de ma forme."
-          },
-          "productivity": {
-            "1": "J'ai travaillé sur les choses qui comptaient le plus cette semaine.",
-            "2": "J'ai réalisé un rêve ou un objectif majeur cette semaine.",
-            "3": "J'ai bien évité les distractions cette semaine.",
-            "4": "J'ai défini des intentions avant chaque activité majeure de cette semaine.",
-            "5": "Je me suis pleinement engagée et j'ai apprécié mes efforts cette semaine."
-          }
-        },
-        "title": "Revue hebdomadaire",
-        "top-section": {
-          "clarity": {
-            "title": "Recherchez la clarté"
-          },
-          "courage": {
-            "title": "Faites preuve de courage"
-          },
-          "energy": {
-            "title": "Produire de l'énergie"
-          },
-          "influence": {
-            "title": "Développez votre influence"
-          },
-          "necessity": {
-            "title": "Soulever la nécessité"
-          },
-          "productivity": {
-            "title": "Augmentez la productivité"
-          }
-        }
-      }
+      "trendline": "Lignes de tendance"
     },
-    "august": "{jour} d'août",
     "back-to-lifescores": "Retourner à: Lifescores",
     "card": {
       "cta": {
-        "button": "Effectuez une évaluation",
-        "text": "Marquez-vous dès maintenant"
+        "button": "Effectuez une évaluation"
       },
       "history": {
         "link": "Afficher l'historique"
@@ -600,29 +533,15 @@
       "time": "30 DERNIERS JOURS",
       "title": "Habitudes quotidiennes"
     },
-    "december": "Décembre {jour}",
     "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie ?",
-    "february": "Février {jour}",
-    "january": "janvier {jour}",
-    "july": "juillet {jour}",
-    "june": "{jour} de juin",
-    "march": "{jour} de mars",
-    "may": "{jour} de mai",
     "monthly": {
       "time": "6 DERNIERS MOIS",
       "title": "Toute la vie"
     },
-    "november": "Novembre {jour}",
-    "october": "octobre {jour}",
     "progress-bar": "Barre de progression pour Lifescore",
     "score-button": "Bouton Score",
     "scores-button-group": "Groupe de boutons Scores",
-    "september": "Septembre {jour}",
     "title": "Scores de vie",
-    "weekly": {
-      "time": "60 DERNIERS JOURS",
-      "title": "Revue hebdomadaire"
-    },
     "write-journal": "Écrire une entrée de journal"
   },
   "media-comment": {
@@ -635,7 +554,6 @@
     "created-at-seconds-ago": "{0, plural, one {il y a 1 seconde} other {il y a # secondes}}",
     "created-at-years-ago": "{0, plural, one {il y a 1 an} other {il y a # ans}}",
     "delete": "Supprimer",
-    "deletedLabel": "Commentaire supprimé",
     "edit": "Modifier",
     "editor-placeholder": "Ajoutez un commentaire public.",
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
@@ -813,16 +731,16 @@
     "message": "Déconnexion..."
   },
   "social-share": {
-    "copy-link": "Copier le lien",
+    "copy": "COPIE",
+    "email": "Courrier électronique",
+    "facebook": "Facebook",
     "facebook-logo": "Logo de Facebook",
     "link-copied": "Lien copié dans votre presse-papiers !",
+    "linkedin": "LinkedIn",
     "linkedin-logo": "Logo de LinkedIn",
-    "share-on-email": "Partager par e-mail",
-    "share-on-facebook": "Partagez sur Facebook",
-    "share-on-linkedin": "Partagez sur LinkedIn",
-    "share-on-whatsapp": "Partagez sur Whatsapp",
-    "share-on-x": "Partager sur X",
+    "whatsapp": "Whatsapp",
     "whatsapp-logo": "Logo de Whatsapp",
+    "x": "X",
     "x-logo": "Logo en forme de X"
   },
   "validations": {

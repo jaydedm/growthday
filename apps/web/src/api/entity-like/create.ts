@@ -5,12 +5,12 @@ import { authStore } from '@/stores/auth-store';
 import {
   EntityLikeSelectionSetResponse,
   getUserEntityLikeQueryKey,
-} from '@/api/entityLike/read';
+} from '@/api/entity-like/read';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse,
-} from '@/api/socialProof/read';
-import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
+} from '@/api/social-proof/read';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 /**
  * Custom React hook for creating an entity like.

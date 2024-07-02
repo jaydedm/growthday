@@ -29,7 +29,7 @@
     "@aws-sdk/client-ssm": "^3.606.0",
     "@aws-sdk/credential-provider-node": "^3.600.0",
     "@opensearch-project/opensearch": "^2.10.0",
-    "aws-amplify": "6.3.8",
+    "aws-amplify": "^6.3.8",
     "aws-cdk": "^2.147.3",
     "aws-cdk-lib": "^2.147.3",
     "aws-lambda": "^1.0.7",
@@ -48,7 +48,6 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.0.3",
     "@aws-amplify/backend-cli": "^1.0.4",
-    "@aws-amplify/data-schema": "1.2.8",
     "@parcel/watcher": "^2.4.1",
     "@types/aws-lambda": "^8.10.138",
     "@types/jest": "^29.5.12",
@@ -72,7 +71,6 @@
     "@parcel/watcher-linux-x64-glibc": "^2.4.1"
   },
   "overrides": {
-    "domino": "angular/domino#8f228f8862540c6ccd14f76b5a1d9bb5458618af",
-    "@aws-amplify/data-schema": "1.2.8"
+    "domino": "angular/domino#8f228f8862540c6ccd14f76b5a1d9bb5458618af"
   }
 }

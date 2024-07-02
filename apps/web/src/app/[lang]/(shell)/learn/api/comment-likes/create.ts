@@ -7,10 +7,10 @@ import { CreateCommentLikeInput } from '@/__generated__/API';
 import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey,
-} from '@/app/[lang]/(shell)/learn/api/commentLikes/read';
+} from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
 import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { getSocialProofQueryKey } from '@/api/socialProof/read';
-import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
+import { getSocialProofQueryKey } from '@/api/social-proof/read';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 export type CreateCommentLikeMutationInput = Pick<
   CreateCommentLikeInput,

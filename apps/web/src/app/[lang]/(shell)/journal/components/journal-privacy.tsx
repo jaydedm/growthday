@@ -10,13 +10,20 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
+import {
+  bindDialog,
+  bindTrigger,
+  usePopupState,
+} from 'material-ui-popup-state/hooks';
 import Image from 'next/image';
 import { useBoolean } from 'usehooks-ts';
 
 import img from '@/assets/images/journal-privacy.webp';
 
 export function JournalPrivacy() {
-  const { value, setTrue, setFalse } = useBoolean();
+  const dialogState = usePopupState({
+    variant: 'dialog',
+  });
   const { i18n } = useLingui();
 
   const privacyTitle = i18n.t({
@@ -27,15 +34,14 @@ export function JournalPrivacy() {
   return (
     <>
       <Tooltip title={i18n.t('journal.aria.privacy-information')}>
-        <IconButton
-          onClick={setTrue} color="secondary">
+        <IconButton {...bindTrigger(dialogState)} color="secondary">
           <VerifiedUser />
         </IconButton>
       </Tooltip>
-      <Dialog open={value} onClose={setFalse}>
+      <Dialog {...bindDialog(dialogState)}>
         <IconButton
           sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}
-          onClick={setFalse}
+          onClick={dialogState.close}
         >
           <CloseOutlined />
         </IconButton>

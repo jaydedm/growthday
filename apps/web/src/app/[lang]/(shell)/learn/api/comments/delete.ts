@@ -14,9 +14,9 @@ import { authStore } from '@/stores/auth-store';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse,
-} from '@/api/socialProof/read';
+} from '@/api/social-proof/read';
 import compact from 'lodash-es/compact';
-import { useUpdateSocialProofInStore } from '@/api/socialProof/utils';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { CommentType } from '@/__generated__/API';
 
 function useRemoveCommentFromStore() {
