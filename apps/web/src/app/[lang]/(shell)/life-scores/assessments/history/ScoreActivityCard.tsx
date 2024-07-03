@@ -104,13 +104,13 @@ export function ScoreActivityCard({
     return !prev;
   });
 
-
   return (
     <Accordion
       id="lifescore-activity-card"
       onChange={toggleAccordion}
       sx={{
         borderRadius: '10px',
+        marginTop: '1rem',
         '&::before': {
           backgroundColor: 'none !important',
           opacity: '0 !important',

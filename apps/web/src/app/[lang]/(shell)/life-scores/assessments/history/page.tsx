@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, FormControl, IconButton, MenuItem, Select, SelectChangeEvent, Skeleton, Typography, useTheme } from '@mui/material';
+import { Box, FormControl, IconButton, MenuItem, Select, SelectChangeEvent, Skeleton, Stack, Typography, useTheme } from '@mui/material';
 import LifescoreHistoryGraph from './graph';
 import { Trans } from '@lingui/macro';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
@@ -20,6 +20,7 @@ import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import { pageContainerStyles } from '../../styles';
+import { Virtuoso } from 'react-virtuoso'
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
@@ -95,15 +96,18 @@ export default function LifescoreHistoryPage() {
         }}
       >
         {lifescores &&
-          lifescores
-            .toReversed()
-            .map((lifescore) => (
+          <Virtuoso
+            style={{ height: '600px', }}
+            data={lifescores.toReversed()}
+            itemContent={(_, lifescore) => (
               <ScoreActivityCard
                 key={lifescore.id}
                 lifescore={lifescore}
                 lifescoreMetrics={lifescoreMetrics}
               />
-            ))}
+            )}
+          />
+        }
         {isLoading && (
           <>
             {[...Array(5).keys()].map((key) => (

@@ -75,7 +75,7 @@ export function LifescoreCard({
     if (!lifescores) return;
 
     const mostRecentLifescore = lifescores[lifescores.length - 1];
-    const previousLifescore = mostRecentLifescore.previousLifescore;
+    const previousLifescore = mostRecentLifescore?.previousLifescore;
 
     if (!previousLifescore) return;
 
@@ -83,7 +83,7 @@ export function LifescoreCard({
       ((mostRecentLifescore.averageScorePercentage -
         previousLifescore.averageScorePercentage) /
         previousLifescore.averageScorePercentage) *
-        100
+      100
     );
 
     return (

@@ -4,7 +4,6 @@ import type { Schema } from '@/schema';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
-import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
 import { LifescoreType, Lifescores } from '../assessments/constants/labels';
 import dayjs from 'dayjs';
 
@@ -58,7 +57,7 @@ const getScoreData = async (
   const averageScore = Math.ceil(
     (data.reduce((acc, score) => acc + score.averageScorePercentage, 0) /
       MAX_SCORE) *
-      100
+    100
   );
 
   return { averageScore, scoreAmount: data.length };
@@ -102,7 +101,6 @@ export const useLifescoreHistory = (
   return useQuery({
     queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
     queryFn: async () => {
-      let data: Lifescores;
       const fromDate = dayjs()
         .startOf('day')
         .subtract(dayRangeFilter, 'day')
@@ -112,23 +110,27 @@ export const useLifescoreHistory = (
         owner: `${userId}::${userId}`,
         createdAt: { ge: fromDate },
       };
-      const opts = { sortDirection: 'ASC' as 'ASC' | 'DESC' };
+      const opts = {
+        limit: 1000,
+        sortDirection: 'ASC' as 'ASC' | 'DESC',
+        nextToken: null,
+      };
 
-      if (lifescoreType === 'daily') {
-        const res =
-          await graphqlClient.models.DailyLifescore.listDailyLifescoreByOwnerAndCreatedAt(
-            args,
-            opts
-          );
-        data = res.data as Array<DailyLifescore>;
-      } else {
-        const res =
-          await graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByOwnerAndCreatedAt(
-            args,
-            opts
-          );
-        data = res.data as Array<MonthlyLifescore>;
+      const getLifescores = lifescoreType === 'daily' ?
+        graphqlClient.models.DailyLifescore.listDailyLifescoreByOwnerAndCreatedAt :
+        graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByOwnerAndCreatedAt;
+
+      let data: Lifescores = [];
+      let nextToken: string | undefined | null;
+
+      // Grab all data at once for displaying on graph.
+      // Activity cards will be paginated on client.
+      do {
+        const res = await (getLifescores as any)(args, { ...opts, nextToken });
+        data = [...data, ...(res.data as Lifescores)];
+        nextToken = res.nextToken;
       }
+      while (nextToken);
 
       data.map((lifescore, index, lifescores) => {
         // Store a reference to previous lifescore to compute

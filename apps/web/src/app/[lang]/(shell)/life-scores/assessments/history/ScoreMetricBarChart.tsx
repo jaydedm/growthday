@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useMemo } from 'react';
-import { Box, Divider, Paper, Popper, Typography, useTheme } from '@mui/material';
+import { Box, Divider, Popper, Typography, useTheme } from '@mui/material';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { BarChart, BarItem, BarLabelProps, } from '@mui/x-charts/BarChart';
@@ -97,7 +97,7 @@ export function LifescoreMetricBarChart({
     }
 
     return null;
-  }, [lifescore, lifescoreMetrics]);
+  }, [lifescore, lifescoreMetrics, data]);
 
   const Tooltip = (props: PopperProps) => {
     if (!props.anchorEl) return null;
