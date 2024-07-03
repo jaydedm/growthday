@@ -130,12 +130,12 @@ export function LifescoreMetricBarChart({
             </Trans>
           </Typography>
           <Typography>
-            <Trans id='life-scores.history.tooltip.current-score'>
+            <Trans id='life-scores.history.tooltip.previous-score'>
               Previous: {dataPoint.unalteredPreviousScore}%
             </Trans>
           </Typography>
           <Typography>
-            <Trans id='life-scores.history.tooltip.current-score'>
+            <Trans id='life-scores.history.tooltip.percent-change'>
               Percent Change: {dataPoint.percentDifference}%
             </Trans>
           </Typography>

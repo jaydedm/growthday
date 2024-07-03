@@ -37,9 +37,9 @@
   },
   "checklist-calendar": {
     "modal": {
-      "cancel": "",
-      "confirm": "",
-      "heading": ""
+      "cancel": "Cancelar",
+      "confirm": "Hecho",
+      "heading": "Selecciona una fecha"
     }
   },
   "checklists": {
@@ -541,6 +541,13 @@
       "title": "Hábitos diarios"
     },
     "delete": "¿Estás seguro de que deseas eliminar este lifescore?",
+    "history": {
+      "tooltip": {
+        "current-score": "Actual: {0}%",
+        "percent-change": "Cambio porcentual: {0}%",
+        "previous-score": "Anterior: {0}%"
+      }
+    },
     "monthly": {
       "time": "ÚLTIMOS 6 MESES",
       "title": "Toda la vida"
@@ -749,6 +756,27 @@
     "whatsapp-logo": "Logotipo de Whatsapp",
     "x": "X",
     "x-logo": "Logotipo X"
+  },
+  "todo-item": {
+    "completed": "Todo artículo completado",
+    "placeholder": "Todo el artículo"
+  },
+  "todo-list": {
+    "add": "Agregar nuevo",
+    "loading": "Cargando todos..."
+  },
+  "todo": {
+    "completed": "Todo artículo completado",
+    "daily": "Repite todos los días",
+    "delete": "Borrar",
+    "errors": {
+      "create": "Error al crear la tarea. ¡Vuelve a intentarlo más tarde!",
+      "delete": "Error al eliminar la tarea. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar la tarea. ¡Vuelve a intentarlo más tarde!"
+    },
+    "save": "Guardar",
+    "single": "No se repite",
+    "weekly": "Repite semanalmente"
   },
   "validations": {
     "character-length": "Deben tener {length} caracteres",

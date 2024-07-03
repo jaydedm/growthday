@@ -37,9 +37,9 @@
   },
   "checklist-calendar": {
     "modal": {
-      "cancel": "",
-      "confirm": "",
-      "heading": ""
+      "cancel": "Annuler",
+      "confirm": "Terminé",
+      "heading": "Sélectionnez une date"
     }
   },
   "checklists": {
@@ -541,6 +541,13 @@
       "title": "Habitudes quotidiennes"
     },
     "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie ?",
+    "history": {
+      "tooltip": {
+        "current-score": "Actuel : {0} %",
+        "percent-change": "Variation en pourcentage : {0} %",
+        "previous-score": "Précédent : {0} %"
+      }
+    },
     "monthly": {
       "time": "6 DERNIERS MOIS",
       "title": "Toute la vie"
@@ -749,6 +756,27 @@
     "whatsapp-logo": "Logo de Whatsapp",
     "x": "X",
     "x-logo": "Logo en forme de X"
+  },
+  "todo-item": {
+    "completed": "Objet Todo terminé",
+    "placeholder": "Article Todo"
+  },
+  "todo-list": {
+    "add": "Ajouter un nouveau",
+    "loading": "Tout est en cours de chargement..."
+  },
+  "todo": {
+    "completed": "Objet Todo terminé",
+    "daily": "Répétez tous les jours",
+    "delete": "Supprimer",
+    "errors": {
+      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression de todo. Veuillez réessayer plus tard !",
+      "update": "Erreur lors de la mise à jour de todo. Veuillez réessayer plus tard !"
+    },
+    "save": "Enregistrer",
+    "single": "Ne se répète pas",
+    "weekly": "Répéter chaque semaine"
   },
   "validations": {
     "character-length": "Doit contenir {length} caractères",
