@@ -1,29 +1,46 @@
 import Foundation
 import SwiftUI
+import Amplify
 
 struct CommentListView: View {
+    var focusedField: FocusState<MediaActionsTextInputs?>.Binding
     @Environment(MediaPlayerViewState.self) private var viewState
+    @Environment(MediaPlayerModel.self) private var player
+    @State private var commentModel = CommentList()
     @State private var isShowingCommentTextField = false
     @State private var commentText = ""
-    @FocusState var isFocused: Bool
-    @State private var comments: [Int] = Array(1...3)
+    @State var name: String = "Growthday User"
     
     @ViewBuilder
-    func CommentView() -> some View {
+    func CommentView(_ comment: Comment) -> some View {
+        let commentAge = Formatters.howLongAgo(comment.createdAt)
+        
         HStack(alignment: .top) {
             Circle()
                 .frame(width: 36)
                 .padding(.trailing, 10)
             VStack(alignment: .leading) {
                 HStack(alignment: .lastTextBaseline) {
-                    Text("Chris Windings")
+                    Text(name)
                         .typography(.subHeading1)
-                    Text("3 Days Ago")
+                    Text(commentAge)
                         .typography(.caption)
                         .foregroundStyle(.textSecondary)
+                    Spacer()
+                    
+                    /// Leaving the EDIT/DELETE operation until next PR. There are some design convos to be had due to limitations with Amplify iOS models. 
+//                    Menu(content: {
+//                        Button("Delete") {
+//                            commentModel.delete(comment)
+//                        }.buttonStyle(.inline)
+//                    }) {
+//                        Image(systemName: "ellipsis")
+//                            .foregroundStyle(.textSecondary)
+//                    }
                 }
                 .padding(.bottom, 2)
-                Text("This is a test comment. I am sharing thoughts that are probably going to require multiple lines. It's a pretty good thought imo.")
+                
+                Text(comment.content)
                     .typography(.body)
                     .padding(.bottom, 8)
                 
@@ -32,6 +49,7 @@ struct CommentListView: View {
                         print("like")
                     }
                     .buttonStyle(.inline)
+                    .foregroundColor(.textSecondary)
                     Spacer()
                 }
             }
@@ -50,14 +68,7 @@ struct CommentListView: View {
                 TextField("Add a comment...", text: $commentText) {
                     isShowingCommentTextField = true
                 }
-                .focused($isFocused)
-                .onChange(of: isFocused) {
-                    if isFocused {
-                        viewState.isShowingDetails = false
-                    } else {
-                        viewState.isShowingDetails = true
-                    }
-                }
+                .focused(focusedField, equals: .comments)
             }
             .padding([.top, .bottom], 10)
             .padding([.leading, .trailing], 12)
@@ -65,10 +76,16 @@ struct CommentListView: View {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.neutral100)
                     .strokeBorder()
-                    .foregroundStyle(isFocused ? .accent : .neutral200)
+                    .foregroundStyle(focusedField.wrappedValue == .comments ? .accent : .neutral200)
             )
             
-            Button(action: { print("comment") }) {
+            Button(action: {
+                withAnimation(.snappy) {
+                    commentModel.create(content: commentText, parentId: player.currentItem?.entityId ?? "")
+                    commentText = ""
+                    focusedField.wrappedValue = .none
+                }
+            }) {
                 Image(systemName: "paperplane.fill")
                     .frame(width: 32, height: 32)
             }
@@ -80,8 +97,8 @@ struct CommentListView: View {
     
     func scrollToBottom(proxy: ScrollViewProxy) {
         withAnimation(.snappy) {
-            if let lastComment = comments.last {
-                proxy.scrollTo(lastComment, anchor: .bottom)
+            if let lastComment = commentModel.list.last {
+                proxy.scrollTo(lastComment.id, anchor: .bottom)
             }
         }
     }
@@ -92,15 +109,19 @@ struct CommentListView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(comments, id: \.self) {index in
-                            CommentView()
+                        ForEach(commentModel.list, id: \.id) { comment in
+                            CommentView(comment)
                             .padding(.bottom, 12)
-                            .id(index)
+                            .id(comment.id)
                         }
                     }
                 }
-                .onAppear { scrollToBottom(proxy: proxy)}
-                .onChange(of: comments, perform: {_ in scrollToBottom(proxy: proxy) })
+                .task {
+                    await commentModel.getCommentList(parentId: player.currentItem?.entityId)
+                    commentModel.subscribeToCommentCreateEvents(parentId: player.currentItem?.entityId)
+                    scrollToBottom(proxy: proxy)
+                }
+                .onChange(of: commentModel.list.count, perform: {_ in scrollToBottom(proxy: proxy) })
                 .scrollIndicators(.hidden)
                 .padding([.leading, .trailing], 16)
             }
@@ -108,13 +129,9 @@ struct CommentListView: View {
             /// New Comment Section
             CommentInput()
         }
-        .presentationDragIndicator(isFocused ? .visible : .hidden)
-        .presentationDetents([.height(isFocused ? 200 : viewState.detailsViewHeight), .large])
+        .presentationDragIndicator(.hidden)
+        .presentationDetents([.height(viewState.detailsViewHeight), .large])
         .interactiveDismissDisabled()
         .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
     }
-}
-
-#Preview {
-    CommentListView().environment(MediaPlayerViewState())
 }

@@ -3,7 +3,7 @@ import Amplify
 import Foundation
 
 extension SocialProof {
-  // MARK: - CodingKeys
+  // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case parentId
     case version
@@ -15,28 +15,28 @@ extension SocialProof {
     case createdAt
     case updatedAt
   }
-
+  
   public static let keys = CodingKeys.self
-  //  MARK: - ModelSchema
-
+  //  MARK: - ModelSchema 
+  
   public static let schema = defineSchema { model in
     let socialProof = SocialProof.keys
-
+    
     model.authRules = [
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
       rule(allow: .private, operations: [.create, .read, .update]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
-
+    
     model.listPluralName = "SocialProofs"
     model.syncPluralName = "SocialProofs"
-
+    
     model.attributes(
       .index(fields: ["parentId"], name: nil),
       .primaryKey(fields: [socialProof.parentId])
     )
-
+    
     model.fields(
       .field(socialProof.parentId, is: .required, ofType: .string),
       .field(socialProof.version, is: .optional, ofType: .int),
@@ -50,7 +50,7 @@ extension SocialProof {
     )
     }
     public class Path: ModelPath<SocialProof> { }
-
+    
     public static var rootPath: PropertyContainerPath? { Path() }
 }
 
@@ -66,30 +66,30 @@ extension SocialProof.IdentifierProtocol {
 }
 extension ModelPath where ModelType == SocialProof {
   public var parentId: FieldPath<String>   {
-      string("parentId")
+      string("parentId") 
     }
   public var version: FieldPath<Int>   {
-      int("version")
+      int("version") 
     }
   public var likesCount: FieldPath<Int>   {
-      int("likesCount")
+      int("likesCount") 
     }
   public var commentsCount: FieldPath<Int>   {
-      int("commentsCount")
+      int("commentsCount") 
     }
   public var sharesCount: FieldPath<Int>   {
-      int("sharesCount")
+      int("sharesCount") 
     }
   public var entityLikes: ModelPath<EntityLike>   {
-      EntityLike.Path(name: "entityLikes", isCollection: true, parent: self)
+      EntityLike.Path(name: "entityLikes", isCollection: true, parent: self) 
     }
   public var commentLikes: ModelPath<CommentLike>   {
-      CommentLike.Path(name: "commentLikes", isCollection: true, parent: self)
+      CommentLike.Path(name: "commentLikes", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
-      datetime("createdAt")
+      datetime("createdAt") 
     }
   public var updatedAt: FieldPath<Temporal.DateTime>   {
-      datetime("updatedAt")
+      datetime("updatedAt") 
     }
 }

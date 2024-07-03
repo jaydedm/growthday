@@ -5,14 +5,9 @@ struct GrowthDayApp: App {
     let authSession: AuthSessionModel
 
     init() {
-        do {
-            StatsigService.configure()
-            DatadogService.configure()
-            try AmplifyConfiguration.configure()
-        } catch {
-            print("Failed to initialize Amplify: \(error)")
-        }
-
+        StatsigService.configure()
+        DatadogService.configure()
+        try? AmplifyConfiguration.configure()
         authSession = AuthSessionModel()
     }
 

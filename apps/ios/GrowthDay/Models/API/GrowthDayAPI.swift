@@ -35,9 +35,7 @@ struct GrowthDayAPI {
             }
         }
 
-    static func createSubscription<M: Model>(_ modelType: M.Type,
-                                             type: GraphQLSubscriptionType,
-                                             includes: IncludedAssociations<M> = { _ in [] }) async -> AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<M>> {
-        return Amplify.API.subscribe(request: .subscription(of: M.self, type: type, includes: includes))
+    static func subscribe<M: Model>(request: GraphQLRequest<M>) async -> AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<M>> {
+            return Amplify.API.subscribe(request: request)
     }
 }

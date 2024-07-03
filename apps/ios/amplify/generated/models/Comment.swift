@@ -10,21 +10,21 @@ public struct Comment: Model {
   public var version: Int?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
-      get async throws {
+      get async throws { 
         try await _author.get()
-      }
+      } 
     }
   public var visibility: CommentVisibility?
   public var replies: List<Comment>?
   internal var _parent: LazyReference<Comment>
   public var parent: Comment?   {
-      get async throws {
+      get async throws { 
         try await _parent.get()
-      }
+      } 
     }
   public var createdAt: Temporal.DateTime
   public var updatedAt: Temporal.DateTime?
-
+  
   public init(id: String = UUID().uuidString,
       content: String,
       parentType: CommentParentType? = nil,

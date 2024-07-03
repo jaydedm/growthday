@@ -163,12 +163,16 @@ struct PlayerBottomControls: View {
             VStack {
                 Spacer()
                 HStack {
-                    Text(formatTime(seconds: player.currentPosition))
+                    Text(
+                        Formatters.toPlaybackTime(seconds: player.currentPosition)
+                    )
                     Text("/")
                         .foregroundStyle(.white.opacity(0.5))
                     
-                    Text(formatTime(seconds: player.currentItem?.duration ?? 1))
-                        .foregroundStyle(.white.opacity(0.5))
+                    if let duration = player.currentItem?.duration {
+                        Text(Formatters.toPlaybackTime(seconds: duration))
+                            .foregroundStyle(.white.opacity(0.5))
+                    }
                     Spacer()
                     
                     Button(action: { isShowingSettings.toggle() }) {

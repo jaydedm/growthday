@@ -77,7 +77,8 @@ struct DailyFirePlayer: View {
                     Spacer()
 
                     if let duration = player.currentItem?.duration {
-                        Text(formatTime(seconds: duration)).font(.caption)
+                        let time = Formatters.toPlaybackTime(seconds: duration)
+                        Text(time).font(.caption)
                     }
                 }.padding([.leading, .trailing], 12)
 

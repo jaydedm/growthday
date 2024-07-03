@@ -12,7 +12,7 @@ public struct SocialProof: Model {
   public var commentLikes: List<CommentLike>?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
-
+  
   public init(parentId: String,
       version: Int? = nil,
       likesCount: Int? = nil,

@@ -4,6 +4,22 @@ import SwiftUI
 struct MediaActionsTabView: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Environment(MediaPlayerModel.self) private var player
+    @FocusState private var focusedField: MediaActionsTextInputs?
+    
+    func handleFocusChange(_ value: MediaActionsTextInputs?) {
+        switch value {
+        case .comments:
+            viewState.isShowingDetails = false
+        case .notes:
+            viewState.isShowingDetails = false
+        default:
+            viewState.isShowingDetails = true
+        }
+    }
+    
+    func handleTabChange(_ value: MediaActions) {
+        focusedField = .none
+    }
     
     var body: some View {
         VStack(spacing: 0) {
@@ -12,15 +28,27 @@ struct MediaActionsTabView: View {
             TabView(selection: viewState.activeTabBinding) {
                 CourseOutlineView()
                     .tag(MediaActions.outline)
-                ChatView()
+                CommentListView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
                 NotesView()
                     .tag(MediaActions.notes)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .presentationDetents([.height(viewState.detailsViewHeight)])
-            .interactiveDismissDisabled()
             .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
+            .interactiveDismissDisabled()
+            .onChange(of: viewState.activeTab, perform: { handleTabChange($0) })
+            .onChange(of: focusedField, perform: { handleFocusChange($0) })
+        }
+    }
+    
+    @ViewBuilder
+    func NotesView() -> some View {
+        VStack {
+            if let currentItem = player.currentItem,
+               let entityId = currentItem.entityId,
+               let entityType = currentItem.entityType {
+                MediaNoteView(entityId: entityId, entityType: entityType, focusedField: $focusedField)}
         }
     }
     
@@ -47,9 +75,7 @@ struct MediaActionsTabView: View {
                                 .frame(maxWidth: .infinity)
                                 .onTapGesture {
                                     withAnimation(.snappy) {
-                                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to:nil, from:nil, for:nil)
                                         viewState.activeTab = tab
-                                        viewState.isShowingDetails = true
                                     }
                                 }
                         }
@@ -91,30 +117,12 @@ struct MediaActionsTabView: View {
     }
 }
 
-/// Begin placeholder views for Chat, and Notes
-struct ChatView: View {
-    var body: some View {
-        VStack {
-            CommentListView()
-        }
-    }
-}
-
-struct NotesView: View {
-    @Environment(MediaPlayerModel.self) private var player
-    
-    var body: some View {
-        VStack {
-            if let currentItem = player.currentItem,
-               let entityId = currentItem.entityId,
-               let entityType = currentItem.entityType {
-                MediaNoteView(entityId: entityId, entityType: entityType)}
-        }
-    }
-}
-
 enum MediaActions: String, CaseIterable {
     case outline = "Outline"
     case comments = "Comments"
     case notes = "Notes"
+}
+
+enum MediaActionsTextInputs {
+    case comments, notes
 }

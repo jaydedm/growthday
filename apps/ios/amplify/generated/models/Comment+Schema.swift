@@ -3,7 +3,7 @@ import Amplify
 import Foundation
 
 extension Comment {
-  // MARK: - CodingKeys
+  // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
     case content
@@ -17,13 +17,13 @@ extension Comment {
     case createdAt
     case updatedAt
   }
-
+  
   public static let keys = CodingKeys.self
-  //  MARK: - ModelSchema
-
+  //  MARK: - ModelSchema 
+  
   public static let schema = defineSchema { model in
     let comment = Comment.keys
-
+    
     model.authRules = [
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
@@ -31,16 +31,16 @@ extension Comment {
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
       rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
-
+    
     model.listPluralName = "Comments"
     model.syncPluralName = "Comments"
-
+    
     model.attributes(
       .index(fields: ["id"], name: nil),
       .index(fields: ["type", "parentId", "createdAt"], name: "byType"),
       .primaryKey(fields: [comment.id])
     )
-
+    
     model.fields(
       .field(comment.id, is: .required, ofType: .string),
       .field(comment.content, is: .required, ofType: .string),
@@ -56,7 +56,7 @@ extension Comment {
     )
     }
     public class Path: ModelPath<Comment> { }
-
+    
     public static var rootPath: PropertyContainerPath? { Path() }
 }
 
@@ -66,27 +66,27 @@ extension Comment: ModelIdentifiable {
 }
 extension ModelPath where ModelType == Comment {
   public var id: FieldPath<String>   {
-      string("id")
+      string("id") 
     }
   public var content: FieldPath<String>   {
-      string("content")
+      string("content") 
     }
   public var version: FieldPath<Int>   {
-      int("version")
+      int("version") 
     }
   public var author: ModelPath<UserProfile>   {
-      UserProfile.Path(name: "author", parent: self)
+      UserProfile.Path(name: "author", parent: self) 
     }
   public var replies: ModelPath<Comment>   {
-      Comment.Path(name: "replies", isCollection: true, parent: self)
+      Comment.Path(name: "replies", isCollection: true, parent: self) 
     }
   public var parent: ModelPath<Comment>   {
-      Comment.Path(name: "parent", parent: self)
+      Comment.Path(name: "parent", parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
-      datetime("createdAt")
+      datetime("createdAt") 
     }
   public var updatedAt: FieldPath<Temporal.DateTime>   {
-      datetime("updatedAt")
+      datetime("updatedAt") 
     }
 }

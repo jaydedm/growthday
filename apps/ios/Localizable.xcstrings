@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "/" : {
       "localizations" : {
         "en-GB" : {
@@ -243,9 +246,6 @@
           }
         }
       }
-    },
-    "3 Days Ago" : {
-
     },
     "6 Digit-Code" : {
       "localizations" : {
@@ -543,9 +543,6 @@
           }
         }
       }
-    },
-    "Chris Windings" : {
-
     },
     "Community" : {
       "localizations" : {
@@ -1428,6 +1425,9 @@
         }
       }
     },
+    "Like" : {
+
+    },
     "Listen to Brendon Burchard's Daily Life Coaching Audio!" : {
       "localizations" : {
         "en-GB" : {
@@ -1949,6 +1949,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -2308,13 +2309,11 @@
         }
       }
     },
-    "This is a test comment. I am sharing thoughts that are probably going to require multiple lines. It's a pretty good thought imo." : {
-
-    },
     "View All" : {
 
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

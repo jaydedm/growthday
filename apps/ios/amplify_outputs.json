@@ -213,28 +213,37 @@
               "isRequired": true,
               "attributes": []
             },
-            "likesCount": {
-              "name": "likesCount",
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "parentType": {
+              "name": "parentType",
+              "isArray": false,
+              "type": {
+                "enum": "CommentParentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": {
+                "enum": "CommentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "version": {
+              "name": "version",
               "isArray": false,
               "type": "Int",
               "isRequired": false,
               "attributes": []
-            },
-            "likes": {
-              "name": "likes",
-              "isArray": true,
-              "type": {
-                "model": "CommentLike"
-              },
-              "isRequired": false,
-              "attributes": [],
-              "isArrayNullable": true,
-              "association": {
-                "connectionType": "HAS_MANY",
-                "associatedWith": [
-                  "commentId"
-                ]
-              }
             },
             "owner": {
               "name": "owner",
@@ -258,26 +267,12 @@
                 ]
               }
             },
-            "commentVisibility": {
-              "name": "commentVisibility",
+            "visibility": {
+              "name": "visibility",
               "isArray": false,
               "type": {
                 "enum": "CommentVisibility"
               },
-              "isRequired": false,
-              "attributes": []
-            },
-            "entityId": {
-              "name": "entityId",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": false,
-              "attributes": []
-            },
-            "commentParentId": {
-              "name": "commentParentId",
-              "isArray": false,
-              "type": "ID",
               "isRequired": false,
               "attributes": []
             },
@@ -293,7 +288,7 @@
               "association": {
                 "connectionType": "HAS_MANY",
                 "associatedWith": [
-                  "commentParentId"
+                  "parentId"
                 ]
               }
             },
@@ -308,7 +303,7 @@
               "association": {
                 "connectionType": "BELONGS_TO",
                 "targetNames": [
-                  "commentParentId"
+                  "parentId"
                 ]
               }
             },
@@ -338,10 +333,19 @@
             {
               "type": "key",
               "properties": {
-                "name": "commentsByEntityIdAndCreatedAt",
-                "queryField": "listCommentByEntityIdAndCreatedAt",
                 "fields": [
-                  "entityId",
+                  "id"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "byType",
+                "queryField": "listCommentByType",
+                "fields": [
+                  "type",
+                  "parentId",
                   "createdAt"
                 ]
               }
@@ -351,7 +355,7 @@
               "properties": {
                 "name": "gsi-Comment.replies",
                 "fields": [
-                  "commentParentId"
+                  "parentId"
                 ]
               }
             },
@@ -791,128 +795,6 @@
           "primaryKeyInfo": {
             "isCustomPrimaryKey": false,
             "primaryKeyFieldName": "id",
-            "sortKeyFieldNames": []
-          }
-        },
-        "SocialProof": {
-          "name": "SocialProof",
-          "fields": {
-            "entityId": {
-              "name": "entityId",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": true,
-              "attributes": []
-            },
-            "version": {
-              "name": "version",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "likesCount": {
-              "name": "likesCount",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "likes": {
-              "name": "likes",
-              "isArray": true,
-              "type": {
-                "model": "EntityLike"
-              },
-              "isRequired": false,
-              "attributes": [],
-              "isArrayNullable": true,
-              "association": {
-                "connectionType": "HAS_MANY",
-                "associatedWith": [
-                  "entityId"
-                ]
-              }
-            },
-            "createdAt": {
-              "name": "createdAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
-            },
-            "updatedAt": {
-              "name": "updatedAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
-            }
-          },
-          "syncable": true,
-          "pluralName": "SocialProofs",
-          "attributes": [
-            {
-              "type": "model",
-              "properties": {}
-            },
-            {
-              "type": "key",
-              "properties": {
-                "fields": [
-                  "entityId"
-                ]
-              }
-            },
-            {
-              "type": "auth",
-              "properties": {
-                "rules": [
-                  {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "private",
-                    "operations": [
-                      "create",
-                      "read",
-                      "update"
-                    ]
-                  },
-                  {
-                    "groupClaim": "cognito:groups",
-                    "provider": "userPools",
-                    "allow": "groups",
-                    "groups": [
-                      "content"
-                    ],
-                    "operations": [
-                      "create",
-                      "update",
-                      "delete",
-                      "read"
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "primaryKeyInfo": {
-            "isCustomPrimaryKey": true,
-            "primaryKeyFieldName": "entityId",
             "sortKeyFieldNames": []
           }
         },
@@ -1421,132 +1303,6 @@
             "sortKeyFieldNames": []
           }
         },
-        "WeeklyLifescore": {
-          "name": "WeeklyLifescore",
-          "fields": {
-            "id": {
-              "name": "id",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": true,
-              "attributes": []
-            },
-            "clarityScore": {
-              "name": "clarityScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "energyScore": {
-              "name": "energyScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "necessityScore": {
-              "name": "necessityScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "productivityScore": {
-              "name": "productivityScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "influenceScore": {
-              "name": "influenceScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "courageScore": {
-              "name": "courageScore",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "averageScorePercentage": {
-              "name": "averageScorePercentage",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": true,
-              "attributes": []
-            },
-            "createdAt": {
-              "name": "createdAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": true,
-              "attributes": []
-            },
-            "owner": {
-              "name": "owner",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            },
-            "updatedAt": {
-              "name": "updatedAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
-            }
-          },
-          "syncable": true,
-          "pluralName": "WeeklyLifescores",
-          "attributes": [
-            {
-              "type": "model",
-              "properties": {}
-            },
-            {
-              "type": "key",
-              "properties": {
-                "name": "weeklyLifescoresByOwnerAndCreatedAt",
-                "queryField": "listWeeklyLifescoreByOwnerAndCreatedAt",
-                "fields": [
-                  "owner",
-                  "createdAt"
-                ]
-              }
-            },
-            {
-              "type": "auth",
-              "properties": {
-                "rules": [
-                  {
-                    "provider": "userPools",
-                    "ownerField": "owner",
-                    "allow": "owner",
-                    "identityClaim": "cognito:username",
-                    "operations": [
-                      "create",
-                      "update",
-                      "delete",
-                      "read"
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "primaryKeyInfo": {
-            "isCustomPrimaryKey": false,
-            "primaryKeyFieldName": "id",
-            "sortKeyFieldNames": []
-          }
-        },
         "MonthlyLifescore": {
           "name": "MonthlyLifescore",
           "fields": {
@@ -1978,8 +1734,8 @@
               "isRequired": true,
               "attributes": []
             },
-            "entity": {
-              "name": "entity",
+            "socialProof": {
+              "name": "socialProof",
               "isArray": false,
               "type": {
                 "model": "SocialProof"
@@ -2137,11 +1893,11 @@
               "isRequired": true,
               "attributes": []
             },
-            "comment": {
-              "name": "comment",
+            "socialProof": {
+              "name": "socialProof",
               "isArray": false,
               "type": {
-                "model": "Comment"
+                "model": "SocialProof"
               },
               "isRequired": false,
               "attributes": [],
@@ -2194,10 +1950,11 @@
             {
               "type": "key",
               "properties": {
-                "name": "commentLikesByCommentId",
-                "queryField": "listCommentLikeByCommentId",
+                "name": "commentLikesByCommentIdAndUserProfileId",
+                "queryField": "listCommentLikeByCommentIdAndUserProfileId",
                 "fields": [
-                  "commentId"
+                  "commentId",
+                  "userProfileId"
                 ]
               }
             },
@@ -2445,6 +2202,158 @@
             "primaryKeyFieldName": "owner",
             "sortKeyFieldNames": []
           }
+        },
+        "SocialProof": {
+          "name": "SocialProof",
+          "fields": {
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "version": {
+              "name": "version",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "likesCount": {
+              "name": "likesCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "commentsCount": {
+              "name": "commentsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "sharesCount": {
+              "name": "sharesCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityLikes": {
+              "name": "entityLikes",
+              "isArray": true,
+              "type": {
+                "model": "EntityLike"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "entityId"
+                ]
+              }
+            },
+            "commentLikes": {
+              "name": "commentLikes",
+              "isArray": true,
+              "type": {
+                "model": "CommentLike"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "commentId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "SocialProofs",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "parentId"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "create",
+                      "read",
+                      "update"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "parentId",
+            "sortKeyFieldNames": []
+          }
         }
       },
       "enums": {
@@ -2505,6 +2414,22 @@
             "WEEKLY_REVIEW",
             "MONTHLY_REVIEW",
             "CUSTOM"
+          ]
+        },
+        "CommentParentType": {
+          "name": "CommentParentType",
+          "values": [
+            "ENTITY",
+            "JOURNAL",
+            "CHECKLIST",
+            "COMMENT"
+          ]
+        },
+        "CommentType": {
+          "name": "CommentType",
+          "values": [
+            "COMMENT",
+            "REPLY"
           ]
         }
       },
@@ -3023,6 +2948,12 @@
             },
             "enableSuggestions": {
               "name": "enableSuggestions",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false
+            },
+            "enableAutocomplete": {
+              "name": "enableAutocomplete",
               "isArray": false,
               "type": "Boolean",
               "isRequired": false
