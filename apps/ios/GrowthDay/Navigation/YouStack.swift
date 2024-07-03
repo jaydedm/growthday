@@ -1,0 +1,157 @@
+import SwiftUI
+
+struct YouStack: View {
+    @Environment(AuthSessionModel.self) private var authSession
+    let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    
+    // Todo user full name will be added later
+    let name =  "John Doe"
+    
+    
+    var body: some View {
+        NavigationStack {
+            List {
+                VStack {
+                    AvatarView(name:name, size: 71)
+                    Text(name)
+                        .font(.title2)
+                        .fontWeight(.medium)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 20)
+                .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
+                .padding(.bottom, 20)
+                .background(Color(.systemGray6))
+                
+                Section {
+                    MenuItem(iconName: "my_profile", title: "My Profile") {
+                        TextView(text: "My Profile")
+                    }
+                    MenuItem(iconName: "notes", title: "Notes") {
+                        TextView(text: "Notes")
+                    }
+                    MenuItem(iconName: "checklist", title: "Checklist") {
+                        TextView(text: "Checklist")
+                    }
+                    MenuItem(iconName: "lifescore", title: "Life Scores") {
+                        TextView(text: "Life Scores")
+                    }
+                    MenuItem(iconName: "give_gift", title: "Give a Gift") {
+                        TextView(text: "Give a Gift")
+                    }
+                    MenuItem(iconName: "referral_program", title: "Referral Program") {
+                        TextView(text: "Referral Program")
+                    }
+                }
+                
+                Section(header: Text("ACCOUNT").font(.system(size: 10)).padding(.horizontal, 20)) {
+                    MenuItem(iconName: "billing_membership", title: "Billing & Membership") {
+                        TextView(text: "Billing & Membership")
+                    }
+                    MenuItem(iconName: "settings", title: "Settings") {
+                        TextView(text: "Settings")
+                    }
+                    MenuItem(iconName: "feedback", title: "Feedback") {
+                        TextView(text: "Feedback")
+                    }
+                    MenuItem(iconName: "logout", title: "Log out", action: {
+                        Task {
+                            await authSession.signOut()
+                        }
+                    }){}
+                }
+                
+                if let appVersion = appVersion{
+                    VStack {
+                        Text("Growthday version \(appVersion)")
+                            .font(.caption)
+                            .foregroundColor(Color(.systemGray))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 20)
+                    .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
+                    .padding(.bottom, 20)
+                    .background(Color(.systemGray6))
+                }
+                
+                
+            }
+            .padding(EdgeInsets(top: 0, leading: -20, bottom: 0, trailing: -20))
+            .listStyle(PlainListStyle())
+            .background(Color(.systemGray6))
+        }
+    }
+}
+struct MenuItem<Destination: View>: View {
+    let iconName: String
+    let title: String
+    let action: (() -> Void)?
+    let destination: Destination?
+    
+    init(iconName: String, title: String, action: (() -> Void)? = nil, @ViewBuilder destination: () -> Destination?) {
+        self.iconName = iconName
+        self.title = title
+        self.action = action
+        self.destination = destination()
+    }
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            if let action = action {
+                Button(action: {
+                    action()
+                }) {
+                    HStack {
+                        Image(iconName)
+                            .renderingMode(.template)
+                            .resizable()
+                            .frame(width: 24, height: 24)
+                        Text(title)
+                            .font(.system(size: 14))
+                            .fontWeight(.medium)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 20)
+                }
+                .buttonStyle(PlainButtonStyle()).padding(.vertical,2)
+            } else {
+                
+                HStack {
+                    HStack {
+                        Image(iconName)
+                            .renderingMode(.template)
+                            .resizable()
+                            .frame(width: 24, height: 24)
+                        Text(title)
+                            .font(.system(size: 14))
+                            .fontWeight(.medium)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 20)
+                    .overlay(
+                        NavigationLink(destination: destination) {
+                            EmptyView()
+                        }
+                            .opacity(0)
+                    )
+                }.padding(.vertical,2)
+                
+            }
+        }
+    }
+}
+
+struct TextView: View {
+    let text: String
+    var body: some View {
+        HStack {
+            
+        }.navigationTitle(text)
+    }
+}
+
+struct YouStack_Previews: PreviewProvider {
+    static var previews: some View {
+        YouStack()
+    }
+}

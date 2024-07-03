@@ -327,8 +327,14 @@
         }
       }
     },
+    "ACCOUNT" : {
+
+    },
     "Account Already Exists" : {
       "extractionState" : "manual"
+    },
+    "All" : {
+
     },
     "Add a comment..." : {
 
@@ -412,6 +418,9 @@
           }
         }
       }
+    },
+    "Billing & Membership" : {
+      "extractionState" : "manual"
     },
     "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world" : {
       "localizations" : {
@@ -543,6 +552,9 @@
           }
         }
       }
+    },
+    "Checklist" : {
+      "extractionState" : "manual"
     },
     "Community" : {
       "localizations" : {
@@ -984,6 +996,12 @@
         }
       }
     },
+    "Feedback" : {
+      "extractionState" : "manual"
+    },
+    "Filter" : {
+
+    },
     "Forgot Password?" : {
       "localizations" : {
         "en-GB" : {
@@ -1103,6 +1121,12 @@
           }
         }
       }
+    },
+    "Give a Gift" : {
+      "extractionState" : "manual"
+    },
+    "Growthday version %@" : {
+
     },
     "Hello, Striver!" : {
       "localizations" : {
@@ -1428,6 +1452,9 @@
     "Like" : {
 
     },
+    "Life Scores" : {
+      "extractionState" : "manual"
+    },
     "Listen to Brendon Burchard's Daily Life Coaching Audio!" : {
       "localizations" : {
         "en-GB" : {
@@ -1588,7 +1615,11 @@
         }
       }
     },
+    "Log out" : {
+      "extractionState" : "manual"
+    },
     "Menu" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1627,6 +1658,9 @@
           }
         }
       }
+    },
+    "My Profile" : {
+      "extractionState" : "manual"
     },
     "New to GrowthDay?" : {
       "localizations" : {
@@ -1708,6 +1742,15 @@
         }
       }
     },
+    "No notes written yet" : {
+
+    },
+    "No results" : {
+
+    },
+    "No search results for %@" : {
+
+    },
     "Normal" : {
       "localizations" : {
         "en-GB" : {
@@ -1747,6 +1790,9 @@
           }
         }
       }
+    },
+    "Notes" : {
+
     },
     "Notification Center" : {
       "localizations" : {
@@ -2069,6 +2115,9 @@
         }
       }
     },
+    "Referral Program" : {
+      "extractionState" : "manual"
+    },
     "Resend Code" : {
       "localizations" : {
         "en-GB" : {
@@ -2109,6 +2158,9 @@
         }
       }
     },
+    "Search" : {
+
+    },
     "Search Topics or Teachers" : {
       "localizations" : {
         "en-GB" : {
@@ -2148,6 +2200,12 @@
           }
         }
       }
+    },
+    "Settings" : {
+      "extractionState" : "manual"
+    },
+    "Show only pinned" : {
+
     },
     "Sign In" : {
       "localizations" : {
@@ -2353,6 +2411,9 @@
         }
       }
     },
+    "You" : {
+
+    },
     "Your Password Has Been Changed" : {
       "localizations" : {
         "en-GB" : {
@@ -2396,3 +2457,4 @@
   },
   "version" : "1.0"
 }
+

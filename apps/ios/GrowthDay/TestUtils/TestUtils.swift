@@ -13,7 +13,7 @@ struct Identifiers {
         static let learn = "learn-tab"
         static let search = "search-tab"
         static let community = "community-tab"
-        static let menu = "menu-tab"
+        static let you = "you-tab"
     }
     
     struct Screens {

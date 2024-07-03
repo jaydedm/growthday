@@ -34,10 +34,10 @@ struct AuthenticatedStack: View {
                             Label("Community", systemImage: "person.3")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
                         }.tag(3)
-                    MenuStack()
+                    YouStack()
                         .tabItem {
-                            Label("Menu", systemImage: "line.horizontal.3")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.menu)
+                            Label("You", systemImage: "person.circle")
+                                .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
                         }.tag(4)
                 }
                 .toolbarBackground(.neutral50, for: .tabBar)
