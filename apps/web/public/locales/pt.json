@@ -21,6 +21,8 @@
     "auto-sign-in-exception": "Falha no início de sessão automático. Por favor inicie sessão manualmente.",
     "captcha-missing-error": "Por favor preencha o CAPTCHA",
     "captcha-verification-error": "Falha na verificação do CAPTCHA. Por favor, tente novamente!",
+    "code-expired-error": "O código expirou. Solicite um novo código.",
+    "code-mismatch-error": "O código está incorreto.",
     "forbidden-error": "Acesso negado. Não tem permissão para fazer esta ação.",
     "incorrect-username-password-error": "Nome de utilizador ou palavra-passe incorrectos.",
     "internal-error-exception": "Ocorreu um erro interno. Por favor, tente novamente mais tarde.",
@@ -703,6 +705,21 @@
       "teams": "Equipes"
     },
     "sign-in-and-security": {
+      "login-info": {
+        "code-dialog-content": "Verifique {newEmail} para obter um código de verificação.",
+        "code-dialog-spam-warning": "Também é possível que o e-mail chegue na sua pasta de spam. Se você ainda estiver tendo problemas para acessar sua conta, entre em contato com <0>support@growthday.com.</0>",
+        "code-dialog-title": "Insira o código de confirmação",
+        "code-label": "Código de confirmação",
+        "email-change": {
+          "code-resent": "Código enviado!",
+          "successMessage": "E-mail atualizado!"
+        },
+        "email-dialog-title": "Insira o novo endereço de e-mail",
+        "email-label": "E-mail",
+        "password-label": "Senha",
+        "resend-code-link": "Reenviar código"
+      },
+      "login-title": "Login",
       "title": "Login e segurança",
       "user-info-form": {
         "countryLabel": "País",
@@ -808,6 +825,7 @@
   },
   "validations": {
     "character-length": "Devem ter {length} caracteres",
+    "invalid-confirmation-code": "Código de confirmação inválido",
     "invalid-email": "Deve ser um endereço de e-mail válido",
     "invalid-password": "Escolha uma palavra-passe com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
     "invalid-phone-number": "Deve ser um número de telefone válido",

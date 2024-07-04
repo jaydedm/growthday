@@ -21,6 +21,8 @@
     "auto-sign-in-exception": "Automatic sign-in failed. Please sign in manually.",
     "captcha-missing-error": "Please complete the CAPTCHA",
     "captcha-verification-error": "CAPTCHA verification failed. Please try again!",
+    "code-expired-error": "Code has expired. Please request a new code.",
+    "code-mismatch-error": "Code is incorrect.",
     "forbidden-error": "Access denied. You don't have permission to do this action.",
     "incorrect-username-password-error": "Incorrect username or password.",
     "internal-error-exception": "An internal error occurred. Please try again later.",
@@ -703,6 +705,20 @@
       "teams": "Teams"
     },
     "sign-in-and-security": {
+      "login-info": {
+        "code-dialog-content": "Check {newEmail} for a verification code. It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to <0>support@growthday.com.</0>",
+        "code-dialog-title": "Enter confirmation code",
+        "code-label": "Confirmation code",
+        "email-change": {
+          "code-resent": "Code sent!",
+          "successMessage": "Email updated!"
+        },
+        "email-dialog-title": "Enter new email address",
+        "email-label": "Email",
+        "password-label": "Password",
+        "resend-code-link": "Resend code"
+      },
+      "login-title": "Login",
       "title": "Sign In And Security",
       "user-info-form": {
         "countryLabel": "Country",
@@ -808,6 +824,7 @@
   },
   "validations": {
     "character-length": "Should be {length} characters",
+    "invalid-confirmation-code": "Invalid confirmation code",
     "invalid-email": "Should be a valid email address",
     "invalid-password": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
     "invalid-phone-number": "Should be a valid phone number",

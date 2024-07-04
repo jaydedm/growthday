@@ -21,6 +21,8 @@
     "auto-sign-in-exception": "La connexion automatique a échoué. Veuillez vous connecter manuellement.",
     "captcha-missing-error": "Veuillez compléter le CAPTCHA",
     "captcha-verification-error": "La vérification du CAPTCHA a échoué. Veuillez réessayer!",
+    "code-expired-error": "Le code a expiré. Veuillez demander un nouveau code.",
+    "code-mismatch-error": "Le code est incorrect.",
     "forbidden-error": "Accès refusé. Vous n'êtes pas autorisé à effectuer cette action.",
     "incorrect-username-password-error": "Nom d'utilisateur ou mot de passe incorrect.",
     "internal-error-exception": "Une erreur interne s'est produite. Veuillez réessayer ultérieurement.",
@@ -703,6 +705,21 @@
       "teams": "Équipes"
     },
     "sign-in-and-security": {
+      "login-info": {
+        "code-dialog-content": "Vérifiez {newEmail} pour un code de vérification.",
+        "code-dialog-spam-warning": "Il est également possible que l'e-mail arrive dans votre dossier de courrier indésirable. Si vous rencontrez toujours des problèmes pour accéder à votre compte, veuillez contacter <0>support@growthday.com.</0>",
+        "code-dialog-title": "Entrez le code de confirmation",
+        "code-label": "Code de confirmation",
+        "email-change": {
+          "code-resent": "Code envoyé !",
+          "successMessage": "E-mail mis à jour !"
+        },
+        "email-dialog-title": "Entrez une nouvelle adresse e-mail",
+        "email-label": "Courrier électronique",
+        "password-label": "Mot de passe",
+        "resend-code-link": "Renvoyer le code"
+      },
+      "login-title": "Se connecter",
       "title": "Connexion et sécurité",
       "user-info-form": {
         "countryLabel": "Pays",
@@ -808,6 +825,7 @@
   },
   "validations": {
     "character-length": "Doit contenir {length} caractères",
+    "invalid-confirmation-code": "Code de confirmation non valide",
     "invalid-email": "Doit être une adresse e-mail valide",
     "invalid-password": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez une combinaison de lettres majuscules et minuscules, de chiffres et de symboles.",
     "invalid-phone-number": "Doit être un numéro de téléphone valide",

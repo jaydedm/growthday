@@ -7,6 +7,7 @@ import Divider from '@mui/material/Divider';
 import { UserInfoForm } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/user-info-form';
 import { useGetUserAttributes } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/read';
 import { LoadingSkeleton } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/loading-skeleton';
+import { LoginInfoForm } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/login-info-form';
 
 /**
  * Page for sign in and security section of settings
@@ -31,7 +32,22 @@ export default function SignInAndSecurityPage() {
         {isLoading ? (
           <LoadingSkeleton />
         ) : (
-          <UserInfoForm attributes={userAttributes} />
+          <>
+            <UserInfoForm attributes={userAttributes} />
+            <Box mt={7}>
+              <Typography
+                data-testid="sign-in-and-security-title"
+                variant="h6"
+                component="h2"
+                mb={4}
+              >
+                <Trans id="settings.sign-in-and-security.login-title">
+                  Login
+                </Trans>
+              </Typography>
+              <LoginInfoForm attributes={userAttributes} />
+            </Box>
+          </>
         )}
       </Box>
     </Box>
