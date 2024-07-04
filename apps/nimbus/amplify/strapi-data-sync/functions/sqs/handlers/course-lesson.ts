@@ -1,26 +1,26 @@
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { toEntityImage } from "../custom-types/entity-image";
-import { SyncHandler } from "../sync-handler";
-import { AssetHandler } from "./asset";
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { toEntityImage } from '../custom-types/entity-image';
+import { SyncHandler } from '../sync-handler';
+import { AssetHandler } from './asset';
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasMany: {
           assets: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
+            modelKey: 'entityId',
+            handler: new AssetHandler()
           },
           worksheets: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
-          },
-        },
+            modelKey: 'entityId',
+            handler: new AssetHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
@@ -40,7 +40,7 @@ export class CourseLessonHandler extends SyncHandler {
     if (entry.media?.wistiaId) {
       assets.push({
         wistiaId: entry.media.wistiaId,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -48,7 +48,7 @@ export class CourseLessonHandler extends SyncHandler {
     if (entry.media?.vimeoId) {
       assets.push({
         vimeoId: entry.media.vimeoId,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -61,7 +61,7 @@ export class CourseLessonHandler extends SyncHandler {
     if (entry.media?.url && !fileExists(entry.media.url)) {
       assets.push({
         url: entry.media.url,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -83,20 +83,20 @@ export class CourseLessonHandler extends SyncHandler {
     if (entry.mp3Link && !fileExists(entry.mp3Link)) {
       assets.push({
         url: entry.mp3Link,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
     const worksheets: any[] = [...(entry.worksheets || [])].map((sheet) => ({
       ...sheet,
-      parentId: slugId,
+      parentId: slugId
     }));
 
     // Backward compatibility
     if (
       entry.worksheetContents &&
       !worksheets.some(
-        (worksheet) => worksheet.url === entry.worksheetContents.url,
+        (worksheet) => worksheet.url === entry.worksheetContents.url
       )
     ) {
       worksheets.push({ ...entry.worksheetContents, parentId: slugId });
@@ -105,12 +105,12 @@ export class CourseLessonHandler extends SyncHandler {
     const transformedEntry = {
       ...entry,
       assets,
-      worksheets,
+      worksheets
     };
 
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2),
+      JSON.stringify(transformedEntry, null, 2)
     );
     return transformedEntry;
   }
@@ -123,17 +123,17 @@ export class CourseLessonHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: "COURSE_LESSON",
-      visibility: "PUBLIC",
-      publishAt: entry.publishedAt.slice(0, 10),
+      entityType: 'COURSE_LESSON',
+      visibility: 'PUBLIC',
+      publishAt: entry.publishedAt?.slice(0, 10),
       images: [
         ...(entry.background
-          ? [toEntityImage(entry.background, "BACKGROUND")]
+          ? [toEntityImage(entry.background, 'BACKGROUND')]
           : []),
         ...(entry.media?.cover || entry.thumbnail
-          ? [toEntityImage(entry.media?.cover || entry.thumbnail, "THUMBNAIL")]
-          : []),
-      ],
+          ? [toEntityImage(entry.media?.cover || entry.thumbnail, 'THUMBNAIL')]
+          : [])
+      ]
     };
   }
 }

@@ -1,36 +1,36 @@
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { toEntityImage } from "../custom-types/entity-image";
-import { toShareContent } from "../custom-types/share-content";
-import { SyncHandler } from "../sync-handler";
-import { AssetHandler } from "./asset";
-import { TagHandler } from "./tag";
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { toEntityImage } from '../custom-types/entity-image';
+import { toShareContent } from '../custom-types/share-content';
+import { SyncHandler } from '../sync-handler';
+import { AssetHandler } from './asset';
+import { TagHandler } from './tag';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasMany: {
           assets: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
+            modelKey: 'entityId',
+            handler: new AssetHandler()
           },
           worksheetContents: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
-          },
+            modelKey: 'entityId',
+            handler: new AssetHandler()
+          }
         },
         manyToMany: {
           tags: {
-            relationName: "EntityTag",
-            modelKey: "entityId",
-            targetKey: "tagId",
-            handler: new TagHandler(),
-          },
-        },
+            relationName: 'EntityTag',
+            modelKey: 'entityId',
+            targetKey: 'tagId',
+            handler: new TagHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
@@ -50,7 +50,7 @@ export class ReplayHandler extends SyncHandler {
     if (entry.media?.wistiaId) {
       assets.push({
         wistiaId: entry.media.wistiaId,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -58,7 +58,7 @@ export class ReplayHandler extends SyncHandler {
     if (entry.media?.vimeoId) {
       assets.push({
         vimeoId: entry.media.vimeoId,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -71,7 +71,7 @@ export class ReplayHandler extends SyncHandler {
     if (entry.media?.url && !fileExists(entry.media.url)) {
       assets.push({
         url: entry.media.url,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -82,7 +82,7 @@ export class ReplayHandler extends SyncHandler {
     ) {
       assets.push({
         wistiaId: entry.wistiaId,
-        parentId: slugId,
+        parentId: slugId
       });
     }
 
@@ -91,24 +91,24 @@ export class ReplayHandler extends SyncHandler {
       entry.topic,
       entry.author,
       entry.instructor,
-      entry.authorProfile?.name,
+      entry.authorProfile?.name
     ].filter(Boolean);
 
     // make unique using Set
     const tags = [...new Set(contentTags)].map((tag) => ({
       id: tag,
-      name: tag,
+      name: tag
     }));
 
     const transformedEntry = {
       ...entry,
       assets,
-      tags,
+      tags
     };
 
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2),
+      JSON.stringify(transformedEntry, null, 2)
     );
     return transformedEntry;
   }
@@ -120,33 +120,33 @@ export class ReplayHandler extends SyncHandler {
       title: entry.name,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: "REPLAY",
-      publishAt: entry.publishedAt.slice(0, 10),
+      entityType: 'REPLAY',
+      publishAt: entry.publishedAt?.slice(0, 10),
       visibility: entry.retired
-        ? "PRIVATE"
+        ? 'PRIVATE'
         : entry.unlisted
-          ? "UNLISTED"
-          : "PUBLIC",
+          ? 'UNLISTED'
+          : 'PUBLIC',
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
       images: [
         ...(entry.background
-          ? [toEntityImage(entry.background, "BACKGROUND")]
+          ? [toEntityImage(entry.background, 'BACKGROUND')]
           : []),
         ...(entry.verticalThumbnail
-          ? [toEntityImage(entry.verticalThumbnail, "PORTRAIT")]
+          ? [toEntityImage(entry.verticalThumbnail, 'PORTRAIT')]
           : []),
         ...(entry.dashboardThumbnail
-          ? [toEntityImage(entry.dashboardThumbnail, "LANDSCAPE")]
+          ? [toEntityImage(entry.dashboardThumbnail, 'LANDSCAPE')]
           : []),
         ...(entry.thumbnail
-          ? [toEntityImage(entry.thumbnail, "THUMBNAIL")]
+          ? [toEntityImage(entry.thumbnail, 'THUMBNAIL')]
           : []),
         ...(entry.media?.cover || entry.thumbnail
-          ? [toEntityImage(entry.media?.cover || entry.thumbnail, "THUMBNAIL")]
-          : []),
-      ],
+          ? [toEntityImage(entry.media?.cover || entry.thumbnail, 'THUMBNAIL')]
+          : [])
+      ]
     };
   }
 }

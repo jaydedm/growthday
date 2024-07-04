@@ -1,32 +1,32 @@
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { toEntityImage } from "../custom-types/entity-image";
-import { toShareContent } from "../custom-types/share-content";
-import { SyncHandler } from "../sync-handler";
-import { CourseRelationshipsHandler } from "./course-relations";
-import { TagHandler } from "./tag";
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { toEntityImage } from '../custom-types/entity-image';
+import { toShareContent } from '../custom-types/share-content';
+import { SyncHandler } from '../sync-handler';
+import { CourseRelationshipsHandler } from './course-relations';
+import { TagHandler } from './tag';
 
 export class CourseHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasOne: {
           relations: {
-            modelKey: "childId",
-            handler: new CourseRelationshipsHandler(),
-          },
+            modelKey: 'childId',
+            handler: new CourseRelationshipsHandler()
+          }
         },
         manyToMany: {
           content_tags: {
-            relationName: "EntityTag",
-            modelKey: "entityId",
-            targetKey: "tagId",
-            handler: new TagHandler(),
-          },
-        },
+            relationName: 'EntityTag',
+            modelKey: 'entityId',
+            targetKey: 'tagId',
+            handler: new TagHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
@@ -40,7 +40,7 @@ export class CourseHandler extends SyncHandler {
       // This adds compatibility between a few fields that exists in deep level 4 but not deep level 3.
       // Weird issue from strapi 🤷️, content_tags and course_chapters exists in root level with deep 3 but not with deep 4.
       ...entry.course_lessons?.[0]?.course,
-      ...entry,
+      ...entry
     };
 
     const rootSlugId = this.getSlugId(course);
@@ -52,7 +52,7 @@ export class CourseHandler extends SyncHandler {
       chapters[chapter.id] = {
         rootSlugId,
         ...chapter,
-        lessons: {},
+        lessons: {}
       };
     });
 
@@ -63,12 +63,12 @@ export class CourseHandler extends SyncHandler {
           chapters[chapter.id] = {
             rootSlugId,
             ...chapter,
-            lessons: {},
+            lessons: {}
           };
         }
         chapters[chapter.id].lessons[lesson.id] = {
           rootSlugId,
-          ...lesson,
+          ...lesson
         };
       } else {
         lessons[lesson.id] = { rootSlugId, ...lesson };
@@ -83,12 +83,12 @@ export class CourseHandler extends SyncHandler {
       relations: {
         parentId: rootSlugId,
         chapters: Object.values(chapters),
-        lessons: Object.values(lessons),
-      },
+        lessons: Object.values(lessons)
+      }
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2),
+      JSON.stringify(transformedEntry, null, 2)
     );
     return transformedEntry;
   }
@@ -101,18 +101,20 @@ export class CourseHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: "COURSE",
-      visibility: "PUBLIC",
-      publishAt: entry.publishedAt.slice(0, 10),
+      entityType: 'COURSE',
+      visibility: 'PUBLIC',
+      publishAt: entry.publishedAt?.slice(0, 10),
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
       images: [
         ...(entry.background
-          ? [toEntityImage(entry.background, "BACKGROUND")]
+          ? [toEntityImage(entry.background, 'BACKGROUND')]
           : []),
-        ...(entry.banner ? [toEntityImage(entry.banner, "BANNER")] : []),
-      ],
+        ...(entry.banner?.header
+          ? [toEntityImage(entry.banner.header, 'BANNER')]
+          : [])
+      ]
     };
   }
 }

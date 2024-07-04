@@ -1,23 +1,23 @@
-import { v5 as uuidV5 } from "uuid";
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { UUID_NAMESPACE } from "../utils/uuid-namespace";
-import { SyncHandler } from "../sync-handler";
-import { CourseChapterRelationshipsHandler } from "./course-chapter-relations";
+import { v5 as uuidV5 } from 'uuid';
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { SyncHandler } from '../sync-handler';
+import { CourseChapterRelationshipsHandler } from './course-chapter-relations';
 
 export class CourseChapterHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasOne: {
           relations: {
-            modelKey: "childId",
-            handler: new CourseChapterRelationshipsHandler(),
-          },
-        },
+            modelKey: 'childId',
+            handler: new CourseChapterRelationshipsHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
@@ -32,8 +32,8 @@ export class CourseChapterHandler extends SyncHandler {
       ...entry,
       relations: {
         parentId: this.getSlugId(entry),
-        lessons: Object.values(entry.lessons),
-      },
+        lessons: Object.values(entry.lessons)
+      }
     };
   }
 
@@ -45,9 +45,9 @@ export class CourseChapterHandler extends SyncHandler {
       title: entry.name,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
-      entityType: "COURSE_CHAPTER",
-      visibility: "PUBLIC",
-      publishAt: entry.publishedAt.slice(0, 10),
+      entityType: 'COURSE_CHAPTER',
+      visibility: 'PUBLIC',
+      publishAt: entry.publishedAt?.slice(0, 10)
     };
   }
 }
