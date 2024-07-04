@@ -30,7 +30,7 @@ export class CourseLessonHandler extends SyncHandler {
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const assets: any[] = [];
+    let assets: any[] = [];
     const slugId = this.getSlugId(entry);
 
     const fileExists = (inputUrl: string) =>
@@ -80,27 +80,35 @@ export class CourseLessonHandler extends SyncHandler {
     }
 
     // Support for old mp3Link
-    if (entry.mp3Link && !fileExists(entry.mp3Link)) {
+    if (
+      entry.mp3Link &&
+      !fileExists(entry.mp3Link) &&
+      entry.mp3Link.endsWith('.mp3')
+    ) {
       assets.push({
         url: entry.mp3Link,
         parentId: slugId
       });
     }
 
-    const worksheets: any[] = [...(entry.worksheets || [])].map((sheet) => ({
-      ...sheet,
+    let worksheets: any[] = [...(entry.worksheets || [])].map((sheet) => ({
+      ...(sheet.link ? { url: sheet.link } : {}),
+      ...(sheet.file ? sheet.file : {}),
+      ...(sheet.name ? { name: sheet.name } : {}),
       parentId: slugId
     }));
 
     // Backward compatibility
     if (
-      entry.worksheetContents &&
+      entry.worksheetContents?.url &&
       !worksheets.some(
         (worksheet) => worksheet.url === entry.worksheetContents.url
       )
     ) {
       worksheets.push({ ...entry.worksheetContents, parentId: slugId });
     }
+
+    worksheets = worksheets.filter((worksheet) => worksheet.url);
 
     const transformedEntry = {
       ...entry,
