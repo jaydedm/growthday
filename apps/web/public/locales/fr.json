@@ -24,6 +24,7 @@
     "code-expired-error": "Le code a expiré. Veuillez demander un nouveau code.",
     "code-mismatch-error": "Le code est incorrect.",
     "forbidden-error": "Accès refusé. Vous n'êtes pas autorisé à effectuer cette action.",
+    "incorrect-password": "Mot de passe incorrect",
     "incorrect-username-password-error": "Nom d'utilisateur ou mot de passe incorrect.",
     "internal-error-exception": "Une erreur interne s'est produite. Veuillez réessayer ultérieurement.",
     "not-authorized-error": "Vous n'êtes pas autorisé. Veuillez vous connecter pour continuer.",
@@ -706,17 +707,28 @@
     },
     "sign-in-and-security": {
       "login-info": {
+        "code-dialog-cancel": "Annuler",
         "code-dialog-content": "Vérifiez {newEmail} pour un code de vérification.",
+        "code-dialog-continue": "Confirmer",
         "code-dialog-spam-warning": "Il est également possible que l'e-mail arrive dans votre dossier de courrier indésirable. Si vous rencontrez toujours des problèmes pour accéder à votre compte, veuillez contacter <0>support@growthday.com.</0>",
         "code-dialog-title": "Entrez le code de confirmation",
         "code-label": "Code de confirmation",
+        "confirm-password-label": "Confirmer le mot de",
         "email-change": {
           "code-resent": "Code envoyé !",
           "successMessage": "E-mail mis à jour !"
         },
+        "email-dialog-cancel": "Annuler",
+        "email-dialog-continue": "Continuer",
         "email-dialog-title": "Entrez une nouvelle adresse e-mail",
         "email-label": "Courrier électronique",
+        "new-password-label": "Nouveau mot de passe",
+        "old-password-label": "Mot de passe actuel",
+        "password-dialog-cancel": "Annuler",
+        "password-dialog-continue": "Continuer",
+        "password-dialog-title": "Changer le mot de passe",
         "password-label": "Mot de passe",
+        "password-updated": "Mot de passe mis à jour !",
         "resend-code-link": "Renvoyer le code"
       },
       "login-title": "Se connecter",

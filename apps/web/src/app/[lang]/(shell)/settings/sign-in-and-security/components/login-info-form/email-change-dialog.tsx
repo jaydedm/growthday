@@ -93,12 +93,13 @@ function EmailChangeForm({
 
   const formContext = useForm({
     defaultValues,
+    mode: 'all',
     resolver: validationResolver,
   });
 
   return (
     <>
-      <DialogTitle sx={{ m: 0, p: 2 }} id="customized-dialog-title">
+      <DialogTitle sx={{ m: 0, p: 2 }}>
         <Trans id="settings.sign-in-and-security.login-info.email-dialog-title">
           Enter new email address
         </Trans>
@@ -124,7 +125,11 @@ function EmailChangeForm({
       </DialogContent>
       <DialogActions>
         <Button variant={'text'} color={'inherit'} onClick={closeDialog}>
-          Cancel
+          <Trans
+            id={`settings.sign-in-and-security.login-info.email-dialog-cancel`}
+          >
+            Cancel
+          </Trans>
         </Button>
         <LoadingButton
           loading={formContext.formState.isSubmitting}
@@ -134,7 +139,11 @@ function EmailChangeForm({
             !formContext.formState.isValid || !formContext.formState.isDirty
           }
         >
-          Continue
+          <Trans
+            id={`settings.sign-in-and-security.login-info.email-dialog-continue`}
+          >
+            Continue
+          </Trans>
         </LoadingButton>
       </DialogActions>
     </>
@@ -237,12 +246,13 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
 
   const formContext = useForm({
     defaultValues,
+    mode: 'all',
     resolver: validationResolver,
   });
 
   return (
     <>
-      <DialogTitle sx={{ m: 0, p: 2 }} id="customized-dialog-title">
+      <DialogTitle sx={{ m: 0, p: 2 }}>
         <Trans id="settings.sign-in-and-security.login-info.code-dialog-title">
           Enter confirmation code
         </Trans>
@@ -295,17 +305,23 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
       </DialogContent>
       <DialogActions>
         <Button variant={'text'} color={'inherit'} onClick={closeDialog}>
-          Cancel
+          <Trans
+            id={`settings.sign-in-and-security.login-info.code-dialog-cancel`}
+          >
+            Cancel
+          </Trans>
         </Button>
         <LoadingButton
           loading={formContext.formState.isSubmitting}
           type="submit"
           form={codeFormId}
-          disabled={
-            !formContext.formState.isValid || !formContext.formState.isDirty
-          }
+          disabled={!formContext.formState.isValid}
         >
-          Confirm
+          <Trans
+            id={`settings.sign-in-and-security.login-info.code-dialog-continue`}
+          >
+            Confirm
+          </Trans>
         </LoadingButton>
       </DialogActions>
     </>

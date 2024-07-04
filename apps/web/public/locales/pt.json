@@ -24,6 +24,7 @@
     "code-expired-error": "O código expirou. Solicite um novo código.",
     "code-mismatch-error": "O código está incorreto.",
     "forbidden-error": "Acesso negado. Não tem permissão para fazer esta ação.",
+    "incorrect-password": "Senha incorreta",
     "incorrect-username-password-error": "Nome de utilizador ou palavra-passe incorrectos.",
     "internal-error-exception": "Ocorreu um erro interno. Por favor, tente novamente mais tarde.",
     "not-authorized-error": "Não está autorizado. Por favor, inicie sessão para continuar.",
@@ -706,17 +707,28 @@
     },
     "sign-in-and-security": {
       "login-info": {
+        "code-dialog-cancel": "Cancelar",
         "code-dialog-content": "Verifique {newEmail} para obter um código de verificação.",
+        "code-dialog-continue": "Confirme",
         "code-dialog-spam-warning": "Também é possível que o e-mail chegue na sua pasta de spam. Se você ainda estiver tendo problemas para acessar sua conta, entre em contato com <0>support@growthday.com.</0>",
         "code-dialog-title": "Insira o código de confirmação",
         "code-label": "Código de confirmação",
+        "confirm-password-label": "Confirme a senha",
         "email-change": {
           "code-resent": "Código enviado!",
           "successMessage": "E-mail atualizado!"
         },
+        "email-dialog-cancel": "Cancelar",
+        "email-dialog-continue": "Continuar",
         "email-dialog-title": "Insira o novo endereço de e-mail",
         "email-label": "E-mail",
+        "new-password-label": "Nova senha",
+        "old-password-label": "Senha atual",
+        "password-dialog-cancel": "Cancelar",
+        "password-dialog-continue": "Continuar",
+        "password-dialog-title": "Alterar senha",
         "password-label": "Senha",
+        "password-updated": "Senha atualizada!",
         "resend-code-link": "Reenviar código"
       },
       "login-title": "Login",

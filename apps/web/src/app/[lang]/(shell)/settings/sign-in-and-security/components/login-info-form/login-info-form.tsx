@@ -11,6 +11,8 @@ import {
   bindTrigger,
   usePopupState,
 } from 'material-ui-popup-state/hooks';
+import { PasswordChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/password-change-dialog';
+import { noop } from 'lodash-es';
 
 export type LoginInfoFormProps = {
   attributes: FetchUserAttributesOutput | null | undefined;
@@ -22,16 +24,24 @@ export type LoginInfoFormProps = {
  */
 export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
   const lingui = useLingui();
-  const dialogState = usePopupState({
+  const emailDialogState = usePopupState({
     variant: 'dialog',
   });
 
-  const closeDialog = () => {
-    dialogState.close();
+  const closeEmailDialog = () => {
+    emailDialogState.close();
+  };
+
+  const passwordDialogState = usePopupState({
+    variant: 'dialog',
+  });
+
+  const closePasswordDialog = () => {
+    passwordDialogState.close();
   };
 
   return (
-    <FormContainer>
+    <FormContainer onSuccess={noop}>
       <Stack direction={'column'} spacing={3}>
         <TextField
           value={attributes?.email}
@@ -45,7 +55,7 @@ export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
               <Button
                 variant={'text'}
                 size={'small'}
-                {...bindTrigger(dialogState)}
+                {...bindTrigger(emailDialogState)}
               >
                 Change
               </Button>
@@ -61,7 +71,11 @@ export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
           InputProps={{
             readOnly: true,
             endAdornment: (
-              <Button variant={'text'} size={'small'}>
+              <Button
+                variant={'text'}
+                size={'small'}
+                {...bindTrigger(passwordDialogState)}
+              >
                 Change
               </Button>
             ),
@@ -70,8 +84,12 @@ export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
       </Stack>
       <EmailChangeDialog
         currentEmail={attributes?.['email'] ?? ''}
-        closeDialog={closeDialog}
-        {...bindDialog(dialogState)}
+        closeDialog={closeEmailDialog}
+        {...bindDialog(emailDialogState)}
+      />
+      <PasswordChangeDialog
+        closeDialog={closePasswordDialog}
+        {...bindDialog(passwordDialogState)}
       />
     </FormContainer>
   );

@@ -24,6 +24,7 @@
     "code-expired-error": "El código ha caducado. Solicita un código nuevo.",
     "code-mismatch-error": "El código es incorrecto.",
     "forbidden-error": "Acceso denegado. No tienes permiso para realizar esta acción.",
+    "incorrect-password": "Contraseña incorrecta",
     "incorrect-username-password-error": "Nombre de usuario o contraseña incorrectos.",
     "internal-error-exception": "Se ha producido un error interno. Vuelva a intentarlo más tarde.",
     "not-authorized-error": "No estás autorizado. Inicie sesión para continuar.",
@@ -706,17 +707,28 @@
     },
     "sign-in-and-security": {
       "login-info": {
+        "code-dialog-cancel": "Cancelar",
         "code-dialog-content": "Busca un código de verificación en {newEmail}.",
+        "code-dialog-continue": "Confirmar",
         "code-dialog-spam-warning": "También es posible que el correo electrónico llegue a tu carpeta de correo no deseado. Si sigues teniendo problemas para acceder a tu cuenta, ponte en <0>contacto con support@growthday.com.</0>",
         "code-dialog-title": "Ingresa el código de confirmación",
         "code-label": "Código de confirmación",
+        "confirm-password-label": "Confirmar contraseña",
         "email-change": {
           "code-resent": "¡Código enviado!",
           "successMessage": "¡Correo electrónico actualizado!"
         },
+        "email-dialog-cancel": "Cancelar",
+        "email-dialog-continue": "Continuar",
         "email-dialog-title": "Ingresa una nueva dirección de correo electrónico",
         "email-label": "Correo electrónico",
+        "new-password-label": "Contraseña nueva",
+        "old-password-label": "Contraseña actual",
+        "password-dialog-cancel": "Cancelar",
+        "password-dialog-continue": "Continuar",
+        "password-dialog-title": "Cambiar contraseña",
         "password-label": "Contraseña",
+        "password-updated": "¡Contraseña actualizada!",
         "resend-code-link": "Reenviar código"
       },
       "login-title": "Iniciar sesión",

@@ -24,6 +24,7 @@
     "code-expired-error": "Code has expired. Please request a new code.",
     "code-mismatch-error": "Code is incorrect.",
     "forbidden-error": "Access denied. You don't have permission to do this action.",
+    "incorrect-password": "Incorrect password",
     "incorrect-username-password-error": "Incorrect username or password.",
     "internal-error-exception": "An internal error occurred. Please try again later.",
     "not-authorized-error": "You are not authorized. Please log in to continue.",
@@ -706,16 +707,27 @@
     },
     "sign-in-and-security": {
       "login-info": {
+        "code-dialog-cancel": "Cancel",
         "code-dialog-content": "Check {newEmail} for a verification code. It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to <0>support@growthday.com.</0>",
+        "code-dialog-continue": "Confirm",
         "code-dialog-title": "Enter confirmation code",
         "code-label": "Confirmation code",
+        "confirm-password-label": "Confirm password",
         "email-change": {
           "code-resent": "Code sent!",
           "successMessage": "Email updated!"
         },
+        "email-dialog-cancel": "Cancel",
+        "email-dialog-continue": "Continue",
         "email-dialog-title": "Enter new email address",
         "email-label": "Email",
+        "new-password-label": "New password",
+        "old-password-label": "Current password",
+        "password-dialog-cancel": "Cancel",
+        "password-dialog-continue": "Continue",
+        "password-dialog-title": "Change password",
         "password-label": "Password",
+        "password-updated": "Password updated!",
         "resend-code-link": "Resend code"
       },
       "login-title": "Login",
