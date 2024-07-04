@@ -14,7 +14,7 @@ import { TodoList } from './todo-list';
  */
 export function Checklists(): JSX.Element {
   return (
-    <Box sx={{ p: 3 }}>
+    <Box>
       {/* Header section with page heading and calendar button */}
       <Box display="flex" flexDirection="row" justifyContent="space-between">
         <PageHeading data-testid="page-heading" component="h1">
