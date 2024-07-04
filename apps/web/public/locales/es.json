@@ -690,6 +690,34 @@
     "title": "Resultados de la búsqueda"
   },
   "settings": {
+    "membership-and-billing": {
+      "title": "Membresía y facturación"
+    },
+    "menu": {
+      "give-a-gift": "Regala un regalo",
+      "membership-and-billing": "Membresía y facturación",
+      "notification-preferences": "Preferencias de notificación",
+      "privacy": "Privacidad",
+      "referral-program": "Programa de recomendación",
+      "sign-in-and-security": "Inicio de sesión y seguridad",
+      "teams": "Equipos"
+    },
+    "sign-in-and-security": {
+      "title": "Inicio de sesión y seguridad",
+      "user-info-form": {
+        "countryLabel": "País",
+        "nameLabel": "Nombre completo",
+        "namePlaceholder": "Nombre completo",
+        "phoneNumberLabel": "número de teléfono",
+        "phoneNumberPlaceholder": "número de teléfono",
+        "stateLabel": "Estado",
+        "submitButton": "Guardar",
+        "successMessage": "¡Usuario actualizado!",
+        "timezoneLabel": "Zona horaria",
+        "zipcodeLabel": "ZIP/código postal",
+        "zipcodePlaceholder": "ZIP/código postal"
+      }
+    },
     "title": "Ajustes"
   },
   "setup": {
@@ -783,6 +811,7 @@
     "invalid-email": "Debe ser una dirección de correo electrónico válida",
     "invalid-password": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
     "invalid-phone-number": "Debe ser un número de teléfono válido",
+    "invalid-zipcode": "Código postal no válido",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
   },

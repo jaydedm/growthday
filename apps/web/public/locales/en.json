@@ -690,6 +690,34 @@
     "title": "Search Results"
   },
   "settings": {
+    "membership-and-billing": {
+      "title": "Membership and Billing"
+    },
+    "menu": {
+      "give-a-gift": "Give a Gift",
+      "membership-and-billing": "Membership and billing",
+      "notification-preferences": "Notification preferences",
+      "privacy": "Privacy",
+      "referral-program": "Referral program",
+      "sign-in-and-security": "Sign in & security",
+      "teams": "Teams"
+    },
+    "sign-in-and-security": {
+      "title": "Sign In And Security",
+      "user-info-form": {
+        "countryLabel": "Country",
+        "nameLabel": "Full name",
+        "namePlaceholder": "Full name",
+        "phoneNumberLabel": "Phone number",
+        "phoneNumberPlaceholder": "Phone number",
+        "stateLabel": "State",
+        "submitButton": "Save",
+        "successMessage": "User updated!",
+        "timezoneLabel": "Timezone",
+        "zipcodeLabel": "ZIP/postcode",
+        "zipcodePlaceholder": "ZIP/postcode"
+      }
+    },
     "title": "Settings"
   },
   "setup": {
@@ -783,6 +811,7 @@
     "invalid-email": "Should be a valid email address",
     "invalid-password": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
     "invalid-phone-number": "Should be a valid phone number",
+    "invalid-zipcode": "Invalid zipcode",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
   },

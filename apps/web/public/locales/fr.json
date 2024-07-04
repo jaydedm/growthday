@@ -690,6 +690,34 @@
     "title": "Résultats de recherche"
   },
   "settings": {
+    "membership-and-billing": {
+      "title": "Adhésion et facturation"
+    },
+    "menu": {
+      "give-a-gift": "Offrez un cadeau",
+      "membership-and-billing": "Adhésion et facturation",
+      "notification-preferences": "Préférences de notification",
+      "privacy": "Confidentialité",
+      "referral-program": "Programme de référence",
+      "sign-in-and-security": "Connexion et sécurité",
+      "teams": "Équipes"
+    },
+    "sign-in-and-security": {
+      "title": "Connexion et sécurité",
+      "user-info-form": {
+        "countryLabel": "Pays",
+        "nameLabel": "Nom complet",
+        "namePlaceholder": "Nom complet",
+        "phoneNumberLabel": "Numéro de téléphone",
+        "phoneNumberPlaceholder": "Numéro de téléphone",
+        "stateLabel": "État",
+        "submitButton": "Enregistrer",
+        "successMessage": "Utilisateur mis à jour !",
+        "timezoneLabel": "Fuseau horaire",
+        "zipcodeLabel": "ZIP/code postal",
+        "zipcodePlaceholder": "ZIP/code postal"
+      }
+    },
     "title": "Réglages"
   },
   "setup": {
@@ -783,6 +811,7 @@
     "invalid-email": "Doit être une adresse e-mail valide",
     "invalid-password": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez une combinaison de lettres majuscules et minuscules, de chiffres et de symboles.",
     "invalid-phone-number": "Doit être un numéro de téléphone valide",
+    "invalid-zipcode": "Code postal non valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
   },

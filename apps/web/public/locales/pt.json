@@ -690,6 +690,34 @@
     "title": "Resultados da Pesquisa"
   },
   "settings": {
+    "membership-and-billing": {
+      "title": "Associação e cobrança"
+    },
+    "menu": {
+      "give-a-gift": "Dê um presente",
+      "membership-and-billing": "Associação e cobrança",
+      "notification-preferences": "Preferências de notificação",
+      "privacy": "Privacidade",
+      "referral-program": "Programa de referência",
+      "sign-in-and-security": "Login e segurança",
+      "teams": "Equipes"
+    },
+    "sign-in-and-security": {
+      "title": "Login e segurança",
+      "user-info-form": {
+        "countryLabel": "País",
+        "nameLabel": "Nome completo",
+        "namePlaceholder": "Nome completo",
+        "phoneNumberLabel": "Número de telefone",
+        "phoneNumberPlaceholder": "Número de telefone",
+        "stateLabel": "Estado",
+        "submitButton": "Salvar",
+        "successMessage": "Usuário atualizado!",
+        "timezoneLabel": "Fuso horário",
+        "zipcodeLabel": "CEP/Código postal",
+        "zipcodePlaceholder": "CEP/Código postal"
+      }
+    },
     "title": "Definições"
   },
   "setup": {
@@ -783,6 +811,7 @@
     "invalid-email": "Deve ser um endereço de e-mail válido",
     "invalid-password": "Escolha uma palavra-passe com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
     "invalid-phone-number": "Deve ser um número de telefone válido",
+    "invalid-zipcode": "CEP inválido",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
   },
