@@ -189,6 +189,72 @@
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
   },
   "feedback": {
+    "bug": {
+      "attachFile": "Adjuntar archivo",
+      "captureScreenshot": "Captura de pantalla",
+      "checklists": "Listas de verificación",
+      "community": "Comunidad",
+      "form": {
+        "locationLabel": "Ubicación de la emisión",
+        "locationPlaceholder": "Por favor, selecciona",
+        "messageLabel": "Describe tu problema",
+        "titleLabel": "Ponle un título a tu número"
+      },
+      "homepage": "Página principal",
+      "journal": "diario",
+      "learn": "Aprenda",
+      "lifeScores": "Puntuaciones de vida",
+      "notes": "Notas",
+      "notifications": "Notificaciones",
+      "otherIssue": "Otro asunto",
+      "profile": "Perfil",
+      "removeFile": "Eliminar archivo",
+      "removeScreenshot": "Eliminar captura de pantalla",
+      "submit": "Enviar",
+      "tabSubtitle": "Comparte lo que pasó",
+      "tabTitle": "¿Encontró un problema con el producto?",
+      "tabTitleResponsive": "¿Problema con el producto?",
+      "title": "Reportar error"
+    },
+    "feedback": {
+      "attachFile": "Adjuntar archivo",
+      "captureScreenshot": "Captura de pantalla",
+      "form": {
+        "featureSuggestion": "Sugerencia de funciones",
+        "generalFeedback": "Comentarios generales",
+        "messageLabel": "¿Por qué es importante para ti esta función?",
+        "titleLabel": "Pon un título a tus comentarios",
+        "typeLabel": "Tipo de comentario",
+        "typePlaceholder": "Por favor, selecciona"
+      },
+      "removeFile": "Eliminar archivo",
+      "removeScreenshot": "Eliminar captura de pantalla",
+      "submit": "Enviar",
+      "tabSubtitle": "Ayúdenos a mejorar GrowthDay",
+      "tabTitle": "Retroalimentación",
+      "title": "Gracias por los comentarios"
+    },
+    "message": {
+      "bug": "¡El error notificado se envió correctamente!",
+      "feedback": "¡El comentario se envió correctamente!",
+      "support": "¡La solicitud de soporte se envió correctamente!"
+    },
+    "support": {
+      "form": {
+        "generalQuestion": "Pregunta general",
+        "membershipQuestion": "Pregunta sobre membresía/facturación",
+        "messageLabel": "¿Cómo podemos ayudarte?",
+        "subjectLabel": "Sujeto",
+        "topicLabel": "Seleccione un tema",
+        "topicPlaceholder": "Por favor, selecciona"
+      },
+      "helpText": "O envíenos un correo electrónico a: <0>support@growthday.com</0>",
+      "subTitle": "¿Tienes alguna pregunta sobre tu cuenta o quieres compartir una historia de éxito?",
+      "submit": "Enviar",
+      "tabSubtitle": "Envíanos un mensaje",
+      "tabTitle": "Obtenga soporte",
+      "title": "¿Necesitas ayuda?"
+    },
     "title": "Retroalimentación"
   },
   "forgot-password": {
@@ -710,7 +776,7 @@
         "code-dialog-cancel": "Cancelar",
         "code-dialog-content": "Busca un código de verificación en {newEmail}.",
         "code-dialog-continue": "Confirmar",
-        "code-dialog-spam-warning": "También es posible que el correo electrónico llegue a tu carpeta de correo no deseado. Si sigues teniendo problemas para acceder a tu cuenta, ponte en <0>contacto con support@growthday.com.</0>",
+        "code-dialog-spam-warning": "También es posible que el correo electrónico llegue a tu carpeta de correo no deseado. Si sigues teniendo problemas para acceder a tu cuenta, ponte en contacto con <0>support@growthday.com.</0>",
         "code-dialog-title": "Ingresa el código de confirmación",
         "code-label": "Código de confirmación",
         "confirm-password-label": "Confirmar contraseña",

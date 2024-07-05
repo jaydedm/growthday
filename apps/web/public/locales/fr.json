@@ -47,7 +47,7 @@
   },
   "checklists": {
     "meta": {
-      "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel ! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie !",
+      "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie!",
       "title": "Listes de contrôle | Growthday Personal Development"
     },
     "page-heading": "Listes de contrôle"
@@ -178,17 +178,83 @@
       "undo": "Annuler {{shortcut}}"
     },
     "uploadImage": {
-      "addViaUrlInstructions": "Ou ajoutez une image à partir d'une URL :",
-      "alt": "Alt :",
+      "addViaUrlInstructions": "Ou ajoutez une image à partir d'une URL:",
+      "alt": "Alt:",
       "autoCompletePlaceholder": "Sélectionnez ou collez une image src",
-      "title": "Titre :",
-      "uploadInstructions": "Téléchargez une image depuis votre appareil :"
+      "title": "Titre:",
+      "uploadInstructions": "Téléchargez une image depuis votre appareil:"
     }
   },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
   },
   "feedback": {
+    "bug": {
+      "attachFile": "Joindre un fichier",
+      "captureScreenshot": "Capture d'écran",
+      "checklists": "Listes de contrôle",
+      "community": "Communauté",
+      "form": {
+        "locationLabel": "Lieu du problème",
+        "locationPlaceholder": "Veuillez sélectionner",
+        "messageLabel": "Décrivez votre problème",
+        "titleLabel": "Donnez un titre à votre numéro"
+      },
+      "homepage": "Page d'accueil",
+      "journal": "Journal",
+      "learn": "Apprenez",
+      "lifeScores": "Scores de vie",
+      "notes": "Remarques",
+      "notifications": "Notifications",
+      "otherIssue": "Autre problème",
+      "profile": "Profil",
+      "removeFile": "Supprimer le fichier",
+      "removeScreenshot": "Supprimer la capture d'écran",
+      "submit": "Envoyer",
+      "tabSubtitle": "Partagez ce qui s'est passé",
+      "tabTitle": "Vous avez rencontré un problème avec un produit?",
+      "tabTitleResponsive": "Un problème avec le produit?",
+      "title": "Signaler un bogue"
+    },
+    "feedback": {
+      "attachFile": "Joindre un fichier",
+      "captureScreenshot": "Capture d'écran",
+      "form": {
+        "featureSuggestion": "Suggestion de fonctionnalité",
+        "generalFeedback": "Feedback général",
+        "messageLabel": "Pourquoi cette fonctionnalité est-elle importante pour vous?",
+        "titleLabel": "Donnez un titre à vos commentaires",
+        "typeLabel": "Type de feedback",
+        "typePlaceholder": "Veuillez sélectionner"
+      },
+      "removeFile": "Supprimer le fichier",
+      "removeScreenshot": "Supprimer la capture d'écran",
+      "submit": "Envoyer",
+      "tabSubtitle": "Aidez-nous à améliorer GrowthDay",
+      "tabTitle": "Feedback",
+      "title": "Merci pour vos commentaires"
+    },
+    "message": {
+      "bug": "Le bogue signalé a été envoyé avec succès!",
+      "feedback": "Feedback envoyé avec succès!",
+      "support": "Demande d'assistance envoyée avec succès!"
+    },
+    "support": {
+      "form": {
+        "generalQuestion": "Question générale",
+        "membershipQuestion": "Question d'adhésion/de facturation",
+        "messageLabel": "Comment pouvons-nous vous aider?",
+        "subjectLabel": "Sujet",
+        "topicLabel": "Sélectionnez un sujet",
+        "topicPlaceholder": "Veuillez sélectionner"
+      },
+      "helpText": "Ou envoyez-nous un e-mail à l'adresse suivante: <0>support@growthday.com</0>",
+      "subTitle": "Vous avez une question concernant votre compte ou souhaitez partager une histoire de réussite?",
+      "submit": "Envoyer",
+      "tabSubtitle": "Envoyez-nous un message",
+      "tabTitle": "Obtenir de l'aide",
+      "title": "Vous avez besoin d'aide?"
+    },
     "title": "Feedback"
   },
   "forgot-password": {
@@ -381,7 +447,7 @@
     "privacyTitle": "100% privé",
     "searchPlaceholder": "Rechercher",
     "share": {
-      "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance !",
+      "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance!",
       "title": "Le meilleur journal numérique sur l'état d'esprit au monde pour une meilleure conscience de soi"
     },
     "title": "Journal",
@@ -543,12 +609,12 @@
       "time": "30 DERNIERS JOURS",
       "title": "Habitudes quotidiennes"
     },
-    "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie ?",
+    "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie?",
     "history": {
       "tooltip": {
-        "current-score": "Actuel : {0} %",
-        "percent-change": "Variation en pourcentage : {0} %",
-        "previous-score": "Précédent : {0} %"
+        "current-score": "Actuel: {0}%",
+        "percent-change": "Variation en pourcentage: {0}%",
+        "previous-score": "Précédent: {0}%"
       }
     },
     "monthly": {
@@ -715,8 +781,8 @@
         "code-label": "Code de confirmation",
         "confirm-password-label": "Confirmer le mot de",
         "email-change": {
-          "code-resent": "Code envoyé !",
-          "successMessage": "E-mail mis à jour !"
+          "code-resent": "Code envoyé!",
+          "successMessage": "E-mail mis à jour!"
         },
         "email-dialog-cancel": "Annuler",
         "email-dialog-continue": "Continuer",
@@ -728,7 +794,7 @@
         "password-dialog-continue": "Continuer",
         "password-dialog-title": "Changer le mot de passe",
         "password-label": "Mot de passe",
-        "password-updated": "Mot de passe mis à jour !",
+        "password-updated": "Mot de passe mis à jour!",
         "resend-code-link": "Renvoyer le code"
       },
       "login-title": "Se connecter",
@@ -741,7 +807,7 @@
         "phoneNumberPlaceholder": "Numéro de téléphone",
         "stateLabel": "État",
         "submitButton": "Enregistrer",
-        "successMessage": "Utilisateur mis à jour !",
+        "successMessage": "Utilisateur mis à jour!",
         "timezoneLabel": "Fuseau horaire",
         "zipcodeLabel": "ZIP/code postal",
         "zipcodePlaceholder": "ZIP/code postal"
@@ -806,7 +872,7 @@
     "email": "Courrier électronique",
     "facebook": "Facebook",
     "facebook-logo": "Logo de Facebook",
-    "link-copied": "Lien copié dans votre presse-papiers !",
+    "link-copied": "Lien copié dans votre presse-papiers!",
     "linkedin": "LinkedIn",
     "linkedin-logo": "Logo de LinkedIn",
     "whatsapp": "Whatsapp",
@@ -827,9 +893,9 @@
     "daily": "Répétez tous les jours",
     "delete": "Supprimer",
     "errors": {
-      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression de todo. Veuillez réessayer plus tard !",
-      "update": "Erreur lors de la mise à jour de todo. Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression de todo. Veuillez réessayer plus tard!",
+      "update": "Erreur lors de la mise à jour de todo. Veuillez réessayer plus tard!"
     },
     "save": "Enregistrer",
     "single": "Ne se répète pas",

@@ -43,7 +43,7 @@ export const playerStore = createStore('player')<PlayerStore>(
         : undefined;
     },
   }))
-  .extendActions((_, get, api) => ({
+  .extendActions((set, get, api) => ({
     initPlayer: (
       entityId: string,
       props: VidstackPlayerProps,
@@ -69,5 +69,9 @@ export const playerStore = createStore('player')<PlayerStore>(
         playerInstancesMap[entityId].props = props;
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       }
+    },
+    reset: () => {
+      set.miniPlayerEntityId(undefined);
+      set.playerInstancesMap({});
     },
   }));

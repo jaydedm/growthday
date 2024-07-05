@@ -189,6 +189,72 @@
     "something-went-wrong": "Something went wrong! Please try again."
   },
   "feedback": {
+    "bug": {
+      "attachFile": "Attach File",
+      "captureScreenshot": "Capture Screenshot",
+      "checklists": "Checklists",
+      "community": "Community",
+      "form": {
+        "locationLabel": "Location of issue",
+        "locationPlaceholder": "Please select",
+        "messageLabel": "Describe your issue",
+        "titleLabel": "Give your issue a title"
+      },
+      "homepage": "Homepage",
+      "journal": "Journal",
+      "learn": "Learn",
+      "lifeScores": "Life Scores",
+      "notes": "Notes",
+      "notifications": "Notifications",
+      "otherIssue": "Other issue",
+      "profile": "Profile",
+      "removeFile": "Remove File",
+      "removeScreenshot": "Remove Screenshot",
+      "submit": "Send",
+      "tabSubtitle": "Share what happened",
+      "tabTitle": "Found a product issue?",
+      "tabTitleResponsive": "Product issue?",
+      "title": "Report Bug"
+    },
+    "feedback": {
+      "attachFile": "Attach File",
+      "captureScreenshot": "Capture Screenshot",
+      "form": {
+        "featureSuggestion": "Feature suggestion",
+        "generalFeedback": "General feedback",
+        "messageLabel": "Why is this feature important to you?",
+        "titleLabel": "Give your feedback a title",
+        "typeLabel": "Type of feedback",
+        "typePlaceholder": "Please select"
+      },
+      "removeFile": "Remove File",
+      "removeScreenshot": "Remove Screenshot",
+      "submit": "Send",
+      "tabSubtitle": "Help us improve GrowthDay",
+      "tabTitle": "Feedback",
+      "title": "Thanks for the feedback"
+    },
+    "message": {
+      "bug": "Bug reported sent successfully!",
+      "feedback": "Feedback sent successfully!",
+      "support": "Support request sent successfully!"
+    },
+    "support": {
+      "form": {
+        "generalQuestion": "General Question",
+        "membershipQuestion": "Membership/billing question",
+        "messageLabel": "How can we help you?",
+        "subjectLabel": "Subject",
+        "topicLabel": "Select Topic",
+        "topicPlaceholder": "Please select"
+      },
+      "helpText": "Or email us at: <0>support@growthday.com</0>",
+      "subTitle": "Have a question about your account or want to share a success story?",
+      "submit": "Send",
+      "tabSubtitle": "Send us a message",
+      "tabTitle": "Get Support",
+      "title": "Need help?"
+    },
     "title": "Feedback"
   },
   "forgot-password": {

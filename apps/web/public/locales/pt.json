@@ -189,6 +189,72 @@
     "something-went-wrong": "Algo correu mal! Por favor, tente novamente."
   },
   "feedback": {
+    "bug": {
+      "attachFile": "Anexar arquivo",
+      "captureScreenshot": "Capturar captura de tela",
+      "checklists": "Listas de verificação",
+      "community": "Comunidade",
+      "form": {
+        "locationLabel": "Local do problema",
+        "locationPlaceholder": "Por favor, selecione",
+        "messageLabel": "Descreva seu problema",
+        "titleLabel": "Dê um título à sua edição"
+      },
+      "homepage": "Página inicial",
+      "journal": "Diário",
+      "learn": "Aprenda",
+      "lifeScores": "Pontuações de vida",
+      "notes": "Notas",
+      "notifications": "Notificações",
+      "otherIssue": "Outro problema",
+      "profile": "Perfil",
+      "removeFile": "Remover arquivo",
+      "removeScreenshot": "Remover captura de tela",
+      "submit": "Enviar",
+      "tabSubtitle": "Compartilhe o que aconteceu",
+      "tabTitle": "Encontrou um problema com o produto?",
+      "tabTitleResponsive": "Problema com o produto?",
+      "title": "Reportar bug"
+    },
+    "feedback": {
+      "attachFile": "Anexar arquivo",
+      "captureScreenshot": "Capturar captura de tela",
+      "form": {
+        "featureSuggestion": "Sugestão de recurso",
+        "generalFeedback": "Feedback geral",
+        "messageLabel": "Por que esse recurso é importante para você?",
+        "titleLabel": "Dê um título ao seu feedback",
+        "typeLabel": "Tipo de feedback",
+        "typePlaceholder": "Por favor, selecione"
+      },
+      "removeFile": "Remover arquivo",
+      "removeScreenshot": "Remover captura de tela",
+      "submit": "Enviar",
+      "tabSubtitle": "Ajude-nos a melhorar o GrowthDay",
+      "tabTitle": "Feedback",
+      "title": "Obrigado pelo feedback"
+    },
+    "message": {
+      "bug": "Bug reportado enviado com sucesso!",
+      "feedback": "Feedback enviado com sucesso!",
+      "support": "Solicitação de suporte enviada com sucesso!"
+    },
+    "support": {
+      "form": {
+        "generalQuestion": "Pergunta geral",
+        "membershipQuestion": "Pergunta sobre associação/cobrança",
+        "messageLabel": "Como podemos ajudar você?",
+        "subjectLabel": "Assunto",
+        "topicLabel": "Selecione o tópico",
+        "topicPlaceholder": "Por favor, selecione"
+      },
+      "helpText": "Ou envie um e-mail para: <0>support@growthday.com</0>",
+      "subTitle": "Tem alguma pergunta sobre sua conta ou quer compartilhar uma história de sucesso?",
+      "submit": "Enviar",
+      "tabSubtitle": "Envie-nos uma mensagem",
+      "tabTitle": "Obtenha suporte",
+      "title": "Precisa de ajuda?"
+    },
     "title": "Feedback"
   },
   "forgot-password": {
