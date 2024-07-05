@@ -92,11 +92,11 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.0.3",
     "@aws-amplify/backend-cli": "^1.0.4",
-    "@aws-amplify/cli-extensibility-helper": "^3.0.30",
+    "@aws-amplify/cli-extensibility-helper": "^3.0.33",
     "@aws-sdk/client-translate": "^3.588.0",
     "@aws-sdk/credential-providers": "^3.588.0",
     "@graphql-tools/jest-transform": "^2.0.0",
-    "@lhci/cli": "^0.13.0",
+    "@lhci/cli": "^0.14.0",
     "@lingui/cli": "^4.11.1",
     "@lingui/loader": "^4.11.1",
     "@lingui/macro": "^4.11.1",
