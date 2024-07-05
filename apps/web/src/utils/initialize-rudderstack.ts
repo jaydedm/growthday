@@ -39,3 +39,34 @@ export function InitializeRudderstack() {
   // above will run client-side
   return null;
 }
+
+export const RudderStackScript = `
+    analytics = window.analytics = [];
+    var methods = [
+      'load',
+      'page',
+      'track',
+      'identify',
+      'alias',
+      'group',
+      'ready',
+      'reset',
+      'getAnonymousId',
+      'setAnonymousId',
+      'getUserId',
+      'getUserTraits',
+      'getGroupId',
+      'getGroupTraits',
+      'startSession',
+      'endSession',
+      'getSessionId',
+    ];
+    for (var i = 0; i < methods.length; i++) {
+      var method = methods[i];
+      analytics[method] = (function (methodName) {
+        return function () {
+          analytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
+        };
+      })(method);
+    }
+`;

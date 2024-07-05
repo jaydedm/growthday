@@ -8,22 +8,33 @@ import { I18nSetupData } from '@/i18n/types';
 import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
-import { InitializeDataDog } from '@/utils/initialize-datadog';
 import { InitializeDayjs } from '@/utils/initialize-dayjs';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getInitColorSchemeScript } from '@mui/material/styles';
 import { Amplify } from 'aws-amplify';
 import { Session } from 'next-auth';
+import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { theme } from '@/utils/theme';
 import AppSnackbar from '@/components/app-snackbar';
-import { InitializeRudderstack } from '@/utils/initialize-rudderstack';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
 import { WebVitals } from '@/components/web-vitals';
 import '@/utils/initialize-dayjs';
+
+const FeedbackProvider = dynamic(() =>
+  import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider)
+);
+const InitializeDataDog = dynamic(() =>
+  import('@/utils/initialize-datadog').then((mod) => mod.InitializeDataDog)
+);
+const InitializeRudderstack = dynamic(() =>
+  import('@/utils/initialize-rudderstack').then(
+    (mod) => mod.InitializeRudderstack
+  )
+);
 
 Amplify.configure(outputs, { ssr: true });
 
@@ -77,6 +88,7 @@ export function Providers({
               {children}
               <PlayerProvider />
               <AppSnackbar />
+              <FeedbackProvider />
             </CssVarsProvider>
           </QueryClientProvider>
         </AppRouterCacheProvider>

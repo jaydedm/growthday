@@ -6,6 +6,7 @@ import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { LayoutProps } from '@/types';
 import { InitializeDayjs, setupDayjsLocale } from '@/utils/initialize-dayjs';
+import { RudderStackScript } from '@/utils/initialize-rudderstack';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
@@ -70,38 +71,7 @@ export default async function RootLayout({
       data-mui-color-scheme={colorMode}
     >
       <head>
-        <Script id="bufferEvents">
-          {`
-            analytics = window.analytics = [];
-            var methods = [
-              'load',
-              'page',
-              'track',
-              'identify',
-              'alias',
-              'group',
-              'ready',
-              'reset',
-              'getAnonymousId',
-              'setAnonymousId',
-              'getUserId',
-              'getUserTraits',
-              'getGroupId',
-              'getGroupTraits',
-              'startSession',
-              'endSession',
-              'getSessionId',
-            ];
-            for (var i = 0; i < methods.length; i++) {
-              var method = methods[i];
-              analytics[method] = (function (methodName) {
-                return function () {
-                  analytics.push([methodName].concat(Array.prototype.slice.call(arguments)));
-                };
-              })(method);
-            }
-        `}
-        </Script>
+        <Script id="rudderstack-setup">{RudderStackScript}</Script>
       </head>
       <body className={inter.className}>
         <Providers

@@ -5,16 +5,18 @@ export type ColorMode = 'light' | 'dark';
 
 export type AppStore = {
   colorModeState: ColorMode;
+  feedbackOpen: boolean;
 };
 
 /**
- * Defines `appStore` for managing the color mode (light or dark) across the application.
+ * Defines `appStore` for managing the color mode (light or dark), feedback state across the application.
  * This store utilizes Zustand for state management and `zustand-sync-tabs` for synchronizing
  * color mode states across browser tabs. It's designed to work seamlessly in both server-side
  * and client-side environments, making it suitable for isomorphic JavaScript applications.
  *
  * State:
  * - `colorModeState`: Represents the current color mode of the application, initialized to 'light'.
+ * - `feedbackOpen`: Represents the feedback modal state.
  *
  * Selectors:
  * - `colorMode()`: Returns the current color mode state.
@@ -36,6 +38,7 @@ export type AppStore = {
  */
 export const appStore = createStore('app')<AppStore>({
   colorModeState: 'light',
+  feedbackOpen: false,
 })
   .extendSelectors((store, get) => ({
     colorMode() {

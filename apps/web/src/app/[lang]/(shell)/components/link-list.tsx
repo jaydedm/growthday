@@ -1,5 +1,6 @@
 'use client';
 
+import { appStore } from '@/stores/app-store';
 import { listItemButtonClasses, SvgIconProps } from '@mui/material';
 import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
@@ -21,11 +22,18 @@ import { CommunityIcon } from '@/assets/icons/menu/community-icon';
 import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
 import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
 import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
-import { ComponentType, Fragment, ReactElement, useCallback } from 'react';
+import {
+  ComponentType,
+  Fragment,
+  ReactElement,
+  useCallback,
+  MouseEvent,
+} from 'react';
 
 type MenuItem = {
   id: string;
-  href: string;
+  href?: string;
+  onClick?: (event: MouseEvent<HTMLDivElement, globalThis.MouseEvent>) => void;
   title: ReactElement;
   Icon: ComponentType<SvgIconProps>;
   divider?: boolean;
@@ -42,59 +50,59 @@ export function LinkList(props: ListProps) {
       href: '/',
       Icon: HomeIcon,
       title: <Trans id="left-nav.home">Home</Trans>,
-      ariaLabel: i18n.t('left-nav.home')
+      ariaLabel: i18n.t('left-nav.home'),
     },
     {
       id: 'nav-journal',
       href: '/journal',
       Icon: JournalIcon,
       title: <Trans id="left-nav.journal">Journal</Trans>,
-      ariaLabel: i18n.t('left-nav.journal')
+      ariaLabel: i18n.t('left-nav.journal'),
     },
     {
       id: 'nav-life-scores',
       href: '/life-scores',
       Icon: LifeScoresIcon,
       title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
-      ariaLabel: i18n.t('left-nav.life-scores')
+      ariaLabel: i18n.t('left-nav.life-scores'),
     },
     {
       id: 'nav-checklists',
       href: '/checklists',
       Icon: PlanIcon,
       title: <Trans id="left-nav.checklists">Checklists</Trans>,
-      ariaLabel: i18n.t('left-nav.checklists')
+      ariaLabel: i18n.t('left-nav.checklists'),
     },
     {
       id: 'nav-challenges',
       href: '/challenges',
       Icon: ChallengesIcon,
       title: <Trans id="left-nav.challenges">Challenges</Trans>,
-      ariaLabel: i18n.t('left-nav.challenges')
+      ariaLabel: i18n.t('left-nav.challenges'),
     },
     {
       id: 'nav-learn',
       href: '/learn',
       Icon: LearnIcon,
       title: <Trans id="left-nav.learn">Learn</Trans>,
-      ariaLabel: i18n.t('left-nav.learn')
+      ariaLabel: i18n.t('left-nav.learn'),
     },
     {
       id: 'nav-community',
       href: '/community',
       Icon: CommunityIcon,
       title: <Trans id="left-nav.community">Community</Trans>,
-      ariaLabel: i18n.t('left-nav.community')
+      ariaLabel: i18n.t('left-nav.community'),
     },
   ];
 
   const bottomMenuItems: MenuItem[] = [
     {
       id: 'nav-feedback',
-      href: '/feedback',
       Icon: FeedbackIcon,
       title: <Trans id="left-nav.feedback">Feedback</Trans>,
-      ariaLabel: i18n.t('left-nav.feedback')
+      ariaLabel: i18n.t('left-nav.feedback'),
+      onClick: () => appStore.set.feedbackOpen(true),
     },
     {
       id: 'nav-settings',
@@ -109,14 +117,15 @@ export function LinkList(props: ListProps) {
       href: '/notifications',
       Icon: NotificationIcon,
       title: <Trans id="left-nav.notifications">Notifications</Trans>,
-      ariaLabel: i18n.t('left-nav.notifications')
+      ariaLabel: i18n.t('left-nav.notifications'),
     },
   ];
 
   const renderMenuItem = useCallback(
-    ({ Icon, id, href, title, divider, ariaLabel }: MenuItem) => {
+    ({ Icon, id, href, title, divider, ariaLabel, onClick }: MenuItem) => {
       const selected =
-        href === '/' ? pathname === href : pathname.startsWith(href);
+        !!href &&
+        (href === '/' ? pathname === href : pathname.startsWith(href));
       const color = selected ? 'secondary' : undefined;
       return (
         <Fragment key={id}>
@@ -124,22 +133,23 @@ export function LinkList(props: ListProps) {
             <ListItemButton
               id={id}
               selected={selected}
-              href={href}
+              {...(href ? { href } : {})}
               sx={{
                 borderRadius: 1,
                 px: 1.5,
                 [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
-                {
-                  backgroundColor:
-                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))',
-                },
+                  {
+                    backgroundColor:
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))',
+                  },
               }}
-              onClick={() => {
+              onClick={(event) => {
                 analytics.track('Click', {
                   element_id: id,
                   parent_id: 'left-nav',
                   type: 'BUTTON',
                 });
+                onClick?.(event);
               }}
               aria-label={ariaLabel}
             >
