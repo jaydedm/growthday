@@ -1,11 +1,6 @@
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { User } from '@/types';
-import { confirmSignIn } from 'aws-amplify/auth';
-import { StateCreator } from 'zustand';
+import { signIn } from 'next-auth/react';
 import { createStore } from 'zustand-x';
-import { syncTabs } from 'zustand-sync-tabs';
-import { Hub } from 'aws-amplify/utils';
-import { signIn } from '@aws-amplify/auth';
 
 export type AuthStore = {
   userState: User | null;
@@ -44,17 +39,9 @@ export type AuthStore = {
  * Avoid:
  * - Accessing user state directly through `authStore.useTracked.userState()` or `authStore.get.userState()` as these practices can lead to inconsistencies between server-rendered and client-rendered UIs.
  */
-export const authStore = createStore('auth')<AuthStore>(
-  {
-    userState: null,
-  },
-  {
-    middlewares: [
-      (config: StateCreator<AuthStore>) =>
-        syncTabs(config, { name: 'auth-sync-channel' }),
-    ],
-  }
-)
+export const authStore = createStore('auth')<AuthStore>({
+  userState: null,
+})
   .extendSelectors((state, get) => ({
     user() {
       return get.userState();
@@ -67,38 +54,14 @@ export const authStore = createStore('auth')<AuthStore>(
     },
   }))
   .extendActions((set) => ({
-    async signIn(input: { username: string; password: string }) {
-      let result = await signIn({
-        username: input.username,
-        password: input.password,
-        options: {
-          authFlowType: 'USER_PASSWORD_AUTH',
-        },
+    async signIn(input: { email: string; password: string }) {
+      const response = await signIn('credentials', {
+        ...input,
+        redirect: false,
       });
-      if (
-        result.nextStep.signInStep ===
-        'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED'
-      ) {
-        result = await confirmSignIn({ challengeResponse: input.password });
-      }
-      return result;
-    },
 
-    setupClientHubListener() {
-      Hub.listen('auth', async ({ payload }) => {
-        switch (payload.event) {
-          case 'signedIn':
-            const user = await getCurrentUserServer();
-            if (user) {
-              set.userState(user);
-              analytics.identify(user.sub, { email: user.email });
-            }
-            break;
-          case 'signedOut':
-            set.userState(null);
-            analytics.reset(true);
-            break;
-        }
-      });
+      if (response?.error) {
+        throw new Error('login failed');
+      }
     },
   }));

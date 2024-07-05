@@ -1,5 +1,6 @@
 import { getColorModeServer } from '@/actions/get-color-mode-server';
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
@@ -52,9 +53,9 @@ export default async function RootLayout({
   children,
   params: { lang },
 }: LayoutProps) {
-  const [i18n, user, colorMode] = await Promise.all([
+  const [i18n, session, colorMode] = await Promise.all([
     getI18nServer(lang),
-    getCurrentUserServer(),
+    auth(),
     getColorModeServer(),
     setupDayjsLocale(lang),
   ]);
@@ -104,8 +105,8 @@ export default async function RootLayout({
       </head>
       <body className={inter.className}>
         <Providers
+          session={session}
           lang={lang}
-          user={user}
           i18nSetupData={i18nSetupData}
           colorMode={colorMode}
         >

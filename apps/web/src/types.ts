@@ -28,6 +28,7 @@ export type OverridePathToArray<
 export type User = {
   // identification attributes
   'cognito:username': string;
+  id: string;
   sub: string;
 
   // custom attributes
@@ -58,4 +59,14 @@ export type User = {
   profile?: string;
   updated_at?: string;
   website?: string;
+
+  // social identities
+  identities: Array<{
+    dateCreated: string;
+    issuer?: string | null;
+    primary: boolean;
+    providerName: string;
+    providerType: string;
+    userId: string;
+  }>;
 };

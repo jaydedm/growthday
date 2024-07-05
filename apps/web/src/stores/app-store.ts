@@ -1,7 +1,5 @@
 import jsCookie from 'js-cookie';
-import { StateCreator } from 'zustand';
 import { createStore } from 'zustand-x';
-import { syncTabs } from 'zustand-sync-tabs';
 
 export type ColorMode = 'light' | 'dark';
 
@@ -36,17 +34,9 @@ export type AppStore = {
  * Avoid:
  * - Directly accessing `colorModeState` through `appStore.useTracked.colorModeState()` or `appStore.get.colorModeState()` can result in inconsistencies between the server-rendered and client-rendered UIs, especially if not using extended selectors properly.
  */
-export const appStore = createStore('app')<AppStore>(
-  {
-    colorModeState: 'light',
-  },
-  {
-    middlewares: [
-      (config: StateCreator<AppStore>) =>
-        syncTabs(config, { name: 'app-sync-channel' }),
-    ],
-  }
-)
+export const appStore = createStore('app')<AppStore>({
+  colorModeState: 'light',
+})
   .extendSelectors((store, get) => ({
     colorMode() {
       return get.colorModeState();

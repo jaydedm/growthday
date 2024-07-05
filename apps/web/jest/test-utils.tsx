@@ -3,6 +3,7 @@ import { i18nConfig } from '@/i18n/config';
 import { theme } from '@/utils/theme';
 import { Messages } from '@lingui/core';
 import { flatten } from 'dottie';
+import { SessionProvider } from 'next-auth/react';
 import { ReactNode } from 'react';
 import {
   queryByAttribute,
@@ -49,11 +50,13 @@ function render(
   function wrapper({ children }: { children: ReactNode }) {
     const queryClient = getQueryClient();
     return (
-      <I18nProvider {...setupI18nProps}>
-        <QueryClientProvider client={queryClient}>
-          <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
-        </QueryClientProvider>
-      </I18nProvider>
+      <SessionProvider>
+        <I18nProvider {...setupI18nProps}>
+          <QueryClientProvider client={queryClient}>
+            <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
+          </QueryClientProvider>
+        </I18nProvider>
+      </SessionProvider>
     );
   }
   return rtlRender(ui, { wrapper, ...options });

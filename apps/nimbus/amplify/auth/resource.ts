@@ -43,9 +43,10 @@ export const auth = defineAuth({
       },
       callbackUrls: [
         ...APP_SCHEME.split(',').map((scheme) => `${scheme.trim()}://callback`),
-        ...APP_URL.split(',').map(
-          (domain) => `${domain.trim()}/sign-in/callback`
-        )
+        ...APP_URL.split(',').flatMap((domain) => [
+          `${domain.trim()}/api/auth/callback/google`,
+          `${domain.trim()}/api/auth/callback/facebook`
+        ])
       ],
       logoutUrls: [
         ...APP_SCHEME.split(',').map((scheme) => `${scheme.trim()}://sign-out`),

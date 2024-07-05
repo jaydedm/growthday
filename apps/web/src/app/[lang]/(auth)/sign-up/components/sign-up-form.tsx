@@ -2,8 +2,10 @@
 
 import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
-import { autoSignIn, signInWithRedirect, signUp } from 'aws-amplify/auth';
+import { authStore } from '@/stores/auth-store';
+import { signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
+import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import { v4 as uuidV4 } from 'uuid';
 import { getAuthErrorMessage } from '../../utils/auth-error';
@@ -99,9 +101,11 @@ export function SignUpForm() {
       });
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
-        const signInOutput = await autoSignIn();
-        if (!redirectUrl) {
-          redirectUrl = signInOutput.isSignedIn ? '/plan' : '/sign-in';
+        try {
+          await authStore.set.signIn(data);
+          redirectUrl = '/plan';
+        } catch {
+          redirectUrl = '/sign-in';
         }
         router.push(redirectUrl);
       } else {
@@ -114,9 +118,6 @@ export function SignUpForm() {
         defaultMessage: i18n.t('auth-errors.signup-error'),
       });
       snackbarStore.set.create('error', message);
-      if (error?.name === 'AutoSignInException') {
-        router.push('/sign-in');
-      }
     }
   };
 
@@ -127,9 +128,7 @@ export function SignUpForm() {
         element_id: 'google-sign-up-button',
         type: 'BUTTON',
       });
-      await signInWithRedirect({
-        provider: 'Google',
-      });
+      await signIn('google');
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
@@ -143,9 +142,7 @@ export function SignUpForm() {
         element_id: 'facebook-sign-up-button',
         type: 'BUTTON',
       });
-      await signInWithRedirect({
-        provider: 'Facebook',
-      });
+      await signIn('facebook');
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));

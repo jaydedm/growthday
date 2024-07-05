@@ -1,10 +1,9 @@
 'use client';
 
 import { Loading } from '@/components/loading';
-import { signOut } from '@aws-amplify/auth';
+import { signOut } from 'next-auth/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
-import jsCookie from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -14,8 +13,9 @@ export default function SignOut() {
   useEffect(() => {
     const initialize = async () => {
       try {
-        await signOut();
+        await signOut({ redirect: false });
         analytics.track('Sign Out');
+        analytics.reset(true);
       } catch (e) {}
       router.replace('/sign-in');
     };

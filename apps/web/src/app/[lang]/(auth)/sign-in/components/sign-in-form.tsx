@@ -4,8 +4,8 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { signInWithRedirect } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
+import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
@@ -68,14 +68,10 @@ export function SignInForm() {
       });
       snackbarStore.set.close();
 
-      let { isSignedIn } = await authStore.set.signIn({
-        username: data.email,
-        password: data.password,
-      });
-
-      if (isSignedIn) {
+      try {
+        await authStore.set.signIn(data);
         router.replace(jsCookie.get('redirect-url') || '/');
-      } else {
+      } catch {
         throw new Error('login failed');
       }
     } catch (e) {
@@ -94,9 +90,7 @@ export function SignInForm() {
         element_id: 'google-sign-in-button',
         type: 'BUTTON',
       });
-      await signInWithRedirect({
-        provider: 'Google',
-      });
+      await signIn('google');
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
@@ -110,9 +104,7 @@ export function SignInForm() {
         element_id: 'facebook-sign-in-button',
         type: 'BUTTON',
       });
-      await signInWithRedirect({
-        provider: 'Facebook',
-      });
+      await signIn('facebook');
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));

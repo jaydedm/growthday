@@ -1,20 +1,19 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
 import { generateClient } from 'aws-amplify/data';
-import { useMemo } from 'react';
+import memoize from 'lodash-es/memoize';
+import { useSession } from 'next-auth/react';
 import type { Schema } from '@/schema';
 
+const makeGraphqlClient = memoize(function (accessToken?: string) {
+  return generateClient<Schema>({
+    authMode: accessToken ? 'identityPool' : 'apiKey',
+    authToken: accessToken,
+  });
+});
+
 export function useGraphqlClient() {
-  const isSignedIn = authStore.useTracked.isSignedIn();
-  return useMemo(
-    () =>
-      generateClient<Schema>({
-        // Should be user pool - not identity pool
-        // GraphQL subscriptions do not work with current version of appsync client
-        // And identity pool
-        authMode: isSignedIn ? 'userPool' : 'apiKey',
-      }),
-    [isSignedIn]
-  );
+  const { data: session } = useSession();
+  const accessToken = session?.accessToken;
+  return makeGraphqlClient(accessToken);
 }

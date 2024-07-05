@@ -7,6 +7,8 @@ const esModules = [
   'change-case',
   '@mui/material/styles',
   'lodash-es',
+  'next-auth',
+  '@auth/core',
 ].join('|');
 
 const createJestConfig = nextJest({
@@ -27,6 +29,9 @@ const config: Config = {
     '^@/(.*)$': '<rootDir>/src/$1',
     '^~/(.*)$': '<rootDir>/public/$1',
     '#(.*)': '<rootDir>/node_modules/$1',
+    'next-auth/react': '<rootDir>/__mocks__/next-auth-react.ts',
+    '@auth/core/(.*)': '<rootDir>/node_modules/@auth/core/$1',
+    'next-auth/(.*)': '<rootDir>/node_modules/next-auth/$1',
   },
   modulePaths: ['<rootDir>'],
   roots: ['<rootDir>'],

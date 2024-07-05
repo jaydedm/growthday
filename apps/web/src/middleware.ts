@@ -1,9 +1,11 @@
-import { getAuthTokenServer } from '@/actions/get-auth-token-server';
+import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { i18nRouter } from 'next-i18n-router';
-import { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 
-export async function middleware(request: NextRequest) {
+const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
+
+export default auth((request) => {
   const nextResponse = i18nRouter(request, i18nConfig);
 
   let pathname = request.nextUrl.pathname;
@@ -13,17 +15,15 @@ export async function middleware(request: NextRequest) {
   }
   nextResponse.headers.set('x-pathname', pathname);
 
-  const authToken = await getAuthTokenServer({
-    request,
-    response: nextResponse,
-  });
-  nextResponse.headers.set('x-authenticated', `${!!authToken}`);
+  if (request.auth && authRoutes.includes(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL('/', request.nextUrl));
+  }
 
   return nextResponse;
-}
+});
 
 export const config = {
   matcher: [
-    '/((?!locales|_next/static|_next/image|assets|favicon.ico|sw.js).*)',
+    '/((?!api|locales|_next/static|_next/image|assets|favicon.ico|sw.js).*)',
   ],
 };

@@ -10,6 +10,7 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import {
   FormContainer,
@@ -63,6 +64,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
     },
     resolver: validationSchemaResolver(i18n),
   });
+  const { update } = useSession();
 
   const handleSubmit = async (data: ProfileFormInput) => {
     try {
@@ -80,6 +82,11 @@ export function ProfileForm({ user }: ProfileFormProps) {
       if (!response) {
         throw new Error(i18n.t('auth-errors.profile-complete-error'));
       }
+      await update({
+        phone_number: data.phoneNumber,
+        name: data.name,
+        phone_number_verified: true,
+      });
       router.push('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({

@@ -1,8 +1,9 @@
 'use client';
 
 import { QueryClient } from '@tanstack/react-query';
+import memoize from 'lodash-es/memoize';
 
-function makeQueryClient() {
+export const getQueryClient = memoize(function () {
   return new QueryClient({
     defaultOptions: {
       queries: {
@@ -16,15 +17,4 @@ function makeQueryClient() {
       },
     },
   });
-}
-
-let browserQueryClient: QueryClient | undefined = undefined;
-
-export function getQueryClient() {
-  if (typeof window === 'undefined') {
-    return makeQueryClient();
-  } else {
-    if (!browserQueryClient) browserQueryClient = makeQueryClient();
-    return browserQueryClient;
-  }
-}
+});

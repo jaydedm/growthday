@@ -1,16 +1,14 @@
 import 'server-only';
-import { getAuthTokenServer } from '@/actions/get-auth-token-server';
-import { generateServerClientUsingCookies } from '@aws-amplify/adapter-nextjs/api';
-import { cookies } from 'next/headers';
-import outputs from '@/__generated__/amplify_outputs.json';
+import { auth } from '@/auth';
 import type { Schema } from '@/schema';
+import { generateClient } from 'aws-amplify/data';
 
 export async function getServerGraphqlClient() {
-  const authToken = await getAuthTokenServer();
-  return generateServerClientUsingCookies<Schema>({
-    config: outputs,
-    cookies,
-    authMode: authToken ? 'identityPool' : 'apiKey',
-    authToken,
+  const session = await auth();
+  const accessToken = session?.accessToken;
+
+  return generateClient<Schema>({
+    authMode: accessToken ? 'identityPool' : 'apiKey',
+    authToken: accessToken,
   });
 }

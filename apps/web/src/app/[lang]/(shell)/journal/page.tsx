@@ -1,4 +1,4 @@
-import { getIsSignedInServer } from '@/actions/get-is-signed-in-server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { PageProps } from '@/types';
@@ -41,10 +41,10 @@ export async function generateMetadata({
 }
 
 export default async function JournalPage({ params }: PageProps) {
-  const isSignedIn = getIsSignedInServer();
+  const user = await getCurrentUserServer();
   const i18n = await getI18nServer(params.lang);
 
-  if (isSignedIn) {
+  if (user) {
     await searchJournals();
   }
 
