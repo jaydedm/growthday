@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { PopperProps } from '@mui/x-charts/ChartsTooltip';
 import { Trans } from '@lingui/macro';
+import { useLifescoreType } from './useLifescoreType';
 
 type LifescoreMetricBarChartProps = {
   lifescore: Lifescore;
@@ -25,10 +26,14 @@ export function LifescoreMetricBarChart({
   height,
 }: LifescoreMetricBarChartProps) {
   const muiTheme = useTheme();
+  const lifescoreType = useLifescoreType();
   const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.down('lg'));
 
   const convert5ScoreScaleTo100ScoreScale = (fiveScaleScore: number) =>
     Math.ceil((fiveScaleScore / 5) * 100);
+
+  const convert10ScoreScaleTo100ScoreScale = (tenScaleScore: number) =>
+    Math.ceil((tenScaleScore / 10) * 100);
 
   const data = useMemo(
     () =>
@@ -50,11 +55,16 @@ export function LifescoreMetricBarChart({
           percentDifference = Math.ceil(
             ((currentScore - previousScore) / previousScore) * 100
           );
-          previousScore = convert5ScoreScaleTo100ScoreScale(previousScore);
+          previousScore = lifescoreType === 'daily' ?
+            convert5ScoreScaleTo100ScoreScale(previousScore) :
+            convert10ScoreScaleTo100ScoreScale(previousScore);
+
           unalteredPreviousScore = previousScore;
         }
 
-        currentScore = convert5ScoreScaleTo100ScoreScale(currentScore);
+        currentScore = lifescoreType === 'daily' ?
+          convert5ScoreScaleTo100ScoreScale(currentScore) :
+          convert10ScoreScaleTo100ScoreScale(currentScore);
 
         // stacked bars are additive so this hack makes sure
         // that the stacked bars display at the appropriate values
@@ -72,7 +82,7 @@ export function LifescoreMetricBarChart({
           percentDifference,
         };
       }),
-    [lifescore, lifescoreMetrics]
+    [lifescore, lifescoreMetrics, lifescoreType]
   );
 
   const barLabelRenderer = useCallback((barItem: BarItem) => {
@@ -97,7 +107,7 @@ export function LifescoreMetricBarChart({
     }
 
     return null;
-  }, [lifescore, lifescoreMetrics, data]);
+  }, [data]);
 
   const Tooltip = (props: PopperProps) => {
     if (!props.anchorEl) return null;
@@ -105,6 +115,8 @@ export function LifescoreMetricBarChart({
     // @ts-ignore
     const { index } = props.children.props.axisData.x ?? {};
     const dataPoint = data[index];
+
+    const previousScore = dataPoint.unalteredPreviousScore;
 
     return (
       <Popper open={props.open} anchorEl={props.anchorEl} placement="top">
@@ -129,16 +141,21 @@ export function LifescoreMetricBarChart({
               Current: {dataPoint.currentScore}%
             </Trans>
           </Typography>
-          <Typography>
-            <Trans id='life-scores.history.tooltip.previous-score'>
-              Previous: {dataPoint.unalteredPreviousScore}%
-            </Trans>
-          </Typography>
-          <Typography>
-            <Trans id='life-scores.history.tooltip.percent-change'>
-              Percent Change: {dataPoint.percentDifference}%
-            </Trans>
-          </Typography>
+
+          {!!previousScore && (
+            <>
+              <Typography>
+                <Trans id='life-scores.history.tooltip.previous-score'>
+                  Previous: {dataPoint.unalteredPreviousScore}%
+                </Trans>
+              </Typography>
+              <Typography>
+                <Trans id='life-scores.history.tooltip.percent-change'>
+                  Percent Change: {dataPoint.percentDifference}%
+                </Trans>
+              </Typography>
+            </>
+          )}
         </Box>
       </Popper>
     );

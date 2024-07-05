@@ -6,15 +6,18 @@ import LinearProgress from '@mui/material/LinearProgress';
 import React from 'react';
 import { useTheme } from '@mui/material/styles';
 import { useLingui } from '@lingui/react';
+import { LifescoreType } from '../constants/labels';
 
 export function ScoreProgress({
   scoreLabel,
   icon,
   progress,
+  lifescoreType,
 }: {
   scoreLabel: React.ReactNode;
   icon: React.ReactNode;
   progress: number;
+  lifescoreType: LifescoreType;
 }) {
   const { i18n } = useLingui();
   const theme = useTheme();
@@ -36,7 +39,7 @@ export function ScoreProgress({
 
       <LinearProgress
         variant="determinate"
-        value={progress * 20}
+        value={progress * (lifescoreType === "daily" ? 20 : 10)}
         aria-label={i18n.t('life-scores.progress-bar')}
         sx={{
           backgroundColor: theme.palette.grey[500],

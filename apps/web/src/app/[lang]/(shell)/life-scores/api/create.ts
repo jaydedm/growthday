@@ -27,7 +27,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -74,12 +74,12 @@ export const useCreateMonthlyLifescoreMutation = () => {
   return useMutation({
     mutationFn: async () => {
       const scores = lifescoresStore.get.scores();
-      const MAX_SCORE = 5 * 10;
+      const MAX_SCORE = 10 * 10;
 
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({

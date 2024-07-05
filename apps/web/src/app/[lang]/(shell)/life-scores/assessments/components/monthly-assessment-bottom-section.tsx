@@ -7,8 +7,11 @@ import { monthlyScoreIcons } from '../../icons';
 import { ScoreProgress } from './score-progress';
 import { MonthlyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
+import { LifescoreType } from '../constants/labels';
 
-export function MonthlyAssessmentBottomSection() {
+export function MonthlyAssessmentBottomSection({
+  lifescoreType,
+}: { lifescoreType: LifescoreType; }) {
   const scores = lifescoresStore.use.scores();
 
   return (
@@ -32,6 +35,7 @@ export function MonthlyAssessmentBottomSection() {
         }}
       >
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.health">Health</Trans>
           }
@@ -40,6 +44,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.mentalAndEmotional">
               Mental & Emotional
@@ -50,6 +55,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.partnerAndLove">
               Partner & Love
@@ -60,6 +66,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.family">Family</Trans>
           }
@@ -68,6 +75,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.friends">Friends</Trans>
           }
@@ -84,6 +92,7 @@ export function MonthlyAssessmentBottomSection() {
         }}
       >
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.mission">Mission</Trans>
           }
@@ -92,6 +101,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.experiences">
               Experiences
@@ -102,6 +112,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.spirit">Spirit</Trans>
           }
@@ -110,6 +121,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.finances">Finances</Trans>
           }
@@ -118,6 +130,7 @@ export function MonthlyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.learning">Learning</Trans>
           }

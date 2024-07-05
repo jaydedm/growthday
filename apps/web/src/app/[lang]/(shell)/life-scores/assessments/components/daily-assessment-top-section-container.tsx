@@ -11,6 +11,7 @@ export function AssessmentTopScoreSectionContainer({
   onScoreClick,
   habit,
   creatingLifescore,
+  ScoreButtonGroup,
 }: {
   onScoreClick: (scoreValue: number) => void;
   habit: {
@@ -19,6 +20,7 @@ export function AssessmentTopScoreSectionContainer({
     Prompt: React.ReactNode;
   };
   creatingLifescore: boolean;
+  ScoreButtonGroup: React.ReactNode;
 }) {
   return (
     <Box
@@ -53,11 +55,13 @@ export function AssessmentTopScoreSectionContainer({
 
         {creatingLifescore && <Loading />}
         {!creatingLifescore && (
-          <ScoreButtonGroup onClick={onScoreClick} sx={{ marginTop: '1.5rem' }} />
+          <>
+            {ScoreButtonGroup}
+          </>
         )}
 
         <LowHighIcon sx={{ marginTop: '1.5rem' }} />
       </Box>
-    </Box>
+    </Box >
   );
 }

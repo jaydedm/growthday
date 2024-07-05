@@ -8,6 +8,7 @@ import { lifescoresStore } from '@/stores/lifescore-store';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { useLingui } from '@lingui/react';
+import { LifescoreType } from '../constants/labels';
 
 export function ScoreButton({
   score,
@@ -46,9 +47,11 @@ export function ScoreButton({
 
 export function ScoreButtonGroup({
   onClick,
+  lifescoreType,
   sx = {},
 }: {
   onClick: (score: number) => void;
+  lifescoreType: LifescoreType;
   sx?: Record<string, string | number>;
 }) {
   const { i18n } = useLingui();
@@ -58,6 +61,8 @@ export function ScoreButtonGroup({
   useEffect(() => {
     setScore(null);
   }, [assessmentStep]);
+
+  const amountOfScoreButtons = lifescoreType === "daily" ? 5 : 10;
 
   return (
     <ToggleButtonGroup
@@ -76,11 +81,9 @@ export function ScoreButtonGroup({
           ...sx,
         }}
       >
-        <ScoreButton onClick={onClick} score={1} />
-        <ScoreButton onClick={onClick} score={2} />
-        <ScoreButton onClick={onClick} score={3} />
-        <ScoreButton onClick={onClick} score={4} />
-        <ScoreButton onClick={onClick} score={5} />
+        {[...Array(amountOfScoreButtons).keys()].map((index) => (
+          <ScoreButton key={index} onClick={onClick} score={index + 1} />
+        ))}
       </Box>
     </ToggleButtonGroup>
   );

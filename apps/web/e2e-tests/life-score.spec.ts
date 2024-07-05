@@ -37,7 +37,7 @@ test.describe('Life Score', () => {
     test('should allow rating for the 10 categories with a clear rating scale (1-5)', async ({
       page,
     }) => {
-      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics);
+      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics, 'daily');
     });
 
     test('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
@@ -76,7 +76,7 @@ test.describe('Life Score', () => {
     test('should allow rating for the 10 categories with a clear rating scale (1-5)', async ({
       page,
     }) => {
-      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics);
+      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics, 'monthly');
     });
 
     test('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
@@ -122,7 +122,8 @@ test.describe('Life Score', () => {
 
   const expectTenCategoriesWithClearRatings = async (
     page: Page,
-    lifescoreMetrics: Array<string>
+    lifescoreMetrics: Array<string>,
+    lifescoreType: 'daily' | 'monthly',
   ) => {
     // Test the rating process for the 10 categories, ensuring the rating scale is correctly implemented and understandable
     const metricLabel = page.getByTestId(
@@ -135,8 +136,16 @@ test.describe('Life Score', () => {
       await expect(metricLabel).toHaveText(lifescoreMetrics[i]);
       const scoreButtonGroup = page.getByTestId('lifescore-button-group');
       const scoreButtons = scoreButtonGroup.getByRole('button');
-      expect(scoreButtons).toHaveCount(5);
-      await expect(scoreButtons).toHaveText(['1', '2', '3', '4', '5']);
+
+      if (lifescoreType === 'daily') {
+        expect(scoreButtons).toHaveCount(5);
+        await expect(scoreButtons).toHaveText(['1', '2', '3', '4', '5']);
+      }
+      else {
+        expect(scoreButtons).toHaveCount(10);
+        await expect(scoreButtons).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+      }
+
       await scoreButtons.last().click();
     }
   };

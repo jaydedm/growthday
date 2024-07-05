@@ -17,7 +17,9 @@ export default function MonthlyAssessmentPage() {
           Monthly Whole Life
         </Trans>
       }
-      AssessmentBottomSection={<MonthlyAssessmentBottomSection />}
+      AssessmentBottomSection={
+        <MonthlyAssessmentBottomSection lifescoreType='monthly' />
+      }
       lifescoreType="monthly"
     />
   );

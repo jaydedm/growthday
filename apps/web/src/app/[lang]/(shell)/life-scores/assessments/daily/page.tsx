@@ -16,7 +16,9 @@ export default function DailyAssessmentPage() {
       HeaderTitle={
         <Trans id="life-scores.assessments.daily.title">Daily Habits</Trans>
       }
-      AssessmentBottomSection={<DailyAssessmentBottomSection />}
+      AssessmentBottomSection={
+        <DailyAssessmentBottomSection lifescoreType='daily' />
+      }
       lifescoreType="daily"
     />
   );

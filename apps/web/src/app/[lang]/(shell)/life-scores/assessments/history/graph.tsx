@@ -6,6 +6,7 @@ import { Lifescore, Lifescores } from '../constants/labels';
 import dayjs from 'dayjs';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { Theme } from '@mui/material/styles';
+import { useLifescoreType } from './useLifescoreType';
 
 type ThemeStyles = (
   theme: Theme
@@ -34,6 +35,7 @@ export default function LifescoreHistoryGraph({
 }: HistoryGraphProps) {
   const theme = useTheme();
 
+  const lifescoreType = useLifescoreType();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
   const lifescoreMetricFilter =
     lifescoresStore.use.lifescoreMetricHistoryFilter();
@@ -46,7 +48,8 @@ export default function LifescoreHistoryGraph({
 
     const metricKey = lifescoreMetric + 'Score';
     const metricValue = lifescore[metricKey as keyof Lifescore] as number;
-    const normalizedMetric = Math.ceil((metricValue / 5) * 100);
+    const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
+    const normalizedMetric = Math.ceil((metricValue / normalisationQuotient) * 100);
 
     return normalizedMetric;
   };

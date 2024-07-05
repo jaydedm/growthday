@@ -7,8 +7,11 @@ import { dailyScoreIcons } from '../../icons';
 import { DailyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { ScoreProgress } from './score-progress';
+import { LifescoreType } from '../constants/labels';
 
-export function DailyAssessmentBottomSection() {
+export function DailyAssessmentBottomSection({
+  lifescoreType,
+}: { lifescoreType: LifescoreType; }) {
   const scores = lifescoresStore.use.scores();
 
   return (
@@ -32,6 +35,7 @@ export function DailyAssessmentBottomSection() {
         }}
       >
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.clarity">Clarity</Trans>
           }
@@ -40,6 +44,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.energy">Energy</Trans>
           }
@@ -48,6 +53,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.necessity">
               Necessity
@@ -58,6 +64,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.productivity">
               Productivity
@@ -68,6 +75,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.influence">
               Influence
@@ -86,6 +94,7 @@ export function DailyAssessmentBottomSection() {
         }}
       >
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.courage">Courage</Trans>
           }
@@ -94,6 +103,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.movement">Movement</Trans>
           }
@@ -102,6 +112,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.mood">Mood</Trans>
           }
@@ -110,6 +121,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.sleep">Sleep</Trans>
           }
@@ -118,6 +130,7 @@ export function DailyAssessmentBottomSection() {
         />
 
         <ScoreProgress
+          lifescoreType={lifescoreType}
           scoreLabel={
             <Trans id="life-scores.assessments.scores.nutrition">
               Nutrition

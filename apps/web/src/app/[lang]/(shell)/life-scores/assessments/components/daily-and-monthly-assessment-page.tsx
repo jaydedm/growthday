@@ -16,6 +16,7 @@ import {
   useCreateMonthlyLifescoreMutation,
 } from '../../api/create';
 import { LifescoreType } from '../constants/labels';
+import { ScoreButtonGroup } from './score-button';
 
 export function DailyAndMonthlyAssessmentPage({
   habits,
@@ -108,6 +109,13 @@ export function DailyAndMonthlyAssessmentPage({
           onScoreClick={onScoreClick}
           habit={habits[currentScoreName]}
           creatingLifescore={creatingLifescore}
+          ScoreButtonGroup={
+            <ScoreButtonGroup
+              lifescoreType={lifescoreType}
+              onClick={onScoreClick}
+              sx={{ marginTop: '1.5rem' }}
+            />
+          }
         />
 
         {React.cloneElement(AssessmentBottomSection)}
