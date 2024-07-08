@@ -13,9 +13,7 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.growthday.extensions.getCurrentMediaItems
 import com.growthday.growthday.extensions.getCustomMetadata
-import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.RecentlyPlayedModel
-import com.growthday.growthday.services.api.mutations.CreateRecentlyPlayedInput
 import com.growthday.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.growthday.services.api.mutations.updateRecentlyPlayed
 import kotlinx.coroutines.CoroutineScope
@@ -118,6 +116,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
                     when (it) {
                         EntityType.REPLAY -> updateReplayPlaybackProgress()
                         EntityType.COURSE -> updateCoursePlaybackProgress()
+                        EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
                         else -> {}
                     }
                 }
@@ -135,7 +134,29 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     private suspend fun updateReplayPlaybackProgress() {
         _currentRecentlyPlayed?.let {
             val input = UpdateRecentlyPlayedInput(
-                images = it.images,
+                images = it.images ?: emptyList(),
+                entityType = it.entityType,
+                entityId = it.entityId,
+                lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
+                playbackPercentage = getCurrentPlaybackPercentage(),
+                id = it.id
+            )
+            updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
+                _recentlyPlayed.postValue(updatedRecentlyPlayed)
+            }
+        }
+    }
+
+    /**
+     * Updates an existing [RecentlyPlayed] for a FeaturedVideo
+     *
+     * Builds the [RecentlyPlayed] object and calls [updateRecentlyPlayed]
+     * Stores the updated [RecentlyPlayed] in internal state
+     */
+    private suspend fun updateFeaturedVideoPlaybackProgress() {
+        _currentRecentlyPlayed?.let {
+            val input = UpdateRecentlyPlayedInput(
+                images = it.images ?: emptyList(),
                 entityType = it.entityType,
                 entityId = it.entityId,
                 lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
@@ -171,7 +192,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
             val courseProgress = computeCourseProgress(updatedLessons)
             val input = UpdateRecentlyPlayedInput(
                 children = updatedLessons,
-                images = it.images,
+                images = it.images ?: emptyList(),
                 entityType = it.entityType,
                 entityId = it.entityId,
                 lastPlayedAt = lastPlayedAt,
@@ -232,5 +253,5 @@ abstract class MediaPlayerProgressListener : Player.Listener {
 }
 
 @OptIn(UnstableApi::class)
-class CastPlayerProgressListener (override val player: CastPlayer) : MediaPlayerProgressListener()
+class CastPlayerProgressListener(override val player: CastPlayer) : MediaPlayerProgressListener()
 class ExoPlayerProgressListener(override val player: ExoPlayer) : MediaPlayerProgressListener()

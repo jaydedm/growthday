@@ -73,4 +73,5 @@
     <string name="continue_watching">Seguir viendo</string>
   <string name="daily_fire_share_title">¡Escuche el audio de entrenamiento de la vida diaria de Brendon Burchard!</string>
   <string name="notes_placeholder">¡Empieza a tomar notas</string>
+    <string name="featured_video_thumbnail_image">Imagen en miniatura del vídeo destacado</string>
 </resources>

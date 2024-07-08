@@ -56,6 +56,10 @@ class RecentlyPlayedModel : ViewModel() {
             return this.instance?.createReplayRecentlyPlayed(entity)
         }
 
+        fun createFeaturedVideoRecentlyPlayed(entity: Entity): RecentlyPlayed? {
+            return this.instance?.createFeaturedVideoRecentlyPlayed(entity)
+        }
+
         /**
          * Computes the last played at time for a [RecentlyPlayed]
          */
@@ -146,6 +150,23 @@ class RecentlyPlayedModel : ViewModel() {
                 images = replay.images,
                 entityType = EntityType.REPLAY,
                 entityId = replay.slugId,
+                owner = "$owner::$owner",
+                lastPlayedAt =  computeLastPlayedAt(),
+                playbackPercentage = 0.0
+            )
+            result = createRecentlyPlayed(input)
+        }
+        return result
+    }
+
+    fun createFeaturedVideoRecentlyPlayed(featuredVideo: Entity): RecentlyPlayed? {
+        var result: RecentlyPlayed? = null
+        viewModelScope.launch {
+            val owner = AuthSessionModel.getUser().userId
+            val input = CreateRecentlyPlayedInput(
+                images = featuredVideo.images ?: emptyList(),
+                entityType = EntityType.FEATURED_VIDEO,
+                entityId = featuredVideo.slugId,
                 owner = "$owner::$owner",
                 lastPlayedAt =  computeLastPlayedAt(),
                 playbackPercentage = 0.0

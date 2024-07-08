@@ -37,6 +37,7 @@ object Identifiers {
 
         object Dashboard {
             const val title = "Home"
+            const val featuredVideoCard = "featured-video-card"
         }
 
         object Menu {

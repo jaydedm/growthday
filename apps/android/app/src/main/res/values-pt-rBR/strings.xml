@@ -73,4 +73,5 @@
     <string name="continue_watching">Continue assistindo</string>
   <string name="daily_fire_share_title">Ouça o áudio do Daily Life Coaching de Brendon Burchard!</string>
   <string name="notes_placeholder">Comece a fazer anotações</string>
+    <string name="featured_video_thumbnail_image">Imagem em miniatura do vídeo em destaque</string>
 </resources>

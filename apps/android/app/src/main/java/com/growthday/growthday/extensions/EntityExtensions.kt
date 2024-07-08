@@ -21,6 +21,7 @@ import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.PlayerMode
+import kotlinx.datetime.LocalDate
 
 suspend fun Entity.act(context: ActionContext) {
     context.playerModel?.stop()
@@ -32,6 +33,15 @@ suspend fun Entity.act(context: ActionContext) {
                 RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
             if (recentlyPlayed == null) {
                 RecentlyPlayedModel.createReplayRecentlyPlayed(this)
+            }
+            getMediaItems()
+        }
+
+        EntityType.FEATURED_VIDEO -> {
+            val recentlyPlayed: RecentlyPlayed? =
+                RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+            if (recentlyPlayed == null) {
+                RecentlyPlayedModel.createFeaturedVideoRecentlyPlayed(this)
             }
             getMediaItems()
         }
@@ -113,6 +123,26 @@ fun Entity.getShareUrl(): String {
         EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$slugId"
         EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootSlugId/$slugId"
         EntityType.DAILYFIRE -> "https://app.growthday.com/dailyfire"
+        EntityType.FEATURED_VIDEO -> {
+            try {
+                // This gives us a string like "YYYY-MM-DD"
+                val dateString = publishAt.format()
+
+                val localDate = LocalDate.parse(dateString)
+
+                // This gives us a string like "DDMMYY"
+                val formattedDate = buildString {
+                    append(localDate.dayOfMonth.toString().padStart(2, '0'))
+                    append(localDate.monthNumber.toString().padStart(2, '0'))
+                    append((localDate.year % 100).toString().padStart(2, '0'))
+                }
+                "https://app.growthday.com/featured?dt=$formattedDate"
+            } catch (e: Exception) {
+                println("Error formatting date: ${e.message}")
+                ""
+            }
+        }
+
         else -> ""
     }
 }
@@ -136,7 +166,7 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
             }
         }
 
-        EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE -> {
+        EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO -> {
             fetchAssets().mapNotNull { asset ->
                 prepareMediaItem(asset)
             }

@@ -122,7 +122,7 @@ val textVariantStyles = mapOf(
     ),
     TextVariant.Heading5 to TextStyle(
         fontSize = 16.sp,
-        fontWeight = FontWeight.ExtraBold,
+        fontWeight = FontWeight.SemiBold,
         lineHeight = 24.sp,
         fontFamily = fontFamily
     ),

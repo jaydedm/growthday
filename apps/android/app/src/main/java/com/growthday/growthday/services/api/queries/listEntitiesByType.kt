@@ -23,6 +23,7 @@ suspend fun listEntitiesByType(type: EntityType, limit: Int, sortDirection: Mode
                         "items",
                         hashSetOf(
                             SelectionSet("title"),
+                            SelectionSet("publishAt"),
                             SelectionSet("entityType"),
                             SelectionSet("description"),
                             SelectionSet("visibility"),

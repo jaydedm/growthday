@@ -87,4 +87,5 @@
   <string name="account_already_exists"> Account Already Exists</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="notes_placeholder">Start taking notes</string>
+    <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
 </resources>

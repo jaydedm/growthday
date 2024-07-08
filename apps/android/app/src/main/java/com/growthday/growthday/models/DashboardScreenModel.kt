@@ -10,11 +10,17 @@ import kotlinx.coroutines.launch
 
 class DashboardScreenModel : ViewModel() {
     val dailyFire = MutableLiveData<Entity?>(null)
+    val featuredVideo = MutableLiveData<Entity?>(null)
 
     init {
         viewModelScope.launch {
             listEntitiesByType(EntityType.DAILYFIRE, 5)?.first()?.let {
                 dailyFire.postValue(it)
+            }
+        }
+        viewModelScope.launch {
+            listEntitiesByType(EntityType.FEATURED_VIDEO, 5)?.first()?.let {
+                featuredVideo.postValue(it)
             }
         }
     }
