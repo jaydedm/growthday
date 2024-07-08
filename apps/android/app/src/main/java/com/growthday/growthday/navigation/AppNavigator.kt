@@ -4,14 +4,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.models.AuthStatus
+import com.growthday.growthday.models.RecentlyPlayedModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.Identifiers
 
@@ -44,7 +48,12 @@ fun AppNavigator() {
         }
 
         AuthStatus.SIGNED_IN -> {
-            AuthenticatedStack()
+            val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
+            CompositionLocalProvider(
+                LocalRecentlyPlayedModel provides recentlyPlayedModel
+            ) {
+                AuthenticatedStack()
+            }
         }
 
         AuthStatus.SIGNED_OUT -> {
@@ -54,3 +63,6 @@ fun AppNavigator() {
         else -> {}
     }
 }
+
+val LocalRecentlyPlayedModel =
+    compositionLocalOf<RecentlyPlayedModel> { error("No RecentlyPlayedModel provided to AppNavigator") }

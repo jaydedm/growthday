@@ -2,7 +2,6 @@ package com.growthday.growthday.models
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
@@ -13,8 +12,6 @@ import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class CourseOutlineViewModel : ViewModel() {
@@ -96,6 +93,7 @@ class CourseOutlineViewModel : ViewModel() {
                         null
                     }
                 }
+
                 else -> {}
             }
         }
@@ -130,6 +128,7 @@ data class CourseOutline(
             MediaPlayerViewModel.instance?.changeTrack(lessonId)
         }
     }
+
     data class Chapter(
         val chapterId: String,
         val title: String,

@@ -21,6 +21,7 @@ suspend fun listUserRecentlyPlayed(owner: String, limit: Int = 20): List<Recentl
                     SelectionSet(
                         "items",
                         hashSetOf(
+                            SelectionSet("id"),
                             SelectionSet("entityId"),
                             SelectionSet("entityType"),
                             SelectionSet("playbackPercentage"),

@@ -18,7 +18,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -38,22 +37,21 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
-import com.growthday.growthday.models.LearnScreenModel
 import com.growthday.growthday.extensions.ActionContext
-import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.extensions.act
 import com.growthday.growthday.extensions.getImageUrl
+import com.growthday.growthday.models.LearnScreenModel
 import com.growthday.growthday.navigation.LocalAuthNavController
+import com.growthday.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.growthday.navigation.Screen
+import com.growthday.growthday.services.api.FetchStatus
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonType
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 val LocalLearnModel =
@@ -148,8 +146,8 @@ fun EntityShelf(entities: List<Entity>) {
 
 @Composable
 fun RecentlyPlayedShelf() {
-    val learnModel = LocalLearnModel.current
-    val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
+    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
+    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
     recentlyPlayed.let { recentlyPlayedItems ->
         if (recentlyPlayedItems.isNotEmpty()) {
             Column(Modifier.padding(horizontal = 8.dp)) {

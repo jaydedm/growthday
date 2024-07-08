@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.growthday.LocalMediaPlayerViewModel
-import com.growthday.growthday.models.CourseOutlineViewModel
 import com.growthday.growthday.models.CourseOutline
-import com.growthday.growthday.models.mediaPlayer.MediaPlayerProgressListener
+import com.growthday.growthday.models.CourseOutlineViewModel
+import com.growthday.growthday.models.RecentlyPlayedModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import kotlinx.coroutines.launch
@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
 fun CourseOutlineView() {
     val playerModel = LocalMediaPlayerViewModel.current
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val courseOutlineViewModel : CourseOutlineViewModel = viewModel()
+    val courseOutlineViewModel: CourseOutlineViewModel = viewModel()
     val outline by courseOutlineViewModel.outline.observeAsState(null)
     val recentlyPlayed by playerModel.recentlyPlayed.observeAsState(null)
 
@@ -175,7 +175,7 @@ private fun LessonProgressIndicator(progressState: MutableLiveData<Double>) {
     ) {
         progress?.let {
             when (it) {
-                in 0.0..MediaPlayerProgressListener.LESSON_COMPLETION_THRESHOLD -> {
+                in 0.0..RecentlyPlayedModel.COMPLETION_THRESHOLD -> {
                     CircularProgressIndicator(
                         progress = { progress?.div(100)?.toFloat() ?: 0f },
                         trackColor = Color.LightGray,
@@ -183,7 +183,7 @@ private fun LessonProgressIndicator(progressState: MutableLiveData<Double>) {
                     )
                 }
 
-                in MediaPlayerProgressListener.LESSON_COMPLETION_THRESHOLD..100.0 -> {
+                in RecentlyPlayedModel.COMPLETION_THRESHOLD..100.0 -> {
                     Icon(
                         imageVector = Icons.Filled.Check,
                         contentDescription = "Lesson complete",

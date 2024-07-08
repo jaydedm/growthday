@@ -16,10 +16,9 @@ import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityRelations
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.growthday.growthday.models.mediaPlayer.MediaPlayerProgressListener.Companion.LESSON_COMPLETION_THRESHOLD
+import com.growthday.growthday.models.RecentlyPlayedModel
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
-import com.growthday.growthday.services.api.queries.listRecentlyPlayedByEntityId
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.PlayerMode
 
@@ -29,6 +28,11 @@ suspend fun Entity.act(context: ActionContext) {
     MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.REPLAY -> {
+            val recentlyPlayed: RecentlyPlayed? =
+                RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+            if (recentlyPlayed == null) {
+                RecentlyPlayedModel.createReplayRecentlyPlayed(this)
+            }
             getMediaItems()
         }
 
@@ -37,15 +41,18 @@ suspend fun Entity.act(context: ActionContext) {
                 slugId = rootSlugId,
                 withChildren = true
             )?.let { course ->
-                course.getChildList().sortedBy { it.order }.let { childList ->
-                    val recentlyPlayed = listRecentlyPlayedByEntityId(course.slugId)?.firstOrNull()
+                var recentlyPlayed: RecentlyPlayed? =
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                course.getChildList().let { childList ->
 
-                    // Create a map of entityId to RecentlyPlayedChild for quick lookup
-                    val recentlyPlayedMap = recentlyPlayed?.children?.associateBy { it.entityId }
+                    if (recentlyPlayed == null) {
+                        recentlyPlayed =
+                            RecentlyPlayedModel.createLessonRecentlyPlayed(course, this)
+                    }
 
                     // Build list of completed lesson ids
                     val completedLessonIds = recentlyPlayed?.children
-                        ?.filter { it.playbackPercentage > LESSON_COMPLETION_THRESHOLD }
+                        ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
                         ?.map { it.entityId }
                         .orEmpty()
 
@@ -63,22 +70,25 @@ suspend fun Entity.act(context: ActionContext) {
                 slugId = slugId,
                 withChildren = true
             )?.let { course ->
-                // TODO: Need to add a complete flag to RecentlyPlayed model, compute completion status per media item.. 93% on longer videos could be many minutes of unviewed content when marking something as complete
+                var recentlyPlayed: RecentlyPlayed? =
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
                 course.getChildList().sortedBy { it.order }.let { childList ->
-                    val recentlyPlayed = listRecentlyPlayedByEntityId(course.slugId)?.firstOrNull()
+                    if (recentlyPlayed == null) {
+                        recentlyPlayed = RecentlyPlayedModel.createCourseRecentlyPlayed(course)
+                    }
 
                     // Create a map of entityId to RecentlyPlayedChild for quick lookup
                     val recentlyPlayedMap = recentlyPlayed?.children?.associateBy { it.entityId }
 
                     // Build list of completed lesson ids
                     val completedLessonIds = recentlyPlayed?.children
-                        ?.filter { it.playbackPercentage in LESSON_COMPLETION_THRESHOLD..100.0 }
+                        ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
                         ?.map { it.entityId }
                         .orEmpty()
 
                     // Filter out completed media items, sort remaining lessons by lastPlayedAt
                     childList.flatMap { childEntity ->
-                        childEntity.getMediaItems(recentlyPlayed)
+                        childEntity.getMediaItems()
                     }
                         .filter { it.mediaId !in completedLessonIds }
                         .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
@@ -112,18 +122,15 @@ fun Entity.getShareUrl(): String {
  *
  * For an Entity of type [EntityType.COURSE_CHAPTER], the list of [MediaItem]s will be built from
  * the assets of each Lesson in the Chapter
- *
- * @param recentlyPlayed Optional, when provided, will result in the [RecentlyPlayed.playbackPercentage]
- * being included in the [MediaItem]s [CustomMetadata]
  */
-suspend fun Entity.getMediaItems(recentlyPlayed: RecentlyPlayed? = null): List<MediaItem> {
+suspend fun Entity.getMediaItems(): List<MediaItem> {
     return when (entityType) {
         EntityType.COURSE_CHAPTER -> {
             (children as LoadedModelReference<EntityRelations>).let { lessonsRef ->
                 (lessonsRef.value?.entities as LoadedModelList<Entity>).items.sortedBy { it.order }
                     .flatMap { lesson ->
                         (lesson.assets as LoadedModelList<Asset>).items.mapNotNull { asset ->
-                            lesson.prepareMediaItem(asset, recentlyPlayed)
+                            lesson.prepareMediaItem(asset)
                         }
                     }
             }
@@ -131,7 +138,7 @@ suspend fun Entity.getMediaItems(recentlyPlayed: RecentlyPlayed? = null): List<M
 
         EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE -> {
             fetchAssets().mapNotNull { asset ->
-                prepareMediaItem(asset, recentlyPlayed)
+                prepareMediaItem(asset)
             }
         }
 
@@ -168,7 +175,7 @@ suspend fun Entity.fetchAssets(): List<Asset> {
  *
  * Builds and Attaches the [MediaMetadata] and [CustomMetadata] to a [MediaItem]
  */
-fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null): MediaItem? {
+fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
     val parentId = if (entityType == EntityType.COURSE_LESSON) rootSlugId else null
 
     val customMetadata = Bundle().apply {
@@ -177,23 +184,6 @@ fun Entity.prepareMediaItem(asset: Asset, recentlyPlayed: RecentlyPlayed? = null
         putString("assetType", asset.assetType.name)
         putString("shareUrl", getShareUrl())
     }
-
-    val progress = recentlyPlayed?.let {
-        when (entityType) {
-            EntityType.REPLAY -> {
-                it.playbackPercentage
-            }
-
-            EntityType.COURSE_LESSON -> {
-                it.children?.firstOrNull { child -> child.entityId == slugId }?.playbackPercentage
-                    ?: 0.0
-            }
-
-            else -> 0.0
-        }
-    } ?: 0.0
-
-    customMetadata.putDouble("playbackPercentage", progress)
 
     val metadata = MediaMetadata.Builder()
         .setTitle(title)
@@ -242,7 +232,7 @@ suspend fun Entity.getChildList(): List<Entity> {
             loadedChildren.sortedBy { it.order }
         }
 
-        is LoadedModelList -> childList.items
+        is LoadedModelList -> childList.items.sortedBy { it.order }
         else -> emptyList()
     }
 }
@@ -262,7 +252,6 @@ data class ActionContext(
 data class CustomMetadata(
     val parentId: String?,
     val entityType: EntityType,
-    val playbackPercentage: Double,
     val assetType: AssetType,
     val shareUrl: String?,
 )
