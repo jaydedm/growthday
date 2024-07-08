@@ -36,9 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.models.mediaPlayer.PlaybackSpeedOptions
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 
 @Composable
 fun SettingsDialog() {
@@ -84,7 +84,7 @@ fun SettingsDialog() {
 
 @Composable
 private fun SpeedSelectButton(onTap: (SettingsContent) -> Unit) {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentSpeed by playerModel.playbackSpeed.observeAsState(PlaybackSpeedOptions.x1)
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -131,7 +131,7 @@ private fun SpeedSelectButton(onTap: (SettingsContent) -> Unit) {
 
 @Composable
 private fun SpeedSettings(onBack: () -> Unit) {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentSpeed by playerModel.playbackSpeed.observeAsState()
     Row {
         IconButton(onClick = { onBack() }) {

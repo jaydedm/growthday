@@ -46,13 +46,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.extensions.getCustomMetadata
 import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.extensions.getMediaItems
 import com.growthday.growthday.extensions.getShareUrl
 import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
@@ -68,7 +68,7 @@ val LocalDailyFire = compositionLocalOf<Entity?> { error("No Daily Fire provided
 
 @Composable
 fun DailyFirePlayer(dailyFire: Entity) {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
@@ -186,7 +186,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
 
 @Composable
 fun FullScreenDailyFirePlayer() {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val description = currentMediaItem?.mediaMetadata?.description.toString()
     val title = currentMediaItem?.mediaMetadata?.title.toString()
@@ -257,7 +257,7 @@ fun FullScreenDailyFirePlayer() {
 @Composable
 private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
     val scope = rememberCoroutineScope()
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
 
     suspend fun expand() {
@@ -297,7 +297,7 @@ private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
 
 @Composable
 private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
     val scope = rememberCoroutineScope()
 

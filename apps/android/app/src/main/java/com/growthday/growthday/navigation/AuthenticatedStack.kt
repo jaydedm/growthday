@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,6 +56,7 @@ import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.screens.ViewAllScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.CastButton
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import com.growthday.growthday.views.player.MediaPlayerView
 
@@ -160,6 +160,7 @@ fun TopBar(navController: NavHostController) {
                     modifier = Modifier.size(28.dp)
                 )
             }
+            CastButton()
             IconButton(onClick = { navController.handleNavigation(Screen.Notifications.route) }) {
                 Icon(
                     painterResource(R.drawable.baseline_notifications),
@@ -292,3 +293,4 @@ fun NavHostController.handleNavigation(route: String) {
         }
     }
 }
+

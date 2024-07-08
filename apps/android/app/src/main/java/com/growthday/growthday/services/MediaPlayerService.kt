@@ -2,18 +2,33 @@ package com.growthday.growthday.services
 
 import android.content.Intent
 import androidx.annotation.OptIn
+import androidx.lifecycle.MutableLiveData
+import androidx.media3.cast.CastPlayer
+import androidx.media3.cast.SessionAvailabilityListener
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
-import com.growthday.growthday.models.mediaPlayer.MediaPlaybackStatusListener
+import com.google.android.gms.cast.framework.CastContext
+import com.growthday.growthday.models.mediaPlayer.CastPlayerProgressListener
+import com.growthday.growthday.models.mediaPlayer.CastPlayerStatusListener
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
-import com.growthday.growthday.models.mediaPlayer.MediaPlayerProgressListener
+import com.growthday.growthday.models.mediaPlayer.ExoPlayerProgressListener
+import com.growthday.growthday.models.mediaPlayer.ExoPlayerStatusListener
 import java.util.UUID
 
 class MediaPlayerService : MediaSessionService() {
+    private var exoPlayer: Player? = null
+    private var castPlayer: Player? = null
+    private var currentPlayer: Player? = null
     companion object {
         var mediaSession: MediaSession? = null
+        val isCasting = MutableLiveData(false)
+        lateinit var castPlayerProgressListener: CastPlayerProgressListener
+        lateinit var castPlayerStatusListener: CastPlayerStatusListener
+        lateinit var exoPlayerProgressListener: ExoPlayerProgressListener
+        lateinit var exoPlayerStatusListener: ExoPlayerStatusListener
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
@@ -23,34 +38,100 @@ class MediaPlayerService : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
         val sessionId = UUID.randomUUID().toString()
-        val player = ExoPlayer.Builder(this).build()
-        player.addListener(MediaPlaybackStatusListener())
-        player.addListener(MediaPlayerProgressListener(player))
-        player.addAnalyticsListener(MediaPlayerAnalyticsListener(player))
-        mediaSession = MediaSession.Builder(this, player).setId(sessionId).build()
+        initExoPlayer()
+        initCastPlayer()
+        exoPlayer?.let {
+            mediaSession = MediaSession.Builder(this, it).setId(sessionId).build()
+            currentPlayer = it
+        }
     }
 
     @OptIn(UnstableApi::class)
-    override fun onTaskRemoved(rootIntent: Intent?) {
-        mediaSession?.run {
-            player.release()
-            release()
-            mediaSession = null
+    private fun initExoPlayer() {
+        val player = ExoPlayer.Builder(this).build()
+        exoPlayerProgressListener = ExoPlayerProgressListener(player)
+        exoPlayerStatusListener = ExoPlayerStatusListener()
+        player.addListener(exoPlayerStatusListener)
+        player.addListener(exoPlayerProgressListener)
+        player.addAnalyticsListener(MediaPlayerAnalyticsListener(player))
+        exoPlayer = player
+    }
+
+    @OptIn(UnstableApi::class)
+    private fun initCastPlayer() {
+        val castContext = CastContext.getSharedInstance(this)
+        val player = CastPlayer(castContext).apply {
+            castPlayerProgressListener = CastPlayerProgressListener(this@apply)
+            castPlayerStatusListener = CastPlayerStatusListener()
+            addListener(castPlayerStatusListener)
+            addListener(castPlayerProgressListener)
+
+            setSessionAvailabilityListener(
+                object : SessionAvailabilityListener {
+                    override fun onCastSessionAvailable() {
+                        switchToPlayer(this@apply)
+                        isCasting.postValue(true)
+                    }
+
+                    override fun onCastSessionUnavailable() {
+                        exoPlayer?.let {
+                            switchToPlayer(it)
+                            isCasting.postValue(false)
+                        }
+                    }
+                }
+            )
         }
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        castPlayer = player
+    }
+
+    @OptIn(UnstableApi::class)
+    private fun switchToPlayer(newPlayer: Player) {
+        // TODO: Pass all currentMediaItems between players; prune completed items
+        currentPlayer?.let { oldPlayer ->
+            if (oldPlayer is CastPlayer) {
+                castPlayerProgressListener.reset()
+                newPlayer.playWhenReady = false
+            } else {
+                // SWITCHING TO CAST PLAYER
+                oldPlayer.currentMediaItem?.let {
+                    newPlayer.setMediaItem(it)
+                }
+                newPlayer.playWhenReady = oldPlayer.playWhenReady
+                oldPlayer.stop()
+                exoPlayerProgressListener.reset()
+            }
+
+            newPlayer.prepare()
+            mediaSession?.player = newPlayer
+            currentPlayer = newPlayer
+        }
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        releaseResources()
         super.onTaskRemoved(rootIntent)
     }
 
-    @OptIn(UnstableApi::class)
     override fun onDestroy() {
+        releaseResources()
+        super.onDestroy()
+    }
+
+    private fun releaseResources() {
         mediaSession?.run {
             player.release()
             release()
-            mediaSession = null
         }
+        castPlayer?.apply {
+            release()
+        }
+        exoPlayer?.release()
+        castPlayer?.release()
+        mediaSession = null
+        exoPlayer = null
+        castPlayer = null
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
-        super.onDestroy()
     }
 }

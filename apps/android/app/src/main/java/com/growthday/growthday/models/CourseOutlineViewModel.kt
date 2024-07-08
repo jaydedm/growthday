@@ -9,7 +9,6 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.extensions.fetchAssets
 import com.growthday.growthday.extensions.getChildList
 import com.growthday.growthday.extensions.getCustomMetadata
-import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -122,13 +121,7 @@ data class CourseOutline(
         val lessonId: String,
         val title: String,
         val progress: MutableLiveData<Double>
-    ) {
-        suspend fun play() {
-            progress.postValue(0.0)
-            MediaPlayerViewModel.instance?.changeTrack(lessonId)
-        }
-    }
-
+    )
     data class Chapter(
         val chapterId: String,
         val title: String,

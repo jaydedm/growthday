@@ -24,8 +24,8 @@ import com.amplifyframework.datastore.generated.model.Comment
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.services.api.GrowthDayAPI
 import com.growthday.growthday.services.api.queries.listCommentsByType
 import com.growthday.growthday.views.player.CourseOutlineView
@@ -34,7 +34,7 @@ import kotlinx.coroutines.coroutineScope
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MediaActionsTabView() {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val (selectedTab, setSelectedTab) = remember {
         if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.COURSE_LESSON) {

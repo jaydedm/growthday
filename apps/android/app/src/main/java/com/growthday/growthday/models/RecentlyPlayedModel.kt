@@ -55,6 +55,16 @@ class RecentlyPlayedModel : ViewModel() {
         fun createReplayRecentlyPlayed(entity: Entity): RecentlyPlayed? {
             return this.instance?.createReplayRecentlyPlayed(entity)
         }
+
+        /**
+         * Computes the last played at time for a [RecentlyPlayed]
+         */
+        fun computeLastPlayedAt(): Temporal.DateTime {
+            val zonedDateTime = ZonedDateTime.now().withZoneSameInstant(ZoneId.of("UTC"))
+            val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSX")
+            val formattedDateTime = zonedDateTime.format(formatter)
+            return Temporal.DateTime(formattedDateTime)
+        }
     }
 
     private fun createCourseRecentlyPlayed(course: Entity): RecentlyPlayed? {

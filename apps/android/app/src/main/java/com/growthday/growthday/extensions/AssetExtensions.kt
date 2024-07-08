@@ -2,6 +2,7 @@ package com.growthday.growthday.extensions
 
 import android.net.Uri
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
 
@@ -19,6 +20,19 @@ fun Asset.asMediaItem(): MediaItem? {
     }?.let { url ->
         MediaItem.Builder()
             .setUri(Uri.parse(url))
+            .setMimeType(mimeType())
             .build()
+    }
+}
+
+fun Asset.mimeType(): String {
+    // TODO: Determine other/correct mimetypes
+    return when (this.assetType) {
+        AssetType.AUDIO_URL -> MimeTypes.AUDIO_MP4
+        AssetType.VIDEO_URL -> MimeTypes.APPLICATION_M3U8
+        AssetType.VIMEO_ID -> MimeTypes.APPLICATION_M3U8
+        AssetType.WISTIA_ID -> MimeTypes.APPLICATION_M3U8
+        AssetType.YOUTUBE_ID -> MimeTypes.APPLICATION_M3U8
+        else -> MimeTypes.APPLICATION_M3U8
     }
 }

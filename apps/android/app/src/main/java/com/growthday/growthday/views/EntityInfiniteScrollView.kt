@@ -24,10 +24,10 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.extensions.ActionContext
 import com.growthday.growthday.extensions.act
 import com.growthday.growthday.extensions.getImageUrl
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.navigation.LocalAuthNavController
 import kotlinx.coroutines.launch
 
@@ -59,7 +59,7 @@ fun EntityInfiniteScrollView(
 @Composable
 fun EntityInfiniteScrollCard(entity: Entity) {
     val navController = LocalAuthNavController.current
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     Row(

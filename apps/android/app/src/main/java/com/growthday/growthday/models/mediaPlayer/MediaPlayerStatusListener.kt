@@ -14,26 +14,24 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 /**
- * [MediaPlaybackStatusListener] is a [Player.Listener] that monitors the playback status and updates
+ * [MediaPlayerStatusListener] is a [Player.Listener] that monitors the playback status and updates
  * LiveData objects with the current playback state, media item duration, current position,
  * and the current media item.
  *
- * State values of this class's companion object are used by the MediaPlayerViewModel to display
+ * State values of this class are used by the Player view models to display
  * the current playback time and total duration of a media item in the player view.
  */
-class MediaPlaybackStatusListener : Player.Listener {
-    companion object {
-        private val _isPlaying = MutableLiveData(false)
-        private val _mediaItemDuration = MutableLiveData(0L)
-        private val _currentPosition = MutableLiveData(0L)
-        private val _currentMediaItem = MutableLiveData<MediaItem?>(null)
-        private val _currentMediaItems = MutableLiveData<List<MediaItem>>(emptyList())
-        val isPlaying: LiveData<Boolean> = _isPlaying
-        val mediaItemDuration: LiveData<Long> = _mediaItemDuration
-        val currentPosition: LiveData<Long> = _currentPosition
-        val currentMediaItem: LiveData<MediaItem?> = _currentMediaItem
-        val currentMediaItems: LiveData<List<MediaItem>> = _currentMediaItems
-    }
+abstract class MediaPlayerStatusListener : Player.Listener {
+    private val _isPlaying = MutableLiveData(false)
+    private val _mediaItemDuration = MutableLiveData(0L)
+    private val _currentPosition = MutableLiveData(0L)
+    private val _currentMediaItem = MutableLiveData<MediaItem?>(null)
+    private val _currentMediaItems = MutableLiveData<List<MediaItem>>(emptyList())
+    val isPlaying: LiveData<Boolean> = _isPlaying
+    val mediaItemDuration: LiveData<Long> = _mediaItemDuration
+    val currentPosition: LiveData<Long> = _currentPosition
+    val currentMediaItem: LiveData<MediaItem?> = _currentMediaItem
+    val currentMediaItems: LiveData<List<MediaItem>> = _currentMediaItems
 
     init {
         observeCurrentPosition()
@@ -129,3 +127,7 @@ class MediaPlaybackStatusListener : Player.Listener {
         }
     }
 }
+
+class ExoPlayerStatusListener : MediaPlayerStatusListener()
+class CastPlayerStatusListener : MediaPlayerStatusListener()
+

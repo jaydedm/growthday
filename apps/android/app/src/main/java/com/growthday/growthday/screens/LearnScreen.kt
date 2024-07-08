@@ -37,12 +37,12 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.R
 import com.growthday.growthday.extensions.ActionContext
 import com.growthday.growthday.extensions.act
 import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.models.LearnScreenModel
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.navigation.LocalAuthNavController
 import com.growthday.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.growthday.navigation.Screen
@@ -218,7 +218,7 @@ fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus
 @Composable
 fun EntityCard(entity: Entity) {
     val scope = rememberCoroutineScope()
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,
@@ -251,7 +251,7 @@ fun EntityCard(entity: Entity) {
 @Composable
 fun RecentlyPlayedCard(recentlyPlayed: RecentlyPlayed) {
     val scope = rememberCoroutineScope()
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,

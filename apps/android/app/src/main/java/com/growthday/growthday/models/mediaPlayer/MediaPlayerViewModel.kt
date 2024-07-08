@@ -9,30 +9,24 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.extensions.getMediaItems
+import com.growthday.growthday.services.MediaPlayerService
 import com.growthday.growthday.services.api.queries.getEntity
 
-class MediaPlayerViewModel : ViewModel() {
+/**
+ * The [MediaPlayerViewModel] interface contains the state of the current Media3 Player instance and
+ * exposes methods to control playback.
+ * */
+abstract class MediaPlayerViewModel : ViewModel() {
+    abstract val statusListener: MediaPlayerStatusListener
+    abstract val progressListener: MediaPlayerProgressListener
+    private val currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
     var mediaController: MediaController? = null
-    val isPlaying: LiveData<Boolean> = MediaPlaybackStatusListener.isPlaying
-    val mediaItemDuration: LiveData<Long> = MediaPlaybackStatusListener.mediaItemDuration
-    val currentPosition: LiveData<Long> = MediaPlaybackStatusListener.currentPosition
-    val currentMediaItem: LiveData<MediaItem?> = MediaPlaybackStatusListener.currentMediaItem
+    val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
+    val currentPosition: LiveData<Long> get() = statusListener.currentPosition
+    val currentMediaItem: LiveData<MediaItem?> get() = statusListener.currentMediaItem
+    val mediaItemDuration: LiveData<Long> get() = statusListener.mediaItemDuration
+    val recentlyPlayed: LiveData<RecentlyPlayed?> get() = progressListener.recentlyPlayed
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
-    val recentlyPlayed: LiveData<RecentlyPlayed?> =
-        MediaPlayerProgressListener.recentlyPlayed
-    private val currentMediaItems: LiveData<List<MediaItem>> =
-        MediaPlaybackStatusListener.currentMediaItems
-
-    companion object {
-        var instance: MediaPlayerViewModel? = null
-        private fun registerInstance(instance: MediaPlayerViewModel) {
-            MediaPlayerViewModel.instance = instance
-        }
-    }
-
-    init {
-        registerInstance(this)
-    }
 
     fun add(mediaItems: List<MediaItem?>, autoPlay: Boolean = true) {
         mediaController?.apply {
@@ -44,6 +38,56 @@ class MediaPlayerViewModel : ViewModel() {
         }
     }
 
+    fun play() {
+        mediaController?.play()
+    }
+
+    open fun pause() {
+        mediaController?.pause()
+    }
+
+    fun seekTo(newPosition: Long) {
+        mediaController?.seekTo(newPosition)
+    }
+
+    fun seekBack() {
+        mediaController?.seekBack()
+    }
+
+    fun seekForward() {
+        mediaController?.seekForward()
+    }
+
+    fun stop() {
+        mediaController?.apply {
+            stop()
+            clearMediaItems()
+        }
+    }
+
+    fun setPlaybackSpeed(speed: PlaybackSpeedOptions) {
+        mediaController?.setPlaybackSpeed(speed.value)
+        playbackSpeed.postValue(speed)
+    }
+
+    fun togglePlayPause() {
+        if (isPlaying.value == true) {
+            pause()
+        } else {
+            play()
+        }
+    }
+
+    /**
+     * [changeTrack] Is used to change tracks in the current playlist. Currently just for Courses, but could
+     * be used in the future if we have other entities the contain multiple Playable Assets
+     *
+     * It first checks to see if the selected track exists in the current playlist; if so, the player seeks to that item
+     * at the start position
+     *
+     * If the selected track is not present in the playlist, fetches the associated entity, builds the media item,
+     * inserts it into the playlist in the appropriate position, and seeks to it.
+     * */
     suspend fun changeTrack(newMediaId: String) {
         mediaController?.apply {
             currentMediaItems.value?.let { mediaItems ->
@@ -66,68 +110,20 @@ class MediaPlayerViewModel : ViewModel() {
             }
         }
     }
+}
 
-    fun togglePlayPause() {
-        if (isPlaying.value == true) {
-            pause()
-        } else {
-            play()
-        }
-    }
+class CastPlayerViewModel : MediaPlayerViewModel() {
+    override val statusListener: CastPlayerStatusListener by lazy { MediaPlayerService.castPlayerStatusListener }
+    override val progressListener: CastPlayerProgressListener by lazy { MediaPlayerService.castPlayerProgressListener }
+}
 
-    fun seekBack() {
-        mediaController?.seekBack()
-    }
-
-    fun seekForward() {
-        mediaController?.seekForward()
-    }
-
-    fun play() {
-        mediaController?.play()
-    }
+class ExoPlayerViewModel : MediaPlayerViewModel() {
+    override val statusListener: ExoPlayerStatusListener by lazy { MediaPlayerService.exoPlayerStatusListener }
+    override val progressListener: ExoPlayerProgressListener by lazy { MediaPlayerService.exoPlayerProgressListener }
 
     @OptIn(UnstableApi::class)
-    fun pause() {
-        mediaController?.pause()
+    override fun pause() {
+        super.pause()
         MediaPlayerAnalyticsListener.instance?.handlePauseEvent()
     }
-
-    fun seekTo(newPosition: Long) {
-        mediaController?.seekTo(newPosition)
-    }
-
-    fun setPlaybackSpeed(speed: PlaybackSpeedOptions) {
-        mediaController?.setPlaybackSpeed(speed.value)
-        playbackSpeed.postValue(speed)
-    }
-
-    @OptIn(UnstableApi::class)
-    fun stop() {
-        mediaController?.apply {
-            stop()
-            clearMediaItems()
-        }
-    }
 }
-
-enum class PlaybackSpeedOptions(val value: Float) {
-    x_25(.25f),
-    x_50(.5f),
-    x_75(.75f),
-    x1(1.0f),
-    x1_25(1.25f),
-    x1_75(1.75f),
-    x2(2.0f);
-
-    override fun toString(): String = when (this) {
-        x_25 -> "0.25x"
-        x_50 -> "0.5x"
-        x_75 -> "0.75x"
-        x1 -> "Normal"
-        x1_25 -> "1.25x"
-        x1_75 -> "1.75x"
-        x2 -> "2x"
-    }
-}
-

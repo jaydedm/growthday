@@ -20,7 +20,8 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.MoreExecutors
 import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.models.mediaPlayer.MediaPlayerViewModel
+import com.growthday.growthday.models.mediaPlayer.CastPlayerViewModel
+import com.growthday.growthday.models.mediaPlayer.ExoPlayerViewModel
 import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.services.MediaPlayerService
 import com.growthday.growthday.styles.GrowthDayTheme
@@ -30,7 +31,8 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     private val authSession: AuthSessionModel = AuthSessionModel()
     private lateinit var orientationListener: CustomOrientationListener
-    private val mediaPlayerViewModel: MediaPlayerViewModel by viewModels()
+    private val exoPlayerViewModel: ExoPlayerViewModel by viewModels()
+    private val castPlayerViewModel: CastPlayerViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
@@ -49,7 +51,9 @@ class MainActivity : AppCompatActivity() {
         val mediaControllerFuture =
             MediaController.Builder(applicationContext, mediaSessionToken).buildAsync()
         mediaControllerFuture.addListener({
-            mediaPlayerViewModel.mediaController = mediaControllerFuture.get()
+            val mediaController = mediaControllerFuture.get()
+            exoPlayerViewModel.mediaController = mediaController
+            castPlayerViewModel.mediaController = mediaController
         }, MoreExecutors.directExecutor())
 
         // Fetch user's auth session, set in state, then compose app content
@@ -62,7 +66,8 @@ class MainActivity : AppCompatActivity() {
                     ) {
                         CompositionLocalProvider(
                             LocalAuthSession provides authSession,
-                            LocalMediaPlayerViewModel provides mediaPlayerViewModel
+                            LocalExoPlayerViewModel provides exoPlayerViewModel,
+                            LocalCastPlayerViewModel provides castPlayerViewModel
                         ) {
                             AppNavigator()
                         }
@@ -85,8 +90,11 @@ class MainActivity : AppCompatActivity() {
 
 val LocalAuthSession =
     compositionLocalOf<AuthSessionModel> { error("No AuthSessionModel provided") }
-val LocalMediaPlayerViewModel =
-    compositionLocalOf<MediaPlayerViewModel> { error("No MediaPlayerViewModel provided") }
+val LocalExoPlayerViewModel =
+    compositionLocalOf<ExoPlayerViewModel> { error("No ExoPlayerViewModel provided") }
+val LocalCastPlayerViewModel =
+    compositionLocalOf<CastPlayerViewModel> { error("No CastPlayerViewModel provided") }
+
 
 // Exposes current activity via application context
 fun Context.getActivity(): Activity? {

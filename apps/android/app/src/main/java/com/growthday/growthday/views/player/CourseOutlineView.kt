@@ -37,17 +37,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.models.CourseOutline
 import com.growthday.growthday.models.CourseOutlineViewModel
 import com.growthday.growthday.models.RecentlyPlayedModel
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import kotlinx.coroutines.launch
 
 @Composable
 fun CourseOutlineView() {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val courseOutlineViewModel: CourseOutlineViewModel = viewModel()
     val outline by courseOutlineViewModel.outline.observeAsState(null)
@@ -84,7 +84,7 @@ fun CourseOutlineView() {
 
 @Composable
 private fun OutlineChapterView(chapter: CourseOutline.Chapter) {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val initialExpanded =
         chapter.lessons.firstOrNull { it.lessonId == currentMediaItem?.mediaId }?.let { true }
@@ -133,7 +133,7 @@ private fun OutlineChapterView(chapter: CourseOutline.Chapter) {
 @Composable
 private fun OutlineLessonView(lesson: CourseOutline.Lesson) {
     val scope = rememberCoroutineScope()
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val isPlaying = currentMediaItem?.mediaId == lesson.lessonId
 
@@ -142,7 +142,8 @@ private fun OutlineLessonView(lesson: CourseOutline.Lesson) {
             .fillMaxWidth()
             .clickable {
                 scope.launch {
-                    lesson.play()
+                    lesson.progress.postValue(0.0)
+                    playerModel.changeTrack(lesson.lessonId)
                 }
             },
         verticalAlignment = Alignment.CenterVertically,

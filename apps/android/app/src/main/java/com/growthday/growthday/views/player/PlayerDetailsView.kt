@@ -1,8 +1,6 @@
 package com.growthday.growthday.views.player
 
 import Keyboard
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,47 +24,43 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.MediaActionsTabView
-import com.growthday.growthday.views.ShimmerLoadingIndicator
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import keyboardAsState
 
 @Composable
 fun PlayerDetailsView() {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val descriptionExpanded = remember { mutableStateOf(false) }
     val keyboard by keyboardAsState()
-
-    currentMediaItem?.apply {
-        Column(Modifier.padding(horizontal = 10.dp)) {
-            if (keyboard == Keyboard.Closed && currentMediaItem?.getCustomMetadata()?.entityType != EntityType.DAILYFIRE) {
-                val description = mediaMetadata.description
-                Title()
-                Spacer(Modifier.padding(2.dp))
-                description?.let {
-                    if (it.isNotEmpty()) {
-                        Description(
-                            description = description.toString(),
-                            expanded = descriptionExpanded
-                        )
-                    }
+    Column(Modifier.padding(horizontal = 10.dp)) {
+        if (keyboard == Keyboard.Closed && currentMediaItem?.getCustomMetadata()?.entityType != EntityType.DAILYFIRE) {
+            val description = currentMediaItem?.mediaMetadata?.description
+            Title()
+            Spacer(Modifier.padding(2.dp))
+            description?.let {
+                if (it.isNotEmpty()) {
+                    Description(
+                        description = description.toString(),
+                        expanded = descriptionExpanded
+                    )
                 }
             }
-            Spacer(Modifier.padding(2.dp))
-            HorizontalDivider()
-            MediaActionsTabView()
         }
-    } ?: ShimmerLoadingIndicator()
+        Spacer(Modifier.padding(2.dp))
+        HorizontalDivider()
+        MediaActionsTabView()
+    }
 }
 
 @Composable
 fun Title() {
-    val playerModel = LocalMediaPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val mode by MediaPlayerUIState.mode.observeAsState()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val title = currentMediaItem?.mediaMetadata?.title?.toString()
