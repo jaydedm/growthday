@@ -8,13 +8,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
@@ -73,13 +74,21 @@ fun CommentListView(
     }
 
     LaunchedEffect(comments) {
-        listState.scrollToItem(comments?.size?.minus(1) ?: 0)
+        comments?.let { commentList ->
+            if (commentList.isNotEmpty()) {
+                listState.scrollToItem(commentList.size.minus(1))
+            }
+        }
     }
 
     fun handleFocusChange() {
         scope.launch {
             delay(300)
-            listState.scrollToItem(comments?.size?.minus(1) ?: 0)
+            comments?.let { commentList ->
+                if (commentList.isNotEmpty()) {
+                    listState.scrollToItem(commentList.size.minus(1))
+                }
+            }
         }
     }
 
@@ -94,7 +103,8 @@ fun CommentListView(
         .navigationBarsPadding(),) {
         LazyColumn(
             modifier = Modifier
-                .padding(bottom = commentInputHeight),
+                .padding(bottom = commentInputHeight)
+                .fillMaxHeight(),
             contentPadding = PaddingValues(
                 start = 24.dp,
                 end = 12.dp
@@ -108,7 +118,11 @@ fun CommentListView(
             }
         }
 
-        Column(modifier = Modifier.align(Alignment.BottomCenter)) {
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .wrapContentHeight()
+        ) {
             HorizontalDivider()
             Row(
                 modifier = Modifier

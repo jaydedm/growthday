@@ -11,6 +11,8 @@ import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.growthday.services.api.mutations.createComment
 import com.growthday.growthday.services.api.queries.listCommentsByType
 import com.growthday.growthday.services.api.subscriptions.CommentSubscriptions
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +32,7 @@ class CommentViewModel : ViewModel() {
         }
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun subscribe(parentId: String) {
         onCreateSubscription = viewModelScope.launch {
             val req = CommentSubscriptions.onCreate(parentId)
