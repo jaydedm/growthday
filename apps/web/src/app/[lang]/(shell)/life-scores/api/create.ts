@@ -13,11 +13,15 @@ import {
   lifescoreHistoryQueryKeyPrefix,
   monthlyLifescoresQueryKey,
 } from './read';
+import { useLingui } from '@lingui/react';
+import { snackbarStore } from '@/stores/snackbar-store';
 
 export const useCreateDailyLifescoreMutation = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
+  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useMutation({
     mutationFn: async () => {
@@ -54,9 +58,7 @@ export const useCreateDailyLifescoreMutation = () => {
         }),
       ]);
     },
-    onError: (err) => {
-      console.error(err);
-    },
+    onError,
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=daily'
@@ -68,8 +70,9 @@ export const useCreateDailyLifescoreMutation = () => {
 export const useCreateMonthlyLifescoreMutation = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
-
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
+  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useMutation({
     mutationFn: async () => {
@@ -106,9 +109,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
         }),
       ]);
     },
-    onError: (err) => {
-      console.error(err);
-    },
+    onError,
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=monthly'

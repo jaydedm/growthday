@@ -6,6 +6,8 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
 import { LifescoreType, Lifescores } from '../assessments/constants/labels';
 import dayjs from 'dayjs';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 
 const getDailyLifescoreData = async (graphqlClient: Client<Schema>) => {
   const thirtyDaysAgo = dayjs()
@@ -43,34 +45,45 @@ const getMonthlyLifescoreData = async (graphqlClient: Client<Schema>) => {
 
 const getScoreData = async (
   graphqlClient: Client<Schema>,
-  model: 'DailyLifescore' | 'MonthlyLifescore'
+  model: 'DailyLifescore' | 'MonthlyLifescore',
+  onError: (e: Error) => void,
 ) => {
-  let data: Array<{ averageScorePercentage: number }> = [];
 
-  if (model === 'DailyLifescore') {
-    data = await getDailyLifescoreData(graphqlClient);
-  } else {
-    data = await getMonthlyLifescoreData(graphqlClient);
+  try {
+    let data: Array<{ averageScorePercentage: number }> = [];
+
+    if (model === 'DailyLifescore') {
+      data = await getDailyLifescoreData(graphqlClient);
+    } else {
+      data = await getMonthlyLifescoreData(graphqlClient);
+    }
+
+    const MAX_SCORE = data.length * 100;
+    const averageScore = Math.ceil(
+      (data.reduce((acc, score) => acc + score.averageScorePercentage, 0) /
+        MAX_SCORE) *
+      100
+    );
+
+    return { averageScore, scoreAmount: data.length };
+  }
+  catch (e) {
+    onError(e as Error);
   }
 
-  const MAX_SCORE = data.length * 100;
-  const averageScore = Math.ceil(
-    (data.reduce((acc, score) => acc + score.averageScorePercentage, 0) /
-      MAX_SCORE) *
-    100
-  );
-
-  return { averageScore, scoreAmount: data.length };
+  return {};
 };
 
 export const dailyLifescoreQueryKey = ['daily-lifescores'];
 
 export const useDailyScoreData = () => {
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
+  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useQuery({
     queryKey: dailyLifescoreQueryKey,
-    queryFn: async () => getScoreData(graphqlClient, 'DailyLifescore'),
+    queryFn: async () => getScoreData(graphqlClient, 'DailyLifescore', onError),
   });
 };
 
@@ -78,10 +91,12 @@ export const monthlyLifescoresQueryKey = ['monthly-lifescores'];
 
 export const useMonthlyScoreData = () => {
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
+  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useQuery({
     queryKey: monthlyLifescoresQueryKey,
-    queryFn: () => getScoreData(graphqlClient, 'MonthlyLifescore'),
+    queryFn: () => getScoreData(graphqlClient, 'MonthlyLifescore', onError),
   });
 };
 
@@ -97,6 +112,7 @@ export const useLifescoreHistory = (
 ) => {
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
+  const { i18n } = useLingui();
 
   return useQuery({
     queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
@@ -125,12 +141,17 @@ export const useLifescoreHistory = (
 
       // Grab all data at once for displaying on graph.
       // Activity cards will be paginated on client.
-      do {
-        const res = await (getLifescores as any)(args, { ...opts, nextToken });
-        data = [...data, ...(res.data as Lifescores)];
-        nextToken = res.nextToken;
+      try {
+        do {
+          const res = await (getLifescores as any)(args, { ...opts, nextToken });
+          data = [...data, ...(res.data as Lifescores)];
+          nextToken = res.nextToken;
+        }
+        while (nextToken);
       }
-      while (nextToken);
+      catch (e) {
+        snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+      }
 
       data.map((lifescore, index, lifescores) => {
         // Store a reference to previous lifescore to compute
