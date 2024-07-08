@@ -12,6 +12,7 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -19,10 +20,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.Comment
+import com.amplifyframework.datastore.generated.model.CommentParentType
+import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.growthday.LocalMediaPlayerViewModel
 import com.growthday.growthday.extensions.getCustomMetadata
+import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.queries.listCommentsByType
 import com.growthday.growthday.views.player.CourseOutlineView
+import kotlinx.coroutines.coroutineScope
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,10 +53,14 @@ fun MediaActionsTabView() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Text(
-                modifier = Modifier.padding(8.dp),
-                text = "Comments"
-            )
+            if(currentMediaItem?.mediaId != null) {
+                currentMediaItem?.getCustomMetadata()?.let { meta ->
+                    CommentListView(
+                        parentId = currentMediaItem!!.mediaId,
+                        parentType = CommentParentType.ENTITY
+                    )
+                }
+            }
         }
     }
 

@@ -44,6 +44,69 @@
 		5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */; };
 		5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5229A6902B3B35DF005FE8B4 /* Assets.xcassets */; };
 		5229A6A92B3B35DF005FE8B4 /* GrowthDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */; };
+		522A90412C331C500007DF3D /* EntityVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90022C331C4E0007DF3D /* EntityVisibility.swift */; };
+		522A90422C331C500007DF3D /* EntityImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90032C331C4E0007DF3D /* EntityImage.swift */; };
+		522A90432C331C500007DF3D /* EntityRelations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90042C331C4E0007DF3D /* EntityRelations.swift */; };
+		522A90442C331C500007DF3D /* RecentlyPlayedChild+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90052C331C4E0007DF3D /* RecentlyPlayedChild+Schema.swift */; };
+		522A90452C331C500007DF3D /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90062C331C4E0007DF3D /* Comment.swift */; };
+		522A90462C331C500007DF3D /* EntityLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90072C331C4E0007DF3D /* EntityLike.swift */; };
+		522A90472C331C500007DF3D /* EntityShareContent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90082C331C4E0007DF3D /* EntityShareContent+Schema.swift */; };
+		522A90482C331C500007DF3D /* PlaybackMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90092C331C4E0007DF3D /* PlaybackMedia.swift */; };
+		522A90492C331C500007DF3D /* CommentLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900A2C331C4E0007DF3D /* CommentLike.swift */; };
+		522A904A2C331C500007DF3D /* JournalImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900B2C331C4E0007DF3D /* JournalImage.swift */; };
+		522A904B2C331C500007DF3D /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900C2C331C4E0007DF3D /* Entity+Schema.swift */; };
+		522A904C2C331C500007DF3D /* CommentLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900D2C331C4E0007DF3D /* CommentLike+Schema.swift */; };
+		522A904D2C331C500007DF3D /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900E2C331C4E0007DF3D /* Asset.swift */; };
+		522A904E2C331C500007DF3D /* MonthlyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A900F2C331C4E0007DF3D /* MonthlyLifescore.swift */; };
+		522A904F2C331C500007DF3D /* EntityRelations+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90102C331C4E0007DF3D /* EntityRelations+Schema.swift */; };
+		522A90502C331C500007DF3D /* Track+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90112C331C4E0007DF3D /* Track+Schema.swift */; };
+		522A90512C331C500007DF3D /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90122C331C4E0007DF3D /* Note.swift */; };
+		522A90522C331C500007DF3D /* SearchHitEntity_source+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90132C331C4E0007DF3D /* SearchHitEntity_source+Schema.swift */; };
+		522A90532C331C500007DF3D /* Journal+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90142C331C4E0007DF3D /* Journal+Schema.swift */; };
+		522A90542C331C500007DF3D /* Comment+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90152C331C4E0007DF3D /* Comment+Schema.swift */; };
+		522A90552C331C500007DF3D /* Note+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90162C331C4F0007DF3D /* Note+Schema.swift */; };
+		522A90562C331C500007DF3D /* searchHitEntity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90172C331C4F0007DF3D /* searchHitEntity+Schema.swift */; };
+		522A90572C331C500007DF3D /* SocialMediaLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90182C331C4F0007DF3D /* SocialMediaLinks.swift */; };
+		522A90582C331C500007DF3D /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90192C331C4F0007DF3D /* Tag.swift */; };
+		522A90592C331C500007DF3D /* PlaybackMedia+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901A2C331C4F0007DF3D /* PlaybackMedia+Schema.swift */; };
+		522A905A2C331C500007DF3D /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901B2C331C4F0007DF3D /* UserProfile.swift */; };
+		522A905B2C331C500007DF3D /* EntityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901C2C331C4F0007DF3D /* EntityType.swift */; };
+		522A905C2C331C500007DF3D /* DailyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901D2C331C4F0007DF3D /* DailyLifescore.swift */; };
+		522A905D2C331C500007DF3D /* SearchHitEntity_source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901E2C331C4F0007DF3D /* SearchHitEntity_source.swift */; };
+		522A905E2C331C500007DF3D /* AssetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A901F2C331C4F0007DF3D /* AssetType.swift */; };
+		522A905F2C331C500007DF3D /* CommentParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90202C331C4F0007DF3D /* CommentParentType.swift */; };
+		522A90602C331C500007DF3D /* searchResults+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90212C331C4F0007DF3D /* searchResults+Schema.swift */; };
+		522A90612C331C500007DF3D /* SocialMediaLinks+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90222C331C4F0007DF3D /* SocialMediaLinks+Schema.swift */; };
+		522A90622C331C500007DF3D /* AmplifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90232C331C4F0007DF3D /* AmplifyModels.swift */; };
+		522A90632C331C500007DF3D /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90242C331C4F0007DF3D /* MonthlyLifescore+Schema.swift */; };
+		522A90642C331C500007DF3D /* EntityTag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90252C331C4F0007DF3D /* EntityTag+Schema.swift */; };
+		522A90652C331C500007DF3D /* ThumbPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90262C331C4F0007DF3D /* ThumbPreview.swift */; };
+		522A90662C331C500007DF3D /* ProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90272C331C4F0007DF3D /* ProfileImage.swift */; };
+		522A90672C331C500007DF3D /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90282C331C4F0007DF3D /* Journal.swift */; };
+		522A90682C331C500007DF3D /* RecentlyPlayedChild.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90292C331C4F0007DF3D /* RecentlyPlayedChild.swift */; };
+		522A90692C331C500007DF3D /* RecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902A2C331C4F0007DF3D /* RecentlyPlayed.swift */; };
+		522A906A2C331C500007DF3D /* Tag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902B2C331C4F0007DF3D /* Tag+Schema.swift */; };
+		522A906B2C331C500007DF3D /* Entity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902C2C331C4F0007DF3D /* Entity.swift */; };
+		522A906C2C331C500007DF3D /* searchHitEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902D2C331C4F0007DF3D /* searchHitEntity.swift */; };
+		522A906D2C331C500007DF3D /* EntityShareContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902E2C331C4F0007DF3D /* EntityShareContent.swift */; };
+		522A906E2C331C500007DF3D /* EntityImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A902F2C331C4F0007DF3D /* EntityImage+Schema.swift */; };
+		522A906F2C331C500007DF3D /* UserProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90302C331C4F0007DF3D /* UserProfile+Schema.swift */; };
+		522A90702C331C500007DF3D /* EntityLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90312C331C4F0007DF3D /* EntityLike+Schema.swift */; };
+		522A90712C331C500007DF3D /* SocialProof.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90322C331C4F0007DF3D /* SocialProof.swift */; };
+		522A90722C331C500007DF3D /* ThumbPreview+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90332C331C4F0007DF3D /* ThumbPreview+Schema.swift */; };
+		522A90732C331C500007DF3D /* EntityImageType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90342C331C4F0007DF3D /* EntityImageType.swift */; };
+		522A90742C331C500007DF3D /* DailyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90352C331C4F0007DF3D /* DailyLifescore+Schema.swift */; };
+		522A90752C331C500007DF3D /* EntityTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90362C331C4F0007DF3D /* EntityTag.swift */; };
+		522A90762C331C500007DF3D /* JournalType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90372C331C4F0007DF3D /* JournalType.swift */; };
+		522A90772C331C500007DF3D /* CommentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90382C331C4F0007DF3D /* CommentType.swift */; };
+		522A90782C331C500007DF3D /* Asset+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90392C331C4F0007DF3D /* Asset+Schema.swift */; };
+		522A90792C331C500007DF3D /* SocialProof+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903A2C331C4F0007DF3D /* SocialProof+Schema.swift */; };
+		522A907A2C331C500007DF3D /* searchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903B2C331C4F0007DF3D /* searchResults.swift */; };
+		522A907B2C331C500007DF3D /* RecentlyPlayed+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903C2C331C4F0007DF3D /* RecentlyPlayed+Schema.swift */; };
+		522A907C2C331C500007DF3D /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903D2C331C4F0007DF3D /* Track.swift */; };
+		522A907D2C331C500007DF3D /* ProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903E2C331C4F0007DF3D /* ProfileImage+Schema.swift */; };
+		522A907E2C331C500007DF3D /* JournalImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A903F2C331C500007DF3D /* JournalImage+Schema.swift */; };
+		522A907F2C331C500007DF3D /* CommentVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522A90402C331C500007DF3D /* CommentVisibility.swift */; };
 		522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */; };
 		522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C142BB5E25A00AA87B4 /* NotificationsScreen.swift */; };
 		522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */; };
@@ -294,6 +357,69 @@
 		5229A69A2B3B35DF005FE8B4 /* GrowthDayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A42B3B35DF005FE8B4 /* GrowthDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5229A6A82B3B35DF005FE8B4 /* GrowthDayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayUITests.swift; sourceTree = "<group>"; };
+		522A90022C331C4E0007DF3D /* EntityVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityVisibility.swift; path = amplify/generated/models/EntityVisibility.swift; sourceTree = "<group>"; };
+		522A90032C331C4E0007DF3D /* EntityImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImage.swift; path = amplify/generated/models/EntityImage.swift; sourceTree = "<group>"; };
+		522A90042C331C4E0007DF3D /* EntityRelations.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityRelations.swift; path = amplify/generated/models/EntityRelations.swift; sourceTree = "<group>"; };
+		522A90052C331C4E0007DF3D /* RecentlyPlayedChild+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayedChild+Schema.swift"; path = "amplify/generated/models/RecentlyPlayedChild+Schema.swift"; sourceTree = "<group>"; };
+		522A90062C331C4E0007DF3D /* Comment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Comment.swift; path = amplify/generated/models/Comment.swift; sourceTree = "<group>"; };
+		522A90072C331C4E0007DF3D /* EntityLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityLike.swift; path = amplify/generated/models/EntityLike.swift; sourceTree = "<group>"; };
+		522A90082C331C4E0007DF3D /* EntityShareContent+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityShareContent+Schema.swift"; path = "amplify/generated/models/EntityShareContent+Schema.swift"; sourceTree = "<group>"; };
+		522A90092C331C4E0007DF3D /* PlaybackMedia.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PlaybackMedia.swift; path = amplify/generated/models/PlaybackMedia.swift; sourceTree = "<group>"; };
+		522A900A2C331C4E0007DF3D /* CommentLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentLike.swift; path = amplify/generated/models/CommentLike.swift; sourceTree = "<group>"; };
+		522A900B2C331C4E0007DF3D /* JournalImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalImage.swift; path = amplify/generated/models/JournalImage.swift; sourceTree = "<group>"; };
+		522A900C2C331C4E0007DF3D /* Entity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
+		522A900D2C331C4E0007DF3D /* CommentLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "CommentLike+Schema.swift"; path = "amplify/generated/models/CommentLike+Schema.swift"; sourceTree = "<group>"; };
+		522A900E2C331C4E0007DF3D /* Asset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Asset.swift; path = amplify/generated/models/Asset.swift; sourceTree = "<group>"; };
+		522A900F2C331C4E0007DF3D /* MonthlyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MonthlyLifescore.swift; path = amplify/generated/models/MonthlyLifescore.swift; sourceTree = "<group>"; };
+		522A90102C331C4E0007DF3D /* EntityRelations+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityRelations+Schema.swift"; path = "amplify/generated/models/EntityRelations+Schema.swift"; sourceTree = "<group>"; };
+		522A90112C331C4E0007DF3D /* Track+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Track+Schema.swift"; path = "amplify/generated/models/Track+Schema.swift"; sourceTree = "<group>"; };
+		522A90122C331C4E0007DF3D /* Note.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Note.swift; path = amplify/generated/models/Note.swift; sourceTree = "<group>"; };
+		522A90132C331C4E0007DF3D /* SearchHitEntity_source+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SearchHitEntity_source+Schema.swift"; path = "amplify/generated/models/SearchHitEntity_source+Schema.swift"; sourceTree = "<group>"; };
+		522A90142C331C4E0007DF3D /* Journal+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Journal+Schema.swift"; path = "amplify/generated/models/Journal+Schema.swift"; sourceTree = "<group>"; };
+		522A90152C331C4E0007DF3D /* Comment+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Comment+Schema.swift"; path = "amplify/generated/models/Comment+Schema.swift"; sourceTree = "<group>"; };
+		522A90162C331C4F0007DF3D /* Note+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Note+Schema.swift"; path = "amplify/generated/models/Note+Schema.swift"; sourceTree = "<group>"; };
+		522A90172C331C4F0007DF3D /* searchHitEntity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchHitEntity+Schema.swift"; path = "amplify/generated/models/searchHitEntity+Schema.swift"; sourceTree = "<group>"; };
+		522A90182C331C4F0007DF3D /* SocialMediaLinks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialMediaLinks.swift; path = amplify/generated/models/SocialMediaLinks.swift; sourceTree = "<group>"; };
+		522A90192C331C4F0007DF3D /* Tag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Tag.swift; path = amplify/generated/models/Tag.swift; sourceTree = "<group>"; };
+		522A901A2C331C4F0007DF3D /* PlaybackMedia+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "PlaybackMedia+Schema.swift"; path = "amplify/generated/models/PlaybackMedia+Schema.swift"; sourceTree = "<group>"; };
+		522A901B2C331C4F0007DF3D /* UserProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfile.swift; path = amplify/generated/models/UserProfile.swift; sourceTree = "<group>"; };
+		522A901C2C331C4F0007DF3D /* EntityType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityType.swift; path = amplify/generated/models/EntityType.swift; sourceTree = "<group>"; };
+		522A901D2C331C4F0007DF3D /* DailyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DailyLifescore.swift; path = amplify/generated/models/DailyLifescore.swift; sourceTree = "<group>"; };
+		522A901E2C331C4F0007DF3D /* SearchHitEntity_source.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SearchHitEntity_source.swift; path = amplify/generated/models/SearchHitEntity_source.swift; sourceTree = "<group>"; };
+		522A901F2C331C4F0007DF3D /* AssetType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AssetType.swift; path = amplify/generated/models/AssetType.swift; sourceTree = "<group>"; };
+		522A90202C331C4F0007DF3D /* CommentParentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentParentType.swift; path = amplify/generated/models/CommentParentType.swift; sourceTree = "<group>"; };
+		522A90212C331C4F0007DF3D /* searchResults+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchResults+Schema.swift"; path = "amplify/generated/models/searchResults+Schema.swift"; sourceTree = "<group>"; };
+		522A90222C331C4F0007DF3D /* SocialMediaLinks+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialMediaLinks+Schema.swift"; path = "amplify/generated/models/SocialMediaLinks+Schema.swift"; sourceTree = "<group>"; };
+		522A90232C331C4F0007DF3D /* AmplifyModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AmplifyModels.swift; path = amplify/generated/models/AmplifyModels.swift; sourceTree = "<group>"; };
+		522A90242C331C4F0007DF3D /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		522A90252C331C4F0007DF3D /* EntityTag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityTag+Schema.swift"; path = "amplify/generated/models/EntityTag+Schema.swift"; sourceTree = "<group>"; };
+		522A90262C331C4F0007DF3D /* ThumbPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ThumbPreview.swift; path = amplify/generated/models/ThumbPreview.swift; sourceTree = "<group>"; };
+		522A90272C331C4F0007DF3D /* ProfileImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ProfileImage.swift; path = amplify/generated/models/ProfileImage.swift; sourceTree = "<group>"; };
+		522A90282C331C4F0007DF3D /* Journal.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Journal.swift; path = amplify/generated/models/Journal.swift; sourceTree = "<group>"; };
+		522A90292C331C4F0007DF3D /* RecentlyPlayedChild.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayedChild.swift; path = amplify/generated/models/RecentlyPlayedChild.swift; sourceTree = "<group>"; };
+		522A902A2C331C4F0007DF3D /* RecentlyPlayed.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayed.swift; path = amplify/generated/models/RecentlyPlayed.swift; sourceTree = "<group>"; };
+		522A902B2C331C4F0007DF3D /* Tag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Tag+Schema.swift"; path = "amplify/generated/models/Tag+Schema.swift"; sourceTree = "<group>"; };
+		522A902C2C331C4F0007DF3D /* Entity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Entity.swift; path = amplify/generated/models/Entity.swift; sourceTree = "<group>"; };
+		522A902D2C331C4F0007DF3D /* searchHitEntity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchHitEntity.swift; path = amplify/generated/models/searchHitEntity.swift; sourceTree = "<group>"; };
+		522A902E2C331C4F0007DF3D /* EntityShareContent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityShareContent.swift; path = amplify/generated/models/EntityShareContent.swift; sourceTree = "<group>"; };
+		522A902F2C331C4F0007DF3D /* EntityImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityImage+Schema.swift"; path = "amplify/generated/models/EntityImage+Schema.swift"; sourceTree = "<group>"; };
+		522A90302C331C4F0007DF3D /* UserProfile+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfile+Schema.swift"; path = "amplify/generated/models/UserProfile+Schema.swift"; sourceTree = "<group>"; };
+		522A90312C331C4F0007DF3D /* EntityLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityLike+Schema.swift"; path = "amplify/generated/models/EntityLike+Schema.swift"; sourceTree = "<group>"; };
+		522A90322C331C4F0007DF3D /* SocialProof.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialProof.swift; path = amplify/generated/models/SocialProof.swift; sourceTree = "<group>"; };
+		522A90332C331C4F0007DF3D /* ThumbPreview+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ThumbPreview+Schema.swift"; path = "amplify/generated/models/ThumbPreview+Schema.swift"; sourceTree = "<group>"; };
+		522A90342C331C4F0007DF3D /* EntityImageType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImageType.swift; path = amplify/generated/models/EntityImageType.swift; sourceTree = "<group>"; };
+		522A90352C331C4F0007DF3D /* DailyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "DailyLifescore+Schema.swift"; path = "amplify/generated/models/DailyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		522A90362C331C4F0007DF3D /* EntityTag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityTag.swift; path = amplify/generated/models/EntityTag.swift; sourceTree = "<group>"; };
+		522A90372C331C4F0007DF3D /* JournalType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
+		522A90382C331C4F0007DF3D /* CommentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentType.swift; path = amplify/generated/models/CommentType.swift; sourceTree = "<group>"; };
+		522A90392C331C4F0007DF3D /* Asset+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Asset+Schema.swift"; path = "amplify/generated/models/Asset+Schema.swift"; sourceTree = "<group>"; };
+		522A903A2C331C4F0007DF3D /* SocialProof+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialProof+Schema.swift"; path = "amplify/generated/models/SocialProof+Schema.swift"; sourceTree = "<group>"; };
+		522A903B2C331C4F0007DF3D /* searchResults.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchResults.swift; path = amplify/generated/models/searchResults.swift; sourceTree = "<group>"; };
+		522A903C2C331C4F0007DF3D /* RecentlyPlayed+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayed+Schema.swift"; path = "amplify/generated/models/RecentlyPlayed+Schema.swift"; sourceTree = "<group>"; };
+		522A903D2C331C4F0007DF3D /* Track.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Track.swift; path = amplify/generated/models/Track.swift; sourceTree = "<group>"; };
+		522A903E2C331C4F0007DF3D /* ProfileImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ProfileImage+Schema.swift"; path = "amplify/generated/models/ProfileImage+Schema.swift"; sourceTree = "<group>"; };
+		522A903F2C331C500007DF3D /* JournalImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "JournalImage+Schema.swift"; path = "amplify/generated/models/JournalImage+Schema.swift"; sourceTree = "<group>"; };
+		522A90402C331C500007DF3D /* CommentVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentVisibility.swift; path = amplify/generated/models/CommentVisibility.swift; sourceTree = "<group>"; };
 		522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityStack.swift; sourceTree = "<group>"; };
 		522B6C142BB5E25A00AA87B4 /* NotificationsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsScreen.swift; sourceTree = "<group>"; };
 		522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrendonAIWebView.swift; sourceTree = "<group>"; };
@@ -596,6 +722,69 @@
 				529AE23F2C348B81008276FD /* UserProfile+Schema.swift */,
 				529AE21D2C348B80008276FD /* WeeklyLifescore.swift */,
 				529AE2262C348B80008276FD /* WeeklyLifescore+Schema.swift */,
+				522A90232C331C4F0007DF3D /* AmplifyModels.swift */,
+				522A900E2C331C4E0007DF3D /* Asset.swift */,
+				522A90392C331C4F0007DF3D /* Asset+Schema.swift */,
+				522A901F2C331C4F0007DF3D /* AssetType.swift */,
+				522A90062C331C4E0007DF3D /* Comment.swift */,
+				522A90152C331C4E0007DF3D /* Comment+Schema.swift */,
+				522A900A2C331C4E0007DF3D /* CommentLike.swift */,
+				522A900D2C331C4E0007DF3D /* CommentLike+Schema.swift */,
+				522A90202C331C4F0007DF3D /* CommentParentType.swift */,
+				522A90382C331C4F0007DF3D /* CommentType.swift */,
+				522A90402C331C500007DF3D /* CommentVisibility.swift */,
+				522A901D2C331C4F0007DF3D /* DailyLifescore.swift */,
+				522A90352C331C4F0007DF3D /* DailyLifescore+Schema.swift */,
+				522A902C2C331C4F0007DF3D /* Entity.swift */,
+				522A900C2C331C4E0007DF3D /* Entity+Schema.swift */,
+				522A90032C331C4E0007DF3D /* EntityImage.swift */,
+				522A902F2C331C4F0007DF3D /* EntityImage+Schema.swift */,
+				522A90342C331C4F0007DF3D /* EntityImageType.swift */,
+				522A90072C331C4E0007DF3D /* EntityLike.swift */,
+				522A90312C331C4F0007DF3D /* EntityLike+Schema.swift */,
+				522A90042C331C4E0007DF3D /* EntityRelations.swift */,
+				522A90102C331C4E0007DF3D /* EntityRelations+Schema.swift */,
+				522A902E2C331C4F0007DF3D /* EntityShareContent.swift */,
+				522A90082C331C4E0007DF3D /* EntityShareContent+Schema.swift */,
+				522A90362C331C4F0007DF3D /* EntityTag.swift */,
+				522A90252C331C4F0007DF3D /* EntityTag+Schema.swift */,
+				522A901C2C331C4F0007DF3D /* EntityType.swift */,
+				522A90022C331C4E0007DF3D /* EntityVisibility.swift */,
+				522A90282C331C4F0007DF3D /* Journal.swift */,
+				522A90142C331C4E0007DF3D /* Journal+Schema.swift */,
+				522A900B2C331C4E0007DF3D /* JournalImage.swift */,
+				522A903F2C331C500007DF3D /* JournalImage+Schema.swift */,
+				522A90372C331C4F0007DF3D /* JournalType.swift */,
+				522A900F2C331C4E0007DF3D /* MonthlyLifescore.swift */,
+				522A90242C331C4F0007DF3D /* MonthlyLifescore+Schema.swift */,
+				522A90122C331C4E0007DF3D /* Note.swift */,
+				522A90162C331C4F0007DF3D /* Note+Schema.swift */,
+				522A90092C331C4E0007DF3D /* PlaybackMedia.swift */,
+				522A901A2C331C4F0007DF3D /* PlaybackMedia+Schema.swift */,
+				522A90272C331C4F0007DF3D /* ProfileImage.swift */,
+				522A903E2C331C4F0007DF3D /* ProfileImage+Schema.swift */,
+				522A902A2C331C4F0007DF3D /* RecentlyPlayed.swift */,
+				522A903C2C331C4F0007DF3D /* RecentlyPlayed+Schema.swift */,
+				522A90292C331C4F0007DF3D /* RecentlyPlayedChild.swift */,
+				522A90052C331C4E0007DF3D /* RecentlyPlayedChild+Schema.swift */,
+				522A901E2C331C4F0007DF3D /* SearchHitEntity_source.swift */,
+				522A90132C331C4E0007DF3D /* SearchHitEntity_source+Schema.swift */,
+				522A902D2C331C4F0007DF3D /* searchHitEntity.swift */,
+				522A90172C331C4F0007DF3D /* searchHitEntity+Schema.swift */,
+				522A903B2C331C4F0007DF3D /* searchResults.swift */,
+				522A90212C331C4F0007DF3D /* searchResults+Schema.swift */,
+				522A90182C331C4F0007DF3D /* SocialMediaLinks.swift */,
+				522A90222C331C4F0007DF3D /* SocialMediaLinks+Schema.swift */,
+				522A90322C331C4F0007DF3D /* SocialProof.swift */,
+				522A903A2C331C4F0007DF3D /* SocialProof+Schema.swift */,
+				522A90192C331C4F0007DF3D /* Tag.swift */,
+				522A902B2C331C4F0007DF3D /* Tag+Schema.swift */,
+				522A90262C331C4F0007DF3D /* ThumbPreview.swift */,
+				522A90332C331C4F0007DF3D /* ThumbPreview+Schema.swift */,
+				522A903D2C331C4F0007DF3D /* Track.swift */,
+				522A90112C331C4E0007DF3D /* Track+Schema.swift */,
+				522A901B2C331C4F0007DF3D /* UserProfile.swift */,
+				522A90302C331C4F0007DF3D /* UserProfile+Schema.swift */,
 			);
 			name = AmplifyModels;
 			sourceTree = "<group>";
@@ -1127,6 +1316,16 @@
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				529AE2732C348B81008276FD /* Journal+Schema.swift in Sources */,
+				522A905E2C331C500007DF3D /* AssetType.swift in Sources */,
+				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				522A905E2C331C500007DF3D /* AssetType.swift in Sources */,
+				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				522A904E2C331C500007DF3D /* MonthlyLifescore.swift in Sources */,
+				522A907A2C331C500007DF3D /* searchResults.swift in Sources */,
+				522A90732C331C500007DF3D /* EntityImageType.swift in Sources */,
+				522A90592C331C500007DF3D /* PlaybackMedia+Schema.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
 				529AE25B2C348B81008276FD /* EntityShareContent+Schema.swift in Sources */,
 				529AE2872C348B81008276FD /* DailyLifescore+Schema.swift in Sources */,
@@ -1134,6 +1333,8 @@
 				529AE2862C348B81008276FD /* Entity+Schema.swift in Sources */,
 				5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */,
 				529AE2912C348B81008276FD /* RecentlyPlayedChild.swift in Sources */,
+				522A90672C331C500007DF3D /* Journal.swift in Sources */,
+				522A90512C331C500007DF3D /* Note.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
@@ -1147,7 +1348,34 @@
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				522A906F2C331C500007DF3D /* UserProfile+Schema.swift in Sources */,
+				522A90502C331C500007DF3D /* Track+Schema.swift in Sources */,
+				522A90742C331C500007DF3D /* DailyLifescore+Schema.swift in Sources */,
+				522A90622C331C500007DF3D /* AmplifyModels.swift in Sources */,
+				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
+				522A904F2C331C500007DF3D /* EntityRelations+Schema.swift in Sources */,
+				522A90452C331C500007DF3D /* Comment.swift in Sources */,
+				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
+				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
+				522A907D2C331C500007DF3D /* ProfileImage+Schema.swift in Sources */,
+				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				522A906F2C331C500007DF3D /* UserProfile+Schema.swift in Sources */,
+				522A90502C331C500007DF3D /* Track+Schema.swift in Sources */,
+				522A90742C331C500007DF3D /* DailyLifescore+Schema.swift in Sources */,
+				522A90622C331C500007DF3D /* AmplifyModels.swift in Sources */,
+				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
+				522A904F2C331C500007DF3D /* EntityRelations+Schema.swift in Sources */,
+				522A90452C331C500007DF3D /* Comment.swift in Sources */,
+				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
+				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
+				522A907D2C331C500007DF3D /* ProfileImage+Schema.swift in Sources */,
+				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				522A90522C331C500007DF3D /* SearchHitEntity_source+Schema.swift in Sources */,
+				522A90652C331C500007DF3D /* ThumbPreview.swift in Sources */,
 				4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */,
+				522A90552C331C500007DF3D /* Note+Schema.swift in Sources */,
 				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
@@ -1158,6 +1386,26 @@
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				529AE27E2C348B81008276FD /* searchHitEntity+Schema.swift in Sources */,
 				529AE2742C348B81008276FD /* Comment.swift in Sources */,
+				522A90722C331C500007DF3D /* ThumbPreview+Schema.swift in Sources */,
+				522A907B2C331C500007DF3D /* RecentlyPlayed+Schema.swift in Sources */,
+				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
+				522A905F2C331C500007DF3D /* CommentParentType.swift in Sources */,
+				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
+				522A90582C331C500007DF3D /* Tag.swift in Sources */,
+				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
+				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
+				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
+				522A90722C331C500007DF3D /* ThumbPreview+Schema.swift in Sources */,
+				522A907B2C331C500007DF3D /* RecentlyPlayed+Schema.swift in Sources */,
+				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
+				522A905F2C331C500007DF3D /* CommentParentType.swift in Sources */,
+				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
+				522A90582C331C500007DF3D /* Tag.swift in Sources */,
+				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
+				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
+				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
+				522A90572C331C500007DF3D /* SocialMediaLinks.swift in Sources */,
+				522A906A2C331C500007DF3D /* Tag+Schema.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
 				52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */,
 				529AE2932C348B81008276FD /* SearchHitEntity_source+Schema.swift in Sources */,
@@ -1168,6 +1416,7 @@
 				529AE25C2C348B81008276FD /* EntityLike+Schema.swift in Sources */,
 				529AE25D2C348B81008276FD /* Track.swift in Sources */,
 				7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */,
+				522A90642C331C500007DF3D /* EntityTag+Schema.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
@@ -1182,10 +1431,18 @@
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				529AE2522C348B81008276FD /* Journal.swift in Sources */,
+				522A90612C331C500007DF3D /* SocialMediaLinks+Schema.swift in Sources */,
+				522A907E2C331C500007DF3D /* JournalImage+Schema.swift in Sources */,
+				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
+				522A90612C331C500007DF3D /* SocialMediaLinks+Schema.swift in Sources */,
+				522A907E2C331C500007DF3D /* JournalImage+Schema.swift in Sources */,
+				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
+				522A905A2C331C500007DF3D /* UserProfile.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				529AE26E2C348B81008276FD /* EntityRelations.swift in Sources */,
 				52B3AE102C07AFAF0086F801 /* GetCourse.swift in Sources */,
+				522A90472C331C500007DF3D /* EntityShareContent+Schema.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				529AE2922C348B81008276FD /* CommentLike+Schema.swift in Sources */,
 				529AE2692C348B81008276FD /* SocialProof+Schema.swift in Sources */,
@@ -1193,17 +1450,27 @@
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
+				522A90532C331C500007DF3D /* Journal+Schema.swift in Sources */,
+				522A906B2C331C500007DF3D /* Entity.swift in Sources */,
+				522A90632C331C500007DF3D /* MonthlyLifescore+Schema.swift in Sources */,
 				52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */,
+				522A90782C331C500007DF3D /* Asset+Schema.swift in Sources */,
 				7C218B732C25700D00869501 /* DebounceText.swift in Sources */,
 				529AE2792C348B81008276FD /* MonthlyLifescore.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				529AE2562C348B81008276FD /* SocialMediaLinks+Schema.swift in Sources */,
+				522A904A2C331C500007DF3D /* JournalImage.swift in Sources */,
+				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				522A904A2C331C500007DF3D /* JournalImage.swift in Sources */,
+				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				522A904D2C331C500007DF3D /* Asset.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				529AE2552C348B81008276FD /* Note+Schema.swift in Sources */,
 				529AE26A2C348B81008276FD /* WeeklyLifescore+Schema.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
 				526BA7842C3492B500899E89 /* Tag.swift in Sources */,
+				522A90482C331C500007DF3D /* PlaybackMedia.swift in Sources */,
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
 				521536862C32F19600B4FE0C /* CommentList.swift in Sources */,
 				52767D5D2BBF46E400E04C96 /* LearnShelf.swift in Sources */,
@@ -1214,6 +1481,9 @@
 				529AE2782C348B81008276FD /* Asset.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				529AE25E2C348B81008276FD /* EntityTag+Schema.swift in Sources */,
+				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				522A904B2C331C500007DF3D /* Entity+Schema.swift in Sources */,
 				7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */,
 				526BA78F2C356C4D00899E89 /* Todo.swift in Sources */,
 				529AE2812C348B81008276FD /* EntityLike.swift in Sources */,
@@ -1221,6 +1491,8 @@
 				529AE2752C348B81008276FD /* Comment+Schema.swift in Sources */,
 				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
 				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
+				522A905B2C331C500007DF3D /* EntityType.swift in Sources */,
+				522A907C2C331C500007DF3D /* Track.swift in Sources */,
 				52F899B02BD8492900A96BD3 /* Searchable.swift in Sources */,
 				522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
@@ -1230,7 +1502,9 @@
 				52FC58CB2BBF587A0000BC4D /* SearchModel.swift in Sources */,
 				529AE2952C348B81008276FD /* ThumbPreview.swift in Sources */,
 				52767D5F2BBF49EF00E04C96 /* LearnCard.swift in Sources */,
+				522A90692C331C500007DF3D /* RecentlyPlayed.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
+				522A90422C331C500007DF3D /* EntityImage.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
 				52A94F322C2063EC00ADDB13 /* CommentVisibility.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
@@ -1242,6 +1516,18 @@
 				529AE27A2C348B81008276FD /* EntityImageType.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				529AE2822C348B81008276FD /* CommentParentType.swift in Sources */,
+				522A90442C331C500007DF3D /* RecentlyPlayedChild+Schema.swift in Sources */,
+				52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */,
+				522A904C2C331C500007DF3D /* CommentLike+Schema.swift in Sources */,
+				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
+				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
+				522A90442C331C500007DF3D /* RecentlyPlayedChild+Schema.swift in Sources */,
+				52CC8B942B5F043000530B76 /* MenuStack.swift in Sources */,
+				522A904C2C331C500007DF3D /* CommentLike+Schema.swift in Sources */,
+				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
+				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
+				522A90702C331C500007DF3D /* EntityLike+Schema.swift in Sources */,
+				522A906E2C331C500007DF3D /* EntityImage+Schema.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
 				529AE28C2C348B81008276FD /* AssetType.swift in Sources */,
@@ -1253,11 +1539,19 @@
 				526BA7902C356C4D00899E89 /* Todo+Schema.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				529AE28B2C348B81008276FD /* MonthlyLifescore+Schema.swift in Sources */,
+				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				522A90762C331C500007DF3D /* JournalType.swift in Sources */,
 				52A94F6B2C20736400ADDB13 /* ListRecentlyPlayed.swift in Sources */,
+				522A906D2C331C500007DF3D /* EntityShareContent.swift in Sources */,
+				522A90792C331C500007DF3D /* SocialProof+Schema.swift in Sources */,
+				522A90752C331C500007DF3D /* EntityTag.swift in Sources */,
 				52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */,
 				526BA7852C3492B500899E89 /* Tag+Schema.swift in Sources */,
 				529AE2652C348B81008276FD /* PlaybackMedia+Schema.swift in Sources */,
 				529AE27C2C348B81008276FD /* ProfileImage.swift in Sources */,
+				522A90412C331C500007DF3D /* EntityVisibility.swift in Sources */,
+				522A90712C331C500007DF3D /* SocialProof.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
@@ -1269,6 +1563,8 @@
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				529AE2572C348B81008276FD /* RecentlyPlayed+Schema.swift in Sources */,
+				522A907F2C331C500007DF3D /* CommentVisibility.swift in Sources */,
+				522A90492C331C500007DF3D /* CommentLike.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				523431582C359650007672AE /* Formatters.swift in Sources */,
@@ -1279,6 +1575,13 @@
 				524C4B742BC09F7100CBE815 /* GDImage.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				529AE25A2C348B81008276FD /* EntityRelations+Schema.swift in Sources */,
+				522A90562C331C500007DF3D /* searchHitEntity+Schema.swift in Sources */,
+				522A90432C331C500007DF3D /* EntityRelations.swift in Sources */,
+				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
+				522A90562C331C500007DF3D /* searchHitEntity+Schema.swift in Sources */,
+				522A90432C331C500007DF3D /* EntityRelations.swift in Sources */,
+				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
+				522A90462C331C500007DF3D /* EntityLike.swift in Sources */,
 				52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */,
 				529AE2882C348B81008276FD /* Note.swift in Sources */,
 				52F899B22BD858A700A96BD3 /* Playable.swift in Sources */,
@@ -1288,13 +1591,30 @@
 				529AE2762C348B81008276FD /* CommentLike.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
 				529AE2702C348B81008276FD /* RecentlyPlayed.swift in Sources */,
+				522A90772C331C500007DF3D /* CommentType.swift in Sources */,
+				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
+				522A90682C331C500007DF3D /* RecentlyPlayedChild.swift in Sources */,
+				522A905D2C331C500007DF3D /* SearchHitEntity_source.swift in Sources */,
+				522A90542C331C500007DF3D /* Comment+Schema.swift in Sources */,
+				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
+				522A90772C331C500007DF3D /* CommentType.swift in Sources */,
+				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
+				522A90682C331C500007DF3D /* RecentlyPlayedChild.swift in Sources */,
+				522A905D2C331C500007DF3D /* SearchHitEntity_source.swift in Sources */,
+				522A90542C331C500007DF3D /* Comment+Schema.swift in Sources */,
+				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
+				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
 				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
 				529AE2902C348B81008276FD /* JournalType.swift in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				522A90602C331C500007DF3D /* searchResults+Schema.swift in Sources */,
+				522A906C2C331C500007DF3D /* searchHitEntity.swift in Sources */,
 				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
+				522A90662C331C500007DF3D /* ProfileImage.swift in Sources */,
 				522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */,
 				5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */,
+				522A905C2C331C500007DF3D /* DailyLifescore.swift in Sources */,
 				529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

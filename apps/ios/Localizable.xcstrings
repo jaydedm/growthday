@@ -333,10 +333,10 @@
     "Account Already Exists" : {
       "extractionState" : "manual"
     },
-    "All" : {
+    "Add a comment..." : {
 
     },
-    "Add a comment..." : {
+    "add comment" : {
 
     },
     "Back" : {
@@ -999,9 +999,6 @@
     "Feedback" : {
       "extractionState" : "manual"
     },
-    "Filter" : {
-
-    },
     "Forgot Password?" : {
       "localizations" : {
         "en-GB" : {
@@ -1449,11 +1446,11 @@
         }
       }
     },
-    "Like" : {
-
-    },
     "Life Scores" : {
       "extractionState" : "manual"
+    },
+    "Like" : {
+
     },
     "Listen to Brendon Burchard's Daily Life Coaching Audio!" : {
       "localizations" : {
@@ -1742,15 +1739,6 @@
         }
       }
     },
-    "No notes written yet" : {
-
-    },
-    "No results" : {
-
-    },
-    "No search results for %@" : {
-
-    },
     "Normal" : {
       "localizations" : {
         "en-GB" : {
@@ -1790,9 +1778,6 @@
           }
         }
       }
-    },
-    "Notes" : {
-
     },
     "Notification Center" : {
       "localizations" : {
@@ -1995,7 +1980,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -2158,9 +2142,6 @@
         }
       }
     },
-    "Search" : {
-
-    },
     "Search Topics or Teachers" : {
       "localizations" : {
         "en-GB" : {
@@ -2203,9 +2184,6 @@
     },
     "Settings" : {
       "extractionState" : "manual"
-    },
-    "Show only pinned" : {
-
     },
     "Sign In" : {
       "localizations" : {
@@ -2371,7 +2349,6 @@
 
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -2457,4 +2434,3 @@
   },
   "version" : "1.0"
 }
-
