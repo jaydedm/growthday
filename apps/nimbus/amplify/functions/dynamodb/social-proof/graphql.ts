@@ -5,7 +5,10 @@ export const getSocialProofQuery = `
       parentId
       likesCount
       commentsCount
+      sharesCount
       version
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -15,9 +18,12 @@ export const createSocialProofMutation = `
   mutation CreateSocialProof($input: CreateSocialProofInput!) {
     createSocialProof(input: $input) {
       parentId
-      version
       likesCount
       commentsCount
+      sharesCount
+      version
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -29,7 +35,10 @@ export const updateSocialProofMutation = `
       parentId
       likesCount
       commentsCount
+      sharesCount
       version
+      createdAt
+      updatedAt
     }
   }
 `;
