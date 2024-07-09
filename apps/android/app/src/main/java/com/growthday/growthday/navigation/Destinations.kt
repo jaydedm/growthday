@@ -89,9 +89,9 @@ sealed class Screen(
         R.string.notifications_label
     )
 
-    data object Menu : Screen(
-        "Menu",
-        R.string.menu_label
+    data object You : Screen(
+        "You",
+        R.string.you_label
     )
 
     data object ViewAll : Screen(

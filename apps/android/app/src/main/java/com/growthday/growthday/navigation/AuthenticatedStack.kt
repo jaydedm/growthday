@@ -1,5 +1,6 @@
 package com.growthday.growthday.navigation
 
+import YouScreen
 import android.os.Bundle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -50,7 +53,6 @@ import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
 import com.growthday.growthday.screens.JournalScreen
 import com.growthday.growthday.screens.LearnScreen
-import com.growthday.growthday.screens.MenuScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.screens.ViewAllScreen
@@ -73,11 +75,13 @@ val LocalAuthNavController =
 fun AuthenticatedStack() {
     val navController = rememberNavController()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
+    val currentRoute = remember { mutableStateOf<String?>(null) }
 
     navController.addOnDestinationChangedListener { _: NavController,
                                                     navDestination: NavDestination,
                                                     _: Bundle? ->
         navDestination.route?.let {
+            currentRoute.value = it
             AnalyticsService.screen(it)
         }
     }
@@ -87,7 +91,7 @@ fun AuthenticatedStack() {
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
-            topBar = { TopBar(navController) }, // Update TopBar if needed
+            topBar = { if (currentRoute.value != Screen.You.route) TopBar(navController) }, // Conditionally display TopBar
             bottomBar = { BottomBar(navController) }
         ) { paddingValues ->
             if (isVisible) {
@@ -104,7 +108,7 @@ fun AuthenticatedStack() {
                 composable(Screen.Learn.route) { LearnScreen() }
                 composable(Screen.Journal.route) { JournalScreen() }
                 composable(Screen.Community.route) { CommunityScreen() }
-                composable(Screen.Menu.route) { MenuScreen() }
+                composable(Screen.You.route) { YouScreen() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",
@@ -212,7 +216,7 @@ fun BottomBar(
         Screen.Learn,
         Screen.Journal,
         Screen.Community,
-        Screen.Menu
+        Screen.You
     )
     Surface(
         modifier = Modifier
@@ -269,10 +273,10 @@ private fun GetIcon(route: String) {
             )
         }
 
-        Screen.Menu.route -> {
+        Screen.You.route -> {
             Icon(
-                painterResource(R.drawable.ic_bottom_nav_menu),
-                stringResource(R.string.menu_label)
+                painterResource(R.drawable.account_circle),
+                stringResource(R.string.you_label)
             )
         }
 
