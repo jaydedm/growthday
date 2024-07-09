@@ -1,0 +1,27 @@
+import { a } from '@aws-amplify/backend';
+
+export const growthCoinTransactionSchema = {
+  GrowthCoinTransactionSource: a.enum(['LIFESCORE']),
+  GrowthCoinTransactionSourceEvent: a.enum([
+    'DAILY_LIFESCORE_ASSESSMENT_COMPLETED',
+    'WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED'
+  ]),
+  GrowthCoinTransaction: a
+    .model({
+      id: a.id(),
+      coinsAdded: a.integer().required(),
+      startBalance: a.integer().required(),
+      endBalance: a.integer().required(),
+      createdAt: a.datetime().required(),
+      source: a.ref('GrowthCoinTransactionSource').required(),
+      sourceEvent: a.ref('GrowthCoinTransactionSourceEvent').required(),
+      owner: a
+        .string()
+        .authorization((allow) => [allow.owner().to(['create', 'read'])])
+    })
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['createdAt']),
+      index('source').sortKeys(['sourceEvent', 'createdAt'])
+    ])
+    .authorization((allow) => [allow.owner()])
+};

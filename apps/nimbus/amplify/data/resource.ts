@@ -13,6 +13,7 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { userSchema } from './schema/user';
 import { socialProofSchema } from './schema/social-proof';
 import { todoSchema } from './schema/todo';
+import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 
 const schema = a
   .schema({
@@ -27,7 +28,8 @@ const schema = a
     ...recentlyPlayedSchema,
     ...todoSchema,
     ...userSchema,
-    ...socialProofSchema
+    ...socialProofSchema,
+    ...growthCoinTransactionSchema
   })
   .authorization((allow) => [allow.resource(dataSyncSqsHandler)]);
 
