@@ -1,77 +1,37 @@
-'use client';
+import { Metadata } from 'next';
+import { LifeScoresPageContent } from './page-content';
+import lifescoresImage from '@/assets/images/lifescores.webp';
+import { LayoutProps } from '@/types';
+import { getI18nServer } from '@/i18n/server';
 
-import { Trans } from '@lingui/macro';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import { LifescoreCard } from './components/lifescore-card';
-import { pageContainerStyles, pageTitleStyles } from './styles';
-import {
-  useDailyScoreData,
-  useLifescoreHistory,
-  useMonthlyScoreData,
-} from './api/read';
-import { lifescoreTypeLabels } from './assessments/constants/labels';
+const { APP_URL } = process.env;
 
-export default function LifeScoresPage() {
-  const daysWorthOfDailyLifescoresToRetrieve = 30;
+export async function generateMetadata({
+  params,
+}: {
+  params: { lang: string };
+}): Promise<Metadata> {
+  const i18n = await getI18nServer(params.lang);
+  const title = i18n.t('life-scores.page-title');
+  const description = i18n.t('life-scores.page-description');
 
-  const { data: dailyScoreData, isLoading: dailyScoreIsLoading } =
-    useDailyScoreData();
+  return {
+    title,
+    description,
+    metadataBase: APP_URL ? new URL(APP_URL) : null,
+    openGraph: {
+      title,
+      description,
+      images: lifescoresImage.src,
+    },
+    twitter: {
+      title,
+      description,
+      images: lifescoresImage.src,
+    },
+  };
+}
 
-  const { data: dailyLifescores, isLoading: dailyLifescoresIsLoading } =
-    useLifescoreHistory('daily', daysWorthOfDailyLifescoresToRetrieve);
-
-  const { data: monthlyScoreData, isLoading: monthlyScoreIsLoading } =
-    useMonthlyScoreData();
-
-  const daysWorthOfWholeLifeLifescoresToRetrieve = 30 * 6;
-
-  const { data: wholeLifeLifescores, isLoading: wholeLifeLifescoresIsLoading } =
-    useLifescoreHistory('monthly', daysWorthOfWholeLifeLifescoresToRetrieve);
-
-  return (
-    <Box sx={pageContainerStyles}>
-      <Typography
-        data-testid="life-scores-title"
-        variant="h1"
-        sx={pageTitleStyles}
-      >
-        <Trans id="life-scores.title">Life Scores</Trans>
-      </Typography>
-
-      <Box
-        sx={{
-          display: 'flex',
-          gap: '1rem',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          paddingTop: '2rem',
-        }}
-      >
-        <LifescoreCard
-          lifescores={dailyLifescores}
-          lifescoreType="daily"
-          Header={lifescoreTypeLabels.daily}
-          PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
-          assessmentPageLink="/life-scores/assessments/daily"
-          loading={dailyScoreIsLoading || dailyLifescoresIsLoading}
-          scorePercentage={dailyScoreData?.averageScore! || 0}
-          scoreAmount={dailyScoreData?.scoreAmount!}
-        />
-
-        <LifescoreCard
-          lifescores={wholeLifeLifescores}
-          lifescoreType="monthly"
-          Header={lifescoreTypeLabels.monthly}
-          PastTimeText={
-            <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
-          }
-          assessmentPageLink="/life-scores/assessments/monthly"
-          loading={monthlyScoreIsLoading || wholeLifeLifescoresIsLoading}
-          scorePercentage={monthlyScoreData?.averageScore! || 0}
-          scoreAmount={monthlyScoreData?.scoreAmount!}
-        />
-      </Box>
-    </Box>
-  );
+export default function LifescoresPage() {
+  return <LifeScoresPageContent />;
 }
