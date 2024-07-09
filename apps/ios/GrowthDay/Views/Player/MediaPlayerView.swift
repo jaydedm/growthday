@@ -135,9 +135,8 @@ struct PlayerTopControls: View {
             type: .button,
             name: "Share"
         ))
-        Task {
-            await socialProofModel.incrementShareCount(parentId: entityId)
-        }
+        
+        socialProofModel.incrementShareCount()
     }
 }
 
@@ -230,7 +229,7 @@ struct PlayerBottomControls: View {
 }
 
 @Observable class MediaPlayerViewState {
-    var activeTab: MediaActions = .outline
+    var activeTab: MediaActions = .comments
     var activeTabBinding: Binding<MediaActions> {
             Binding(
                 get: { self.activeTab },

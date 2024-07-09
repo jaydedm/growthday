@@ -6,6 +6,7 @@ struct CourseOutlineView: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @State private var courseEntity: CourseEntity? = nil
     @State private var expandedSections: [String:Bool] = [:]
+    @State var commentlist = CommentList()
     
     /// Called `onAppear` to fetch the course based on the player state.
     func fetchCourse() async {
@@ -174,6 +175,9 @@ struct CourseOutlineView: View {
     }
     
     var body: some View {
+        Button("add comment") {
+            commentlist.create(content: "new comment", parentId: player.currentItem?.entityId ?? "")
+        }
         ScrollViewReader { proxy in
             ScrollView {
                 if let sortedChaptersAndLessons = courseEntity?.children?.entities.items.sorted(by: { $0.order < $1.order }) {

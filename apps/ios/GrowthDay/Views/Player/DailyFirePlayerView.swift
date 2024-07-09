@@ -5,22 +5,8 @@ struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var dailyFire: DailyFire
     @State var hasLikedDailyFire = false
-    @State var likeCount = 672
-    @State var commentCount = 24
-    @StateObject private var socialProofModel = SocialProofModel()
-
-    func handleLike() {
-        withAnimation {
-            likeCount = hasLikedDailyFire ? likeCount - 1 : likeCount + 1
-            hasLikedDailyFire.toggle()
-        }
-    }
-
-    func handleExpandPlayer() {
-        withAnimation {
-            player.mode = .portrait
-        }
-    }
+    @State private var socialProofModel = SocialProofModel()
+    @State private var entityLikesModel = EntityLikesViewModel()
 
     var body: some View {
         ZStack {
@@ -94,20 +80,25 @@ struct DailyFirePlayer: View {
 
                 HStack {
                     Spacer()
-                    Button(action: handleLike) {
-                        SwiftUI.Image(systemName: hasLikedDailyFire ? "heart.fill" : "heart")
-                            .fontWeight(.light)
-                            .frame(width: 20, height: 20)
-                        Text("\(likeCount)")
-                            .typography(.captionSemibold)
-                    }
+                    EntityLikesView(
+                        socialProofModel: socialProofModel,
+                        entityLikesViewModel: entityLikesModel,
+                        themeVariant: .white
+                    )
                     Spacer(minLength: 66)
                     ChatIcon()
                         .stroke(.white, lineWidth: 1)
                         .fill(.white.opacity(0))
                         .frame(width: 20, height: 20)
-                    Text("\(commentCount)")
-                        .typography(.captionSemibold)
+                    
+                    if let commentsCount = socialProofModel.socialProof?.commentsCount, commentsCount > 0 {
+                        Text("\(commentsCount)")
+                            .typography(.captionSemibold)
+                    } else {
+                        Text("0")
+                            .typography(.captionSemibold)
+                    }
+
                     Spacer(minLength: 66)
 
                     if(dailyFire.slugId != "" ){
@@ -124,11 +115,7 @@ struct DailyFirePlayer: View {
                             }
                         }.simultaneousGesture(TapGesture().onEnded {
                             handleShareIconTapped(entityId: dailyFire.slugId)
-                        }).onAppear {
-                            Task {
-                                await socialProofModel.fetchSocialProof(parentId: dailyFire.slugId)
-                            }
-                        }
+                        })
                     }
                     Spacer()
                 }.padding([.leading, .trailing], 12)
@@ -153,8 +140,19 @@ struct DailyFirePlayer: View {
             .onAppear(perform: { dailyFire.action(context: SearchContext(player: player)) })
 
         }
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: 8))
             .clipped()
+            .onAppear {
+                Task {
+                    await socialProofModel.getOrCreate(dailyFire.slugId)
+                }
+            }
+    }
+
+    func handleExpandPlayer() {
+        withAnimation {
+            player.mode = .portrait
+        }
     }
 
     func handleShareIconTapped(entityId: String) {
@@ -163,9 +161,8 @@ struct DailyFirePlayer: View {
             type: .button,
             name: "Share"
         ))
-        Task {
-            await socialProofModel.incrementShareCount(parentId: entityId)
-        }
+        
+        socialProofModel.incrementShareCount()
     }
 }
 

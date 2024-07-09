@@ -5,6 +5,8 @@ struct MediaActionsTabView: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Environment(MediaPlayerModel.self) private var player
     @FocusState private var focusedField: MediaActionsTextInputs?
+    @State private var socialProofModel = SocialProofModel()
+    @State private var entityLikesModel = EntityLikesViewModel()
     
     func handleFocusChange(_ value: MediaActionsTextInputs?) {
         switch value {
@@ -26,8 +28,10 @@ struct MediaActionsTabView: View {
             TabBar()
             
             TabView(selection: viewState.activeTabBinding) {
-                CourseOutlineView()
-                    .tag(MediaActions.outline)
+                if (player.currentItem?.entityType == .courseLesson) {
+                    CourseOutlineView()
+                        .tag(MediaActions.outline)
+                }
                 CommentListView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
                 NotesView()
@@ -67,17 +71,40 @@ struct MediaActionsTabView: View {
                         ForEach(MediaActions.allCases, id: \.rawValue) {tab in
                             let isSelected = viewState.activeTab == tab
                             let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
+                            let shouldShowLikeButton = tab == .outline && player.currentItem?.entityType != .courseLesson
                             
-                            Text(tab.rawValue)
-                                .typography(.heading5)
-                                .foregroundStyle(textColor)
-                                .padding(.vertical, 12)
-                                .frame(maxWidth: .infinity)
-                                .onTapGesture {
-                                    withAnimation(.snappy) {
-                                        viewState.activeTab = tab
+                            Spacer()
+                            
+                            if shouldShowLikeButton {
+                                EntityLikesView(
+                                    socialProofModel: socialProofModel,
+                                    entityLikesViewModel: entityLikesModel
+                                )
+                                    .frame(maxWidth: .infinity)
+                                    .onAppear {
+                                        if let parentId = player.currentItem?.entityId {
+                                            Task { await socialProofModel.getOrCreate(parentId) }
+                                        }
                                     }
-                                }
+                                    .onChange(of: player.currentItem?.entityId) {
+                                        if let parentId = player.currentItem?.entityId {
+                                            Task { await socialProofModel.getOrCreate(parentId) }
+                                        }
+                                    }
+                            } else {
+                                Text(tab.rawValue)
+                                    .typography(.heading5)
+                                    .foregroundStyle(textColor)
+                                    .padding(.vertical, 12)
+                                    .frame(maxWidth: .infinity)
+                                    .onTapGesture {
+                                        withAnimation(.snappy) {
+                                            viewState.activeTab = tab
+                                        }
+                                    }
+                            }
+                            
+                            Spacer()
                         }
                     }
                     Spacer()
