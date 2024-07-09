@@ -3,20 +3,21 @@
 import { linearProgressClasses } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import { alpha, styled } from '@mui/material/styles';
-import { ListRecentlyPlayedItem } from '../api/recently-played/types';
+import { orderBy } from 'lodash-es';
+import { RecentlyPlayedItem } from '../api/recently-played/types';
 import { Carousel } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ReactElement } from 'react';
+import { ReactElement, useMemo } from 'react';
 import { MediaCard } from './media-card';
 
 export type RecentlyPlayedCarouselProps = {
   title: ReactElement;
   path?: string;
-  items?: ListRecentlyPlayedItem[];
+  items?: RecentlyPlayedItem[];
 };
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
@@ -47,6 +48,43 @@ export function RecentlyPlayedCarousel({
   items,
   path,
 }: RecentlyPlayedCarouselProps) {
+  const children = useMemo(
+    () =>
+      items?.map((item, index) => {
+        const childEntity =
+          Array.isArray(item.children) && item.children.length
+            ? orderBy(item.children, 'lastPlayedAt', 'desc')[0]
+            : undefined;
+
+        const rootSlugId = childEntity?.entityId ? item.entityId : null;
+        const slugId = childEntity?.entityId
+          ? childEntity.entityId
+          : item.entityId;
+
+        return (
+          <Box position="relative" key={slugId} p={1}>
+            <MediaCard
+              entity={{
+                title: '',
+                entityType: item.entityType,
+                images: item.images as any,
+                slugId,
+                rootSlugId,
+                order: index,
+              }}
+            >
+              <StyledBox>
+                <StyledLinearProgress
+                  variant="determinate"
+                  value={item.playbackPercentage}
+                />
+              </StyledBox>
+            </MediaCard>
+          </Box>
+        );
+      }),
+    [items]
+  );
   if (!items?.length) {
     return null;
   }
@@ -65,29 +103,7 @@ export function RecentlyPlayedCarousel({
           <Trans id="learn.viewAll">View All</Trans>
         </Link>
       )}
-      <Carousel>
-        {items.map((item, index) => (
-          <Box position="relative" key={item.entityId} p={1}>
-            <MediaCard
-              entity={{
-                title: '',
-                entityType: item.entityType,
-                images: item.images,
-                slugId: item.entityId,
-                rootSlugId: null,
-                order: index,
-              }}
-            >
-              <StyledBox>
-                <StyledLinearProgress
-                  variant="determinate"
-                  value={item.playbackPercentage}
-                />
-              </StyledBox>
-            </MediaCard>
-          </Box>
-        ))}
-      </Carousel>
+      <Carousel>{children}</Carousel>
     </Stack>
   );
 }

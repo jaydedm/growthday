@@ -3,13 +3,13 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
-import { listRecentlyPlayedQueryKey } from './query-options';
 import {
-  ListRecentlyPlayedItem,
-  listRecentlyPlayedSelectionSet,
-} from './types';
+  getRecentlyPlayedQueryKey,
+  listRecentlyPlayedQueryKey,
+} from './query-options';
+import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
-export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
+export async function listRecentlyPlayeds(): Promise<RecentlyPlayedItem[]> {
   const user = await getCurrentUserServer();
 
   if (!user) return [];
@@ -17,7 +17,7 @@ export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  return queryClient.fetchQuery({
+  const result = await queryClient.fetchQuery({
     queryKey: listRecentlyPlayedQueryKey(),
     queryFn: async () => {
       const { data, errors } =
@@ -38,7 +38,7 @@ export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
               ],
             },
             sortDirection: 'DESC',
-            selectionSet: listRecentlyPlayedSelectionSet,
+            selectionSet: recentlyPlayedSelectionSet,
           }
         );
 
@@ -46,7 +46,16 @@ export async function listRecentlyPlayeds(): Promise<ListRecentlyPlayedItem[]> {
         throw errors;
       }
 
-      return data as unknown as ListRecentlyPlayedItem[];
+      return data as unknown as RecentlyPlayedItem[];
     },
   });
+
+  result?.forEach((recentlyPlayedItem) => {
+    const queryKey = getRecentlyPlayedQueryKey({
+      entityId: recentlyPlayedItem.entityId,
+    });
+    queryClient.setQueryData<RecentlyPlayedItem>(queryKey, recentlyPlayedItem);
+  });
+
+  return result;
 }

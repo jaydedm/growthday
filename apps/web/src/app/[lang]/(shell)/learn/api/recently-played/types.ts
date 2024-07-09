@@ -19,19 +19,3 @@ export type RecentlyPlayedItem = OverridePathToArray<
   >,
   'children' | 'images'
 >;
-
-export const listRecentlyPlayedSelectionSet = [
-  'id',
-  'playbackPercentage',
-  'entityId',
-  'entityType',
-  'images.*',
-] as const;
-
-export type ListRecentlyPlayedItem = OverridePathToArray<
-  SelectionSet<
-    Schema['RecentlyPlayed']['type'],
-    typeof listRecentlyPlayedSelectionSet
-  >,
-  'images'
->;
