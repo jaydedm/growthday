@@ -12,7 +12,7 @@ import { playbackMediaSchema } from './schema/playback-media';
 import { recentlyPlayedSchema } from './schema/recently-played';
 import { userSchema } from './schema/user';
 import { socialProofSchema } from './schema/social-proof';
-import { todoSchema } from './schema/todo';
+import { checklistSchema } from './schema/checklist';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 
 const schema = a
@@ -26,7 +26,7 @@ const schema = a
     ...noteSchema,
     ...playbackMediaSchema,
     ...recentlyPlayedSchema,
-    ...todoSchema,
+    ...checklistSchema,
     ...userSchema,
     ...socialProofSchema,
     ...growthCoinTransactionSchema
