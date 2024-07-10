@@ -1,0 +1,244 @@
+import SwiftUI
+import Combine
+import Amplify
+
+
+
+struct SearchNotesView: View {
+    @StateObject private var viewModel = SearchNoteModel()
+    @FocusState var fieldIsFocused: Bool
+    
+    private var isEmptyState: Bool {
+           return viewModel.notes.isEmpty &&
+                  !viewModel.isLoading &&
+                  viewModel.query.isEmpty &&
+                  viewModel.selectedEntityType == nil &&
+                  !viewModel.showPinned
+       }
+    
+    var body: some View {
+        VStack {
+            if isEmptyState {
+                VStack(alignment: .center) {
+                    Spacer()
+                    Image("notes_empty")
+                        .resizable()
+                        .frame(width: 180, height: 180)
+                    Text("No notes written yet")
+                        .typography(.body)
+                        .foregroundColor(Color.textSecondary)
+                        .padding()
+                    Spacer()
+                }
+            } else {
+                SearchBar()
+                EntityTypeSelector()
+                
+                if viewModel.isLoading && viewModel.notes.isEmpty {
+                    VStack(alignment: .center) {
+                        SkeletonCardView()
+                        Divider().padding(.vertical,16)
+                        SkeletonCardView()
+                        Divider().padding(.vertical,16)
+                        SkeletonCardView()
+                    }.padding(.horizontal,16)
+                } else if viewModel.notes.isEmpty {
+                    VStack(alignment: .center) {
+                        Spacer()
+                        Image("notes_empty")
+                            .resizable()
+                            .frame(width: 180, height: 180)
+                        Text(viewModel.query.isEmpty ? "No results" : "No search results for \(viewModel.query)")
+                            .typography(.body)
+                            .foregroundColor(Color.textSecondary)
+                            .padding()
+                        Spacer()
+                    }.navigationTitle("Notes")
+                } else {
+                    NotesList()
+                    
+                    if viewModel.isLoading && !viewModel.notes.isEmpty {
+                        SkeletonCardView()
+                    }
+                }
+                Spacer()
+            }
+        }
+        .navigationTitle("Notes")
+        .environmentObject(viewModel)
+        .onTapGesture {
+            fieldIsFocused = false
+        }
+    }
+}
+
+struct SearchBar: View {
+    @EnvironmentObject var viewModel: SearchNoteModel
+    @FocusState var fieldIsFocused: Bool
+    
+    var body: some View {
+        HStack {
+            SwiftUI.Image(systemName: "magnifyingglass")
+                .foregroundStyle(.neutral800)
+            
+            TextField("Search", text: $viewModel.query, onCommit: {
+                viewModel.searchNotes()
+            }).focused($fieldIsFocused)
+                .keyboardType(.default)
+                .submitLabel(.search)
+                .textFieldStyle(PlainTextFieldStyle())
+            
+            if !viewModel.query.isEmpty {
+                Button(action: {
+                    viewModel.query = ""
+                    viewModel.searchNotes()
+                }) {
+                    SwiftUI.Image(systemName: "xmark.circle.fill").tint(.accent)
+                }
+            }
+        }
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder()
+                .foregroundStyle(fieldIsFocused ? .accent : .neutral200)
+        )
+        .padding(.trailing, 6).padding(.horizontal, 16)
+    }
+}
+
+struct EntityTypeSelector: View {
+    @EnvironmentObject var viewModel: SearchNoteModel
+    
+    private let allEntityTypes: [EntityType] = [
+        .dailyfire, .replay, .courseLesson
+    ]
+    
+    private let entityTypeMap: [EntityType: String] = [
+        .dailyfire: "Daily fire",
+        .replay: "Events",
+        .courseLesson: "Courses"
+    ]
+    
+    var body: some View {
+        ZStack(alignment: .leading) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack {
+                    Spacer().frame(width: 50)
+                    
+                    Button(action: {
+                        viewModel.selectedEntityType = nil
+                        viewModel.searchNotes()
+                    }) {
+                        Text("All")
+                            .padding(10)
+                            .font(.subheadline)
+                            .background(viewModel.selectedEntityType == nil ? Color.black : Color(.systemGray6))
+                            .foregroundColor(viewModel.selectedEntityType == nil ? .white : .textPrimary)
+                            .cornerRadius(6)
+                    }
+                    
+                    ForEach(allEntityTypes, id: \.self) { entityType in
+                        Button(action: {
+                            viewModel.selectedEntityType = entityType
+                            viewModel.searchNotes()
+                        }) {
+                            Text(entityTypeMap[entityType] ?? entityType.rawValue)
+                                .padding(10)
+                                .font(.subheadline)
+                                .background(viewModel.selectedEntityType == entityType ? Color.black : Color(.systemGray6))
+                                .foregroundColor(viewModel.selectedEntityType == entityType ? .white : .textPrimary)
+                                .cornerRadius(6)
+                        }
+                    }
+                }
+            }
+            NoteFilterView()
+                .frame(width: 50, height: 50).background(.background)
+        }
+    }
+}
+struct NotesList: View {
+    @EnvironmentObject var viewModel: SearchNoteModel
+    
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading) {
+                ForEach($viewModel.notes, id: \.id) { $note in
+                    NoteCard(note: $note)
+                        .onAppear {
+                            if note.id == viewModel.notes.last?.id {
+                                viewModel.loadMoreNotes()
+                            }
+                        }
+                }
+            }
+        }.refreshable {
+            viewModel.searchNotes()
+        }
+    }
+}
+
+
+struct NoteFilterView: View {
+    @EnvironmentObject var viewModel: SearchNoteModel
+    @State private var showFilterSheet = false
+    
+    var body: some View {
+        HStack {
+            Spacer()
+            
+            Button(action: {
+                showFilterSheet.toggle()
+            }) {
+                Image("filter")
+                    .resizable()
+                    .renderingMode(.template)
+                    .foregroundColor(.textPrimary)
+                    .frame(width: 24, height: 24)
+                    .overlay(
+                        Circle()
+                            .fill(Color.orange)
+                            .frame(width: 10, height: 10)
+                            .offset(x: 10, y: -10)
+                            .opacity(viewModel.showPinned ? 1 : 0)
+                    )
+            }
+            .sheet(isPresented: $showFilterSheet) {
+                FilterSheetView(viewModel: viewModel, isPresented: $showFilterSheet)
+            }
+        }.padding(.horizontal,8)
+    }
+}
+
+struct FilterSheetView: View {
+    @ObservedObject var viewModel: SearchNoteModel
+    @Binding var isPresented: Bool
+    
+    var body: some View {
+        VStack {
+            HStack {
+                Text("Filter")
+                    .typography(.heading5)
+                    .padding()
+                
+                Spacer()
+                
+                Button(action: {
+                    isPresented = false
+                }) {
+                    Image(systemName: "xmark")
+                        .padding().foregroundColor(Color.gray)
+                }
+            }
+            
+            Toggle("Show only pinned", isOn: $viewModel.showPinned)
+                .padding()
+                .onChange(of:  viewModel.showPinned) {
+                    viewModel.searchNotes()
+                }
+            
+            Spacer()
+        }.presentationDetents([.height(200)])
+    }
+}

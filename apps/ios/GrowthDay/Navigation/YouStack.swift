@@ -28,7 +28,7 @@ struct YouStack: View {
                         TextView(text: "My Profile")
                     }
                     MenuItem(iconName: "notes", title: "Notes") {
-                        TextView(text: "Notes")
+                        SearchNotesView()
                     }
                     MenuItem(iconName: "checklist", title: "Checklist") {
                         TextView(text: "Checklist")
