@@ -12,12 +12,14 @@ export function getTimezoneInfo(
   timezoneName: string | null | undefined,
   timezones: ITimezoneOption[]
 ) {
+  if (!timezoneName) {
+    return null;
+  }
+
   try {
     const offset = dayjs
       .duration({
-        minutes: dayjs()
-          .tz(timezoneName ?? '')
-          .utcOffset(),
+        minutes: dayjs().tz(timezoneName).utcOffset(),
       })
       .asHours();
 

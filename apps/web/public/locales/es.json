@@ -66,6 +66,9 @@
   "community": {
     "title": "Comunidad"
   },
+  "country-select-element": {
+    "no-selection": "Selecciona un país"
+  },
   "course-outline": {
     "aria": {
       "video-progress": "Progreso del vídeo"
@@ -74,6 +77,17 @@
   "courses": {
     "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
     "emptyStateTitle": "No se ha encontrado ningún curso"
+  },
+  "different-timezone-detect-modal": {
+    "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{0}</0>",
+    "cancel-button": "No, no cambies mi configuración",
+    "confirm-button": "Sí, cambiar mi configuración",
+    "description": "GrowthDay usa zonas horarias para tus notificaciones y eventos.",
+    "local-timezone-info": "Actualmente detectamos que estás en <0>{0}</0>",
+    "settings-caption": "Nota: Puedes cambiar esta configuración de zona horaria en cualquier momento visitando los ajustes",
+    "timezone-change-confirm-message": "¿Quieres cambiar tu zona horaria a <0>{0}?</0>",
+    "title": "Hola {0}, hemos detectado una zona horaria diferente",
+    "update-success-message": "¡Zona horaria actualizada!"
   },
   "drawer-layout": {
     "aria": {
@@ -793,7 +807,7 @@
         "new-password-label": "Contraseña nueva",
         "old-password-label": "Contraseña actual",
         "password-dialog-cancel": "Cancelar",
-        "password-dialog-continue": "Continuar",
+        "password-dialog-continue": "Confirmar",
         "password-dialog-title": "Cambiar contraseña",
         "password-label": "Contraseña",
         "password-updated": "¡Contraseña actualizada!",
@@ -881,6 +895,9 @@
     "whatsapp-logo": "Logotipo de Whatsapp",
     "x": "X",
     "x-logo": "Logotipo X"
+  },
+  "state-select-element": {
+    "no-selection": "Selecciona un estado"
   },
   "todo-item": {
     "completed": "Todo artículo completado",

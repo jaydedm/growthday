@@ -4,7 +4,6 @@ import {
   TextFieldElement,
   useForm,
 } from 'react-hook-form-mui';
-import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { useLingui } from '@lingui/react';
 import { Stack } from '@mui/material';
 import * as yup from 'yup';
@@ -19,15 +18,18 @@ import { safeJsonParse, safeJsonStringify } from '@/utils/safe-json';
 import { CountrySelectElement } from '@/components/forms/country-select-element';
 import { StateSelectFromCountry } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/state-select-from-country';
 import { snackbarStore } from '@/stores/snackbar-store';
-
-export type UserInfoFormProps = {
-  attributes: FetchUserAttributesOutput | undefined | null;
-};
+import { authStore } from '@/stores/auth-store';
+import { useEffect } from 'react';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { User } from '@/types';
+import { useLocalStorage } from 'usehooks-ts';
+import { differentTimezoneDetectStorageKey } from '@/app/[lang]/(shell)/components/different-timezone-detect-dialog';
+import '@/components/forms/phone-number-element/validation';
 
 export type UserInfoAddress = {
   state?: string | null | undefined;
-  country: string;
-  zipcode: string;
+  country?: string | null | undefined;
+  zipcode?: string | null | undefined;
 };
 
 export type UserInfoFormInput = {
@@ -37,21 +39,33 @@ export type UserInfoFormInput = {
   address: UserInfoAddress;
 };
 
-export function UserInfoForm({ attributes }: UserInfoFormProps) {
-  // Parse address
-  const address = safeJsonParse<UserInfoAddress>(attributes?.['address'] ?? '');
-
-  // Form default values
-  const defaultValues: UserInfoFormInput = {
-    fullName: attributes?.['name'] ?? '',
-    phoneNumber: attributes?.['phone_number'] ?? '',
-    timezone: attributes?.['zoneinfo'] ?? dayjs.tz.guess(),
+/**
+ * Function to generate default values from user
+ * @param user - user for the form
+ */
+function getDefaultValues(user: User | null | undefined): UserInfoFormInput {
+  const address = safeJsonParse<UserInfoAddress>(
+    user?.['address']?.formatted ?? ''
+  );
+  return {
+    fullName: user?.['name'] || '',
+    phoneNumber: user?.['phone_number'] || '',
+    timezone: user?.['zoneinfo'] || dayjs.tz.guess(),
     address: {
-      state: address?.state ?? '',
-      country: address?.country ?? '',
-      zipcode: address?.zipcode ?? '',
+      state: address?.state || null,
+      country: address?.country || null,
+      zipcode: address?.zipcode || null,
     },
   };
+}
+/**
+ * Component for displaying and managing user information - name, address, phone number etc.
+ */
+export function UserInfoForm() {
+  const user = authStore.useTracked.user();
+
+  // Form default values
+  const defaultValues = getDefaultValues(user);
 
   const { i18n } = useLingui();
 
@@ -61,21 +75,18 @@ export function UserInfoForm({ attributes }: UserInfoFormProps) {
     phoneNumber: yup
       .string()
       .defined()
+      .phone(i18n.t('validations.invalid-phone-number'))
       .required(i18n.t('validations.required')),
     timezone: yup.string().defined().required(i18n.t('validations.required')),
     address: yup
       .object({
-        country: yup
-          .string()
-          .defined()
-          .required(i18n.t('validations.required')),
+        country: yup.string().nullable(),
         // State can be empty for countries without states
         state: yup.string().nullable(),
         zipcode: yup
           .string()
-          .defined()
-          .required(i18n.t('validations.required'))
-          .matches(/^\d+$/, i18n.t('validations.invalid-zipcode')),
+          .nullable()
+          .matches(/(^$)|(^\d+$)/, i18n.t('validations.invalid-zipcode')),
       })
       .defined(),
   });
@@ -83,15 +94,23 @@ export function UserInfoForm({ attributes }: UserInfoFormProps) {
   const formContext = useForm({
     defaultValues,
     resolver: yupResolver(validationSchema),
+    mode: 'all',
   });
 
   const { mutateAsync: updateAttributes } = useUpdateUserAttributes();
+
+  // Reset the warning visiblity if timezone is changed
+  const [, setShowDifferentTimezoneWarning] = useLocalStorage(
+    differentTimezoneDetectStorageKey,
+    true
+  );
 
   const onSubmit: FormContainerProps<UserInfoFormInput>['onSuccess'] = async (
     values
   ) => {
     snackbarStore.set.close();
     try {
+      const oldTimezone = user?.zoneinfo;
       // Update attributes
       await updateAttributes({
         userAttributes: {
@@ -101,6 +120,9 @@ export function UserInfoForm({ attributes }: UserInfoFormProps) {
           address: safeJsonStringify(values.address),
         },
       });
+      if (values.timezone !== oldTimezone) {
+        setShowDifferentTimezoneWarning(true);
+      }
       snackbarStore.set.create(
         'success',
         i18n.t('settings.sign-in-and-security.user-info-form.successMessage')
@@ -109,6 +131,15 @@ export function UserInfoForm({ attributes }: UserInfoFormProps) {
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };
+
+  // Whenever the user is updated, change the form values
+  const onUserUpdated = useStableCallback((user: User | null | undefined) => {
+    formContext.reset(getDefaultValues(user));
+  });
+
+  useEffect(() => {
+    onUserUpdated(user);
+  }, [onUserUpdated, user]);
 
   return (
     <FormContainer formContext={formContext} onSuccess={onSubmit}>
@@ -159,10 +190,8 @@ export function UserInfoForm({ attributes }: UserInfoFormProps) {
           name={'timezone'}
         />
         <LoadingButton
+          disabled={!formContext.formState.isDirty}
           loading={formContext.formState.isSubmitting}
-          disabled={
-            !formContext.formState.isDirty || !formContext.formState.isValid
-          }
           type="submit"
           size="large"
           sx={{

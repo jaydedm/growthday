@@ -66,6 +66,9 @@
   "community": {
     "title": "Community"
   },
+  "country-select-element": {
+    "no-selection": "Select a country"
+  },
   "course-outline": {
     "aria": {
       "video-progress": "Video progress"
@@ -74,6 +77,17 @@
   "courses": {
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No courses found"
+  },
+  "different-timezone-detect-modal": {
+    "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
+    "cancel-button": "No, do not change my settings",
+    "confirm-button": "Yes, Change my settings",
+    "description": "GrowthDay uses timezones for your notifications and events.",
+    "local-timezone-info": "We currently detect that you're in <0>{0}</0>",
+    "settings-caption": "Note: You can change this timezone setting at any time by visiting settings",
+    "timezone-change-confirm-message": "Would you like to change your timezone to <0>{0}</0>?",
+    "title": "Hi {0}, We detected a different Timezone",
+    "update-success-message": "Timezone updated!"
   },
   "drawer-layout": {
     "aria": {
@@ -792,7 +806,7 @@
         "new-password-label": "New password",
         "old-password-label": "Current password",
         "password-dialog-cancel": "Cancel",
-        "password-dialog-continue": "Continue",
+        "password-dialog-continue": "Confirm",
         "password-dialog-title": "Change password",
         "password-label": "Password",
         "password-updated": "Password updated!",
@@ -880,6 +894,9 @@
     "whatsapp-logo": "Whatsapp Logo",
     "x": "X",
     "x-logo": "X Logo"
+  },
+  "state-select-element": {
+    "no-selection": "Select a state"
   },
   "todo-item": {
     "completed": "Todo item completed",

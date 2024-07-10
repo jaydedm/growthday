@@ -41,6 +41,9 @@ export function TimezoneSelect({
       }}
       autocompleteProps={{
         getOptionLabel: (option) => option.label,
+        // MUI typings do not allow the field to be set to true
+        // @ts-ignore
+        disableClearable: true,
         ...autocompleteProps,
       }}
       {...rest}

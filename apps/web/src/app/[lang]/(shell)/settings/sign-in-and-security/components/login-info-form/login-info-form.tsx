@@ -13,16 +13,13 @@ import {
 } from 'material-ui-popup-state/hooks';
 import { PasswordChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/password-change-dialog';
 import { noop } from 'lodash-es';
-
-export type LoginInfoFormProps = {
-  attributes: FetchUserAttributesOutput | null | undefined;
-};
+import { authStore } from '@/stores/auth-store';
 
 /**
  * Component for displaying and managing user login information.
- * @param attributes - The user attributes fetched from AWS Amplify.
  */
-export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
+export function LoginInfoForm() {
+  const user = authStore.useTracked.user();
   const lingui = useLingui();
   const emailDialogState = usePopupState({
     variant: 'dialog',
@@ -44,7 +41,7 @@ export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
     <FormContainer onSuccess={noop}>
       <Stack direction={'column'} spacing={3}>
         <TextField
-          value={attributes?.email}
+          value={user?.email}
           label={lingui.i18n.t(
             `settings.sign-in-and-security.login-info.email-label`
           )}
@@ -83,7 +80,7 @@ export function LoginInfoForm({ attributes }: LoginInfoFormProps) {
         />
       </Stack>
       <EmailChangeDialog
-        currentEmail={attributes?.['email'] ?? ''}
+        currentEmail={user?.['email'] ?? ''}
         closeDialog={closeEmailDialog}
         {...bindDialog(emailDialogState)}
       />

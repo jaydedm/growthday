@@ -66,6 +66,9 @@
   "community": {
     "title": "Communauté"
   },
+  "country-select-element": {
+    "no-selection": "Sélectionnez un pays"
+  },
   "course-outline": {
     "aria": {
       "video-progress": "Progrès de la vidéo"
@@ -74,6 +77,17 @@
   "courses": {
     "emptyStateSubtitle": "Parcourez nos sujets et cours les plus populaires ci-dessous",
     "emptyStateTitle": "Aucun cours n'a été trouvé"
+  },
+  "different-timezone-detect-modal": {
+    "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
+    "cancel-button": "Non, ne modifiez pas mes paramètres",
+    "confirm-button": "Oui, modifier mes paramètres",
+    "description": "GrowthDay utilise des fuseaux horaires pour vos notifications et vos événements.",
+    "local-timezone-info": "Nous détectons actuellement que vous êtes dans <0>{0}</0>",
+    "settings-caption": "Remarque : Vous pouvez modifier ce paramètre de fuseau horaire à tout moment en accédant aux paramètres",
+    "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{0}</0> ?",
+    "title": "Bonjour {0}, nous avons détecté un fuseau horaire différent",
+    "update-success-message": "Fuseau horaire mis à jour !"
   },
   "drawer-layout": {
     "aria": {
@@ -793,7 +807,7 @@
         "new-password-label": "Nouveau mot de passe",
         "old-password-label": "Mot de passe actuel",
         "password-dialog-cancel": "Annuler",
-        "password-dialog-continue": "Continuer",
+        "password-dialog-continue": "Confirmer",
         "password-dialog-title": "Changer le mot de passe",
         "password-label": "Mot de passe",
         "password-updated": "Mot de passe mis à jour!",
@@ -881,6 +895,9 @@
     "whatsapp-logo": "Logo de Whatsapp",
     "x": "X",
     "x-logo": "Logo en forme de X"
+  },
+  "state-select-element": {
+    "no-selection": "Sélectionnez un état"
   },
   "todo-item": {
     "completed": "Objet Todo terminé",

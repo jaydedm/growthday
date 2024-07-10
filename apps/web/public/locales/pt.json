@@ -66,6 +66,9 @@
   "community": {
     "title": "Comunidade"
   },
+  "country-select-element": {
+    "no-selection": "Selecione um país"
+  },
   "course-outline": {
     "aria": {
       "video-progress": "Progresso do vídeo"
@@ -74,6 +77,17 @@
   "courses": {
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados cursos"
+  },
+  "different-timezone-detect-modal": {
+    "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",
+    "cancel-button": "Não, não altere minhas configurações",
+    "confirm-button": "Sim, altere minhas configurações",
+    "description": "O GrowthDay usa fusos horários para suas notificações e eventos.",
+    "local-timezone-info": "No momento, detectamos que você está em <0>{0}</0>",
+    "settings-caption": "Nota: Você pode alterar essa configuração de fuso horário a qualquer momento acessando as configurações",
+    "timezone-change-confirm-message": "Você gostaria de mudar seu fuso horário para <0>{0}</0>?",
+    "title": "Olá {0}, Detectamos um fuso horário diferente",
+    "update-success-message": "Fuso horário atualizado!"
   },
   "drawer-layout": {
     "aria": {
@@ -793,7 +807,7 @@
         "new-password-label": "Nova senha",
         "old-password-label": "Senha atual",
         "password-dialog-cancel": "Cancelar",
-        "password-dialog-continue": "Continuar",
+        "password-dialog-continue": "Confirme",
         "password-dialog-title": "Alterar senha",
         "password-label": "Senha",
         "password-updated": "Senha atualizada!",
@@ -881,6 +895,9 @@
     "whatsapp-logo": "Logotipo Whatsapp",
     "x": "X",
     "x-logo": "Logotipo X"
+  },
+  "state-select-element": {
+    "no-selection": "Selecione um estado"
   },
   "todo-item": {
     "completed": "Todo o item foi concluído",

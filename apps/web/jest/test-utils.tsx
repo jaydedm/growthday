@@ -16,6 +16,7 @@ import { getQueryClient } from '@/utils/react-query-client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Amplify } from 'aws-amplify';
 import outputs from '@/__generated__/amplify_outputs.json';
+import AppSnackbar from '@/components/app-snackbar';
 
 Amplify.configure(outputs, { ssr: true });
 
@@ -30,6 +31,8 @@ mockAnalytics.mockReturnValue({
 });
 (global as any).analytics = mockAnalytics() as any;
 analytics = window.analytics = mockAnalytics() as any;
+
+export const testQueryClient = getQueryClient();
 
 function render(
   ui: ReactNode,
@@ -48,12 +51,14 @@ function render(
     },
   };
   function wrapper({ children }: { children: ReactNode }) {
-    const queryClient = getQueryClient();
     return (
       <SessionProvider>
         <I18nProvider {...setupI18nProps}>
-          <QueryClientProvider client={queryClient}>
-            <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
+          <QueryClientProvider client={testQueryClient}>
+            <CssVarsProvider theme={theme}>
+              <AppSnackbar />
+              {children}
+            </CssVarsProvider>
           </QueryClientProvider>
         </I18nProvider>
       </SessionProvider>

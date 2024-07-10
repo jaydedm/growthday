@@ -1,40 +1,52 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  FetchUserAttributesOutput,
-  updateUserAttributes,
-  UpdateUserAttributesInput,
-} from '@aws-amplify/auth';
-import { authStore } from '@/stores/auth-store';
-import { getUserAttributesQueryKey } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/read';
+import { useMutation } from '@tanstack/react-query';
+import { UpdateUserAttributesInput } from '@aws-amplify/auth';
 import { User } from '@/types';
+import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
+import {
+  AttributeType,
+  UpdateUserAttributesCommand,
+} from '@aws-sdk/client-cognito-identity-provider';
+import { useSession } from 'next-auth/react';
 
 /**
  * Custom hook for updating user attributes.
  * @returns A mutation result object from React Query's useMutation hook.
  */
 export function useUpdateUserAttributes() {
-  const queryClient = useQueryClient();
+  const { data: session, update: updateSession } = useSession();
+  const accessToken = session?.accessToken;
 
   return useMutation({
     mutationFn(input: UpdateUserAttributesInput) {
-      return updateUserAttributes(input);
-    },
+      const attributes: AttributeType[] = [];
 
-    // Email needs to be confirmed and should be skipped in the user attribute update
-    async onSuccess(_, { userAttributes: { email: __, ...attributes } }) {
-      // Update user throughout the app to reflect changes like timezone in realtime
-      const user = authStore.get.user();
-      if (user) {
-        // Type mismatch due to email_verified and phone_verified being typed as string on amplify SDK
-        authStore.set.userState({ ...user, ...attributes } as User);
+      for (const key in input.userAttributes) {
+        attributes.push({
+          Name: key,
+          Value: input.userAttributes[key],
+        });
       }
 
-      queryClient.setQueryData<FetchUserAttributesOutput | undefined>(
-        getUserAttributesQueryKey,
-        (old) => {
-          return { ...(old ?? {}), ...attributes };
-        }
+      return cognitoClient.send(
+        new UpdateUserAttributesCommand({
+          UserAttributes: attributes,
+          AccessToken: accessToken,
+        })
       );
+    },
+    // Email needs to be confirmed and should be skipped in the user attribute update
+    async onSuccess(
+      _,
+      { userAttributes: { email: __, address, ...attributes } }
+    ) {
+      const updatedSession = {
+        ...attributes,
+      } as Partial<User>;
+
+      if (address) {
+        updatedSession['address'] = { formatted: address };
+      }
+      await updateSession(updatedSession);
     },
   });
 }

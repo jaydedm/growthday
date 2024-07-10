@@ -116,9 +116,10 @@ function EmailChangeForm({
             <TextFieldElement
               fullWidth
               name={'email'}
-              label={lingui.i18n.t(
-                `settings.sign-in-and-security.login-info.email-label`
-              )}
+              label={lingui.i18n.t({
+                id: `settings.sign-in-and-security.login-info.email-label`,
+                message: 'Email',
+              })}
             />
           </FormContainer>
         </Box>
@@ -200,9 +201,10 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
       });
       snackbarStore.set.create(
         'success',
-        lingui.i18n.t(
-          'settings.sign-in-and-security.login-info.email-change.successMessage'
-        )
+        lingui.i18n.t({
+          id: 'settings.sign-in-and-security.login-info.email-change.successMessage',
+          message: 'Email updated!',
+        })
       );
       closeDialog?.();
     } catch (error) {
@@ -229,9 +231,10 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
         onSuccess() {
           snackbarStore.set.create(
             'success',
-            lingui.i18n.t(
-              'settings.sign-in-and-security.login-info.email-change.code-resent'
-            )
+            lingui.i18n.t({
+              id: 'settings.sign-in-and-security.login-info.email-change.code-resent',
+              message: 'Code sent!',
+            })
           );
         },
         onError() {
@@ -286,9 +289,10 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
             <TextFieldElement
               fullWidth
               name={'code'}
-              label={lingui.i18n.t(
-                `settings.sign-in-and-security.login-info.code-label`
-              )}
+              label={lingui.i18n.t({
+                id: `settings.sign-in-and-security.login-info.code-label`,
+                message: 'Confirmation code',
+              })}
             />
             <Link
               underline={'always'}

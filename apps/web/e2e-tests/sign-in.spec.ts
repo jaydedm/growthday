@@ -161,7 +161,7 @@ test.describe('sign in page', () => {
 
   // Site speed test with slow 3G network
   // Skipping for now due to slow execution time
-  test('Site speed on slow 3G should be acceptable', async ({ page }) => {
+  test.skip('Site speed on slow 3G should be acceptable', async ({ page }) => {
     const downloadThroughput = 1100 * 1024 / 8; // 1.1 Mbps
     const uploadThroughput = 300 * 1024 / 8; // 300 Kbps
     const latency = 400; // 400ms

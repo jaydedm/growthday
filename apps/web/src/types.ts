@@ -39,7 +39,7 @@ export type User = {
   email: string;
 
   // standard optional attributes
-  address?: string;
+  address?: { formatted: string };
   email_verified?: boolean;
   family_name?: string;
   given_name?: string;

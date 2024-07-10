@@ -89,9 +89,10 @@ function PasswordChangeDialogContent({
       });
       snackbarStore.set.create(
         'success',
-        lingui.i18n.t(
-          'settings.sign-in-and-security.login-info.password-updated'
-        )
+        lingui.i18n.t({
+          id: 'settings.sign-in-and-security.login-info.password-updated',
+          message: 'Password updated!',
+        })
       );
       closeDialog?.();
     } catch (error) {
@@ -128,23 +129,26 @@ function PasswordChangeDialogContent({
               <PasswordElement
                 fullWidth
                 name={'oldPassword'}
-                label={lingui.i18n.t(
-                  `settings.sign-in-and-security.login-info.old-password-label`
-                )}
+                label={lingui.i18n.t({
+                  id: `settings.sign-in-and-security.login-info.old-password-label`,
+                  message: 'Current password',
+                })}
               />
               <PasswordElement
                 fullWidth
                 name={'newPassword'}
-                label={lingui.i18n.t(
-                  `settings.sign-in-and-security.login-info.new-password-label`
-                )}
+                label={lingui.i18n.t({
+                  id: `settings.sign-in-and-security.login-info.new-password-label`,
+                  message: 'New password',
+                })}
               />
               <PasswordElement
                 fullWidth
                 name={'confirmPassword'}
-                label={lingui.i18n.t(
-                  `settings.sign-in-and-security.login-info.confirm-password-label`
-                )}
+                label={lingui.i18n.t({
+                  id: `settings.sign-in-and-security.login-info.confirm-password-label`,
+                  message: 'Confirm password',
+                })}
               />
             </Stack>
           </FormContainer>

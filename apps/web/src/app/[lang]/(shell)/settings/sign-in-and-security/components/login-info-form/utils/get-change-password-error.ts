@@ -1,5 +1,5 @@
-import { AuthError } from '@aws-amplify/auth';
 import type { I18n } from '@lingui/core';
+import { CognitoIdentityProviderServiceException } from '@aws-sdk/client-cognito-identity-provider';
 
 /**
  * Get error message for change password email flow
@@ -7,11 +7,9 @@ import type { I18n } from '@lingui/core';
  * @param i18n - i18n api for translating the error messages
  */
 export function getChangePasswordError(error: unknown, i18n: I18n) {
-  if (error instanceof AuthError) {
+  console.log(error, error instanceof CognitoIdentityProviderServiceException);
+  if (error instanceof CognitoIdentityProviderServiceException) {
     switch (error.name) {
-      case 'InvalidPasswordException': {
-        return i18n.t('auth-errors.incorrect-password');
-      }
       case 'ForbiddenException': {
         return i18n.t('auth-errors.forbidden-error');
       }
@@ -19,7 +17,7 @@ export function getChangePasswordError(error: unknown, i18n: I18n) {
         return i18n.t('auth-errors.internal-error-exception');
       }
       case 'NotAuthorizedException': {
-        return i18n.t('auth-errors.not-authorized-error');
+        return i18n.t('auth-errors.incorrect-password');
       }
       default: {
         return i18n.t('error.something-went-wrong');

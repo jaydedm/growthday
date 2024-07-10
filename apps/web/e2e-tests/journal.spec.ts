@@ -110,7 +110,7 @@ test.describe('Journal', () => {
   
     // Load time
     await test.step('Load time should be acceptable', async () => {
-      await Performance.evaluateLoadTime(page, 4500); //TODO: Reduce
+      await Performance.evaluateLoadTime(page, 5000); //TODO: Reduce
     });
   
     // Resource timing

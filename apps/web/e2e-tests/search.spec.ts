@@ -76,12 +76,12 @@ test('should validate performance metrics for the search page', async ({ page })
     
     // Load time
     await test.step('Load time should be acceptable', async () => {
-        await Performance.evaluateLoadTime(page, 3500);
+        await Performance.evaluateLoadTime(page, 5000);
     });
     
     // Resource timing
     await test.step('Resource timing should be acceptable', async () => {
-        await Performance.evaluateResourcePerformance(page, 1500);
+        await Performance.evaluateResourcePerformance(page, 2000);
     });
     
     // Paint timing

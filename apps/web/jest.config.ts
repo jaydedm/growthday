@@ -9,6 +9,7 @@ const esModules = [
   'lodash-es',
   'next-auth',
   '@auth/core',
+  'react-timezone-select',
 ].join('|');
 
 const createJestConfig = nextJest({
@@ -32,6 +33,8 @@ const config: Config = {
     'next-auth/react': '<rootDir>/__mocks__/next-auth-react.ts',
     '@auth/core/(.*)': '<rootDir>/node_modules/@auth/core/$1',
     'next-auth/(.*)': '<rootDir>/node_modules/next-auth/$1',
+    '^react-timezone-select$':
+      '<rootDir>/node_modules/react-timezone-select/dist/index.js',
   },
   modulePaths: ['<rootDir>'],
   roots: ['<rootDir>'],
