@@ -14,6 +14,12 @@ class CourseLesson: Searchable, Playable {
     var assets: Items<Asset>?
     var rootSlugId: String?
     var playbackPercentage: Double?
+    var shareUrl: String? {
+        if let rootSlugId {
+            return "https://app.growthday.com/learn/courses/\(rootSlugId)/\(slugId)"
+        }
+        return nil
+    }
 
     init(from entity: EntityWithoutChildren) {
         self.id = entity.slugId

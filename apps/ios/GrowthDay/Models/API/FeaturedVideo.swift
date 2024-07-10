@@ -1,0 +1,52 @@
+import Foundation
+import AVFoundation
+import Amplify
+
+
+struct FeaturedVideo: Searchable, Playable {
+    var slugId: String = ""
+    var visibility: EntityVisibility
+    var title: String
+    var description: String?
+    var entityType: EntityType
+    var images: [EntityImage?]?
+    var assets: Items<Asset>?
+    var children: EntityRelations?
+    var rootSlugId: String?
+    var playbackPercentage: Double?
+    var publishAt: Temporal.Date?
+    var shareUrl: String? {
+            guard let publishAt else { return nil }
+            let date = publishAt.foundationDate
+            
+            var utcCalendar = Calendar(identifier: .gregorian)
+            utcCalendar.timeZone = TimeZone(identifier: "UTC")!
+            
+            let day = utcCalendar.component(.day, from: date)
+            let month = utcCalendar.component(.month, from: date)
+            let year = utcCalendar.component(.year, from: date) % 100
+            
+            let formattedDate = String(format: "%02d%02d%02d", day, month, year)
+            return "https://app.growthday.com/featured?dt=\(formattedDate)"
+    }
+    
+    init(from entity: EntityWithoutChildren) {
+        self.visibility = entity.visibility
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.rootSlugId = entity.rootSlugId
+        self.assets = entity.assets
+        self.publishAt = entity.publishAt
+    }
+    
+    func action(context: SearchContext) async {
+        guard let player = context.player else { return }
+        
+        if let locator = assets?.items.first?.locator {
+            player.add([self.asAVPlayerItem()])
+        }
+    }
+}

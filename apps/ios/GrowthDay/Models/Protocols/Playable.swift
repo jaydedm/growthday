@@ -9,6 +9,7 @@ protocol Playable {
     var description: String? { get }
     var assets: Items<Asset>? { get }
     var playbackPercentage: Double? { get }
+    var shareUrl: String? { get }
 
     func asAVPlayerItem() -> AVPlayerItem?
 }
@@ -51,7 +52,7 @@ extension Playable {
         let shareUrlMetadataItem = AVMutableMetadataItem()
         shareUrlMetadataItem.key = "shareUrl" as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.keySpace = .common
-        shareUrlMetadataItem.value = "https://app.growthday.com/learn/replays/\(slugId)" as (NSCopying & NSObjectProtocol)?
+        shareUrlMetadataItem.value = shareUrl as (NSCopying & NSObjectProtocol)?
         shareUrlMetadataItem.locale = Locale.current
         
         /// Description Metadata

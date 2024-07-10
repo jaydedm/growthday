@@ -59,6 +59,7 @@ struct Identifiers {
         enum Dashboard {
             static let title = "Home"
             static let welcomeMessage = "Hello, Striver!"
+            static let featuredVideoCard = "featured-video-card"
         }
         
         enum ForgotPassword {

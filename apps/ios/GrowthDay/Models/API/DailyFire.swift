@@ -12,6 +12,7 @@ struct DailyFire: Searchable, Playable {
     var children: EntityRelations?
     var rootSlugId: String?
     var playbackPercentage: Double?
+    var shareUrl: String? { "https://app.growthday.com/dailyfire" }
 
     
     var AVPlayerItems: [AVPlayerItem?] {

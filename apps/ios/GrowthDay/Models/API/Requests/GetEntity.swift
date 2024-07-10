@@ -39,6 +39,7 @@ extension GraphQLRequest {
 
 struct EntityWithoutChildren: Codable {
     var entityType: EntityType
+    var publishAt: Temporal.Date?
     var description: String?
     var order: Int
     var rootSlugId: String?

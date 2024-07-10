@@ -83,8 +83,9 @@ struct MediaPlayerView: View {
 
 struct PlayerTopControls: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(MediaPlayerViewState.self) private var viewState
     private var socialProofModel = SocialProofModel()
-
+    
     var body: some View {
         if (player.mode == .minimized) { EmptyView() } else {
             VStack {
@@ -98,7 +99,7 @@ struct PlayerTopControls: View {
                     }.zIndex(10)
                     
                     Spacer()
-
+                    
                     if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
                     {
                         ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
@@ -106,7 +107,9 @@ struct PlayerTopControls: View {
                                 .stroke(.white)
                                 .frame(width: 24, height: 24)
                                 .padding(.trailing, 20)
-                        }.simultaneousGesture(TapGesture().onEnded {
+                        }
+                        .simultaneousGesture(TapGesture().onEnded {
+                            viewState.isPlayerDetailPresented = false
                             handleShareIconTapped(entityId: entityId)
                         })
                     }
@@ -128,15 +131,29 @@ struct PlayerTopControls: View {
         }
         
     }
-
+    
     func handleShareIconTapped(entityId: String) {
         Analytics.track(event: Click(
             id: entityId,
             type: .button,
             name: "Share"
         ))
-        
         socialProofModel.incrementShareCount()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.checkForShareSheetDismissal()
+        }
+    }
+    
+    func checkForShareSheetDismissal() {
+        guard !viewState.isPlayerDetailPresented else { return }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            if getKeyWindow()?.rootViewController?.presentedViewController == nil {
+                viewState.isPlayerDetailPresented = true
+            } else {
+                self.checkForShareSheetDismissal()
+            }
+        }
     }
 }
 
@@ -231,11 +248,11 @@ struct PlayerBottomControls: View {
 @Observable class MediaPlayerViewState {
     var activeTab: MediaActions = .comments
     var activeTabBinding: Binding<MediaActions> {
-            Binding(
-                get: { self.activeTab },
-                set: { self.activeTab = $0 }
-            )
-        }
+        Binding(
+            get: { self.activeTab },
+            set: { self.activeTab = $0 }
+        )
+    }
     var isShowingControls = false
     var safeAreaDimensions = CGSize(
         width: UIScreen.main.bounds.width,
@@ -252,6 +269,7 @@ struct PlayerBottomControls: View {
         height: UIScreen.main.bounds.height
     )
     
+    var isShareSheetPresented: Bool = false
     var isPlayerDetailPresented: Bool = false
     var playerViewOffset = CGSize.zero
     var playerViewDimensions = CGSize(
@@ -429,45 +447,45 @@ struct MediaDetails: View {
     
     var body: some View {
         if (viewState.isShowingDetails) {
-                VStack(alignment: .leading) {
-                    if let title = player.currentItem?.title {
-                        Text(title)
-                            .typography(.heading3)
-                    }
-                    
-                    if let description = player.currentItem?.description {
-                        Text(.init(description))
-                            .frame(height: 20)
-                            .truncationMode(.tail)
-                            .typography(.caption)
-                            .foregroundStyle(.textSecondary)
-                        Button("Read More") {
-                            isShowingDescription.toggle()
-                        }
+            VStack(alignment: .leading) {
+                if let title = player.currentItem?.title {
+                    Text(title)
+                        .typography(.heading3)
+                }
+                
+                if let description = player.currentItem?.description {
+                    Text(.init(description))
+                        .frame(height: 20)
+                        .truncationMode(.tail)
                         .typography(.caption)
-                        .foregroundStyle(.textPrimary)
-                        .sheet(isPresented: $isShowingDescription) {
-                            VStack(alignment: .leading) {
-                                Spacer()
-                                Text("About")
-                                    .typography(.heading3)
-                                    .padding([.leading, .trailing], 16)
-                                    .padding([.top], 16)
-                                
-                                ScrollView {
-                                    Text(.init(description))
-                                        .typography(.caption)
-                                        .padding([.leading, .trailing], 16)
-                                }
-                            }
-                            .presentationDetents([.medium])
-                            .presentationBackgroundInteraction(.enabled)
-                            .presentationDragIndicator(.visible)
-                        }
+                        .foregroundStyle(.textSecondary)
+                    Button("Read More") {
+                        isShowingDescription.toggle()
                     }
+                    .typography(.caption)
+                    .foregroundStyle(.textPrimary)
+                    .sheet(isPresented: $isShowingDescription) {
+                        VStack(alignment: .leading) {
+                            Spacer()
+                            Text("About")
+                                .typography(.heading3)
+                                .padding([.leading, .trailing], 16)
+                                .padding([.top], 16)
+                            
+                            ScrollView {
+                                Text(.init(description))
+                                    .typography(.caption)
+                                    .padding([.leading, .trailing], 16)
+                            }
+                        }
+                        .presentationDetents([.medium])
+                        .presentationBackgroundInteraction(.enabled)
+                        .presentationDragIndicator(.visible)
+                    }
+                }
             }
-                .padding([.leading, .trailing], 16)
-                .padding([.top, .bottom], 20)
+            .padding([.leading, .trailing], 16)
+            .padding([.top, .bottom], 20)
         }
     }
 }

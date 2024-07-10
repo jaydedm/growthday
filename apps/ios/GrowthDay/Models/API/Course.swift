@@ -16,6 +16,7 @@ struct Course: Searchable, Playable {
     var children: CourseChildrenRelationship?
     var recentlyPlayedLessons: [RecentlyPlayedChild?]?
     var playbackPercentage: Double?
+    var shareUrl: String? { nil }
 
     /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {

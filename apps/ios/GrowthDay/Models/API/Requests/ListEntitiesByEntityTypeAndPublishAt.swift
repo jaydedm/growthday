@@ -12,6 +12,7 @@ extension GraphQLRequest {
                   description
                   rootSlugId
                   entityType
+                  publishAt
                   slugId
                   title
                   order

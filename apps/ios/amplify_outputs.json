@@ -27,8 +27,10 @@
       ],
       "redirect_sign_in_uri": [
         "growthday-elrond://callback",
-        "https://main.d1okir3iopxxtu.amplifyapp.com/sign-in/callback",
-        "http://localhost:3000/sign-in/callback"
+        "https://main.d1okir3iopxxtu.amplifyapp.com/api/auth/callback/google",
+        "https://main.d1okir3iopxxtu.amplifyapp.com/api/auth/callback/facebook",
+        "http://localhost:3000/api/auth/callback/google",
+        "http://localhost:3000/api/auth/callback/facebook"
       ],
       "redirect_sign_out_uri": [
         "growthday-elrond://sign-out",
@@ -1710,6 +1712,133 @@
             "sortKeyFieldNames": []
           }
         },
+        "Todo": {
+          "name": "Todo",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "frequency": {
+              "name": "frequency",
+              "isArray": false,
+              "type": {
+                "enum": "TodoFrequency"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "weekday": {
+              "name": "weekday",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "completed": {
+              "name": "completed",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Todos",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
         "EntityLike": {
           "name": "EntityLike",
           "fields": {
@@ -2354,6 +2483,142 @@
             "primaryKeyFieldName": "parentId",
             "sortKeyFieldNames": []
           }
+        },
+        "GrowthCoinTransaction": {
+          "name": "GrowthCoinTransaction",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "coinsAdded": {
+              "name": "coinsAdded",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "startBalance": {
+              "name": "startBalance",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "endBalance": {
+              "name": "endBalance",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "source": {
+              "name": "source",
+              "isArray": false,
+              "type": {
+                "enum": "GrowthCoinTransactionSource"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "sourceEvent": {
+              "name": "sourceEvent",
+              "isArray": false,
+              "type": {
+                "enum": "GrowthCoinTransactionSourceEvent"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "GrowthCoinTransactions",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "growthCoinTransactionsBySourceAndSourceEventAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt",
+                "fields": [
+                  "source",
+                  "sourceEvent",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "growthCoinTransactionsByOwnerAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionByOwnerAndCreatedAt",
+                "fields": [
+                  "owner",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
         }
       },
       "enums": {
@@ -2414,6 +2679,27 @@
             "WEEKLY_REVIEW",
             "MONTHLY_REVIEW",
             "CUSTOM"
+          ]
+        },
+        "TodoFrequency": {
+          "name": "TodoFrequency",
+          "values": [
+            "SINGLE",
+            "DAILY",
+            "WEEKLY"
+          ]
+        },
+        "GrowthCoinTransactionSource": {
+          "name": "GrowthCoinTransactionSource",
+          "values": [
+            "LIFESCORE"
+          ]
+        },
+        "GrowthCoinTransactionSourceEvent": {
+          "name": "GrowthCoinTransactionSourceEvent",
+          "values": [
+            "DAILY_LIFESCORE_ASSESSMENT_COMPLETED",
+            "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED"
           ]
         },
         "CommentParentType": {

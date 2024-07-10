@@ -13,6 +13,9 @@ struct Replay: Searchable, Playable {
     var rootSlugId: String?
     var assets: Items<Asset>?
     var playbackPercentage: Double?
+    var shareUrl: String? {
+        "https://app.growthday.com/learn/replays/\(slugId)"
+    }
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility

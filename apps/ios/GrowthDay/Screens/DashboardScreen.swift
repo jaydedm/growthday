@@ -18,6 +18,11 @@ struct DashboardScreen: View {
                 DailyFirePlayer(dailyFire: dailyFire)
                     .padding([.leading, .trailing], 12)
             }
+            Spacer(minLength: 16)
+            if let featuredVideo = dashboardScreenModel.featuredVideo {
+                FeaturedVideoCard(featuredVideo: featuredVideo)
+                    .padding([.leading, .trailing], 12)
+            }
             Spacer()
         }
         .background(.neutral100)
