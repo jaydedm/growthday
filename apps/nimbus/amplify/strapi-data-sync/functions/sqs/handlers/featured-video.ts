@@ -3,6 +3,7 @@ import { CreateEntityInput } from "../types";
 import { toMarkdown } from "../../../../utils/markdown";
 import { UUID_NAMESPACE } from "../utils/uuid-namespace";
 import { toShareContent } from "../custom-types/share-content";
+import { toEntityImage } from "../custom-types/entity-image";
 import { SyncHandler } from "../sync-handler";
 import { AssetHandler } from "./asset";
 
@@ -57,6 +58,11 @@ export class FeaturedVideoHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
+      images: [
+        ...(entry.media?.cover || entry.thumbnail
+          ? [toEntityImage(entry.media?.cover || entry.thumbnail, 'THUMBNAIL')]
+          : [])
+      ]
     };
   }
 }
