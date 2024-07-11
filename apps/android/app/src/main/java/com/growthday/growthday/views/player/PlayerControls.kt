@@ -3,7 +3,6 @@ package com.growthday.growthday.views.player
 import SocialProofViewModel
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import androidx.appcompat.view.ContextThemeWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,11 +36,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.mediarouter.app.MediaRouteButton
-import com.google.android.gms.cast.framework.CastButtonFactory
 import com.growthday.growthday.LocalCastPlayerViewModel
 import com.growthday.growthday.LocalExoPlayerViewModel
 import com.growthday.growthday.R
@@ -150,7 +146,7 @@ fun TopControls() {
                                         name = "Share"
                                     )
                                 )
-                                socialProofViewModel.incrementShareCount(mediaId)
+                                socialProofViewModel.incrementShareCount()
                             }
                         )
                     }

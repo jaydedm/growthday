@@ -1,6 +1,7 @@
 package com.growthday.growthday.views.player
 
 import SocialProofViewModel
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -31,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -52,6 +54,7 @@ import com.growthday.growthday.extensions.getImageUrl
 import com.growthday.growthday.extensions.getMediaItems
 import com.growthday.growthday.extensions.getShareUrl
 import com.growthday.growthday.extensions.toHourMinSecString
+import com.growthday.growthday.models.EntityLikesViewModel
 import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
@@ -60,6 +63,8 @@ import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.dailyFireDarkOrange
 import com.growthday.growthday.styles.dailyFirelightOrange
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.EntityLikesThemeVariant
+import com.growthday.growthday.views.EntityLikesView
 import com.growthday.growthday.views.ShareButton
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.launch
@@ -75,11 +80,12 @@ fun DailyFirePlayer(dailyFire: Entity) {
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
     val showDashboardPlayer = !isVisible || mediaItemType != EntityType.DAILYFIRE
+    val entityLikesViewModel: EntityLikesViewModel = viewModel()
     val socialProofViewModel: SocialProofViewModel = viewModel()
-
+    val socialProof by socialProofViewModel.socialProof.collectAsState()
 
     LaunchedEffect(dailyFire.slugId) {
-        socialProofViewModel.loadSocialProof(dailyFire.slugId)
+        socialProofViewModel.getOrCreate(dailyFire.slugId)
     }
 
     val colors = CardColors(
@@ -148,7 +154,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
                             .padding(horizontal = 14.dp, vertical = 8.dp)
                             .height(30.dp)
                     ) {
-                        LikeButton()
+                        EntityLikesView(socialProofViewModel, entityLikesViewModel, EntityLikesThemeVariant.White)
                         CommentButton()
                         Row(
                             verticalAlignment = Alignment.CenterVertically
@@ -165,11 +171,12 @@ fun DailyFirePlayer(dailyFire: Entity) {
                                             name = "Share"
                                         )
                                     )
-                                    socialProofViewModel.incrementShareCount(dailyFire.slugId)
+                                    socialProofViewModel.incrementShareCount()
                                 }
                             )
-                            Text(text = (socialProofViewModel.socialProof?.sharesCount?.takeIf { it != 0 }
-                                ?.toString() ?: ""))
+                            socialProof?.let {
+                                Text(text = socialProof?.sharesCount.toString())
+                            }
                         }
                     }
 
@@ -352,18 +359,6 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
                 style = typography(textVariant = TextVariant.BodySmall)
             )
         }
-    }
-}
-
-@Composable
-private fun LikeButton() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(onClick = { /*TODO*/ }) {
-            Icon(Icons.Outlined.FavoriteBorder, contentDescription = "Like Daily Fire Icon")
-        }
-        Text(text = "672")
     }
 }
 

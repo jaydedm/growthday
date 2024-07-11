@@ -175,9 +175,6 @@ struct CourseOutlineView: View {
     }
     
     var body: some View {
-        Button("add comment") {
-            commentlist.create(content: "new comment", parentId: player.currentItem?.entityId ?? "")
-        }
         ScrollViewReader { proxy in
             ScrollView {
                 if let sortedChaptersAndLessons = courseEntity?.children?.entities.items.sorted(by: { $0.order < $1.order }) {

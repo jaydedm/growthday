@@ -13,6 +13,7 @@ import com.amplifyframework.core.model.Model
 import com.amplifyframework.core.model.ModelSchema
 import com.amplifyframework.kotlin.core.Amplify
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 object GrowthDayAPI {
@@ -51,11 +52,16 @@ object GrowthDayAPI {
             null
         }
     }
+
+    suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>> {
+        return Amplify.API.subscribe(request)
+    }
 }
 
 enum class CustomQueryOperation : Operation {
     LIST_COMMENT_BY_TYPE,
     LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT,
+    LIST_ENTITY_LIKE_BY_ENTITY_ID_AND_USER_PROFILE_ID,
     LIST_NOTE_BY_ENTITY_ID_AND_ENTITY_POSITION,
     LIST_RECENTLY_PLAYED_BY_ENTITY_ID,
     LIST_RECENTLY_PLAYED_BY_OWNER_AND_LAST_PLAYED_AT;

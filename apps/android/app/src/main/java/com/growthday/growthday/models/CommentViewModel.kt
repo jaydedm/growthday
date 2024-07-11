@@ -36,7 +36,6 @@ class CommentViewModel : ViewModel() {
     fun subscribe(parentId: String) {
         onCreateSubscription = viewModelScope.launch {
             val req = CommentSubscriptions.onCreate(parentId)
-            println("subscribe")
             try {
                 Amplify.API.subscribe(req)
                     .catch { Log.e("CommentViewModel", "Failed to process Subscription event", it) }
