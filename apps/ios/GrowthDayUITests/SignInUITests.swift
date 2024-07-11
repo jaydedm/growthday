@@ -65,10 +65,10 @@ final class SignInUITests: XCTestCase {
         // Arrange
         app.launchEnvironment = ["--isSignedIn": "1"]
         app.launch()
-        let signOutButton = app.buttons[Identifiers.Screens.Menu.signOutButton]
+        let signOutButton = app.collectionViews.staticTexts[Identifiers.Screens.Menu.signOutButton]
         let signUpNavLink = app.buttons[Identifiers.Screens.Welcome.PickPlanButton]
         let signInNavLink = app.buttons[Identifiers.Screens.Welcome.SignInButton]
-        let menuButton = app.tabBars.buttons[Identifiers.MainTabNavigator.menu]
+        let menuButton = app.tabBars.buttons[Identifiers.MainTabNavigator.you]
         
         // Act
         menuButton.tap()
@@ -76,6 +76,7 @@ final class SignInUITests: XCTestCase {
         
         // Assert
         XCTAssert(signUpNavLink.exists)
-        XCTAssert(signInNavLink.exists, "On sign-out, user should be taken to landing page")
+        XCTAssert(signInNavLink.exists)
+
     }
 }

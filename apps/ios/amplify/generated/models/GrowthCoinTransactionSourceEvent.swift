@@ -1,0 +1,8 @@
+// swiftlint:disable all
+import Amplify
+import Foundation
+
+public enum GrowthCoinTransactionSourceEvent: String, EnumPersistable {
+  case dailyLifescoreAssessmentCompleted = "DAILY_LIFESCORE_ASSESSMENT_COMPLETED"
+  case wholeLifeLifescoreAssessmentCompleted = "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED"
+}

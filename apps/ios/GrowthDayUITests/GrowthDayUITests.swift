@@ -69,7 +69,7 @@ final class GrowthDayUITests: XCTestCase {
         let homeButton = app.buttons[Identifiers.MainTabNavigator.home]
         let learnButton = app.buttons[Identifiers.MainTabNavigator.learn]
         let searchButton = app.buttons[Identifiers.MainTabNavigator.search]
-        let menuButton = app.buttons[Identifiers.MainTabNavigator.menu]
+        let menuButton = app.buttons[Identifiers.MainTabNavigator.you]
         
         
         learnButton.tap()

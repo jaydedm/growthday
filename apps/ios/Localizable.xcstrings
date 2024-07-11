@@ -339,10 +339,10 @@
     "Add a comment..." : {
 
     },
-    "All" : {
+    "add comment" : {
 
     },
-    "add comment" : {
+    "All" : {
 
     },
     "Back" : {
@@ -1007,6 +1007,9 @@
     },
     "Feedback" : {
       "extractionState" : "manual"
+    },
+    "Filter" : {
+
     },
     "Forgot Password?" : {
       "localizations" : {
@@ -1748,6 +1751,15 @@
         }
       }
     },
+    "No notes written yet" : {
+
+    },
+    "No results" : {
+
+    },
+    "No search results for %@" : {
+
+    },
     "Normal" : {
       "localizations" : {
         "en-GB" : {
@@ -1787,6 +1799,9 @@
           }
         }
       }
+    },
+    "Notes" : {
+
     },
     "Notification Center" : {
       "localizations" : {
@@ -2151,6 +2166,9 @@
         }
       }
     },
+    "Search" : {
+
+    },
     "Search Topics or Teachers" : {
       "localizations" : {
         "en-GB" : {
@@ -2193,6 +2211,9 @@
     },
     "Settings" : {
       "extractionState" : "manual"
+    },
+    "Show only pinned" : {
+
     },
     "Sign In" : {
       "localizations" : {
