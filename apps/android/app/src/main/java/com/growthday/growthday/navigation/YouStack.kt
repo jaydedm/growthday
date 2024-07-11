@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -85,37 +86,43 @@ fun YouStack() {
             title = stringResource(R.string.my_profile),
             icon = R.drawable.my_profile,
             route = "detail_screen/MyProfile",
-            screen = { ProfileScreen() }
+            screen = { ProfileScreen() },
+            testTag = Identifiers.Screens.You.myProfileButton
         ),
         MenuItemData(
             title = stringResource(R.string.notes),
             icon = R.drawable.notes,
             route = "detail_screen/Notes",
-            screen = { NotesScreen() }
+            screen = { NotesScreen() },
+            testTag = Identifiers.Screens.You.notesButton
         ),
         MenuItemData(
             title = stringResource(R.string.checklists),
             icon = R.drawable.checklist,
             route = "detail_screen/Checklists",
-            screen = { CheckListScreen() }
+            screen = { CheckListScreen() },
+            testTag = Identifiers.Screens.You.checklistsButton
         ),
         MenuItemData(
             title = stringResource(R.string.life_scores),
             icon = R.drawable.lifescore,
             route = "detail_screen/LifeScores",
-            screen = { LifeScoreScreen() }
+            screen = { LifeScoreScreen() },
+            testTag = Identifiers.Screens.You.lifeScoresButton
         ),
         MenuItemData(
             title = stringResource(R.string.give_a_gift),
             icon = R.drawable.give_gift,
             route = "detail_screen/GiveAGift",
-            screen = { GiftScreen() }
+            screen = { GiftScreen() },
+            testTag = Identifiers.Screens.You.giveAGiftButton
         ),
         MenuItemData(
             title = stringResource(R.string.referral_program),
             icon = R.drawable.referral_program,
             route = "detail_screen/ReferralProgram",
-            screen = { ReferralScreen() }
+            screen = { ReferralScreen() },
+            testTag = Identifiers.Screens.You.referralButton
         )
     )
 
@@ -124,32 +131,36 @@ fun YouStack() {
             title = stringResource(R.string.billing_membership),
             icon = R.drawable.billing_membership,
             route = "detail_screen/BillingAndMembership",
-            screen = { BillingScreen() }
+            screen = { BillingScreen() },
+            testTag = Identifiers.Screens.You.billingButton
         ),
         MenuItemData(
             title = stringResource(R.string.settings),
             icon = R.drawable.settings,
             route = "detail_screen/Settings",
-            screen = { SettingsScreen() }
+            screen = { SettingsScreen() },
+            testTag = Identifiers.Screens.You.settingsButton
         ),
         MenuItemData(
             title = stringResource(R.string.feedback),
             icon = R.drawable.feedback,
             route = "detail_screen/Feedback",
-            screen = { FeedbackScreen() }
+            screen = { FeedbackScreen() },
+            testTag = Identifiers.Screens.You.feedbackButton
         ),
         MenuItemData(
             title = stringResource(R.string.log_out),
             icon = R.drawable.logout,
             route = "detail_screen/LogOut",
             screen = {},
+            testTag = Identifiers.Screens.You.signOutButton,
             onClick = {
                 scope.launch {
                     MediaPlayerUIState.reset()
                     playerModel.stop()
                     AnalyticsService.track(
                         Click(
-                            elementId = Identifiers.Screens.Menu.signOutButton,
+                            elementId = Identifiers.Screens.You.signOutButton,
                             type = ElementType.BUTTON,
                             name = context.getString(R.string.sign_out)
                         )
@@ -171,6 +182,7 @@ fun YouStack() {
                         modifier = Modifier
                             .background(Neutral100)
                             .fillMaxSize()
+                            .testTag(Identifiers.Screens.You.title)
                             .verticalScroll(rememberScrollState())
                     ) {
                         Column(
@@ -290,6 +302,7 @@ fun MenuItem(item: MenuItemData) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
+                .testTag(item.testTag)
                 .fillMaxWidth()
                 .clickable {
                     item.onClick?.invoke() ?: navController.navigate(item.route)
@@ -318,6 +331,7 @@ fun MenuItem(item: MenuItemData) {
 }
 
 data class MenuItemData(
+    val testTag: String,
     val title: String,
     val icon: Int,
     val route: String,

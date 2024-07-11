@@ -40,9 +40,18 @@ object Identifiers {
             const val featuredVideoCard = "featured-video-card"
         }
 
-        object Menu {
-            const val title = "Menu"
+        object You {
+            const val title = "You"
             const val signOutButton = "sign-out-button"
+            const val feedbackButton = "feedback-button"
+            const val settingsButton = "settings-button"
+            const val billingButton = "billing-button"
+            const val referralButton = "referral-button"
+            const val giveAGiftButton = "give-a-gift-button"
+            const val lifeScoresButton = "life-scores-button"
+            const val checklistsButton = "checklists-button"
+            const val notesButton = "notes-button"
+            const val myProfileButton = "my-profile-button"
         }
 
         object Search {

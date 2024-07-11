@@ -7,22 +7,24 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
-import com.growthday.growthday.LocalAuthSession
+import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.growthday.test.ui.MockWithThemeAndProviders
-import com.growthday.growthday.models.AuthSessionModel
 import com.growthday.growthday.models.AuthStatus
 import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
+import com.growthday.growthday.test.ui.Mock
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.kebabToTitleCase
+import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import io.mockk.unmockkObject
 import org.junit.After
 import org.junit.Before
@@ -34,22 +36,23 @@ class AppNavigatorTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
-
-    private val mockAuthSessionModel = mockk<AuthSessionModel>(relaxed = true)
     private var mockAuthStatus = MutableLiveData(AuthStatus.INITIALIZING)
     private var mockUserId = MutableLiveData<String?>(null)
 
     @Before
     fun setUp() {
+        clearAllMocks()
         mockkObject(AnalyticsService)
+        mockkObject(Amplify)
         mockAuthStatus.postValue(AuthStatus.INITIALIZING)
-        every { mockAuthSessionModel.authStatus } returns mockAuthStatus
-        every { mockAuthSessionModel.userId } returns mockUserId
+        every { Amplify.Auth } returns mockk(relaxed = true)
+        every { Mock.authModel.authStatus } returns mockAuthStatus
+        every { Mock.authModel.userId } returns mockUserId
     }
 
     @After
     fun tearDown() {
-        unmockkObject(AnalyticsService)
+        unmockkAll()
     }
 
     @Test
@@ -90,6 +93,7 @@ class AppNavigatorTest {
     fun whenSignedIn_ShowsMainAppNavigator() {
         // Arrange
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
+
         composeTestRule.setContent {
             MockAppNavigator()
         }
@@ -104,7 +108,7 @@ class AppNavigatorTest {
         mockAuthStatus.postValue(AuthStatus.SIGNED_OUT)
         val userId = "test-user-id"
 
-        coEvery { mockAuthSessionModel.signIn(any(), any()) } coAnswers {
+        coEvery { Mock.authModel.signIn(any(), any()) } coAnswers {
             mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
             mockUserId.postValue(userId)
             null
@@ -134,10 +138,10 @@ class AppNavigatorTest {
     @Test
     fun onSignOut_GoToWelcomeScreen() {
         // Arrange
-        val testTag = "${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${Screen.Menu.route}"
+        val youStackTestTag = "${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${Screen.You.route}"
         mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
 
-        coEvery { mockAuthSessionModel.signOut() } coAnswers {
+        coEvery { Mock.authModel.signOut() } coAnswers {
             mockAuthStatus.postValue(AuthStatus.SIGNED_OUT)
             mockUserId.postValue(null)
         }
@@ -147,13 +151,13 @@ class AppNavigatorTest {
         }
 
         // Act
-        composeTestRule.onNodeWithTag(testTag).performClick()
-        composeTestRule.onNodeWithTag(Identifiers.Screens.Menu.signOutButton).performClick()
+        composeTestRule.onNodeWithTag(youStackTestTag).performClick()
+        composeTestRule.onNodeWithTag(Identifiers.Screens.You.signOutButton).performClick()
         composeTestRule.waitForIdle()
 
         // Assert
         composeTestRule.onNodeWithTag(Identifiers.Screens.Welcome.title).assertIsDisplayed()
-        coVerify(exactly = 1) { mockAuthSessionModel.signOut() }
+        coVerify(exactly = 1) { Mock.authModel.signOut() }
         coVerify(exactly = 1) { AnalyticsService.reset() }
         coVerify(exactly = 1) {
             AnalyticsService.track(
@@ -170,10 +174,7 @@ class AppNavigatorTest {
 
     @Composable
     private fun MockAppNavigator() {
-        val providers = listOf(
-            LocalAuthSession provides mockAuthSessionModel,
-        )
-        MockWithThemeAndProviders(providers) {
+        MockWithThemeAndProviders {
             AppNavigator()
         }
     }

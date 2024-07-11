@@ -16,6 +16,7 @@ import androidx.test.espresso.Espresso
 import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
+import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.growthday.models.AuthSessionModel
@@ -24,12 +25,15 @@ import com.growthday.growthday.navigation.AppNavigator
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.test.ui.Mock
 import com.growthday.growthday.utils.Identifiers
+import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import io.mockk.unmockkObject
 import org.junit.After
 import org.junit.Before
@@ -48,23 +52,25 @@ class ResetPasswordScreenTest {
     private val invalidPasswordError =
         "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
 
-    private val mockAuthSessionModel = mockk<AuthSessionModel>(relaxed = true)
     private var mockAuthStatus = MutableLiveData(AuthStatus.SIGNED_OUT)
     private var mockUserId = MutableLiveData<String?>(null)
 
     @Before
     fun setUp() {
+        clearAllMocks()
         mockkObject(AnalyticsService)
-        every { mockAuthSessionModel.authStatus } returns mockAuthStatus
-        every { mockAuthSessionModel.userId } returns mockUserId
-        coEvery { mockAuthSessionModel.sendVerificationCode(any()) } coAnswers {
+        mockkObject(Amplify)
+        every { Amplify.Auth } returns mockk(relaxed = true)
+        every { Mock.authModel.authStatus } returns mockAuthStatus
+        every { Mock.authModel.userId } returns mockUserId
+        coEvery { Mock.authModel.sendVerificationCode(any()) } coAnswers {
             null
         }
     }
 
     @After
     fun tearDown() {
-        unmockkObject(AnalyticsService)
+        unmockkAll()
     }
 
     @Test
@@ -133,7 +139,7 @@ class ResetPasswordScreenTest {
     fun shouldDisplayCodeMismatchErrorIfThrown() {
         // Arrange
         val errorMessage = "Invalid confirmation code"
-        coEvery { mockAuthSessionModel.confirmResetPassword(any(), any(), any()) } coAnswers {
+        coEvery { Mock.authModel.confirmResetPassword(any(), any(), any()) } coAnswers {
             CodeMismatchException(
                 cause = Throwable(errorMessage)
             )
@@ -163,7 +169,7 @@ class ResetPasswordScreenTest {
     fun shouldDisplayCodeExpiredErrorIfThrown() {
         // Arrange
         val errorMessage = "Verification code has expired"
-        coEvery { mockAuthSessionModel.confirmResetPassword(any(), any(), any()) } coAnswers {
+        coEvery { Mock.authModel.confirmResetPassword(any(), any(), any()) } coAnswers {
             CodeExpiredException(
                 cause = Throwable(errorMessage)
             )
@@ -193,7 +199,7 @@ class ResetPasswordScreenTest {
     fun shouldDisplayAnyAuthExceptionMessageIfThrown() {
         // Arrange
         val errorMessage = "Some other auth exception"
-        coEvery { mockAuthSessionModel.confirmResetPassword(any(), any(), any()) } coAnswers {
+        coEvery { Mock.authModel.confirmResetPassword(any(), any(), any()) } coAnswers {
             InvalidParameterException(
                 cause = Throwable(errorMessage)
             )
@@ -318,13 +324,13 @@ class ResetPasswordScreenTest {
         /**On successful password reset, user should be logged into app.*/
     fun shouldConfirmPasswordReset() {
         // Arrange
-        coEvery { mockAuthSessionModel.sendVerificationCode(any()) } coAnswers {
+        coEvery { Mock.authModel.sendVerificationCode(any()) } coAnswers {
             null
         }
-        coEvery { mockAuthSessionModel.confirmResetPassword(any(), any(), any()) } coAnswers {
+        coEvery { Mock.authModel.confirmResetPassword(any(), any(), any()) } coAnswers {
             null
         }
-        coEvery { mockAuthSessionModel.signIn(any(), any()) } coAnswers {
+        coEvery { Mock.authModel.signIn(any(), any()) } coAnswers {
             mockAuthStatus.postValue(AuthStatus.SIGNED_IN)
             mockUserId.postValue(email)
             null
@@ -352,15 +358,15 @@ class ResetPasswordScreenTest {
         composeTestRule.onNodeWithTag(Identifiers.Screens.Dashboard.title).assertIsDisplayed()
 
         // Auth methods invoked
-        coVerify(exactly = 1) { mockAuthSessionModel.sendVerificationCode(email) }
+        coVerify(exactly = 1) { Mock.authModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
-            mockAuthSessionModel.confirmResetPassword(
+            Mock.authModel.confirmResetPassword(
                 email,
                 password,
                 verificationCode
             )
         }
-        coVerify(exactly = 1) { mockAuthSessionModel.signIn(email, password) }
+        coVerify(exactly = 1) { Mock.authModel.signIn(email, password) }
 
         // Metrics recorded
         coVerify(exactly = 1) { AnalyticsService.identify(email) }
@@ -387,7 +393,7 @@ class ResetPasswordScreenTest {
     @Test
     fun shouldResendVerificationCode() {
         // Arrange
-        coEvery { mockAuthSessionModel.sendVerificationCode(any()) } coAnswers {
+        coEvery { Mock.authModel.sendVerificationCode(any()) } coAnswers {
             null
         }
         composeTestRule.setContent {
@@ -400,7 +406,7 @@ class ResetPasswordScreenTest {
             .performClick()
 
         // Assert
-        coVerify(exactly = 2) { mockAuthSessionModel.sendVerificationCode(email) }
+        coVerify(exactly = 2) { Mock.authModel.sendVerificationCode(email) }
         coVerify(exactly = 1) {
             AnalyticsService.track(
                 Click(
@@ -415,10 +421,10 @@ class ResetPasswordScreenTest {
     @Test
     fun shouldNavigateBack() {
         // Arrange
-        coEvery { mockAuthSessionModel.sendVerificationCode(any()) } coAnswers {
+        coEvery { Mock.authModel.sendVerificationCode(any()) } coAnswers {
             null
         }
-        coEvery { mockAuthSessionModel.confirmResetPassword(any(), any(), any()) } coAnswers {
+        coEvery { Mock.authModel.confirmResetPassword(any(), any(), any()) } coAnswers {
             null
         }
 
@@ -446,7 +452,7 @@ class ResetPasswordScreenTest {
     @Test
     fun tappingChangeShouldNavigateToForgotPassword() {
         // Arrange
-        coEvery { mockAuthSessionModel.sendVerificationCode(any()) } coAnswers {
+        coEvery { Mock.authModel.sendVerificationCode(any()) } coAnswers {
             null
         }
         composeTestRule.setContent {
@@ -483,10 +489,7 @@ class ResetPasswordScreenTest {
 
     @Composable
     private fun MockAppNavigator() {
-        val providers = listOf(
-            LocalAuthSession provides mockAuthSessionModel,
-        )
-        MockWithThemeAndProviders(providers) {
+        MockWithThemeAndProviders {
             AppNavigator()
         }
     }

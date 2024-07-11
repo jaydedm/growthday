@@ -11,7 +11,9 @@ import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
+import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
+import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.exceptions.InvalidStateException
 import com.amplifyframework.auth.options.AuthSignUpOptions
 import com.amplifyframework.auth.result.AuthResetPasswordResult
@@ -25,13 +27,16 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.runs
+import io.mockk.unmockkAll
 import io.mockk.verify
 import junit.framework.Assert.assertEquals
 import junit.framework.Assert.assertNotNull
 import junit.framework.Assert.assertNull
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -44,6 +49,9 @@ class AuthSessionModelTest {
     private val email = "test@example.com"
     private val password = "password123"
     private val testUserId = "testUserId"
+    private val mockSignInOptions = AWSCognitoAuthSignInOptions.builder()
+        .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+        .build()
     private val mockSignupOptions = AWSCognitoAuthSignUpOptions.builder()
         .userAttributes(
             mutableListOf(
@@ -64,6 +72,11 @@ class AuthSessionModelTest {
         mockkStatic(Amplify::class)
         Amplify.addPlugin(AWSCognitoAuthPlugin())
         authSessionModel = AuthSessionModel(mockAuth)
+    }
+
+    @After
+    fun tearDown() {
+        unmockkAll()
     }
 
     @Test
@@ -138,7 +151,7 @@ class AuthSessionModelTest {
         val mockUser = mockk<AuthUser> {
             every { userId } returns testUserId
         }
-        coEvery { mockAuth.signIn(any(), any()) } returns mockSignInResult
+        coEvery { mockAuth.signIn(any(), any(), any()) } returns mockSignInResult
         coEvery { mockAuth.getCurrentUser() } returns mockUser
 
         // Act
@@ -157,7 +170,7 @@ class AuthSessionModelTest {
             // Arrange
             mockInitialize()
 
-            coEvery { mockAuth.signIn(any(), any()) } throws InvalidPasswordException(
+            coEvery { mockAuth.signIn(any(), any(), any()) } throws InvalidPasswordException(
                 cause = Throwable("Invalid username or password")
             )
 
@@ -176,7 +189,7 @@ class AuthSessionModelTest {
     fun `signIn error does not update authStatus and logs error`(): Unit = runBlocking {
         // Arrange
         mockInitialize()
-        coEvery { mockAuth.signIn(any(), any()) } throws InvalidParameterException(
+        coEvery { mockAuth.signIn(any(), any(), any()) } throws InvalidParameterException(
             cause = Throwable("One or more parameters are invalid (email, password)")
         )
 
@@ -210,7 +223,7 @@ class AuthSessionModelTest {
                 every { userId } returns testUserId
             }
             coEvery { mockAuth.signUp(any(), any(), any()) } returns mockSignUpResult
-            coEvery { mockAuth.signIn(any(), any()) } returns mockSignInResult
+            coEvery { mockAuth.signIn(any(), any(), any()) } returns mockSignInResult
             coEvery { mockAuth.getCurrentUser() } returns mockUser
             // Act
             val error = authSessionModel.signUp(email, password)
@@ -218,7 +231,7 @@ class AuthSessionModelTest {
             // Assert
             assertNull(error)
             coVerify { mockAuth.signUp(email, password, mockSignupOptions) }
-            coVerify(exactly = 1) { mockAuth.signIn(email, password) }
+            coVerify(exactly = 1) { mockAuth.signIn(email, password, mockSignInOptions) }
             assertEquals(AuthStatus.SIGNED_IN, authSessionModel.authStatus.value)
             assertEquals(testUserId, authSessionModel.userId.value)
         }

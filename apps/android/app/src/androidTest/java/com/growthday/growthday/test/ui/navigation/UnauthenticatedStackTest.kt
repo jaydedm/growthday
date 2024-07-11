@@ -19,12 +19,15 @@ import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.services.analytics.ElementVisible
+import com.growthday.growthday.test.ui.Mock
 import com.growthday.growthday.utils.kebabToTitleCase
+import io.mockk.clearAllMocks
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import io.mockk.unmockkObject
 import org.junit.After
 import org.junit.Before
@@ -36,20 +39,20 @@ class UnauthenticatedStackTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val mockAuthSessionModel = mockk<AuthSessionModel>(relaxed = true)
     private var mockAuthStatus = MutableLiveData(AuthStatus.SIGNED_OUT)
     private var mockUserId = MutableLiveData<String?>(null)
 
     @Before
     fun setUp() {
+        clearAllMocks()
         mockkObject(AnalyticsService)
-        every { mockAuthSessionModel.authStatus } returns mockAuthStatus
-        every { mockAuthSessionModel.userId } returns mockUserId
+        every { Mock.authModel.authStatus } returns mockAuthStatus
+        every { Mock.authModel.userId } returns mockUserId
     }
 
     @After
     fun tearDown() {
-        unmockkObject(AnalyticsService)
+        unmockkAll()
     }
 
     @Test
@@ -198,10 +201,7 @@ class UnauthenticatedStackTest {
 
     @Composable
     private fun MockUnauthenticatedStack() {
-        val providers = listOf(
-            LocalAuthSession provides mockAuthSessionModel,
-        )
-        MockWithThemeAndProviders(providers) {
+        MockWithThemeAndProviders {
             UnauthenticatedStack()
         }
     }
