@@ -1,6 +1,6 @@
 package com.growthday.growthday.navigation
 
-import YouScreen
+import YouStack
 import android.os.Bundle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -108,7 +108,7 @@ fun AuthenticatedStack() {
                 composable(Screen.Learn.route) { LearnScreen() }
                 composable(Screen.Journal.route) { JournalScreen() }
                 composable(Screen.Community.route) { CommunityScreen() }
-                composable(Screen.You.route) { YouScreen() }
+                composable(Screen.You.route) { YouStack() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",

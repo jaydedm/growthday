@@ -1,14 +1,34 @@
 import android.annotation.SuppressLint
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,22 +42,35 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.growthday.growthday.BuildConfig
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.growthday.screens.BillingScreen
+import com.growthday.growthday.screens.CheckListScreen
+import com.growthday.growthday.screens.FeedbackScreen
+import com.growthday.growthday.screens.GiftScreen
+import com.growthday.growthday.screens.LifeScoreScreen
+import com.growthday.growthday.screens.NotesScreen
+import com.growthday.growthday.screens.ProfileScreen
+import com.growthday.growthday.screens.ReferralScreen
+import com.growthday.growthday.screens.SettingsScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.Neutral100
+import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.Avatar
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun YouScreen() {
+fun YouStack() {
     val navController = rememberNavController()
     val appVersion = BuildConfig.VERSION_NAME
     val name = "John Doe"
@@ -52,37 +85,37 @@ fun YouScreen() {
             title = stringResource(R.string.my_profile),
             icon = R.drawable.my_profile,
             route = "detail_screen/MyProfile",
-            screen = { DetailScreen("My Profile") }
+            screen = { ProfileScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.notes),
             icon = R.drawable.notes,
             route = "detail_screen/Notes",
-            screen = { DetailScreen("Notes") }
+            screen = { NotesScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.checklists),
             icon = R.drawable.checklist,
             route = "detail_screen/Checklists",
-            screen = { DetailScreen("Checklists") }
+            screen = { CheckListScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.life_scores),
             icon = R.drawable.lifescore,
             route = "detail_screen/LifeScores",
-            screen = { DetailScreen("Life Scores") }
+            screen = { LifeScoreScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.give_a_gift),
             icon = R.drawable.give_gift,
             route = "detail_screen/GiveAGift",
-            screen = { DetailScreen("Give a Gift") }
+            screen = { GiftScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.referral_program),
             icon = R.drawable.referral_program,
             route = "detail_screen/ReferralProgram",
-            screen = { DetailScreen("Referral Program") }
+            screen = { ReferralScreen() }
         )
     )
 
@@ -91,25 +124,25 @@ fun YouScreen() {
             title = stringResource(R.string.billing_membership),
             icon = R.drawable.billing_membership,
             route = "detail_screen/BillingAndMembership",
-            screen = { DetailScreen("Billing & Membership") }
+            screen = { BillingScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.settings),
             icon = R.drawable.settings,
             route = "detail_screen/Settings",
-            screen = { DetailScreen("Settings") }
+            screen = { SettingsScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.feedback),
             icon = R.drawable.feedback,
             route = "detail_screen/Feedback",
-            screen = { DetailScreen("Feedback") }
+            screen = { FeedbackScreen() }
         ),
         MenuItemData(
             title = stringResource(R.string.log_out),
             icon = R.drawable.logout,
             route = "detail_screen/LogOut",
-            screen = { DetailScreen("Log out") },
+            screen = {},
             onClick = {
                 scope.launch {
                     MediaPlayerUIState.reset()
@@ -129,79 +162,105 @@ fun YouScreen() {
     )
 
     CompositionLocalProvider(LocalYouScreenNavController provides navController) {
-        NavHost(navController = navController, startDestination = "you_screen") {
-            composable("you_screen") {
-                Column(
-                    modifier = Modifier
-                        .background(Neutral100)
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                ) {
+        Scaffold(
+            topBar = { BackNavBar(menuItems + accountMenuItems) },
+        ) {
+            NavHost(navController = navController, startDestination = "you_screen") {
+                composable("you_screen") {
                     Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 20.dp)
+                            .background(Neutral100)
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
                     ) {
-                        Avatar(name = name, size = 71.dp)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 20.dp)
+                        ) {
+                            Avatar(name = name, size = 71.dp)
+                            Text(
+                                text = name,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(vertical = 4.dp),
+                            )
+                        }
+
+                        MenuSection(items = menuItems)
+
                         Text(
-                            text = name,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(vertical = 4.dp),
+                            text = "ACCOUNT",
+                            fontSize = 10.sp,
+                            modifier = Modifier
+                                .padding(horizontal = 20.dp, vertical = 8.dp)
                         )
-                    }
+                        MenuSection(items = accountMenuItems)
 
-                    MenuSection(items = menuItems)
-
-                    Text(
-                        text = "ACCOUNT",
-                        fontSize = 10.sp,
-                        modifier = Modifier
-                            .padding(horizontal = 20.dp, vertical = 8.dp)
-                    )
-                    MenuSection(items = accountMenuItems)
-
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 20.dp)
-                    ) {
-                        Text(
-                            text = "Growthday version $appVersion",
-                            fontSize = 12.sp,
-                            color = Color.Gray
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 20.dp)
+                        ) {
+                            Text(
+                                text = "Growthday version $appVersion",
+                                fontSize = 12.sp,
+                                color = Color.Gray
+                            )
+                        }
                     }
                 }
-            }
-
-            (menuItems + accountMenuItems).forEach { item ->
-                composable(item.route) {
-                    item.screen()
+                (menuItems + accountMenuItems).forEach { item ->
+                    composable(
+                        route = item.route,
+                        enterTransition = { ->
+                            slideInHorizontally(initialOffsetX = { it })
+                        },
+                        exitTransition = {
+                            slideOutHorizontally(targetOffsetX = { it })
+                        }
+                    ) {
+                        item.screen()
+                    }
                 }
             }
         }
     }
 }
 
-
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun DetailScreen(title: String) {
-    Scaffold(
-        content = {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
+private fun BackNavBar(menuItems: List<MenuItemData>) {
+    val navController = LocalYouScreenNavController.current
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navController.currentDestination?.route
+    val title = menuItems.find { it.route == currentRoute }?.title ?: ""
+    val canPop = backStackEntry != null && navController.previousBackStackEntry != null
+    AnimatedVisibility(
+        visible = canPop,
+        enter = fadeIn(),
+        exit = fadeOut()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(
+                onClick = {
+                    navController.popBackStack()
+                }
             ) {
-                Text(text = title, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.back_nav_content_desc)
+                )
             }
+            Text(
+                text = title,
+                style = typography(textVariant = TextVariant.Heading3)
+            )
         }
-    )
+    }
 }
 
 @Composable
@@ -223,6 +282,7 @@ fun MenuSection(title: String? = null, items: List<MenuItemData>) {
         }
     }
 }
+
 @Composable
 fun MenuItem(item: MenuItemData) {
     val navController = LocalYouScreenNavController.current
