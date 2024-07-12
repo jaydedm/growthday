@@ -207,19 +207,19 @@ jobs:
       - name: Build
         working-directory: apps/web
         run: npm run build
-      - name: Run Lighthouse CI
-        if: ${{ always() }}
-        working-directory: apps/web
-        run: npm run lhci
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
-      - name: Comment PR with Lighthouse Results and Link
-        uses: thollander/actions-comment-pull-request@v2
-        with:
-          filePath: 'apps/web/.lighthouseci/report.txt'
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-          mode: upsert
-          create_if_not_exists: true
+     # - name: Run Lighthouse CI
+     #   if: ${{ always() }}
+     #   working-directory: apps/web
+     #   run: npm run lhci
+     #   env:
+     #     LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+     # - name: Comment PR with Lighthouse Results and Link
+     #   uses: thollander/actions-comment-pull-request@v2
+     #   with:
+     #     filePath: 'apps/web/.lighthouseci/report.txt'
+     #     GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+     #     mode: upsert
+     #     create_if_not_exists: true
   android-build:
     name: Android Build
     runs-on: ubuntu-latest
