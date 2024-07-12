@@ -787,6 +787,21 @@
       "sign-in-and-security": "Connexion et sécurité",
       "teams": "Équipes"
     },
+    "privacy": {
+      "delete-account-action": "Supprimer des informations",
+      "delete-account-content-1": "Êtes-vous sûr de vouloir supprimer votre compte ?",
+      "delete-account-content-2": "Nous supprimerons également toutes les informations que nous détenons sur vous. Cette action est irréversible, et si vous rejoignez Growthday plus tard, vous devrez recommencer.",
+      "delete-account-header": "Supprimer votre compte",
+      "download-data-action": "Télécharger les données personnelles",
+      "download-data-content": "Vous pouvez demander une copie de vos informations GrowthDay à tout moment. Nous préparerons vos données dans un fichier et vous enverrons par e-mail un lien de téléchargement urgent pour les récupérer en toute sécurité.",
+      "download-data-header": "Téléchargez une copie de vos données",
+      "policy": "Pour plus d'informations, consultez notre <0>Politique de confidentialité</0>.",
+      "protect-section-item-1": "Les employés de GrowthDay ne peuvent pas lire vos entrées de journal, vos notes ou vos scores personnels. Ces informations sont protégées par les plus hauts niveaux de cryptage et nous avons mis en place des processus de sécurité stricts pour notre personnel.",
+      "protect-section-item-2": "Aucun membre de la communauté GrowthDay, y compris nos coachs, ne peut voir aucune de vos activités en dehors des commentaires publics que vous faites.",
+      "protect-section-item-3": "Vous pouvez publier des commentaires aux entraîneurs et à la communauté GrowthDay sous n'importe quel nom.",
+      "protect-section-title": "Comment nous vous protégeons",
+      "subtitle": "Découvrez comment vos données sont utilisées et téléchargez-les à tout moment."
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Annuler",

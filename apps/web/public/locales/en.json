@@ -787,6 +787,21 @@
       "sign-in-and-security": "Sign in & security",
       "teams": "Teams"
     },
+    "privacy": {
+      "delete-account-action": "Delete information",
+      "delete-account-content-1": "Are you sure you want to delete your account?",
+      "delete-account-content-2": "We'll also delete all the information we hold on you. this action can't be undone, and if you rejoin growthday later you'll need to start again.",
+      "delete-account-header": "Delete your account",
+      "download-data-action": "Download personal data",
+      "download-data-content": "You can request a copy of your GrowthDay information at any time. We'll prepare your data in a file and email you a time-sensitive download link to securely retrieve it.",
+      "download-data-header": "Download a copy of your data",
+      "policy": "For more information, read our <0>Privacy Policy</0>.",
+      "protect-section-item-1": "GrowthDay employees can't read your Journal entries, your notes, or your personal scores. This information is protected with the highest levels of encryption, and we have stringent security processes in place for our personnel.",
+      "protect-section-item-2": "No-one in the GrowthDay community, including our coaches, can see any of your activity apart from public comments you make.",
+      "protect-section-item-3": "You can post comments to coaches and the GrowthDay community under any name.",
+      "protect-section-title": "How we protect you",
+      "subtitle": "Learn how your data is used and download it any time."
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Cancel",

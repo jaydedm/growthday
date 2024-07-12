@@ -787,6 +787,21 @@
       "sign-in-and-security": "Inicio de sesión y seguridad",
       "teams": "Equipos"
     },
+    "privacy": {
+      "delete-account-action": "Eliminar información",
+      "delete-account-content-1": "¿Estás seguro de que quieres eliminar tu cuenta?",
+      "delete-account-content-2": "También eliminaremos toda la información que tenemos sobre ti. Esta acción no se puede deshacer y, si vuelves a unirte a Growthday más tarde, tendrás que empezar de nuevo.",
+      "delete-account-header": "Eliminar tu cuenta",
+      "download-data-action": "Descargar datos personales",
+      "download-data-content": "Puedes solicitar una copia de tu información del Día del Crecimiento en cualquier momento. Prepararemos tus datos en un archivo y te enviaremos por correo electrónico un enlace de descarga urgente para recuperarlos de forma segura.",
+      "download-data-header": "Descarga una copia de tus datos",
+      "policy": "Para obtener más información, lea nuestra <0>Política de privacidad</0>.",
+      "protect-section-item-1": "Los empleados de GrowthDay no pueden leer las entradas del diario, las notas ni las puntuaciones personales. Esta información está protegida con los niveles más altos de cifrado y contamos con estrictos procesos de seguridad para nuestro personal.",
+      "protect-section-item-2": "Nadie de la comunidad de GrowthDay, incluidos nuestros entrenadores, puede ver ninguna de tus actividades, aparte de los comentarios públicos que hagas.",
+      "protect-section-item-3": "Puedes publicar comentarios para los entrenadores y la comunidad de GrowthDay con cualquier nombre.",
+      "protect-section-title": "Cómo lo protegemos",
+      "subtitle": "Aprenda cómo se usan sus datos y descárguelos en cualquier momento."
+    },
     "sign-in-and-security": {
       "login-info": {
         "code-dialog-cancel": "Cancelar",
