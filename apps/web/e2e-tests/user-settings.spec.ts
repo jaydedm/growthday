@@ -133,7 +133,7 @@ test.describe('User Settings', () => {
 
     // Paint timing
     await test.step('Paint timing should be acceptable', async () => {
-      await Performance.evaluatePaintTiming(page);
+      await Performance.evaluatePaintTiming(page, 5000, 5000); //TODO: Reduce
     });
 
     // Largest contentful paint

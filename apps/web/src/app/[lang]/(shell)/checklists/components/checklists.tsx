@@ -3,13 +3,13 @@
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import { PageHeading } from '@/components/layouts/page-heading';
+import { ChecklistCalendarHeader } from './checklist-calendar-header';
 import { ChecklistCalendar } from './checklist-calendar';
-import { TodoCalendar } from './todo-calendar';
-import { TodoList } from './todo-list';
+import { ChecklistList } from './checklist-list';
 
 /**
  * Component for displaying the checklists page.
- * 
+ *
  * @returns {JSX.Element} The checklists page component.
  */
 export function Checklists(): JSX.Element {
@@ -20,12 +20,12 @@ export function Checklists(): JSX.Element {
         <PageHeading data-testid="page-heading" component="h1">
           <Trans id="checklists.page-heading">Checklists</Trans>
         </PageHeading>
-        <ChecklistCalendar />
+        <ChecklistCalendarHeader />
       </Box>
       {/* Main content section with todo calendar and todo list */}
       <Box>
-        <TodoCalendar />
-        <TodoList />
+        <ChecklistCalendar />
+        <ChecklistList />
       </Box>
     </Box>
   );

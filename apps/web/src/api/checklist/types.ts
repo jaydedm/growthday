@@ -2,7 +2,7 @@ import type { Schema } from '@/schema';
 
 /**
  * Type utility to remove `null` from all properties of a given type.
- * 
+ *
  * @template T - The type from which `null` should be removed.
  */
 export type RemoveNull<T> = {
@@ -12,4 +12,4 @@ export type RemoveNull<T> = {
 /**
  * Type alias for a todo item based on the Schema definition.
  */
-export type TodoItem = Schema['Todo']['type'];
+export type ChecklistItem = Schema['ChecklistItem']['type'];

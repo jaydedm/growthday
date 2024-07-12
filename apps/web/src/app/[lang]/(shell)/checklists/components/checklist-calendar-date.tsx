@@ -9,42 +9,49 @@ import { CircleContainer } from './circle-container';
 import { DayOfWeek } from './day-of-week';
 import { DayOfMonth } from './day-of-month';
 import { useCalendarStore } from '@/stores/calendar-store';
-import { TodoItem } from '@/api/todos/types';
+import { ChecklistItem } from '@/api/checklist/types';
 
 /**
  * Props for the TodoCalendarDate component.
- * 
+ *
  * @property {Dayjs} date - The date to be displayed.
  * @property {Dayjs} selectedDate - The currently selected date.
- * @property {TodoItem[]} todos - The list of todos for the date.
+ * @property {ChecklistItem[]} todos - The list of todos for the date.
  */
-export type TodoCalendarDateProps = {
+export type ChecklistCalendarDateProps = {
   date: Dayjs;
   selectedDate: Dayjs;
-  todos: TodoItem[];
+  todos: ChecklistItem[];
 };
 
 /**
  * Component for displaying a date in the todo calendar.
- * 
- * @param {TodoCalendarDateProps} props - The props for the TodoCalendarDate component.
+ *
+ * @param {ChecklistCalendarDateProps} props - The props for the TodoCalendarDate component.
  * @returns {JSX.Element} The TodoCalendarDate component.
  */
-export function TodoCalendarDate({ date, selectedDate, todos }: TodoCalendarDateProps): JSX.Element {
+export function ChecklistCalendarDate({
+  date,
+  selectedDate,
+  todos,
+}: ChecklistCalendarDateProps): JSX.Element {
   // Get the setSelectedDate function from the calendar store
   const { setSelectedDate } = useCalendarStore();
-  
+
   /**
    * Add a11y keyboard equivalent to the calendar date onClick event.
-   * 
+   *
    * @param {React.KeyboardEvent<HTMLDivElement>} event - The keyboard event.
    * @param {() => void} action - The action to perform on key press.
    */
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, action: () => void) => {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    action: () => void
+  ) => {
     // allow either enter or space key to simulate the mouse click
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      action(); 
+      action();
     }
   };
 
@@ -77,8 +84,8 @@ export function TodoCalendarDate({ date, selectedDate, todos }: TodoCalendarDate
         sx={{
           px: 1,
           '&:hover': {
-            cursor: 'pointer'
-          }
+            cursor: 'pointer',
+          },
         }}
       >
         <Typography sx={{ fontSize: '10px' }} align="center">
@@ -99,7 +106,7 @@ export function TodoCalendarDate({ date, selectedDate, todos }: TodoCalendarDate
                 backgroundColor: (theme) => theme.palette.secondary.main,
                 width: '5px',
                 height: '5px',
-                borderRadius: '50%'
+                borderRadius: '50%',
               }}
             />
           </Box>

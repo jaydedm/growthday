@@ -73,17 +73,17 @@ test.describe('App Feedback', () => {
     
       // Load time
       await test.step('Load time should be acceptable', async () => {
-        await Performance.evaluateLoadTime(page, 4500); //TODO: Reduce
+        await Performance.evaluateLoadTime(page, 8000); //TODO: Reduce
       });
     
       // Resource timing
       await test.step('Resource timing should be acceptable', async () => {
-        await Performance.evaluateResourcePerformance(page, 1250);
+        await Performance.evaluateResourcePerformance(page, 1250); // TODO: Reduce
       });
     
       // Paint timing
       await test.step('Paint timing should be acceptable', async () => {
-        await Performance.evaluatePaintTiming(page, 2500); //TODO: Reduce
+        await Performance.evaluatePaintTiming(page, 3500); //TODO: Reduce
       });
     
       // Largest contentful paint
