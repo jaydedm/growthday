@@ -1,6 +1,4 @@
-import { test, expect } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import * as Performance from './utils/evaluatePerformance';
+import { test } from './fixtures-auth';
 
 test.describe('App Feedback', () => {
 

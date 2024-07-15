@@ -1,6 +1,4 @@
 import { test, expect, Page } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import * as Performance from './utils/evaluatePerformance';
 
 test.describe('Life Score', () => {
   // Test for Viewing Life Score Page

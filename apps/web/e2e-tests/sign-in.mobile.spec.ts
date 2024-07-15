@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { getCurrentUser, signOut } from './utils/auth';
+import { getCurrentUser } from './utils/auth';
 
 const wait = 30000;
 

@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures-auth';
+import { test } from './fixtures-auth';
 
 test.describe('Rich Text Editor', () => {
 

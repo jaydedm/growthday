@@ -1,11 +1,11 @@
-import { test, expect } from './fixtures-auth';
+import { test, expect, Page } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
 import * as Performance from './utils/evaluatePerformance';
 
 // Define the struct for the test parameters
 interface PageTestParams {
   description: string;
-  url: string;
+  url?: string;
   accessibilityViolations?: number;
   loadTime?: number;
   resourceTime?: number;
@@ -17,6 +17,8 @@ interface PageTestParams {
   goalUnusedJS?: number;
   goalUnusedCSS?: number;
   signOut?: boolean;
+  setupFunction?: (page: Page) => Promise<void>;
+  runAdditionalTest?: boolean;
 }
 
 // Default values for the performance metrics if needed
@@ -32,14 +34,15 @@ const defaultParams: Partial<PageTestParams> = {
   goalUnusedJS: 20,
   goalUnusedCSS: 15,
   signOut: false,
+  runAdditionalTest: false,
 };
 
 // Common function to run accessibility tests
 function runAccessibilityTest(params: PageTestParams) {
-  const { description, url, accessibilityViolations, signOut } = { ...defaultParams, ...params };
+  const { description, url, accessibilityViolations, signOut, setupFunction } = { ...defaultParams, ...params };
 
   test.describe(`${description} Accessibility`, () => {
-    test(`should comply with WCAG 2.1 AA standards`, async ({ page}, testInfo ) => {
+    test(`should comply with WCAG 2.1 AA standards`, async ({ page }, testInfo) => {
       if (signOut) {
         await test.step('Sign out if already signed in', async () => {
           await page.goto('/');
@@ -48,8 +51,14 @@ function runAccessibilityTest(params: PageTestParams) {
         });
       }
 
-      await page.goto(url);
-      await page.waitForURL(url);
+      if (url) {
+        await page.goto(url);
+      }
+
+      if (setupFunction) {
+        await setupFunction(page);
+      }
+
       await analyzeAccessibility(page, testInfo, accessibilityViolations);
     });
   });
@@ -70,6 +79,8 @@ function runPerformanceTest(params: PageTestParams) {
     goalUnusedJS,
     goalUnusedCSS,
     signOut,
+    setupFunction,
+    runAdditionalTest,
   } = { ...defaultParams, ...params };
 
   test.describe(`${description} Performance`, () => {
@@ -82,7 +93,13 @@ function runPerformanceTest(params: PageTestParams) {
         });
       }
 
-      await page.goto(url);
+      if (url) {
+        await page.goto(url);
+      }
+
+      if (setupFunction) {
+        await setupFunction(page);
+      }
 
       await test.step('Load time should be acceptable', async () => {
         await Performance.evaluateLoadTime(page, loadTime);
@@ -115,8 +132,39 @@ function runPerformanceTest(params: PageTestParams) {
       await test.step('Unused CSS should be minimal', async () => {
         await Performance.evaluateUnusedCSS(page, goalUnusedCSS);
       });
+
+      if (runAdditionalTest) {
+        await runAdditionalPerformanceTest(page);
+      }
     });
   });
+}
+
+// Define the additional performance test function
+async function runAdditionalPerformanceTest(page: Page) {
+  // Site speed test with slow 3G network
+  // Skipping for now due to slow execution time, only want to run occassionally
+  test.skip('Site speed on slow 3G should be acceptable', async () => {
+    const downloadThroughput = 1100 * 1024 / 8; // 1.1 Mbps
+    const uploadThroughput = 300 * 1024 / 8; // 300 Kbps
+    const latency = 400; // 400ms
+    const goalLoadTime = 50000; // Artificially high - Adjust the expected value based on goals
+    await Performance.simulateSlowNetwork(page, downloadThroughput, uploadThroughput, latency, '/sign-in', goalLoadTime);
+  });
+}
+
+// Define the setup function for the search page
+async function performSearch(page: Page, query: string) {
+  await page.goto('/');
+  await page.waitForURL('/');
+  await page.waitForLoadState('domcontentloaded');
+  await expect(page.getByTestId('search').locator('div').first()).toBeVisible();
+  await expect(page.getByPlaceholder('Search Topics or Teachers')).toBeEmpty();
+  const searchBox = await page.getByPlaceholder('Search Topics or Teachers');
+  await searchBox.click();
+  await searchBox.fill(query);
+  await searchBox.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Search Results' })).toBeVisible();
 }
 
 // Define the test parameters for each page
@@ -179,7 +227,19 @@ const pages: PageTestParams[] = [
     url: '/sign-in',
     signOut: true,
     accessibilityViolations: 2,
-  }
+  },
+  {
+    description: 'Sign Up',
+    url: '/sign-up',
+    signOut: true,
+    accessibilityViolations: 2,
+  },
+  {
+    description: 'Search',
+    setupFunction: async (page: Page) => await performSearch(page, 'High Performance Habits'),
+    accessibilityViolations: 2,
+    loadTime: 4000,
+  },
 ];
 
 // Run the tests for each page

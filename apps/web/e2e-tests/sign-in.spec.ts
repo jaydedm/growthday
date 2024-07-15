@@ -1,8 +1,7 @@
 import { test, expect } from './fixtures';
-import { getCurrentUser, signOut } from './utils/auth';
+import { getCurrentUser } from './utils/auth';
 import { Page } from '@playwright/test';
 import {} from "@axe-core/playwright";
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
 import * as Performance from './utils/evaluatePerformance';
 
 const wait = 30000;
@@ -90,14 +89,6 @@ test.describe('sign in page', () => {
     // Measure the load time of the sign-in page, including social login options
   });
 
-  // Test for accessibility: WCAG 2.1 AA standards compliance
-  test('should meet WCAG 2.1 A and AA standards', async ({ page }, testInfo) => {
-    await page.goto('/');
-    await page.waitForURL('/');
-    
-    await analyzeAccessibility(page, testInfo, 2);
-  });
-
   // Test for accessibility: Keyboard navigation
   test.skip('should be navigable using keyboard alone', async ({ page }) => {
     // Ensure that the page is navigable using keyboard alone
@@ -112,15 +103,4 @@ test.describe('sign in page', () => {
   test.skip('should track interactions and events on the login page', async ({ page }) => {
     // Verify that interactions with the login page, including social login attempts, are tracked and monitored appropriately
   });
-
-  // Site speed test with slow 3G network
-  // Skipping for now due to slow execution time
-  test.skip('Site speed on slow 3G should be acceptable', async ({ page }) => {
-    const downloadThroughput = 1100 * 1024 / 8; // 1.1 Mbps
-    const uploadThroughput = 300 * 1024 / 8; // 300 Kbps
-    const latency = 400; // 400ms
-    const goalLoadTime = 50000; // Artificially high - Adjust the expected value based on goals
-    await Performance.simulateSlowNetwork(page, downloadThroughput, uploadThroughput, latency, '/sign-in', goalLoadTime);
-  });
-  
 });

@@ -1,6 +1,4 @@
 import { test, expect, wait, Page } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import * as Performance from './utils/evaluatePerformance';
 
 /**
  * Retry assertion that a note is visible to account for opensearch indexing latency.

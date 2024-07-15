@@ -1,6 +1,4 @@
 import { test, expect } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import * as Performance from './utils/evaluatePerformance';
 
 test.describe('Checklists', () => {
   test('has correct page elements', async ({ page }) => {

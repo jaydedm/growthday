@@ -1,5 +1,4 @@
-import { test, expect } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
+import { test } from './fixtures-auth';
 
 
 test.describe('User Profile', () => {

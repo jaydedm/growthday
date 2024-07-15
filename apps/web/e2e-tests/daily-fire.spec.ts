@@ -1,4 +1,3 @@
-import { ex } from '@vidstack/react/types/vidstack-react.js';
 import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Daily Fire', () => {

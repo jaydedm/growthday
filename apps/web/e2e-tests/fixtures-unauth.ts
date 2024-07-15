@@ -1,6 +1,6 @@
 import { test as baseTest } from '@playwright/test';
 import Chance from 'chance';
-import { deleteUser, isSignupRequest, signIn } from './utils/auth';
+import { deleteUser, signIn } from './utils/auth';
 
 export * from '@playwright/test';
 

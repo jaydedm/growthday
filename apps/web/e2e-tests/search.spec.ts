@@ -1,6 +1,4 @@
 import { test, expect, Page } from './fixtures-auth';
-import { analyzeAccessibility } from './utils/analyzeAccessibility';
-import * as Performance from './utils/evaluatePerformance';
 
 test.describe('Search', () => {
   
@@ -62,59 +60,6 @@ test.describe('Search', () => {
     await expect(page.getByText('Welcome to Brendon Burchard\'s High Performance Habits Builder!Clarity Habit')).toBeVisible();
     await page.getByRole('link', { name: 'Back', exact: true }).click();
   });
-
-// Test for accessibility: WCAG 2.1 AA standards compliance
-test('should meet WCAG 2.1 A and AA standards', async ({ page }, testInfo) => {
-    await performSearch(page, 'High Performance Habits');
-    
-    await analyzeAccessibility(page, testInfo, 2);
-    });
-
-//Performance Related tests
-test('should validate performance metrics for the search page', async ({ page }) => {
-    await performSearch(page, 'High Performance Habits');
-    
-    // Load time
-    await test.step('Load time should be acceptable', async () => {
-        await Performance.evaluateLoadTime(page, 5000);
-    });
-    
-    // Resource timing
-    await test.step('Resource timing should be acceptable', async () => {
-        await Performance.evaluateResourcePerformance(page, 2000);
-    });
-    
-    // Paint timing
-    await test.step('Paint timing should be acceptable', async () => {
-        await Performance.evaluatePaintTiming(page, 2500, 3000);
-    });
-    
-    // Largest contentful paint
-    await test.step('Largest contentful paint should be acceptable', async () => {
-        await Performance.evaluateLargestContentfulPaint(page, 3000);
-    });
-    
-    // Cumulative layout shift
-    await test.step('Cumulative layout shift should be acceptable', async () => {
-        await Performance.evaluateCumulativeLayoutShift(page);
-    });
-    
-    // Long tasks
-    await test.step('Long tasks should be acceptable', async () => {
-        await Performance.evaluateLongTaskPerformance(page);
-    });
-    
-    // Reduce unused JavaScript
-    await test.step('Unused JavaScript should be minimal', async () => {
-        await Performance.evaluateUnusedJSResources(page);
-    });
-    
-    // Reduce unused CSS
-    await test.step('Unused CSS should be minimal', async () => {
-        await Performance.evaluateUnusedCSS(page);
-    });
-    });
-
 });
 
 async function performSearch(page: Page, query: string) {
