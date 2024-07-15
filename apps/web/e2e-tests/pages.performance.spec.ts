@@ -16,6 +16,7 @@ interface PageTestParams {
   goalLongTask?: number;
   goalUnusedJS?: number;
   goalUnusedCSS?: number;
+  signOut?: boolean;
 }
 
 // Default values for the performance metrics if needed
@@ -30,12 +31,23 @@ const defaultParams: Partial<PageTestParams> = {
   goalLongTask: 50,
   goalUnusedJS: 20,
   goalUnusedCSS: 15,
+  signOut: false,
 };
 
 // Common function to run accessibility tests
-function runAccessibilityTest({ description, url, accessibilityViolations = defaultParams.accessibilityViolations }: PageTestParams) {
+function runAccessibilityTest(params: PageTestParams) {
+  const { description, url, accessibilityViolations, signOut } = { ...defaultParams, ...params };
+
   test.describe(`${description} Accessibility`, () => {
     test(`should comply with WCAG 2.1 AA standards`, async ({ page}, testInfo ) => {
+      if (signOut) {
+        await test.step('Sign out if already signed in', async () => {
+          await page.goto('/');
+          await page.click('[data-testid="nav-sign-out"]');
+          await page.waitForURL('/sign-in');
+        });
+      }
+
       await page.goto(url);
       await page.waitForURL(url);
       await analyzeAccessibility(page, testInfo, accessibilityViolations);
@@ -57,10 +69,19 @@ function runPerformanceTest(params: PageTestParams) {
     goalLongTask,
     goalUnusedJS,
     goalUnusedCSS,
+    signOut,
   } = { ...defaultParams, ...params };
 
   test.describe(`${description} Performance`, () => {
     test(`should validate performance metrics for the ${description} page`, async ({ page }) => {
+      if (signOut) {
+        await test.step('Sign out if already signed in', async () => {
+          await page.goto('/');
+          await page.click('[data-testid="nav-sign-out"]');
+          await page.waitForURL('/sign-in');
+        });
+      }
+
       await page.goto(url);
 
       await test.step('Load time should be acceptable', async () => {
@@ -150,6 +171,13 @@ const pages: PageTestParams[] = [
   {
     description: 'Checklists',
     url: '/checklists',
+    accessibilityViolations: 2,
+    loadTime: 1500,
+  },
+  {
+    description: 'Sign In',
+    url: '/sign-in',
+    signOut: true,
     accessibilityViolations: 2,
   }
 ];
