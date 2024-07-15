@@ -82,13 +82,13 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("io.coil-kt:coil-compose:2.6.0")
-    implementation ("com.github.jeziellago:compose-markdown:0.5.0")
+    implementation ("com.github.jeziellago:compose-markdown:0.5.1")
 
     // Amplify deps
-    implementation("com.amplifyframework:aws-api:2.19.1")
-    implementation("com.amplifyframework:aws-auth-cognito:2.19.1")
-    implementation("com.amplifyframework:aws-datastore:2.19.1")
-    implementation("com.amplifyframework:core-kotlin:2.19.1")
+    implementation("com.amplifyframework:aws-api:2.20.0")
+    implementation("com.amplifyframework:aws-auth-cognito:2.20.0")
+    implementation("com.amplifyframework:aws-datastore:2.20.0")
+    implementation("com.amplifyframework:core-kotlin:2.20.0")
 
     // Core deps
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
@@ -107,14 +107,14 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.3")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("com.rudderstack.android.sdk:core:1.23.3")
-    implementation("com.github.statsig-io:android-sdk:4.32.1")
+    implementation("com.github.statsig-io:android-sdk:4.33.0")
     implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
 
     // Unit test deps
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
-    testImplementation("io.mockk:mockk:1.13.11")
+    testImplementation("io.mockk:mockk:1.13.12")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
 
     // Integration test deps
@@ -123,7 +123,7 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     androidTestImplementation("androidx.test:runner:1.6.1")
     androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
-    androidTestImplementation("io.mockk:mockk-android:1.13.11")
+    androidTestImplementation("io.mockk:mockk-android:1.13.12")
     androidTestImplementation("androidx.test:core-ktx:1.6.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     debugImplementation("androidx.compose.ui:ui-tooling")
