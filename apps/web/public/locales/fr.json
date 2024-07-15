@@ -296,6 +296,9 @@
     "spam-warning": "Il est également possible que l'e-mail arrive dans votre dossier de courrier indésirable. Si vous rencontrez toujours des problèmes pour accéder à votre compte, veuillez contacter <0>support@growthday.com.</0>",
     "submit-code-button": "Soumettre"
   },
+  "growth-coin": {
+    "create": "{0} {1} Growthcoin"
+  },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
     "dailyFire": "Incendie quotidien",

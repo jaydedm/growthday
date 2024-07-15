@@ -296,6 +296,9 @@
     "spam-warning": "Também é possível que o e-mail chegue à sua pasta de spam. Se continuar a ter problemas para aceder à sua conta, contacte <0>support@growthday.com.</0>",
     "submit-code-button": "Submeter"
   },
+  "growth-coin": {
+    "create": "{0} {1} Growthcoin"
+  },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
     "dailyFire": "Fogo Diário",

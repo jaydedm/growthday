@@ -15,13 +15,38 @@ import {
 } from './read';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
+import {
+  ShouldNotAddCoinsCallback,
+  useCreateGrowthCoinTransactionMutation,
+} from '@/api/growth-coin-transactions/create';
+import dayjs from 'dayjs';
+import {
+  GrowthCoinTransactionSource,
+  GrowthCoinTransactionSourceEvent,
+} from '@/__generated__/API';
+
+const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
+  mostRecentTransactionBySourceEvent,
+}) => {
+  if (!mostRecentTransactionBySourceEvent) return false;
+
+  const mostRecentTransactionCreatedAt = dayjs(
+    mostRecentTransactionBySourceEvent.createdAt
+  );
+
+  return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
+};
 
 export const useCreateDailyLifescoreMutation = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+  const onError = () =>
+    snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+
+  const { mutate: createGrowthCoinTransaction } =
+    useCreateGrowthCoinTransactionMutation();
 
   return useMutation({
     mutationFn: async () => {
@@ -31,7 +56,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -59,6 +84,16 @@ export const useCreateDailyLifescoreMutation = () => {
       ]);
     },
     onError,
+    onSuccess: () => {
+      createGrowthCoinTransaction({
+        shouldNotAddCoinsCallback,
+        coinsAdded: 1,
+        source: GrowthCoinTransactionSource.LIFESCORE,
+        sourceEvent:
+          GrowthCoinTransactionSourceEvent.DAILY_LIFESCORE_ASSESSMENT_COMPLETED,
+        analyticsElementId: 'lifescore-button-group',
+      });
+    },
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=daily'
@@ -72,7 +107,11 @@ export const useCreateMonthlyLifescoreMutation = () => {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+  const onError = () =>
+    snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+
+  const { mutate: createGrowthCoinTransaction } =
+    useCreateGrowthCoinTransactionMutation();
 
   return useMutation({
     mutationFn: async () => {
@@ -82,7 +121,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({
@@ -110,6 +149,16 @@ export const useCreateMonthlyLifescoreMutation = () => {
       ]);
     },
     onError,
+    onSuccess: () => {
+      createGrowthCoinTransaction({
+        shouldNotAddCoinsCallback,
+        coinsAdded: 1,
+        source: GrowthCoinTransactionSource.LIFESCORE,
+        sourceEvent:
+          GrowthCoinTransactionSourceEvent.WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED,
+        analyticsElementId: 'lifescore-button-group',
+      });
+    },
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=monthly'

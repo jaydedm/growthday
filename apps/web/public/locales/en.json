@@ -296,6 +296,9 @@
     "spam-warning": "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to <0>support@growthday.com.</0>",
     "submit-code-button": "Submit"
   },
+  "growth-coin": {
+    "create": "{0}{1} Growthcoin"
+  },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "dailyFire": "Daily Fire",
