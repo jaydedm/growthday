@@ -84,13 +84,4 @@ test.describe('User Profile', () => {
   test.skip('should allow deleting a note and ensure it is removed from the list', async ({ page }) => {
     // Verify that deleting a note works and it is removed from the list
   });
-
-  // Test for accessibility: WCAG 2.1 AA standards compliance
-  test.skip('should meet WCAG 2.1 A and AA standards', async ({ page }, testInfo) => {
-    await page.goto('/'); // Update URL to the user profile page once available
-    await page.waitForURL('/'); // Update URL to the user profile page once available
-
-    await analyzeAccessibility(page, testInfo, 2);
-  });
-
 });

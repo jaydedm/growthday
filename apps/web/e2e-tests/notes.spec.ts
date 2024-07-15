@@ -151,58 +151,5 @@ test.describe('Notes', () => {
   test.skip('should auto-save notes after a period of inactivity', async ({ page }) => {
     // Verify that notes are auto-saved after a period of inactivity
   });
-
-  // Test for accessibility: WCAG 2.1 AA standards compliance
-  test('should meet WCAG 2.1 A and AA standards', async ({ page }, testInfo) => {
-    await page.goto('/notes');
-    await page.waitForURL('/notes');
-    
-    await analyzeAccessibility(page, testInfo, 2);
-  });
-
-  //Performance Related tests
-  test('should validate performance metrics for the notes page', async ({ page }) => {
-    await page.goto('/notes');
-  
-    // Load time
-    await test.step('Load time should be acceptable', async () => {
-      await Performance.evaluateLoadTime(page, 5200); //TODO: Reduce
-    });
-  
-    // Resource timing
-    await test.step('Resource timing should be acceptable', async () => {
-      await Performance.evaluateResourcePerformance(page, 1500); //TODO: Reduce
-    });
-  
-    // Paint timing
-    await test.step('Paint timing should be acceptable', async () => {
-      await Performance.evaluatePaintTiming(page);
-    });
-  
-    // Largest contentful paint
-    await test.step('Largest contentful paint should be acceptable', async () => {
-      await Performance.evaluateLargestContentfulPaint(page);
-    });
-  
-    // Cumulative layout shift
-    await test.step('Cumulative layout shift should be acceptable', async () => {
-      await Performance.evaluateCumulativeLayoutShift(page);
-    });
-  
-    // Long tasks
-    await test.step('Long tasks should be acceptable', async () => {
-      await Performance.evaluateLongTaskPerformance(page);
-    });
-  
-    // Reduce unused JavaScript
-    await test.step('Unused JavaScript should be minimal', async () => {
-      await Performance.evaluateUnusedJSResources(page);
-    });
-  
-    // Reduce unused CSS
-    await test.step('Unused CSS should be minimal', async () => {
-      await Performance.evaluateUnusedCSS(page);
-    });
-  });
 });
 

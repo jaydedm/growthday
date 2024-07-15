@@ -106,6 +106,8 @@ jobs:
         run: npm run test
       - name: Run E2E tests
         run: npm run e2e
+      - name: Run Performance tests
+        run: npm run performance
       - name: Upload Playwright Report
         id: upload-pw-report
         uses: actions/upload-artifact@v4

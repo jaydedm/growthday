@@ -40,7 +40,7 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
           'false'
         )
       );
-      await page.pause();
+      // await page.pause();
       await page.waitForLoadState('domcontentloaded');
       await page.getByPlaceholder('Email Address').fill(account.email);
       await page.getByPlaceholder('Password').fill(account.password);

@@ -10,8 +10,6 @@ export default defineConfig({
     timeout: 30000
   },
   testDir: './e2e-tests',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
   /* Run parallel tests across 4 workers by default */
   workers: 4,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -43,12 +41,20 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
       testMatch: '*/*.spec.ts',
-      testIgnore: '*/*.mobile.spec.ts',
+      testIgnore: ['*/*.mobile.spec.ts', '*/*.performance.spec.ts'],
+      fullyParallel: true,
     },
     {
       name: 'mobile chromium',
       use: { ...devices['Pixel 5'] },
       testMatch: '**/*.mobile.spec.ts',
+      fullyParallel: true,
+    },
+    {
+      name: 'performance',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: '*/*.performance.spec.ts',
+      fullyParallel: false,
     },
     // Only run against dev
     ...(process.env.NODE_ENV === 'test'
@@ -58,17 +64,20 @@ export default defineConfig({
             use: { ...devices['Desktop Firefox'] },
             testMatch: '*/*.spec.ts',
             testIgnore: '*/*.mobile.spec.ts',
+            fullyParallel: true,
           },
           {
             name: 'safari',
             use: { ...devices['Desktop Safari'] },
             testMatch: '*/*.spec.ts',
             testIgnore: '*/*.mobile.spec.ts',
+            fullyParallel: true,
           },
           {
             name: 'mobile-safari',
             use: { ...devices['iPhone 12'] },
             testMatch: '*/*.mobile.spec.ts',
+            fullyParallel: true,
           },
         ]
       : []),
