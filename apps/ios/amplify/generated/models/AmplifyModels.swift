@@ -19,8 +19,6 @@ final public class AmplifyModels: AmplifyModelRegistration {
     ModelRegistry.register(modelType: MonthlyLifescore.self)
     ModelRegistry.register(modelType: Note.self)
     ModelRegistry.register(modelType: RecentlyPlayed.self)
-    ModelRegistry.register(modelType: Checklist.self)
-    ModelRegistry.register(modelType: ChecklistItem.self)
     ModelRegistry.register(modelType: EntityLike.self)
     ModelRegistry.register(modelType: CommentLike.self)
     ModelRegistry.register(modelType: UserProfile.self)

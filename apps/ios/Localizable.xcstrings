@@ -84,6 +84,9 @@
         }
       }
     },
+    "%lld%%" : {
+
+    },
     "⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations." : {
 
     },
@@ -129,6 +132,9 @@
           }
         }
       }
+    },
+    "1 Score" : {
+
     },
     "1.5" : {
       "localizations" : {
@@ -289,6 +295,9 @@
           }
         }
       }
+    },
+    "9 min" : {
+
     },
     "About" : {
       "localizations" : {
@@ -759,6 +768,9 @@
         }
       }
     },
+    "Daily History" : {
+
+    },
     "Daily Motivation" : {
       "localizations" : {
         "en-GB" : {
@@ -1173,6 +1185,9 @@
           }
         }
       }
+    },
+    "High" : {
+
     },
     "Home" : {
       "localizations" : {
@@ -1624,6 +1639,9 @@
     "Log out" : {
       "extractionState" : "manual"
     },
+    "Low" : {
+
+    },
     "Menu" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1879,6 +1897,9 @@
           }
         }
       }
+    },
+    "PAST 30 DAYS" : {
+
     },
     "Personal Growth Tools" : {
       "localizations" : {
@@ -2163,6 +2184,9 @@
         }
       }
     },
+    "Score your day & capture gratitude" : {
+
+    },
     "Search" : {
 
     },
@@ -2372,7 +2396,13 @@
         }
       }
     },
+    "Take Assessment" : {
+
+    },
     "View All" : {
+
+    },
+    "View History" : {
 
     },
     "We couldn't find results for %@" : {
@@ -2414,6 +2444,9 @@
           }
         }
       }
+    },
+    "Whole Life History" : {
+
     },
     "You" : {
 

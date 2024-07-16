@@ -34,7 +34,7 @@ struct YouStack: View {
                         TextView(text: "Checklist")
                     }
                     MenuItem(iconName: "lifescore", title: "Life Scores") {
-                        TextView(text: "Life Scores")
+                        LifeScoresScreen()
                     }
                     MenuItem(iconName: "give_gift", title: "Give a Gift") {
                         TextView(text: "Give a Gift")

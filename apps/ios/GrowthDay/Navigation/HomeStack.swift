@@ -6,6 +6,7 @@ struct HomeStack: View {
     var body: some View {
         NavigationStack(path: $homeNavigation.screens) {
             DashboardScreen()
+                .navigationDestination(for: HomeScreen.self, destination: { homeNavigation.destinationView(for: $0) })
         }.fullScreenCover(isPresented: $homeNavigation.isShowingFullScreenCover) {
             homeNavigation.destinationView(for: homeNavigation.fullScreenCover )
         }.environment(homeNavigation)
@@ -36,7 +37,7 @@ struct HomeStack: View {
             isShowingFullScreenCover = true
             fullScreenCover = .search
         default:
-            screens.append(screen)
+            self.screens.append(screen)
         }
     }
     
@@ -51,6 +52,10 @@ struct HomeStack: View {
             BrendonAIWebView()
         case .profile:
             ProfileScreen()
+        case .lifeScore:
+            LifeScoresScreen()
+        case .lifeScoreHistory:
+            LifeScoresHistoryScreen()
         }
     }
 }
@@ -60,6 +65,8 @@ enum HomeScreen: String, Hashable {
     case search = "Search"
     case brendonAI = "Brendon AI"
     case profile = "User Profile"
+    case lifeScore = "Life Scores"
+    case lifeScoreHistory = "Life Score History"
 }
 
 #Preview {

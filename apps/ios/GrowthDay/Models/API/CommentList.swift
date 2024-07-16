@@ -46,7 +46,6 @@ import Amplify
     
     func delete(_ comment: Comment) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
-            
         Task {
             let response = await GrowthDayAPI.mutate(
                 request: .delete(comment, authMode: .amazonCognitoUserPools)
