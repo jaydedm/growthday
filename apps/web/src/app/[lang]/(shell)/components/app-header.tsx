@@ -4,7 +4,9 @@ import { useLingui } from '@lingui/react';
 import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
 import { ColorModeToggle } from '@/components/color-mode-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { ButtonBase, drawerClasses, modalClasses } from '@mui/material';
+import { styled, Theme } from '@mui/material/styles';
+import { drawerClasses, modalClasses } from '@mui/material';
+import ButtonBase from '@mui/material/ButtonBase';
 import Stack from '@mui/material/Stack';
 import jsCookie from 'js-cookie';
 import { useState } from 'react';
@@ -18,6 +20,10 @@ import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
+
+const GrowthdayAppBar = styled(AppBar)(({ theme }: { theme: Theme }) => ({
+  backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondary.main : theme.palette.secondary.dark
+}));
 
 export function AppHeader() {
   const { i18n } = useLingui();
@@ -37,7 +43,7 @@ export function AppHeader() {
 
   return (
     <>
-      <AppBar
+      <GrowthdayAppBar
         id="app-header"
         data-testid="app-header"
         position="sticky"
@@ -156,7 +162,7 @@ export function AppHeader() {
             )}
           </Stack>
         </Toolbar>
-      </AppBar>
+      </GrowthdayAppBar>
       <Drawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
