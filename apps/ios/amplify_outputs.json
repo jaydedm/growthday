@@ -1712,13 +1712,108 @@
             "sortKeyFieldNames": []
           }
         },
-        "Todo": {
-          "name": "Todo",
+        "Checklist": {
+          "name": "Checklist",
+          "fields": {
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "items": {
+              "name": "items",
+              "isArray": true,
+              "type": {
+                "nonModel": "ItemCompletion"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Checklists",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "owner",
+                  "date"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "date"
+            ]
+          }
+        },
+        "ChecklistItem": {
+          "name": "ChecklistItem",
           "fields": {
             "id": {
               "name": "id",
               "isArray": false,
               "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
               "isRequired": true,
               "attributes": []
             },
@@ -1733,36 +1828,31 @@
               "name": "frequency",
               "isArray": false,
               "type": {
-                "enum": "TodoFrequency"
+                "enum": "ItemFrequency"
               },
-              "isRequired": true,
-              "attributes": []
-            },
-            "weekday": {
-              "name": "weekday",
-              "isArray": false,
-              "type": "Int",
               "isRequired": false,
               "attributes": []
             },
             "date": {
               "name": "date",
               "isArray": false,
-              "type": "AWSDateTime",
+              "type": "AWSDate",
               "isRequired": true,
               "attributes": []
             },
-            "owner": {
-              "name": "owner",
+            "endDate": {
+              "name": "endDate",
               "isArray": false,
-              "type": "String",
+              "type": "AWSDate",
               "isRequired": false,
               "attributes": []
             },
-            "completed": {
-              "name": "completed",
+            "weekday": {
+              "name": "weekday",
               "isArray": false,
-              "type": "Boolean",
+              "type": {
+                "enum": "DayOfWeek"
+              },
               "isRequired": false,
               "attributes": []
             },
@@ -1784,39 +1874,27 @@
             }
           },
           "syncable": true,
-          "pluralName": "Todos",
+          "pluralName": "ChecklistItems",
           "attributes": [
             {
               "type": "model",
               "properties": {}
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "checklistItemsByOwnerAndDate",
+                "queryField": "listChecklistItemByOwnerAndDate",
+                "fields": [
+                  "owner",
+                  "date"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
-                  {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "private",
-                    "operations": [
-                      "create",
-                      "update",
-                      "delete",
-                      "read"
-                    ]
-                  },
                   {
                     "provider": "userPools",
                     "ownerField": "owner",
@@ -2681,12 +2759,23 @@
             "CUSTOM"
           ]
         },
-        "TodoFrequency": {
-          "name": "TodoFrequency",
+        "ItemFrequency": {
+          "name": "ItemFrequency",
           "values": [
-            "SINGLE",
             "DAILY",
             "WEEKLY"
+          ]
+        },
+        "DayOfWeek": {
+          "name": "DayOfWeek",
+          "values": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         },
         "GrowthCoinTransactionSource": {
@@ -3048,6 +3137,32 @@
               "name": "entityId",
               "isArray": false,
               "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "ItemCompletion": {
+          "name": "ItemCompletion",
+          "fields": {
+            "itemId": {
+              "name": "itemId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "completed": {
+              "name": "completed",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "deleted": {
+              "name": "deleted",
+              "isArray": false,
+              "type": "Boolean",
               "isRequired": false,
               "attributes": []
             }
