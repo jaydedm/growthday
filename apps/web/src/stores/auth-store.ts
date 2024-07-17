@@ -40,7 +40,7 @@ export type AuthStore = {
  * - Accessing user state directly through `authStore.useTracked.userState()` or `authStore.get.userState()` as these practices can lead to inconsistencies between server-rendered and client-rendered UIs.
  */
 export const authStore = createStore('auth')<AuthStore>({
-  userState: null,
+  userState: null
 })
   .extendSelectors((state, get) => ({
     user() {
@@ -51,17 +51,17 @@ export const authStore = createStore('auth')<AuthStore>({
     },
     isSignedIn() {
       return !!get.userState();
-    },
+    }
   }))
   .extendActions((set) => ({
     async signIn(input: { email: string; password: string }) {
       const response = await signIn('credentials', {
         ...input,
-        redirect: false,
+        redirect: false
       });
 
       if (response?.error) {
         throw new Error('login failed');
       }
-    },
+    }
   }));

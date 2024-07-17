@@ -37,13 +37,13 @@ export function Player(props: PlayerProps) {
     async queryFn() {
       const { data, errors } = await graphqlClient.queries.getPlaybackMedia({
         assetType,
-        locator,
+        locator
       });
       if (errors?.length) {
         throw errors;
       }
       return data;
-    },
+    }
   });
 
   const thumbnails = useMemo(() => {
@@ -80,7 +80,7 @@ export function Player(props: PlayerProps) {
         props.viewType || assetType === AssetType.AUDIO_URL ? 'audio' : 'video',
       poster: props.poster || data?.poster || '',
       src: props.src || data?.src || '',
-      tracks: props.tracks || (tracks as TrackProps[]),
+      tracks: props.tracks || (tracks as TrackProps[])
     };
 
     if (!playerInitialized) {
@@ -100,7 +100,7 @@ export function Player(props: PlayerProps) {
     props,
     thumbnails,
     tracks,
-    entityIdRef,
+    entityIdRef
   ]);
 
   useEffect(() => {

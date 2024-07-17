@@ -10,7 +10,7 @@ import {
   DialogContent,
   Button,
   Box,
-  Typography,
+  Typography
 } from '@mui/material';
 import { authStore } from '@/stores/auth-store';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -64,8 +64,8 @@ export function DifferentTimezoneDetectDialog() {
     updateUserAttributes(
       {
         userAttributes: {
-          zoneinfo: guessedTimezone?.value ?? '',
-        },
+          zoneinfo: guessedTimezone?.value ?? ''
+        }
       },
       {
         onError() {
@@ -79,10 +79,10 @@ export function DifferentTimezoneDetectDialog() {
             'success',
             lingui.i18n.t({
               id: `different-timezone-detect-modal.update-success-message`,
-              message: 'Timezone updated!',
+              message: 'Timezone updated!'
             })
           );
-        },
+        }
       }
     );
   };

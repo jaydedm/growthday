@@ -32,7 +32,7 @@ export function ImageUploadItem({
   onUpload,
   onRemove,
   feature,
-  access,
+  access
 }: ImageUploadItemProps) {
   const [progress, setProgress] = useState(0);
   const s3Upload = useS3Uploader();
@@ -54,7 +54,7 @@ export function ImageUploadItem({
                 round((event.transferredBytes / event.totalBytes) * 100, 2)
               );
             }
-          },
+          }
         });
         uploadResult = await uploadTaskRef.current.result;
       }
@@ -62,7 +62,7 @@ export function ImageUploadItem({
         onUploadRef.current?.(imageFile.id, {
           s3Key: uploadResult.path,
           height: imageFile.height,
-          width: imageFile.width,
+          width: imageFile.width
         });
       }
     } catch (error) {
@@ -74,7 +74,7 @@ export function ImageUploadItem({
     imageFile.file,
     imageFile.height,
     imageFile.width,
-    onUploadRef,
+    onUploadRef
   ]);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export function ImageUploadItem({
         const result = await uploadTaskRef.current?.result;
         if (result) {
           void remove({
-            path: result.path,
+            path: result.path
           });
         }
       }
@@ -111,7 +111,7 @@ export function ImageUploadItem({
         open
         sx={{
           position: 'absolute',
-          zIndex: 0,
+          zIndex: 0
         }}
       />
       {!uploadTaskRef.current?.state ||
@@ -128,7 +128,7 @@ export function ImageUploadItem({
             zIndex: 1,
             height: 6,
             borderRadius: 8,
-            color: 'white',
+            color: 'white'
           }}
         />
       ) : uploadTaskRef.current?.state === 'ERROR' ? (
@@ -140,7 +140,7 @@ export function ImageUploadItem({
             right: 8,
             zIndex: 1,
             transform: 'translateY(-50%)',
-            textAlign: 'center',
+            textAlign: 'center'
           }}
           direction="column"
         >

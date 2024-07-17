@@ -12,7 +12,7 @@ export const jwtFields = [
   'origin_jti',
   'event_id',
   'token_use',
-  'auth_time',
+  'auth_time'
 ];
 
 export const tokenFields = [
@@ -20,7 +20,7 @@ export const tokenFields = [
   'refreshToken',
   'idToken',
   'expiresAt',
-  'error',
+  'error'
 ];
 
 export function sessionToToken(session: CognitoUserSession): JWT & User {
@@ -35,6 +35,6 @@ export function sessionToToken(session: CognitoUserSession): JWT & User {
     accessToken: accessToken.getJwtToken(),
     refreshToken: refreshToken.getToken(),
     idToken: idToken.getJwtToken(),
-    expiresAt: accessToken.getExpiration(),
+    expiresAt: accessToken.getExpiration()
   };
 }

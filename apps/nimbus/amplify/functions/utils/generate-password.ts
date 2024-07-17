@@ -1,11 +1,11 @@
 export function generatePassword(passwordLength = 8): string {
-  const numbers = "0123456789";
-  const symbols = "!@#$%^&*()_+-=[]{}|;:'\",.<>/?";
-  const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const lowercaseLetters = "abcdefghijklmnopqrstuvwxyz";
+  const numbers = '0123456789';
+  const symbols = '!@#$%^&*()_+-=[]{}|;:\'",.<>/?';
+  const uppercaseLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const lowercaseLetters = 'abcdefghijklmnopqrstuvwxyz';
 
   const allCharacters = numbers + symbols + uppercaseLetters + lowercaseLetters;
-  let password = "";
+  let password = '';
 
   // Ensure at least one character from each required group
   password += numbers.charAt(Math.floor(Math.random() * numbers.length));
@@ -26,9 +26,9 @@ export function generatePassword(passwordLength = 8): string {
 
   // Shuffle the password to mix the characters
   password = password
-    .split("")
+    .split('')
     .sort(() => 0.5 - Math.random())
-    .join("");
+    .join('');
 
   return password;
 }

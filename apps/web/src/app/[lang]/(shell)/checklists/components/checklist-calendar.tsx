@@ -34,21 +34,21 @@ export function ChecklistCalendar(): JSX.Element {
       and: [
         {
           date: {
-            gt: startDate.subtract(1, 'day').endOf('day').toISOString(),
-          },
+            gt: startDate.subtract(1, 'day').endOf('day').toISOString()
+          }
         },
         {
           date: {
-            lt: startDate.add(slots + 1, 'day').toISOString(),
-          },
+            lt: startDate.add(slots + 1, 'day').toISOString()
+          }
         },
         {
           owner: {
-            eq: authStore.get.userId(),
-          },
-        },
-      ],
-    },
+            eq: authStore.get.userId()
+          }
+        }
+      ]
+    }
   });
 
   // Generate the dates and associated ChecklistItems for the current calendar view
@@ -92,7 +92,7 @@ export function ChecklistCalendar(): JSX.Element {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'checklistItem-calendar-previous-button',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
                 previousPage();
               }}
@@ -118,7 +118,7 @@ export function ChecklistCalendar(): JSX.Element {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'checklistItem-calendar-next-button',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
                 nextPage();
               }}

@@ -5,14 +5,14 @@ import type { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
 import {
   GrowthCoinTransactionSource,
-  GrowthCoinTransactionSourceEvent,
+  GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import dayjs from 'dayjs';
 
 export const getMostRecentGrowthCoinTransactions = async ({
   graphqlClient,
   source,
-  sourceEvent,
+  sourceEvent
 }: {
   graphqlClient: Client<Schema>;
   source: GrowthCoinTransactionSource;
@@ -23,7 +23,7 @@ export const getMostRecentGrowthCoinTransactions = async ({
   const fetchMostRecentTransaction =
     graphqlClient.models.GrowthCoinTransaction.listGrowthCoinTransactionByOwnerAndCreatedAt(
       {
-        owner: `${userId}::${userId}`,
+        owner: `${userId}::${userId}`
       },
       { sortDirection: 'DESC', limit: 1 }
     );
@@ -35,19 +35,19 @@ export const getMostRecentGrowthCoinTransactions = async ({
         sourceEventCreatedAt: {
           ge: {
             sourceEvent,
-            createdAt: dayjs().startOf('day').toISOString(),
-          },
-        },
+            createdAt: dayjs().startOf('day').toISOString()
+          }
+        }
       },
       { sortDirection: 'DESC', limit: 1 }
     );
 
   const [
     mostRecentTransactionResponse,
-    mostRecentTransactionBySourceEventResponse,
+    mostRecentTransactionBySourceEventResponse
   ] = await Promise.all([
     fetchMostRecentTransaction,
-    fetchMostRecentTransactionBySourceEvent,
+    fetchMostRecentTransactionBySourceEvent
   ]);
 
   if (
@@ -60,6 +60,6 @@ export const getMostRecentGrowthCoinTransactions = async ({
   return {
     mostRecentTransaction: mostRecentTransactionResponse.data[0],
     mostRecentTransactionBySourceEvent:
-      mostRecentTransactionBySourceEventResponse.data[0],
+      mostRecentTransactionBySourceEventResponse.data[0]
   };
 };

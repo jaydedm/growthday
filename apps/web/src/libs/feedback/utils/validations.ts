@@ -9,20 +9,20 @@ export function validationSchemaResolver(i18n: I18n) {
     supportTopic: yup.string().when('type', {
       is: (type: FeedbackFormValues['type']) => type === 'support',
       then: (schema) => schema.required(i18n.t('validations.required')),
-      otherwise: (schema) => schema.notRequired(),
+      otherwise: (schema) => schema.notRequired()
     }),
     feedbackType: yup.string().when('type', {
       is: (type: FeedbackFormValues['type']) => type === 'feedback',
       then: (schema) => schema.required(i18n.t('validations.required')),
-      otherwise: (schema) => schema.notRequired(),
+      otherwise: (schema) => schema.notRequired()
     }),
     bugLocation: yup.string().when('type', {
       is: (type: FeedbackFormValues['type']) => type === 'bug',
       then: (schema) => schema.required(i18n.t('validations.required')),
-      otherwise: (schema) => schema.notRequired(),
+      otherwise: (schema) => schema.notRequired()
     }),
     title: yup.string().required(i18n.t('validations.required')),
-    message: yup.string().required(i18n.t('validations.required')),
+    message: yup.string().required(i18n.t('validations.required'))
   }) as yup.ObjectSchema<FeedbackFormValues>;
   return yupResolver(schema);
 }

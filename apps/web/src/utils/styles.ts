@@ -9,7 +9,7 @@ export const absoluteFill: CSSProperties = {
   left: 0,
 
   width: '100%',
-  height: '100%',
+  height: '100%'
 };
 
 export const centeredContent: CSSProperties = {
@@ -17,5 +17,5 @@ export const centeredContent: CSSProperties = {
   flexDirection: 'column',
 
   alignItems: 'center',
-  justifyContent: 'center',
+  justifyContent: 'center'
 };

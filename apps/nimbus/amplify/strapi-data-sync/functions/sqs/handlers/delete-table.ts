@@ -1,4 +1,4 @@
-import { SyncHandler } from "../sync-handler";
+import { SyncHandler } from '../sync-handler';
 
 export class DeleteTableHandler extends SyncHandler {
   constructor(model: string) {

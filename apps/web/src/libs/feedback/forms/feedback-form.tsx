@@ -17,7 +17,7 @@ const feedbackTypes = [
       <Trans id="feedback.feedback.form.featureSuggestion">
         Feature suggestion
       </Trans>
-    ),
+    )
   },
   {
     value: 'General feedback',
@@ -25,8 +25,8 @@ const feedbackTypes = [
       <Trans id="feedback.feedback.form.generalFeedback">
         General feedback
       </Trans>
-    ),
-  },
+    )
+  }
 ];
 
 export function FeedbackForm({
@@ -37,8 +37,8 @@ export function FeedbackForm({
     attachFile,
     removeFile,
     captureScreenshot,
-    removeScreenshot,
-  },
+    removeScreenshot
+  }
 }: FeedbackFormProps) {
   return (
     <Stack spacing={2} direction="column">
@@ -100,7 +100,7 @@ export function FeedbackForm({
           endIcon={
             <AttachmentOutlinedIcon
               sx={{
-                transform: 'rotate(-45deg) translateX(-1px)',
+                transform: 'rotate(-45deg) translateX(-1px)'
               }}
             />
           }
@@ -138,7 +138,7 @@ export function FeedbackForm({
             <SendOutlinedIcon
               sx={{
                 transform: 'rotate(-45deg) translateX(2px)',
-                fontSize: '18px!important',
+                fontSize: '18px!important'
               }}
             />
           }

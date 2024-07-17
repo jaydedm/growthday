@@ -6,14 +6,14 @@ import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
-  listCommentsSelectionSet,
+  listCommentsSelectionSet
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
 import { authStore } from '@/stores/auth-store';
 import {
   getSocialProofQueryKey,
-  SocialProofQueryResponse,
+  SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import compact from 'lodash-es/compact';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
@@ -33,7 +33,7 @@ function useRemoveCommentFromStore() {
       }
 
       updateSocialProof(parentId, (old) => ({
-        commentsCount: (old?.commentsCount ?? 0) - 1,
+        commentsCount: (old?.commentsCount ?? 0) - 1
       }));
       queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
         ListCommentsQueryKey({ parentId, type }),
@@ -71,7 +71,7 @@ export function useDeleteCommentMutation() {
   return useMutation({
     async mutationFn({ comment }: DeleteCommentMutationInput) {
       const response = await graphqlClient.models.Comment.delete({
-        id: comment.id,
+        id: comment.id
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -89,10 +89,10 @@ export function useDeleteCommentMutation() {
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
 
       const listQueryCancel = queryClient.cancelQueries({
-        queryKey: commentsListQueryKey,
+        queryKey: commentsListQueryKey
       });
       const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey,
+        queryKey: socialProofQueryKey
       });
 
       // Wait for all cancellations to settle
@@ -133,7 +133,7 @@ export function useDeleteCommentMutation() {
         socialProofQueryKey,
         previousSocialProof
       );
-    },
+    }
   });
 }
 
@@ -150,9 +150,9 @@ export function useOnDeleteCommentSubscription(entityId: string) {
       selectionSet: listCommentsSelectionSet,
       filter: {
         parentId: {
-          eq: entityId,
-        },
-      },
+          eq: entityId
+        }
+      }
     }).subscribe({
       next: (payload) => {
         const comment = payload as CommentSelectionSetResponse;
@@ -161,7 +161,7 @@ export function useOnDeleteCommentSubscription(entityId: string) {
         if (!userId || comment.owner === userId) return;
 
         removeCommentFromStore({ comment });
-      },
+      }
     });
 
     return () => {

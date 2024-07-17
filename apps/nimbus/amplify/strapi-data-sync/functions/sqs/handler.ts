@@ -1,9 +1,9 @@
-import type { SQSHandler } from "aws-lambda";
-import { Amplify } from "aws-amplify";
-import { env } from "$amplify/env/data-sync-sqs";
+import type { SQSHandler } from 'aws-lambda';
+import { Amplify } from 'aws-amplify';
+import { env } from '$amplify/env/data-sync-sqs';
 
 const key = Object.keys(env).find((k) =>
-  k.endsWith("DATA_GRAPHQL_ENDPOINT"),
+  k.endsWith('DATA_GRAPHQL_ENDPOINT')
 ) as keyof typeof env;
 
 const endpoint = env[key];
@@ -14,9 +14,9 @@ Amplify.configure(
       GraphQL: {
         endpoint,
         region: env.AWS_REGION,
-        defaultAuthMode: "iam",
-      },
-    },
+        defaultAuthMode: 'iam'
+      }
+    }
   },
   {
     Auth: {
@@ -25,37 +25,37 @@ Amplify.configure(
           credentials: {
             accessKeyId: env.AWS_ACCESS_KEY_ID,
             secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
-            sessionToken: env.AWS_SESSION_TOKEN,
-          },
+            sessionToken: env.AWS_SESSION_TOKEN
+          }
         }),
         clearCredentialsAndIdentityId: () => {
           /* noop */
-        },
-      },
-    },
-  },
+        }
+      }
+    }
+  }
 );
 
-import { getStrapiItem } from "../../utils/strapi-axios";
-import { handlers } from "./handlers";
-import { StrapiEventData, StrapiEventEntry, StrapiEventEnum } from "./types";
+import { getStrapiItem } from '../../utils/strapi-axios';
+import { handlers } from './handlers';
+import { StrapiEventData, StrapiEventEntry, StrapiEventEnum } from './types';
 
 export async function syncToStrapi(message: StrapiEventData) {
   const handler = handlers[message.model];
 
   if (!handler) {
-    console.log("Handler not found for model: ", message.model);
+    console.log('Handler not found for model: ', message.model);
     return;
   }
 
   const entry: StrapiEventEntry = await getStrapiItem(
     message.model,
-    message.entry.id,
+    message.entry.id
   );
 
   console.log(
     `Processing ${message.event} event for model ${message.model}, entry `,
-    entry,
+    entry
   );
 
   // publishedAt could be either null, undefined or string.
@@ -67,12 +67,12 @@ export async function syncToStrapi(message: StrapiEventData) {
   switch (message.event) {
     // Check for entry without draft mode
     case StrapiEventEnum.CREATE:
-      if (typeof entry.publishedAt === "undefined") {
+      if (typeof entry.publishedAt === 'undefined') {
         console.log(`[${message.model}] Creating entry for CREATE event.`);
         await handler.upsert(entry);
       } else {
         console.log(
-          `[${message.model}] Entry has 'publishedAt', skipping CREATE event.`,
+          `[${message.model}] Entry has 'publishedAt', skipping CREATE event.`
         );
       }
       break;
@@ -81,19 +81,19 @@ export async function syncToStrapi(message: StrapiEventData) {
     case StrapiEventEnum.PUBLISH:
       if (entry.publishedAt !== null) {
         console.log(
-          `[${message.model}] Updating entry for ${message.event} event.`,
+          `[${message.model}] Updating entry for ${message.event} event.`
         );
         await handler.upsert(entry);
       } else {
         console.log(
-          `[${message.model}] Entry unpublished, skipping ${message.event} event.`,
+          `[${message.model}] Entry unpublished, skipping ${message.event} event.`
         );
       }
       break;
     case StrapiEventEnum.UNPUBLISH:
     case StrapiEventEnum.DELETE:
       console.log(
-        `[${message.model}] Deleting entry for ${message.event} event.`,
+        `[${message.model}] Deleting entry for ${message.event} event.`
       );
       await handler.delete(entry);
       break;
@@ -103,17 +103,17 @@ export async function syncToStrapi(message: StrapiEventData) {
 }
 
 export const handler: SQSHandler = async (event) => {
-  console.log("Received SQS event", event);
+  console.log('Received SQS event', event);
   for (const record of event.Records) {
-    console.log("Processing record", record.messageId);
+    console.log('Processing record', record.messageId);
     let data: StrapiEventData | undefined;
     data = JSON.parse(record.body);
-    console.log("Parsed event data", data);
+    console.log('Parsed event data', data);
 
     if (data) {
-      console.log("Syncing to Strapi");
+      console.log('Syncing to Strapi');
       await syncToStrapi(data);
-      console.log("Sync complete", data);
+      console.log('Sync complete', data);
     }
   }
 };

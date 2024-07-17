@@ -1,0 +1,11 @@
+**/.git
+**/.svn
+**/.hg
+**/node_modules
+**/build
+**/coverage
+**/.amplify
+**/.next
+**/.lighthouseci
+**/playwright-report
+**/package-lock.json

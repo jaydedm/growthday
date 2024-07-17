@@ -5,7 +5,7 @@ import {
   AMPLIFY_BACKEND_APP_ID,
   AMPLIFY_BRANCH,
   AMPLIFY_SANDBOX_STACK_ID,
-  AWS_PROFILE,
+  AWS_PROFILE
 } from './aws-env';
 
 const amplifyAppId = AMPLIFY_BACKEND_APP_ID || AMPLIFY_APP_ID;
@@ -18,7 +18,7 @@ const amplifyOutputsCommand = [
   AWS_PROFILE ? `--profile ${AWS_PROFILE}` : '',
   AMPLIFY_SANDBOX_STACK_ID
     ? `--stack ${AMPLIFY_SANDBOX_STACK_ID}`
-    : `--app-id ${amplifyAppId} --branch ${AMPLIFY_BRANCH}`,
+    : `--app-id ${amplifyAppId} --branch ${AMPLIFY_BRANCH}`
 ];
 
 execSync(amplifyOutputsCommand.join(' '), { stdio: 'inherit' });
@@ -33,7 +33,7 @@ const amplifyGenerateClientCodeCommand = [
   AWS_PROFILE ? `--profile ${AWS_PROFILE}` : '',
   AMPLIFY_SANDBOX_STACK_ID
     ? `--stack ${AMPLIFY_SANDBOX_STACK_ID}`
-    : `--app-id ${amplifyAppId} --branch ${AMPLIFY_BRANCH}`,
+    : `--app-id ${amplifyAppId} --branch ${AMPLIFY_BRANCH}`
 ];
 
 execSync(amplifyGenerateClientCodeCommand.join(' '), { stdio: 'inherit' });

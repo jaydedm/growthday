@@ -1,30 +1,30 @@
-import { v5 as uuidV5 } from "uuid";
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { UUID_NAMESPACE } from "../utils/uuid-namespace";
-import { toShareContent } from "../custom-types/share-content";
-import { toEntityImage } from "../custom-types/entity-image";
-import { SyncHandler } from "../sync-handler";
-import { AssetHandler } from "./asset";
+import { v5 as uuidV5 } from 'uuid';
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { toShareContent } from '../custom-types/share-content';
+import { toEntityImage } from '../custom-types/entity-image';
+import { SyncHandler } from '../sync-handler';
+import { AssetHandler } from './asset';
 
 export class FeaturedVideoHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasMany: {
           asset: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
-          },
-        },
+            modelKey: 'entityId',
+            handler: new AssetHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
   getSlugId(entry: any) {
-    return uuidV5("FEATURED_VIDEO" + entry.publish_at, UUID_NAMESPACE);
+    return uuidV5('FEATURED_VIDEO' + entry.publish_at, UUID_NAMESPACE);
   }
 
   transformRawEntry(entry: any): any {
@@ -32,15 +32,15 @@ export class FeaturedVideoHandler extends SyncHandler {
     const slugId = this.getSlugId(entry);
     const asset = entry?.media;
     if (asset) {
-      asset["parentId"] = slugId;
+      asset['parentId'] = slugId;
     }
     const transformedEntry = {
       ...entry,
-      asset,
+      asset
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2),
+      JSON.stringify(transformedEntry, null, 2)
     );
     return transformedEntry;
   }
@@ -49,12 +49,12 @@ export class FeaturedVideoHandler extends SyncHandler {
     super.transform(entry);
     return {
       slugId: this.getSlugId(entry),
-      entityType: "FEATURED_VIDEO",
+      entityType: 'FEATURED_VIDEO',
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.description),
       publishAt: entry.publish_at,
-      visibility: "PUBLIC",
+      visibility: 'PUBLIC',
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

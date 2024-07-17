@@ -4,7 +4,7 @@ import { createBlobUrl } from './create-blob-url';
 global.fetch = jest.fn(() =>
   Promise.resolve({
     blob: () =>
-      Promise.resolve(new Blob(['Test content'], { type: 'text/plain' })),
+      Promise.resolve(new Blob(['Test content'], { type: 'text/plain' }))
   })
 );
 

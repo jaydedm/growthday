@@ -26,7 +26,7 @@ export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
           sx={{
             position: 'absolute',
             top: -9,
-            right: 92,
+            right: 92
           }}
           href={path}
         >

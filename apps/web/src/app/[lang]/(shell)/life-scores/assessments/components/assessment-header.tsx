@@ -12,7 +12,7 @@ import { useLingui } from '@lingui/react';
 
 export function AssessmentHeader({
   HeaderTitle,
-  amountOfSteps,
+  amountOfSteps
 }: {
   HeaderTitle: React.ReactNode;
   amountOfSteps: number;
@@ -27,14 +27,16 @@ export function AssessmentHeader({
         justifyContent: 'space-between',
         alignItems: 'center',
         [theme.breakpoints.down('md')]: {
-          flexDirection: 'column',
-        },
+          flexDirection: 'column'
+        }
       })}
     >
-      <Box sx={(theme) => ({
-        display: 'flex',
-        alignItems: 'center',
-      })}>
+      <Box
+        sx={(theme) => ({
+          display: 'flex',
+          alignItems: 'center'
+        })}
+      >
         <Link
           href="/life-scores"
           sx={{ color: 'black' }}
@@ -57,8 +59,8 @@ export function AssessmentHeader({
           [theme.breakpoints.down('md')]: {
             width: '100%',
             justifyContent: 'center',
-            marginTop: '0.5rem',
-          },
+            marginTop: '0.5rem'
+          }
         })}
       >
         <LinearProgress
@@ -69,7 +71,7 @@ export function AssessmentHeader({
             borderRadius: '16px',
             flex: 0.5,
             [theme.breakpoints.down('md')]: {
-              width: '100%',
+              width: '100%'
             }
           })}
         />
@@ -78,7 +80,7 @@ export function AssessmentHeader({
           sx={{
             backgroundColor: 'background.paper',
             padding: '0.5rem',
-            borderRadius: '6px',
+            borderRadius: '6px'
           }}
         >
           <Typography

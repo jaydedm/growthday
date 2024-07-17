@@ -31,7 +31,7 @@ export function useCreateChecklistItem(queryKey: QueryKey) {
         ...variables,
         // Redefine the ID and owner fields to avoid type issues
         id: variables.id as string,
-        owner: variables.owner as string,
+        owner: variables.owner as string
       });
 
       // Throw an error if there are any in the response
@@ -46,13 +46,13 @@ export function useCreateChecklistItem(queryKey: QueryKey) {
     onMutate: (input) => {
       // Get the previous list of todos from the cache
       const previousTodos = queryClient.getQueriesData<ChecklistItem[]>({
-        queryKey,
+        queryKey
       });
 
       // Create a new todo with a unique ID
       const newTodo = {
         ...input,
-        id: v4(),
+        id: v4()
       } as ChecklistItem;
 
       // Update the cache with the new todo
@@ -79,7 +79,7 @@ export function useCreateChecklistItem(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'todo.errors.create',
-          message: 'Error creating todo. Please try again later!',
+          message: 'Error creating todo. Please try again later!'
         })
       );
 
@@ -89,6 +89,6 @@ export function useCreateChecklistItem(queryKey: QueryKey) {
           queryClient.setQueryData(queryKey, todoData);
         }
       });
-    },
+    }
   });
 }

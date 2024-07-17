@@ -1,18 +1,18 @@
-import { CreateEntityRelationsInput } from "../types";
-import { UUID_NAMESPACE } from "../utils/uuid-namespace";
-import { SyncHandler } from "../sync-handler";
-import { CourseLessonHandler } from "./course-lesson";
-import { v5 as uuidV5 } from "uuid";
+import { CreateEntityRelationsInput } from '../types';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { SyncHandler } from '../sync-handler';
+import { CourseLessonHandler } from './course-lesson';
+import { v5 as uuidV5 } from 'uuid';
 
 export class CourseChapterRelationshipsHandler extends SyncHandler {
   constructor() {
-    super("EntityRelations", {
+    super('EntityRelations', {
       hasMany: {
         lessons: {
-          modelKey: "parentId",
-          handler: new CourseLessonHandler(),
-        },
-      },
+          modelKey: 'parentId',
+          handler: new CourseLessonHandler()
+        }
+      }
     });
   }
 
@@ -21,11 +21,11 @@ export class CourseChapterRelationshipsHandler extends SyncHandler {
   }
 
   transform(
-    entry: any,
-  ): Omit<CreateEntityRelationsInput, "parentId" | "childId"> {
+    entry: any
+  ): Omit<CreateEntityRelationsInput, 'parentId' | 'childId'> {
     super.transform(entry);
     return {
-      id: this.getId(entry),
+      id: this.getId(entry)
     };
   }
 }

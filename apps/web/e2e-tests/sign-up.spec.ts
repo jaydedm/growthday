@@ -23,7 +23,7 @@ test.describe('User Signup Flow', () => {
   });
 
   test('sign-up with missing email and password shows error', async ({
-    page,
+    page
   }) => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
@@ -55,7 +55,7 @@ test.describe('User Signup Flow', () => {
 
   test('sign-up with invalid password shows error', async ({
     page,
-    userData,
+    userData
   }) => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
@@ -76,7 +76,7 @@ test.describe('User Signup Flow', () => {
 
   test('sign-up with an existing email shows error', async ({
     page,
-    userData,
+    userData
   }) => {
     await signUp(userData.email, userData.password);
     userData.isSignedIn = true;
@@ -103,7 +103,7 @@ test.describe('User Signup Flow', () => {
 
   // Test for social sign-in integration: Redirects to Google/Facebook for authentication
   test.skip('should redirect to Google/Facebook for authentication', async ({
-    page,
+    page
   }) => {
     // Verify that clicking on the Google or Facebook sign-up options redirects the user to the respective platform for authentication
   });
@@ -115,35 +115,35 @@ test.describe('User Signup Flow', () => {
 
   // Test for placeholder payment page navigation
   test.skip('should navigate to placeholder payment page after email opt-in', async ({
-    page,
+    page
   }) => {
     // Verify that users are redirected to a placeholder payment page after email opt-in
   });
 
   // Test for accessing upsell opportunities
   test.skip('should navigate to placeholder upsell page after payment step', async ({
-    page,
+    page
   }) => {
     // Ensure that users are directed to a placeholder upsell page after the payment step
   });
 
   // Test for completing user profile: Email sign-ups
   test.skip('should complete user profile for email sign-ups', async ({
-    page,
+    page
   }) => {
     // Confirm that the profile completion form includes all required fields (full name, phone number, password) for email sign-ups
   });
 
   // Test for completing user profile: Social sign-ins
   test.skip('should complete user profile for social sign-ins', async ({
-    page,
+    page
   }) => {
     // Ensure that the form requests the name and phone number, pre-filling where possible, for social sign-ins
   });
 
   // Test for successful submission of profile completion form
   test.skip('should successfully submit profile completion form', async ({
-    page,
+    page
   }) => {
     // Check that a successful submission leads to a confirmation message and redirects the user to their GrowthDay dashboard
   });

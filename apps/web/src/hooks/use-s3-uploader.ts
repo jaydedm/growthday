@@ -21,10 +21,10 @@ export function useS3Uploader() {
             feature,
             now.year(),
             now.month(),
-            `${now.valueOf()}-${file.name.toLowerCase()}`,
+            `${now.valueOf()}-${file.name.toLowerCase()}`
           ].join('/'),
         data: file,
-        options: { onProgress, contentType: file.type },
+        options: { onProgress, contentType: file.type }
       });
     },
     []

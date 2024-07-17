@@ -10,7 +10,7 @@ const credentials = fromNodeProviderChain();
 
 const translate = new Translate({
   region: AWS_REGION,
-  credentials,
+  credentials
 });
 
 const sourceLanguageCode = i18nConfig.defaultLocale;
@@ -57,18 +57,21 @@ function parseStructuredText(input: string): StructuredText | null {
   while ((match = itemPattern.exec(itemsPart)) !== null) {
     items.push({
       key: match[1].trim(),
-      value: match[2].trim(),
+      value: match[2].trim()
     });
   }
 
   return {
     variable,
     type,
-    items,
+    items
   };
 }
 function constructStructuredText(input: StructuredText) {
-  return `{${input.variable}, ${input.type},${input.items.reduce((previousValue, { value, key }) => `${previousValue} ${key} {${value}}`, ``)}}`;
+  return `{${input.variable}, ${input.type},${input.items.reduce(
+    (previousValue, { value, key }) => `${previousValue} ${key} {${value}}`,
+    ``
+  )}}`;
 }
 
 function saveTranslationJson(
@@ -97,7 +100,7 @@ async function translateText(
   const params = {
     Text: text,
     SourceLanguageCode: sourceLang,
-    TargetLanguageCode: targetLang,
+    TargetLanguageCode: targetLang
   };
   try {
     const { TranslatedText } = await translate.translateText(params);
@@ -128,7 +131,7 @@ async function translateStructuredText(
     );
     return constructStructuredText({
       ...structuredText,
-      items: translatedItems,
+      items: translatedItems
     });
   }
   return '';

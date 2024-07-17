@@ -27,21 +27,21 @@ const CustomPickersDay = styled(PickersDay)(({ theme }) => ({
       theme.palette.mode === 'dark'
         ? theme.palette.secondary.dark
         : theme.palette.secondary.main,
-    color: theme.palette.common.white,
+    color: theme.palette.common.white
   },
   '&:hover': {
     backgroundColor:
       theme.palette.mode === 'dark'
         ? theme.palette.primary.dark
         : theme.palette.primary.main,
-    color: theme.palette.common.white,
+    color: theme.palette.common.white
   },
   '&.Mui-selected:hover, &.Mui-selected:focus': {
     backgroundColor:
       theme.palette.mode === 'dark'
         ? theme.palette.secondary.main
-        : theme.palette.secondary.dark,
-  },
+        : theme.palette.secondary.dark
+  }
 }));
 
 /**
@@ -80,7 +80,7 @@ export function ChecklistCalendarHeader(): JSX.Element {
           onClick={() => {
             analytics.track('Click', {
               element_id: 'checklist-calendar-menu-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             handleOpen();
           }}
@@ -97,7 +97,7 @@ export function ChecklistCalendarHeader(): JSX.Element {
             left: '50%',
             transform: 'translate(-50%, -50%)',
             bgcolor: 'background.paper',
-            p: 3,
+            p: 3
           }}
         >
           <Typography variant="h6" component="h2">
@@ -110,7 +110,7 @@ export function ChecklistCalendarHeader(): JSX.Element {
                 setDate(newValue);
               }}
               slots={{
-                day: CustomPickersDay,
+                day: CustomPickersDay
               }}
             />
           </LocalizationProvider>

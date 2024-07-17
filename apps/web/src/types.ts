@@ -18,7 +18,7 @@ export type Nullable<T> = T | null | undefined;
 
 export type OverridePathToArray<
   T,
-  K extends string,
+  K extends string
 > = K extends `${infer F}.${infer R}`
   ? F extends keyof T
     ? Omit<T, F> & { [P in F]: OverridePathToArray<T[F], R> }

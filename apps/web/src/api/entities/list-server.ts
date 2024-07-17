@@ -7,7 +7,7 @@ import compact from 'lodash-es/compact';
 import {
   ListEntitiesFilterInput,
   listEntitiesQueryKey,
-  listEntitiesVariables,
+  listEntitiesVariables
 } from './query-options';
 
 export async function listEntities(filterInput: ListEntitiesFilterInput) {
@@ -23,17 +23,17 @@ export async function listEntities(filterInput: ListEntitiesFilterInput) {
       const {
         data: entities,
         errors,
-        nextToken,
+        nextToken
       } = await graphqlClient.models.Entity.listEntityByEntityTypeAndPublishAt(
         {
           entityType: variables.entityType,
-          publishAt: variables.publishAt as any,
+          publishAt: variables.publishAt as any
         },
         {
           limit: variables.limit,
           nextToken: pageParam,
           sortDirection: variables.sortDirection,
-          selectionSet: listEntitySelectionSet,
+          selectionSet: listEntitySelectionSet
         }
       );
 
@@ -42,9 +42,9 @@ export async function listEntities(filterInput: ListEntitiesFilterInput) {
       }
       return {
         entities: compact(entities) as unknown as ListEntityItem[],
-        pageParam: nextToken,
+        pageParam: nextToken
       };
-    },
+    }
   });
 
   return data.pages.flatMap((page) => page.entities);

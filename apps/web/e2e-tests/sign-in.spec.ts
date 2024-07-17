@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 import { getCurrentUser } from './utils/auth';
 import { Page } from '@playwright/test';
-import {} from "@axe-core/playwright";
+import {} from '@axe-core/playwright';
 import * as Performance from './utils/evaluatePerformance';
 
 const wait = 30000;
@@ -16,12 +16,12 @@ async function signIn(page: Page, email: string, password: string) {
 test.describe('sign in page', () => {
   let striver: any;
 
-  test.beforeEach(async ({page}) => {
+  test.beforeEach(async ({ page }) => {
     const currentUser = await getCurrentUser();
     striver = {
       email: currentUser?.signInDetails?.loginId,
       password: 'Te$t1234'
-    }
+    };
   });
 
   test('can sign in successfully', async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe('sign in page', () => {
     await signIn(page, '', striver.password);
     await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
-  
+
   test('can see error message when password is missing', async ({ page }) => {
     await signIn(page, striver.email, '');
     await expect(page.getByTestId('home-message')).not.toBeVisible();
@@ -45,12 +45,16 @@ test.describe('sign in page', () => {
   });
 
   // Test for UI/UX: Check if the input fields and sign-in button are displayed
-  test.skip('should display input fields and sign-in button', async ({ page }) => {
+  test.skip('should display input fields and sign-in button', async ({
+    page
+  }) => {
     // Verify that the sign-in page displays input fields for the username and password
   });
 
   // Test for UI/UX: Check if sign-in button becomes active when fields are populated
-  test.skip('should activate sign-in button when fields are populated', async ({ page }) => {
+  test.skip('should activate sign-in button when fields are populated', async ({
+    page
+  }) => {
     // Check if the sign-in button becomes active when both the username and password fields are populated
   });
 
@@ -60,7 +64,9 @@ test.describe('sign in page', () => {
   });
 
   // Test for UI/UX: Password recovery and new account registration links
-  test.skip('should display password recovery and registration links', async ({ page }) => {
+  test.skip('should display password recovery and registration links', async ({
+    page
+  }) => {
     // Confirm that links for password recovery and new account registration are clearly available and clickable
   });
 
@@ -70,7 +76,9 @@ test.describe('sign in page', () => {
   });
 
   // Test for UI/UX: Responsive design
-  test.skip('should adapt seamlessly across different screen sizes', async ({ page }) => {
+  test.skip('should adapt seamlessly across different screen sizes', async ({
+    page
+  }) => {
     // Ensure the sign-in page adapts seamlessly across different screen sizes
   });
 
@@ -85,7 +93,9 @@ test.describe('sign in page', () => {
   });
 
   // Test for performance: Load time of the sign-in page
-  test.skip('should load the sign-in page within acceptable time', async ({ page }) => {
+  test.skip('should load the sign-in page within acceptable time', async ({
+    page
+  }) => {
     // Measure the load time of the sign-in page, including social login options
   });
 
@@ -100,7 +110,9 @@ test.describe('sign in page', () => {
   });
 
   // Test for metrics: Track interactions and events
-  test.skip('should track interactions and events on the login page', async ({ page }) => {
+  test.skip('should track interactions and events on the login page', async ({
+    page
+  }) => {
     // Verify that interactions with the login page, including social login attempts, are tracked and monitored appropriately
   });
 });

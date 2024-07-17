@@ -5,7 +5,7 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse,
-  socialProofSelectionSet,
+  socialProofSelectionSet
 } from '@/api/social-proof/read';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -22,7 +22,7 @@ export const useUpdateShareCount = () => {
       const { data: socialProof } = await graphqlClient.models.SocialProof.get(
         { parentId },
         {
-          selectionSet: socialProofSelectionSet,
+          selectionSet: socialProofSelectionSet
         }
       );
 
@@ -33,10 +33,10 @@ export const useUpdateShareCount = () => {
             input: {
               parentId,
               version: (socialProof.version ?? 0) + 1,
-              sharesCount: (socialProof.sharesCount ?? 0) + 1,
+              sharesCount: (socialProof.sharesCount ?? 0) + 1
             },
-            condition: { version: { eq: socialProof.version } },
-          },
+            condition: { version: { eq: socialProof.version } }
+          }
         })) as GraphQLResult<{
           updateSocialProof: SocialProofQueryResponse;
         }>;
@@ -54,9 +54,9 @@ export const useUpdateShareCount = () => {
           input: {
             parentId,
             version: 1,
-            sharesCount: 1,
-          },
-        },
+            sharesCount: 1
+          }
+        }
       })) as GraphQLResult<{
         createSocialProof: SocialProofQueryResponse;
       }>;
@@ -72,7 +72,7 @@ export const useUpdateShareCount = () => {
       const previousSocialProof = queryClient.getQueryData(queryKey);
 
       updateSocialProof(parentId, (old) => ({
-        sharesCount: (old?.sharesCount ?? 0) + 1,
+        sharesCount: (old?.sharesCount ?? 0) + 1
       }));
 
       return previousSocialProof;
@@ -88,6 +88,6 @@ export const useUpdateShareCount = () => {
         updateSocialProof(parentId, () => socialProof);
       }
     },
-    retry: 3,
+    retry: 3
   });
 };

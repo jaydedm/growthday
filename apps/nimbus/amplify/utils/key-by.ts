@@ -1,7 +1,7 @@
 export function keyBy<T extends { id: string } = any>(
   input?: Array<T | undefined | null>,
   keyBy?: (item: T) => string,
-  mapFn?: (item: T) => T,
+  mapFn?: (item: T) => T
 ): Record<string, T> {
   const output: Record<string, T> = {};
   input?.forEach((item) => {

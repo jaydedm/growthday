@@ -18,16 +18,16 @@ jest.mock('react-google-recaptcha', () => {
           execute() {
             onChange?.('test-token');
           },
-          reset() {},
+          reset() {}
         }));
         return <div {...props}>Mock ReCAPTCHA</div>;
       }
-    ),
+    )
   };
 });
 
 jest.mock('@/i18n', () => ({
-  useCurrentLocale: jest.fn().mockReturnValue('en'),
+  useCurrentLocale: jest.fn().mockReturnValue('en')
 }));
 
 describe('useRecaptcha', () => {

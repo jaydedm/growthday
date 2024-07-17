@@ -24,13 +24,13 @@ export function useConfirmUserEmailChange() {
         new VerifyUserAttributeCommand({
           AttributeName: 'email',
           Code: input.code,
-          AccessToken: accessToken,
+          AccessToken: accessToken
         })
       );
     },
 
     async onSuccess(_, { newEmail }) {
       await updateSession({ email: newEmail });
-    },
+    }
   });
 }

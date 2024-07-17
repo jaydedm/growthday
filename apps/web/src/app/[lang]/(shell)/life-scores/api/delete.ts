@@ -12,7 +12,8 @@ export const useDeleteLifescore = (lifescoreType: LifescoreType) => {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+  const onError = () =>
+    snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useMutation({
     mutationFn: async (data: { id: string }) => {
@@ -27,11 +28,11 @@ export const useDeleteLifescore = (lifescoreType: LifescoreType) => {
     onError,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [lifescoreHistoryQueryKeyPrefix],
+        queryKey: [lifescoreHistoryQueryKeyPrefix]
       });
     },
     onSettled: () => {
       lifescoresStore.set.lifescoreDataIsChanging(false);
-    },
+    }
   });
 };

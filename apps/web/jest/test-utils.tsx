@@ -9,7 +9,7 @@ import {
   queryByAttribute,
   render as rtlRender,
   RenderOptions,
-  RenderResult,
+  RenderResult
 } from '@testing-library/react';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { getQueryClient } from '@/utils/react-query-client';
@@ -27,7 +27,7 @@ type CatalogDictionary = {
 const mockAnalytics = jest.fn();
 mockAnalytics.mockReturnValue({
   track: jest.fn(),
-  page: jest.fn(),
+  page: jest.fn()
 });
 (global as any).analytics = mockAnalytics() as any;
 analytics = window.analytics = mockAnalytics() as any;
@@ -47,8 +47,8 @@ function render(
     locale,
     locales: [locale],
     messages: {
-      [locale]: flatten(catalog) as Messages,
-    },
+      [locale]: flatten(catalog) as Messages
+    }
   };
   function wrapper({ children }: { children: ReactNode }) {
     return (
@@ -76,7 +76,7 @@ window.IntersectionObserver = jest.fn(() => ({
   takeRecords: jest.fn(),
   root: null,
   rootMargin: '0',
-  thresholds: [0],
+  thresholds: [0]
 }));
 
 export * from '@testing-library/react';

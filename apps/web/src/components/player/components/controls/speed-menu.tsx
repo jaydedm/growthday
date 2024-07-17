@@ -3,13 +3,13 @@ import {
   MenuPlacement,
   Tooltip,
   useMediaState,
-  usePlaybackRateOptions,
+  usePlaybackRateOptions
 } from '@vidstack/react';
 import { CheckIcon } from '@vidstack/react/icons';
 import { useDefaultLayoutWord } from '@vidstack/react/player/layouts/default';
 
 export function SpeedMenu({
-  placement = 'top end',
+  placement = 'top end'
 }: {
   placement?: MenuPlacement;
 }) {

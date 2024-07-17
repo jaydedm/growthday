@@ -1,7 +1,7 @@
 'use client';
 
 import CircularProgress, {
-  CircularProgressProps,
+  CircularProgressProps
 } from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
 import { Plural } from '@lingui/macro';
@@ -28,7 +28,7 @@ export function LifescoreCard({
   scorePercentage,
   loading,
   scoreAmount,
-  lifescoreType,
+  lifescoreType
 }: {
   lifescores: Lifescores | undefined;
   Header: React.ReactNode;
@@ -46,7 +46,7 @@ export function LifescoreCard({
       window.analytics.track('Click', {
         lifescoreType,
         element_id: 'begin-assessment-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
 
@@ -58,7 +58,7 @@ export function LifescoreCard({
       window.analytics.track('Click', {
         lifescoreType,
         element_id: 'lifescore-history-link',
-        type: 'LINK',
+        type: 'LINK'
       });
     }
   };
@@ -83,7 +83,7 @@ export function LifescoreCard({
       ((mostRecentLifescore.averageScorePercentage -
         previousLifescore.averageScorePercentage) /
         previousLifescore.averageScorePercentage) *
-      100
+        100
     );
 
     return (
@@ -95,7 +95,7 @@ export function LifescoreCard({
             color:
               percentDifference > 0
                 ? theme.palette.success.main
-                : theme.palette.grey[600],
+                : theme.palette.grey[600]
           })}
         >
           {percentDifference}%
@@ -120,7 +120,7 @@ export function LifescoreCard({
         backgroundColor: 'background.paper',
         borderRadius: '12px',
         flex: 1,
-        padding: '1rem',
+        padding: '1rem'
       }}
     >
       <Box
@@ -130,8 +130,8 @@ export function LifescoreCard({
           alignItems: 'center',
           [theme.breakpoints.down('sm')]: {
             flexDirection: 'column',
-            gap: '1rem',
-          },
+            gap: '1rem'
+          }
         })}
       >
         <Typography
@@ -166,8 +166,8 @@ export function LifescoreCard({
           height: '13rem',
           [theme.breakpoints.down('lg')]: {
             flexDirection: 'column',
-            height: '20rem',
-          },
+            height: '20rem'
+          }
         })}
       >
         <Box
@@ -176,8 +176,8 @@ export function LifescoreCard({
             alignItems: 'center',
             gap: '2rem',
             [theme.breakpoints.down('lg')]: {
-              justifyContent: 'center',
-            },
+              justifyContent: 'center'
+            }
           })}
         >
           {!loading && !!scorePercentage && (
@@ -187,7 +187,7 @@ export function LifescoreCard({
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.5rem',
+                gap: '0.5rem'
               }}
             >
               <CircularProgressWithLabel value={scorePercentage} />
@@ -206,7 +206,7 @@ export function LifescoreCard({
                 fontSize: '0.8rem',
                 fontWeight: 500,
                 color: 'text.secondary',
-                textWrap: 'nowrap',
+                textWrap: 'nowrap'
               }}
             >
               {PastTimeText}
@@ -235,7 +235,7 @@ export function LifescoreCard({
               sx={(theme) => ({
                 display: 'flex',
                 paddingTop: '0.5rem',
-                color: theme.palette.text.primary,
+                color: theme.palette.text.primary
               })}
               onClick={trackHistoryVisit}
             >
@@ -257,17 +257,17 @@ export function LifescoreCard({
             lifescoresFailedToLoad={false}
             containerStyles={(theme) => ({
               background: 'none',
-              padding: 0,
+              padding: 0
             })}
             chartContainerStyles={(theme) => ({
-              height: '14rem',
+              height: '14rem'
             })}
             chartStyles={(theme) => ({
               top: '-2rem',
               right: '-3rem',
               [theme.breakpoints.down('lg')]: {
-                right: '-1rem',
-              },
+                right: '-1rem'
+              }
             })}
           />
         </Box>
@@ -291,7 +291,7 @@ export function CircularProgressWithLabel(
           position: 'absolute',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'center'
         }}
       >
         <Typography

@@ -53,7 +53,7 @@ export function useDeleteJournal() {
         'error',
         i18n.t({
           id: 'journal.errors.delete',
-          message: 'Error deleting journal. Please try again later!',
+          message: 'Error deleting journal. Please try again later!'
         })
       );
       context?.previousJournals.forEach(([queryKey, journalData]) => {
@@ -65,8 +65,8 @@ export function useDeleteJournal() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

@@ -1,30 +1,30 @@
-import path from "path";
-import { v5 as uuidV5 } from "uuid";
-import { CreateEntityInput } from "../types";
-import { toMarkdown } from "../../../../utils/markdown";
-import { UUID_NAMESPACE } from "../utils/uuid-namespace";
-import { toShareContent } from "../custom-types/share-content";
-import { SyncHandler } from "../sync-handler";
-import { AssetHandler } from "./asset";
+import path from 'path';
+import { v5 as uuidV5 } from 'uuid';
+import { CreateEntityInput } from '../types';
+import { toMarkdown } from '../../../../utils/markdown';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { toShareContent } from '../custom-types/share-content';
+import { SyncHandler } from '../sync-handler';
+import { AssetHandler } from './asset';
 
 export class DailyFireHandler extends SyncHandler {
   constructor() {
     super(
-      "Entity",
+      'Entity',
       {
         hasMany: {
           asset: {
-            modelKey: "entityId",
-            handler: new AssetHandler(),
-          },
-        },
+            modelKey: 'entityId',
+            handler: new AssetHandler()
+          }
+        }
       },
-      "slugId",
+      'slugId'
     );
   }
 
   getSlugId(entry: any) {
-    return uuidV5("DAILYFIRE" + entry.publish_at, UUID_NAMESPACE);
+    return uuidV5('DAILYFIRE' + entry.publish_at, UUID_NAMESPACE);
   }
 
   transformRawEntry(entry: any): any {
@@ -37,20 +37,20 @@ export class DailyFireHandler extends SyncHandler {
         const name = path.basename(url);
         asset = {
           url,
-          name,
+          name
         };
       }
     }
     if (asset) {
-      asset["parentId"] = slugId;
+      asset['parentId'] = slugId;
     }
     const transformedEntry = {
       ...entry,
-      asset,
+      asset
     };
     console.log(
       `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2),
+      JSON.stringify(transformedEntry, null, 2)
     );
     return transformedEntry;
   }
@@ -63,12 +63,12 @@ export class DailyFireHandler extends SyncHandler {
       title: entry.title,
       order: entry.order || 0,
       description: toMarkdown(entry.subTitle),
-      entityType: "DAILYFIRE",
-      visibility: "PUBLIC",
+      entityType: 'DAILYFIRE',
+      visibility: 'PUBLIC',
       publishAt: entry.publish_at,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
-        : null,
+        : null
     };
   }
 }

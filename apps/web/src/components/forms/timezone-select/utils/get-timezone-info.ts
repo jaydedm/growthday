@@ -19,7 +19,7 @@ export function getTimezoneInfo(
   try {
     const offset = dayjs
       .duration({
-        minutes: dayjs().tz(timezoneName).utcOffset(),
+        minutes: dayjs().tz(timezoneName).utcOffset()
       })
       .asHours();
 

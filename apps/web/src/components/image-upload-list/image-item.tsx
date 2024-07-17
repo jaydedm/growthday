@@ -23,7 +23,7 @@ export function ImageItem({
   s3Key,
   width,
   height,
-  onClick,
+  onClick
 }: ImageItemProps) {
   return (
     <ImageListItem
@@ -35,9 +35,9 @@ export function ImageItem({
         boxShadow: 2,
         '&:hover, &:focus': {
           [`.${iconButtonClasses.root}`]: {
-            opacity: 1,
-          },
-        },
+            opacity: 1
+          }
+        }
       }}
     >
       <AspectRatio
@@ -61,8 +61,8 @@ export function ImageItem({
             color: 'error.contrastText',
             transition: ({ transitions }) => transitions.create('opacity'),
             '&:hover, &:focus': {
-              backgroundColor: 'error.main',
-            },
+              backgroundColor: 'error.main'
+            }
           }}
         >
           <DeleteOutlined fontSize="small" />

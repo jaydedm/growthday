@@ -3,7 +3,7 @@ import {
   EntityItem,
   ListEntityItem,
   ParentEntityItem,
-  SearchEntityItem,
+  SearchEntityItem
 } from '@/api/entities/types';
 import sortBy from 'lodash-es/sortBy';
 import compact from 'lodash-es/compact';

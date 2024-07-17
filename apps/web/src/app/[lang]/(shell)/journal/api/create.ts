@@ -7,7 +7,7 @@ import {
   QueryClient,
   QueryKey,
   useMutation,
-  useQueryClient,
+  useQueryClient
 } from '@tanstack/react-query';
 import { produce } from 'immer';
 import set from 'lodash-es/set';
@@ -58,7 +58,7 @@ export function useCreateJournal() {
       );
       const newJournal = {
         ...input,
-        id: v4(),
+        id: v4()
       } as JournalItem;
       addJournalToQueryData(queryClient, previousJournals, newJournal);
       return { previousJournals };
@@ -69,7 +69,7 @@ export function useCreateJournal() {
         'error',
         i18n.t({
           id: 'journal.errors.create',
-          message: 'Error creating journal. Please try again later!',
+          message: 'Error creating journal. Please try again later!'
         })
       );
       context?.previousJournals.forEach(([queryKey, journalData]) => {
@@ -87,8 +87,8 @@ export function useCreateJournal() {
       );
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

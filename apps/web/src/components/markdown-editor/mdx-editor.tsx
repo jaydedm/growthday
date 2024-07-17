@@ -17,7 +17,7 @@ import {
   quotePlugin,
   Separator,
   thematicBreakPlugin,
-  toolbarPlugin,
+  toolbarPlugin
 } from '@mdxeditor/editor';
 import { styled } from '@mui/material/styles';
 import { clsx } from 'clsx';
@@ -51,7 +51,7 @@ const StyledMDXEditor = styled(MDXEditor)(
         fontFamily: 'inherit',
 
         'h1,h2,h3,h4,h5,h6,p,hr,blockquote,li': {
-          margin: 0,
+          margin: 0
         },
         h1: typography.h1,
         h2: typography.h2,
@@ -63,7 +63,7 @@ const StyledMDXEditor = styled(MDXEditor)(
         hr: {
           backgroundColor: palette.divider,
           height: 1,
-          border: 'none',
+          border: 'none'
         },
         a: {
           color: palette.primary.main,
@@ -71,11 +71,11 @@ const StyledMDXEditor = styled(MDXEditor)(
           cursor: 'pointer',
           textDecoration: 'none',
           '&:hover, &:focus': {
-            textDecoration: 'underline',
-          },
+            textDecoration: 'underline'
+          }
         },
         'h1,h2,h3,h4,h5,h6,p,hr,blockquote,a,li': {
-          fontFamily: 'inherit',
+          fontFamily: 'inherit'
         },
         'li[role=checkbox]': {
           paddingRight: 0,
@@ -85,26 +85,26 @@ const StyledMDXEditor = styled(MDXEditor)(
           marginLeft: 'calc(var(--spacing-5) * -1)',
 
           '&:before': {
-            top: 4.5,
+            top: 4.5
           },
 
           '&:after': {
-            top: 8,
-          },
-        },
+            top: 8
+          }
+        }
       },
       '.mdxeditor-toolbar': {
         order: 1,
-        position: 'static',
+        position: 'static'
       },
 
       '&.mdxeditor-readonly': {
         '.mdxeditor-toolbar': {
           background: 'transparent',
-          opacity: 0.3,
-        },
-      },
-    },
+          opacity: 0.3
+        }
+      }
+    }
   })
 );
 
@@ -139,8 +139,8 @@ export function InitializedMDXEditor({
               <Separator />
               <InsertThematicBreak />
             </>
-          ),
-        }),
+          )
+        })
       ]}
       {...props}
       ref={editorRef}

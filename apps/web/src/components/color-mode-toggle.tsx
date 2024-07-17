@@ -21,7 +21,7 @@ export function ColorModeToggle(props: ColorModeToggleProps) {
   const changeMode = async (event: MouseEvent<HTMLButtonElement>) => {
     analytics.track('Click', {
       element_id: 'color-mode-toggle',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     const newMode = isDarkMode ? 'light' : 'dark';
     setMode(newMode);
@@ -37,12 +37,16 @@ export function ColorModeToggle(props: ColorModeToggleProps) {
       color="inherit"
       {...props}
       onClick={changeMode}
-      aria-label={isDarkMode ? i18n.t('color-mode-toggle.aria.light-mode') : i18n.t('color-mode-toggle.aria.dark-mode')}
+      aria-label={
+        isDarkMode
+          ? i18n.t('color-mode-toggle.aria.light-mode')
+          : i18n.t('color-mode-toggle.aria.dark-mode')
+      }
       sx={{
         minWidth: 0,
         p: 0.5,
         shadow: 1,
-        ...props.sx,
+        ...props.sx
       }}
     >
       <Icon aria-hidden="true" />

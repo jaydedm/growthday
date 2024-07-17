@@ -8,7 +8,7 @@ import type { Schema } from '@/schema';
 const makeGraphqlClient = memoize(function (accessToken?: string) {
   return generateClient<Schema>({
     authMode: accessToken ? 'identityPool' : 'apiKey',
-    authToken: accessToken,
+    authToken: accessToken
   });
 });
 

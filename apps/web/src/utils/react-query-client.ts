@@ -9,12 +9,12 @@ export const getQueryClient = memoize(function () {
       queries: {
         staleTime: 60 * 1000,
         refetchOnWindowFocus: false,
-        retry: false,
+        retry: false
       },
       mutations: {
         retry: false,
-        retryDelay: (failureCount) => 2 ** failureCount * 1000,
-      },
-    },
+        retryDelay: (failureCount) => 2 ** failureCount * 1000
+      }
+    }
   });
 });

@@ -7,7 +7,7 @@ import {
   Box,
   Button,
   Typography,
-  IconButton,
+  IconButton
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CreateIcon from '@mui/icons-material/Create';
@@ -24,7 +24,7 @@ import { useLingui } from '@lingui/react';
 import { Loading } from '@/components/loading';
 import {
   LifescoreMetricBarChart,
-  LifescoreMetricBarChartLegend,
+  LifescoreMetricBarChartLegend
 } from './ScoreMetricBarChart';
 import { useResizeObserver } from 'usehooks-ts';
 
@@ -35,14 +35,14 @@ type ScoreActivityCardProps = {
 
 export function ScoreActivityCard({
   lifescore,
-  lifescoreMetrics,
+  lifescoreMetrics
 }: ScoreActivityCardProps) {
   const [showJournalEditor, setShowJournalEditor] = useState(false);
   const [deletingLifescore, setDeletingLifescore] = useState(false);
 
   const barChartParentRef = useRef(null);
   const { width: barChartWidth, height: barChartHeight } = useResizeObserver({
-    ref: barChartParentRef,
+    ref: barChartParentRef
   });
 
   const { i18n } = useLingui();
@@ -57,7 +57,7 @@ export function ScoreActivityCard({
       window.analytics.track('Click', {
         element_id: 'lifescore-delete-button',
         type: 'BUTTON',
-        description: 'Delete button clicked (pre-confirmation)',
+        description: 'Delete button clicked (pre-confirmation)'
       });
     }
 
@@ -65,7 +65,7 @@ export function ScoreActivityCard({
       window.confirm(
         i18n.t({
           id: 'life-scores.delete',
-          message: 'Are you sure you want to delete this lifescore?',
+          message: 'Are you sure you want to delete this lifescore?'
         })
       )
     ) {
@@ -73,7 +73,7 @@ export function ScoreActivityCard({
         window.analytics.track('Click', {
           element_id: 'lifescore-delete-button',
           type: 'BUTTON',
-          description: 'Delete button clicked (post-confirmation)',
+          description: 'Delete button clicked (post-confirmation)'
         });
       }
 
@@ -87,22 +87,23 @@ export function ScoreActivityCard({
       window.analytics.track('Click', {
         expanded,
         element_id: 'lifescore-activity-card',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
-  }
+  };
 
-  const toggleJournalEditor = () => setShowJournalEditor((prev) => {
-    if (window.analytics) {
-      window.analytics.track('Click', {
-        element_id: 'lifescore-activity-journal-button',
-        type: 'BUTTON',
-        expanded: !prev,
-      });
-    }
+  const toggleJournalEditor = () =>
+    setShowJournalEditor((prev) => {
+      if (window.analytics) {
+        window.analytics.track('Click', {
+          element_id: 'lifescore-activity-journal-button',
+          type: 'BUTTON',
+          expanded: !prev
+        });
+      }
 
-    return !prev;
-  });
+      return !prev;
+    });
 
   return (
     <Accordion
@@ -113,8 +114,8 @@ export function ScoreActivityCard({
         marginTop: '1rem',
         '&::before': {
           backgroundColor: 'none !important',
-          opacity: '0 !important',
-        },
+          opacity: '0 !important'
+        }
       }}
     >
       <AccordionSummary
@@ -139,7 +140,7 @@ export function ScoreActivityCard({
           ref={barChartParentRef}
           sx={{
             width: '100%',
-            minHeight: '300px',
+            minHeight: '300px'
           }}
         >
           <LifescoreMetricBarChart
@@ -156,7 +157,7 @@ export function ScoreActivityCard({
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
-            margin: '1rem 0',
+            margin: '1rem 0'
           }}
         >
           <Button
@@ -172,7 +173,10 @@ export function ScoreActivityCard({
 
           {deletingLifescore && <Loading />}
           {!deletingLifescore && (
-            <IconButton id="lifescore-delete-button" onClick={() => handleDeleteLifescore(lifescore.id)}>
+            <IconButton
+              id="lifescore-delete-button"
+              onClick={() => handleDeleteLifescore(lifescore.id)}
+            >
               <DeleteOutlineIcon />
             </IconButton>
           )}

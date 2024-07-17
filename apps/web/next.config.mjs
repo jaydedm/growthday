@@ -3,52 +3,52 @@ const nextConfig = {
   reactStrictMode: false,
   // disable next js image optimization and accept images as is
   images: {
-    unoptimized: true,
+    unoptimized: true
   },
   experimental: {
     swcPlugins: [['@lingui/swc-plugin', {}]],
     turbo: {
       rules: {
         '*/locales/*.json': {
-          loaders: ['@lingui/loader'],
+          loaders: ['@lingui/loader']
         },
         '*.graphql': {
-          loaders: ['graphql-tag/loader'],
-        },
-      },
-    },
+          loaders: ['graphql-tag/loader']
+        }
+      }
+    }
   },
   async redirects() {
     return [
       {
         source: '/login',
         destination: '/sign-in',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/signup',
         destination: '/sign-up',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/learn/dashboard/courses',
         destination: '/learn/courses',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/learn/courses/continue',
         destination: '/learn/continue',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/learn/course/:slug*',
         destination: '/learn/courses/:slug*',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/learn/event/:slug*',
         destination: '/learn/replays/:slug*',
-        permanent: false,
+        permanent: false
       },
       {
         source: '/dailyfire',
@@ -58,14 +58,14 @@ const nextConfig = {
           {
             type: 'query',
             key: 'dt',
-            value: '(?<dt>.*)',
+            value: '(?<dt>.*)'
           },
           {
             type: 'query',
             key: 'tz',
-            value: '(?<tz>.*)',
-          },
-        ],
+            value: '(?<tz>.*)'
+          }
+        ]
       },
       {
         source: '/dailyfire',
@@ -75,9 +75,9 @@ const nextConfig = {
           {
             type: 'query',
             key: 'dt',
-            value: '(?<dt>.*)',
-          },
-        ],
+            value: '(?<dt>.*)'
+          }
+        ]
       },
       {
         source: '/dailyfire',
@@ -87,14 +87,14 @@ const nextConfig = {
           {
             type: 'query',
             key: 'tz',
-            value: '(?<tz>.*)',
-          },
-        ],
+            value: '(?<tz>.*)'
+          }
+        ]
       },
       {
         source: '/dailyfire',
         destination: `/?share=DAILYFIRE`,
-        permanent: false,
+        permanent: false
       },
       {
         source: '/featured',
@@ -104,14 +104,14 @@ const nextConfig = {
           {
             type: 'query',
             key: 'dt',
-            value: '(?<dt>.*)',
+            value: '(?<dt>.*)'
           },
           {
             type: 'query',
             key: 'tz',
-            value: '(?<tz>.*)',
-          },
-        ],
+            value: '(?<tz>.*)'
+          }
+        ]
       },
       {
         source: '/featured',
@@ -121,9 +121,9 @@ const nextConfig = {
           {
             type: 'query',
             key: 'dt',
-            value: '(?<dt>.*)',
-          },
-        ],
+            value: '(?<dt>.*)'
+          }
+        ]
       },
       {
         source: '/featured',
@@ -133,15 +133,15 @@ const nextConfig = {
           {
             type: 'query',
             key: 'tz',
-            value: '(?<tz>.*)',
-          },
-        ],
+            value: '(?<tz>.*)'
+          }
+        ]
       },
       {
         source: '/featured',
         destination: `/?share=FEATURED_VIDEO`,
-        permanent: false,
-      },
+        permanent: false
+      }
     ];
   },
 
@@ -149,10 +149,10 @@ const nextConfig = {
     config.module.rules.push({
       test: /\.(graphql|gql)/,
       exclude: /node_modules/,
-      loader: 'graphql-tag/loader',
+      loader: 'graphql-tag/loader'
     });
     return config;
-  },
+  }
 };
 
 export default nextConfig;

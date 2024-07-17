@@ -17,8 +17,8 @@ jest.mock(
   '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
   () => ({
     cognitoClient: {
-      send: jest.fn(),
-    },
+      send: jest.fn()
+    }
   })
 );
 
@@ -37,9 +37,9 @@ const user: User = {
     formatted: JSON.stringify({
       country: 'United States',
       state: 'New York',
-      zipcode: '10001',
-    }),
-  },
+      zipcode: '10001'
+    })
+  }
 };
 
 const emptyUser: User = {
@@ -51,7 +51,7 @@ const emptyUser: User = {
   name: '',
   zoneinfo: '',
   phone_number: '',
-  address: { formatted: JSON.stringify({}) },
+  address: { formatted: JSON.stringify({}) }
 };
 
 async function renderUI() {
@@ -75,7 +75,7 @@ describe('UserInfoForm', () => {
         data: { accessToken: 'mock-user-access-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
           authStore.set.userState({ ...user, ...attributes });
-        }),
+        })
       });
     });
 
@@ -104,7 +104,7 @@ describe('UserInfoForm', () => {
         data: { accessToken: 'mock-user-access-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
           authStore.set.userState({ ...emptyUser, ...attributes });
-        }),
+        })
       });
     });
 
@@ -180,10 +180,10 @@ describe('UserInfoForm', () => {
           { Name: 'zoneinfo', Value: 'America/Los_Angeles' },
           {
             Name: 'address',
-            Value: expect.stringContaining(''),
-          },
+            Value: expect.stringContaining('')
+          }
         ]),
-        AccessToken: 'mock-user-access-token',
+        AccessToken: 'mock-user-access-token'
       });
 
       const addressAttribute = updateCommand.input.UserAttributes?.find(

@@ -10,8 +10,10 @@ import { ScoreProgress } from './score-progress';
 import { LifescoreType } from '../constants/labels';
 
 export function DailyAssessmentBottomSection({
-  lifescoreType,
-}: { lifescoreType: LifescoreType; }) {
+  lifescoreType
+}: {
+  lifescoreType: LifescoreType;
+}) {
   const scores = lifescoresStore.use.scores();
 
   return (
@@ -23,15 +25,16 @@ export function DailyAssessmentBottomSection({
         [theme.breakpoints.down('md')]: {
           flexDirection: 'column',
           gap: '1rem',
-          padding: '1rem 2rem',
+          padding: '1rem 2rem'
         }
-      })}>
+      })}
+    >
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
-          gap: '1.5rem',
+          gap: '1.5rem'
         }}
       >
         <ScoreProgress
@@ -90,7 +93,7 @@ export function DailyAssessmentBottomSection({
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
-          gap: '1.5rem',
+          gap: '1.5rem'
         }}
       >
         <ScoreProgress

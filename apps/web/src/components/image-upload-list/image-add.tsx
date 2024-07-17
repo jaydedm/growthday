@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles';
 import { ChangeEvent, useRef } from 'react';
 
 const StyledInput = styled('input')({
-  display: 'none',
+  display: 'none'
 });
 
 export type ImageAddProps = {
@@ -44,7 +44,7 @@ export function ImageAdd({ onAdd }: ImageAddProps) {
             borderRadius: 1,
             borderColor: 'divider',
             width: '100%',
-            height: 60,
+            height: 60
           }}
         >
           <AddPhotoAlternateOutlined

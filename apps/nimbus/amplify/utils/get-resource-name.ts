@@ -1,4 +1,4 @@
-import { getCdkContext } from "./get-cdk-context";
+import { getCdkContext } from './get-cdk-context';
 
 export function getResourceName(resourceName: string) {
   const context = getCdkContext();
@@ -8,10 +8,10 @@ export function getResourceName(resourceName: string) {
 export function getSearchResourceName(
   table: string,
   input: string,
-  length = 32,
+  length = 32
 ) {
   const context = getCdkContext();
   return [table.toLowerCase(), context.name, ...(input ? [input] : [])]
-    .join("-")
+    .join('-')
     .slice(0, length);
 }

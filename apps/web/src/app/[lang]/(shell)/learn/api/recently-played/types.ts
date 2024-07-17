@@ -9,7 +9,7 @@ export const recentlyPlayedSelectionSet = [
   'children.*',
   'entityType',
   'entityId',
-  'images.*',
+  'images.*'
 ] as const;
 
 export type RecentlyPlayedItem = OverridePathToArray<

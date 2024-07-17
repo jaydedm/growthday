@@ -16,44 +16,44 @@ const baseThemeOptions: ThemeOptions = {
   palette: {
     primary: {
       main: '#0077F7',
-      contrastText: '#fff',
+      contrastText: '#fff'
     },
     secondary: {
       main: '#FF770E',
-      contrastText: '#fff',
+      contrastText: '#fff'
     },
     success: {
       main: '#40C85E',
-      contrastText: '#fff',
+      contrastText: '#fff'
     },
     error: {
       main: '#E63E46',
-      contrastText: '#fff',
+      contrastText: '#fff'
     },
     warning: {
       main: '#FAA700',
-      contrastText: '#fff',
-    },
+      contrastText: '#fff'
+    }
   },
   shadows,
   shape: {
-    borderRadius: 6,
+    borderRadius: 6
   },
   typography: {
     fontFamily: 'inherit',
     button: {
-      textTransform: 'none',
-    },
+      textTransform: 'none'
+    }
   },
   components: {
     MuiButton: {
       defaultProps: {
-        variant: 'contained',
+        variant: 'contained'
       },
       styleOverrides: {
         root: {
-          borderRadius: 24,
-        },
+          borderRadius: 24
+        }
       },
       variants: [
         {
@@ -61,91 +61,95 @@ const baseThemeOptions: ThemeOptions = {
           style: ({ theme }) => ({
             height: '44px',
             borderRadius: '6px',
-            backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#FFF',
+            backgroundColor:
+              theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#FFF',
             color: 'text.primary',
             fontSize: '14px',
             '&:hover': {
-              backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.grey[300],
+              backgroundColor:
+                theme.palette.mode === 'dark'
+                  ? theme.palette.grey[800]
+                  : theme.palette.grey[300],
               color: theme.palette.mode === 'dark' ? '#FFF' : 'text.primary'
             },
             '&.Mui-selected': {
               backgroundColor: theme.palette.mode === 'dark' ? '#FFF' : '#000',
               color: theme.palette.mode === 'dark' ? '#000' : '#FFF'
             }
-          }),
-        },
+          })
+        }
       ]
     },
     MuiButtonBase: {
       defaultProps: {
-        LinkComponent: LinkBehaviour,
+        LinkComponent: LinkBehaviour
       },
       styleOverrides: {
         root: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiCardActionArea: {
       defaultProps: {
         disableRipple: true,
-        LinkComponent: LinkBehaviour,
+        LinkComponent: LinkBehaviour
       },
       styleOverrides: {
         root: {
-          cursor: 'pointer',
-        },
-      },
+          cursor: 'pointer'
+        }
+      }
     },
     MuiInputBase: {
       styleOverrides: {
         root: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiLink: {
       defaultProps: {
         component: LinkBehaviour,
         fontWeight: 500,
         underline: 'hover',
-        color: 'primary',
+        color: 'primary'
       },
       styleOverrides: {
         root: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiListItemIcon: {
       styleOverrides: {
         root: {
-          minWidth: 40,
-        },
-      },
+          minWidth: 40
+        }
+      }
     },
     MuiLoadingButton: {
       defaultProps: {
-        variant: 'contained',
+        variant: 'contained'
       },
       styleOverrides: {
         root: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiStack: {
       defaultProps: {
         direction: 'row',
-        spacing: 1,
-      },
+        spacing: 1
+      }
     },
     MuiSvgIcon: {
       styleOverrides: {
         root: {
-          verticalAlign: 'middle',
-        },
-      },
+          verticalAlign: 'middle'
+        }
+      }
     },
     // MuiOutlinedInput: {
     //   styleOverrides: {
@@ -157,25 +161,25 @@ const baseThemeOptions: ThemeOptions = {
     MuiTreeItem: {
       styleOverrides: {
         label: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiTreeItem2: {
       styleOverrides: {
         label: {
-          fontFamily: 'inherit',
-        },
-      },
+          fontFamily: 'inherit'
+        }
+      }
     },
     MuiTypography: {
       styleOverrides: {
         root: {
-          fontFamily: 'inherit',
-        },
-      },
-    },
-  },
+          fontFamily: 'inherit'
+        }
+      }
+    }
+  }
 };
 
 export const theme = extendTheme({
@@ -185,12 +189,12 @@ export const theme = extendTheme({
       {
         palette: {
           background: {
-            default: '#F5F5F7',
-          },
-        },
+            default: '#F5F5F7'
+          }
+        }
       },
       { clone: true }
     ),
-    dark: deepmerge(baseThemeOptions, {}, { clone: true }),
-  },
+    dark: deepmerge(baseThemeOptions, {}, { clone: true })
+  }
 });

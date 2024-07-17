@@ -16,7 +16,7 @@ const InitializedMDXEditor = dynamic(
           <Loading fill />
         </Box>
       );
-    },
+    }
   }
 );
 

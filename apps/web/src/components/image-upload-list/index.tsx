@@ -27,19 +27,19 @@ export function ImageUploadList({
   access,
   value,
   onChange,
-  skipDelete,
+  skipDelete
 }: ImageUploadListProps) {
   const {
     value: isLightBoxOpen,
     setTrue: openLightbox,
-    setFalse: closeLightBox,
+    setFalse: closeLightBox
   } = useBoolean();
   const [imageIndex, setImageIndex] = useState(0);
   const [imageFiles, setImageFiles] = useState<ImageFile[]>([]);
   const cols = useResponsiveValues({
     mobile: 3,
     tablet: 6,
-    desktop: 10,
+    desktop: 10
   });
 
   const handleAddImageFile = (newImages: ImageFile[]) => {
@@ -56,7 +56,7 @@ export function ImageUploadList({
     handleRemoveImageFile(imageId);
     onChange?.((existingUploadedImages) => [
       ...existingUploadedImages,
-      uploadedImage,
+      uploadedImage
     ]);
   };
 

@@ -26,7 +26,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
       await updateNote({
         ...note,
         content,
-        owner: note.owner!,
+        owner: note.owner!
       });
     } catch (e) {
       console.log('update error: ', e);
@@ -37,7 +37,6 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
 
   return (
     <Box sx={{ p: 2 }}>
-
       <NoteHeader note={note} />
 
       {selected ? (
@@ -60,7 +59,6 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
           </Markdown>
         </Box>
       )}
-
     </Box>
   );
 }

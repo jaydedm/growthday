@@ -1,4 +1,4 @@
-import { a } from "@aws-amplify/backend";
+import { a } from '@aws-amplify/backend';
 
 export const lifescoreSchema = {
   DailyLifescore: a
@@ -18,10 +18,10 @@ export const lifescoreSchema = {
       owner: a
         .string()
         .authorization((allow) => [
-          allow.owner().to(["create", "read", "delete"]),
-        ]),
+          allow.owner().to(['create', 'read', 'delete'])
+        ])
     })
-    .secondaryIndexes((index) => [index("owner").sortKeys(["createdAt"])])
+    .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])])
     .authorization((allow) => [allow.owner()]),
 
   MonthlyLifescore: a
@@ -41,9 +41,9 @@ export const lifescoreSchema = {
       owner: a
         .string()
         .authorization((allow) => [
-          allow.owner().to(["create", "read", "delete"]),
-        ]),
+          allow.owner().to(['create', 'read', 'delete'])
+        ])
     })
-    .secondaryIndexes((index) => [index("owner").sortKeys(["createdAt"])])
-    .authorization((allow) => [allow.owner()]),
+    .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])])
+    .authorization((allow) => [allow.owner()])
 };

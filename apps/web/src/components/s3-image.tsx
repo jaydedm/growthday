@@ -4,7 +4,7 @@ import {
   DetailedHTMLProps,
   ForwardedRef,
   forwardRef,
-  ImgHTMLAttributes,
+  ImgHTMLAttributes
 } from 'react';
 
 export type S3ImageProps = DetailedHTMLProps<
@@ -16,7 +16,7 @@ export type S3ImageProps = DetailedHTMLProps<
 
 const StyledImage = styled('img')(({ theme }) => ({
   display: 'block',
-  width: '100%',
+  width: '100%'
 }));
 
 function S3ImageInternal(

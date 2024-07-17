@@ -1,4 +1,4 @@
-import { util } from "@aws-appsync/utils";
+import { util } from '@aws-appsync/utils';
 
 function getSearchParams(ctx) {
   const { query, size, fields, sortDirections, from, sortFields, journalType } =
@@ -10,9 +10,9 @@ function getSearchParams(ctx) {
         {
           multi_match: {
             query,
-            fields: fields?.length ? fields : ["responses"],
-          },
-        },
+            fields: fields?.length ? fields : ['responses']
+          }
+        }
       ];
     }
 
@@ -25,9 +25,9 @@ function getSearchParams(ctx) {
       terms: {
         owner: [
           ctx.identity.sub,
-          `${ctx.identity.sub}::${ctx.identity.username}`,
-        ],
-      },
+          `${ctx.identity.sub}::${ctx.identity.username}`
+        ]
+      }
     });
     if (journalType) {
       filter.push({ terms: { journalType } });
@@ -41,18 +41,18 @@ function getSearchParams(ctx) {
     query: {
       bool: {
         must: getQuery(),
-        filter: getFilter(),
-      },
+        filter: getFilter()
+      }
     },
     ...(sortFields?.length
       ? {
           sort: sortFields.map((sortField, index) => ({
             [sortField]: {
-              order: sortDirections?.[index] || "ASC",
-            },
-          })),
+              order: sortDirections?.[index] || 'ASC'
+            }
+          }))
         }
-      : {}),
+      : {})
   };
 }
 
@@ -63,14 +63,14 @@ export function request(ctx) {
   const body = getSearchParams(ctx);
 
   return {
-    method: "POST",
-    resourcePath: "/journal/_search",
+    method: 'POST',
+    resourcePath: '/journal/_search',
     params: {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json'
       },
-      body,
-    },
+      body
+    }
   };
 }
 
@@ -82,6 +82,6 @@ export function response(ctx) {
     const body = JSON.parse(ctx.result.body);
     return body.hits.hits.map((hit) => hit._source);
   } else {
-    return util.appendError(ctx.result.body, "ctx.result.statusCode");
+    return util.appendError(ctx.result.body, 'ctx.result.statusCode');
   }
 }

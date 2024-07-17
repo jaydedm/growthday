@@ -28,16 +28,16 @@ export function ChecklistList(): JSX.Element {
       and: [
         {
           date: {
-            eq: selectedDate.toISOString(),
-          },
+            eq: selectedDate.toISOString()
+          }
         },
         {
           owner: {
-            eq: authStore.get.userId(),
-          },
-        },
-      ],
-    },
+            eq: authStore.get.userId()
+          }
+        }
+      ]
+    }
   });
 
   // Map over the fetched todos to create TodoListItem components
@@ -85,7 +85,7 @@ export function ChecklistList(): JSX.Element {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'todo-add-new-button',
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               setNewTodoCount((prev) => prev + 1);
             }}

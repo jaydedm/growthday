@@ -31,7 +31,7 @@ export default function LifescoreHistoryGraph({
   chartContainerStyles = () => ({}),
   chartStyles = () => ({}),
   HistoryGraphHeader,
-  HistoryGraphFooter,
+  HistoryGraphFooter
 }: HistoryGraphProps) {
   const theme = useTheme();
 
@@ -49,7 +49,9 @@ export default function LifescoreHistoryGraph({
     const metricKey = lifescoreMetric + 'Score';
     const metricValue = lifescore[metricKey as keyof Lifescore] as number;
     const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
-    const normalizedMetric = Math.ceil((metricValue / normalisationQuotient) * 100);
+    const normalizedMetric = Math.ceil(
+      (metricValue / normalisationQuotient) * 100
+    );
 
     return normalizedMetric;
   };
@@ -60,7 +62,7 @@ export default function LifescoreHistoryGraph({
   ) =>
     lifescores.map((lifescore) => ({
       x: dayjs(lifescore.createdAt).startOf('day').toDate(),
-      y: getLifescoreMetric(lifescore, lifescoreMetric),
+      y: getLifescoreMetric(lifescore, lifescoreMetric)
     }));
 
   const lifescoreXYCoordinates = useMemo(
@@ -74,7 +76,7 @@ export default function LifescoreHistoryGraph({
       sx={(theme) => ({
         background: theme.palette.background.paper,
         padding: '2rem',
-        ...containerStyles(theme),
+        ...containerStyles(theme)
       })}
     >
       <Box
@@ -82,7 +84,7 @@ export default function LifescoreHistoryGraph({
           height: '400px',
           position: 'relative',
           borderRadius: '10px',
-          ...chartContainerStyles(theme),
+          ...chartContainerStyles(theme)
         }}
       >
         {!!HistoryGraphHeader && <>{HistoryGraphHeader}</>}
@@ -99,35 +101,35 @@ export default function LifescoreHistoryGraph({
               tickInterval: lifescoreXYCoordinates.map(
                 (lifescore) => lifescore.x
               ),
-              valueFormatter: (date: Date) => date.toDateString().slice(4, 10),
-            },
+              valueFormatter: (date: Date) => date.toDateString().slice(4, 10)
+            }
           ]}
           series={[
             {
               dataKey: 'y',
               color: theme.palette.primary.main,
               area: true,
-              valueFormatter: (value) => value + '%',
-            },
+              valueFormatter: (value) => value + '%'
+            }
           ]}
           grid={{ horizontal: true }}
           sx={(theme) => ({
             position: 'absolute',
             top: '2rem',
             '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
-            {
-              stroke: 'none',
-            },
+              {
+                stroke: 'none'
+              },
             '.MuiChartsAxis-directionX line': {
-              stroke: theme.palette.text.disabled,
+              stroke: theme.palette.text.disabled
             },
             tspan: {
-              fill: theme.palette.text.disabled,
+              fill: theme.palette.text.disabled
             },
             '.MuiAreaElement-root': {
-              fill: 'url(#lifescore-history-graph-gradient)',
+              fill: 'url(#lifescore-history-graph-gradient)'
             },
-            ...chartStyles(theme),
+            ...chartStyles(theme)
           })}
         >
           <defs>
@@ -141,13 +143,13 @@ export default function LifescoreHistoryGraph({
               <stop
                 offset="0%"
                 style={{
-                  stopColor: theme.palette.primary.light,
+                  stopColor: theme.palette.primary.light
                 }}
               />
               <stop
                 offset="100%"
                 style={{
-                  stopColor: theme.palette.primary.contrastText,
+                  stopColor: theme.palette.primary.contrastText
                 }}
               />
             </linearGradient>

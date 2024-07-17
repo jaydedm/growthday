@@ -43,7 +43,7 @@ function validationSchemaResolver(i18n: I18n) {
       .matches(
         /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
         i18n.t('validations.invalid-password')
-      ),
+      )
   });
   return yupResolver(schema);
 }
@@ -55,16 +55,16 @@ export function SignInForm() {
   const formContext = useForm<SignInFormInput>({
     defaultValues: {
       email: '',
-      password: '',
+      password: ''
     },
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
 
   const handleSignIn = async (data: SignInFormInput) => {
     try {
       analytics.track('Click', {
         element_id: 'sign-in-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       snackbarStore.set.close();
 
@@ -88,7 +88,7 @@ export function SignInForm() {
       snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'google-sign-in-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await signIn('google');
     } catch (e) {
@@ -102,7 +102,7 @@ export function SignInForm() {
       snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'facebook-sign-in-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await signIn('facebook');
     } catch (e) {
@@ -132,7 +132,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
               }}
             >
@@ -156,7 +156,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -170,7 +170,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -182,7 +182,7 @@ export function SignInForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-button',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
               }}
               sx={{ alignSelf: 'flex-start' }}
@@ -235,7 +235,7 @@ export function SignInForm() {
               }
               sx={{
                 borderColor: 'action.disabled',
-                color: 'text.primary',
+                color: 'text.primary'
               }}
               onClick={handleSignInWithGoogle}
               aria-label={i18n.t('sign-in.google-sign-in-button')}
@@ -263,7 +263,7 @@ export function SignInForm() {
               }
               sx={{
                 borderColor: 'action.disabled',
-                color: 'text.primary',
+                color: 'text.primary'
               }}
               onClick={handleSignInWithFacebook}
               aria-label={i18n.t('sign-in.facebook-sign-in-button')}

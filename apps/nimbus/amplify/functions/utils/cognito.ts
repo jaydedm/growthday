@@ -7,7 +7,7 @@ import {
   UserType,
   AdminUpdateUserAttributesCommand,
   AttributeType
-} from "@aws-sdk/client-cognito-identity-provider";
+} from '@aws-sdk/client-cognito-identity-provider';
 
 const cognitoIdentityProviderClient = new CognitoIdentityProviderClient();
 
@@ -51,7 +51,7 @@ export async function createUser(
 
   const adminCreateUserCommand = new AdminCreateUserCommand({
     UserPoolId: userPoolId,
-    MessageAction: "SUPPRESS", // don't send email to the user
+    MessageAction: 'SUPPRESS', // don't send email to the user
     Username: email,
     UserAttributes: userAttributes
   });
@@ -76,12 +76,12 @@ export async function linkSocialAccount({
   const linkProviderForUserCommand = new AdminLinkProviderForUserCommand({
     UserPoolId: userPoolId,
     DestinationUser: {
-      ProviderName: "Cognito", // Cognito is the default provider
+      ProviderName: 'Cognito', // Cognito is the default provider
       ProviderAttributeValue: cognitoUsername // this is the username of the user
     },
     SourceUser: {
       ProviderName: providerName, // Google or Facebook (first letter capitalized)
-      ProviderAttributeName: "Cognito_Subject", // Cognito_Subject is the default attribute name
+      ProviderAttributeName: 'Cognito_Subject', // Cognito_Subject is the default attribute name
       ProviderAttributeValue: providerUserId // this is the value of the provider
     }
   });
@@ -98,7 +98,7 @@ export async function findUserByEmail({
 }): Promise<UserType | undefined> {
   const listUsersCommand = new ListUsersCommand({
     UserPoolId: userPoolId,
-    AttributesToGet: ["email"],
+    AttributesToGet: ['email'],
     Filter: `email = "${email}"`,
     Limit: 1
   });

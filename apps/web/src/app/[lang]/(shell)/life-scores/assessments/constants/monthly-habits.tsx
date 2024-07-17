@@ -11,7 +11,7 @@ import {
   OrangeMentalAndEmotionalIcon,
   OrangeMissionIcon,
   OrangePartnerAndLoveIcon,
-  OrangeSpiritIcon,
+  OrangeSpiritIcon
 } from '../../icons';
 import { Trans } from '@lingui/macro';
 import { DailyHabitPrompt, DailyOrMonthlyHabit } from './daily-habits';
@@ -20,9 +20,7 @@ import { monthlyLifescoreLabels } from './labels';
 export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
   [MonthlyScoreName.health]: {
     Icon: <OrangeHealthIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.health]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.health],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -36,13 +34,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.mentalAndEmotional]: {
     Icon: <OrangeMentalAndEmotionalIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.mentalAndEmotional]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.mentalAndEmotional],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -55,13 +51,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.partnerAndLove]: {
     Icon: <OrangePartnerAndLoveIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.partnerAndLove]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.partnerAndLove],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -73,13 +67,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.family]: {
     Icon: <OrangeFamilyIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.family]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.family],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -92,13 +84,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.friends]: {
     Icon: <OrangeFriendsIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.friends]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.friends],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -110,13 +100,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.mission]: {
     Icon: <OrangeMissionIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.mission]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.mission],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -129,13 +117,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.experiences]: {
     Icon: <OrangeExperiencesIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.experiences]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.experiences],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -147,13 +133,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.spirit]: {
     Icon: <OrangeSpiritIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.spirit]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.spirit],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -164,13 +148,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.finances]: {
     Icon: <OrangeFinancesIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.finances]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.finances],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -182,13 +164,11 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [MonthlyScoreName.learning]: {
     Icon: <OrangeLearningIcon />,
-    Label: (
-      monthlyLifescoreLabels[MonthlyScoreName.learning]
-    ),
+    Label: monthlyLifescoreLabels[MonthlyScoreName.learning],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -200,6 +180,6 @@ export const monthlyHabits: Record<MonthlyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
-  },
+    )
+  }
 };

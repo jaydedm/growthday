@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useEffect, useRef, LegacyRef } from 'react';
 import { NoteEditor } from '../../notes/components/note-editor';
@@ -19,42 +19,40 @@ export default function MediaNote() {
   const isCourse = Array.isArray(slug);
   const editorRef = useRef<MDXEditorMethods>();
 
-  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables = {
-    entityId: isCourse ? slug[1] : slug
-  };
+  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables =
+    {
+      entityId: isCourse ? slug[1] : slug
+    };
   const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
- 
+
   const { data: notes } = useListNotes(listNotesVariables);
   const note = notes ? notes[0] : null;
 
   const { mutateAsync: createNote } = useCreateNote(listNotesQueryKey);
   const { mutateAsync: updateNote } = useUpdateNote(listNotesQueryKey);
 
-  const handleChange = useDebounceCallback(
-    async (newValue: string) => {
-      if (note) {
-        await updateNote({
-          ...note,
-          content: newValue
-        } as any);
-        return;
-      }
-
-      if (!note && newValue.length > 0) {
-        await createNote({
-          entityId: isCourse ? slug[1] : slug,
-          entityType: isCourse ? EntityType.COURSE_LESSON : EntityType.REPLAY,
-          entityPosition: 0,
-          content: newValue,
-          pinned: false
-        });
-        return;
-      }
-
+  const handleChange = useDebounceCallback(async (newValue: string) => {
+    if (note) {
+      await updateNote({
+        ...note,
+        content: newValue
+      } as any);
       return;
-    },
-    1000
-  );
+    }
+
+    if (!note && newValue.length > 0) {
+      await createNote({
+        entityId: isCourse ? slug[1] : slug,
+        entityType: isCourse ? EntityType.COURSE_LESSON : EntityType.REPLAY,
+        entityPosition: 0,
+        content: newValue,
+        pinned: false
+      });
+      return;
+    }
+
+    return;
+  }, 1000);
 
   useEffect(() => {
     if (editorRef.current) {
@@ -75,5 +73,5 @@ export default function MediaNote() {
         onChange={handleChange}
       />
     </>
-  )
+  );
 }

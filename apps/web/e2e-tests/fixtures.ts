@@ -26,9 +26,9 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       // can run tests at the same time without interference.
       const account = await signUp();
 
-    // save storage state
-    await page.context().storageState({ path: fileName });
-    await page.close();
+      // save storage state
+      await page.context().storageState({ path: fileName });
+      await page.close();
 
       // run tests
       await use(fileName);
@@ -36,6 +36,6 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       // delete the user
       await deleteUser();
     },
-    { scope: 'worker' },
-  ],
+    { scope: 'worker' }
+  ]
 });

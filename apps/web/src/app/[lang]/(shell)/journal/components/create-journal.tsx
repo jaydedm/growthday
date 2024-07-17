@@ -19,7 +19,7 @@ import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
 import { useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
-  journalPrompts,
+  journalPrompts
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
 import { ImageUploadList } from '@/components/image-upload-list';
@@ -40,19 +40,19 @@ export const StyledTab = styled(Tab)(
       backgroundColor: palette.primary.main,
 
       'svg > path': {
-        fill: palette.primary.contrastText,
-      },
-    },
+        fill: palette.primary.contrastText
+      }
+    }
   })
 );
 
 const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
   [`.${tabsClasses.flexContainer}`]: {
-    gap: spacing(1.5),
+    gap: spacing(1.5)
   },
   [`.${tabsClasses.indicator}`]: {
-    display: 'none',
-  },
+    display: 'none'
+  }
 }));
 
 type CreateJournalProps = {
@@ -62,7 +62,7 @@ type CreateJournalProps = {
 
 export function CreateJournal({
   hideJournalPrompts,
-  paperContainerStyles = {},
+  paperContainerStyles = {}
 }: CreateJournalProps) {
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, MDXEditorMethods | null>>({});
@@ -124,7 +124,7 @@ export function CreateJournal({
           i18n.t({
             id: 'journal.unsavedWarning',
             message:
-              'By switching your prompt, all written content will be removed. Would you like to proceed?',
+              'By switching your prompt, all written content will be removed. Would you like to proceed?'
           })
         )
       ) {
@@ -141,7 +141,7 @@ export function CreateJournal({
       journalType,
       responses,
       customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
-      images,
+      images
     });
     setImages([]);
     resetResponses(journalType);
@@ -153,7 +153,7 @@ export function CreateJournal({
     images,
     setImages,
     resetResponses,
-    i18n,
+    i18n
   ]);
 
   const handleChange = useDebounceCallback(

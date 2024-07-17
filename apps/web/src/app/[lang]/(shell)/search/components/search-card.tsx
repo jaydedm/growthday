@@ -50,7 +50,7 @@ export function SearchCard({ entity }: SearchItemProps) {
             <AspectRatio
               sx={{
                 width: direction === 'row' ? 296 : undefined,
-                flexShrink: 0,
+                flexShrink: 0
               }}
             >
               <Image

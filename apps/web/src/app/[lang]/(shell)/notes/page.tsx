@@ -3,7 +3,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
 
 const NoteList = dynamic(() => import('./components/note-list'), {
-  ssr: false,
+  ssr: false
 });
 
 export default async function NotesPage() {

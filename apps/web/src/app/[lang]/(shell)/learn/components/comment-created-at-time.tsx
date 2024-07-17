@@ -9,7 +9,7 @@ export type CreatedAtInfo = {
 };
 
 export const MediaCommentCreatedAtTime = ({
-  commentCreatedAt,
+  commentCreatedAt
 }: {
   commentCreatedAt: string;
 }) => {
@@ -29,7 +29,7 @@ export const MediaCommentCreatedAtTime = ({
       hours: 60 * 60 * 1000,
       days: 24 * 60 * 60 * 1000,
       months: 30 * 24 * 60 * 60 * 1000,
-      years: 365 * 24 * 60 * 60 * 1000,
+      years: 365 * 24 * 60 * 60 * 1000
     };
     setTimeout(() => {
       const createdAtInfo = getCreatedAtInfo(commentCreatedAt);
@@ -116,6 +116,6 @@ const getCreatedAtInfo = (createdAtDate: string) => {
 
   return {
     time,
-    timeUnit,
+    timeUnit
   } as CreatedAtInfo;
 };

@@ -5,7 +5,7 @@ test.describe('Daily Fire', () => {
   // Temporary test to play with the player
   // TODO: Remove before PR
   test.skip('should load Daily Fire and be able to interact with player', async ({
-    page,
+    page
   }) => {
     await page.goto('/');
     await page.waitForURL('/');
@@ -55,7 +55,7 @@ test.describe('Daily Fire', () => {
 
   // Test for listening to the Daily Fire
   test('should display Daily Fire prominently on the dashboard', async ({
-    page,
+    page
   }) => {
     // Verify that the Daily Fire feature is prominently displayed on the user's dashboard
     await page.goto('/');
@@ -87,14 +87,14 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should provide a new motivational audio file every day based on timezone', async ({
-    page,
+    page
   }) => {
     // Check if a new motivational audio file is available every day based on the user's timezone
     // TODO: Timezones haven't been implemented yet, daily fire does not currently match the user's timezone
   });
 
   test.skip('should play audio when play button is clicked', async ({
-    page,
+    page
   }) => {
     // Ensure the audio starts playing when the play button is clicked
     await page.goto('/');
@@ -116,7 +116,7 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should support pause, rewind 15 seconds, and fast-forward 15 seconds', async ({
-    page,
+    page
   }) => {
     // Test pause, rewind 15 seconds, and fast-forward 15 seconds functionality
     await page.goto('/');
@@ -183,14 +183,14 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should support volume control and mute functionality', async ({
-    page,
+    page
   }) => {
     // Test volume control and mute functionality
     //TODO: Volume control and mute functionality seem to be inconsistent in automation
   });
 
   test('should display progress bar with current and total time of audio', async ({
-    page,
+    page
   }) => {
     // Confirm that the progress bar correctly displays the current and total time of the audio
     await page.goto('/');
@@ -206,7 +206,7 @@ test.describe('Daily Fire', () => {
   });
 
   test('should display the title and subtitle of the Daily Fire', async ({
-    page,
+    page
   }) => {
     // Verify that the title "Your Daily Fire" and the subtitle with the name of the day's audio are clearly visible
     await page.goto('/');
@@ -230,14 +230,14 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should allow sharing the Daily Fire through various platforms', async ({
-    page,
+    page
   }) => {
     // Ensure the user can share the Daily Fire through various platforms (social media, email, etc.)
     //TODO: Share feature is not currently implemented
   });
 
   test.skip('should include appropriate link in shared content', async ({
-    page,
+    page
   }) => {
     // Verify that the shared content includes a link to the Daily Fire page for existing members or the signup page for non-members
     //TODO: Share feature is not currently implemented
@@ -246,7 +246,7 @@ test.describe('Daily Fire', () => {
   // Test for using the mini-player (web and mobile)
   // TODO: Remove flakiness by reducing the surrounding calls to navigation
   test.skip('should transition to mini-player on web when navigating away from the dashboard', async ({
-    page,
+    page
   }) => {
     // For web, ensure the Daily Fire automatically transitions to a mini-player when navigating away from the dashboard
     await page.goto('/');
@@ -275,7 +275,7 @@ test.describe('Daily Fire', () => {
 
   // TODO: Remove flakiness by reducing the surrounding calls to navigation
   test.skip('should support play/pause, volume adjustment, and close functionality in mini-player', async ({
-    page,
+    page
   }) => {
     // Test play/pause, volume adjustment, and close functionality in the mini-player
 
@@ -333,19 +333,19 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should support additional controls in mini-player on web', async ({
-    page,
+    page
   }) => {
     // For web, verify additional controls like moving the mini-player and expanding back to the full player
   });
 
   test.skip('should ensure mini-player is draggable and doesnt interfere with navigation on web', async ({
-    page,
+    page
   }) => {
     // Ensure the mini-player is draggable on the web and doesn’t interfere with website navigation
   });
 
   test.skip('should integrate mini-player seamlessly with apps UI on mobile', async ({
-    page,
+    page
   }) => {
     // On mobile, confirm that the mini-player integrates seamlessly with the app’s UI and doesn't hinder navigation
   });
@@ -356,14 +356,14 @@ test.describe('Daily Fire', () => {
   });
 
   test.skip('should moderate appropriate content in comments', async ({
-    page,
+    page
   }) => {
     // Check for moderation of appropriate content
   });
 
   // TODO: Remove flakiness as part of GD3-520
   test.skip('should support private, saved, and editable notes', async ({
-    page,
+    page
   }) => {
     await page.goto('/');
     await page.waitForURL('/');

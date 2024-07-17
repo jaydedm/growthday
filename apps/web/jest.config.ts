@@ -9,12 +9,12 @@ const esModules = [
   'lodash-es',
   'next-auth',
   '@auth/core',
-  'react-timezone-select',
+  'react-timezone-select'
 ].join('|');
 
 const createJestConfig = nextJest({
   // Provide the path to your Next.js app to load next.config.js and .env files in your test environment
-  dir: './',
+  dir: './'
 });
 
 // Add any custom config to be passed to Jest
@@ -34,14 +34,14 @@ const config: Config = {
     '@auth/core/(.*)': '<rootDir>/node_modules/@auth/core/$1',
     'next-auth/(.*)': '<rootDir>/node_modules/next-auth/$1',
     '^react-timezone-select$':
-      '<rootDir>/node_modules/react-timezone-select/dist/index.js',
+      '<rootDir>/node_modules/react-timezone-select/dist/index.js'
   },
   modulePaths: ['<rootDir>'],
   roots: ['<rootDir>'],
   setupFilesAfterEnv: ['<rootDir>/jest/jest.setup.ts'],
   testEnvironment: '<rootDir>/jest/jsdom-extended.ts',
   testMatch: ['**/?(*.)+(test).[tj]s?(x)'],
-  globalSetup: '<rootDir>/jest/jest.global-setup.ts',
+  globalSetup: '<rootDir>/jest/jest.global-setup.ts'
 };
 
 module.exports = async () => {
@@ -53,14 +53,14 @@ module.exports = async () => {
       '^.+\\.(gql|graphql)$': '@graphql-tools/jest-transform',
       '^.+\\.(js|jsx|ts|tsx|mjs)$': [
         'babel-jest',
-        { presets: ['next/babel'], plugins: ['macros'] },
-      ],
+        { presets: ['next/babel'], plugins: ['macros'] }
+      ]
     },
     transformIgnorePatterns: [
       ...(nextJestConfig.transformIgnorePatterns ?? []).filter(
         (pattern) => !pattern.includes('node_modules')
       ),
-      `node_modules/(?!(${esModules}))`,
-    ],
+      `node_modules/(?!(${esModules}))`
+    ]
   };
 };

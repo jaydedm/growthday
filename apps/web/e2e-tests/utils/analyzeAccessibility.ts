@@ -37,14 +37,14 @@ export async function analyzeAccessibility(
         'table-duplicate-name',
         'table-fake-caption',
         'target-size',
-        'td-has-header',
+        'td-has-header'
       ])
       .analyze();
 
     // Attach the scan results to the test
     await testInfo.attach('accessibility-scan-results', {
       body: JSON.stringify(results.violations, null, 2),
-      contentType: 'application/json',
+      contentType: 'application/json'
     });
 
     expect(results.violations.length).toBeLessThanOrEqual(violationCount);

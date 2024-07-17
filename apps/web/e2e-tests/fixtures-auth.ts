@@ -60,6 +60,6 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       // delete the user
       await deleteUser();
     },
-    { scope: 'worker' },
-  ],
+    { scope: 'worker' }
+  ]
 });

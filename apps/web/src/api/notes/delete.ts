@@ -9,7 +9,7 @@ export function useDeleteNote(queryKey: QueryKey) {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  
+
   return useMutation({
     mutationFn: async (
       input: Parameters<typeof graphqlClient.models.Note.delete>[0]
@@ -21,14 +21,14 @@ export function useDeleteNote(queryKey: QueryKey) {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData<NoteItem[]>(
-        { queryKey }
-      );
+      const previousNotes = queryClient.getQueriesData<NoteItem[]>({
+        queryKey
+      });
       previousNotes.forEach(([queryKey, noteData]) => {
         if (noteData) {
           queryClient.setQueryData<NoteItem[]>(queryKey, () =>
             produce(noteData, (draft) => {
-              draft.filter(note => note.id !== input.id);
+              draft.filter((note) => note.id !== input.id);
             })
           );
         }
@@ -41,7 +41,7 @@ export function useDeleteNote(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'note.errors.delete',
-          message: 'Error deleting note. Please try again later!',
+          message: 'Error deleting note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, previousNotes]) => {
@@ -54,8 +54,8 @@ export function useDeleteNote(queryKey: QueryKey) {
       if (!deletedNote) return;
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

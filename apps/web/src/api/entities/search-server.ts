@@ -7,7 +7,7 @@ import compact from 'lodash-es/compact';
 import {
   SearchEntitiesFilterInput,
   searchEntitiesQueryKey,
-  searchEntitiesVariables,
+  searchEntitiesVariables
 } from './query-options';
 
 export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
@@ -23,7 +23,7 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
     queryFn: async ({ pageParam = 0 }) => {
       let { data, errors } = await graphqlClient.queries.searchEntities({
         ...listOptions,
-        pageStart: pageParam,
+        pageStart: pageParam
       });
 
       const suggest = data?.suggest;
@@ -32,7 +32,7 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
         const updatedResults = await graphqlClient.queries.searchEntities({
           ...listOptions,
           query: suggest,
-          pageStart: pageParam,
+          pageStart: pageParam
         });
         data = updatedResults.data;
         errors = updatedResults.errors;
@@ -48,14 +48,14 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
         total: data?.total ?? 0,
-        suggest,
+        suggest
       };
-    },
+    }
   });
 
   return {
     entities: data.pages.flatMap((page) => page.entities),
     total: data.pages?.[0]?.total ?? 0,
-    suggest: data.pages?.[0]?.suggest,
+    suggest: data.pages?.[0]?.suggest
   };
 }

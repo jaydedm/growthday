@@ -34,7 +34,7 @@ export function InfiniteLoader({
     const option = {
       root: null,
       rootMargin: '20px',
-      threshold: 0,
+      threshold: 0
     };
     const observer = new IntersectionObserver(handleObserver, option);
     if (loaderRef.current) {

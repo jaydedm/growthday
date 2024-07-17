@@ -8,7 +8,7 @@ export const getI18nServer = cache(async (locale: string) => {
   const catalog = await loadCatalog(locale);
   const i18n = setupI18n({
     locale,
-    messages: { [locale]: catalog },
+    messages: { [locale]: catalog }
   });
   if (!getI18n()) {
     setI18n(i18n);
@@ -20,7 +20,7 @@ export const getI18nServerData = (i18n: I18n): NonNullable<I18nSetupData> => {
   return {
     locale: i18n.locale,
     messages: {
-      [i18n.locale]: i18n.messages,
-    },
+      [i18n.locale]: i18n.messages
+    }
   };
 };

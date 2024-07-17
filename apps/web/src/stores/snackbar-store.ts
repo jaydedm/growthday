@@ -51,7 +51,7 @@ let timeoutId: NodeJS.Timeout | undefined;
 export const snackbarStore = createStore('snackbar')<SnackbarStore>({
   isOpen: false,
   severity: 'info',
-  message: '',
+  message: ''
 }).extendActions((set) => ({
   create(severity: SnackbarSeverity, message: ReactNode) {
     if (timeoutId) {
@@ -71,5 +71,5 @@ export const snackbarStore = createStore('snackbar')<SnackbarStore>({
         draft.message = '';
       });
     }, 300);
-  },
+  }
 }));

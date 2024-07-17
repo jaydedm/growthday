@@ -13,42 +13,42 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
       Chapters: lingui.i18n.t({ id: 'player.chapters', message: 'Chapters' }),
       'Closed-Captions Off': lingui.i18n.t({
         id: 'player.closedCaptionsOff',
-        message: 'Closed-Captions Off',
+        message: 'Closed-Captions Off'
       }),
       'Closed-Captions On': lingui.i18n.t({
         id: 'player.closedCaptionsOn',
-        message: 'Closed-Captions On',
+        message: 'Closed-Captions On'
       }),
       Connected: lingui.i18n.t({
         id: 'player.connected',
-        message: 'Connected',
+        message: 'Connected'
       }),
       Connecting: lingui.i18n.t({
         id: 'player.connecting',
-        message: 'Connecting',
+        message: 'Connecting'
       }),
       Continue: lingui.i18n.t({ id: 'player.continue', message: 'Continue' }),
       Default: lingui.i18n.t({ id: 'player.default', message: 'Default' }),
       Disconnected: lingui.i18n.t({
         id: 'player.disconnected',
-        message: 'Disconnected',
+        message: 'Disconnected'
       }),
       'Enter Fullscreen': lingui.i18n.t({
         id: 'player.enterFullscreen',
-        message: 'Enter Fullscreen',
+        message: 'Enter Fullscreen'
       }),
       'Enter PiP': lingui.i18n.t({
         id: 'player.enterPiP',
-        message: 'Enter PiP',
+        message: 'Enter PiP'
       }),
       'Exit Fullscreen': lingui.i18n.t({
         id: 'player.exitFullscreen',
-        message: 'Exit Fullscreen',
+        message: 'Exit Fullscreen'
       }),
       'Exit PiP': lingui.i18n.t({ id: 'player.exitPiP', message: 'Exit PiP' }),
       'Google Cast': lingui.i18n.t({
         id: 'player.googleCast',
-        message: 'Google Cast',
+        message: 'Google Cast'
       }),
       LIVE: lingui.i18n.t({ id: 'player.live', message: 'LIVE' }),
       Mute: lingui.i18n.t({ id: 'player.mute', message: 'Mute' }),
@@ -62,16 +62,16 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
       Seek: lingui.i18n.t({ id: 'player.seek', message: 'Seek' }),
       'Seek Backward': lingui.i18n.t({
         id: 'player.seekBackward',
-        message: 'Seek Backward',
+        message: 'Seek Backward'
       }),
       'Seek Forward': lingui.i18n.t({
         id: 'player.seekForward',
-        message: 'Seek Forward',
+        message: 'Seek Forward'
       }),
       Settings: lingui.i18n.t({ id: 'player.settings', message: 'Settings' }),
       'Skip To Live': lingui.i18n.t({
         id: 'player.skipToLive',
-        message: 'Skip To Live',
+        message: 'Skip To Live'
       }),
       Speed: lingui.i18n.t({ id: 'player.speed', message: 'Speed' }),
       Unmute: lingui.i18n.t({ id: 'player.unmute', message: 'Unmute' }),
@@ -80,7 +80,7 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
       Track: lingui.i18n.t({ id: 'player.track', message: 'Track' }),
       Fullscreen: lingui.i18n.t({
         id: 'player.fullscreen',
-        message: 'Fullscreen',
+        message: 'Fullscreen'
       }),
       Loop: lingui.i18n.t({ id: 'player.loop', message: 'Loop' }),
       Playback: lingui.i18n.t({ id: 'player.playback', message: 'Playback' }),
@@ -88,30 +88,30 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
       Download: lingui.i18n.t({ id: 'player.download', message: 'Download' }),
       Announcements: lingui.i18n.t({
         id: 'player.announcements',
-        message: 'Announcements',
+        message: 'Announcements'
       }),
       Accessibility: lingui.i18n.t({
         id: 'player.accessibility',
-        message: 'Accessibility',
+        message: 'Accessibility'
       }),
       Boost: lingui.i18n.t({ id: 'player.boost', message: 'Boost' }),
       'Caption Styles': lingui.i18n.t({
         id: 'player.captionStyles',
-        message: 'Caption Styles',
+        message: 'Caption Styles'
       }),
       'Captions look like this': lingui.i18n.t({
         id: 'player.captionsLookLikeThis',
-        message: 'Captions look like this',
+        message: 'Captions look like this'
       }),
       Disabled: lingui.i18n.t({ id: 'player.disabled', message: 'Disabled' }),
       'Display Background': lingui.i18n.t({
         id: 'player.displayBackground',
-        message: 'Display Background',
+        message: 'Display Background'
       }),
       Family: lingui.i18n.t({ id: 'player.family', message: 'Family' }),
       'Keyboard Animations': lingui.i18n.t({
         id: 'player.keyboardAnimations',
-        message: 'Keyboard Animations',
+        message: 'Keyboard Animations'
       }),
       PiP: lingui.i18n.t({ id: 'player.pip', message: 'PiP' }),
       Size: lingui.i18n.t({ id: 'player.size', message: 'Size' }),
@@ -120,8 +120,8 @@ export function usePlayerTranslations(): DefaultLayoutTranslations {
       Shadow: lingui.i18n.t({ id: 'player.shadow', message: 'Shadow' }),
       'Text Background': lingui.i18n.t({
         id: 'player.textBackground',
-        message: 'Text Background',
-      }),
+        message: 'Text Background'
+      })
     }),
     [lingui]
   );

@@ -12,7 +12,7 @@ interface GenerateMetadataProps {
 }
 
 export async function generateMetadata({
-  params,
+  params
 }: GenerateMetadataProps): Promise<Metadata> {
   const i18n = await getI18nServer(params.lang);
   const title = i18n.t('checklists.meta.title');
@@ -24,13 +24,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: [],
+      images: []
     },
     twitter: {
       title,
       description,
-      images: [],
-    },
+      images: []
+    }
   };
 }
 

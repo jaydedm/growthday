@@ -36,12 +36,12 @@ export function generateEntityMetadata(
     openGraph: {
       title,
       description,
-      images: image,
+      images: image
     },
     twitter: {
       title,
       description,
-      images: image,
-    },
+      images: image
+    }
   };
 }

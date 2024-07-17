@@ -7,7 +7,7 @@ import React from 'react';
 import { DoubleSidedArrow } from '../../icons';
 
 export function LowHighIcon({
-  sx = {},
+  sx = {}
 }: {
   sx?: Record<string, string | number>;
 }) {
@@ -17,7 +17,7 @@ export function LowHighIcon({
         display: 'flex',
         alignItems: 'center',
         gap: '1rem',
-        ...sx,
+        ...sx
       }}
     >
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>

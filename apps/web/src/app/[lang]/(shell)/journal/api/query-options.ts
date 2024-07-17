@@ -14,14 +14,14 @@ export function searchJournalsVariables({
   journalType,
   size,
   sortDirections,
-  sortFields,
+  sortFields
 }: SearchJournalsFilterInput = {}) {
   return {
     size: size || 50,
     sortFields: sortFields || ['datetime'],
     sortDirections: sortDirections || ['DESC'],
     ...(query ? { query } : {}),
-    ...(journalType?.length ? { journalType } : {}),
+    ...(journalType?.length ? { journalType } : {})
   };
 }
 
@@ -30,6 +30,6 @@ export function searchJournalsQueryKey(
 ) {
   return [
     'SearchJournals',
-    searchJournalsVariables(variablesInput),
+    searchJournalsVariables(variablesInput)
   ] as QueryKey;
 }

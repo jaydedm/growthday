@@ -2,8 +2,8 @@ import { getPathLocale } from './get-path-locale'; // Adjust the import path as 
 
 jest.mock('@/i18n/config', () => ({
   i18nConfig: {
-    locales: ['en', 'fr', 'es'],
-  },
+    locales: ['en', 'fr', 'es']
+  }
 }));
 
 describe('getPathLocale', () => {

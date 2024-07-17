@@ -59,18 +59,18 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
                   sx={{
                     flex: {
                       xs: '0 0 100%',
-                      lg: '0 0 220px',
+                      lg: '0 0 220px'
                     },
                     borderLeftColor: 'divider',
                     borderLeftStyle: 'solid',
                     pl: {
                       xs: 0,
-                      lg: 2,
+                      lg: 2
                     },
                     borderLeftWidth: {
                       xs: 0,
-                      lg: '1px',
-                    },
+                      lg: '1px'
+                    }
                   }}
                 >
                   <Typography fontWeight={600}>

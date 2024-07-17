@@ -22,14 +22,14 @@ export const playerStore = createStore('player')<PlayerStore>(
   {
     playerInstancesMap: {},
     miniPlayerEntityId: undefined,
-    miniPlayerPosition: undefined,
+    miniPlayerPosition: undefined
   },
   {
     persist: {
       enabled: true,
       partialize: (state) =>
-        ({ miniPlayerPosition: state.miniPlayerPosition }) as PlayerStore,
-    },
+        ({ miniPlayerPosition: state.miniPlayerPosition }) as PlayerStore
+    }
   }
 )
   .extendSelectors((_, get) => ({
@@ -41,7 +41,7 @@ export const playerStore = createStore('player')<PlayerStore>(
       return miniPlayerEntityId
         ? get.playerInstancesMap()[miniPlayerEntityId]
         : undefined;
-    },
+    }
   }))
   .extendActions((set, get, api) => ({
     initPlayer: (
@@ -55,7 +55,7 @@ export const playerStore = createStore('player')<PlayerStore>(
           node: createHtmlPortalNode(),
           ref: createRef<MediaPlayerInstance>(),
           props,
-          pathname,
+          pathname
         };
         api.set.playerInstancesMap(Object.assign({}, playerInstancesMap));
       } else {
@@ -73,5 +73,5 @@ export const playerStore = createStore('player')<PlayerStore>(
     reset: () => {
       set.miniPlayerEntityId(undefined);
       set.playerInstancesMap({});
-    },
+    }
   }));

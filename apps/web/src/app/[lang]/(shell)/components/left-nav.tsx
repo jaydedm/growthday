@@ -22,8 +22,8 @@ export function LeftNav() {
         position: 'fixed',
         display: {
           xs: 'none',
-          sm: 'block',
-        },
+          sm: 'block'
+        }
       }}
     >
       <LinkList />

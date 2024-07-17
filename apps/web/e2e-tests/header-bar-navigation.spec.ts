@@ -1,7 +1,6 @@
 import { test, expect } from './fixtures-auth';
 
 test.describe('Header Bar Navigation', () => {
-  
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
@@ -32,23 +31,31 @@ test.describe('Header Bar Navigation', () => {
     await expect(signOutLink).toHaveAttribute('href', '/sign-out');
   });
 
-  test('should redirect to the home page when clicking on the logo', async ({ page }) => {
+  test('should redirect to the home page when clicking on the logo', async ({
+    page
+  }) => {
     //Go to page that isn't the homepage
     await page.goto('/learn');
     await page.waitForURL('/learn');
     await page.waitForLoadState('domcontentloaded');
     // assert the logo button contains a link with the correct url, rather than navigate to the link
-    const linkElement = await page.locator('[data-testid="app-header-logo-button"]');
+    const linkElement = await page.locator(
+      '[data-testid="app-header-logo-button"]'
+    );
     // assert that the element has the exact href attribute
     await expect(linkElement).toHaveAttribute('href', '/');
   });
 
   // Test for performing a search
-  test.skip('should initiate a search when entering text and pressing enter or clicking the search icon', async ({ page }) => {
+  test.skip('should initiate a search when entering text and pressing enter or clicking the search icon', async ({
+    page
+  }) => {
     // Test the search functionality by entering text and pressing enter or clicking the search icon, then verify that it initiates a search
   });
 
-  test.skip('should display relevant search results in a timely manner', async ({ page }) => {
+  test.skip('should display relevant search results in a timely manner', async ({
+    page
+  }) => {
     // Ensure that the search results are relevant to the query and displayed in a timely manner
   });
 
@@ -61,11 +68,15 @@ test.describe('Header Bar Navigation', () => {
     // Ensure the GrowthCoin icon is present and accessible
   });
 
-  test.skip('should display current GrowthCoin balance prominently', async ({ page }) => {
+  test.skip('should display current GrowthCoin balance prominently', async ({
+    page
+  }) => {
     // Check that the current GrowthCoin balance is displayed prominently
   });
 
-  test.skip('should navigate to a detailed GrowthCoin section from the icon', async ({ page }) => {
+  test.skip('should navigate to a detailed GrowthCoin section from the icon', async ({
+    page
+  }) => {
     // Verify that users can navigate to a detailed GrowthCoin section on the Striver’s profile from this icon
   });
 
@@ -74,11 +85,15 @@ test.describe('Header Bar Navigation', () => {
     // Confirm that the referral link
   });
 
-  test.skip('should access the referral link and sign-up page when clicking the referral link area', async ({ page }) => {
+  test.skip('should access the referral link and sign-up page when clicking the referral link area', async ({
+    page
+  }) => {
     // Click on the referral link area to verify access to sign up and access to the unique referral link
   });
 
-  test.skip('should ensure the referral process is clearly explained and the link is easy to copy', async ({ page }) => {
+  test.skip('should ensure the referral process is clearly explained and the link is easy to copy', async ({
+    page
+  }) => {
     // Test the referral process to ensure it is clearly explained and the link is easy to copy
   });
 
@@ -112,16 +127,22 @@ test.describe('Header Bar Navigation', () => {
   });
 
   // Test for upgrading subscription
-  test.skip('should display "Upgrade" button for users without a top-tier subscription', async ({ page }) => {
+  test.skip('should display "Upgrade" button for users without a top-tier subscription', async ({
+    page
+  }) => {
     // Verify that the "Upgrade" button is visible only to Strivers without a top-tier subscription, and located correctly
   });
 
-  test.skip('should navigate to the subscription tier page when clicking the "Upgrade" button', async ({ page }) => {
+  test.skip('should navigate to the subscription tier page when clicking the "Upgrade" button', async ({
+    page
+  }) => {
     // Click on the "Upgrade" button and ensure it navigates to the subscription tier page where different plans are outlined clearly
   });
 
   // TODO: Remove flakiness by reducing the calls to navigation
-  test.skip('should navigate to the sign-in page when clicking the Sign-in button', async ({ page }) => {
+  test.skip('should navigate to the sign-in page when clicking the Sign-in button', async ({
+    page
+  }) => {
     // Click on the Sign-in button and verify that it navigates to the sign-in page
 
     // Signout first to ensure the Sign-in button is visible
@@ -143,12 +164,15 @@ test.describe('Header Bar Navigation', () => {
     // Ensure the Profile icon
   });
 
-  test.skip('should reveal a dropdown with options for Profile Settings and Logout when clicking on the Profile icon', async ({ page }) => {
+  test.skip('should reveal a dropdown with options for Profile Settings and Logout when clicking on the Profile icon', async ({
+    page
+  }) => {
     // Test clicking on the Profile icon to reveal a dropdown with options for Profile Settings and Logout
   });
 
-  test.skip('should navigate to Profile Settings or perform logout action efficiently', async ({ page }) => {
+  test.skip('should navigate to Profile Settings or perform logout action efficiently', async ({
+    page
+  }) => {
     // Verify that selecting these options navigates to the respective pages or performs the logout action efficiently
   });
-
 });

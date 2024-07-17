@@ -11,7 +11,7 @@ import {
   QueryClient,
   QueryKey,
   useMutation,
-  useQueryClient,
+  useQueryClient
 } from '@tanstack/react-query';
 
 const updateNoteInQueryData = (
@@ -27,11 +27,7 @@ const updateNoteInQueryData = (
           (draft) => {
             draft?.pages?.forEach((page) => {
               page.notes?.forEach((note) => {
-                if (
-                  note &&
-                  updatedNote &&
-                  note.id === updatedNote.id
-                ) {
+                if (note && updatedNote && note.id === updatedNote.id) {
                   assign(note, updatedNote);
                 }
               });
@@ -60,14 +56,10 @@ export function useUpdateNote() {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>(
-        { queryKey }
-      );
-      updateNoteInQueryData(
-        queryClient,
-        previousNotes,
-        input as NoteItem
-      );
+      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey
+      });
+      updateNoteInQueryData(queryClient, previousNotes, input as NoteItem);
       return { previousNotes };
     },
     onError: (error, updatedNote, context) => {
@@ -76,7 +68,7 @@ export function useUpdateNote() {
         'error',
         i18n.t({
           id: 'notes.errors.update',
-          message: 'Error updating note. Please try again later!',
+          message: 'Error updating note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
@@ -94,8 +86,8 @@ export function useUpdateNote() {
       );
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

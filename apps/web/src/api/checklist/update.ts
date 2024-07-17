@@ -2,7 +2,7 @@ import {
   useMutation,
   QueryKey,
   useQueryClient,
-  QueryClient,
+  QueryClient
 } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { useLingui } from '@lingui/react';
@@ -106,7 +106,7 @@ export function useUpdateChecklistItem(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'ChecklistItem.errors.update',
-          message: 'Error updating ChecklistItem. Please try again later!',
+          message: 'Error updating ChecklistItem. Please try again later!'
         })
       );
 
@@ -129,6 +129,6 @@ export function useUpdateChecklistItem(queryKey: QueryKey) {
         context.previousChecklistItems as any,
         updatedChecklistItem as unknown as RemoveNull<ChecklistItem>
       );
-    },
+    }
   });
 }

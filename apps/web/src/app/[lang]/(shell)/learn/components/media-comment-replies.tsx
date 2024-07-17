@@ -1,6 +1,6 @@
 import {
   MediaComment,
-  MediaCommentProps,
+  MediaCommentProps
 } from '@/app/[lang]/(shell)/learn/components/media-comment';
 import { useListComments } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import Box from '@mui/material/Box';
@@ -24,14 +24,14 @@ export type MediaCommentRepliesProps = Pick<MediaCommentProps, 'comment'> & {
  */
 export function MediaCommentReplies({
   comment,
-  replyCount,
+  replyCount
 }: MediaCommentRepliesProps) {
   // Keep replies query disabled by default
   const {
     data: replies,
     fetchNextPage,
     isLoading,
-    isFetchingNextPage,
+    isFetchingNextPage
   } = useListComments({ parentId: comment.id, type: CommentType.REPLY });
 
   // Listen to create, delete and update for comment replies
@@ -59,7 +59,7 @@ export function MediaCommentReplies({
               analytics.track('Click', {
                 element_id: 'show-more-replies',
                 parent_id: comment.id,
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               fetchNextPage();
             }}

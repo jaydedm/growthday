@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { setupI18n } from "@lingui/core";
-import { I18nProvider as LinguiProvider } from "@lingui/react";
-import { I18nSetupData } from "../types";
-import { PropsWithChildren } from "react";
+import { setupI18n } from '@lingui/core';
+import { I18nProvider as LinguiProvider } from '@lingui/react';
+import { I18nSetupData } from '../types';
+import { PropsWithChildren } from 'react';
 
 export function I18nProvider({
   children,

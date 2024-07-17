@@ -14,7 +14,7 @@ export default async function LearnPage() {
   const [courses, replays, recentPlayeds] = await Promise.all([
     listEntities({ entityType: EntityType.COURSE }),
     listEntities({ entityType: EntityType.REPLAY }),
-    listRecentlyPlayeds(),
+    listRecentlyPlayeds()
   ]);
 
   return (

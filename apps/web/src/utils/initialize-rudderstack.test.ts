@@ -3,8 +3,8 @@ import { initializeRudderStack } from './initialize-rudderstack';
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({
     load: jest.fn(),
-    ready: jest.fn((cb) => cb()),
-  })),
+    ready: jest.fn((cb) => cb())
+  }))
 }));
 
 describe('initializeRudderStack', () => {

@@ -10,7 +10,7 @@ import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
-  listCommentsSelectionSet,
+  listCommentsSelectionSet
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { useCallback, useEffect } from 'react';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
@@ -55,7 +55,7 @@ function useAddCommentToStore() {
       );
 
       updateSocialProof(parentId, (old) => ({
-        commentsCount: (old?.commentsCount ?? 0) + 1,
+        commentsCount: (old?.commentsCount ?? 0) + 1
       }));
     },
     [queryClient, updateSocialProof]
@@ -83,7 +83,7 @@ export function useCreateCommentMutation(
       // Perform the GraphQL mutation to create a new comment
       const response = await graphqlClient.models.Comment.create({
         ...variables,
-        createdAt: dayjs().toISOString(),
+        createdAt: dayjs().toISOString()
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -97,7 +97,7 @@ export function useCreateCommentMutation(
       // Update the store with the new comment data if the mutation succeeds
       addCommentToStore(data);
       options.onSuccess?.();
-    },
+    }
   });
 }
 
@@ -119,9 +119,9 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
       selectionSet: listCommentsSelectionSet,
       filter: {
         parentId: {
-          eq: entityId,
-        },
-      },
+          eq: entityId
+        }
+      }
     }).subscribe({
       next: (payload) => {
         const comment = payload as unknown as CommentSelectionSetResponse;
@@ -130,7 +130,7 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
 
         // Add the new comment to the store
         addCommentToStore(comment);
-      },
+      }
     });
 
     return () => {
@@ -142,6 +142,6 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
     entityId,
     graphqlClient.models.Comment,
     queryClient,
-    userId,
+    userId
   ]);
 }

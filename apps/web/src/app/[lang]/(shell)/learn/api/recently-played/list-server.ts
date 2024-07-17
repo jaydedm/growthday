@@ -5,7 +5,7 @@ import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import {
   getRecentlyPlayedQueryKey,
-  listRecentlyPlayedQueryKey,
+  listRecentlyPlayedQueryKey
 } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
@@ -23,22 +23,22 @@ export async function listRecentlyPlayeds(): Promise<RecentlyPlayedItem[]> {
       const { data, errors } =
         await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByOwnerAndLastPlayedAt(
           {
-            owner: user.sub,
+            owner: user.sub
           },
           {
             limit: 48,
             filter: {
               or: [
                 {
-                  entityType: { eq: 'COURSE' },
+                  entityType: { eq: 'COURSE' }
                 },
                 {
-                  entityType: { eq: 'REPLAY' },
-                },
-              ],
+                  entityType: { eq: 'REPLAY' }
+                }
+              ]
             },
             sortDirection: 'DESC',
-            selectionSet: recentlyPlayedSelectionSet,
+            selectionSet: recentlyPlayedSelectionSet
           }
         );
 
@@ -47,12 +47,12 @@ export async function listRecentlyPlayeds(): Promise<RecentlyPlayedItem[]> {
       }
 
       return data as unknown as RecentlyPlayedItem[];
-    },
+    }
   });
 
   result?.forEach((recentlyPlayedItem) => {
     const queryKey = getRecentlyPlayedQueryKey({
-      entityId: recentlyPlayedItem.entityId,
+      entityId: recentlyPlayedItem.entityId
     });
     queryClient.setQueryData<RecentlyPlayedItem>(queryKey, recentlyPlayedItem);
   });

@@ -1,22 +1,22 @@
-import { Schema } from "../../../data/resource";
+import { Schema } from '../../../data/resource';
 
 /**
  * Fetches vimeo media from incoming asset
  */
 
 export async function getVimeoMedia(
-  asset: Schema["getPlaybackMedia"]["args"],
-): Promise<Schema["getPlaybackMedia"]["returnType"]> {
+  asset: Schema['getPlaybackMedia']['args']
+): Promise<Schema['getPlaybackMedia']['returnType']> {
   try {
     const data = await fetch(
-      `https://player.vimeo.com/video/${asset.locator}/config`,
+      `https://player.vimeo.com/video/${asset.locator}/config`
     ).then((res) => res.json());
     const poster = data?.video?.thumbs?.base;
     let thumbPreview;
-    let src = "";
+    let src = '';
     const tracks: NonNullable<
-      Schema["getPlaybackMedia"]["returnType"]
-    >["tracks"] = [];
+      Schema['getPlaybackMedia']['returnType']
+    >['tracks'] = [];
     if (data?.request?.text_tracks) {
       data.request.text_tracks.forEach((track: any) => {
         tracks.push({
@@ -24,7 +24,7 @@ export async function getVimeoMedia(
           src: `https://player.vimeo.com${track.url}`,
           kind: track.kind,
           label: track.label,
-          ...(track.lang.startsWith("en") ? { isDefault: true } : {}),
+          ...(track.lang.startsWith('en') ? { isDefault: true } : {})
         });
       });
     }
@@ -37,7 +37,7 @@ export async function getVimeoMedia(
         duration: data.video.duration,
         frameCount: thumb.frames,
         frameWidth: thumb.frame_width,
-        frameHeight: thumb.frame_height,
+        frameHeight: thumb.frame_height
       };
     }
     const { cdns, default_cdn } = data.request?.files?.hls || {};
@@ -56,7 +56,7 @@ export async function getVimeoMedia(
       if (data.request?.files?.progressive?.length) {
         const progressive = data.request.files.progressive;
         const progressiveUrl = progressive.sort(
-          (a: any, b: any) => b.width - a.width,
+          (a: any, b: any) => b.width - a.width
         )?.[0]?.url;
         if (progressiveUrl) {
           src = progressiveUrl;
@@ -67,7 +67,7 @@ export async function getVimeoMedia(
     return { src, thumbPreview, poster, tracks };
   } catch (e) {
     return {
-      src: `vimeo/${asset.locator}`,
+      src: `vimeo/${asset.locator}`
     };
   }
 }

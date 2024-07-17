@@ -18,7 +18,7 @@ export type RestrictContentProps = {
 export function RestrictAuthenticated({
   children,
   fallback,
-  buttonText,
+  buttonText
 }: RestrictContentProps) {
   const isSignedIn = authStore.useTracked.isSignedIn();
 
@@ -28,7 +28,7 @@ export function RestrictAuthenticated({
 
   const handleClick = () => {
     jsCookie.set('redirect-url', window.location.pathname, {
-      path: '/',
+      path: '/'
     });
   };
 
@@ -41,7 +41,7 @@ export function RestrictAuthenticated({
           backgroundColor: 'action.disabled',
           zIndex: 1,
           backdropFilter: 'blur(8px)',
-          borderRadius: 'inherit',
+          borderRadius: 'inherit'
         }}
       >
         <Button

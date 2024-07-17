@@ -6,7 +6,7 @@ import { authStore } from '@/stores/auth-store';
 import { CreateCommentLikeInput } from '@/__generated__/API';
 import {
   CommentLikeSelectionSetResponse,
-  getUserCommentLikeQueryKey,
+  getUserCommentLikeQueryKey
 } from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
 import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { getSocialProofQueryKey } from '@/api/social-proof/read';
@@ -41,7 +41,7 @@ export function useCreateCommentLike() {
       }
       const response = await graphql.models.CommentLike.create({
         commentId: payload.commentId,
-        userProfileId,
+        userProfileId
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -58,10 +58,10 @@ export function useCreateCommentLike() {
 
       // Cancel any outgoing queries for comment like and comment list
       const likeQueryCancel = queryClient.cancelQueries({
-        queryKey: commentLikeQueryKey,
+        queryKey: commentLikeQueryKey
       });
       const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey,
+        queryKey: socialProofQueryKey
       });
 
       await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
@@ -81,12 +81,12 @@ export function useCreateCommentLike() {
         {
           userProfileId,
           id: `${payload.commentId}-like-id`,
-          commentId: payload.commentId,
+          commentId: payload.commentId
         }
       );
       // Optimistically update the cache for comment like count
       updateSocialProof(payload.commentId, (old) => ({
-        likesCount: (old?.likesCount ?? 0) + 1,
+        likesCount: (old?.likesCount ?? 0) + 1
       }));
 
       return { previousCommentLike, previousSocialProof };
@@ -135,9 +135,9 @@ export function useCreateCommentLike() {
         {
           userProfileId: response.userProfileId,
           id: response.id,
-          commentId: response.commentId,
+          commentId: response.commentId
         }
       );
-    },
+    }
   });
 }

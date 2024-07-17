@@ -11,8 +11,8 @@ test.describe('sign in page', () => {
     striver = {
       email: currentUser?.signInDetails?.loginId,
       password: 'Te$t1234'
-    }
-  })
+    };
+  });
 
   test('can sign in successfully', async ({ page }) => {
     await page.goto('/sign-in');
@@ -29,7 +29,7 @@ test.describe('sign in page', () => {
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
-  
+
   test('can see error message when password is missing', async ({ page }) => {
     await page.goto('/sign-in');
     await page.getByPlaceholder('Email Address').fill(striver.email);
@@ -45,5 +45,4 @@ test.describe('sign in page', () => {
     await page.getByTestId('sign-in-button').click();
     await expect(page.getByTestId('home-message')).not.toBeVisible();
   });
-
 });

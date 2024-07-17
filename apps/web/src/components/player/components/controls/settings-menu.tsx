@@ -8,7 +8,7 @@ import {
   useMediaProvider,
   useMediaState,
   usePlaybackRateOptions,
-  useVideoQualityOptions,
+  useVideoQualityOptions
 } from '@vidstack/react';
 import {
   CheckIcon,
@@ -17,12 +17,12 @@ import {
   ClosedCaptionsIcon,
   OdometerIcon,
   SettingsIcon,
-  SettingsMenuIcon,
+  SettingsMenuIcon
 } from '@vidstack/react/icons';
 import { useDefaultLayoutWord } from '@vidstack/react/player/layouts/default';
 
 export function SettingsMenu({
-  placement = 'top end',
+  placement = 'top end'
 }: {
   placement?: MenuPlacement;
 }) {
@@ -70,7 +70,7 @@ function SubmenuButton({
   label,
   hint,
   icon: Icon,
-  disabled,
+  disabled
 }: SubmenuButtonProps) {
   return (
     <Menu.Button className="vds-menu-item" disabled={disabled}>

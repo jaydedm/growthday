@@ -16,8 +16,8 @@ jest.mock(
   '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
   () => ({
     cognitoClient: {
-      send: jest.fn(),
-    },
+      send: jest.fn()
+    }
   })
 );
 
@@ -28,7 +28,7 @@ const user: User = {
   email: 'mock-user-email@mail.com',
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York',
+  zoneinfo: 'America/New_York'
 };
 
 async function renderUI() {
@@ -44,7 +44,7 @@ describe('DifferentTimezoneDetectDialog', () => {
       data: { accessToken: 'mock-user-access-token' },
       update: jest.fn((attributes: Partial<User>) => {
         authStore.set.userState({ ...user, ...attributes });
-      }),
+      })
     });
   });
 
@@ -77,7 +77,7 @@ describe('DifferentTimezoneDetectDialog', () => {
 
     expect(
       screen.queryByText('Hi Test User, We detected a different Timezone', {
-        exact: false,
+        exact: false
       })
     ).toBeNull();
   });
@@ -90,7 +90,7 @@ describe('DifferentTimezoneDetectDialog', () => {
 
     expect(
       screen.queryByText('Hi Test User, We detected a different Timezone', {
-        exact: false,
+        exact: false
       })
     ).not.toBeVisible();
     expect(localStorage.setItem).toHaveBeenLastCalledWith(
@@ -105,7 +105,7 @@ describe('DifferentTimezoneDetectDialog', () => {
 
     expect(
       screen.queryByText('Hi Test User, We detected a different Timezone', {
-        exact: false,
+        exact: false
       })
     ).not.toBeInTheDocument();
   });
@@ -128,8 +128,8 @@ describe('DifferentTimezoneDetectDialog', () => {
       expect.objectContaining({
         AccessToken: 'mock-user-access-token',
         UserAttributes: expect.arrayContaining([
-          { Name: 'zoneinfo', Value: 'Europe/London' },
-        ]),
+          { Name: 'zoneinfo', Value: 'Europe/London' }
+        ])
       })
     );
     expect(

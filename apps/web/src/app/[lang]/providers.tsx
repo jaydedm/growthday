@@ -57,7 +57,7 @@ export function Providers({
   colorMode,
   i18nSetupData,
   lang,
-  session,
+  session
 }: ProvidersProps) {
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();

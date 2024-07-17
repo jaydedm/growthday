@@ -11,7 +11,7 @@ import {
   QueryClient,
   QueryKey,
   useMutation,
-  useQueryClient,
+  useQueryClient
 } from '@tanstack/react-query';
 
 const updateJournalInQueryData = (
@@ -76,7 +76,7 @@ export function useUpdateJournal() {
         'error',
         i18n.t({
           id: 'journal.errors.update',
-          message: 'Error updating journal. Please try again later!',
+          message: 'Error updating journal. Please try again later!'
         })
       );
       context?.previousJournals.forEach(([queryKey, journalData]) => {
@@ -94,8 +94,8 @@ export function useUpdateJournal() {
       );
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

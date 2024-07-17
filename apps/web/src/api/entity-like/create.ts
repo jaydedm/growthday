@@ -4,11 +4,11 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { authStore } from '@/stores/auth-store';
 import {
   EntityLikeSelectionSetResponse,
-  getUserEntityLikeQueryKey,
+  getUserEntityLikeQueryKey
 } from '@/api/entity-like/read';
 import {
   getSocialProofQueryKey,
-  SocialProofQueryResponse,
+  SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
@@ -36,7 +36,7 @@ export function useCreateEntityLike() {
       }
       const response = await graphql.models.EntityLike.create({
         ...payload,
-        userProfileId,
+        userProfileId
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -52,10 +52,10 @@ export function useCreateEntityLike() {
 
       // Cancel any outgoing queries for entity like and social proof
       const likeQueryCancel = queryClient.cancelQueries({
-        queryKey: entityLikeQueryKey,
+        queryKey: entityLikeQueryKey
       });
       const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey,
+        queryKey: socialProofQueryKey
       });
 
       // Wait for all cancellations to settle
@@ -72,7 +72,7 @@ export function useCreateEntityLike() {
         {
           userProfileId,
           id: `${payload.entityId}-like-id`,
-          entityId: payload.entityId,
+          entityId: payload.entityId
         }
       );
 
@@ -83,7 +83,7 @@ export function useCreateEntityLike() {
         );
       // Optimistically update the cache for social proof
       updateSocialProof(payload.entityId, (old) => ({
-        likesCount: (old?.likesCount ?? 0) + 1,
+        likesCount: (old?.likesCount ?? 0) + 1
       }));
 
       return { previousEntityLike, previousSocialProof };
@@ -128,9 +128,9 @@ export function useCreateEntityLike() {
         {
           userProfileId: response.userProfileId,
           id: response.id,
-          entityId: response.entityId,
+          entityId: response.entityId
         }
       );
-    },
+    }
   });
 }

@@ -13,7 +13,7 @@ const supportTopics = [
     value: 'General Question',
     label: (
       <Trans id="feedback.support.form.generalQuestion">General Question</Trans>
-    ),
+    )
   },
   {
     value: 'Membership/billing question',
@@ -21,8 +21,8 @@ const supportTopics = [
       <Trans id="feedback.support.form.membershipQuestion">
         Membership/billing question
       </Trans>
-    ),
-  },
+    )
+  }
 ];
 
 export function SupportForm({ isLoading }: FeedbackFormProps) {
@@ -94,7 +94,7 @@ export function SupportForm({ isLoading }: FeedbackFormProps) {
               sx={{
                 transform: 'rotate(-45deg) translateX(2px)',
                 transformOrigin: 'center center',
-                fontSize: '18px!important',
+                fontSize: '18px!important'
               }}
             />
           }

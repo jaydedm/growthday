@@ -9,7 +9,7 @@ import compact from 'lodash-es/compact';
 import {
   SearchJournalsFilterInput,
   searchJournalsQueryKey,
-  searchJournalsVariables,
+  searchJournalsVariables
 } from './query-options';
 
 export async function searchJournals(
@@ -35,8 +35,8 @@ export async function searchJournals(
         query: SearchJournalsQuery,
         variables: {
           ...listOptions,
-          from: pageParam,
-        },
+          from: pageParam
+        }
       })) as GraphQLResult<{ searchJournals: JournalItem[] }>;
 
       if (errors?.length) {
@@ -45,9 +45,9 @@ export async function searchJournals(
 
       return {
         journals: compact(data.searchJournals) as JournalItem[],
-        pageParam: pageParam + listOptions.size,
+        pageParam: pageParam + listOptions.size
       };
-    },
+    }
   });
 
   return data.pages.flatMap((page) => page.journals);

@@ -3,7 +3,7 @@
 import { State } from 'country-state-city';
 import {
   AutocompleteElement,
-  AutocompleteElementProps,
+  AutocompleteElementProps
 } from 'react-hook-form-mui';
 import { getCountryInfo } from '@/utils/countries';
 import { useMemo } from 'react';
@@ -34,7 +34,7 @@ export function StateSelectElement({
       null,
       ...State.getStatesOfCountry(countryInfo?.isoCode).map(
         (state) => state.name
-      ),
+      )
     ],
     [countryInfo?.isoCode]
   );
@@ -47,9 +47,9 @@ export function StateSelectElement({
           option ||
           i18n.t({
             id: `state-select-element.no-selection`,
-            message: 'Select a state',
+            message: 'Select a state'
           }),
-        ...autocompleteProps,
+        ...autocompleteProps
       }}
       {...rest}
     />

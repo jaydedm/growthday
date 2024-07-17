@@ -3,7 +3,7 @@ import { I18n } from '@lingui/core';
 export function getAuthErrorMessage({
   i18n,
   error,
-  defaultMessage,
+  defaultMessage
 }: {
   i18n: I18n;
   error: any;

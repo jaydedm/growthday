@@ -16,7 +16,7 @@ export const listCommentsSelectionSet = [
   'owner',
   'parentId',
   'parentType',
-  'type',
+  'type'
 ] as const;
 
 export type CommentSelectionSetResponse = SelectionSet<
@@ -41,7 +41,7 @@ export type ListCommentsInput = {
 export const ListCommentsQueryKey = (input: ListCommentsInput) => [
   'comments',
   'list',
-  input,
+  input
 ];
 
 /**
@@ -64,8 +64,8 @@ export function useListComments(input: ListCommentsInput) {
         {
           type,
           parentIdCreatedAt: {
-            beginsWith: { parentId, createdAt: '' },
-          },
+            beginsWith: { parentId, createdAt: '' }
+          }
         },
         {
           nextToken: pageParam,
@@ -74,7 +74,7 @@ export function useListComments(input: ListCommentsInput) {
               ? MAX_COMMENTS_PAGE_SIZE
               : MAX_COMMENT_REPLIES_PAGE_SIZE,
           selectionSet: listCommentsSelectionSet,
-          sortDirection: ModelSortDirection.DESC,
+          sortDirection: ModelSortDirection.DESC
         }
       );
 
@@ -84,7 +84,7 @@ export function useListComments(input: ListCommentsInput) {
 
       const result = {
         comments: response.data,
-        nextToken: response.nextToken,
+        nextToken: response.nextToken
       };
       return result;
     },
@@ -96,6 +96,6 @@ export function useListComments(input: ListCommentsInput) {
     },
     getNextPageParam(lastPage) {
       return lastPage.nextToken;
-    },
+    }
   });
 }

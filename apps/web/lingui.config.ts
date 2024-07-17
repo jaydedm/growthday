@@ -11,10 +11,10 @@ const linguiConfig: LinguiConfig = {
     {
       path: '<rootDir>/public/locales/{locale}',
       include: ['<rootDir>/src/'],
-      exclude: ['**/node_modules/**'],
-    },
+      exclude: ['**/node_modules/**']
+    }
   ],
-  format: formatter(),
+  format: formatter()
 };
 
 export default linguiConfig;

@@ -21,7 +21,7 @@ export default async function CoursesPage() {
             <Trans id="courses.emptyStateSubtitle">
               Browse from our popular topics and courses below
             </Trans>
-          ),
+          )
         }}
       />
     </HydrationBoundary>

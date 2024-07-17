@@ -5,10 +5,10 @@ import * as hooks from '@/stores/auth-store';
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn().mockReturnValue({
     replace: jest.fn(),
-    push: jest.fn(),
+    push: jest.fn()
   }),
   usePathname: jest.fn().mockReturnValue('/'),
-  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams()),
+  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams())
 }));
 
 describe('App Header', () => {
@@ -20,9 +20,9 @@ describe('App Header', () => {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',
-            'sign-out': 'Sign Out',
-          },
-        },
+            'sign-out': 'Sign Out'
+          }
+        }
       });
     });
     const appHeader = await screen.findByTestId('app-header');
@@ -35,9 +35,9 @@ describe('App Header', () => {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',
-            'sign-out': 'Sign Out',
-          },
-        },
+            'sign-out': 'Sign Out'
+          }
+        }
       });
     });
     const signIn = await screen.findByTestId('nav-sign-in');
@@ -53,9 +53,9 @@ describe('App Header', () => {
         catalog: {
           'app-header': {
             'sign-in': 'Sign In',
-            'sign-out': 'Sign Out',
-          },
-        },
+            'sign-out': 'Sign Out'
+          }
+        }
       });
     });
     const signOut = await screen.findByTestId('nav-sign-out');

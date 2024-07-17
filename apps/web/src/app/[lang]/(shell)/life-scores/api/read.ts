@@ -18,9 +18,9 @@ const getDailyLifescoreData = async (graphqlClient: Client<Schema>) => {
   const res = await graphqlClient.models.DailyLifescore.list({
     limit: 10000,
     filter: {
-      createdAt: { ge: new Date(thirtyDaysAgo).toISOString() },
+      createdAt: { ge: new Date(thirtyDaysAgo).toISOString() }
     },
-    selectionSet: ['averageScorePercentage'],
+    selectionSet: ['averageScorePercentage']
   });
 
   return res.data;
@@ -35,9 +35,9 @@ const getMonthlyLifescoreData = async (graphqlClient: Client<Schema>) => {
   const res = await graphqlClient.models.MonthlyLifescore.list({
     limit: 10000,
     filter: {
-      createdAt: { ge: new Date(thirtyDaysAgo).toISOString() },
+      createdAt: { ge: new Date(thirtyDaysAgo).toISOString() }
     },
-    selectionSet: ['averageScorePercentage'],
+    selectionSet: ['averageScorePercentage']
   });
 
   return res.data;
@@ -46,9 +46,8 @@ const getMonthlyLifescoreData = async (graphqlClient: Client<Schema>) => {
 const getScoreData = async (
   graphqlClient: Client<Schema>,
   model: 'DailyLifescore' | 'MonthlyLifescore',
-  onError: (e: Error) => void,
+  onError: (e: Error) => void
 ) => {
-
   try {
     let data: Array<{ averageScorePercentage: number }> = [];
 
@@ -62,12 +61,11 @@ const getScoreData = async (
     const averageScore = Math.ceil(
       (data.reduce((acc, score) => acc + score.averageScorePercentage, 0) /
         MAX_SCORE) *
-      100
+        100
     );
 
     return { averageScore, scoreAmount: data.length };
-  }
-  catch (e) {
+  } catch (e) {
     onError(e as Error);
   }
 
@@ -79,11 +77,12 @@ export const dailyLifescoreQueryKey = ['daily-lifescores'];
 export const useDailyScoreData = () => {
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+  const onError = () =>
+    snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useQuery({
     queryKey: dailyLifescoreQueryKey,
-    queryFn: async () => getScoreData(graphqlClient, 'DailyLifescore', onError),
+    queryFn: async () => getScoreData(graphqlClient, 'DailyLifescore', onError)
   });
 };
 
@@ -92,11 +91,12 @@ export const monthlyLifescoresQueryKey = ['monthly-lifescores'];
 export const useMonthlyScoreData = () => {
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const onError = () => snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+  const onError = () =>
+    snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
 
   return useQuery({
     queryKey: monthlyLifescoresQueryKey,
-    queryFn: () => getScoreData(graphqlClient, 'MonthlyLifescore', onError),
+    queryFn: () => getScoreData(graphqlClient, 'MonthlyLifescore', onError)
   });
 };
 
@@ -124,17 +124,20 @@ export const useLifescoreHistory = (
 
       const args = {
         owner: `${userId}::${userId}`,
-        createdAt: { ge: fromDate },
+        createdAt: { ge: fromDate }
       };
       const opts = {
         limit: 1000,
         sortDirection: 'ASC' as 'ASC' | 'DESC',
-        nextToken: null,
+        nextToken: null
       };
 
-      const getLifescores = lifescoreType === 'daily' ?
-        graphqlClient.models.DailyLifescore.listDailyLifescoreByOwnerAndCreatedAt :
-        graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByOwnerAndCreatedAt;
+      const getLifescores =
+        lifescoreType === 'daily'
+          ? graphqlClient.models.DailyLifescore
+              .listDailyLifescoreByOwnerAndCreatedAt
+          : graphqlClient.models.MonthlyLifescore
+              .listMonthlyLifescoreByOwnerAndCreatedAt;
 
       let data: Lifescores = [];
       let nextToken: string | undefined | null;
@@ -143,13 +146,14 @@ export const useLifescoreHistory = (
       // Activity cards will be paginated on client.
       try {
         do {
-          const res = await (getLifescores as any)(args, { ...opts, nextToken });
+          const res = await (getLifescores as any)(args, {
+            ...opts,
+            nextToken
+          });
           data = [...data, ...(res.data as Lifescores)];
           nextToken = res.nextToken;
-        }
-        while (nextToken);
-      }
-      catch (e) {
+        } while (nextToken);
+      } catch (e) {
         snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
       }
 
@@ -164,6 +168,6 @@ export const useLifescoreHistory = (
       });
 
       return data;
-    },
+    }
   });
 };

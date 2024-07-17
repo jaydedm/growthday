@@ -18,10 +18,10 @@ export type MediaCommentAddReplyProps = {
  */
 export function MediaCommentAddReply({
   comment,
-  onCancel,
+  onCancel
 }: MediaCommentAddReplyProps) {
   const { mutate: createComment, isPending } = useCreateCommentMutation({
-    onSuccess: onCancel,
+    onSuccess: onCancel
   });
 
   return (
@@ -33,7 +33,7 @@ export function MediaCommentAddReply({
         analytics.track('Click', {
           element_id: 'reply-cancel',
           parent_id: comment.id,
-          type: 'BUTTON',
+          type: 'BUTTON'
         });
         onCancel();
       }}
@@ -41,13 +41,13 @@ export function MediaCommentAddReply({
         analytics.track('Click', {
           element_id: 'reply-submit',
           parent_id: comment.id,
-          type: 'BUTTON',
+          type: 'BUTTON'
         });
         createComment({
           content: commentReply,
           parentId: comment.id,
           type: CommentType.REPLY,
-          parentType: CommentParentType.COMMENT,
+          parentType: CommentParentType.COMMENT
         });
       }}
       onSubmitLoading={isPending}

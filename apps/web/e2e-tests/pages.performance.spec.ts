@@ -34,15 +34,18 @@ const defaultParams: Partial<PageTestParams> = {
   goalUnusedJS: 20,
   goalUnusedCSS: 15,
   signOut: false,
-  runAdditionalTest: false,
+  runAdditionalTest: false
 };
 
 // Common function to run accessibility tests
 function runAccessibilityTest(params: PageTestParams) {
-  const { description, url, accessibilityViolations, signOut, setupFunction } = { ...defaultParams, ...params };
+  const { description, url, accessibilityViolations, signOut, setupFunction } =
+    { ...defaultParams, ...params };
 
   test.describe(`${description} Accessibility`, () => {
-    test(`should comply with WCAG 2.1 AA standards`, async ({ page }, testInfo) => {
+    test(`should comply with WCAG 2.1 AA standards`, async ({
+      page
+    }, testInfo) => {
       if (signOut) {
         await test.step('Sign out if already signed in', async () => {
           await page.goto('/');
@@ -80,11 +83,13 @@ function runPerformanceTest(params: PageTestParams) {
     goalUnusedCSS,
     signOut,
     setupFunction,
-    runAdditionalTest,
+    runAdditionalTest
   } = { ...defaultParams, ...params };
 
   test.describe(`${description} Performance`, () => {
-    test(`should validate performance metrics for the ${description} page`, async ({ page }) => {
+    test(`should validate performance metrics for the ${description} page`, async ({
+      page
+    }) => {
       if (signOut) {
         await test.step('Sign out if already signed in', async () => {
           await page.goto('/');
@@ -110,7 +115,11 @@ function runPerformanceTest(params: PageTestParams) {
       });
 
       await test.step('Paint timing should be acceptable', async () => {
-        await Performance.evaluatePaintTiming(page, goalFirstPaintTiming, goalFirstContentfulPaintTiming);
+        await Performance.evaluatePaintTiming(
+          page,
+          goalFirstPaintTiming,
+          goalFirstContentfulPaintTiming
+        );
       });
 
       await test.step('Largest contentful paint should be acceptable', async () => {
@@ -145,11 +154,18 @@ async function runAdditionalPerformanceTest(page: Page) {
   // Site speed test with slow 3G network
   // Skipping for now due to slow execution time, only want to run occassionally
   test.skip('Site speed on slow 3G should be acceptable', async () => {
-    const downloadThroughput = 1100 * 1024 / 8; // 1.1 Mbps
-    const uploadThroughput = 300 * 1024 / 8; // 300 Kbps
+    const downloadThroughput = (1100 * 1024) / 8; // 1.1 Mbps
+    const uploadThroughput = (300 * 1024) / 8; // 300 Kbps
     const latency = 400; // 400ms
     const goalLoadTime = 50000; // Artificially high - Adjust the expected value based on goals
-    await Performance.simulateSlowNetwork(page, downloadThroughput, uploadThroughput, latency, '/sign-in', goalLoadTime);
+    await Performance.simulateSlowNetwork(
+      page,
+      downloadThroughput,
+      uploadThroughput,
+      latency,
+      '/sign-in',
+      goalLoadTime
+    );
   });
 }
 
@@ -164,7 +180,9 @@ async function performSearch(page: Page, query: string) {
   await searchBox.click();
   await searchBox.fill(query);
   await searchBox.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Search Results' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Search Results' })
+  ).toBeVisible();
 }
 
 // Define the test parameters for each page
@@ -172,78 +190,79 @@ const pages: PageTestParams[] = [
   {
     description: 'App Feedback',
     url: '/app-feedback',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'User Settings',
     url: '/user-settings',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Notes',
     url: '/notes',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Learn',
     url: '/learn',
     accessibilityViolations: 2,
-    loadTime: 1500,
+    loadTime: 1500
   },
   {
     description: 'Dashboard',
     url: '/dashboard',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Challenge',
     url: '/challenge',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'User Profile',
     url: '/user-profile',
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Life Score',
     url: '/life-score',
-    accessibilityViolations: 3,
+    accessibilityViolations: 3
   },
   {
     description: 'Journal',
     url: '/journal',
     accessibilityViolations: 3,
-    loadTime: 1500,
+    loadTime: 1500
   },
   {
     description: 'Checklists',
     url: '/checklists',
     accessibilityViolations: 2,
-    loadTime: 1500,
+    loadTime: 1500
   },
   {
     description: 'Sign In',
     url: '/sign-in',
     signOut: true,
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Sign Up',
     url: '/sign-up',
     signOut: true,
-    accessibilityViolations: 2,
+    accessibilityViolations: 2
   },
   {
     description: 'Search',
-    setupFunction: async (page: Page) => await performSearch(page, 'High Performance Habits'),
+    setupFunction: async (page: Page) =>
+      await performSearch(page, 'High Performance Habits'),
     accessibilityViolations: 2,
-    loadTime: 4000,
-  },
+    loadTime: 4000
+  }
 ];
 
 // Run the tests for each page
-pages.forEach(page => {
+pages.forEach((page) => {
   runAccessibilityTest(page);
   runPerformanceTest(page);
 });

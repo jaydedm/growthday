@@ -27,7 +27,7 @@ export type MediaGridLayoutProps = {
 export function MediaGridLayout({
   title,
   emptyState,
-  variables,
+  variables
 }: MediaGridLayoutProps) {
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useListEntities(variables);

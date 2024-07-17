@@ -10,7 +10,7 @@ export function AuthCarousel() {
   const [carouselCardItems] = useState<any[]>([
     'https://d175kkmsn0biey.cloudfront.net/f2a5c92e20501ed74773f26d0c7bc9dd_2e959683b1_90e753f986.webp',
     'https://d175kkmsn0biey.cloudfront.net/83a84c3aaaacba58b59ebfd028b7bae0_361745145d_97b7b28813_847658d2eb.webp',
-    'https://d175kkmsn0biey.cloudfront.net/b7029709c4f731ff577a94c9535679e7_46a19ac977_fdc0f0413c.webp',
+    'https://d175kkmsn0biey.cloudfront.net/b7029709c4f731ff577a94c9535679e7_46a19ac977_fdc0f0413c.webp'
   ]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageFading, setImageFading] = useState(false);
@@ -18,7 +18,7 @@ export function AuthCarousel() {
   const handleNext = () => {
     analytics.track('Click', {
       element_id: 'auth-carousel-next-button',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     setImageFading(true);
     setTimeout(() => {
@@ -32,7 +32,7 @@ export function AuthCarousel() {
   const handlePrev = () => {
     analytics.track('Click', {
       element_id: 'auth-carousel-prev-button',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     setImageFading(true);
     setTimeout(() => {
@@ -61,7 +61,7 @@ export function AuthCarousel() {
           display: 'flex',
           color: 'white',
           '&:hover': {
-            color: 'black',
+            color: 'black'
           },
           border: '0.5px solid white',
           backgroundColor: 'transparent',
@@ -69,7 +69,7 @@ export function AuthCarousel() {
           top: 20,
           right: 20,
           height: '44px',
-          width: '44px',
+          width: '44px'
         }}
         aria-label="add"
         onClick={handleNext}
@@ -83,7 +83,7 @@ export function AuthCarousel() {
           display: 'flex',
           color: 'white',
           '&:hover': {
-            color: 'black',
+            color: 'black'
           },
           border: '0.5px solid white',
           backgroundColor: 'transparent',
@@ -91,7 +91,7 @@ export function AuthCarousel() {
           top: 20,
           right: 77,
           height: '44px',
-          width: '44px',
+          width: '44px'
         }}
         aria-label="add"
         onClick={handlePrev}
@@ -112,7 +112,7 @@ export function AuthCarousel() {
           minHeight: '100%',
           minWidth: '100%',
           background: `url(${carouselCardItems[currentImageIndex]}) no-repeat center top`,
-          backgroundSize: 'cover',
+          backgroundSize: 'cover'
         }}
       />
     </Box>

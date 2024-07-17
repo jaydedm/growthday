@@ -25,11 +25,11 @@ const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
   height: 4,
   position: 'relative',
   [`&.${linearProgressClasses.root}`]: {
-    backgroundColor: alpha(theme.palette.common.white, 0.5),
+    backgroundColor: alpha(theme.palette.common.white, 0.5)
   },
   [`& .${linearProgressClasses.bar}`]: {
-    backgroundColor: theme.palette.common.white,
-  },
+    backgroundColor: theme.palette.common.white
+  }
 }));
 
 const StyledBox = styled(Box)(({ theme }) => ({
@@ -40,13 +40,16 @@ const StyledBox = styled(Box)(({ theme }) => ({
   height: 24,
   zIndex: 1,
   padding: theme.spacing(1.25, 1),
-  background: `linear-gradient(to bottom, transparent, ${alpha(theme.palette.common.black, 0.5)})`,
+  background: `linear-gradient(to bottom, transparent, ${alpha(
+    theme.palette.common.black,
+    0.5
+  )})`
 }));
 
 export function RecentlyPlayedCarousel({
   title,
   items,
-  path,
+  path
 }: RecentlyPlayedCarouselProps) {
   const children = useMemo(
     () =>
@@ -70,7 +73,7 @@ export function RecentlyPlayedCarousel({
                 images: item.images as any,
                 slugId,
                 rootSlugId,
-                order: index,
+                order: index
               }}
             >
               <StyledBox>
@@ -96,7 +99,7 @@ export function RecentlyPlayedCarousel({
           sx={{
             position: 'absolute',
             top: -9,
-            right: 92,
+            right: 92
           }}
           href={path}
         >

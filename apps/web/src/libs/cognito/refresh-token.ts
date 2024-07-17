@@ -2,7 +2,7 @@ import { getCognitoUser } from './get-cognito-user';
 import {
   AuthenticationDetails,
   CognitoRefreshToken,
-  CognitoUserSession,
+  CognitoUserSession
 } from 'amazon-cognito-identity-js';
 
 export async function refreshToken(input: {
@@ -12,7 +12,7 @@ export async function refreshToken(input: {
   const cognitoUser = getCognitoUser(input.email);
 
   const RefreshToken = new CognitoRefreshToken({
-    RefreshToken: input.refreshToken,
+    RefreshToken: input.refreshToken
   });
 
   return new Promise<CognitoUserSession>((resolve, reject) =>

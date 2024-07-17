@@ -23,7 +23,7 @@ export function LanguageSwitcher({
   const handleLangChange = (event: SelectChangeEvent) => {
     analytics.track('Click', {
       element_id: 'lang-select',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     changeLocale(event.target.value);
   };
@@ -57,15 +57,15 @@ export function LanguageSwitcher({
         sx={{
           fontSize: '0.7em',
           [`&, .${selectClasses.icon}`]: {
-            color: 'inherit',
+            color: 'inherit'
           },
-          ...props.sx,
+          ...props.sx
         }}
         SelectDisplayProps={{
-          "aria-label": i18n.t('language-switcher.aria.select-language')
+          'aria-label': i18n.t('language-switcher.aria.select-language')
         }}
         MenuProps={{
-          id: 'lang-select-options',
+          id: 'lang-select-options'
         }}
       >
         {i18nConfig.locales.map((locale) => (

@@ -8,7 +8,7 @@ import { pageContainerStyles, pageTitleStyles } from './styles';
 import {
   useDailyScoreData,
   useLifescoreHistory,
-  useMonthlyScoreData,
+  useMonthlyScoreData
 } from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
@@ -57,7 +57,7 @@ export function LifeScoresPageContent() {
           gap: '1rem',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          paddingTop: '2rem',
+          paddingTop: '2rem'
         }}
       >
         <LifescoreCard

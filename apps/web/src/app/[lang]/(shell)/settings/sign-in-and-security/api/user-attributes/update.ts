@@ -4,7 +4,7 @@ import { User } from '@/types';
 import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import {
   AttributeType,
-  UpdateUserAttributesCommand,
+  UpdateUserAttributesCommand
 } from '@aws-sdk/client-cognito-identity-provider';
 import { useSession } from 'next-auth/react';
 
@@ -23,14 +23,14 @@ export function useUpdateUserAttributes() {
       for (const key in input.userAttributes) {
         attributes.push({
           Name: key,
-          Value: input.userAttributes[key],
+          Value: input.userAttributes[key]
         });
       }
 
       return cognitoClient.send(
         new UpdateUserAttributesCommand({
           UserAttributes: attributes,
-          AccessToken: accessToken,
+          AccessToken: accessToken
         })
       );
     },
@@ -40,13 +40,13 @@ export function useUpdateUserAttributes() {
       { userAttributes: { email: __, address, ...attributes } }
     ) {
       const updatedSession = {
-        ...attributes,
+        ...attributes
       } as Partial<User>;
 
       if (address) {
         updatedSession['address'] = { formatted: address };
       }
       await updateSession(updatedSession);
-    },
+    }
   });
 }

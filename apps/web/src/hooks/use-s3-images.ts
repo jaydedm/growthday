@@ -10,8 +10,8 @@ export async function getS3Image(s3Key: string) {
     path: s3Key,
     options: {
       validateObjectExistence: false,
-      expiresIn: S3_IMAGE_EXPIRY,
-    },
+      expiresIn: S3_IMAGE_EXPIRY
+    }
   });
 }
 
@@ -21,7 +21,7 @@ export function useS3Images(...s3Keys: Array<string | null | undefined>) {
       queryKey: ['s3-image', s3Key],
       queryFn: () => getS3Image(s3Key!),
       enabled: !!s3Key,
-      staleTime: S3_IMAGE_EXPIRY,
-    })),
+      staleTime: S3_IMAGE_EXPIRY
+    }))
   });
 }

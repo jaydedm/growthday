@@ -1,6 +1,6 @@
 import {
   StateSelectElement,
-  StateSelectElementProps,
+  StateSelectElementProps
 } from '../../../../../../components/forms/state-select-element';
 import { useWatch } from 'react-hook-form-mui';
 import { UserInfoFormInput } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/user-info-form';
@@ -14,7 +14,7 @@ export function StateSelectFromCountry(
 ) {
   const country = useWatch<UserInfoFormInput>({
     name: 'address.country',
-    exact: true,
+    exact: true
   }) as string;
 
   return <StateSelectElement country={country} {...props} />;

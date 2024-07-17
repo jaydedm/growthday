@@ -3,7 +3,7 @@
 import {
   createArrowButton,
   createResponsiveSetting,
-  slidesToShow,
+  slidesToShow
 } from '@/components/carousel/utils';
 import { theme } from '@/utils/theme';
 import Slider, { Settings } from '@ant-design/react-slick';
@@ -20,7 +20,7 @@ const settings: Settings = {
   slidesToShow,
   swipe: true,
   nextArrow: createArrowButton('next'),
-  prevArrow: createArrowButton('prev'),
+  prevArrow: createArrowButton('prev')
 };
 
 export type CarouselProps = Settings & Partial<Record<Breakpoint, Settings>>;
@@ -33,7 +33,7 @@ export function Carousel({ xs, sm, md, lg, xl, ...props }: CarouselProps) {
       sm,
       md,
       lg,
-      xl,
+      xl
     };
     return theme.breakpoints.keys.map((key) =>
       createResponsiveSetting(key, responsiveMap[key])

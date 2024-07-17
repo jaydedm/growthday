@@ -8,7 +8,7 @@ export enum DailyScoreName {
   'movement' = 'movement',
   'mood' = 'mood',
   'sleep' = 'sleep',
-  'nutrition' = 'nutrition',
+  'nutrition' = 'nutrition'
 }
 
 export enum MonthlyScoreName {
@@ -21,5 +21,5 @@ export enum MonthlyScoreName {
   'experiences' = 'experience',
   'spirit' = 'spirit',
   'finances' = 'finance',
-  'learning' = 'learning',
+  'learning' = 'learning'
 }

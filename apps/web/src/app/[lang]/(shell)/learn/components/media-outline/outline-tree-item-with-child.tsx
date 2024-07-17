@@ -9,9 +9,9 @@ const StyledTreeItemWithChild = styled(TreeItem2)(({ theme }) => ({
     padding: theme.spacing(1, 1),
     margin: theme.spacing(1, 0),
     [`& > .${treeItemClasses.label}`]: {
-      fontWeight: 500,
-    },
-  },
+      fontWeight: 500
+    }
+  }
 }));
 
 export type OutlineTreeItemWithChildProps = TreeItem2Props & {

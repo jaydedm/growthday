@@ -3,7 +3,7 @@
 import { absoluteFill, centeredContent } from '@/utils/styles';
 import CircularProgress, {
   circularProgressClasses,
-  CircularProgressProps,
+  CircularProgressProps
 } from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -24,7 +24,7 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
       sx={{
         pointerEvents: 'none',
         ...centeredContent,
-        ...(fill ? absoluteFill : {}),
+        ...(fill ? absoluteFill : {})
       }}
     >
       <Box sx={{ position: 'relative' }}>
@@ -37,7 +37,7 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
           sx={{
             color: (theme) =>
               theme.palette.grey[theme.palette.mode === 'light' ? 400 : 800],
-            ...props.sx,
+            ...props.sx
           }}
         />
         <CircularProgress
@@ -51,9 +51,9 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
             position: 'absolute',
             left: 0,
             [`& .${circularProgressClasses.circle}`]: {
-              strokeLinecap: 'round',
+              strokeLinecap: 'round'
             },
-            ...props.sx,
+            ...props.sx
           }}
         />
       </Box>

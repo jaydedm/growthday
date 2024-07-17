@@ -1,15 +1,15 @@
-import * as cdk from "aws-cdk-lib";
-import * as apiGateway from "aws-cdk-lib/aws-apigateway";
-import { HttpMethod } from "aws-cdk-lib/aws-apigatewayv2";
-import * as iam from "aws-cdk-lib/aws-iam";
-import * as lambda from "aws-cdk-lib/aws-lambda";
-import * as nodeJsLambda from "aws-cdk-lib/aws-lambda-nodejs";
-import * as sns from "aws-cdk-lib/aws-sns";
-import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
-import * as sqs from "aws-cdk-lib/aws-sqs";
-import * as constructs from "constructs";
-import * as url from "node:url";
-import { getResourceName } from "../utils/get-resource-name";
+import * as cdk from 'aws-cdk-lib';
+import * as apiGateway from 'aws-cdk-lib/aws-apigateway';
+import { HttpMethod } from 'aws-cdk-lib/aws-apigatewayv2';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as sns from 'aws-cdk-lib/aws-sns';
+import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as constructs from 'constructs';
+import * as url from 'node:url';
+import { getResourceName } from '../utils/get-resource-name';
 
 export class StrapiDataSync extends constructs.Construct {
   readonly id: string;
@@ -42,13 +42,13 @@ export class StrapiDataSync extends constructs.Construct {
   createSqsResources(): sqs.Queue {
     // Define the SQS Dead Letter Queue
     const deadLetterQueue = new sqs.Queue(this, `${this.id}DeadLetterQueue`, {
-      queueName: this.createName("DeadLetterQueue"),
+      queueName: this.createName('DeadLetterQueue'),
       retentionPeriod: cdk.Duration.days(7)
     });
 
     // Define the SQS Queue
     return new sqs.Queue(this, `${this.id}Queue`, {
-      queueName: this.createName("Queue"),
+      queueName: this.createName('Queue'),
       visibilityTimeout: cdk.Duration.seconds(120),
       deadLetterQueue: {
         maxReceiveCount: 1,
@@ -61,7 +61,7 @@ export class StrapiDataSync extends constructs.Construct {
   createSnsTopic(): sns.Topic {
     // Define the SNS Topic
     const topic = new sns.Topic(this, `${this.id}Topic`, {
-      topicName: this.createName("Topic")
+      topicName: this.createName('Topic')
     });
 
     // Subscribe SQS to SNS
@@ -78,17 +78,17 @@ export class StrapiDataSync extends constructs.Construct {
   createApiGateway(): apiGateway.RestApi {
     // Define the API Gateway
     const api = new apiGateway.RestApi(this, `${this.id}Api`, {
-      restApiName: this.createName("Api")
+      restApiName: this.createName('Api')
     });
 
     // Add an API Key
     const apiKey = new apiGateway.ApiKey(this, `${this.id}ApiKey`, {
-      apiKeyName: this.createName("ApiKey")
+      apiKeyName: this.createName('ApiKey')
     });
 
     // Create a usage plan
     const usagePlan = new apiGateway.UsagePlan(this, `${this.id}UsagePlan`, {
-      name: this.createName("UsagePlan")
+      name: this.createName('UsagePlan')
     });
 
     // Associate usage plan with API Key
@@ -107,21 +107,21 @@ export class StrapiDataSync extends constructs.Construct {
   createSnsPublisherHandler(): lambda.IFunction {
     // Define the IAM role for sync lambda
     const role = new iam.Role(this, `${this.id}SnsPublisherHandlerRole`, {
-      assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
-      roleName: this.createName("SnsPublisherHandlerRole")
+      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+      roleName: this.createName('SnsPublisherHandlerRole')
     });
 
     // Add basic lambda execution policy statement to lambda role
     role.addManagedPolicy(
       iam.ManagedPolicy.fromAwsManagedPolicyName(
-        "service-role/AWSLambdaBasicExecutionRole"
+        'service-role/AWSLambdaBasicExecutionRole'
       )
     );
 
     role.addToPolicy(
       // Define the policy statement for sns publishing
       new iam.PolicyStatement({
-        actions: ["sns:Publish"],
+        actions: ['sns:Publish'],
         resources: [this.snsTopic.topicArn]
       })
     );
@@ -130,11 +130,11 @@ export class StrapiDataSync extends constructs.Construct {
       // Define the policy statement for parameter store
       new iam.PolicyStatement({
         actions: [
-          "ssm:GetParameterHistory",
-          "ssm:GetParametersByPath",
-          "ssm:GetParameters",
-          "ssm:GetParameter",
-          "ssm:DescribeParameters"
+          'ssm:GetParameterHistory',
+          'ssm:GetParametersByPath',
+          'ssm:GetParameters',
+          'ssm:GetParameter',
+          'ssm:DescribeParameters'
         ],
         resources: [
           `arn:aws:ssm:${this.stack.region}:${this.stack.account}:parameter/amplify/*`
@@ -148,7 +148,7 @@ export class StrapiDataSync extends constructs.Construct {
       `${this.id}SnsPublisherHandler`,
       {
         entry: url.fileURLToPath(
-          new URL("functions/sns-publisher/handler.ts", import.meta.url)
+          new URL('functions/sns-publisher/handler.ts', import.meta.url)
         ),
         environment: {
           SNS_TOPIC_ARN: this.snsTopic.topicArn
@@ -156,7 +156,7 @@ export class StrapiDataSync extends constructs.Construct {
         runtime: lambda.Runtime.NODEJS_20_X,
         timeout: cdk.Duration.seconds(120),
         role,
-        functionName: this.createName("SnsPublisherHandler")
+        functionName: this.createName('SnsPublisherHandler')
       }
     );
   }
@@ -165,34 +165,34 @@ export class StrapiDataSync extends constructs.Construct {
   setupApiGatewaySnsIntegration(): void {
     // Define an API Gateway role with permissions to publish to SNS
     const role = new iam.Role(this, `${this.id}SnsApiGatewayRole`, {
-      assumedBy: new iam.ServicePrincipal("apigateway.amazonaws.com"),
-      roleName: this.createName("ApiSns")
+      assumedBy: new iam.ServicePrincipal('apigateway.amazonaws.com'),
+      roleName: this.createName('ApiSns')
     });
     this.snsTopic.grantPublish(role);
 
     // Setup the API Gateway integration with the SNS topic
     const snsIntegration = new apiGateway.AwsIntegration({
-      service: "sns",
+      service: 'sns',
       integrationHttpMethod: HttpMethod.POST,
-      path: `/${this.snsTopic.topicArn.split(":").slice(-1)[0]}`, // Extracting the topic name from the ARN
+      path: `/${this.snsTopic.topicArn.split(':').slice(-1)[0]}`, // Extracting the topic name from the ARN
       options: {
         credentialsRole: role,
-        integrationResponses: [{ statusCode: "200" }],
+        integrationResponses: [{ statusCode: '200' }],
         requestParameters: {
-          "integration.request.header.Content-Type":
+          'integration.request.header.Content-Type':
             "'application/x-www-form-urlencoded'"
         },
         requestTemplates: {
-          "application/json": `Action=Publish&TopicArn=$util.urlEncode('${this.snsTopic.topicArn}')&Message=$util.urlEncode($input.body)`
+          'application/json': `Action=Publish&TopicArn=$util.urlEncode('${this.snsTopic.topicArn}')&Message=$util.urlEncode($input.body)`
         }
       }
     });
 
     // Add a new resource for the webhook and configure the POST method
-    const resource = this.apiGatewayApi.root.addResource("webhook");
+    const resource = this.apiGatewayApi.root.addResource('webhook');
 
-    resource.addMethod("POST", snsIntegration, {
-      methodResponses: [{ statusCode: "200" }],
+    resource.addMethod('POST', snsIntegration, {
+      methodResponses: [{ statusCode: '200' }],
       apiKeyRequired: true
     });
   }
@@ -201,11 +201,11 @@ export class StrapiDataSync extends constructs.Construct {
   setupApiGatewaySyncLambdaIntegration(): void {
     // Define the resource with a path parameter for the collection name
     const apiGatewayStrapiSyncResource =
-      this.apiGatewayApi.root.addResource("sync");
+      this.apiGatewayApi.root.addResource('sync');
 
     // Configure the POST method to trigger the Sync Lambda
     apiGatewayStrapiSyncResource.addMethod(
-      "POST",
+      'POST',
       new apiGateway.LambdaIntegration(this.snsPublisherHandler),
       {
         apiKeyRequired: true // Set to true if you require an API key for this endpoint

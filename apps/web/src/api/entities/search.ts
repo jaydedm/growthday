@@ -5,14 +5,14 @@ import compact from 'lodash-es/compact';
 import {
   searchEntitiesVariables,
   SearchEntitiesFilterInput,
-  searchEntitiesQueryKey,
+  searchEntitiesQueryKey
 } from './query-options';
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {
   InfiniteData,
   useInfiniteQuery,
-  useQueryClient,
+  useQueryClient
 } from '@tanstack/react-query';
 
 export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
@@ -42,7 +42,7 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
       let { data, errors } = await graphqlClient.queries.searchEntities({
         ...listOptions,
         query: suggest || listOptions.query,
-        pageStart: pageParam,
+        pageStart: pageParam
       });
 
       if (data?.suggest) {
@@ -50,7 +50,7 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
         const updatedResults = await graphqlClient.queries.searchEntities({
           ...listOptions,
           query: suggest,
-          pageStart: pageParam,
+          pageStart: pageParam
         });
         data = updatedResults.data;
         errors = updatedResults.errors;
@@ -66,16 +66,16 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
         ) as SearchEntityItem[],
         pageParam: pageParam + listOptions.pageSize,
         total: data?.total ?? 0,
-        suggest,
+        suggest
       };
     },
     select: (infiniteData) => ({
       entities: infiniteData.pages.flatMap((page) => page.entities),
       total: infiniteData.pages?.[0]?.total ?? 0,
-      suggest: infiniteData.pages?.[0]?.suggest,
+      suggest: infiniteData.pages?.[0]?.suggest
     }),
 
     getNextPageParam: (lastPage) =>
-      lastPage.total > lastPage.pageParam ? lastPage.pageParam : undefined,
+      lastPage.total > lastPage.pageParam ? lastPage.pageParam : undefined
   });
 }

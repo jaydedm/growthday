@@ -33,7 +33,7 @@ export type ChecklistCalendarDateProps = {
 export function ChecklistCalendarDate({
   date,
   selectedDate,
-  todos,
+  todos
 }: ChecklistCalendarDateProps): JSX.Element {
   // Get the setSelectedDate function from the calendar store
   const { setSelectedDate } = useCalendarStore();
@@ -77,15 +77,15 @@ export function ChecklistCalendarDate({
         onClick={() => {
           analytics.track('Click', {
             element_id: 'todo-calendar-date',
-            type: 'BUTTON',
+            type: 'BUTTON'
           });
           setSelectedDate(date);
         }}
         sx={{
           px: 1,
           '&:hover': {
-            cursor: 'pointer',
-          },
+            cursor: 'pointer'
+          }
         }}
       >
         <Typography sx={{ fontSize: '10px' }} align="center">
@@ -106,7 +106,7 @@ export function ChecklistCalendarDate({
                 backgroundColor: (theme) => theme.palette.secondary.main,
                 width: '5px',
                 height: '5px',
-                borderRadius: '50%',
+                borderRadius: '50%'
               }}
             />
           </Box>

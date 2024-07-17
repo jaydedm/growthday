@@ -1,17 +1,20 @@
 import { test, expect, Page } from './fixtures-auth';
 
 test.describe('Search', () => {
-  
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForURL('/');
     await page.waitForLoadState('domcontentloaded');
   });
 
-  test('should receive a message when no search results are found', async ({ page }) => {
+  test('should receive a message when no search results are found', async ({
+    page
+  }) => {
     await performSearch(page, 'Markusen');
 
-    await expect(page.locator('h5')).toContainText('We couldn\'t find results for "Markusen"');
+    await expect(page.locator('h5')).toContainText(
+      'We couldn\'t find results for "Markusen"'
+    );
     await expect(page.getByText('Search again or browse from')).toBeVisible();
   });
 
@@ -20,53 +23,106 @@ test.describe('Search', () => {
 
     await expect(page.getByLabel('Clear')).toBeVisible();
     await page.getByLabel('Clear').click();
-    await expect(page.getByPlaceholder('Search Topics or Teachers')).toBeEmpty();
+    await expect(
+      page.getByPlaceholder('Search Topics or Teachers')
+    ).toBeEmpty();
   });
 
-  test('should display search results when a search is initiated', async ({ page }) => {
+  test('should display search results when a search is initiated', async ({
+    page
+  }) => {
     await performSearch(page, 'High Performance Habits');
 
     // Sample of search results
-    await expect(page.getByRole('link', { name: 'High Performance Habits Builder High Performance Habits Builder Welcome to' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'High Performance Habits Audiobook High Performance Habits Audiobook Access the' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'High Performance Habits: Advanced Habit Training High Performance Habits:' })).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits Builder High Performance Habits Builder Welcome to'
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits Audiobook High Performance Habits Audiobook Access the'
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits: Advanced Habit Training High Performance Habits:'
+      })
+    ).toBeVisible();
   });
 
   // Currently failing in development -- GD3-617
-  test.skip("should reset search bar by navigating away from search results", async ({ page }) => {
+  test.skip('should reset search bar by navigating away from search results', async ({
+    page
+  }) => {
     await performSearch(page, 'Markusen');
-    
+
     await page.getByTestId('left-nav').getByLabel('Home').click();
-    await expect(page.getByPlaceholder('Search Topics or Teachers')).toBeEmpty();
+    await expect(
+      page.getByPlaceholder('Search Topics or Teachers')
+    ).toBeEmpty();
   });
 
-  test('should be able to perform a search and view and interact with the search results', async ({ page }) => {
+  test('should be able to perform a search and view and interact with the search results', async ({
+    page
+  }) => {
     //Search
     await performSearch(page, 'High Performance Habits');
-    
+
     //Sample of Results
-    await expect(page.getByRole('link', { name: 'High Performance Habits Builder High Performance Habits Builder Welcome to' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'High Performance Habits Audiobook High Performance Habits Audiobook Access the' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'High Performance Habits: Advanced Habit Training High Performance Habits:' })).toBeVisible();
-    
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits Builder High Performance Habits Builder Welcome to'
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits Audiobook High Performance Habits Audiobook Access the'
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'High Performance Habits: Advanced Habit Training High Performance Habits:'
+      })
+    ).toBeVisible();
+
     // Interact with a result
-    await page.getByRole('link', { name: 'High Performance Habits Builder High Performance Habits Builder Welcome to' }).getByRole('button').click();
+    await page
+      .getByRole('link', {
+        name: 'High Performance Habits Builder High Performance Habits Builder Welcome to'
+      })
+      .getByRole('button')
+      .click();
     await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('h1')).toContainText('High Performance Habits Builder');
-    await expect(page.getByRole('region', { name: 'Video Player' })).toBeVisible();
+    await expect(page.locator('h1')).toContainText(
+      'High Performance Habits Builder'
+    );
+    await expect(
+      page.getByRole('region', { name: 'Video Player' })
+    ).toBeVisible();
     await page.locator('.MuiCardContent-root').click();
-    await page.getByText('Welcome to Brendon Burchard\'s High Performance Habits Builder!Clarity Habit').click();
+    await page
+      .getByText(
+        "Welcome to Brendon Burchard's High Performance Habits Builder!Clarity Habit"
+      )
+      .click();
     await page.getByTestId('TreeViewCollapseIconIcon').click();
-    await expect(page.getByText('Welcome to Brendon Burchard\'s High Performance Habits Builder!Clarity Habit')).toBeVisible();
+    await expect(
+      page.getByText(
+        "Welcome to Brendon Burchard's High Performance Habits Builder!Clarity Habit"
+      )
+    ).toBeVisible();
     await page.getByRole('link', { name: 'Back', exact: true }).click();
   });
 });
 
 async function performSearch(page: Page, query: string) {
-    await expect(page.getByTestId('search').locator('div').first()).toBeVisible();
-    await expect(page.getByPlaceholder('Search Topics or Teachers')).toBeEmpty();
-    await page.getByPlaceholder('Search Topics or Teachers').click();
-    await page.getByPlaceholder('Search Topics or Teachers').fill(query);
-    await page.getByPlaceholder('Search Topics or Teachers').press('Enter');
-    await expect(page.getByRole('heading', { name: 'Search Results' })).toBeVisible();
+  await expect(page.getByTestId('search').locator('div').first()).toBeVisible();
+  await expect(page.getByPlaceholder('Search Topics or Teachers')).toBeEmpty();
+  await page.getByPlaceholder('Search Topics or Teachers').click();
+  await page.getByPlaceholder('Search Topics or Teachers').fill(query);
+  await page.getByPlaceholder('Search Topics or Teachers').press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Search Results' })
+  ).toBeVisible();
 }

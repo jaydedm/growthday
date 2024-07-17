@@ -32,11 +32,11 @@ function formatter(): CatalogFormatter {
           translation: catalog[key],
           obsolete: false,
           message: '',
-          origin: [],
+          origin: []
         };
       }
       return outputCatalog;
-    },
+    }
   };
 }
 

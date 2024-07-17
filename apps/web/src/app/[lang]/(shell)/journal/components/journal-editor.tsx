@@ -19,7 +19,7 @@ export function JournalEditor({
   onChange,
   readOnly,
   editorRef,
-  autoFocus,
+  autoFocus
 }: JournalEditorProps) {
   const { i18n } = useLingui();
 
@@ -33,8 +33,8 @@ export function JournalEditor({
         '.mdxeditor-content': {
           minHeight: 120,
           maxHeight: 320,
-          overflow: 'auto',
-        },
+          overflow: 'auto'
+        }
       }}
     >
       <MarkdownEditor
@@ -43,7 +43,7 @@ export function JournalEditor({
         readOnly={readOnly}
         placeholder={i18n.t({
           id: 'journal.createPlaceholder',
-          message: 'Write your thoughts...',
+          message: 'Write your thoughts...'
         })}
         markdown={value ?? ''}
         onChange={onChange}

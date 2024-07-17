@@ -20,12 +20,12 @@ export async function fetchAllChecklistItems(
   const {
     data: firstResponse,
     errors,
-    nextToken: firstNextToken,
+    nextToken: firstNextToken
   } = await graphqlClient.models.ChecklistItem.list({
     ...variables,
     // Redefine the limit and filter to avoid type issues
     limit: variables.limit as number | undefined,
-    filter: variables.filter as any,
+    filter: variables.filter as any
   });
 
   // Throw an error if there are any in the response
@@ -43,12 +43,12 @@ export async function fetchAllChecklistItems(
     const {
       data,
       errors,
-      nextToken: token,
+      nextToken: token
     }: any = await graphqlClient.models.ChecklistItem.list({
       ...variables,
       limit: variables.limit as number | undefined,
       filter: variables.filter as any,
-      nextToken,
+      nextToken
     });
 
     // Throw an error if there are any in the response
@@ -89,6 +89,6 @@ export function useListChecklistItems(
 
       // Return the fetched ChecklistItems as an array of ChecklistItem objects
       return results as ChecklistItem[];
-    },
+    }
   });
 }

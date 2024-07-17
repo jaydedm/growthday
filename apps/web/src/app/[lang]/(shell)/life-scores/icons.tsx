@@ -1,7 +1,7 @@
 import { SvgIconProps } from '@mui/material';
 import {
   DailyScoreName,
-  MonthlyScoreName,
+  MonthlyScoreName
 } from './assessments/constants/score-names';
 
 export function OrangeHourglassIcon(props: SvgIconProps) {
@@ -1299,7 +1299,7 @@ export const dailyScoreIcons: Record<string, React.ReactNode> = {
   [DailyScoreName.movement]: <MovementIcon />,
   [DailyScoreName.mood]: <MoodIcon />,
   [DailyScoreName.sleep]: <MoonIcon />,
-  [DailyScoreName.nutrition]: <AppleIcon />,
+  [DailyScoreName.nutrition]: <AppleIcon />
 };
 
 export const monthlyScoreIcons: Record<string, React.ReactNode> = {
@@ -1312,5 +1312,5 @@ export const monthlyScoreIcons: Record<string, React.ReactNode> = {
   [MonthlyScoreName.experiences]: <OrangeExperiencesIcon />,
   [MonthlyScoreName.spirit]: <OrangeSpiritIcon />,
   [MonthlyScoreName.finances]: <OrangeFinancesIcon />,
-  [MonthlyScoreName.learning]: <OrangeLearningIcon />,
+  [MonthlyScoreName.learning]: <OrangeLearningIcon />
 };

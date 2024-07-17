@@ -1,19 +1,19 @@
-import { UserType } from "@aws-sdk/client-cognito-identity-provider";
-import { PreSignUpTriggerHandler } from "aws-lambda";
+import { UserType } from '@aws-sdk/client-cognito-identity-provider';
+import { PreSignUpTriggerHandler } from 'aws-lambda';
 import {
   createUser,
   findUserByEmail,
   linkSocialAccount,
   setUserPassword
-} from "../../utils/cognito";
-import { env } from "$amplify/env/pre-sign-up";
-import { Logger } from "@aws-lambda-powertools/logger";
-import { LogLevel } from "@aws-lambda-powertools/logger/types";
-import { generatePassword } from "../../utils/generate-password";
-import { checkKeycloakUserExists } from "../../utils/keycloak";
+} from '../../utils/cognito';
+import { env } from '$amplify/env/pre-sign-up';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { generatePassword } from '../../utils/generate-password';
+import { checkKeycloakUserExists } from '../../utils/keycloak';
 
 const logger = new Logger({
-  serviceName: "PreSignUpTrigger",
+  serviceName: 'PreSignUpTrigger',
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
@@ -30,14 +30,14 @@ const logger = new Logger({
  * @returns The profile picture URL if the input is valid; otherwise, an empty string.
  */
 function getProfilePictureUrl(input: string) {
-  if (!input) return "";
+  if (!input) return '';
 
   // First, try to parse the input as a URL.
   try {
     const url = new URL(input);
     return url.href;
   } catch (error) {
-    logger.debug("Input is not a valid URL, trying as JSON", { input });
+    logger.debug('Input is not a valid URL, trying as JSON', { input });
   }
 
   // Second, try to parse the input as JSON.
@@ -47,11 +47,11 @@ function getProfilePictureUrl(input: string) {
       return json.data.url;
     }
   } catch (error) {
-    logger.debug("Failed to parse input as JSON", { input });
+    logger.debug('Failed to parse input as JSON', { input });
   }
 
-  logger.warn("Input could not be parsed as URL or JSON", { input });
-  return "";
+  logger.warn('Input could not be parsed as URL or JSON', { input });
+  return '';
 }
 
 /**
@@ -65,17 +65,17 @@ function getProfilePictureUrl(input: string) {
  * @returns Array with provider name and provider user ID
  */
 function parseProviderInfo(userName: string): [string, string] {
-  let [providerName, providerUserId] = userName.split("_");
+  let [providerName, providerUserId] = userName.split('_');
   providerName = providerName.charAt(0).toUpperCase() + providerName.slice(1);
   return [providerName, providerUserId];
 }
 
 export const handler: PreSignUpTriggerHandler = async (event) => {
-  logger.info("Handling pre-sign-up event", {
+  logger.info('Handling pre-sign-up event', {
     userName: event.userName,
     source: event.triggerSource
   });
-  logger.debug("Event", { event });
+  logger.debug('Event', { event });
 
   const { triggerSource, userPoolId, userName, request } = event;
 
@@ -84,12 +84,12 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
   } = request;
 
   switch (triggerSource) {
-    case "PreSignUp_ExternalProvider": {
+    case 'PreSignUp_ExternalProvider': {
       let userExists = false;
       try {
         userExists = (await checkKeycloakUserExists(email)).userExists;
       } catch (error: any) {
-        logger.error("Error checking Keycloak user existence", {
+        logger.error('Error checking Keycloak user existence', {
           errorMessage: error.message,
           errorStack: error.stack,
           username: event.userName
@@ -98,7 +98,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       }
 
       if (userExists) {
-        throw new Error("ACCOUNT_EXISTS_ERROR");
+        throw new Error('ACCOUNT_EXISTS_ERROR');
       }
 
       let user: UserType | undefined;
@@ -106,7 +106,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       try {
         user = await findUserByEmail({ email, userPoolId });
       } catch (error: any) {
-        logger.error("Error finding user", {
+        logger.error('Error finding user', {
           errorMessage: error.message,
           errorStack: error.stack,
           user
@@ -117,7 +117,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       const [providerName, providerUserId] = parseProviderInfo(userName);
 
       if (user) {
-        logger.info("User found, linking social account", {
+        logger.info('User found, linking social account', {
           user,
           providerName,
           providerUserId
@@ -131,11 +131,11 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
             providerUserId: providerUserId
           });
 
-          logger.info("Social account linked", {
+          logger.info('Social account linked', {
             response: linkSocialAccountResponse
           });
         } catch (error: any) {
-          logger.error("Error linking social account", {
+          logger.error('Error linking social account', {
             errorMessage: error.message,
             errorStack: error.stack,
             user,
@@ -147,7 +147,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
 
         return event;
       } else {
-        logger.info("User not found, creating new user");
+        logger.info('User not found, creating new user');
 
         let newUser: UserType | undefined;
 
@@ -163,17 +163,17 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
               name,
               email,
               picture: getProfilePictureUrl(picture),
-              email_verified: "true"
+              email_verified: 'true'
             }
           );
 
           if (!newUser) {
-            throw new Error("Failed to create user");
+            throw new Error('Failed to create user');
           }
 
-          logger.info("New user account created", { newUser });
+          logger.info('New user account created', { newUser });
         } catch (error: any) {
-          logger.error("Error creating new user", {
+          logger.error('Error creating new user', {
             errorMessage: error.message,
             errorStack: error.stack,
             email
@@ -188,11 +188,11 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
             password: generatePassword()
           });
 
-          logger.info("New password set for the account", {
+          logger.info('New password set for the account', {
             response: setUserPasswordResponse
           });
         } catch (error: any) {
-          logger.error("Error setting password for new user", {
+          logger.error('Error setting password for new user', {
             errorMessage: error.message,
             errorStack: error.stack,
             newUser
@@ -208,11 +208,11 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
             providerUserId
           });
 
-          logger.info("Social account linked", {
+          logger.info('Social account linked', {
             response: linkSocialAccountResponse
           });
         } catch (error: any) {
-          logger.error("Error linking social account for new user", {
+          logger.error('Error linking social account for new user', {
             errorMessage: error.message,
             errorStack: error.stack,
             newUser,
@@ -226,12 +226,12 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       break;
     }
 
-    case "PreSignUp_SignUp": {
+    case 'PreSignUp_SignUp': {
       let userExists = false;
       try {
         userExists = (await checkKeycloakUserExists(email)).userExists;
       } catch (error: any) {
-        logger.error("Error checking Keycloak user existence", {
+        logger.error('Error checking Keycloak user existence', {
           errorMessage: error.message,
           errorStack: error.stack,
           username: event.userName
@@ -240,7 +240,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       }
 
       if (userExists) {
-        throw new Error("ACCOUNT_EXISTS_ERROR");
+        throw new Error('ACCOUNT_EXISTS_ERROR');
       }
 
       // set the email_verified to true so that the user doesn't have to verify the email

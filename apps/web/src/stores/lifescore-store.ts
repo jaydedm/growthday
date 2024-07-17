@@ -16,14 +16,14 @@ export const lifescoresStore = createStore('lifescores')<LifescoresStore>({
   lifescoreDataIsChanging: false,
   lifescoreTypeHistoryFilter: undefined, // initially defined by query param
   lifescoreMetricHistoryFilter: 'all',
-  dayRangeHistoryFilter: 7,
+  dayRangeHistoryFilter: 7
 }).extendActions((set, get) => ({
   updateScore: (scoreName: string, scoreValue: number) => {
     const oldScores = get.scores();
 
     set.scores({
       ...oldScores,
-      [scoreName]: scoreValue,
+      [scoreName]: scoreValue
     });
   },
   resetState: () => {
@@ -35,7 +35,7 @@ export const lifescoresStore = createStore('lifescores')<LifescoresStore>({
     set.dayRangeHistoryFilter(7);
     set.lifescoreTypeHistoryFilter(lifescoreType);
   },
-  setLifescoreMetricHistoryFilter: (metricFilter: string) => set.lifescoreMetricHistoryFilter(metricFilter),
-  setDayRangeFilter: (dayRange: number) => set.dayRangeHistoryFilter(dayRange),
-
+  setLifescoreMetricHistoryFilter: (metricFilter: string) =>
+    set.lifescoreMetricHistoryFilter(metricFilter),
+  setDayRangeFilter: (dayRange: number) => set.dayRangeHistoryFilter(dayRange)
 }));

@@ -4,7 +4,7 @@ import { refreshToken } from '@/libs/cognito/refresh-token';
 import {
   jwtFields,
   sessionToToken,
-  tokenFields,
+  tokenFields
 } from '@/libs/cognito/session-to-token';
 import { User } from '@/types';
 import { JWT } from '@auth/core/jwt';
@@ -21,7 +21,7 @@ Amplify.configure(outputs, { ssr: true });
 
 const {
   APP_URL,
-  AUTH_SECRET = 'U2DqTNCnyKqU/CGB8GR5aZsptbFT5QpVhubXU0q46GA=',
+  AUTH_SECRET = 'U2DqTNCnyKqU/CGB8GR5aZsptbFT5QpVhubXU0q46GA='
 } = process.env;
 
 const clientId = outputs.auth.user_pool_client_id;
@@ -47,7 +47,7 @@ export const { handlers, auth } = NextAuth({
         clientId,
         type: 'oidc',
         client: {
-          token_endpoint_auth_method: 'none',
+          token_endpoint_auth_method: 'none'
         },
         checks: ['pkce', 'state'],
         issuer,
@@ -58,8 +58,8 @@ export const { handlers, auth } = NextAuth({
             response_type: 'code',
             client_id: clientId,
             identity_provider: name,
-            redirect_uri: `${APP_URL}/api/auth/callback/google`,
-          },
+            redirect_uri: `${APP_URL}/api/auth/callback/google`
+          }
         },
         profile(profile, tokens) {
           const user = omit(profile, ...jwtFields) as User;
@@ -70,34 +70,34 @@ export const { handlers, auth } = NextAuth({
             accessToken: tokens.access_token,
             refreshToken: tokens.refresh_token,
             idToken: tokens.id_token,
-            expiresAt: tokens.expires_at,
+            expiresAt: tokens.expires_at
           };
-        },
+        }
       };
     }),
     Credentials({
       name: 'Credentials',
       credentials: {
         email: { label: 'email', type: 'text' },
-        password: { label: 'password', type: 'password' },
+        password: { label: 'password', type: 'password' }
       },
       async authorize(credentials) {
         try {
           const session = await authenticateUser({
             email: credentials.email as string,
-            password: credentials.password as string,
+            password: credentials.password as string
           });
 
           return sessionToToken(session);
         } catch (error) {
           throw new AuthError('InvalidEmailOrPassword');
         }
-      },
-    }),
+      }
+    })
   ],
   pages: {
     signIn: '/sign-in',
-    signOut: '/sign-out',
+    signOut: '/sign-out'
   },
   callbacks: {
     async session(args) {
@@ -133,20 +133,20 @@ export const { handlers, auth } = NextAuth({
         try {
           const session = await refreshToken({
             email: token.email as string,
-            refreshToken: token.refreshToken,
+            refreshToken: token.refreshToken
           });
 
           const newToken = sessionToToken(session);
 
           return {
             ...token,
-            ...newToken,
+            ...newToken
           };
         } catch (error) {
           // The error property can be used client-side to handle the refresh token error
           return { ...token, error: 'RefreshAccessTokenError' as const };
         }
       }
-    },
-  },
+    }
+  }
 });

@@ -8,12 +8,11 @@ jest.mock('next/navigation', () => ({
     };
   },
   usePathname() {
-    return '/'
+    return '/';
   }
 }));
 
 describe('Left Navigation', () => {
-
   afterEach(() => jest.clearAllMocks());
 
   it('renders', async () => {
@@ -21,13 +20,12 @@ describe('Left Navigation', () => {
       render(<LeftNav />, {
         catalog: {
           'left-nav': {
-            'home': 'Home'
+            home: 'Home'
           }
-        },
+        }
       });
     });
     const leftNav = await screen.findByTestId('left-nav');
     expect(leftNav).toBeVisible();
   });
-
 });

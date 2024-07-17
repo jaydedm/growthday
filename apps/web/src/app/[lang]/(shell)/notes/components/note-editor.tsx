@@ -12,7 +12,7 @@ export type NoteEditorProps = {
   readOnly?: boolean;
   editorRef?: LegacyRef<MDXEditorMethods>;
   autoFocus?: boolean;
-  containerSx?: any
+  containerSx?: any;
 };
 
 export function NoteEditor({
@@ -32,8 +32,8 @@ export function NoteEditor({
           minHeight: 'calc(100vh - 60px - 100px)',
           maxHeight: 'calc(100vh - 60px - 100px)',
           overflow: 'auto',
-          ...containerSx,
-        },
+          ...containerSx
+        }
       }}
     >
       <MarkdownEditor
@@ -42,7 +42,7 @@ export function NoteEditor({
         readOnly={readOnly}
         placeholder={i18n.t({
           id: 'notes.createPlaceholder',
-          message: 'Write your personal notes...',
+          message: 'Write your personal notes...'
         })}
         markdown={value ?? ''}
         onChange={onChange}

@@ -27,13 +27,13 @@ import { styled } from '@mui/material/styles';
 
 export type NoteHeaderProps = {
   note: NoteItem;
-}
+};
 
 const TruncatedTypography = styled(Typography)({
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-  width: '100%',
+  width: '100%'
 });
 
 const Badge = ({ entityType }: { entityType: string }) => {
@@ -48,7 +48,7 @@ const Badge = ({ entityType }: { entityType: string }) => {
         borderColor: (theme) => 'divider',
         borderRadius: '10px',
         backgroundColor: (theme) => theme.palette.background.default,
-        gap: '10px',
+        gap: '10px'
       }}
     >
       <Typography
@@ -56,7 +56,7 @@ const Badge = ({ entityType }: { entityType: string }) => {
         sx={{
           fontWeight: 500,
           fontSize: '10px',
-          color: 'text.secondary',
+          color: 'text.secondary'
         }}
       >
         {entityType}
@@ -72,11 +72,11 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const { data: entity } = useGetEntity({
-    slugId: note.entityId,
+    slugId: note.entityId
   });
 
   const { data: course } = useGetEntity({
-    slugId: entity?.rootSlugId || "",
+    slugId: entity?.rootSlugId || ''
   });
 
   const getUrl = () => getEntityPath(entity);
@@ -111,12 +111,12 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   const togglePinned = async () => {
     analytics.track('Click', {
       element_id: 'notes-pin-note-button',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     await updateNote({
       ...note,
       pinned: note.pinned === false ? true : false,
-      owner: note.owner!,
+      owner: note.owner!
     });
   };
 
@@ -124,7 +124,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
     try {
       analytics.track('Click', {
         element_id: 'notes-delete-note-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await deleteNoteMutation({ id: note.id });
       setAnchorEl(null);
@@ -134,7 +134,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   };
 
   const image =
-    entity && (entity?.images as any || []).length
+    entity && ((entity?.images as any) || []).length
       ? (entity?.images as any)[0]
       : null;
 
@@ -158,11 +158,25 @@ export function NoteHeader({ note }: NoteHeaderProps) {
           </Box>
         )}
         <Box flexGrow={1} overflow="hidden">
-          <Box display="flex" flexGrow={1} overflow="hidden" sx={{ justifyContent: 'space-between' }}>
-            {entity && <Badge entityType={noteEntityType((course ? course : entity).entityType as any)} />}
+          <Box
+            display="flex"
+            flexGrow={1}
+            overflow="hidden"
+            sx={{ justifyContent: 'space-between' }}
+          >
+            {entity && (
+              <Badge
+                entityType={noteEntityType(
+                  (course ? course : entity).entityType as any
+                )}
+              />
+            )}
             <Box>
               <Stack spacing={2}>
-                <Typography component="span" sx={{ fontSize: '12px', lineHeight: '16px' }}>
+                <Typography
+                  component="span"
+                  sx={{ fontSize: '12px', lineHeight: '16px' }}
+                >
                   {dayjs(note.createdAt as any).format('MMMM D, YYYY')}
                 </Typography>
                 <IconButton
@@ -184,7 +198,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
                   onClick={(event: MouseEvent<HTMLElement>) => {
                     analytics.track('Click', {
                       element_id: 'notes-note-menu-button',
-                      type: 'BUTTON',
+                      type: 'BUTTON'
                     });
                     setAnchorEl(event.currentTarget);
                   }}
@@ -195,9 +209,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
             </Box>
           </Box>
           <Tooltip title={title}>
-            <TruncatedTypography variant="body1">
-              {title}
-            </TruncatedTypography>
+            <TruncatedTypography variant="body1">{title}</TruncatedTypography>
           </Tooltip>
           {subtitle && (
             <Tooltip title={subtitle}>
@@ -215,11 +227,11 @@ export function NoteHeader({ note }: NoteHeaderProps) {
         onClose={() => setAnchorEl(null)}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         transformOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         elevation={2}
       >
@@ -232,5 +244,5 @@ export function NoteHeader({ note }: NoteHeaderProps) {
         </MenuItem>
       </Menu>
     </>
-  )
+  );
 }

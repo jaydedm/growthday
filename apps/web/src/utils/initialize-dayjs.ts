@@ -36,7 +36,7 @@ const locales: Record<string, Promise<ILocale>> = {
   en: import('dayjs/locale/en'),
   es: import('dayjs/locale/es'),
   fr: import('dayjs/locale/fr'),
-  pt: import('dayjs/locale/pt'),
+  pt: import('dayjs/locale/pt')
 };
 
 // Throw error in development environment if dayjs locales are not setup

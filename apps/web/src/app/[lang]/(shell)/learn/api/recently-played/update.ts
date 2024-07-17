@@ -5,7 +5,7 @@ import { EntityItem } from '@/api/entities/types';
 import {
   getRecentlyPlayedQueryKey,
   getRecentlyPlayedVariables,
-  RecentlyPlayedFilterInput,
+  RecentlyPlayedFilterInput
 } from './query-options';
 import { RecentlyPlayedItem } from './types';
 import { authStore } from '@/stores/auth-store';
@@ -29,7 +29,7 @@ function calculateParentPlaybackProgress(
   lastPlayedAt: string,
   {
     childrenEntityIds = [],
-    entityId,
+    entityId
   }: Pick<UpdateRecentlyPlayedInput, 'childrenEntityIds' | 'entityId'>
 ) {
   const inputChildrenMap = keyBy(
@@ -43,7 +43,7 @@ function calculateParentPlaybackProgress(
       : {
           entityId: id,
           lastPlayedAt,
-          playbackPercentage: 0,
+          playbackPercentage: 0
         };
     if (id === entityId) {
       child.playbackPercentage = playbackPercentage;
@@ -62,7 +62,7 @@ function calculateParentPlaybackProgress(
 
   return {
     averagePlaybackPercentage,
-    updatedChildren,
+    updatedChildren
   };
 }
 
@@ -71,14 +71,14 @@ export function useUpdateRecentlyPlayed({
   parentEntityId,
   entityId,
   entityType,
-  images,
+  images
 }: UpdateRecentlyPlayedInput) {
   const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const filterInput: RecentlyPlayedFilterInput = {
     parentEntityId,
-    entityId,
+    entityId
   };
   const variables = getRecentlyPlayedVariables(filterInput);
   const queryKey = getRecentlyPlayedQueryKey(filterInput);
@@ -94,7 +94,7 @@ export function useUpdateRecentlyPlayed({
         lastPlayedAt,
         entityId: variables.entityId,
         entityType,
-        images,
+        images
       } as Parameters<
         | typeof graphqlClient.models.RecentlyPlayed.update
         | typeof graphqlClient.models.RecentlyPlayed.create
@@ -108,7 +108,7 @@ export function useUpdateRecentlyPlayed({
             lastPlayedAt,
             {
               childrenEntityIds,
-              entityId,
+              entityId
             }
           );
         input.playbackPercentage = averagePlaybackPercentage;
@@ -153,8 +153,8 @@ export function useUpdateRecentlyPlayed({
       }
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

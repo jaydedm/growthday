@@ -21,7 +21,7 @@ export default async function ReplaysPage() {
             <Trans id="replays.emptyStateSubtitle">
               Browse from our popular topics and courses below
             </Trans>
-          ),
+          )
         }}
       />
     </HydrationBoundary>

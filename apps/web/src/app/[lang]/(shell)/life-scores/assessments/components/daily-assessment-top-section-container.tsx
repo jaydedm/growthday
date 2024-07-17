@@ -11,7 +11,7 @@ export function AssessmentTopScoreSectionContainer({
   onScoreClick,
   habit,
   creatingLifescore,
-  ScoreButtonGroup,
+  ScoreButtonGroup
 }: {
   onScoreClick: (scoreValue: number) => void;
   habit: {
@@ -28,7 +28,7 @@ export function AssessmentTopScoreSectionContainer({
         width: '100%',
         backgroundColor: 'background.paper',
         borderRadius: '16px',
-        padding: '0.5rem',
+        padding: '0.5rem'
       }}
     >
       <Box
@@ -38,7 +38,7 @@ export function AssessmentTopScoreSectionContainer({
           flexDirection: 'column',
           backgroundColor: 'background.default',
           borderRadius: '10px',
-          padding: '1.5rem',
+          padding: '1.5rem'
         }}
       >
         {habit.Icon}
@@ -54,14 +54,10 @@ export function AssessmentTopScoreSectionContainer({
         {habit.Prompt}
 
         {creatingLifescore && <Loading />}
-        {!creatingLifescore && (
-          <>
-            {ScoreButtonGroup}
-          </>
-        )}
+        {!creatingLifescore && <>{ScoreButtonGroup}</>}
 
         <LowHighIcon sx={{ marginTop: '1.5rem' }} />
       </Box>
-    </Box >
+    </Box>
   );
 }

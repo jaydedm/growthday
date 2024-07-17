@@ -18,22 +18,22 @@ const menuItems = [
         Membership and billing
       </Trans>
     ),
-    link: '/membership-and-billing',
+    link: '/membership-and-billing'
   },
   {
     id: 'give-a-gift',
     label: <Trans id="settings.menu.give-a-gift">Give a Gift</Trans>,
-    link: '/give-a-gift',
+    link: '/give-a-gift'
   },
   {
     id: 'referral-program',
     label: <Trans id="settings.menu.referral-program">Referral program</Trans>,
-    link: '/referral-program',
+    link: '/referral-program'
   },
   {
     id: 'teams',
     label: <Trans id="settings.menu.teams">Teams</Trans>,
-    link: '/teams',
+    link: '/teams'
   },
   {
     id: 'notification-preferences',
@@ -42,20 +42,20 @@ const menuItems = [
         Notification preferences
       </Trans>
     ),
-    link: '/notification-preferences',
+    link: '/notification-preferences'
   },
   {
     id: 'privacy',
     label: <Trans id="settings.menu.privacy">Privacy</Trans>,
-    link: '/privacy',
+    link: '/privacy'
   },
   {
     id: 'sign-in-and-security',
     label: (
       <Trans id="settings.menu.sign-in-and-security">Sign in & security</Trans>
     ),
-    link: '/sign-in-and-security',
-  },
+    link: '/sign-in-and-security'
+  }
 ];
 
 export type SettingsMenuProps = {

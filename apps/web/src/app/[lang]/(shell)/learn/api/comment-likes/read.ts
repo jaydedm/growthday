@@ -36,10 +36,10 @@ export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
         await graphql.models.CommentLike.listCommentLikeByCommentIdAndUserProfileId(
           {
             commentId,
-            userProfileId: { eq: userId },
+            userProfileId: { eq: userId }
           },
           {
-            selectionSet: commentLikeSelectionSet,
+            selectionSet: commentLikeSelectionSet
           }
         );
 
@@ -48,6 +48,6 @@ export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
       }
 
       return response.data[0] ?? null;
-    },
+    }
   });
 }

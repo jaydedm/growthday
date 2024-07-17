@@ -161,14 +161,14 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
       await afterSendRef.current?.(data);
       ub?.close();
       onCloseRef.current?.();
-    },
+    }
   });
 
   useEffect(() => {
     if (user && ub) {
       ub.identify(user.sub, {
         name: user.name,
-        email: user.email,
+        email: user.email
       });
     }
   }, [user, ub]);
@@ -312,6 +312,6 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
     captureScreenshot,
     removeScreenshot,
     forceUpdate,
-    isCapturing,
+    isCapturing
   };
 }

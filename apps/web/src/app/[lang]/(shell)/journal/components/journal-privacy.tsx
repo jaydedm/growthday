@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography';
 import {
   bindDialog,
   bindTrigger,
-  usePopupState,
+  usePopupState
 } from 'material-ui-popup-state/hooks';
 import Image from 'next/image';
 import { useBoolean } from 'usehooks-ts';
@@ -22,13 +22,13 @@ import img from '@/assets/images/journal-privacy.webp';
 
 export function JournalPrivacy() {
   const dialogState = usePopupState({
-    variant: 'dialog',
+    variant: 'dialog'
   });
   const { i18n } = useLingui();
 
   const privacyTitle = i18n.t({
     id: 'journal.privacyTitle',
-    message: '100% private',
+    message: '100% private'
   });
 
   return (

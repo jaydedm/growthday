@@ -3,7 +3,7 @@
 import Box from '@mui/material/Box';
 import {
   lifescoresPaperContainerStyles,
-  pageContainerStyles,
+  pageContainerStyles
 } from '../../styles';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AssessmentHeader } from './assessment-header';
@@ -13,7 +13,7 @@ import { DailyScoreName, MonthlyScoreName } from '../constants/score-names';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import {
   useCreateDailyLifescoreMutation,
-  useCreateMonthlyLifescoreMutation,
+  useCreateMonthlyLifescoreMutation
 } from '../../api/create';
 import { LifescoreType } from '../constants/labels';
 import { ScoreButtonGroup } from './score-button';
@@ -23,7 +23,7 @@ export function DailyAndMonthlyAssessmentPage({
   ScoreName,
   HeaderTitle,
   AssessmentBottomSection,
-  lifescoreType,
+  lifescoreType
 }: {
   habits: Record<string, DailyOrMonthlyHabit>;
   ScoreName: typeof DailyScoreName | typeof MonthlyScoreName;
@@ -71,7 +71,9 @@ export function DailyAndMonthlyAssessmentPage({
               element_id: 'lifescore-button-group',
               type: 'BUTTON',
               lifescoreType: lifescoreType,
-              description: `${lifescoreType[0].toUpperCase() + lifescoreType.slice(1)} Assessment Completed`,
+              description: `${
+                lifescoreType[0].toUpperCase() + lifescoreType.slice(1)
+              } Assessment Completed`
             });
           }
 
@@ -96,7 +98,7 @@ export function DailyAndMonthlyAssessmentPage({
       createMonthlyLifescore,
       currentScoreName,
       lifescoreType,
-      scoresNames.length,
+      scoresNames.length
     ]
   );
 

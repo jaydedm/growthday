@@ -3,7 +3,7 @@
 import { ITimezoneOption, useTimezoneSelect } from 'react-timezone-select';
 import {
   AutocompleteElement,
-  AutocompleteElementProps,
+  AutocompleteElementProps
 } from 'react-hook-form-mui';
 import { useCallback } from 'react';
 import { getTimezoneInfo } from '@/components/forms/timezone-select/utils/get-timezone-info';
@@ -37,14 +37,14 @@ export function TimezoneSelect({
         input: (name: string | null | undefined) =>
           name ? memoizedTimezoneInfo(name) : '',
         output: (_, timezone: ITimezoneOption | null | undefined) =>
-          timezone?.value,
+          timezone?.value
       }}
       autocompleteProps={{
         getOptionLabel: (option) => option.label,
         // MUI typings do not allow the field to be set to true
         // @ts-ignore
         disableClearable: true,
-        ...autocompleteProps,
+        ...autocompleteProps
       }}
       {...rest}
     />

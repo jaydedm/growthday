@@ -12,7 +12,7 @@ export function ScoreProgress({
   scoreLabel,
   icon,
   progress,
-  lifescoreType,
+  lifescoreType
 }: {
   scoreLabel: React.ReactNode;
   icon: React.ReactNode;
@@ -28,7 +28,7 @@ export function ScoreProgress({
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: '0.5rem',
+          gap: '0.5rem'
         }}
       >
         {icon}
@@ -39,12 +39,12 @@ export function ScoreProgress({
 
       <LinearProgress
         variant="determinate"
-        value={progress * (lifescoreType === "daily" ? 20 : 10)}
+        value={progress * (lifescoreType === 'daily' ? 20 : 10)}
         aria-label={i18n.t('life-scores.progress-bar')}
         sx={{
           backgroundColor: theme.palette.grey[500],
           borderRadius: '100px',
-          marginTop: '0.5rem',
+          marginTop: '0.5rem'
         }}
       />
     </Box>

@@ -5,7 +5,7 @@ module.exports = {
       startServerReadyPattern: 'Ready in',
       url: ['http://localhost:3000'], // Ensure this matches your app's URL
       numberOfRuns: 3,
-      settings: { preset: 'desktop' },
+      settings: { preset: 'desktop' }
     },
     assert: {
       preset: 'lighthouse:no-pwa',
@@ -41,10 +41,10 @@ module.exports = {
         'bf-cache': ['warn', { minScore: 1 }],
         'robots-txt': ['warn', { minScore: 1 }],
         'cumulative-layout-shift': ['warn', { minScore: 1 }]
-      },
+      }
     },
     upload: {
-      target: 'temporary-public-storage',
-    },
-  },
+      target: 'temporary-public-storage'
+    }
+  }
 };

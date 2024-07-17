@@ -8,7 +8,7 @@ import {
   ChatBubbleOutlineOutlined,
   EditNoteOutlined,
   FavoriteBorderOutlined,
-  FavoriteOutlined,
+  FavoriteOutlined
 } from '@mui/icons-material';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
@@ -47,13 +47,13 @@ export type HomeMediaCardProps = {
 
 enum TabsEnum {
   Notes = 'notes',
-  Comments = 'comments',
+  Comments = 'comments'
 }
 
 const StyledTabList = styled(TabList)({
   [`& .${tabsClasses.indicator}`]: {
-    display: 'none',
-  },
+    display: 'none'
+  }
 });
 
 const StyledTab = styled(Tab)(({ theme }) => ({
@@ -62,15 +62,15 @@ const StyledTab = styled(Tab)(({ theme }) => ({
     padding: `0 12px`,
     margin: `8px 0`,
     '&:not(:last-child)': {
-      borderRight: `1px solid ${theme.palette.divider}`,
-    },
-  },
+      borderRight: `1px solid ${theme.palette.divider}`
+    }
+  }
 }));
 
 export function HomeMediaCard({
   entity,
   children,
-  sharePathname,
+  sharePathname
 }: HomeMediaCardProps) {
   const user = authStore.get.user();
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
@@ -104,14 +104,14 @@ export function HomeMediaCard({
       analytics.track('Click', {
         element_id: 'unlike-button',
         parent_id: entity.slugId,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       deleteLike({ id: entityLike.id, entityId: entity.slugId });
     } else {
       analytics.track('Click', {
         element_id: 'like-button',
         parent_id: entity.slugId,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       createLike({ entityId: entity.slugId });
     }
@@ -138,7 +138,9 @@ export function HomeMediaCard({
             </Typography>
             {sharePathname && (
               <SocialShareButton
-                pathname={`/${sharePathname}?dt=${dayjs.tz().format('DDMMYY')}${user?.zoneinfo ? `&tz=${user.zoneinfo}` : ``}`}
+                pathname={`/${sharePathname}?dt=${dayjs.tz().format('DDMMYY')}${
+                  user?.zoneinfo ? `&tz=${user.zoneinfo}` : ``
+                }`}
                 title={entity.title}
                 entityId={entity.slugId}
               />

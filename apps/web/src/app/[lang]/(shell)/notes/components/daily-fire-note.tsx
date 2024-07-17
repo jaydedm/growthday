@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useEffect, useRef, LegacyRef } from 'react';
 import { NoteEditor } from './note-editor';
@@ -15,48 +15,46 @@ import { useUpdateNote } from '@/api/notes/update';
 import { EntityItem } from '@/api/entities/types';
 
 export type DailyFireNoteProps = {
-  entity: EntityItem
-}
+  entity: EntityItem;
+};
 
 export default function DailyFireNote({ entity }: DailyFireNoteProps) {
   const editorRef = useRef<MDXEditorMethods>();
 
-  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables = {
-    entityId: entity.slugId
-  };
+  const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables =
+    {
+      entityId: entity.slugId
+    };
   const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
- 
+
   const { data: notes } = useListNotes(listNotesVariables);
   const note = notes ? notes[0] : null;
 
   const { mutateAsync: createNote } = useCreateNote(listNotesQueryKey);
   const { mutateAsync: updateNote } = useUpdateNote(listNotesQueryKey);
 
-  const handleChange = useDebounceCallback(
-    async (newValue: string) => {
-      if (note) {
-        await updateNote({
-          ...note,
-          content: newValue
-        } as any);
-        return;
-      }
-
-      if (!note && newValue.length > 0) {
-        await createNote({
-          entityId: entity.slugId,
-          entityType: EntityType.DAILYFIRE,
-          entityPosition: 0,
-          content: newValue,
-          pinned: false
-        });
-        return;
-      }
-
+  const handleChange = useDebounceCallback(async (newValue: string) => {
+    if (note) {
+      await updateNote({
+        ...note,
+        content: newValue
+      } as any);
       return;
-    },
-    1000
-  );
+    }
+
+    if (!note && newValue.length > 0) {
+      await createNote({
+        entityId: entity.slugId,
+        entityType: EntityType.DAILYFIRE,
+        entityPosition: 0,
+        content: newValue,
+        pinned: false
+      });
+      return;
+    }
+
+    return;
+  }, 1000);
 
   useEffect(() => {
     if (editorRef.current) {
@@ -78,5 +76,5 @@ export default function DailyFireNote({ entity }: DailyFireNoteProps) {
         containerSx={{ paddingX: '24px', minHeight: 'auto', maxHeight: 'auto' }}
       />
     </>
-  )
+  );
 }

@@ -11,15 +11,15 @@ import { User } from '@/types';
 import { ReactNode } from 'react';
 import {
   CommentType,
-  ListCommentByTypeQueryVariables,
+  ListCommentByTypeQueryVariables
 } from '@/__generated__/API';
 import { MDXEditorProps } from '@mdxeditor/editor';
 
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({
     load: jest.fn(),
-    ready: jest.fn((cb) => cb()),
-  })),
+    ready: jest.fn((cb) => cb())
+  }))
 }));
 
 jest.mock('@/utils/amplify-utils-client', () => {
@@ -38,7 +38,7 @@ jest.mock('@/utils/amplify-utils-client', () => {
     .fn()
     .mockReturnValue({ unsubscribe: mockCommentCreateUnsubscribe });
   const mockCommentOnCreate = jest.fn().mockReturnValue({
-    subscribe: mockCommentCreateSubscribe,
+    subscribe: mockCommentCreateSubscribe
   });
 
   const mockCommentDeleteUnsubscribe = jest.fn();
@@ -46,7 +46,7 @@ jest.mock('@/utils/amplify-utils-client', () => {
     .fn()
     .mockReturnValue({ unsubscribe: mockCommentDeleteUnsubscribe });
   const mockCommentOnDelete = jest.fn().mockReturnValue({
-    subscribe: mockCommentDeleteSubscribe,
+    subscribe: mockCommentDeleteSubscribe
   });
 
   const mockCommentUpdateUnsubscribe = jest.fn();
@@ -54,7 +54,7 @@ jest.mock('@/utils/amplify-utils-client', () => {
     .fn()
     .mockReturnValue({ unsubscribe: mockCommentUpdateUnsubscribe });
   const mockCommentOnUpdate = jest.fn().mockReturnValue({
-    subscribe: mockCommentUpdateSubscribe,
+    subscribe: mockCommentUpdateSubscribe
   });
 
   const mockListCommentLikes = jest.fn().mockResolvedValue({ data: [] });
@@ -68,7 +68,7 @@ jest.mock('@/utils/amplify-utils-client', () => {
         EntityLike: {
           listEntityLikeByEntityIdAndUserProfileId: mockListLikes,
           create: mockLikeCreate,
-          delete: mockLikeDelete,
+          delete: mockLikeDelete
         },
         Comment: {
           create: mockCommentCreate,
@@ -77,19 +77,19 @@ jest.mock('@/utils/amplify-utils-client', () => {
           onCreate: mockCommentOnCreate,
           onDelete: mockCommentOnDelete,
           onUpdate: mockCommentOnUpdate,
-          listCommentByType: mockListComments,
+          listCommentByType: mockListComments
         },
         CommentLike: {
           listCommentLikeByCommentIdAndUserProfileId: mockListCommentLikes,
           create: mockCommentLikeCreate,
           delete: mockCommentLikeDelete,
-          update: mockCommentLikeUpdate,
+          update: mockCommentLikeUpdate
         },
         SocialProof: {
-          get: mockGetProof,
-        },
-      },
-    }),
+          get: mockGetProof
+        }
+      }
+    })
   };
 });
 
@@ -98,7 +98,7 @@ jest.mock('@/components/markdown-editor/mdx-editor', () => {
     InitializedMDXEditor: ({
       markdown,
       onChange,
-      placeholder,
+      placeholder
     }: MDXEditorProps) => (
       <input
         type="text"
@@ -107,20 +107,20 @@ jest.mock('@/components/markdown-editor/mdx-editor', () => {
         value={markdown}
         data-testid={'comment-input'}
       />
-    ),
+    )
   };
 });
 
 const entity = {
   slugId: 'test-entity-id',
-  id: 'test-entity-id',
+  id: 'test-entity-id'
   // other entity properties
 } as unknown as EntityItem;
 
 const chance = new Chance();
 
 const user = {
-  sub: chance.guid(),
+  sub: chance.guid()
 } as User;
 
 type RenderUIProps = {
@@ -157,7 +157,7 @@ describe('Home Media Card', () => {
 
     it('should handle like and unlike correctly', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -173,19 +173,19 @@ describe('Home Media Card', () => {
         .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
 
       mockListLikes.mockResolvedValue({
-        data: [],
+        data: []
       });
 
       mockSocialProof.mockResolvedValue({
-        data: null,
+        data: null
       });
 
       mockCreateEntityLike.mockResolvedValue({
         data: {
           id: 'like-id',
           entityId: entity.slugId,
-          userProfileId: 'user-id',
-        },
+          userProfileId: 'user-id'
+        }
       });
 
       mockDeleteEntityLike.mockResolvedValue({});
@@ -224,7 +224,7 @@ describe('Home Media Card', () => {
 
     it('should rollback update for like error', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -238,15 +238,15 @@ describe('Home Media Card', () => {
         .listEntityLikeByEntityIdAndUserProfileId as jest.Mock;
 
       mockListLikes.mockResolvedValue({
-        data: [],
+        data: []
       });
 
       mockSocialProof.mockResolvedValue({
-        data: null,
+        data: null
       });
 
       mockCreateEntityLike.mockRejectedValue({
-        errors: [new GraphQLError('Failed request')],
+        errors: [new GraphQLError('Failed request')]
       });
 
       const user = userEvent.setup();
@@ -269,7 +269,7 @@ describe('Home Media Card', () => {
 
     it('should rollback update for unlike error', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -285,22 +285,22 @@ describe('Home Media Card', () => {
       const entityLike = {
         id: 'like-id',
         entityId: entity.slugId,
-        userProfileId: 'user-id',
+        userProfileId: 'user-id'
       };
 
       mockListLikes.mockResolvedValue({
-        data: [entityLike],
+        data: [entityLike]
       });
 
       mockSocialProof.mockResolvedValue({
         data: {
           entityId: entityLike.entityId,
-          likesCount: 1,
-        },
+          likesCount: 1
+        }
       });
 
       mockDeleteLike.mockRejectedValue({
-        errors: [new GraphQLError('Failed')],
+        errors: [new GraphQLError('Failed')]
       });
 
       const user = userEvent.setup();
@@ -325,7 +325,7 @@ describe('Home Media Card', () => {
   describe('Comment', () => {
     it('should create comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -338,11 +338,11 @@ describe('Home Media Card', () => {
         parentId: entityId,
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
       const mockCommentCreate = useGraphqlClient().models.Comment
         .create as jest.Mock;
@@ -379,14 +379,14 @@ describe('Home Media Card', () => {
 
       expect(mockCommentCreate).toHaveBeenCalledWith(
         expect.objectContaining({
-          content: expect.stringMatching(mockComment.content),
+          content: expect.stringMatching(mockComment.content)
         })
       );
     });
 
     it('should handle create comment subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -400,10 +400,10 @@ describe('Home Media Card', () => {
         parentId: entityId,
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const mockCommentSubscribe = useGraphqlClient().models.Comment.onCreate(
@@ -440,7 +440,7 @@ describe('Home Media Card', () => {
 
     it('should delete comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -455,10 +455,10 @@ describe('Home Media Card', () => {
         parentId: entityId,
         type: CommentType.COMMENT,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const mockSocialProof = useGraphqlClient().models.SocialProof
@@ -469,8 +469,8 @@ describe('Home Media Card', () => {
           version: 1,
           id: 'social-proof',
           likesCount: 0,
-          commentsCount: 1,
-        },
+          commentsCount: 1
+        }
       });
 
       const mockCommentDelete = useGraphqlClient().models.Comment
@@ -484,7 +484,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -513,14 +513,14 @@ describe('Home Media Card', () => {
 
       expect(mockCommentDelete).toHaveBeenCalledWith(
         expect.objectContaining({
-          id: expect.stringMatching(mockComment.id),
+          id: expect.stringMatching(mockComment.id)
         })
       );
     });
 
     it('should handle delete comment subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -535,10 +535,10 @@ describe('Home Media Card', () => {
         type: CommentType.COMMENT,
         parentId: entityId,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const mockCommentSubscribe = useGraphqlClient().models.Comment.onDelete(
@@ -553,8 +553,8 @@ describe('Home Media Card', () => {
           version: 1,
           id: 'social-proof',
           likesCount: 0,
-          commentsCount: 1,
-        },
+          commentsCount: 1
+        }
       });
 
       const mockListComments = useGraphqlClient().models.Comment
@@ -564,7 +564,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -596,7 +596,7 @@ describe('Home Media Card', () => {
 
     it('should update comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -611,10 +611,10 @@ describe('Home Media Card', () => {
         content: 'This is a test comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const updatedContent = 'This is an updated test comment';
@@ -628,7 +628,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -636,7 +636,7 @@ describe('Home Media Card', () => {
         }
       );
       mockCommentUpdate.mockResolvedValue({
-        data: { ...mockComment, content: updatedContent },
+        data: { ...mockComment, content: updatedContent }
       });
 
       const user = userEvent.setup();
@@ -661,14 +661,14 @@ describe('Home Media Card', () => {
       expect(mockCommentUpdate).toHaveBeenCalledWith(
         expect.objectContaining({
           id: expect.stringMatching(mockComment.id),
-          content: expect.stringMatching(updatedContent),
+          content: expect.stringMatching(updatedContent)
         })
       );
     });
 
     it('should handle update comment subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -683,10 +683,10 @@ describe('Home Media Card', () => {
         content: 'This is a test comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const mockCommentSubscribe = useGraphqlClient().models.Comment.onUpdate(
@@ -700,7 +700,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -726,7 +726,7 @@ describe('Home Media Card', () => {
 
     it('should rollback update for update comment error', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -741,10 +741,10 @@ describe('Home Media Card', () => {
         content: 'This is a test comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const updatedContent = 'This is an updated test comment';
@@ -758,7 +758,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -766,7 +766,7 @@ describe('Home Media Card', () => {
         }
       );
       mockCommentUpdate.mockResolvedValue({
-        errors: [new GraphQLError('Failed to update')],
+        errors: [new GraphQLError('Failed to update')]
       });
 
       const user = userEvent.setup();
@@ -791,14 +791,14 @@ describe('Home Media Card', () => {
       expect(mockCommentUpdate).toHaveBeenCalledWith(
         expect.objectContaining({
           id: expect.stringMatching(mockComment.id),
-          content: expect.stringMatching(updatedContent),
+          content: expect.stringMatching(updatedContent)
         })
       );
     });
 
     it('should create reply comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -812,11 +812,11 @@ describe('Home Media Card', () => {
         likesCount: 0,
         type: CommentType.COMMENT,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: authStore.get.userId(),
-        parentId: entityId,
+        parentId: entityId
       };
 
       const mockReply = {
@@ -826,11 +826,11 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: authStore.get.userId(),
-        parentId: mockComment.id,
+        parentId: mockComment.id
       };
 
       const mockCommentCreate = useGraphqlClient().models.Comment
@@ -843,7 +843,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -876,14 +876,14 @@ describe('Home Media Card', () => {
       expect(mockCommentCreate).toHaveBeenCalledWith(
         expect.objectContaining({
           content: expect.stringMatching(mockReply.content),
-          parentId: expect.stringMatching(mockReply.parentId),
+          parentId: expect.stringMatching(mockReply.parentId)
         })
       );
     });
 
     it('should handle create reply subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -897,11 +897,11 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: 'another-user-id',
-        parentId: entityId,
+        parentId: entityId
       };
 
       const mockReply = {
@@ -911,11 +911,11 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: 'another-user-id',
-        parentId: mockComment.id,
+        parentId: mockComment.id
       };
 
       const mockCommentSubscribe = useGraphqlClient().models.Comment.onCreate(
@@ -929,7 +929,7 @@ describe('Home Media Card', () => {
         (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockComment],
+              data: [mockComment]
             };
           } else {
             return { data: [] };
@@ -955,7 +955,7 @@ describe('Home Media Card', () => {
 
     it('should delete reply comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -970,11 +970,11 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: authStore.get.userId(),
-        parentId: mockParentCommentId,
+        parentId: mockParentCommentId
       };
 
       const mockParentComment = {
@@ -985,10 +985,10 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const mockListComments = useGraphqlClient().models.Comment
@@ -998,7 +998,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1015,7 +1015,7 @@ describe('Home Media Card', () => {
       const mockDeleteComment = useGraphqlClient().models.Comment
         .delete as jest.Mock;
       mockDeleteComment.mockResolvedValue({
-        data: mockReplyComment,
+        data: mockReplyComment
       });
 
       const user = userEvent.setup();
@@ -1036,14 +1036,14 @@ describe('Home Media Card', () => {
 
       expect(mockDeleteComment).toHaveBeenCalledWith(
         expect.objectContaining({
-          id: expect.stringMatching(mockReplyComment.id),
+          id: expect.stringMatching(mockReplyComment.id)
         })
       );
     });
 
     it('should handle delete reply subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -1059,10 +1059,10 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const mockParentComment = {
@@ -1073,10 +1073,10 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const mockCommentSubscribe = useGraphqlClient().models.Comment.onDelete(
@@ -1090,7 +1090,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1122,7 +1122,7 @@ describe('Home Media Card', () => {
 
     it('should rollback update for delete error on reply comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -1138,10 +1138,10 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const mockParentComment = {
@@ -1151,11 +1151,11 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: authStore.get.userId(),
-        parentId: entityId,
+        parentId: entityId
       };
 
       const mockCommentDelete = useGraphqlClient().models.Comment
@@ -1167,7 +1167,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1182,7 +1182,7 @@ describe('Home Media Card', () => {
       );
 
       mockCommentDelete.mockRejectedValue({
-        errors: [new GraphQLError('Failed to delete reply comment')],
+        errors: [new GraphQLError('Failed to delete reply comment')]
       });
 
       const user = userEvent.setup();
@@ -1200,14 +1200,14 @@ describe('Home Media Card', () => {
 
       expect(mockCommentDelete).toHaveBeenCalledWith(
         expect.objectContaining({
-          id: expect.stringMatching(mockReplyComment.id),
+          id: expect.stringMatching(mockReplyComment.id)
         })
       );
     });
 
     it('should update reply comment', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -1221,12 +1221,12 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         owner: authStore.get.userId(),
         type: CommentType.REPLY,
-        parentId: mockParentCommentId,
+        parentId: mockParentCommentId
       };
       const mockParentComment = {
         id: mockParentCommentId,
@@ -1235,11 +1235,11 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const updatedContent = 'This is an updated test reply comment';
@@ -1247,7 +1247,7 @@ describe('Home Media Card', () => {
       const mockCommentUpdate = useGraphqlClient().models.Comment
         .update as jest.Mock;
       mockCommentUpdate.mockResolvedValue({
-        data: { ...mockReplyComment, content: updatedContent },
+        data: { ...mockReplyComment, content: updatedContent }
       });
 
       const mockListComments = useGraphqlClient().models.Comment
@@ -1257,7 +1257,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1294,14 +1294,14 @@ describe('Home Media Card', () => {
       expect(mockCommentUpdate).toHaveBeenCalledWith(
         expect.objectContaining({
           id: expect.stringMatching(mockReplyComment.id),
-          content: expect.stringMatching(updatedContent),
+          content: expect.stringMatching(updatedContent)
         })
       );
     });
 
     it('should handle update reply subscription', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -1315,12 +1315,12 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.REPLY,
         owner: 'other-user',
-        parentId: mockParentCommentId,
+        parentId: mockParentCommentId
       };
       const mockParentComment = {
         id: mockParentCommentId,
@@ -1329,11 +1329,11 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: 'other-user',
+        owner: 'other-user'
       };
 
       const updatedContent = 'This is an updated test reply comment';
@@ -1348,7 +1348,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1378,7 +1378,7 @@ describe('Home Media Card', () => {
 
     it('should rollback for update reply comment error', async () => {
       const {
-        useGraphqlClient,
+        useGraphqlClient
       }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
         '@/utils/amplify-utils-client'
       );
@@ -1392,12 +1392,12 @@ describe('Home Media Card', () => {
         content: 'This is a test reply comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.REPLY,
         owner: authStore.get.userId(),
-        parentId: mockParentCommentId,
+        parentId: mockParentCommentId
       };
       const mockParentComment = {
         id: mockParentCommentId,
@@ -1406,11 +1406,11 @@ describe('Home Media Card', () => {
         content: 'This is a test parent comment',
         likesCount: 0,
         author: {
-          displayName: 'Test User',
+          displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId(),
+        owner: authStore.get.userId()
       };
 
       const updatedContent = 'This is an updated test reply comment';
@@ -1424,7 +1424,7 @@ describe('Home Media Card', () => {
         async (payload: ListCommentByTypeQueryVariables) => {
           if (payload.type === CommentType.COMMENT) {
             return {
-              data: [mockParentComment],
+              data: [mockParentComment]
             };
           } else if (
             payload.type === CommentType.REPLY &&
@@ -1438,7 +1438,7 @@ describe('Home Media Card', () => {
         }
       );
       mockCommentUpdate.mockResolvedValue({
-        errors: [new GraphQLError('Failed to update reply')],
+        errors: [new GraphQLError('Failed to update reply')]
       });
 
       const user = userEvent.setup();
@@ -1464,7 +1464,7 @@ describe('Home Media Card', () => {
       expect(mockCommentUpdate).toHaveBeenCalledWith(
         expect.objectContaining({
           id: expect.stringMatching(mockReplyComment.id),
-          content: expect.stringMatching(updatedContent),
+          content: expect.stringMatching(updatedContent)
         })
       );
     });

@@ -1,7 +1,7 @@
 import {
   EntityType,
   ModelStringInput,
-  ModelSortDirection,
+  ModelSortDirection
 } from '@/__generated__/API';
 import { QueryKey } from '@tanstack/react-query';
 
@@ -16,13 +16,13 @@ export function searchEntitiesVariables({
   query,
   pageSize,
   pageStart,
-  enableSuggestions,
+  enableSuggestions
 }: SearchEntitiesFilterInput) {
   return {
     query,
     pageSize: pageSize || 48,
     pageStart: pageStart || 0,
-    enableSuggestions: enableSuggestions || true,
+    enableSuggestions: enableSuggestions || true
   };
 }
 
@@ -31,7 +31,7 @@ export function searchEntitiesQueryKey(
 ) {
   return [
     'SearchEntities',
-    searchEntitiesVariables(variablesInput),
+    searchEntitiesVariables(variablesInput)
   ] as QueryKey;
 }
 export type SearchAutocompleteFilterInput = {
@@ -41,11 +41,11 @@ export type SearchAutocompleteFilterInput = {
 
 export function searchAutocompleteVariables({
   query,
-  pageSize,
+  pageSize
 }: SearchAutocompleteFilterInput) {
   return {
     query,
-    pageSize: pageSize || 3,
+    pageSize: pageSize || 3
   };
 }
 
@@ -54,7 +54,7 @@ export function searchAutocompleteQueryKey(
 ) {
   return [
     'SearchAutocomplete',
-    searchAutocompleteVariables(variablesInput),
+    searchAutocompleteVariables(variablesInput)
   ] as QueryKey;
 }
 
@@ -71,7 +71,7 @@ export function listEntitiesVariables({
 }: ListEntitiesFilterInput) {
   return {
     ...rest,
-    limit: limit || 48,
+    limit: limit || 48
   };
 }
 
@@ -85,7 +85,7 @@ export type GetEntityFilterInput = {
 
 export function getEntityVariables({ slugId }: GetEntityFilterInput) {
   return {
-    slugId,
+    slugId
   };
 }
 

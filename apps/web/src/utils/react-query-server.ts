@@ -10,8 +10,8 @@ export const getServerQueryClient = cache(
         queries: {
           staleTime: 60 * 1000,
           refetchOnWindowFocus: false,
-          retry: false,
-        },
-      },
+          retry: false
+        }
+      }
     })
 );

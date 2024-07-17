@@ -2,7 +2,7 @@
 
 import { CheckCircle, RadioButtonUnchecked } from '@mui/icons-material';
 import TimelineConnector, {
-  timelineConnectorClasses,
+  timelineConnectorClasses
 } from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot, { timelineDotClasses } from '@mui/lab/TimelineDot';
@@ -15,32 +15,32 @@ import { ReactNode } from 'react';
 const StyledTimelineItem = styled(TimelineItem)({
   [`&.${timelineItemClasses.root}`]: {
     '&:before': {
-      content: 'none',
-    },
-  },
+      content: 'none'
+    }
+  }
 });
 
 const StyledTimelineDot = styled(TimelineDot)(({ theme }) => ({
   [`&.${timelineDotClasses.root}`]: {
     padding: 0,
     backgroundColor: theme.palette.background.paper,
-    margin: '8px 0',
-  },
+    margin: '8px 0'
+  }
 }));
 
 const StyledCheckbox = styled(Checkbox)(({ theme }) => ({
   [`&.${checkboxClasses.root}`]: {
     padding: 0,
-    margin: -4,
-  },
+    margin: -4
+  }
 }));
 
 const StyledTimelineConnector = styled(TimelineConnector)(({ theme }) => ({
   [`&.${timelineConnectorClasses.root}`]: {
     backgroundColor: 'transparent',
     backgroundImage: `linear-gradient(to bottom, ${theme.palette.action.disabled} 30%, transparent 30%)`,
-    backgroundSize: '100% 12px',
-  },
+    backgroundSize: '100% 12px'
+  }
 }));
 
 type HomeTimelineItemProps = {

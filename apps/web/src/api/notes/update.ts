@@ -1,4 +1,9 @@
-import { useMutation, QueryKey, useQueryClient, QueryClient } from '@tanstack/react-query';
+import {
+  useMutation,
+  QueryKey,
+  useQueryClient,
+  QueryClient
+} from '@tanstack/react-query';
 import { v4 } from 'uuid';
 import { produce } from 'immer';
 import { useLingui } from '@lingui/react';
@@ -16,20 +21,13 @@ const updateNoteInQueryData = (
   previousNotes.forEach(([queryKey, previousNoteData]) => {
     if (previousNoteData) {
       queryClient.setQueryData<NoteItem[]>(queryKey, () => {
-        return produce(
-          (previousNoteData ?? {}) as NoteItem[],
-          (draft) => {
-            draft.forEach((note) => {
-              if (
-                note &&
-                updatedNote &&
-                note.id === updatedNote.id
-              ) {
-                assign(note, updatedNote);
-              }
-            });
-          }
-        );
+        return produce((previousNoteData ?? {}) as NoteItem[], (draft) => {
+          draft.forEach((note) => {
+            if (note && updatedNote && note.id === updatedNote.id) {
+              assign(note, updatedNote);
+            }
+          });
+        });
       });
     }
   });
@@ -39,7 +37,7 @@ export function useUpdateNote(queryKey: QueryKey) {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  
+
   return useMutation({
     mutationFn: async (variables: UpdateNoteInput) => {
       const response = await graphqlClient.models.Note.update({
@@ -61,9 +59,7 @@ export function useUpdateNote(queryKey: QueryKey) {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData(
-        { queryKey }
-      );
+      const previousNotes = queryClient.getQueriesData({ queryKey });
       updateNoteInQueryData(
         queryClient,
         previousNotes as any,
@@ -77,7 +73,7 @@ export function useUpdateNote(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'note.errors.update',
-          message: 'Error updating note. Please try again later!',
+          message: 'Error updating note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
@@ -95,8 +91,8 @@ export function useUpdateNote(queryKey: QueryKey) {
       );
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

@@ -48,7 +48,7 @@ function validationSchemaResolver(i18n: I18n) {
       .matches(
         /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
         i18n.t('validations.invalid-password')
-      ),
+      )
   });
   return yupResolver(schema);
 }
@@ -62,9 +62,9 @@ export function SignUpForm() {
 
   const formContext = useForm<SignUpFormInput>({
     defaultValues: {
-      email: '',
+      email: ''
     },
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
 
   const handleSignUp = async (data: SignUpFormInput) => {
@@ -72,7 +72,7 @@ export function SignUpForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       snackbarStore.set.close();
 
@@ -89,15 +89,15 @@ export function SignUpForm() {
             email: data.email,
             zoneinfo,
             locale,
-            'custom:uuid': uuidV4(),
+            'custom:uuid': uuidV4()
           },
           validationData: {
-            captcha,
+            captcha
           },
           clientMetadata: {
-            ...(!isRecaptchaEnabled ? { bypassCaptcha: 'true' } : {}),
-          },
-        },
+            ...(!isRecaptchaEnabled ? { bypassCaptcha: 'true' } : {})
+          }
+        }
       });
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
@@ -115,7 +115,7 @@ export function SignUpForm() {
       const message = getAuthErrorMessage({
         error,
         i18n,
-        defaultMessage: i18n.t('auth-errors.signup-error'),
+        defaultMessage: i18n.t('auth-errors.signup-error')
       });
       snackbarStore.set.create('error', message);
     }
@@ -126,7 +126,7 @@ export function SignUpForm() {
       snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'google-sign-up-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await signIn('google');
     } catch (e) {
@@ -140,7 +140,7 @@ export function SignUpForm() {
       snackbarStore.set.close();
       analytics.track('Click', {
         element_id: 'facebook-sign-up-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await signIn('facebook');
     } catch (e) {
@@ -187,7 +187,7 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -202,7 +202,7 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -276,7 +276,7 @@ export function SignUpForm() {
               }
               sx={{
                 borderColor: 'action.disabled',
-                color: 'text.primary',
+                color: 'text.primary'
               }}
               onClick={handleSignUpWithGoogle}
               aria-label={i18n.t('sign-up.google-sign-up-button')}
@@ -304,7 +304,7 @@ export function SignUpForm() {
               }
               sx={{
                 borderColor: 'action.disabled',
-                color: 'text.primary',
+                color: 'text.primary'
               }}
               onClick={handleSignUpWithFacebook}
               aria-label={i18n.t('sign-up.facebook-sign-up-button')}

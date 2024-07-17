@@ -3,7 +3,7 @@ import {
   SearchEntityItem,
   ParentEntityItem,
   EntityItem,
-  ListEntityItem,
+  ListEntityItem
 } from '@/api/entities/types';
 
 const routeMap: Record<EntityType, string> = {
@@ -12,7 +12,7 @@ const routeMap: Record<EntityType, string> = {
   [EntityType.COURSE_CHAPTER]: 'courses',
   [EntityType.DAILYFIRE]: '', // TODO: daily fire history, share link
   [EntityType.FEATURED_VIDEO]: '', // TODO: featured video history, share link
-  [EntityType.REPLAY]: 'replays',
+  [EntityType.REPLAY]: 'replays'
 };
 
 export function getEntityPath(

@@ -1,13 +1,13 @@
-import { Schema } from "../../../data/resource";
+import { Schema } from '../../../data/resource';
 
 /**
  * Fetches youtube media from incoming asset
  */
 export async function getYoutubeMedia(
-  asset: Schema["getPlaybackMedia"]["args"],
-): Promise<Schema["getPlaybackMedia"]["returnType"]> {
+  asset: Schema['getPlaybackMedia']['args']
+): Promise<Schema['getPlaybackMedia']['returnType']> {
   return {
     src: `youtube/${asset.locator}`,
-    poster: `https://img.youtube.com/vi/${asset.locator}/sddefault.jpg`,
+    poster: `https://img.youtube.com/vi/${asset.locator}/sddefault.jpg`
   };
 }

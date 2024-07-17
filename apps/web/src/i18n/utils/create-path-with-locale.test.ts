@@ -17,7 +17,7 @@ describe('createPathWithLocale', () => {
   it('should create path with locale without basePath', () => {
     const result = createPathWithLocale({
       pathname: '/en/about',
-      locale: 'fr',
+      locale: 'fr'
     });
 
     expect(result).toBe('/fr/about');
@@ -27,7 +27,7 @@ describe('createPathWithLocale', () => {
     const result = createPathWithLocale({
       pathname: '/en/about',
       locale: 'fr',
-      search: '?query=123',
+      search: '?query=123'
     });
 
     expect(result).toBe('/fr/about?query=123');
@@ -37,7 +37,7 @@ describe('createPathWithLocale', () => {
     const result = createPathWithLocale({
       pathname: '/en/about',
       locale: 'fr',
-      search: 'query=123',
+      search: 'query=123'
     });
 
     expect(result).toBe('/fr/about?query=123');
@@ -48,7 +48,7 @@ describe('createPathWithLocale', () => {
       pathname: '/about',
       locale: 'fr',
       basePath: '/base',
-      search: '?query=123',
+      search: '?query=123'
     });
 
     expect(result).toBe('/base/fr/about?query=123');
@@ -57,7 +57,7 @@ describe('createPathWithLocale', () => {
   it('should handle pathname without locale prefix', () => {
     const result = createPathWithLocale({
       pathname: '/contact',
-      locale: 'fr',
+      locale: 'fr'
     });
 
     expect(result).toBe('/fr/contact');
@@ -67,7 +67,7 @@ describe('createPathWithLocale', () => {
     const result = createPathWithLocale({
       pathname: '/about',
       locale: 'fr',
-      search: '',
+      search: ''
     });
 
     expect(result).toBe('/fr/about');

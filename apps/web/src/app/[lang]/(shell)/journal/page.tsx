@@ -18,7 +18,7 @@ import Typography from '@mui/material/Typography';
 const { APP_URL } = process.env;
 
 export async function generateMetadata({
-  params,
+  params
 }: PageProps): Promise<Metadata> {
   const i18n = await getI18nServer(params.lang);
   const title = i18n.t('journal.share.title');
@@ -30,13 +30,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: [staticImages.socialShare.JOURNAL],
+      images: [staticImages.socialShare.JOURNAL]
     },
     twitter: {
       title,
       description,
-      images: [staticImages.socialShare.JOURNAL],
-    },
+      images: [staticImages.socialShare.JOURNAL]
+    }
   };
 }
 

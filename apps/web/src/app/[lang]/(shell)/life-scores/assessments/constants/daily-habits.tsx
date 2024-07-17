@@ -12,7 +12,7 @@ import {
   OrangeMoonIcon,
   OrangeMovementIcon,
   OrangeShieldIcon,
-  OrangeWhistleIcon,
+  OrangeWhistleIcon
 } from '../../icons';
 import { ReactNode } from 'react';
 import { dailyLifescoreLabels } from './labels';
@@ -25,7 +25,7 @@ export function DailyHabitPrompt({ Prompt }: { Prompt: React.ReactNode }) {
         padding: '1rem 4rem',
         textAlign: 'center',
         [theme.breakpoints.down('md')]: {
-          padding: '1rem 0',
+          padding: '1rem 0'
         }
       })}
     >
@@ -52,7 +52,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.energy]: {
     Icon: <OrangeLightningIcon />,
@@ -65,13 +65,11 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.necessity]: {
     Icon: <OrangeMedalIcon />,
-    Label: (
-      dailyLifescoreLabels[DailyScoreName.necessity]
-    ),
+    Label: dailyLifescoreLabels[DailyScoreName.necessity],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -81,13 +79,11 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.productivity]: {
     Icon: <OrangeGearIcon />,
-    Label: (
-      dailyLifescoreLabels[DailyScoreName.productivity]
-    ),
+    Label: dailyLifescoreLabels[DailyScoreName.productivity],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -96,13 +92,11 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.influence]: {
     Icon: <OrangeWhistleIcon />,
-    Label: (
-      dailyLifescoreLabels[DailyScoreName.influence]
-    ),
+    Label: dailyLifescoreLabels[DailyScoreName.influence],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -111,7 +105,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.courage]: {
     Icon: <OrangeShieldIcon />,
@@ -124,7 +118,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.movement]: {
     Icon: <OrangeMovementIcon />,
@@ -137,7 +131,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.mood]: {
     Icon: <OrangeMoodIcon />,
@@ -150,7 +144,7 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.sleep]: {
     Icon: <OrangeMoonIcon />,
@@ -163,13 +157,11 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
+    )
   },
   [DailyScoreName.nutrition]: {
     Icon: <OrangeAppleIcon />,
-    Label: (
-      dailyLifescoreLabels[DailyScoreName.nutrition]
-    ),
+    Label: dailyLifescoreLabels[DailyScoreName.nutrition],
     Prompt: (
       <DailyHabitPrompt
         Prompt={
@@ -178,6 +170,6 @@ export const dailyHabits: Record<DailyScoreName, DailyOrMonthlyHabit> = {
           </Trans>
         }
       />
-    ),
-  },
+    )
+  }
 };

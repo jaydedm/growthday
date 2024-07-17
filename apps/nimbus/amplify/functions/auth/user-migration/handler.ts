@@ -1,29 +1,29 @@
-import { LogLevel } from "@aws-lambda-powertools/logger/types";
-import { UserMigrationTriggerHandler } from "aws-lambda";
-import { env } from "$amplify/env/post-authentication";
-import { Logger } from "@aws-lambda-powertools/logger";
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { UserMigrationTriggerHandler } from 'aws-lambda';
+import { env } from '$amplify/env/post-authentication';
+import { Logger } from '@aws-lambda-powertools/logger';
 import {
   authenticateKeycloakUser,
   checkKeycloakUserExists
-} from "../../utils/keycloak";
+} from '../../utils/keycloak';
 
 const logger = new Logger({
-  serviceName: "UserMigrationTrigger",
+  serviceName: 'UserMigrationTrigger',
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
 export const handler: UserMigrationTriggerHandler = async (event) => {
-  logger.info("Processing new user migration event", {
+  logger.info('Processing new user migration event', {
     username: event.userName,
     source: event.triggerSource
   });
-  logger.debug("Event details:", { event });
+  logger.debug('Event details:', { event });
 
   const { userName } = event;
 
   switch (event.triggerSource) {
-    case "UserMigration_Authentication": {
-      logger.info("Handling UserMigration_Authentication for user", {
+    case 'UserMigration_Authentication': {
+      logger.info('Handling UserMigration_Authentication for user', {
         userName
       });
       try {
@@ -31,34 +31,34 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           userName,
           event.request.password
         );
-        logger.debug("authenticateKeycloakUser result:", {
+        logger.debug('authenticateKeycloakUser result:', {
           userExists,
           userId
         });
 
         if (userId) {
-          logger.info("User ID found, setting custom:uuid attribute", {
+          logger.info('User ID found, setting custom:uuid attribute', {
             userId
           });
           event.response.userAttributes = {
-            "custom:uuid": userId
+            'custom:uuid': userId
           };
         }
 
         if (userExists) {
           logger.info(
-            "User exists in Keycloak, setting user attributes for confirmed user",
+            'User exists in Keycloak, setting user attributes for confirmed user',
             { userName }
           );
           event.response.userAttributes = {
             email: userName,
-            email_verified: "true"
+            email_verified: 'true'
           };
-          event.response.finalUserStatus = "CONFIRMED";
-          event.response.messageAction = "SUPPRESS";
+          event.response.finalUserStatus = 'CONFIRMED';
+          event.response.messageAction = 'SUPPRESS';
         }
       } catch (error: any) {
-        logger.error("Error in authenticateKeycloakUser", {
+        logger.error('Error in authenticateKeycloakUser', {
           errorMessage: error.message,
           errorStack: error.stack,
           userName
@@ -67,38 +67,38 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
       }
       break;
     }
-    case "UserMigration_ForgotPassword": {
-      logger.info("Handling UserMigration_ForgotPassword for user", {
+    case 'UserMigration_ForgotPassword': {
+      logger.info('Handling UserMigration_ForgotPassword for user', {
         userName
       });
       try {
         const { userExists, userId } = await checkKeycloakUserExists(userName);
-        logger.debug("checkKeycloakUserExists result:", {
+        logger.debug('checkKeycloakUserExists result:', {
           userExists,
           userId
         });
 
         if (userId) {
-          logger.info("User ID found, setting custom:uuid attribute", {
+          logger.info('User ID found, setting custom:uuid attribute', {
             userId
           });
           event.response.userAttributes = {
-            "custom:uuid": userId
+            'custom:uuid': userId
           };
         }
 
         if (userExists) {
-          logger.info("User exists in Keycloak, setting user attributes", {
+          logger.info('User exists in Keycloak, setting user attributes', {
             userName
           });
           event.response.userAttributes = {
             email: userName,
-            email_verified: "true"
+            email_verified: 'true'
           };
-          event.response.messageAction = "SUPPRESS";
+          event.response.messageAction = 'SUPPRESS';
         }
       } catch (error: any) {
-        logger.error("Error in checkKeycloakUserExists", {
+        logger.error('Error in checkKeycloakUserExists', {
           errorMessage: error.message,
           errorStack: error.stack,
           userName
@@ -109,6 +109,6 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
     }
   }
 
-  logger.info("User migration event processed", { userName });
+  logger.info('User migration event processed', { userName });
   return event;
 };

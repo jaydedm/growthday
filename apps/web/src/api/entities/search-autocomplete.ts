@@ -5,7 +5,7 @@ import compact from 'lodash-es/compact';
 import {
   searchAutocompleteVariables,
   SearchAutocompleteFilterInput,
-  searchAutocompleteQueryKey,
+  searchAutocompleteQueryKey
 } from './query-options';
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
@@ -23,7 +23,7 @@ export function useSearchAutocomplete(
     queryFn: async () => {
       let { data, errors } = await graphqlClient.queries.searchEntities({
         ...autocompleteOptions,
-        enableAutocomplete: true,
+        enableAutocomplete: true
       });
 
       if (errors?.length) {
@@ -35,6 +35,6 @@ export function useSearchAutocomplete(
       ) as SearchEntityItem[];
     },
     enabled: (filterInput.query?.length ?? 0) >= 3,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousData
   });
 }

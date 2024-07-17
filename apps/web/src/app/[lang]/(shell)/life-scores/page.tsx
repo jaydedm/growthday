@@ -7,7 +7,7 @@ import { getI18nServer } from '@/i18n/server';
 const { APP_URL } = process.env;
 
 export async function generateMetadata({
-  params,
+  params
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
@@ -22,13 +22,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: lifescoresImage.src,
+      images: lifescoresImage.src
     },
     twitter: {
       title,
       description,
-      images: lifescoresImage.src,
-    },
+      images: lifescoresImage.src
+    }
   };
 }
 

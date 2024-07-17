@@ -10,7 +10,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import CircularProgress, {
-  circularProgressClasses,
+  circularProgressClasses
 } from '@mui/material/CircularProgress';
 import { styled } from '@mui/material/styles';
 import { useThrottle } from '@react-hook/throttle';
@@ -22,7 +22,7 @@ export const StyledCircularProgress = styled(CircularProgress)({
   top: 0,
   left: 0,
   right: 0,
-  bottom: 0,
+  bottom: 0
 });
 
 export type OutlineTreeItemIconProps = {
@@ -35,7 +35,7 @@ export type OutlineTreeItemIconProps = {
 
 const IconContainer = styled('div', {
   shouldForwardProp: (propName) =>
-    !['authorized', 'completed'].includes(propName as string),
+    !['authorized', 'completed'].includes(propName as string)
 })<{ authorized?: boolean; completed?: boolean }>(
   ({ theme, authorized, completed }) => ({
     width: '100%',
@@ -58,7 +58,7 @@ const IconContainer = styled('div', {
           : theme.palette.primary.main
         : theme.palette.grey[700],
       fontSize: '1.4rem',
-      alignSelf: 'center',
+      alignSelf: 'center'
     },
 
     [`.${circularProgressClasses.root}`]: {
@@ -66,12 +66,12 @@ const IconContainer = styled('div', {
         ? {
             color: completed
               ? theme.palette.success.main
-              : theme.palette.primary.main,
+              : theme.palette.primary.main
           }
         : {
-            display: 'none',
-          }),
-    },
+            display: 'none'
+          })
+    }
   })
 );
 
@@ -79,7 +79,7 @@ function EntityIcon({
   authorized,
   progress,
   playing,
-  isTextCourse,
+  isTextCourse
 }: OutlineTreeItemIconProps) {
   const { i18n } = useLingui();
   const completed = isMediaComplete(progress) && !playing;

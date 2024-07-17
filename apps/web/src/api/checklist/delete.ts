@@ -49,7 +49,7 @@ export function useDeleteChecklistItem(queryKey: QueryKey) {
       const previousChecklistItems = queryClient.getQueriesData<
         ChecklistItem[]
       >({
-        queryKey,
+        queryKey
       });
 
       // Update the cache by removing the deleted ChecklistItem
@@ -80,7 +80,7 @@ export function useDeleteChecklistItem(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'ChecklistItem.errors.delete',
-          message: 'Error deleting ChecklistItem. Please try again later!',
+          message: 'Error deleting ChecklistItem. Please try again later!'
         })
       );
 
@@ -107,23 +107,23 @@ export function useDeleteChecklistItem(queryKey: QueryKey) {
           and: [
             {
               date: {
-                gt: startDate.subtract(1, 'day').endOf('day').toISOString(),
-              },
+                gt: startDate.subtract(1, 'day').endOf('day').toISOString()
+              }
             },
             {
               date: {
-                lt: startDate.add(slots + 1, 'day').toISOString(),
-              },
+                lt: startDate.add(slots + 1, 'day').toISOString()
+              }
             },
             {
               owner: {
-                eq: authStore.get.userId(),
-              },
-            },
-          ],
-        },
+                eq: authStore.get.userId()
+              }
+            }
+          ]
+        }
       });
       queryClient.invalidateQueries({ queryKey: calendarListQueryKey });
-    },
+    }
   });
 }

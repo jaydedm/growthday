@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {
   CommentLikeSelectionSetResponse,
-  getUserCommentLikeQueryKey,
+  getUserCommentLikeQueryKey
 } from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
 import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { getSocialProofQueryKey } from '@/api/social-proof/read';
@@ -34,7 +34,7 @@ export function useDeleteCommentLike() {
   return useMutation({
     async mutationFn(payload: DeleteCommentLikeVariables) {
       const response = await graphql.models.CommentLike.delete({
-        id: payload.id,
+        id: payload.id
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -52,10 +52,10 @@ export function useDeleteCommentLike() {
 
       // Cancel any outgoing queries for the comment likes and comments list
       const likeQueryCancel = queryClient.cancelQueries({
-        queryKey: commentLikeQueryKey,
+        queryKey: commentLikeQueryKey
       });
       const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey,
+        queryKey: socialProofQueryKey
       });
 
       await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
@@ -79,7 +79,7 @@ export function useDeleteCommentLike() {
 
       // Optimistically update the cache for comment like count
       updateSocialProof(payload.commentId, (old) => ({
-        likesCount: (old?.likesCount ?? 0) - 1,
+        likesCount: (old?.likesCount ?? 0) - 1
       }));
 
       return { previousCommentLike, previousSocialProof };
@@ -109,6 +109,6 @@ export function useDeleteCommentLike() {
           context.previousSocialProof
         );
       }
-    },
+    }
   });
 }

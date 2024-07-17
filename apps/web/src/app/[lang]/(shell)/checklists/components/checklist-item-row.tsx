@@ -37,7 +37,7 @@ export type ChecklistItemListItemProps = {
  * @returns {JSX.Element} The ChecklistItem component.
  */
 export function ChecklistItemRow({
-  item,
+  item
 }: ChecklistItemListItemProps): JSX.Element {
   const { selectedDate } = useCalendarStore();
   const [title, setTitle] = useState<string>(item.title);
@@ -51,16 +51,16 @@ export function ChecklistItemRow({
       and: [
         {
           date: {
-            eq: selectedDate.toISOString(),
-          },
+            eq: selectedDate.toISOString()
+          }
         },
         {
           owner: {
-            eq: authStore.get.userId(),
-          },
-        },
-      ],
-    },
+            eq: authStore.get.userId()
+          }
+        }
+      ]
+    }
   });
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem(queryKey);
   const { mutateAsync: deleteChecklistItem } = useDeleteChecklistItem(queryKey);
@@ -76,7 +76,7 @@ export function ChecklistItemRow({
     analytics.track('Click', {
       element_id: 'ChecklistItem-completed-checkbox',
       type: 'CHECKBOX',
-      checked: event.target.checked,
+      checked: event.target.checked
     });
     // TODO(nealme): fixme
     //await updateChecklistItem({
@@ -155,14 +155,14 @@ export function ChecklistItemRow({
           inputProps={{
             'aria-label': i18n.t({
               id: 'ChecklistItem-item.completed',
-              message: 'ChecklistItem item completed',
-            }),
+              message: 'ChecklistItem item completed'
+            })
           }}
         />
         <TextField
           placeholder={i18n.t({
             id: 'ChecklistItem-item.placeholder',
-            message: 'ChecklistItem item',
+            message: 'ChecklistItem item'
           })}
           value={title}
           onChange={(event: ChangeEvent<HTMLInputElement>) => {
@@ -174,7 +174,7 @@ export function ChecklistItemRow({
           fullWidth
           InputProps={{
             disableUnderline: true,
-            sx: { paddingTop: '5px' },
+            sx: { paddingTop: '5px' }
           }}
         />
         <IconButton
@@ -184,7 +184,7 @@ export function ChecklistItemRow({
           onClick={(event: MouseEvent<HTMLElement>) => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-recurrence-menu-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             setRecurrenceAnchorEl(event.currentTarget);
           }}
@@ -192,7 +192,7 @@ export function ChecklistItemRow({
           <LoopIcon
             sx={{
               color: (theme) =>
-                hasRecurrence ? theme.palette.secondary.main : 'inherit',
+                hasRecurrence ? theme.palette.secondary.main : 'inherit'
             }}
           />
         </IconButton>
@@ -203,7 +203,7 @@ export function ChecklistItemRow({
           onClick={(event: MouseEvent<HTMLElement>) => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-delete-menu-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             setDeleteAnchorEl(event.currentTarget);
           }}
@@ -218,11 +218,11 @@ export function ChecklistItemRow({
         onClose={() => setRecurrenceAnchorEl(null)}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         transformOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         elevation={2}
       >
@@ -232,7 +232,7 @@ export function ChecklistItemRow({
           onClick={async () => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-recurrence-single-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             // TODO(nealme): fixme
             //await handleChangeRecurrence(ItemFrequency.SINGLE);
@@ -248,7 +248,7 @@ export function ChecklistItemRow({
           onClick={async () => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-recurrence-daily-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             await handleChangeRecurrence(ItemFrequency.DAILY);
           }}
@@ -262,7 +262,7 @@ export function ChecklistItemRow({
           onClick={async () => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-recurrence-weekly-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             await handleChangeRecurrence(ItemFrequency.WEEKLY);
           }}
@@ -278,11 +278,11 @@ export function ChecklistItemRow({
         onClose={() => setDeleteAnchorEl(null)}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         transformOrigin={{
           vertical: 'top',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         elevation={2}
       >
@@ -291,7 +291,7 @@ export function ChecklistItemRow({
           onClick={async () => {
             analytics.track('Click', {
               element_id: 'ChecklistItem-delete-button',
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
             setDeleteAnchorEl(null);
             await handleDelete();

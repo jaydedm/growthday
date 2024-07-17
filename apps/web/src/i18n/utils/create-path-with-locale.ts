@@ -12,7 +12,7 @@ export function createPathWithLocale({
   pathname,
   locale,
   search = '',
-  basePath = '',
+  basePath = ''
 }: CreatePathWithLocaleOptions) {
   const pathLocale = getPathLocale(pathname);
   return urlJoin(

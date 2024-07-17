@@ -37,7 +37,7 @@ class JSDOMEnvironmentExtended extends JSDOMEnvironment {
       removeListener: () => {},
       addEventListener: () => {},
       removeEventListener: () => {},
-      dispatchEvent: () => false,
+      dispatchEvent: () => false
     };
   }
 }

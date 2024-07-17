@@ -19,7 +19,7 @@ export function JournalEmptyState() {
             src={img}
             alt={i18n.t({
               id: 'journal.emptyStateImageAlt',
-              message: 'No journal',
+              message: 'No journal'
             })}
           />
           <Typography color="text.secondary" variant="h6">

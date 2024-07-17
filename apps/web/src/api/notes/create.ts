@@ -13,7 +13,7 @@ export function useCreateNote(queryKey: QueryKey) {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  
+
   return useMutation({
     mutationFn: async (variables: CreateNoteInput) => {
       const response = await graphqlClient.models.Note.create({
@@ -28,22 +28,19 @@ export function useCreateNote(queryKey: QueryKey) {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData<NoteItem[]>(
-        { queryKey }
-      );
+      const previousNotes = queryClient.getQueriesData<NoteItem[]>({
+        queryKey
+      });
       const newNote = {
         ...input,
-        id: v4(),
+        id: v4()
       } as NoteItem;
       previousNotes.forEach(([queryKey, previousNoteData]) => {
         if (previousNoteData) {
           queryClient.setQueryData(queryKey, () => {
-            return produce(
-              (previousNoteData ?? {}),
-              (draft) => {
-                draft[0] = newNote;
-              }
-            );
+            return produce(previousNoteData ?? {}, (draft) => {
+              draft[0] = newNote;
+            });
           });
         }
       });
@@ -55,7 +52,7 @@ export function useCreateNote(queryKey: QueryKey) {
         'error',
         i18n.t({
           id: 'note.errors.create',
-          message: 'Error creating note. Please try again later!',
+          message: 'Error creating note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
@@ -69,6 +66,6 @@ export function useCreateNote(queryKey: QueryKey) {
       queryClient.invalidateQueries({
         queryKey
       });
-    },
+    }
   });
 }

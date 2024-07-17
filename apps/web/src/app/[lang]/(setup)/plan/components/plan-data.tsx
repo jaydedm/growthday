@@ -14,8 +14,8 @@ export const planData = [
       'BONUS: Transformation Week 5-Day Challenge from Brendon Burchard, START NOW! ($300 value)',
       'BONUS: 2 Free Seminar Tickets! Get 2 free tickets to attend one GrowthDay in-person seminar in LA. (Value $400!)',
       'BONUS: $300 High-Performance Habits Course from Brendon Burchard, UNLOCKED NOW!',
-      'Get live coaching, replay access, tools for growth, and the #1 course for creating high performance in your life with your GrowthDay Pro Monthly Membership for just $29 a month!',
-    ],
+      'Get live coaching, replay access, tools for growth, and the #1 course for creating high performance in your life with your GrowthDay Pro Monthly Membership for just $29 a month!'
+    ]
   },
   {
     id: '2',
@@ -32,8 +32,8 @@ export const planData = [
       'Life-changing 5-Day Mindset Challenges from Mel Robbins and Anthony Trucks on developing clarity, confidence, and better habits.',
       'BONUS: Transformation Week 5-Day Challenge from Brendon Burchard, START NOW! ($300 value)',
       'BONUS: 2 Free Seminar Tickets! Get 2 free tickets to attend one GrowthDay in-person seminar in LA. (Value $400!)',
-      'BONUS: $300 High-Performance Habits Course from Brendon Burchard, UNLOCKED NOW!',
-    ],
+      'BONUS: $300 High-Performance Habits Course from Brendon Burchard, UNLOCKED NOW!'
+    ]
   },
   {
     id: '3',
@@ -54,7 +54,7 @@ export const planData = [
       'Life-changing 5-Day Mindset Challenges from Mel Robbins and Anthony Trucks on developing clarity, confidence, and better habits.',
       'BONUS: Transformation Week 5-Day Challenge from Brendon Burchard, START NOW! ($300 value)',
       'BONUS: $300 High-Performance Habits Course from Brendon Burchard, UNLOCKED NOW!',
-      'Go all in on your growth and start now with your Mastery Membership for just $499 a year!',
-    ],
-  },
+      'Go all in on your growth and start now with your Mastery Membership for just $499 a year!'
+    ]
+  }
 ];

@@ -26,7 +26,7 @@ import {
   FacebookShareButton,
   LinkedinShareButton,
   TwitterShareButton,
-  WhatsappShareButton,
+  WhatsappShareButton
 } from 'react-share';
 
 export type SocialShareBarProps = {
@@ -42,8 +42,8 @@ const FilledInput = styled(InputBase)(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.palette.action.focus,
   [`& .${inputBaseClasses.input}`]: {
-    padding: theme.spacing(1.5, 1, 1.5, 2),
-  },
+    padding: theme.spacing(1.5, 1, 1.5, 2)
+  }
 }));
 
 export function SocialShareBar({
@@ -51,7 +51,7 @@ export function SocialShareBar({
   title,
   description,
   pathname: inputPathname,
-  onShare,
+  onShare
 }: SocialShareBarProps) {
   const { mutate } = useUpdateShareCount();
   const { i18n } = useLingui();
@@ -75,7 +75,7 @@ export function SocialShareBar({
     onShare?.(medium);
     analytics.track('Click', {
       element_id: `${kebabCase(medium)}-share-button`,
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
 
     if (medium === 'Copy Link') {
@@ -215,7 +215,7 @@ export function SocialShareBar({
           fullWidth
           value={url}
           inputProps={{
-            onClick: (event) => (event.target as HTMLInputElement).select(),
+            onClick: (event) => (event.target as HTMLInputElement).select()
           }}
           endAdornment={
             <InputAdornment position="end" variant="outlined">

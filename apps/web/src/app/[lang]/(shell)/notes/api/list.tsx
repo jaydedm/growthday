@@ -4,7 +4,7 @@ import compact from 'lodash-es/compact';
 import {
   listNotesVariables,
   ListNotesFilterInput,
-  listNotesQueryKey,
+  listNotesQueryKey
 } from './query-options';
 
 import { authStore } from '@/stores/auth-store';
@@ -22,12 +22,11 @@ export function useListNotes(filterInput: ListNotesFilterInput = {}) {
     initialPageParam: 0,
     queryKey,
     queryFn: async ({ pageParam = 0 }) => {
-      const { data: notes, errors } =
-        await graphqlClient.queries.searchNotes({
-          ...listOptions,
-          entityType: filterInput.entityType as any, // TODO: Fix Type Error: Type 'EntityType | undefined' is not assignable to type 'Nullable<string>[] | null | undefined'
-          from: pageParam,
-        });
+      const { data: notes, errors } = await graphqlClient.queries.searchNotes({
+        ...listOptions,
+        entityType: filterInput.entityType as any, // TODO: Fix Type Error: Type 'EntityType | undefined' is not assignable to type 'Nullable<string>[] | null | undefined'
+        from: pageParam
+      });
 
       if (errors?.length) {
         throw errors;
@@ -35,7 +34,7 @@ export function useListNotes(filterInput: ListNotesFilterInput = {}) {
 
       return {
         notes,
-        pageParam: pageParam + listOptions.size,
+        pageParam: pageParam + listOptions.size
       };
     },
     select: (infiniteData) =>
@@ -45,6 +44,6 @@ export function useListNotes(filterInput: ListNotesFilterInput = {}) {
       (lastPage.notes ?? []).length === listOptions.size
         ? lastPage.pageParam
         : undefined,
-    enabled: isSignedIn,
+    enabled: isSignedIn
   });
 }

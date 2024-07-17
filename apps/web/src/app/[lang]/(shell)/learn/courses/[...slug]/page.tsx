@@ -24,19 +24,19 @@ async function getCourseAndLesson(
   if (course) {
     lesson = filterEntityRelationship(course, {
       entityType: EntityType.COURSE_LESSON,
-      slugId: courseLessonSlugId,
+      slugId: courseLessonSlugId
     })?.[0];
 
     if (!courseLessonSlugId || !lesson) {
       lesson = filterEntityRelationship(course, {
-        entityType: EntityType.COURSE_LESSON,
+        entityType: EntityType.COURSE_LESSON
       })?.[0];
     }
   }
 
   return {
     course,
-    lesson,
+    lesson
   };
 }
 

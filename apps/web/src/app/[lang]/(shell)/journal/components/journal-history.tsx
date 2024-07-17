@@ -22,11 +22,11 @@ import { visuallyHidden } from '@mui/utils';
 
 const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
   [`.${outlinedInputClasses.root}`]: {
-    backgroundColor: palette.background.paper,
+    backgroundColor: palette.background.paper
   },
   [`.${outlinedInputClasses.notchedOutline}`]: {
-    display: 'none',
-  },
+    display: 'none'
+  }
 }));
 
 export function JournalHistory() {
@@ -38,7 +38,7 @@ export function JournalHistory() {
   const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
     useSearchJournals({
       query,
-      journalType: journalType ? [journalType] : undefined,
+      journalType: journalType ? [journalType] : undefined
     });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -63,14 +63,14 @@ export function JournalHistory() {
             size="small"
             placeholder={i18n.t({
               id: 'journal.searchPlaceholder',
-              message: 'Search',
+              message: 'Search'
             })}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
                   <SearchOutlined />
                 </InputAdornment>
-              ),
+              )
             }}
           />
           <StyledTextField
@@ -82,7 +82,7 @@ export function JournalHistory() {
             select
             label={i18n.t('journal.aria.filter-label')}
             InputLabelProps={{
-              style: visuallyHidden,
+              style: visuallyHidden
             }}
           >
             <MenuItem value="">

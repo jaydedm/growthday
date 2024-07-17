@@ -29,17 +29,21 @@ test.describe('Life Score', () => {
       'Movement',
       'Mood',
       'Sleep',
-      'Nutrition',
+      'Nutrition'
     ];
 
     test('should allow rating for the 10 categories with a clear rating scale (1-5)', async ({
-      page,
+      page
     }) => {
-      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics, 'daily');
+      await expectTenCategoriesWithClearRatings(
+        page,
+        lifescoreMetrics,
+        'daily'
+      );
     });
 
     test('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
-      page,
+      page
     }) => {
       await expectFunctionalProgressBar(page, lifescoreMetrics);
       await page.waitForURL(
@@ -68,17 +72,21 @@ test.describe('Life Score', () => {
       'Experiences',
       'Spirit',
       'Finances',
-      'Learning',
+      'Learning'
     ];
 
     test('should allow rating for the 10 categories with a clear rating scale (1-5)', async ({
-      page,
+      page
     }) => {
-      await expectTenCategoriesWithClearRatings(page, lifescoreMetrics, 'monthly');
+      await expectTenCategoriesWithClearRatings(
+        page,
+        lifescoreMetrics,
+        'monthly'
+      );
     });
 
     test('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
-      page,
+      page
     }) => {
       await expectFunctionalProgressBar(page, lifescoreMetrics);
       await page.waitForURL(
@@ -121,7 +129,7 @@ test.describe('Life Score', () => {
   const expectTenCategoriesWithClearRatings = async (
     page: Page,
     lifescoreMetrics: Array<string>,
-    lifescoreType: 'daily' | 'monthly',
+    lifescoreType: 'daily' | 'monthly'
   ) => {
     // Test the rating process for the 10 categories, ensuring the rating scale is correctly implemented and understandable
     const metricLabel = page.getByTestId(
@@ -138,10 +146,20 @@ test.describe('Life Score', () => {
       if (lifescoreType === 'daily') {
         expect(scoreButtons).toHaveCount(5);
         await expect(scoreButtons).toHaveText(['1', '2', '3', '4', '5']);
-      }
-      else {
+      } else {
         expect(scoreButtons).toHaveCount(10);
-        await expect(scoreButtons).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+        await expect(scoreButtons).toHaveText([
+          '1',
+          '2',
+          '3',
+          '4',
+          '5',
+          '6',
+          '7',
+          '8',
+          '9',
+          '10'
+        ]);
       }
 
       await scoreButtons.last().click();
@@ -163,51 +181,51 @@ test.describe('Life Score', () => {
 
   // Test for Initial Daily Habits Life Score Submission during Onboarding
   test.skip('should guide new users to the onboarding process including Daily Life Score submission', async ({
-    page,
+    page
   }) => {
     // Verify that new users are automatically guided to the onboarding process after sign-up, which includes the Daily Life Score submission
   });
 
   test.skip('should clearly explain and provide access to the Daily Life Score introduction', async ({
-    page,
+    page
   }) => {
     // Check if the Daily Life Score introduction and explanation are clear and accessible
   });
 
   test.skip('should provide improvement suggestions based on low scores after submission', async ({
-    page,
+    page
   }) => {
     // Ensure that users receive suggestions for improvement based on their low scores after submission
   });
 
   test.skip('should provide a functional history graph with filter capabilities', async ({
-    page,
+    page
   }) => {
     // Verify the functionality of the history graph and its filter capabilities to analyze specific aspects of Life Scores
   });
 
   // Test for Accessing Improvement Suggestions
   test.skip('should present relevant improvement suggestions after any Life Score submission', async ({
-    page,
+    page
   }) => {
     // After submitting any Life Score, check that users are presented with relevant improvement suggestions
   });
 
   test.skip('should allow saving or bookmarking improvement suggestions for later reference', async ({
-    page,
+    page
   }) => {
     // Test the functionality to save or bookmark these suggestions for later reference
   });
 
   // Test for Life Score Activity Management
   test.skip('should allow access and management of Life Score activities with filter options', async ({
-    page,
+    page
   }) => {
     // Ensure users can access and manage their Life Score activities, with options to filter by "Recent," "Daily," "Weekly," and "Monthly."
   });
 
   test.skip('should provide options to view details, share, write journal entries, or delete Life Score entries', async ({
-    page,
+    page
   }) => {
     // Verify the ability to view details, share, write journal entries, or delete Life Score entries
   });

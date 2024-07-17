@@ -18,7 +18,7 @@ export function TypographyEllipsis({
         textOverflow: 'ellipsis',
         wordBreak: 'break-word',
         WebkitBoxOrient: 'vertical',
-        WebkitLineClamp: rows,
+        WebkitLineClamp: rows
       }}
     />
   );

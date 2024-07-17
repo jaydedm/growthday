@@ -12,14 +12,14 @@ import {
   MediaProvider,
   MediaProviderAdapter,
   Track,
-  TrackProps,
+  TrackProps
 } from '@vidstack/react';
 import {
   DefaultAudioLayout,
   DefaultAudioLayoutProps,
   defaultLayoutIcons,
   DefaultVideoLayout,
-  DefaultVideoLayoutProps,
+  DefaultVideoLayoutProps
 } from '@vidstack/react/player/layouts/default';
 import { Poster } from '@vidstack/react';
 import { BackwardSeekButton } from './controls/seek-button';
@@ -47,7 +47,7 @@ function onProviderChange(provider: MediaProviderAdapter | null) {
   if (isHLSProvider(provider)) {
     provider.config = {
       maxBufferLength: 5, // Buffer only a few seconds in advance
-      maxMaxBufferLength: 10, // Maximum buffer limit which player will never cross
+      maxMaxBufferLength: 10 // Maximum buffer limit which player will never cross
     };
   }
 }
@@ -114,7 +114,7 @@ export function VidstackPlayer({
           {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}
         </span>
       </>
-    ),
+    )
   };
 
   return (
@@ -138,7 +138,7 @@ export function VidstackPlayer({
             </>
           ),
           smallLayout: {
-            settingsMenu: <SettingsMenu placement="bottom end" />,
+            settingsMenu: <SettingsMenu placement="bottom end" />
           },
           largeLayout: {
             settingsMenu: <SettingsMenu />,
@@ -148,8 +148,8 @@ export function VidstackPlayer({
                 <BackwardSeekButton />
                 <ForwardSeekButton />
               </>
-            ),
-          },
+            )
+          }
         }}
       />
       <DefaultAudioLayout
@@ -173,7 +173,7 @@ export function VidstackPlayer({
           ),
           beforeCaptionButton: <SpeedMenu />,
           seekBackwardButton: null,
-          seekForwardButton: null,
+          seekForwardButton: null
         }}
       />
     </MediaPlayer>

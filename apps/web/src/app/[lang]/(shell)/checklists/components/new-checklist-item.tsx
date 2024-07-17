@@ -32,7 +32,7 @@ export type NewChecklistItemProps = {
  * @returns {JSX.Element} The NewChecklistItem component.
  */
 export function NewChecklistItem({
-  order,
+  order
 }: NewChecklistItemProps): JSX.Element {
   // Get the selected date from the calendar store
   const { selectedDate } = useCalendarStore();
@@ -47,16 +47,16 @@ export function NewChecklistItem({
       and: [
         {
           date: {
-            eq: selectedDate.toISOString(),
-          },
+            eq: selectedDate.toISOString()
+          }
         },
         {
           owner: {
-            eq: authStore.get.userId(),
-          },
-        },
-      ],
-    },
+            eq: authStore.get.userId()
+          }
+        }
+      ]
+    }
   });
 
   // Get the createChecklistItem mutation function
@@ -70,7 +70,7 @@ export function NewChecklistItem({
     try {
       analytics.track('Click', {
         element_id: 'new-ChecklistItem-save-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       setTitle('');
       setChecked(false);
@@ -82,7 +82,7 @@ export function NewChecklistItem({
       await createChecklistItem({
         owner: userId,
         title,
-        date: selectedDate.toISOString(),
+        date: selectedDate.toISOString()
       });
     } catch (e) {
       console.log('update error: ', e);
@@ -92,7 +92,7 @@ export function NewChecklistItem({
   // Define input properties for the TextField component
   const inputProps: InputPropsType = {
     disableUnderline: true,
-    sx: { paddingTop: '5px' },
+    sx: { paddingTop: '5px' }
   } as const;
 
   // Add a save button as the end adornment if the title length is greater than 1
@@ -120,7 +120,7 @@ export function NewChecklistItem({
           analytics.track('Click', {
             element_id: 'new-ChecklistItem-completed-checkbox',
             type: 'CHECKBOX',
-            checked: event.target.checked,
+            checked: event.target.checked
           });
           setChecked(event.target.checked);
         }}

@@ -34,7 +34,7 @@ export function PlanCard() {
     analytics.track('Click', {
       element_id: `plan-select-${newPlan.id}`,
       type: 'BUTTON',
-      name: newPlan.title,
+      name: newPlan.title
     });
     setValue(newValue);
   };
@@ -51,14 +51,14 @@ export function PlanCard() {
     analytics.track('Element Visible', {
       element_id: `plan-content-${newPlan.id}`,
       type: 'TABS',
-      name: newPlan.title,
+      name: newPlan.title
     });
   }, [value]);
 
   return (
     <Card
       sx={{
-        boxShadow: { xs: 0, sm: 2 },
+        boxShadow: { xs: 0, sm: 2 }
       }}
     >
       <CardContent sx={{ padding: { xs: 0, sm: 2, md: 3 } }}>
@@ -68,14 +68,14 @@ export function PlanCard() {
               border: 1,
               borderColor: 'divider',
               borderRadius: 1,
-              overflow: 'hidden',
+              overflow: 'hidden'
             }}
           >
             <TabContext value={value}>
               <TabList
                 sx={{
                   [`.${tabsClasses.indicator}`]: { display: 'none' },
-                  [`.${tabsClasses.flexContainer}`]: { flexWrap: 'wrap' },
+                  [`.${tabsClasses.flexContainer}`]: { flexWrap: 'wrap' }
                 }}
                 variant="fullWidth"
                 onChange={handleChangeTab}
@@ -89,12 +89,12 @@ export function PlanCard() {
                       alignItems: 'flex-start',
                       textAlign: 'left',
                       [`&:not(.${tabClasses.selected})`]: {
-                        backgroundColor: 'background.default',
+                        backgroundColor: 'background.default'
                       },
                       flex: {
                         xs: '1 0 auto',
-                        sm: '1 1 0',
-                      },
+                        sm: '1 1 0'
+                      }
                     }}
                     key={id}
                     value={id}

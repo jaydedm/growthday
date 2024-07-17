@@ -4,7 +4,7 @@ const {
   DATADOG_APPLICATION_ID = '7b17d9e0-d68e-4ab4-a3e1-e6ca9eb4f150',
   DATADOG_CLIENT_TOKEN = 'pub76590ba9bab710002dcaf9131dc7902d',
   APP_ENV = 'dev',
-  NODE_ENV,
+  NODE_ENV
 } = process.env;
 
 export async function initializeDataDog() {
@@ -21,7 +21,7 @@ export async function initializeDataDog() {
       trackUserInteractions: true,
       trackResources: true,
       trackLongTasks: true,
-      defaultPrivacyLevel: 'mask-user-input',
+      defaultPrivacyLevel: 'mask-user-input'
     });
   }
 }

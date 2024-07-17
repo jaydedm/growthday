@@ -3,7 +3,7 @@
 import { ICountry } from 'country-state-city';
 import {
   AutocompleteElement,
-  AutocompleteElementProps,
+  AutocompleteElementProps
 } from 'react-hook-form-mui';
 import { countries, getCountryInfo } from '@/utils/countries';
 import { useLingui } from '@lingui/react';
@@ -34,7 +34,7 @@ export function CountrySelectElement({
         input: (name: string | null | undefined) =>
           name ? getCountryInfo(name) : null,
         output: (_, countryInfo: ICountry | null | undefined) =>
-          countryInfo?.name ?? null,
+          countryInfo?.name ?? null
       }}
       autocompleteProps={{
         getOptionLabel: (option) => {
@@ -42,10 +42,10 @@ export function CountrySelectElement({
             ? `${option.flag} ${option.name}`
             : i18n.t({
                 id: `country-select-element.no-selection`,
-                message: 'Select a country',
+                message: 'Select a country'
               });
         },
-        ...autocompleteProps,
+        ...autocompleteProps
       }}
       {...rest}
     />

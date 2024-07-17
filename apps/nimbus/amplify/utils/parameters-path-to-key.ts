@@ -24,7 +24,7 @@ export function parametersPathToKey<T = Record<string, string>>(
   const result: Record<string, string> = {};
 
   for (const path in input) {
-    const key = path.split("/").pop();
+    const key = path.split('/').pop();
     if (key) {
       result[key] = input[path] as string;
     }

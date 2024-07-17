@@ -21,7 +21,7 @@ export function CommentsEditor({
   mode,
   onCancelHandler,
   onSubmitHandler,
-  onSubmitLoading,
+  onSubmitLoading
 }: {
   parentId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
@@ -40,7 +40,7 @@ export function CommentsEditor({
     useCreateCommentMutation({
       onSuccess() {
         setValue('');
-      },
+      }
     });
 
   const isEmpty = !value?.length;
@@ -48,7 +48,7 @@ export function CommentsEditor({
     analytics.track('Click', {
       element_id: 'create-comment-submit-button',
       parent_id: parentId,
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
     if (isEmpty) {
       return;
@@ -57,7 +57,7 @@ export function CommentsEditor({
       content: value,
       parentId: parentId,
       type: CommentType.COMMENT,
-      parentType: commentParentType,
+      parentType: commentParentType
     });
     setValue('');
     editorRef.current?.setMarkdown?.('');
@@ -70,7 +70,7 @@ export function CommentsEditor({
     width: '50%',
     fontSize: '0.75rem',
     fontWeight: '500',
-    cursor: 'pointer',
+    cursor: 'pointer'
   };
 
   return (
@@ -80,7 +80,7 @@ export function CommentsEditor({
         display: 'block',
         color: muiTheme.palette.text.primary,
         backgroundColor: muiTheme.palette.background.default,
-        borderRadius: '10px',
+        borderRadius: '10px'
       }}
     >
       <MarkdownEditor
@@ -97,7 +97,7 @@ export function CommentsEditor({
           sx={{
             display: 'flex',
             justifyContent: 'center',
-            paddingBottom: '8px',
+            paddingBottom: '8px'
           }}
         >
           <OrangeButton
@@ -151,7 +151,7 @@ const OrangeButton = (props: LoadingButtonProps) => {
       color="secondary"
       sx={{
         width: '90%',
-        fontWeight: '600',
+        fontWeight: '600'
       }}
       {...props}
     />

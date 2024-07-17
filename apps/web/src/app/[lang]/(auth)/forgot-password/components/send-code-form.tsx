@@ -27,7 +27,7 @@ function validationSchemaResolver(i18n: I18n) {
     email: yup
       .string()
       .email(i18n.t('validations.invalid-email'))
-      .required(i18n.t('validations.required')),
+      .required(i18n.t('validations.required'))
   });
   return yupResolver(schema);
 }
@@ -36,16 +36,16 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
   const { i18n } = useLingui();
   const formContext = useForm<SendCodeFormInput>({
     defaultValues: {
-      email,
+      email
     },
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
 
   const handleSendCode = async (data: SendCodeFormInput) => {
     try {
       analytics.track('Click', {
         element_id: 'send-code-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       const { nextStep } = await resetPassword({ username: data.email });
       if (nextStep.resetPasswordStep === 'CONFIRM_RESET_PASSWORD_WITH_CODE') {
@@ -90,7 +90,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',
-                type: 'TEXT',
+                type: 'TEXT'
               });
             }}
           />
@@ -117,7 +117,7 @@ export function SendCodeForm({ onFinish, email }: SendCodeFormProps) {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'forgot-password-back-button',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
               }}
               aria-label={i18n.t('forgot-password.aria.back-to-sign-in')}

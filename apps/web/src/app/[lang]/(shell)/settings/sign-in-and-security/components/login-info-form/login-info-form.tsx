@@ -9,7 +9,7 @@ import { EmailChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-sec
 import {
   bindDialog,
   bindTrigger,
-  usePopupState,
+  usePopupState
 } from 'material-ui-popup-state/hooks';
 import { PasswordChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/password-change-dialog';
 import { noop } from 'lodash-es';
@@ -22,7 +22,7 @@ export function LoginInfoForm() {
   const user = authStore.useTracked.user();
   const lingui = useLingui();
   const emailDialogState = usePopupState({
-    variant: 'dialog',
+    variant: 'dialog'
   });
 
   const closeEmailDialog = () => {
@@ -30,7 +30,7 @@ export function LoginInfoForm() {
   };
 
   const passwordDialogState = usePopupState({
-    variant: 'dialog',
+    variant: 'dialog'
   });
 
   const closePasswordDialog = () => {
@@ -56,7 +56,7 @@ export function LoginInfoForm() {
               >
                 Change
               </Button>
-            ),
+            )
           }}
         />
         <TextField
@@ -75,7 +75,7 @@ export function LoginInfoForm() {
               >
                 Change
               </Button>
-            ),
+            )
           }}
         />
       </Stack>

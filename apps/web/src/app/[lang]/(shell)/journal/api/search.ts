@@ -8,7 +8,7 @@ import compact from 'lodash-es/compact';
 import {
   searchJournalsVariables,
   SearchJournalsFilterInput,
-  searchJournalsQueryKey,
+  searchJournalsQueryKey
 } from './query-options';
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
@@ -34,8 +34,8 @@ export function useSearchJournals(filterInput: SearchJournalsFilterInput = {}) {
         query: SearchJournalsQuery,
         variables: {
           ...listOptions,
-          from: pageParam,
-        },
+          from: pageParam
+        }
       })) as GraphQLResult<{ searchJournals: JournalItem[] }>;
 
       if (errors?.length) {
@@ -44,7 +44,7 @@ export function useSearchJournals(filterInput: SearchJournalsFilterInput = {}) {
 
       return {
         journals: compact(data.searchJournals) as JournalItem[],
-        pageParam: pageParam + listOptions.size,
+        pageParam: pageParam + listOptions.size
       };
     },
     select: (infiniteData) =>
@@ -54,6 +54,6 @@ export function useSearchJournals(filterInput: SearchJournalsFilterInput = {}) {
       (lastPage.journals ?? []).length === listOptions.size
         ? lastPage.pageParam
         : undefined,
-    enabled: isSignedIn,
+    enabled: isSignedIn
   });
 }

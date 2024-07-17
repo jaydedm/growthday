@@ -3,19 +3,19 @@ import {
   CognitoUser,
   CognitoUserPool,
   ICognitoUserData,
-  ICognitoUserPoolData,
+  ICognitoUserPoolData
 } from 'amazon-cognito-identity-js';
 
 export function getCognitoUser(username: string) {
   const poolData: ICognitoUserPoolData = {
     UserPoolId: outputs.auth.user_pool_id,
-    ClientId: outputs.auth.user_pool_client_id,
+    ClientId: outputs.auth.user_pool_client_id
   };
   const userPool = new CognitoUserPool(poolData);
 
   const userData: ICognitoUserData = {
     Username: username,
-    Pool: userPool,
+    Pool: userPool
   };
   const cognitoUser = new CognitoUser(userData);
 

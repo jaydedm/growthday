@@ -3,11 +3,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {
   EntityLikeSelectionSetResponse,
-  getUserEntityLikeQueryKey,
+  getUserEntityLikeQueryKey
 } from '@/api/entity-like/read';
 import {
   getSocialProofQueryKey,
-  SocialProofQueryResponse,
+  SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
@@ -38,7 +38,7 @@ export function useDeleteEntityLike() {
   return useMutation({
     async mutationFn(payload: DeleteEntityLikeVariables) {
       const response = await graphql.models.EntityLike.delete({
-        id: payload.id,
+        id: payload.id
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -56,10 +56,10 @@ export function useDeleteEntityLike() {
 
       // Cancel any outgoing queries for the entity like and social proof
       const likeQueryCancel = queryClient.cancelQueries({
-        queryKey: entityLikeQueryKey,
+        queryKey: entityLikeQueryKey
       });
       const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey,
+        queryKey: socialProofQueryKey
       });
 
       await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
@@ -80,7 +80,7 @@ export function useDeleteEntityLike() {
           getSocialProofQueryKey(payload.entityId)
         );
       updateSocialProof(payload.entityId, (old) => ({
-        likesCount: (old?.likesCount ?? 0) - 1,
+        likesCount: (old?.likesCount ?? 0) - 1
       }));
 
       return { previousEntityLike, previousSocialProof };
@@ -107,6 +107,6 @@ export function useDeleteEntityLike() {
           context.previousSocialProof
         );
       }
-    },
+    }
   });
 }

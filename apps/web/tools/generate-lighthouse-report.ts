@@ -13,7 +13,7 @@ async function generateLighthouseReport(): Promise<void> {
   const readFile = (...inputPaths: string[]): any =>
     JSON.parse(
       fs.readFileSync(path.resolve(outputDir, ...inputPaths), {
-        encoding: 'utf-8',
+        encoding: 'utf-8'
       })
     );
 

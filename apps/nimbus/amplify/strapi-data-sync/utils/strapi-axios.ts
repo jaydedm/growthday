@@ -1,19 +1,19 @@
-import axios, { AxiosInstance } from "axios";
-import { plural, singular } from "pluralize";
-import { StrapiEventData, StrapiEventEnum } from "../functions/sqs/types";
-import { coerceArray } from "../../utils/coerce-array";
-import { SSMClient, GetParametersCommand } from "@aws-sdk/client-ssm";
+import axios, { AxiosInstance } from 'axios';
+import { plural, singular } from 'pluralize';
+import { StrapiEventData, StrapiEventEnum } from '../functions/sqs/types';
+import { coerceArray } from '../../utils/coerce-array';
+import { SSMClient, GetParametersCommand } from '@aws-sdk/client-ssm';
 
-let STRAPI_URL = "";
-let STRAPI_API_KEY = "";
+let STRAPI_URL = '';
+let STRAPI_API_KEY = '';
 let strapiAxiosInstance: AxiosInstance;
 
 const ssmClient = new SSMClient();
 const command = new GetParametersCommand({
   Names: [
-    "/amplify/strapi-data-sync/strapi-api-url",
-    "/amplify/strapi-data-sync/strapi-api-key",
-  ],
+    '/amplify/strapi-data-sync/strapi-api-url',
+    '/amplify/strapi-data-sync/strapi-api-key'
+  ]
 });
 
 async function getStrapiAxiosInstance() {
@@ -24,11 +24,11 @@ async function getStrapiAxiosInstance() {
     const result = await ssmClient.send(command);
     result.Parameters?.forEach((parameter) => {
       switch (parameter.Name) {
-        case "/amplify/strapi-data-sync/strapi-api-url":
-          STRAPI_URL = parameter.Value ?? "";
+        case '/amplify/strapi-data-sync/strapi-api-url':
+          STRAPI_URL = parameter.Value ?? '';
           break;
-        case "/amplify/strapi-data-sync/strapi-api-key":
-          STRAPI_API_KEY = parameter.Value ?? "";
+        case '/amplify/strapi-data-sync/strapi-api-key':
+          STRAPI_API_KEY = parameter.Value ?? '';
           break;
       }
     });
@@ -37,8 +37,8 @@ async function getStrapiAxiosInstance() {
     strapiAxiosInstance = axios.create({
       baseURL: `${STRAPI_URL}/api`,
       headers: {
-        Authorization: `Bearer ${STRAPI_API_KEY}`,
-      },
+        Authorization: `Bearer ${STRAPI_API_KEY}`
+      }
     });
 
     strapiAxiosInstance.interceptors.request.use((config) => {
@@ -53,7 +53,7 @@ async function getStrapiAxiosInstance() {
   }
   if (!strapiAxiosInstance) {
     throw new Error(
-      'Strapi url and api key not set in parameter store. Please set parameter store values at path: "/amplify/strapi-data-sync/strapi-api-url" and "/amplify/strapi-data-sync/strapi-api-key"',
+      'Strapi url and api key not set in parameter store. Please set parameter store values at path: "/amplify/strapi-data-sync/strapi-api-url" and "/amplify/strapi-data-sync/strapi-api-key"'
     );
   }
   return strapiAxiosInstance;
@@ -61,80 +61,80 @@ async function getStrapiAxiosInstance() {
 
 export const strapiModelMap = {
   collection: [
-    "achievement",
-    "agenda-template",
-    "assessment-category",
-    "audit-log",
-    "author",
-    "banner-event",
-    "cancel-flow-modal",
-    "cancel-flow-scenario",
-    "cancelled-membership",
-    "challenge",
-    "content-tag",
-    "course",
-    "course-bucket",
-    "course-chapter",
-    "course-lesson",
-    "daily-fire",
-    "daily-growth-prompt",
-    "daily-journal-message",
-    "dashboard-daily",
-    "dashboard-monthly",
-    "dashboard-promotion",
-    "dashboard-prompt",
-    "event",
-    "featured-video",
-    "growth-group-package",
-    "hero-carousel",
-    "improvement-recommendation",
-    "in-product-notification",
-    "intent-category",
-    "intent-list",
-    "keynote",
-    "keynote-moderator",
-    "life-score-history-message",
-    "marketing-campaign",
-    "no-membership-message",
-    "notification-template",
-    "offer",
-    "onboard-flow",
-    "onboard-modal",
-    "onboarding-modal",
-    "prompt",
-    "prompts-category",
-    "recommended-resource",
-    "shareable-card",
-    "signup-component",
-    "signup-flow",
-    "subscription-plan",
-    "token",
-    "user-analytic",
-    "workshop",
-    "workshop-host",
+    'achievement',
+    'agenda-template',
+    'assessment-category',
+    'audit-log',
+    'author',
+    'banner-event',
+    'cancel-flow-modal',
+    'cancel-flow-scenario',
+    'cancelled-membership',
+    'challenge',
+    'content-tag',
+    'course',
+    'course-bucket',
+    'course-chapter',
+    'course-lesson',
+    'daily-fire',
+    'daily-growth-prompt',
+    'daily-journal-message',
+    'dashboard-daily',
+    'dashboard-monthly',
+    'dashboard-promotion',
+    'dashboard-prompt',
+    'event',
+    'featured-video',
+    'growth-group-package',
+    'hero-carousel',
+    'improvement-recommendation',
+    'in-product-notification',
+    'intent-category',
+    'intent-list',
+    'keynote',
+    'keynote-moderator',
+    'life-score-history-message',
+    'marketing-campaign',
+    'no-membership-message',
+    'notification-template',
+    'offer',
+    'onboard-flow',
+    'onboard-modal',
+    'onboarding-modal',
+    'prompt',
+    'prompts-category',
+    'recommended-resource',
+    'shareable-card',
+    'signup-component',
+    'signup-flow',
+    'subscription-plan',
+    'token',
+    'user-analytic',
+    'workshop',
+    'workshop-host'
   ],
   single: [
-    "empty-state-message",
-    "enterprise-content",
-    "enterprise-scorecard",
-    "gift-subscription",
-    "growth-coin",
-    "growth-group-content",
-    "mobile-app-version",
-    "partner-content",
-    "push-notification-primer",
-    "referral-content",
-    "reset-password",
-    "share",
-    "signup-page",
-    "team-content",
-    "upsell",
-  ],
+    'empty-state-message',
+    'enterprise-content',
+    'enterprise-scorecard',
+    'gift-subscription',
+    'growth-coin',
+    'growth-group-content',
+    'mobile-app-version',
+    'partner-content',
+    'push-notification-primer',
+    'referral-content',
+    'reset-password',
+    'share',
+    'signup-page',
+    'team-content',
+    'upsell'
+  ]
 };
 
 export const strapiModels = [
   ...strapiModelMap.collection,
-  ...strapiModelMap.single,
+  ...strapiModelMap.single
 ];
 
 export function isSingleCollectionType(model: string) {
@@ -144,36 +144,36 @@ export function isSingleCollectionType(model: string) {
 export function createStrapiEvent(
   entry: any,
   model: string,
-  eventType: StrapiEventEnum = StrapiEventEnum.UPDATE,
+  eventType: StrapiEventEnum = StrapiEventEnum.UPDATE
 ): StrapiEventData {
   let event = [
     StrapiEventEnum.CREATE,
     StrapiEventEnum.UPDATE,
     StrapiEventEnum.DELETE,
     StrapiEventEnum.PUBLISH,
-    StrapiEventEnum.UNPUBLISH,
+    StrapiEventEnum.UNPUBLISH
   ].includes(eventType)
     ? eventType
     : StrapiEventEnum.UPDATE;
   return {
     event,
     model,
-    entry,
+    entry
   };
 }
 
 async function fetchPaginatedStrapiItems(
   url: string,
-  page = 1,
+  page = 1
 ): Promise<any[]> {
   const strapiAxios = await getStrapiAxiosInstance();
   const { data } = await strapiAxios.get(url, {
     params: {
       populate: 0,
-      "fields[0]": "id",
-      "pagination[pageSize]": 500,
-      "pagination[page]": page,
-    },
+      'fields[0]': 'id',
+      'pagination[pageSize]': 500,
+      'pagination[page]': page
+    }
   });
 
   if (data.count && page < data.count) {
@@ -187,8 +187,8 @@ async function fetchSingleStrapiItem(url: string): Promise<any> {
   const strapiAxios = await getStrapiAxiosInstance();
   const { data } = await strapiAxios.get(url, {
     params: {
-      populate: "deep,4",
-    },
+      populate: 'deep,4'
+    }
   });
   return data.data;
 }
@@ -196,7 +196,7 @@ async function fetchSingleStrapiItem(url: string): Promise<any> {
 export async function getStrapiEvents(
   model: string,
   id?: string,
-  eventType?: StrapiEventEnum,
+  eventType?: StrapiEventEnum
 ): Promise<StrapiEventData[]> {
   const isSingleType = isSingleCollectionType(model);
 
@@ -211,7 +211,7 @@ export async function getStrapiEvents(
   const data = await fetchPaginatedStrapiItems(plural(model));
 
   return coerceArray(data).map((entry: any) =>
-    createStrapiEvent(entry, model, eventType),
+    createStrapiEvent(entry, model, eventType)
   );
 }
 

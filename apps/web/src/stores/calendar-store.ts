@@ -20,12 +20,14 @@ const storeInitializer: StateCreator<CalendarStore> = (set) => ({
   setSelectedDate: (date) => set({ selectedDate: date }),
   setStartDate: (date) => set({ startDate: date }),
   setSlots: (n) => set({ slots: n }),
-  previousPage: () => set((state) => ({
-    startDate: state.startDate.subtract(state.slots, 'day')
-  })),
-  nextPage: () => set((state) => ({
-    startDate: state.startDate.add(state.slots, 'day')
-  })),
+  previousPage: () =>
+    set((state) => ({
+      startDate: state.startDate.subtract(state.slots, 'day')
+    })),
+  nextPage: () =>
+    set((state) => ({
+      startDate: state.startDate.add(state.slots, 'day')
+    }))
 });
 
 export const useCalendarStore = create<CalendarStore>()(

@@ -5,13 +5,13 @@ import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
 import {
   GetEntityFilterInput,
   getEntityQueryKey,
-  getEntityVariables,
+  getEntityVariables
 } from './query-options';
 import {
   EntityItem,
   entitySelectionSet,
   ParentEntityItem,
-  parentEntitySelectionSet,
+  parentEntitySelectionSet
 } from './types';
 
 export async function getEntity(filterInput: GetEntityFilterInput) {
@@ -32,7 +32,7 @@ export async function getEntity(filterInput: GetEntityFilterInput) {
         throw errors;
       }
       return entity as EntityItem;
-    },
+    }
   });
 }
 
@@ -53,6 +53,6 @@ export async function getParentEntity(filterInput: GetEntityFilterInput) {
         throw errors;
       }
       return entity as ParentEntityItem;
-    },
+    }
   });
 }

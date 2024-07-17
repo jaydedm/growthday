@@ -13,10 +13,10 @@ import { SyntheticEvent, useState } from 'react';
 import { CommentParentType } from '@/__generated__/API';
 
 const MediaNote = dynamic(() => import('./media-note'), {
-  ssr: false,
+  ssr: false
 });
 const MediaComments = dynamic(() => import('./media-comments'), {
-  ssr: false,
+  ssr: false
 });
 
 // const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
@@ -29,7 +29,7 @@ export type MediaSidebarProps = {
 enum MediaTabsEnum {
   Outline = 'outline',
   Notes = 'notes',
-  Comments = 'comments',
+  Comments = 'comments'
 }
 
 export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
@@ -52,7 +52,7 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
           position: 'sticky',
           top: 0,
           backgroundColor: 'background.paper',
-          zIndex: 1,
+          zIndex: 1
         }}
       >
         <TabList onChange={handleChange}>

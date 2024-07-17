@@ -1,5 +1,5 @@
-import { PlayButton } from "@vidstack/react";
-import { PlayIcon } from "@vidstack/react/icons";
+import { PlayButton } from '@vidstack/react';
+import { PlayIcon } from '@vidstack/react/icons';
 
 export function BigPlayButton() {
   return (

@@ -3,7 +3,7 @@ import * as yup from 'yup';
 
 describe('Yup phone validation with extensive phone number testing', () => {
   const schema = yup.object().shape({
-    phoneNumber: yup.string().nullable().phone('Invalid phone number'),
+    phoneNumber: yup.string().nullable().phone('Invalid phone number')
   });
 
   const phoneNumbers = [
@@ -29,7 +29,7 @@ describe('Yup phone validation with extensive phone number testing', () => {
     { number: '+123-456-7890', valid: false },
     { number: '+44-1632-960961', valid: false },
     { number: null, valid: false },
-    { number: undefined, valid: false },
+    { number: undefined, valid: false }
   ];
 
   phoneNumbers.forEach(({ number, valid }) => {

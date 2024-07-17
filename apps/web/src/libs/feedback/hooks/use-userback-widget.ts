@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import Userback, { UserbackOptions } from '@userback/widget';
 
 const {
-  USERBACK_WIDGET_ACCESS_TOKEN = 'P-IvITLbkxEjqilrw9mFDt7v7aC' /* Development Environment */,
+  USERBACK_WIDGET_ACCESS_TOKEN = 'P-IvITLbkxEjqilrw9mFDt7v7aC' /* Development Environment */
 } = process.env;
 
 /**
@@ -32,9 +32,9 @@ export function useUserbackWidget(ubOptions?: UserbackOptions) {
         widget_settings: {
           // @ts-ignore
           language,
-          ...ubOptions?.widget_settings,
-        },
+          ...ubOptions?.widget_settings
+        }
       }),
-    staleTime: Infinity,
+    staleTime: Infinity
   });
 }

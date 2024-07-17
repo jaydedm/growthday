@@ -5,7 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { getMostRecentGrowthCoinTransactions } from './read';
 import {
   GrowthCoinTransactionSource,
-  GrowthCoinTransactionSourceEvent,
+  GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Box, Typography } from '@mui/material';
@@ -38,12 +38,12 @@ export const useCreateGrowthCoinTransactionMutation = () => {
         await getMostRecentGrowthCoinTransactions({
           graphqlClient,
           source,
-          sourceEvent,
+          sourceEvent
         });
 
       const shouldNotAddCoins = shouldNotAddCoinsCallback?.({
         mostRecentTransaction,
-        mostRecentTransactionBySourceEvent,
+        mostRecentTransactionBySourceEvent
       });
 
       if (shouldNotAddCoins) return { shouldNotAddCoins };
@@ -57,7 +57,7 @@ export const useCreateGrowthCoinTransactionMutation = () => {
         coinsAdded,
         source,
         sourceEvent,
-        createdAt: new Date().toISOString(),
+        createdAt: new Date().toISOString()
       });
 
       if (res.errors?.length) {
@@ -90,9 +90,9 @@ export const useCreateGrowthCoinTransactionMutation = () => {
           source: variables.source,
           sourceEvent: variables.sourceEvent,
           coinsAdded: variables.coinsAdded,
-          description: 'Added Growth Coins',
+          description: 'Added Growth Coins'
         });
       }
-    },
+    }
   });
 };

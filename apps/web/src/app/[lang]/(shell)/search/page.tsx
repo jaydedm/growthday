@@ -10,7 +10,7 @@ export default async function SearchPage(
 ) {
   const searchTerm = props.searchParams?.query ?? '';
   const variables: SearchEntitiesFilterInput = {
-    query: searchTerm,
+    query: searchTerm
   };
 
   if (searchTerm) {

@@ -1,6 +1,6 @@
-import { defineFunction } from "@aws-amplify/backend";
+import { defineFunction } from '@aws-amplify/backend';
 
 export const updateCognitoUserHandler = defineFunction({
-  name: "update-cognito-user",
-  entry: "./handler.ts",
+  name: 'update-cognito-user',
+  entry: './handler.ts'
 });

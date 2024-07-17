@@ -20,7 +20,7 @@ export async function getImageDetails(file: File): Promise<ImageFile> {
     url,
     size: file.size,
     width: image.width,
-    height: image.height,
+    height: image.height
   };
 }
 
@@ -31,7 +31,7 @@ export async function compressImage(
   const compressedFile = await imageCompression(file, {
     maxWidthOrHeight: 1920,
     useWebWorker: true,
-    ...options,
+    ...options
   });
 
   return getImageDetails(compressedFile);

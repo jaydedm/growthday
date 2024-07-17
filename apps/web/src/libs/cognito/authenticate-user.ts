@@ -1,7 +1,7 @@
 import { getCognitoUser } from './get-cognito-user';
 import {
   AuthenticationDetails,
-  CognitoUserSession,
+  CognitoUserSession
 } from 'amazon-cognito-identity-js';
 
 export async function authenticateUser(input: {
@@ -10,7 +10,7 @@ export async function authenticateUser(input: {
 }) {
   const authenticationDetails = new AuthenticationDetails({
     Username: input.email,
-    Password: input.password,
+    Password: input.password
   });
 
   const cognitoUser = getCognitoUser(input.email);
@@ -26,10 +26,10 @@ export async function authenticateUser(input: {
           requiredAttributes,
           {
             onSuccess,
-            onFailure,
+            onFailure
           }
         );
-      },
+      }
     })
   );
 }

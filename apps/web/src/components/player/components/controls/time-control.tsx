@@ -1,7 +1,7 @@
-import { Time, useMediaState } from "@vidstack/react";
+import { Time, useMediaState } from '@vidstack/react';
 
 export function TimeControl() {
-  const $live = useMediaState("live");
+  const $live = useMediaState('live');
   return (
     !$live && (
       <div className="vds-time-group">

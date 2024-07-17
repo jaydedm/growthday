@@ -4,7 +4,7 @@ import { useSession } from 'next-auth/react';
 import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import {
   ChangePasswordCommand,
-  UpdateUserAttributesCommand,
+  UpdateUserAttributesCommand
 } from '@aws-sdk/client-cognito-identity-provider';
 
 /**
@@ -21,9 +21,9 @@ export function useUpdatePassword() {
         new ChangePasswordCommand({
           PreviousPassword: input.oldPassword,
           ProposedPassword: input.newPassword,
-          AccessToken: accessToken,
+          AccessToken: accessToken
         })
       );
-    },
+    }
   });
 }

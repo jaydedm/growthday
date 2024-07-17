@@ -17,16 +17,16 @@ export const StyledTab = styled(Tab)(({ theme }) => ({
 
     [theme.breakpoints.up('md')]: {
       '&:not(:last-child)': {
-        marginBottom: theme.spacing(1),
-      },
+        marginBottom: theme.spacing(1)
+      }
     },
 
     [theme.breakpoints.down('md')]: {
       textAlign: 'center',
       '&:not(:last-child)': {
-        marginRight: theme.spacing(1),
-      },
-    },
+        marginRight: theme.spacing(1)
+      }
+    }
   },
   [`&.${tabClasses.selected}`]: {
     boxShadow: `0 0 0 1.5px ${theme.palette.secondary.main} inset`,
@@ -34,12 +34,12 @@ export const StyledTab = styled(Tab)(({ theme }) => ({
     backgroundColor:
       theme.palette.mode === 'light'
         ? theme.palette.background.paper
-        : theme.palette.grey[800],
-  },
+        : theme.palette.grey[800]
+  }
 }));
 
 export const StyledTabList = styled(TabList)({
   [`& .${tabsClasses.indicator}`]: {
-    display: 'none',
-  },
+    display: 'none'
+  }
 });

@@ -1,4 +1,4 @@
-import { a } from "@aws-amplify/backend";
+import { a } from '@aws-amplify/backend';
 
 export const noteSchema = {
   Note: a
@@ -6,16 +6,16 @@ export const noteSchema = {
       content: a.string().required(),
       pinned: a.boolean().required().default(false),
       entityPosition: a.integer(),
-      entityType: a.ref("EntityType").required(),
+      entityType: a.ref('EntityType').required(),
       entityId: a.id().required(),
       owner: a
         .string()
         .authorization((allow) => [
-          allow.owner().to(["create", "read", "update", "delete"]),
-        ]),
+          allow.owner().to(['create', 'read', 'update', 'delete'])
+        ])
     })
     .secondaryIndexes((index) => [
-      index("entityId").sortKeys(["entityPosition"]),
+      index('entityId').sortKeys(['entityPosition'])
     ])
     .authorization((allow) => [allow.owner()]),
   searchNotes: a
@@ -27,14 +27,14 @@ export const noteSchema = {
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
       from: a.integer(),
-      size: a.integer(),
+      size: a.integer()
     })
-    .returns(a.ref("Note").required().array().required())
+    .returns(a.ref('Note').required().array().required())
     .authorization((allow) => [allow.authenticated()])
     .handler(
       a.handler.custom({
-        dataSource: "NoteHttpDataSource",
-        entry: "../resolvers/search-notes.js",
-      }),
-    ),
+        dataSource: 'NoteHttpDataSource',
+        entry: '../resolvers/search-notes.js'
+      })
+    )
 };

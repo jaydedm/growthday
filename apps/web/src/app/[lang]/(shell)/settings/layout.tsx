@@ -13,7 +13,7 @@ export default function SettingsLayout({ children }: LayoutProps) {
           xs="auto"
           sx={{
             // Hidden is deprecated
-            display: { xs: 'none', md: 'block' },
+            display: { xs: 'none', md: 'block' }
           }}
         >
           <SettingsMenu />
@@ -22,7 +22,7 @@ export default function SettingsLayout({ children }: LayoutProps) {
           orientation="vertical"
           flexItem
           sx={{
-            display: { xs: 'none', md: 'block' },
+            display: { xs: 'none', md: 'block' }
           }}
         />
         <Grid item xs>
@@ -31,7 +31,7 @@ export default function SettingsLayout({ children }: LayoutProps) {
             <Box
               sx={{
                 display: { md: 'none', xs: 'block' },
-                mb: 3,
+                mb: 3
               }}
             >
               <SettingsMenu isMobile />

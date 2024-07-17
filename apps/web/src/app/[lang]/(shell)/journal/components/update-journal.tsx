@@ -16,7 +16,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   journalPromptQuestions,
-  journalPrompts,
+  journalPrompts
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
 import { ImageUploadList } from '@/components/image-upload-list';
@@ -32,7 +32,7 @@ export function UpdateJournal({
   journal,
   onFinish,
   onCancelOrFinish,
-  onCancel,
+  onCancel
 }: UpdateJournalProps) {
   const { journalType, customPrompts, id } = journal;
 
@@ -72,7 +72,7 @@ export function UpdateJournal({
     await mutateAsync({
       id,
       responses,
-      images,
+      images
     });
     const deletedImages = differenceBy(
       compact(journal.images),
@@ -93,7 +93,7 @@ export function UpdateJournal({
     mutateAsync,
     onCancelOrFinish,
     onFinish,
-    responses,
+    responses
   ]);
 
   const handleCancel = async () => {

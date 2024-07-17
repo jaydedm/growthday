@@ -13,8 +13,8 @@ const StyledPhoneInput = styled(PhoneInput)<PhoneNumberElementProps>(
       width: 56,
       height: size === 'small' ? 40 : 56,
       marginRight: -56,
-      paddingLeft: 12,
-    },
+      paddingLeft: 12
+    }
   })
 );
 

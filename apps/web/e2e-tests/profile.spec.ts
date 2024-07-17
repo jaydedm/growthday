@@ -16,7 +16,7 @@ test.describe('Profile Flow', () => {
   });
 
   test.skip('should show error for invalid password format', async ({
-    page,
+    page
   }) => {
     await page.goto('/profile');
     await page.getByPlaceholder('Create Password').fill('123'); // Assuming this is an invalid password format
@@ -29,7 +29,7 @@ test.describe('Profile Flow', () => {
   });
 
   test.skip('should show error for empty or invalid phone number', async ({
-    page,
+    page
   }) => {
     await page.goto('/profile');
     await page.getByPlaceholder('Phone Number').fill('12345');
@@ -41,7 +41,7 @@ test.describe('Profile Flow', () => {
 
   test.skip('should complete profile and redirect on valid input', async ({
     page,
-    userData,
+    userData
   }) => {
     await page.goto('/profile');
     await page.getByPlaceholder('Full Name').fill('Test User');

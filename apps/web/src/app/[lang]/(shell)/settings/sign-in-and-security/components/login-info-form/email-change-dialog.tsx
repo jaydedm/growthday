@@ -4,14 +4,14 @@ import {
   DialogProps,
   Box,
   DialogContent,
-  Button,
+  Button
 } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import {
   FormContainer,
   FormContainerProps,
   TextFieldElement,
-  useForm,
+  useForm
 } from 'react-hook-form-mui';
 import { useLingui } from '@lingui/react';
 import { useMemo, useState } from 'react';
@@ -45,12 +45,12 @@ type EmailChangeFormProps = EmailChangeDialogContentProps & {
 function EmailChangeForm({
   closeDialog,
   currentEmail,
-  onEmailUpdateRequested,
+  onEmailUpdateRequested
 }: EmailChangeFormProps) {
   const lingui = useLingui();
 
   const defaultValues = {
-    email: currentEmail ?? '',
+    email: currentEmail ?? ''
   };
 
   const validationSchema: yup.ObjectSchema<typeof defaultValues> = useMemo(
@@ -59,7 +59,7 @@ function EmailChangeForm({
         email: yup
           .string()
           .email(lingui.i18n.t('validations.invalid-email'))
-          .required(lingui.i18n.t('validations.required')),
+          .required(lingui.i18n.t('validations.required'))
       }),
     [lingui.i18n]
   );
@@ -79,8 +79,8 @@ function EmailChangeForm({
       // Update attributes
       await updateAttributes({
         userAttributes: {
-          email: values.email,
-        },
+          email: values.email
+        }
       });
       onEmailUpdateRequested?.(values.email);
     } catch {
@@ -94,7 +94,7 @@ function EmailChangeForm({
   const formContext = useForm({
     defaultValues,
     mode: 'all',
-    resolver: validationResolver,
+    resolver: validationResolver
   });
 
   return (
@@ -108,7 +108,7 @@ function EmailChangeForm({
         <Box mt={0.5}>
           <FormContainer
             FormProps={{
-              id: emailFormId,
+              id: emailFormId
             }}
             onSuccess={handleSubmit}
             formContext={formContext}
@@ -118,7 +118,7 @@ function EmailChangeForm({
               name={'email'}
               label={lingui.i18n.t({
                 id: `settings.sign-in-and-security.login-info.email-label`,
-                message: 'Email',
+                message: 'Email'
               })}
             />
           </FormContainer>
@@ -165,7 +165,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
   const lingui = useLingui();
 
   const defaultValues = {
-    code: '',
+    code: ''
   };
 
   const validationSchema: yup.ObjectSchema<typeof defaultValues> = useMemo(
@@ -177,7 +177,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
           .matches(
             /^\d+$/,
             lingui.i18n.t('validations.invalid-confirmation-code')
-          ),
+          )
       }),
     [lingui.i18n]
   );
@@ -197,13 +197,13 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
       // Update attributes
       await confirmEmailChange({
         newEmail,
-        code: values.code,
+        code: values.code
       });
       snackbarStore.set.create(
         'success',
         lingui.i18n.t({
           id: 'settings.sign-in-and-security.login-info.email-change.successMessage',
-          message: 'Email updated!',
+          message: 'Email updated!'
         })
       );
       closeDialog?.();
@@ -225,7 +225,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
     // Resend email
     updateAttributes(
       {
-        userAttributes: { email: newEmail },
+        userAttributes: { email: newEmail }
       },
       {
         onSuccess() {
@@ -233,7 +233,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
             'success',
             lingui.i18n.t({
               id: 'settings.sign-in-and-security.login-info.email-change.code-resent',
-              message: 'Code sent!',
+              message: 'Code sent!'
             })
           );
         },
@@ -242,7 +242,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
             'error',
             lingui.i18n.t('error.something-went-wrong')
           );
-        },
+        }
       }
     );
   };
@@ -250,7 +250,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
   const formContext = useForm({
     defaultValues,
     mode: 'all',
-    resolver: validationResolver,
+    resolver: validationResolver
   });
 
   return (
@@ -281,7 +281,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
         <Box mt={2}>
           <FormContainer
             FormProps={{
-              id: codeFormId,
+              id: codeFormId
             }}
             onSuccess={handleSubmit}
             formContext={formContext}
@@ -291,7 +291,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
               name={'code'}
               label={lingui.i18n.t({
                 id: `settings.sign-in-and-security.login-info.code-label`,
-                message: 'Confirmation code',
+                message: 'Confirmation code'
               })}
             />
             <Link
@@ -344,7 +344,7 @@ type EmailChangeDialogContentProps = {
  */
 function EmailChangeDialogContent({
   currentEmail,
-  closeDialog,
+  closeDialog
 }: EmailChangeDialogContentProps) {
   const [screen, setScreen] = useState<'email' | 'code'>('email');
 

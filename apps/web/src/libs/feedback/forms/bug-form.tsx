@@ -13,32 +13,32 @@ import ScreenshotMonitorOutlinedIcon from '@mui/icons-material/ScreenshotMonitor
 const bugLocations = [
   {
     value: 'Homepage',
-    label: <Trans id="feedback.bug.homepage">Homepage</Trans>,
+    label: <Trans id="feedback.bug.homepage">Homepage</Trans>
   },
   { value: 'Journal', label: <Trans id="feedback.bug.journal">Journal</Trans> },
   {
     value: 'Life Scores',
-    label: <Trans id="feedback.bug.lifeScores">Life Scores</Trans>,
+    label: <Trans id="feedback.bug.lifeScores">Life Scores</Trans>
   },
   {
     value: 'Checklists',
-    label: <Trans id="feedback.bug.checklists">Checklists</Trans>,
+    label: <Trans id="feedback.bug.checklists">Checklists</Trans>
   },
   { value: 'Learn', label: <Trans id="feedback.bug.learn">Learn</Trans> },
   {
     value: 'Community',
-    label: <Trans id="feedback.bug.community">Community</Trans>,
+    label: <Trans id="feedback.bug.community">Community</Trans>
   },
   { value: 'Profile', label: <Trans id="feedback.bug.profile">Profile</Trans> },
   { value: 'Notes', label: <Trans id="feedback.bug.notes">Notes</Trans> },
   {
     value: 'Notifications',
-    label: <Trans id="feedback.bug.notifications">Notifications</Trans>,
+    label: <Trans id="feedback.bug.notifications">Notifications</Trans>
   },
   {
     value: 'Other issue',
-    label: <Trans id="feedback.bug.otherIssue">Other issue</Trans>,
-  },
+    label: <Trans id="feedback.bug.otherIssue">Other issue</Trans>
+  }
 ];
 
 export function BugForm({
@@ -49,8 +49,8 @@ export function BugForm({
     attachFile,
     removeFile,
     captureScreenshot,
-    removeScreenshot,
-  },
+    removeScreenshot
+  }
 }: FeedbackFormProps) {
   return (
     <Stack spacing={2} direction="column">
@@ -110,7 +110,7 @@ export function BugForm({
           endIcon={
             <AttachmentOutlinedIcon
               sx={{
-                transform: 'rotate(-45deg) translateX(-1px)',
+                transform: 'rotate(-45deg) translateX(-1px)'
               }}
             />
           }
@@ -146,7 +146,7 @@ export function BugForm({
             <SendOutlinedIcon
               sx={{
                 transform: 'rotate(-45deg) translateX(2px)',
-                fontSize: '18px!important',
+                fontSize: '18px!important'
               }}
             />
           }

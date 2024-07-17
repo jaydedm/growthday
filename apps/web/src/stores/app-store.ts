@@ -38,7 +38,7 @@ export type AppStore = {
  */
 export const appStore = createStore('app')<AppStore>({
   colorModeState: 'light',
-  feedbackOpen: false,
+  feedbackOpen: false
 })
   .extendSelectors((store, get) => ({
     colorMode() {
@@ -46,14 +46,14 @@ export const appStore = createStore('app')<AppStore>({
     },
     isDarkMode() {
       return get.colorModeState() === 'dark';
-    },
+    }
   }))
   .extendActions((set) => ({
     async setServerColorMode(colorMode: ColorMode) {
       jsCookie.set('mui-color-mode', colorMode, {
         path: '/',
-        expires: 365,
+        expires: 365
       });
       set.colorModeState(colorMode);
-    },
+    }
   }));

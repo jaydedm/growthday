@@ -16,9 +16,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import {
-  EntityType
-} from '@/__generated__/API';
+import { EntityType } from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
 import { useListNotes } from '../api/list';
 import { NoteItem } from '../types';
@@ -28,11 +26,19 @@ import noSearchResults from './no-search-results.svg';
 export default function NoteList() {
   const { i18n } = useLingui();
   const [query, setQuery] = useState('');
-  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(null);
+  const [entityTypeFilter, setEntityTypeFilter] = useState<EntityType | null>(
+    null
+  );
   const [pinnedFilter, setPinnedFilter] = useState(false);
   const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
 
-  const { data: notesData, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } = useListNotes({
+  const {
+    data: notesData,
+    isLoading,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage
+  } = useListNotes({
     query,
     entityType: entityTypeFilter ? entityTypeFilter : undefined
   });
@@ -47,7 +53,7 @@ export default function NoteList() {
         sx={{
           display: 'flex',
           flexDirection: 'row',
-          justifyContent: 'space-between',
+          justifyContent: 'space-between'
         }}
       >
         <Typography data-testid="notes-title" variant="h5" component="h1">
@@ -65,7 +71,13 @@ export default function NoteList() {
         />
       </Box>
 
-      <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between'
+        }}
+      >
         <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
           <Button
             data-testid="notes-filter-by-all-button"
@@ -76,7 +88,7 @@ export default function NoteList() {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-all-button',
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               setEntityTypeFilter(null);
             }}
@@ -88,11 +100,13 @@ export default function NoteList() {
             id="notes-filter-by-daily-fire-button"
             disableElevation
             variant="filter"
-            className={entityTypeFilter === EntityType.DAILYFIRE ? 'Mui-selected' : ''}
+            className={
+              entityTypeFilter === EntityType.DAILYFIRE ? 'Mui-selected' : ''
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-daily-fire-button',
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               setEntityTypeFilter(EntityType.DAILYFIRE);
             }}
@@ -104,11 +118,15 @@ export default function NoteList() {
             id="notes-filter-by-courses-button"
             disableElevation
             variant="filter"
-            className={entityTypeFilter === EntityType.COURSE_LESSON ? 'Mui-selected' : ''}
+            className={
+              entityTypeFilter === EntityType.COURSE_LESSON
+                ? 'Mui-selected'
+                : ''
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-courses-button',
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               setEntityTypeFilter(EntityType.COURSE_LESSON);
             }}
@@ -120,11 +138,13 @@ export default function NoteList() {
             id="notes-filter-by-event-button"
             disableElevation
             variant="filter"
-            className={entityTypeFilter === EntityType.REPLAY ? 'Mui-selected' : ''}
+            className={
+              entityTypeFilter === EntityType.REPLAY ? 'Mui-selected' : ''
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-event-button',
-                type: 'BUTTON',
+                type: 'BUTTON'
               });
               setEntityTypeFilter(EntityType.REPLAY);
             }}
@@ -169,14 +189,16 @@ export default function NoteList() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
-            }}>
+            }}
+          >
             <Box
               sx={{
                 width: '100%',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center'
-              }}>
+              }}
+            >
               <Image
                 src={noteLogo}
                 width={180}
@@ -184,7 +206,7 @@ export default function NoteList() {
                 alt={'Notes Icon'}
                 style={{ width: '180px', height: 'auto' }}
               />
-              <Typography align='center' sx={{ mt: 1 }}>
+              <Typography align="center" sx={{ mt: 1 }}>
                 <Trans id="notes.no-notes">You currently have no notes.</Trans>
               </Typography>
             </Box>
@@ -198,14 +220,16 @@ export default function NoteList() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
-            }}>
+            }}
+          >
             <Box
               sx={{
                 width: '100%',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center'
-              }}>
+              }}
+            >
               <Image
                 src={noSearchResults}
                 width={180}
@@ -213,8 +237,10 @@ export default function NoteList() {
                 alt={'Notes Icon'}
                 style={{ width: '180px', height: 'auto' }}
               />
-              <Typography align='center' sx={{ mt: 1 }}>
-                <Trans id="notes.no-results">No search results for <strong>&quot;{query}&quot;</strong></Trans>
+              <Typography align="center" sx={{ mt: 1 }}>
+                <Trans id="notes.no-results">
+                  No search results for <strong>&quot;{query}&quot;</strong>
+                </Trans>
               </Typography>
             </Box>
           </Box>
@@ -244,7 +270,6 @@ export default function NoteList() {
             <Loading />
           </InfiniteLoader>
         )}
-
       </Paper>
     </Box>
   );

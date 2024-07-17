@@ -11,7 +11,7 @@ export function GrowthDayIconOnlyLogo(props: SvgIconProps) {
       fill="none"
       sx={{
         height: 100,
-        width: 100,
+        width: 100
       }}
       {...props}
     >

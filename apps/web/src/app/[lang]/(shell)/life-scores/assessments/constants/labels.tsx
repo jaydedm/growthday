@@ -42,7 +42,7 @@ export const dailyLifescoreLabels = {
   ),
   [DailyScoreName.nutrition]: (
     <Trans id="life-scores.assessments.labels.nutrition">Nutrition</Trans>
-  ),
+  )
 };
 
 export const monthlyLifescoreLabels = {
@@ -81,14 +81,14 @@ export const monthlyLifescoreLabels = {
   ),
   [MonthlyScoreName.learning]: (
     <Trans id="life-scores.assessments.monthly.labels.learning">Learning</Trans>
-  ),
+  )
 };
 
 export const lifescoreTypeLabels: Record<LifescoreType, React.ReactNode> = {
   daily: <Trans id="life-scores.daily.title">Daily Habits</Trans>,
   monthly: (
     <Trans id="life-scores.monthly.title">Monthly Whole Life Habits</Trans>
-  ),
+  )
 };
 
 export const getLifescoreTypeLabel = (lifescoreType: LifescoreType) =>

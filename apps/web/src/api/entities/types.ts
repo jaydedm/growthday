@@ -41,7 +41,7 @@ export const parentEntitySelectionSet = [
   'children.entities.children.entities.assets.id',
   'children.entities.children.entities.assets.locator',
   'children.entities.children.entities.assets.title',
-  'children.entities.children.entities.assets.assetType',
+  'children.entities.children.entities.assets.assetType'
 ] as const;
 export type ParentEntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof parentEntitySelectionSet>,
@@ -67,7 +67,7 @@ export const entitySelectionSet = [
   'assets.id',
   'assets.locator',
   'assets.title',
-  'assets.assetType',
+  'assets.assetType'
 ] as const;
 
 export type EntityItem = OverridePathToArray<
@@ -82,7 +82,7 @@ export const listEntitySelectionSet = [
   'title',
   'order',
   'rootSlugId',
-  'images.*',
+  'images.*'
 ] as const;
 export type ListEntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof listEntitySelectionSet>,

@@ -22,7 +22,10 @@ import { Trans } from '@lingui/react';
 import { LinkList } from './link-list';
 
 const GrowthdayAppBar = styled(AppBar)(({ theme }: { theme: Theme }) => ({
-  backgroundColor: theme.palette.mode === 'light' ? theme.palette.secondary.main : theme.palette.secondary.dark
+  backgroundColor:
+    theme.palette.mode === 'light'
+      ? theme.palette.secondary.main
+      : theme.palette.secondary.dark
 }));
 
 export function AppHeader() {
@@ -32,12 +35,12 @@ export function AppHeader() {
 
   const handleClick = (element_id: string) => {
     jsCookie.set('redirect-url', window.location.pathname, {
-      path: '/',
+      path: '/'
     });
     analytics.track('Click', {
       element_id,
       parent_id: 'app-header',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
   };
 
@@ -61,14 +64,14 @@ export function AppHeader() {
               sx={{
                 display: {
                   xs: 'flex',
-                  sm: 'none',
-                },
+                  sm: 'none'
+                }
               }}
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'nav-drawer-toggle',
                   parent_id: 'app-header',
-                  type: 'BUTTON',
+                  type: 'BUTTON'
                 });
                 setDrawerOpen((prev) => !prev);
               }}
@@ -85,12 +88,12 @@ export function AppHeader() {
                 sx={{
                   height: {
                     xs: 28,
-                    sm: 36,
+                    sm: 36
                   },
                   width: {
                     xs: 149,
-                    sm: 192,
-                  },
+                    sm: 192
+                  }
                 }}
               />
             </ButtonBase>
@@ -103,12 +106,12 @@ export function AppHeader() {
             <LanguageSwitcher
               formControlProps={{
                 sx: {
-                  display: { xs: 'none', sm: 'block' },
+                  display: { xs: 'none', sm: 'block' }
                 },
-                'aria-label': i18n.t('app-header.aria.language-switcher'),
+                'aria-label': i18n.t('app-header.aria.language-switcher')
               }}
               sx={{
-                fontSize: '0.875rem',
+                fontSize: '0.875rem'
               }}
             />
 
@@ -170,7 +173,7 @@ export function AppHeader() {
           display: { xs: 'flex', sm: 'none' },
           [`&.${drawerClasses.root}, .${drawerClasses.paper}, .${modalClasses.backdrop}`]:
             { top: 64, height: 'calc(100vh - 64px)' },
-          [`.${drawerClasses.paper}`]: { py: 2 },
+          [`.${drawerClasses.paper}`]: { py: 2 }
         }}
         aria-label={i18n.t('app-header.aria.navigation-drawer')}
       >

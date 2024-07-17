@@ -1,50 +1,50 @@
-import { AppSyncIdentityCognito } from "aws-lambda/trigger/appsync-resolver";
-import type { Schema } from "../../../data/resource";
-import { env } from "$amplify/env/update-cognito-user";
+import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
+import type { Schema } from '../../../data/resource';
+import { env } from '$amplify/env/update-cognito-user';
 
 import {
   CognitoIdentityProviderClient,
   AdminUpdateUserAttributesCommand,
   AdminUpdateUserAttributesCommandInput,
   AdminSetUserPasswordCommand,
-  AdminSetUserPasswordCommandInput,
-} from "@aws-sdk/client-cognito-identity-provider";
-import { getEnvVarBySuffix } from "../../../utils/get-env-var-by-suffix";
+  AdminSetUserPasswordCommandInput
+} from '@aws-sdk/client-cognito-identity-provider';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
 const client = new CognitoIdentityProviderClient();
 
-const userPoolId = getEnvVarBySuffix(env, "AUTH_USERPOOL_ID");
+const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
-export const handler: Schema["updateCognitoUser"]["functionHandler"] = async (
-  event,
+export const handler: Schema['updateCognitoUser']['functionHandler'] = async (
+  event
 ) => {
   const { name, phoneNumber, password } = event.arguments ?? {};
   const { username, claims } = (event.identity as AppSyncIdentityCognito) ?? {};
 
   if (claims?.name !== name || claims?.phone_number !== phoneNumber) {
     try {
-      console.log("Updating user name and phone number", {
+      console.log('Updating user name and phone number', {
         username,
         name,
-        phoneNumber,
+        phoneNumber
       });
       const params: AdminUpdateUserAttributesCommandInput = {
         Username: username,
         UserPoolId: userPoolId,
         UserAttributes: [
           {
-            Name: "name",
-            Value: name,
+            Name: 'name',
+            Value: name
           },
           {
-            Name: "phone_number",
-            Value: phoneNumber,
+            Name: 'phone_number',
+            Value: phoneNumber
           },
           {
-            Name: "phone_number_verified",
-            Value: "true",
-          },
-        ],
+            Name: 'phone_number_verified',
+            Value: 'true'
+          }
+        ]
       };
       const command = new AdminUpdateUserAttributesCommand(params);
       await client.send(command);
@@ -54,22 +54,22 @@ export const handler: Schema["updateCognitoUser"]["functionHandler"] = async (
     }
   } else {
     console.log(
-      "Skipping name and phone number update since they are unchanged",
+      'Skipping name and phone number update since they are unchanged',
       {
         username,
         name,
-        phoneNumber,
-      },
+        phoneNumber
+      }
     );
   }
 
   try {
-    console.log("Updating user password", { username });
+    console.log('Updating user password', { username });
     const params: AdminSetUserPasswordCommandInput = {
       Username: username,
       UserPoolId: userPoolId,
       Password: password,
-      Permanent: true,
+      Permanent: true
     };
     const command = new AdminSetUserPasswordCommand(params);
     await client.send(command);

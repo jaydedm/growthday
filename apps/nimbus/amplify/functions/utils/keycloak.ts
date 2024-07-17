@@ -1,14 +1,14 @@
-import { getParametersByName } from "@aws-lambda-powertools/parameters/ssm";
-import axios from "axios";
-import { parametersPathToKey } from "../../utils/parameters-path-to-key";
+import { getParametersByName } from '@aws-lambda-powertools/parameters/ssm';
+import axios from 'axios';
+import { parametersPathToKey } from '../../utils/parameters-path-to-key';
 
 export type KeycloakParameters = {
-  "keycloak-url": string;
-  "keycloak-realm": string;
-  "keycloak-client-id": string;
-  "keycloak-client-secret": string;
-  "keycloak-admin-client-id": string;
-  "keycloak-admin-client-secret": string;
+  'keycloak-url': string;
+  'keycloak-realm': string;
+  'keycloak-client-id': string;
+  'keycloak-client-secret': string;
+  'keycloak-admin-client-id': string;
+  'keycloak-admin-client-secret': string;
 };
 
 let keycloakParameters: KeycloakParameters;
@@ -16,16 +16,16 @@ let keycloakParameters: KeycloakParameters;
 async function getKeycloakParameters() {
   if (!keycloakParameters) {
     const result = await getParametersByName({
-      "/amplify/nimbus/function/prod/keycloak-admin-client-id": {
+      '/amplify/nimbus/function/prod/keycloak-admin-client-id': {
         decrypt: true
       },
-      "/amplify/nimbus/function/prod/keycloak-admin-client-secret": {
+      '/amplify/nimbus/function/prod/keycloak-admin-client-secret': {
         decrypt: true
       },
-      "/amplify/nimbus/function/prod/keycloak-client-id": { decrypt: true },
-      "/amplify/nimbus/function/prod/keycloak-client-secret": { decrypt: true },
-      "/amplify/nimbus/function/prod/keycloak-realm": { decrypt: true },
-      "/amplify/nimbus/function/prod/keycloak-url": { decrypt: true }
+      '/amplify/nimbus/function/prod/keycloak-client-id': { decrypt: true },
+      '/amplify/nimbus/function/prod/keycloak-client-secret': { decrypt: true },
+      '/amplify/nimbus/function/prod/keycloak-realm': { decrypt: true },
+      '/amplify/nimbus/function/prod/keycloak-url': { decrypt: true }
     });
     keycloakParameters = parametersPathToKey<KeycloakParameters>(result);
   }
@@ -40,8 +40,8 @@ async function getKeycloakParameters() {
  * @returns The decoded payload of the JWT token as a JSON object.
  */
 function decodeJWT(token: string) {
-  const base64String = token.split(".")[1];
-  return JSON.parse(Buffer.from(base64String, "base64").toString("ascii"));
+  const base64String = token.split('.')[1];
+  return JSON.parse(Buffer.from(base64String, 'base64').toString('ascii'));
 }
 
 /**
@@ -56,15 +56,15 @@ export async function authenticateKeycloakUser(
   password: string
 ): Promise<{ userId: string | null; userExists: boolean }> {
   const parameters = await getKeycloakParameters();
-  const tokenEndpoint = `${parameters["keycloak-url"]}/realms/${parameters["keycloak-realm"]}/protocol/openid-connect/token`;
+  const tokenEndpoint = `${parameters['keycloak-url']}/realms/${parameters['keycloak-realm']}/protocol/openid-connect/token`;
   const response = await axios.post(
     tokenEndpoint,
     new URLSearchParams({
-      client_id: parameters["keycloak-client-id"],
-      client_secret: parameters["keycloak-client-secret"],
+      client_id: parameters['keycloak-client-id'],
+      client_secret: parameters['keycloak-client-secret'],
       username,
       password,
-      grant_type: "password"
+      grant_type: 'password'
     })
   );
   let userId = null;
@@ -85,13 +85,13 @@ export async function authenticateKeycloakUser(
  */
 export async function getKeycloakAdminToken(): Promise<string> {
   const parameters = await getKeycloakParameters();
-  const tokenEndpoint = `${parameters["keycloak-url"]}/realms/${parameters["keycloak-realm"]}/protocol/openid-connect/token`;
+  const tokenEndpoint = `${parameters['keycloak-url']}/realms/${parameters['keycloak-realm']}/protocol/openid-connect/token`;
   const response = await axios.post(
     tokenEndpoint,
     new URLSearchParams({
-      client_id: parameters["keycloak-admin-client-id"],
-      client_secret: parameters["keycloak-admin-client-secret"],
-      grant_type: "client_credentials"
+      client_id: parameters['keycloak-admin-client-id'],
+      client_secret: parameters['keycloak-admin-client-secret'],
+      grant_type: 'client_credentials'
     })
   );
   return response.data.access_token;
@@ -108,7 +108,7 @@ export async function checkKeycloakUserExists(
 ): Promise<{ userId: string | null; userExists: boolean }> {
   const parameters = await getKeycloakParameters();
   const adminToken = await getKeycloakAdminToken();
-  const usersEndpoint = `${parameters["keycloak-url"]}/admin/realms/${parameters["keycloak-realm"]}/users`;
+  const usersEndpoint = `${parameters['keycloak-url']}/admin/realms/${parameters['keycloak-realm']}/users`;
   const response = await axios.get(usersEndpoint, {
     headers: { Authorization: `Bearer ${adminToken}` },
     params: { email }

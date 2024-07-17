@@ -3,7 +3,7 @@ import { useChangeLocale } from './use-change-locale';
 import { useRouter } from 'next/navigation';
 
 jest.mock('next/navigation', () => ({
-  useRouter: jest.fn(),
+  useRouter: jest.fn()
 }));
 
 describe('useChangeLocale', () => {
@@ -12,7 +12,7 @@ describe('useChangeLocale', () => {
   beforeEach(() => {
     mockReplace.mockClear();
     (useRouter as jest.Mock).mockImplementation(() => ({
-      replace: mockReplace,
+      replace: mockReplace
     }));
   });
 

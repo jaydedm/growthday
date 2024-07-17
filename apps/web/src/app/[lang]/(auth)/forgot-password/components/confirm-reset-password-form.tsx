@@ -14,7 +14,7 @@ import {
   FormContainer,
   PasswordElement,
   TextFieldElement,
-  useForm,
+  useForm
 } from 'react-hook-form-mui';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -50,14 +50,14 @@ function validationSchemaResolver(i18n: I18n) {
       confirmNewPassword: yup
         .string()
         .required(i18n.t('validations.required'))
-        .oneOf([yup.ref('newPassword')], i18n.t('validations.password-match')),
+        .oneOf([yup.ref('newPassword')], i18n.t('validations.password-match'))
     });
   return yupResolver(schema);
 }
 
 export function ConfirmResetPasswordForm({
   email,
-  onReset,
+  onReset
 }: ConfirmResetPasswordFormProps) {
   const router = useRouter();
   const { i18n } = useLingui();
@@ -65,16 +65,16 @@ export function ConfirmResetPasswordForm({
     defaultValues: {
       confirmationCode: '',
       newPassword: '',
-      confirmNewPassword: '',
+      confirmNewPassword: ''
     },
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
 
   const handleResendCode = async () => {
     try {
       analytics.track('Click', {
         element_id: 'resend-code-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       await resetPassword({ username: email });
     } catch (e) {
@@ -92,17 +92,17 @@ export function ConfirmResetPasswordForm({
     try {
       analytics.track('Click', {
         element_id: 'submit-code-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       snackbarStore.set.close();
       await confirmResetPassword({
         username: email,
         newPassword: data.newPassword,
-        confirmationCode: data.confirmationCode,
+        confirmationCode: data.confirmationCode
       });
       await authStore.set.signIn({
         email,
-        password: data.newPassword,
+        password: data.newPassword
       });
       router.push(jsCookie.get('redirect-url') || '/');
       snackbarStore.set.create(
@@ -158,7 +158,7 @@ export function ConfirmResetPasswordForm({
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'code-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -185,7 +185,7 @@ export function ConfirmResetPasswordForm({
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'new-password-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />
@@ -204,7 +204,7 @@ export function ConfirmResetPasswordForm({
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'confirm-password-input',
-                  type: 'TEXT',
+                  type: 'TEXT'
                 });
               }}
             />

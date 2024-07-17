@@ -10,7 +10,7 @@ export type AspectRatioProps = BoxProps & {
 };
 
 const AspectRatioBox = styled(Box, {
-  shouldForwardProp: (propName) => !['ratio'].includes(propName as string),
+  shouldForwardProp: (propName) => !['ratio'].includes(propName as string)
   // eslint-disable-next-line lingui/text-restrictions
 })<AspectRatioProps>`
   position: relative;

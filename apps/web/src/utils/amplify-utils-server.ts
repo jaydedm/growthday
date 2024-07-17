@@ -9,6 +9,6 @@ export async function getServerGraphqlClient() {
 
   return generateClient<Schema>({
     authMode: accessToken ? 'identityPool' : 'apiKey',
-    authToken: accessToken,
+    authToken: accessToken
   });
 }

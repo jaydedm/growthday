@@ -25,9 +25,9 @@ export function useDeleteNote() {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>(
-        { queryKey }
-      );
+      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey
+      });
 
       previousNotes.forEach(([queryKey, noteData]) => {
         if (noteData) {
@@ -53,7 +53,7 @@ export function useDeleteNote() {
         'error',
         i18n.t({
           id: 'notes.errors.delete',
-          message: 'Error deleting note. Please try again later!',
+          message: 'Error deleting note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
@@ -65,8 +65,8 @@ export function useDeleteNote() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

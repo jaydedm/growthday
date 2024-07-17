@@ -26,7 +26,7 @@ export function ArrowButton({
         position: 'absolute',
         top: -48,
         right: navigation === 'prev' ? 48 : 8,
-        ...props.sx,
+        ...props.sx
       }}
       disabled={!props.onClick}
     >

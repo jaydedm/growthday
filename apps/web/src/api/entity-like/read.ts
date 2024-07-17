@@ -8,7 +8,7 @@ import { SelectionSet } from 'aws-amplify/data';
 export const getUserEntityLikeQueryKey = (entityId: Entity['slugId']) => [
   'entity-like',
   'user-entity-like',
-  entityId,
+  entityId
 ];
 
 const entityLikeSelectionSet = ['userProfileId', 'entityId', 'id'] as const;
@@ -39,10 +39,10 @@ export function useGetUserEntityLike(entityId: Entity['slugId']) {
         await graphql.models.EntityLike.listEntityLikeByEntityIdAndUserProfileId(
           {
             entityId,
-            userProfileId: { eq: userId },
+            userProfileId: { eq: userId }
           },
           {
-            selectionSet: entityLikeSelectionSet,
+            selectionSet: entityLikeSelectionSet
           }
         );
 
@@ -51,6 +51,6 @@ export function useGetUserEntityLike(entityId: Entity['slugId']) {
       }
 
       return response.data[0] ?? null;
-    },
+    }
   });
 }

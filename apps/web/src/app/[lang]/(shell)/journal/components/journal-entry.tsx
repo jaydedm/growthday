@@ -23,7 +23,7 @@ import {
   usePopupState,
   bindTrigger,
   bindMenu,
-  bindDialog,
+  bindDialog
 } from 'material-ui-popup-state/hooks';
 import { UpdateJournal } from './update-journal';
 
@@ -35,10 +35,10 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   const { i18n } = useLingui();
   const { mutateAsync: deleteJournal } = useDeleteJournal();
   const popupState = usePopupState({
-    variant: 'popover',
+    variant: 'popover'
   });
   const dialogState = usePopupState({
-    variant: 'dialog',
+    variant: 'dialog'
   });
   const { value: updateMode, setValue: setUpdateMode } = useBoolean();
 
@@ -50,7 +50,7 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   const onDelete = async () => {
     dialogState.close();
     await deleteJournal({
-      id: journal.id,
+      id: journal.id
     });
   };
 

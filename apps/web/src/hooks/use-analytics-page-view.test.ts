@@ -8,7 +8,7 @@ const analytics = { page: jest.fn() } as unknown as RudderAnalytics;
 global.window.analytics = analytics;
 
 jest.mock('next/navigation', () => ({
-  usePathname: jest.fn(),
+  usePathname: jest.fn()
 }));
 
 describe('useAnalyticsPageView', () => {

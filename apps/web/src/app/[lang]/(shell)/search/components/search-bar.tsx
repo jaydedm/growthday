@@ -8,7 +8,7 @@ import { useLingui } from '@lingui/react';
 import {
   AutocompleteChangeDetails,
   AutocompleteChangeReason,
-  AutocompleteValue,
+  AutocompleteValue
 } from '@mui/base/useAutocomplete/useAutocomplete';
 import { ChevronLeft, SearchOutlined } from '@mui/icons-material';
 import { Autocomplete, Theme, useMediaQuery } from '@mui/material';
@@ -19,7 +19,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { styled, alpha } from '@mui/material/styles';
 import InputAdornment, {
-  inputAdornmentClasses,
+  inputAdornmentClasses
 } from '@mui/material/InputAdornment';
 import { svgIconClasses } from '@mui/material/SvgIcon';
 import SearchIcon from '@mui/icons-material/Search';
@@ -31,15 +31,15 @@ import match from 'autosuggest-highlight/match';
 import { useDebounceValue } from 'usehooks-ts';
 
 const StyledTextField = styled(TextField, {
-  shouldForwardProp: (propName) => propName !== 'expanded',
+  shouldForwardProp: (propName) => propName !== 'expanded'
 })<{ expanded: boolean }>(({ theme, expanded }) => ({
   [`&, .${outlinedInputClasses.root}, .${inputAdornmentClasses.root}, .${outlinedInputClasses.input}`]:
     {
       color: expanded ? theme.palette.text.primary : 'inherit',
       [`.${inputAdornmentClasses.root} .${svgIconClasses.root}, &::placeholder`]:
         {
-          opacity: 0.7,
-        },
+          opacity: 0.7
+        }
     },
 
   [`.${outlinedInputClasses.root}`]: {
@@ -49,37 +49,37 @@ const StyledTextField = styled(TextField, {
         ? theme.palette.common.white
         : theme.palette.common.black,
       0.12
-    ),
+    )
   },
 
   [`.${outlinedInputClasses.notchedOutline}`]: {
     borderColor: 'transparent',
-    borderWidth: `1px!important`,
+    borderWidth: `1px!important`
   },
 
   [`&:hover, .${outlinedInputClasses.root}:hover`]: {
     [`.${outlinedInputClasses.notchedOutline}`]: {
-      borderColor: alpha(theme.palette.background.paper, 0.25),
-    },
+      borderColor: alpha(theme.palette.background.paper, 0.25)
+    }
   },
 
   [`&.${outlinedInputClasses.focused}, &:focus, &:focus-within`]: {
     [`&, .${outlinedInputClasses.root}, .${inputAdornmentClasses.root}, .${outlinedInputClasses.input}`]:
       {
-        color: theme.palette.text.primary,
+        color: theme.palette.text.primary
       },
     [`&, &:hover, .${outlinedInputClasses.root}:hover`]: {
       [`.${outlinedInputClasses.notchedOutline}, .${outlinedInputClasses.notchedOutline}:hover`]:
         {
-          borderColor: 'transparent',
-        },
+          borderColor: 'transparent'
+        }
     },
     ...(!expanded && {
       [`.${outlinedInputClasses.root}`]: {
-        backgroundColor: theme.palette.background.paper,
-      },
-    }),
-  },
+        backgroundColor: theme.palette.background.paper
+      }
+    })
+  }
 }));
 
 export type SearchBarProps = {
@@ -99,7 +99,7 @@ export function SearchBar(props: SearchBarProps) {
   const [debouncedValue, setValue] = useDebounceValue('', 500);
 
   const { data: autocompleteOptions = [] } = useSearchAutocomplete({
-    query: debouncedValue,
+    query: debouncedValue
   });
 
   const handleSearch = (
@@ -113,7 +113,7 @@ export function SearchBar(props: SearchBarProps) {
       analytics.track('Search', {
         element_id: 'search',
         parent_id: props.parent_id,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       router.push(getEntityPath(details.option));
     }
@@ -122,7 +122,7 @@ export function SearchBar(props: SearchBarProps) {
       analytics.track('Search', {
         element_id: 'search',
         parent_id: props.parent_id,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       router.push(`/search?query=${value}`);
     }
@@ -160,7 +160,7 @@ export function SearchBar(props: SearchBarProps) {
                 pr: 2,
                 backgroundColor: 'background.paper',
                 backgroundImage: 'var(--mui-overlays-1)',
-                boxShadow: 2,
+                boxShadow: 2
               }
             : {}
         }
@@ -192,16 +192,16 @@ export function SearchBar(props: SearchBarProps) {
             flex: 1,
             width: {
               xs: '100%',
-              md: 360,
+              md: 360
             },
             display: {
               xs: visible ? 'flex' : 'none',
-              lg: 'flex',
-            },
+              lg: 'flex'
+            }
           }}
           renderOption={(props, option, { inputValue }) => {
             const matches = match(option.title || '', inputValue, {
-              insideWords: true,
+              insideWords: true
             });
             const parts = parse(option.title || '', matches);
             return (
@@ -211,7 +211,7 @@ export function SearchBar(props: SearchBarProps) {
                     <span
                       key={index}
                       style={{
-                        fontWeight: part.highlight ? 700 : 400,
+                        fontWeight: part.highlight ? 700 : 400
                       }}
                     >
                       {part.text}
@@ -233,7 +233,7 @@ export function SearchBar(props: SearchBarProps) {
                   <InputAdornment position="start">
                     <SearchIcon />
                   </InputAdornment>
-                ),
+                )
               }}
               size="small"
               color="secondary"
@@ -250,14 +250,14 @@ export function SearchBar(props: SearchBarProps) {
             analytics.track('Click', {
               element_id: 'brendon-ai-button',
               parent_id: props.parent_id,
-              type: 'BUTTON',
+              type: 'BUTTON'
             });
           }}
           sx={{
             display: {
               xs: visible ? 'flex' : 'none',
-              sm: 'flex',
-            },
+              sm: 'flex'
+            }
           }}
         >
           <Image

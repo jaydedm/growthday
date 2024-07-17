@@ -10,7 +10,7 @@ const responsiveSlidesToShow: Record<Breakpoint, number> = {
   lg: 3,
   md: 2,
   sm: 1,
-  xs: 1,
+  xs: 1
 };
 
 export function createResponsiveSetting(
@@ -24,8 +24,8 @@ export function createResponsiveSetting(
     breakpoint: theme.breakpoints.values[breakpoint],
     settings: {
       slidesToShow,
-      ...settings,
-    },
+      ...settings
+    }
   };
 }
 

@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import compact from 'lodash-es/compact';
 import {
   journalPromptQuestions,
-  journalPrompts,
+  journalPrompts
 } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';

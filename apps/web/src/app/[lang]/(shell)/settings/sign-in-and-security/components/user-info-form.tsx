@@ -2,7 +2,7 @@ import {
   FormContainer,
   FormContainerProps,
   TextFieldElement,
-  useForm,
+  useForm
 } from 'react-hook-form-mui';
 import { useLingui } from '@lingui/react';
 import { Stack } from '@mui/material';
@@ -54,8 +54,8 @@ function getDefaultValues(user: User | null | undefined): UserInfoFormInput {
     address: {
       state: address?.state || null,
       country: address?.country || null,
-      zipcode: address?.zipcode || null,
-    },
+      zipcode: address?.zipcode || null
+    }
   };
 }
 /**
@@ -86,15 +86,15 @@ export function UserInfoForm() {
         zipcode: yup
           .string()
           .nullable()
-          .matches(/(^$)|(^\d+$)/, i18n.t('validations.invalid-zipcode')),
+          .matches(/(^$)|(^\d+$)/, i18n.t('validations.invalid-zipcode'))
       })
-      .defined(),
+      .defined()
   });
 
   const formContext = useForm({
     defaultValues,
     resolver: yupResolver(validationSchema),
-    mode: 'all',
+    mode: 'all'
   });
 
   const { mutateAsync: updateAttributes } = useUpdateUserAttributes();
@@ -117,8 +117,8 @@ export function UserInfoForm() {
           name: values.fullName,
           phone_number: values.phoneNumber,
           zoneinfo: values.timezone,
-          address: safeJsonStringify(values.address),
-        },
+          address: safeJsonStringify(values.address)
+        }
       });
       if (values.timezone !== oldTimezone) {
         setShowDifferentTimezoneWarning(true);
@@ -195,7 +195,7 @@ export function UserInfoForm() {
           type="submit"
           size="large"
           sx={{
-            width: 'fit-content',
+            width: 'fit-content'
           }}
         >
           <Trans id="settings.sign-in-and-security.user-info-form.submitButton">

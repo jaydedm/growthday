@@ -7,10 +7,10 @@ export type RecentlyPlayedFilterInput = {
 
 export function getRecentlyPlayedVariables({
   entityId,
-  parentEntityId,
+  parentEntityId
 }: RecentlyPlayedFilterInput) {
   return {
-    entityId: parentEntityId || entityId,
+    entityId: parentEntityId || entityId
   };
 }
 
@@ -19,7 +19,7 @@ export function getRecentlyPlayedQueryKey(
 ) {
   return [
     'GetRecentlyPlayed',
-    getRecentlyPlayedVariables(variablesInput),
+    getRecentlyPlayedVariables(variablesInput)
   ] as QueryKey;
 }
 

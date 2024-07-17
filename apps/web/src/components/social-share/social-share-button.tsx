@@ -2,7 +2,7 @@
 
 import {
   SocialShareBar,
-  SocialShareBarProps,
+  SocialShareBarProps
 } from '@/components/social-share/social-share-bar';
 import { Trans } from '@lingui/macro';
 import ReplyRoundedIcon from '@mui/icons-material/ReplyRounded';
@@ -14,7 +14,7 @@ import { SxProps, Theme } from '@mui/material/styles';
 import {
   bindDialog,
   bindTrigger,
-  usePopupState,
+  usePopupState
 } from 'material-ui-popup-state/hooks';
 import { useEffect } from 'react';
 
@@ -29,14 +29,14 @@ export function SocialShareButton({
   ...socialShareBarProps
 }: SocialShareButtonProps) {
   const dialogState = usePopupState({
-    variant: 'dialog',
+    variant: 'dialog'
   });
 
   useEffect(() => {
     if (dialogState.isOpen) {
       analytics.track('Click', {
         element_id: 'social-share-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
   }, [dialogState.isOpen]);
@@ -59,8 +59,8 @@ export function SocialShareButton({
             background: theme.palette.background.paper,
             color: theme.palette.text.secondary,
             '&:hover': {
-              backgroundColor: theme.palette.background.default,
-            },
+              backgroundColor: theme.palette.background.default
+            }
           })}
         >
           <Trans id="common.share">Share</Trans>

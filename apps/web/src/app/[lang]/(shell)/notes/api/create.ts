@@ -7,7 +7,7 @@ import {
   QueryClient,
   QueryKey,
   useMutation,
-  useQueryClient,
+  useQueryClient
 } from '@tanstack/react-query';
 import { produce } from 'immer';
 import set from 'lodash-es/set';
@@ -53,12 +53,12 @@ export function useCreateNote() {
       return response.data;
     },
     onMutate: (input) => {
-      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>(
-        { queryKey }
-      );
+      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey
+      });
       const newNote = {
         ...input,
-        id: v4(),
+        id: v4()
       } as NoteItem;
       addNoteToQueryData(queryClient, previousNotes, newNote);
       return { previousNotes };
@@ -69,7 +69,7 @@ export function useCreateNote() {
         'error',
         i18n.t({
           id: 'notes.errors.create',
-          message: 'Error creating note. Please try again later!',
+          message: 'Error creating note. Please try again later!'
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
@@ -87,8 +87,8 @@ export function useCreateNote() {
       );
       queryClient.invalidateQueries({
         queryKey,
-        refetchType: 'none',
+        refetchType: 'none'
       });
-    },
+    }
   });
 }

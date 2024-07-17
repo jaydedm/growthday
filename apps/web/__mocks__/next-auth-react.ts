@@ -1,7 +1,7 @@
 const mockSessionValue = {
   update: jest.fn(),
   data: null,
-  status: 'unauthenticated',
+  status: 'unauthenticated'
 };
 
 export const useSession = jest.fn(() => mockSessionValue);

@@ -4,7 +4,7 @@ import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 import {
   getRecentlyPlayedQueryKey,
   RecentlyPlayedFilterInput,
-  getRecentlyPlayedVariables,
+  getRecentlyPlayedVariables
 } from './query-options';
 import { authStore } from '@/stores/auth-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
@@ -23,7 +23,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
         await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByEntityId(
           variables,
           {
-            selectionSet: recentlyPlayedSelectionSet,
+            selectionSet: recentlyPlayedSelectionSet
           }
         );
 
@@ -33,7 +33,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
 
       return (data[0] || null) as unknown as RecentlyPlayedItem | null;
     },
-    enabled: isSignedIn,
+    enabled: isSignedIn
   });
 
   const recentPlayed = filterInput.parentEntityId

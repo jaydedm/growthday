@@ -12,8 +12,8 @@ jest.mock(
   '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
   () => ({
     cognitoClient: {
-      send: jest.fn(),
-    },
+      send: jest.fn()
+    }
   })
 );
 
@@ -24,7 +24,7 @@ const user = {
   email: 'mock-user-email@mail.com',
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York',
+  zoneinfo: 'America/New_York'
 };
 
 const closeDialog = jest.fn();
@@ -40,9 +40,9 @@ beforeEach(() => {
   (useSession as jest.Mock).mockReturnValue({
     data: {
       accessToken: 'mock-user-access-token',
-      user,
+      user
     },
-    update: jest.fn(),
+    update: jest.fn()
   });
   (cognitoClient.send as jest.Mock).mockResolvedValue({});
 });
@@ -83,7 +83,7 @@ describe('PasswordChangeDialog', () => {
       expect.objectContaining({
         AccessToken: 'mock-user-access-token',
         PreviousPassword: 'OldPassword123!',
-        ProposedPassword: 'NewPassword123!',
+        ProposedPassword: 'NewPassword123!'
       })
     );
 

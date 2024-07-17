@@ -20,6 +20,6 @@ export function useGetEntity(variables: GetEntityQueryVariables) {
         throw errors;
       }
       return data as EntityItem;
-    },
+    }
   });
 }

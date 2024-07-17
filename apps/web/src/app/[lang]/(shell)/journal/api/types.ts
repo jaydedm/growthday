@@ -9,7 +9,7 @@ export const journalSelectionSet = [
   'datetime',
   'responses',
   'customPrompts',
-  'images.*',
+  'images.*'
 ] as const;
 
 export type JournalItem = OverridePathToArray<

@@ -1,7 +1,6 @@
 import { test, expect } from './fixtures-auth';
 
 test.describe('Learn', () => {
-
   test.beforeEach(async ({ page }) => {
     await page.goto('/learn');
   });
@@ -19,7 +18,9 @@ test.describe('Learn', () => {
   });
 
   // Test for rendering and displaying continue learning/recently played carousel
-  test.skip('should render continue learning/recently played carousel if content exists', async ({ page }) => {
+  test.skip('should render continue learning/recently played carousel if content exists', async ({
+    page
+  }) => {
     // If there is continue learning/recently played content, the carousel should be displayed
     // If there is no continue learning/recently played content, the carousel and section should not exist
   });
@@ -30,7 +31,9 @@ test.describe('Learn', () => {
   });
 
   // Test for accessibility and visibility of the Learn Page
-  test.skip('should be accessible and visible from main navigation', async ({ page }) => {
+  test.skip('should be accessible and visible from main navigation', async ({
+    page
+  }) => {
     // Verify navigation to the Learn Page
     // Ensure clear division and labeling of sections
     // Check interface consistency across different devices

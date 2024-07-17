@@ -5,7 +5,7 @@ import {
   FormControl,
   MenuItem,
   Select,
-  SelectChangeEvent,
+  SelectChangeEvent
 } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { LifescoreType, lifescoreTypeLabels } from '../constants/labels';
@@ -25,7 +25,7 @@ export default function HistoryFilters() {
         lifescoreType,
         timeRange,
         element_id: 'time-range-filter',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
 
@@ -37,7 +37,7 @@ export default function HistoryFilters() {
       window.analytics.track('Click', {
         lifescoreType,
         element_id: 'lifescore-type-filter',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
 
@@ -58,8 +58,8 @@ export default function HistoryFilters() {
               paddingTop: '6px',
               paddingRight: '30px !important',
               paddingBottom: '6px',
-              paddingLeft: '14px',
-            },
+              paddingLeft: '14px'
+            }
           }}
         >
           {Object.entries(lifescoreTypeLabels).map(([labelKey, label]) => (
@@ -79,8 +79,8 @@ export default function HistoryFilters() {
               paddingTop: '6px',
               paddingRight: '30px !important',
               paddingBottom: '6px',
-              paddingLeft: '14px',
-            },
+              paddingLeft: '14px'
+            }
           }}
         >
           <MenuItem value={7}>

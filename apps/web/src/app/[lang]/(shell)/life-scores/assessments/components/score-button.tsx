@@ -12,7 +12,7 @@ import { LifescoreType } from '../constants/labels';
 
 export function ScoreButton({
   score,
-  onClick,
+  onClick
 }: {
   score: number;
   onClick: (scoreValue: number) => void;
@@ -36,8 +36,8 @@ export function ScoreButton({
         fontWeight: 500,
         fontSize: '1rem',
         '&:hover, &.Mui-selected': {
-          backgroundColor: theme.palette.grey[500],
-        },
+          backgroundColor: theme.palette.grey[500]
+        }
       }}
     >
       {score}
@@ -48,7 +48,7 @@ export function ScoreButton({
 export function ScoreButtonGroup({
   onClick,
   lifescoreType,
-  sx = {},
+  sx = {}
 }: {
   onClick: (score: number) => void;
   lifescoreType: LifescoreType;
@@ -62,7 +62,7 @@ export function ScoreButtonGroup({
     setScore(null);
   }, [assessmentStep]);
 
-  const amountOfScoreButtons = lifescoreType === "daily" ? 5 : 10;
+  const amountOfScoreButtons = lifescoreType === 'daily' ? 5 : 10;
 
   return (
     <ToggleButtonGroup
@@ -78,7 +78,7 @@ export function ScoreButtonGroup({
           display: 'flex',
           gap: '0.8rem',
           flexWrap: 'wrap',
-          ...sx,
+          ...sx
         }}
       >
         {[...Array(amountOfScoreButtons).keys()].map((index) => (

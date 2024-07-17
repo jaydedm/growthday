@@ -13,7 +13,7 @@ async function publishToSns(topicArn: string, item: any) {
     return snsClient.send(
       new PublishCommand({
         TopicArn: topicArn,
-        Message: JSON.stringify(item),
+        Message: JSON.stringify(item)
       })
     );
   } catch (error) {
@@ -36,8 +36,8 @@ export const handler = async (
       statusCode: 400,
       body: JSON.stringify({
         message: 'model is required',
-        models: strapiModels,
-      }),
+        models: strapiModels
+      })
     };
   }
 
@@ -47,8 +47,8 @@ export const handler = async (
       statusCode: 400,
       body: JSON.stringify({
         message: 'model is invalid',
-        models: strapiModels,
-      }),
+        models: strapiModels
+      })
     };
   }
 
@@ -62,8 +62,8 @@ export const handler = async (
       statusCode: 200,
       body: JSON.stringify({
         message: `${items.length} events processed`,
-        results,
-      }),
+        results
+      })
     };
   } catch (error) {
     console.error(`Error processing items from model ${model}: ${error}`);
@@ -71,8 +71,8 @@ export const handler = async (
       statusCode: 500,
       body: JSON.stringify({
         message: `Error processing items from model ${model}`,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      }),
+        error: error instanceof Error ? error.message : 'Unknown error'
+      })
     };
   }
 };

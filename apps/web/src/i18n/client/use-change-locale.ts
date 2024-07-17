@@ -12,7 +12,7 @@ export function useChangeLocale() {
         createPathWithLocale({
           pathname: window.location.pathname,
           search: window.location.search,
-          locale,
+          locale
         })
       );
     },

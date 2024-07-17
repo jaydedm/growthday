@@ -9,7 +9,7 @@ import {
   Box,
   Button,
   Divider,
-  Typography,
+  Typography
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Link from '@mui/material/Link';
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
           display: 'flex',
           flexDirection: 'column',
           gap: '1rem',
-          wordSpacing: '0.1rem',
+          wordSpacing: '0.1rem'
         }}
       >
         <li>
@@ -111,8 +111,8 @@ export default function PrivacyPage() {
           marginTop: '4rem',
           '&::before': {
             top: '-2rem',
-            opacity: 0.7,
-          },
+            opacity: 0.7
+          }
         }}
       >
         <AccordionSummary

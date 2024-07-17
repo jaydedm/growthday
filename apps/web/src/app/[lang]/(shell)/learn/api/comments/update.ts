@@ -5,7 +5,7 @@ import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
-  listCommentsSelectionSet,
+  listCommentsSelectionSet
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { CommentType, UpdateCommentInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
@@ -72,7 +72,7 @@ export function useUpdateCommentMutation() {
     async mutationFn(variables: UpdateCommentMutationInput) {
       const response = await graphqlClient.models.Comment.update({
         id: variables.id,
-        content: variables.content ?? '',
+        content: variables.content ?? ''
       });
       if (response.errors?.length) {
         throw response.errors;
@@ -111,7 +111,7 @@ export function useUpdateCommentMutation() {
         queryKey,
         context.previousCommentData
       );
-    },
+    }
   });
 }
 
@@ -133,9 +133,9 @@ export function useOnUpdateCommentSubscription(entityId: string) {
       selectionSet: listCommentsSelectionSet,
       filter: {
         parentId: {
-          eq: entityId,
-        },
-      },
+          eq: entityId
+        }
+      }
     }).subscribe({
       next: (data) => {
         // if current user is author then cache is
@@ -146,7 +146,7 @@ export function useOnUpdateCommentSubscription(entityId: string) {
 
         // Update the comment content in the local store
         updateCommentContentInStore(data as CommentSelectionSetResponse);
-      },
+      }
     });
 
     return () => {
@@ -157,6 +157,6 @@ export function useOnUpdateCommentSubscription(entityId: string) {
     graphqlClient.models.Comment,
     queryClient,
     updateCommentContentInStore,
-    userId,
+    userId
   ]);
 }

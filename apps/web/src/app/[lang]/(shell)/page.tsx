@@ -39,14 +39,14 @@ async function getDashboardEntity(
     entityType,
     sortDirection: ModelSortDirection.DESC,
     limit: 1,
-    publishAt: { le: endOfDayTime },
+    publishAt: { le: endOfDayTime }
   };
   const slugId = (await listEntities(filterInput))?.[0]?.slugId;
   return slugId ? getEntity({ slugId }) : undefined;
 }
 
 export async function generateMetadata({
-  searchParams,
+  searchParams
 }: PageProps<
   {},
   { share?: EntityType; dt?: string; tz?: string }
@@ -67,7 +67,7 @@ export async function generateMetadata({
 export default async function Home() {
   const [dailyfireResult, featuredVideoResult] = await Promise.allSettled([
     getDashboardEntity(EntityType.DAILYFIRE),
-    getDashboardEntity(EntityType.FEATURED_VIDEO),
+    getDashboardEntity(EntityType.FEATURED_VIDEO)
   ]);
 
   const dailyfire =

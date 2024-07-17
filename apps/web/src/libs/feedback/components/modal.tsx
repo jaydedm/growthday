@@ -32,7 +32,7 @@ const defaultValues: FeedbackFormValues = {
   title: '',
   feedbackType: '',
   supportTopic: '',
-  bugLocation: '',
+  bugLocation: ''
 };
 
 export function FeedbackModal() {
@@ -40,13 +40,13 @@ export function FeedbackModal() {
 
   const form = useForm<FeedbackFormValues>({
     defaultValues,
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
 
   useFormPersist('feedback-form', {
     watch: form.watch,
     setValue: form.setValue,
-    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined
   });
 
   const type = form.watch('type');
@@ -88,7 +88,7 @@ export function FeedbackModal() {
           </Trans>
         )
       );
-    },
+    }
   });
 
   const handleSubmit = (data: FeedbackFormValues) => {
@@ -100,18 +100,18 @@ export function FeedbackModal() {
           : type === 'bug'
             ? ['Bug', data.bugLocation]
             : ['Suggestion', data.feedbackType],
-        'Client Portal',
+        'Client Portal'
       ].flat()
     );
     // TODO: Send support request to Helpscout
     userbackUtils.submit({
       data: {
         Title: data.title,
-        Description: data.message,
+        Description: data.message
       },
       categories: categories.join(', '),
       description: data.message,
-      title: data.title,
+      title: data.title
     });
   };
 
@@ -138,7 +138,7 @@ export function FeedbackModal() {
             padding={2}
             pt={{ xs: 6, md: 2 }}
             sx={{
-              backgroundColor: 'background.default',
+              backgroundColor: 'background.default'
             }}
           >
             <StyledTabList

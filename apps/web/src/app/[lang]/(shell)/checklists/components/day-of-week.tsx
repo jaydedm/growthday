@@ -3,7 +3,7 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
 
 /**
  * Props for the DayOfWeek component.
- * 
+ *
  * @extends TypographyProps
  * @property {boolean} [selected] - Indicates if the day of the week is selected.
  */
@@ -13,7 +13,7 @@ export interface DayOfWeekProps extends TypographyProps {
 
 /**
  * A styled component for displaying the day of the week.
- * 
+ *
  * @param {DayOfWeekProps} props - The props for the DayOfWeek component.
  * @returns {JSX.Element} The styled DayOfWeek component.
  */
@@ -23,5 +23,5 @@ export const DayOfWeek = styled(Typography, {
 })<DayOfWeekProps>(({ theme, selected }) => ({
   color: selected ? theme.palette.secondary.main : 'inherit',
   fontWeight: selected ? '700' : 'auto',
-  fontSize: '14px',
+  fontSize: '14px'
 }));

@@ -1,27 +1,27 @@
-import { a } from "@aws-amplify/backend";
+import { a } from '@aws-amplify/backend';
 
 export const assetSchema = {
   AssetType: a.enum([
-    "AUDIO_URL",
-    "PDF_URL",
-    "VIDEO_URL",
-    "VIMEO_ID",
-    "WISTIA_ID",
-    "YOUTUBE_ID",
+    'AUDIO_URL',
+    'PDF_URL',
+    'VIDEO_URL',
+    'VIMEO_ID',
+    'WISTIA_ID',
+    'YOUTUBE_ID'
   ]),
   Asset: a
     .model({
       locator: a.string().required(),
       title: a.string(),
-      assetType: a.ref("AssetType").required(),
+      assetType: a.ref('AssetType').required(),
       entityId: a.id(),
-      entity: a.belongsTo("Entity", "entityId"),
+      entity: a.belongsTo('Entity', 'entityId')
     })
-    .secondaryIndexes((index) => [index("entityId")])
+    .secondaryIndexes((index) => [index('entityId')])
     .authorization((allow) => [
-      allow.guest().to(["read"]),
-      allow.publicApiKey().to(["read"]),
-      allow.authenticated().to(["read"]),
-      allow.group("content"),
-    ]),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
+    ])
 };

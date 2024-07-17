@@ -4,13 +4,13 @@ import {
   DialogProps,
   Box,
   DialogContent,
-  Button,
+  Button
 } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import {
   FormContainer,
   FormContainerProps,
-  useForm,
+  useForm
 } from 'react-hook-form-mui';
 import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
@@ -36,14 +36,14 @@ type PasswordChangeDialogContentProps = {
  * @param closeDialog - Function to close the dialog.
  */
 function PasswordChangeDialogContent({
-  closeDialog,
+  closeDialog
 }: PasswordChangeDialogContentProps) {
   const lingui = useLingui();
 
   const defaultValues = {
     oldPassword: '',
     newPassword: '',
-    confirmPassword: '',
+    confirmPassword: ''
   };
 
   const validationSchema: yup.ObjectSchema<typeof defaultValues> = useMemo(
@@ -65,7 +65,7 @@ function PasswordChangeDialogContent({
           .oneOf(
             [yup.ref('newPassword')],
             lingui.i18n.t('validations.password-match')
-          ),
+          )
       }),
     [lingui.i18n]
   );
@@ -85,13 +85,13 @@ function PasswordChangeDialogContent({
       // Update attributes
       await updatePassword({
         oldPassword: values.oldPassword,
-        newPassword: values.newPassword,
+        newPassword: values.newPassword
       });
       snackbarStore.set.create(
         'success',
         lingui.i18n.t({
           id: 'settings.sign-in-and-security.login-info.password-updated',
-          message: 'Password updated!',
+          message: 'Password updated!'
         })
       );
       closeDialog?.();
@@ -106,7 +106,7 @@ function PasswordChangeDialogContent({
   const formContext = useForm({
     defaultValues,
     mode: 'all',
-    resolver: validationResolver,
+    resolver: validationResolver
   });
 
   return (
@@ -120,7 +120,7 @@ function PasswordChangeDialogContent({
         <Box mt={0.5}>
           <FormContainer
             FormProps={{
-              id: passwordFormId,
+              id: passwordFormId
             }}
             onSuccess={handleSubmit}
             formContext={formContext}
@@ -131,7 +131,7 @@ function PasswordChangeDialogContent({
                 name={'oldPassword'}
                 label={lingui.i18n.t({
                   id: `settings.sign-in-and-security.login-info.old-password-label`,
-                  message: 'Current password',
+                  message: 'Current password'
                 })}
               />
               <PasswordElement
@@ -139,7 +139,7 @@ function PasswordChangeDialogContent({
                 name={'newPassword'}
                 label={lingui.i18n.t({
                   id: `settings.sign-in-and-security.login-info.new-password-label`,
-                  message: 'New password',
+                  message: 'New password'
                 })}
               />
               <PasswordElement
@@ -147,7 +147,7 @@ function PasswordChangeDialogContent({
                 name={'confirmPassword'}
                 label={lingui.i18n.t({
                   id: `settings.sign-in-and-security.login-info.confirm-password-label`,
-                  message: 'Confirm password',
+                  message: 'Confirm password'
                 })}
               />
             </Stack>

@@ -63,20 +63,20 @@ export function MediaComment({ comment }: MediaCommentProps) {
       analytics.track('Click', {
         element_id: 'unlike-button',
         parent_id: comment.id,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       deleteLike({
         id: commentLike.id,
-        commentId: comment.id,
+        commentId: comment.id
       });
     } else {
       analytics.track('Click', {
         element_id: 'like-button',
         parent_id: comment.id,
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       createLike({
-        commentId: comment.id,
+        commentId: comment.id
       });
     }
   }, [comment, commentLike, createLike, deleteLike]);
@@ -99,7 +99,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
         sx={{
           padding: '8px',
           borderRadius: '10px',
-          display: 'flex',
+          display: 'flex'
         }}
       >
         <Box>
@@ -116,7 +116,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
               alignItems: 'center',
               fontSize: '1rem',
               fontWeight: '600',
-              color: muiTheme.palette.text.primary,
+              color: muiTheme.palette.text.primary
             }}
           >
             {comment.author?.displayName?.at(0)?.toUpperCase()}
@@ -136,8 +136,8 @@ export function MediaComment({ comment }: MediaCommentProps) {
                   fontSize: '0.9rem',
                   margin: '0.5rem 0',
                   '& p': {
-                    margin: 0,
-                  },
+                    margin: 0
+                  }
                 }}
               >
                 <Markdown>{comment.content}</Markdown>
@@ -156,14 +156,14 @@ export function MediaComment({ comment }: MediaCommentProps) {
                     <ThumbUp
                       sx={{
                         width: '1rem',
-                        height: '1rem',
+                        height: '1rem'
                       }}
                     />
                   ) : (
                     <ThumbUpOutlined
                       sx={{
                         width: '1rem',
-                        height: '1rem',
+                        height: '1rem'
                       }}
                     />
                   )}
@@ -174,7 +174,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                   sx={{
                     fontSize: '0.75rem',
                     paddingTop: '1px',
-                    marginRight: '8px',
+                    marginRight: '8px'
                   }}
                 >
                   {commentSocialProof?.likesCount ?? 0}
@@ -186,7 +186,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                     color="text.secondary"
                     sx={{
                       fontSize: '0.75rem',
-                      marginRight: '8px',
+                      marginRight: '8px'
                     }}
                     href="#"
                     onClick={(e) => {
@@ -194,7 +194,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                       analytics.track('Click', {
                         element_id: 'reply',
                         parent_id: comment.id,
-                        type: 'BUTTON',
+                        type: 'BUTTON'
                       });
                       toggleReplyMode();
                     }}
@@ -209,14 +209,14 @@ export function MediaComment({ comment }: MediaCommentProps) {
                       color="text.secondary"
                       sx={{
                         fontSize: '0.75rem',
-                        marginRight: '8px',
+                        marginRight: '8px'
                       }}
                       onClick={(e) => {
                         e.preventDefault();
                         analytics.track('Click', {
                           element_id: 'edit',
                           parent_id: comment.id,
-                          type: 'BUTTON',
+                          type: 'BUTTON'
                         });
                         enableEditMode();
                       }}
@@ -233,7 +233,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                         analytics.track('Click', {
                           element_id: 'delete',
                           parent_id: comment.id,
-                          type: 'BUTTON',
+                          type: 'BUTTON'
                         });
                         deleteCommentMutation({ comment });
                       }}

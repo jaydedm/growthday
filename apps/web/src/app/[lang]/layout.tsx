@@ -20,11 +20,11 @@ const inter = Inter({ subsets: ['latin'] });
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  viewportFit: 'cover',
+  viewportFit: 'cover'
 };
 
 export async function generateMetadata({
-  params,
+  params
 }: LayoutProps): Promise<Metadata> {
   const i18n = await getI18nServer(params.lang);
   const title = i18n.t('app.title');
@@ -36,13 +36,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: [],
+      images: []
     },
     twitter: {
       title,
       description,
-      images: [],
-    },
+      images: []
+    }
   };
 }
 
@@ -52,13 +52,13 @@ export function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params: { lang },
+  params: { lang }
 }: LayoutProps) {
   const [i18n, session, colorMode] = await Promise.all([
     getI18nServer(lang),
     auth(),
     getColorModeServer(),
-    setupDayjsLocale(lang),
+    setupDayjsLocale(lang)
   ]);
 
   const i18nSetupData = getI18nServerData(i18n);

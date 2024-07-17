@@ -10,15 +10,15 @@ import { User } from '@/types';
 import english from '~/locales/en.json';
 import {
   UpdateUserAttributesCommand,
-  VerifyUserAttributeCommand,
+  VerifyUserAttributeCommand
 } from '@aws-sdk/client-cognito-identity-provider';
 
 jest.mock(
   '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
   () => ({
     cognitoClient: {
-      send: jest.fn(),
-    },
+      send: jest.fn()
+    }
   })
 );
 
@@ -31,7 +31,7 @@ const user = {
   email: currentEmail,
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York',
+  zoneinfo: 'America/New_York'
 };
 
 const closeDialog = jest.fn();
@@ -43,7 +43,7 @@ async function renderUI() {
       closeDialog={closeDialog}
     />,
     {
-      catalog: english,
+      catalog: english
     }
   );
 }
@@ -56,7 +56,7 @@ describe('EmailChangeDialog', () => {
       data: { accessToken: 'mock-user-access-token' },
       update: jest.fn((attributes: Partial<User>) => {
         authStore.set.userState({ ...user, ...attributes });
-      }),
+      })
     });
   });
 
@@ -140,10 +140,10 @@ describe('EmailChangeDialog', () => {
       UserAttributes: expect.arrayContaining([
         expect.objectContaining({
           Name: 'email',
-          Value: 'validemail@example.com',
-        }),
+          Value: 'validemail@example.com'
+        })
       ]),
-      AccessToken: 'mock-user-access-token',
+      AccessToken: 'mock-user-access-token'
     });
   });
 
@@ -219,7 +219,7 @@ describe('EmailChangeDialog', () => {
 
   // skipping due to intermittent failure
   // Warning: validateDOMNesting(...): <p> cannot appear as a descendant of <p>.
-  // Unable to find an element with the text: Email updated! This could be because the text is broken up by multiple elements. 
+  // Unable to find an element with the text: Email updated! This could be because the text is broken up by multiple elements.
   // In this case, you can provide a function for your text matcher to make your matcher more flexible.
   test('should submit code and update email', async () => {
     const user = userEvent.setup();
@@ -245,7 +245,7 @@ describe('EmailChangeDialog', () => {
     expect(verifyCommand?.input).toEqual({
       AttributeName: 'email',
       Code: '123456',
-      AccessToken: 'mock-user-access-token',
+      AccessToken: 'mock-user-access-token'
     });
 
     // Check if success message is shown

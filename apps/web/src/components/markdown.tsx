@@ -21,11 +21,11 @@ export function Markdown({
       sx={{
         img: {
           maxWidth: '100%',
-          borderRadius: 1,
+          borderRadius: 1
         },
         'p,h1,h2,h3,h4,h5,h6': { mb: 2 },
         hr: { my: 2 },
-        ...boxProps.sx,
+        ...boxProps.sx
       }}
     >
       <MuiMarkdown
@@ -36,7 +36,7 @@ export function Markdown({
           codeWrapperStyles,
           Highlight,
           themes,
-          options,
+          options
         }}
       />
     </Box>

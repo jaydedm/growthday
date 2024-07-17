@@ -15,15 +15,15 @@ const StyledTreeItem = styled(TreeItem2)(({ theme }) => ({
     margin: theme.spacing(0.5, 0),
 
     [`& > .${treeItemClasses.label}`]: {
-      fontSize: '1rem',
+      fontSize: '1rem'
     },
 
     [`& > .${treeItemClasses.iconContainer}`]: {
       marginRight: '0.5rem',
       width: '2rem',
-      height: '2rem',
-    },
-  },
+      height: '2rem'
+    }
+  }
 }));
 
 export type OutlineTreeItemProps = TreeItem2Props & {
@@ -43,7 +43,7 @@ export function OutlineTreeItem({
   const playerRef = playerStore.useTracked.playerInstance(item.slugId)?.ref;
   const { recentPlayed } = useGetRecentlyPlayed({
     parentEntityId: item.rootSlugId,
-    entityId: item.slugId,
+    entityId: item.slugId
   });
   const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
 
@@ -92,7 +92,7 @@ export function OutlineTreeItem({
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       slots={{
-        endIcon,
+        endIcon
       }}
       label={item.title}
       {...props}

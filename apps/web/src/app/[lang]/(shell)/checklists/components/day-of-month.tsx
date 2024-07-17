@@ -3,7 +3,7 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
 
 /**
  * Props for the DayOfMonth component.
- * 
+ *
  * @extends TypographyProps
  * @property {boolean} [selected] - Indicates if the day is selected.
  */
@@ -13,7 +13,7 @@ export interface DayOfMonthProps extends TypographyProps {
 
 /**
  * A styled component for displaying the day of the month.
- * 
+ *
  * @param {DayOfMonthProps} props - The props for the DayOfMonth component.
  * @returns {JSX.Element} The styled DayOfMonth component.
  */

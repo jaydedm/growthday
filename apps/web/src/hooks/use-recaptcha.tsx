@@ -54,6 +54,6 @@ export function useRecaptcha() {
     recaptchaRef,
     recaptchaElement,
     executeRecaptcha,
-    isRecaptchaEnabled,
+    isRecaptchaEnabled
   };
 }

@@ -1,7 +1,7 @@
 import { SocialProof } from '@/__generated__/API';
 import {
   getSocialProofQueryKey,
-  SocialProofQueryResponse,
+  SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
@@ -27,7 +27,7 @@ export function useUpdateSocialProofInStore() {
             commentsCount: old?.commentsCount ?? 0,
             sharesCount: old?.sharesCount ?? 0,
             version: (old?.version ?? 0) + 1,
-            ...updater(old),
+            ...updater(old)
           };
         }
       );

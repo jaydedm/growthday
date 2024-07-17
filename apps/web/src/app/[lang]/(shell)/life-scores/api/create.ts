@@ -4,29 +4,29 @@ import { lifescoresStore } from '@/stores/lifescore-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   DailyScoreName,
-  MonthlyScoreName,
+  MonthlyScoreName
 } from '../assessments/constants/score-names';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useRouter } from 'next/navigation';
 import {
   dailyLifescoreQueryKey,
   lifescoreHistoryQueryKeyPrefix,
-  monthlyLifescoresQueryKey,
+  monthlyLifescoresQueryKey
 } from './read';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
 import {
   ShouldNotAddCoinsCallback,
-  useCreateGrowthCoinTransactionMutation,
+  useCreateGrowthCoinTransactionMutation
 } from '@/api/growth-coin-transactions/create';
 import dayjs from 'dayjs';
 import {
   GrowthCoinTransactionSource,
-  GrowthCoinTransactionSourceEvent,
+  GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 
 const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
-  mostRecentTransactionBySourceEvent,
+  mostRecentTransactionBySourceEvent
 }) => {
   if (!mostRecentTransactionBySourceEvent) return false;
 
@@ -71,16 +71,16 @@ export const useCreateDailyLifescoreMutation = () => {
         sleepScore: scores[DailyScoreName.sleep],
         nutritionScore: scores[DailyScoreName.nutrition],
         averageScorePercentage,
-        createdAt: new Date().toISOString(),
+        createdAt: new Date().toISOString()
       });
 
       await Promise.allSettled([
         queryClient.removeQueries({
-          queryKey: dailyLifescoreQueryKey,
+          queryKey: dailyLifescoreQueryKey
         }),
         queryClient.removeQueries({
-          queryKey: [lifescoreHistoryQueryKeyPrefix],
-        }),
+          queryKey: [lifescoreHistoryQueryKeyPrefix]
+        })
       ]);
     },
     onError,
@@ -91,14 +91,14 @@ export const useCreateDailyLifescoreMutation = () => {
         source: GrowthCoinTransactionSource.LIFESCORE,
         sourceEvent:
           GrowthCoinTransactionSourceEvent.DAILY_LIFESCORE_ASSESSMENT_COMPLETED,
-        analyticsElementId: 'lifescore-button-group',
+        analyticsElementId: 'lifescore-button-group'
       });
     },
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=daily'
       );
-    },
+    }
   });
 };
 
@@ -136,16 +136,16 @@ export const useCreateMonthlyLifescoreMutation = () => {
         experienceScore: scores[MonthlyScoreName.experiences],
         spiritScore: scores[MonthlyScoreName.spirit],
         financeScore: scores[MonthlyScoreName.finances],
-        learningScore: scores[MonthlyScoreName.learning],
+        learningScore: scores[MonthlyScoreName.learning]
       });
 
       await Promise.allSettled([
         queryClient.removeQueries({
-          queryKey: monthlyLifescoresQueryKey,
+          queryKey: monthlyLifescoresQueryKey
         }),
         queryClient.removeQueries({
-          queryKey: [lifescoreHistoryQueryKeyPrefix],
-        }),
+          queryKey: [lifescoreHistoryQueryKeyPrefix]
+        })
       ]);
     },
     onError,
@@ -156,13 +156,13 @@ export const useCreateMonthlyLifescoreMutation = () => {
         source: GrowthCoinTransactionSource.LIFESCORE,
         sourceEvent:
           GrowthCoinTransactionSourceEvent.WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED,
-        analyticsElementId: 'lifescore-button-group',
+        analyticsElementId: 'lifescore-button-group'
       });
     },
     onSettled: () => {
       router.replace(
         '/life-scores/assessments/history?initialLifescoreType=monthly'
       );
-    },
+    }
   });
 };

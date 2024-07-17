@@ -16,7 +16,7 @@ import {
   FormContainer,
   PasswordElement,
   TextFieldElement,
-  useForm,
+  useForm
 } from 'react-hook-form-mui';
 import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
@@ -43,7 +43,7 @@ function validationSchemaResolver(i18n: I18n) {
     phoneNumber: yup
       .string()
       .required(i18n.t('validations.required'))
-      .phone(i18n.t('validations.invalid-phone-number')),
+      .phone(i18n.t('validations.invalid-phone-number'))
   });
   return yupResolver(schema);
 }
@@ -60,9 +60,9 @@ export function ProfileForm({ user }: ProfileFormProps) {
     defaultValues: {
       name: user?.name ?? '',
       phoneNumber: user?.phone_number ?? '',
-      password: '',
+      password: ''
     },
-    resolver: validationSchemaResolver(i18n),
+    resolver: validationSchemaResolver(i18n)
   });
   const { update } = useSession();
 
@@ -70,14 +70,14 @@ export function ProfileForm({ user }: ProfileFormProps) {
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
       snackbarStore.set.close();
       const { data: response } =
         await graphqlClient.mutations.updateCognitoUser({
           phoneNumber: data.phoneNumber,
           name: data.name,
-          password: data.password,
+          password: data.password
         });
       if (!response) {
         throw new Error(i18n.t('auth-errors.profile-complete-error'));
@@ -85,14 +85,14 @@ export function ProfileForm({ user }: ProfileFormProps) {
       await update({
         phone_number: data.phoneNumber,
         name: data.name,
-        phone_number_verified: true,
+        phone_number_verified: true
       });
       router.push('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,
         i18n,
-        defaultMessage: i18n.t('auth-errors.profile-complete-error'),
+        defaultMessage: i18n.t('auth-errors.profile-complete-error')
       });
       snackbarStore.set.create('error', message);
     }
@@ -102,7 +102,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
     <Card
       sx={{
         boxShadow: { xs: 0, sm: 2 },
-        overflow: 'visible',
+        overflow: 'visible'
       }}
     >
       <CardContent sx={{ padding: { xs: 0, sm: 2, md: 3 } }}>

@@ -10,7 +10,7 @@ describe('getVttContent', () => {
       height: 1080,
       frameWidth: 160,
       frameCount: 100,
-      duration: 200,
+      duration: 200
     };
     const vttContent = getVttContent(thumbPreview);
     expect(vttContent).toBeDefined();
@@ -37,7 +37,7 @@ describe('getVttContent', () => {
       height: 240,
       frameWidth: 160,
       frameCount: 4,
-      duration: 4,
+      duration: 4
     };
     const vttContent = getVttContent(thumbPreview);
     expect(vttContent).toContain('WEBVTT');

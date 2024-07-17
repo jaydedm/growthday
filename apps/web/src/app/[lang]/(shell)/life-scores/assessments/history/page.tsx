@@ -1,13 +1,24 @@
 'use client';
 
-import { Box, FormControl, IconButton, MenuItem, Select, SelectChangeEvent, Skeleton, Stack, Typography, useTheme } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  IconButton,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+  Skeleton,
+  Stack,
+  Typography,
+  useTheme
+} from '@mui/material';
 import LifescoreHistoryGraph from './graph';
 import { Trans } from '@lingui/macro';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import {
   Lifescore,
   dailyLifescoreLabels,
-  monthlyLifescoreLabels,
+  monthlyLifescoreLabels
 } from '../constants/labels';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
@@ -20,7 +31,7 @@ import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import { pageContainerStyles } from '../../styles';
-import { Virtuoso } from 'react-virtuoso'
+import { Virtuoso } from 'react-virtuoso';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
@@ -31,7 +42,7 @@ export default function LifescoreHistoryPage() {
   const {
     data: lifescores,
     isError,
-    isLoading,
+    isLoading
   } = useLifescoreHistory(lifescoreType, dayRangeFilter);
 
   const mostRecentLifescore = lifescores?.[lifescores.length - 1];
@@ -60,8 +71,8 @@ export default function LifescoreHistoryPage() {
           padding: '1rem 0',
           [theme.breakpoints.down('sm')]: {
             flexDirection: 'column',
-            gap: '0.5rem',
-          },
+            gap: '0.5rem'
+          }
         })}
       >
         <Typography variant="h1" sx={{ fontSize: '2rem', fontWeight: 600 }}>
@@ -78,7 +89,9 @@ export default function LifescoreHistoryPage() {
         lifescores={lifescores}
         lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
         lifescoresFailedToLoad={isError}
-        HistoryGraphHeader={<HistoryGraphHeader lifescoreMetrics={lifescoreMetrics} />}
+        HistoryGraphHeader={
+          <HistoryGraphHeader lifescoreMetrics={lifescoreMetrics} />
+        }
         HistoryGraphFooter={
           <HistoryGraphFooter
             lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
@@ -92,12 +105,12 @@ export default function LifescoreHistoryPage() {
           display: 'flex',
           flexDirection: 'column',
           gap: '0.8rem',
-          marginTop: '0.8rem',
+          marginTop: '0.8rem'
         }}
       >
-        {lifescores &&
+        {lifescores && (
           <Virtuoso
-            style={{ height: '600px', }}
+            style={{ height: '600px' }}
             data={lifescores.toReversed()}
             itemContent={(_, lifescore) => (
               <ScoreActivityCard
@@ -107,7 +120,7 @@ export default function LifescoreHistoryPage() {
               />
             )}
           />
-        }
+        )}
         {isLoading && (
           <>
             {[...Array(5).keys()].map((key) => (
@@ -124,10 +137,9 @@ type HistoryGraphHeaderProps = {
   lifescoreMetrics: Array<
     [lifescoreType: string, translatedLabel: React.ReactNode]
   >;
-}
+};
 
 function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
-
   const lifescoreType = useLifescoreType();
   const lifescoreMetricFilter =
     lifescoresStore.use.lifescoreMetricHistoryFilter();
@@ -140,7 +152,7 @@ function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
         lifescoreType,
         metric,
         element_id: 'lifescore-metric-filter',
-        type: 'BUTTON',
+        type: 'BUTTON'
       });
     }
 
@@ -155,14 +167,14 @@ function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
         justifyContent: 'space-between',
         alignItems: 'center',
         width: '100%',
-        padding: '1rem 1rem',
+        padding: '1rem 1rem'
       }}
     >
       <Typography
         variant="h2"
         sx={{
           fontSize: '1.5rem',
-          fontWeight: 500,
+          fontWeight: 500
         }}
       >
         <Trans id="life-scores.assessments.trendline">Trendlines</Trans>
@@ -178,8 +190,8 @@ function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
               paddingTop: '6px',
               paddingRight: '30px !important',
               paddingBottom: '6px',
-              paddingLeft: '14px',
-            },
+              paddingLeft: '14px'
+            }
           }}
         >
           <MenuItem key="all" value="all">
@@ -199,9 +211,12 @@ function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
 type HistoryGraphFooterProps = {
   lifescoresIsLoading: boolean;
   mostRecentLifescore: Lifescore | undefined;
-}
+};
 
-function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: HistoryGraphFooterProps) {
+function HistoryGraphFooter({
+  lifescoresIsLoading,
+  mostRecentLifescore
+}: HistoryGraphFooterProps) {
   const theme = useTheme();
 
   const getMostRecentLifescorePercentDifference = (
@@ -219,7 +234,7 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
           viewBox="0 0 8 8"
           sx={{
             color: theme.palette.success.main,
-            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' },
+            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' }
           }}
         />
       ) : (
@@ -227,7 +242,7 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
           viewBox="0 0 8 8"
           sx={{
             color: theme.palette.error.main,
-            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' },
+            '& path': { transform: 'scale(0.4) translate(-2px, -3px)' }
           }}
         />
       );
@@ -239,7 +254,7 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
             color:
               percentDifference > 0
                 ? theme.palette.success.main
-                : theme.palette.error.main,
+                : theme.palette.error.main
           }}
         >
           {percentDifference}%
@@ -260,7 +275,7 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
         background: theme.palette.background.default,
         marginTop: '2rem',
         padding: '1rem',
-        borderRadius: '10px',
+        borderRadius: '10px'
       })}
     >
       {lifescoresIsLoading && <Skeleton variant="rounded" height={100} />}
@@ -275,17 +290,14 @@ function HistoryGraphFooter({ lifescoresIsLoading, mostRecentLifescore }: Histor
               sx={{
                 fontSize: '0.8rem',
                 fontWeight: 600,
-                color: 'text.disabled',
+                color: 'text.disabled'
               }}
             >
               <Trans id="life-scores.assessments.average-score">
                 AVG SCORE
               </Trans>
             </Typography>
-            <Typography
-              variant="h4"
-              sx={{ fontSize: '1rem', fontWeight: 500 }}
-            >
+            <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
               <Trans id="life-scores.assessments.average-improvement">
                 Your scores have improved{' '}
                 {getMostRecentLifescorePercentDifference(mostRecentLifescore)}{' '}

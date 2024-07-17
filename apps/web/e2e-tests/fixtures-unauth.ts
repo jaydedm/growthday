@@ -30,5 +30,5 @@ export const test = baseTest.extend<{
       }
       await deleteUser();
     }
-  },
+  }
 });

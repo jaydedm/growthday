@@ -37,7 +37,7 @@ function MediaPlaybackChild({
 }: MediaPlaybackChildProps) {
   const { recentPlayed, isLoading: isProgressLoading } = useGetRecentlyPlayed({
     parentEntityId,
-    entityId,
+    entityId
   });
 
   const { mutateAsync: updateProgress } = useUpdateRecentlyPlayed({
@@ -45,7 +45,7 @@ function MediaPlaybackChild({
     parentEntityId,
     childrenEntityIds,
     entityType,
-    images,
+    images
   });
 
   const handleUpdateProgress = useCallback(async () => {
@@ -60,7 +60,7 @@ function MediaPlaybackChild({
   }, [updateProgress, entityId]);
 
   const { enable, disable } = useRunBeforeUnload(handleUpdateProgress, {
-    runOnUnmount: true,
+    runOnUnmount: true
   });
 
   const handlePlay = useCallback(() => {
@@ -112,7 +112,7 @@ function MediaPlaybackChild({
               alt={playerProps.title ?? ''}
               src={playerProps.poster}
               style={{
-                borderRadius: 'inherit',
+                borderRadius: 'inherit'
               }}
             />
           )
@@ -180,7 +180,7 @@ export function MediaPlayback({
   const childrenEntityIds = useMemo(
     () =>
       filterEntityRelationship(parentEntity, {
-        withoutChildren: true,
+        withoutChildren: true
       }).map((item) => item.slugId),
     [parentEntity]
   );

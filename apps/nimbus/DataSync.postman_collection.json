@@ -1,105 +1,95 @@
 {
-	"info": {
-		"_postman_id": "61b79f69-d554-4fef-b603-bdbba62122d3",
-		"name": "DataSync",
-		"description": "This collection should help sync data from Strapi to your current Nimbus Environment.\n\n## Set Up\n\nBefore you can run this script, you're going to need to set up a [Postman Environment](https://learning.postman.com/docs/sending-requests/variables/managing-environments/) with the following environment variables:  \n`API_URL`: This is the default endpoint for your API Gateway. [link to API Gateways in Elrond Dev](https://us-east-1.console.aws.amazon.com/apigateway/main/apis?api=unselected&region=us-east-1)\n\n`API_KEY`: This is the API key found under the 'API Keys' tab in the API Gateway console.",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "34383998"
-	},
-	"item": [
-		{
-			"name": "Sync Courses",
-			"request": {
-				"auth": {
-					"type": "apikey",
-					"apikey": [
-						{
-							"key": "in",
-							"value": "header",
-							"type": "string"
-						},
-						{
-							"key": "value",
-							"value": "{{API_KEY}}",
-							"type": "string"
-						},
-						{
-							"key": "key",
-							"value": "x-api-key",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"model\": \"course\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{API_URL}}/prod/sync",
-					"host": [
-						"{{API_URL}}"
-					],
-					"path": [
-						"prod",
-						"sync"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Sync Replays",
-			"request": {
-				"auth": {
-					"type": "apikey",
-					"apikey": [
-						{
-							"key": "in",
-							"value": "header",
-							"type": "string"
-						},
-						{
-							"key": "value",
-							"value": "{{API_KEY}}",
-							"type": "string"
-						},
-						{
-							"key": "key",
-							"value": "x-api-key",
-							"type": "string"
-						}
-					]
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"model\": \"event\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{API_URL}}/prod/sync",
-					"host": [
-						"{{API_URL}}"
-					],
-					"path": [
-						"prod",
-						"sync"
-					]
-				}
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "_postman_id": "61b79f69-d554-4fef-b603-bdbba62122d3",
+    "name": "DataSync",
+    "description": "This collection should help sync data from Strapi to your current Nimbus Environment.\n\n## Set Up\n\nBefore you can run this script, you're going to need to set up a [Postman Environment](https://learning.postman.com/docs/sending-requests/variables/managing-environments/) with the following environment variables:  \n`API_URL`: This is the default endpoint for your API Gateway. [link to API Gateways in Elrond Dev](https://us-east-1.console.aws.amazon.com/apigateway/main/apis?api=unselected&region=us-east-1)\n\n`API_KEY`: This is the API key found under the 'API Keys' tab in the API Gateway console.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34383998"
+  },
+  "item": [
+    {
+      "name": "Sync Courses",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"course\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{API_URL}}/prod/sync",
+          "host": ["{{API_URL}}"],
+          "path": ["prod", "sync"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sync Replays",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"event\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{API_URL}}/prod/sync",
+          "host": ["{{API_URL}}"],
+          "path": ["prod", "sync"]
+        }
+      },
+      "response": []
+    }
+  ]
 }

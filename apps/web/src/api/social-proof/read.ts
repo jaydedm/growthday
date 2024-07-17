@@ -8,7 +8,7 @@ import type { Schema } from '@/schema';
 
 export const getSocialProofQueryKey = (parentId: SocialProof['parentId']) => [
   'socialProof',
-  parentId,
+  parentId
 ];
 
 export const socialProofSelectionSet = [
@@ -16,7 +16,7 @@ export const socialProofSelectionSet = [
   'commentsCount',
   'sharesCount',
   'parentId',
-  'version',
+  'version'
 ] as const;
 
 export type SocialProofQueryResponse = SelectionSet<
@@ -34,7 +34,7 @@ export const useGetSocialProof = (parentId: SocialProof['parentId']) => {
       const { data, errors } = await graphqlClient.models.SocialProof.get(
         { parentId },
         {
-          selectionSet: socialProofSelectionSet,
+          selectionSet: socialProofSelectionSet
         }
       );
 
@@ -43,6 +43,6 @@ export const useGetSocialProof = (parentId: SocialProof['parentId']) => {
       }
 
       return data;
-    },
+    }
   });
 };

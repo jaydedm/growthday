@@ -15,13 +15,13 @@ export type JsonCaption = {
  * and the caption text, separated by newline characters.
  */
 export function jsonToSrt(jsonCaptions: JsonCaption[]): string {
-  let srtData = "";
+  let srtData = '';
 
   for (let i = 0; i < jsonCaptions.length; i++) {
     const caption = jsonCaptions[i];
     const startTime = formatTime(caption.start);
     const endTime = formatTime(caption.end);
-    const text = caption.text.join("\n");
+    const text = caption.text.join('\n');
 
     srtData += `${i + 1}\n${startTime} --> ${endTime}\n${text}\n\n`;
   }
@@ -38,7 +38,7 @@ export function jsonToSrt(jsonCaptions: JsonCaption[]): string {
  * with colons and a comma to separate milliseconds, following the SRT time code format.
  */
 function formatTime(timeInSeconds: number): string {
-  const pad = (num: number, size: number) => ("000" + num).slice(size * -1);
+  const pad = (num: number, size: number) => ('000' + num).slice(size * -1);
   let time = timeInSeconds * 1000;
   const hours = Math.floor(time / 3600000);
   time -= hours * 3600000;
@@ -49,11 +49,11 @@ function formatTime(timeInSeconds: number): string {
 
   return (
     pad(hours, 2) +
-    ":" +
+    ':' +
     pad(minutes, 2) +
-    ":" +
+    ':' +
     pad(seconds, 2) +
-    "," +
+    ',' +
     pad(milliseconds, 3)
   );
 }

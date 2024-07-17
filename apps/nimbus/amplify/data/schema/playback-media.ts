@@ -1,5 +1,5 @@
-import { a } from "@aws-amplify/backend";
-import { getPlaybackMediaHandler } from "../../functions/queries/get-playback-media-handler/resource";
+import { a } from '@aws-amplify/backend';
+import { getPlaybackMediaHandler } from '../../functions/queries/get-playback-media-handler/resource';
 
 export const playbackMediaSchema = {
   Track: a.customType({
@@ -9,7 +9,7 @@ export const playbackMediaSchema = {
     content: a.string(),
     trackType: a.string(),
     kind: a.string(),
-    isDefault: a.boolean(),
+    isDefault: a.boolean()
   }),
 
   ThumbPreview: a.customType({
@@ -19,23 +19,23 @@ export const playbackMediaSchema = {
     url: a.string().required(),
     frameWidth: a.integer().required(),
     frameHeight: a.integer().required(),
-    frameCount: a.integer().required(),
+    frameCount: a.integer().required()
   }),
 
   PlaybackMedia: a.customType({
     src: a.string().required(),
     poster: a.string(),
-    thumbPreview: a.ref("ThumbPreview"),
-    tracks: a.ref("Track").array(),
+    thumbPreview: a.ref('ThumbPreview'),
+    tracks: a.ref('Track').array()
   }),
 
   getPlaybackMedia: a
     .query()
     .arguments({
       locator: a.string().required(),
-      assetType: a.string().required(),
+      assetType: a.string().required()
     })
-    .returns(a.ref("PlaybackMedia"))
+    .returns(a.ref('PlaybackMedia'))
     .authorization((allow) => [allow.authenticated()])
-    .handler(a.handler.function(getPlaybackMediaHandler)),
+    .handler(a.handler.function(getPlaybackMediaHandler))
 };

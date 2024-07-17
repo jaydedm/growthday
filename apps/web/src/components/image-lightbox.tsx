@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import {
   Lightbox,
   LightboxExternalProps,
-  SlideImage,
+  SlideImage
 } from 'yet-another-react-lightbox';
 import { Fullscreen } from 'yet-another-react-lightbox/plugins';
 
@@ -24,7 +24,7 @@ export function ImageLightbox({ images, ...props }: ImageLightboxProps) {
         src: result[index].data?.url.href ?? '',
         type: 'image',
         imageFit: 'contain',
-        alt: '',
+        alt: ''
       })
     );
   }, [images, result]);
@@ -34,14 +34,14 @@ export function ImageLightbox({ images, ...props }: ImageLightboxProps) {
       controller={{
         closeOnPullDown: true,
         closeOnBackdropClick: true,
-        aria: true,
+        aria: true
       }}
       carousel={{
         imageProps: {
           style: {
-            borderRadius: 6,
-          },
-        },
+            borderRadius: 6
+          }
+        }
       }}
       plugins={[Fullscreen]}
       {...props}

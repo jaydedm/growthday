@@ -18,7 +18,7 @@ const breakpoint: Breakpoint = 'lg';
 
 const StyledContent = styled('div', {
   shouldForwardProp: (propName) =>
-    !['open', 'anchor'].includes(propName as string),
+    !['open', 'anchor'].includes(propName as string)
 })<{
   open: boolean;
   anchor: DrawerProps['anchor'];
@@ -27,17 +27,17 @@ const StyledContent = styled('div', {
   transition: open
     ? theme.transitions.create('margin', {
         easing: theme.transitions.easing.easeOut,
-        duration: theme.transitions.duration.enteringScreen,
+        duration: theme.transitions.duration.enteringScreen
       })
     : theme.transitions.create('margin', {
         easing: theme.transitions.easing.sharp,
-        duration: theme.transitions.duration.leavingScreen,
+        duration: theme.transitions.duration.leavingScreen
       }),
   [theme.breakpoints.up(breakpoint)]: {
     [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
       ? 0
-      : `-${drawerWidth}px`,
-  },
+      : `-${drawerWidth}px`
+  }
 }));
 
 const StyledDrawer = styled(Drawer)({
@@ -53,20 +53,20 @@ const StyledDrawer = styled(Drawer)({
     boxSizing: 'border-box',
     position: 'relative',
     width: '100%',
-    pointerEvents: 'auto',
-  },
+    pointerEvents: 'auto'
+  }
 });
 
 const StyledMobileDrawer = styled(Drawer)({
   '& > .MuiDrawer-paper': {
     boxSizing: 'border-box',
-    width: drawerWidth,
-  },
+    width: drawerWidth
+  }
 });
 
 const StyledIconButton = styled(IconButton, {
   shouldForwardProp: (propName) =>
-    !['open', 'anchor'].includes(propName as string),
+    !['open', 'anchor'].includes(propName as string)
 })<{
   open: boolean;
   anchor: DrawerProps['anchor'];
@@ -79,16 +79,16 @@ const StyledIconButton = styled(IconButton, {
   border: `1px solid ${theme.palette.divider}`,
   backgroundColor: theme.palette.background.paper,
   '&:hover': {
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.palette.background.default
   },
   transition: open
     ? theme.transitions.create('margin', {
         easing: theme.transitions.easing.easeOut,
-        duration: theme.transitions.duration.enteringScreen,
+        duration: theme.transitions.duration.enteringScreen
       })
     : theme.transitions.create('margin', {
         easing: theme.transitions.easing.sharp,
-        duration: theme.transitions.duration.leavingScreen,
+        duration: theme.transitions.duration.leavingScreen
       }),
   [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
     ? `${drawerWidth - 32}px`
@@ -97,25 +97,25 @@ const StyledIconButton = styled(IconButton, {
     [anchor === 'left' ? 'left' : 'right']: 0,
     [anchor === 'left' ? 'marginLeft' : 'marginRight']: open
       ? -16
-      : `-${drawerWidth - 16}px`,
-  },
+      : `-${drawerWidth - 16}px`
+  }
 }));
 
 const StyledChevronLeftIcon = styled(ChevronLeftIcon, {
   shouldForwardProp: (propName) =>
-    !['open', 'anchor'].includes(propName as string),
+    !['open', 'anchor'].includes(propName as string)
 })<{
   open: boolean;
   anchor: DrawerProps['anchor'];
 }>(({ theme, open, anchor }) => ({
   transition: theme.transitions.create('transform', {
     easing: theme.transitions.easing.easeInOut,
-    duration: theme.transitions.duration.short,
+    duration: theme.transitions.duration.short
   }),
   transform:
     (anchor === 'left' && open) || (anchor === 'right' && !open)
       ? `rotate(0deg)`
-      : `rotate(180deg)`,
+      : `rotate(180deg)`
 }));
 
 export type DrawerLayoutProps = DrawerProps & {
@@ -155,7 +155,7 @@ export function DrawerLayout({
           position: 'sticky',
           top: headerHeight,
           height: `calc(100vh - ${headerHeight}px)`,
-          zIndex: (theme) => theme.zIndex.drawer + 1,
+          zIndex: (theme) => theme.zIndex.drawer + 1
         }}
       >
         <StyledIconButton
@@ -176,10 +176,10 @@ export function DrawerLayout({
           anchor={anchor}
           open={open}
           ModalProps={{
-            keepMounted: true,
+            keepMounted: true
           }}
           sx={{
-            display: { xs: 'block', [breakpoint]: 'none' },
+            display: { xs: 'block', [breakpoint]: 'none' }
           }}
           onClose={handleClose}
         >
@@ -192,7 +192,7 @@ export function DrawerLayout({
         anchor={anchor}
         open={open}
         sx={{
-          display: { xs: 'none', [breakpoint]: 'block' },
+          display: { xs: 'none', [breakpoint]: 'block' }
         }}
         onClose={handleClose}
       >

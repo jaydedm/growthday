@@ -9,7 +9,7 @@ import { InfiniteLoader } from '@/components/infinite-loader';
 import Loading from '../loading';
 import {
   CommentSelectionSetResponse,
-  useListComments,
+  useListComments
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { useOnUpdateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/update';
 import { useOnCreateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/create';
@@ -26,7 +26,7 @@ export type MediaCommentsProps = {
 export default function MediaComments({
   parentId,
   commentContainerStyles = {},
-  parentType,
+  parentType
 }: MediaCommentsProps) {
   // List the direct children comments under given entity
   const {
@@ -34,7 +34,7 @@ export default function MediaComments({
     hasNextPage,
     fetchNextPage,
     isLoading,
-    isFetchingNextPage,
+    isFetchingNextPage
   } = useListComments({ parentId: parentId, type: CommentType.COMMENT });
 
   // Listen to create, delete and update for comments

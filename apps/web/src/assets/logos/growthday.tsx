@@ -8,7 +8,7 @@ export function GrowthDayLogo(props: SvgIconProps) {
       sx={{
         height: 36,
         width: 192,
-        ...props.sx,
+        ...props.sx
       }}
       viewBox="0 0 463 87"
       fill="none"

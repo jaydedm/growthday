@@ -19,11 +19,11 @@ function DragParent({ children }: { children: ReactNode }) {
       const maxY = innerHeight - height;
       const currentPosition = playerStore.get.miniPlayerPosition() || {
         x: maxX,
-        y: maxY,
+        y: maxY
       };
       const updatedPosition = {
         x: Math.max(Math.min(currentPosition.x, maxX), 0),
-        y: Math.max(Math.min(currentPosition.y, maxY), 0),
+        y: Math.max(Math.min(currentPosition.y, maxY), 0)
       };
       playerStore.set.miniPlayerPosition(updatedPosition);
     }

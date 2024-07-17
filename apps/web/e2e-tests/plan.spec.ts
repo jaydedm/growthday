@@ -2,7 +2,6 @@ import { planData } from '@/app/[lang]/(setup)/plan/components/plan-data';
 import { test, expect } from './fixtures-auth';
 
 test.describe('Plan Buy Flow', () => {
-
   test('should allow user to select subscription plans', async ({ page }) => {
     await page.goto('/plan');
     for (let i = 0; i < planData.length; i++) {
@@ -16,7 +15,7 @@ test.describe('Plan Buy Flow', () => {
   });
 
   test('should only display first subscription plan as selected while others remain hidden', async ({
-    page,
+    page
   }) => {
     await page.goto('/plan');
     for (let i = 1; i < planData.length; i++) {
@@ -29,7 +28,7 @@ test.describe('Plan Buy Flow', () => {
   });
 
   test('should log out user and redirect to /sign-out and then to /', async ({
-    page,
+    page
   }) => {
     await page.goto('/plan');
     await page.getByTestId('logout-button').click();
@@ -38,7 +37,7 @@ test.describe('Plan Buy Flow', () => {
   });
 
   test('should start subscription and take user to /profile page', async ({
-    page,
+    page
   }) => {
     await page.goto('/plan');
     await page.getByTestId('buy-subscription-button').click();

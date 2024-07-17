@@ -29,16 +29,22 @@ async function retryNoteVisibility(
     } catch (e) {
       // prevent test failure on single iteration
     } finally {
-      console.log(`note visibility attempt ${attemptCount} at approximately ${attemptCount * (interval / 1000)} seconds: `, String(notePresent));
+      console.log(
+        `note visibility attempt ${attemptCount} at approximately ${
+          attemptCount * (interval / 1000)
+        } seconds: `,
+        String(notePresent)
+      );
     }
   }
 }
 
 test.describe('Notes', () => {
-
   // Test for accessing notes
   // TODO: Remove flakiness as part of GD3-520
-  test.skip('should access notes page from header navigation', async ({ page }) => {
+  test.skip('should access notes page from header navigation', async ({
+    page
+  }) => {
     // Ensure that users can access the Notes section from the header navigation
     await page.goto('/');
     await page.waitForURL('/');
@@ -72,16 +78,22 @@ test.describe('Notes', () => {
     await retryNoteVisibility(page, '/notes', 'This is a note.', 2000, 10);
 
     await expect(page.getByText('This is a note.')).toBeVisible();
-    
+
     // click the note to make it editable
     await page.getByTestId('note-preview-container').click();
-    
+
     // edit the note
     await page.locator('.mdxeditor-content').fill('This is an edited note.');
     await wait(2000);
 
     // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(page, '/notes', 'This is an edited note.', 2000, 10);
+    await retryNoteVisibility(
+      page,
+      '/notes',
+      'This is an edited note.',
+      2000,
+      10
+    );
     await expect(page.getByText('This is an edited note.')).toBeVisible();
   });
 
@@ -129,11 +141,19 @@ test.describe('Notes', () => {
     // enter note
     await page.getByRole('tab', { name: 'Notes' }).first().click();
     await page.getByLabel('editable markdown').getByRole('paragraph').click();
-    await page.getByLabel('editable markdown').fill('This is a daily fire note.');
+    await page
+      .getByLabel('editable markdown')
+      .fill('This is a daily fire note.');
     await wait(3000);
 
     // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(page, '/notes', 'This is a daily fire note.', 2000, 10);
+    await retryNoteVisibility(
+      page,
+      '/notes',
+      'This is a daily fire note.',
+      2000,
+      10
+    );
 
     await page.getByTestId('notes-filter-by-daily-fire-button').click();
     await wait(2000);
@@ -146,8 +166,9 @@ test.describe('Notes', () => {
   });
 
   // Test for auto-saving notes
-  test.skip('should auto-save notes after a period of inactivity', async ({ page }) => {
+  test.skip('should auto-save notes after a period of inactivity', async ({
+    page
+  }) => {
     // Verify that notes are auto-saved after a period of inactivity
   });
 });
-
