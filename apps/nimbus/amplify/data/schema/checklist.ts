@@ -1,8 +1,9 @@
 import { a } from '@aws-amplify/backend';
 
 export const checklistSchema = {
-  ItemFrequency: a.enum(['DAILY', 'WEEKLY']),
+  ItemFrequency: a.enum(['NONE', 'DAILY', 'WEEKLY']),
   DayOfWeek: a.enum([
+    'NONE',
     'SUNDAY',
     'MONDAY',
     'TUESDAY',
@@ -38,10 +39,10 @@ export const checklistSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ]),
       title: a.string().required(),
-      frequency: a.ref('ItemFrequency'),
+      frequency: a.ref('ItemFrequency').required(),
       date: a.date().required(),
       endDate: a.date(),
-      weekday: a.ref('DayOfWeek')
+      weekday: a.ref('DayOfWeek').required()
     })
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['date']),
