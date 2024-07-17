@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getI18nServer } from '@/i18n/server';
-import { Checklists } from './components/checklists';
 import { PageLayout } from '@/components/layouts/page-layout';
 
 const { APP_URL } = process.env;
@@ -37,7 +36,7 @@ export async function generateMetadata({
 export default async function ChecklistsPage() {
   return (
     <PageLayout maxWidth="md">
-      <Checklists />
+      Checklists
     </PageLayout>
   );
 }

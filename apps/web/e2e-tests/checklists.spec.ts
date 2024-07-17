@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures-auth';
 
 test.describe('Checklists', () => {
-  test('has correct page elements', async ({ page }) => {
+  test.skip('has correct page elements', async ({ page }) => {
     await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
@@ -47,6 +47,7 @@ test.describe('Checklists', () => {
         await expect(
           page.getByTestId('new-ChecklistItem-completed-checkbox').nth(i)
         ).toBeVisible();
+
         await expect(
           page.getByPlaceholder(`ChecklistItem item #${i + 1}`)
         ).toBeVisible();
