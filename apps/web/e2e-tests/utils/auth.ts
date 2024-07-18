@@ -7,17 +7,15 @@ import {
   getCurrentUser as getCurrentAmplifyUser
 } from 'aws-amplify/auth';
 import outputs from '@/__generated__/amplify_outputs.json';
-import Chance from 'chance';
+import { randomBytes } from 'crypto';
 import { Request } from 'playwright-core';
 import { v4 as uuidV4 } from 'uuid';
 
 Amplify.configure(outputs);
 
-const chance = new Chance();
-
 export async function signUp(inputEmail?: string, inputPassword?: string) {
   const email =
-    inputEmail || chance.email({ domain: 'mailinator.com', length: 8 });
+    inputEmail || `user${randomBytes(4).toString('hex')}@mailinator.com`;
   const password = inputPassword || 'Te$t1234';
   try {
     const { userId } = await amplifySignUp({
