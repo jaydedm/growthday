@@ -1,11 +1,27 @@
 'use client';
 
 import { LinkBehaviour } from '@/components/link-behaviour';
+import { i18nConfig } from '@/i18n/config';
 import { ThemeOptions } from '@mui/material/styles';
 import { experimental_extendTheme as extendTheme } from '@mui/material/styles';
 import { deepmerge } from '@mui/utils';
-
 import defaultShadows, { Shadows } from '@mui/material/styles/shadows';
+
+import {
+  enUS as muiEn,
+  esES as muiEs,
+  frFR as muiFr,
+  ptPT as muiPt,
+  Localization as MuiLocalization
+} from '@mui/material/locale';
+
+import {
+  enUS as gridEn,
+  esES as gridEs,
+  frFR as gridFr,
+  ptPT as gridPt
+} from '@mui/x-data-grid/locales';
+import { Localization as GridLocalization } from '@mui/x-data-grid/utils/getGridLocalization';
 
 const shadows = [...defaultShadows] as Shadows;
 shadows[1] = '0 0 8px #0000000a';
@@ -151,13 +167,16 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
-    // MuiOutlinedInput: {
-    //   styleOverrides: {
-    //     input: {
-    //       padding: '14px', // TODO: Is there a way to restrict this padding to not apply to size="small"
-    //     },
-    //   },
-    // },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        input: {
+          padding: '12px 14px'
+        },
+        inputSizeSmall: {
+          padding: '8.5px 14px'
+        }
+      }
+    },
     MuiTreeItem: {
       styleOverrides: {
         label: {
@@ -182,19 +201,41 @@ const baseThemeOptions: ThemeOptions = {
   }
 };
 
-export const theme = extendTheme({
-  colorSchemes: {
-    light: deepmerge(
-      baseThemeOptions,
-      {
-        palette: {
-          background: {
-            default: '#F5F5F7'
-          }
-        }
-      },
-      { clone: true }
-    ),
-    dark: deepmerge(baseThemeOptions, {}, { clone: true })
-  }
-});
+const muiLocaleMap: Record<string, MuiLocalization> = {
+  en: muiEn,
+  es: muiEs,
+  fr: muiFr,
+  pt: muiPt
+};
+
+const gridLocaleMap: Record<string, GridLocalization> = {
+  en: gridEn,
+  es: gridEs,
+  fr: gridFr,
+  pt: gridPt
+};
+
+export function createLocalizedTheme(lang: string) {
+  return extendTheme(
+    {
+      colorSchemes: {
+        light: deepmerge(
+          baseThemeOptions,
+          {
+            palette: {
+              background: {
+                default: '#F5F5F7'
+              }
+            }
+          },
+          { clone: true }
+        ),
+        dark: deepmerge(baseThemeOptions, {}, { clone: true })
+      }
+    },
+    muiLocaleMap[lang],
+    gridLocaleMap[lang]
+  );
+}
+
+export const theme = createLocalizedTheme(i18nConfig.defaultLocale);

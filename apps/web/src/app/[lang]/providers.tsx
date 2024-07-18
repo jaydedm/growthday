@@ -15,7 +15,7 @@ import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
-import { theme } from '@/utils/theme';
+import { createLocalizedTheme } from '@/utils/theme';
 import AppSnackbar from '@/components/app-snackbar';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -72,6 +72,8 @@ export function Providers({
     );
   }
 
+  const localizedTheme = createLocalizedTheme(lang);
+
   return (
     <AuthProvider session={session}>
       {getInitColorSchemeScript({ defaultMode: colorMode })}
@@ -81,7 +83,7 @@ export function Providers({
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>
-            <CssVarsProvider defaultMode={colorMode} theme={theme}>
+            <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
               <CssBaseline />
               <WebVitals />
               {children}

@@ -9,14 +9,7 @@ function LinkBehaviourInternal(
 ) {
   if (!props.href) {
     const preventDefault = (event: MouseEvent) => event.preventDefault();
-    return (
-      <a
-        ref={ref}
-        onClick={preventDefault}
-        {...props}
-        href="javascript:void(0)"
-      />
-    );
+    return <a ref={ref} onClick={preventDefault} {...props} href="#!" />;
   }
   return <NextLink ref={ref} {...props} />;
 }
