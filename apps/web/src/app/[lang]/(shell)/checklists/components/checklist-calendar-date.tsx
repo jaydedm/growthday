@@ -1,0 +1,97 @@
+'use client';
+
+import dayjs, { Dayjs } from 'dayjs';
+import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
+import { CircleContainer } from './circle-container';
+import { DayOfWeek } from './day-of-week';
+import { DayOfMonth } from './day-of-month';
+import { calendarStore } from '@/stores/calendar-store';
+
+/**
+ * Props for the ChecklistCalendarDate component.
+ */
+export type ChecklistCalendarDateProps = {
+  date: Dayjs;
+};
+
+/**
+ * Component for displaying a date in the checklist calendar.
+ */
+export function ChecklistCalendarDate({
+  date
+}: ChecklistCalendarDateProps): JSX.Element {
+  const selectedDate = calendarStore.use.selectedDate();
+
+  /**
+   * Add a11y keyboard equivalent to the calendar date onClick event.
+   */
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    action: () => void
+  ) => {
+    // allow either enter or space key to simulate the mouse click
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      action();
+    }
+  };
+
+  const isSelectedDate = date.isSame(selectedDate, 'day');
+  const isStartOfMonth = date.isSame(date.startOf('month'), 'day');
+  const isEndOfMonth = date.isSame(date.endOf('month'), 'day');
+  const daysInWeek = Array.from({ length: 7 }, (_, i) =>
+    date.startOf('week').add(i, 'days')
+  );
+  const isWednesday = date.day() === 3;
+  const monthStartExistsOnCalendar = daysInWeek.some((day) =>
+    day.isSame(date.startOf('month'), 'day')
+  );
+  const monthEndExistsOnCalendar = daysInWeek.some((day) =>
+    day.isSame(date.endOf('month'), 'day')
+  );
+
+  let displayMonth;
+  if (isWednesday && !monthStartExistsOnCalendar && !monthEndExistsOnCalendar) {
+    displayMonth = true;
+  } else {
+    displayMonth = isStartOfMonth || isEndOfMonth;
+  }
+
+  return (
+    <Tooltip title={dayjs(date.toString()).format('dddd | LL')}>
+      <Stack
+        id="checklist-calendar-date"
+        data-testid="checklist-calendar-date"
+        direction="column"
+        spacing={0.5}
+        tabIndex={0}
+        role="button"
+        onKeyDown={(event) =>
+          handleKeyDown(event, () => calendarStore.set.selectedDate(date))
+        }
+        onClick={() => {
+          analytics.track('Click', {
+            element_id: 'checklist-calendar-date',
+            type: 'BUTTON'
+          });
+          calendarStore.set.selectedDate(date);
+        }}
+        sx={{
+          '&:hover': {
+            cursor: 'pointer'
+          }
+        }}
+      >
+        <DayOfWeek align="center" selected={isSelectedDate}>
+          {dayjs(date.toString()).format('dd')}
+        </DayOfWeek>
+        <CircleContainer selected={isSelectedDate}>
+          <DayOfMonth align="center" component="span" selected={isSelectedDate}>
+            {date.date()}
+          </DayOfMonth>
+        </CircleContainer>
+      </Stack>
+    </Tooltip>
+  );
+}
