@@ -144,12 +144,15 @@ export function ImageUploadItem({
           }}
           direction="column"
         >
-          <Typography variant="subtitle2" fontWeight={600}>
+          <Typography color="white" variant="subtitle2" fontWeight={600}>
             <Trans id="imageUpload.error">Upload Failed</Trans>
           </Typography>
           <div>
             <Button
-              onClick={handleUpload}
+              onClick={(event) => {
+                event.stopPropagation();
+                void handleUpload();
+              }}
               size="small"
               color="error"
               startIcon={<ReplayOutlinedIcon />}

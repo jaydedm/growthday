@@ -49,7 +49,10 @@ export function ImageItem({
       {children}
       {onRemove && (
         <IconButton
-          onClick={onRemove}
+          onClick={(event) => {
+            event.stopPropagation();
+            onRemove?.();
+          }}
           size="small"
           sx={{
             position: 'absolute',
