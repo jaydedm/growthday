@@ -1,18 +1,18 @@
-import { util } from "@aws-appsync/utils";
+import { util } from '@aws-appsync/utils';
 
 export function request(ctx) {
   return {
-    method: "POST",
-    resourcePath: "/v1/image",
+    method: 'POST',
+    resourcePath: '/v1/image',
     params: {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json'
       },
       body: {
         entityId: ctx.arguments.entityId,
-        filename: ctx.arguments.filename,
-      },
-    },
+        filename: ctx.arguments.filename
+      }
+    }
   };
 }
 
@@ -23,6 +23,6 @@ export function response(ctx) {
   if (ctx.result.statusCode == 200) {
     return JSON.parse(ctx.result.body);
   } else {
-    return util.appendError(ctx.result.body, "ctx.result.statusCode");
+    return util.appendError(ctx.result.body, 'ctx.result.statusCode');
   }
 }
