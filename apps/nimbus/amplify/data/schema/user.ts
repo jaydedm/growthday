@@ -2,9 +2,14 @@ import { a } from '@aws-amplify/backend';
 
 export const userSchema = {
   SocialMediaLinks: a.customType({
-    twitter: a.url(),
-    linkedin: a.url(),
-    facebook: a.url()
+    // Keep social media handles
+    // And let clients handle navigation
+    x: a.string(),
+    linkedin: a.string(),
+    facebook: a.string(),
+    instagram: a.string(),
+    // Keep complete url
+    website: a.url()
   }),
   EntityLike: a
     .model({
@@ -48,16 +53,31 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
-  ProfileImage: a.customType({
+  UserProfileImage: a.customType({
     height: a.integer(),
     width: a.integer(),
-    url: a.url().required()
+    s3Key: a.string().required()
   }),
   UserProfile: a
     .model({
-      owner: a.string().required(),
-      displayName: a.string().required(),
-      profileImage: a.ref('ProfileImage'),
+      owner: a
+        .string()
+        .required()
+        .authorization((allow) => [
+          // This field must be readable by other roles
+          // To allow for relationships. Otherwise the schema doesn't build
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.authenticated().to(['read']),
+
+          allow.group('content'),
+          allow.owner().to(['create', 'read'])
+        ]),
+      displayName: a.string(),
+      bio: a.string(),
+      profileImage: a.ref('UserProfileImage'),
+      cover: a.ref('UserProfileImage'),
+      publicProfileId: a.string().required(),
       socialMediaLinks: a.ref('SocialMediaLinks'),
       entityLikes: a.hasMany('EntityLike', 'userProfileId'),
       commentLikes: a.hasMany('CommentLike', 'userProfileId'),
@@ -72,4 +92,5 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ])
+    .secondaryIndexes((index) => [index('publicProfileId')])
 };

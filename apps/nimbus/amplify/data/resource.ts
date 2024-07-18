@@ -14,6 +14,7 @@ import { userSchema } from './schema/user';
 import { socialProofSchema } from './schema/social-proof';
 import { checklistSchema } from './schema/checklist';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
+import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 
 const schema = a
   .schema({
@@ -31,7 +32,10 @@ const schema = a
     ...socialProofSchema,
     ...growthCoinTransactionSchema
   })
-  .authorization((allow) => [allow.resource(dataSyncSqsHandler)]);
+  .authorization((allow) => [
+    allow.resource(dataSyncSqsHandler),
+    allow.resource(postSignupConfirmation)
+  ]);
 
 export type Schema = ClientSchema<typeof schema>;
 
