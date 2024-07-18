@@ -20,6 +20,11 @@ export function overrideAuthResources({
       Name: 'profile_completed',
       AttributeDataType: 'Boolean',
       Mutable: true
+    },
+    {
+      Name: 'first_promoter_id',
+      AttributeDataType: 'Number',
+      Mutable: true
     }
   ]);
   cfnUserPool.addPropertyOverride('Policies', {

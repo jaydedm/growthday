@@ -2,6 +2,10 @@ import { defineAuth, secret } from '@aws-amplify/backend';
 import { postAuthentication } from '../functions/auth/post-authentication/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
+import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
+import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
+import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
+import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
@@ -105,7 +109,14 @@ export const auth = defineAuth({
     allow
       .resource(updateCognitoUserHandler)
       .to(['updateUserAttributes', 'managePasswordRecovery']),
-    allow.resource(preSignUp).to(['manageUsers', 'managePasswordRecovery']),
-    allow.resource(postAuthentication).to(['updateUserAttributes'])
+    allow
+      .resource(preSignUp)
+      .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
+    allow.resource(postAuthentication).to(['updateUserAttributes']),
+
+    allow.resource(joinReferralProgramHandler).to(['manageUsers']),
+    allow.resource(updateReferralProfileHandler).to(['manageUsers']),
+    allow.resource(getReferralProfileHandler).to(['manageUsers']),
+    allow.resource(getReferralEarningsSummaryHandler).to(['manageUsers'])
   ]
 });

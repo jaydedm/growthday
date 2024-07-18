@@ -4,14 +4,18 @@ import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
-import { overrideUserMigrationResource } from './functions/auth/user-migration/overrides';
 import { userMigration } from './functions/auth/user-migration/resource';
+import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
+import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
+import { getReferralEarningsSummaryHandler } from './functions/queries/get-referral-earnings-summary/resource';
+import { getReferralProfileHandler } from './functions/queries/get-referral-profile/resource';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { createDynamodbStreamingResources } from './functions/dynamodb/create-dynamodb-streaming-resources';
 import { storage } from './storage/resource';
+import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -19,17 +23,26 @@ import { storage } from './storage/resource';
 const backend = defineBackend({
   auth,
   data,
-  dataSyncSqsHandler,
-  preSignUp,
   storage,
-  userMigration
+
+  // auth triggers
+  preSignUp,
+  userMigration,
+
+  // strapi data sync handler
+  dataSyncSqsHandler,
+
+  // referral handlers
+  joinReferralProgramHandler,
+  updateReferralProfileHandler,
+  getReferralEarningsSummaryHandler,
+  getReferralProfileHandler
 });
 
 export type Backend = typeof backend;
 
 overrideAuthResources(backend.auth.resources.cfnResources);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
-overrideUserMigrationResource(backend.userMigration.resources.lambda);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack('StrapiDataSyncStack'),
@@ -46,3 +59,13 @@ overrideSqsHandlerResource(
 // and hence is created later via CDK
 createDynamodbStreamingResources(backend);
 createOpenSearchResources(backend);
+
+overrideParameterStorePermissions(
+  backend.preSignUp.resources.lambda,
+  backend.userMigration.resources.lambda,
+  backend.dataSyncSqsHandler.resources.lambda,
+  backend.joinReferralProgramHandler.resources.lambda,
+  backend.updateReferralProfileHandler.resources.lambda,
+  backend.getReferralEarningsSummaryHandler.resources.lambda,
+  backend.getReferralProfileHandler.resources.lambda
+);

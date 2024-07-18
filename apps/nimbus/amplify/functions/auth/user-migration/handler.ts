@@ -1,7 +1,10 @@
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { UserMigrationTriggerHandler } from 'aws-lambda';
 import { env } from '$amplify/env/post-authentication';
 import { Logger } from '@aws-lambda-powertools/logger';
+import axios from 'axios';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 import {
   authenticateKeycloakUser,
   checkKeycloakUserExists
@@ -12,14 +15,19 @@ const logger = new Logger({
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
+const parameterStoreKey = '/amplify/nimbus/function/prod/firstpromoter-api-key';
+
 export const handler: UserMigrationTriggerHandler = async (event) => {
   logger.info('Processing new user migration event', {
     username: event.userName,
     source: event.triggerSource
   });
   logger.debug('Event details:', { event });
+  const firstPromoterApiKey = await getParameter(parameterStoreKey);
 
   const { userName } = event;
+
+  let shouldMigrateFirstpromoter = false;
 
   switch (event.triggerSource) {
     case 'UserMigration_Authentication': {
@@ -31,6 +39,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           userName,
           event.request.password
         );
+        shouldMigrateFirstpromoter = userExists;
         logger.debug('authenticateKeycloakUser result:', {
           userExists,
           userId
@@ -73,6 +82,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
       });
       try {
         const { userExists, userId } = await checkKeycloakUserExists(userName);
+        shouldMigrateFirstpromoter = userExists;
         logger.debug('checkKeycloakUserExists result:', {
           userExists,
           userId
@@ -106,6 +116,30 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
         throw error;
       }
       break;
+    }
+  }
+
+  if (shouldMigrateFirstpromoter) {
+    logger.info('Check existing user in firstpromoter');
+
+    try {
+      const { data } = await axios.get(
+        'https://firstpromoter.com/api/v1/promoters/show',
+        {
+          params: {
+            promoter_email: userName
+          },
+          headers: {
+            'x-api-key': firstPromoterApiKey
+          }
+        }
+      );
+
+      logger.info('User found in firstpromoter ', data);
+      event.response.userAttributes['custom:first_promoter_id'] =
+        data.id.toString();
+    } catch (error) {
+      logger.info('User not found in firstpromoter, skipping');
     }
   }
 

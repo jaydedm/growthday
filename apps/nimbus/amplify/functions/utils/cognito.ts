@@ -6,7 +6,8 @@ import {
   AdminSetUserPasswordCommand,
   UserType,
   AdminUpdateUserAttributesCommand,
-  AttributeType
+  AttributeType,
+  AdminGetUserCommand
 } from '@aws-sdk/client-cognito-identity-provider';
 
 const cognitoIdentityProviderClient = new CognitoIdentityProviderClient();
@@ -131,5 +132,31 @@ export async function updateUserAttributes(
 
   return await cognitoIdentityProviderClient.send(
     adminUpdateUserAttributesCommand
+  );
+}
+
+export async function getUserAttributes({
+  userPoolId,
+  username
+}: {
+  userPoolId: string;
+  username?: string;
+}) {
+  const adminGetUserCommand = new AdminGetUserCommand({
+    UserPoolId: userPoolId,
+    Username: username
+  });
+
+  const user = await cognitoIdentityProviderClient.send(adminGetUserCommand);
+
+  return (
+    user.UserAttributes?.filter(
+      (attribute) => attribute.Name && attribute.Value
+    ).reduce<Record<string, string>>((previousValue, currentValue) => {
+      return {
+        ...previousValue,
+        [currentValue.Name!]: currentValue.Value!
+      };
+    }, {}) ?? {}
   );
 }

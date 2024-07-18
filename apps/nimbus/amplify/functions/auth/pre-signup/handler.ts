@@ -1,3 +1,6 @@
+import { env } from '$amplify/env/pre-sign-up';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 import { PreSignUpTriggerHandler } from 'aws-lambda';
 import {
@@ -6,9 +9,6 @@ import {
   linkSocialAccount,
   setUserPassword
 } from '../../utils/cognito';
-import { env } from '$amplify/env/pre-sign-up';
-import { Logger } from '@aws-lambda-powertools/logger';
-import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { generatePassword } from '../../utils/generate-password';
 import { checkKeycloakUserExists } from '../../utils/keycloak';
 
@@ -85,22 +85,6 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
 
   switch (triggerSource) {
     case 'PreSignUp_ExternalProvider': {
-      let userExists = false;
-      try {
-        userExists = (await checkKeycloakUserExists(email)).userExists;
-      } catch (error: any) {
-        logger.error('Error checking Keycloak user existence', {
-          errorMessage: error.message,
-          errorStack: error.stack,
-          username: event.userName
-        });
-        throw error;
-      }
-
-      if (userExists) {
-        throw new Error('ACCOUNT_EXISTS_ERROR');
-      }
-
       let user: UserType | undefined;
 
       try {
@@ -144,10 +128,30 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
           });
           throw error;
         }
-
-        return event;
       } else {
-        logger.info('User not found, creating new user');
+        logger.info('User not found, checking in keycloak');
+
+        let userExistsInKeycloak = false;
+        try {
+          userExistsInKeycloak = (await checkKeycloakUserExists(email))
+            .userExists;
+        } catch (error: any) {
+          logger.error('Error checking Keycloak user existence', {
+            errorMessage: error.message,
+            errorStack: error.stack,
+            username: event.userName
+          });
+          throw error;
+        }
+
+        if (userExistsInKeycloak) {
+          logger.error('User exists in keycloak, return account exists error');
+          throw new Error('ACCOUNT_EXISTS_ERROR');
+        }
+
+        logger.error(
+          'User does not exist in keycloak as well, creating new user'
+        );
 
         let newUser: UserType | undefined;
 
@@ -242,14 +246,14 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
       if (userExists) {
         throw new Error('ACCOUNT_EXISTS_ERROR');
       }
-
-      // set the email_verified to true so that the user doesn't have to verify the email
-      // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
-      event.response.autoConfirmUser = true;
-      event.response.autoVerifyEmail = true;
       break;
     }
   }
+
+  // set the email_verified to true so that the user doesn't have to verify the email
+  // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
+  event.response.autoConfirmUser = true;
+  event.response.autoVerifyEmail = true;
 
   return event;
 };

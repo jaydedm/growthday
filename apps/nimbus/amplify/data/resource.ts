@@ -5,6 +5,7 @@ import { assetSchema } from './schema/asset';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
 import { entitySchema } from './schema/entity';
+import { referralSchema } from './schema/referral';
 import { journalSchema } from './schema/journal';
 import { lifescoreSchema } from './schema/lifescore';
 import { noteSchema } from './schema/note';
@@ -30,7 +31,8 @@ const schema = a
     ...checklistSchema,
     ...userSchema,
     ...socialProofSchema,
-    ...growthCoinTransactionSchema
+    ...growthCoinTransactionSchema,
+    ...referralSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

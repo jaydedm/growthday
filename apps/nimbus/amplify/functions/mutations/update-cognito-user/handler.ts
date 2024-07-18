@@ -18,8 +18,12 @@ const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 export const handler: Schema['updateCognitoUser']['functionHandler'] = async (
   event
 ) => {
+  if (!event.identity) {
+    throw new Error('UNAUTHENTICATED');
+  }
+
   const { name, phoneNumber, password } = event.arguments ?? {};
-  const { username, claims } = (event.identity as AppSyncIdentityCognito) ?? {};
+  const { username, claims } = event.identity as AppSyncIdentityCognito;
 
   if (claims?.name !== name || claims?.phone_number !== phoneNumber) {
     try {

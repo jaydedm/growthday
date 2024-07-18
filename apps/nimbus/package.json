@@ -36,6 +36,7 @@
     "aws-sdk": "^2.1659.0",
     "axios": "^1.7.2",
     "constructs": "^10.3.0",
+    "dayjs": "^1.11.11",
     "dotenv": "^16.4.5",
     "marked": "^13.0.2",
     "next": "14.2.5",
@@ -46,8 +47,8 @@
     "uuid": "^10.0.0"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.0.3",
-    "@aws-amplify/backend-cli": "^1.0.4",
+    "@aws-amplify/backend": "^1.0.4",
+    "@aws-amplify/backend-cli": "^1.1.1",
     "@parcel/watcher": "^2.4.1",
     "@types/aws-lambda": "^8.10.138",
     "@types/jest": "^29.5.12",
