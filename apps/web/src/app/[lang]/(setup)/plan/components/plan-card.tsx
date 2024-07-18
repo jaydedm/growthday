@@ -42,7 +42,7 @@ export function PlanCard() {
   const handleBuySubscription = () => {
     analytics.track('Click', {
       element_id: 'buy-subscription-button',
-      type: 'BUTTON',
+      type: 'BUTTON'
     });
   };
 
