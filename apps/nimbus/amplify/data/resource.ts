@@ -15,11 +15,13 @@ import { userSchema } from './schema/user';
 import { socialProofSchema } from './schema/social-proof';
 import { checklistSchema } from './schema/checklist';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
+import { cdnSchema } from './schema/cdn';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 
 const schema = a
   .schema({
     ...assetSchema,
+    ...cdnSchema,
     ...cognitoUserSchema,
     ...commentSchema,
     ...entitySchema,

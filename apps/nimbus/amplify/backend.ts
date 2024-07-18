@@ -15,6 +15,7 @@ import { StrapiDataSync } from './strapi-data-sync/resource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { createDynamodbStreamingResources } from './functions/dynamodb/create-dynamodb-streaming-resources';
 import { storage } from './storage/resource';
+import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
 
 /**
@@ -41,6 +42,7 @@ const backend = defineBackend({
 
 export type Backend = typeof backend;
 
+createCdnApiDataSource(backend);
 overrideAuthResources(backend.auth.resources.cfnResources);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
 
