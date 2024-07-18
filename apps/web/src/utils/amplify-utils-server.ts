@@ -13,7 +13,7 @@ export async function getServerGraphqlClient() {
   const accessToken = session?.accessToken;
 
   return generateClient<Schema>({
-    authMode: accessToken ? 'identityPool' : 'apiKey',
+    authMode: accessToken ? 'userPool' : 'apiKey',
     authToken: accessToken
   });
 }
