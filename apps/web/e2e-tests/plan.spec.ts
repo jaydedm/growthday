@@ -36,11 +36,11 @@ test.describe('Plan Buy Flow', () => {
     await page.waitForURL('/sign-in');
   });
 
-  test('should start subscription and take user to /profile page', async ({
+  test('should start subscription and take user to /profile/complete page', async ({
     page
   }) => {
     await page.goto('/plan');
     await page.getByTestId('buy-subscription-button').click();
-    await page.waitForURL('/profile');
+    await page.waitForURL('/profile/complete');
   });
 });

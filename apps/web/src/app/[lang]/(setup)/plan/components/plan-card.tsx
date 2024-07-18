@@ -42,7 +42,7 @@ export function PlanCard() {
   const handleBuySubscription = () => {
     analytics.track('Click', {
       element_id: 'buy-subscription-button',
-      type: 'BUTTON'
+      type: 'BUTTON',
     });
   };
 
@@ -160,7 +160,7 @@ export function PlanCard() {
           <Button
             id="buy-subscription-button"
             data-testid="buy-subscription-button"
-            href="/profile"
+            href="/profile/complete"
             size="large"
             fullWidth
             onClick={handleBuySubscription}

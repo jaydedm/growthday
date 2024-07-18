@@ -1,6 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { Trans } from '@lingui/macro';
-import { ProfileForm } from './components/profile-form';
+import { ProfileForm } from '../components/profile-form';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 

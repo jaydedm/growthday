@@ -22,6 +22,7 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import * as yup from 'yup';
+import { useUpdateUserProfile } from '@/api/user-profile/update';
 
 type ProfileFormInput = {
   name: string;
@@ -64,7 +65,9 @@ export function ProfileForm({ user }: ProfileFormProps) {
     },
     resolver: validationSchemaResolver(i18n)
   });
-  const { update } = useSession();
+  const { update: updateSession } = useSession();
+
+  const { mutateAsync: updateUserProfile } = useUpdateUserProfile();
 
   const handleSubmit = async (data: ProfileFormInput) => {
     try {
@@ -82,11 +85,18 @@ export function ProfileForm({ user }: ProfileFormProps) {
       if (!response) {
         throw new Error(i18n.t('auth-errors.profile-complete-error'));
       }
-      await update({
+      await updateSession({
         phone_number: data.phoneNumber,
         name: data.name,
         phone_number_verified: true
       });
+      try {
+        await updateUserProfile({
+          displayName: data.name
+        });
+      } catch (e) {
+        // Silently fail
+      }
       router.push('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({

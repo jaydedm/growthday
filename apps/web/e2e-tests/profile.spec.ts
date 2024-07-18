@@ -10,7 +10,7 @@ test.describe('Profile Flow', () => {
   });
 
   test.skip('should show error for empty fields', async ({ page }) => {
-    await page.goto('/profile');
+    await page.goto('/profile/complete');
     await page.getByTestId('complete-profile-button').click();
     await expect(page.getByText('Required')).toHaveCount(3);
   });
@@ -18,7 +18,7 @@ test.describe('Profile Flow', () => {
   test.skip('should show error for invalid password format', async ({
     page
   }) => {
-    await page.goto('/profile');
+    await page.goto('/profile/complete');
     await page.getByPlaceholder('Create Password').fill('123'); // Assuming this is an invalid password format
     await page.getByTestId('complete-profile-button').click();
     await expect(
@@ -31,7 +31,7 @@ test.describe('Profile Flow', () => {
   test.skip('should show error for empty or invalid phone number', async ({
     page
   }) => {
-    await page.goto('/profile');
+    await page.goto('/profile/complete');
     await page.getByPlaceholder('Phone Number').fill('12345');
     await page.getByTestId('complete-profile-button').click();
     await expect(
