@@ -23,6 +23,7 @@ export function ChecklistCalendar() {
 
   return (
     <Box
+      id="checklist-calendar"
       display="flex"
       flexGrow={1}
       justifyContent="space-evenly"
@@ -32,7 +33,6 @@ export function ChecklistCalendar() {
       <Tooltip title={i18n.t('checklist-calendar.aria.previous-week')}>
         <PaperIconButton
           id="checklist-calendar-previous-button"
-          data-testid="checklist-calendar-previous-button"
           color="inherit"
           onClick={() => {
             analytics.track('Click', {
@@ -60,7 +60,6 @@ export function ChecklistCalendar() {
       <Tooltip title={i18n.t('checklist-calendar.aria.next-week')}>
         <PaperIconButton
           id="checklist-calendar-next-button"
-          data-testid="checklist-calendar-next-button"
           color="inherit"
           onClick={() => {
             analytics.track('Click', {

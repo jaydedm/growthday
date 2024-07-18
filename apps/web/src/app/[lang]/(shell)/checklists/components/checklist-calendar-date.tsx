@@ -62,7 +62,7 @@ export function ChecklistCalendarDate({
     <Tooltip title={dayjs(date.toString()).format('dddd | LL')}>
       <Stack
         id="checklist-calendar-date"
-        data-testid="checklist-calendar-date"
+        data-date={date.toISOString()}
         direction="column"
         spacing={0.5}
         tabIndex={0}

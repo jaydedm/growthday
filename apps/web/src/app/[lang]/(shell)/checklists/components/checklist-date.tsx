@@ -13,7 +13,7 @@ export function ChecklistDate() {
   const date = checklistFormattedDate(startDate);
 
   return (
-    <Box sx={{ mt: 1 }}>
+    <Box id="checklist-date" sx={{ mt: 1 }}>
       <Typography lineHeight={'20px'} fontSize={'14px'} fontWeight={600}>
         {date}
       </Typography>

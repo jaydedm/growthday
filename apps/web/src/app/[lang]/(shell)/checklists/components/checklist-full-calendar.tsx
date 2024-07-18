@@ -86,6 +86,7 @@ export function ChecklistFullCalendar(): JSX.Element {
       </Tooltip>
       <Modal open={open} onClose={handleClose}>
         <Box
+          id="checklist-full-calendar-modal-container"
           sx={{
             position: 'absolute',
             top: '50%',
@@ -116,10 +117,18 @@ export function ChecklistFullCalendar(): JSX.Element {
             flexDirection="row"
             justifyContent="space-between"
           >
-            <Button variant="text" onClick={handleClose}>
+            <Button
+              id="checklist-full-calendar-cancel-button"
+              variant="text"
+              onClick={handleClose}
+            >
               <Trans id="checklist-full-calendar.modal.cancel">Cancel</Trans>
             </Button>
-            <Button variant="contained" onClick={handleConfirm}>
+            <Button
+              id="checklist-full-calendar-confirm-button"
+              variant="contained"
+              onClick={handleConfirm}
+            >
               <Trans id="checklist-full-calendar.modal.confirm">Done</Trans>
             </Button>
           </Box>
