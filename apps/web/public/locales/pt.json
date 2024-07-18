@@ -1,4 +1,20 @@
 {
+  "ChecklistItem-item": {
+    "completed": "Lista de verificaçãoItem item concluído",
+    "placeholder": "Item da Lista de Verificação"
+  },
+  "ChecklistItem": {
+    "completed": "",
+    "daily": "Repita diariamente",
+    "delete": "Excluir",
+    "errors": {
+      "delete": "Erro ao excluir o CheckListItem. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar o CheckListItem. Por favor, tente novamente mais tarde!"
+    },
+    "save": "Salvar",
+    "single": "Não se repete",
+    "weekly": "Repita semanalmente"
+  },
   "app-header": {
     "aria": {
       "color-mode-toggle": "Alternar modo de cor",
@@ -83,7 +99,8 @@
   "common": {
     "backLink": "Voltar",
     "brendonAI": "Brendon AI",
-    "share": "Compartilhar"
+    "share": "Compartilhar",
+    "shareOn": "Compartilhar em:"
   },
   "community": {
     "title": "Comunidade"
@@ -290,8 +307,7 @@
       "tabSubtitle": "Envie-nos uma mensagem",
       "tabTitle": "Obtenha suporte",
       "title": "Precisa de ajuda?"
-    },
-    "title": "Feedback"
+    }
   },
   "forgot-password": {
     "aria": {
@@ -781,6 +797,80 @@
     "unmute": "Inmudo",
     "volume": "Volume"
   },
+  "referral": {
+    "customizeLink": {
+      "cancel": "Cancelar",
+      "errorMessage": "Algo deu errado. Por favor, tente novamente!",
+      "referralCodePlaceholder": "Código de referência",
+      "save": "Salvar",
+      "successMessage": "Código de referência atualizado com sucesso!",
+      "title": "Personalize seu link de indicação"
+    },
+    "firstOrder": {
+      "heading": "Você ganhará 25% de comissão no primeiro pedido nos seguintes níveis de membro indicado:",
+      "subscription1": "GrowthDay Pro anual: $299/ano",
+      "subscription2": "GrowthDay Mastery Anual: $499/ano"
+    },
+    "guidelines": {
+      "contentDescription": "Ao participar do Programa de Indicação do GrowthDay, você concorda com os seguintes termos descritos em nosso Contrato de Parceiro de <0>Indicação</0>. Para obter informações adicionais, visite as <1>Perguntas frequentes do Programa de Indicação do GrowthDay</1>. <2/> <3/> Todas as comissões menos cancelamentos, cancelamentos de testes gratuitos e reembolsos; todas as comissões estão sujeitas aos termos do nosso Contrato do Programa de Indicações; todas as comissões anuais de assinatura somente no primeiro pagamento. As comissões são para nossos planos Pro ou Mastery. Não há comissões em testes gratuitos que cancelem ou não levem ao pagamento do plano anual Pro ou Mastery, ou de qualquer outra oferta, produto ou serviço oferecido pela GrowthDay. <4/> <5/> <6>Observação:</6> você é pago via PayPal no dia 15 de cada mês ou por volta do dia 15 de cada mês, portanto, é necessária uma conta do PayPal. Se você não tiver uma conta do PayPal ou não conseguir inserir seu endereço de e-mail do PayPal no painel do programa de indicações, não poderemos pagar e você perderá todas as recompensas por indicação.",
+      "title": "Diretrizes"
+    },
+    "header": {
+      "backgroundImage": {
+        "leftAlt": "Imagem de fundo esquerda do cabeçalho de referência",
+        "rightAlt": "Imagem de fundo direita do cabeçalho de referência"
+      },
+      "heading": "Compartilhe GrowthDay com um amigo",
+      "subHeading": "Ganhe comissões por indicar seus amigos, equipe e família para o GrowthDay!",
+      "title": "PROGRAMA DE REFERÊNCIA"
+    },
+    "recurring": {
+      "heading": "Você ganhará 25% de comissão recorrente nos seguintes níveis de membro indicado:",
+      "subscription1": "GrowthDay Pro Mensalmente: $29/mês",
+      "subscription2": "GrowthDay Mastery Monthly: $49/mês"
+    },
+    "step1": {
+      "contentTitle": "Digite seu endereço de e-mail do PayPal para que possamos pagar você.",
+      "emailPlaceholder": "email@address.com",
+      "errorMessage": "Algo deu errado. Por favor, tente novamente!",
+      "save": "Salvar",
+      "successMessage": "E-mail do Paypal atualizado com sucesso!",
+      "title": "Etapa 1"
+    },
+    "step2": {
+      "contentDescription": "Este link nos permite rastrear e creditar você com as pessoas que você indicou.",
+      "contentTitle": "Copie seu link de referência personalizado",
+      "copy": "Copiar",
+      "customizeLink": "Personalizar link",
+      "link-copied": "Link copiado para sua prancheta!",
+      "title": "Etapa 2"
+    },
+    "step3": {
+      "contentDescription": "Compartilhe sua história sobre por que você AMA o GrowthDay e por que outras pessoas deveriam participar. Você receberá crédito por qualquer pessoa que clicar em seu link de indicação, se inscrever e depois passar para uma assinatura paga do GrowthDay, desde que essa pessoa não tenha clicado ou se inscrito por último por meio do link de outro referenciador. Creditamos a venda em “e; last click”; portanto, quanto mais você puder promover, melhor!",
+      "contentTitle": "Promova o GrowthDay com seu link de referência personalizado por e-mail e mídia social para ganhar 25% de comissão",
+      "shareImageAlt": "Gráfico de compartilhamento de referência",
+      "title": "Etapa 3"
+    },
+    "step4": {
+      "clicks": "Cliques",
+      "contentTitle": "Acompanhe o número de pessoas que se inscreveram no GrowthDay com seu link e receba o pagamento!",
+      "nextPayout": "Próximo pagamento",
+      "paidRewards": "Recompensas pagas",
+      "paidSubscriber": "Assinantes pagos",
+      "paidTo": "Pago ao PayPal {0}",
+      "table": {
+        "amount": "Quantia",
+        "buyers": "Compradores",
+        "clicks": "Cliques",
+        "leads": "Conduz",
+        "month": "Mês"
+      },
+      "thisMonthsRewards": "As recompensas deste mês",
+      "title": "Etapa 4",
+      "totalLeads": "Total de leads",
+      "totalPaidRewards": "Total de recompensas pagas"
+    }
+  },
   "replays": {
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados repetições"
@@ -832,7 +922,6 @@
         "code-dialog-cancel": "Cancelar",
         "code-dialog-content": "Verifique {newEmail} para obter um código de verificação.",
         "code-dialog-continue": "Confirme",
-        "code-dialog-spam-warning": "Também é possível que o e-mail chegue na sua pasta de spam. Se você ainda estiver tendo problemas para acessar sua conta, entre em contato com <0>support@growthday.com.</0>",
         "code-dialog-title": "Insira o código de confirmação",
         "code-label": "Código de confirmação",
         "confirm-password-label": "Confirme a senha",
@@ -868,8 +957,7 @@
         "zipcodeLabel": "CEP/Código postal",
         "zipcodePlaceholder": "CEP/Código postal"
       }
-    },
-    "title": "Definições"
+    }
   },
   "setup": {
     "complete-profile-cta": "Sim! Entre no GrowthDay!",
@@ -886,9 +974,6 @@
     "step-3-title": "Passo 3"
   },
   "sign-in": {
-    "callback": {
-      "message": "Fazendo login..."
-    },
     "copyright": "© 2024 Dia do Crescimento. Todos os Direitos Reservados.",
     "email-placeholder": "Endereço de correio electrónico",
     "facebook-logo": "Logotipo do Facebook",
@@ -938,6 +1023,15 @@
   },
   "state-select-element": {
     "no-selection": "Selecione um estado"
+  },
+  "todo-list": {
+    "add": "Adicionar novo",
+    "loading": "Carregando todos..."
+  },
+  "todo": {
+    "errors": {
+      "create": "Erro ao criar todo. Por favor, tente novamente mais tarde!"
+    }
   },
   "validations": {
     "character-length": "Devem ter {length} caracteres",

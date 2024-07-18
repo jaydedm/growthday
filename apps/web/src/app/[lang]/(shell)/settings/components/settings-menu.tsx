@@ -1,9 +1,9 @@
 'use client';
-import { Tabs } from '@mui/material';
-import urlJoin from 'proper-url-join';
-import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
+import { Tabs } from '@mui/material';
 import Tab from '@mui/material/Tab';
+import { usePathname } from 'next/navigation';
+import urlJoin from 'proper-url-join';
 import { useMemo } from 'react';
 
 /**
@@ -23,12 +23,12 @@ const menuItems = [
   {
     id: 'give-a-gift',
     label: <Trans id="settings.menu.give-a-gift">Give a Gift</Trans>,
-    link: '/give-a-gift'
+    link: '/gift'
   },
   {
     id: 'referral-program',
     label: <Trans id="settings.menu.referral-program">Referral program</Trans>,
-    link: '/referral-program'
+    link: '/referral'
   },
   {
     id: 'teams',
@@ -42,7 +42,7 @@ const menuItems = [
         Notification preferences
       </Trans>
     ),
-    link: '/notification-preferences'
+    link: '/notifications'
   },
   {
     id: 'privacy',
@@ -65,7 +65,7 @@ export type SettingsMenuProps = {
 /**
  * Displays a settings menu based on the menu items provided.
  */
-const SettingsMenu = ({ isMobile = false }: SettingsMenuProps) => {
+export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
   const currentPath = usePathname();
 
   const activeTab = useMemo(
@@ -75,17 +75,32 @@ const SettingsMenu = ({ isMobile = false }: SettingsMenuProps) => {
   return (
     <Tabs
       value={activeTab?.id}
-      variant={isMobile ? 'scrollable' : 'standard'}
-      scrollButtons={isMobile && 'auto'}
+      variant="scrollable"
+      scrollButtons="auto"
       orientation={isMobile ? 'horizontal' : 'vertical'}
     >
       {menuItems.map(({ label, id, link: baseLink }) => {
         const href = urlJoin('settings', baseLink);
 
-        return <Tab value={id} key={id} label={label} href={href} />;
+        return (
+          <Tab
+            sx={
+              !isMobile
+                ? {
+                    padding: `8px 16px`,
+                    alignItems: 'flex-start',
+                    minHeight: 0,
+                    textAlign: 'left'
+                  }
+                : {}
+            }
+            value={id}
+            key={id}
+            label={label}
+            href={href}
+          />
+        );
       })}
     </Tabs>
   );
-};
-
-export default SettingsMenu;
+}

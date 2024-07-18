@@ -1,4 +1,20 @@
 {
+  "ChecklistItem-item": {
+    "completed": "Élément de la liste de contrôle terminé",
+    "placeholder": "Élément de la liste de contrôle"
+  },
+  "ChecklistItem": {
+    "completed": "",
+    "daily": "Répétez tous les jours",
+    "delete": "Supprimer",
+    "errors": {
+      "delete": "Erreur lors de la suppression de CheckListItem. Veuillez réessayer plus tard!",
+      "update": "Erreur lors de la mise à jour de CheckListItem. Veuillez réessayer plus tard!"
+    },
+    "save": "Enregistrer",
+    "single": "Ne se répète pas",
+    "weekly": "Répéter chaque semaine"
+  },
   "app-header": {
     "aria": {
       "color-mode-toggle": "Basculer en mode couleur",
@@ -83,7 +99,8 @@
   "common": {
     "backLink": "Retour",
     "brendonAI": "Brendon AI",
-    "share": "PARTAGEZ"
+    "share": "PARTAGEZ",
+    "shareOn": "Partagez sur:"
   },
   "community": {
     "title": "Communauté"
@@ -106,10 +123,10 @@
     "confirm-button": "Oui, modifier mes paramètres",
     "description": "GrowthDay utilise des fuseaux horaires pour vos notifications et vos événements.",
     "local-timezone-info": "Nous détectons actuellement que vous êtes dans <0>{0}</0>",
-    "settings-caption": "Remarque : Vous pouvez modifier ce paramètre de fuseau horaire à tout moment en accédant aux paramètres",
-    "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{0}</0> ?",
+    "settings-caption": "Remarque: Vous pouvez modifier ce paramètre de fuseau horaire à tout moment en accédant aux paramètres",
+    "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{0}</0>?",
     "title": "Bonjour {0}, nous avons détecté un fuseau horaire différent",
-    "update-success-message": "Fuseau horaire mis à jour !"
+    "update-success-message": "Fuseau horaire mis à jour!"
   },
   "drawer-layout": {
     "aria": {
@@ -290,8 +307,7 @@
       "tabSubtitle": "Envoyez-nous un message",
       "tabTitle": "Obtenir de l'aide",
       "title": "Vous avez besoin d'aide?"
-    },
-    "title": "Feedback"
+    }
   },
   "forgot-password": {
     "aria": {
@@ -660,7 +676,7 @@
       "time": "6 DERNIERS MOIS",
       "title": "Toute la vie"
     },
-    "page-description": "Suivez et notez votre état d'esprit, vos habitudes et votre humeur. Les scores de vie quotidiens et hebdomadaires vous donnent des recommandations qui changeront votre vie !",
+    "page-description": "Suivez et notez votre état d'esprit, vos habitudes et votre humeur. Les scores de vie quotidiens et hebdomadaires vous donnent des recommandations qui changeront votre vie!",
     "page-title": "Des outils puissants pour mesurer vos habitudes, votre humeur et votre productivité",
     "progress-bar": "Barre de progression pour Lifescore",
     "score-button": "Bouton Score",
@@ -781,6 +797,80 @@
     "unmute": "Désactiver le son",
     "volume": "Volume"
   },
+  "referral": {
+    "customizeLink": {
+      "cancel": "Annuler",
+      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
+      "referralCodePlaceholder": "Code de référence",
+      "save": "Enregistrer",
+      "successMessage": "Code de parrainage mis à jour avec succès!",
+      "title": "Personnalisez votre lien de recommandation"
+    },
+    "firstOrder": {
+      "heading": "Vous gagnerez une commission de première commande de 25% sur les niveaux de membres parrainés suivants:",
+      "subscription1": "GrowthDay Pro annuel: 299 $/an",
+      "subscription2": "GrowthDay Mastery Annuel: 499 $/an"
+    },
+    "guidelines": {
+      "contentDescription": "En participant au programme de recommandation GrowthDay, vous acceptez les conditions suivantes décrites dans notre <0>accord de partenariat de recommandation</0>. Pour plus d'informations, consultez la <1>FAQ du programme de parrainage GrowthDay</1>. <2/> <3/> Toutes les commissions, sauf les annulations, les annulations, les annulations d'essais gratuits et les remboursements; toutes les commissions sont soumises aux termes de notre contrat de programme de parrainage; toutes les commissions d'abonnement annuelles ne sont applicables qu'au premier paiement. Les commissions concernent nos plans Pro ou Mastery. Aucune commission n'est facturée sur les essais gratuits qui annulent ou n'aboutissent pas au paiement du forfait annuel Pro ou Mastery, ou de toute autre offre, produit ou service proposé par GrowthDay. <4/> <5/> <6>Remarque:</6> vous êtes payé via PayPal le 15 de chaque mois ou aux alentours de cette date. Un compte PayPal est donc requis. Si vous n'avez pas de compte PayPal ou si vous ne saisissez pas votre adresse e-mail PayPal dans le tableau de bord de votre programme de parrainage, nous ne pouvons pas vous payer et vous perdez toutes les récompenses de parrainage.",
+      "title": "Directives"
+    },
+    "header": {
+      "backgroundImage": {
+        "leftAlt": "Image d'arrière-plan gauche de l'en-tête de référence",
+        "rightAlt": "Image d'arrière-plan droite de l'en-tête de référence"
+      },
+      "heading": "Suggérer GrowthDay à un ami",
+      "subHeading": "Gagnez des commissions en recommandant GrowthDay à vos amis, à votre équipe et à votre famille!",
+      "title": "PROGRAMME DE RÉFÉRENCE"
+    },
+    "recurring": {
+      "heading": "Vous gagnerez une commission récurrente de 25% sur les niveaux de membres parrainés suivants:",
+      "subscription1": "GrowthDay Pro Mensuel: 29 $/mois",
+      "subscription2": "GrowthDay Mastery Mensuel: 49$ par mois"
+    },
+    "step1": {
+      "contentTitle": "Entrez votre adresse e-mail PayPal afin que nous puissions vous payer.",
+      "emailPlaceholder": "email@address.com",
+      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
+      "save": "Enregistrer",
+      "successMessage": "Email Paypal mis à jour avec succès!",
+      "title": "Étape 1"
+    },
+    "step2": {
+      "contentDescription": "Ce lien nous permet de vous suivre et de vous créditer auprès des personnes que vous avez recommandées",
+      "contentTitle": "Copiez votre lien de recommandation personnalisé",
+      "copy": "Copier",
+      "customizeLink": "Personnaliser le lien",
+      "link-copied": "Lien copié dans votre presse-papiers!",
+      "title": "Étape 2"
+    },
+    "step3": {
+      "contentDescription": "Racontez votre histoire sur les raisons pour lesquelles vous ADOREZ GrowthDay et pourquoi d'autres devraient s'y joindre. Vous recevrez un crédit pour toute personne qui clique sur votre lien de recommandation, s'inscrit puis passe à un abonnement payant à GrowthDay, à condition que cette personne n'ait pas cliqué ou ne s'est pas inscrite en dernier via le lien d'un autre parrain. Nous créditons la vente au «dernier clic»; ainsi, plus vous pouvez faire de la promotion fréquemment, mieux c'est!",
+      "contentTitle": "Faites la promotion de GrowthDay avec votre lien de recommandation personnalisé par e-mail et sur les réseaux sociaux pour gagner 25% de commission",
+      "shareImageAlt": "Graphique de partage de recommandations",
+      "title": "Étape 3"
+    },
+    "step4": {
+      "clicks": "Clics",
+      "contentTitle": "Suivez le nombre de personnes qui se sont inscrites à GrowthDay grâce à votre lien et soyez payé!",
+      "nextPayout": "Prochain versement",
+      "paidRewards": "Récompenses payantes",
+      "paidSubscriber": "Abonnés payants",
+      "paidTo": "Payé à PayPal {0}",
+      "table": {
+        "amount": "Montant",
+        "buyers": "Acheteurs",
+        "clicks": "Clics",
+        "leads": "Profils",
+        "month": "Mois"
+      },
+      "thisMonthsRewards": "Les récompenses de ce mois-ci",
+      "title": "Étape 4",
+      "totalLeads": "Nombre total de prospects",
+      "totalPaidRewards": "Total des récompenses versées"
+    }
+  },
   "replays": {
     "emptyStateSubtitle": "Parcourez nos sujets et cours les plus populaires ci-dessous",
     "emptyStateTitle": "Aucune rediffusion n'a été trouvée"
@@ -814,7 +904,7 @@
     },
     "privacy": {
       "delete-account-action": "Supprimer des informations",
-      "delete-account-content-1": "Êtes-vous sûr de vouloir supprimer votre compte ?",
+      "delete-account-content-1": "Êtes-vous sûr de vouloir supprimer votre compte?",
       "delete-account-content-2": "Nous supprimerons également toutes les informations que nous détenons sur vous. Cette action est irréversible, et si vous rejoignez Growthday plus tard, vous devrez recommencer.",
       "delete-account-header": "Supprimer votre compte",
       "download-data-action": "Télécharger les données personnelles",
@@ -832,7 +922,6 @@
         "code-dialog-cancel": "Annuler",
         "code-dialog-content": "Vérifiez {newEmail} pour un code de vérification.",
         "code-dialog-continue": "Confirmer",
-        "code-dialog-spam-warning": "Il est également possible que l'e-mail arrive dans votre dossier de courrier indésirable. Si vous rencontrez toujours des problèmes pour accéder à votre compte, veuillez contacter <0>support@growthday.com.</0>",
         "code-dialog-title": "Entrez le code de confirmation",
         "code-label": "Code de confirmation",
         "confirm-password-label": "Confirmer le mot de",
@@ -868,8 +957,7 @@
         "zipcodeLabel": "ZIP/code postal",
         "zipcodePlaceholder": "ZIP/code postal"
       }
-    },
-    "title": "Réglages"
+    }
   },
   "setup": {
     "complete-profile-cta": "Oui! Participez à GrowthDay!",
@@ -886,9 +974,6 @@
     "step-3-title": "Étape 3"
   },
   "sign-in": {
-    "callback": {
-      "message": "Se connecter..."
-    },
     "copyright": "© Journée de la croissance 2024. Tous droits réservés.",
     "email-placeholder": "Adresse e-mail",
     "facebook-logo": "Logo de Facebook",
@@ -938,6 +1023,15 @@
   },
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
+  },
+  "todo-list": {
+    "add": "Ajouter un nouveau",
+    "loading": "Tout est en cours de chargement..."
+  },
+  "todo": {
+    "errors": {
+      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard!"
+    }
   },
   "validations": {
     "character-length": "Doit contenir {length} caractères",

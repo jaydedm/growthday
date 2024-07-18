@@ -28,13 +28,16 @@ import {
   TwitterShareButton,
   WhatsappShareButton
 } from 'react-share';
+import { useCopyToClipboard } from 'usehooks-ts';
 
 export type SocialShareBarProps = {
   entityId?: string;
   title?: string;
   description?: string;
   pathname?: string;
+  url?: string;
   onShare?: (medium: string) => void;
+  hideCopy?: boolean;
 };
 
 const FilledInput = styled(InputBase)(({ theme }) => ({
@@ -51,15 +54,20 @@ export function SocialShareBar({
   title,
   description,
   pathname: inputPathname,
-  onShare
+  url: inputUrl,
+  onShare,
+  hideCopy
 }: SocialShareBarProps) {
   const { mutate } = useUpdateShareCount();
   const { i18n } = useLingui();
   const pathname = usePathname();
-  const url = urlJoin(
-    typeof window !== 'undefined' ? window.location.origin : '',
-    inputPathname || pathname
-  );
+  const [, copyToClipboard] = useCopyToClipboard();
+  const url =
+    inputUrl ||
+    urlJoin(
+      typeof window !== 'undefined' ? window.location.origin : '',
+      inputPathname || pathname
+    );
 
   let content =
     (title ? `${title}\n` : '') + (description ? `${description}\n\n` : '');
@@ -79,15 +87,15 @@ export function SocialShareBar({
     });
 
     if (medium === 'Copy Link') {
-      void navigator.clipboard.writeText(url);
+      void copyToClipboard(url);
       snackbarStore.set.create('info', i18n.t('social-share.link-copied'));
     }
   };
 
   return (
-    <Stack spacing={3} direction="column">
+    <Stack spacing={2} direction="column">
       <Typography variant="h6">
-        <Trans id="common.share">Share</Trans>
+        <Trans id="common.shareOn">Share On:</Trans>
       </Typography>
       <Stack>
         <Stack
@@ -209,23 +217,25 @@ export function SocialShareBar({
           style={visuallyHidden}
         />
       </Stack>
-      <Stack>
-        <FilledInput
-          readOnly
-          fullWidth
-          value={url}
-          inputProps={{
-            onClick: (event) => (event.target as HTMLInputElement).select()
-          }}
-          endAdornment={
-            <InputAdornment position="end" variant="outlined">
-              <Button variant="text" onClick={() => handleClick('Copy Link')}>
-                <Trans id="social-share.copy">COPY</Trans>
-              </Button>
-            </InputAdornment>
-          }
-        />
-      </Stack>
+      {!hideCopy && (
+        <Stack>
+          <FilledInput
+            readOnly
+            fullWidth
+            value={url}
+            inputProps={{
+              onClick: (event) => (event.target as HTMLInputElement).select()
+            }}
+            endAdornment={
+              <InputAdornment position="end" variant="outlined">
+                <Button variant="text" onClick={() => handleClick('Copy Link')}>
+                  <Trans id="social-share.copy">COPY</Trans>
+                </Button>
+              </InputAdornment>
+            }
+          />
+        </Stack>
+      )}
     </Stack>
   );
 }

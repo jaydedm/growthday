@@ -1,46 +1,41 @@
-import { LayoutProps } from '@/types';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { Box, Divider, Grid } from '@mui/material';
-import SettingsMenu from '@/app/[lang]/(shell)/settings/components/settings-menu';
+import { LayoutProps } from '@/types';
+import { Box, Divider, Grid, Paper } from '@mui/material';
+import Stack from '@mui/material/Stack';
+import { SettingsMenu } from './components/settings-menu';
 
 export default function SettingsLayout({ children }: LayoutProps) {
   return (
     <PageLayout>
-      <Grid container sx={{ bgcolor: 'background.paper', borderRadius: 1 }}>
-        {/*Desktop vertical settings menu*/}
-        <Grid
-          item
-          xs="auto"
-          sx={{
-            // Hidden is deprecated
-            display: { xs: 'none', md: 'block' }
-          }}
+      <Paper>
+        <Stack
+          spacing={0}
+          direction={{ xs: 'column', lg: 'row' }}
+          sx={{ minHeight: 'calc(100vh - 144px)' }}
         >
-          <SettingsMenu />
-        </Grid>
-        <Divider
-          orientation="vertical"
-          flexItem
-          sx={{
-            display: { xs: 'none', md: 'block' }
-          }}
-        />
-        <Grid item xs>
-          <Box sx={{ p: { xs: 4 } }}>
+          {/*Desktop vertical settings menu*/}
+          <Box
+            width={{ xs: '100%', lg: 200 }}
+            display={{ xs: 'none', lg: 'block' }}
+            pt={2}
+          >
+            <SettingsMenu />
+          </Box>
+          <Divider
+            orientation="vertical"
+            flexItem
+            sx={{ display: { xs: 'none', lg: 'block' } }}
+          />
+          <Box width={{ xs: '100%', lg: 'calc(100% - 200px)' }}>
             {/*Mobile horizontal settings menu*/}
-            <Box
-              sx={{
-                display: { md: 'none', xs: 'block' },
-                mb: 3
-              }}
-            >
+            <Box display={{ xs: 'block', lg: 'none' }}>
               <SettingsMenu isMobile />
               <Divider />
             </Box>
-            {children}
+            <Box sx={{ p: { xs: 2, md: 4 } }}>{children}</Box>
           </Box>
-        </Grid>
-      </Grid>
+        </Stack>
+      </Paper>
     </PageLayout>
   );
 }

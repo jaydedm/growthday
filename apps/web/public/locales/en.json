@@ -1,4 +1,20 @@
 {
+  "ChecklistItem-item": {
+    "completed": "ChecklistItem item completed",
+    "placeholder": "ChecklistItem item"
+  },
+  "ChecklistItem": {
+    "completed": "",
+    "daily": "Repeat Daily",
+    "delete": "Delete",
+    "errors": {
+      "delete": "Error deleting ChecklistItem. Please try again later!",
+      "update": "Error updating ChecklistItem. Please try again later!"
+    },
+    "save": "Save",
+    "single": "Does not repeat",
+    "weekly": "Repeat Weekly"
+  },
   "app-header": {
     "aria": {
       "color-mode-toggle": "Color Mode Toggle",
@@ -83,7 +99,8 @@
   "common": {
     "backLink": "Back",
     "brendonAI": "Brendon AI",
-    "share": "Share"
+    "share": "Share",
+    "shareOn": "Share On:"
   },
   "community": {
     "title": "Community"
@@ -290,8 +307,7 @@
       "tabSubtitle": "Send us a message",
       "tabTitle": "Get Support",
       "title": "Need help?"
-    },
-    "title": "Feedback"
+    }
   },
   "forgot-password": {
     "aria": {
@@ -781,6 +797,80 @@
     "unmute": "Unmute",
     "volume": "Volume"
   },
+  "referral": {
+    "customizeLink": {
+      "cancel": "Cancel",
+      "errorMessage": "Something went wrong. Please try again!",
+      "referralCodePlaceholder": "Referral Code",
+      "save": "Save",
+      "successMessage": "Referral code updated successfully!",
+      "title": "Customize your referral link"
+    },
+    "firstOrder": {
+      "heading": "You'll Earn 25% First Order Commission on These Referred Member Levels:",
+      "subscription1": "GrowthDay Pro Annual: $299/year",
+      "subscription2": "GrowthDay Mastery Annual: $499/year"
+    },
+    "guidelines": {
+      "contentDescription": "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our <0>Referral Partner Agreement</0> . For additional information, please visit the <1>GrowthDay Referral Program FAQs</1>.<2/><3/>All commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.<4/><5/><6>Please note:</6> You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards.",
+      "title": "Guidelines"
+    },
+    "header": {
+      "backgroundImage": {
+        "leftAlt": "Referral header left background image",
+        "rightAlt": "Referral header right background image"
+      },
+      "heading": "Share GrowthDay with a friend",
+      "subHeading": "Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!",
+      "title": "REFERRAL PROGRAM"
+    },
+    "recurring": {
+      "heading": "You'll Earn 25% Recurring Commission on These Referred Member Levels:",
+      "subscription1": "GrowthDay Pro Monthly: $29/mo",
+      "subscription2": "GrowthDay Mastery Monthly: $49/mo"
+    },
+    "step1": {
+      "contentTitle": "Enter your paypal email address so we can pay you.",
+      "emailPlaceholder": "email@address.com",
+      "errorMessage": "Something went wrong. Please try again!",
+      "save": "Save",
+      "successMessage": "Paypal email updated successfully!",
+      "title": "Step 1"
+    },
+    "step2": {
+      "contentDescription": "This link allows us to track and credit you with people you have referred",
+      "contentTitle": "Copy your custom referral link",
+      "copy": "Copy",
+      "customizeLink": "Customize Link",
+      "link-copied": "Link copied to your clipboard!",
+      "title": "Step 2"
+    },
+    "step3": {
+      "contentDescription": "Share your story about why you LOVE GrowthDay and why others should join. You'll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer's link last. We credit the sale on &quote;last click&quote; so the more frequent you can promote, the better!",
+      "contentTitle": "Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 25% Commission",
+      "shareImageAlt": "Referral share graphic",
+      "title": "Step 3"
+    },
+    "step4": {
+      "clicks": "Clicks",
+      "contentTitle": "Track the number of people who signed up for GrowthDay with your link and get Paid!",
+      "nextPayout": "Next payout",
+      "paidRewards": "Paid rewards",
+      "paidSubscriber": "Paid Subscribers",
+      "paidTo": "Paid to PayPal {0}",
+      "table": {
+        "amount": "Amount",
+        "buyers": "Buyers",
+        "clicks": "Clicks",
+        "leads": "Leads",
+        "month": "Month"
+      },
+      "thisMonthsRewards": "This month's rewards",
+      "title": "Step 4",
+      "totalLeads": "Total Leads",
+      "totalPaidRewards": "Total rewards paid"
+    }
+  },
   "replays": {
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No replays found"
@@ -867,8 +957,7 @@
         "zipcodeLabel": "ZIP/postcode",
         "zipcodePlaceholder": "ZIP/postcode"
       }
-    },
-    "title": "Settings"
+    }
   },
   "setup": {
     "complete-profile-cta": "Yes! Enter GrowthDay!",
@@ -885,9 +974,6 @@
     "step-3-title": "Step 3"
   },
   "sign-in": {
-    "callback": {
-      "message": "Signing in..."
-    },
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
     "facebook-logo": "Facebook Logo",
@@ -937,6 +1023,15 @@
   },
   "state-select-element": {
     "no-selection": "Select a state"
+  },
+  "todo-list": {
+    "add": "Add New",
+    "loading": "Loading todos..."
+  },
+  "todo": {
+    "errors": {
+      "create": "Error creating todo. Please try again later!"
+    }
   },
   "validations": {
     "character-length": "Should be {length} characters",
