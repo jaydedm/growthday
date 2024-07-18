@@ -1,0 +1,63 @@
+const {
+  FIRSTPROMOTER_PUBLIC_KEY = '4lrh8cqc',
+  FIRSTPROMOTER_PUBLIC_DOMAIN = '.growthday.com'
+} = process.env;
+
+type FirstPromoterData = {
+  cid: string;
+  domain: string;
+  ref_id: string | null;
+  referrer: string | null;
+  signed_up: string | null;
+  subscribed: string | null;
+  tid: string;
+  url: string;
+  url_ref_id: string | null;
+};
+
+type FirstPromoterSignupParam = {
+  email: string;
+  uid?: string;
+};
+
+declare global {
+  interface Window {
+    $FPROM: {
+      init: (key: string, domain: string) => void;
+      data: FirstPromoterData;
+      trackSignup: (
+        param: FirstPromoterSignupParam,
+        callback?: () => void
+      ) => void;
+    };
+  }
+}
+
+export function trackSignup(email: string) {
+  setTimeout(() => {
+    try {
+      if (typeof window !== 'undefined' && window.$FPROM?.trackSignup) {
+        window.$FPROM.trackSignup({ email });
+      }
+    } catch (e: any) {}
+  });
+}
+
+export const FirstPromoterScript = `
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.async = true;
+    script.src = 'https://cdn.firstpromoter.com/fprom.js';
+    script.onload = script.onreadystatechange = function() {
+        var readyState = this.readyState;
+        if (!readyState || readyState === "complete" || readyState === "loaded") {
+            try {
+                $FPROM.init("${FIRSTPROMOTER_PUBLIC_KEY}", "${FIRSTPROMOTER_PUBLIC_DOMAIN}");
+            } catch (e) {
+                console.error('Error initializing FirstPromoter', e);
+            }
+        }
+    };
+    var firstScript = document.getElementsByTagName("script")[0];
+    firstScript.parentNode.insertBefore(script, firstScript);
+`;

@@ -2,6 +2,7 @@
 
 import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
+import { trackSignup } from '@/libs/firstpromoter/initialize';
 import { authStore } from '@/stores/auth-store';
 import { signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
@@ -99,6 +100,8 @@ export function SignUpForm() {
           }
         }
       });
+
+      trackSignup(data.email);
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {

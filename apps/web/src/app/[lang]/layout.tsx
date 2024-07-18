@@ -4,6 +4,7 @@ import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
+import { FirstPromoterScript } from '@/libs/firstpromoter/initialize';
 import { LayoutProps } from '@/types';
 import { configureAmplifyServer } from '@/utils/amplify-utils-server';
 import { setupDayjsLocale } from '@/utils/initialize-dayjs';
@@ -76,6 +77,7 @@ export default async function RootLayout({
     >
       <head>
         <Script id="rudderstack-setup">{RudderStackScript}</Script>
+        <Script id="firstpromoter-setup">{FirstPromoterScript}</Script>
       </head>
       <body className={inter.className}>
         <Providers
