@@ -39,10 +39,32 @@
     "title": "Challenges"
   },
   "checklist-calendar": {
+    "aria": {
+      "next-week": "Next week",
+      "previous-week": "Previous week"
+    }
+  },
+  "checklist-full-calendar": {
     "modal": {
       "cancel": "Cancel",
       "confirm": "Done",
       "heading": "Select a date"
+    }
+  },
+  "checklist-item": {
+    "errors": {
+      "create": "Error creating Checklist Item. Please try again later!",
+      "delete": "Error deleting Checklist Item. Please try again later!",
+      "list": "Error listing Checklist Items. Please try again later!",
+      "update": "Error updating Checklist Item. Please try again later!"
+    }
+  },
+  "checklist": {
+    "errors": {
+      "create": "Error creating Checklist. Please try again later!",
+      "delete": "Error deleting Checklist. Please try again later!",
+      "list": "Error listing Checklists. Please try again later!",
+      "update": "Error updating Checklist. Please try again later!"
     }
   },
   "checklists": {
@@ -916,27 +938,6 @@
   "state-select-element": {
     "no-selection": "Select a state"
   },
-  "todo-item": {
-    "completed": "Todo item completed",
-    "placeholder": "Todo item"
-  },
-  "todo-list": {
-    "add": "Add New",
-    "loading": "Loading todos..."
-  },
-  "todo": {
-    "completed": "Todo item completed",
-    "daily": "Repeat Daily",
-    "delete": "Delete",
-    "errors": {
-      "create": "Error creating todo. Please try again later!",
-      "delete": "Error deleting todo. Please try again later!",
-      "update": "Error updating todo. Please try again later!"
-    },
-    "save": "Save",
-    "single": "Does not repeat",
-    "weekly": "Repeat Weekly"
-  },
   "validations": {
     "character-length": "Should be {length} characters",
     "invalid-confirmation-code": "Invalid confirmation code",
@@ -946,11 +947,5 @@
     "invalid-zipcode": "Invalid zipcode",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  },
-  "weekly-calendar": {
-    "aria": {
-      "next-week": "Show next week",
-      "previous-week": "Show previous week"
-    }
   }
 }

@@ -39,10 +39,32 @@
     "title": "Desafíos"
   },
   "checklist-calendar": {
+    "aria": {
+      "next-week": "La semana que viene",
+      "previous-week": "Semana anterior"
+    }
+  },
+  "checklist-full-calendar": {
     "modal": {
       "cancel": "Cancelar",
       "confirm": "Hecho",
       "heading": "Selecciona una fecha"
+    }
+  },
+  "checklist-item": {
+    "errors": {
+      "create": "Error al crear el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "delete": "Error al eliminar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "list": "Error al publicar los elementos de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!"
+    }
+  },
+  "checklist": {
+    "errors": {
+      "create": "Error al crear la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "delete": "Error al eliminar la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "list": "Error al enumerar las listas de verificación. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar la lista de verificación. ¡Vuelve a intentarlo más tarde!"
     }
   },
   "checklists": {
@@ -917,27 +939,6 @@
   "state-select-element": {
     "no-selection": "Selecciona un estado"
   },
-  "todo-item": {
-    "completed": "Todo artículo completado",
-    "placeholder": "Todo el artículo"
-  },
-  "todo-list": {
-    "add": "Agregar nuevo",
-    "loading": "Cargando todos..."
-  },
-  "todo": {
-    "completed": "Todo artículo completado",
-    "daily": "Repite todos los días",
-    "delete": "Borrar",
-    "errors": {
-      "create": "Error al crear la tarea. ¡Vuelve a intentarlo más tarde!",
-      "delete": "Error al eliminar la tarea. ¡Vuelve a intentarlo más tarde!",
-      "update": "Error al actualizar la tarea. ¡Vuelve a intentarlo más tarde!"
-    },
-    "save": "Guardar",
-    "single": "No se repite",
-    "weekly": "Repite semanalmente"
-  },
   "validations": {
     "character-length": "Deben tener {length} caracteres",
     "invalid-confirmation-code": "Código de confirmación no válido",
@@ -947,11 +948,5 @@
     "invalid-zipcode": "Código postal no válido",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "weekly-calendar": {
-    "aria": {
-      "next-week": "Mostrar la semana que viene",
-      "previous-week": "Mostrar semana anterior"
-    }
   }
 }

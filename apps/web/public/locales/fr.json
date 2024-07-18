@@ -39,10 +39,32 @@
     "title": "Difficultés"
   },
   "checklist-calendar": {
+    "aria": {
+      "next-week": "La semaine prochaine",
+      "previous-week": "Semaine précédente"
+    }
+  },
+  "checklist-full-calendar": {
     "modal": {
       "cancel": "Annuler",
       "confirm": "Terminé",
       "heading": "Sélectionnez une date"
+    }
+  },
+  "checklist-item": {
+    "errors": {
+      "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression de l'élément de la liste Veuillez réessayer plus tard !",
+      "list": "Erreur dans la liste des éléments de la liste de contrôle Veuillez réessayer plus tard !",
+      "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard !"
+    }
+  },
+  "checklist": {
+    "errors": {
+      "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard !",
+      "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard !",
+      "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard !",
+      "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard !"
     }
   },
   "checklists": {
@@ -917,27 +939,6 @@
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
   },
-  "todo-item": {
-    "completed": "Objet Todo terminé",
-    "placeholder": "Article Todo"
-  },
-  "todo-list": {
-    "add": "Ajouter un nouveau",
-    "loading": "Tout est en cours de chargement..."
-  },
-  "todo": {
-    "completed": "Objet Todo terminé",
-    "daily": "Répétez tous les jours",
-    "delete": "Supprimer",
-    "errors": {
-      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard!",
-      "delete": "Erreur lors de la suppression de todo. Veuillez réessayer plus tard!",
-      "update": "Erreur lors de la mise à jour de todo. Veuillez réessayer plus tard!"
-    },
-    "save": "Enregistrer",
-    "single": "Ne se répète pas",
-    "weekly": "Répéter chaque semaine"
-  },
   "validations": {
     "character-length": "Doit contenir {length} caractères",
     "invalid-confirmation-code": "Code de confirmation non valide",
@@ -947,11 +948,5 @@
     "invalid-zipcode": "Code postal non valide",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "weekly-calendar": {
-    "aria": {
-      "next-week": "Afficher la semaine prochaine",
-      "previous-week": "Afficher la semaine précédente"
-    }
   }
 }

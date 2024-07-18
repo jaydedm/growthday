@@ -39,10 +39,32 @@
     "title": "Desafios"
   },
   "checklist-calendar": {
+    "aria": {
+      "next-week": "Semana que vem",
+      "previous-week": "Semana anterior"
+    }
+  },
+  "checklist-full-calendar": {
     "modal": {
       "cancel": "Cancelar",
       "confirm": "Feito",
       "heading": "Selecione uma data"
+    }
+  },
+  "checklist-item": {
+    "errors": {
+      "create": "Erro ao criar o item da lista de verificação. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao excluir o item da lista de verificação. Por favor, tente novamente mais tarde!",
+      "list": "Erro ao listar itens da lista de verificação. Tente novamente mais tarde!",
+      "update": "Erro ao atualizar o item da lista de verificação. Por favor, tente novamente mais tarde!"
+    }
+  },
+  "checklist": {
+    "errors": {
+      "create": "Erro ao criar a lista de verificação. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao excluir a Lista de Verificação. Por favor, tente novamente mais tarde!",
+      "list": "Erro ao listar listas de verificação. Por favor, tente novamente mais tarde!",
+      "update": "Erro ao atualizar a lista de verificação. Por favor, tente novamente mais tarde!"
     }
   },
   "checklists": {
@@ -917,27 +939,6 @@
   "state-select-element": {
     "no-selection": "Selecione um estado"
   },
-  "todo-item": {
-    "completed": "Todo o item foi concluído",
-    "placeholder": "Item de fazer"
-  },
-  "todo-list": {
-    "add": "Adicionar novo",
-    "loading": "Carregando todos..."
-  },
-  "todo": {
-    "completed": "Todo o item foi concluído",
-    "daily": "Repita diariamente",
-    "delete": "Excluir",
-    "errors": {
-      "create": "Erro ao criar todo. Por favor, tente novamente mais tarde!",
-      "delete": "Erro ao excluir todo. Tente novamente mais tarde!",
-      "update": "Erro ao atualizar todo. Tente novamente mais tarde!"
-    },
-    "save": "Salvar",
-    "single": "Não se repete",
-    "weekly": "Repita semanalmente"
-  },
   "validations": {
     "character-length": "Devem ter {length} caracteres",
     "invalid-confirmation-code": "Código de confirmação inválido",
@@ -947,11 +948,5 @@
     "invalid-zipcode": "CEP inválido",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  },
-  "weekly-calendar": {
-    "aria": {
-      "next-week": "Mostrar na próxima semana",
-      "previous-week": "Mostrar semana anterior"
-    }
   }
 }
