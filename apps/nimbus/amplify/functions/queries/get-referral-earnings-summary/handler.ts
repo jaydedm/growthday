@@ -29,7 +29,7 @@ const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
  */
 function convertAmountToFloat(amount: string): number {
   logger.debug('Converting amount to float', { amount });
-  const cleanedAmount = amount.replace('$', '').replaceAll(',', '');
+  const cleanedAmount = amount.replaceAll('$', '').replaceAll(',', '');
   return parseFloat(cleanedAmount || '0');
 }
 
