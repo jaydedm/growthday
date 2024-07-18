@@ -1,7 +1,6 @@
 import { test, expect, Page, Response } from './fixtures-auth';
 
 test.describe('Journal', () => {
-
   // Before hook to navigate to the journal page and wait for it to load
   test.beforeEach(async ({ page }) => {
     await page.goto('/journal');
@@ -13,10 +12,12 @@ test.describe('Journal', () => {
   async function waitForSave(page: Page) {
     await page.waitForResponse((response: Response) => {
       const requestData = response.request().postData();
-      return response.url().includes('/graphql') && 
-             response.status() === 200 && 
-             requestData !== null && 
-             requestData.includes('createJournal');
+      return (
+        response.url().includes('/graphql') &&
+        response.status() === 200 &&
+        requestData !== null &&
+        requestData.includes('createJournal')
+      );
     });
   }
 
@@ -24,10 +25,12 @@ test.describe('Journal', () => {
   async function waitForDelete(page: Page) {
     await page.waitForResponse((response: Response) => {
       const requestData = response.request().postData();
-      return response.url().includes('/graphql') && 
-             response.status() === 200 && 
-             requestData !== null && 
-             requestData.includes('deleteJournal');
+      return (
+        response.url().includes('/graphql') &&
+        response.status() === 200 &&
+        requestData !== null &&
+        requestData.includes('deleteJournal')
+      );
     });
   }
 
@@ -49,11 +52,21 @@ test.describe('Journal', () => {
 
   // Helper function to delete an entry
   async function deleteEntry(page: Page, tabName: string) {
-    await expect(page.locator('div').filter({ hasText: new RegExp(`^${tabName}$`) }).getByRole('tab')).toBeVisible();
+    await expect(
+      page
+        .locator('div')
+        .filter({ hasText: new RegExp(`^${tabName}$`) })
+        .getByRole('tab')
+    ).toBeVisible();
     await page.locator('.MuiCardContent-root').click();
     await expect(page.locator('.MuiCardContent-root')).toBeVisible();
     await expect(page.getByRole('main')).toContainText('This is a test entry');
-    await page.locator('div').filter({ hasText: new RegExp(`^${tabName}$`) }).getByRole('button').nth(1).click();
+    await page
+      .locator('div')
+      .filter({ hasText: new RegExp(`^${tabName}$`) })
+      .getByRole('button')
+      .nth(1)
+      .click();
     await page.getByRole('menuitem', { name: 'Delete' }).click();
     await page.getByRole('button', { name: 'Yes, delete entry' }).click();
     await waitForDelete(page);
@@ -62,27 +75,43 @@ test.describe('Journal', () => {
 
   test('should load journal page successfully', async ({ page }) => {
     await expect(page.getByTestId('journal-title')).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Morning Mindset' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Evening Review' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Growth Prompts' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Weekly Review' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Monthly Review' })).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Morning Mindset' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Evening Review' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Growth Prompts' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Weekly Review' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Monthly Review' })
+    ).toBeVisible();
 
     // Not checking RTE for now, will we be keeping this RTE?
 
     await expect(page.getByRole('heading', { name: 'Activity' })).toBeVisible();
-    await expect(page.getByPlaceholder('Search', { exact: true })).toBeVisible();
+    await expect(
+      page.getByPlaceholder('Search', { exact: true })
+    ).toBeVisible();
     await expect(page.getByLabel('All').last()).toBeVisible();
     await expect(page.locator('.MuiCardContent-root')).toBeVisible();
   });
 
-  test('should display a blank free-form entry form at the top of the journal section', async ({ page }) => {
+  test('should display a blank free-form entry form at the top of the journal section', async ({
+    page
+  }) => {
     const entryForm = await page.getByLabel('editable markdown');
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
   });
 
-  test('should allow selecting from five journal prompts and display relevant questions or categories', async ({ page }) => {
+  test('should allow selecting from five journal prompts and display relevant questions or categories', async ({
+    page
+  }) => {
     // Prompt Buttons
     const promptButtons = [
       page.getByRole('tab', { name: 'Morning Mindset' }),
@@ -108,7 +137,7 @@ test.describe('Journal', () => {
     }
   });
 
-  test('should accept submission of an entry with partial answers', async ({ page }) => {
+  test.describe('Partial Entries Submission', () => {
     const tabs = [
       { name: 'Morning Mindset', count: 1 },
       { name: 'Evening Review', count: 1 },
@@ -118,14 +147,16 @@ test.describe('Journal', () => {
     ];
 
     for (const tab of tabs) {
-      await page.getByRole('tab', { name: tab.name }).click();
-      await fillEntries(page, tab.count, 'This is a test entry');
-      await saveEntry(page);
-      await deleteEntry(page, tab.name);
+      test(tab.name, async ({ page }) => {
+        await page.getByRole('tab', { name: tab.name }).click();
+        await fillEntries(page, tab.count, 'This is a test entry');
+        await saveEntry(page);
+        await deleteEntry(page, tab.name);
+      });
     }
   });
 
-  test('should accept submission of an entry with all answered questions', async ({ page }) => {
+  test.describe('Full Entries Submission', () => {
     const tabs = [
       { name: 'Morning Mindset', count: 10 },
       { name: 'Evening Review', count: 6 },
@@ -135,20 +166,26 @@ test.describe('Journal', () => {
     ];
 
     for (const tab of tabs) {
-      await page.getByRole('tab', { name: tab.name }).click();
-      await fillEntries(page, tab.count, 'This is a test entry');
-      await saveEntry(page);
-      await deleteEntry(page, tab.name);
+      test(tab.name, async ({ page }) => {
+        await page.getByRole('tab', { name: tab.name }).click();
+        await fillEntries(page, tab.count, 'This is a test entry');
+        await saveEntry(page);
+        await deleteEntry(page, tab.name);
+      });
     }
   });
 
   // Skipped Tests
-  test.skip('should allow typing and formatting entries without restrictions', async ({ page }) => {
+  test.skip('should allow typing and formatting entries without restrictions', async ({
+    page
+  }) => {
     // Ensure that users can type and format their entries without restrictions
     // TODO: Add after RTE is confirmed
   });
 
-  test.skip('should auto-save the entry after over a minute of inactivity', async ({ page }) => {
+  test.skip('should auto-save the entry after over a minute of inactivity', async ({
+    page
+  }) => {
     // Simulate inactivity for over a minute and confirm that the entry auto-saves
     const entryForm = await page.getByLabel('editable markdown').first();
     await expect(entryForm).toBeVisible();
@@ -163,7 +200,9 @@ test.describe('Journal', () => {
     await expect(page.getByText('Auto-saved')).toBeVisible(); //exact text may differ
   });
 
-  test.skip('should prompt with save/cancel/discard options when navigating away with unsaved changes', async ({ page }) => {
+  test.skip('should prompt with save/cancel/discard options when navigating away with unsaved changes', async ({
+    page
+  }) => {
     // Attempt to navigate away with unsaved changes and check if a prompt with save/cancel/discard options appears
     const entryForm = await page.getByLabel('editable markdown').first();
     await expect(entryForm).toBeVisible();
@@ -182,7 +221,9 @@ test.describe('Journal', () => {
     // TODO: Test the prompt options to ensure they are working correctly
   });
 
-  test.skip('should reward users with a GrowthCoin upon journal entry submission', async ({ page }) => {
+  test.skip('should reward users with a GrowthCoin upon journal entry submission', async ({
+    page
+  }) => {
     // Check that users can submit journal entries easily and receive a GrowthCoin as a reward
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
     const entryForm = await page.getByLabel('editable markdown').first();
@@ -195,7 +236,9 @@ test.describe('Journal', () => {
     await expect(page.getByText('You have earned a GrowthCoin!')).toBeVisible();
   });
 
-  test.skip('should prompt users with the option to continue journaling after submission', async ({ page }) => {
+  test.skip('should prompt users with the option to continue journaling after submission', async ({
+    page
+  }) => {
     // Ensure that users are prompted with the option to continue journaling after submission
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
     const entryForm = await page.getByLabel('editable markdown').first();
@@ -205,13 +248,19 @@ test.describe('Journal', () => {
     await saveEntry(page);
 
     // Check for the continue journaling prompt
-    await expect(page.getByText('Would you like to continue journaling?')).toBeVisible(); //exact text may differ
+    await expect(
+      page.getByText('Would you like to continue journaling?')
+    ).toBeVisible(); //exact text may differ
   });
 
-  test.skip('should display journal history in the activity section with search and filter functionality', async ({ page }) => {
+  test.skip('should display journal history in the activity section with search and filter functionality', async ({
+    page
+  }) => {
     // Confirm that the journal history is displayed in the activity section and can be searched and filtered
     await expect(page.getByRole('heading', { name: 'Activity' })).toBeVisible();
-    await expect(page.getByPlaceholder('Search', { exact: true })).toBeVisible();
+    await expect(
+      page.getByPlaceholder('Search', { exact: true })
+    ).toBeVisible();
 
     // Perform a search
     await page.getByPlaceholder('Search', { exact: true }).fill('test');
@@ -223,10 +272,14 @@ test.describe('Journal', () => {
     // Check filter functionality
     await page.getByLabel('All').last().click();
     await page.getByRole('menuitem', { name: 'Morning Mindset' }).click();
-    await expect(page.locator('.MuiCardContent-root')).toContainText('Morning Mindset');
+    await expect(page.locator('.MuiCardContent-root')).toContainText(
+      'Morning Mindset'
+    );
   });
 
-  test.skip('should allow sharing, editing, and deleting entries from the history', async ({ page }) => {
+  test.skip('should allow sharing, editing, and deleting entries from the history', async ({
+    page
+  }) => {
     // Test the functionality for sharing, editing, and deleting entries from the history
 
     // Add a test entry to ensure there's an entry to work with
@@ -256,7 +309,9 @@ test.describe('Journal', () => {
     await expect(page.getByAltText('No Journal')).toBeVisible();
   });
 
-  test.skip('should allow date-based navigation through the calendar feature', async ({ page }) => {
+  test.skip('should allow date-based navigation through the calendar feature', async ({
+    page
+  }) => {
     // Ensure the calendar feature allows for date-based navigation and that selecting a date filters the entries correctly
 
     // Open the calendar
@@ -269,7 +324,9 @@ test.describe('Journal', () => {
     await expect(page.locator('.MuiCardContent-root')).toContainText('July 15');
   });
 
-  test.skip('should support search and filter functionalities on entries of the selected date', async ({ page }) => {
+  test.skip('should support search and filter functionalities on entries of the selected date', async ({
+    page
+  }) => {
     // Verify that search and filter functionalities work on the entries of the selected date
 
     // Open the calendar
@@ -288,10 +345,14 @@ test.describe('Journal', () => {
     // Check filter functionality
     await page.getByLabel('All').last().click();
     await page.getByRole('menuitem', { name: 'Morning Mindset' }).click();
-    await expect(page.locator('.MuiCardContent-root')).toContainText('Morning Mindset');
+    await expect(page.locator('.MuiCardContent-root')).toContainText(
+      'Morning Mindset'
+    );
   });
 
-  test.skip('should display an icon or indicator for private journal entries', async ({ page }) => {
+  test.skip('should display an icon or indicator for private journal entries', async ({
+    page
+  }) => {
     // Confirm that an icon or indicator is present to show the private nature of the journal
 
     // Add a private entry
@@ -307,7 +368,9 @@ test.describe('Journal', () => {
     await expect(page.locator('.MuiCardContent-root')).toContainText('Private');
   });
 
-  test.skip('should support sharing functionality for selective entries', async ({ page }) => {
+  test.skip('should support sharing functionality for selective entries', async ({
+    page
+  }) => {
     // Test the sharing functionality to ensure entries can be selectively shared
 
     // Add a test entry to ensure there's an entry to work with

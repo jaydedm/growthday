@@ -23,5 +23,5 @@ export function checklistFormattedDate(start: Dayjs) {
     return `${dayjs(start.toString()).format('MMM YYYY')} - ${dayjs(week[6].toString()).format('MMM YYYY')}`;
   }
 
-  return `${dayjs(start.toString()).format('MMM')} - ${dayjs(week[6].toString()).format('MMM')} ${dayjs(start.toString()).format('YYYY')}`
+  return `${dayjs(start.toString()).format('MMM')} - ${dayjs(week[6].toString()).format('MMM')} ${dayjs(start.toString()).format('YYYY')}`;
 }
