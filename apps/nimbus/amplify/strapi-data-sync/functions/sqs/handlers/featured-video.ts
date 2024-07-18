@@ -55,6 +55,7 @@ export class FeaturedVideoHandler extends SyncHandler {
       description: toMarkdown(entry.description),
       publishAt: entry.publish_at,
       visibility: 'PUBLIC',
+      liveState: 'ON_DEMAND',
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

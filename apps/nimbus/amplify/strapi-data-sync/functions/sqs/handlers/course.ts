@@ -103,6 +103,7 @@ export class CourseHandler extends SyncHandler {
       description: toMarkdown(entry.description),
       entityType: 'COURSE',
       visibility: 'PUBLIC',
+      liveState: 'ON_DEMAND',
       publishAt: entry.publishedAt?.slice(0, 10),
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)

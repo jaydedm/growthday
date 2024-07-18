@@ -65,6 +65,7 @@ export class DailyFireHandler extends SyncHandler {
       description: toMarkdown(entry.subTitle),
       entityType: 'DAILYFIRE',
       visibility: 'PUBLIC',
+      liveState: 'ON_DEMAND',
       publishAt: entry.publish_at,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)

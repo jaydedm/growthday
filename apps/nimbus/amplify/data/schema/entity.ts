@@ -9,7 +9,8 @@ export const entitySchema = {
     'FEATURED_VIDEO',
     'COURSE_LESSON',
     'COURSE_CHAPTER',
-    'COURSE'
+    'COURSE',
+    'EVENT'
   ]),
   EntityImageType: a.enum([
     'BACKGROUND',
@@ -17,7 +18,16 @@ export const entitySchema = {
     'LANDSCAPE',
     'PORTRAIT',
     'THUMBNAIL',
-    'TITLE'
+    'TITLE',
+    'ENDED_BANNER',
+    'REPLAY_BANNER'
+  ]),
+  EntityLiveState: a.enum([
+    'UPCOMING', // Upcoming Event or Challenge
+    'LIVE', // Live Status - may reflect on the card of the entity
+    'ENDED', // Event that was once live, but has ended
+    'ON_DEMAND', // DEFAULT - for all on-demand content
+    'REDIRECT' // Used to redirect to another Entity
   ]),
   EntityImage: a.customType({
     height: a.integer(),
@@ -38,6 +48,10 @@ export const entitySchema = {
       description: a.string(),
       publishAt: a.date(),
       validUntil: a.date(),
+      liveState: a.ref('EntityLiveState'),
+      startTime: a.datetime(),
+      duration: a.integer(),
+      redirectId: a.id(),
       visibility: a.ref('EntityVisibility').required(),
       shareContent: a.ref('EntityShareContent'),
       images: a.ref('EntityImage').array(),
