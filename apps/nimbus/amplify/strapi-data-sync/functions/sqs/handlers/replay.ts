@@ -126,8 +126,8 @@ export class ReplayHandler extends SyncHandler {
       visibility: entry.retired
         ? 'PRIVATE'
         : entry.unlisted
-        ? 'UNLISTED'
-        : 'PUBLIC',
+          ? 'UNLISTED'
+          : 'PUBLIC',
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
