@@ -8,6 +8,7 @@ import { authStore } from '@/stores/auth-store';
 import Chance from 'chance';
 import { GraphQLError } from 'graphql';
 import { User } from '@/types';
+import { Session } from 'next-auth';
 import { ReactNode } from 'react';
 import {
   CommentType,
@@ -127,6 +128,10 @@ type RenderUIProps = {
   children?: ReactNode;
 };
 
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
+
 async function renderUI({ children }: RenderUIProps = {}) {
   const result = render(
     <HomeMediaCard entity={entity}>{children}</HomeMediaCard>
@@ -139,7 +144,7 @@ async function renderUI({ children }: RenderUIProps = {}) {
 describe('Home Media Card', () => {
   let queryClient: QueryClient;
   beforeEach(() => {
-    authStore.set.userState(user);
+    authStore.set.session(createSessionFromUser(user));
     queryClient = getQueryClient();
   });
 

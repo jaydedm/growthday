@@ -1,6 +1,5 @@
 'use client';
 
-import outputs from '@/__generated__/amplify_outputs.json';
 import { PlayerProvider } from '@/components/player/components/player-provider';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
@@ -8,10 +7,10 @@ import { I18nSetupData } from '@/i18n/types';
 import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
+import { configureAmplifyClient } from '@/utils/amplify-utils-client';
 import { InitializeDayjs } from '@/utils/initialize-dayjs';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getInitColorSchemeScript } from '@mui/material/styles';
-import { Amplify } from 'aws-amplify';
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
@@ -36,7 +35,7 @@ const InitializeRudderstack = dynamic(() =>
   )
 );
 
-Amplify.configure(outputs, { ssr: true });
+configureAmplifyClient();
 
 type ProvidersProps = {
   children: ReactNode;
@@ -63,8 +62,8 @@ export function Providers({
   const queryClient = getQueryClient();
 
   appStore.set.colorModeState(colorMode);
-  if (session?.user) {
-    authStore.set.userState(session.user);
+  if (session) {
+    authStore.set.session(session);
   }
 
   if (renderCount() > 1 && process.env.NODE_ENV !== 'production') {

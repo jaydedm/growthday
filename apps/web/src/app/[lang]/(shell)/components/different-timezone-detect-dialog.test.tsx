@@ -1,25 +1,24 @@
+import { Session } from 'next-auth';
 import React from 'react';
 import { DifferentTimezoneDetectDialog } from './different-timezone-detect-dialog';
 import { screen } from '@testing-library/react';
 import { authStore } from '@/stores/auth-store';
 import dayjs from 'dayjs';
 import '@/utils/initialize-dayjs';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import { User } from '@/types';
 import { render, testQueryClient } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
-import { UpdateUserAttributesCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { useSession } from 'next-auth/react';
 import english from '~/locales/en.json';
+import {
+  updateUserAttributes,
+  UpdateUserAttributesInput
+} from '@aws-amplify/auth';
+import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
-jest.mock(
-  '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
-  () => ({
-    cognitoClient: {
-      send: jest.fn()
-    }
-  })
-);
+jest.mock('@aws-amplify/auth', () => ({
+  updateUserAttributes: jest.fn()
+}));
 
 const user: User = {
   id: 'mock-user-id',
@@ -31,24 +30,31 @@ const user: User = {
   zoneinfo: 'America/New_York'
 };
 
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
+
 async function renderUI() {
   return render(<DifferentTimezoneDetectDialog />, { catalog: english });
 }
 
 describe('DifferentTimezoneDetectDialog', () => {
   beforeEach(() => {
-    authStore.set.userState(user);
+    authStore.set.session(createSessionFromUser(user));
     (dayjs.tz.guess as jest.Mock) = jest.fn().mockReturnValue('Europe/London');
-    (cognitoClient.send as jest.Mock).mockResolvedValue({});
+    (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
       data: { accessToken: 'mock-user-access-token' },
       update: jest.fn((attributes: Partial<User>) => {
-        authStore.set.userState({ ...user, ...attributes });
+        authStore.set.session(
+          createSessionFromUser({ ...user, ...attributes })
+        );
       })
     });
   });
 
   afterEach(() => {
+    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     localStorage.clear();
     testQueryClient.clear();
   });
@@ -59,7 +65,6 @@ describe('DifferentTimezoneDetectDialog', () => {
     expect(
       screen.queryByText('Hi Test User, We detected a different Timezone')
     ).toBeInTheDocument();
-    screen.debug(document, Infinity);
     expect(
       screen.queryByText("We currently detect that you're in", { exact: false })
     ).toHaveTextContent(
@@ -117,19 +122,15 @@ describe('DifferentTimezoneDetectDialog', () => {
 
     expect(await screen.findByText('Timezone updated!')).toBeVisible();
 
-    const updateCall: UpdateUserAttributesCommand = (
-      cognitoClient.send as jest.Mock
+    const updateCall: UpdateUserAttributesInput = (
+      updateUserAttributes as jest.Mock
     ).mock.calls
       .at(-1)
       ?.at(-1);
 
-    expect(updateCall).toBeInstanceOf(UpdateUserAttributesCommand);
-    expect(updateCall.input).toMatchObject(
+    expect(updateCall).toMatchObject(
       expect.objectContaining({
-        AccessToken: 'mock-user-access-token',
-        UserAttributes: expect.arrayContaining([
-          { Name: 'zoneinfo', Value: 'Europe/London' }
-        ])
+        userAttributes: expect.objectContaining({ zoneinfo: 'Europe/London' })
       })
     );
     expect(

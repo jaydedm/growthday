@@ -1,28 +1,27 @@
+import { Session } from 'next-auth';
 import React from 'react';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { UserInfoForm } from './user-info-form';
 import { render, testQueryClient } from '@/jest/test-utils';
 import { authStore } from '@/stores/auth-store';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import { useSession } from 'next-auth/react';
 import english from '~/locales/en.json';
 import '@/utils/initialize-dayjs';
 import { User } from '@/types';
 import userEvent from '@testing-library/user-event';
-import { UpdateUserAttributesCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { safeJsonParse } from '@/utils/safe-json';
-
-jest.mock(
-  '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
-  () => ({
-    cognitoClient: {
-      send: jest.fn()
-    }
-  })
-);
+import {
+  updateUserAttributes,
+  UpdateUserAttributesInput
+} from '@aws-amplify/auth';
+import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
 jest.mock('next-auth/react');
+
+jest.mock('@aws-amplify/auth', () => ({
+  updateUserAttributes: jest.fn()
+}));
 
 const user: User = {
   id: 'mock-user-id',
@@ -54,27 +53,34 @@ const emptyUser: User = {
   address: { formatted: JSON.stringify({}) }
 };
 
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
+
 async function renderUI() {
   return render(<UserInfoForm />, { catalog: english });
 }
 
 describe('UserInfoForm', () => {
   beforeEach(() => {
-    (cognitoClient.send as jest.Mock).mockResolvedValue({});
+    (updateUserAttributes as jest.Mock).mockResolvedValue({});
   });
 
   afterEach(() => {
+    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     testQueryClient.clear();
     jest.clearAllMocks();
   });
 
   describe('User with existing attributes', () => {
     beforeEach(() => {
-      authStore.set.userState(user);
+      authStore.set.session(createSessionFromUser(user));
       (useSession as jest.Mock).mockReturnValue({
         data: { accessToken: 'mock-user-access-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
-          authStore.set.userState({ ...user, ...attributes });
+          authStore.set.session(
+            createSessionFromUser({ ...user, ...attributes })
+          );
         })
       });
     });
@@ -99,11 +105,13 @@ describe('UserInfoForm', () => {
 
   describe('User with empty attributes', () => {
     beforeEach(() => {
-      authStore.set.userState(emptyUser);
+      authStore.set.session(createSessionFromUser(emptyUser));
       (useSession as jest.Mock).mockReturnValue({
         data: { accessToken: 'mock-user-access-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
-          authStore.set.userState({ ...emptyUser, ...attributes });
+          authStore.set.session(
+            createSessionFromUser({ ...emptyUser, ...attributes })
+          );
         })
       });
     });
@@ -166,30 +174,23 @@ describe('UserInfoForm', () => {
       await user.click(screen.getByRole('button', { name: 'Save' }));
 
       await screen.findByText('User updated!');
-      const updateCommand: UpdateUserAttributesCommand = (
-        cognitoClient.send as jest.Mock
+      const updateCommand: UpdateUserAttributesInput = (
+        updateUserAttributes as jest.Mock
       ).mock.calls
         .at(-1)
         ?.at(-1);
 
-      expect(updateCommand).toBeInstanceOf(UpdateUserAttributesCommand);
-      expect(updateCommand.input).toMatchObject({
-        UserAttributes: expect.arrayContaining([
-          { Name: 'name', Value: 'John Doe' },
-          { Name: 'phone_number', Value: '+12345678900' },
-          { Name: 'zoneinfo', Value: 'America/Los_Angeles' },
-          {
-            Name: 'address',
-            Value: expect.stringContaining('')
-          }
-        ]),
-        AccessToken: 'mock-user-access-token'
+      expect(updateCommand).toMatchObject({
+        userAttributes: expect.objectContaining({
+          name: 'John Doe',
+          phone_number: '+12345678900',
+          zoneinfo: 'America/Los_Angeles',
+          address: expect.stringContaining('')
+        })
       });
 
-      const addressAttribute = updateCommand.input.UserAttributes?.find(
-        (attr) => attr.Name === 'address'
-      );
-      const addressValue = safeJsonParse(addressAttribute?.Value);
+      const addressAttribute = updateCommand.userAttributes?.['address'];
+      const addressValue = safeJsonParse(addressAttribute);
 
       expect(addressValue).toHaveProperty('country', 'United States');
       expect(addressValue).toHaveProperty('state', 'California');

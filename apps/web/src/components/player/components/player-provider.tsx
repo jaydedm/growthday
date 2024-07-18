@@ -12,7 +12,7 @@ export function PlayerProvider() {
   useEffect(
     () =>
       authStore.store.subscribe((state) => {
-        if (!state.userState) {
+        if (!state.session) {
           playerStore.set.reset();
         }
       }),

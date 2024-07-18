@@ -1,26 +1,20 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
+import { Session } from 'next-auth';
 import { EmailChangeDialog } from './email-change-dialog';
 import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import { authStore } from '@/stores/auth-store';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import { User } from '@/types';
 import english from '~/locales/en.json';
-import {
-  UpdateUserAttributesCommand,
-  VerifyUserAttributeCommand
-} from '@aws-sdk/client-cognito-identity-provider';
+import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
+import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
-jest.mock(
-  '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
-  () => ({
-    cognitoClient: {
-      send: jest.fn()
-    }
-  })
-);
+jest.mock('@aws-amplify/auth', () => ({
+  updateUserAttributes: jest.fn(),
+  confirmUserAttribute: jest.fn()
+}));
 
 const currentEmail = 'test@example.com';
 
@@ -48,19 +42,27 @@ async function renderUI() {
   );
 }
 
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
+
 describe('EmailChangeDialog', () => {
   beforeEach(() => {
-    authStore.set.userState(user);
-    (cognitoClient.send as jest.Mock).mockResolvedValue({});
+    authStore.set.session(createSessionFromUser(user));
+    (updateUserAttributes as jest.Mock).mockResolvedValue({});
+    (confirmUserAttribute as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
       data: { accessToken: 'mock-user-access-token' },
       update: jest.fn((attributes: Partial<User>) => {
-        authStore.set.userState({ ...user, ...attributes });
+        authStore.set.session(
+          createSessionFromUser({ ...user, ...attributes })
+        );
       })
     });
   });
 
   afterEach(() => {
+    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     jest.clearAllMocks();
     testQueryClient.clear();
   });
@@ -129,21 +131,14 @@ describe('EmailChangeDialog', () => {
     expect(confirmationCodeTitle).toBeVisible();
 
     // Check if the update user attribute command was called with the correct input
-    const updateCommand: UpdateUserAttributesCommand = (
-      cognitoClient.send as jest.Mock
-    ).mock.calls
+    const updateCommand = (updateUserAttributes as jest.Mock).mock.calls
       .at(-1)
       ?.at(-1);
 
-    expect(updateCommand).toBeInstanceOf(UpdateUserAttributesCommand);
-    expect(updateCommand.input).toMatchObject({
-      UserAttributes: expect.arrayContaining([
-        expect.objectContaining({
-          Name: 'email',
-          Value: 'validemail@example.com'
-        })
-      ]),
-      AccessToken: 'mock-user-access-token'
+    expect(updateCommand).toMatchObject({
+      userAttributes: expect.objectContaining({
+        email: 'validemail@example.com'
+      })
     });
   });
 
@@ -174,7 +169,7 @@ describe('EmailChangeDialog', () => {
     expect(successMessage).toBeVisible();
 
     // Check if the update attributes command has been called again
-    const updateCommandMock = cognitoClient.send as jest.Mock;
+    const updateCommandMock = updateUserAttributes as jest.Mock;
     expect(updateCommandMock).toHaveBeenCalledTimes(2);
   });
 
@@ -223,7 +218,7 @@ describe('EmailChangeDialog', () => {
   // Warning: validateDOMNesting(...): <p> cannot appear as a descendant of <p>.
   // Unable to find an element with the text: Email updated! This could be because the text is broken up by multiple elements.
   // In this case, you can provide a function for your text matcher to make your matcher more flexible.
-  test.skip('should submit code and update email', async () => {
+  test('should submit code and update email', async () => {
     const user = userEvent.setup();
     await renderUI();
 
@@ -239,16 +234,16 @@ describe('EmailChangeDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
 
     // Check if VerifyAttributeCommand was called with correct parameters
-    const verifyCommand = (cognitoClient.send as jest.Mock).mock.calls
+    const verifyCommand = (confirmUserAttribute as jest.Mock).mock.calls
       ?.at(-1)
       ?.at(-1);
 
-    expect(verifyCommand).toBeInstanceOf(VerifyUserAttributeCommand);
-    expect(verifyCommand?.input).toEqual({
-      AttributeName: 'email',
-      Code: '123456',
-      AccessToken: 'mock-user-access-token'
-    });
+    expect(verifyCommand).toEqual(
+      expect.objectContaining({
+        userAttributeKey: 'email',
+        confirmationCode: '123456'
+      })
+    );
 
     // Check if success message is shown
     const successMessage = await screen.findByText('Email updated!'); // This is where it has been failing

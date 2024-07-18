@@ -9,15 +9,12 @@ import {
 import { User } from '@/types';
 import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
-import { Amplify } from 'aws-amplify';
 import { produce } from 'immer';
 import upperFirst from 'lodash-es/upperFirst';
 import assign from 'lodash-es/assign';
 import omit from 'lodash-es/omit';
 import NextAuth, { AuthError, Session } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
-
-Amplify.configure(outputs, { ssr: true });
 
 const {
   APP_URL,

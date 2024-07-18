@@ -3,19 +3,13 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { PasswordChangeDialog } from './password-change-dialog';
 import { useSession } from 'next-auth/react';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
-import { ChangePasswordCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { render, testQueryClient } from '@/jest/test-utils';
 import english from '~/locales/en.json';
+import { updatePassword, UpdatePasswordInput } from '@aws-amplify/auth';
 
-jest.mock(
-  '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client',
-  () => ({
-    cognitoClient: {
-      send: jest.fn()
-    }
-  })
-);
+jest.mock('@aws-amplify/auth', () => ({
+  updatePassword: jest.fn()
+}));
 
 const user = {
   id: 'mock-user-id',
@@ -44,7 +38,7 @@ beforeEach(() => {
     },
     update: jest.fn()
   });
-  (cognitoClient.send as jest.Mock).mockResolvedValue({});
+  (updatePassword as jest.Mock).mockResolvedValue({});
 });
 
 afterEach(() => {
@@ -72,18 +66,16 @@ describe('PasswordChangeDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
     expect(await screen.findByText('Password updated!')).toBeVisible();
 
-    const changePasswordCommand: ChangePasswordCommand = (
-      cognitoClient.send as jest.Mock
+    const changePasswordCommand: UpdatePasswordInput = (
+      updatePassword as jest.Mock
     ).mock.calls
       .at(-1)
       ?.at(-1);
 
-    expect(changePasswordCommand).toBeInstanceOf(ChangePasswordCommand);
-    expect(changePasswordCommand.input).toMatchObject(
+    expect(changePasswordCommand).toMatchObject(
       expect.objectContaining({
-        AccessToken: 'mock-user-access-token',
-        PreviousPassword: 'OldPassword123!',
-        ProposedPassword: 'NewPassword123!'
+        oldPassword: 'OldPassword123!',
+        newPassword: 'NewPassword123!'
       })
     );
 

@@ -46,7 +46,7 @@ export type SnackbarStore = {
  * ```
  */
 
-let timeoutId: NodeJS.Timeout | undefined;
+export let snackbarStoreTimeout: NodeJS.Timeout | undefined;
 
 export const snackbarStore = createStore('snackbar')<SnackbarStore>({
   isOpen: false,
@@ -54,8 +54,8 @@ export const snackbarStore = createStore('snackbar')<SnackbarStore>({
   message: ''
 }).extendActions((set) => ({
   create(severity: SnackbarSeverity, message: ReactNode) {
-    if (timeoutId) {
-      clearTimeout(timeoutId);
+    if (snackbarStoreTimeout) {
+      clearTimeout(snackbarStoreTimeout);
     }
     set.state((draft) => {
       draft.severity = severity;
@@ -65,7 +65,7 @@ export const snackbarStore = createStore('snackbar')<SnackbarStore>({
   },
   close() {
     set.isOpen(false);
-    timeoutId = setTimeout(() => {
+    snackbarStoreTimeout = setTimeout(() => {
       set.state((draft) => {
         draft.severity = 'info';
         draft.message = '';

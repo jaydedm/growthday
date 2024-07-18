@@ -1,9 +1,11 @@
-import { User } from '@/types';
+import { CredentialsAndIdentityId } from '@aws-amplify/core';
+import { Session } from 'next-auth';
 import { signIn } from 'next-auth/react';
 import { createStore } from 'zustand-x';
 
 export type AuthStore = {
-  userState: User | null;
+  session: Session | null;
+  credentials: CredentialsAndIdentityId | null;
 };
 
 /**
@@ -14,16 +16,17 @@ export type AuthStore = {
  * facilitating seamless integration in both server-side and client-side environments.
  *
  * State:
- * - `userState`: Stores the authenticated user information or `null` if no user is signed in.
+ * - `session`: Stores the authenticated user's session information or `null` if no user is signed in.
+ * - `credentials`: Stores the amplify credentials and identity id for internal use.
  *
  * Selectors:
+ * - `session()`: Retrieves the current user session.
  * - `user()`: Retrieves the current user state.
  * - `userId()`: Retrieves the current user id.
  * - `isSignedIn()`: Determines if a user is currently signed in.
  *
  * Actions:
  * - `signIn`: Authenticates a user with username and password.
- * - `setupClientHubListener`: Sets up a listener for AWS Amplify Auth Hub events to update the store based on authentication events.
  *
  * Usage Guidelines:
  * - Direct access to the store's state is discouraged to avoid state hydration issues on the first render, especially in SSR contexts.
@@ -36,24 +39,29 @@ export type AuthStore = {
  * Potential Pitfalls:
  * - Using `authStore.use.user()` might lead to excessive re-renders due to state changes that are irrelevant to the consuming component.
  *
- * Avoid:
- * - Accessing user state directly through `authStore.useTracked.userState()` or `authStore.get.userState()` as these practices can lead to inconsistencies between server-rendered and client-rendered UIs.
  */
 export const authStore = createStore('auth')<AuthStore>({
-  userState: null
+  session: null,
+  credentials: null
 })
   .extendSelectors((state, get) => ({
     user() {
-      return get.userState();
-    },
-    userId() {
-      return get.userState()?.sub;
+      return get.session()?.user;
     },
     isSignedIn() {
-      return !!get.userState();
+      return !!get.session();
+    }
+  }))
+  .extendSelectors((state, get) => ({
+    userId() {
+      return get.user()?.sub;
     }
   }))
   .extendActions((set) => ({
+    reset() {
+      set.session(null);
+      set.credentials(null);
+    },
     async signIn(input: { email: string; password: string }) {
       const response = await signIn('credentials', {
         ...input,

@@ -1,6 +1,7 @@
 'use client';
 
 import { Loading } from '@/components/loading';
+import { authStore } from '@/stores/auth-store';
 import { signOut } from 'next-auth/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -16,6 +17,7 @@ export default function SignOut() {
         await signOut({ redirect: false });
         analytics.track('Sign Out');
         analytics.reset(true);
+        authStore.set.reset();
       } catch (e) {}
       router.replace('/sign-in');
     };

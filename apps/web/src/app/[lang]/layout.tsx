@@ -1,12 +1,14 @@
+import outputs from '@/__generated__/amplify_outputs.json';
 import { getColorModeServer } from '@/actions/get-color-mode-server';
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { LayoutProps } from '@/types';
-import { InitializeDayjs, setupDayjsLocale } from '@/utils/initialize-dayjs';
+import { configureAmplifyServer } from '@/utils/amplify-utils-server';
+import { setupDayjsLocale } from '@/utils/initialize-dayjs';
 import { RudderStackScript } from '@/utils/initialize-rudderstack';
+import { Amplify } from 'aws-amplify';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
@@ -22,6 +24,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover'
 };
+
+configureAmplifyServer();
 
 export async function generateMetadata({
   params

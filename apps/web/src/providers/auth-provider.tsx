@@ -9,17 +9,21 @@ export type AuthProviderProps = {
 };
 
 function AuthProviderListener() {
-  const { status, data } = useSession();
-  const user = data?.user;
+  const { status, data: session } = useSession();
 
   useEffect(() => {
-    if (status !== 'loading') {
-      authStore.set.userState(user ?? null);
-      if (user) {
-        analytics.identify(user.id, { email: user.email });
-      }
+    switch (status) {
+      case 'authenticated':
+        if (session) {
+          authStore.set.session(session);
+          analytics.identify(session.user.id, { email: session.user.email });
+        }
+        break;
+      case 'unauthenticated':
+        authStore.set.reset();
+        break;
     }
-  }, [user, status]);
+  }, [session, status]);
 
   return null;
 }

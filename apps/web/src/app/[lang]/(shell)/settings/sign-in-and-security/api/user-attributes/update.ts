@@ -1,11 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { UpdateUserAttributesInput } from '@aws-amplify/auth';
-import { User } from '@/types';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
 import {
-  AttributeType,
-  UpdateUserAttributesCommand
-} from '@aws-sdk/client-cognito-identity-provider';
+  updateUserAttributes,
+  UpdateUserAttributesInput
+} from '@aws-amplify/auth';
+import { User } from '@/types';
 import { useSession } from 'next-auth/react';
 
 /**
@@ -13,26 +11,11 @@ import { useSession } from 'next-auth/react';
  * @returns A mutation result object from React Query's useMutation hook.
  */
 export function useUpdateUserAttributes() {
-  const { data: session, update: updateSession } = useSession();
-  const accessToken = session?.accessToken;
+  const { update: updateSession } = useSession();
 
   return useMutation({
     mutationFn(input: UpdateUserAttributesInput) {
-      const attributes: AttributeType[] = [];
-
-      for (const key in input.userAttributes) {
-        attributes.push({
-          Name: key,
-          Value: input.userAttributes[key]
-        });
-      }
-
-      return cognitoClient.send(
-        new UpdateUserAttributesCommand({
-          UserAttributes: attributes,
-          AccessToken: accessToken
-        })
-      );
+      return updateUserAttributes(input);
     },
     // Email needs to be confirmed and should be skipped in the user attribute update
     async onSuccess(

@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import { cognitoClient } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/client';
-import { VerifyUserAttributeCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { useSession } from 'next-auth/react';
+import { confirmUserAttribute } from '@aws-amplify/auth';
 
 export type ConfirmUserEmailChangeInput = {
   // New email requested - used for updating email in the store
@@ -15,18 +14,14 @@ export type ConfirmUserEmailChangeInput = {
  * @returns A mutation result object from React Query's useMutation hook.
  */
 export function useConfirmUserEmailChange() {
-  const { data: session, update: updateSession } = useSession();
-  const accessToken = session?.accessToken;
+  const { update: updateSession } = useSession();
 
   return useMutation({
     mutationFn(input: ConfirmUserEmailChangeInput) {
-      return cognitoClient.send(
-        new VerifyUserAttributeCommand({
-          AttributeName: 'email',
-          Code: input.code,
-          AccessToken: accessToken
-        })
-      );
+      return confirmUserAttribute({
+        userAttributeKey: 'email',
+        confirmationCode: input.code
+      });
     },
 
     async onSuccess(_, { newEmail }) {
