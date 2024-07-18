@@ -2,8 +2,8 @@
 import Amplify
 import Foundation
 
-public enum TodoFrequency: String, EnumPersistable {
-  case single = "SINGLE"
+public enum ItemFrequency: String, EnumPersistable {
+  case `none` = "NONE"
   case daily = "DAILY"
   case weekly = "WEEKLY"
 }

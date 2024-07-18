@@ -2,8 +2,8 @@
 import Amplify
 import Foundation
 
-public struct ProfileImage: Embeddable {
+public struct UserProfileImage: Embeddable {
   var height: Int?
   var width: Int?
-  var url: String
+  var s3Key: String
 }

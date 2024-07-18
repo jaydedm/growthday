@@ -4,8 +4,11 @@ import Foundation
 
 public struct UserProfile: Model {
   public let owner: String
-  public var displayName: String
-  public var profileImage: ProfileImage?
+  public var displayName: String?
+  public var bio: String?
+  public var profileImage: UserProfileImage?
+  public var cover: UserProfileImage?
+  public var publicProfileId: String
   public var socialMediaLinks: SocialMediaLinks?
   public var entityLikes: List<EntityLike>?
   public var commentLikes: List<CommentLike>?
@@ -14,15 +17,21 @@ public struct UserProfile: Model {
   public var updatedAt: Temporal.DateTime?
   
   public init(owner: String,
-      displayName: String,
-      profileImage: ProfileImage? = nil,
+      displayName: String? = nil,
+      bio: String? = nil,
+      profileImage: UserProfileImage? = nil,
+      cover: UserProfileImage? = nil,
+      publicProfileId: String,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
       comments: List<Comment>? = []) {
     self.init(owner: owner,
       displayName: displayName,
+      bio: bio,
       profileImage: profileImage,
+      cover: cover,
+      publicProfileId: publicProfileId,
       socialMediaLinks: socialMediaLinks,
       entityLikes: entityLikes,
       commentLikes: commentLikes,
@@ -31,8 +40,11 @@ public struct UserProfile: Model {
       updatedAt: nil)
   }
   internal init(owner: String,
-      displayName: String,
-      profileImage: ProfileImage? = nil,
+      displayName: String? = nil,
+      bio: String? = nil,
+      profileImage: UserProfileImage? = nil,
+      cover: UserProfileImage? = nil,
+      publicProfileId: String,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
@@ -41,7 +53,10 @@ public struct UserProfile: Model {
       updatedAt: Temporal.DateTime? = nil) {
       self.owner = owner
       self.displayName = displayName
+      self.bio = bio
       self.profileImage = profileImage
+      self.cover = cover
+      self.publicProfileId = publicProfileId
       self.socialMediaLinks = socialMediaLinks
       self.entityLikes = entityLikes
       self.commentLikes = commentLikes

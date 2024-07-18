@@ -7,7 +7,10 @@ extension UserProfile {
    public enum CodingKeys: String, ModelKey {
     case owner
     case displayName
+    case bio
     case profileImage
+    case cover
+    case publicProfileId
     case socialMediaLinks
     case entityLikes
     case commentLikes
@@ -35,13 +38,17 @@ extension UserProfile {
     
     model.attributes(
       .index(fields: ["owner"], name: nil),
+      .index(fields: ["publicProfileId"], name: "userProfilesByPublicProfileId"),
       .primaryKey(fields: [userProfile.owner])
     )
     
     model.fields(
       .field(userProfile.owner, is: .required, ofType: .string),
-      .field(userProfile.displayName, is: .required, ofType: .string),
-      .field(userProfile.profileImage, is: .optional, ofType: .embedded(type: ProfileImage.self)),
+      .field(userProfile.displayName, is: .optional, ofType: .string),
+      .field(userProfile.bio, is: .optional, ofType: .string),
+      .field(userProfile.profileImage, is: .optional, ofType: .embedded(type: UserProfileImage.self)),
+      .field(userProfile.cover, is: .optional, ofType: .embedded(type: UserProfileImage.self)),
+      .field(userProfile.publicProfileId, is: .required, ofType: .string),
       .field(userProfile.socialMediaLinks, is: .optional, ofType: .embedded(type: SocialMediaLinks.self)),
       .hasMany(userProfile.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.userProfile]),
       .hasMany(userProfile.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.userProfile]),
@@ -71,6 +78,12 @@ extension ModelPath where ModelType == UserProfile {
     }
   public var displayName: FieldPath<String>   {
       string("displayName") 
+    }
+  public var bio: FieldPath<String>   {
+      string("bio") 
+    }
+  public var publicProfileId: FieldPath<String>   {
+      string("publicProfileId") 
     }
   public var entityLikes: ModelPath<EntityLike>   {
       EntityLike.Path(name: "entityLikes", isCollection: true, parent: self) 

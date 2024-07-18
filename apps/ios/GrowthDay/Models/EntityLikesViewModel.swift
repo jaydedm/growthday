@@ -27,7 +27,7 @@ import Amplify
     
     func createEntityLike(_ socialProof: SocialProof) async {
         if let userId = await AuthSessionModel.getCurrentUser()?.userId {
-            let userProfile = UserProfile(owner: userId, displayName: "")
+            let userProfile = UserProfile(owner: userId, displayName: "", publicProfileId: userId)
             let like = EntityLike(socialProof: socialProof, userProfile: userProfile)
             let _ = await GrowthDayAPI.mutate(request: GraphQLRequest<EntityLike>.create(like, authMode: .amazonCognitoUserPools))
         }

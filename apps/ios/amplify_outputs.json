@@ -1830,7 +1830,7 @@
               "type": {
                 "enum": "ItemFrequency"
               },
-              "isRequired": false,
+              "isRequired": true,
               "attributes": []
             },
             "date": {
@@ -1853,7 +1853,7 @@
               "type": {
                 "enum": "DayOfWeek"
               },
-              "isRequired": false,
+              "isRequired": true,
               "attributes": []
             },
             "createdAt": {
@@ -2249,16 +2249,39 @@
               "name": "displayName",
               "isArray": false,
               "type": "String",
-              "isRequired": true,
+              "isRequired": false,
+              "attributes": []
+            },
+            "bio": {
+              "name": "bio",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
               "attributes": []
             },
             "profileImage": {
               "name": "profileImage",
               "isArray": false,
               "type": {
-                "nonModel": "ProfileImage"
+                "nonModel": "UserProfileImage"
               },
               "isRequired": false,
+              "attributes": []
+            },
+            "cover": {
+              "name": "cover",
+              "isArray": false,
+              "type": {
+                "nonModel": "UserProfileImage"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "publicProfileId": {
+              "name": "publicProfileId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
               "attributes": []
             },
             "socialMediaLinks": {
@@ -2347,6 +2370,16 @@
               "properties": {
                 "fields": [
                   "owner"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "userProfilesByPublicProfileId",
+                "queryField": "listUserProfileByPublicProfileId",
+                "fields": [
+                  "publicProfileId"
                 ]
               }
             },
@@ -2762,6 +2795,7 @@
         "ItemFrequency": {
           "name": "ItemFrequency",
           "values": [
+            "NONE",
             "DAILY",
             "WEEKLY"
           ]
@@ -2769,6 +2803,7 @@
         "DayOfWeek": {
           "name": "DayOfWeek",
           "values": [
+            "NONE",
             "SUNDAY",
             "MONDAY",
             "TUESDAY",
@@ -3171,22 +3206,36 @@
         "SocialMediaLinks": {
           "name": "SocialMediaLinks",
           "fields": {
-            "twitter": {
-              "name": "twitter",
+            "x": {
+              "name": "x",
               "isArray": false,
-              "type": "AWSURL",
+              "type": "String",
               "isRequired": false,
               "attributes": []
             },
             "linkedin": {
               "name": "linkedin",
               "isArray": false,
-              "type": "AWSURL",
+              "type": "String",
               "isRequired": false,
               "attributes": []
             },
             "facebook": {
               "name": "facebook",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "instagram": {
+              "name": "instagram",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "website": {
+              "name": "website",
               "isArray": false,
               "type": "AWSURL",
               "isRequired": false,
@@ -3194,8 +3243,8 @@
             }
           }
         },
-        "ProfileImage": {
-          "name": "ProfileImage",
+        "UserProfileImage": {
+          "name": "UserProfileImage",
           "fields": {
             "height": {
               "name": "height",
@@ -3211,10 +3260,10 @@
               "isRequired": false,
               "attributes": []
             },
-            "url": {
-              "name": "url",
+            "s3Key": {
+              "name": "s3Key",
               "isArray": false,
-              "type": "AWSURL",
+              "type": "String",
               "isRequired": true,
               "attributes": []
             }
