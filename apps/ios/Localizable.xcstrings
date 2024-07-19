@@ -41,6 +41,9 @@
         }
       }
     },
+    "[How we protect your information?](https://www.growthday.com/privacy)" : {
+
+    },
     "/" : {
       "localizations" : {
         "en-GB" : {
@@ -3788,6 +3791,9 @@
           }
         }
       }
+    },
+    "We take your privacy seriously. That’s why we’ve built GrowthDay with rock-solid security to ensure that your personal information is yours alone." : {
+
     },
     "Whole Life History" : {
       "localizations" : {

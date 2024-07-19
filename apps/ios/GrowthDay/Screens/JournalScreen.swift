@@ -5,7 +5,7 @@ import Amplify
 struct JournalScreen: View {
     @State private var isPrivacyModalPresented = false
     @State private var viewModel = SearchJournalModel()
-    
+
     var body: some View {
         VStack {
             JournalTopBar(showPrivacyModal: $isPrivacyModalPresented)
@@ -28,8 +28,8 @@ struct JournalScreen: View {
 struct JournalTopBar: View {
     private let shareUrlString = "https://app.growthday.com/journal"
     @Binding var showPrivacyModal: Bool
-    
-    
+
+
     var body: some View {  HStack {
         Text("Journal")
             .typography(.heading3)
@@ -39,7 +39,7 @@ struct JournalTopBar: View {
                 .stroke(.textSecondary)
                 .frame(width: 24, height: 24)
         }
-        
+
         Button(action: {
             showPrivacyModal.toggle()
         }) {
