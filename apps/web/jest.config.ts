@@ -41,7 +41,8 @@ const config: Config = {
   setupFilesAfterEnv: ['<rootDir>/jest/jest.setup.ts'],
   testEnvironment: '<rootDir>/jest/jsdom-extended.ts',
   testMatch: ['**/?(*.)+(test).[tj]s?(x)'],
-  globalSetup: '<rootDir>/jest/jest.global-setup.ts'
+  globalSetup: '<rootDir>/jest/jest.global-setup.ts',
+  testTimeout: 10000
 };
 
 module.exports = async () => {

@@ -1033,6 +1033,12 @@
       "create": "Erro ao criar todo. Por favor, tente novamente mais tarde!"
     }
   },
+  "user-profile": {
+    "bio-label": "Biografia",
+    "bio-placeholder": "Escreva uma introdução pública sobre você",
+    "bio-update-error": "Houve um problema ao atualizar sua biografia. Por favor, tente novamente!",
+    "striving-since-text": "Esforçando-se desde {0}"
+  },
   "validations": {
     "character-length": "Devem ter {length} caracteres",
     "invalid-confirmation-code": "Código de confirmação inválido",
@@ -1040,6 +1046,7 @@
     "invalid-password": "Escolha uma palavra-passe com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
     "invalid-phone-number": "Deve ser um número de telefone válido",
     "invalid-zipcode": "CEP inválido",
+    "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
   }

@@ -5,7 +5,7 @@ import { authStore } from '@/stores/auth-store';
 import {
   UserProfileQueryKey,
   UserProfileSelectionSetResponse
-} from '@/app/[lang]/(shell)/profile/api/user-profile/read';
+} from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 
 /**
  * Custom hook for updating user profile data.

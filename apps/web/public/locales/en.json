@@ -1033,6 +1033,12 @@
       "create": "Error creating todo. Please try again later!"
     }
   },
+  "user-profile": {
+    "bio-label": "Bio",
+    "bio-placeholder": "Write a public intro about yourself",
+    "bio-update-error": "There was an issue updating your bio. Please try again!",
+    "striving-since-text": "Striving since {0}"
+  },
   "validations": {
     "character-length": "Should be {length} characters",
     "invalid-confirmation-code": "Invalid confirmation code",
@@ -1040,6 +1046,7 @@
     "invalid-password": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
     "invalid-phone-number": "Should be a valid phone number",
     "invalid-zipcode": "Invalid zipcode",
+    "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
   }

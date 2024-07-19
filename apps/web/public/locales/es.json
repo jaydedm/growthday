@@ -1033,6 +1033,12 @@
       "create": "Error al crear la tarea. ¡Vuelve a intentarlo más tarde!"
     }
   },
+  "user-profile": {
+    "bio-label": "Biografía",
+    "bio-placeholder": "Escribe una introducción pública sobre ti",
+    "bio-update-error": "Se ha producido un problema al actualizar tu biografía. ¡Vuelve a intentarlo!",
+    "striving-since-text": "Esforzándose desde {0}"
+  },
   "validations": {
     "character-length": "Deben tener {length} caracteres",
     "invalid-confirmation-code": "Código de confirmación no válido",
@@ -1040,6 +1046,7 @@
     "invalid-password": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
     "invalid-phone-number": "Debe ser un número de teléfono válido",
     "invalid-zipcode": "Código postal no válido",
+    "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
   }

@@ -20,7 +20,7 @@ import { MediaCommentReplies } from '@/app/[lang]/(shell)/learn/components/media
 import { useGetSocialProof } from '@/api/social-proof/read';
 import { CommentType } from '@/__generated__/API';
 import { useDeleteCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/delete';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { MediaCommentAuthorAvatar } from '@/app/[lang]/(shell)/learn/components/media-comment-author-avatar';
 
 export type MediaCommentProps = {
