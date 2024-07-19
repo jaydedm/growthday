@@ -1,3 +1,8 @@
+import {
+  GrowthCoinTransactionSource,
+  GrowthCoinTransactionSourceEvent
+} from '@/__generated__/API';
+import { useCreateGrowthCoinTransactionMutation } from '@/api/growth-coin-transactions/create';
 import { FeedbackFormValues } from '../types';
 import { useUserbackUtils } from '../hooks/use-userback-utils';
 import { validationSchemaResolver } from '../utils/validations';
@@ -60,6 +65,9 @@ export function FeedbackModal() {
     theme.breakpoints.down('md')
   );
 
+  const { mutate: createGrowthCoinTransaction } =
+    useCreateGrowthCoinTransactionMutation();
+
   const open = appStore.useTracked.feedbackOpen();
 
   const onClose = () => {
@@ -72,6 +80,19 @@ export function FeedbackModal() {
     afterSend: async () => {
       form.reset({ ...defaultValues, type });
       setIsLoading(false);
+
+      if (['feedback', 'bug'].includes(type)) {
+        createGrowthCoinTransaction({
+          coinsAdded: 1,
+          source: GrowthCoinTransactionSource.FEEDBACK,
+          sourceEvent:
+            type === 'feedback'
+              ? GrowthCoinTransactionSourceEvent.FEEDBACK_REPORTED
+              : GrowthCoinTransactionSourceEvent.ISSUE_REPORTED,
+          analyticsElementId: `${type}-report-button`
+        });
+      }
+
       snackbarStore.set.create(
         'info',
         type === 'support' ? (
