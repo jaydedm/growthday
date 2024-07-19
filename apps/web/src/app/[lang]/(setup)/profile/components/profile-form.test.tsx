@@ -2,35 +2,49 @@ import React from 'react';
 import { render, screen, waitFor, within } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
-import { useUpdateUserProfile } from '@/api/user-profile/update';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import english from '~/locales/en.json';
+import { authStore } from '@/stores/auth-store';
+import { User } from '@/types';
 
-// Mock the dependencies
-jest.mock('@/api/user-profile/update');
-jest.mock('@/utils/amplify-utils-client');
+const mockUpdateCognitoUser = jest.fn().mockResolvedValue({ data: {} });
+const mockUpdateUserProfile = jest
+  .fn()
+  .mockResolvedValue({ data: {}, errors: null });
+
+jest.mock('@/utils/amplify-utils-client', () => ({
+  useGraphqlClient: () => ({
+    mutations: {
+      updateCognitoUser: mockUpdateCognitoUser
+    },
+    models: {
+      UserProfile: {
+        update: mockUpdateUserProfile
+      }
+    }
+  })
+}));
+
 jest.mock('next-auth/react');
 jest.mock('next/navigation');
 
 describe('ProfileForm', () => {
-  it('updates user display name after form submission', async () => {
-    // Set up user event
-    const user = userEvent.setup();
-
-    // Mock the necessary functions and hooks
-    const mockUpdateUserProfile = jest.fn();
-    (useUpdateUserProfile as jest.Mock).mockReturnValue({
-      mutateAsync: mockUpdateUserProfile
-    });
-
-    const mockGraphqlClient = {
-      mutations: {
-        updateCognitoUser: jest.fn().mockResolvedValue({ data: {} })
-      }
+  beforeEach(() => {
+    const user: User = {
+      id: 'mock-user-id',
+      sub: 'mock-user-userid',
+      'cognito:username': 'mock-user-cognito-id',
+      email: 'mock-user-email@mail.com',
+      identities: [],
+      name: 'Test User',
+      zoneinfo: 'America/New_York'
     };
-    (useGraphqlClient as jest.Mock).mockReturnValue(mockGraphqlClient);
+    authStore.set.session({ user, idToken: '', expires: '', accessToken: '' });
+  });
+
+  it('updates user display name after form submission', async () => {
+    const user = userEvent.setup();
 
     const mockUpdateSession = jest.fn();
     (useSession as jest.Mock).mockReturnValue({
@@ -42,10 +56,8 @@ describe('ProfileForm', () => {
       push: mockPush
     });
 
-    // Render the component
     render(<ProfileForm />, { catalog: english });
 
-    // Fill out the form
     await user.type(
       within(screen.getByTestId('name-input')).getByRole('textbox'),
       'John Doe'
@@ -59,19 +71,28 @@ describe('ProfileForm', () => {
       '+12345678900'
     );
 
-    // Submit the form
     await user.click(screen.getByTestId('complete-profile-button'));
 
-    // Wait for the async operations to complete
     await waitFor(() => {
-      // Assert that updateUserProfile was called with the correct display name
-      expect(mockUpdateUserProfile).toHaveBeenCalledWith({
-        displayName: 'John Doe'
+      expect(mockUpdateCognitoUser).toHaveBeenCalledWith({
+        phoneNumber: '+12345678900',
+        name: 'John Doe',
+        password: 'Password123!'
+      });
+
+      expect(mockUpdateUserProfile).toHaveBeenCalledWith(
+        expect.objectContaining({
+          displayName: 'John Doe'
+        })
+      );
+
+      expect(mockUpdateSession).toHaveBeenCalledWith({
+        phone_number: '+12345678900',
+        name: 'John Doe',
+        phone_number_verified: true
       });
     });
 
-    // Additional assertions
-    expect(mockUpdateSession).toHaveBeenCalled();
     expect(mockPush).toHaveBeenCalledWith('/');
   });
 });

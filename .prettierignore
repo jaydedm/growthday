@@ -9,3 +9,4 @@
 **/.lighthouseci
 **/playwright-report
 **/package-lock.json
+**/*.xcodeproj

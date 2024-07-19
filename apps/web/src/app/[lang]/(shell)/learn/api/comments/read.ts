@@ -12,8 +12,9 @@ export const listCommentsSelectionSet = [
   'id',
   'content',
   'author.displayName',
+  'author.publicProfileId',
+  'author.profileImage.*',
   'createdAt',
-  'owner',
   'parentId',
   'parentType',
   'type'

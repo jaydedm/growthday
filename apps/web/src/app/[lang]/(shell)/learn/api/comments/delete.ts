@@ -138,10 +138,9 @@ export function useDeleteCommentMutation() {
 }
 
 export function useOnDeleteCommentSubscription(entityId: string) {
-  const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.useTracked.userId();
   const removeCommentFromStore = useRemoveCommentFromStore();
+  const userId = authStore.useTracked.userId();
 
   useEffect(() => {
     if (!graphqlClient || !entityId) return;
@@ -151,15 +150,14 @@ export function useOnDeleteCommentSubscription(entityId: string) {
       filter: {
         parentId: {
           eq: entityId
+        },
+        owner: {
+          ne: userId
         }
       }
     }).subscribe({
       next: (payload) => {
         const comment = payload as CommentSelectionSetResponse;
-        // if current user is author then cache is
-        // updated via useDeleteCommentMutation
-        if (!userId || comment.owner === userId) return;
-
         removeCommentFromStore({ comment });
       }
     });
@@ -167,5 +165,5 @@ export function useOnDeleteCommentSubscription(entityId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [entityId, graphqlClient, queryClient, removeCommentFromStore, userId]);
+  }, [entityId, graphqlClient, removeCommentFromStore, userId]);
 }

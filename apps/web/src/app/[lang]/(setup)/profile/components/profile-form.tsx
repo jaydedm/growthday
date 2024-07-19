@@ -22,7 +22,7 @@ import Stack from '@mui/material/Stack';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import * as yup from 'yup';
-import { useUpdateUserProfile } from '@/api/user-profile/update';
+import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
 
 type ProfileFormInput = {
   name: string;

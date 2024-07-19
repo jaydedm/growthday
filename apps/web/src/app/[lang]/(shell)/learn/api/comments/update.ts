@@ -122,10 +122,8 @@ export function useUpdateCommentMutation() {
  * @param entityId - The ID of the entity to subscribe to comments updates for.
  */
 export function useOnUpdateCommentSubscription(entityId: string) {
-  const queryClient = useQueryClient();
-  const userId = authStore.useTracked.userId();
   const updateCommentContentInStore = useUpdateCommentContentInStore();
-
+  const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
@@ -134,16 +132,13 @@ export function useOnUpdateCommentSubscription(entityId: string) {
       filter: {
         parentId: {
           eq: entityId
+        },
+        owner: {
+          ne: userId
         }
       }
     }).subscribe({
       next: (data) => {
-        // if current user is author then cache is
-        // updated via update mutation
-        if (data.owner === userId) {
-          return;
-        }
-
         // Update the comment content in the local store
         updateCommentContentInStore(data as CommentSelectionSetResponse);
       }
@@ -155,7 +150,6 @@ export function useOnUpdateCommentSubscription(entityId: string) {
   }, [
     entityId,
     graphqlClient.models.Comment,
-    queryClient,
     updateCommentContentInStore,
     userId
   ]);

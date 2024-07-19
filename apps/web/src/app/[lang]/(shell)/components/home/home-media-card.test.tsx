@@ -15,6 +15,12 @@ import {
   ListCommentByTypeQueryVariables
 } from '@/__generated__/API';
 import { MDXEditorProps } from '@mdxeditor/editor';
+import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
+
+jest.mock('@aws-amplify/storage', () => ({
+  getUrl: jest.fn()
+}));
 
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({
@@ -38,9 +44,6 @@ jest.mock('@/utils/amplify-utils-client', () => {
   const mockCommentCreateSubscribe = jest
     .fn()
     .mockReturnValue({ unsubscribe: mockCommentCreateUnsubscribe });
-  const mockCommentOnCreate = jest.fn().mockReturnValue({
-    subscribe: mockCommentCreateSubscribe
-  });
 
   const mockCommentDeleteUnsubscribe = jest.fn();
   const mockCommentDeleteSubscribe = jest
@@ -63,8 +66,13 @@ jest.mock('@/utils/amplify-utils-client', () => {
   const mockCommentLikeDelete = jest.fn();
   const mockCommentLikeUpdate = jest.fn();
 
+  const mockGraphql = jest.fn().mockReturnValue({
+    subscribe: mockCommentCreateSubscribe
+  });
+
   return {
     useGraphqlClient: () => ({
+      graphql: mockGraphql,
       models: {
         EntityLike: {
           listEntityLikeByEntityIdAndUserProfileId: mockListLikes,
@@ -75,7 +83,6 @@ jest.mock('@/utils/amplify-utils-client', () => {
           create: mockCommentCreate,
           delete: mockCommentDelete,
           update: mockCommentUpdate,
-          onCreate: mockCommentOnCreate,
           onDelete: mockCommentOnDelete,
           onUpdate: mockCommentOnUpdate,
           listCommentByType: mockListComments
@@ -328,6 +335,72 @@ describe('Home Media Card', () => {
   });
 
   describe('Comment', () => {
+    it('renders the correct avatar', async () => {
+      // Mock data
+      const entityId = 'test-entity-id';
+      const mockComment = {
+        id: 'new-avatar-comment-id',
+        entityId,
+        content: 'This is a test comment',
+        parentId: entityId,
+        likesCount: 0,
+        author: {
+          displayName: 'Test User',
+          profileImage: {
+            s3Key: 'test-image-key'
+          }
+        },
+        createdAt: new Date().toISOString(),
+        type: CommentType.COMMENT,
+        owner: authStore.get.userId()
+      };
+
+      const mockImageUrl = 'https://example.com/test-image.jpg';
+
+      const {
+        useGraphqlClient
+      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
+        '@/utils/amplify-utils-client'
+      );
+
+      const mockListComments = useGraphqlClient().models.Comment
+        .listCommentByType as jest.Mock;
+
+      mockListComments.mockImplementation(
+        (payload: ListCommentByTypeQueryVariables) => {
+          if (payload.type === CommentType.COMMENT) {
+            return {
+              data: [mockComment]
+            };
+          } else {
+            return { data: [] };
+          }
+        }
+      );
+
+      const { getUrl }: typeof import('@aws-amplify/storage') =
+        jest.requireMock('@aws-amplify/storage');
+
+      // Mock the getUrl function
+      (getUrl as jest.Mock).mockResolvedValue({ url: { href: mockImageUrl } });
+
+      await renderUI();
+
+      // Wait for the avatar image to be rendered
+      await waitFor(() => {
+        expect(
+          screen.getByRole('img', { name: 'Test User' })
+        ).toBeInTheDocument();
+      });
+
+      // Check if the avatar has the correct src
+      const avatarImage = screen.getByRole('img', { name: 'Test User' });
+      expect(avatarImage).toHaveAttribute('src', mockImageUrl);
+      expect(screen.getByText('Test User')).toBeVisible();
+
+      mockListComments.mockResolvedValue({ data: [] });
+    });
+
     it('should create comment', async () => {
       const {
         useGraphqlClient
@@ -385,6 +458,9 @@ describe('Home Media Card', () => {
       expect(mockCommentCreate).toHaveBeenCalledWith(
         expect.objectContaining({
           content: expect.stringMatching(mockComment.content)
+        }),
+        expect.objectContaining({
+          selectionSet: listCommentsSelectionSet
         })
       );
     });
@@ -411,9 +487,9 @@ describe('Home Media Card', () => {
         owner: 'other-user'
       };
 
-      const mockCommentSubscribe = useGraphqlClient().models.Comment.onCreate(
-        {} as any
-      ).subscribe as jest.Mock;
+      const mockCommentSubscribe = useGraphqlClient().graphql({
+        query: commentCreateSubscription
+      }).subscribe as jest.Mock;
 
       const mockSocialProof = useGraphqlClient().models.SocialProof
         .get as jest.Mock;
@@ -434,7 +510,7 @@ describe('Home Media Card', () => {
         ?.next as jest.Mock;
 
       act(() => {
-        nextSubscription?.(mockComment);
+        nextSubscription?.({ data: { onCreateComment: mockComment } });
       });
 
       expect(await screen.findByText(mockComment.content)).toBeInTheDocument();
@@ -882,6 +958,9 @@ describe('Home Media Card', () => {
         expect.objectContaining({
           content: expect.stringMatching(mockReply.content),
           parentId: expect.stringMatching(mockReply.parentId)
+        }),
+        expect.objectContaining({
+          selectionSet: listCommentsSelectionSet
         })
       );
     });
@@ -923,9 +1002,9 @@ describe('Home Media Card', () => {
         parentId: mockComment.id
       };
 
-      const mockCommentSubscribe = useGraphqlClient().models.Comment.onCreate(
-        {} as any
-      ).subscribe as jest.Mock;
+      const mockCommentSubscribe = useGraphqlClient().graphql({
+        query: commentCreateSubscription
+      }).subscribe as jest.Mock;
       // @ts-ignore
       const mockListComments = useGraphqlClient().models.Comment
         .listCommentByType as jest.Mock;
@@ -952,7 +1031,7 @@ describe('Home Media Card', () => {
         ?.next as jest.Mock;
 
       act(() => {
-        nextSubscription?.(mockReply);
+        nextSubscription?.({ data: { onCreateComment: mockReply } });
       });
 
       expect(await screen.findByText(mockReply.content)).toBeInTheDocument();

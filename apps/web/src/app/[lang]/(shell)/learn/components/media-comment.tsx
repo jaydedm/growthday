@@ -4,7 +4,6 @@ import { Markdown } from '@/components/markdown';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { ThumbUp, ThumbUpOutlined } from '@mui/icons-material';
-import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
@@ -21,6 +20,8 @@ import { MediaCommentReplies } from '@/app/[lang]/(shell)/learn/components/media
 import { useGetSocialProof } from '@/api/social-proof/read';
 import { CommentType } from '@/__generated__/API';
 import { useDeleteCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/delete';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read';
+import { MediaCommentAuthorAvatar } from '@/app/[lang]/(shell)/learn/components/media-comment-author-avatar';
 
 export type MediaCommentProps = {
   comment: CommentSelectionSetResponse;
@@ -28,8 +29,10 @@ export type MediaCommentProps = {
 
 export function MediaComment({ comment }: MediaCommentProps) {
   const userProfileId = authStore.useTracked.userId();
-  const muiTheme = useTheme();
-  const isOwner = !!userProfileId && userProfileId === comment.owner;
+  const { data: currentUserProfile } = useGetCurrentUserProfile();
+  const isOwner =
+    !!userProfileId &&
+    currentUserProfile?.publicProfileId === comment.author?.publicProfileId;
   const isLoggedIn = !!userProfileId;
   const [editMode, setEditMode] = useState(false);
   const [replyMode, setReplyMode] = useState(false);
@@ -103,24 +106,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
         }}
       >
         <Box>
-          <Box
-            sx={{
-              background: muiTheme.palette.secondary.light,
-              margin: '0 8px 0 4px',
-              padding: '8px',
-              borderRadius: '100%',
-              width: '35px',
-              height: '35px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              fontSize: '1rem',
-              fontWeight: '600',
-              color: muiTheme.palette.text.primary
-            }}
-          >
-            {comment.author?.displayName?.at(0)?.toUpperCase()}
-          </Box>
+          <MediaCommentAuthorAvatar comment={comment} />
         </Box>
         <Box>
           <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
