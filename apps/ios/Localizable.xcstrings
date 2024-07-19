@@ -521,6 +521,9 @@
         }
       }
     },
+    "100% private" : {
+
+    },
     "About" : {
       "localizations" : {
         "en-GB" : {
@@ -641,6 +644,9 @@
           }
         }
       }
+    },
+    "Activity" : {
+
     },
     "Add a comment..." : {
       "localizations" : {
@@ -1564,6 +1570,9 @@
           }
         }
       }
+    },
+    "Fill this space with your private observations." : {
+
     },
     "Filter" : {
       "localizations" : {
@@ -2690,6 +2699,9 @@
         }
       }
     },
+    "No Results" : {
+
+    },
     "No search results for %@" : {
       "localizations" : {
         "en-GB" : {
@@ -3170,6 +3182,9 @@
           }
         }
       }
+    },
+    "Ready to reflect?" : {
+
     },
     "Referral Program" : {
       "extractionState" : "manual",

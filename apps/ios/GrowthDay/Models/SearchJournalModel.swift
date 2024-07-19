@@ -1,0 +1,179 @@
+import SwiftUI
+import Amplify
+
+@Observable
+class SearchJournalModel {
+    var journals: [Journal] = []
+    var isLoading: Bool = false
+    var hasMoreData: Bool = true
+    var query: String = ""
+    var selectedJournalType: JournalType? = nil
+    var isLoadingMore: Bool = false
+    
+    private var currentFrom: Int = 0
+    private var pageSize: Int = 10
+    private var isFetching: Bool = false
+    
+    init() {
+        search()
+    }
+    
+    private func resetState() {
+        self.journals = []
+        self.currentFrom = 0
+        self.hasMoreData = true
+        self.isLoading = true
+    }
+    
+    func search() {
+        resetState()
+        loadMore()
+    }
+    
+    func loadMore() {
+        guard !isFetching && hasMoreData else { return }
+        isFetching = true
+        let journalTypes = selectedJournalType.map { [$0.rawValue] }
+        isLoadingMore = true
+        
+        Task {
+            let response = await GrowthDayAPI.query(request: .searchJournals(query: query, journalType: journalTypes, from: currentFrom, size: pageSize))
+            
+            await MainActor.run {
+                if let journals = response {
+                    self.journals.append(contentsOf: journals)
+                    self.hasMoreData = journals.count == self.pageSize
+                    self.currentFrom += journals.count
+                } else {
+                    self.hasMoreData = false
+                }
+                self.isLoading = false
+                self.isLoadingMore = false
+                self.isFetching = false
+            }
+        }
+    }
+    
+    func delete(journal: Journal) {
+        guard let index = journals.firstIndex(where: { $0.id == journal.id }) else {
+            print("Journal not found in list requested for deletion: \(journal.id)")
+            performDelete(journal)
+            return
+        }
+        
+        // Optimistically remove the journal from the list
+        let removedJournal = journals.remove(at: index)
+        performDelete(journal, index: index, removedJournal: removedJournal)
+    }
+    
+    private func performDelete(_ journal: Journal, index: Int? = nil, removedJournal: Journal? = nil) {
+        Task {
+            let response = await GrowthDayAPI.mutate(request: .delete(journal, authMode: .amazonCognitoUserPools))
+            await MainActor.run {
+                if let index = index, let removedJournal = removedJournal, response == nil {
+                    // Undo the optimistic update if the deletion fails
+                    self.journals.insert(removedJournal, at: index)
+                    print("Failed to delete journal: \(journal.id). Re-inserting into list.")
+                }
+            }
+        }
+    }
+    
+    func update(journal: Journal) {
+        guard let index = journals.firstIndex(where: { $0.id == journal.id }) else {
+            print("Journal not found in list requested for update: \(journal.id)")
+            performUpdate(journal)
+            return
+        }
+        
+        // Optimistically update the journal in the list
+        let originalJournal = journals[index]
+        journals[index] = journal
+        performUpdate(journal, index: index, originalJournal: originalJournal)
+    }
+    
+    private func performUpdate(_ journal: Journal, index: Int? = nil, originalJournal: Journal? = nil) {
+        Task {
+            let response = await GrowthDayAPI.mutate(request: .update(journal, authMode: .amazonCognitoUserPools))
+            guard let index, let originalJournal else { return }
+            
+            await MainActor.run {
+                if let response {
+                    self.journals[index] = response
+                } else {
+                    // Undo the optimistic update if the update fails
+                    self.journals[index] = originalJournal
+                }
+            }
+        }
+    }
+    
+    func create(journal: Journal) {
+        Task {
+            let response = await GrowthDayAPI.mutate(request: .create(journal, authMode: .amazonCognitoUserPools))
+            
+            await MainActor.run {
+                if let newJournal = response {
+                    self.journals.insert(newJournal, at: 0)
+                }
+            }
+        }
+    }
+}
+
+extension Journal: Identifiable, Hashable {
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+    
+    public static func == (lhs: Journal, rhs: Journal) -> Bool {
+        return lhs.id == rhs.id
+    }
+}
+
+
+extension JournalType: CaseIterable {
+    public static var allCases: [JournalType] {
+        return [
+            .morningMindset,
+            .eveningReview,
+            .growthPrompt,
+            .weeklyReview,
+            .monthlyReview,
+            .custom
+        ]
+    }
+    var displayName: String {
+        switch self {
+            case .morningMindset:
+                return "Morning Mindset"
+            case .eveningReview:
+                return "Evening Review"
+            case .growthPrompt:
+                return "Growth Prompt"
+            case .weeklyReview:
+                return "Weekly Review"
+            case .monthlyReview:
+                return "Monthly Review"
+            case .custom:
+                return "Custom"
+        }
+    }
+    
+    var iconName: String {
+        switch self {
+            case .morningMindset:
+                return "sun.horizon.fill"
+            case .eveningReview:
+                return "moon.stars"
+            case .growthPrompt:
+                return "leaf"
+            case .weeklyReview:
+                return "calendar"
+            case .monthlyReview:
+                return "pencil"
+            case .custom:
+                return "slider.horizontal.3"
+        }
+    }
+}
