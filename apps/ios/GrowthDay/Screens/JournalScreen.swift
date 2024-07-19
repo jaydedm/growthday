@@ -36,7 +36,7 @@ struct JournalTopBar: View {
         Spacer()
         ShareLink(item: URL(string: shareUrlString)!, preview: SharePreview("Journal", image: SwiftUI.Image("GrowthDayOrangLogo"))) {
             ShareIcon()
-                .stroke(.gray)
+                .stroke(.textSecondary)
                 .frame(width: 24, height: 24)
         }
         
