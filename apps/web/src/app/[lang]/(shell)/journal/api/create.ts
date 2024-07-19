@@ -1,5 +1,13 @@
 'use client';
 
+import {
+  GrowthCoinTransactionSource,
+  GrowthCoinTransactionSourceEvent
+} from '@/__generated__/API';
+import {
+  ShouldNotAddCoinsCallback,
+  useCreateGrowthCoinTransactionMutation
+} from '@/api/growth-coin-transactions/create';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useLingui } from '@lingui/react';
@@ -9,6 +17,7 @@ import {
   useMutation,
   useQueryClient
 } from '@tanstack/react-query';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
@@ -36,11 +45,25 @@ const addJournalToQueryData = (
   });
 };
 
+const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
+  mostRecentTransactionBySourceEvent
+}) => {
+  if (!mostRecentTransactionBySourceEvent) return false;
+
+  const mostRecentTransactionCreatedAt = dayjs(
+    mostRecentTransactionBySourceEvent.createdAt
+  );
+
+  return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
+};
+
 export function useCreateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
   const { i18n } = useLingui();
+  const { mutate: createGrowthCoinTransaction } =
+    useCreateGrowthCoinTransactionMutation();
 
   return useMutation({
     async mutationFn(
@@ -80,6 +103,13 @@ export function useCreateJournal() {
     },
     onSuccess: (newJournal, _, context) => {
       if (!newJournal) return;
+      createGrowthCoinTransaction({
+        shouldNotAddCoinsCallback,
+        coinsAdded: 1,
+        source: GrowthCoinTransactionSource.JOURNAL,
+        sourceEvent: GrowthCoinTransactionSourceEvent.JOURNAL_CREATED,
+        analyticsElementId: 'journal-create-button'
+      });
       addJournalToQueryData(
         queryClient,
         context.previousJournals,
