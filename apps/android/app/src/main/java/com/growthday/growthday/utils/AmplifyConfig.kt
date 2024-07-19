@@ -34,6 +34,12 @@ object AmplifyConfig {
                     val newRedirectSignOutUri = JSONArray()
                     newRedirectSignOutUri.put("growthday-elrond://sign-out")
                     oauthConfig.put("redirect_sign_out_uri", newRedirectSignOutUri)
+
+                    // removing MFA due to parse error in amplify library: AmplifyException{message=Could not decode AmplifyOutputs, cause=kotlinx.serialization.SerializationException: com.amplifyframework.core.configuration.AmplifyOutputsData.Auth.MfaConfiguration does not contain element with name ‘OFF’ at path $.auth.mfaConfiguration, recoverySuggestion=Ensure the AmplifyOutputs data is correct}
+                    if (authConfig.has("mfa_configuration")) {
+                        authConfig.remove("mfa_configuration")
+                        Log.i("AmplifyConfig", "'mfa_configuration' key removed from 'auth' configuration")
+                    }
                 } else {
                     Log.i("AmplifyConfig", "'oauth' key not found in 'auth' configuration")
                 }
