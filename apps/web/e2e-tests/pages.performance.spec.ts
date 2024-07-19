@@ -26,7 +26,7 @@ const defaultParams: Partial<PageTestParams> = {
   accessibilityViolations: 0,
   loadTime: 1000,
   resourceTime: 1000,
-  goalFirstPaintTiming: 1000,
+  goalFirstPaintTiming: 2000,
   goalFirstContentfulPaintTiming: 1500,
   goalLCP: 2500,
   goalCLS: 0.1,

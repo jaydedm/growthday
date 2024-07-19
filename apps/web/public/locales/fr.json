@@ -1,20 +1,4 @@
 {
-  "ChecklistItem-item": {
-    "completed": "Élément de la liste de contrôle terminé",
-    "placeholder": "Élément de la liste de contrôle"
-  },
-  "ChecklistItem": {
-    "completed": "",
-    "daily": "Répétez tous les jours",
-    "delete": "Supprimer",
-    "errors": {
-      "delete": "Erreur lors de la suppression de CheckListItem. Veuillez réessayer plus tard!",
-      "update": "Erreur lors de la mise à jour de CheckListItem. Veuillez réessayer plus tard!"
-    },
-    "save": "Enregistrer",
-    "single": "Ne se répète pas",
-    "weekly": "Répéter chaque semaine"
-  },
   "app-header": {
     "aria": {
       "color-mode-toggle": "Basculer en mode couleur",
@@ -68,20 +52,34 @@
     }
   },
   "checklist-item": {
+    "completed": "Élément de la check-list terminé",
+    "delete": "Supprimer",
     "errors": {
       "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard !",
       "delete": "Erreur lors de la suppression de l'élément de la liste Veuillez réessayer plus tard !",
       "list": "Erreur dans la liste des éléments de la liste de contrôle Veuillez réessayer plus tard !",
       "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard !"
+    },
+    "placeholder": "Élément de la liste",
+    "recurrence": {
+      "daily": "Répétez tous les jours",
+      "none": "Ne se répète pas",
+      "weekly": "Répéter chaque semaine"
     }
   },
+  "checklist-new-item": {
+    "save": "Enregistrer"
+  },
   "checklist": {
+    "add": "Ajouter un nouveau",
     "errors": {
       "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard !",
       "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard !",
+      "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard !",
       "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard !",
       "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard !"
-    }
+    },
+    "loading": "Liste de chargement..."
   },
   "checklists": {
     "meta": {

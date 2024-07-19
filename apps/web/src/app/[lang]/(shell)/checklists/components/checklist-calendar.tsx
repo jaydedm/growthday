@@ -2,7 +2,6 @@
 
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
-import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
 import PreviousIcon from '@mui/icons-material/NavigateBefore';
 import NextIcon from '@mui/icons-material/NavigateNext';
@@ -55,7 +54,6 @@ export function ChecklistCalendar() {
         >
           {calendarDates}
         </Box>
-        <Divider />
       </Box>
       <Tooltip title={i18n.t('checklist-calendar.aria.next-week')}>
         <PaperIconButton

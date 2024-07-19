@@ -97,6 +97,7 @@ export function useCreateChecklistItem() {
         // if a checklist already exists, update
         await updateChecklist({
           ...checklist,
+          owner: authStore.get.userId()!,
           items: [
             ...checklist.items,
             {

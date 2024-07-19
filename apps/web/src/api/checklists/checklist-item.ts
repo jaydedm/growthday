@@ -31,6 +31,7 @@ export const createChecklistItemAPI = (
     // fetch first time to check for next token
     const firstResponse =
       await graphqlClient.models.ChecklistItem.list(queryVariables);
+
     if (firstResponse.errors) throw firstResponse.errors;
 
     // if next token doesn't exist, or results are empty, return
@@ -53,6 +54,7 @@ export const createChecklistItemAPI = (
         nextToken
       });
       if (errors) throw errors;
+      if (!token) break;
       // merge results
       if (data) results = [...results, ...(data as unknown as ChecklistItem[])];
       nextToken = String(token) || null;

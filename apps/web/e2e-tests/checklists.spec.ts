@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures-auth';
+import { test, expect, wait } from './fixtures-auth';
 import dayjs from 'dayjs';
 
 test.describe('Checklists', () => {
@@ -124,6 +124,48 @@ test.describe('Checklists', () => {
           )
         ).toBeVisible();
       }
+    });
+  });
+
+  test('checklist', async ({ page }) => {
+    await test.step('should have three checklist item placeholders', async () => {
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('domcontentloaded');
+      await expect(page.getByPlaceholder('Task Item #1')).toBeVisible();
+      await expect(page.getByPlaceholder('Task Item #2')).toBeVisible();
+      await expect(page.getByPlaceholder('Task Item #3')).toBeVisible();
+    });
+
+    await test.step('should save new checklist item with mouse click', async () => {
+      await page.getByPlaceholder('Task Item #1').fill('Task A');
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expect(page.getByPlaceholder('Task Item #3')).not.toBeVisible();
+      await wait(2000);
+    });
+
+    await test.step('should check item as completed', async () => {
+      await page.getByLabel('Checklist item completed').check();
+      await expect(page.getByLabel('Checklist item completed')).toBeChecked();
+      await page.waitForEvent('response');
+    });
+
+    await test.step('should change item recurrence to daily', async () => {
+      await page.locator('#checklist-item-recurrence-menu-button').click();
+      await page.locator('#checklist-item-daily-recurrence-button').click();
+      await page.waitForEvent('response');
+    });
+
+    await test.step('should change item recurrence to weekly', async () => {
+      await page.locator('#checklist-item-recurrence-menu-button').click();
+      await page.locator('#checklist-item-weekly-recurrence-button').click();
+      await page.waitForEvent('response');
+    });
+
+    await test.step('should delete item', async () => {
+      await page.locator('#checklist-item-delete-menu-button').click();
+      await page.locator('#checklist-item-delete-button').click();
+      await expect(page.getByPlaceholder('Task Item #1')).toBeVisible();
     });
   });
 });

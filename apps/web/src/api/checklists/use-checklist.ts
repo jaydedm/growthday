@@ -37,6 +37,7 @@ export function useListAllChecklistsQueryKey() {
  */
 export function useCreateChecklist() {
   const queryKey = useListAllChecklistsQueryKey();
+  const getQueryKey = ['GetChecklist', { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }];
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
@@ -62,6 +63,10 @@ export function useCreateChecklist() {
           message: 'Error creating Checklist. Please try again later!'
         })
       );
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey: getQueryKey });
     }
   });
 }
@@ -88,6 +93,35 @@ export function useListAllChecklists() {
           i18n.t({
             id: 'checklist.errors.list',
             message: 'Error listing Checklists. Please try again later!'
+          })
+        );
+      }
+    }
+  });
+}
+
+/**
+ * A hook that returns a react query function for fetching a checklist by date.
+ */
+export function useGetChecklist(date: string) {
+  const queryKey = ['GetChecklist', { date }];
+  const graphqlClient = useGraphqlClient();
+  const checklistAPI = createChecklistAPI(graphqlClient);
+  const { i18n } = useLingui();
+
+  return useQuery({
+    queryKey,
+    queryFn: async () => {
+      try {
+        const result = await checklistAPI.get(date);
+        return result as Checklist || null;
+      } catch (e) {
+        console.log('Error fetching Checklist: ', e);
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'checklist.errors.get',
+            message: 'Error fetching Checklist. Please try again later!'
           })
         );
       }

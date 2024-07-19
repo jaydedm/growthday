@@ -1,0 +1,104 @@
+'use client';
+
+import { useState, ChangeEvent } from 'react';
+import { Trans } from '@lingui/macro';
+import { v4 } from 'uuid';
+import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
+import Stack from '@mui/material/Stack';
+import TextField, { TextFieldProps } from '@mui/material/TextField';
+import { authStore } from '@/stores/auth-store';
+import { calendarStore } from '@/stores/calendar-store';
+import { useCreateChecklistItem } from '@/api/checklists/use-checklist-item';
+import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
+
+type InputPropsType = TextFieldProps['InputProps'] & {
+  endAdornment?: React.ReactNode;
+};
+
+type ChecklistNewItemProps = {
+  order: number;
+};
+
+export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
+  const [title, setTitle] = useState<string>('');
+  const [checked, setChecked] = useState<boolean>(false);
+  const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
+  const selectedDate = calendarStore.use.selectedDate();
+
+  const handleCreate = async () => {
+    try {
+      analytics.track('Click', {
+        element_id: 'checklist-new-item-save-button',
+        type: 'BUTTON'
+      });
+      setTitle('');
+      setChecked(false);
+
+      const userId = authStore.get.userId();
+
+      if (userId) {
+        await createChecklistItem({
+          id: v4(),
+          owner: userId,
+          title,
+          date: selectedDate.format('YYYY-MM-DD'),
+          frequency: ItemFrequency.NONE,
+          weekday: DayOfWeek.NONE
+        });
+      }
+    } catch (e) {
+      console.log('update error: ', e);
+    }
+  };
+
+  const inputProps: InputPropsType = {
+    disableUnderline: true,
+    sx: { paddingTop: title.length > 0 ? '5px' : '9px' }
+  } as const;
+
+  // Add a save button as the end adornment if the title length is greater than 1
+  if (title.length > 0) {
+    inputProps.endAdornment = (
+      <Button
+        id="checklist-new-item-save-button"
+        variant="contained"
+        size="small"
+        onClick={handleCreate}
+      >
+        <Trans id="checklist-new-item.save">Save</Trans>
+      </Button>
+    );
+  }
+
+  return (
+    <Stack>
+      <Checkbox
+        id="checklist-new-item-completed-checkbox"
+        checked={checked}
+        onChange={(event: ChangeEvent<HTMLInputElement>) => {
+          analytics.track('Click', {
+            element_id: 'checklist-new-item-completed-checkbox',
+            type: 'CHECKBOX',
+            checked: event.target.checked
+          });
+          setChecked(event.target.checked);
+        }}
+        disabled
+      />
+      <TextField
+        placeholder={`Task Item #${order}`}
+        value={title}
+        autoComplete="off"
+        multiline
+        fullWidth
+        onChange={(event: ChangeEvent<HTMLInputElement>) => {
+          setTitle(event.target.value);
+        }}
+        variant="standard"
+        sx={{ display: 'flex' }}
+        InputProps={inputProps}
+      />
+    </Stack>
+  );
+}

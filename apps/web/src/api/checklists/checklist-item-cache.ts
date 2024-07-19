@@ -73,10 +73,12 @@ export const createChecklistItemCache = (
     });
     previousQueryData.forEach(([queryKey, previousData]) => {
       if (previousData) {
-        queryClient.setQueryData<ChecklistItem[]>(queryKey, () =>
-          produce(previousData, (draft) => {
-            draft.filter((writable) => writable.id !== id);
-          })
+        const updatedChecklistItems = previousData.filter(
+          (checklistItem) => checklistItem.id !== id
+        );
+        queryClient.setQueryData<ChecklistItem[]>(
+          queryKey,
+          updatedChecklistItems
         );
       }
     });

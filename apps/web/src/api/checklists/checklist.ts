@@ -62,6 +62,16 @@ export const createChecklistAPI = (
     return results;
   },
 
+  /* Get a checklist by date */
+  get: async (date: string) => {
+    const response = await graphqlClient.models.Checklist.get({
+      owner: authStore.get.userId()!,
+      date
+    });
+    if (response.errors) throw response.errors;
+    return response.data;
+  },
+
   /** Update an existing checklist. */
   update: async (checklist: Checklist) => {
     const { data, errors } =

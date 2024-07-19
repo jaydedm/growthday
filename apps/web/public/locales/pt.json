@@ -1,20 +1,4 @@
 {
-  "ChecklistItem-item": {
-    "completed": "Lista de verificaçãoItem item concluído",
-    "placeholder": "Item da Lista de Verificação"
-  },
-  "ChecklistItem": {
-    "completed": "",
-    "daily": "Repita diariamente",
-    "delete": "Excluir",
-    "errors": {
-      "delete": "Erro ao excluir o CheckListItem. Por favor, tente novamente mais tarde!",
-      "update": "Erro ao atualizar o CheckListItem. Por favor, tente novamente mais tarde!"
-    },
-    "save": "Salvar",
-    "single": "Não se repete",
-    "weekly": "Repita semanalmente"
-  },
   "app-header": {
     "aria": {
       "color-mode-toggle": "Alternar modo de cor",
@@ -68,20 +52,34 @@
     }
   },
   "checklist-item": {
+    "completed": "Item da lista de verificação concluído",
+    "delete": "Excluir",
     "errors": {
       "create": "Erro ao criar o item da lista de verificação. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao excluir o item da lista de verificação. Por favor, tente novamente mais tarde!",
       "list": "Erro ao listar itens da lista de verificação. Tente novamente mais tarde!",
       "update": "Erro ao atualizar o item da lista de verificação. Por favor, tente novamente mais tarde!"
+    },
+    "placeholder": "Item da lista de verificação",
+    "recurrence": {
+      "daily": "Repita diariamente",
+      "none": "Não se repete",
+      "weekly": "Repita semanalmente"
     }
   },
+  "checklist-new-item": {
+    "save": "Salvar"
+  },
   "checklist": {
+    "add": "Adicionar novo",
     "errors": {
       "create": "Erro ao criar a lista de verificação. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao excluir a Lista de Verificação. Por favor, tente novamente mais tarde!",
+      "get": "Erro ao obter a lista de verificação. Por favor, tente novamente mais tarde!",
       "list": "Erro ao listar listas de verificação. Por favor, tente novamente mais tarde!",
       "update": "Erro ao atualizar a lista de verificação. Por favor, tente novamente mais tarde!"
-    }
+    },
+    "loading": "Carregando lista de verificação..."
   },
   "checklists": {
     "meta": {
