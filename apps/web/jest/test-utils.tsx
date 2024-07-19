@@ -16,7 +16,7 @@ import { getQueryClient } from '@/utils/react-query-client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Amplify } from 'aws-amplify';
 import outputs from '@/__generated__/amplify_outputs.json';
-import AppSnackbar from '@/components/app-snackbar';
+import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 
 Amplify.configure(outputs, { ssr: true });
 
@@ -56,7 +56,7 @@ function render(
         <I18nProvider {...setupI18nProps}>
           <QueryClientProvider client={testQueryClient}>
             <CssVarsProvider theme={theme}>
-              <AppSnackbar />
+              <AppSnackbarProvider />
               {children}
             </CssVarsProvider>
           </QueryClientProvider>

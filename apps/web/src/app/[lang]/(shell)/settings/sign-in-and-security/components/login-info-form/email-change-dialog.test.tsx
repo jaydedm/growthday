@@ -9,7 +9,6 @@ import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import english from '~/locales/en.json';
 import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
-import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
 jest.mock('@aws-amplify/auth', () => ({
   updateUserAttributes: jest.fn(),
@@ -62,7 +61,6 @@ describe('EmailChangeDialog', () => {
   });
 
   afterEach(() => {
-    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     jest.clearAllMocks();
     testQueryClient.clear();
   });

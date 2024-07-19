@@ -4,6 +4,7 @@ import { PlayerProvider } from '@/components/player/components/player-provider';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
+import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
@@ -15,7 +16,6 @@ import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { createLocalizedTheme } from '@/utils/theme';
-import AppSnackbar from '@/components/app-snackbar';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
@@ -90,7 +90,7 @@ export function Providers({
               <WebVitals />
               {children}
               <PlayerProvider />
-              <AppSnackbar />
+              <AppSnackbarProvider />
               <FeedbackProvider />
             </CssVarsProvider>
           </QueryClientProvider>

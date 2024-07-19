@@ -15,7 +15,6 @@ import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
-import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
 jest.mock('next-auth/react');
 
@@ -67,7 +66,6 @@ describe('UserInfoForm', () => {
   });
 
   afterEach(() => {
-    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     testQueryClient.clear();
     jest.clearAllMocks();
   });

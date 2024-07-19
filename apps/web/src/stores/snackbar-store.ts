@@ -1,28 +1,14 @@
 'use client';
 
+import { enqueueSnackbar, VariantType, closeSnackbar } from 'notistack';
 import { ReactNode } from 'react';
 import { createStore } from 'zustand-x';
-
-export type SnackbarSeverity = 'error' | 'info' | 'success' | 'warning';
-
-export type SnackbarStore = {
-  isOpen: boolean;
-  severity: SnackbarSeverity;
-  message: ReactNode;
-};
 
 /**
  * Defines `snackbarStore` for managing snackbar notifications within the application.
  * This store is client-side only and utilizes `zustand-x` for state management. It manages
  * the visibility, severity, and message content of snackbars, providing a flexible way to
  * display notifications to the user.
- *
- * State:
- * - `isOpen`: A boolean indicating whether the snackbar is currently visible.
- * - `severity`: Categorizes the snackbar message as 'error', 'info', 'success', or 'warning',
- *   allowing for visual differentiation based on the type of notification.
- * - `message`: The content to be displayed in the snackbar. It can be a simple string or a
- *   more complex ReactNode, enabling the use of custom JSX elements within the message.
  *
  * Actions:
  * - `create`: Opens a snackbar with the specified severity and message. This action updates
@@ -48,28 +34,13 @@ export type SnackbarStore = {
 
 export let snackbarStoreTimeout: NodeJS.Timeout | undefined;
 
-export const snackbarStore = createStore('snackbar')<SnackbarStore>({
-  isOpen: false,
-  severity: 'info',
-  message: ''
-}).extendActions((set) => ({
-  create(severity: SnackbarSeverity, message: ReactNode) {
-    if (snackbarStoreTimeout) {
-      clearTimeout(snackbarStoreTimeout);
+export const snackbarStore = createStore('snackbar')<{}>({}).extendActions(
+  (set) => ({
+    create(variant: VariantType, message: ReactNode) {
+      enqueueSnackbar({ variant, message });
+    },
+    close() {
+      closeSnackbar();
     }
-    set.state((draft) => {
-      draft.severity = severity;
-      draft.message = message;
-      draft.isOpen = true;
-    });
-  },
-  close() {
-    set.isOpen(false);
-    snackbarStoreTimeout = setTimeout(() => {
-      set.state((draft) => {
-        draft.severity = 'info';
-        draft.message = '';
-      });
-    }, 300);
-  }
-}));
+  })
+);

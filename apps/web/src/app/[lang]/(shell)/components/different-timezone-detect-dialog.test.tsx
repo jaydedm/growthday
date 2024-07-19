@@ -14,7 +14,6 @@ import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
-import { snackbarStoreTimeout } from '@/stores/snackbar-store';
 
 jest.mock('@aws-amplify/auth', () => ({
   updateUserAttributes: jest.fn()
@@ -54,7 +53,6 @@ describe('DifferentTimezoneDetectDialog', () => {
   });
 
   afterEach(() => {
-    snackbarStoreTimeout && clearTimeout(snackbarStoreTimeout);
     localStorage.clear();
     testQueryClient.clear();
   });
