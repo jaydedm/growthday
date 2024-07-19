@@ -94,6 +94,7 @@ fun YouStack() {
             icon = R.drawable.notes,
             route = "detail_screen/Notes",
             screen = { NotesScreen() },
+            showTopBar = false,
             testTag = Identifiers.Screens.You.notesButton
         ),
         MenuItemData(
@@ -249,28 +250,32 @@ private fun BackNavBar(menuItems: List<MenuItemData>) {
     val currentRoute = navController.currentDestination?.route
     val title = menuItems.find { it.route == currentRoute }?.title ?: ""
     val canPop = backStackEntry != null && navController.previousBackStackEntry != null
-    AnimatedVisibility(
-        visible = canPop,
-        enter = fadeIn(),
-        exit = fadeOut()
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically
+    val showTopBar = menuItems.find { it.route == currentRoute }?.showTopBar ?: true
+
+    if (showTopBar) {
+        AnimatedVisibility(
+            visible = canPop,
+            enter = fadeIn(),
+            exit = fadeOut()
         ) {
-            IconButton(
-                onClick = {
-                    navController.popBackStack()
-                }
+            Row(
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.back_nav_content_desc)
+                IconButton(
+                    onClick = {
+                        navController.popBackStack()
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back_nav_content_desc)
+                    )
+                }
+                Text(
+                    text = title,
+                    style = typography(textVariant = TextVariant.Heading3)
                 )
             }
-            Text(
-                text = title,
-                style = typography(textVariant = TextVariant.Heading3)
-            )
         }
     }
 }
@@ -336,7 +341,8 @@ data class MenuItemData(
     val icon: Int,
     val route: String,
     val screen: @Composable () -> Unit,
-    val onClick: (() -> Unit)? = null
+    val onClick: (() -> Unit)? = null,
+    val showTopBar: Boolean? = true
 )
 
 val LocalYouScreenNavController = compositionLocalOf<NavHostController> {

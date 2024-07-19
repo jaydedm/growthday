@@ -57,7 +57,7 @@ class NoteViewModel : ViewModel() {
             if (_note.value != null) {
                 // If the note exists and content has changed, update it
                 if (oldContent != trimmedContent) {
-                    performSaveNote(
+                    updateNote(
                         _note.value,
                         trimmedContent,
                         entityId,
@@ -67,8 +67,7 @@ class NoteViewModel : ViewModel() {
             } else {
                 // If the note does not exist and content is not empty, create it
                 if (trimmedContent.isNotEmpty()) {
-                    performSaveNote(
-                        _note.value,
+                    createNewNote(
                         trimmedContent,
                         entityId,
                         entityType
@@ -78,8 +77,29 @@ class NoteViewModel : ViewModel() {
         }
     }
 
-    // Suspend function to perform the actual save operation
-    private suspend fun performSaveNote(
+    // Suspend function to create a new note
+    private suspend fun createNewNote(
+        noteContent: String,
+        entityId: String,
+        entityType: EntityType
+    ) {
+        _isSaving.value = true
+        val newNote = Note.Builder()
+            .content(noteContent.trim())
+            .pinned(false)
+            .entityType(entityType)
+            .entityId(entityId)
+            .entityPosition(0)
+            .build()
+
+        val createdNote = GrowthDayAPI.mutate(ModelMutation.create(newNote))
+        // Update the _note state with the created note
+        _note.value = createdNote
+        _isSaving.value = false
+    }
+
+
+    private suspend fun updateNote(
         note: Note?,
         noteContent: String,
         entityId: String,
@@ -91,19 +111,6 @@ class NoteViewModel : ViewModel() {
                 // Update existing note
                 val noteToSave = note.copyOfBuilder().content(noteContent).build()
                 val req = (ModelMutation.update(noteToSave) as AppSyncGraphQLRequest).newBuilder()
-                    .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-                    .build<Note>()
-                GrowthDayAPI.mutate(req)
-            } else {
-                // Create new note
-                val newNote = Note.Builder()
-                newNote.entityType(entityType)
-                newNote.content(noteContent.trim())
-                newNote.entityId(entityId)
-                newNote.entityPosition(0)
-                newNote.pinned(false)
-
-                val req = (ModelMutation.create(newNote.build()) as AppSyncGraphQLRequest).newBuilder()
                     .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
                     .build<Note>()
                 GrowthDayAPI.mutate(req)

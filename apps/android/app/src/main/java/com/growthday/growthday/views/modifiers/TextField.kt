@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.growthday.growthday.R
 import com.growthday.growthday.utils.Identifiers
 
+
 @Composable
 fun TextField(
     modifier: Modifier,
@@ -41,6 +43,8 @@ fun TextField(
     supportingText: @Composable () -> Unit = {},
     value: String,
     onValueChange: (String) -> Unit,
+    keyboardOptions: KeyboardOptions? = null,
+    keyboardActions: KeyboardActions? = null,
     label: @Composable () -> Unit,
 ) {
     val style = when (type) {
@@ -52,12 +56,13 @@ fun TextField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
+        keyboardActions = keyboardActions ?: KeyboardActions.Default,
+        keyboardOptions = keyboardOptions ?: style.keyboardOptions,
         visualTransformation = style.visualTransformation,
         modifier = modifier,
         shape = style.shape,
         singleLine = style.singleLine,
         colors = style.colors,
-        keyboardOptions = style.keyboardOptions,
         label = label,
         supportingText = supportingText,
         isError = isError,

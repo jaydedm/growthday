@@ -1,9 +1,7 @@
 package com.growthday.growthday.models
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
@@ -39,7 +37,7 @@ class EntityLikesViewModel: ViewModel() {
 
     suspend fun createEntityLike(socialProof: SocialProof) {
         val userId = AuthSessionModel.getUser().userId
-        val userProfile = UserProfile.builder().owner(userId).displayName("").build()
+        val userProfile = UserProfile.builder().owner(userId).publicProfileId(userId).displayName("").build()
         val entityLike = EntityLike.builder().userProfile(userProfile).socialProof(socialProof).build()
         val request = (ModelMutation.create(entityLike) as AppSyncGraphQLRequest).newBuilder()
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)

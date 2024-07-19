@@ -83,6 +83,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("io.coil-kt:coil-compose:2.6.0")
     implementation ("com.github.jeziellago:compose-markdown:0.5.1")
+    implementation ("com.google.accompanist:accompanist-swiperefresh:0.24.13-rc")
+
 
     // Amplify deps
     implementation("com.amplifyframework:aws-api:2.20.0")
@@ -109,8 +111,11 @@ dependencies {
     implementation("com.rudderstack.android.sdk:core:1.23.3")
     implementation("com.github.statsig-io:android-sdk:4.33.0")
     implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
 
-    // Unit test deps
+
+
+  // Unit test deps
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
