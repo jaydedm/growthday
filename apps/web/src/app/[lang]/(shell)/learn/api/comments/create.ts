@@ -10,7 +10,7 @@ import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
-  listCommentsSelectionSet,
+  listCommentsSelectionSet
 } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { useCallback, useEffect } from 'react';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
@@ -56,7 +56,7 @@ function useAddCommentToStore() {
       );
 
       updateSocialProof(parentId, (old) => ({
-        commentsCount: (old?.commentsCount ?? 0) + 1,
+        commentsCount: (old?.commentsCount ?? 0) + 1
       }));
     },
     [queryClient, updateSocialProof]
@@ -87,13 +87,13 @@ export function useCreateCommentMutation(
         {
           ...variables,
           owner: userId,
-          createdAt: dayjs().toISOString(),
+          createdAt: dayjs().toISOString()
         },
         {
           // Documented by amplify but not typed
           // https://docs.amplify.aws/react/build-a-backend/data/query-data/#fetch-only-the-data-you-need-with-custom-selection-set
           // @ts-ignore
-          selectionSet: listCommentsSelectionSet,
+          selectionSet: listCommentsSelectionSet
         }
       );
       if (response.errors?.length) {
@@ -108,7 +108,7 @@ export function useCreateCommentMutation(
       // Update the store with the new comment data if the mutation succeeds
       addCommentToStore(data);
       options.onSuccess?.();
-    },
+    }
   });
 }
 
@@ -132,20 +132,20 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
         variables: {
           filter: {
             parentId: {
-              eq: entityId,
+              eq: entityId
             },
             owner: {
-              ne: userId,
-            },
-          },
-        },
+              ne: userId
+            }
+          }
+        }
       })
       .subscribe({
         next: async ({ data }) => {
           const comment = data.onCreateComment as CommentSelectionSetResponse;
           // Add the new comment to the store
           addCommentToStore(comment);
-        },
+        }
       });
 
     return () => {
