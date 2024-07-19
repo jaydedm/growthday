@@ -1,11 +1,13 @@
 import { a } from '@aws-amplify/backend';
 
 export const growthCoinTransactionSchema = {
-  GrowthCoinTransactionSource: a.enum(['LIFESCORE', 'JOURNAL']),
+  GrowthCoinTransactionSource: a.enum(['LIFESCORE', 'JOURNAL', 'FEEDBACK']),
   GrowthCoinTransactionSourceEvent: a.enum([
     'DAILY_LIFESCORE_ASSESSMENT_COMPLETED',
     'WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED',
-    'JOURNAL_CREATED'
+    'JOURNAL_CREATED',
+    'ISSUE_REPORTED',
+    'FEEDBACK_REPORTED'
   ]),
   GrowthCoinTransaction: a
     .model({
