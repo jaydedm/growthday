@@ -43,7 +43,6 @@
     "pluralize": "^8.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "turndown": "^7.2.0",
     "uuid": "^10.0.0"
   },
   "devDependencies": {
@@ -56,7 +55,6 @@
     "@types/pluralize": "^0.0.33",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18",
-    "@types/turndown": "^5.0.4",
     "@types/uuid": "^9.0.8",
     "aws-cdk": "^2.149.0",
     "aws-cdk-lib": "^2.149.0",
@@ -71,8 +69,5 @@
   },
   "optionalDependencies": {
     "@parcel/watcher-linux-x64-glibc": "^2.4.1"
-  },
-  "overrides": {
-    "domino": "angular/domino#8f228f8862540c6ccd14f76b5a1d9bb5458618af"
   }
 }

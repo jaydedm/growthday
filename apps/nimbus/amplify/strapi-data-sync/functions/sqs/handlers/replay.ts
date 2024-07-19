@@ -1,5 +1,6 @@
+import dayjs from 'dayjs';
 import { CreateEntityInput } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
@@ -119,10 +120,12 @@ export class ReplayHandler extends SyncHandler {
       slugId: this.getSlugId(entry),
       title: entry.name,
       order: entry.order || 0,
-      description: toMarkdown(entry.description),
+      description: toHTML(entry.description),
       entityType: 'REPLAY',
       liveState: 'ON_DEMAND',
-      publishAt: entry.publishedAt?.slice(0, 10),
+      publishAt: entry.publishedAt
+        ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
+        : null,
       visibility: entry.retired
         ? 'PRIVATE'
         : entry.unlisted

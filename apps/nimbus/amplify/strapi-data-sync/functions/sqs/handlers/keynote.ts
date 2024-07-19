@@ -1,5 +1,5 @@
 import { CreateEntityInput, EntityLiveState, EntityVisibility } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
@@ -141,7 +141,7 @@ export class KeynoteHandler extends SyncHandler {
       slugId: this.getSlugId(entry),
       entityType: 'EVENT',
       title: entry.title,
-      description: toMarkdown(entry.agenda),
+      description: toHTML(entry.agenda),
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,

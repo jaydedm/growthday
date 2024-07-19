@@ -1,5 +1,6 @@
+import dayjs from 'dayjs';
 import { CreateEntityInput } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
@@ -100,11 +101,13 @@ export class CourseHandler extends SyncHandler {
       slugId: this.getSlugId(entry),
       title: entry.title,
       order: entry.order || 0,
-      description: toMarkdown(entry.description),
+      description: toHTML(entry.description),
       entityType: 'COURSE',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
-      publishAt: entry.publishedAt?.slice(0, 10),
+      publishAt: entry.publishedAt
+        ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
+        : null,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

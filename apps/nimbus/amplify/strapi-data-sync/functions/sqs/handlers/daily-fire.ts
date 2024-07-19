@@ -1,7 +1,7 @@
 import path from 'path';
 import { v5 as uuidV5 } from 'uuid';
 import { CreateEntityInput } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
@@ -62,7 +62,7 @@ export class DailyFireHandler extends SyncHandler {
       slugId: this.getSlugId(entry),
       title: entry.title,
       order: entry.order || 0,
-      description: toMarkdown(entry.subTitle),
+      description: toHTML(entry.subTitle),
       entityType: 'DAILYFIRE',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',

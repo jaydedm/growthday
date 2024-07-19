@@ -1,6 +1,6 @@
 import { v5 as uuidV5 } from 'uuid';
 import { CreateEntityInput } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { toShareContent } from '../custom-types/share-content';
 import { toEntityImage } from '../custom-types/entity-image';
@@ -52,7 +52,7 @@ export class FeaturedVideoHandler extends SyncHandler {
       entityType: 'FEATURED_VIDEO',
       title: entry.title,
       order: entry.order || 0,
-      description: toMarkdown(entry.description),
+      description: toHTML(entry.description),
       publishAt: entry.publish_at,
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',

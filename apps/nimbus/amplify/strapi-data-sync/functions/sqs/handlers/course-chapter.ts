@@ -1,6 +1,7 @@
+import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
 import { CreateEntityInput } from '../types';
-import { toMarkdown } from '../../../../utils/markdown';
+import { toHTML } from '../../../../utils/html';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { SyncHandler } from '../sync-handler';
 import { CourseChapterRelationshipsHandler } from './course-chapter-relations';
@@ -44,11 +45,13 @@ export class CourseChapterHandler extends SyncHandler {
       rootSlugId: entry.rootSlugId,
       title: entry.name,
       order: entry.order || 0,
-      description: toMarkdown(entry.description),
+      description: toHTML(entry.description),
       entityType: 'COURSE_CHAPTER',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
-      publishAt: entry.publishedAt?.slice(0, 10)
+      publishAt: entry.publishedAt
+        ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
+        : null
     };
   }
 }
