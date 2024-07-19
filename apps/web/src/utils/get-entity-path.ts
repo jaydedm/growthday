@@ -7,14 +7,12 @@ import {
 } from '@/api/entities/types';
 import urlJoin from 'proper-url-join';
 
-const routeMap: Record<EntityType, string> = {
-  [EntityType.COURSE]: 'courses',
-  [EntityType.COURSE_LESSON]: 'courses',
-  [EntityType.COURSE_CHAPTER]: 'courses',
-  [EntityType.DAILYFIRE]: '', // TODO: daily fire history, share link
-  [EntityType.FEATURED_VIDEO]: '', // TODO: featured video history, share link
-  [EntityType.REPLAY]: 'replays',
-  [EntityType.EVENT]: 'event'
+const routeMap: Partial<Record<EntityType, string[]>> = {
+  [EntityType.COURSE]: ['learn', 'courses'],
+  [EntityType.COURSE_LESSON]: ['learn', 'courses'],
+  [EntityType.COURSE_CHAPTER]: ['learn', 'courses'],
+  [EntityType.REPLAY]: ['learn', 'replays'],
+  [EntityType.EVENT]: ['learn', 'events']
 };
 
 export function getEntityPath(
