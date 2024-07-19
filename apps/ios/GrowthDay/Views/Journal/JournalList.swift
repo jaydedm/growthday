@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct JournalList: View {
-    @EnvironmentObject var viewModel: SearchJournalModel
-    
+    @Environment(SearchJournalModel.self) var viewModel
+
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
@@ -76,8 +76,8 @@ struct JournalList: View {
 
 
 struct JournalEmptyState: View {
-    @EnvironmentObject var viewModel: SearchJournalModel
-    
+    @Environment(SearchJournalModel.self) var viewModel
+
     private var isInitialEmptyState: Bool {
         return viewModel.query == "" &&
         viewModel.selectedJournalType == nil

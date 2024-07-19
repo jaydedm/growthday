@@ -16,7 +16,7 @@ struct JournalScreen: View {
             viewModel.search()
         }
         .background(.neutral50)
-        .environmentObject(viewModel)
+        .environment(viewModel)
         .sheet(isPresented: $isPrivacyModalPresented) {
             JournalPrivacyModal().presentationDetents([.medium])
                 .presentationDragIndicator(.visible)

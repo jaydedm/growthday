@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct JournalSearchBar: View {
-    @EnvironmentObject var viewModel: SearchJournalModel
+    @Environment(SearchJournalModel.self) var viewModel
     @FocusState private var fieldIsFocused: Bool
     
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         HStack {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(.gray)
