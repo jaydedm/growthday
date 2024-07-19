@@ -65,6 +65,7 @@ export type EntityImageType = NonNullable<
 >['imageType'];
 export type EntityType = Schema['Entity']['type']['entityType'];
 export type EntityVisibility = Schema['Entity']['type']['visibility'];
+export type EntityLiveState = Schema['Entity']['type']['liveState'];
 export type CreateAssetInput = NonNullable<
   Parameters<typeof client.models.Asset.create>[0]
 >;
