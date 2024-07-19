@@ -97,7 +97,7 @@ export function DifferentTimezoneDetectDialog() {
         <Box display={'flex'} justifyContent={'center'} my={2}>
           <GrowthDayIconOnlyLogo />
         </Box>
-        <Typography variant="h6" align={'center'}>
+        <Typography variant="h6" align={'center'} component={'p'}>
           <Trans id={'different-timezone-detect-modal.title'}>
             Hi {user?.name}, We detected a different Timezone
           </Trans>

@@ -5,7 +5,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import { UserInfoForm } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/user-info-form';
-import { authStore } from '@/stores/auth-store';
 import { LoginInfoForm } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form';
 
 /**

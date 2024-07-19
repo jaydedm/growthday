@@ -8,7 +8,6 @@ import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
 import { configureAmplifyClient } from '@/utils/amplify-utils-client';
-import { InitializeDayjs } from '@/utils/initialize-dayjs';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getInitColorSchemeScript } from '@mui/material/styles';
 import { Session } from 'next-auth';
@@ -22,6 +21,8 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
 import { WebVitals } from '@/components/web-vitals';
 import '@/utils/initialize-dayjs';
+import { DayjsUpdater } from '@/components/dayjs-updater';
+import { InitializeDayjs } from '@/utils/initialize-dayjs';
 
 const FeedbackProvider = dynamic(() =>
   import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider)
@@ -80,6 +81,7 @@ export function Providers({
       <InitializeDataDog />
       <InitializeRudderstack />
       <InitializeDayjs lang={lang} />
+      <DayjsUpdater />
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>
