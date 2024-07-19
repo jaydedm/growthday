@@ -2,6 +2,7 @@
 <resources>
   <string name="home_label">Accueil</string>
   <string name="search_label">Recherche</string>
+  <string name="lifescores_daily_habits">Habitudes quotidiennes</string>
   <string name="menu_label">Menu</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Scores de vie</string>
@@ -74,4 +75,10 @@
   <string name="daily_fire_share_title">Écoutez l\'audio de coaching de la vie quotidienne de Brendon Burchard !</string>
   <string name="notes_placeholder">Commencer à prendre des notes</string>
     <string name="featured_video_thumbnail_image">Image miniature vidéo en vedette</string>
+    <string name="lifescores_share_title">Des outils puissants pour mesurer vos habitudes, votre humeur et votre productivité</string>
+  <string name="lifescores_take_assessment_button_text">Proposer une évaluation</string>
+  <string name="lifescores_whole_life">Toute la vie</string>
+  <string name="lifescores_daily_past_30_days">30 DERNIERS JOURS</string>
+  <string name="lifescore_plural_score">SCORES</string>
+  <string name="lifescore_singular_score">SCORE</string>
 </resources>

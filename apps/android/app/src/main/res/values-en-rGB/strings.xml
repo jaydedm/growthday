@@ -2,6 +2,7 @@
 <resources>
   <string name="home_label">Home</string>
   <string name="search_label">Search</string>
+  <string name="lifescores_daily_habits">Daily Habits</string>
   <string name="menu_label">Menu</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Life Scores</string>
@@ -74,4 +75,10 @@
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="notes_placeholder">Start taking notes</string>
     <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
+    <string name="lifescores_share_title">Powerful Tools to Measure Your Habits, Mood, and Productivity</string>
+  <string name="lifescores_take_assessment_button_text">Take Assessment</string>
+  <string name="lifescores_whole_life">Whole Life</string>
+  <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>
+  <string name="lifescore_plural_score">SCORES</string>
+  <string name="lifescore_singular_score">SCORE</string>
 </resources>

@@ -105,7 +105,7 @@ fun YouStack() {
             testTag = Identifiers.Screens.You.checklistsButton
         ),
         MenuItemData(
-            title = stringResource(R.string.life_scores),
+            title = stringResource(R.string.life_scores_label),
             icon = R.drawable.lifescore,
             route = "detail_screen/LifeScores",
             screen = { LifeScoreScreen() },
@@ -176,8 +176,12 @@ fun YouStack() {
     CompositionLocalProvider(LocalYouScreenNavController provides navController) {
         Scaffold(
             topBar = { BackNavBar(menuItems + accountMenuItems) },
-        ) {
-            NavHost(navController = navController, startDestination = "you_screen") {
+        ) { paddingValues ->
+            NavHost(
+                navController = navController,
+                startDestination = "you_screen",
+                modifier = Modifier.padding(paddingValues)
+            ) {
                 composable("you_screen") {
                     Column(
                         modifier = Modifier

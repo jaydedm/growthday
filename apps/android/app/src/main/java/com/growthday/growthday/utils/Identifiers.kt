@@ -106,6 +106,11 @@ object Identifiers {
             const val title = "Password Change Complete"
             const val continueToAppButton = "continue-to-app-button"
         }
+
+        object Lifescores {
+            const val title = "Lifescores"
+            const val shareButton = "lifescores-share-button"
+        }
     }
 }
 

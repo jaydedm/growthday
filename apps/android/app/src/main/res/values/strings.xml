@@ -91,7 +91,6 @@
   <string name="my_profile">My Profile</string>
   <string name="notes">Notes</string>
   <string name="checklists">Checklists</string>
-  <string name="life_scores">Life Scores</string>
   <string name="give_a_gift">Give a Gift</string>
   <string name="referral_program">Referral Program</string>
   <string name="billing_membership">Billing &amp; Membership</string>
@@ -104,6 +103,12 @@
   <string name="delete_note">Delete note?</string>
   <string name="delete">Delete</string>
   <string name="cancel">Cancel</string>
-
-
+  <string name="lifescores_share_title">Powerful Tools to Measure Your Habits, Mood, and Productivity</string>
+  <string name="lifescores_share_url" translatable="false">https://app.growthday.com/life-scores</string>
+  <string name="lifescores_take_assessment_button_text">Take Assessment</string>
+  <string name="lifescores_daily_habits">Daily Habits</string>
+  <string name="lifescores_whole_life">Whole Life</string>
+  <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>
+  <string name="lifescore_plural_score">SCORES</string>
+  <string name="lifescore_singular_score">SCORE</string>
 </resources>

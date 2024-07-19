@@ -2,7 +2,8 @@
 <resources>
   <string name="home_label">Inicio</string>
   <string name="search_label">Buscar</string>
-  <string name="menu_label">Menú</string>
+    <string name="lifescores_daily_habits">Hábitos diarios</string>
+    <string name="menu_label">Menú</string>
   <string name="journal_label">Diario</string>
   <string name="life_scores_label">Puntuaciones de Vida</string>
   <string name="plans_label">Planes</string>
@@ -74,4 +75,10 @@
   <string name="daily_fire_share_title">¡Escuche el audio de entrenamiento de la vida diaria de Brendon Burchard!</string>
   <string name="notes_placeholder">¡Empieza a tomar notas</string>
     <string name="featured_video_thumbnail_image">Imagen en miniatura del vídeo destacado</string>
+  <string name="lifescores_share_title">Herramientas poderosas para medir sus hábitos, estado de ánimo y productividad</string>
+  <string name="lifescores_take_assessment_button_text">Realice una evaluación</string>
+  <string name="lifescores_whole_life">Toda la vida</string>
+  <string name="lifescores_daily_past_30_days">ÚLTIMOS 30 DÍAS</string>
+  <string name="lifescore_plural_score">PUNTAJES</string>
+  <string name="lifescore_singular_score">PUNTUACIÓN</string>
 </resources>
