@@ -60,6 +60,9 @@ export const auth = defineAuth({
       scopes: ['EMAIL', 'PHONE', 'PROFILE', 'COGNITO_ADMIN', 'OPENID']
     }
   },
+  multifactor: {
+    mode: 'OFF'
+  },
   userAttributes: {
     address: {
       mutable: true,
