@@ -10,6 +10,7 @@ struct JournalScreen: View {
         VStack {
             JournalTopBar(showPrivacyModal: $isPrivacyModalPresented)
             ScrollView {
+                JournalCreate()
                 JournalList()
             }
         }.refreshable {

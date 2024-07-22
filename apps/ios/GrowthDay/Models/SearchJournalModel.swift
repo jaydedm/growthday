@@ -132,7 +132,8 @@ extension Journal: Identifiable, Hashable {
 }
 
 
-extension JournalType: CaseIterable {
+extension JournalType: CaseIterable, FilterItem {
+
     public static var allCases: [JournalType] {
         return [
             .morningMindset,
@@ -143,7 +144,7 @@ extension JournalType: CaseIterable {
             .custom
         ]
     }
-    var displayName: String {
+    var text: String {
         switch self {
             case .morningMindset:
                 return "Morning Mindset"
@@ -160,7 +161,7 @@ extension JournalType: CaseIterable {
         }
     }
     
-    var iconName: String {
+    var iconName: String? {
         switch self {
             case .morningMindset:
                 return "sun.horizon.fill"

@@ -7,7 +7,7 @@ struct JournalTypeChip: View {
     var body: some View {
         HStack {
             JournalTypeIcon(journalType: journalType)
-            Text(journalType.displayName)
+            Text(journalType.text)
                 .typography(.body)
         }
         .padding(.horizontal, 8)
@@ -19,10 +19,11 @@ struct JournalTypeChip: View {
 
 struct JournalTypeIcon: View {
     let journalType: JournalType
-
+    
     var body: some View {
-        Image(systemName: journalType.iconName)
-            .resizable()
-            .frame(width: 20, height: 20)
+        if let iconName = journalType.iconName{
+            Image(systemName: iconName)
+                .resizable()
+            .frame(width: 20, height: 20)}
     }
 }

@@ -23,12 +23,12 @@ struct JournalList: View {
                             viewModel.selectedJournalType = type
                             viewModel.search()  // Reset and fetch specific journal type
                         }) {
-                            Text(type.displayName)
+                            Text(type.text)
                         }
                     }
                 } label: {
                     HStack {
-                        Text(viewModel.selectedJournalType?.displayName ?? "All")
+                        Text(viewModel.selectedJournalType?.text ?? "All")
                             .foregroundColor(.black)
                         Image(systemName: "chevron.down").foregroundStyle(Color.primary)
                     }
