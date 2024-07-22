@@ -132,108 +132,51 @@
     }
   },
   "editor": {
-    "admonitions": {
-      "caution": "Attention",
-      "changeType": "Sélectionnez le type d'avertissement",
-      "danger": "Danger",
-      "info": "Infos",
-      "note": "Remarque",
-      "placeholder": "Type d'avertissement",
-      "tip": "Astuce"
+    "linkBubbleMenu": {
+      "editLinkAdd": "Ajouter un nouveau lien",
+      "editLinkCancelButton": "Annuler",
+      "editLinkEdit": "Mettre à jour ce lien",
+      "editLinkHrefInput": "URL",
+      "editLinkSaveButton": "Enregistrer",
+      "editLinkTextInput": "Contenu textuel",
+      "viewLinkEditButton": "Modifier le lien",
+      "viewLinkRemoveButton": "Supprimer le lien"
     },
-    "codeBlock": {
-      "language": "Langage des blocs de code",
-      "selectLanguage": "Sélectionnez la langue du bloc de code"
+    "menuButtonBold": {
+      "tooltipLabel": "AUDACIEUX"
     },
-    "contentArea": {
-      "editableMarkdown": "markdown modifiable"
+    "menuButtonBulletedList": {
+      "tooltipLabel": "Liste à puces"
     },
-    "createLink": {
-      "cancelTooltip": "Annuler le changement",
-      "saveTooltip": "Définir l'URL",
-      "title": "Titre",
-      "url": "URL",
-      "urlPlaceholder": "Sélectionnez ou collez une URL"
+    "menuButtonEditLink": {
+      "tooltipLabel": "Lien"
     },
-    "dialogControls": {
-      "cancel": "Annuler",
-      "save": "Enregistrer"
+    "menuButtonHorizontalRule": {
+      "tooltipLabel": "Ligne horizontale"
     },
-    "frontmatterEditor": {
-      "addEntry": "Ajouter une entrée",
-      "key": "Clé",
-      "title": "Modifier la page d'accueil du document",
-      "value": "Valeur"
+    "menuButtonItalic": {
+      "tooltipLabel": "Italique"
     },
-    "imageEditor": {
-      "editImage": "Modifier l'image"
+    "menuButtonOrderedList": {
+      "tooltipLabel": "Liste ordonnée"
     },
-    "linkPreview": {
-      "copied": "Copié!",
-      "copyToClipboard": "Copier dans le presse-papiers",
-      "edit": "Modifier l'URL du lien",
-      "open": "Ouvrir {url} dans une nouvelle fenêtre",
-      "remove": "Supprimer le lien"
+    "menuButtonRemoveFormatting": {
+      "tooltipLabel": "Supprimer le formatage"
     },
-    "table": {
-      "alignCenter": "Aligner le centre",
-      "alignLeft": "Aligner à gauche",
-      "alignRight": "Aligner à droite",
-      "columnMenu": "Menu de colonne",
-      "deleteColumn": "Supprimer cette colonne",
-      "deleteRow": "Supprimer cette ligne",
-      "deleteTable": "Supprimer le tableau",
-      "insertColumnLeft": "Insérez une colonne à gauche de celle-ci",
-      "insertColumnRight": "Insérer une colonne à droite de celle-ci",
-      "insertRowAbove": "Insérez une ligne au-dessus de celle-ci",
-      "insertRowBelow": "Insérez une ligne en dessous de celle-ci",
-      "rowMenu": "Menu des lignes",
-      "textAlignment": "Alignement du texte"
+    "menuButtonUnderline": {
+      "tooltipLabel": "Souligner"
     },
-    "toolbar": {
-      "admonition": "Insérer une admonition",
-      "blockTypeSelect": {
-        "placeholder": "Type de bloc",
-        "selectBlockTypeTooltip": "Sélectionnez le type de bloc"
-      },
-      "blockTypes": {
-        "heading": "Titre {level}",
-        "paragraph": "Paragraphe",
-        "quote": "Citation"
-      },
-      "bold": "AUDACIEUX",
-      "bulletedList": "Liste à puces",
-      "checkList": "Liste de contrôle",
-      "codeBlock": "Insérer un bloc de code",
-      "deleteSandpack": "Supprimer ce bloc de code",
-      "diffMode": "Mode Diff",
-      "editFrontmatter": "Modifier le frontmatter",
-      "image": "Insérer une image",
-      "inlineCode": "Format de code en ligne",
-      "insertFrontmatter": "Insérer le texte de couverture",
-      "insertSandpack": "Insérer un sac à sable",
-      "italic": "Italique",
-      "link": "Créer un lien",
-      "numberedList": "Liste numérotée",
-      "redo": "Rétablir {{shortcut}}",
-      "removeBold": "Supprimer le gras",
-      "removeInlineCode": "Supprimer le format de code",
-      "removeItalic": "Supprimer l'italique",
-      "removeUnderline": "Souligner",
-      "richText": "Texte enrichi",
-      "source": "Mode source",
-      "table": "Insérer un tableau",
-      "thematicBreak": "Insérer une pause thématique",
-      "toggleGroup": "basculer entre les groupes",
-      "underline": "Supprimer le soulignement",
-      "undo": "Annuler {{shortcut}}"
-    },
-    "uploadImage": {
-      "addViaUrlInstructions": "Ou ajoutez une image à partir d'une URL:",
-      "alt": "Alt:",
-      "autoCompletePlaceholder": "Sélectionnez ou collez une image src",
-      "title": "Titre:",
-      "uploadInstructions": "Téléchargez une image depuis votre appareil:"
+    "menuSelectHeading": {
+      "ariaLabel": "En-têtes de texte",
+      "empty": "Passez à...",
+      "heading1": "Rubrique 1",
+      "heading2": "Rubrique 2",
+      "heading3": "Rubrique 3",
+      "heading4": "Rubrique 4",
+      "heading5": "Rubrique 5",
+      "heading6": "Rubrique 6",
+      "paragraph": "Paragraphe",
+      "tooltipTitle": "Styles"
     }
   },
   "error": {
@@ -1021,15 +964,6 @@
   },
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
-  },
-  "todo-list": {
-    "add": "Ajouter un nouveau",
-    "loading": "Tout est en cours de chargement..."
-  },
-  "todo": {
-    "errors": {
-      "create": "Erreur lors de la création de todo. Veuillez réessayer plus tard!"
-    }
   },
   "user-profile": {
     "bio-label": "Biographie",

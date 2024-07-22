@@ -8,7 +8,7 @@ import Link from '@mui/material/Link';
 import { findEntityAssets } from '@/utils/find-entity';
 import { BackLink } from '@/components/back-link';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { Markdown } from '@/components/markdown';
+import { RenderHTML } from '@/libs/editor/html';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
@@ -51,7 +51,9 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
                 <Typography fontWeight={500} variant="h6" component="h2">
                   {entity.title}
                 </Typography>
-                <Markdown color="text.secondary">{entity.description}</Markdown>
+                <RenderHTML color="text.secondary">
+                  {entity.description}
+                </RenderHTML>
               </Stack>
               {resources.length > 0 && (
                 <Stack

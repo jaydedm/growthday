@@ -1,9 +1,10 @@
 'use client';
 
-import { MarkdownEditor } from '@/components/markdown-editor';
+import { Editor } from '@/libs/editor';
+import { EditorRef } from '@/libs/editor/types';
+import { setEditorContent } from '@/libs/editor/utils';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { MDXEditorMethods } from '@mdxeditor/editor';
 import LoadingButton, { LoadingButtonProps } from '@mui/lab/LoadingButton';
 import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -31,7 +32,7 @@ export function CommentsEditor({
   onSubmitHandler?: (comment: string) => void;
   onSubmitLoading?: boolean;
 }) {
-  const editorRef = useRef<MDXEditorMethods>(null);
+  const editorRef = useRef<EditorRef>(null);
   const userProfileId = authStore.useTracked.userId();
   const { i18n } = useLingui();
   const [value, setValue] = useState(commentContent ?? '');
@@ -60,7 +61,7 @@ export function CommentsEditor({
       parentType: commentParentType
     });
     setValue('');
-    editorRef.current?.setMarkdown?.('');
+    setEditorContent(editorRef.current?.editor);
   };
 
   const cancelStyle = {
@@ -83,14 +84,16 @@ export function CommentsEditor({
         borderRadius: '10px'
       }}
     >
-      <MarkdownEditor
+      <Editor
+        maxRows={4}
+        RichTextFieldProps={{ variant: 'standard' }}
         ref={editorRef}
-        markdown={value}
+        content={value}
         onChange={setValue}
         placeholder={i18n.t('media-comment.editor-placeholder')}
       />
 
-      <Divider sx={{ opacity: 0.5, margin: '8px 0' }} />
+      <Divider sx={{ opacity: 0.5, marginBottom: 1 }} />
 
       {mode === 'CREATE' && (
         <Box

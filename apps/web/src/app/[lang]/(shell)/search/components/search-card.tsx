@@ -15,7 +15,7 @@ import CardActionArea from '@mui/material/CardActionArea';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import markdownToTxt from 'markdown-to-txt';
+import { htmlToText } from 'html-to-text';
 import Image from 'next/image';
 
 export type SearchItemProps = {
@@ -78,7 +78,7 @@ export function SearchCard({ entity }: SearchItemProps) {
                   variant="body2"
                   color="text.secondary"
                 >
-                  {markdownToTxt(entity?.description ?? '')}
+                  {htmlToText(entity?.description ?? '')}
                 </TypographyEllipsis>
               </CardContent>
               <CardActions>

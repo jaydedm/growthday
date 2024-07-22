@@ -1,17 +1,17 @@
 'use client';
 
-import { MarkdownEditor } from '@/components/markdown-editor';
+import { Editor } from '@/libs/editor';
+import { EditorRef } from '@/libs/editor/types';
 import { useLingui } from '@lingui/react';
-import { MDXEditorMethods } from '@mdxeditor/editor';
-import Box from '@mui/material/Box';
-import { LegacyRef } from 'react';
+import { Ref } from 'react';
 
 export type JournalEditorProps = {
   value?: string;
   onChange?: (value: string) => void;
   readOnly?: boolean;
-  editorRef?: LegacyRef<MDXEditorMethods>;
+  editorRef?: Ref<EditorRef>;
   autoFocus?: boolean;
+  size?: 'medium' | 'small';
 };
 
 export function JournalEditor({
@@ -19,35 +19,23 @@ export function JournalEditor({
   onChange,
   readOnly,
   editorRef,
-  autoFocus
+  autoFocus,
+  size
 }: JournalEditorProps) {
   const { i18n } = useLingui();
 
   return (
-    <Box
-      sx={{
-        border: '1px solid',
-        borderColor: 'divider',
-        backgroundColor: 'background.default',
-        borderRadius: 1,
-        '.mdxeditor-content': {
-          minHeight: 120,
-          maxHeight: 320,
-          overflow: 'auto'
-        }
-      }}
-    >
-      <MarkdownEditor
-        ref={editorRef}
-        autoFocus={autoFocus}
-        readOnly={readOnly}
-        placeholder={i18n.t({
-          id: 'journal.createPlaceholder',
-          message: 'Write your thoughts...'
-        })}
-        markdown={value ?? ''}
-        onChange={onChange}
-      />
-    </Box>
+    <Editor
+      minRows={size === 'small' ? 2 : 4}
+      autofocus={autoFocus}
+      editorRef={editorRef}
+      editable={!readOnly}
+      onChange={onChange}
+      content={value}
+      placeholder={i18n.t({
+        id: 'journal.createPlaceholder',
+        message: 'Write your thoughts...'
+      })}
+    />
   );
 }

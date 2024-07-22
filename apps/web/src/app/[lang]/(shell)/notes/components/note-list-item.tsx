@@ -1,13 +1,11 @@
 'use client';
 
-import { useRef, useEffect, LegacyRef } from 'react';
-import { MDXEditorMethods } from '@mdxeditor/editor';
+import { RenderHTML } from '@/libs/editor/html';
+import { useEffect } from 'react';
 import Box from '@mui/material/Box';
 import { useUpdateNote } from '../api/update';
 import { useDebounceCallback } from 'usehooks-ts';
 import { NoteEditor } from './note-editor';
-import { Markdown } from '@/components/markdown';
-import sanitize from 'sanitize-html';
 import { NoteItem } from '../types';
 import { NoteHeader } from './note-header';
 
@@ -18,7 +16,6 @@ export type NoteListItemProps = {
 };
 
 export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
-  const editorRef = useRef<MDXEditorMethods>();
   const { mutateAsync: updateNote } = useUpdateNote();
 
   const handleChange = useDebounceCallback(async (content) => {
@@ -41,12 +38,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
 
       {selected ? (
         <Box data-testid="note-editor-container" sx={{ mt: 1 }}>
-          <NoteEditor
-            editorRef={editorRef as LegacyRef<MDXEditorMethods>}
-            value={note?.content}
-            onChange={handleChange}
-            containerSx={{ minHeight: 'auto', maxHeight: 'auto' }}
-          />
+          <NoteEditor value={note?.content} onChange={handleChange} />
         </Box>
       ) : (
         <Box
@@ -54,9 +46,7 @@ export function NoteListItem({ note, selected, onClick }: NoteListItemProps) {
           sx={{ mt: 1, p: 2 }}
           onClick={() => onClick()}
         >
-          <Markdown sx={{ minHeight: '50px' }}>
-            {sanitize(note.content)}
-          </Markdown>
+          <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
         </Box>
       )}
     </Box>

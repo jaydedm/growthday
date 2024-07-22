@@ -132,108 +132,51 @@
     }
   },
   "editor": {
-    "admonitions": {
-      "caution": "Cuidado",
-      "changeType": "Selecione o tipo de advertência",
-      "danger": "Perigo",
-      "info": "Informações",
-      "note": "Nota",
-      "placeholder": "Tipo de advertência",
-      "tip": "Dica"
+    "linkBubbleMenu": {
+      "editLinkAdd": "Adicionar novo link",
+      "editLinkCancelButton": "Cancelar",
+      "editLinkEdit": "Atualize este link",
+      "editLinkHrefInput": "URL",
+      "editLinkSaveButton": "Salvar",
+      "editLinkTextInput": "Conteúdo de texto",
+      "viewLinkEditButton": "Editar link",
+      "viewLinkRemoveButton": "Remover link"
     },
-    "codeBlock": {
-      "language": "Linguagem do bloco de código",
-      "selectLanguage": "Selecione o idioma do bloco de código"
+    "menuButtonBold": {
+      "tooltipLabel": "Ousado"
     },
-    "contentArea": {
-      "editableMarkdown": "marcação editável"
+    "menuButtonBulletedList": {
+      "tooltipLabel": "Lista com marcadores"
     },
-    "createLink": {
-      "cancelTooltip": "Cancelar alteração",
-      "saveTooltip": "Definir URL",
-      "title": "Título",
-      "url": "URL",
-      "urlPlaceholder": "Seleccionar ou colar um URL"
+    "menuButtonEditLink": {
+      "tooltipLabel": "Link"
     },
-    "dialogControls": {
-      "cancel": "Cancelar",
-      "save": "Salvar"
+    "menuButtonHorizontalRule": {
+      "tooltipLabel": "Linha horizontal"
     },
-    "frontmatterEditor": {
-      "addEntry": "Adicionar entrada",
-      "key": "Chave",
-      "title": "Editar capa do documento",
-      "value": "Valor"
+    "menuButtonItalic": {
+      "tooltipLabel": "Itálico"
     },
-    "imageEditor": {
-      "editImage": "Editar imagem"
+    "menuButtonOrderedList": {
+      "tooltipLabel": "Lista ordenada"
     },
-    "linkPreview": {
-      "copied": "Copiado!",
-      "copyToClipboard": "Copiar para a área de transferência",
-      "edit": "Editar URL do link",
-      "open": "Abrir {url} numa nova janela",
-      "remove": "Remover link"
+    "menuButtonRemoveFormatting": {
+      "tooltipLabel": "Remover a formatação"
     },
-    "table": {
-      "alignCenter": "Alinhar o centro",
-      "alignLeft": "Alinhar à esquerda",
-      "alignRight": "Alinhar à direita",
-      "columnMenu": "Menu de colunas",
-      "deleteColumn": "Excluir esta coluna",
-      "deleteRow": "Excluir esta linha",
-      "deleteTable": "Excluir tabela",
-      "insertColumnLeft": "Insira uma coluna à esquerda desta",
-      "insertColumnRight": "Insira uma coluna à direita desta",
-      "insertRowAbove": "Insira uma linha acima desta",
-      "insertRowBelow": "Insira uma linha abaixo desta",
-      "rowMenu": "Menu de linhas",
-      "textAlignment": "Alinhamento de texto"
+    "menuButtonUnderline": {
+      "tooltipLabel": "Sublinhar"
     },
-    "toolbar": {
-      "admonition": "Inserir advertência",
-      "blockTypeSelect": {
-        "placeholder": "Tipo de bloco",
-        "selectBlockTypeTooltip": "Selecionar tipo de bloco"
-      },
-      "blockTypes": {
-        "heading": "Título {level}",
-        "paragraph": "Parágrafo",
-        "quote": "Citação"
-      },
-      "bold": "Negrito",
-      "bulletedList": "Lista com boletins",
-      "checkList": "Lista de verificação",
-      "codeBlock": "Inserir bloco de código",
-      "deleteSandpack": "Excluir este bloco de código",
-      "diffMode": "Modo Diff",
-      "editFrontmatter": "Editar frontmatter",
-      "image": "Inserir imagem",
-      "inlineCode": "Formato de código embutido",
-      "insertFrontmatter": "Inserir material frontal",
-      "insertSandpack": "Inserir pacote de areia",
-      "italic": "Itálico",
-      "link": "Criar link",
-      "numberedList": "Lista numerada",
-      "redo": "Refazer {{shortcut}}",
-      "removeBold": "Remover negrito",
-      "removeInlineCode": "Remover formato de código",
-      "removeItalic": "Remover itálico",
-      "removeUnderline": "Sublinhar",
-      "richText": "Texto rico",
-      "source": "Modo de origem",
-      "table": "Inserir tabela",
-      "thematicBreak": "Inserir quebra temática",
-      "toggleGroup": "alternar grupo",
-      "underline": "Remover sublinhado",
-      "undo": "Desfazer {{shortcut}}"
-    },
-    "uploadImage": {
-      "addViaUrlInstructions": "Ou adicione uma imagem de um URL:",
-      "alt": "Alternativo:",
-      "autoCompletePlaceholder": "Selecionar ou colar uma imagem src",
-      "title": "Título:",
-      "uploadInstructions": "Faça upload de uma imagem do seu dispositivo:"
+    "menuSelectHeading": {
+      "ariaLabel": "Títulos de texto",
+      "empty": "Mudar para...",
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "heading4": "Título 4",
+      "heading5": "Título 5",
+      "heading6": "Título 6",
+      "paragraph": "Parágrafo",
+      "tooltipTitle": "Estilos"
     }
   },
   "error": {
@@ -1021,15 +964,6 @@
   },
   "state-select-element": {
     "no-selection": "Selecione um estado"
-  },
-  "todo-list": {
-    "add": "Adicionar novo",
-    "loading": "Carregando todos..."
-  },
-  "todo": {
-    "errors": {
-      "create": "Erro ao criar todo. Por favor, tente novamente mais tarde!"
-    }
   },
   "user-profile": {
     "bio-label": "Biografia",

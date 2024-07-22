@@ -1,6 +1,6 @@
 'use client';
 
-import { Markdown } from '@/components/markdown';
+import { RenderHTML } from '@/libs/editor/html';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { ThumbUp, ThumbUpOutlined } from '@mui/icons-material';
@@ -126,7 +126,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                   }
                 }}
               >
-                <Markdown>{comment.content}</Markdown>
+                <RenderHTML>{comment.content}</RenderHTML>
               </Box>
 
               <Box sx={{ display: 'flex', alignItems: 'center' }}>

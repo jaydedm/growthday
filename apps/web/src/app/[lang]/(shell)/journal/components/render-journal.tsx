@@ -1,4 +1,4 @@
-import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
+import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
 import compact from 'lodash-es/compact';
 import {
@@ -8,7 +8,6 @@ import {
 import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
 import { JournalItem } from '../api/types';
-import { Markdown } from '@/components/markdown';
 import Typography from '@mui/material/Typography';
 import { ImageUploadList } from '@/components/image-upload-list';
 
@@ -47,7 +46,7 @@ export function RenderJournal({ journal }: RenderJournalProps) {
                 {questions[index]}
               </Typography>
             )}
-            <Markdown>{response}</Markdown>
+            <RenderHTML>{response}</RenderHTML>
           </Stack>
         ) : null
       )}

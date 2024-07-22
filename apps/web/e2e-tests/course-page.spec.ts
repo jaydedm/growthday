@@ -58,8 +58,7 @@ test.describe('Course Page', () => {
     await page.goto('/learn/courses/love-relationships/welcome-june2024');
     await page.waitForURL('/learn/courses/love-relationships/welcome-june2024');
     await page.getByRole('tab', { name: 'Notes' }).click();
-    await page.getByRole('textbox').click();
-    await page.getByRole('textbox').fill('This is a note.');
+    await page.locator('[contenteditable]').fill('This is a note.');
     // save should happen on change
     // navigate away
     await page.goto('/');

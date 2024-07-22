@@ -83,7 +83,7 @@ test.describe('Notes', () => {
     await page.getByTestId('note-preview-container').click();
 
     // edit the note
-    await page.locator('.mdxeditor-content').fill('This is an edited note.');
+    await page.locator('[contenteditable]').fill('This is an edited note.');
     await wait(2000);
 
     // retry note visibility to account for opensearch latency
@@ -140,10 +140,7 @@ test.describe('Notes', () => {
     await page.waitForURL('/');
     // enter note
     await page.getByRole('tab', { name: 'Notes' }).first().click();
-    await page.getByLabel('editable markdown').getByRole('paragraph').click();
-    await page
-      .getByLabel('editable markdown')
-      .fill('This is a daily fire note.');
+    await page.locator('[contenteditable]').fill('This is a daily fire note.');
     await wait(3000);
 
     // retry note visibility to account for opensearch latency

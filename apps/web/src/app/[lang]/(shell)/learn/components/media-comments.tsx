@@ -43,7 +43,7 @@ export default function MediaComments({
   useOnDeleteCommentSubscription(parentId);
 
   return (
-    <Box sx={{ p: 2, position: 'relative' }}>
+    <Box sx={{ position: 'relative' }}>
       <CommentsEditor
         commentParentType={parentType}
         parentId={parentId}

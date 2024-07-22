@@ -132,108 +132,51 @@
     }
   },
   "editor": {
-    "admonitions": {
-      "caution": "Precaución",
-      "changeType": "Selecciona el tipo de amonestación",
-      "danger": "Peligro",
-      "info": "Información",
-      "note": "Nota",
-      "placeholder": "Tipo de amonestación",
-      "tip": "Sugerencia"
+    "linkBubbleMenu": {
+      "editLinkAdd": "Añadir nuevo enlace",
+      "editLinkCancelButton": "Cancelar",
+      "editLinkEdit": "Actualizar este enlace",
+      "editLinkHrefInput": "URL",
+      "editLinkSaveButton": "Guardar",
+      "editLinkTextInput": "Contenido de texto",
+      "viewLinkEditButton": "Editar enlace",
+      "viewLinkRemoveButton": "Eliminar enlace"
     },
-    "codeBlock": {
-      "language": "Lenguaje de bloques de código",
-      "selectLanguage": "Seleccione el idioma del bloque de código"
+    "menuButtonBold": {
+      "tooltipLabel": "En negrita"
     },
-    "contentArea": {
-      "editableMarkdown": "markdown editable"
+    "menuButtonBulletedList": {
+      "tooltipLabel": "Lista con viñetas"
     },
-    "createLink": {
-      "cancelTooltip": "Cancelar cambio",
-      "saveTooltip": "Establecer URL",
-      "title": "Título",
-      "url": "URL",
-      "urlPlaceholder": "Selecciona o pega una URL"
+    "menuButtonEditLink": {
+      "tooltipLabel": "Enlace"
     },
-    "dialogControls": {
-      "cancel": "Cancelar",
-      "save": "Guardar"
+    "menuButtonHorizontalRule": {
+      "tooltipLabel": "Línea horizontal"
     },
-    "frontmatterEditor": {
-      "addEntry": "Añadir entrada",
-      "key": "Clave",
-      "title": "Editar la portada del documento",
-      "value": "Valor"
+    "menuButtonItalic": {
+      "tooltipLabel": "Cursiva"
     },
-    "imageEditor": {
-      "editImage": "Editar imagen"
+    "menuButtonOrderedList": {
+      "tooltipLabel": "Lista ordenada"
     },
-    "linkPreview": {
-      "copied": "¡Copiado!",
-      "copyToClipboard": "Copiar al portapapeles",
-      "edit": "Editar la URL del enlace",
-      "open": "Abrir {url} en una ventana nueva",
-      "remove": "Eliminar enlace"
+    "menuButtonRemoveFormatting": {
+      "tooltipLabel": "Eliminar formato"
     },
-    "table": {
-      "alignCenter": "Alinear el centro",
-      "alignLeft": "Alinear a la izquierda",
-      "alignRight": "Alinear a la derecha",
-      "columnMenu": "Menú de columnas",
-      "deleteColumn": "Eliminar esta columna",
-      "deleteRow": "Eliminar esta fila",
-      "deleteTable": "Eliminar tabla",
-      "insertColumnLeft": "Inserta una columna a la izquierda de esta",
-      "insertColumnRight": "Inserte una columna a la derecha de esta",
-      "insertRowAbove": "Inserta una fila por encima de esta",
-      "insertRowBelow": "Inserta una fila debajo de esta",
-      "rowMenu": "Menú de filas",
-      "textAlignment": "Alineación de texto"
+    "menuButtonUnderline": {
+      "tooltipLabel": "Subrayar"
     },
-    "toolbar": {
-      "admonition": "Inserte una amonestación",
-      "blockTypeSelect": {
-        "placeholder": "Tipo de bloque",
-        "selectBlockTypeTooltip": "Selecciona el tipo de bloque"
-      },
-      "blockTypes": {
-        "heading": "Título {level}",
-        "paragraph": "Apartado",
-        "quote": "Cita"
-      },
-      "bold": "En negrita",
-      "bulletedList": "Lista con viñetas",
-      "checkList": "Lista de verificación",
-      "codeBlock": "Insertar bloque de código",
-      "deleteSandpack": "Eliminar este bloque de código",
-      "diffMode": "Modo Diff",
-      "editFrontmatter": "Editar portada",
-      "image": "Insertar imagen",
-      "inlineCode": "Formato de código en línea",
-      "insertFrontmatter": "Insertar portada",
-      "insertSandpack": "Inserte Sandpack",
-      "italic": "Cursiva",
-      "link": "Crear enlace",
-      "numberedList": "Lista numerada",
-      "redo": "Rehacer {{shortcut}}",
-      "removeBold": "Eliminar negrita",
-      "removeInlineCode": "Eliminar formato de código",
-      "removeItalic": "Eliminar cursiva",
-      "removeUnderline": "Subrayar",
-      "richText": "Texto enriquecido",
-      "source": "Modo fuente",
-      "table": "Insertar tabla",
-      "thematicBreak": "Insertar pausa temática",
-      "toggleGroup": "alternar grupo",
-      "underline": "Eliminar subrayado",
-      "undo": "Deshacer {{shortcut}}"
-    },
-    "uploadImage": {
-      "addViaUrlInstructions": "O agrega una imagen desde una URL:",
-      "alt": "Alt:",
-      "autoCompletePlaceholder": "Selecciona o pega una imagen src",
-      "title": "Título:",
-      "uploadInstructions": "Sube una imagen desde tu dispositivo:"
+    "menuSelectHeading": {
+      "ariaLabel": "Encabezados de texto",
+      "empty": "Cambiar a...",
+      "heading1": "Título 1",
+      "heading2": "Epígrafe 2",
+      "heading3": "Título 3",
+      "heading4": "Título 4",
+      "heading5": "Epígrafe 5",
+      "heading6": "Epígrafe 6",
+      "paragraph": "Apartado",
+      "tooltipTitle": "Estilos"
     }
   },
   "error": {
@@ -1021,15 +964,6 @@
   },
   "state-select-element": {
     "no-selection": "Selecciona un estado"
-  },
-  "todo-list": {
-    "add": "Agregar nuevo",
-    "loading": "Cargando todos..."
-  },
-  "todo": {
-    "errors": {
-      "create": "Error al crear la tarea. ¡Vuelve a intentarlo más tarde!"
-    }
   },
   "user-profile": {
     "bio-label": "Biografía",

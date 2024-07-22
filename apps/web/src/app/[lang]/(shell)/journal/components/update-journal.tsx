@@ -114,7 +114,7 @@ export function UpdateJournal({
 
   return (
     <Stack direction="column" spacing={3}>
-      {questions.map((question, index) => (
+      {questions.map((question, index, array) => (
         <Stack key={`${journalType}-${index}`} direction="column">
           {question && (
             <Typography variant="body2" fontWeight={600}>
@@ -122,6 +122,7 @@ export function UpdateJournal({
             </Typography>
           )}
           <JournalEditor
+            size={array.length > 1 ? 'small' : 'medium'}
             readOnly={isPending}
             value={responses?.[index]}
             onChange={(response) => handleChange(index, response)}

@@ -3,5 +3,11 @@ config({ path: ['.env', '.env.local'] });
 
 const defaultAwsProfile = process.env.CI ? '' : 'elrond-dev/gd-elrond';
 
-export const { AWS_PROFILE = defaultAwsProfile, AWS_REGION = 'us-east-1' } =
-  process.env;
+export const {
+  AWS_PROFILE = defaultAwsProfile,
+  AWS_REGION = 'us-east-1',
+  AMPLIFY_APP_ID = 'd9hho3eated2o',
+  AMPLIFY_BRANCH = 'main',
+  AMPLIFY_SANDBOX_STACK_ID = '',
+  SANDBOX_IDENTIFER
+} = process.env;

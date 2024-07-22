@@ -371,8 +371,7 @@ test.describe('Daily Fire', () => {
 
     // enter note
     await page.getByRole('tab', { name: 'Notes' }).first().click();
-    await page.getByLabel('editable markdown').getByRole('paragraph').click();
-    await page.getByLabel('editable markdown').fill('This is a note');
+    await page.locator('[contenteditable]').fill('This is a note');
     await wait(2000);
 
     // navigate away

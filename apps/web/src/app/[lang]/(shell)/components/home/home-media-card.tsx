@@ -34,8 +34,8 @@ const MediaComments = dynamic(
   { ssr: false }
 );
 
-const DailyFireNote = dynamic(
-  () => import('../../notes/components/daily-fire-note'),
+const MediaNote = dynamic(
+  () => import('@/app/[lang]/(shell)/learn/components/media-note'),
   { ssr: false }
 );
 
@@ -206,10 +206,10 @@ export function HomeMediaCard({
               value={TabsEnum.Notes}
             />
           </StyledTabList>
-          <TabPanel sx={{ p: 0 }} value={TabsEnum.Notes}>
-            <DailyFireNote entity={entity} />
+          <TabPanel sx={{ p: 2 }} value={TabsEnum.Notes}>
+            <MediaNote entity={entity} />
           </TabPanel>
-          <TabPanel sx={{ p: 0 }} value={TabsEnum.Comments}>
+          <TabPanel sx={{ p: 2 }} value={TabsEnum.Comments}>
             <MediaComments
               parentType={CommentParentType.ENTITY}
               parentId={entity.slugId}

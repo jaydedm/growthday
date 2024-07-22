@@ -2,6 +2,7 @@ import { spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { parse } from 'dotenv';
+import { SANDBOX_IDENTIFER } from './aws-env';
 
 const secretsPath = path.resolve('.env.secrets');
 
@@ -14,7 +15,8 @@ async function setSecret(name: string, value: string) {
       'set',
       name,
       '--profile',
-      'elrond-dev/gd-elrond'
+      'elrond-dev/gd-elrond',
+      ...(SANDBOX_IDENTIFER ? ['--identifier', SANDBOX_IDENTIFER] : [])
     ]);
     process.stdout.on('data', (data) => {
       if (data.toString().includes('Enter secret value')) {

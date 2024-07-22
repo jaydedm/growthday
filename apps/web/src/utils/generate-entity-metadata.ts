@@ -2,7 +2,7 @@ import { EntityImageType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { staticImages } from '@/utils/static-images';
 import { findEntityImages } from './find-entity';
-import markdownToTxt from 'markdown-to-txt';
+import { htmlToText } from 'html-to-text';
 import type { Metadata } from 'next';
 
 export function generateEntityMetadata(
@@ -10,7 +10,7 @@ export function generateEntityMetadata(
 ): Metadata {
   const title = entity.shareContent?.title || entity.title;
 
-  const description = markdownToTxt(
+  const description = htmlToText(
     entity.shareContent?.description || entity.description || ''
   );
 

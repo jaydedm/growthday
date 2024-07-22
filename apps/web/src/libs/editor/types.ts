@@ -1,0 +1,22 @@
+import { Theme } from '@mui/material';
+import { MUIStyledCommonProps } from '@mui/system';
+import { Editor as TipTapEditor } from '@tiptap/core';
+import {
+  LinkBubbleMenuProps,
+  RichTextEditorProps,
+  type RichTextEditorRef
+} from 'mui-tiptap';
+import { ForwardedRef, MutableRefObject, Ref } from 'react';
+
+export type EditorProps = Partial<RichTextEditorProps> &
+  MUIStyledCommonProps<Theme> & {
+    placeholder?: string;
+    LinkBubbleMenuProps?: LinkBubbleMenuProps;
+    editorRef?:
+      | ForwardedRef<RichTextEditorRef>
+      | Ref<RichTextEditorRef>
+      | MutableRefObject<RichTextEditorRef>;
+    onChange?: (content: string, editor: TipTapEditor) => void;
+  };
+
+export type EditorRef = RichTextEditorRef;

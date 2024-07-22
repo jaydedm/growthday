@@ -74,8 +74,7 @@ test.describe('Replay', () => {
     // Verify that users can write, save, and retrieve notes in a dedicated section on the Replay page
     // navigate to page and enter note
     await page.goto('/learn/replays/mel-robbins-on-confidence');
-    await page.getByRole('textbox').click();
-    await page.getByRole('textbox').fill('This is a note.');
+    await page.locator('[contenteditable]').fill('This is a note.');
     // save should happen on change
     // navigate away
     await page.goto('/');

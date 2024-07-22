@@ -46,7 +46,7 @@ test.describe('Checklists', () => {
 
     await test.step('should show month and year for dates displayed', async () => {
       await expect(page.getByText(dayjs().format('MMM'))).toBeVisible();
-      await expect(page.getByText(dayjs().format('YY'))).toBeVisible();
+      await expect(page.getByText(dayjs().format('YYYY'))).toBeVisible();
     });
 
     await test.step('should have previous button', async () => {

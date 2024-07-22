@@ -132,108 +132,51 @@
     }
   },
   "editor": {
-    "admonitions": {
-      "caution": "Caution",
-      "changeType": "Select admonition type",
-      "danger": "Danger",
-      "info": "Info",
-      "note": "Note",
-      "placeholder": "Admonition type",
-      "tip": "Tip"
+    "linkBubbleMenu": {
+      "editLinkAdd": "Add new link",
+      "editLinkCancelButton": "Cancel",
+      "editLinkEdit": "Update this link",
+      "editLinkHrefInput": "URL",
+      "editLinkSaveButton": "Save",
+      "editLinkTextInput": "Text content",
+      "viewLinkEditButton": "Edit link",
+      "viewLinkRemoveButton": "Remove link"
     },
-    "codeBlock": {
-      "language": "Code block language",
-      "selectLanguage": "Select code block language"
+    "menuButtonBold": {
+      "tooltipLabel": "Bold"
     },
-    "contentArea": {
-      "editableMarkdown": "editable markdown"
+    "menuButtonBulletedList": {
+      "tooltipLabel": "Bulleted list"
     },
-    "createLink": {
-      "cancelTooltip": "Cancel Change",
-      "saveTooltip": "Set URL",
-      "title": "Title",
-      "url": "URL",
-      "urlPlaceholder": "Select or paste an URL"
+    "menuButtonEditLink": {
+      "tooltipLabel": "Link"
     },
-    "dialogControls": {
-      "cancel": "Cancel",
-      "save": "Save"
+    "menuButtonHorizontalRule": {
+      "tooltipLabel": "Horizontal line"
     },
-    "frontmatterEditor": {
-      "addEntry": "Add entry",
-      "key": "Key",
-      "title": "Edit document frontmatter",
-      "value": "Value"
+    "menuButtonItalic": {
+      "tooltipLabel": "Italic"
     },
-    "imageEditor": {
-      "editImage": "Edit image"
+    "menuButtonOrderedList": {
+      "tooltipLabel": "Ordered list"
     },
-    "linkPreview": {
-      "copied": "Copied!",
-      "copyToClipboard": "Copy to clipboard",
-      "edit": "Edit link URL",
-      "open": "Open {url} in new window",
-      "remove": "Remove link"
+    "menuButtonRemoveFormatting": {
+      "tooltipLabel": "Remove formatting"
     },
-    "table": {
-      "alignCenter": "Align center",
-      "alignLeft": "Align left",
-      "alignRight": "Align right",
-      "columnMenu": "Column menu",
-      "deleteColumn": "Delete this column",
-      "deleteRow": "Delete this row",
-      "deleteTable": "Delete table",
-      "insertColumnLeft": "Insert a column to the left of this one",
-      "insertColumnRight": "Insert a column to the right of this one",
-      "insertRowAbove": "Insert a row above this one",
-      "insertRowBelow": "Insert a row below this one",
-      "rowMenu": "Row menu",
-      "textAlignment": "Text alignment"
+    "menuButtonUnderline": {
+      "tooltipLabel": "Underline"
     },
-    "toolbar": {
-      "admonition": "Insert Admonition",
-      "blockTypeSelect": {
-        "placeholder": "Block type",
-        "selectBlockTypeTooltip": "Select block type"
-      },
-      "blockTypes": {
-        "heading": "Heading {level}",
-        "paragraph": "Paragraph",
-        "quote": "Quote"
-      },
-      "bold": "Bold",
-      "bulletedList": "Bulleted list",
-      "checkList": "Check list",
-      "codeBlock": "Insert Code Block",
-      "deleteSandpack": "Delete this code block",
-      "diffMode": "Diff mode",
-      "editFrontmatter": "Edit frontmatter",
-      "image": "Insert image",
-      "inlineCode": "Inline code format",
-      "insertFrontmatter": "Insert frontmatter",
-      "insertSandpack": "Insert Sandpack",
-      "italic": "Italic",
-      "link": "Create link",
-      "numberedList": "Numbered list",
-      "redo": "Redo {{shortcut}}",
-      "removeBold": "Remove bold",
-      "removeInlineCode": "Remove code format",
-      "removeItalic": "Remove italic",
-      "removeUnderline": "Underline",
-      "richText": "Rich text",
-      "source": "Source mode",
-      "table": "Insert Table",
-      "thematicBreak": "Insert thematic break",
-      "toggleGroup": "toggle group",
-      "underline": "Remove underline",
-      "undo": "Undo {{shortcut}}"
-    },
-    "uploadImage": {
-      "addViaUrlInstructions": "Or add an image from an URL:",
-      "alt": "Alt:",
-      "autoCompletePlaceholder": "Select or paste an image src",
-      "title": "Title:",
-      "uploadInstructions": "Upload an image from your device:"
+    "menuSelectHeading": {
+      "ariaLabel": "Text headings",
+      "empty": "Change to…",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "heading4": "Heading 4",
+      "heading5": "Heading 5",
+      "heading6": "Heading 6",
+      "paragraph": "Paragraph",
+      "tooltipTitle": "Styles"
     }
   },
   "error": {
@@ -1021,15 +964,6 @@
   },
   "state-select-element": {
     "no-selection": "Select a state"
-  },
-  "todo-list": {
-    "add": "Add New",
-    "loading": "Loading todos..."
-  },
-  "todo": {
-    "errors": {
-      "create": "Error creating todo. Please try again later!"
-    }
   },
   "user-profile": {
     "bio-label": "Bio",

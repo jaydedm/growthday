@@ -37,10 +37,10 @@ test.describe('Journal', () => {
   // Helper function to fill entries
   async function fillEntries(page: Page, count: number, text: string) {
     for (let i = 0; i < count; i++) {
-      const markdown = page.getByLabel('editable markdown').nth(i);
-      await expect(markdown).toBeVisible();
-      await expect(markdown).toHaveText('');
-      await markdown.fill(text);
+      const editor = page.locator('[contenteditable]').nth(i);
+      await expect(editor).toBeVisible();
+      await expect(editor).toHaveText('');
+      await editor.fill(text);
     }
   }
 
@@ -104,7 +104,7 @@ test.describe('Journal', () => {
   test('should display a blank free-form entry form at the top of the journal section', async ({
     page
   }) => {
-    const entryForm = await page.getByLabel('editable markdown');
+    const entryForm = page.locator('[contenteditable]');
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
   });
@@ -189,7 +189,7 @@ test.describe('Journal', () => {
     page
   }) => {
     // Simulate inactivity for over a minute and confirm that the entry auto-saves
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');
@@ -206,7 +206,7 @@ test.describe('Journal', () => {
     page
   }) => {
     // Attempt to navigate away with unsaved changes and check if a prompt with save/cancel/discard options appears
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');
@@ -228,7 +228,7 @@ test.describe('Journal', () => {
   }) => {
     // Check that users can submit journal entries easily and receive a GrowthCoin as a reward
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');
@@ -243,7 +243,7 @@ test.describe('Journal', () => {
   }) => {
     // Ensure that users are prompted with the option to continue journaling after submission
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');
@@ -286,7 +286,7 @@ test.describe('Journal', () => {
 
     // Add a test entry to ensure there's an entry to work with
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');
@@ -359,7 +359,7 @@ test.describe('Journal', () => {
 
     // Add a private entry
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a private test entry');
@@ -377,7 +377,7 @@ test.describe('Journal', () => {
 
     // Add a test entry to ensure there's an entry to work with
     await page.getByRole('tab', { name: 'Morning Mindset' }).click();
-    const entryForm = await page.getByLabel('editable markdown').first();
+    const entryForm = page.locator('[contenteditable]').first();
     await expect(entryForm).toBeVisible();
     await expect(entryForm).toHaveText('');
     await entryForm.fill('This is a test entry');

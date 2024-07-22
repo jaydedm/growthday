@@ -78,9 +78,9 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNote />
+        <MediaNote fill entity={entity} />
       </TabPanel>
-      <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Comments}>
+      <TabPanel sx={{ p: 2 }} value={MediaTabsEnum.Comments}>
         <MediaComments
           parentType={CommentParentType.ENTITY}
           parentId={entity.slugId}

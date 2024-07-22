@@ -1,10 +1,12 @@
 import { HomeMediaCard } from '@/app/[lang]/(shell)/components/home/home-media-card';
 import type { EntityItem } from '@/api/entities/types';
 import { act, render, screen, waitFor } from '@/jest/test-utils';
+import { EditorProps } from '@/libs/editor/types';
 import userEvent from '@testing-library/user-event';
 import { QueryClient } from '@tanstack/react-query';
 import { getQueryClient } from '@/utils/react-query-client';
 import { authStore } from '@/stores/auth-store';
+import { Editor } from '@tiptap/core';
 import Chance from 'chance';
 import { GraphQLError } from 'graphql';
 import { User } from '@/types';
@@ -14,7 +16,6 @@ import {
   CommentType,
   ListCommentByTypeQueryVariables
 } from '@/__generated__/API';
-import { MDXEditorProps } from '@mdxeditor/editor';
 import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
 
@@ -101,19 +102,15 @@ jest.mock('@/utils/amplify-utils-client', () => {
   };
 });
 
-jest.mock('@/components/markdown-editor/mdx-editor', () => {
+jest.mock('@/libs/editor', () => {
   return {
-    InitializedMDXEditor: ({
-      markdown,
-      onChange,
-      placeholder
-    }: MDXEditorProps) => (
+    Editor: ({ content, onChange, placeholder }: EditorProps) => (
       <input
         type="text"
         placeholder={placeholder as string}
-        onChange={(e) => onChange?.(e.target.value)}
-        value={markdown}
-        data-testid={'comment-input'}
+        onChange={(e) => onChange?.(e.target.value, null as unknown as Editor)}
+        value={content as string}
+        data-testid={'rich-text-editor-input'}
       />
     )
   };
@@ -144,7 +141,7 @@ async function renderUI({ children }: RenderUIProps = {}) {
     <HomeMediaCard entity={entity}>{children}</HomeMediaCard>
   );
 
-  await screen.findByTestId('comment-input');
+  await screen.findByTestId('rich-text-editor-input');
   return result;
 }
 
@@ -444,7 +441,7 @@ describe('Home Media Card', () => {
         screen.getByText('0 Comments', { exact: false })
       ).toBeInTheDocument();
 
-      const editor = screen.getByTestId('comment-input');
+      const editor = screen.getByTestId('rich-text-editor-input');
       await user.type(editor, mockComment.content);
 
       const submitButton = screen.getByRole('button', { name: 'Comment' });
@@ -729,7 +726,7 @@ describe('Home Media Card', () => {
       const editButton = screen.getByRole('link', { name: 'Edit' });
       await user.click(editButton);
 
-      const editors = screen.getAllByTestId('comment-input');
+      const editors = screen.getAllByTestId('rich-text-editor-input');
       const editor = editors.at(-1);
       editor && (await user.clear(editor));
       editor && (await user.type(editor, updatedContent));
@@ -859,7 +856,7 @@ describe('Home Media Card', () => {
       const editButton = screen.getByRole('link', { name: 'Edit' });
       await user.click(editButton);
 
-      const editors = screen.getAllByTestId('comment-input');
+      const editors = screen.getAllByTestId('rich-text-editor-input');
       const editor = editors.at(-1);
       editor && (await user.clear(editor));
       editor && (await user.type(editor, updatedContent));
@@ -945,7 +942,7 @@ describe('Home Media Card', () => {
       const replyLink = screen.getByRole('link', { name: 'Reply' });
       await userEvent.click(replyLink);
 
-      const editors = screen.getAllByTestId('comment-input');
+      const editors = screen.getAllByTestId('rich-text-editor-input');
       const editor = editors.at(-1);
       editor && (await user.type(editor, mockReply.content));
 
@@ -1365,7 +1362,7 @@ describe('Home Media Card', () => {
 
       editLink && (await user.click(editLink));
 
-      const editors = screen.getAllByTestId('comment-input');
+      const editors = screen.getAllByTestId('rich-text-editor-input');
       const editor = editors.at(-1);
       editor && (await user.clear(editor));
       editor && (await user.type(editor, updatedContent));
@@ -1535,7 +1532,7 @@ describe('Home Media Card', () => {
 
       editLink && (await user.click(editLink));
 
-      const editors = screen.getAllByTestId('comment-input');
+      const editors = screen.getAllByTestId('rich-text-editor-input');
       const editor = editors.at(-1);
       editor && (await user.clear(editor));
       editor && (await user.type(editor, updatedContent));

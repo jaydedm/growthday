@@ -1,10 +1,11 @@
 'use client';
 
+import { EntityItem } from '@/api/entities/types';
+import { EditorRef } from '@/libs/editor/types';
+import { setEditorContent } from '@/libs/editor/utils';
 import { useEffect, useRef, LegacyRef } from 'react';
 import { NoteEditor } from '../../notes/components/note-editor';
-import { MDXEditorMethods } from '@mdxeditor/editor';
 import { useListNotes } from '@/api/notes/list';
-import { useParams } from 'next/navigation';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   EntityType,
@@ -14,14 +15,17 @@ import { listNotesByEntityQueryKey } from '@/api/notes/query-options';
 import { useCreateNote } from '@/api/notes/create';
 import { useUpdateNote } from '@/api/notes/update';
 
-export default function MediaNote() {
-  const { slug } = useParams<{ slug: string }>();
-  const isCourse = Array.isArray(slug);
-  const editorRef = useRef<MDXEditorMethods>();
+export type MediaNoteProps = {
+  entity: EntityItem;
+  fill?: boolean;
+};
+
+export default function MediaNote({ entity, fill }: MediaNoteProps) {
+  const editorRef = useRef<EditorRef>(null);
 
   const listNotesVariables: ListNoteByEntityIdAndEntityPositionQueryVariables =
     {
-      entityId: isCourse ? slug[1] : slug
+      entityId: entity.slugId
     };
   const listNotesQueryKey = listNotesByEntityQueryKey(listNotesVariables);
 
@@ -42,8 +46,8 @@ export default function MediaNote() {
 
     if (!note && newValue.length > 0) {
       await createNote({
-        entityId: isCourse ? slug[1] : slug,
-        entityType: isCourse ? EntityType.COURSE_LESSON : EntityType.REPLAY,
+        entityId: entity.slugId,
+        entityType: entity.entityType as EntityType,
         entityPosition: 0,
         content: newValue,
         pinned: false
@@ -55,10 +59,11 @@ export default function MediaNote() {
   }, 1000);
 
   useEffect(() => {
-    if (editorRef.current) {
-      const currentEditorContent = editorRef.current.getMarkdown();
+    const editor = editorRef.current?.editor;
+    if (editor) {
+      const currentEditorContent = editor.getText().trim();
       if (!currentEditorContent) {
-        editorRef.current.setMarkdown(note?.content || '');
+        setEditorContent(editor, note?.content);
       }
     }
   }, [note]);
@@ -66,12 +71,11 @@ export default function MediaNote() {
   useEffect(() => () => handleChange.flush(), [handleChange]);
 
   return (
-    <>
-      <NoteEditor
-        editorRef={editorRef as LegacyRef<MDXEditorMethods>}
-        value={note?.content}
-        onChange={handleChange}
-      />
-    </>
+    <NoteEditor
+      fill={fill}
+      editorRef={editorRef}
+      value={note?.content}
+      onChange={handleChange}
+    />
   );
 }

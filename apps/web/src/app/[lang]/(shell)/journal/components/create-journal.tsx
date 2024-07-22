@@ -1,10 +1,11 @@
 'use client';
 
 import { JournalImageInput, JournalType } from '@/__generated__/API';
+import { EditorRef } from '@/libs/editor/types';
+import { setEditorContent } from '@/libs/editor/utils';
 import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { MDXEditorMethods } from '@mdxeditor/editor';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -65,7 +66,7 @@ export function CreateJournal({
   paperContainerStyles = {}
 }: CreateJournalProps) {
   const { i18n } = useLingui();
-  const editorRefMap = useRef<Record<number, MDXEditorMethods | null>>({});
+  const editorRefMap = useRef<Record<number, EditorRef | null>>({});
   const [responses, setResponses] = useLocalStorage<string[]>(
     'create-new-journal',
     []
@@ -100,7 +101,7 @@ export function CreateJournal({
     (input: JournalType) => {
       try {
         Object.values(editorRefMap.current).forEach((ref) => {
-          ref?.setMarkdown?.('');
+          setEditorContent(ref?.editor);
         });
       } catch {}
       if (input === JournalType.GROWTH_PROMPT) {
@@ -200,7 +201,7 @@ export function CreateJournal({
           </Button>
         )}
         <Stack direction="column" spacing={3}>
-          {questions.map((question, index) => {
+          {questions.map((question, index, array) => {
             const prompt = i18n.t(question).trim();
             return (
               <Stack key={`${journalType}-${index}`} direction="column">
@@ -214,6 +215,7 @@ export function CreateJournal({
                   </Typography>
                 )}
                 <JournalEditor
+                  size={array.length > 1 ? 'small' : 'medium'}
                   autoFocus={index === 0}
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;

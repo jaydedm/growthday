@@ -1,5 +1,4 @@
 import { CustomResource, Duration, Stack } from 'aws-cdk-lib';
-import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as opensearchserverless from 'aws-cdk-lib/aws-opensearchserverless';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { searchableTables } from './data/schema/searchableTableMappings';
@@ -35,12 +34,6 @@ export function createOpenSearchResources(backend: Backend) {
       console.log(`Table resource for ${tableName} is not defined`);
       return;
     }
-
-    // Update table settings
-    tableWrapper.pointInTimeRecoveryEnabled = true;
-    tableWrapper.streamSpecification = {
-      streamViewType: dynamodb.StreamViewType.NEW_AND_OLD_IMAGES
-    };
 
     // Get the DynamoDB table ARN and name
     const table = backend.data.resources.tables[tableName];

@@ -9,7 +9,8 @@
     "lint": "next lint",
     "sandbox": "npx tsx tools/sandbox.ts",
     "sandbox-secrets": "npx tsx tools/sandbox-secrets.ts",
-    "test": "jest"
+    "test": "jest",
+    "amplify-pull": "npx tsx tools/amplify-pull.ts"
   },
   "keywords": [],
   "author": "",
@@ -27,7 +28,6 @@
     "@aws-sdk/client-opensearch": "^3.614.0",
     "@aws-sdk/client-sns": "^3.614.0",
     "@aws-sdk/client-ssm": "^3.614.0",
-    "@aws-sdk/credential-provider-node": "^3.600.0",
     "@opensearch-project/opensearch": "^2.10.0",
     "aws-amplify": "^6.4.0",
     "aws-cdk": "^2.149.0",
@@ -48,6 +48,7 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.0.4",
     "@aws-amplify/backend-cli": "^1.1.1",
+    "@aws-sdk/credential-provider-node": "^3.616.0",
     "@parcel/watcher": "^2.4.1",
     "@types/aws-lambda": "^8.10.138",
     "@types/jest": "^29.5.12",
