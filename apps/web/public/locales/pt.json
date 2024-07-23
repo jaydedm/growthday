@@ -975,9 +975,19 @@
     "bio-label": "Biografia",
     "bio-placeholder": "Escreva uma introdução pública sobre você",
     "bio-update-error": "Houve um problema ao atualizar sua biografia. Por favor, tente novamente!",
+    "cover-image": {
+      "alt": "Imagem da capa",
+      "hidden-upload": "Carregar imagem",
+      "upload-error": "Falha ao carregar a imagem. Por favor, tente novamente mais tarde!"
+    },
+    "cover-picture": {
+      "edit-title": "Editar foto da capa"
+    },
     "edit-menu": {
+      "edit-cover-photo": "Editar foto da capa",
       "edit-name": "Editar nome",
       "edit-profile-photo": "Editar foto do perfil",
+      "upload-cover-photo": "Carregar foto de capa",
       "upload-profile-photo": "Carregar foto do perfil"
     },
     "edit-name": {
@@ -997,6 +1007,23 @@
         "remove": "Remover",
         "upload": "Carregar imagem"
       }
+    },
+    "profile-preview": {
+      "view-link": "Exibir perfil público"
+    },
+    "social-links": {
+      "add-facebook": "Adicionar Facebook",
+      "add-instagram": "Adicionar Instagram",
+      "add-linkedin": "Adicionar LinkedIn",
+      "add-website": "Adicionar site",
+      "add-x": "Adicionar X",
+      "edit-cancel": "Cancelar",
+      "edit-submit": "Enviar",
+      "facebook-placeholder": "nome de usuário",
+      "instagram-placeholder": "nome de usuário",
+      "linkedin-placeholder": "nome de usuário",
+      "website-placeholder": "Site",
+      "x-placeholder": "nome de usuário"
     },
     "striving-since-text": "Esforçando-se desde {0}"
   },
