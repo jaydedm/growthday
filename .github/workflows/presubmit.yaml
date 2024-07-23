@@ -57,24 +57,25 @@ jobs:
           do
               sam validate --lint --template-file $i
           done
-  web-lint:
-    name: Web Lint
+  web-build:
+    name: Web Build
     needs: [changes]
     if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/web-lint.yaml
+    uses: ./.github/workflows/web-build.yaml
   web-format:
     name: Web Format
     needs: [changes]
     if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/web-format.yaml
+  web-lint:
+    name: Web Lint
+    needs: [changes]
+    if: ${{needs.changes.outputs.web == 'true'}}
+    uses: ./.github/workflows/web-lint.yaml
   web-tests:
-    name: Web Unit and E2E Tests
-    needs: [web-lint, web-format]
+    name: Web Unit, E2E, Performance, and Lighthouse Tests
+    needs: [web-lint, web-format, web-build]
     uses: ./.github/workflows/web-tests.yaml
-  web-lighthouse:
-    name: Web Lighthouse Tests
-    needs: [web-lint, web-format]
-    uses: ./.github/workflows/web-lighthouse.yaml
   android-build:
     name: Android Build
     runs-on: ubuntu-latest

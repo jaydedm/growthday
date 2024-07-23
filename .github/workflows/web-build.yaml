@@ -1,12 +1,15 @@
 on: workflow_call
 jobs:
-  web-lighthouse:
-    name: Web Lighthouse Tests
+  shared-build:
+    name: Web Build
     runs-on: ubuntu-latest
     environment: dev
     permissions:
       contents: read
       id-token: write
+    defaults:
+      run:
+        working-directory: apps/web
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -33,28 +36,25 @@ jobs:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
       - name: Install backend dependencies
+        working-directory: apps/nimbus
         run: |
-          cd apps/nimbus
           mv package.json package.json.bkp
           npm install --no-save @aws-amplify/backend
           mv package.json.bkp package.json
-          cd ../../
-      - name: Install dependencies for web
-        working-directory: apps/web
+      - name: Install dependencies
         run: npm ci
-      - name: Build
-        working-directory: apps/web
+      - name: Build app
         run: npm run build
-# - name: Run Lighthouse CI
-#   if: ${{ always() }}
-#   working-directory: apps/web
-#   run: npm run lhci
-#   env:
-#     LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
-# - name: Comment PR with Lighthouse Results and Link
-#   uses: thollander/actions-comment-pull-request@v2
-#   with:
-#     filePath: 'apps/web/.lighthouseci/report.txt'
-#     GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-#     mode: upsert
-#     create_if_not_exists: true
+      # not putting node_modules in the zip as
+      # the npm commands will still require npm ci being run
+      # so we aren't saving any time
+      - name: Zip build artifacts
+        run: zip -qr build-artifacts.zip .next
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-artifacts
+          path: apps/web/build-artifacts.zip
+          # this is only used so we don't have to build multiple times
+          # so we don't need to keep it long
+          retention-days: 1
