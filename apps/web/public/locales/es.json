@@ -302,6 +302,7 @@
   "journal": {
     "action": {
       "delete": "Borrar",
+      "draft": "Borrador",
       "edit": "Editar"
     },
     "allFilter": "Todas",
@@ -447,6 +448,7 @@
     "privacyDescription": "Nos tomamos muy en serio su privacidad. Por eso hemos creado GrowthDay con una seguridad sólida como una roca para garantizar que su información personal sea únicamente suya.",
     "privacyLink": "Cómo protegemos su información",
     "privacyTitle": "100% privado",
+    "reset": "Reiniciar",
     "searchPlaceholder": "Búsqueda",
     "share": {
       "description": "¡Permítanos guiarlo hacia el éxito con más de 100 consejos para llevar un diario respaldados por investigaciones para una mayor autoconciencia, positividad y crecimiento!",

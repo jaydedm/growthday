@@ -302,6 +302,7 @@
   "journal": {
     "action": {
       "delete": "Supprimer",
+      "draft": "Brouillon",
       "edit": "Modifier"
     },
     "allFilter": "Tous",
@@ -447,6 +448,7 @@
     "privacyDescription": "Nous prenons très au sérieux le respect de votre vie privée. C'est pourquoi nous avons conçu GrowthDay avec une sécurité à toute épreuve afin de garantir que vos informations personnelles ne vous appartiennent qu'à vous.",
     "privacyLink": "Comment nous protégeons vos informations",
     "privacyTitle": "100% privé",
+    "reset": "Réinitialiser",
     "searchPlaceholder": "Rechercher",
     "share": {
       "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance!",

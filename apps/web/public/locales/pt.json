@@ -302,6 +302,7 @@
   "journal": {
     "action": {
       "delete": "Eliminar",
+      "draft": "Esboço",
       "edit": "Editar"
     },
     "allFilter": "Todos",
@@ -447,6 +448,7 @@
     "privacyDescription": "Levamos a sua privacidade a sério. É por isso que construímos o GrowthDay com uma segurança sólida para garantir que as suas informações pessoais são apenas suas.",
     "privacyLink": "Como protegemos as suas informações",
     "privacyTitle": "100% privado",
+    "reset": "Redefinir",
     "searchPlaceholder": "Pesquisa",
     "share": {
       "description": "Deixe-nos guiá-lo para o sucesso com mais de 100 dicas de diário apoiadas por pesquisas para maior autoconsciência, positividade e crescimento!",
