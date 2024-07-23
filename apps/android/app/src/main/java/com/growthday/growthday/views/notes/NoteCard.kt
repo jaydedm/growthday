@@ -12,11 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Note
 import com.growthday.growthday.screens.LocalNoteNavController
 import com.growthday.growthday.views.notes.NoteEntityCard
+import dev.jeziellago.compose.markdowntext.MarkdownText
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -41,11 +41,13 @@ fun NoteCard(note: Note) {
     ) {
         NoteEntityCard(note = note, showPin = true, showChevron = false)
 
-        Text(
-            text = note.content,
+        MarkdownText(
+            markdown = note.content,
             style = MaterialTheme.typography.bodyMedium,
             maxLines = 4,
-            overflow = TextOverflow.Ellipsis,
+            onClick = {
+                navController.navigate("note_detail/${note.id}")
+            },
             modifier = Modifier.padding(bottom = 4.dp)
         )
 

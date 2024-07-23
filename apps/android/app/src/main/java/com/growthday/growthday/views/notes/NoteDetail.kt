@@ -1,15 +1,16 @@
 package com.growthday.growthday.ui
 
+import RichTextEditor
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
@@ -32,10 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Note
@@ -50,8 +48,6 @@ import com.growthday.growthday.views.notes.NoteEntityCard
 fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavController) {
     var showActionSheet by remember { mutableStateOf(false) }
     var content by remember { mutableStateOf(note.content) }
-    val focusManager = LocalFocusManager.current
-    val keyboardController = LocalSoftwareKeyboardController.current
 
 
     // Use debounce to update the note content
@@ -100,22 +96,15 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
                 showChevron = false,
             )
 
-            BasicTextField(
-                value = content,
-                onValueChange = { content = it },
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    imeAction = ImeAction.Done
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                    }
-                ),
+            RichTextEditor(
+                initialText=content,
                 modifier = Modifier
-                    .fillMaxSize()
-                    .weight(1f)
-                    .padding(top = 8.dp)
+                    .consumeWindowInsets(PaddingValues(bottom = (174).dp))
+                    .imePadding()
+                    .fillMaxSize(),
+                onTextChanged = {
+                    content = it
+                }
             )
 
             if (content.isEmpty()) {

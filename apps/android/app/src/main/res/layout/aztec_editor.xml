@@ -1,0 +1,27 @@
+<!-- res/layout/aztec_editor.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aztec="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+
+  <org.wordpress.aztec.AztecText
+    android:id="@+id/aztec"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    aztec:historyEnable="false"
+    aztec:textColor="@color/black"
+    android:gravity="top|start"
+    />
+
+  <org.wordpress.aztec.toolbar.AztecToolbar
+    android:id="@+id/formatting_toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    aztec:mediaToolbarAvailable="false"
+    aztec:toolbarIconNormalColor="@color/grey_70"
+    android:layout_marginStart="-16dp"
+    android:layout_marginEnd="-16dp"
+    />
+</LinearLayout>

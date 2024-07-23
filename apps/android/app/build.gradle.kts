@@ -69,7 +69,7 @@ android {
 dependencies {
 
     implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.22")
-  val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+    val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
     val navVersion = "2.7.7"
 
     // Compose deps
@@ -113,7 +113,7 @@ dependencies {
     implementation("com.github.statsig-io:android-sdk:4.33.0")
     implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
     implementation("androidx.compose.material:material-icons-extended:1.6.8")
-
+    implementation ("org.wordpress:aztec:v2.1.3")
 
 
   // Unit test deps

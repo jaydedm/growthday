@@ -20,6 +20,9 @@ dependencyResolutionManagement {
         maven {
           url = uri("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev/")
         }
+      maven {
+        url =  uri("https://a8c-libs.s3.amazonaws.com/android")
+      }
     }
 }
 
