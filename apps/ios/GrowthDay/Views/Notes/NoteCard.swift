@@ -19,8 +19,7 @@ struct NoteCard: View {
         NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel)) {
             VStack(alignment: .leading) {
                 NoteEntityCard(note: note, showPin: true, showChevron: false)
-                Text(note.content)
-                    .typography(.body)
+                RichTextReaderView(note.content)
                     .lineLimit(4)
                     .truncationMode(.tail)
                     .padding(.bottom, 4)

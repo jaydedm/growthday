@@ -25,34 +25,34 @@ struct YouStack: View {
                 
                 Section {
                     MenuItem(iconName: "my_profile", title: "My Profile") {
-                        TextView(text: "My Profile")
+                        PlaceHolderView(text: "My Profile")
                     }
                     MenuItem(iconName: "notes", title: "Notes") {
                         SearchNotesView()
                     }
                     MenuItem(iconName: "checklist", title: "Checklist") {
-                        TextView(text: "Checklist")
+                        PlaceHolderView(text: "Checklist")
                     }
                     MenuItem(iconName: "lifescore", title: "Life Scores") {
                         LifeScoresScreen()
                     }
                     MenuItem(iconName: "give_gift", title: "Give a Gift") {
-                        TextView(text: "Give a Gift")
+                        PlaceHolderView(text: "Give a Gift")
                     }
                     MenuItem(iconName: "referral_program", title: "Referral Program") {
-                        TextView(text: "Referral Program")
+                        PlaceHolderView(text: "Referral Program")
                     }
                 }
                 
                 Section(header: Text("ACCOUNT").font(.system(size: 10)).padding(.horizontal, 20)) {
                     MenuItem(iconName: "billing_membership", title: "Billing & Membership") {
-                        TextView(text: "Billing & Membership")
+                        PlaceHolderView(text: "Billing & Membership")
                     }
                     MenuItem(iconName: "settings", title: "Settings") {
-                        TextView(text: "Settings")
+                        PlaceHolderView(text: "Settings")
                     }
                     MenuItem(iconName: "feedback", title: "Feedback") {
-                        TextView(text: "Feedback")
+                        PlaceHolderView(text: "Feedback")
                     }
                     MenuItem(iconName: "logout", title: "Log out", action: {
                         Task {
@@ -141,7 +141,7 @@ struct MenuItem<Destination: View>: View {
     }
 }
 
-struct TextView: View {
+struct PlaceHolderView: View {
     let text: String
     var body: some View {
         HStack {

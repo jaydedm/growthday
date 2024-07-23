@@ -250,6 +250,18 @@
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
 		7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */; };
 		7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */; };
+		7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */ = {isa = PBXBuildFile; productRef = 7CF0F93B2C4E4E6C0054AFB1 /* Aztec */; };
+		7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */ = {isa = PBXBuildFile; productRef = 7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */; };
+		7CF0F9492C4E4EB20054AFB1 /* RichTextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F93F2C4E4EB20054AFB1 /* RichTextEditorView.swift */; };
+		7CF0F94A2C4E4EB20054AFB1 /* RTEController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9402C4E4EB20054AFB1 /* RTEController.swift */; };
+		7CF0F94B2C4E4EB20054AFB1 /* RTEFormatBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9412C4E4EB20054AFB1 /* RTEFormatBar.swift */; };
+		7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9422C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift */; };
+		7CF0F94D2C4E4EB20054AFB1 /* RTEFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9432C4E4EB20054AFB1 /* RTEFormatting.swift */; };
+		7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9442C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift */; };
+		7CF0F94F2C4E4EB20054AFB1 /* RTELinkDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9452C4E4EB20054AFB1 /* RTELinkDialog.swift */; };
+		7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9462C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift */; };
+		7CF0F9512C4E4EB20054AFB1 /* RTETextViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */; };
+		7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9522C4E6D440054AFB1 /* RichTextReaderView.swift */; };
 		7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */; };
 		7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
@@ -529,6 +541,16 @@
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
 		7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaNoteView.swift; sourceTree = "<group>"; };
 		7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofModel.swift; sourceTree = "<group>"; };
+		7CF0F93F2C4E4EB20054AFB1 /* RichTextEditorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RichTextEditorView.swift; sourceTree = "<group>"; };
+		7CF0F9402C4E4EB20054AFB1 /* RTEController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEController.swift; sourceTree = "<group>"; };
+		7CF0F9412C4E4EB20054AFB1 /* RTEFormatBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEFormatBar.swift; sourceTree = "<group>"; };
+		7CF0F9422C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEFormatBarDelegate.swift; sourceTree = "<group>"; };
+		7CF0F9432C4E4EB20054AFB1 /* RTEFormatting.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEFormatting.swift; sourceTree = "<group>"; };
+		7CF0F9442C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEHTMLAttachmentRenderer.swift; sourceTree = "<group>"; };
+		7CF0F9452C4E4EB20054AFB1 /* RTELinkDialog.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTELinkDialog.swift; sourceTree = "<group>"; };
+		7CF0F9462C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTETextViewAttachmentDelegateProvider.swift; sourceTree = "<group>"; };
+		7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTETextViewDelegate.swift; sourceTree = "<group>"; };
+		7CF0F9522C4E6D440054AFB1 /* RichTextReaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RichTextReaderView.swift; sourceTree = "<group>"; };
 		7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreate.swift; sourceTree = "<group>"; };
 		7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avatar.swift; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -572,7 +594,9 @@
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
+				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
+				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
@@ -917,6 +941,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7CF0F9482C4E4EB20054AFB1 /* RichTextEditor */,
 				52CCB93A2C4AB89A005FB044 /* Shared */,
 				7C71CBFA2C4111E400C1A8D9 /* Journal */,
 				525C678F2C459EB100C06569 /* LifeScores */,
@@ -1055,6 +1080,23 @@
 			path = Notes;
 			sourceTree = "<group>";
 		};
+		7CF0F9482C4E4EB20054AFB1 /* RichTextEditor */ = {
+			isa = PBXGroup;
+			children = (
+				7CF0F9522C4E6D440054AFB1 /* RichTextReaderView.swift */,
+				7CF0F93F2C4E4EB20054AFB1 /* RichTextEditorView.swift */,
+				7CF0F9402C4E4EB20054AFB1 /* RTEController.swift */,
+				7CF0F9412C4E4EB20054AFB1 /* RTEFormatBar.swift */,
+				7CF0F9422C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift */,
+				7CF0F9432C4E4EB20054AFB1 /* RTEFormatting.swift */,
+				7CF0F9442C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift */,
+				7CF0F9452C4E4EB20054AFB1 /* RTELinkDialog.swift */,
+				7CF0F9462C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift */,
+				7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */,
+			);
+			path = RichTextEditor;
+			sourceTree = "<group>";
+		};
 		F9CC59882BBF418800A98343 /* GrowthDayE2ETests */ = {
 			isa = PBXGroup;
 			children = (
@@ -1119,6 +1161,8 @@
 				52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */,
 				52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */,
 				7CA846AE2C35B8EB0071FA9E /* Kingfisher */,
+				7CF0F93B2C4E4E6C0054AFB1 /* Aztec */,
+				7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -1220,6 +1264,7 @@
 				52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */,
 				52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */,
 				7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -1330,6 +1375,7 @@
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				525C67992C45A1C500C06569 /* AssessmentPromptsEnum.swift in Sources */,
+				7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
 				5285DD882C496B2B00BCDE8C /* searchResults+Schema.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
@@ -1338,6 +1384,7 @@
 				5285DD812C496B2B00BCDE8C /* SearchHitEntity_source.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
+				7CF0F94F2C4E4EB20054AFB1 /* RTELinkDialog.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
@@ -1394,6 +1441,7 @@
 				7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */,
 				7CA74D3D2C3FBC8000CC8F1E /* SearchJournalModel.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
+				7CF0F9512C4E4EB20054AFB1 /* RTETextViewDelegate.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
 				7C71CC022C4112B500C1A8D9 /* JournalList.swift in Sources */,
@@ -1411,6 +1459,7 @@
 				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
 				5285DD802C496B2B00BCDE8C /* EntityRelations.swift in Sources */,
 				5285DDA22C496B2B00BCDE8C /* Comment.swift in Sources */,
+				7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */,
 				5285DDA52C496B2B00BCDE8C /* GrowthCoinTransaction.swift in Sources */,
 				7CA846992C3515C80071FA9E /* SearchNotes.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
@@ -1431,18 +1480,22 @@
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
+				7CF0F9492C4E4EB20054AFB1 /* RichTextEditorView.swift in Sources */,
+				7CF0F94A2C4E4EB20054AFB1 /* RTEController.swift in Sources */,
 				52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */,
 				7C218B732C25700D00869501 /* DebounceText.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				5285DD762C496B2B00BCDE8C /* MonthlyLifescore+Schema.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
 				5285DD962C496B2B00BCDE8C /* ItemCompletion.swift in Sources */,
+				7CF0F94B2C4E4EB20054AFB1 /* RTEFormatBar.swift in Sources */,
 				5285DD9B2C496B2B00BCDE8C /* DailyLifescore+Schema.swift in Sources */,
 				5285DDBE2C496B2B00BCDE8C /* Journal.swift in Sources */,
 				5285DDAF2C496B2B00BCDE8C /* SearchHitEntity_source+Schema.swift in Sources */,
@@ -1543,6 +1596,7 @@
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				525C679B2C45A40100C06569 /* ToolBars.swift in Sources */,
 				5211502B2C3D5C1800B91CC3 /* EntityLikeRequests.swift in Sources */,
+				7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */,
 				5285DD7B2C496B2B00BCDE8C /* PlaybackMedia.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
@@ -1581,6 +1635,7 @@
 				5285DD912C496B2B00BCDE8C /* DailyLifescore.swift in Sources */,
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
+				7CF0F94D2C4E4EB20054AFB1 /* RTEFormatting.swift in Sources */,
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				5285DD982C496B2B00BCDE8C /* searchResults.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
@@ -2126,6 +2181,14 @@
 				minimumVersion = 7.12.0;
 			};
 		};
+		7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/GrowthDay/AztecEditor-iOS";
+			requirement = {
+				branch = spm;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2193,6 +2256,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		7CF0F93B2C4E4E6C0054AFB1 /* Aztec */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */;
+			productName = Aztec;
+		};
+		7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */;
+			productName = WordPressEditor;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

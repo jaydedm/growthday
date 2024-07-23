@@ -852,6 +852,9 @@
         }
       }
     },
+    "Bold" : {
+      "comment" : "Button to toggle bold formatting."
+    },
     "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world" : {
       "localizations" : {
         "en-GB" : {
@@ -893,6 +896,7 @@
       }
     },
     "Cancel" : {
+      "comment" : "Cancel button",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1292,6 +1296,9 @@
           }
         }
       }
+    },
+    "Default" : {
+      "comment" : "Paragraph"
     },
     "Delete" : {
       "localizations" : {
@@ -1818,6 +1825,24 @@
         }
       }
     },
+    "Heading 1" : {
+      "comment" : "Button to set heading 1 formatting."
+    },
+    "Heading 2" : {
+      "comment" : "Button to set heading 2 formatting."
+    },
+    "Heading 3" : {
+      "comment" : "Button to set heading 3 formatting."
+    },
+    "Heading 4" : {
+      "comment" : "Button to set heading 4 formatting."
+    },
+    "Heading 5" : {
+      "comment" : "Button to set heading 5 formatting."
+    },
+    "Heading 6" : {
+      "comment" : "Button to set heading 6 formatting."
+    },
     "Hello, Striver!" : {
       "localizations" : {
         "en-GB" : {
@@ -1938,6 +1963,12 @@
         }
       }
     },
+    "Insert Horizontal Ruler" : {
+      "comment" : "Button to insert a horizontal ruler."
+    },
+    "Insert Link" : {
+      "comment" : "Button to insert or edit a hyperlink.\nLabel action for inserting a link on the editor"
+    },
     "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to support@growthday.com." : {
       "localizations" : {
         "en-GB" : {
@@ -1977,6 +2008,9 @@
           }
         }
       }
+    },
+    "Italic" : {
+      "comment" : "Button to toggle italic formatting."
     },
     "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing" : {
       "localizations" : {
@@ -2259,6 +2293,9 @@
           }
         }
       }
+    },
+    "Link Text" : {
+      "comment" : "Link text field placeholder"
     },
     "Listen to Brendon Burchard's Daily Life Coaching Audio!" : {
       "localizations" : {
@@ -2865,6 +2902,12 @@
         }
       }
     },
+    "Ordered List" : {
+      "comment" : "Button to toggle ordered list formatting."
+    },
+    "Paragraph" : {
+      "comment" : "Button to set paragraph formatting."
+    },
     "Password" : {
       "localizations" : {
         "en-GB" : {
@@ -3229,6 +3272,9 @@
         }
       }
     },
+    "Remove Link" : {
+      "comment" : "Label action for removing a link from the editor"
+    },
     "Resend Code" : {
       "localizations" : {
         "en-GB" : {
@@ -3268,6 +3314,9 @@
           }
         }
       }
+    },
+    "Rich Content" : {
+      "comment" : "Editor"
     },
     "Score your day & capture gratitude" : {
       "localizations" : {
@@ -3669,6 +3718,18 @@
           }
         }
       }
+    },
+    "Underline" : {
+      "comment" : "Button to toggle underline formatting."
+    },
+    "Unordered List" : {
+      "comment" : "Button to toggle unordered list formatting."
+    },
+    "Update Link" : {
+      "comment" : "Label action for updating a link on the editor"
+    },
+    "URL" : {
+      "comment" : "URL text field placeholder"
     },
     "View All" : {
       "localizations" : {

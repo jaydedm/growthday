@@ -3,36 +3,38 @@ import SwiftUI
 struct MediaNoteView: View {
     @StateObject private var noteViewModel: NoteModel
     @Environment(MediaPlayerViewState.self) private var viewState
-    var focusedField: FocusState<MediaActionsTextInputs?>.Binding
     @State private var isTakingNotes = false
+    @State private var isFocused = false
+    var onFocusChange: (Bool) -> Void
+    
     let entityId: String
     let entityType: EntityType
     
-    init(entityId: String, entityType: EntityType, focusedField: FocusState<MediaActionsTextInputs?>.Binding) {
+    init(entityId: String, entityType: EntityType, onFocusChange: @escaping (Bool) -> Void) {
         _noteViewModel = StateObject(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
         self.entityId = entityId
         self.entityType = entityType
-        self.focusedField = focusedField
+        self.onFocusChange = onFocusChange
     }
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            TextEditor(text: $noteViewModel.noteContent.text)
-                .focused(focusedField, equals: .notes)
-                .disabled(noteViewModel.isLoading)
-            
+            RichTextEditorView(content: $noteViewModel.noteContent.text, isDisabled: noteViewModel.isLoading, isFocused: $isFocused)
+                .onChange(of: isFocused) { newValue in
+                    onFocusChange(newValue)
+                }
             if noteViewModel.noteContent.text.isEmpty {
                 Text("Start taking notes")
-                    .padding(.top, 10)
+                    .padding(.top, 4)
                     .padding(.leading, 6)
                     .allowsHitTesting(false)
                     .opacity(0.3)
             }
         }
         .scrollDismissesKeyboard(.immediately)
-        .presentationDetents([.height(focusedField.wrappedValue == .notes ? 200 : viewState.detailsViewHeight)])
+        .presentationDetents([.height(isFocused ? 200 : viewState.detailsViewHeight)])
         .interactiveDismissDisabled()
-        .presentationBackgroundInteraction(.enabled(upThrough: .height(focusedField.wrappedValue  == .notes ? 200 : viewState.detailsViewHeight)))
+        .presentationBackgroundInteraction(.enabled(upThrough: .height(isFocused ? 200 : viewState.detailsViewHeight)))
         .padding(.horizontal, 4)
         .onAppear {
             noteViewModel.updateEntityId(entityId)
@@ -40,6 +42,8 @@ struct MediaNoteView: View {
         }
         .onChange(of: noteViewModel.entityId) { newEntityId in
             noteViewModel.updateEntityId(newEntityId)
+        }.onDisappear(){
+            isFocused = false
         }
     }
 }
