@@ -9,6 +9,7 @@ import {
 import { User } from '@/types';
 import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
 import upperFirst from 'lodash-es/upperFirst';
 import assign from 'lodash-es/assign';
@@ -120,7 +121,8 @@ export const { handlers, auth } = NextAuth({
         token = assign(token, session);
       }
 
-      if (Date.now() < token.expiresAt * 1000) {
+      // We'll refresh the token 5 minutes before the expiry
+      if (dayjs(token.expiresAt * 1000).diff(dayjs(), 'minutes') <= 5) {
         // Subsequent logins, if the `accessToken` is still valid, return the JWT
         return token;
       } else {
