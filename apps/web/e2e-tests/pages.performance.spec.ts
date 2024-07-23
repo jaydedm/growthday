@@ -257,7 +257,9 @@ const pages: PageTestParams[] = [
     setupFunction: async (page: Page) =>
       await performSearch(page, 'High Performance Habits'),
     accessibilityViolations: 2,
-    loadTime: 4000
+    loadTime: 4000,
+    resourceTime: 2000,
+    goalFirstContentfulPaintTiming: 2000
   }
 ];
 
