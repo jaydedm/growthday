@@ -1,5 +1,4 @@
 import { useS3Uploader } from '@/hooks/use-s3-uploader';
-import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { ImageFile } from '@/utils/compress-image';
 import { remove, UploadDataWithPathOutput } from '@aws-amplify/storage';
 import { Trans } from '@lingui/macro';
@@ -10,8 +9,10 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import round from 'lodash-es/round';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ImageItem } from './image-item';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { useForceUpdate } from '@/hooks/use-force-update';
 
 export type UploadedImage = {
   s3Key: string;
@@ -19,32 +20,47 @@ export type UploadedImage = {
   height?: number | null;
 };
 
-export type ImageUploadItemProps = {
+export type ImageUploadRenderProps = {
+  remove(): void;
+  retry(): void;
+  uploadTask: UploadDataWithPathOutput | null;
+  progress: number;
+};
+
+export type ImageUploadProps = {
+  children(props: ImageUploadRenderProps): ReactNode;
   feature: string;
   access?: 'private' | 'protected';
   imageFile: ImageFile;
-  onUpload?: (imageId: string, uploadedImage: UploadedImage) => void;
+  onUpload?: (
+    imageId: string,
+    uploadedImage: UploadedImage
+  ) => void | Promise<void>;
+  onUploadError?(): void;
   onRemove?: () => void;
 };
 
-export function ImageUploadItem({
+export function ImageUpload({
   imageFile,
+  children,
   onUpload,
+  onUploadError,
   onRemove,
-  feature,
-  access
-}: ImageUploadItemProps) {
+  access,
+  feature
+}: ImageUploadProps) {
   const [progress, setProgress] = useState(0);
   const s3Upload = useS3Uploader();
-  const onUploadRef = useUpdatedValue(onUpload);
-  const uploadTaskRef = useRef<UploadDataWithPathOutput>();
+  const onUploadStable = useStableCallback(onUpload);
+  const uploadTaskRef = useRef<UploadDataWithPathOutput | null>(null);
+  const forceUpdate = useForceUpdate();
 
-  const handleUpload = useCallback(async () => {
+  const upload = useStableCallback(async (imageFile: ImageFile) => {
     setProgress(0);
     try {
       let uploadResult = await uploadTaskRef.current?.result;
       if (!uploadResult) {
-        uploadTaskRef.current = s3Upload({
+        const currentUploadTask = s3Upload({
           feature,
           access,
           file: imageFile.file,
@@ -56,32 +72,31 @@ export function ImageUploadItem({
             }
           }
         });
-        uploadResult = await uploadTaskRef.current.result;
+        uploadTaskRef.current = currentUploadTask;
+        uploadResult = await currentUploadTask.result;
       }
+
       if (uploadResult) {
-        onUploadRef.current?.(imageFile.id, {
+        await onUploadStable(imageFile.id, {
           s3Key: uploadResult.path,
           height: imageFile.height,
           width: imageFile.width
         });
       }
     } catch (error) {
+      forceUpdate();
+      onUploadError?.();
       console.error('Error uploading image: ', error);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    s3Upload,
-    imageFile.file,
-    imageFile.height,
-    imageFile.width,
-    onUploadRef
-  ]);
+  });
+
+  const retryUpload = useStableCallback(() => upload(imageFile));
 
   useEffect(() => {
-    void handleUpload();
-  }, [handleUpload]);
+    void upload(imageFile);
+  }, [imageFile, upload]);
 
-  const handleRemove = async () => {
+  const removeImage = async () => {
     try {
       if (uploadTaskRef.current?.state === 'IN_PROGRESS') {
         uploadTaskRef.current?.cancel();
@@ -100,68 +115,81 @@ export function ImageUploadItem({
     onRemove?.();
   };
 
+  const renderedChildren = children({
+    progress,
+    remove: removeImage,
+    retry: retryUpload,
+    uploadTask: uploadTaskRef.current
+  });
+
+  return <>{renderedChildren}</>;
+}
+
+export type ImageUploadItemProps = Omit<ImageUploadProps, 'children'>;
+
+export function ImageUploadItem({ imageFile, ...rest }: ImageUploadItemProps) {
   return (
-    <ImageItem
-      onRemove={handleRemove}
-      height={imageFile.height}
-      width={imageFile.width}
-      src={imageFile.url}
-    >
-      <Backdrop
-        open
-        sx={{
-          position: 'absolute',
-          zIndex: 0
-        }}
-      />
-      {!uploadTaskRef.current?.state ||
-      uploadTaskRef.current?.state === 'IN_PROGRESS' ? (
-        <LinearProgress
-          color="inherit"
-          variant="determinate"
-          value={progress}
-          sx={{
-            position: 'absolute',
-            top: 3,
-            right: 3,
-            left: 3,
-            zIndex: 1,
-            height: 6,
-            borderRadius: 8,
-            color: 'white'
-          }}
-        />
-      ) : uploadTaskRef.current?.state === 'ERROR' ? (
-        <Stack
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: 8,
-            right: 8,
-            zIndex: 1,
-            transform: 'translateY(-50%)',
-            textAlign: 'center'
-          }}
-          direction="column"
+    <ImageUpload imageFile={imageFile} {...rest}>
+      {({ uploadTask, remove, retry, progress }) => (
+        <ImageItem
+          onRemove={remove}
+          height={imageFile.height}
+          width={imageFile.width}
+          src={imageFile.url}
         >
-          <Typography color="white" variant="subtitle2" fontWeight={600}>
-            <Trans id="imageUpload.error">Upload Failed</Trans>
-          </Typography>
-          <div>
-            <Button
-              onClick={(event) => {
-                event.stopPropagation();
-                void handleUpload();
+          <Backdrop
+            open
+            sx={{
+              position: 'absolute',
+              zIndex: 0
+            }}
+          />
+          {!uploadTask?.state || uploadTask?.state === 'IN_PROGRESS' ? (
+            <LinearProgress
+              color="inherit"
+              variant="determinate"
+              value={progress}
+              sx={{
+                position: 'absolute',
+                top: 3,
+                right: 3,
+                left: 3,
+                zIndex: 1,
+                height: 6,
+                borderRadius: 8,
+                color: 'white'
               }}
-              size="small"
-              color="error"
-              startIcon={<ReplayOutlinedIcon />}
+            />
+          ) : uploadTask?.state === 'ERROR' ? (
+            <Stack
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: 8,
+                right: 8,
+                zIndex: 1,
+                transform: 'translateY(-50%)',
+                textAlign: 'center'
+              }}
+              direction="column"
             >
-              <Trans id="imageUpload.retry">Retry</Trans>
-            </Button>
-          </div>
-        </Stack>
-      ) : null}
-    </ImageItem>
+              <Typography variant="subtitle2" fontWeight={600}>
+                <Trans id="imageUpload.error">Upload Failed</Trans>
+              </Typography>
+              <div>
+                <Button
+                  onClick={retry}
+                  size="small"
+                  color="error"
+                  startIcon={<ReplayOutlinedIcon />}
+                >
+                  <Trans id="imageUpload.retry">Retry</Trans>
+                </Button>
+              </div>
+            </Stack>
+          ) : null}
+        </ImageItem>
+      )}
+    </ImageUpload>
   );
 }

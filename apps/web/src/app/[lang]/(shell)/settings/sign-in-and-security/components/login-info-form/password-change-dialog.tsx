@@ -193,8 +193,7 @@ export function PasswordChangeDialog({
 }: PasswordChangeDialogProps) {
   return (
     <Dialog fullWidth {...rest}>
-      {/*Reset dialog state on closing*/}
-      {rest.open && <PasswordChangeDialogContent closeDialog={closeDialog} />}
+      <PasswordChangeDialogContent closeDialog={closeDialog} />
     </Dialog>
   );
 }

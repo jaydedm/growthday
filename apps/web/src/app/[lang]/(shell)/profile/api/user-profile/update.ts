@@ -20,7 +20,7 @@ export function useUpdateUserProfile() {
     async mutationFn(
       input: Pick<
         UpdateUserProfileInput,
-        'displayName' | 'bio' | 'profileImage'
+        'displayName' | 'bio' | 'profileImage' | 'cover' | 'socialMediaLinks'
       >
     ) {
       if (!userId) {

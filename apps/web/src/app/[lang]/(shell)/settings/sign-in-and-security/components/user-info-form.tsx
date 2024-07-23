@@ -33,7 +33,6 @@ export type UserInfoAddress = {
 };
 
 export type UserInfoFormInput = {
-  fullName: string;
   phoneNumber: string;
   timezone: string;
   address: UserInfoAddress;
@@ -48,7 +47,6 @@ function getDefaultValues(user: User | null | undefined): UserInfoFormInput {
     user?.['address']?.formatted ?? ''
   );
   return {
-    fullName: user?.['name'] || '',
     phoneNumber: user?.['phone_number'] || '',
     timezone: user?.['zoneinfo'] || dayjs.tz.guess(),
     address: {
@@ -71,7 +69,6 @@ export function UserInfoForm() {
 
   // Validation schema
   const validationSchema: yup.ObjectSchema<UserInfoFormInput> = yup.object({
-    fullName: yup.string().defined().required(i18n.t('validations.required')),
     phoneNumber: yup
       .string()
       .defined()
@@ -114,7 +111,6 @@ export function UserInfoForm() {
       // Update attributes
       await updateAttributes({
         userAttributes: {
-          name: values.fullName,
           phone_number: values.phoneNumber,
           zoneinfo: values.timezone,
           address: safeJsonStringify(values.address)
@@ -144,15 +140,6 @@ export function UserInfoForm() {
   return (
     <FormContainer formContext={formContext} onSuccess={onSubmit}>
       <Stack direction="column" spacing={3}>
-        <TextFieldElement
-          name={'fullName'}
-          placeholder={i18n.t(
-            'settings.sign-in-and-security.user-info-form.namePlaceholder'
-          )}
-          label={i18n.t(
-            'settings.sign-in-and-security.user-info-form.nameLabel'
-          )}
-        />
         <PhoneNumberElement
           name={'phoneNumber'}
           placeholder={i18n.t(

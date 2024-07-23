@@ -15,7 +15,7 @@ export default function SettingsLayout({ children }: LayoutProps) {
         >
           {/*Desktop vertical settings menu*/}
           <Box
-            width={{ xs: '100%', lg: 200 }}
+            width={{ xs: '100%', lg: 240 }}
             display={{ xs: 'none', lg: 'block' }}
             pt={2}
           >
@@ -26,7 +26,7 @@ export default function SettingsLayout({ children }: LayoutProps) {
             flexItem
             sx={{ display: { xs: 'none', lg: 'block' } }}
           />
-          <Box width={{ xs: '100%', lg: 'calc(100% - 200px)' }}>
+          <Box width={{ xs: '100%', lg: 'calc(100% - 240px)' }}>
             {/*Mobile horizontal settings menu*/}
             <Box display={{ xs: 'block', lg: 'none' }}>
               <SettingsMenu isMobile />

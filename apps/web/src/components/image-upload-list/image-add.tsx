@@ -1,9 +1,9 @@
 import { compressImage, ImageFile } from '@/utils/compress-image';
 import { AddPhotoAlternateOutlined } from '@mui/icons-material';
-import { ImageListItem } from '@mui/material';
+import { ButtonProps, ImageListItem } from '@mui/material';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
-import { ChangeEvent, useRef } from 'react';
+import { ChangeEvent, PropsWithChildren, ReactNode, useRef } from 'react';
 
 const StyledInput = styled('input')({
   display: 'none'
@@ -11,9 +11,15 @@ const StyledInput = styled('input')({
 
 export type ImageAddProps = {
   onAdd?: (images: ImageFile[]) => void;
+  multiple?: boolean;
+  children(props: ImageAddRenderProps): ReactNode;
 };
 
-export function ImageAdd({ onAdd }: ImageAddProps) {
+export type ImageAddRenderProps = {
+  upload(): void;
+};
+
+export function ImageAdd({ onAdd, children, multiple = true }: ImageAddProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleImagesSelect = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -25,34 +31,48 @@ export function ImageAdd({ onAdd }: ImageAddProps) {
     event.target.value = '';
   };
 
+  const renderedChildren = children({
+    upload: () => inputRef.current?.click()
+  });
+
   return (
     <>
       <StyledInput
-        multiple
+        multiple={multiple}
         onChange={handleImagesSelect}
         type="file"
         accept="image/jpeg, image/png, image/webp"
         ref={inputRef}
       />
 
-      <ImageListItem>
-        <Button
-          onClick={() => inputRef.current?.click()}
-          variant="outlined"
-          color="inherit"
-          sx={{
-            borderRadius: 1,
-            borderColor: 'divider',
-            width: '100%',
-            height: 60
-          }}
-        >
-          <AddPhotoAlternateOutlined
-            sx={{ color: 'text.secondary' }}
-            fontSize="medium"
-          />
-        </Button>
-      </ImageListItem>
+      {renderedChildren}
     </>
+  );
+}
+
+export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
+  return (
+    <ImageListItem>
+      <ImageAdd {...props}>
+        {({ upload }) => (
+          <Button
+            onClick={upload}
+            variant="outlined"
+            color="inherit"
+            fullWidth
+            sx={{
+              borderRadius: 1,
+              borderColor: 'divider',
+              height: 60
+            }}
+          >
+            <AddPhotoAlternateOutlined
+              sx={{ color: 'text.secondary' }}
+              fontSize="medium"
+            />
+          </Button>
+        )}
+      </ImageAdd>
+    </ImageListItem>
   );
 }

@@ -6,6 +6,7 @@ export const userProfileSelectionSet = [
   'createdAt',
   'displayName',
   'profileImage.*',
+  'cover.*',
   'publicProfileId',
   'socialMediaLinks.*'
 ] as const;

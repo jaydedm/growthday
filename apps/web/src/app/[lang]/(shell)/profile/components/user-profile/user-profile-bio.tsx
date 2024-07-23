@@ -138,7 +138,7 @@ export function UserProfileBio({ profile, isOwner }: UserProfileBioProps) {
   }
 
   return (
-    <Typography variant="body1" sx={{ mb: 2 }}>
+    <Typography variant="body1" sx={{ mb: 2, whiteSpace: 'pre-line' }}>
       {profile.bio}
     </Typography>
   );

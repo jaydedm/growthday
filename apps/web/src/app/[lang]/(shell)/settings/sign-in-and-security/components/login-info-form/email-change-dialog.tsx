@@ -387,13 +387,10 @@ export function EmailChangeDialog({
 }: EmailChangeDialogProps) {
   return (
     <Dialog fullWidth {...rest}>
-      {/*Reset dialog state on closing*/}
-      {rest.open && (
-        <EmailChangeDialogContent
-          currentEmail={currentEmail}
-          closeDialog={closeDialog}
-        />
-      )}
+      <EmailChangeDialogContent
+        currentEmail={currentEmail}
+        closeDialog={closeDialog}
+      />
     </Dialog>
   );
 }

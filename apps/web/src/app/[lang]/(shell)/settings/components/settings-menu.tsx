@@ -5,6 +5,8 @@ import Tab from '@mui/material/Tab';
 import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useMemo } from 'react';
+import { UserProfilePreview } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-preview';
+import Box from '@mui/material/Box';
 
 /**
  * Represents a list of menu items for the settings menu.
@@ -73,34 +75,38 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
     [currentPath]
   );
   return (
-    <Tabs
-      value={activeTab?.id}
-      variant="scrollable"
-      scrollButtons="auto"
-      orientation={isMobile ? 'horizontal' : 'vertical'}
-    >
-      {menuItems.map(({ label, id, link: baseLink }) => {
-        const href = urlJoin('settings', baseLink);
+    <>
+      {!isMobile && <UserProfilePreview />}
+      <Tabs
+        value={activeTab?.id}
+        variant="scrollable"
+        scrollButtons="auto"
+        orientation={isMobile ? 'horizontal' : 'vertical'}
+        sx={{ pb: isMobile ? 0 : 2 }}
+      >
+        {menuItems.map(({ label, id, link: baseLink }) => {
+          const href = urlJoin('settings', baseLink);
 
-        return (
-          <Tab
-            sx={
-              !isMobile
-                ? {
-                    padding: `8px 16px`,
-                    alignItems: 'flex-start',
-                    minHeight: 0,
-                    textAlign: 'left'
-                  }
-                : {}
-            }
-            value={id}
-            key={id}
-            label={label}
-            href={href}
-          />
-        );
-      })}
-    </Tabs>
+          return (
+            <Tab
+              sx={
+                !isMobile
+                  ? {
+                      padding: `8px 16px`,
+                      alignItems: 'flex-start',
+                      minHeight: 0,
+                      textAlign: 'left'
+                    }
+                  : {}
+              }
+              value={id}
+              key={id}
+              label={label}
+              href={href}
+            />
+          );
+        })}
+      </Tabs>
+    </>
   );
 }

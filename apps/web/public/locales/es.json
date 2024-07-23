@@ -289,6 +289,12 @@
     "tabNotes": "Notas",
     "tabUnlike": "A diferencia"
   },
+  "image-resize-dialog": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "rotate": "Rotar",
+    "zoom": "Zoom"
+  },
   "imageUpload": {
     "error": "No se pudo cargar",
     "retry": "Reintentar"
@@ -969,6 +975,29 @@
     "bio-label": "Biografía",
     "bio-placeholder": "Escribe una introducción pública sobre ti",
     "bio-update-error": "Se ha producido un problema al actualizar tu biografía. ¡Vuelve a intentarlo!",
+    "edit-menu": {
+      "edit-name": "Editar nombre",
+      "edit-profile-photo": "Editar foto de perfil",
+      "upload-profile-photo": "Subir foto de perfil"
+    },
+    "edit-name": {
+      "cancel": "Cancelar",
+      "name-label": "Nombre completo",
+      "submit": "Enviar",
+      "title": "Editar nombre"
+    },
+    "profile-image": {
+      "edit-placeholder": "Editar foto de perfil",
+      "upload-error": "No se pudo cargar la imagen. ¡Vuelve a intentarlo más tarde!",
+      "upload-placeholder": "Subir foto de perfil"
+    },
+    "profile-picture": {
+      "edit-title": "Editar foto de perfil",
+      "edit": {
+        "remove": "Eliminar",
+        "upload": "Subir imagen"
+      }
+    },
     "striving-since-text": "Esforzándose desde {0}"
   },
   "validations": {

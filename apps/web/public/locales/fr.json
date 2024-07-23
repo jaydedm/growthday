@@ -289,6 +289,12 @@
     "tabNotes": "Remarques",
     "tabUnlike": "Contrairement à"
   },
+  "image-resize-dialog": {
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "rotate": "Faire pivoter",
+    "zoom": "Zoom"
+  },
   "imageUpload": {
     "error": "Échec du chargement",
     "retry": "Réessayez"
@@ -969,6 +975,29 @@
     "bio-label": "Biographie",
     "bio-placeholder": "Rédigez une introduction publique à votre sujet",
     "bio-update-error": "Un problème est survenu lors de la mise à jour de votre biographie. Veuillez réessayer !",
+    "edit-menu": {
+      "edit-name": "Modifier le nom",
+      "edit-profile-photo": "Modifier la photo de profil",
+      "upload-profile-photo": "Télécharger une photo de profil"
+    },
+    "edit-name": {
+      "cancel": "Annuler",
+      "name-label": "Nom complet",
+      "submit": "Soumettre",
+      "title": "Modifier le nom"
+    },
+    "profile-image": {
+      "edit-placeholder": "Modifier la photo de profil",
+      "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard !",
+      "upload-placeholder": "Télécharger une photo de profil"
+    },
+    "profile-picture": {
+      "edit-title": "Modifier la photo de profil",
+      "edit": {
+        "remove": "Supprimer",
+        "upload": "Télécharger une image"
+      }
+    },
     "striving-since-text": "Nous nous efforçons depuis {0}"
   },
   "validations": {

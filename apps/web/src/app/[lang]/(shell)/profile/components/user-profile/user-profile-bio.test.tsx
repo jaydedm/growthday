@@ -64,7 +64,7 @@ describe('UserProfileBio', () => {
 
   it('validates bio length and shows error message', async () => {
     const user = userEvent.setup();
-    const mockProfile = { bio: '' };
+    const mockProfile = { bio: 'a'.repeat(500) };
 
     render(
       <UserProfileBio
@@ -78,7 +78,7 @@ describe('UserProfileBio', () => {
       'Write a public intro about yourself'
     );
 
-    await user.type(bioInput, 'a'.repeat(501));
+    await user.type(bioInput, 'a');
 
     await waitFor(() => {
       expect(

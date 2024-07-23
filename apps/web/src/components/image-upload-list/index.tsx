@@ -5,7 +5,7 @@ import { ImageList } from '@mui/material';
 import dynamic from 'next/dynamic';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
-import { ImageAdd } from './image-add';
+import { ImageAddItem } from './image-add';
 import { ImageUploadItem, UploadedImage } from './image-upload-item';
 import { remove } from '@aws-amplify/storage';
 
@@ -80,7 +80,7 @@ export function ImageUploadList({
   return (
     <div>
       <ImageList sx={{ py: 0.5 }} variant="masonry" cols={cols} gap={12}>
-        {!readOnly && <ImageAdd onAdd={handleAddImageFile} />}
+        {!readOnly && <ImageAddItem onAdd={handleAddImageFile} />}
         {value.map((image, index) => (
           <ImageItem
             onClick={() => {

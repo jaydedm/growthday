@@ -289,6 +289,12 @@
     "tabNotes": "Notes",
     "tabUnlike": "Unlike"
   },
+  "image-resize-dialog": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "rotate": "Rotate",
+    "zoom": "Zoom"
+  },
   "imageUpload": {
     "error": "Upload Failed",
     "retry": "Retry"
@@ -969,6 +975,29 @@
     "bio-label": "Bio",
     "bio-placeholder": "Write a public intro about yourself",
     "bio-update-error": "There was an issue updating your bio. Please try again!",
+    "edit-menu": {
+      "edit-name": "Edit name",
+      "edit-profile-photo": "Edit Profile Photo",
+      "upload-profile-photo": "Upload Profile Photo"
+    },
+    "edit-name": {
+      "cancel": "Cancel",
+      "name-label": "Full name",
+      "submit": "Submit",
+      "title": "Edit name"
+    },
+    "profile-image": {
+      "edit-placeholder": "Edit profile picture",
+      "upload-error": "Failed to upload image. Please try again later!",
+      "upload-placeholder": "Upload profile picture"
+    },
+    "profile-picture": {
+      "edit-title": "Edit Profile Photo",
+      "edit": {
+        "remove": "Remove",
+        "upload": "Upload image"
+      }
+    },
     "striving-since-text": "Striving since {0}"
   },
   "validations": {

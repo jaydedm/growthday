@@ -85,7 +85,6 @@ describe('UserInfoForm', () => {
 
     it('renders the form with correct initial values', async () => {
       await renderUI();
-      expect(screen.getByLabelText('Full name')).toHaveValue('Test User');
       expect(screen.getByLabelText('Phone number')).toHaveValue(
         '+1 234 567 890'
       );
@@ -118,16 +117,11 @@ describe('UserInfoForm', () => {
       const user = userEvent.setup();
       await renderUI();
 
-      const nameInput = screen.getByLabelText('Full name');
-      await user.type(nameInput, 'abc');
-      await user.clear(nameInput);
-
       const phoneInput = screen.getByLabelText('Phone number');
       await user.type(phoneInput, '123');
       await user.clear(phoneInput);
 
-      expect(await screen.findAllByText('Required')).toHaveLength(2);
-      expect(nameInput).toHaveAccessibleDescription('Required');
+      expect(await screen.findByText('Required')).toBeVisible();
       expect(phoneInput).toHaveAccessibleDescription('Required');
     });
 
@@ -135,7 +129,6 @@ describe('UserInfoForm', () => {
       const user = userEvent.setup();
       await renderUI();
 
-      await user.type(screen.getByLabelText('Full name'), '123');
       await user.type(screen.getByLabelText('Phone number'), '852');
       await user.type(screen.getByLabelText('ZIP/postcode'), 'abc');
 
@@ -153,10 +146,9 @@ describe('UserInfoForm', () => {
     });
 
     it('submits the form correctly with valid data', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       await renderUI();
 
-      await user.type(screen.getByLabelText('Full name'), 'John Doe');
       await user.type(screen.getByLabelText('Phone number'), '+12345678900');
       await user.type(screen.getByLabelText('ZIP/postcode'), '12345');
 
@@ -180,7 +172,6 @@ describe('UserInfoForm', () => {
 
       expect(updateCommand).toMatchObject({
         userAttributes: expect.objectContaining({
-          name: 'John Doe',
           phone_number: '+12345678900',
           zoneinfo: 'America/Los_Angeles',
           address: expect.stringContaining('')

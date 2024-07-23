@@ -9,9 +9,9 @@ import { useCallback, useRef } from 'react';
  */
 export default function useStableCallback<
   ArgsTypes extends Array<any> = [],
-  ReturnValue = any
->(callback: (...args: ArgsTypes) => ReturnValue) {
+  ReturnValue = any,
+>(callback: ((...args: ArgsTypes) => ReturnValue) | null | undefined) {
   const ref = useRef(callback);
   ref.current = callback;
-  return useCallback((...args: ArgsTypes) => ref.current(...args), [ref]);
+  return useCallback((...args: ArgsTypes) => ref.current?.(...args), [ref]);
 }

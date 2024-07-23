@@ -4,7 +4,7 @@ import {
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
-import { ProfilePageContent } from '@/app/[lang]/(shell)/profile/components/profile-page-content';
+import { ProfilePageContentWithQuery } from '@/app/[lang]/(shell)/profile/components/profile-page-content';
 
 /**
  * Public profile page for a given publicProfileId
@@ -16,35 +16,18 @@ export default async function ProfilePageById({
   params: { id?: string[] };
 }) {
   const publicProfileId = id?.at(0);
-  const [publicProfileResponse, currentProfileResponse] =
-    await Promise.allSettled([
-      getUserProfileById(publicProfileId),
-      getCurrentUserProfile()
-    ]);
 
-  const publicProfile =
-    publicProfileResponse.status === 'fulfilled'
-      ? publicProfileResponse.value
-      : null;
-  const currentUserProfile =
-    currentProfileResponse.status === 'fulfilled'
-      ? currentProfileResponse.value
-      : null;
+  await Promise.allSettled([
+    getUserProfileById(publicProfileId),
+    getCurrentUserProfile()
+  ]);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      {publicProfile ? (
-        <ProfilePageContent
-          profile={publicProfile}
-          isOwner={
-            !!publicProfile.publicProfileId &&
-            publicProfile.publicProfileId ===
-              currentUserProfile?.publicProfileId
-          }
-        />
-      ) : currentUserProfile ? (
-        <ProfilePageContent profile={currentUserProfile} isOwner />
-      ) : null}
+      <ProfilePageContentWithQuery publicProfileId={publicProfileId} />
     </HydrationBoundary>
   );
 }
+
+// User profile should be rendered with latest data everytime
+export const dynamic = 'force-dynamic';
