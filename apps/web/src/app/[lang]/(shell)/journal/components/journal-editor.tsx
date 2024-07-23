@@ -8,6 +8,7 @@ import { Ref } from 'react';
 export type JournalEditorProps = {
   value?: string;
   onChange?: (value: string) => void;
+  onSubmit?: (value: string) => void;
   readOnly?: boolean;
   editorRef?: Ref<EditorRef>;
   autoFocus?: boolean;
@@ -17,6 +18,7 @@ export type JournalEditorProps = {
 export function JournalEditor({
   value,
   onChange,
+  onSubmit,
   readOnly,
   editorRef,
   autoFocus,
@@ -31,6 +33,7 @@ export function JournalEditor({
       editorRef={editorRef}
       editable={!readOnly}
       onChange={onChange}
+      onSubmit={onSubmit}
       content={value}
       placeholder={i18n.t({
         id: 'journal.createPlaceholder',

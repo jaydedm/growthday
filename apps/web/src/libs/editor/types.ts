@@ -17,6 +17,7 @@ export type EditorProps = Partial<RichTextEditorProps> &
       | Ref<RichTextEditorRef>
       | MutableRefObject<RichTextEditorRef>;
     onChange?: (content: string, editor: TipTapEditor) => void;
+    onSubmit?: (content: string, editor: TipTapEditor) => void;
   };
 
 export type EditorRef = RichTextEditorRef;

@@ -1,4 +1,5 @@
 import { SocialShareButton } from '@/components/social-share/social-share-button';
+import Link from '@mui/material/Link';
 import { RenderJournal } from './render-journal';
 import { JournalItem } from '../api/types';
 import { useDeleteJournal } from '../api/delete';
@@ -15,9 +16,10 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import dayjs from 'dayjs';
 import { useMemo, MouseEvent } from 'react';
-import { useBoolean } from 'usehooks-ts';
+import { useBoolean, useReadLocalStorage } from 'usehooks-ts';
 import { StyledTab } from './create-journal';
 import {
   usePopupState,
@@ -32,6 +34,9 @@ export type JournalEntryProps = {
 };
 
 export function JournalEntry({ journal }: JournalEntryProps) {
+  const draftResponses = useReadLocalStorage<string[] | undefined>(
+    `update-journal-${journal.id}`
+  );
   const { i18n } = useLingui();
   const { mutateAsync: deleteJournal } = useDeleteJournal();
   const popupState = usePopupState({
@@ -69,16 +74,25 @@ export function JournalEntry({ journal }: JournalEntryProps) {
       <DeleteJournalDialog onDelete={onDelete} {...bindDialog(dialogState)} />
       <Card>
         <CardContent>
-          <Stack spacing={2}>
-            <Stack spacing={0} direction="column">
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+            <Stack spacing={0} direction={{ xs: 'row', md: 'column' }}>
               <Typography color="text.secondary" variant="body2">
-                {dayjs(journal.datetime).format('dddd')}
+                {dayjs(journal.datetime).format('dddd')} &nbsp;
               </Typography>
               <Typography color="text.secondary" variant="body2">
                 {dayjs(journal.datetime).format('MMM DD, YY')}
               </Typography>
             </Stack>
-            <Divider orientation="vertical" flexItem />
+            <Divider
+              sx={{ display: { xs: 'none', md: 'flex' } }}
+              orientation="vertical"
+              flexItem
+            />
+            <Divider
+              sx={{ display: { xs: 'flex', md: 'none' } }}
+              orientation="horizontal"
+              flexItem
+            />
             <Stack flex={1} spacing={3} direction="column">
               {prompt && (
                 <Stack alignItems="center" justifyContent="space-between">
@@ -89,6 +103,23 @@ export function JournalEntry({ journal }: JournalEntryProps) {
                     label={i18n.t(prompt.title)}
                   />
                   <Stack alignItems="center" justifyContent="space-between">
+                    {!updateMode && draftResponses && (
+                      <Link
+                        color="text.secondary"
+                        fontSize="small"
+                        onClick={handleUpdateClick}
+                      >
+                        <EditOutlinedIcon
+                          color="inherit"
+                          sx={{
+                            verticalAlign: 'text-bottom',
+                            fontSize: 16,
+                            mr: 0.25
+                          }}
+                        />
+                        <Trans id="journal.action.draft">Draft</Trans>
+                      </Link>
+                    )}
                     <SocialShareButton
                       title={i18n.t('journal.share.title')}
                       description={i18n.t('journal.share.description')}

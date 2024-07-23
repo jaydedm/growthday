@@ -137,6 +137,7 @@ export function CreateJournal({
   );
 
   const handleSave = useCallback(async () => {
+    if (isEmptyResponse) return;
     await mutateAsync({
       datetime: dayjs().tz().toISOString(),
       journalType,
@@ -147,6 +148,7 @@ export function CreateJournal({
     setImages([]);
     resetResponses(journalType);
   }, [
+    isEmptyResponse,
     mutateAsync,
     journalType,
     responses,
@@ -223,6 +225,7 @@ export function CreateJournal({
                   readOnly={isPending}
                   value={responses?.[index]}
                   onChange={(response) => handleChange(index, response)}
+                  onSubmit={handleSave}
                 />
               </Stack>
             );

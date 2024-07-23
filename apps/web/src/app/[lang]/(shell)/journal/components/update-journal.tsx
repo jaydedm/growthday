@@ -1,9 +1,13 @@
 'use client';
 
 import { JournalImageInput } from '@/__generated__/API';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
+import { EditorRef } from '@/libs/editor/types';
+import { setEditorContent } from '@/libs/editor/utils';
 import { remove } from '@aws-amplify/storage';
 import differenceBy from 'lodash-es/differenceBy';
 import compact from 'lodash-es/compact';
+import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
 import { useUpdateJournal } from '../api/update';
 import { JournalItem } from '../api/types';
 import { Trans } from '@lingui/macro';
@@ -12,8 +16,7 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useCallback, useMemo, useState } from 'react';
-import { useDebounceCallback } from 'usehooks-ts';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   journalPromptQuestions,
   journalPrompts
@@ -34,12 +37,15 @@ export function UpdateJournal({
   onCancelOrFinish,
   onCancel
 }: UpdateJournalProps) {
+  const existingResponses = (journal.responses?.slice() ?? []) as string[];
   const { journalType, customPrompts, id } = journal;
-
+  const editorRefMap = useRef<Record<number, EditorRef | null>>({});
   const { i18n } = useLingui();
-  const [responses, setResponses] = useState<string[]>(
-    (journal.responses?.slice() ?? []) as string[]
+  const [responses, setResponses, clearResponses] = useLocalStorage<string[]>(
+    `update-journal-${id}`,
+    existingResponses
   );
+  const responsesRef = useUpdatedValue<string[]>(responses ?? []);
   const [images, setImages] = useState<JournalImageInput[]>(
     compact(journal.images)
   );
@@ -69,6 +75,7 @@ export function UpdateJournal({
   );
 
   const handleUpdate = useCallback(async () => {
+    if (isEmptyResponse) return;
     await mutateAsync({
       id,
       responses,
@@ -86,14 +93,18 @@ export function UpdateJournal({
     }
     onFinish?.();
     onCancelOrFinish?.();
+    // clear localstorage on successful save
+    clearResponses();
   }, [
+    isEmptyResponse,
     id,
     images,
     journal.images,
     mutateAsync,
     onCancelOrFinish,
     onFinish,
-    responses
+    responses,
+    clearResponses
   ]);
 
   const handleCancel = async () => {
@@ -112,6 +123,30 @@ export function UpdateJournal({
     200
   );
 
+  // Reset to existing journal responses
+  const handleReset = () => {
+    setResponses(existingResponses);
+    try {
+      existingResponses.forEach((response, index) => {
+        setEditorContent(editorRefMap.current[index]?.editor, response);
+      });
+    } catch {}
+  };
+
+  // Clear localstorage if user response haven't changed
+  useEffect(
+    () => () => {
+      const hasChanged = responsesRef.current.some(
+        (response, index) => existingResponses[index] !== response
+      );
+      if (!hasChanged) {
+        clearResponses();
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
   return (
     <Stack direction="column" spacing={3}>
       {questions.map((question, index, array) => (
@@ -122,10 +157,15 @@ export function UpdateJournal({
             </Typography>
           )}
           <JournalEditor
+            editorRef={(ref) => {
+              editorRefMap.current[index] = ref;
+            }}
+            autoFocus={index === 0}
             size={array.length > 1 ? 'small' : 'medium'}
             readOnly={isPending}
             value={responses?.[index]}
             onChange={(response) => handleChange(index, response)}
+            onSubmit={handleUpdate}
           />
         </Stack>
       ))}
@@ -137,7 +177,16 @@ export function UpdateJournal({
       />
       <Stack justifyContent="flex-end">
         <Button
-          disabled={isEmptyResponse || isPending}
+          disabled={isPending}
+          variant="outlined"
+          onClick={handleReset}
+          color="inherit"
+          size="small"
+        >
+          <Trans id="journal.reset">Reset</Trans>
+        </Button>
+        <Button
+          disabled={isPending}
           variant="text"
           onClick={handleCancel}
           color="inherit"

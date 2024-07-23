@@ -22,6 +22,24 @@ import { Superscript } from '@tiptap/extension-superscript';
 import { Text } from '@tiptap/extension-text';
 import { Underline } from '@tiptap/extension-underline';
 import { LinkBubbleMenuHandler } from 'mui-tiptap';
+import { Editor, Extension } from '@tiptap/core';
+
+export const SubmitShortcut = Extension.create({
+  name: 'submitShortcut',
+  addKeyboardShortcuts() {
+    return {
+      'Mod-Enter': () => {
+        this.options.onSubmit(this.editor);
+        return true;
+      }
+    };
+  },
+  addOptions() {
+    return {
+      onSubmit: (editor: Editor) => {}
+    };
+  }
+});
 
 export const extensions = [
   // Blockquote must come after Bold, since we want the "Cmd+B" shortcut to

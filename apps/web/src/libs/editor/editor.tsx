@@ -1,7 +1,9 @@
 'use client';
 
+import { useUpdatedValue } from '@/hooks/use-updated-value';
+import { getEditorContent } from '@/libs/editor/utils';
 import { useLingui } from '@lingui/react';
-import { EditorEvents } from '@tiptap/core';
+import { Editor, EditorEvents } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import {
   LinkBubbleMenu,
@@ -14,15 +16,13 @@ import {
   MenuButtonRemoveFormatting,
   MenuButtonUnderline,
   MenuControlsContainer,
-  MenuDivider,
   MenuSelectHeading
 } from 'mui-tiptap';
 import { useCallback, useMemo } from 'react';
-import { extensions } from './config';
+import { extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
-import sanitize from 'sanitize-html';
 
 export function InitializeEditor({
   editorRef,
@@ -30,8 +30,10 @@ export function InitializeEditor({
   placeholder,
   onChange,
   onUpdate,
+  onSubmit,
   ...props
 }: EditorProps) {
+  const onSubmitRef = useUpdatedValue(onSubmit);
   const linguiContext = useLingui();
   const renderControls = useCallback(() => {
     const { i18n } = linguiContext;
@@ -48,7 +50,6 @@ export function InitializeEditor({
           })}
           labels={menuSelectHeadingLabels}
         />
-        {/*<MenuDivider />*/}
         <MenuButtonBold
           tooltipLabel={i18n.t({
             id: 'editor.menuButtonBold.tooltipLabel',
@@ -67,7 +68,6 @@ export function InitializeEditor({
             message: 'Underline'
           })}
         />
-        {/*<MenuDivider />*/}
         <MenuButtonOrderedList
           tooltipLabel={i18n.t({
             id: 'editor.menuButtonOrderedList.tooltipLabel',
@@ -80,7 +80,6 @@ export function InitializeEditor({
             message: 'Bulleted list'
           })}
         />
-        {/*<MenuDivider />*/}
         <MenuButtonEditLink
           tooltipLabel={i18n.t({
             id: 'editor.menuButtonEditLink.tooltipLabel',
@@ -111,31 +110,38 @@ export function InitializeEditor({
 
   const handleUpdate = useCallback(
     ({ editor, transaction }: EditorEvents['update']) => {
-      const htmlContent = editor.getHTML();
-      const textContent = editor.getText();
-      const content = textContent.trim() ? sanitize(htmlContent) : '';
-      onChange?.(content, editor);
+      onChange?.(getEditorContent(editor), editor);
       onUpdate?.({ editor, transaction });
     },
     [onChange, onUpdate]
   );
 
-  const extensionsWithPlaceholder = useMemo(
+  const extensionsWithProps = useMemo(
     () => [
       ...extensions,
+      ...(onSubmitRef.current
+        ? [
+            SubmitShortcut.configure({
+              onSubmit: (editor: Editor) =>
+                onSubmitRef.current?.(getEditorContent(editor), editor)
+            })
+          ]
+        : []),
       Placeholder.configure({
         placeholder
       })
     ],
-    [placeholder]
+    [onSubmitRef, placeholder]
   );
 
   return (
     <RichTextEditorStyled
       ref={editorRef}
-      extensions={extensionsWithPlaceholder}
+      extensions={extensionsWithProps}
       renderControls={renderControls}
-      editorProps={{ attributes: { 'data-testid': 'rich-text-editor-input' } }}
+      editorProps={{
+        attributes: { 'data-testid': 'rich-text-editor-input' }
+      }}
       {...props}
       onUpdate={handleUpdate}
     >

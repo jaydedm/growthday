@@ -8,8 +8,11 @@ function LinkBehaviourInternal(
   ref: ForwardedRef<HTMLAnchorElement>
 ) {
   if (!props.href) {
-    const preventDefault = (event: MouseEvent) => event.preventDefault();
-    return <a ref={ref} onClick={preventDefault} {...props} href="#!" />;
+    const preventDefault = (event: MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      props.onClick?.(event);
+    };
+    return <a ref={ref} {...props} href="#!" onClick={preventDefault} />;
   }
   return <NextLink ref={ref} {...props} />;
 }

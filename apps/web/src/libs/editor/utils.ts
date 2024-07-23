@@ -1,4 +1,5 @@
 import type { Editor } from '@tiptap/core';
+import sanitize from 'sanitize-html';
 
 export function setEditorContent(
   editor: Editor | null | undefined,
@@ -14,4 +15,13 @@ export function setEditorContent(
         .run();
     });
   }
+}
+
+export function getEditorContent(editor: Editor | null | undefined) {
+  if (editor) {
+    const htmlContent = editor.getHTML();
+    const textContent = editor.getText();
+    return textContent.trim() ? sanitize(htmlContent) : '';
+  }
+  return '';
 }
