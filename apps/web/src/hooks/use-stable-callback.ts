@@ -9,7 +9,7 @@ import { useCallback, useRef } from 'react';
  */
 export default function useStableCallback<
   ArgsTypes extends Array<any> = [],
-  ReturnValue = any,
+  ReturnValue = any
 >(callback: ((...args: ArgsTypes) => ReturnValue) | null | undefined) {
   const ref = useRef(callback);
   ref.current = callback;

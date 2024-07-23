@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect, ChangeEvent } from 'react';
+import { useState, ChangeEvent } from 'react';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Box from '@mui/material/Box';
@@ -46,6 +46,22 @@ export default function NoteList() {
   const notes = (notesData ?? []).filter((note) =>
     pinnedFilter ? note.pinned === true : true
   );
+
+  const noteListItems = notes.map((note: NoteItem, idx: number) => {
+    return note.content.length > 0 ? (
+      <>
+        <NoteListItem
+          onClick={() => {
+            setSelectedNote(note);
+          }}
+          key={note.id}
+          note={note}
+          selected={note.id === selectedNote?.id}
+        />
+        {idx < notes.length && <Divider />}
+      </>
+    ) : null;
+  });
 
   return (
     <Box sx={{ p: 3 }}>
@@ -245,21 +261,7 @@ export default function NoteList() {
             </Box>
           </Box>
         )}
-        {notes.map((note: NoteItem, idx: number) => {
-          return (
-            <>
-              <NoteListItem
-                onClick={() => {
-                  setSelectedNote(note);
-                }}
-                key={note.id}
-                note={note}
-                selected={note.id === selectedNote?.id}
-              />
-              {idx < notes.length && <Divider />}
-            </>
-          );
-        })}
+        {noteListItems}
         {!pinnedFilter && (
           <InfiniteLoader
             py={8}
