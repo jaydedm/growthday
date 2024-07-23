@@ -37,7 +37,10 @@ export function useListAllChecklistsQueryKey() {
  */
 export function useCreateChecklist() {
   const queryKey = useListAllChecklistsQueryKey();
-  const getQueryKey = ['GetChecklist', { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }];
+  const getQueryKey = [
+    'GetChecklist',
+    { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }
+  ];
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
@@ -114,7 +117,7 @@ export function useGetChecklist(date: string) {
     queryFn: async () => {
       try {
         const result = await checklistAPI.get(date);
-        return result as Checklist || null;
+        return (result as Checklist) || null;
       } catch (e) {
         console.log('Error fetching Checklist: ', e);
         snackbarStore.set.create(

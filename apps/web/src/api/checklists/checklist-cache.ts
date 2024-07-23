@@ -47,7 +47,10 @@ export const createChecklistCache = (
     });
     if (!result) {
       const previousQueryData = queryClient.getQueriesData<Checklist>({
-        queryKey: ['GetChecklist', { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }]
+        queryKey: [
+          'GetChecklist',
+          { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }
+        ]
       });
       previousQueryData.forEach(([_, previousData]) => {
         if (previousData) result = previousData;
@@ -75,7 +78,10 @@ export const createChecklistCache = (
       }
     });
     const previousGetQueryData = queryClient.getQueriesData<Checklist>({
-      queryKey: ['GetChecklist', { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }]
+      queryKey: [
+        'GetChecklist',
+        { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }
+      ]
     });
     previousGetQueryData.forEach(([queryKey, previousData]) => {
       if (previousData) {

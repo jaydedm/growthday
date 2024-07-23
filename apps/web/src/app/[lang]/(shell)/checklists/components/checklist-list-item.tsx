@@ -59,7 +59,7 @@ export function ChecklistListItem({
       const updatedList: Checklist = { ...list, items: updatedListItems };
       await updateChecklist(updatedList);
     } else {
-      console.log('no list or list item: ', list, listItem)
+      console.log('no list or list item: ', list, listItem);
     }
   };
 

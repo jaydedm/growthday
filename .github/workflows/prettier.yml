@@ -14,25 +14,30 @@ jobs:
     permissions:
       contents: read
     outputs:
-      web: ${{ steps.filter.outputs.web }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ## prettier action compares HEAD to the previous commit
+          ## so we set fetch-depth to 0 to ensure we have it
+          fetch-depth: 0
+          ## prettier action tries to commit to the branch
+          ## so the actual branch has to be checked out instead
+          ## of the PR ref
+          ref: ${{ github.head_ref }}
       - uses: dorny/paths-filter@v3
         id: filter
         with:
           # required to get the action to not use Github's API
           token: ''
           filters: |
-            web:
-            - './apps/web/**'
             nimbus:
             - './apps/nimbus/**'
   prettier:
     name: Format files
     runs-on: ubuntu-latest
     needs: [changes]
-    if: ${{ (needs.changes.outputs.nimbus == 'true') || (needs.changes.outputs.web == 'true') }}
+    if: ${{ (needs.changes.outputs.nimbus == 'true') }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -50,4 +55,3 @@ jobs:
           prettier_options: --write "apps/{web,nimbus}/**/*.{js,ts,jsx,tsx,json,html,scss,css,graphql,mjs,cjs}"
           only_changed: True
           github_token: ${{ secrets.GH_PAT }}
-

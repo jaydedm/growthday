@@ -6,7 +6,10 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import AddIcon from '@mui/icons-material/Add';
-import { useGetChecklist, useListAllChecklists } from '@/api/checklists/use-checklist';
+import {
+  useGetChecklist,
+  useListAllChecklists
+} from '@/api/checklists/use-checklist';
 import { useListAllChecklistItems } from '@/api/checklists/use-checklist-item';
 import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
@@ -15,10 +18,15 @@ import { calendarStore } from '@/stores/calendar-store';
 export function ChecklistList() {
   const selectedDate = calendarStore.use.selectedDate();
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(0);
-  const { data: checklistData, isLoading: checklistLoading, isPending: checklistPending } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const {
+    data: checklistData,
+    isLoading: checklistLoading,
+    isPending: checklistPending
+  } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
   const { data: checklistItemsData, isLoading: checklistItemsLoading } =
     useListAllChecklistItems();
-  const isLoading = checklistLoading || checklistItemsLoading || checklistPending;
+  const isLoading =
+    checklistLoading || checklistItemsLoading || checklistPending;
 
   useEffect(() => {
     if (!isLoading && checklistItemsData) {
