@@ -31,7 +31,20 @@ function getSearchParams(ctx) {
   /**
    * Constructs the Elasticsearch query.
    *
-   * @returns {object} The query object.
+   * This function generates a query object to be used with Elasticsearch.
+   * It performs the following tasks:
+   *
+   * 1. Searches for the query the `query_string` query.
+   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/full-text/#query_string}
+   * 2. Filters the results to include only documents with entity types we want returned from search.
+   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/term/#terms-query}
+   * 3. Ensures that if the entity type is "EVENT", the "startTime" must be in the future.
+   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/term/#range-query}
+   * 4. Boosts the score of documents with the entity type "EVENT" to rank them higher in the results
+   *    using the `function_score` query.
+   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/function-score/#function_score-query}
+   *
+   * @returns {object} The query object to be used with Elasticsearch.
    */
   const getSearchQuery = () => ({
     bool: {
@@ -43,12 +56,57 @@ function getSearchParams(ctx) {
       filter: [
         {
           terms: {
-            entityType: ['COURSE', 'COURSE_LESSON', 'REPLAY']
+            entityType: ['EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY']
           }
         },
         {
           terms: {
             visibility: ['PUBLIC']
+          }
+        },
+        {
+          bool: {
+            should: [
+              {
+                bool: {
+                  must: [
+                    {
+                      terms: {
+                        entityType: ['EVENT']
+                      }
+                    },
+                    {
+                      range: {
+                        startTime: {
+                          gt: 'now'
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                bool: {
+                  must_not: {
+                    terms: {
+                      entityType: ['EVENT']
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      should: [
+        {
+          function_score: {
+            query: {
+              terms: {
+                entityType: ['EVENT']
+              }
+            },
+            boost: 2
           }
         }
       ]

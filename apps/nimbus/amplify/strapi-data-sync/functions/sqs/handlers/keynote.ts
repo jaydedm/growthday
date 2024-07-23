@@ -1,7 +1,6 @@
 import { CreateEntityInput, EntityLiveState, EntityVisibility } from '../types';
 import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
-import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
 import { IKeynote } from '../strapi/keynote';
@@ -76,6 +75,28 @@ export class KeynoteHandler extends SyncHandler {
   }
 
   /**
+   * Combine date and time into a single date-time string using Day.js.
+   * @param {string} date - The date string.
+   * @param {string} time - The time string.
+   * @returns {string} The combined and formatted date-time string.
+   */
+  combineDateTime(date: string, time: string): string | undefined {
+    if (!date || !time) {
+      return undefined;
+    }
+
+    const dateTimeString = `${date}T${time}`;
+    const parsedDateTime = dayjs(dateTimeString);
+
+    if (!parsedDateTime.isValid()) {
+      return undefined;
+    }
+
+    // Format the date-time
+    return parsedDateTime.format();
+  }
+
+  /**
    * Add media assets to the entry.
    * @param {Keynote} entry - The entry object.
    * @param {any[]} assets - The assets array to be populated.
@@ -145,6 +166,7 @@ export class KeynoteHandler extends SyncHandler {
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,
+      startTime: this.combineDateTime(entry.date, entry.time),
       liveState: this.convertStateToLiveState(entry.state),
       duration: entry.duration,
       redirectId: entry.eventSlug,
