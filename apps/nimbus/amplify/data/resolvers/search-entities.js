@@ -10,7 +10,7 @@ import { util } from '@aws-appsync/utils';
  * @param {number} [ctx.arguments.pageSize] - The number of search results to return.
  * @param {number} [ctx.arguments.pageStart] - The starting index of search results.
  * @param {boolean} [ctx.arguments.enableSuggestions] - Flag to enable spell check suggestions.
- * @param {boolean} [ctx.arguments.enableAutocomplete] - Flag to enable search as you type..
+ * @param {boolean} [ctx.arguments.enableAutocomplete] - Flag to enable search as you type.
  * @returns {object} The search parameters including query and optional suggestion configuration.
  */
 function getSearchParams(ctx) {
@@ -18,86 +18,44 @@ function getSearchParams(ctx) {
     ctx.arguments || {};
 
   /**
-   * Constructs the Elasticsearch query.
+   * Constructs the OpenSearch query for autocomplete.
    *
-   * @returns {object} The query object.
+   * This function generates a query object to be used with OpenSearch.
+   * It performs an autocomplete search on the `title` field.
+   *
+   * @param {string} query - The search term.
+   * @returns {object} The query object to be used with OpenSearch.
+   * @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/full-text/#match_phrase_prefix}
    */
-  const getAutocompleteQuery = () => ({
-    match_phrase_prefix: {
-      title: query
+  const getAutocompleteQuery = (query) => ({
+    bool: {
+      must: {
+        match_phrase_prefix: {
+          title: query
+        }
+      },
+      filter: getCommonFilters()
     }
   });
 
   /**
-   * Constructs the Elasticsearch query.
+   * Constructs the OpenSearch query for general search.
    *
-   * This function generates a query object to be used with Elasticsearch.
-   * It performs the following tasks:
+   * This function generates a query object to be used with OpenSearch.
+   * It searches for the query using the `query_string` query and applies various filters.
    *
-   * 1. Searches for the query the `query_string` query.
-   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/full-text/#query_string}
-   * 2. Filters the results to include only documents with entity types we want returned from search.
-   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/term/#terms-query}
-   * 3. Ensures that if the entity type is "EVENT", the "startTime" must be in the future.
-   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/term/#range-query}
-   * 4. Boosts the score of documents with the entity type "EVENT" to rank them higher in the results
-   *    using the `function_score` query.
-   *    @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/function-score/#function_score-query}
-   *
-   * @returns {object} The query object to be used with Elasticsearch.
+   * @param {string} query - The search term.
+   * @returns {object} The query object to be used with OpenSearch.
+   * @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/full-text/#query_string}
    */
-  const getSearchQuery = () => ({
+  const getSearchQuery = (query) => ({
     bool: {
       must: {
         query_string: {
           query: query
         }
       },
-      filter: [
-        {
-          terms: {
-            entityType: ['EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY']
-          }
-        },
-        {
-          terms: {
-            visibility: ['PUBLIC']
-          }
-        },
-        {
-          bool: {
-            should: [
-              {
-                bool: {
-                  must: [
-                    {
-                      terms: {
-                        entityType: ['EVENT']
-                      }
-                    },
-                    {
-                      range: {
-                        startTime: {
-                          gt: 'now'
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                bool: {
-                  must_not: {
-                    terms: {
-                      entityType: ['EVENT']
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
+      filter: getCommonFilters(),
       should: [
         {
           function_score: {
@@ -114,11 +72,64 @@ function getSearchParams(ctx) {
   });
 
   /**
-   * Constructs the Elasticsearch suggestion configuration.
+   * Constructs the common filters for OpenSearch queries.
    *
+   * @returns {object[]} The array of common filters.
+   * @see {@link https://opensearch.org/docs/latest/opensearch/query-dsl/term/#terms-query}
+   */
+  const getCommonFilters = () => [
+    {
+      terms: {
+        entityType: ['EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY']
+      }
+    },
+    {
+      terms: {
+        visibility: ['PUBLIC']
+      }
+    },
+    {
+      bool: {
+        should: [
+          {
+            bool: {
+              must: [
+                {
+                  terms: {
+                    entityType: ['EVENT']
+                  }
+                },
+                {
+                  range: {
+                    startTime: {
+                      gt: 'now'
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            bool: {
+              must_not: {
+                terms: {
+                  entityType: ['EVENT']
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ];
+
+  /**
+   * Constructs the OpenSearch suggestion configuration.
+   *
+   * @param {string} query - The search term.
    * @returns {object} The suggestion object.
    */
-  const getSuggest = () => ({
+  const getSuggest = (query) => ({
     'spell-check': {
       text: query,
       term: {
@@ -131,13 +142,15 @@ function getSearchParams(ctx) {
   return {
     ...(pageSize && { size: pageSize }),
     ...(pageStart && { from: pageStart }),
-    query: enableAutocomplete ? getAutocompleteQuery() : getSearchQuery(),
-    ...(enableSuggestions && { suggest: getSuggest() })
+    query: enableAutocomplete
+      ? getAutocompleteQuery(query)
+      : getSearchQuery(query),
+    ...(enableSuggestions && { suggest: getSuggest(query) })
   };
 }
 
 /**
- * Generates the request object for an AWS AppSync Elasticsearch request.
+ * Generates the request object for an AWS AppSync OpenSearch request.
  *
  * @param {object} ctx - The context object provided by AWS AppSync.
  * @returns {object} The request object containing method, resourcePath, and parameters.
@@ -158,7 +171,7 @@ export function request(ctx) {
 }
 
 /**
- * Processes the response from the AWS AppSync Elasticsearch request.
+ * Processes the response from the AWS AppSync OpenSearch request.
  *
  * @param {object} ctx - The context object provided by AWS AppSync.
  * @returns {object} The processed response or error.
