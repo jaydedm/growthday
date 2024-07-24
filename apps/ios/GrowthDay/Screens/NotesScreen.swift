@@ -9,15 +9,18 @@ struct SearchNotesView: View {
     @FocusState var fieldIsFocused: Bool
     
     private var isEmptyState: Bool {
-           return viewModel.notes.isEmpty &&
-                  !viewModel.isLoading &&
-                  viewModel.query.isEmpty &&
-                  viewModel.selectedEntityType == nil &&
-                  !viewModel.showPinned
-       }
+        return viewModel.notes.isEmpty &&
+        !viewModel.isLoading &&
+        viewModel.query.isEmpty &&
+        viewModel.selectedEntityType == nil &&
+        !viewModel.showPinned
+    }
     
     var body: some View {
         VStack {
+            SearchBar()
+            EntityTypeSelector()
+            
             if isEmptyState {
                 VStack(alignment: .center) {
                     Spacer()
@@ -31,9 +34,6 @@ struct SearchNotesView: View {
                     Spacer()
                 }
             } else {
-                SearchBar()
-                EntityTypeSelector()
-                
                 if viewModel.isLoading && viewModel.notes.isEmpty {
                     VStack(alignment: .center) {
                         SkeletonCardView()
@@ -162,18 +162,19 @@ struct NotesList: View {
     @EnvironmentObject var viewModel: SearchNoteModel
     
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading) {
-                ForEach($viewModel.notes, id: \.id) { $note in
-                    NoteCard(note: $note)
-                        .onAppear {
-                            if note.id == viewModel.notes.last?.id {
-                                viewModel.loadMoreNotes()
-                            }
-                        }
+        List($viewModel.notes) { $note in
+            NoteCard(note: $note)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .onAppear {
+                    if note.id == viewModel.notes.last?.id {
+                        viewModel.loadMoreNotes()
+                    }
                 }
-            }
-        }.refreshable {
+        }
+        .listStyle(PlainListStyle())
+        .refreshable {
             viewModel.searchNotes()
         }
     }

@@ -34,7 +34,7 @@ struct NoteDetailView: View {
                 Button(action: {
                     togglePin()
                 }) {
-                    Image(note.pinned == true ? "unpin" : "pin")
+                    Image(note.pinned == true ? "unpin" : "pin").renderingMode(.template)
                 }
                 Button(action: {
                     showActionSheet = true

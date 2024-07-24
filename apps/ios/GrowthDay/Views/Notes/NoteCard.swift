@@ -4,6 +4,7 @@ import Amplify
 struct NoteCard: View {
     @Binding var note: Note
     @EnvironmentObject var viewModel: SearchNoteModel
+    @State var linkIsActive: Bool = false
     
     private var formattedDate: String {
         let formatter = DateFormatter()
@@ -16,7 +17,7 @@ struct NoteCard: View {
     }
     
     var body: some View {
-        NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel)) {
+        NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel), isActive: $linkIsActive) {
             VStack(alignment: .leading) {
                 NoteEntityCard(note: note, showPin: true, showChevron: false)
                 RichTextReaderView(note.content)
@@ -30,12 +31,16 @@ struct NoteCard: View {
                     .foregroundColor(.secondary)
                 
                 Spacer()
-                Divider().padding(.vertical, 16)
+                Divider().padding(.top, 16)
             }.multilineTextAlignment(.leading)
+        }
+        .onTapGesture{
+            linkIsActive = true
         }
         .foregroundColor(.primary)
         .frame(maxWidth: .infinity)
         .padding(.horizontal)
+        .padding(.top, 16)
         
     }
 }

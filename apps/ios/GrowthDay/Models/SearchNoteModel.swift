@@ -101,11 +101,11 @@ class SearchNoteModel: ObservableObject {
     }
 }
 
-extension Note: Hashable {
+extension Note: Hashable, Identifiable {
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
-
+    
     public static func == (lhs: Note, rhs: Note) -> Bool {
         return lhs.id == rhs.id
     }
