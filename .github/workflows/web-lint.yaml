@@ -1,9 +1,37 @@
-on: workflow_call
+## This works around a dumb issue with Github required status checks
+## where it can't skip things in another file
+## so we have to duplicate the changes job for all the web stuff
+## or deal with maintaining increasingly unwieldy pipeline files
+name: Web Lint Presubmit Checks
+on:
+  pull_request:
+    branches:
+      - main
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    name: Web Lint Changes
+    permissions:
+      contents: read
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use Github's API
+          token: ''
+          filters: |
+            web:
+            - './apps/web/**'
+            - './.github/workflows/web-*.yaml'
   web-lint:
     name: Web Lint
     runs-on: ubuntu-latest
     environment: dev
+    needs: [changes]
+    if: ${{needs.changes.outputs.web == 'true'}}
     permissions:
       contents: read
       id-token: write

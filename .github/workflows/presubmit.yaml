@@ -14,7 +14,6 @@ jobs:
       contents: read
     outputs:
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      web: ${{ steps.filter.outputs.web }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
       ios: ${{ steps.filter.outputs.ios }}
       android: ${{ steps.filter.outputs.android }}
@@ -28,9 +27,6 @@ jobs:
           filters: |
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
-            web:
-            - './apps/web/**'
-            - './.github/workflows/web-*.yaml'
             nimbus:
             - './apps/nimbus/**'
             ios:
@@ -57,25 +53,6 @@ jobs:
           do
               sam validate --lint --template-file $i
           done
-  web-build:
-    name: Web Build
-    needs: [changes]
-    if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/web-build.yaml
-  web-format:
-    name: Web Format
-    needs: [changes]
-    if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/web-format.yaml
-  web-lint:
-    name: Web Lint
-    needs: [changes]
-    if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/web-lint.yaml
-  web-tests:
-    name: Web Unit, E2E, Performance, and Lighthouse Tests
-    needs: [web-lint, web-format, web-build]
-    uses: ./.github/workflows/web-tests.yaml
   android-build:
     name: Android Build
     runs-on: ubuntu-latest
