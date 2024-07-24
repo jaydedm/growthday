@@ -2,28 +2,30 @@ import { authStore } from '@/stores/auth-store';
 import dayjs from 'dayjs';
 import { Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
-import {
-  Dispatch,
-  ReactNode,
-  SetStateAction,
-  useEffect,
-  useState
-} from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 
-type AuthProviderListenerProps = {
-  setInterval: Dispatch<SetStateAction<number>>;
-};
-
-function AuthProviderListener({ setInterval }: AuthProviderListenerProps) {
+function AuthProviderListener() {
+  const requestInFlight = useRef(false);
   const { status, data: session, update } = useSession();
 
+  const expiry = session?.expires;
+
   useEffect(() => {
-    if (session) {
+    if (expiry && !requestInFlight.current) {
+      const diff = dayjs(expiry).diff(dayjs(), 'milliseconds');
+
       // We'll refresh the token 5 minutes before the expiry
-      const diff = dayjs(session.expires).diff(dayjs(), 'seconds') - 5000;
-      setInterval(diff > 0 ? diff : 0);
+      const refreshInterval = diff - 5 * 60 * 1000; // in milliseconds
+
+      const timeout = setTimeout(async () => {
+        requestInFlight.current = true;
+        await update();
+        requestInFlight.current = false;
+      }, refreshInterval);
+
+      return () => clearTimeout(timeout);
     }
-  }, [session, setInterval]);
+  }, [expiry, update]);
 
   useEffect(() => {
     switch (status) {
@@ -49,15 +51,13 @@ export type AuthProviderProps = {
 };
 
 export function AuthProvider({ session, children }: AuthProviderProps) {
-  const [interval, setInterval] = useState(0);
   return (
     <SessionProvider
       session={session}
       refetchOnWindowFocus={false}
       refetchWhenOffline={false}
-      refetchInterval={interval}
     >
-      <AuthProviderListener setInterval={setInterval} />
+      <AuthProviderListener />
       {children}
     </SessionProvider>
   );

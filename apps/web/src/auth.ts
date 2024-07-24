@@ -122,12 +122,17 @@ export const { handlers, auth } = NextAuth({
       }
 
       // We'll refresh the token 5 minutes before the expiry
-      if (dayjs(token.expiresAt * 1000).diff(dayjs(), 'minutes') <= 5) {
+      const tokenExpiry = dayjs(token.expiresAt * 1000);
+      const minutesUntilExpiry = tokenExpiry.diff(dayjs(), 'minutes');
+
+      if (minutesUntilExpiry >= 5) {
         // Subsequent logins, if the `accessToken` is still valid, return the JWT
         return token;
       } else {
         // Subsequent logins, if the `access_token` has expired, try to refresh it
-        if (!token.refreshToken) throw new Error('MissingRefreshAccessToken');
+        if (!token.refreshToken) {
+          throw new Error('MissingRefreshAccessToken');
+        }
 
         try {
           const session = await refreshToken({
@@ -135,7 +140,7 @@ export const { handlers, auth } = NextAuth({
             refreshToken: token.refreshToken
           });
 
-          const newToken = sessionToToken(session);
+          const newToken = sessionToToken(session!);
 
           return {
             ...token,
