@@ -20,11 +20,22 @@ export function getEntityPath(
 ) {
   const parts: string[] = [];
   if (entity?.entityType) {
+    if (
+      [EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO].includes(
+        entity.entityType as EntityType
+      )
+    ) {
+      return '/';
+    }
     const entityPath = routeMap[entity.entityType as EntityType];
     if (entityPath) {
       parts.push(...entityPath);
     }
-    if (entity.rootSlugId && entity.rootSlugId !== entity.slugId) {
+    if (
+      entity.rootSlugId &&
+      entity.rootSlugId !== entity.slugId &&
+      entity.entityType !== EntityType.DAILYFIRE
+    ) {
       parts.push(entity.rootSlugId);
     }
     if (entity.slugId) {

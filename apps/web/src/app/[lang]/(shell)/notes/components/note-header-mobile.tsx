@@ -97,7 +97,7 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
         translated = i18n.t('notes.daily-fire');
         break;
       case EntityType.FEATURED_VIDEO:
-        translated = i18n.t('notes.featured-video');
+        translated = i18n.t('notes.featured');
         break;
       case EntityType.REPLAY:
         translated = i18n.t('notes.replay');

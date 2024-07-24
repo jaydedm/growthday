@@ -182,6 +182,10 @@
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },
+  "events": {
+    "emptyStateSubtitle": "Browse from our popular topics and courses below",
+    "emptyStateTitle": "No event found"
+  },
   "feedback": {
     "bug": {
       "attachFile": "Attach File",
@@ -477,6 +481,7 @@
     "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
+    "eventsTitle": "Upcoming Event",
     "latestClasses": "Latest Classes",
     "play": "Play",
     "resourcesTitle": "Resources",
@@ -659,7 +664,7 @@
     }
   },
   "notes": {
-    "all": "All",
+    "all": "All Notes",
     "course": "Course",
     "course-chapter": "Course Chapter",
     "course-lesson": "Course Lesson",
@@ -672,7 +677,7 @@
       "update": "Error updating note. Please try again later!"
     },
     "events": "Events",
-    "featured-video": "Featured Video",
+    "featured": "Featured Videos",
     "no-notes": "You currently have no notes.",
     "no-results": "No search results for <0>\"{query}\"</0>",
     "pinned": "Pinned",
