@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { useState, ChangeEvent } from 'react';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import Button from '@mui/material/Button';
@@ -18,6 +20,7 @@ import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { EntityType } from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
+import { NoteListItemMobile } from './note-list-item-mobile';
 import { useListNotes } from '../api/list';
 import { NoteItem } from '../types';
 import noteLogo from './note-logo.svg';
@@ -31,6 +34,9 @@ export default function NoteList() {
   );
   const [pinnedFilter, setPinnedFilter] = useState(false);
   const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMediumOrLargerScreen = useMediaQuery(theme.breakpoints.up('md'));
 
   const {
     data: notesData,
