@@ -1,4 +1,4 @@
-import { appsyncClient } from '../appsync-client';
+import { appsyncClient } from '../../../utils/appsync-client';
 import {
   createSocialProofMutation,
   getSocialProofQuery,

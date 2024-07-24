@@ -7,7 +7,7 @@ import {
 } from '../graphql';
 
 // Mocking the AppSync client to simulate GraphQL responses.
-jest.mock('../appsync-client', () => {
+jest.mock('../../../utils/appsync-client', () => {
   return {
     appsyncClient: {
       graphql: jest.fn()
@@ -24,8 +24,8 @@ describe('Social Proof Entity Like Count Handler', () => {
 
   // Reset the mock before each test to ensure a clean state
   beforeEach(() => {
-    const mockAppSyncClient: typeof import('../appsync-client') =
-      jest.requireMock('../appsync-client');
+    const mockAppSyncClient: typeof import('../../../utils/appsync-client') =
+      jest.requireMock('../../../utils/appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
   });

@@ -1,6 +1,6 @@
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/api';
-import type { Schema } from '../../../data/resource';
+import type { Schema } from '../../data/resource';
 
 // Environment variables extracted from process
 // Since lambda is created outside the scope of amplify backend,
