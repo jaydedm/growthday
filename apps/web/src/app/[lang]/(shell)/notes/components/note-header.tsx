@@ -1,9 +1,10 @@
 'use client';
 
 import { MouseEvent, useState } from 'react';
+import { CSSProperties } from '@mui/material/styles/createMixins';
 import dayjs from 'dayjs';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@mui/material';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import capitalize from 'lodash-es/capitalize';
@@ -34,7 +35,7 @@ const TruncatedTypography = styled(Typography)({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   width: '100%'
-});
+} as CSSProperties);
 
 const Badge = ({ entityType }: { entityType: string }) => {
   return (
@@ -140,13 +141,13 @@ export function NoteHeader({ note }: NoteHeaderProps) {
 
   const title = entity && course ? course.title : entity?.title || null;
   const subtitle = entity && course ? entity.title : null;
-
+  const linkHref = getUrl()!;
   return (
     <>
       <Box display="flex">
         {note.entityId && image && (
           <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Link href={getUrl()!} passHref>
+            <Link href={linkHref}>
               <Image
                 src={image?.url}
                 width={image?.width}
@@ -208,14 +209,20 @@ export function NoteHeader({ note }: NoteHeaderProps) {
               </Stack>
             </Box>
           </Box>
-          <Tooltip title={title}>
-            <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+
+          <Tooltip title={title} placement="top-start">
+            <Link href={linkHref}>
+              <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+            </Link>
           </Tooltip>
+
           {subtitle && (
-            <Tooltip title={subtitle}>
-              <TruncatedTypography variant="body1">
-                {subtitle}
-              </TruncatedTypography>
+            <Tooltip title={subtitle} placement="top-start">
+              <Link href={linkHref}>
+                <TruncatedTypography variant="body1">
+                  {subtitle}
+                </TruncatedTypography>
+              </Link>
             </Tooltip>
           )}
         </Box>
