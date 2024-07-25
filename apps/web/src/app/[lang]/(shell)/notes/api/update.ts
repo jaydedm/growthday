@@ -50,6 +50,16 @@ export function useUpdateNote() {
     async mutationFn(
       input: Parameters<typeof graphqlClient.models.Note.update>[0]
     ) {
+      const noteCharacterLimit = 400 * 1000;
+      if (input.content?.length || 0 >= noteCharacterLimit) {
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'notes.errors.limit',
+            message: 'Note has reached maximum size.'
+          })
+        );
+      }
       const response = await graphqlClient.models.Note.update(input);
       if (response.errors?.length) {
         throw response.errors;

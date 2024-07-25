@@ -683,6 +683,7 @@
     "errors": {
       "create": "Erro ao criar nota. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao eliminar nota. Por favor, tente novamente mais tarde!",
+      "limit": "A nota atingiu o tamanho máximo.",
       "update": "Erro ao atualizar nota. Por favor, tente novamente mais tarde!"
     },
     "events": "Eventos",

@@ -683,6 +683,7 @@
     "errors": {
       "create": "Error creating note. Please try again later!",
       "delete": "Error deleting note. Please try again later!",
+      "limit": "Note has reached maximum size.",
       "update": "Error updating note. Please try again later!"
     },
     "events": "Events",
