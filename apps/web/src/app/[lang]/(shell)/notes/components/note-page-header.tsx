@@ -119,7 +119,7 @@ export function NotePageHeader() {
             id="notes-filter-by-courses-button"
             disableElevation
             variant="filter"
-            className={filter === EntityType.COURSE ? 'Mui-selected' : ''}
+            className={filter ? [EntityType.COURSE, EntityType.COURSE_CHAPTER, EntityType.COURSE_LESSON].includes(filter) ? 'Mui-selected' : '' : undefined}
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-courses-button',
@@ -135,7 +135,7 @@ export function NotePageHeader() {
             id="notes-filter-by-event-button"
             disableElevation
             variant="filter"
-            className={filter === EntityType.EVENT ? 'Mui-selected' : ''}
+            className={filter ? [EntityType.EVENT, EntityType.REPLAY].includes(filter) ? 'Mui-selected' : '' : undefined}
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-event-button',
