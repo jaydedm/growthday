@@ -14,9 +14,6 @@ class SearchJournalModel {
     private var pageSize: Int = 10
     private var isFetching: Bool = false
     
-    init() {
-        search()
-    }
     
     private func resetState() {
         self.journals = []

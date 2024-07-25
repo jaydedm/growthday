@@ -7,11 +7,10 @@ struct JournalScreen: View {
     var body: some View {
         VStack {
             JournalTopBar()
-               
-
-               
-               
-                JournalList()
+            JournalList()
+        }
+        .task {
+            viewModel.search()
         }
         .background(.neutral50)
         .environment(viewModel)

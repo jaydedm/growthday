@@ -24,8 +24,7 @@ struct JournalList: View {
                             }
                         }
                 }
-                Spacer()
-                    .applyListRowStyling()
+               
             }
         }
         .refreshable {

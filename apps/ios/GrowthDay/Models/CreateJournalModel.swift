@@ -72,6 +72,13 @@ class CreateJournalModel {
         }
 
 
+         // Call the createJournal function from viewModel
+         viewModel.create(journal: Journal(
+             datetime: Temporal.DateTime.now(),
+             journalType: selectedJournalType,
+             customPrompts: customPrompts,
+             responses: responses
+         ))
         dismissKeyboard()
         selectedJournalType = .custom
         initializeQuestionsAndResponses()

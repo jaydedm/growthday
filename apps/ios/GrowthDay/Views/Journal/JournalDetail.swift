@@ -27,6 +27,8 @@ struct JournalDetail: View {
                 Spacer(minLength: 20)
                 Spacer()
             }
+            .frame(maxWidth:.infinity,alignment:.topLeading)
+
         }}
         .navigationBarItems(trailing: navigationBarTrailingItems)
         .actionSheet(isPresented: $showActionSheet, content: actionSheetContent)

@@ -21,7 +21,7 @@ struct JournalCreatePlaceholder: View {
             HStack {
                 Image(systemName: "photo.badge.plus")
                     .resizable()
-                    .frame(width: 24, height: 24)
+                    .frame(width: 24, height: 20)
                     .foregroundColor(.gray)
                 Spacer()
                 Button(action: {}) {

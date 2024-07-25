@@ -26,10 +26,8 @@ struct JournalUpdate: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading) {
+        ZStack(alignment: .leading) {
             if !journal.questions.isEmpty {
-
-
                 JournalInput(
                     questions: journal.questions,
                     autoFocus: false,
@@ -37,7 +35,6 @@ struct JournalUpdate: View {
                     currentQuestionIndex: $currentQuestionIndex ,
                     saveToLocalStorage: {}
                 )
-
                 actionButtonsView
             }
             Spacer()
