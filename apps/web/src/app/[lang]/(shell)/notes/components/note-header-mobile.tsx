@@ -1,7 +1,6 @@
 'use client';
 
 import { MouseEvent, useState } from 'react';
-import dayjs from 'dayjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLingui } from '@lingui/react';
@@ -191,13 +190,17 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
           </Box>
           <Box sx={{ mt: 1 }}>
             <Tooltip title={title}>
-              <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+              <Link href={getUrl()!}>
+                <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+              </Link>
             </Tooltip>
             {subtitle && (
               <Tooltip title={subtitle}>
-                <TruncatedTypography variant="body1">
-                  {subtitle}
-                </TruncatedTypography>
+                <Link href={getUrl()!}>
+                  <TruncatedTypography variant="body1">
+                    {subtitle}
+                  </TruncatedTypography>
+                </Link>
               </Tooltip>
             )}
           </Box>
