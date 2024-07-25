@@ -130,7 +130,26 @@ extension Journal: Identifiable, Hashable {
         return lhs.id == rhs.id
     }
 }
+extension Journal {
+    var formattedDate: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMMM d, YYYY"
+        let createdAt = self.datetime.foundationDate
+        return formatter.string(from: createdAt)
+    }
+    
+    var questions: [String] {
+        if let customPrompts = self.customPrompts, !customPrompts.isEmpty {
+            return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
+        } else if let promptQuestions = journalPromptQuestions[self.journalType] {
+            return promptQuestions
+        } else {
+            return []
+        }
+    }
+}
 
+let journalShareUrl = "https://app.growthday.com/journal"
 
 extension JournalType: CaseIterable, FilterItem {
 

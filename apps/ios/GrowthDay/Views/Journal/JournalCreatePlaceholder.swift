@@ -1,0 +1,48 @@
+import SwiftUI
+import Amplify
+
+struct JournalCreatePlaceholder: View {
+    var journalTypes: [any FilterItem] = JournalType.allCases
+    @State var selectedItem: any FilterItem = JournalType.custom
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            FilterBar(selectedItem: $selectedItem, filterItems: journalTypes)
+                .allowsHitTesting(false)
+            
+            ZStack(alignment: .topLeading) {
+                Text("Write your thoughts...")
+                    .foregroundStyle(.textPrimary)
+            }
+            .opacity(0.3)
+            .padding(.horizontal, 16)
+            .frame(height: 80)
+            
+            HStack {
+                Image(systemName: "photo.badge.plus")
+                    .resizable()
+                    .frame(width: 24, height: 24)
+                    .foregroundColor(.gray)
+                Spacer()
+                Button(action: {}) {
+                    Text("Save")
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .cornerRadius(8)
+                .disabled(true)
+            }
+            .padding()
+        }
+        .background(Color(UIColor.systemBackground))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .allowsHitTesting(false) // Disable all interactions for the entire view
+    }
+}
+
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        JournalCreatePlaceholder()
+    }
+}

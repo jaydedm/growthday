@@ -1,17 +1,8 @@
 import SwiftUI
 
 struct JournalCard: View {
-    let journal: Journal
-    private static var dateFormatter: DateFormatter {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM d, YYYY"
-        return formatter
-    }
-
-    private var formattedDate: String {
-        let createdAt = journal.datetime.foundationDate
-        return JournalCard.dateFormatter.string(from: createdAt)
-    }
+    @Binding var journal: Journal
+    @Environment(SearchJournalModel.self) var viewModel
 
     private var questions: [String] {
         if let customPrompts = journal.customPrompts, !customPrompts.isEmpty {
@@ -21,21 +12,30 @@ struct JournalCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            headerView
-            JournalTypeChip(journalType: journal.journalType)
-            responsesView
+        ZStack {
+            VStack(alignment: .leading, spacing: 10) {
+                headerView
+                JournalTypeChip(journalType: journal.journalType)
+                JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4)
+            }
+            .padding()
+            .background(Color(UIColor.systemBackground))
+            .cornerRadius(8)
+            .padding(.horizontal)
+            .padding(.vertical, 4)
+            .foregroundColor(.primary)
+            .allowsHitTesting(false)
+            NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                EmptyView()
+            }
+            .opacity(0)
         }
-        .padding()
-        .background(Color(UIColor.systemBackground))
-        .cornerRadius(8)
-        .padding(.horizontal)
-        .padding(.vertical, 4)
     }
+
 
     private var headerView: some View {
         HStack {
-            Text(formattedDate)
+            Text(journal.formattedDate)
                 .typography(.caption)
                 .foregroundColor(.gray)
             Spacer()
@@ -43,22 +43,32 @@ struct JournalCard: View {
                 .foregroundColor(.gray)
         }
     }
-    private var responsesView: some View {
-        ForEach(Array(zip(questions.indices, journal.responses ?? [])), id: \.0) { index, response in
-            if let response = response, !response.isEmpty {
+}
+
+
+
+
+struct JournalResponseListView: View {
+    var questions: [String]
+    var responses: [String]
+    var lineLimit: Int? = nil
+
+    var body: some View {
+            ForEach(questions.indices, id: \.self) { index in
                 VStack(alignment: .leading, spacing: 5) {
-                    if index < questions.count && !questions[index].isEmpty {
+                    if !questions[index].isEmpty {
                         Text(questions[index])
                             .typography(.subHeading2)
                             .padding(.bottom, 2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    Text(response)
+
+                    RichTextReaderView(responses[safe: index] ?? "")
                         .typography(.body)
-                        .lineLimit(4)
-                        .truncationMode(.tail)
+                        .lineLimit(lineLimit)
                 }
                 .padding(.vertical, 2)
             }
-        }
+
     }
 }

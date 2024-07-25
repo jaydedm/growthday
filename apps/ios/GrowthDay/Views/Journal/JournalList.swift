@@ -4,100 +4,142 @@ struct JournalList: View {
     @Environment(SearchJournalModel.self) var viewModel
 
     var body: some View {
-        VStack(alignment: .leading) {
+        @Bindable var viewModel = viewModel
+        List {
+            journalCreationSection
+            activitySection
+            if viewModel.isLoading {
+                loadingSection
+            } else if viewModel.journals.isEmpty {
+                JournalEmptyState()
+                    .padding(.top, 50)
+                    .applyListRowStyling()
+            } else {
+                ForEach($viewModel.journals) { $journal in
+                    JournalCard(journal: $journal)
+                        .applyListRowStyling()
+                        .onAppear {
+                            if journal == viewModel.journals.last {
+                                viewModel.loadMore()
+                            }
+                        }
+                }
+                Spacer()
+                    .applyListRowStyling()
+            }
+        }
+        .refreshable {
+            viewModel.search()
+        }
+        .listStyle(PlainListStyle())
+        .padding(.top)
+        .background(Color.backgroundSecondary)
+    }
+
+    @ViewBuilder
+    private var journalCreationSection: some View {
+        Section {
+            ZStack {
+                JournalCreatePlaceholder()
+                NavigationLink(destination: JournalCreate(viewModel: viewModel)) {
+                    EmptyView()
+                }
+                .opacity(0)
+            }
+        }
+        .applyListRowStyling()
+    }
+
+    @ViewBuilder
+    private var activitySection: some View {
+        Section {
             HStack {
                 Text("Activity")
                     .font(.headline)
                 Spacer()
-                Menu {
-                    Button(action: {
-                        // Action for selecting all journal types
-                        viewModel.selectedJournalType = nil
-                        viewModel.search()  // Reset and fetch all journals
-                    }) {
-                        Text("All")
-                    }
-                    ForEach(JournalType.allCases, id: \.self) { type in
-                        Button(action: {
-                            // Action for selecting a specific journal type
-                            viewModel.selectedJournalType = type
-                            viewModel.search()  // Reset and fetch specific journal type
-                        }) {
-                            Text(type.text)
-                        }
-                    }
-                } label: {
-                    HStack {
-                        Text(viewModel.selectedJournalType?.text ?? "All")
-                            .foregroundColor(.black)
-                        Image(systemName: "chevron.down").foregroundStyle(Color.primary)
-                    }
-                }
+                journalTypeMenu
             }
             .padding([.leading, .trailing])
-            
-            // Search bar
             JournalSearchBar()
-            if viewModel.isLoading {
-                HStack {
-                    Spacer()
-                    ProgressView()
-                        .padding(.top, 50)
-                    Spacer()
-                }
-            } else if viewModel.journals.isEmpty {
-                JournalEmptyState()
-                    .padding(.top, 50)
-            } else {
-                ScrollView {
-                    LazyVStack {
-                        ForEach(viewModel.journals) { journal in
-                            JournalCard(journal: journal)
-                                .onAppear {
-                                    if journal == viewModel.journals.last {
-                                        viewModel.loadMore()
-                                    }
-                                }
-                        }
-                        
-                        if viewModel.isLoadingMore {
-                            ProgressView()
-                                .padding()
-                        }
-                    }
-                }
-                .frame(maxHeight: .infinity)
-            }
+        }
+        .applyListRowStyling()
+    }
+
+    @ViewBuilder
+    private var loadingSection: some View {
+        HStack {
+            Spacer()
+            ProgressView()
+                .padding(.top, 50)
             Spacer()
         }
-        .padding(.top)
+        .applyListRowStyling()
+    }
+
+   
+
+    @ViewBuilder
+    private var journalTypeMenu: some View {
+        Menu {
+            Button(action: {
+                viewModel.selectedJournalType = nil
+                viewModel.search()
+            }) {
+                Text("All")
+            }
+            ForEach(JournalType.allCases, id: \.self) { type in
+                Button(action: {
+                    viewModel.selectedJournalType = type
+                    viewModel.search()
+                }) {
+                    Text(type.text)
+                }
+            }
+        } label: {
+            HStack {
+                Text(viewModel.selectedJournalType?.text ?? "All")
+                    .foregroundColor(.textPrimary)
+                Image(systemName: "chevron.down")
+                    .foregroundStyle(Color.primary)
+            }
+        }
     }
 }
 
+extension View {
+    func applyListRowStyling() -> some View {
+        self
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+    }
+}
 
 struct JournalEmptyState: View {
     @Environment(SearchJournalModel.self) var viewModel
 
     private var isInitialEmptyState: Bool {
-        return viewModel.query == "" &&
-        viewModel.selectedJournalType == nil
+        return viewModel.query == "" && viewModel.selectedJournalType == nil
     }
+
     var body: some View {
-        VStack( alignment: HorizontalAlignment.center) {
+        VStack(alignment: .center) {
             Image("JournalEmptyState")
                 .resizable()
                 .scaledToFit()
-                .frame(height: 160)
+                .frame(height: 100)
             Text(isInitialEmptyState ? "Ready to reflect?" : "No Results")
                 .typography(.heading4)
                 .padding(.top)
-            if isInitialEmptyState{
+            if isInitialEmptyState {
                 Text("Fill this space with your private observations.")
                     .typography(.subHeading1)
                     .foregroundColor(.gray)
-                    .padding(.top,8)
-                .multilineTextAlignment(.center)}
-        }                .frame(maxWidth: .infinity)
-        
+                    .padding(.top, 2)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .padding(.bottom, 16)
+        .frame(maxWidth: .infinity)
     }
 }

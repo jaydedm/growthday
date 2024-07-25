@@ -1,0 +1,91 @@
+import Foundation
+import Amplify
+import SwiftUI
+
+@Observable
+class CreateJournalModel {
+    var selectedJournalType: JournalType = .custom
+    var journalTypes: [any FilterItem] = JournalType.allCases
+
+    var responses: [String] = []
+    var questions: [String] = []
+
+    var currentQuestionIndex = 0
+    var showTypeChangeAlert = false
+    var pendingJournalTypeChange: JournalType?
+
+    var isLoading: Bool = false
+    var isImageProcessing: Bool = false
+
+    var currentResponseBinding: Binding<String> {
+        Binding(
+            get: {
+                if self.currentQuestionIndex < self.responses.count {
+                    return self.responses[self.currentQuestionIndex]
+                }
+                return ""
+            },
+            set: {
+                if self.currentQuestionIndex < self.responses.count {
+                    self.responses[self.currentQuestionIndex] = $0
+                }
+            }
+        )
+    }
+
+    var isSaveDisabled: Bool {
+        return responses.allSatisfy { $0.isEmpty }
+    }
+
+    func handleJournalTypeChange(_ newType: JournalType) {
+        if responses.contains(where: { !$0.isEmpty }) {
+            pendingJournalTypeChange = newType
+            showTypeChangeAlert = true
+        } else {
+            selectedJournalType = newType
+            initializeQuestionsAndResponses()
+        }
+    }
+
+    func initializeQuestionsAndResponses() {
+        if selectedJournalType == .growthPrompt {
+            if let promptQuestions = journalPromptQuestions[selectedJournalType] {
+                questions = [promptQuestions.randomElement() ?? ""]
+            }
+        } else if let promptQuestions = journalPromptQuestions[selectedJournalType] {
+            questions = promptQuestions
+        } else {
+            questions = []
+        }
+        responses = Array(repeating: "", count: questions.count)
+        currentQuestionIndex = 0
+    }
+
+
+    func saveJournal(viewModel: SearchJournalModel) {
+        var customPrompts: [String] = []
+
+        if selectedJournalType == .growthPrompt {
+            if let firstQuestion = questions.first {
+                customPrompts.append(firstQuestion)
+            }
+        }
+
+
+        dismissKeyboard()
+        selectedJournalType = .custom
+        initializeQuestionsAndResponses()
+    }
+
+    func loadFromJournal(_ journal: Journal) {
+        selectedJournalType = journal.journalType
+        questions = journal.questions
+        responses = journal.responses?.map { $0 ?? "" } ?? [""]
+
+
+    }
+
+    private func dismissKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+}
