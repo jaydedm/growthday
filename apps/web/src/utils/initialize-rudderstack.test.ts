@@ -3,6 +3,7 @@ import { initializeRudderStack } from './initialize-rudderstack';
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({
     load: jest.fn(),
+    page: jest.fn(),
     ready: jest.fn((cb) => cb())
   }))
 }));
@@ -19,7 +20,15 @@ describe('initializeRudderStack', () => {
     expect(window.analytics).toBeDefined();
     expect(window.analytics.load).toHaveBeenCalledWith(
       process.env.RUDDERSTACK_WRITE_KEY,
-      process.env.RUDDERSTACK_DATA_PLANE_URL
+      process.env.RUDDERSTACK_DATA_PLANE_URL,
+      {
+        storage: {
+          migrate: true,
+          encryption: {
+            version: 'v3'
+          }
+        }
+      }
     );
     expect(window.analytics.ready).toHaveBeenCalled();
     expect(console.log).toHaveBeenCalledWith(
