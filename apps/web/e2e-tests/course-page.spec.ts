@@ -55,16 +55,24 @@ test.describe('Course Page', () => {
   }) => {
     // Ensure notes can be written and saved specific to the Lesson and Chapter being viewed
     // navigate to page and enter note
-    await page.goto('/learn/courses/love-relationships/welcome-june2024');
-    await page.waitForURL('/learn/courses/love-relationships/welcome-june2024');
+    await page.goto(
+      '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder'
+    );
+    await page.waitForURL(
+      '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder'
+    );
     await page.getByRole('tab', { name: 'Notes' }).click();
     await page.locator('[contenteditable]').fill('This is a note.');
     // save should happen on change
     // navigate away
     await page.goto('/');
     // navigate back and assert note was saved and loaded
-    await page.goto('/learn/courses/love-relationships/welcome-june2024');
-    await page.waitForURL('/learn/courses/love-relationships/welcome-june2024');
+    await page.goto(
+      '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder'
+    );
+    await page.waitForURL(
+      '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder'
+    );
     expect(await page.getByText('This is a note')).toBeDefined();
   });
 
