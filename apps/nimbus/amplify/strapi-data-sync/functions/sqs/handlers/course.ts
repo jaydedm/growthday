@@ -58,21 +58,24 @@ export class CourseHandler extends SyncHandler {
     });
 
     course.course_lessons?.forEach((lesson: any) => {
-      const chapter = lesson.course_chapter;
-      if (chapter) {
-        if (!chapters[chapter.id]) {
-          chapters[chapter.id] = {
+      // filter out only published lessons
+      if (lesson.publishedAt) {
+        const chapter = lesson.course_chapter;
+        if (chapter) {
+          if (!chapters[chapter.id]) {
+            chapters[chapter.id] = {
+              rootSlugId,
+              ...chapter,
+              lessons: {}
+            };
+          }
+          chapters[chapter.id].lessons[lesson.id] = {
             rootSlugId,
-            ...chapter,
-            lessons: {}
+            ...lesson
           };
+        } else {
+          lessons[lesson.id] = { rootSlugId, ...lesson };
         }
-        chapters[chapter.id].lessons[lesson.id] = {
-          rootSlugId,
-          ...lesson
-        };
-      } else {
-        lessons[lesson.id] = { rootSlugId, ...lesson };
       }
     });
 

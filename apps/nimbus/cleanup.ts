@@ -4,20 +4,39 @@ import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
 import type { Schema } from './amplify/data/resource';
 import outputs from './amplify_outputs.json';
+import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
+import { AWS_PROFILE } from './tools/aws-env';
+
+const credentials = fromNodeProviderChain({ profile: AWS_PROFILE });
 
 const modelsToDelete: Array<[ModelTypes<Schema>, string]> = [
   ['Asset', 'id'],
   ['Comment', 'id'],
+  ['CommentLike', 'id'],
   ['Entity', 'slugId'],
   ['EntityRelations', 'id'],
   ['EntityTag', 'id'],
+  ['EntityLike', 'id'],
   ['Tag', 'id'],
   ['Note', 'id'],
   ['RecentlyPlayed', 'id'],
   ['SocialProof', 'parentId']
 ];
 
-Amplify.configure(outputs);
+outputs.data.default_authorization_type = 'iam';
+
+Amplify.configure(outputs, {
+  Auth: {
+    credentialsProvider: {
+      getCredentialsAndIdentityId: async () => ({
+        credentials: await credentials()
+      }),
+      clearCredentialsAndIdentityId: () => {
+        /* noop */
+      }
+    }
+  }
+});
 
 const client = generateClient<Schema>();
 

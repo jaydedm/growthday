@@ -49,9 +49,7 @@ export class CourseChapterHandler extends SyncHandler {
       entityType: 'COURSE_CHAPTER',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
-      publishAt: entry.publishedAt
-        ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
-        : null
+      publishAt: dayjs().format('YYYY-MM-DD')
     };
   }
 }

@@ -7,7 +7,7 @@ import {
   LambdaClient,
   ListFunctionsCommand
 } from '@aws-sdk/client-lambda';
-import { AWS_REGION } from './tools/aws-env';
+import { AWS_REGION, SANDBOX_IDENTIFER } from './tools/aws-env';
 import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 
 const credentials = fromNodeProviderChain();
@@ -57,7 +57,7 @@ async function invokeIndexUpdateLambda() {
   console.log(`Total lambda functions retrieved: ${functions.length}`);
 
   const modelFnNames = modelsToSync.map(
-    (model) => `mai-${model}UpdateIndexFunc`
+    (model) => `${SANDBOX_IDENTIFER || 'mai'}-${model}UpdateIndexFunc`
   );
   console.log(`Looking for functions with names: ${modelFnNames.join(', ')}`);
 

@@ -36,8 +36,8 @@ export const entitySchema = {
     url: a.url().required()
   }),
   EntityShareContent: a.customType({
-    title: a.string().required(),
-    description: a.string().required(),
+    title: a.string(),
+    description: a.string(),
     images: a.ref('EntityImage').array()
   }),
   Entity: a

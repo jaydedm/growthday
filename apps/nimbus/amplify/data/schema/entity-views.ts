@@ -1,5 +1,4 @@
 import { a } from '@aws-amplify/backend';
-import { sendEntityViewHeartbeat } from '../../functions/mutations/entity-views/resource';
 
 /**
  * Schema for tracking live viewers of an Entity.
