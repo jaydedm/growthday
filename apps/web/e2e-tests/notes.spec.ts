@@ -65,7 +65,7 @@ test.describe('Notes', () => {
     });
 
     await test.step('should empty search result state', async () => {
-      await page.getByLabel('Search Notes').fill('Foo');
+      await page.getByPlaceholder('Search Notes').fill('Foo');
       const message = await page.getByText(`No search results for "Foo"`);
       await expect(message).toBeVisible();
     });
@@ -147,21 +147,6 @@ test.describe('Notes', () => {
   test('should create a course note', async ({ page }) => {
     const courseNoteMessage = 'This is a course note.';
 
-    // const assertNoteExists = async (message: string) => {
-    //   let attempts = 0;
-    //   while (attempts < 5) {
-    //     await page.goto('/notes');
-    //     await page.waitForLoadState('domcontentloaded');
-    //     try {
-    //       await expect(page.getByText(message)).toBeVisible({ timeout: 5000 });
-    //       return true;
-    //     } catch (e) {
-    //       attempts++;
-    //     }
-    //   }
-    //   return false;
-    // };
-
     await test.step('should create a course note', async () => {
       const url =
         '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder';
@@ -176,7 +161,8 @@ test.describe('Notes', () => {
     });
 
     await test.step('should find a note in search', async () => {
-      await page.getByLabel('Search Notes').fill('course');
+      await page.pause();
+      await page.getByPlaceholder('Search Notes').fill('course');
       await expect(page.getByText(courseNoteMessage)).toBeVisible();
     });
 
@@ -206,7 +192,7 @@ test.describe('Notes', () => {
     });
 
     await test.step('should find a note in search', async () => {
-      await page.getByLabel('Search Notes').fill('replay');
+      await page.getByPlaceholder('Search Notes').fill('replay');
       await expect(page.getByText(replayNoteMessage)).toBeVisible();
     });
 
@@ -243,7 +229,7 @@ test.describe('Notes', () => {
     });
 
     await test.step('should find a note in search', async () => {
-      await page.getByLabel('Search Notes').fill('daily');
+      await page.getByPlaceholder('Search Notes').fill('daily');
       await expect(page.getByText(dailyFireNoteMessage)).toBeVisible();
     });
   });
@@ -267,7 +253,7 @@ test.describe('Notes', () => {
     });
 
     await test.step('should find a note in search', async () => {
-      await page.getByLabel('Search Notes').fill('featured');
+      await page.getByPlaceholder('Search Notes').fill('featured');
       await expect(page.getByText(featuredVideoNoteMessage)).toBeVisible();
     });
   });

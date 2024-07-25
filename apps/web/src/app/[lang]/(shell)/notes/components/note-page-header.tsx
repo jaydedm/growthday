@@ -6,14 +6,16 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
+import InputAdornment from '@mui/material/InputAdornment';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormGroup from '@mui/material/FormGroup';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { SearchOutlined } from '@mui/icons-material';
 import { searchStore } from '@/stores/search-store';
 import { noteStore } from '@/stores/note-store';
 import { EntityType } from '@/__generated__/API';
+import { SearchInput } from '@/components/search-input';
 
 export function NotePageHeader() {
   const query = searchStore.use.query();
@@ -33,16 +35,25 @@ export function NotePageHeader() {
         <Typography data-testid="notes-title" variant="h5" component="h1">
           <Trans id="notes.title">Notes</Trans>
         </Typography>
-        <TextField
+
+        <SearchInput
           id="notes-search"
-          label={i18n.t('notes.search-label')}
+          placeholder={i18n.t({ id: 'notes.search-label', message: 'Search Notes'})}
           variant="outlined"
           size="small"
           value={query}
           onChange={(e) => {
             searchStore.set.query(e.target.value);
           }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchOutlined />
+              </InputAdornment>
+            )
+          }}
         />
+
       </Box>
 
       <Box
