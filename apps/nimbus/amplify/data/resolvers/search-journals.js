@@ -1,21 +1,22 @@
 import { util } from '@aws-appsync/utils';
 
 function getSearchParams(ctx) {
-  const { query, size, fields, sortDirections, from, sortFields, journalType } =
+  const { query, size, sortDirections, from, sortFields, journalType } =
     ctx.arguments || {};
 
   const getQuery = () => {
     if (query) {
       return [
         {
-          multi_match: {
-            query,
-            fields: fields?.length ? fields : ['responses']
+          wildcard: {
+            responses: {
+              value: `*${query}*`,
+              case_insensitive: true
+            }
           }
         }
       ];
     }
-
     return [{ match_all: {} }];
   };
 

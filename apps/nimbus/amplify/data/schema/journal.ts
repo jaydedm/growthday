@@ -34,7 +34,6 @@ export const journalSchema = {
     .arguments({
       query: a.string(),
       journalType: a.string().array(),
-      fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
       from: a.integer(),
