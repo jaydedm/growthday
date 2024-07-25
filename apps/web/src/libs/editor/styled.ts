@@ -45,11 +45,7 @@ export const RichTextEditorStyled = styled(RichTextEditor)<RichTextEditorProps>(
     },
 
     '& .MuiSelect-select': {
-      width: 64
-    },
-
-    '& .ProseMirror': {
-      wordBreak: 'break-all'
+      width: 'auto'
     }
   })
 );
