@@ -46,10 +46,6 @@ export default function NoteList() {
     }
   );
 
-  useEffect(() => {
-    console.log('notes: ', notes)
-  }, [notes])
-
   const noteListItems = notes
     .map((note: NoteItem, idx: number) => (
       <>
@@ -78,7 +74,6 @@ export default function NoteList() {
 
   return (
     <Box sx={{ p: 3 }}>
-      {filter}
       {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
 
       <Paper sx={{ mt: 2 }}>
