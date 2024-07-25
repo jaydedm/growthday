@@ -1,0 +1,73 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: EventBus setup for RevenueCat webhooks
+
+Parameters:
+  BillingTag:
+    Type: String
+    Default: GrowthDay 3.0
+  RepoUrl:
+    Type: String
+    Default: https://github.com/GrowthDay/client
+  RudderstackAccountId:
+    Type: String
+    Default: "422074288268"
+  RudderstackExternalId:
+    Type: String
+    Default: "2QAVKRUaSU3wcaROFDT0czAvAjj"
+
+Resources:
+  RevenueCatWebhooksEventBus:
+    Type: AWS::Events::EventBus
+    Properties:
+      Name: revenue-cat-webhooks-filter-prod
+      Tags:
+        - Key: billing
+          Value: !Ref BillingTag
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: !Ref RepoUrl
+
+  RudderstackIntegrationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${RudderstackAccountId}:root
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId: !Ref RudderstackExternalId
+      Policies:
+        - PolicyName: EventBridgePutEventsPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - events:PutEvents
+                Resource: !GetAtt RevenueCatWebhooksEventBus.Arn
+
+  EventBusArnParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /shared/RevenueCatWebhooksEventBusArn
+      Type: String
+      Value: !GetAtt RevenueCatWebhooksEventBus.Arn
+      Description: ARN of the RevenueCat Webhooks EventBus
+      Tags:
+        billing: !Ref BillingTag
+        stack: !Ref AWS::StackName
+        repo: !Ref RepoUrl
+
+Outputs:
+  EventBusArn:
+    Description: "EventBus ARN"
+    Value: !GetAtt RevenueCatWebhooksEventBus.Arn
+  EventBusArnParameter:
+    Description: "SSM Parameter for EventBus ARN"
+    Value: !Ref EventBusArnParameter

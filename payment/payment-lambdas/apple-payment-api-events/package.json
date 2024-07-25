@@ -1,0 +1,15 @@
+{
+  "name": "apple-payment-api-events",
+  "version": "1.0.0",
+  "description": "Lambda function for processing Apple webhooks and forwarding to GrowthDay API 2.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "GrowthDay",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "node-fetch": "^3.0.0"
+  }
+}

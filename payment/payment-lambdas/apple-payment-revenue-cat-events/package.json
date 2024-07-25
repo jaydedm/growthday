@@ -1,0 +1,16 @@
+{
+  "name": "apple-payment-revenue-cat-events",
+  "version": "1.0.0",
+  "description": "Lambda function for processing Apple webhooks and updating RevenueCat",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "GrowthDay",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.0.0",
+    "node-fetch": "^3.0.0"
+  }
+}
