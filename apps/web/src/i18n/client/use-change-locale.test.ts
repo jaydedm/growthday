@@ -8,11 +8,13 @@ jest.mock('next/navigation', () => ({
 
 describe('useChangeLocale', () => {
   const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
 
   beforeEach(() => {
     mockReplace.mockClear();
     (useRouter as jest.Mock).mockImplementation(() => ({
-      replace: mockReplace
+      replace: mockReplace,
+      refresh: mockRefresh
     }));
   });
 
@@ -24,6 +26,7 @@ describe('useChangeLocale', () => {
     changeLocale('fr');
 
     expect(mockReplace).toHaveBeenCalledWith('/fr/current-page');
+    expect(mockRefresh).toHaveBeenCalled();
   });
   it('should change locale using current pathname and search', () => {
     window.location.pathname = '/current-page';
@@ -33,5 +36,6 @@ describe('useChangeLocale', () => {
     changeLocale('fr');
 
     expect(mockReplace).toHaveBeenCalledWith('/fr/current-page?query=123');
+    expect(mockRefresh).toHaveBeenCalled();
   });
 });

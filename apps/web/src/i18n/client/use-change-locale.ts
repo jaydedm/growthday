@@ -15,6 +15,7 @@ export function useChangeLocale() {
           locale
         })
       );
+      router.refresh();
     },
     [router]
   );
