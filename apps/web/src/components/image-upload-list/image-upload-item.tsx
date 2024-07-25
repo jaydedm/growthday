@@ -55,42 +55,49 @@ export function ImageUpload({
   const uploadTaskRef = useRef<UploadDataWithPathOutput | null>(null);
   const forceUpdate = useForceUpdate();
 
-  const upload = useStableCallback(async (imageFile: ImageFile) => {
-    setProgress(0);
-    try {
-      let uploadResult = await uploadTaskRef.current?.result;
-      if (!uploadResult) {
-        const currentUploadTask = s3Upload({
-          feature,
-          access,
-          file: imageFile.file,
-          onProgress: (event) => {
-            if (event.totalBytes) {
-              setProgress(
-                round((event.transferredBytes / event.totalBytes) * 100, 2)
-              );
+  const upload = useStableCallback(
+    async (imageFile: ImageFile, forced?: boolean) => {
+      setProgress(0);
+      try {
+        let uploadResult = !forced
+          ? await uploadTaskRef.current?.result
+          : undefined;
+        if (!uploadResult) {
+          const currentUploadTask = s3Upload({
+            feature,
+            access,
+            file: imageFile.file,
+            onProgress: (event) => {
+              if (event.totalBytes) {
+                setProgress(
+                  round((event.transferredBytes / event.totalBytes) * 100, 2)
+                );
+              }
             }
+          });
+          uploadTaskRef.current = currentUploadTask;
+          if (forced) {
+            forceUpdate();
           }
-        });
-        uploadTaskRef.current = currentUploadTask;
-        uploadResult = await currentUploadTask.result;
-      }
+          uploadResult = await currentUploadTask.result;
+        }
 
-      if (uploadResult) {
-        await onUploadStable(imageFile.id, {
-          s3Key: uploadResult.path,
-          height: imageFile.height,
-          width: imageFile.width
-        });
+        if (uploadResult) {
+          await onUploadStable(imageFile.id, {
+            s3Key: uploadResult.path,
+            height: imageFile.height,
+            width: imageFile.width
+          });
+        }
+      } catch (error) {
+        forceUpdate();
+        onUploadError?.();
+        console.error('Error uploading image: ', error);
       }
-    } catch (error) {
-      forceUpdate();
-      onUploadError?.();
-      console.error('Error uploading image: ', error);
     }
-  });
+  );
 
-  const retryUpload = useStableCallback(() => upload(imageFile));
+  const retryUpload = useStableCallback(() => upload(imageFile, true));
 
   useEffect(() => {
     void upload(imageFile);
@@ -173,7 +180,14 @@ export function ImageUploadItem({ imageFile, ...rest }: ImageUploadItemProps) {
               }}
               direction="column"
             >
-              <Typography variant="subtitle2" fontWeight={600}>
+              <Typography
+                variant="subtitle2"
+                fontWeight={700}
+                color="common.white"
+                sx={(theme) => ({
+                  textShadow: `2px 2px 5px ${theme.palette.common.black}`
+                })}
+              >
                 <Trans id="imageUpload.error">Upload Failed</Trans>
               </Typography>
               <div>
