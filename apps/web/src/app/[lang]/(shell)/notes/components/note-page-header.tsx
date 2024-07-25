@@ -114,7 +114,7 @@ export function NotePageHeader() {
                 element_id: 'notes-filter-by-courses-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.COURSE);
+              noteStore.set.filter(EntityType.COURSE_LESSON);
             }}
           >
             {i18n.t('notes.courses')}
@@ -130,7 +130,7 @@ export function NotePageHeader() {
                 element_id: 'notes-filter-by-event-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.EVENT);
+              noteStore.set.filter(EntityType.REPLAY);
             }}
           >
             {i18n.t('notes.events')}

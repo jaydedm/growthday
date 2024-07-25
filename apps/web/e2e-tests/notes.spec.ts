@@ -1,171 +1,274 @@
 import { test, expect, wait, Page } from './fixtures-auth';
 
-/**
- * Retry assertion that a note is visible to account for opensearch indexing latency.
- * @param page browser page
- * @param path url to reload after each attempt
- * @param content the note content to assert for
- * @param interval the interval in which to timeout when note content isn't present
- * @param attemptMax max number attempts to make before test failure
- */
-async function retryNoteVisibility(
-  page: Page,
-  path: string,
-  content: string,
-  interval: number,
-  attemptMax: number
-) {
-  let notePresent = false;
-  let attemptCount = 0;
-
-  while (!notePresent && attemptCount < attemptMax) {
-    attemptCount++;
-    await page.goto(path);
-    await page.waitForURL(path);
+const assertNoteExists = async (page: Page, message: string) => {
+  let attempts = 0;
+  while (attempts < 5) {
+    await page.goto('/notes');
     await page.waitForLoadState('domcontentloaded');
     try {
-      await expect(page.getByText(content)).toBeVisible({ timeout: interval });
-      notePresent = true;
+      await expect(page.getByText(message)).toBeVisible({ timeout: 5000 });
+      return true;
     } catch (e) {
-      // prevent test failure on single iteration
-    } finally {
-      console.log(
-        `note visibility attempt ${attemptCount} at approximately ${
-          attemptCount * (interval / 1000)
-        } seconds: `,
-        String(notePresent)
-      );
+      attempts++;
     }
   }
-}
+  return false;
+};
 
 test.describe('Notes', () => {
-  // Test for accessing notes
-  // TODO: Remove flakiness as part of GD3-520
-  test.skip('should access notes page from header navigation', async ({
-    page
-  }) => {
-    // Ensure that users can access the Notes section from the header navigation
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.getByTestId('nav-notes').click();
-    await page.waitForURL('/notes');
+  test('has correct page elements', async ({ page }) => {
+    await test.step('should have title', async () => {
+      await page.goto('/notes');
+      await page.waitForURL('/notes');
+      await page.waitForLoadState('domcontentloaded');
+      await expect(page).toHaveTitle(/Notes | GrowthDay Personal Development/);
+    });
+
+    await test.step('should have search input', async () => {
+      const searchInput = await page.locator('#notes-search');
+      await expect(searchInput).toBeVisible();
+    });
+
+    const filterButtonData = [
+      {
+        label: 'all',
+        locator: '#notes-filter-by-all-button'
+      },
+      {
+        label: 'daily fire',
+        locator: '#notes-filter-by-daily-fire-button'
+      },
+      {
+        label: 'courses',
+        locator: '#notes-filter-by-courses-button'
+      },
+      {
+        label: 'event',
+        locator: '#notes-filter-by-event-button'
+      },
+      {
+        label: 'pinned',
+        locator: '#notes-filter-by-pinned-checkbox'
+      }
+    ];
+
+    for (const filterButton of filterButtonData) {
+      await test.step(`should have ${filterButton.label} note filter`, async () => {
+        const button = await page.locator(filterButton.locator);
+        await expect(button).toBeVisible();
+      });
+    }
+
+    await test.step('should empty notes state', async () => {
+      const message = await page.getByText('You currently have no notes.');
+      await expect(message).toBeVisible();
+    });
+
+    await test.step('should empty search result state', async () => {
+      await page.getByLabel('Search Notes').fill('Foo');
+      const message = await page.getByText(`No search results for "Foo"`);
+      await expect(message).toBeVisible();
+    });
   });
 
-  test.skip('should access notes page from profile', async ({ page }) => {
-    // Ensure that users can access the Notes section from their profile
+  // skipping this test pending optimistic ui update from create note mutation to search notes query
+  test.skip('note creation and filtering', async ({ page }) => {
+    const courseNoteMessage = 'This is a course note.';
+    const dailyFireNoteMessage = 'This is a daily fire note.';
+    const featuredVideoMessage = 'This is a featured video message.';
+
+    await test.step('should create a daily fire note', async () => {
+      await page.goto('/notes');
+      await page.waitForLoadState('domcontentloaded');
+      const url = '/';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).nth(0).click();
+      await page
+        .getByTestId('rich-text-editor-input')
+        .nth(0)
+        .fill(dailyFireNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, dailyFireNoteMessage);
+    });
+
+    await test.step('should create a featured video note', async () => {
+      const url = '/';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).nth(1).click();
+      await page
+        .getByTestId('rich-text-editor-input')
+        .nth(1)
+        .fill(featuredVideoMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, featuredVideoMessage);
+    });
+
+    await test.step('should create a course note', async () => {
+      const url =
+        '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).click();
+      await page.getByTestId('rich-text-editor-input').fill(courseNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, courseNoteMessage);
+    });
+
+    await test.step('should filter course notes', async () => {
+      await page.locator('#notes-filter-by-courses-button').click();
+      await expect(page.getByText(courseNoteMessage)).toBeVisible();
+      await expect(page.getByText(dailyFireNoteMessage)).not.toBeVisible();
+      await expect(page.getByText(featuredVideoMessage)).not.toBeVisible();
+    });
+
+    await test.step('should filter daily fire notes', async () => {
+      await page.locator('#notes-filter-by-daily-fire-button').click();
+      await expect(page.getByText(dailyFireNoteMessage)).toBeVisible();
+      await expect(page.getByText(courseNoteMessage)).not.toBeVisible();
+      await expect(page.getByText(featuredVideoMessage)).not.toBeVisible();
+    });
+
+    await test.step('should filter featured video notes', async () => {
+      await page.locator('#notes-filter-by-event-button').click();
+      await expect(page.getByText(featuredVideoMessage)).toBeVisible();
+      await expect(page.getByText(courseNoteMessage)).not.toBeVisible();
+      await expect(page.getByText(dailyFireNoteMessage)).not.toBeVisible();
+    });
   });
 
-  // Test for viewing notes
-  test.skip('should view notes in an organized manner', async ({ page }) => {
-    // Verify that users can view all their notes in an organized manner within a dedicated container
+  test('should create a course note', async ({ page }) => {
+    const courseNoteMessage = 'This is a course note.';
+
+    // const assertNoteExists = async (message: string) => {
+    //   let attempts = 0;
+    //   while (attempts < 5) {
+    //     await page.goto('/notes');
+    //     await page.waitForLoadState('domcontentloaded');
+    //     try {
+    //       await expect(page.getByText(message)).toBeVisible({ timeout: 5000 });
+    //       return true;
+    //     } catch (e) {
+    //       attempts++;
+    //     }
+    //   }
+    //   return false;
+    // };
+
+    await test.step('should create a course note', async () => {
+      const url =
+        '/learn/courses/brendon-burchard-s-high-performance-habits-builder/welcome-to-brendon-burchard-s-high-performance-habits-builder';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).click();
+      await page.getByTestId('rich-text-editor-input').fill(courseNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, courseNoteMessage);
+    });
+
+    await test.step('should find a note in search', async () => {
+      await page.getByLabel('Search Notes').fill('course');
+      await expect(page.getByText(courseNoteMessage)).toBeVisible();
+    });
+
+    await test.step('should filter pinned notes', async () => {
+      await page.locator('#notes-filter-by-all-button').click();
+      await page.getByLabel('Pinned').check();
+      await expect(page.getByText(courseNoteMessage)).not.toBeVisible();
+
+      await page.getByLabel('Pinned').uncheck();
+      await page.getByTestId('notes-pin-note-button').click();
+      await page.getByLabel('Pinned').check();
+      await expect(page.getByText(courseNoteMessage)).toBeVisible();
+    });
   });
 
-  // Test for editing notes
-  // TODO: Remove flakiness as part of GD3-520
-  test.skip('should edit notes', async ({ page }) => {
-    // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
-    // navigate to replay page and enter note
-    await page.goto('/learn/replays/mel-robbins-on-confidence');
-    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
-    await page.waitForLoadState('domcontentloaded');
-    await page.getByRole('textbox').click();
-    await page.getByRole('textbox').fill('This is a note.');
-    await wait(2000);
+  test('should create a replay note', async ({ page }) => {
+    const replayNoteMessage = 'This is a replay note.';
 
-    // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(page, '/notes', 'This is a note.', 2000, 10);
+    await test.step('should create a replay note', async () => {
+      await page.goto('/learn/replays/mel-robbins-on-confidence');
+      await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByTestId('rich-text-editor-input').fill(replayNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, replayNoteMessage);
+    });
 
-    await expect(page.getByText('This is a note.')).toBeVisible();
+    await test.step('should find a note in search', async () => {
+      await page.getByLabel('Search Notes').fill('replay');
+      await expect(page.getByText(replayNoteMessage)).toBeVisible();
+    });
 
-    // click the note to make it editable
-    await page.getByTestId('note-preview-container').click();
+    await test.step('should filter pinned notes', async () => {
+      await page.locator('#notes-filter-by-all-button').click();
+      await page.getByLabel('Pinned').check();
+      await expect(page.getByText(replayNoteMessage)).not.toBeVisible();
 
-    // edit the note
-    await page.locator('[contenteditable]').fill('This is an edited note.');
-    await wait(2000);
-
-    // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(
-      page,
-      '/notes',
-      'This is an edited note.',
-      2000,
-      10
-    );
-    await expect(page.getByText('This is an edited note.')).toBeVisible();
+      await page.getByLabel('Pinned').uncheck();
+      await page.getByTestId('notes-pin-note-button').click();
+      await page.getByLabel('Pinned').check();
+      await expect(page.getByText(replayNoteMessage)).toBeVisible();
+    });
   });
 
-  // Test for viewing notes with content links
-  test.skip('should view notes with content links', async ({ page }) => {
-    // Test that notes linked to specific app content are clearly identifiable and provide a direct navigation path to the referenced content
+  test('should create a daily fire note', async ({ page }) => {
+    const dailyFireNoteMessage = 'This is a daily fire note.';
+
+    await test.step('should create a daily fire note', async () => {
+      await page.goto('/notes');
+      await page.waitForLoadState('domcontentloaded');
+      const url = '/';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).nth(0).click();
+      await page
+        .getByTestId('rich-text-editor-input')
+        .nth(0)
+        .fill(dailyFireNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, dailyFireNoteMessage);
+    });
+
+    await test.step('should find a note in search', async () => {
+      await page.getByLabel('Search Notes').fill('daily');
+      await expect(page.getByText(dailyFireNoteMessage)).toBeVisible();
+    });
   });
 
-  // Test for filtering notes
-  // TODO: Remove flakiness as part of GD3-520
-  test.skip('should filter notes by categories', async ({ page }) => {
-    // Assess the functionality and efficiency of filtering notes by categories like Past Replays, Courses, Challenges, and Growth Groups
-    // navigate to replay page and enter note
-    await page.goto('/learn/replays/mel-robbins-on-confidence');
-    await page.waitForURL('/learn/replays/mel-robbins-on-confidence');
-    await page.waitForLoadState('domcontentloaded');
-    await page.getByRole('textbox').click();
-    await page.getByRole('textbox').fill('This is a note.');
-    await wait(2000);
+  test('should create a featured video note', async ({ page }) => {
+    const featuredVideoNoteMessage = 'This is a featured video note.';
 
-    // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(page, '/notes', 'This is a note.', 2000, 10);
-    await expect(page.getByText('This is a note.')).toBeVisible();
+    await test.step('should create a featured video note', async () => {
+      const url = '/';
+      await page.goto(url);
+      await page.waitForURL(url);
+      await page.waitForLoadState('domcontentloaded');
+      await page.getByRole('tab', { name: 'Notes' }).nth(1).click();
+      await page
+        .getByTestId('rich-text-editor-input')
+        .nth(1)
+        .fill(featuredVideoNoteMessage);
+      await wait(2000);
+      // TODO: Replace with regular assertion as part of fixing optimistic UI
+      await assertNoteExists(page, featuredVideoNoteMessage);
+    });
 
-    // filter out note by selecting daily fire notes
-    await page.getByTestId('notes-filter-by-daily-fire-button').click();
-    await expect(page.getByText('This is a note.')).not.toBeVisible();
-
-    // note should come back to being visible when filtering by events
-    await page.getByTestId('notes-filter-by-event-button').click();
-    await wait(2000);
-    await expect(page.getByText('This is a note.')).toBeVisible();
+    await test.step('should find a note in search', async () => {
+      await page.getByLabel('Search Notes').fill('featured');
+      await expect(page.getByText(featuredVideoNoteMessage)).toBeVisible();
+    });
   });
-
-  // Test for managing notes (pin, edit, delete)
-  test.skip('should manage notes (pin, edit, delete)', async ({ page }) => {
-    // Confirm that users can pin, edit, and delete notes effectively
-  });
-
-  // Test for accessing daily fire notes
-  // TODO: Remove flakiness as part of GD3-520
-  test.skip('should access daily fire notes easily', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForURL('/');
-    // enter note
-    await page.getByRole('tab', { name: 'Notes' }).first().click();
-    await page.locator('[contenteditable]').fill('This is a daily fire note.');
-    await wait(3000);
-
-    // retry note visibility to account for opensearch latency
-    await retryNoteVisibility(
-      page,
-      '/notes',
-      'This is a daily fire note.',
-      2000,
-      10
-    );
-
-    await page.getByTestId('notes-filter-by-daily-fire-button').click();
-    await wait(2000);
-    await expect(page.getByText('This is a daily fire note.')).toBeVisible();
-  });
-
-  // Test for accessing pinned notes
-  test.skip('should access pinned notes easily', async ({ page }) => {
-    // Check that pinned notes are easily accessible and can be managed (pinned/unpinned) directly from a dedicated section
-  });
-
-  // Test for auto-saving notes
-  test.skip('should auto-save notes after a period of inactivity', async ({
-    page
-  }) => {
-    // Verify that notes are auto-saved after a period of inactivity
-  });
-});
+}); 

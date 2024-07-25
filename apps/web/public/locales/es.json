@@ -677,13 +677,18 @@
       "update": "Error al actualizar la nota. ¡Vuelve a intentarlo más tarde!"
     },
     "events": "Eventos",
+    "meta": {
+      "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
+      "title": "Notas | Desarrollo personal de GrowthDay"
+    },
     "featured": "Vídeos destacados",
     "no-notes": "En este momento no tienes notas.",
     "no-results": "No hay resultados de búsqueda para <0>\"{query}\"</0>",
     "pinned": "Inmovilizado",
     "replay": "Reproducción",
     "search-label": "Notas de búsqueda",
-    "title": "Notas"
+    "title": "Notas",
+    "featured-video": "Vídeo destacado"
   },
   "password-element": {
     "aria": {

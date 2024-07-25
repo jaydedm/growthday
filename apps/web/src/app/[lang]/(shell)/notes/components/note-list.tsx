@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import { useTheme } from '@mui/material/styles';
@@ -11,10 +11,9 @@ import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
-import { EntityType } from '@/__generated__/API';
 import { NoteListItem } from './note-list-item';
 import { NoteListItemMobile } from './note-list-item-mobile';
-import { useListNotes } from '../api/list';
+import { useSearchNotes } from '../api/list';
 import { NoteItem } from '../types';
 import noteLogo from './note-logo.svg';
 import noSearchResults from './no-search-results.svg';
@@ -27,43 +26,59 @@ export default function NoteList() {
   const query = searchStore.use.query();
   const theme = useTheme();
   const isMediumOrLargerScreen = useMediaQuery(theme.breakpoints.up('md'));
-  const filter = noteStore.use.filter();
   const pinned = noteStore.use.pinned();
+  const filter = noteStore.use.filter();
   const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
 
   const {
-    data: notesData,
+    data: searchNotesData,
     isLoading,
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage
-  } = useListNotes({
-    query,
-    entityType: (filter as EntityType) || undefined
-  });
+  } = useSearchNotes();
 
-  const notes = (notesData ?? []).filter((note) =>
-    pinned ? note.pinned === true : true
+  const notes = (searchNotesData ?? [])
+    .filter((note) => {
+      const hasContent = note.content.length > 0;
+      const matchesPinnedFilter = pinned ? note.pinned === true : true;
+      return hasContent && matchesPinnedFilter;
+    }
   );
 
-  const noteListItems = notes.map((note: NoteItem, idx: number) => {
-    return note.content.length > 0 ? (
+  useEffect(() => {
+    console.log('notes: ', notes)
+  }, [notes])
+
+  const noteListItems = notes
+    .map((note: NoteItem, idx: number) => (
       <>
-        <NoteListItem
-          onClick={() => {
-            setSelectedNote(note);
-          }}
-          key={note.id}
-          note={note}
-          selected={note.id === selectedNote?.id}
-        />
+        {isMediumOrLargerScreen ? (
+          <NoteListItem
+            key={note.id || `note-${idx}`}
+            onClick={() => {
+              setSelectedNote(note);
+            }}
+            note={note}
+            selected={note.id === selectedNote?.id}
+          />
+        ) : (
+          <NoteListItemMobile
+            key={note.id || `note-${idx}`}
+            onClick={() => {
+              setSelectedNote(note);
+            }}
+            note={note}
+            selected={note.id === selectedNote?.id}
+          />
+        )}
         {idx < notes.length && <Divider />}
       </>
-    ) : null;
-  });
+    ));
 
   return (
     <Box sx={{ p: 3 }}>
+      {filter}
       {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
 
       <Paper sx={{ mt: 2 }}>

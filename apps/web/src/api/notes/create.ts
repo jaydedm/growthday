@@ -1,19 +1,20 @@
 import { useMutation, QueryKey, useQueryClient } from '@tanstack/react-query';
 import { v4 } from 'uuid';
 import { produce } from 'immer';
-import set from 'lodash-es/set';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { listNotesByEntityQueryKey } from './query-options';
 import { CreateNoteInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { NoteItem } from './types';
+import { useSearchNotesQueryKey } from '@/app/[lang]/(shell)/notes/api/list';
+import { NotesInfiniteData } from '@/app/[lang]/(shell)/notes/types';
 
 export function useCreateNote(queryKey: QueryKey) {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-
+  const listAllQueryKey = ['ListAllNotes'];
+  const searchNotesQueryKey = useSearchNotesQueryKey();
   return useMutation({
     mutationFn: async (variables: CreateNoteInput) => {
       const response = await graphqlClient.models.Note.create({
@@ -35,6 +36,7 @@ export function useCreateNote(queryKey: QueryKey) {
         ...input,
         id: v4()
       } as NoteItem;
+      // update list cache
       previousNotes.forEach(([queryKey, previousNoteData]) => {
         if (previousNoteData) {
           queryClient.setQueryData(queryKey, () => {
@@ -44,7 +46,26 @@ export function useCreateNote(queryKey: QueryKey) {
           });
         }
       });
-      return { previousNotes };
+
+      // update the search notes cache
+      const previousSearchNotes = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey: listAllQueryKey
+      });
+      
+      previousSearchNotes.forEach(([queryKey, noteData]) => {
+        if (noteData) {
+          queryClient.setQueryData<NotesInfiniteData>(queryKey, () =>
+            produce(noteData, (draft) => {
+              draft?.pages.forEach((page) => {
+                if (page.notes) {
+                  page.notes = [...page.notes, input as NoteItem]
+                }
+              });
+            })
+          );
+        }
+      });
+      return { previousNotes, previousSearchNotes };
     },
     onError: (error, newNote, context) => {
       console.error('Error creating note: ', error, newNote);
@@ -56,6 +77,11 @@ export function useCreateNote(queryKey: QueryKey) {
         })
       );
       context?.previousNotes.forEach(([queryKey, noteData]) => {
+        if (noteData) {
+          queryClient.setQueryData(queryKey, noteData);
+        }
+      });
+      context?.previousSearchNotes.forEach(([queryKey, noteData]) => {
         if (noteData) {
           queryClient.setQueryData(queryKey, noteData);
         }

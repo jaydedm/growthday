@@ -41,6 +41,7 @@ export function useCreateNote() {
   const graphqlClient = useGraphqlClient();
   const queryKey = listNotesQueryKey().slice(0, -1) as QueryKey;
   const { i18n } = useLingui();
+  const listAllQueryKey = ['ListAllNotes'];
 
   return useMutation({
     async mutationFn(
@@ -61,7 +62,21 @@ export function useCreateNote() {
         id: v4()
       } as NoteItem;
       addNoteToQueryData(queryClient, previousNotes, newNote);
-      return { previousNotes };
+
+      // update the list all cache
+      const previousListAllNotes = queryClient.getQueriesData<NoteItem[]>({
+        queryKey: listAllQueryKey
+      });
+      previousListAllNotes.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return produce(previousData ?? {}, (draft) => {
+              draft.push(newNote);
+            });
+          });
+        }
+      });
+      return { previousNotes, previousListAllNotes };
     },
     onError: (error, newNote, context) => {
       console.error('Error creating note: ', error, newNote);
@@ -77,14 +92,19 @@ export function useCreateNote() {
           queryClient.setQueryData(queryKey, noteData);
         }
       });
+      context?.previousListAllNotes.forEach(([queryKey, noteData]) => {
+        if (noteData) {
+          queryClient.setQueryData(queryKey, noteData);
+        }
+      });
     },
     onSuccess: (newNote, _, context) => {
       if (!newNote) return;
-      addNoteToQueryData(
-        queryClient,
-        context.previousNotes,
-        newNote as NoteItem
-      );
+      // addNoteToQueryData(
+      //   queryClient,
+      //   context.previousNotes,
+      //   newNote as NoteItem
+      // );
       queryClient.invalidateQueries({
         queryKey,
         refetchType: 'none'

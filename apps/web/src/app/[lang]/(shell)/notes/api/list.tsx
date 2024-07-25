@@ -8,13 +8,27 @@ import {
 } from './query-options';
 
 import { authStore } from '@/stores/auth-store';
+import { searchStore } from '@/stores/search-store';
+import { noteStore } from '@/stores/note-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-export function useListNotes(filterInput: ListNotesFilterInput = {}) {
+
+export function useSearchNotesQueryKey() {
+  const query = searchStore.use.query();
+  const entityType = noteStore.use.filter();
+  const queryVariables = { query, entityType };
+  const queryKey = listNotesQueryKey(queryVariables);
+  return queryKey;
+}
+
+export function useSearchNotes() {
+  const query = searchStore.use.query();
+  const entityType = noteStore.use.filter();
+  const queryVariables = { query, entityType };
   const isSignedIn = authStore.useTracked.isSignedIn();
-  const queryKey = listNotesQueryKey(filterInput);
-  const listOptions = listNotesVariables(filterInput);
+  const queryKey = useSearchNotesQueryKey();
+  const listOptions = listNotesVariables(queryVariables);
 
   const graphqlClient = useGraphqlClient();
 
@@ -24,7 +38,7 @@ export function useListNotes(filterInput: ListNotesFilterInput = {}) {
     queryFn: async ({ pageParam = 0 }) => {
       const { data: notes, errors } = await graphqlClient.queries.searchNotes({
         ...listOptions,
-        entityType: filterInput.entityType as any, // TODO: Fix Type Error: Type 'EntityType | undefined' is not assignable to type 'Nullable<string>[] | null | undefined'
+        entityType: entityType as any,
         from: pageParam
       });
 

@@ -42,8 +42,9 @@ const updateNoteInQueryData = (
 export function useUpdateNote() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = listNotesQueryKey().slice(0, -1) as QueryKey;
+  const listQueryKey = listNotesQueryKey().slice(0, -1) as QueryKey;
   const { i18n } = useLingui();
+  const listAllQueryKey = ['ListAllNotes'];
 
   return useMutation({
     async mutationFn(
@@ -57,10 +58,28 @@ export function useUpdateNote() {
     },
     onMutate: (input) => {
       const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({
-        queryKey
+        queryKey: listQueryKey
       });
       updateNoteInQueryData(queryClient, previousNotes, input as NoteItem);
-      return { previousNotes };
+      // update the list all cache
+      const previousListAllNotes = queryClient.getQueriesData<NoteItem[]>({
+        queryKey: listAllQueryKey
+      });
+      previousListAllNotes.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          return produce(
+            previousData as NoteItem[],
+            (draft) => {
+              draft.forEach((note) => {
+                if (note && input && note.id === input.id) {
+                  assign(note, input);
+                }
+              })
+            }
+          )
+        }
+      });
+      return { previousNotes, previousListAllNotes };
     },
     onError: (error, updatedNote, context) => {
       console.error('Error updating journal: ', error, updatedNote);
@@ -76,18 +95,11 @@ export function useUpdateNote() {
           queryClient.setQueryData(queryKey, noteData);
         }
       });
-    },
-    onSuccess: (updatedNote, _, context) => {
-      if (!updatedNote) return;
-      updateNoteInQueryData(
-        queryClient,
-        context.previousNotes,
-        updatedNote as NoteItem
-      );
-      queryClient.invalidateQueries({
-        queryKey,
-        refetchType: 'none'
+      context?.previousListAllNotes.forEach(([queryKey, noteData]) => {
+        if (noteData) {
+          queryClient.setQueryData(queryKey, noteData);
+        }
       });
-    }
+    },
   });
 }

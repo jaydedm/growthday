@@ -677,13 +677,18 @@
       "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
     },
     "events": "Évènements",
+    "meta": {
+      "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel ! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie !",
+      "title": "Remarques | Développement personnel de GrowthDay"
+    },
     "featured": "Vidéos en vedette",
     "no-notes": "Vous n'avez aucune note pour le moment.",
     "no-results": "Aucun résultat de recherche pour <0>\"{query}\"</0>",
     "pinned": "Épinglé",
     "replay": "Rediffusion",
     "search-label": "Notes de recherche",
-    "title": "Remarques"
+    "title": "Remarques",
+    "featured-video": "Vidéo en vedette"
   },
   "password-element": {
     "aria": {

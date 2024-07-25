@@ -677,7 +677,12 @@
       "update": "Error updating note. Please try again later!"
     },
     "events": "Events",
+    "meta": {
+      "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
+      "title": "Notes | GrowthDay Personal Development"
+    },
     "featured": "Featured Videos",
+    "featured-video": "Featured Video",
     "no-notes": "You currently have no notes.",
     "no-results": "No search results for <0>\"{query}\"</0>",
     "pinned": "Pinned",
