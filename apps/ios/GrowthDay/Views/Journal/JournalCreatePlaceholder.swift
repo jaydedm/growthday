@@ -2,12 +2,12 @@ import SwiftUI
 import Amplify
 
 struct JournalCreatePlaceholder: View {
-    var journalTypes: [any FilterItem] = JournalType.allCases
-    @State var selectedItem: any FilterItem = JournalType.custom
+    @State var journalTypes: [any Filterable] = JournalType.allCases
+    @State var selectedItem: any Filterable = JournalType.custom
     
     var body: some View {
         VStack(alignment: .leading) {
-            FilterBar(selectedItem: $selectedItem, filterItems: journalTypes)
+            FilterBar(selectedItem: $selectedItem, filterItems: $journalTypes)
                 .allowsHitTesting(false)
             
             ZStack(alignment: .topLeading) {

@@ -1,8 +1,6 @@
 import SwiftUI
 
 struct NotificationsScreen: View {
-    @Environment(HomeNavigation.self) var homeNavigation
-    
     var body: some View {
         VStack {        
             Text("Notification Center")
@@ -12,5 +10,5 @@ struct NotificationsScreen: View {
 }
 
 #Preview {
-    NotificationsScreen().environment(HomeNavigation())
+    NotificationsScreen()
 }

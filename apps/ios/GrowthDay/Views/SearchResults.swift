@@ -4,7 +4,6 @@ struct SearchResults: View {
     @State var formModel: SearchModel
     @State var searchResults: [any Searchable] = []
     @State var searchStatus: SearchStatus = .noQuery
-    @Environment(HomeNavigation.self) private var homeNavigation
     
     func handleSearchCardTap(item: any Searchable, index: Int) {
         Analytics.track(
@@ -30,7 +29,7 @@ struct SearchResults: View {
             case .success:
                 LazyVStack(alignment: .leading) {
                     ForEach(Array(searchResults.enumerated()), id: \.element.slugId) { index, item in
-                        SearchCard(item: item, homeNavigation: homeNavigation)
+                        SearchCard(item: item)
                             .onTapGesture(perform: { handleSearchCardTap(item: item, index: index) })
                             .onAppear {
                                 if index == searchResults.count - 2 {

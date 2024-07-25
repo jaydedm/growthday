@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct SearchForm: View {
+    @Environment(\.dismiss) private var dismiss
     @State var formModel: SearchModel
     @State var showClearTextFieldButton = false
-    @Environment(HomeNavigation.self) private var homeNavigation
     @FocusState var fieldIsFocused: Bool
 
     func handleInput(input: String) {
@@ -43,11 +43,11 @@ struct SearchForm: View {
             )
             .padding(.trailing, 6)
             
-            Button("Cancel", action: homeNavigation.goBack)
+            Button("Cancel", action: { dismiss() })
         }
     }
 }
 
 #Preview {
-    SearchForm(formModel: SearchModel()).environment(HomeNavigation())
+    SearchForm(formModel: SearchModel())
 }

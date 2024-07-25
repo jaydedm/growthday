@@ -28,7 +28,6 @@ struct TabBar: View {
                                 .frame(maxWidth: .infinity)
                                 .onTapGesture {
                                     withAnimation(.snappy) {
-                                        tabBarItem.action()
                                         selectedTab = tabBarItem
                                     }
                                 }
@@ -64,7 +63,6 @@ struct TabBar: View {
 
 struct TabBarItem: Hashable {
     var text: String
-    var action: () -> Void?
     
     static func == (lhs: TabBarItem, rhs: TabBarItem) -> Bool {
         lhs.text == rhs.text

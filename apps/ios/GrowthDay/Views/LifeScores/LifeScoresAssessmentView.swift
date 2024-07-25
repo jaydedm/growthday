@@ -3,7 +3,16 @@ import SwiftUI
 struct LifeScoresAssessmentView: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var isAssessmentVisible: Bool
-    @State var selectedTab: AssessmentPrompts = .clarity
+    @State var selectedTab: AssessmentPrompt = .clarity
+    let isAssessmentDaily: Bool
+    var assessmentPrompts: [AssessmentPrompt] {
+        if isAssessmentDaily {
+            AssessmentPrompt.dailyPrompts
+        } else {
+            AssessmentPrompt.wholeLifePrompts
+        }
+    }
+    
     
     var body: some View {
         VStack {
@@ -21,8 +30,8 @@ struct LifeScoresAssessmentView: View {
             .padding([.leading, .trailing], 20)
             Spacer()
             TabView(selection: $selectedTab) {
-                ForEach(AssessmentPrompts.allCases, id: \.self) { prompt in
-                    AssessmentPromptView(prompt: prompt.content)
+                ForEach(assessmentPrompts, id: \.self) {
+                    AssessmentPromptView(prompt: $0)
                 }
             }.onAppear {
                 UIPageControl.appearance().currentPageIndicatorTintColor = .orange
@@ -46,11 +55,13 @@ struct AssessmentPromptView: View {
     
     var body: some View {
         VStack(alignment: .center) {
-            prompt.icon
-                .frame(width: 32, height: 32)
-                .padding(.bottom, 20)
+            if let iconName = prompt.iconName {
+                Image(systemName: iconName)
+                    .frame(width: 32, height: 32)
+                    .padding(.bottom, 20)
+            }
             
-            Text(prompt.title)
+            Text(prompt.text)
                 .typography(.heading3)
                 .padding(.bottom, 8)
             
@@ -62,11 +73,11 @@ struct AssessmentPromptView: View {
                 .padding(.bottom, 28)
             
             LazyVGrid(columns: columns, spacing: 18) {
-                ForEach(1...prompt.responseRange, id: \.self) { index in
+                ForEach(1...prompt.maxValue, id: \.self) { value in
                     ZStack {
                         Circle()
                             .stroke(Color.black.opacity(0.12), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                        Text("\(index)")
+                        Text("\(value)")
                     }.frame(width: 44, height: 44)
                 }
             }.padding(.bottom, 32)

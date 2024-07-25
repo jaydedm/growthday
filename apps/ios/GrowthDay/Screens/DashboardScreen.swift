@@ -2,8 +2,9 @@ import SwiftUI
 
 struct DashboardScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
-    @Environment(HomeNavigation.self) private var homeNavigation
     @State var dashboardScreenModel = DashboardScreenModel()
+    @State private var isShowingSearch = false
+    @State private var isShowingBrendonAI = false
     
     var body: some View {
         ScrollView {
@@ -23,7 +24,7 @@ struct DashboardScreen: View {
             
             Spacer(minLength: 24)
             
-            NavigationLink(destination: { LifeScoresScreen() }) {
+            NavigationLink(destination: LifeScoresScreen()) {
                 DashboardCard {
                     HStack() {
                         VStack() {
@@ -40,11 +41,11 @@ struct DashboardScreen: View {
         }
         .padding([.leading, .trailing], 24)
         .background(.neutral50)
-        .toolbar { Toolbars.dashboardToolbar(homeNavigation) }
+        .toolbar { Toolbars.dashboardToolbar(isShowingSearch: $isShowingSearch, isShowingBrendonAI: $isShowingBrendonAI) }
     }
 }
 
 #Preview {
-    DashboardScreen().environment(AuthSessionModel()).environment(HomeNavigation())
+    DashboardScreen().environment(AuthSessionModel())
 }
 

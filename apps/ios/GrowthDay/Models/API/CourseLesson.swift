@@ -69,7 +69,7 @@ class CourseLesson: Searchable, Playable {
             var nextAVPlayerItems: [AVPlayerItem?] = []
 
             for lesson in nextLessons {
-                if let lessonAVPlayerItem = await CourseLesson(from: lesson).asAVPlayerItem() {
+                if let lessonAVPlayerItem = CourseLesson(from: lesson).asAVPlayerItem() {
                     nextAVPlayerItems.append(lessonAVPlayerItem)
                 }
             }

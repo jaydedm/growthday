@@ -148,7 +148,7 @@ extension Journal {
 
 let journalShareUrl = "https://app.growthday.com/journal"
 
-extension JournalType: CaseIterable, FilterItem {
+extension JournalType: CaseIterable, Filterable {
 
     public static var allCases: [JournalType] {
         return [

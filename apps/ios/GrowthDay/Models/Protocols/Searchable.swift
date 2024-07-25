@@ -31,6 +31,4 @@ extension Searchable {
 
 struct SearchContext {
     var player: MediaPlayerModel?
-    var homeNavigation: HomeNavigation?
-    var learnNavigation: LearnNavigation?
 }

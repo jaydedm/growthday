@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct SearchScreen: View {
-    @Environment(HomeNavigation.self) private var homeNavigation
     @State var searchModel = SearchModel()
     
     var body: some View {
@@ -15,5 +14,5 @@ struct SearchScreen: View {
 }
 
 #Preview {
-    SearchScreen().environment(HomeNavigation())
+    SearchScreen()
 }

@@ -12,10 +12,10 @@ struct JournalCreate: View {
     var body: some View {
 
         VStack(alignment: .leading) {
-            FilterBar(selectedItem: Binding<any FilterItem>(
-                get: { model.selectedJournalType as any FilterItem },
+            FilterBar(selectedItem: Binding<any Filterable>(
+                get: { model.selectedJournalType as any Filterable },
                 set: { model.handleJournalTypeChange($0 as! JournalType) }
-            ), filterItems: model.journalTypes)
+            ), filterItems: $model.journalTypes)
 
             if model.selectedJournalType != .custom{
                 HStack{

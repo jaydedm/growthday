@@ -5,7 +5,7 @@ import SwiftUI
 @Observable
 class CreateJournalModel {
     var selectedJournalType: JournalType = .custom
-    var journalTypes: [any FilterItem] = JournalType.allCases
+    var journalTypes: [any Filterable] = JournalType.allCases
 
     var responses: [String] = []
     var questions: [String] = []

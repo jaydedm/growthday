@@ -1227,6 +1227,7 @@
       }
     },
     "Daily History" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1305,6 +1306,9 @@
           }
         }
       }
+    },
+    "Date" : {
+
     },
     "Default" : {
       "comment" : "Paragraph"
@@ -2265,6 +2269,9 @@
           }
         }
       }
+    },
+    "Lifescore" : {
+
     },
     "Like" : {
       "localizations" : {
@@ -3736,6 +3743,9 @@
           }
         }
       }
+    },
+    "Time Period" : {
+
     },
     "Underline" : {
       "comment" : "Button to toggle underline formatting."

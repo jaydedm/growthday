@@ -2,11 +2,11 @@ import Foundation
 import SwiftUI
 
 struct LifeScoresScreen: View {
-    @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits", action: {})
+    @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
     @Environment(\.dismiss) private var dismiss: DismissAction
     let tabBarItems = [
-        TabBarItem(text: "Daily Habits", action: {}),
-        TabBarItem(text: "Whole Life", action: {})
+        TabBarItem(text: "Daily Habits"),
+        TabBarItem(text: "Whole Life")
     ]
     
     var body: some View {
@@ -30,8 +30,10 @@ struct LifeScoresScreen: View {
     }
 }
 
-struct LearnScreenPreview: PreviewProvider {
+struct LifeScoresScreenPreview: PreviewProvider {
     static var previews: some View {
-        LifeScoresScreen()
+        NavigationStack {
+            LifeScoresScreen()            
+        }
     }
 }

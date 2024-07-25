@@ -2,11 +2,11 @@ import SwiftUI
 import WebKit
 
 struct BrendonAIWebView: View {
-    @Environment(HomeNavigation.self) private var homeNavigation
+    @Environment(\.dismiss) private var dismiss
     
     var body: some View {
         HStack {
-            Button(action: homeNavigation.goBack) {
+            Button(action: { dismiss() }) {
                 SwiftUI.Image(systemName: "chevron.left")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
@@ -77,5 +77,5 @@ struct CustomWebView: UIViewRepresentable {
     }
 }
 #Preview {
-    BrendonAIWebView().environment(HomeNavigation())
+    BrendonAIWebView()
 }

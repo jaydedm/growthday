@@ -22,7 +22,7 @@ struct WholeLifesScoreView: View {
             .padding([.leading, .trailing], 16)
             .padding(.bottom, 12)
         }.fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
-            LifeScoresAssessmentView(isAssessmentVisible: $isTakingLifeScoreAssessment).padding([.leading, .trailing], 48)
+            LifeScoresAssessmentView(isAssessmentVisible: $isTakingLifeScoreAssessment, isAssessmentDaily: false).padding([.leading, .trailing], 48)
         }
     }
 }

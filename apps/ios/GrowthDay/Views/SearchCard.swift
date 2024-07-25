@@ -3,13 +3,11 @@ import AVKit
 
 struct SearchCard: View {
     var item: any Searchable
-    var homeNavigation: HomeNavigation?
     @Environment(MediaPlayerModel.self) private var player
 
     func handlePress() async {
         let context = SearchContext(
-            player: player,
-            homeNavigation: homeNavigation
+            player: player
         )
         
         await item.action(context: context)
