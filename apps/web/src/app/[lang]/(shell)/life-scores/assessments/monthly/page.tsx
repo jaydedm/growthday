@@ -13,9 +13,7 @@ export default function MonthlyAssessmentPage() {
       habits={monthlyHabits}
       ScoreName={MonthlyScoreName}
       HeaderTitle={
-        <Trans id="life-scores.assessments.monthly.title">
-          Monthly Whole Life
-        </Trans>
+        <Trans id="life-scores.assessments.monthly.title">Whole Life</Trans>
       }
       AssessmentBottomSection={
         <MonthlyAssessmentBottomSection lifescoreType="monthly" />

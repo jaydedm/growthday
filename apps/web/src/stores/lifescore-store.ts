@@ -30,6 +30,11 @@ export const lifescoresStore = createStore('lifescores')<LifescoresStore>({
     set.assessmentStep(1);
     set.scores({});
   },
+  resetFilters: () => {
+    set.lifescoreTypeHistoryFilter(undefined);
+    set.lifescoreMetricHistoryFilter('all');
+    set.dayRangeHistoryFilter(7);
+  },
   updateLifescoreTypeHistoryFilter: (lifescoreType: LifescoreType) => {
     set.lifescoreMetricHistoryFilter('all');
     set.dayRangeHistoryFilter(7);

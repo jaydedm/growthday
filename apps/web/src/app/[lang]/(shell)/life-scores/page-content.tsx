@@ -5,11 +5,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { LifescoreCard } from './components/lifescore-card';
 import { pageContainerStyles, pageTitleStyles } from './styles';
-import {
-  useDailyScoreData,
-  useLifescoreHistory,
-  useMonthlyScoreData
-} from './api/read';
+import { useLifescoreHistory } from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { useLingui } from '@lingui/react';
@@ -19,19 +15,19 @@ export function LifeScoresPageContent() {
 
   const daysWorthOfDailyLifescoresToRetrieve = 30;
 
-  const { data: dailyScoreData, isLoading: dailyScoreIsLoading } =
-    useDailyScoreData();
-
   const { data: dailyLifescores, isLoading: dailyLifescoresIsLoading } =
     useLifescoreHistory('daily', daysWorthOfDailyLifescoresToRetrieve);
 
-  const { data: monthlyScoreData, isLoading: monthlyScoreIsLoading } =
-    useMonthlyScoreData();
+  const mostRecentDailyLifescore =
+    dailyLifescores?.[dailyLifescores?.length - 1];
 
   const daysWorthOfWholeLifeLifescoresToRetrieve = 30 * 6;
 
   const { data: wholeLifeLifescores, isLoading: wholeLifeLifescoresIsLoading } =
     useLifescoreHistory('monthly', daysWorthOfWholeLifeLifescoresToRetrieve);
+
+  const mostRecentWholeLifeLifescore =
+    wholeLifeLifescores?.[wholeLifeLifescores?.length - 1];
 
   return (
     <Box sx={pageContainerStyles}>
@@ -66,9 +62,11 @@ export function LifeScoresPageContent() {
           Header={lifescoreTypeLabels.daily}
           PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
           assessmentPageLink="/life-scores/assessments/daily"
-          loading={dailyScoreIsLoading || dailyLifescoresIsLoading}
-          scorePercentage={dailyScoreData?.averageScore! || 0}
-          scoreAmount={dailyScoreData?.scoreAmount!}
+          loading={dailyLifescoresIsLoading}
+          mostRecentLifescoreAveragePercentage={
+            mostRecentDailyLifescore?.averageScorePercentage || 0
+          }
+          scoreAmount={dailyLifescores?.length || 0}
         />
 
         <LifescoreCard
@@ -79,9 +77,11 @@ export function LifeScoresPageContent() {
             <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
           }
           assessmentPageLink="/life-scores/assessments/monthly"
-          loading={monthlyScoreIsLoading || wholeLifeLifescoresIsLoading}
-          scorePercentage={monthlyScoreData?.averageScore! || 0}
-          scoreAmount={monthlyScoreData?.scoreAmount!}
+          loading={wholeLifeLifescoresIsLoading}
+          mostRecentLifescoreAveragePercentage={
+            mostRecentWholeLifeLifescore?.averageScorePercentage || 0
+          }
+          scoreAmount={wholeLifeLifescores?.length || 0}
         />
       </Box>
     </Box>

@@ -17,7 +17,7 @@ import { Trans } from '@lingui/macro';
 import { useLifescoreType } from './useLifescoreType';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import dayjs from 'dayjs';
-import { useRef, useState } from 'react';
+import { MouseEvent, useCallback, useRef, useState } from 'react';
 import { CreateJournal } from '../../../journal/components/create-journal';
 import { useDeleteLifescore } from '../../api/delete';
 import { useLingui } from '@lingui/react';
@@ -27,6 +27,8 @@ import {
   LifescoreMetricBarChartLegend
 } from './ScoreMetricBarChart';
 import { useResizeObserver } from 'usehooks-ts';
+import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
+import { DeleteLifescoreDialog } from '../components/delete-lifescore-dialog';
 
 type ScoreActivityCardProps = {
   lifescore: Lifescore;
@@ -40,6 +42,10 @@ export function ScoreActivityCard({
   const [showJournalEditor, setShowJournalEditor] = useState(false);
   const [deletingLifescore, setDeletingLifescore] = useState(false);
 
+  const deleteLifescoreDialogState = usePopupState({
+    variant: 'dialog'
+  });
+
   const barChartParentRef = useRef(null);
   const { width: barChartWidth, height: barChartHeight } = useResizeObserver({
     ref: barChartParentRef
@@ -52,7 +58,7 @@ export function ScoreActivityCard({
   const formatDate = (dateString: string) =>
     dayjs(dateString).format('MMM D, YYYY [at] h:mm A');
 
-  const handleDeleteLifescore = (id: string) => {
+  const handleLifescoreDeleteClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (window.analytics) {
       window.analytics.track('Click', {
         element_id: 'lifescore-delete-button',
@@ -61,26 +67,21 @@ export function ScoreActivityCard({
       });
     }
 
-    if (
-      window.confirm(
-        i18n.t({
-          id: 'life-scores.delete',
-          message: 'Are you sure you want to delete this lifescore?'
-        })
-      )
-    ) {
-      if (window.analytics) {
-        window.analytics.track('Click', {
-          element_id: 'lifescore-delete-button',
-          type: 'BUTTON',
-          description: 'Delete button clicked (post-confirmation)'
-        });
-      }
-
-      setDeletingLifescore(true);
-      deleteLifescore({ id });
-    }
+    deleteLifescoreDialogState.open(event);
   };
+
+  const handleDeleteLifescore = useCallback(() => {
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        element_id: 'lifescore-delete-button',
+        type: 'BUTTON',
+        description: 'Delete button clicked (post-confirmation)'
+      });
+    }
+
+    setDeletingLifescore(true);
+    deleteLifescore({ id: lifescore.id });
+  }, [deleteLifescore, lifescore.id]);
 
   const toggleAccordion = (_: any, expanded: boolean) => {
     if (window.analytics) {
@@ -106,89 +107,103 @@ export function ScoreActivityCard({
     });
 
   return (
-    <Accordion
-      id="lifescore-activity-card"
-      onChange={toggleAccordion}
-      sx={{
-        borderRadius: '10px',
-        marginTop: '1rem',
-        '&::before': {
-          backgroundColor: 'none !important',
-          opacity: '0 !important'
-        }
-      }}
-    >
-      <AccordionSummary
-        expandIcon={<ExpandMoreIcon />}
-        aria-controls="panel1-content"
-        id="panel1-header"
+    <>
+      <DeleteLifescoreDialog
+        onDelete={handleDeleteLifescore}
+        {...bindDialog(deleteLifescoreDialogState)}
+      />
+
+      <Accordion
+        id="lifescore-activity-card"
+        onChange={toggleAccordion}
+        sx={{
+          borderRadius: '10px',
+          marginTop: '1rem',
+          '&::before': {
+            backgroundColor: 'none !important',
+            opacity: '0 !important'
+          }
+        }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <CircularProgressWithLabel value={lifescore.averageScorePercentage} />
-          <Box>
-            <Typography variant="body1" sx={{ color: 'text.disabled' }}>
-              {formatDate(lifescore.createdAt)}
-            </Typography>
-            <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 600 }}>
-              {lifescoreTypeLabels[lifescoreType]}
-            </Typography>
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          aria-controls="panel1-content"
+          id="panel1-header"
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <CircularProgressWithLabel
+              value={lifescore.averageScorePercentage}
+            />
+            <Box>
+              <Typography variant="body1" sx={{ color: 'text.disabled' }}>
+                {formatDate(lifescore.createdAt)}
+              </Typography>
+              <Typography
+                variant="h4"
+                sx={{ fontSize: '1rem', fontWeight: 600 }}
+              >
+                {lifescoreTypeLabels[lifescoreType]}
+              </Typography>
+            </Box>
           </Box>
-        </Box>
-      </AccordionSummary>
-      <AccordionDetails>
-        <Box
-          ref={barChartParentRef}
-          sx={{
-            width: '100%',
-            minHeight: '300px'
-          }}
-        >
-          <LifescoreMetricBarChart
-            lifescore={lifescore}
-            lifescoreMetrics={lifescoreMetrics}
-            width={barChartWidth ?? 0}
-            height={barChartHeight ?? 0}
-          />
-        </Box>
-
-        <LifescoreMetricBarChartLegend lifescore={lifescore} />
-
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            margin: '1rem 0'
-          }}
-        >
-          <Button
-            id="lifescore-activity-journal-button"
-            variant="outlined"
-            onClick={toggleJournalEditor}
+        </AccordionSummary>
+        <AccordionDetails>
+          <Box
+            ref={barChartParentRef}
+            sx={{
+              width: '100%',
+              minHeight: '300px'
+            }}
           >
-            <CreateIcon sx={{ marginRight: '0.5rem' }} />
-            <Typography variant="body1" sx={{ fontSize: '0.9rem' }}>
-              <Trans id="life-scores.write-journal">Write Journal Entry</Trans>
-            </Typography>
-          </Button>
+            <LifescoreMetricBarChart
+              lifescore={lifescore}
+              lifescoreMetrics={lifescoreMetrics}
+              width={barChartWidth ?? 0}
+              height={barChartHeight ?? 0}
+            />
+          </Box>
 
-          {deletingLifescore && <Loading />}
-          {!deletingLifescore && (
-            <IconButton
-              id="lifescore-delete-button"
-              onClick={() => handleDeleteLifescore(lifescore.id)}
+          <LifescoreMetricBarChartLegend lifescore={lifescore} />
+
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              margin: '1rem 0'
+            }}
+          >
+            <Button
+              id="lifescore-activity-journal-button"
+              variant="outlined"
+              onClick={toggleJournalEditor}
             >
-              <DeleteOutlineIcon />
-            </IconButton>
-          )}
-        </Box>
+              <CreateIcon sx={{ marginRight: '0.5rem' }} />
+              <Typography variant="body1" sx={{ fontSize: '0.9rem' }}>
+                <Trans id="life-scores.write-journal">
+                  Write Journal Entry
+                </Trans>
+              </Typography>
+            </Button>
 
-        {showJournalEditor && (
-          <CreateJournal
-            hideJournalPrompts={true}
-            paperContainerStyles={{ p: 0 }}
-          />
-        )}
-      </AccordionDetails>
-    </Accordion>
+            {deletingLifescore && <Loading />}
+            {!deletingLifescore && (
+              <IconButton
+                id="lifescore-delete-button"
+                onClick={handleLifescoreDeleteClick}
+              >
+                <DeleteOutlineIcon />
+              </IconButton>
+            )}
+          </Box>
+
+          {showJournalEditor && (
+            <CreateJournal
+              hideJournalPrompts={true}
+              paperContainerStyles={{ p: 0 }}
+            />
+          )}
+        </AccordionDetails>
+      </Accordion>
+    </>
   );
 }

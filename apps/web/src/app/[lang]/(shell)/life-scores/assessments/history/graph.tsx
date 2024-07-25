@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { Theme } from '@mui/material/styles';
 import { useLifescoreType } from './useLifescoreType';
+import { useLingui } from '@lingui/react';
 
 type ThemeStyles = (
   theme: Theme
@@ -34,6 +35,7 @@ export default function LifescoreHistoryGraph({
   HistoryGraphFooter
 }: HistoryGraphProps) {
   const theme = useTheme();
+  const { i18n } = useLingui();
 
   const lifescoreType = useLifescoreType();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
@@ -89,6 +91,20 @@ export default function LifescoreHistoryGraph({
       >
         {!!HistoryGraphHeader && <>{HistoryGraphHeader}</>}
         <LineChart
+          slotProps={{
+            loadingOverlay: {
+              message: i18n.t({
+                id: 'life-scores.history.loadingOverlayMessage',
+                message: 'Loading data...'
+              })
+            },
+            noDataOverlay: {
+              message: i18n.t({
+                id: 'life-scores.history.noDataOverlayMessage',
+                message: 'No data to display'
+              })
+            }
+          }}
           dataset={lifescoresFailedToLoad ? [] : lifescoreXYCoordinates}
           loading={lifescoresIsLoading}
           yAxis={[{ min: 0, max: 100 }]}

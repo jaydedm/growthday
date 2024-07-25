@@ -520,6 +520,7 @@
     "assessments": {
       "average-improvement": "Tus puntuaciones han mejorado {0} desde la última vez.",
       "average-score": "PUNTUACIÓN MEDIA",
+      "average-unimprovement": "Sus puntuaciones han disminuido {0} desde la última vez.",
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Hábitos diarios"
@@ -564,7 +565,7 @@
           "partner-and-love": "Siento una conexión constantemente profunda, confiada, apreciativa, conmovedora y amorosa con mi pareja. Soy paciente, respetuoso y atento a las necesidades de mi pareja. (Si estoy soltero) vivo cada día a través de mi corazón y demuestro compasión y amor por los demás.",
           "spirit": "Me siento conectada con el momento presente y vitalmente viva en mi espíritu. Soy congruente con mis creencias y comportamientos y mantengo mi fe y mis valores a la vanguardia de mis decisiones y acciones diarias."
         },
-        "title": "Toda la vida mensual"
+        "title": "Toda la vida"
       },
       "prompts": {
         "clarity": "Sabía mi «por qué» y hoy viví intencionalmente.",
@@ -619,7 +620,15 @@
       "title": "Hábitos diarios"
     },
     "delete": "¿Estás seguro de que deseas eliminar este lifescore?",
+    "delete-dialog": {
+      "cancelText": "Cancelar",
+      "confirmText": "Sí, eliminar entrada",
+      "content": "¿Estás seguro de que quieres eliminar esta entrada de Lifescore? Esto no se puede deshacer.",
+      "title": "¿Eliminar una entrada de Lifescore?"
+    },
     "history": {
+      "loadingOverlayMessage": "Cargando datos...",
+      "noDataOverlayMessage": "No hay datos que mostrar",
       "tooltip": {
         "current-score": "Actual: {0}%",
         "percent-change": "Cambio porcentual: {0}%",
@@ -677,18 +686,18 @@
       "update": "Error al actualizar la nota. ¡Vuelve a intentarlo más tarde!"
     },
     "events": "Eventos",
+    "featured": "Vídeos destacados",
+    "featured-video": "Vídeo destacado",
     "meta": {
       "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
       "title": "Notas | Desarrollo personal de GrowthDay"
     },
-    "featured": "Vídeos destacados",
     "no-notes": "En este momento no tienes notas.",
     "no-results": "No hay resultados de búsqueda para <0>\"{query}\"</0>",
     "pinned": "Inmovilizado",
     "replay": "Reproducción",
     "search-label": "Notas de búsqueda",
-    "title": "Notas",
-    "featured-video": "Vídeo destacado"
+    "title": "Notas"
   },
   "password-element": {
     "aria": {

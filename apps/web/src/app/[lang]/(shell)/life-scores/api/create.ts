@@ -8,11 +8,7 @@ import {
 } from '../assessments/constants/score-names';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useRouter } from 'next/navigation';
-import {
-  dailyLifescoreQueryKey,
-  lifescoreHistoryQueryKeyPrefix,
-  monthlyLifescoresQueryKey
-} from './read';
+import { lifescoreHistoryQueryKeyPrefix } from './read';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
 import {
@@ -74,14 +70,9 @@ export const useCreateDailyLifescoreMutation = () => {
         createdAt: new Date().toISOString()
       });
 
-      await Promise.allSettled([
-        queryClient.removeQueries({
-          queryKey: dailyLifescoreQueryKey
-        }),
-        queryClient.removeQueries({
-          queryKey: [lifescoreHistoryQueryKeyPrefix]
-        })
-      ]);
+      await queryClient.removeQueries({
+        queryKey: [lifescoreHistoryQueryKeyPrefix]
+      });
     },
     onError,
     onSuccess: () => {
@@ -139,14 +130,9 @@ export const useCreateMonthlyLifescoreMutation = () => {
         learningScore: scores[MonthlyScoreName.learning]
       });
 
-      await Promise.allSettled([
-        queryClient.removeQueries({
-          queryKey: monthlyLifescoresQueryKey
-        }),
-        queryClient.removeQueries({
-          queryKey: [lifescoreHistoryQueryKeyPrefix]
-        })
-      ]);
+      await queryClient.removeQueries({
+        queryKey: [lifescoreHistoryQueryKeyPrefix]
+      });
     },
     onError,
     onSuccess: () => {

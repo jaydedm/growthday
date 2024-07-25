@@ -37,7 +37,7 @@ export function LifescoreMetricBarChart({
 
   const data = useMemo(
     () =>
-      lifescoreMetrics.map(([metricKey, metricLabel]) => {
+      lifescoreMetrics.map(([metricKey]) => {
         let currentScore = Number(
           lifescore[(metricKey + 'Score') as keyof Lifescore]
         );
@@ -77,7 +77,7 @@ export function LifescoreMetricBarChart({
         }
 
         return {
-          metric: (metricLabel as any).props.message,
+          metric: metricKey[0].toUpperCase() + metricKey.slice(1),
           currentScore,
           previousScore,
           unalteredPreviousScore,
@@ -86,6 +86,8 @@ export function LifescoreMetricBarChart({
       }),
     [lifescore, lifescoreMetrics, lifescoreType]
   );
+
+  console.log({ data });
 
   const barLabelRenderer = useCallback(
     (barItem: BarItem) => {

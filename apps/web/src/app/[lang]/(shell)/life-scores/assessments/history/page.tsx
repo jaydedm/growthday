@@ -21,7 +21,7 @@ import {
   monthlyLifescoreLabels
 } from '../constants/labels';
 import { useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLifescoreHistory } from '../../api/read';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import HistoryFilters from './filters';
@@ -38,6 +38,12 @@ export default function LifescoreHistoryPage() {
   const lifescoreType = useLifescoreType();
   const dayRangeFilter = lifescoresStore.use.dayRangeHistoryFilter();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
+
+  useEffect(() => {
+    return () => {
+      lifescoresStore.set.resetFilters();
+    };
+  }, []);
 
   const {
     data: lifescores,
@@ -219,15 +225,20 @@ function HistoryGraphFooter({
 }: HistoryGraphFooterProps) {
   const theme = useTheme();
 
-  const getMostRecentLifescorePercentDifference = (
-    mostRecentLifescore: Lifescore
-  ) => {
-    if (!mostRecentLifescore.previousLifescore) return;
+  const mostRecentLifescorePercentDifference = useMemo(() => {
+    if (!mostRecentLifescore?.previousLifescore)
+      return mostRecentLifescore?.averageScorePercentage;
 
     const currAve = mostRecentLifescore.averageScorePercentage;
     const prevAve =
       mostRecentLifescore.previousLifescore.averageScorePercentage;
     const percentDifference = Math.ceil(((currAve - prevAve) / prevAve) * 100);
+
+    return percentDifference;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mostRecentLifescore]);
+
+  const renderPercentDifference = (percentDifference: number) => {
     const icon =
       percentDifference > 0 ? (
         <ArrowDropUpIcon
@@ -257,7 +268,7 @@ function HistoryGraphFooter({
                 : theme.palette.error.main
           }}
         >
-          {percentDifference}%
+          {Math.abs(percentDifference)}%
         </span>
         {icon}
       </>
@@ -298,11 +309,25 @@ function HistoryGraphFooter({
               </Trans>
             </Typography>
             <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
-              <Trans id="life-scores.assessments.average-improvement">
-                Your scores have improved{' '}
-                {getMostRecentLifescorePercentDifference(mostRecentLifescore)}{' '}
-                since your last time.
-              </Trans>
+              {Number(mostRecentLifescorePercentDifference) >= 0 && (
+                <Trans id="life-scores.assessments.average-improvement">
+                  Your scores have improved{' '}
+                  {renderPercentDifference(
+                    mostRecentLifescorePercentDifference!
+                  )}{' '}
+                  since your last time.
+                </Trans>
+              )}
+
+              {Number(mostRecentLifescorePercentDifference) < 0 && (
+                <Trans id="life-scores.assessments.average-unimprovement">
+                  Your scores have decreased{' '}
+                  {renderPercentDifference(
+                    mostRecentLifescorePercentDifference!
+                  )}{' '}
+                  since your last time.
+                </Trans>
+              )}
             </Typography>
           </Box>
         </>

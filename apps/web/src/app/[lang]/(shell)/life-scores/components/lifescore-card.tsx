@@ -25,7 +25,7 @@ export function LifescoreCard({
   Header,
   PastTimeText,
   assessmentPageLink,
-  scorePercentage,
+  mostRecentLifescoreAveragePercentage,
   loading,
   scoreAmount,
   lifescoreType
@@ -35,7 +35,7 @@ export function LifescoreCard({
   PastTimeText: React.ReactNode;
   assessmentPageLink: string;
   loading: boolean;
-  scorePercentage: number;
+  mostRecentLifescoreAveragePercentage: number;
   scoreAmount: number;
   lifescoreType: LifescoreType;
 }) {
@@ -180,7 +180,7 @@ export function LifescoreCard({
             }
           })}
         >
-          {!loading && !!scorePercentage && (
+          {!loading && !!mostRecentLifescoreAveragePercentage && (
             <Box
               sx={{
                 display: 'flex',
@@ -190,7 +190,9 @@ export function LifescoreCard({
                 gap: '0.5rem'
               }}
             >
-              <CircularProgressWithLabel value={scorePercentage} />
+              <CircularProgressWithLabel
+                value={mostRecentLifescoreAveragePercentage}
+              />
               {mostRecentLifescorePercentChange}
             </Box>
           )}

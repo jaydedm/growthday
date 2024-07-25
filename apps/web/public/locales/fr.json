@@ -520,6 +520,7 @@
     "assessments": {
       "average-improvement": "Vos scores se sont améliorés de {0} depuis votre dernière fois.",
       "average-score": "SCORE MOYEN",
+      "average-unimprovement": "Vos scores ont diminué de {0} depuis votre dernière fois.",
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Habitudes quotidiennes"
@@ -564,7 +565,7 @@
           "partner-and-love": "Je ressens constamment une connexion profonde, confiante, reconnaissante, émouvante et aimante avec mon partenaire. Je suis patiente, respectueuse et attentive aux besoins de mon partenaire. (Si je suis célibataire), je vis chaque jour avec mon cœur et je fais preuve de compassion et d'amour pour les autres.",
           "spirit": "Je me sens connectée au moment présent et vitale dans mon esprit. Je suis en accord avec mes croyances et mes comportements et je place ma foi et mes valeurs au premier plan de mes décisions et de mes actions quotidiennes."
         },
-        "title": "Vie complète mensuelle"
+        "title": "Toute la vie"
       },
       "prompts": {
         "clarity": "Je savais mon «pourquoi» et j'ai vécu intentionnellement aujourd'hui.",
@@ -619,7 +620,15 @@
       "title": "Habitudes quotidiennes"
     },
     "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie?",
+    "delete-dialog": {
+      "cancelText": "Annuler",
+      "confirmText": "Oui, supprimer l'entrée",
+      "content": "Êtes-vous sûr de vouloir supprimer cette entrée Lifescore ? Cela ne peut pas être annulé.",
+      "title": "Supprimer l'entrée Lifescore ?"
+    },
     "history": {
+      "loadingOverlayMessage": "Chargement des données...",
+      "noDataOverlayMessage": "Aucune donnée à afficher",
       "tooltip": {
         "current-score": "Actuel: {0}%",
         "percent-change": "Variation en pourcentage: {0}%",
@@ -677,18 +686,18 @@
       "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
     },
     "events": "Évènements",
+    "featured": "Vidéos en vedette",
+    "featured-video": "Vidéo en vedette",
     "meta": {
       "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel ! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie !",
       "title": "Remarques | Développement personnel de GrowthDay"
     },
-    "featured": "Vidéos en vedette",
     "no-notes": "Vous n'avez aucune note pour le moment.",
     "no-results": "Aucun résultat de recherche pour <0>\"{query}\"</0>",
     "pinned": "Épinglé",
     "replay": "Rediffusion",
     "search-label": "Notes de recherche",
-    "title": "Remarques",
-    "featured-video": "Vidéo en vedette"
+    "title": "Remarques"
   },
   "password-element": {
     "aria": {
