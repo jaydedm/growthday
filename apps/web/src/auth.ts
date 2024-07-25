@@ -22,10 +22,6 @@ const {
   AUTH_SECRET = 'U2DqTNCnyKqU/CGB8GR5aZsptbFT5QpVhubXU0q46GA='
 } = process.env;
 
-if (APP_URL) {
-  process.env['AUTH_URL'] = APP_URL;
-}
-
 const clientId = outputs.auth.user_pool_client_id;
 const userPoolId = outputs.auth.user_pool_id;
 const domain = outputs.auth.oauth.domain;
