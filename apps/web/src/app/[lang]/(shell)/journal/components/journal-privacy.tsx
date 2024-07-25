@@ -63,7 +63,7 @@ export function JournalPrivacy() {
                 information is yours alone.
               </Trans>
             </Typography>
-            <Link href="/profile/privacy" variant="body2">
+            <Link href="/settings/privacy" variant="body2">
               <Trans id="journal.privacyLink">
                 How we protect your information
               </Trans>
