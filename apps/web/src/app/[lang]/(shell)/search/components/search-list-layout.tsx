@@ -103,6 +103,7 @@ export function SearchListLayout({ variables }: SearchListLayoutProps) {
               <SearchCard entity={entity} key={entity.slugId} />
             ))}
           </Stack>
+          {isLoading && <Loading />}
         </Paper>
         <InfiniteLoader
           py={8}

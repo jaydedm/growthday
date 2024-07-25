@@ -17,7 +17,7 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
 
   const queryClient = getServerQueryClient();
 
-  const data = await queryClient.fetchInfiniteQuery({
+  await queryClient.prefetchInfiniteQuery({
     initialPageParam: 0,
     queryKey,
     queryFn: async ({ pageParam = 0 }) => {
@@ -52,10 +52,4 @@ export async function searchEntities(filterInput: SearchEntitiesFilterInput) {
       };
     }
   });
-
-  return {
-    entities: data.pages.flatMap((page) => page.entities),
-    total: data.pages?.[0]?.total ?? 0,
-    suggest: data.pages?.[0]?.suggest
-  };
 }
