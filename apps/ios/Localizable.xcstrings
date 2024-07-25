@@ -1979,6 +1979,9 @@
         }
       }
     },
+    "Image" : {
+
+    },
     "Insert Horizontal Ruler" : {
       "comment" : "Button to insert a horizontal ruler."
     },

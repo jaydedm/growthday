@@ -7,6 +7,7 @@ struct JournalCreate: View {
 
     @AppStorage("journal_type") private var localSelectedJournalTypeRaw: String = JournalType.custom.rawValue
     @AppStorage("journal_responses") private var responsesData: Data = Data()
+    @AppStorage("journal_images") private var imageInputsData: Data = Data()
     @AppStorage("journal_questions") private var questionsData: Data = Data()
 
     var body: some View {
@@ -25,7 +26,18 @@ struct JournalCreate: View {
                     }}
             }
             if !model.questions.isEmpty {
-
+                ScrollView(.horizontal) {
+                    HStack {
+                        ForEach(model.imageInputs) { input in
+                            ImageViewer(imageInput: input, height: 60, width: 60, enableFullScreen: true, showDeleteIcon: true) {_ in
+                                model.imageInputs.removeAll { $0.id == input.id }
+                                saveToLocalStorage()
+                            }
+                            .padding(.horizontal, 2)
+                        }
+                        Spacer()
+                    }
+                }
                 ZStack {
 
                     JournalInput(
@@ -81,6 +93,7 @@ struct JournalCreate: View {
     private func saveToLocalStorage() {
         localSelectedJournalTypeRaw = model.selectedJournalType.rawValue
         responsesData = try! JSONEncoder().encode(model.responses)
+        imageInputsData = try! JSONEncoder().encode(model.imageInputs)
         questionsData = try! JSONEncoder().encode(model.questions)
     }
 
@@ -93,6 +106,7 @@ struct JournalCreate: View {
                 model.initializeQuestionsAndResponses()
             }
             model.responses = (try? JSONDecoder().decode([String].self, from: responsesData)) ?? []
+            model.imageInputs = (try? JSONDecoder().decode([ImageInput].self, from: imageInputsData)) ?? []
 
         } else {
             model.initializeQuestionsAndResponses()

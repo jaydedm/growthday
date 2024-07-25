@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftUIMasonry
 
 struct JournalDetail: View {
     @Binding var journal: Journal
@@ -25,6 +26,7 @@ struct JournalDetail: View {
                 JournalTypeChip(journalType: journal.journalType)
                 JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [])
                 Spacer(minLength: 20)
+                JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
                 Spacer()
             }
             .frame(maxWidth:.infinity,alignment:.topLeading)

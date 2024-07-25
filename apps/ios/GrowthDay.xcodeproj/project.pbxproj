@@ -224,6 +224,12 @@
 		52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CC2BC032650000BC4D /* SearchCard.swift */; };
 		52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58CE2BC032A20000BC4D /* SearchForm.swift */; };
 		52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FC58D02BC034480000BC4D /* SearchResults.swift */; };
+		7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 7C0C34032C524F4D00AAD8B4 /* AWSS3StoragePlugin */; };
+		7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */ = {isa = PBXBuildFile; productRef = 7C0C34062C524F6400AAD8B4 /* SwiftUIMasonry */; };
+		7C0C34092C524F7400AAD8B4 /* AmplifyImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0C34082C524F7400AAD8B4 /* AmplifyImageService.swift */; };
+		7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0C340A2C524F7E00AAD8B4 /* ImageViewer.swift */; };
+		7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0C340B2C524F7E00AAD8B4 /* ImagePicker.swift */; };
+		7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0C340E2C52519200AAD8B4 /* FullScreenImageViewer.swift */; };
 		7C12B7BB2C4F8DE7005316EC /* JournalDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7BA2C4F8DE7005316EC /* JournalDetail.swift */; };
 		7C12B7BF2C4F98AD005316EC /* DismissKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7BE2C4F98AD005316EC /* DismissKeyboard.swift */; };
 		7C12B7C32C4FB720005316EC /* CreateJournalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */; };
@@ -523,6 +529,10 @@
 		52FC58CC2BC032650000BC4D /* SearchCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCard.swift; sourceTree = "<group>"; };
 		52FC58CE2BC032A20000BC4D /* SearchForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchForm.swift; sourceTree = "<group>"; };
 		52FC58D02BC034480000BC4D /* SearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResults.swift; sourceTree = "<group>"; };
+		7C0C34082C524F7400AAD8B4 /* AmplifyImageService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AmplifyImageService.swift; sourceTree = "<group>"; };
+		7C0C340A2C524F7E00AAD8B4 /* ImageViewer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageViewer.swift; sourceTree = "<group>"; };
+		7C0C340B2C524F7E00AAD8B4 /* ImagePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		7C0C340E2C52519200AAD8B4 /* FullScreenImageViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenImageViewer.swift; sourceTree = "<group>"; };
 		7C12B7BA2C4F8DE7005316EC /* JournalDetail.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JournalDetail.swift; sourceTree = "<group>"; };
 		7C12B7BE2C4F98AD005316EC /* DismissKeyboard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DismissKeyboard.swift; sourceTree = "<group>"; };
 		7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateJournalModel.swift; sourceTree = "<group>"; };
@@ -608,8 +618,10 @@
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
+				7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */,
 				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
+				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
 				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
@@ -904,6 +916,7 @@
 		528E43492BAB651F00A9207D /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				7C0C34082C524F7400AAD8B4 /* AmplifyImageService.swift */,
 				528E43472BAB651F00A9207D /* AnalyticsService.swift */,
 				526008982BACE57300960968 /* AnalyticsEvents.swift */,
 				52FBD4D02BB4A13A002EECCB /* StatsigService.swift */,
@@ -955,6 +968,9 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7C0C340B2C524F7E00AAD8B4 /* ImagePicker.swift */,
+				7C0C340A2C524F7E00AAD8B4 /* ImageViewer.swift */,
+				7C0C340E2C52519200AAD8B4 /* FullScreenImageViewer.swift */,
 				7CF0F9482C4E4EB20054AFB1 /* RichTextEditor */,
 				52CCB93A2C4AB89A005FB044 /* Shared */,
 				7C71CBFA2C4111E400C1A8D9 /* Journal */,
@@ -1184,6 +1200,8 @@
 				7CA846AE2C35B8EB0071FA9E /* Kingfisher */,
 				7CF0F93B2C4E4E6C0054AFB1 /* Aztec */,
 				7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */,
+				7C0C34032C524F4D00AAD8B4 /* AWSS3StoragePlugin */,
+				7C0C34062C524F6400AAD8B4 /* SwiftUIMasonry */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -1286,6 +1304,7 @@
 				52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */,
 				7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */,
+				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -1355,6 +1374,7 @@
 				7CA846A52C3569FA0071FA9E /* SearchNoteModel.swift in Sources */,
 				7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				5285DD7E2C496B2B00BCDE8C /* ChecklistItem.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
@@ -1362,6 +1382,7 @@
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				525C67912C459EC700C06569 /* WholeLifeScoresView.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				7C0C34092C524F7400AAD8B4 /* AmplifyImageService.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
 				7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */,
 				5285DDB12C496B2B00BCDE8C /* Asset.swift in Sources */,
@@ -1491,6 +1512,7 @@
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
+				7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
 				7CA846AA2C35831B0071FA9E /* NoteDetailView.swift in Sources */,
 				5285DDA92C496B2B00BCDE8C /* EntityTag.swift in Sources */,
@@ -1559,6 +1581,7 @@
 				522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */,
 				7C12B7BF2C4F98AD005316EC /* DismissKeyboard.swift in Sources */,
 				7CA8469D2C3516750071FA9E /* SkeletonCard.swift in Sources */,
+				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCard.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
 				52FC58CB2BBF587A0000BC4D /* SearchModel.swift in Sources */,
@@ -2201,6 +2224,14 @@
 				minimumVersion = 1.39.2;
 			};
 		};
+		7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ciaranrobrien/SwiftUIMasonry";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
@@ -2279,6 +2310,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */;
 			productName = Statsig;
+		};
+		7C0C34032C524F4D00AAD8B4 /* AWSS3StoragePlugin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */;
+			productName = AWSS3StoragePlugin;
+		};
+		7C0C34062C524F6400AAD8B4 /* SwiftUIMasonry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */;
+			productName = SwiftUIMasonry;
 		};
 		7CA846AE2C35B8EB0071FA9E /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;

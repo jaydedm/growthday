@@ -1,0 +1,88 @@
+import SwiftUI
+import PhotosUI
+import Amplify
+
+struct ImagePicker: View {
+    var onChange: ([ImageInput]) -> Void
+    var featureName: String
+    var access: StorageAccessLevel
+    var onProcessingStateChange: ((Bool) -> Void)? = nil
+
+    @State private var selectedItems: [PhotosPickerItem] = []
+    @State private var isLoading = false
+
+    var body: some View {
+        VStack {
+            // PhotosPicker allows the user to select images from the photo library
+            PhotosPicker(
+                selection: $selectedItems,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                if isLoading {
+                    // Show a progress view while images are being uploaded
+                    ProgressView()
+                } else {
+                    // Show an icon to indicate image selection
+                    Image(systemName: "photo.badge.plus")
+                        .resizable()
+                        .frame(width: 24, height: 24)
+                        .foregroundColor(.gray)
+                }
+            }
+            .onChange(of: selectedItems) { newItems in
+                handleImageSelection(newItems: newItems)
+            }
+        }
+    }
+    
+    // Handle image selection and upload
+    private func handleImageSelection(newItems: [PhotosPickerItem]) {
+        Task {
+            isLoading = true
+            onProcessingStateChange?(true)
+            
+            var imageInputs: [ImageInput] = []
+            
+            for item in newItems {
+                if let data = try? await item.loadTransferable(type: Data.self),
+                   let uiImage = UIImage(data: data) {
+                    let images = [uiImage]
+                    if let urls = await AmplifyImageService.upload(images: images, featureName: featureName, access: access) {
+                        for url in urls {
+                            let imageInput = ImageInput(
+                                height: Int(uiImage.size.height),
+                                width: Int(uiImage.size.width),
+                                URL: url.absoluteString
+                            )
+                            imageInputs.append(imageInput)
+                        }
+                    }
+                }
+            }
+            
+            isLoading = false
+            selectedItems = []
+            onProcessingStateChange?(false)
+            onChange(imageInputs)
+        }
+    }
+}
+
+struct ImageInput: Identifiable, Codable {
+    var id: String { URL }
+    var height: Int?
+    var width: Int?
+    var URL: String
+}
+
+struct ImagePicker_Previews: PreviewProvider {
+    static var previews: some View {
+        ImagePicker(
+            onChange: { _ in },
+            featureName: "exampleFeature",
+            access: .private,
+            onProcessingStateChange: { _ in }
+        )
+    }
+}

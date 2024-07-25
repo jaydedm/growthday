@@ -1,4 +1,5 @@
 import Amplify
+import AWSS3StoragePlugin
 import Foundation
 import AWSCognitoAuthPlugin
 import AWSAPIPlugin
@@ -7,6 +8,7 @@ struct AmplifyConfiguration {
     static func configure() throws {
         try Amplify.add(plugin: AWSCognitoAuthPlugin())
         try Amplify.add(plugin: AWSAPIPlugin(modelRegistration: AmplifyModels()))
+        try Amplify.add(plugin: AWSS3StoragePlugin())
 
         // Load the amplify configuration from the bundle
         if let path = Bundle.main.path(forResource: "amplify_outputs", ofType: "json"),

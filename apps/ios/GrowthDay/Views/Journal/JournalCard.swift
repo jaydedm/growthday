@@ -1,22 +1,24 @@
 import SwiftUI
+import SwiftUIMasonry
 
 struct JournalCard: View {
     @Binding var journal: Journal
     @Environment(SearchJournalModel.self) var viewModel
-
+    
     private var questions: [String] {
         if let customPrompts = journal.customPrompts, !customPrompts.isEmpty {
             return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
         }
         return journalPromptQuestions[journal.journalType] ?? []
     }
-
+    
     var body: some View {
         ZStack {
             VStack(alignment: .leading, spacing: 10) {
                 headerView
                 JournalTypeChip(journalType: journal.journalType)
                 JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4)
+                JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
             }
             .padding()
             .background(Color(UIColor.systemBackground))
@@ -31,8 +33,8 @@ struct JournalCard: View {
             .opacity(0)
         }
     }
-
-
+    
+    
     private var headerView: some View {
         HStack {
             Text(journal.formattedDate)
@@ -45,6 +47,51 @@ struct JournalCard: View {
     }
 }
 
+struct JournalImageGalleryView: View {
+    @Binding var journal: Journal
+    var enableFullScreen: Bool
+    var showAddImage: Bool
+    var viewModel: SearchJournalModel?
+    
+    var body: some View {
+        VMasonry(columns: 2) {
+            if let images = journal.images {
+                ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.s3Key) }) { imageInput in
+                    let aspectRatio = CGFloat(imageInput.width ?? 1) / CGFloat(imageInput.height ?? 1)
+                    let itemHeight = 150 / aspectRatio
+                    ImageViewer(
+                        imageInput: imageInput,
+                        height: itemHeight,
+                        width: 150,
+                        enableFullScreen: enableFullScreen
+                    ) { imageInput in
+                        if let index = journal.images?.firstIndex(where: { $0?.s3Key == imageInput.URL }) {
+                            journal.images?.remove(at: index)
+                            viewModel?.update(journal: journal) // Update if viewModel is provided
+                        }
+                    }
+                }
+            }
+            if showAddImage {
+                ZStack(alignment: .center) {
+                    ImagePicker(
+                        onChange: { inputs in
+                            let newImages = inputs.map { input in
+                                JournalImage(height: input.height, width: input.width, s3Key: input.URL)
+                            }
+                            journal.images?.append(contentsOf: newImages)
+                            viewModel?.update(journal: journal)
+                        },
+                        featureName: "journal",
+                        access: .private
+                    ).padding()
+                }
+                .frame(width: 150, height: 150)
+                .background(.backgroundSecondary)
+            }
+        }
+    }
+}
 
 
 
@@ -52,23 +99,23 @@ struct JournalResponseListView: View {
     var questions: [String]
     var responses: [String]
     var lineLimit: Int? = nil
-
+    
     var body: some View {
-            ForEach(questions.indices, id: \.self) { index in
-                VStack(alignment: .leading, spacing: 5) {
-                    if !questions[index].isEmpty {
-                        Text(questions[index])
-                            .typography(.subHeading2)
-                            .padding(.bottom, 2)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-
-                    RichTextReaderView(responses[safe: index] ?? "")
-                        .typography(.body)
-                        .lineLimit(lineLimit)
+        ForEach(questions.indices, id: \.self) { index in
+            VStack(alignment: .leading, spacing: 5) {
+                if !questions[index].isEmpty {
+                    Text(questions[index])
+                        .typography(.subHeading2)
+                        .padding(.bottom, 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.vertical, 2)
+                
+                RichTextReaderView(responses[safe: index] ?? "")
+                    .typography(.body)
+                    .lineLimit(lineLimit)
             }
-
+            .padding(.vertical, 2)
+        }
+        
     }
 }

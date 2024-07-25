@@ -10,7 +10,17 @@ struct JournalCreateAction: View {
         VStack {
             Spacer()
             HStack {
-
+                ImagePicker(
+                    onChange: { inputs in
+                        model.imageInputs.append(contentsOf: inputs)
+                        saveToLocalStorage()
+                    },
+                    featureName: "journal",
+                    access: .private,
+                    onProcessingStateChange: { isProcessing in
+                        model.isImageProcessing = isProcessing
+                    }
+                )
                 Spacer()
                 Button(action: {
                     if model.currentQuestionIndex < model.questions.count - 1 {
@@ -25,7 +35,7 @@ struct JournalCreateAction: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)
                 .cornerRadius(8)
-                .disabled( (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled))
+                .disabled(model.isImageProcessing || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled))
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)

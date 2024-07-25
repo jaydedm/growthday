@@ -16,6 +16,7 @@ class CreateJournalModel {
 
     var isLoading: Bool = false
     var isImageProcessing: Bool = false
+    var imageInputs: [ImageInput] = []
 
     var currentResponseBinding: Binding<String> {
         Binding(
@@ -34,7 +35,7 @@ class CreateJournalModel {
     }
 
     var isSaveDisabled: Bool {
-        return responses.allSatisfy { $0.isEmpty }
+        return responses.allSatisfy { $0.isEmpty } && imageInputs.isEmpty
     }
 
     func handleJournalTypeChange(_ newType: JournalType) {
@@ -57,6 +58,7 @@ class CreateJournalModel {
         } else {
             questions = []
         }
+        imageInputs = []
         responses = Array(repeating: "", count: questions.count)
         currentQuestionIndex = 0
     }
@@ -71,14 +73,17 @@ class CreateJournalModel {
             }
         }
 
-
-         // Call the createJournal function from viewModel
-         viewModel.create(journal: Journal(
-             datetime: Temporal.DateTime.now(),
-             journalType: selectedJournalType,
-             customPrompts: customPrompts,
-             responses: responses
-         ))
+        let images: [JournalImage?] = imageInputs.map {
+                   JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
+               }
+               // Call the createJournal function from viewModel
+               viewModel.create(journal: Journal(
+                   images: images,
+                   datetime: Temporal.DateTime.now(),
+                   journalType: selectedJournalType,
+                   customPrompts: customPrompts,
+                   responses: responses
+               ))
         dismissKeyboard()
         selectedJournalType = .custom
         initializeQuestionsAndResponses()
@@ -88,6 +93,7 @@ class CreateJournalModel {
         selectedJournalType = journal.journalType
         questions = journal.questions
         responses = journal.responses?.map { $0 ?? "" } ?? [""]
+        imageInputs = []
 
 
     }

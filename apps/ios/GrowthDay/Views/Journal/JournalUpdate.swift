@@ -7,6 +7,7 @@ struct JournalUpdate: View {
 
     @State private var editedResponses: [String]
     @State private var currentQuestionIndex = 0
+    @State var isImageProcessing: Bool = false
     @Environment(\.dismiss) var dismiss
 
     init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
@@ -28,6 +29,8 @@ struct JournalUpdate: View {
     var body: some View {
         ZStack(alignment: .leading) {
             if !journal.questions.isEmpty {
+
+
                 JournalInput(
                     questions: journal.questions,
                     autoFocus: false,
@@ -35,6 +38,7 @@ struct JournalUpdate: View {
                     currentQuestionIndex: $currentQuestionIndex ,
                     saveToLocalStorage: {}
                 )
+
                 actionButtonsView
             }
             Spacer()
@@ -67,7 +71,7 @@ struct JournalUpdate: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)
                 .cornerRadius(8)
-                .disabled((currentQuestionIndex < journal.questions.count - 1 ? false : isSaveDisabled && hasChanges))
+                .disabled(isImageProcessing || (currentQuestionIndex < journal.questions.count - 1 ? false : isSaveDisabled && hasChanges))
             }
             .padding(.vertical, 8)
             .cornerRadius(8)
