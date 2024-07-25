@@ -1,0 +1,72 @@
+on:
+  push:
+    branches:
+      - main
+jobs:
+  # This is the best way to ensure no work is done on PR that doesn't need to be
+  # Github Actions doesn't support "sometimes" required checks in monorepos
+  # so the workaround is to get a list of changes files and then run subsequent
+  # jobs based on what changed in the PR
+  changes:
+    runs-on: ubuntu-latest
+    name: Get Changed Payment Files
+    permissions:
+      contents: read
+    outputs:
+      payment: ${{ steps.filter.outputs.payment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use Github's API
+          token: ''
+          filters: |
+            payment:
+            - './payment/**'
+            - './.github/workflows/payment-release.yaml'
+  deploy-payment-shared-infrastructure:
+    needs: [changes]
+    if: ${{needs.changes.outputs.payment == 'true'}}
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: ${{matrix.environment}}-payment-shared-infrastructure
+      cancel-in-progress: false
+    strategy:
+      matrix:
+        environment: ["dev", "prod"]
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      template-path: ./payment/payment-shared-infrastructure/template.yaml
+      stack-name: payment-shared-infrastructure
+      environment: ${{matrix.environment}}
+  deploy-payment-lambdas-dev:
+    needs: [deploy-payment-shared-infrastructure]
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: dev-payment-lambdas
+      cancel-in-progress: false
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      environment: dev
+      template-path:  ./payment/payment-lambdas/template.yaml
+      stack-name: payment-lambdas
+      use-container: 'true'
+  deploy-payment-lambdas-prod:
+    needs: [deploy-payment-lambdas-dev]
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: prod-payment-lambdas
+      cancel-in-progress: false
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      environment: prod
+      template-path:  ./payment/payment-lambdas/template.yaml
+      stack-name: payment-lambdas
+      use-container: 'true'
