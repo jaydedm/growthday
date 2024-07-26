@@ -1,3 +1,4 @@
+import { PASSWORD_REGEX } from '@/utils/regex';
 import {
   DialogTitle,
   Dialog,
@@ -56,7 +57,7 @@ function PasswordChangeDialogContent({
           .string()
           .required(lingui.i18n.t('validations.required'))
           .matches(
-            /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
+            PASSWORD_REGEX,
             lingui.i18n.t('validations.invalid-password')
           ),
         confirmPassword: yup

@@ -1,6 +1,7 @@
 'use client';
 
 import { snackbarStore } from '@/stores/snackbar-store';
+import { EMAIL_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { useForm, FormContainer, TextFieldElement } from 'react-hook-form-mui';
@@ -24,7 +25,7 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<FormValues> = yup.object().shape({
     paypalEmail: yup
       .string()
-      .email(i18n.t('validations.invalid-email'))
+      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required'))
   });
   return yupResolver(schema);

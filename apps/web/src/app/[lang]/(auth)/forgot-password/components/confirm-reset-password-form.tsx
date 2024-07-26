@@ -1,6 +1,7 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
+import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
 import jsCookie from 'js-cookie';
@@ -43,10 +44,7 @@ function validationSchemaResolver(i18n: I18n) {
       newPassword: yup
         .string()
         .required(i18n.t('validations.required'))
-        .matches(
-          /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
-          i18n.t('validations.invalid-password')
-        ),
+        .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password')),
       confirmNewPassword: yup
         .string()
         .required(i18n.t('validations.required'))

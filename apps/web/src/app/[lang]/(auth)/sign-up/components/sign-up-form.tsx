@@ -4,6 +4,7 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { trackSignup } from '@/libs/firstpromoter/initialize';
 import { authStore } from '@/stores/auth-store';
+import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
 import { signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
 import { signIn } from 'next-auth/react';
@@ -41,15 +42,12 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SignUpFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalid-email'))
-      .required(i18n.t('validations.required')),
+      .required(i18n.t('validations.required'))
+      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email')),
     password: yup
       .string()
       .required(i18n.t('validations.required'))
-      .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
-        i18n.t('validations.invalid-password')
-      )
+      .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password'))
   });
   return yupResolver(schema);
 }

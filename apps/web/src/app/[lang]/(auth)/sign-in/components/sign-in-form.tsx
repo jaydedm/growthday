@@ -1,5 +1,6 @@
 'use client';
 
+import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -35,15 +36,12 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SignInFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalid-email'))
-      .required(i18n.t('validations.required')),
+      .required(i18n.t('validations.required'))
+      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email')),
     password: yup
       .string()
       .required(i18n.t('validations.required'))
-      .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
-        i18n.t('validations.invalid-password')
-      )
+      .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password'))
   });
   return yupResolver(schema);
 }

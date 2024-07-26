@@ -1,3 +1,4 @@
+import { ZIPCODE_REGEX } from '@/utils/regex';
 import {
   FormContainer,
   FormContainerProps,
@@ -83,7 +84,7 @@ export function UserInfoForm() {
         zipcode: yup
           .string()
           .nullable()
-          .matches(/(^$)|(^\d+$)/, i18n.t('validations.invalid-zipcode'))
+          .matches(ZIPCODE_REGEX, i18n.t('validations.invalid-zipcode'))
       })
       .defined()
   });

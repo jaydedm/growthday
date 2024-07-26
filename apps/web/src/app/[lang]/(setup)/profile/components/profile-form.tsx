@@ -5,6 +5,7 @@ import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { User } from '@/types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -37,10 +38,7 @@ function validationSchemaResolver(i18n: I18n) {
     password: yup
       .string()
       .required(i18n.t('validations.required'))
-      .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/,
-        i18n.t('validations.invalid-password')
-      ),
+      .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password')),
     phoneNumber: yup
       .string()
       .required(i18n.t('validations.required'))

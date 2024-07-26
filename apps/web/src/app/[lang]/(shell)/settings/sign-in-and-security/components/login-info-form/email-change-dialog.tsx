@@ -1,3 +1,4 @@
+import { EMAIL_REGEX } from '@/utils/regex';
 import {
   DialogTitle,
   Dialog,
@@ -58,8 +59,8 @@ function EmailChangeForm({
       yup.object({
         email: yup
           .string()
-          .email(lingui.i18n.t('validations.invalid-email'))
           .required(lingui.i18n.t('validations.required'))
+          .matches(EMAIL_REGEX, lingui.i18n.t('validations.invalid-email'))
       }),
     [lingui.i18n]
   );
@@ -136,9 +137,7 @@ function EmailChangeForm({
           loading={formContext.formState.isSubmitting}
           type="submit"
           form={emailFormId}
-          disabled={
-            !formContext.formState.isValid || !formContext.formState.isDirty
-          }
+          disabled={!formContext.formState.isDirty}
         >
           <Trans
             id={`settings.sign-in-and-security.login-info.email-dialog-continue`}

@@ -12,6 +12,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
+import { EMAIL_REGEX } from '@/utils/regex';
 
 type SendCodeFormProps = {
   onFinish?: (email: string) => void;
@@ -26,7 +27,7 @@ function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SendCodeFormInput> = yup.object().shape({
     email: yup
       .string()
-      .email(i18n.t('validations.invalid-email'))
+      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email'))
       .required(i18n.t('validations.required'))
   });
   return yupResolver(schema);
