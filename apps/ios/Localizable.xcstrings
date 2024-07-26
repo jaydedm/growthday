@@ -3343,9 +3343,6 @@
     "Rich Content" : {
       "comment" : "Editor"
     },
-    "Save" : {
-
-    },
     "Score your day & capture gratitude" : {
       "localizations" : {
         "en-GB" : {
@@ -3706,6 +3703,9 @@
           }
         }
       }
+    },
+    "Submit" : {
+
     },
     "Take Assessment" : {
       "localizations" : {

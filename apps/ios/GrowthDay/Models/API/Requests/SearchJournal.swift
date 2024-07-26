@@ -6,11 +6,10 @@ extension GraphQLRequest {
     static func searchJournals(query: String, journalType: [String]? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["datetime"]) -> GraphQLRequest<[Journal]> {
         let operationName = "searchJournals"
         let document = """
-        query ($query: String, $journalType: [String], $fields: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int) {
+        query ($query: String, $journalType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int) {
           \(operationName)(
             query: $query
             journalType: $journalType
-            fields: $fields
             sortFields: $sortFields
             sortDirections: $sortDirections
             from: $from
