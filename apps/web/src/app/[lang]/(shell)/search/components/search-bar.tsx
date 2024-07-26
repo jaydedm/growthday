@@ -88,7 +88,6 @@ export type SearchBarProps = {
 };
 
 export function SearchBar(props: SearchBarProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [visible, setVisible] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -96,7 +95,8 @@ export function SearchBar(props: SearchBarProps) {
   const { i18n } = useLingui();
 
   const query = searchParams.get('query') ?? '';
-  const [debouncedValue, setValue] = useDebounceValue('', 500);
+  const [debouncedValue, setDebouncedValue] = useDebounceValue('', 500);
+  const [inputValue, setInputValue] = useState(query);
 
   const { data: autocompleteOptions = [] } = useSearchAutocomplete({
     query: debouncedValue
@@ -133,10 +133,13 @@ export function SearchBar(props: SearchBarProps) {
   );
 
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.value = query;
-    }
+    setInputValue(query);
   }, [pathname, query]);
+
+  useEffect(() => {
+    setDebouncedValue(inputValue);
+    return () => setDebouncedValue.cancel();
+  }, [setDebouncedValue, inputValue]);
 
   return (
     <>
@@ -180,13 +183,13 @@ export function SearchBar(props: SearchBarProps) {
           freeSolo
           options={autocompleteOptions}
           filterOptions={(x) => x}
+          inputValue={inputValue}
           onInputChange={(event, newInputValue, reason) => {
-            setValue(reason === 'input' ? newInputValue : '');
+            setInputValue(reason === 'input' ? newInputValue : '');
           }}
           getOptionLabel={(option) =>
             (typeof option === 'string' ? option : option.title) as string
           }
-          ref={inputRef}
           onChange={handleSearch}
           sx={{
             flex: 1,
