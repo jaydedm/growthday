@@ -8,9 +8,11 @@ function getSearchParams(ctx) {
     if (query) {
       return [
         {
-          multi_match: {
-            query,
-            fields: fields?.length ? fields : ['content']
+          wildcard: {
+            responses: {
+              value: `*${query}*`,
+              case_insensitive: true
+            }
           }
         }
       ];
