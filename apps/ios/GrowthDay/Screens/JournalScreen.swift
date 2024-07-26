@@ -3,14 +3,11 @@ import Combine
 import Amplify
 
 struct JournalScreen: View {
-    @State private var viewModel = SearchJournalModel()
+    private var viewModel = SearchJournalModel()
     var body: some View {
         VStack {
             JournalTopBar()
             JournalList()
-        }
-        .task {
-            viewModel.search()
         }
         .background(.neutral50)
         .environment(viewModel)

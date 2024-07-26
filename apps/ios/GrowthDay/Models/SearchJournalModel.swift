@@ -5,15 +5,23 @@ import Amplify
 class SearchJournalModel {
     var journals: [Journal] = []
     var isLoading: Bool = false
-    var hasMoreData: Bool = true
+  
     var query: String = ""
     var selectedJournalType: JournalType? = nil
     var isLoadingMore: Bool = false
     
+    @ObservationIgnored
     private var currentFrom: Int = 0
+    @ObservationIgnored
     private var pageSize: Int = 10
+    @ObservationIgnored
     private var isFetching: Bool = false
+    @ObservationIgnored
+    var hasMoreData: Bool = true
     
+    init(){
+        self.search()
+    }
     
     private func resetState() {
         self.journals = []
