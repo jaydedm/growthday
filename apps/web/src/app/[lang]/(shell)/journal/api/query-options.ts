@@ -28,8 +28,7 @@ export function searchJournalsVariables({
 export function searchJournalsQueryKey(
   variablesInput: SearchJournalsFilterInput = {}
 ) {
-  return [
-    'SearchJournals',
-    searchJournalsVariables(variablesInput)
-  ] as QueryKey;
+  return ['SearchJournals', searchJournalsVariables(variablesInput)] as const;
 }
+
+export type SearchJournalQueryKey = ReturnType<typeof searchJournalsQueryKey>;

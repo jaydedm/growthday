@@ -2,17 +2,17 @@
 
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { JournalItem, JournalsInfiniteData } from './types';
+import { JournalsInfiniteData } from './types';
 import { produce } from 'immer';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { searchJournalsQueryKey } from './query-options';
-import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export function useDeleteJournal() {
   const { i18n } = useLingui();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1);
 
   return useMutation({
     async mutationFn(

@@ -2,7 +2,8 @@
 
 import {
   GrowthCoinTransactionSource,
-  GrowthCoinTransactionSourceEvent
+  GrowthCoinTransactionSourceEvent,
+  JournalType
 } from '@/__generated__/API';
 import {
   ShouldNotAddCoinsCallback,
@@ -22,15 +23,21 @@ import { produce } from 'immer';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
 import { JournalItem, JournalsInfiniteData } from './types';
-import { searchJournalsQueryKey } from './query-options';
+import { SearchJournalQueryKey, searchJournalsQueryKey } from './query-options';
 
 const addJournalToQueryData = (
   queryClient: QueryClient,
-  previousJournals: [QueryKey, JournalsInfiniteData | undefined][],
+  previousJournals: [SearchJournalQueryKey, JournalsInfiniteData | undefined][],
   newJournal: JournalItem
 ) => {
   previousJournals.forEach(([queryKey, previousJournalData]) => {
-    if (previousJournalData) {
+    if (
+      previousJournalData &&
+      (!queryKey[1]?.journalType ||
+        queryKey[1]?.journalType?.includes(
+          newJournal.journalType as JournalType
+        ))
+    ) {
       queryClient.setQueryData<JournalsInfiniteData>(queryKey, () => {
         return produce(
           (previousJournalData ?? {}) as JournalsInfiniteData,
@@ -60,7 +67,7 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
 export function useCreateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1);
   const { i18n } = useLingui();
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
@@ -78,7 +85,7 @@ export function useCreateJournal() {
     onMutate: (input) => {
       const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
         { queryKey }
-      );
+      ) as [SearchJournalQueryKey, JournalsInfiniteData | undefined][];
       const newJournal = {
         ...input,
         id: v4()

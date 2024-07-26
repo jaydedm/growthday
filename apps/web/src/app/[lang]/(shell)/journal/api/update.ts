@@ -6,17 +6,16 @@ import { JournalItem, JournalsInfiniteData } from './types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
-import { searchJournalsQueryKey } from './query-options';
+import { SearchJournalQueryKey, searchJournalsQueryKey } from './query-options';
 import {
   QueryClient,
-  QueryKey,
   useMutation,
   useQueryClient
 } from '@tanstack/react-query';
 
 const updateJournalInQueryData = (
   queryClient: QueryClient,
-  previousJournals: [QueryKey, JournalsInfiniteData | undefined][],
+  previousJournals: [SearchJournalQueryKey, JournalsInfiniteData | undefined][],
   updatedJournal: JournalItem
 ) => {
   previousJournals.forEach(([queryKey, previousJournalData]) => {
@@ -46,7 +45,7 @@ const updateJournalInQueryData = (
 export function useUpdateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1) as QueryKey;
+  const queryKey = searchJournalsQueryKey().slice(0, -1);
   const { i18n } = useLingui();
 
   return useMutation({
@@ -62,7 +61,7 @@ export function useUpdateJournal() {
     onMutate: (input) => {
       const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
         { queryKey }
-      );
+      ) as [SearchJournalQueryKey, JournalsInfiniteData | undefined][];
       updateJournalInQueryData(
         queryClient,
         previousJournals,
