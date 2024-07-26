@@ -1,5 +1,4 @@
 import { Avatar, Card, Box, Link } from '@mui/material';
-import { USER_PROFILE_AVATAR_SIZE } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-avatar';
 import { useS3Images } from '@/hooks/use-s3-images';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
@@ -38,13 +37,14 @@ function UserProfilePreviewSkeleton() {
               variant="circular"
               sx={{
                 mt: 0,
-                width: USER_PROFILE_AVATAR_SIZE,
-                height: USER_PROFILE_AVATAR_SIZE,
-                border: (theme) => `4px solid ${theme.palette.common.white}`
+                width: USER_PROFILE_PREVIEW_AVATAR_SIZE,
+                height: USER_PROFILE_PREVIEW_AVATAR_SIZE,
+                border: (theme) =>
+                  `4px solid ${theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.common.white}`
               }}
             />
             <Skeleton variant="text" width={200} height={32} sx={{ mt: 1.5 }} />
-            <Skeleton variant="text" width={120} height={24} sx={{ mt: 0.5 }} />
+            <Skeleton variant="text" width={120} height={24} />
           </Box>
         </CardContent>
       </Box>
@@ -101,7 +101,8 @@ export function UserProfilePreview() {
                 mt: 0,
                 width: USER_PROFILE_PREVIEW_AVATAR_SIZE,
                 height: USER_PROFILE_PREVIEW_AVATAR_SIZE,
-                border: (theme) => `4px solid ${theme.palette.common.white}`
+                border: (theme) =>
+                  `4px solid ${theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.common.white}`
               }}
             />
             <Typography sx={{ mt: 1.5 }} variant={'h5'} component={'p'}>

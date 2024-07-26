@@ -9,12 +9,12 @@ import { LayoutProps } from '@/types';
 import { configureAmplifyServer } from '@/utils/amplify-utils-server';
 import { setupDayjsLocale } from '@/utils/initialize-dayjs';
 import { RudderStackScript } from '@/utils/initialize-rudderstack';
-import { Amplify } from 'aws-amplify';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { Providers } from './providers';
 import './global.scss';
+import { AppLoadingBar } from '@/components/app-loading-bar';
 
 const { APP_URL } = process.env;
 
@@ -80,6 +80,7 @@ export default async function RootLayout({
         <Script id="firstpromoter-setup">{FirstPromoterScript}</Script>
       </head>
       <body className={inter.className}>
+        <AppLoadingBar />
         <Providers
           session={session}
           lang={lang}
