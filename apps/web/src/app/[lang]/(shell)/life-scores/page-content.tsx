@@ -4,7 +4,7 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { LifescoreCard } from './components/lifescore-card';
-import { pageContainerStyles, pageTitleStyles } from './styles';
+import { pageTitleStyles } from './styles';
 import { useLifescoreHistory } from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
@@ -30,7 +30,7 @@ export function LifeScoresPageContent() {
     wholeLifeLifescores?.[wholeLifeLifescores?.length - 1];
 
   return (
-    <Box sx={pageContainerStyles}>
+    <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography
           data-testid="life-scores-title"

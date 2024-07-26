@@ -3,6 +3,7 @@ import { getI18nServer } from '@/i18n/server';
 import dynamic from 'next/dynamic';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
+import { PageLayout } from '@/components/layouts/page-layout';
 
 const { APP_URL } = process.env;
 
@@ -48,7 +49,9 @@ const NoteList = dynamic(() => import('./components/note-list'), {
 export default async function NotesPage() {
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <NoteList />
+      <PageLayout>
+        <NoteList />
+      </PageLayout>
     </HydrationBoundary>
   );
 }

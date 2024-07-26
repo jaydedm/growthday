@@ -39,7 +39,7 @@ export async function generateMetadata({
 
 export default async function ChecklistsPage() {
   return (
-    <PageLayout maxWidth="md">
+    <PageLayout>
       <ChecklistPageHeader />
       <ChecklistDate />
       <ChecklistCalendar />

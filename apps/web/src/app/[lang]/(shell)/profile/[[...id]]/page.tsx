@@ -5,6 +5,7 @@ import {
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { ProfilePageContentWithQuery } from '@/app/[lang]/(shell)/profile/components/profile-page-content';
+import { PageLayout } from '@/components/layouts/page-layout';
 
 /**
  * Public profile page for a given publicProfileId
@@ -24,7 +25,9 @@ export default async function ProfilePageById({
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <ProfilePageContentWithQuery publicProfileId={publicProfileId} />
+      <PageLayout>
+        <ProfilePageContentWithQuery publicProfileId={publicProfileId} />
+      </PageLayout>
     </HydrationBoundary>
   );
 }

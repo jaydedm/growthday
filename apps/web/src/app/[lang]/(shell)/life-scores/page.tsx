@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import { LifeScoresPageContent } from './page-content';
 import lifescoresImage from '@/assets/images/lifescores.webp';
-import { LayoutProps } from '@/types';
 import { getI18nServer } from '@/i18n/server';
+import { PageLayout } from '@/components/layouts/page-layout';
 
 const { APP_URL } = process.env;
 
@@ -33,5 +33,9 @@ export async function generateMetadata({
 }
 
 export default function LifescoresPage() {
-  return <LifeScoresPageContent />;
+  return (
+    <PageLayout>
+      <LifeScoresPageContent />
+    </PageLayout>
+  );
 }
