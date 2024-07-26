@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import { useTheme } from '@mui/material/styles';
@@ -44,33 +45,35 @@ export default function NoteList() {
       const matchesPinnedFilter = pinned ? note.pinned === true : true;
       return hasContent && matchesPinnedFilter;
     }
-  );
+    );
 
   const noteListItems = notes
     .map((note: NoteItem, idx: number) => (
-      <>
+      <Box key={note.id || `note-${idx}`}>
         {isMediumOrLargerScreen ? (
-          <NoteListItem
-            key={note.id || `note-${idx}`}
-            onClick={() => {
-              setSelectedNote(note);
-            }}
-            note={note}
-            selected={note.id === selectedNote?.id}
-          />
+          <NoteListItem note={note} />
         ) : (
-          <NoteListItemMobile
-            key={note.id || `note-${idx}`}
-            onClick={() => {
-              setSelectedNote(note);
-            }}
-            note={note}
-            selected={note.id === selectedNote?.id}
-          />
+          <NoteListItemMobile note={note} />
         )}
         {idx < notes.length && <Divider />}
-      </>
+      </Box>
     ));
+
+  const handleEscape = useDebounceCallback(async (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      noteStore.set.selected(undefined);
+    }
+  }, 200);
+
+
+  useEffect(() => {
+    document.addEventListener('keyup', handleEscape);
+
+    // Cleanup the event listener on component unmount
+    return () => {
+      document.removeEventListener('keyup', handleEscape);
+    };
+  }, []);
 
   return (
     <Box sx={{ p: 3 }}>
