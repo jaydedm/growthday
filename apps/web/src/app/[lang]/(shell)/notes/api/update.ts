@@ -51,7 +51,7 @@ export function useUpdateNote() {
       input: Parameters<typeof graphqlClient.models.Note.update>[0]
     ) {
       const noteCharacterLimit = 400 * 1000;
-      if (input.content?.length || 0 >= noteCharacterLimit) {
+      if ((input.content?.length || 0) >= noteCharacterLimit) {
         snackbarStore.set.create(
           'error',
           i18n.t({
