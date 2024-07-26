@@ -5,6 +5,8 @@ import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
 
+const protectedRoutes = ['/settings'];
+
 export default auth((request) => {
   const nextResponse = i18nRouter(request, i18nConfig);
 
@@ -17,6 +19,13 @@ export default auth((request) => {
 
   if (request.auth && authRoutes.includes(request.nextUrl.pathname)) {
     return NextResponse.redirect(new URL('/', request.nextUrl));
+  }
+
+  if (
+    !request.auth &&
+    protectedRoutes.some((route) => request.nextUrl.pathname.startsWith(route))
+  ) {
+    return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
   }
 
   return nextResponse;
