@@ -10,7 +10,7 @@ export function RenderHTML({
     <Box
       component="div"
       {...props}
-      sx={[{ wordBreak: 'break-all' }, ...(Array.isArray(sx) ? sx : [sx])]}
+      sx={[{ wordBreak: 'break-word' }, ...(Array.isArray(sx) ? sx : [sx])]}
       dangerouslySetInnerHTML={{ __html: sanitize(children ?? '') }}
     />
   );
