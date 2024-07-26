@@ -184,6 +184,8 @@
 		52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */; };
 		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
 		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
+		52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */; };
+		52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */; };
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
 		52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8B2B5F01A500530B76 /* HomeStack.swift */; };
 		52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B8D2B5F01EF00530B76 /* LearnStack.swift */; };
@@ -490,6 +492,8 @@
 		52B3AD1D2C0656410086F801 /* amplify_outputs.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplify_outputs.json; sourceTree = "<group>"; };
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
+		52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresAssessmentViewModel.swift; sourceTree = "<group>"; };
+		52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentPromptView.swift; sourceTree = "<group>"; };
 		52CC8B852B584A9C00530B76 /* AuthSessionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTest.swift; sourceTree = "<group>"; };
 		52CC8B892B5EC09100530B76 /* AppNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigator.swift; sourceTree = "<group>"; };
 		52CC8B8B2B5F01A500530B76 /* HomeStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStack.swift; sourceTree = "<group>"; };
@@ -878,6 +882,7 @@
 				525C67922C459EF200C06569 /* DailyLifesScoreView.swift */,
 				525C67942C459F2E00C06569 /* LifeScoresProgressView.swift */,
 				525C67962C45A11600C06569 /* LifeScoresAssessmentView.swift */,
+				52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */,
 				525C67982C45A1C500C06569 /* AssessmentPromptsEnum.swift */,
 			);
 			path = LifeScores;
@@ -1021,6 +1026,7 @@
 				7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */,
 				7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */,
 				7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */,
+				52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1533,6 +1539,7 @@
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */,
 				7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
@@ -1653,6 +1660,7 @@
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				523431582C359650007672AE /* Formatters.swift in Sources */,
+				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
 				5271D81D2C2DA0540051348E /* CommentListView.swift in Sources */,
 				5285DDBB2C496B2B00BCDE8C /* JournalImage.swift in Sources */,
 				5285DD8B2C496B2B00BCDE8C /* EntityShareContent.swift in Sources */,

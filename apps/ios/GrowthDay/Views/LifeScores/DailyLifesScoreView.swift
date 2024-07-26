@@ -33,7 +33,8 @@ import Charts
             .padding([.leading, .trailing], 16)
             .padding(.bottom, 12)
         }.fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
-            LifeScoresAssessmentView(isAssessmentVisible: $isTakingLifeScoreAssessment, isAssessmentDaily: true).padding([.leading, .trailing], 48)
+            LifeScoresAssessmentView(isAssessmentDaily: true)
+                .padding([.leading, .trailing], 48)
         }
     }
 }
