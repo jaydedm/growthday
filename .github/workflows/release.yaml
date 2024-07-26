@@ -238,8 +238,9 @@ jobs:
     with:
       project-path: apps/nimbus
       environment: dev
-      webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       build-backend: 'true'
+      webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
   nimbus-deploy-prod:
     needs: [nimbus-deploy-dev]
     concurrency:
@@ -249,8 +250,9 @@ jobs:
     with:
       project-path: apps/nimbus
       environment: prod
-      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       build-backend: 'true'
+      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
   cirrus-deploy-dev:
     needs: [changes]
     if: ${{needs.changes.outputs.cirrus == 'true'}}
@@ -261,7 +263,8 @@ jobs:
     with:
       project-path: apps/cirrus
       environment: dev
-      build-backend: 'true'    
+      amplify-app-id: ${{vars.CIRRUS_APP_ID}}
+      build-backend: 'true'
   web-deploy-dev:
     needs: [changes]
     concurrency:
@@ -272,6 +275,7 @@ jobs:
     with:
       project-path: apps/web
       environment: dev
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
   web-deploy-prod:
     needs: [web-deploy-dev]
@@ -283,4 +287,5 @@ jobs:
     with:
       project-path: apps/web
       environment: prod
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
