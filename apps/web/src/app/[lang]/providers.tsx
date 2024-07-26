@@ -10,7 +10,7 @@ import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
 import { configureAmplifyClient } from '@/utils/amplify-utils-client';
 import CssBaseline from '@mui/material/CssBaseline';
-import { getInitColorSchemeScript } from '@mui/material/styles';
+import InitColorSchemeScript from '@mui/system/InitColorSchemeScript';
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
@@ -77,7 +77,7 @@ export function Providers({
 
   return (
     <AuthProvider session={session}>
-      {getInitColorSchemeScript({ defaultMode: colorMode })}
+      <InitColorSchemeScript defaultMode={colorMode} />
       <InitializeDataDog />
       <InitializeRudderstack />
       <InitializeDayjs lang={lang} />

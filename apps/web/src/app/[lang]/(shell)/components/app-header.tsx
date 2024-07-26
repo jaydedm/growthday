@@ -1,9 +1,10 @@
 'use client';
 
+import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
+import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
-import { SearchBar } from '@/app/[lang]/(shell)/search/components/search-bar';
-import { ColorModeToggle } from '@/components/color-mode-toggle';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { SearchBar } from '../search/components/search-bar';
+import Box from '@mui/material/Box';
 import { styled, Theme } from '@mui/material/styles';
 import { drawerClasses, modalClasses } from '@mui/material';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -18,15 +19,15 @@ import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { authStore } from '@/stores/auth-store';
-import { Trans } from '@lingui/react';
+import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
 
-const GrowthdayAppBar = styled(AppBar)(({ theme }: { theme: Theme }) => ({
-  backgroundColor:
-    theme.palette.mode === 'light'
-      ? theme.palette.secondary.main
-      : theme.palette.secondary.dark
-}));
+const NavbarPopoverMenu = dynamic(
+  () => import('./navbar-popover-menu').then((mod) => mod.NavbarPopoverMenu),
+  {
+    ssr: false
+  }
+);
 
 export function AppHeader() {
   const { i18n } = useLingui();
@@ -46,7 +47,7 @@ export function AppHeader() {
 
   return (
     <>
-      <GrowthdayAppBar
+      <AppBar
         id="app-header"
         data-testid="app-header"
         position="sticky"
@@ -55,8 +56,9 @@ export function AppHeader() {
         enableColorOnDark
       >
         <Toolbar sx={{ height: 64, px: { xs: 1 } }}>
-          <Stack width="100%" alignItems="center">
+          <Stack width="100%" alignItems="center" spacing={{ xs: 0, sm: 1 }}>
             <IconButton
+              data-testid="nav-drawer-toggle"
               id="nav-drawer-toggle"
               edge="start"
               color="inherit"
@@ -79,7 +81,7 @@ export function AppHeader() {
               <MenuIcon />
             </IconButton>
             <ButtonBase
-              data-testid="app-header-logo-button"
+              data-testid="nav-logo"
               href="/"
               aria-label={i18n.t('app-header.aria.home')}
             >
@@ -87,85 +89,98 @@ export function AppHeader() {
                 color="inherit"
                 sx={{
                   height: {
-                    xs: 28,
-                    sm: 36
+                    xs: 24,
+                    sm: 28,
+                    md: 36
                   },
                   width: {
-                    xs: 149,
-                    sm: 192
+                    xs: 128,
+                    sm: 149,
+                    md: 192
                   }
                 }}
               />
             </ButtonBase>
+
+            <Box sx={{ flexGrow: 1, display: { xs: 'flex', lg: 'none' } }} />
 
             <SearchBar
               parent_id="app-header"
               aria-label={i18n.t('app-header.aria.search')}
             />
 
-            <LanguageSwitcher
-              formControlProps={{
-                sx: {
-                  display: { xs: 'none', sm: 'block' }
-                },
-                'aria-label': i18n.t('app-header.aria.language-switcher')
-              }}
-              sx={{
-                fontSize: '0.875rem'
-              }}
-            />
+            <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' } }} />
 
-            <ColorModeToggle
-              sx={{ display: { xs: 'none', sm: 'block' } }}
-              aria-label={i18n.t('app-header.aria.color-mode-toggle')}
-            />
+            {isSignedIn ? (
+              <>
+                <Stack
+                  alignItems="center"
+                  sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
+                >
+                  <Button
+                    variant="text"
+                    id="nav-earn"
+                    data-testid="nav-earn"
+                    color="inherit"
+                    href="/settings/referral"
+                    onClick={() => {
+                      handleClick('nav-earn');
+                    }}
+                    aria-label={i18n.t('app-header.earn')}
+                    sx={{
+                      fontWeight: 600
+                    }}
+                  >
+                    <Trans id="app-header.earn">Earn $100</Trans>
+                  </Button>
 
-            <Button
-              variant="text"
-              id="nav-notes"
-              data-testid="nav-notes"
-              color="inherit"
-              href="/notes"
-              onClick={() => {
-                handleClick('nav-notes');
-              }}
-              aria-label={i18n.t('app-header.notes')}
-            >
-              <Trans id="app-header.notes">Notes</Trans>
-            </Button>
-
-            {!isSignedIn ? (
-              <Button
-                variant="text"
-                id="nav-sign-in"
-                data-testid="nav-sign-in"
-                color="inherit"
-                href="/sign-in"
-                onClick={() => {
-                  handleClick('nav-sign-in');
-                }}
-                aria-label={i18n.t('app-header.sign-in')}
-              >
-                <Trans id="app-header.sign-in">Sign In</Trans>
-              </Button>
+                  <Button
+                    size="small"
+                    variant="neutral"
+                    id="nav-upgrade"
+                    data-testid="nav-upgrade"
+                    href="/settings/membership-and-billing"
+                    onClick={() => {
+                      handleClick('nav-upgrade');
+                    }}
+                    aria-label={i18n.t('app-header.upgrade')}
+                    sx={{ borderRadius: '4px', padding: '4px 8px' }}
+                  >
+                    <Trans id="app-header.upgrade">Upgrade</Trans>
+                  </Button>
+                </Stack>
+                <IconButton
+                  id="nav-notifications"
+                  data-testid="nav-notifications"
+                  color="inherit"
+                  href="/notifications"
+                  onClick={() => {
+                    handleClick('nav-notifications');
+                  }}
+                  aria-label={i18n.t('app-header.notifications')}
+                >
+                  <NotificationIcon />
+                </IconButton>
+              </>
             ) : (
               <Button
-                variant="text"
-                id="nav-sign-out"
-                data-testid="nav-sign-out"
+                variant="neutral"
+                id="nav-sign-up"
+                data-testid="nav-sign-up"
                 color="inherit"
-                href="/sign-out"
+                href="/sign-up"
                 onClick={() => {
-                  handleClick('nav-sign-out');
+                  handleClick('nav-sign-up');
                 }}
-                aria-label={i18n.t('app-header.sign-out')}
+                aria-label={i18n.t('app-header.sign-up')}
               >
-                <Trans id="app-header.sign-out">Sign Out</Trans>
+                <Trans id="app-header.sign-up">Start free trial</Trans>
               </Button>
             )}
+            <NavbarPopoverMenu />
           </Stack>
         </Toolbar>
-      </GrowthdayAppBar>
+      </AppBar>
       <Drawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}

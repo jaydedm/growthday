@@ -1,4 +1,8 @@
-import { test, expect } from './fixtures-auth';
+import { i18nConfig, localeNameMap } from '@/i18n/config';
+import upperFirst from 'lodash/upperFirst';
+import { expect, test } from './fixtures-auth';
+import { clickBackdrop } from './utils/clickBackdrop';
+import { openUserMenu } from './utils/userMenu';
 
 test.describe('Header Bar Navigation', () => {
   test.beforeEach(async ({ page }) => {
@@ -9,26 +13,56 @@ test.describe('Header Bar Navigation', () => {
 
   // Test for presence of correct elements on the app header
   test('should display expected app header elements', async ({ page }) => {
-    // should display GrowthDay logo on the far left of the top navigation bar
-    await expect(page.getByTestId('app-header-logo-button')).toBeVisible();
+    // should display GrowthDay logo on the far left of the top navigation bar and functional link
+    const logo = page.getByTestId('nav-logo');
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute('href', '/');
 
     // should display the AI button and functional link
-    await expect(page.locator('#brendon-ai-button')).toBeVisible();
-    const aiLink = await page.locator('#brendon-ai-button');
-    await expect(aiLink).toHaveAttribute('href', '/ai/brendon');
+    const brendonAI = page.getByTestId('nav-brendon-ai');
+    await expect(brendonAI).toBeVisible();
+    await expect(brendonAI).toHaveAttribute('href', '/ai/brendon');
 
-    // should display color mode switcher
-    await expect(page.locator('#color-mode-toggle')).toBeVisible();
+    // should display the referral button and functional link
+    const referral = page.getByTestId('nav-earn');
+    await expect(referral).toBeVisible();
+    await expect(referral).toHaveAttribute('href', '/settings/referral');
 
-    // should display notes link
-    await expect(page.getByTestId('nav-notes')).toBeVisible();
-    const notesLink = await page.locator('[data-testid="nav-notes"]');
-    await expect(notesLink).toHaveAttribute('href', '/notes');
+    // should display the notifications button and functional link
+    const notifications = page.getByTestId('nav-notifications');
+    await expect(notifications).toBeVisible();
+    await expect(notifications).toHaveAttribute('href', '/notifications');
 
-    // should display sign out button for authenticated users
-    await expect(page.getByTestId('nav-sign-out')).toBeVisible();
-    const signOutLink = await page.locator('[data-testid="nav-sign-out"]');
-    await expect(signOutLink).toHaveAttribute('href', '/sign-out');
+    // should display the user menu
+    const userMenu = page.getByTestId('nav-user-profile-menu');
+    await expect(userMenu).toBeVisible();
+
+    await userMenu.click();
+    // wait for open animation to complete
+    await page.waitForTimeout(300);
+
+    // should display the profile button and functional link
+    const profile = page.getByTestId('nav-user-profile-menu-profile');
+    await expect(profile).toBeVisible();
+    await expect(profile).toHaveAttribute('href', '/profile');
+
+    // should display the settings button and functional link
+    const settings = page.getByTestId('nav-user-profile-menu-settings');
+    await expect(settings).toBeVisible();
+    await expect(settings).toHaveAttribute('href', '/settings');
+
+    // should display the sign out button and functional link
+    const signOut = page.getByTestId('nav-user-profile-menu-sign-out');
+    await expect(signOut).toBeVisible();
+    await expect(signOut).toHaveAttribute('href', '/sign-out');
+
+    // should display the language dropdown
+    const language = page.getByTestId('nav-user-profile-menu-language');
+    await expect(language).toBeVisible();
+
+    // should display the appearance dropdown
+    const appearance = page.getByTestId('nav-user-profile-menu-appearance');
+    await expect(appearance).toBeVisible();
   });
 
   test('should redirect to the home page when clicking on the logo', async ({
@@ -39,9 +73,7 @@ test.describe('Header Bar Navigation', () => {
     await page.waitForURL('/learn');
     await page.waitForLoadState('domcontentloaded');
     // assert the logo button contains a link with the correct url, rather than navigate to the link
-    const linkElement = await page.locator(
-      '[data-testid="app-header-logo-button"]'
-    );
+    const linkElement = page.getByTestId('nav-logo');
     // assert that the element has the exact href attribute
     await expect(linkElement).toHaveAttribute('href', '/');
   });
@@ -98,32 +130,64 @@ test.describe('Header Bar Navigation', () => {
   });
 
   // Test for changing language
-  // TODO: remove flakiness
-  test.skip('should display language selector', async ({ page }) => {
-    // Check that the language options present and accessible
-    /*
-      Languages:
-      English (US)
-      English (UK)
-      Español (España)
-      Français (France)
-      Français (Canada)
-      Português (Portugal)
-      Português (Brasil)
-    */
-    await expect(page.getByLabel('English (US)')).toBeVisible();
-    await page.getByLabel('English (US)').click();
-    await page.getByRole('option', { name: 'English (UK)' }).click();
-    await expect(page.getByLabel('English (UK)')).toBeVisible();
-    await page.getByLabel('English (UK)').click();
-    await page.getByRole('option', { name: 'Français (Canada)' }).click();
-    await expect(page.getByLabel('Français (Canada)')).toBeVisible();
-    await page.getByLabel('Français (Canada)').click();
-    await page.getByRole('option', { name: 'Português (Portugal)' }).click();
-    await expect(page.getByLabel('Português (Portugal)')).toBeVisible();
-    await page.getByLabel('Português (Portugal)').click();
-    await page.getByRole('option', { name: 'Português (Brasil)' }).click();
-    await expect(page.getByLabel('Português (Brasil)')).toBeVisible();
+  test('should display language selector', async ({ page }) => {
+    for (let i = 0; i < i18nConfig.locales.length; i++) {
+      const locale = i18nConfig.locales[i];
+      const localeName = localeNameMap[locale];
+
+      await openUserMenu(page);
+
+      let languageMenu = page.getByTestId('nav-user-profile-menu-language');
+      await languageMenu.click();
+
+      // wait for open animation to complete
+      await page.waitForTimeout(300);
+
+      const languageItem = page.getByTestId(`language-select-${locale}`);
+      await expect(languageItem).toBeVisible();
+      await languageItem.click();
+
+      // wait for language change to happen
+      await page.waitForTimeout(5000);
+
+      await openUserMenu(page);
+
+      languageMenu = page.getByTestId('nav-user-profile-menu-language');
+      await expect(languageMenu).toContainText(localeName);
+
+      await clickBackdrop(page);
+    }
+  });
+
+  // Test for changing appearance
+  test('should display appearance selector', async ({ page }) => {
+    const appearances = ['light', 'dark'];
+
+    for (let i = 0; i < appearances.length; i++) {
+      const appearance = appearances[i];
+
+      await openUserMenu(page);
+
+      let appearanceMenu = page.getByTestId('nav-user-profile-menu-appearance');
+      await appearanceMenu.click();
+
+      // wait for open animation to complete
+      await page.waitForTimeout(300);
+
+      const appearanceItem = page.getByTestId(
+        `color-mode-toggle-${appearance}`
+      );
+      await expect(appearanceItem).toBeVisible();
+      await appearanceItem.click();
+
+      await page.waitForTimeout(300);
+
+      await expect(appearanceMenu).toHaveText(
+        `Appearance: ${upperFirst(appearance)}`
+      );
+
+      await clickBackdrop(page);
+    }
   });
 
   // Test for upgrading subscription
@@ -131,32 +195,57 @@ test.describe('Header Bar Navigation', () => {
     page
   }) => {
     // Verify that the "Upgrade" button is visible only to Strivers without a top-tier subscription, and located correctly
+
+    // should display the referral button and functional link
+    const upgrade = page.getByTestId('nav-upgrade');
+    await expect(upgrade).toBeVisible();
+    await expect(upgrade).toHaveAttribute(
+      'href',
+      '/settings/membership-and-billing'
+    );
   });
 
   test.skip('should navigate to the subscription tier page when clicking the "Upgrade" button', async ({
     page
   }) => {
     // Click on the "Upgrade" button and ensure it navigates to the subscription tier page where different plans are outlined clearly
+
+    // should display the referral button and functional link
+    const upgrade = page.getByTestId('nav-upgrade');
+    await expect(upgrade).toBeVisible();
+    await expect(upgrade).toHaveAttribute(
+      'href',
+      '/settings/membership-and-billing'
+    );
+
+    await upgrade.click();
+
+    // wait for navigation to happen
+    await page.waitForURL('/settings/membership-and-billing');
   });
 
-  // TODO: Remove flakiness by reducing the calls to navigation
-  test.skip('should navigate to the sign-in page when clicking the Sign-in button', async ({
+  test('should navigate to the sign-in page when clicking the Sign-in button', async ({
     page
   }) => {
     // Click on the Sign-in button and verify that it navigates to the sign-in page
 
+    await openUserMenu(page);
+
     // Signout first to ensure the Sign-in button is visible
-    await page.getByTestId('nav-sign-out').click();
+    await page.getByTestId('nav-user-profile-menu-sign-out').click();
     // Redirects to sign-in
     await page.waitForURL('/sign-in');
     // Go back to landing
     await page.goto('/');
     await page.waitForURL('/');
     await page.waitForLoadState('domcontentloaded');
-    await expect(page.getByTestId('nav-sign-in')).toBeVisible();
+
+    await openUserMenu(page);
+
+    const signIn = page.getByTestId('nav-user-profile-menu-sign-in');
+    await expect(signIn).toBeVisible();
     // Assert that the link leads to the correct url
-    const linkElement = await page.locator('[data-testid="nav-sign-in"]');
-    await expect(linkElement).toHaveAttribute('href', '/sign-in');
+    await expect(signIn).toHaveAttribute('href', '/sign-in');
   });
 
   // Test for managing profile and settings

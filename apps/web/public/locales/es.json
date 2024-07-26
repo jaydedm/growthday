@@ -1,16 +1,16 @@
 {
   "app-header": {
     "aria": {
-      "color-mode-toggle": "Alternar modo de color",
       "home": "Inicio",
-      "language-switcher": "Conmutador de idiomas",
       "menu": "Menú",
       "navigation-drawer": "Cajón de navegación",
       "search": "Búsqueda"
     },
-    "notes": "Notas",
-    "sign-in": "Iniciar Sesión",
-    "sign-out": "Cerrar Sesión"
+    "earn": "Gana 100$",
+    "notifications": "Notificaciones",
+    "profile-picture": "Foto de perfil",
+    "sign-up": "Comience la prueba gratuita",
+    "upgrade": "Actualización"
   },
   "app": {
     "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
@@ -87,12 +87,6 @@
       "title": "Listas de verificación | Growthday Personal Development"
     },
     "page-heading": "Listas de verificación"
-  },
-  "color-mode-toggle": {
-    "aria": {
-      "dark-mode": "Cambiar al modo oscuro",
-      "light-mode": "Cambiar al modo de luz"
-    }
   },
   "common": {
     "backLink": "Atrás",
@@ -494,7 +488,6 @@
     "aria": {
       "left-navigation": "Navegación izquierda"
     },
-    "challenges": "Desafíos",
     "checklists": "Listas de verificación",
     "community": "Comunidad",
     "feedback": "Retroalimentación",
@@ -502,6 +495,7 @@
     "journal": "diario",
     "learn": "Aprenda",
     "life-scores": "Puntuaciones de vida",
+    "notes": "Notas",
     "notifications": "Notificaciones",
     "settings": "Ajustes"
   },
@@ -992,6 +986,23 @@
   },
   "state-select-element": {
     "no-selection": "Selecciona un estado"
+  },
+  "user-profile-menu": {
+    "account": "Cuenta",
+    "appearance": "Apariencia",
+    "appearanceDark": "Apariencia: Oscura",
+    "appearanceLight": "Apariencia: Ligera",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "darkTheme": "Tema oscuro",
+    "language": "Idioma",
+    "languageSelected": "Idioma: {0}",
+    "lightTheme": "Tema ligero",
+    "logout": "Cerrar sesión",
+    "profile": "Perfil",
+    "settings": "Ajustes",
+    "sign-up": "Comience la prueba gratuita",
+    "signIn": "Iniciar sesión"
   },
   "user-profile": {
     "bio-label": "Biografía",

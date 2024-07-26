@@ -65,7 +65,10 @@ export function ReferralHeader() {
         direction="column"
       >
         <Stack spacing={3} maxWidth={440} direction="column">
-          <Paper elevation={0}>
+          <Paper
+            sx={{ backgroundImage: 'var(--mui-overlays-1)' }}
+            elevation={0}
+          >
             <Typography color="secondary.main" fontWeight="bold">
               <Trans id="referral.header.title">REFERRAL PROGRAM</Trans>
             </Typography>

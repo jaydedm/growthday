@@ -1,5 +1,7 @@
 'use client';
 
+import { LearnIcon } from '@/assets/icons/menu/learn-icon';
+import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { appStore } from '@/stores/app-store';
 import { listItemButtonClasses, SvgIconProps } from '@mui/material';
 import { usePathname } from 'next/navigation';
@@ -16,12 +18,12 @@ import { HomeIcon } from '@/assets/icons/menu/home-icon';
 import { JournalIcon } from '@/assets/icons/menu/journal-icon';
 import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
-import { ChallengesIcon } from '@/assets/icons/menu/challenges-icon';
-import { LearnIcon } from '@/assets/icons/menu/learn-icon';
 import { CommunityIcon } from '@/assets/icons/menu/community-icon';
 import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
 import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
 import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
 import {
   ComponentType,
   Fragment,
@@ -53,11 +55,25 @@ export function LinkList(props: ListProps) {
       ariaLabel: i18n.t('left-nav.home')
     },
     {
+      id: 'nav-learn',
+      href: '/learn',
+      Icon: LearnIcon,
+      title: <Trans id="left-nav.learn">Learn</Trans>,
+      ariaLabel: i18n.t('left-nav.learn')
+    },
+    {
       id: 'nav-journal',
       href: '/journal',
       Icon: JournalIcon,
       title: <Trans id="left-nav.journal">Journal</Trans>,
       ariaLabel: i18n.t('left-nav.journal')
+    },
+    {
+      id: 'nav-community',
+      href: '/community',
+      Icon: CommunityIcon,
+      title: <Trans id="left-nav.community">Community</Trans>,
+      ariaLabel: i18n.t('left-nav.community')
     },
     {
       id: 'nav-life-scores',
@@ -74,25 +90,11 @@ export function LinkList(props: ListProps) {
       ariaLabel: i18n.t('left-nav.checklists')
     },
     {
-      id: 'nav-challenges',
-      href: '/challenges',
-      Icon: ChallengesIcon,
-      title: <Trans id="left-nav.challenges">Challenges</Trans>,
-      ariaLabel: i18n.t('left-nav.challenges')
-    },
-    {
-      id: 'nav-learn',
-      href: '/learn',
-      Icon: LearnIcon,
-      title: <Trans id="left-nav.learn">Learn</Trans>,
-      ariaLabel: i18n.t('left-nav.learn')
-    },
-    {
-      id: 'nav-community',
-      href: '/community',
-      Icon: CommunityIcon,
-      title: <Trans id="left-nav.community">Community</Trans>,
-      ariaLabel: i18n.t('left-nav.community')
+      id: 'nav-notes',
+      href: '/notes',
+      Icon: NoteIcon,
+      title: <Trans id="left-nav.notes">Notes</Trans>,
+      ariaLabel: i18n.t('left-nav.notes')
     }
   ];
 

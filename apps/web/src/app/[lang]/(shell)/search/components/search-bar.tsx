@@ -143,7 +143,6 @@ export function SearchBar(props: SearchBarProps) {
 
   return (
     <>
-      <Box sx={{ flexGrow: 1, display: { xs: 'flex', lg: 'none' } }} />
       <IconButton
         onClick={() => setVisible(true)}
         sx={{ display: { xs: 'flex', lg: 'none' } }}
@@ -180,6 +179,7 @@ export function SearchBar(props: SearchBarProps) {
           </IconButton>
         )}
         <Autocomplete
+          data-testid="nav-search-bar"
           freeSolo
           options={autocompleteOptions}
           filterOptions={(x) => x}
@@ -247,6 +247,7 @@ export function SearchBar(props: SearchBarProps) {
           )}
         />
         <IconButton
+          data-testid="nav-brendon-ai"
           id="brendon-ai-button"
           href="/ai/brendon"
           onClick={() => {
@@ -257,6 +258,8 @@ export function SearchBar(props: SearchBarProps) {
             });
           }}
           sx={{
+            p: 0.5,
+            borderRadius: 1.5,
             display: {
               xs: visible ? 'flex' : 'none',
               sm: 'flex'
@@ -271,7 +274,6 @@ export function SearchBar(props: SearchBarProps) {
           />
         </IconButton>
       </Stack>
-      <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' } }} />
     </>
   );
 }

@@ -1,16 +1,16 @@
 {
   "app-header": {
     "aria": {
-      "color-mode-toggle": "Basculer en mode couleur",
       "home": "Accueil",
-      "language-switcher": "Sélecteur de langue",
       "menu": "Menu",
       "navigation-drawer": "Tiroir de navigation",
       "search": "Rechercher"
     },
-    "notes": "Remarques",
-    "sign-in": "Connectez-vous",
-    "sign-out": "Déconnectez-vous"
+    "earn": "Gagnez 100$",
+    "notifications": "Notifications",
+    "profile-picture": "Photo de profil",
+    "sign-up": "Commencez l'essai gratuit",
+    "upgrade": "Mettre à niveau"
   },
   "app": {
     "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie!",
@@ -55,10 +55,10 @@
     "completed": "Élément de la check-list terminé",
     "delete": "Supprimer",
     "errors": {
-      "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression de l'élément de la liste Veuillez réessayer plus tard !",
-      "list": "Erreur dans la liste des éléments de la liste de contrôle Veuillez réessayer plus tard !",
-      "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression de l'élément de la liste Veuillez réessayer plus tard!",
+      "list": "Erreur dans la liste des éléments de la liste de contrôle Veuillez réessayer plus tard!",
+      "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard!"
     },
     "placeholder": "Élément de la liste",
     "recurrence": {
@@ -73,11 +73,11 @@
   "checklist": {
     "add": "Ajouter un nouveau",
     "errors": {
-      "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard !",
-      "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard !",
-      "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard !",
-      "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard !",
-      "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard !"
+      "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard!",
+      "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard!",
+      "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard!",
+      "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard!"
     },
     "loading": "Liste de chargement..."
   },
@@ -87,12 +87,6 @@
       "title": "Listes de contrôle | Growthday Personal Development"
     },
     "page-heading": "Listes de contrôle"
-  },
-  "color-mode-toggle": {
-    "aria": {
-      "dark-mode": "Passez en mode sombre",
-      "light-mode": "Passez en mode éclairage"
-    }
   },
   "common": {
     "backLink": "Retour",
@@ -494,7 +488,6 @@
     "aria": {
       "left-navigation": "Navigation vers la gauche"
     },
-    "challenges": "Difficultés",
     "checklists": "Listes de contrôle",
     "community": "Communauté",
     "feedback": "Feedback",
@@ -502,6 +495,7 @@
     "journal": "Journal",
     "learn": "Apprenez",
     "life-scores": "Scores de vie",
+    "notes": "Remarques",
     "notifications": "Notifications",
     "settings": "Réglages"
   },
@@ -993,14 +987,31 @@
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
   },
+  "user-profile-menu": {
+    "account": "Compte",
+    "appearance": "Apparence",
+    "appearanceDark": "Apparence: Sombre",
+    "appearanceLight": "Apparence: légère",
+    "back": "Retour",
+    "close": "Fermer",
+    "darkTheme": "Thème sombre",
+    "language": "Langue",
+    "languageSelected": "Langue: {0}",
+    "lightTheme": "Thème de la lumière",
+    "logout": "Déconnectez-vous",
+    "profile": "Profil",
+    "settings": "Réglages",
+    "sign-up": "Commencez l'essai gratuit",
+    "signIn": "Connectez-vous"
+  },
   "user-profile": {
     "bio-label": "Biographie",
     "bio-placeholder": "Rédigez une introduction publique à votre sujet",
-    "bio-update-error": "Un problème est survenu lors de la mise à jour de votre biographie. Veuillez réessayer !",
+    "bio-update-error": "Un problème est survenu lors de la mise à jour de votre biographie. Veuillez réessayer!",
     "cover-image": {
       "alt": "Image de couverture",
       "hidden-upload": "Télécharger une image",
-      "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard !"
+      "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard!"
     },
     "cover-picture": {
       "edit-title": "Modifier la photo de couverture"
@@ -1020,7 +1031,7 @@
     },
     "profile-image": {
       "edit-placeholder": "Modifier la photo de profil",
-      "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard !",
+      "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard!",
       "upload-placeholder": "Télécharger une photo de profil"
     },
     "profile-picture": {

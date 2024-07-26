@@ -1,16 +1,16 @@
 {
   "app-header": {
     "aria": {
-      "color-mode-toggle": "Color Mode Toggle",
       "home": "Home",
-      "language-switcher": "Language Switcher",
       "menu": "Menu",
       "navigation-drawer": "Navigation Drawer",
       "search": "Search"
     },
-    "notes": "Notes",
-    "sign-in": "Sign In",
-    "sign-out": "Sign Out"
+    "earn": "Earn $100",
+    "notifications": "Notifications",
+    "profile-picture": "Profile picture",
+    "sign-up": "Start free trial",
+    "upgrade": "Upgrade"
   },
   "app": {
     "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
@@ -87,12 +87,6 @@
       "title": "Checklists | Growthday Personal Development"
     },
     "page-heading": "Checklists"
-  },
-  "color-mode-toggle": {
-    "aria": {
-      "dark-mode": "Switch to dark mode",
-      "light-mode": "Switch to light mode"
-    }
   },
   "common": {
     "backLink": "Back",
@@ -494,7 +488,6 @@
     "aria": {
       "left-navigation": "Left Navigation"
     },
-    "challenges": "Challenges",
     "checklists": "Checklists",
     "community": "Community",
     "feedback": "Feedback",
@@ -502,6 +495,7 @@
     "journal": "Journal",
     "learn": "Learn",
     "life-scores": "Life Scores",
+    "notes": "Notes",
     "notifications": "Notifications",
     "settings": "Settings"
   },
@@ -992,6 +986,23 @@
   },
   "state-select-element": {
     "no-selection": "Select a state"
+  },
+  "user-profile-menu": {
+    "account": "Account",
+    "appearance": "Appearance",
+    "appearanceDark": "Appearance: Dark",
+    "appearanceLight": "Appearance: Light",
+    "back": "Back",
+    "close": "Close",
+    "darkTheme": "Dark theme",
+    "language": "Language",
+    "languageSelected": "Language: {0}",
+    "lightTheme": "Light theme",
+    "logout": "Log out",
+    "profile": "Profile",
+    "settings": "Settings",
+    "sign-up": "Start Free Trial",
+    "signIn": "Sign in"
   },
   "user-profile": {
     "bio-label": "Bio",

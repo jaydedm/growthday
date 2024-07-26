@@ -1,6 +1,7 @@
 import { test, expect, Page } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
 import * as Performance from './utils/evaluatePerformance';
+import { openUserMenu } from './utils/userMenu';
 
 // Define the struct for the test parameters
 interface PageTestParams {
@@ -49,7 +50,8 @@ function runAccessibilityTest(params: PageTestParams) {
       if (signOut) {
         await test.step('Sign out if already signed in', async () => {
           await page.goto('/');
-          await page.click('[data-testid="nav-sign-out"]');
+          await openUserMenu(page);
+          await page.click('[data-testid="nav-user-profile-menu-sign-out"]');
           await page.waitForURL('/sign-in');
         });
       }
@@ -93,7 +95,8 @@ function runPerformanceTest(params: PageTestParams) {
       if (signOut) {
         await test.step('Sign out if already signed in', async () => {
           await page.goto('/');
-          await page.click('[data-testid="nav-sign-out"]');
+          await openUserMenu(page);
+          await page.click('[data-testid="nav-user-profile-menu-sign-out"]');
           await page.waitForURL('/sign-in');
         });
       }

@@ -1,4 +1,3 @@
-import outputs from '@/__generated__/amplify_outputs.json';
 import { getColorModeServer } from '@/actions/get-color-mode-server';
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
@@ -20,10 +19,15 @@ const { APP_URL } = process.env;
 
 const inter = Inter({ subsets: ['latin'] });
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover'
+export const viewport = async (): Promise<Viewport> => {
+  const colorScheme = await getColorModeServer();
+  return {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+    colorScheme,
+    themeColor: '#FF770E'
+  };
 };
 
 configureAmplifyServer();

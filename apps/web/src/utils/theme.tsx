@@ -62,6 +62,22 @@ const baseThemeOptions: ThemeOptions = {
     }
   },
   components: {
+    MuiAppBar: {
+      styleOverrides: {
+        colorPrimary: ({ theme }) => ({
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? theme.palette.primary.main
+              : theme.palette.primary.dark
+        }),
+        colorSecondary: ({ theme }) => ({
+          backgroundColor:
+            theme.palette.mode === 'light'
+              ? theme.palette.secondary.main
+              : theme.palette.secondary.dark
+        })
+      }
+    },
     MuiButton: {
       defaultProps: {
         variant: 'contained'
@@ -79,18 +95,43 @@ const baseThemeOptions: ThemeOptions = {
             borderRadius: '6px',
             backgroundColor:
               theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#FFF',
-            color: 'text.primary',
+            color: theme.palette.text.primary,
             fontSize: '14px',
             '&:hover': {
               backgroundColor:
                 theme.palette.mode === 'dark'
                   ? theme.palette.grey[800]
                   : theme.palette.grey[300],
-              color: theme.palette.mode === 'dark' ? '#FFF' : 'text.primary'
+              color:
+                theme.palette.mode === 'dark'
+                  ? '#FFF'
+                  : theme.palette.text.primary
             },
             '&.Mui-selected': {
               backgroundColor: theme.palette.mode === 'dark' ? '#FFF' : '#000',
               color: theme.palette.mode === 'dark' ? '#000' : '#FFF'
+            }
+          })
+        },
+        {
+          props: { variant: 'neutral' },
+          style: ({ theme }) => ({
+            fontWeight: 600,
+            backgroundColor:
+              theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#FFF',
+            color:
+              theme.palette.mode === 'dark'
+                ? theme.palette.secondary.light
+                : theme.palette.secondary.main,
+            '&:hover': {
+              backgroundColor:
+                theme.palette.mode === 'dark'
+                  ? theme.palette.grey[800]
+                  : theme.palette.grey[300],
+              color:
+                theme.palette.mode === 'dark'
+                  ? theme.palette.secondary.light
+                  : theme.palette.secondary.main
             }
           })
         }

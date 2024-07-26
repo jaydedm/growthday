@@ -19,8 +19,7 @@ describe('App Header', () => {
       render(<AppHeader />, {
         catalog: {
           'app-header': {
-            'sign-in': 'Sign In',
-            'sign-out': 'Sign Out'
+            'sign-in': 'Login'
           }
         }
       });
@@ -29,18 +28,17 @@ describe('App Header', () => {
     expect(appHeader).toBeVisible();
   });
 
-  it('renders sign in button when signed out', async () => {
+  it('renders sign up button when signed out', async () => {
     await act(async () => {
       render(<AppHeader />, {
         catalog: {
           'app-header': {
-            'sign-in': 'Sign In',
-            'sign-out': 'Sign Out'
+            'sign-up': 'Sign up'
           }
         }
       });
     });
-    const signIn = await screen.findByTestId('nav-sign-in');
+    const signIn = await screen.findByTestId('nav-sign-up');
     expect(signIn).toBeVisible();
   });
 
@@ -49,16 +47,9 @@ describe('App Header', () => {
       .spyOn(hooks.authStore.useTracked, 'isSignedIn')
       .mockImplementation(() => true);
     await act(async () => {
-      render(<AppHeader />, {
-        catalog: {
-          'app-header': {
-            'sign-in': 'Sign In',
-            'sign-out': 'Sign Out'
-          }
-        }
-      });
+      render(<AppHeader />);
     });
-    const signOut = await screen.findByTestId('nav-sign-out');
+    const signOut = await screen.findByTestId('nav-user-profile-menu');
     expect(signOut).toBeVisible();
   });
 });
