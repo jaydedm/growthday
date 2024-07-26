@@ -19,11 +19,11 @@ on:
         description: Flag to build the project backend resources
         required: false
         default: 'false'
-      amplify-app-id:
+      amplify-app-name:
         type: string
-        description: App ID passed to Amplify BE build
+        description: Amplify app name to determine which amplify app id for build
         required: false
-        default: 'false'
+        default: 'nimbus'
 jobs:
   amplify-deploy:
     name: Amplify Gen2 Deploy
@@ -69,12 +69,18 @@ jobs:
       - name: Install dependencies
         if: ${{inputs.build-backend == 'true'}}
         run: npm ci
-      - name: Deploy Backend Resources
-        if: ${{inputs.build-backend == 'true'}}
+      - name: Deploy Nimbus Backend Resources
+        if: ${{ inputs.build-backend == 'true' && inputs.amplify-app-name == 'nimbus' }}
         env:
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{inputs.amplify-app-id}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
+      - name: Deploy Cirrus Backend Resources
+        if: ${{ inputs.build-backend == 'true' && inputs.amplify-app-name == 'cirrus' }}
+        env:
+          APP_URL: ${{vars.APP_URL}}
+          APP_SCHEME: ${{vars.APP_SCHEME}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.CIRRUS_APP_ID}}
       - name: Deploy Frontend Resources
         if: ${{inputs.webhook-url != ''}}
         run: |
