@@ -21,6 +21,7 @@ export function NotePageHeader() {
   const query = searchStore.use.query();
   const filter = noteStore.use.filter();
   const pinned = noteStore.use.pinned();
+  const selected = noteStore.use.selected();
   const { i18n } = useLingui();
 
   return (
@@ -43,6 +44,9 @@ export function NotePageHeader() {
           size="small"
           value={query}
           onChange={(e) => {
+            if (selected) {
+              noteStore.set.selected(undefined);
+            }
             searchStore.set.query(e.target.value);
           }}
           InputProps={{
