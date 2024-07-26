@@ -858,6 +858,7 @@
     "title": "Resultados da Pesquisa"
   },
   "settings": {
+    "gift-title": "Dê um presente",
     "membership-and-billing": {
       "title": "Associação e cobrança"
     },
@@ -870,6 +871,7 @@
       "sign-in-and-security": "Login e segurança",
       "teams": "Equipes"
     },
+    "notification-preferences-title": "Preferências de notificação",
     "privacy": {
       "delete-account-action": "Excluir informações",
       "delete-account-content-1": "Tem certeza de que deseja excluir sua conta?",
@@ -923,7 +925,8 @@
         "zipcodeLabel": "CEP/Código postal",
         "zipcodePlaceholder": "CEP/Código postal"
       }
-    }
+    },
+    "teams-title": "Equipes"
   },
   "setup": {
     "complete-profile-cta": "Sim! Entre no GrowthDay!",

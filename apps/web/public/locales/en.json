@@ -858,6 +858,7 @@
     "title": "Search Results"
   },
   "settings": {
+    "gift-title": "Give a gift",
     "membership-and-billing": {
       "title": "Membership and Billing"
     },
@@ -870,6 +871,7 @@
       "sign-in-and-security": "Sign in & security",
       "teams": "Teams"
     },
+    "notification-preferences-title": "Notification Preferences",
     "privacy": {
       "delete-account-action": "Delete information",
       "delete-account-content-1": "Are you sure you want to delete your account?",
@@ -923,7 +925,8 @@
         "zipcodeLabel": "ZIP/postcode",
         "zipcodePlaceholder": "ZIP/postcode"
       }
-    }
+    },
+    "teams-title": "Teams"
   },
   "setup": {
     "complete-profile-cta": "Yes! Enter GrowthDay!",

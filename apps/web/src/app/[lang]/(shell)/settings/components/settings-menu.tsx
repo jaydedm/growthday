@@ -71,7 +71,9 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
   const currentPath = usePathname();
 
   const activeTab = useMemo(
-    () => menuItems.find((item) => currentPath.includes(item.link)),
+    () =>
+      menuItems.find((item) => currentPath.includes(item.link)) ??
+      menuItems.at(0),
     [currentPath]
   );
   return (
