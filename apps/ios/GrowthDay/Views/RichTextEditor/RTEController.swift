@@ -37,11 +37,25 @@ class RichTextEditorController: UIViewController {
         richTextView.delegate = self
         richTextView.showsVerticalScrollIndicator = false
         updateContentHeight()
+        if (isFocused?.wrappedValue == true) {
+            let endPosition = richTextView.endOfDocument
+            richTextView.selectedTextRange = richTextView.textRange(from: endPosition, to: endPosition)
+        }
+        // Add observer for paste event
+        NotificationCenter.default.addObserver(self, selector: #selector(handlePasteNotification), name: UIPasteboard.changedNotification, object: nil)
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self, name: UIPasteboard.changedNotification, object: nil)
     }
 
     private func setupEditorView() {
         view.addSubview(editorView)
         editorView.translatesAutoresizingMaskIntoConstraints = false
+//        editorView.pasteConfiguration = UIPasteConfiguration
+//        pasteWithoutFormatting
+        
+        
         NSLayoutConstraint.activate([
             editorView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             editorView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -84,9 +98,19 @@ class RichTextEditorController: UIViewController {
         let size = richTextView.sizeThatFits(CGSize(width: richTextView.frame.width, height: .infinity))
         delegate?.editorContentHeightDidChange(size.height)
     }
+
+    // New method to handle paste event
+    @objc func handlePasteNotification() {
+        let updatedContent = editorView.getHTML()
+        let size = richTextView.sizeThatFits(CGSize(width: richTextView.frame.width, height: .infinity))
+
+        delegate?.editorContentDidChange(updatedContent, size.height)
+        delegate?.editorContentHeightDidChange(size.height)
+    }
 }
 
 protocol RichTextEditorControllerDelegate: AnyObject {
     func editorContentDidChange(_ content: String, _ contentHeight: Double)
     func editorContentHeightDidChange(_ contentHeight: Double)
 }
+
