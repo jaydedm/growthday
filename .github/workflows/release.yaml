@@ -15,6 +15,7 @@ jobs:
       android: ${{ steps.filter.outputs.android }}
       ios: ${{ steps.filter.outputs.ios }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
+      cirrus: ${{ steps.filter.outputs.cirrus }}
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
       web: ${{ steps.filter.outputs.web }}
     steps:
@@ -31,6 +32,8 @@ jobs:
             - './apps/ios/**'
             nimbus:
             - './apps/nimbus/**'
+            cirrus:
+            - './apps/cirrus/**'
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
             web:
@@ -248,6 +251,17 @@ jobs:
       environment: prod
       webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
       build-backend: 'true'
+  cirrus-deploy-dev:
+    needs: [changes]
+    if: ${{needs.changes.outputs.cirrus == 'true'}}
+    concurrency:
+        group: dev-cirrus-deploy
+        cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/cirrus
+      environment: dev
+      build-backend: 'true'    
   web-deploy-dev:
     needs: [changes]
     concurrency:

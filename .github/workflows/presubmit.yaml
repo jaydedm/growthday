@@ -15,6 +15,7 @@ jobs:
     outputs:
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
       nimbus: ${{ steps.filter.outputs.nimbus }}
+      cirrus: ${{ steps.filter.outputs.cirrus }}
       ios: ${{ steps.filter.outputs.ios }}
       android: ${{ steps.filter.outputs.android }}
     steps:
@@ -140,3 +141,29 @@ jobs:
         run: npm ci
       - name: Run Unit tests
         run: npm run test
+  # Cirrus, there are no tests, try to compile
+  cirrus-tests:
+    name: Cirrus Unit Tests
+    runs-on: ubuntu-latest
+    needs: [changes]
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/cirrus
+    if: ${{needs.changes.outputs.cirrus == 'true'}}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/cirrus/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Compile
+        run: npm run build
