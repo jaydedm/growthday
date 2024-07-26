@@ -24,6 +24,9 @@ struct JournalList: View {
                             }
                         }
                 }
+                if viewModel.isLoadingMore {
+                    loadingSection
+                }
                
             }
         }

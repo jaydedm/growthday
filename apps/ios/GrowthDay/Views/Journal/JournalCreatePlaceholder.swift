@@ -25,7 +25,7 @@ struct JournalCreatePlaceholder: View {
                     .foregroundColor(.gray)
                 Spacer()
                 Button(action: {}) {
-                    Text("Save")
+                    Text("Submit")
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)

@@ -30,7 +30,7 @@ struct JournalCreateAction: View {
                         dismiss()
                     }
                 }) {
-                    Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Save")
+                    Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)
