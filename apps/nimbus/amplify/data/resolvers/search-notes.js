@@ -9,7 +9,7 @@ function getSearchParams(ctx) {
       return [
         {
           wildcard: {
-            responses: {
+            content: {
               value: `*${query}*`,
               case_insensitive: true
             }
