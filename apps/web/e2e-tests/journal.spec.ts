@@ -46,7 +46,7 @@ test.describe('Journal', () => {
 
   // Helper function to save an entry
   async function saveEntry(page: Page) {
-    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('button', { name: 'Submit' }).click();
     await waitForSave(page);
   }
 

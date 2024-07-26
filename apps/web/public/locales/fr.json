@@ -317,7 +317,7 @@
     "cancel": "Annuler",
     "clearPrompt": "Effacer l'invite",
     "createPlaceholder": "Écrivez vos pensées...",
-    "createSave": "Enregistrer",
+    "createSubmit": "Soumettre",
     "custom": {
       "prompt1": " ",
       "title": "Personnalisé"
@@ -619,7 +619,6 @@
       "time": "30 DERNIERS JOURS",
       "title": "Habitudes quotidiennes"
     },
-    "delete": "Êtes-vous sûr de vouloir supprimer ce score de vie?",
     "delete-dialog": {
       "cancelText": "Annuler",
       "confirmText": "Oui, supprimer l'entrée",
@@ -915,8 +914,6 @@
       "title": "Connexion et sécurité",
       "user-info-form": {
         "countryLabel": "Pays",
-        "nameLabel": "Nom complet",
-        "namePlaceholder": "Nom complet",
         "phoneNumberLabel": "Numéro de téléphone",
         "phoneNumberPlaceholder": "Numéro de téléphone",
         "stateLabel": "État",

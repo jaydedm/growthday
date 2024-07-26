@@ -317,7 +317,7 @@
     "cancel": "Cancelar",
     "clearPrompt": "Limpar Prompt",
     "createPlaceholder": "Escreve os teus pensamentos...",
-    "createSave": "Salvar",
+    "createSubmit": "Enviar",
     "custom": {
       "prompt1": " ",
       "title": "Personalizado"
@@ -619,7 +619,6 @@
       "time": "ÚLTIMOS 30 DIAS",
       "title": "Hábitos Diários"
     },
-    "delete": "Tem certeza de que deseja excluir este lifescore?",
     "delete-dialog": {
       "cancelText": "Cancelar",
       "confirmText": "Sim, excluir entrada",
@@ -915,8 +914,6 @@
       "title": "Login e segurança",
       "user-info-form": {
         "countryLabel": "País",
-        "nameLabel": "Nome completo",
-        "namePlaceholder": "Nome completo",
         "phoneNumberLabel": "Número de telefone",
         "phoneNumberPlaceholder": "Número de telefone",
         "stateLabel": "Estado",

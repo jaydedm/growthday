@@ -317,7 +317,7 @@
     "cancel": "Cancel",
     "clearPrompt": "Clear Prompt",
     "createPlaceholder": "Write your thoughts...",
-    "createSave": "Save",
+    "createSubmit": "Submit",
     "custom": {
       "prompt1": " ",
       "title": "Custom"
@@ -619,7 +619,6 @@
       "time": "PAST 30 DAYS",
       "title": "Daily Habits"
     },
-    "delete": "Are you sure you want to delete this lifescore?",
     "delete-dialog": {
       "cancelText": "Cancel",
       "confirmText": "Yes, delete entry",
@@ -915,8 +914,6 @@
       "title": "Sign In And Security",
       "user-info-form": {
         "countryLabel": "Country",
-        "nameLabel": "Full name",
-        "namePlaceholder": "Full name",
         "phoneNumberLabel": "Phone number",
         "phoneNumberPlaceholder": "Phone number",
         "stateLabel": "State",

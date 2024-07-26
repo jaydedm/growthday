@@ -242,7 +242,7 @@ export function CreateJournal({
               onClick={handleSave}
               size="large"
             >
-              <Trans id="journal.createSave">Save</Trans>
+              <Trans id="journal.createSubmit">Submit</Trans>
             </LoadingButton>
           </Stack>
         </Stack>
