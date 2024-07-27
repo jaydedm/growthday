@@ -98,6 +98,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         variant="standard"
         sx={{ display: 'flex' }}
         InputProps={inputProps}
+        disabled={!authStore.useTracked.isSignedIn()}
       />
     </Stack>
   );

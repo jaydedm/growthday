@@ -128,7 +128,8 @@ export function useGetChecklist(date: string) {
           })
         );
       }
-    }
+    },
+    enabled: authStore.useTracked.isSignedIn()
   });
 }
 

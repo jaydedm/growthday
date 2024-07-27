@@ -137,7 +137,8 @@ export function useListAllChecklistItems() {
           })
         );
       }
-    }
+    },
+    enabled: authStore.useTracked.isSignedIn()
   });
 }
 
