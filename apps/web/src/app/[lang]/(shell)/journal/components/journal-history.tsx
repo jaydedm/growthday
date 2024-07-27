@@ -4,7 +4,7 @@ import { InfiniteLoader } from '@/components/infinite-loader';
 import { JournalType } from '@/__generated__/API';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { styled } from '@mui/material/styles';
-import { CSSProperties, KeyboardEvent, useRef, useState } from 'react';
+import { KeyboardEvent, useRef, useState } from 'react';
 import { journalPrompts } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
 import { SearchOutlined } from '@mui/icons-material';
@@ -99,7 +99,7 @@ export function JournalHistory() {
       {!!data?.length ? (
         <Stack direction="column">
           {data.map((journal) => (
-            <JournalEntry journal={journal} key={journal.id} />
+            <JournalEntry query={query} journal={journal} key={journal.id} />
           ))}
           <InfiniteLoader
             py={4}

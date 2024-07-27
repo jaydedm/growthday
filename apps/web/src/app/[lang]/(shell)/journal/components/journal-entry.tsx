@@ -30,10 +30,11 @@ import {
 import { UpdateJournal } from './update-journal';
 
 export type JournalEntryProps = {
+  query?: string;
   journal: JournalItem;
 };
 
-export function JournalEntry({ journal }: JournalEntryProps) {
+export function JournalEntry({ query, journal }: JournalEntryProps) {
   const draftResponses = useReadLocalStorage<string[] | undefined>(
     `update-journal-${journal.id}`
   );
@@ -148,7 +149,7 @@ export function JournalEntry({ journal }: JournalEntryProps) {
                   journal={journal}
                 />
               ) : (
-                <RenderJournal journal={journal} />
+                <RenderJournal query={query} journal={journal} />
               )}
             </Stack>
           </Stack>
