@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
@@ -10,6 +10,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
+import Skeleton from '@mui/material/Skeleton';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
 import { NoteListItem } from './note-list-item';
@@ -28,9 +30,6 @@ export default function NoteList() {
   const theme = useTheme();
   const isMediumOrLargerScreen = useMediaQuery(theme.breakpoints.up('md'));
   const pinned = noteStore.use.pinned();
-  const filter = noteStore.use.filter();
-  const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
-
   const {
     data: searchNotesData,
     isLoading,
@@ -78,7 +77,29 @@ export default function NoteList() {
   return (
     <Box sx={{ p: 3 }}>
       {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
-
+      {isLoading && (
+        <Stack direction="column" spacing={0} sx={{ mt: 2 }}>
+          <Skeleton
+            variant="rounded"
+            width={'100%'}
+            height={'180px'}
+            sx={{
+              bottomLeftRadius: '0',
+              bottomRightRadius: '0'
+            }}
+          />
+          <Divider />
+          <Skeleton
+            variant="rounded"
+            width={'100%'}
+            height={'180px'}
+            sx={{
+              topLeftRadius: '0',
+              topRightRadius: '0'
+            }}
+          />
+        </Stack>
+      )}
       <Paper sx={{ mt: 2 }}>
         {!isLoading && query.length === 0 && notes.length === 0 && (
           <Box
@@ -144,7 +165,7 @@ export default function NoteList() {
             </Box>
           </Box>
         )}
-        {noteListItems}
+        {!isLoading && noteListItems}
         {!pinned && (
           <InfiniteLoader
             py={8}
