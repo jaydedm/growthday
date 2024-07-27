@@ -87,7 +87,6 @@ export default async function Home() {
           <Stack spacing={2} justifyContent="space-between">
             <Typography
               gutterBottom
-              fontWeight={500}
               variant="h5"
               component="h1"
               data-testid="home-message"

@@ -75,7 +75,7 @@ export default function NoteList() {
   }, []);
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box>
       {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
       {isLoading && (
         <Stack direction="column" spacing={0} sx={{ mt: 2 }}>

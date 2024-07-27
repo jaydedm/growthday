@@ -4,7 +4,6 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { LifescoreCard } from './components/lifescore-card';
-import { pageTitleStyles } from './styles';
 import { useLifescoreHistory } from './api/read';
 import { lifescoreTypeLabels } from './assessments/constants/labels';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
@@ -34,8 +33,8 @@ export function LifeScoresPageContent() {
       <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography
           data-testid="life-scores-title"
-          variant="h1"
-          sx={pageTitleStyles}
+          variant="h5"
+          component="h1"
         >
           <Trans id="life-scores.title">Life Scores</Trans>
         </Typography>
