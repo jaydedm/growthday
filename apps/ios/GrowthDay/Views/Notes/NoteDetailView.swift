@@ -5,17 +5,41 @@ struct NoteDetailView: View {
     @State private var showActionSheet: Bool = false
     @Environment(\.dismiss) var dismiss
     @Binding var note: Note
-    @StateObject private var debounceText = DebounceText()
     let viewModel: SearchNoteModel
 
+    @State private var editedContent: String = ""
+
+    private var hasChanges: Bool {
+        return !editedContent.isEmpty && editedContent != note.content
+    }
+
+    init(note: Binding<Note>, viewModel: SearchNoteModel) {
+        self._note = note
+        self.viewModel = viewModel
+        self._editedContent = State(initialValue: note.wrappedValue.content)
+    }
 
     var body: some View {
         VStack(alignment: .leading) {
             NoteEntityCard(note: note, showPin: false, showChevron: false)
+            HStack {
+                Spacer()
+                Button(action: {
+                    updateContent(with: editedContent)
+                    dismissKeyboard()
+                }) {
+                    Text("Submit")
+                        .typography(.buttonSmall)
+                }
+                .padding(.horizontal, 8)
+                .padding(.top, 4)
+                .cornerRadius(8)
+                .disabled(!hasChanges)
+            }
 
             ZStack(alignment: .topLeading) {
-                RichTextEditorView(content: $debounceText.text)
-                if debounceText.text.isEmpty {
+                RichTextEditorView(content: $editedContent)
+                if editedContent.isEmpty {
                     Text("Start taking notes")
                         .padding(.top, 10)
                         .padding(.leading, 6)
@@ -54,11 +78,8 @@ struct NoteDetailView: View {
                 ]
             )
         }
-        .onChange(of: debounceText.debouncedText) { newValue in
-            updateContent(with: newValue)
-        }
         .onAppear {
-            debounceText.text = note.content
+            self.editedContent = note.content
         }
     }
 

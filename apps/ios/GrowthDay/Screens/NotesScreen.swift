@@ -66,8 +66,9 @@ struct SearchNotesView: View {
         }
         .navigationTitle("Notes")
         .environmentObject(viewModel)
+        .contentShape(Rectangle())
         .onTapGesture {
-            fieldIsFocused = false
+            dismissKeyboard()
         }
     }
 }

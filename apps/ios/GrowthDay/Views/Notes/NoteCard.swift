@@ -17,7 +17,11 @@ struct NoteCard: View {
     }
     
     var body: some View {
-        NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel), isActive: $linkIsActive) {
+        
+        ZStack {
+            NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel), isActive: $linkIsActive)  {
+            }.opacity(0)
+            
             VStack(alignment: .leading) {
                 NoteEntityCard(note: note, showPin: true, showChevron: false)
                 RichTextReaderView(note.content)
@@ -32,15 +36,15 @@ struct NoteCard: View {
                 
                 Spacer()
                 Divider().padding(.top, 16)
-            }.multilineTextAlignment(.leading)
+            }
+            .multilineTextAlignment(.leading)
+            
         }
+        .padding(.horizontal)
+        .padding(.top, 16)
+        .contentShape(Rectangle())
         .onTapGesture{
             linkIsActive = true
         }
-        .foregroundColor(.primary)
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal)
-        .padding(.top, 16)
-        
     }
 }

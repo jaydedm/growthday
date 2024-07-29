@@ -19,16 +19,28 @@ struct MediaNoteView: View {
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            RichTextEditorView(content: $noteViewModel.noteContent.text, isDisabled: noteViewModel.isLoading, isFocused: $isFocused)
-                .onChange(of: isFocused) { newValue in
-                    onFocusChange(newValue)
+            if(noteViewModel.isLoading){
+                VStack{
+                    SkeletonView(color: .neutral200)
+                        .frame(height: 12)
+                        .cornerRadius(4)
+                    Spacer()
                 }
-            if noteViewModel.noteContent.text.isEmpty {
-                Text("Start taking notes")
-                    .padding(.top, 4)
-                    .padding(.leading, 6)
-                    .allowsHitTesting(false)
-                    .opacity(0.3)
+                .padding(.top, 8)
+                .padding(.horizontal, 4)
+
+              
+            }else{
+                RichTextEditorView(content: $noteViewModel.noteContent.text, isDisabled: noteViewModel.isLoading, isFocused: $isFocused)
+                    .onChange(of: isFocused) { newValue in
+                        onFocusChange(newValue)
+                    }
+                if noteViewModel.noteContent.text.isEmpty {
+                    Text("Start taking notes")
+
+                        .allowsHitTesting(false)
+                        .opacity(0.3)
+                }
             }
         }
         .scrollDismissesKeyboard(.immediately)
