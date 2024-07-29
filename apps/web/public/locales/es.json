@@ -319,7 +319,7 @@
     "delete": {
       "dialogCancelText": "Cancelar",
       "dialogConfirmText": "Sí, eliminar entrada",
-      "dialogContent": "Al eliminar esta entrada del diario, perderás una GrowthCoin, ¿quieres continuar? Esto no se puede deshacer.",
+      "dialogContent": "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer.",
       "dialogTitle": "¿Eliminar entrada del diario?"
     },
     "emptyStateImageAlt": "Sin diario",

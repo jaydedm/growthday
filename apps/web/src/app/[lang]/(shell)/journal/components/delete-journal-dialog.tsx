@@ -15,15 +15,15 @@ export function DeleteJournalDialog({
   ...props
 }: JournalDeleteDialogProps) {
   return (
-    <Dialog {...props}>
+    <Dialog fullWidth maxWidth="xs" {...props}>
       <DialogTitle>
         <Trans id="journal.delete.dialogTitle">Delete journal entry?</Trans>
       </DialogTitle>
       <DialogContent>
         <DialogContentText>
           <Trans id="journal.delete.dialogContent">
-            By deleting this journal entry you&apos;ll loose one GrowthCoin,
-            would you like to proceed? This can&apos;t be undone.
+            Are you sure you want to delete this? This action can&apos;t be
+            undone.
           </Trans>
         </DialogContentText>
       </DialogContent>

@@ -319,7 +319,7 @@
     "delete": {
       "dialogCancelText": "Annuler",
       "dialogConfirmText": "Oui, supprimer l'entrée",
-      "dialogContent": "En supprimant cette entrée de journal, vous perdrez un GrowthCoin. Voulez-vous continuer? Cela ne peut pas être annulé.",
+      "dialogContent": "Êtes-vous sûr de vouloir le supprimer ? Cette action ne peut pas être annulée.",
       "dialogTitle": "Supprimer une entrée de journal?"
     },
     "emptyStateImageAlt": "Pas de journal",

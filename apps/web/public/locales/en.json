@@ -319,7 +319,7 @@
     "delete": {
       "dialogCancelText": "Cancel",
       "dialogConfirmText": "Yes, delete entry",
-      "dialogContent": "By deleting this journal entry you'll loose one GrowthCoin, would you like to proceed? This can't be undone.",
+      "dialogContent": "Are you sure you want to delete this? This action can't be undone.",
       "dialogTitle": "Delete journal entry?"
     },
     "emptyStateImageAlt": "No journal",
