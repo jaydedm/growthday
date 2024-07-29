@@ -52,17 +52,18 @@ struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration
            .label
-           .typography(.bodySmall)
+           .typography(.body)
            .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
            .padding([.leading, .trailing], 24)
            .padding([.top, .bottom], 16)
            .clipShape(RoundedRectangle(cornerRadius: 50))
+           .foregroundStyle(.tint)
            .scaleEffect(withAnimation {
                configuration.isPressed ? 0.98 : 1.0
            })
            .background(
                RoundedRectangle(cornerRadius: 50)
-                .stroke(.neutral400, lineWidth: 1)
+                .stroke(.tint, lineWidth: 1)
            )
     }
 }

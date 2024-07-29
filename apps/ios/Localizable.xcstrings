@@ -167,6 +167,9 @@
         }
       }
     },
+    "+%lld%%" : {
+
+    },
     "⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations." : {
       "localizations" : {
         "en-GB" : {
@@ -3351,6 +3354,9 @@
     "Rich Content" : {
       "comment" : "Editor"
     },
+    "Score Activity" : {
+
+    },
     "Score your day & capture gratitude" : {
       "localizations" : {
         "en-GB" : {
@@ -3897,6 +3903,7 @@
 
     },
     "Whole Life History" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -3935,6 +3942,9 @@
           }
         }
       }
+    },
+    "Write Journal Entry" : {
+
     },
     "Write your thoughts..." : {
 

@@ -12,7 +12,7 @@ struct WholeLifesScoresLandingView: View {
             ScrollView {
                 Spacer(minLength: 24)
                 
-                NavigationLink(destination: { LifeScoresHistoryScreen() }) {
+                NavigationLink(destination: { LifeScoresHistoryScreen(initialTab: .monthly) }) {
                     LifeScoresProgressView(
                         progress: $progress,
                         heading: "PAST 6 MONTHS",

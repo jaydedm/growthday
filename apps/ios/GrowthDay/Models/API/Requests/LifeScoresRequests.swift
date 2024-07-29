@@ -3,83 +3,91 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func listDailyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<Items<DailyLifescore>> {
+    static func listDailyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<List<DailyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
-        let operationName = "listDailyLifeScoresByOwnerAndCreatedAt"
-        let timeSinceDate = Date(timeIntervalSinceNow: TimeInterval(daysAgo).days)
+        let operationName = "listDailyLifescoreByOwnerAndCreatedAt"
+        let now = Date().toAWSDateTime()
+        let daysAgo = Date(timeIntervalSinceNow: TimeInterval(-daysAgo).days).toAWSDateTime()
         
         let document = """
-            query ListDailyLifeScores {
+            query ListDailyLifeScores($nextToken: String = null) {
                 \(operationName)(
                     owner: "\(userId)::\(userId)",
                     sortDirection: ASC,
-                    createdAt: { between: ["\(Temporal.DateTime(timeSinceDate))","\(Temporal.DateTime.now())"] }
+                    createdAt: { between: ["\(daysAgo)","\(now)"] },
+                    nextToken: $nextToken
                 )
-            {
-              items {
-                id
-                averageScorePercentage
-                clarityScore
-                courageScore
-                createdAt
-                energyScore
-                influenceScore
-                moodScore
-                movementScore
-                necessityScore
-                nutritionScore
-                productivityScore
-                sleepScore
-                owner
-              }
-              nextToken
+                {
+                  items {
+                    id
+                    averageScorePercentage
+                    clarityScore
+                    courageScore
+                    createdAt
+                    energyScore
+                    influenceScore
+                    moodScore
+                    movementScore
+                    necessityScore
+                    nutritionScore
+                    productivityScore
+                    sleepScore
+                    owner
+                  }
+                  nextToken
+                }
             }
         """
         
-        return GraphQLRequest<Items<DailyLifescore>>(
+        return GraphQLRequest<List<DailyLifescore>>(
             document: document,
-            responseType: Items<DailyLifescore>.self,
+            variables: ["nextToken": nextToken as Any],
+            responseType: List<DailyLifescore>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
-    static func listMonthlyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<Items<DailyLifescore>> {
+    static func listMonthlyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<List<MonthlyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
-        let operationName = "listMonthlyLifeScoresByOwnerAndCreatedAt"
-        let timeSinceDate = Date(timeIntervalSinceNow: TimeInterval(daysAgo).days)
+        let operationName = "listMonthlyLifescoreByOwnerAndCreatedAt"
+        let now = Date().toAWSDateTime()
+        let daysAgo = Date(timeIntervalSinceNow: TimeInterval(-daysAgo).days).toAWSDateTime()
         
         let document = """
-            query ListDailyLifeScores {
+            query ListMonthlyLifeScores($nextToken: String = null) {
                 \(operationName)(
                     owner: "\(userId)::\(userId)",
                     sortDirection: ASC,
-                    createdAt: { between: ["\(Temporal.DateTime(timeSinceDate))","\(Temporal.DateTime.now())"] }
+                    createdAt: { between: ["\(daysAgo)","\(now)"] },
+                    nextToken: $nextToken
                 )
-            {
-              items {
-                id
-                averageScorePercentage
-                createdAt
-                experienceScore
-                familyScore
-                financeScore
-                friendScore
-                healthScore
-                learningScore
-                mentalAndEmotionalScore
-                missionScore
-                owner
-                partnerAndLoveScore
-                spiritScore
-              }
-              nextToken
+                {
+                  nextToken
+                  items {
+                      averageScorePercentage
+                      createdAt
+                      experienceScore
+                      familyScore
+                      financeScore
+                      friendScore
+                      healthScore
+                      id
+                      learningScore
+                      mentalAndEmotionalScore
+                      missionScore
+                      owner
+                      partnerAndLoveScore
+                      spiritScore
+                  }
+                }
             }
         """
         
-        return GraphQLRequest<Items<DailyLifescore>>(
+        return GraphQLRequest<List<MonthlyLifescore>>(
             document: document,
-            responseType: Items<DailyLifescore>.self,
+            variables: ["nextToken": nextToken as Any],
+            responseType: List<MonthlyLifescore>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
