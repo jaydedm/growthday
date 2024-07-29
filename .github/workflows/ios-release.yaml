@@ -1,0 +1,113 @@
+name: iOS App Release Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    name: Get Changed Files
+    permissions:
+      contents: read
+    outputs:
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use Github's API
+          token: ""
+          filters: |
+            ios:
+            - './apps/ios/**'
+            - './.github/workflows/ios-release.yaml'
+  ios-deploy:
+    runs-on: macos-14
+    name: iOS App Deploy
+    if: ${{needs.changes.outputs.ios == 'true'}}
+    needs: [changes]
+    environment: prod
+    concurrency:
+      group: ios-deploy
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/apps/ios/Gemfile
+      AMPLIFY_APP_ID: ${{vars.AMPLIFY_APP_ID}}
+      CI: '1'
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: List Xcode installations
+        run: sudo ls -1 /Applications | grep "Xcode"
+      - name: Install Amplify CLI
+        run: npm install -g @aws-amplify/backend-cli
+      - name: Assume Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/cloudformation-pipeline-execution-role
+          aws-region: us-east-1
+      - name: Lookup Amplify Pipeline Role
+        id: get-amplify-pipeline-role
+        run: |
+          MATCH_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MobilePipelineRoleArn`].Value' --output text)
+          echo "match-pipeline-role=${MATCH_ROLE}" >> $GITHUB_OUTPUT
+      - name: Lookup Match S3 Bucket
+        id: get-match-bucket
+        run: |
+          MATCH_BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MatchCertBucket`].Value' --output text)
+          echo "match-bucket=${MATCH_BUCKET}" >> $GITHUB_OUTPUT
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.match-pipeline-role}}
+          aws-region: us-east-1
+      - name: Generate Amplify outputs
+        run: npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main
+      - name: Download App Store Connect API Key file
+        run: |
+          aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
+          echo "APP_STORE_KEY_PATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
+      - name: Set latest build number
+        run: agvtool new-version ${{vars.TESTFLIGHT_BUILD_NUMBER}}
+      - name: Fastlane Release
+        run: bundle exec fastlane release
+        env:
+          APP_STORE_CONNECT_TEAM_ID: ${{secrets.APP_STORE_CONNECT_TEAM_ID}}
+          APP_STORE_ISSUER_ID: ${{secrets.APP_STORE_ISSUER_ID}}
+          APP_STORE_KEY_ID: ${{secrets.APP_STORE_KEY_ID}}
+          APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
+          APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
+          STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
+          CI: "1"
+          MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
+          MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
+          XCODE_VERSION: ${{vars.XCODE_VERSION}}
+          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: ${{vars.XCODEBUILD_SETTINGS_TIMEOUT}}
+      - name: Update Build Number Variable
+        run: |
+          set -e
+          VERSION=$(agvtool what-version -terse)
+          curl -L \
+            -X PATCH \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{secrets.IOS_PIPELINE_GITHUB_TOKEN}}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            ${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
+            -d "{\"name\":\"TESTFLIGHT_BUILD_NUMBER\",\"value\":\"${VERSION}\"}"
