@@ -111,6 +111,7 @@ jobs:
           echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Put Amplify Outputs Files in Correct Place
         run: |
+          mkdir -p ./app/src/main/res/raw
           mv -v $DEV_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json ./app/src/main/res/raw/amplify_outputs_dev.json
           mv -v $PROD_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json ./app/src/main/res/raw/amplify_outputs_prod.json
       - name: Generate Amplify models
