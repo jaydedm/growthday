@@ -54,68 +54,6 @@ jobs:
           do
               sam validate --lint --template-file $i
           done
-  android-build:
-    name: Android Build
-    runs-on: ubuntu-latest
-    if: ${{needs.changes.outputs.android == 'true'}}
-    needs: [changes]
-    environment: dev
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      BUNDLE_GEMFILE: ${{ github.workspace }}/apps/android/Gemfile
-      AMPLIFY_APP_ID: ${{vars.AMPLIFY_APP_ID}}
-      STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
-      CI: '1'
-    defaults:
-      run:
-        working-directory: apps/android
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.2'
-          bundler-cache: true
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: apps/android/package-lock.json
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: corretto
-          cache: 'gradle'
-          cache-dependency-path: 'apps/android/app/build.gradle.kts'
-      - name: Install Amplify Dependencies
-        run: npm i
-      - name: Assume Bootstrap Role
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
-          aws-region: us-east-1
-      - name: Lookup Amplify Pipeline Role
-        id: get-amplify-pipeline-role
-        run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
-          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
-      - name: Assume Amplify Pipeline Role
-        id: assume-pipeline-role
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
-          aws-region: us-east-1
-      - name: Generate Amplify outputs
-        run: npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir ./app/src/main/res/raw --outputs-version 1
-      - name: Generate Amplify models
-        run: npx ampx generate graphql-client-code --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --format modelgen --model-target java --out ./app/src/main/java
-      - name: Build
-        run: bundle exec fastlane build
   nimbus-tests:
     name: Nimbus Unit Tests
     runs-on: ubuntu-latest
