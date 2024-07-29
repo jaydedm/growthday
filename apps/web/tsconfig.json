@@ -18,9 +18,15 @@
       }
     ],
     "paths": {
+      /** Alias to import styles from 'mui-tiptap'. */
+      "mui-tiptap-styles": ["./node_modules/mui-tiptap/dist/styles"],
+      /** Alias for jest related imports. */
       "@/jest/*": ["./jest/*"],
+      /** Alias for source directory imports. */
       "@/*": ["./src/*"],
+      /** Alias for public directory imports. */
       "~/*": ["./public/*"],
+      /** Alias for schema imports. */
       "@/schema": ["../nimbus/amplify/data/resource"]
     },
     "target": "ES2017"

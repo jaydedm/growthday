@@ -8,7 +8,7 @@ import { v4 } from 'uuid';
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
   logLevel: 'INFO',
-  serviceName: 'comments-count-stream-handler'
+  serviceName: 'post-confirmation-trigger-handler'
 });
 
 /**

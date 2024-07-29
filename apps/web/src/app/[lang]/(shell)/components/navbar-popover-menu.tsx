@@ -397,9 +397,10 @@ export function NavbarPopoverMenu() {
         </MenuItem>
         <LanguageMenu popupState={languagePopupState} />
         {isSignedIn ? (
-          <>
-            <Divider />
+          [
+            <Divider key="divider" />,
             <MenuItem
+              key="sign-out-button"
               data-testid="nav-user-profile-menu-sign-out"
               component={Link}
               href="/sign-out"
@@ -416,7 +417,7 @@ export function NavbarPopoverMenu() {
                 <Trans id="user-profile-menu.logout">Log out</Trans>
               </ListItemText>
             </MenuItem>
-          </>
+          ]
         ) : (
           <Button
             sx={{

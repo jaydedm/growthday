@@ -1,5 +1,14 @@
+'use client';
+
 import Box, { BoxProps } from '@mui/material/Box';
 import sanitize from 'sanitize-html';
+
+/**
+ * Import the `getEditorStyles` function from the 'mui-tiptap/styles' package.
+ * This function is originally internal to the package and is imported via an alias
+ * defined in the `tsconfig.json` paths configuration.
+ */
+import { getEditorStyles } from 'mui-tiptap-styles';
 
 export function RenderHTML({
   children,
@@ -8,9 +17,26 @@ export function RenderHTML({
 }: Omit<BoxProps<'div'>, 'children'> & { children?: string | null }) {
   return (
     <Box
-      component="div"
       {...props}
-      sx={[{ wordBreak: 'break-word' }, ...(Array.isArray(sx) ? sx : [sx])]}
+      sx={[
+        getEditorStyles,
+        {
+          wordBreak: 'break-word',
+          // Editor do not retain empty line breaks. Fixing with css here
+          // Reference: https://github.com/ueberdosis/tiptap/issues/412#issuecomment-1500873959
+          '@supports (height: 1lh)': {
+            'p:empty': {
+              height: '1lh'
+            }
+          },
+          '@supports not (height: 1lh)': {
+            'p:empty::after': {
+              content: '"\\00A0"'
+            }
+          }
+        },
+        ...(Array.isArray(sx) ? sx : [sx])
+      ]}
       dangerouslySetInnerHTML={{ __html: sanitize(children ?? '') }}
     />
   );
