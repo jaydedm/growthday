@@ -110,6 +110,13 @@ export function useCreateJournal() {
     },
     onSuccess: (newJournal, _, context) => {
       if (!newJournal) return;
+      snackbarStore.set.create(
+        'success',
+        i18n.t({
+          id: 'journal.success.create',
+          message: 'Journal created successfully!'
+        })
+      );
       createGrowthCoinTransaction({
         shouldNotAddCoinsCallback,
         coinsAdded: 1,

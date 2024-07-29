@@ -86,6 +86,13 @@ export function useUpdateJournal() {
     },
     onSuccess: (updatedJournal, _, context) => {
       if (!updatedJournal) return;
+      snackbarStore.set.create(
+        'success',
+        i18n.t({
+          id: 'journal.success.update',
+          message: 'Journal updated successfully!'
+        })
+      );
       updateJournalInQueryData(
         queryClient,
         context.previousJournals,

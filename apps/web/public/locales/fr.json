@@ -274,7 +274,7 @@
     "submit-code-button": "Soumettre"
   },
   "growth-coin": {
-    "create": "{0} {1} Growthcoin"
+    "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
@@ -451,6 +451,11 @@
     "share": {
       "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance!",
       "title": "Le meilleur journal numérique sur l'état d'esprit au monde pour une meilleure conscience de soi"
+    },
+    "success": {
+      "create": "Journal créé avec succès !",
+      "delete": "Journal supprimé avec succès !",
+      "update": "Journal mis à jour avec succès !"
     },
     "title": "Journal",
     "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer?",

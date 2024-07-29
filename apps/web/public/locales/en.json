@@ -274,7 +274,7 @@
     "submit-code-button": "Submit"
   },
   "growth-coin": {
-    "create": "{0}{1} Growthcoin"
+    "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
@@ -451,6 +451,11 @@
     "share": {
       "description": "Let us guide you to success with over 100 research-backed journaling prompts for greater self-awareness, positivity and growth!",
       "title": "The World's Best Digital Mindset Journal for Greater Self-Awareness"
+    },
+    "success": {
+      "create": "Journal created successfully!",
+      "delete": "Journal deleted successfully!",
+      "update": "Journal updated successfully!"
     },
     "title": "Journal",
     "unsavedWarning": "By switching your prompt, all written content will be removed. Would you like to proceed?",

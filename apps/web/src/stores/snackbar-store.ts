@@ -1,6 +1,12 @@
 'use client';
 
-import { enqueueSnackbar, VariantType, closeSnackbar } from 'notistack';
+import {
+  enqueueSnackbar,
+  VariantType,
+  closeSnackbar,
+  SnackbarKey,
+  OptionsObject
+} from 'notistack';
 import { ReactNode } from 'react';
 import { createStore } from 'zustand-x';
 
@@ -31,16 +37,20 @@ import { createStore } from 'zustand-x';
  * snackbarStore.set.create('success', <Trans id="successMessage">Your changes have been saved successfully!</Trans>);
  * ```
  */
-
-export let snackbarStoreTimeout: NodeJS.Timeout | undefined;
-
 export const snackbarStore = createStore('snackbar')<{}>({}).extendActions(
-  (set) => ({
-    create(variant: VariantType, message: ReactNode) {
-      enqueueSnackbar({ variant, message });
+  () => ({
+    create<V extends VariantType>(
+      variant: V,
+      message: ReactNode,
+      options?: Omit<OptionsObject<V>, 'variant'> & { icon?: ReactNode }
+    ) {
+      return enqueueSnackbar(message, {
+        ...options,
+        variant: variant as VariantType
+      });
     },
-    close() {
-      closeSnackbar();
+    close(key?: SnackbarKey) {
+      closeSnackbar(key);
     }
   })
 );

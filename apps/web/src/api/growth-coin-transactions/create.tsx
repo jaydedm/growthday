@@ -10,7 +10,7 @@ import {
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Box, Typography } from '@mui/material';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
-import { Trans } from '@lingui/macro';
+import { Plural, Trans } from '@lingui/macro';
 
 export type ShouldNotAddCoinsCallback = (
   mostRecentGrowthCoinTransaction: Awaited<
@@ -72,15 +72,15 @@ export const useCreateGrowthCoinTransactionMutation = () => {
 
       snackbarStore.set.create(
         'success',
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <GrowthCoinIcon />
-          <Typography variant="body2" sx={{ paddingLeft: '0.5rem' }}>
-            <Trans id="growth-coin.create">
-              {variables.coinsAdded > 0 && '+'}
-              {variables.coinsAdded} Growthcoin
-            </Trans>
-          </Typography>
-        </Box>
+        <Plural
+          id="growth-coin.create"
+          value={variables.coinsAdded}
+          one="+# Growthcoin"
+          other="+# Growthcoins"
+        />,
+        {
+          icon: <GrowthCoinIcon />
+        }
       );
 
       if (window.analytics) {

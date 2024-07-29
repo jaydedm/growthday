@@ -274,7 +274,7 @@
     "submit-code-button": "Enviar"
   },
   "growth-coin": {
-    "create": "{0} {1} Growthcoin"
+    "create": "{0, plural, one {+# Growthcoin} other {+# Growtcoins}}"
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
@@ -451,6 +451,11 @@
     "share": {
       "description": "¡Permítanos guiarlo hacia el éxito con más de 100 consejos para llevar un diario respaldados por investigaciones para una mayor autoconciencia, positividad y crecimiento!",
       "title": "El mejor diario de mentalidad digital del mundo para una mayor autoconciencia"
+    },
+    "success": {
+      "create": "¡El diario se creó correctamente!",
+      "delete": "¡El diario se ha eliminado correctamente!",
+      "update": "¡La revista se actualizó correctamente!"
     },
     "title": "Diario",
     "unsavedWarning": "Al cambiar el mensaje, se eliminará todo el contenido escrito. ¿Desea continuar?",

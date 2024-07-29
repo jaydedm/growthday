@@ -7,11 +7,17 @@ import {
   SnackbarKey,
   SnackbarProvider
 } from 'notistack';
-import { ForwardedRef, forwardRef } from 'react';
+import { ForwardedRef, forwardRef, ReactNode } from 'react';
 
 const SnackbarComponent = forwardRef(
   (
-    { id, variant, message, action: actionOrFunction }: InternalSnack,
+    {
+      id,
+      variant,
+      message,
+      action: actionOrFunction,
+      icon
+    }: InternalSnack & { icon?: ReactNode },
     ref: ForwardedRef<HTMLDivElement>
   ) => {
     const action =
@@ -20,7 +26,7 @@ const SnackbarComponent = forwardRef(
         : actionOrFunction;
 
     return (
-      <Alert ref={ref} severity={variant as any} action={action}>
+      <Alert ref={ref} severity={variant as any} action={action} icon={icon}>
         {message}
       </Alert>
     );
@@ -43,7 +49,7 @@ const action = (key: SnackbarKey) => (
 export function AppSnackbarProvider() {
   return (
     <SnackbarProvider
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       autoHideDuration={3000}
       maxSnack={3}
       dense

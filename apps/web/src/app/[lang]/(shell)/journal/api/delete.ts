@@ -63,6 +63,13 @@ export function useDeleteJournal() {
       });
     },
     onSuccess: () => {
+      snackbarStore.set.create(
+        'success',
+        i18n.t({
+          id: 'journal.success.delete',
+          message: 'Journal deleted successfully!'
+        })
+      );
       queryClient.invalidateQueries({
         queryKey,
         refetchType: 'none'
