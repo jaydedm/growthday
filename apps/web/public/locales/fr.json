@@ -694,6 +694,9 @@
     "submit": "Soumettre",
     "title": "Remarques"
   },
+  "notifications": {
+    "title": "Notifications"
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Activer la visibilité des mots de passe"

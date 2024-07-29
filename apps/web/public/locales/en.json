@@ -694,6 +694,9 @@
     "submit": "Submit",
     "title": "Notes"
   },
+  "notifications": {
+    "title": "Notifications"
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Toggle password visibility"

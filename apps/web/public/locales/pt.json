@@ -694,6 +694,9 @@
     "submit": "Enviar",
     "title": "Notas"
   },
+  "notifications": {
+    "title": "Notificações"
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Alternar a visibilidade da senha"
