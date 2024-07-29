@@ -24,7 +24,7 @@ struct Toolbars {
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
-            Button(action: { print("Share LifeScore") }) {
+            ShareLink(item: URL(string: "https://app.growthday.com/life-scores")!, preview: SharePreview("LifeScores", image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                 ShareIcon()
                     .stroke(.textPrimary)
                     .frame(width: 24, height: 24)
