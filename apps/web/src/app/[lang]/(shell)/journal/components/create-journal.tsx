@@ -113,7 +113,8 @@ export function CreateJournal({
       images
     });
     setImages([]);
-    resetResponses(journalType);
+    setJournalType(JournalType.CUSTOM);
+    resetResponses(JournalType.CUSTOM);
   }, [
     isEmptyResponse,
     mutateAsync,
@@ -122,6 +123,7 @@ export function CreateJournal({
     customPrompts,
     images,
     setImages,
+    setJournalType,
     resetResponses,
     i18n
   ]);
