@@ -109,7 +109,7 @@ class NoteViewModel : ViewModel() {
         try {
             if (note != null) {
                 // Update existing note
-                val noteToSave = note.copyOfBuilder().content(noteContent).build()
+                val noteToSave = note.copyOfBuilder().owner(null).content(noteContent).build()
                 val req = (ModelMutation.update(noteToSave) as AppSyncGraphQLRequest).newBuilder()
                     .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
                     .build<Note>()

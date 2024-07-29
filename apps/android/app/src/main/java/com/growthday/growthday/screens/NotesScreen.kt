@@ -136,12 +136,11 @@ fun NotesContent(viewModel: SearchNoteModel) {
             windowInsets = WindowInsets(top = 0, bottom = 0)
 
         )
+        SearchBar(viewModel = viewModel)
+        EntityTypeSelector(viewModel = viewModel)
         if (notes.isEmpty() && !isLoading && query.isEmpty() && !showPinned) {
             EmptyState()
         } else {
-            SearchBar(viewModel = viewModel)
-            EntityTypeSelector(viewModel = viewModel)
-
             if (isLoading && notes.isEmpty()) {
                 LoadingState()
             } else if (notes.isEmpty()) {

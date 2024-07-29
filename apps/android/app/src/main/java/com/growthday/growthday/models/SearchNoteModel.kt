@@ -133,7 +133,7 @@ class SearchNoteModel : ViewModel() {
                 updatedNotes[index] = note
                 _notes.value = updatedNotes
 
-                val req = (ModelMutation.update(note) as AppSyncGraphQLRequest)
+                val req = (ModelMutation.update(note.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
                 val response = GrowthDayAPI.mutate(req)
 
                 if (response == null) {
@@ -147,7 +147,7 @@ class SearchNoteModel : ViewModel() {
                 }
             } else {
                 // Note is not in the list, perform API call without optimistic update
-                val req = (ModelMutation.update(note) as AppSyncGraphQLRequest)
+                val req = (ModelMutation.update(note.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
                 GrowthDayAPI.mutate(req)
             }
         }

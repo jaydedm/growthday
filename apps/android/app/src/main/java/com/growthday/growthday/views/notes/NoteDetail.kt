@@ -5,9 +5,11 @@ import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,13 +35,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Note
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchNoteModel
-import com.growthday.growthday.utils.useDebounce
+import com.growthday.growthday.styles.TextVariant
+import com.growthday.growthday.styles.typography
+import com.growthday.growthday.views.modifiers.Button
+import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
+import com.growthday.growthday.views.modifiers.ButtonType
 import com.growthday.growthday.views.notes.NoteEntityCard
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -48,12 +55,8 @@ import com.growthday.growthday.views.notes.NoteEntityCard
 fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavController) {
     var showActionSheet by remember { mutableStateOf(false) }
     var content by remember { mutableStateOf(note.content) }
+    val keyboardController = LocalSoftwareKeyboardController.current
 
-
-    // Use debounce to update the note content
-    content.useDebounce(delayMillis = 300L) { newValue ->
-        updateContent(newValue, note, viewModel)
-    }
 
     Column(
         modifier = Modifier
@@ -96,6 +99,26 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
                 showChevron = false,
             )
 
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                Button(
+                    modifier = Modifier
+                        .buttonDefault(),
+                    type = ButtonType.Ghost,
+                    enabled = content.isNotEmpty() && content != note.content,
+                    onClick = {
+                        keyboardController?.hide()
+                        updateContent(content, note, viewModel)
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.submit),
+                        style = typography(TextVariant.Caption)
+                    )
+                }
+            }
             RichTextEditor(
                 initialText=content,
                 modifier = Modifier

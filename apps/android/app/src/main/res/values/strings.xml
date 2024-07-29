@@ -111,4 +111,5 @@
   <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>
   <string name="lifescore_plural_score">SCORES</string>
   <string name="lifescore_singular_score">SCORE</string>
+  <string name="submit">Submit</string>
 </resources>
