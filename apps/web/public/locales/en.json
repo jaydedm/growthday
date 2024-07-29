@@ -890,6 +890,7 @@
         "code-dialog-title": "Enter confirmation code",
         "code-label": "Confirmation code",
         "confirm-password-label": "Confirm password",
+        "email-change-label": "Change",
         "email-change": {
           "code-resent": "Code sent!",
           "successMessage": "Email updated!"
@@ -900,6 +901,7 @@
         "email-label": "Email",
         "new-password-label": "New password",
         "old-password-label": "Current password",
+        "password-change-label": "Change",
         "password-dialog-cancel": "Cancel",
         "password-dialog-continue": "Confirm",
         "password-dialog-title": "Change password",
@@ -1031,6 +1033,7 @@
       "title": "Edit name"
     },
     "profile-image": {
+      "alt-text": "Profile picture",
       "edit-placeholder": "Edit profile picture",
       "upload-error": "Failed to upload image. Please try again later!",
       "upload-placeholder": "Upload profile picture"

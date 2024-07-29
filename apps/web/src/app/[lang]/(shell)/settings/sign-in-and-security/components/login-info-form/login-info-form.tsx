@@ -14,6 +14,7 @@ import {
 import { PasswordChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/password-change-dialog';
 import { noop } from 'lodash-es';
 import { authStore } from '@/stores/auth-store';
+import { Trans } from '@lingui/macro';
 
 /**
  * Component for displaying and managing user login information.
@@ -54,7 +55,13 @@ export function LoginInfoForm() {
                 size={'small'}
                 {...bindTrigger(emailDialogState)}
               >
-                Change
+                <Trans
+                  id={
+                    'settings.sign-in-and-security.login-info.email-change-label'
+                  }
+                >
+                  Change
+                </Trans>
               </Button>
             )
           }}
@@ -73,7 +80,13 @@ export function LoginInfoForm() {
                 size={'small'}
                 {...bindTrigger(passwordDialogState)}
               >
-                Change
+                <Trans
+                  id={
+                    'settings.sign-in-and-security.login-info.password-change-label'
+                  }
+                >
+                  Change
+                </Trans>
               </Button>
             )
           }}

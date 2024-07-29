@@ -890,6 +890,7 @@
         "code-dialog-title": "Entrez le code de confirmation",
         "code-label": "Code de confirmation",
         "confirm-password-label": "Confirmer le mot de",
+        "email-change-label": "Changement",
         "email-change": {
           "code-resent": "Code envoyé!",
           "successMessage": "E-mail mis à jour!"
@@ -900,6 +901,7 @@
         "email-label": "Courrier électronique",
         "new-password-label": "Nouveau mot de passe",
         "old-password-label": "Mot de passe actuel",
+        "password-change-label": "Changement",
         "password-dialog-cancel": "Annuler",
         "password-dialog-continue": "Confirmer",
         "password-dialog-title": "Changer le mot de passe",
@@ -1031,6 +1033,7 @@
       "title": "Modifier le nom"
     },
     "profile-image": {
+      "alt-text": "Photo de profil",
       "edit-placeholder": "Modifier la photo de profil",
       "upload-error": "Impossible de charger l'image. Veuillez réessayer plus tard!",
       "upload-placeholder": "Télécharger une photo de profil"

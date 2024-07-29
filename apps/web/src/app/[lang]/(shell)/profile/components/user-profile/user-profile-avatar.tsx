@@ -407,6 +407,7 @@ export const UserProfileAvatar = forwardRef<
 >(({ profile, isOwner }, ref) => {
   const [{ data: image }] = useS3Images(profile.profileImage?.s3Key);
   const src = image?.url.href;
+  const lingui = useLingui();
 
   if (isOwner) {
     return (
@@ -420,7 +421,13 @@ export const UserProfileAvatar = forwardRef<
 
   return (
     <Avatar
-      alt={profile.displayName ?? 'Profile picture'}
+      alt={
+        profile.displayName ??
+        lingui.i18n.t({
+          id: 'user-profile.profile-image.alt-text',
+          message: 'Profile picture'
+        })
+      }
       src={src}
       sx={{
         width: USER_PROFILE_AVATAR_SIZE,
