@@ -3,7 +3,7 @@ import Amplify
 
 @Observable 
 class LifeScoresAssessmentViewModel {
-    func createLifeScore(from responses: [AssessmentPrompt: Int]) {
+    func createLifeScore(from responses: [AssessmentPrompt: Int]) async {
         let isDaily = responses.keys.contains(where: { $0 == .clarity })
         
         if isDaily {
@@ -22,9 +22,7 @@ class LifeScoresAssessmentViewModel {
                 createdAt: Temporal.DateTime.now()
             )
             
-            Task {
-                await GrowthDayAPI.mutate(request: .create(newLifeScore, authMode: .amazonCognitoUserPools))
-            }
+            let _ = await GrowthDayAPI.mutate(request: .create(newLifeScore, authMode: .amazonCognitoUserPools))
         } else {
             let newLifeScore = MonthlyLifescore(
                 healthScore: responses[.health]!,
@@ -41,9 +39,7 @@ class LifeScoresAssessmentViewModel {
                 createdAt: Temporal.DateTime.now()
             )
             
-            Task {
-                await GrowthDayAPI.mutate(request: .create(newLifeScore, authMode: .amazonCognitoUserPools))
-            }
+            let _ = await GrowthDayAPI.mutate(request: .create(newLifeScore, authMode: .amazonCognitoUserPools))
         }
     }
     

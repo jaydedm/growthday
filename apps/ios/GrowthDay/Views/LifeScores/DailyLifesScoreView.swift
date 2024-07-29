@@ -1,7 +1,7 @@
 import SwiftUI
 import Charts
 
-    struct DailyLifeScoresView: View {
+struct DailyLifeScoresView: View {
     @State private var isTakingLifeScoreAssessment = false
     @State var data: [ChartData] = (0...90).map {
         ChartData.init(
@@ -16,8 +16,10 @@ import Charts
                 Spacer(minLength: 24)
                 NavigationLink {
                     LifeScoresHistoryScreen()
-                } label: { LifeScoresProgressView() }
-               Spacer(minLength: 32)
+                } label: {
+//                    LifeScoresProgressView(progress: 54, heading: "PAST 30 DAYS", numberOfScores: 1)
+                }
+                Spacer(minLength: 32)
                 LifeScoreChart(data: $data)
                     .padding([.leading, .trailing], 12)
                     .frame(minHeight: 160)
@@ -61,16 +63,24 @@ struct LifeScoreChart: View {
                 LineMark(
                     x: .value("Date", item.date),
                     y: .value("Lifescore", item.score)
-                ).interpolationMethod(.catmullRom).foregroundStyle(.blue)
+                )
+                .interpolationMethod(.linear)
+                .foregroundStyle(.blue)
+                
                 AreaMark(
                     x: .value("Date", item.date),
                     y: .value("Lifescore", item.score)
-                ).interpolationMethod(.catmullRom).foregroundStyle(LinearGradient(colors: [Color.blue.opacity(0.25), Color.blue.opacity(0)], startPoint: .top, endPoint: .bottom))
+                )
+                .interpolationMethod(.linear)
+                .foregroundStyle(
+                    LinearGradient(colors: [Color.blue.opacity(0.25), Color.blue.opacity(0)],
+                                   startPoint: .top, endPoint: .bottom
+                                  )
+                )
             }
         }
         .chartXAxis {
             AxisMarks(
-                values: .automatic(desiredCount: 3),
                 stroke: StrokeStyle(lineWidth: 0)
             )
         }

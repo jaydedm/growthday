@@ -8,7 +8,7 @@ struct WholeLifesScoreView: View {
             ScrollView {
                 Spacer(minLength: 24)
                 NavigationLink(destination: { LifeScoresHistoryScreen() }) {
-                    LifeScoresProgressView()
+//                    LifeScoresProgressView(progress: 54, heading: "PAST 6 MONTHS", numberOfScores: 40)
                 }
             }.padding([.leading, .trailing], 16)
             

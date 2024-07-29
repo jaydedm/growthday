@@ -84,6 +84,9 @@
         }
       }
     },
+    "%@" : {
+
+    },
     "%lld" : {
       "localizations" : {
         "en-GB" : {
@@ -285,6 +288,7 @@
       }
     },
     "1 Score" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -2974,6 +2978,7 @@
       }
     },
     "PAST 30 DAYS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

@@ -72,9 +72,11 @@ struct LifeScoresAssessmentView: View {
         
         let isAssessmentComplete = currentScores.keys.count == assessmentPrompts.count
         if isAssessmentComplete {
-            assessmentViewModel.createLifeScore(from: currentScores)
-            dismiss()
-            return
+            Task {
+                await assessmentViewModel.createLifeScore(from: currentScores)
+                dismiss()
+                return
+            }
         }
         
         withAnimation(.snappy) {

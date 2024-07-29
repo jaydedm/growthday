@@ -3,7 +3,9 @@ import SwiftUI
 
 struct LifeScoresScreen: View {
     @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
+    @State var viewModel = LifeScoresLandingViewModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
+    
     let tabBarItems = [
         TabBarItem(text: "Daily Habits"),
         TabBarItem(text: "Whole Life")
@@ -13,14 +15,20 @@ struct LifeScoresScreen: View {
         VStack {
             TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
                 .tint(Color.blue)
+            
             TabView(selection: $selectedTab) {
-                DailyLifeScoresView()
+                DailyLifeScoresLandingView()
                     .tag(tabBarItems[0])
-                WholeLifesScoreView()
+                WholeLifesScoresLandingView()
                     .tag(tabBarItems[1])
-            }.tabViewStyle(.page(indexDisplayMode: .never))
+            }
+            .environment(viewModel)
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            
             Spacer()
-        }.toolbar {
+        }
+        .task { viewModel.onAppear() }
+        .toolbar {
             Toolbars.lifeScoresToolbar(
                 "Life Scores",
                 selectedTab: $selectedTab,
@@ -33,7 +41,7 @@ struct LifeScoresScreen: View {
 struct LifeScoresScreenPreview: PreviewProvider {
     static var previews: some View {
         NavigationStack {
-            LifeScoresScreen()            
+            LifeScoresScreen()
         }
     }
 }
