@@ -75,7 +75,7 @@ jobs:
           aws-region: us-east-1
       - name: Generate DEV Amplify outputs
         run: |
-          OUT_DIR=$(mktemp -d -t $RUNNER_TEMP)
+          OUT_DIR=$(mktemp -d --tmpdir $RUNNER_TEMP)
           npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
           echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Assume PROD Bootstrap Role
@@ -101,7 +101,7 @@ jobs:
           aws-region: us-east-1
       - name: Generate PROD Amplify outputs
         run: |
-          OUT_DIR=$(mktemp -d -t $RUNNER_TEMP)
+          OUT_DIR=$(mktemp -d --tmpdir $RUNNER_TEMP)
           npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
           echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Put Amplify Outputs Files in Correct Place
