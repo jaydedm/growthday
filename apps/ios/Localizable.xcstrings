@@ -574,7 +574,11 @@
         }
       }
     },
+    "Account" : {
+
+    },
     "ACCOUNT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1030,7 +1034,7 @@
         }
       }
     },
-    "Clear Prompt" : {
+    "Choose Environment, then restart" : {
 
     },
     "Community" : {
@@ -1359,6 +1363,9 @@
           }
         }
       }
+    },
+    "Developers" : {
+
     },
     "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it." : {
       "localizations" : {

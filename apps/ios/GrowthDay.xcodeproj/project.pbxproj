@@ -69,6 +69,7 @@
 		525C67992C45A1C500C06569 /* AssessmentPromptsEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525C67982C45A1C500C06569 /* AssessmentPromptsEnum.swift */; };
 		525C679B2C45A40100C06569 /* ToolBars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525C679A2C45A40100C06569 /* ToolBars.swift */; };
 		526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526008982BACE57300960968 /* AnalyticsEvents.swift */; };
+		52601BE12C4B038E0094A5D1 /* amplify_outputs_prod.json in Resources */ = {isa = PBXBuildFile; fileRef = 52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */; };
 		526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526137572C3C2AE200319D27 /* EntityLikesViewModel.swift */; };
 		5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439A2B4F077900F83856 /* AuthenticatedStack.swift */; };
 		5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */; };
@@ -179,7 +180,7 @@
 		52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D29D2B4764DD0021E93F /* SignInScreen.swift */; };
 		52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */; };
 		52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */; };
-		52B3AD1E2C0656410086F801 /* amplify_outputs.json in Resources */ = {isa = PBXBuildFile; fileRef = 52B3AD1D2C0656410086F801 /* amplify_outputs.json */; };
+		52B3AD1E2C0656410086F801 /* amplify_outputs_dev.json in Resources */ = {isa = PBXBuildFile; fileRef = 52B3AD1D2C0656410086F801 /* amplify_outputs_dev.json */; };
 		52B3AE102C07AFAF0086F801 /* GetCourse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */; };
 		52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3F52BB5AF7C0028FE5D /* DatadogCore */; };
 		52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3F72BB5AF7C0028FE5D /* DatadogCrashReporting */; };
@@ -395,6 +396,7 @@
 		525C67982C45A1C500C06569 /* AssessmentPromptsEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentPromptsEnum.swift; sourceTree = "<group>"; };
 		525C679A2C45A40100C06569 /* ToolBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBars.swift; sourceTree = "<group>"; };
 		526008982BACE57300960968 /* AnalyticsEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEvents.swift; sourceTree = "<group>"; };
+		52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplify_outputs_prod.json; sourceTree = "<group>"; };
 		526137572C3C2AE200319D27 /* EntityLikesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityLikesViewModel.swift; sourceTree = "<group>"; };
 		5269439A2B4F077900F83856 /* AuthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnauthenticatedStack.swift; sourceTree = "<group>"; };
@@ -499,7 +501,7 @@
 		52B1D29D2B4764DD0021E93F /* SignInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInScreen.swift; sourceTree = "<group>"; };
 		52B1D29F2B4764EB0021E93F /* SignUpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpScreen.swift; sourceTree = "<group>"; };
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
-		52B3AD1D2C0656410086F801 /* amplify_outputs.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplify_outputs.json; sourceTree = "<group>"; };
+		52B3AD1D2C0656410086F801 /* amplify_outputs_dev.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplify_outputs_dev.json; sourceTree = "<group>"; };
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
 		52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresAssessmentViewModel.swift; sourceTree = "<group>"; };
@@ -812,7 +814,8 @@
 			children = (
 				4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */,
 				4C2F3B3D2B69B4F100B34956 /* GrowthDay.xctestplan */,
-				52B3AD1D2C0656410086F801 /* amplify_outputs.json */,
+				52B3AD1D2C0656410086F801 /* amplify_outputs_dev.json */,
+				52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */,
 				5229A68B2B3B35DE005FE8B4 /* GrowthDay */,
 				5229A69D2B3B35DF005FE8B4 /* GrowthDayTests */,
 				5229A6A72B3B35DF005FE8B4 /* GrowthDayUITests */,
@@ -1375,8 +1378,9 @@
 				5203D72F2B98E50C009101A6 /* Inter-Black.ttf in Resources */,
 				5203D72C2B98E50C009101A6 /* Inter-Bold.ttf in Resources */,
 				C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */,
-				52B3AD1E2C0656410086F801 /* amplify_outputs.json in Resources */,
+				52B3AD1E2C0656410086F801 /* amplify_outputs_dev.json in Resources */,
 				4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */,
+				52601BE12C4B038E0094A5D1 /* amplify_outputs_prod.json in Resources */,
 				5203D72D2B98E50C009101A6 /* Inter-Medium.ttf in Resources */,
 				5203D72E2B98E50C009101A6 /* Inter-Light.ttf in Resources */,
 				5203D7292B98E50C009101A6 /* Inter-Regular.ttf in Resources */,

@@ -1,5 +1,6 @@
 package com.growthday.growthday.utils
 import android.app.Application
+import android.content.Context
 import android.util.Log
 import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
@@ -14,8 +15,8 @@ import java.io.InputStream
 object AmplifyConfig {
     fun initialize(application: Application) {
         try {
-            // Load the JSON from the resource file
-            val inputStream: InputStream = application.resources.openRawResource(R.raw.amplify_outputs)
+            val amplifyOutputsResource = getAmplifyOutputs(context = application.applicationContext)
+            val inputStream: InputStream = application.resources.openRawResource(amplifyOutputsResource)
             val json = inputStream.bufferedReader().use { it.readText() }
             val amplifyConfig = JSONObject(json)
 
@@ -63,6 +64,30 @@ object AmplifyConfig {
             Amplify.configure(AmplifyOutputs(amplifyConfig.toString()), application)
         } catch (error: AmplifyException) {
             Log.e("AmplifyConfig", "Could not initialize Amplify", error) // NON-NLS
+        }
+    }
+
+    private fun getAmplifyOutputs(context: Context): Int {
+        val sharedPreferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
+        val environmentRawValue = sharedPreferences.getString("amplifyEnvironment", EnvOptions.DEV.rawValue) ?: EnvOptions.DEV.rawValue
+        val environment = EnvOptions.fromRawValue(environmentRawValue)
+        return environment.resourceId
+    }
+}
+
+enum class EnvOptions(val rawValue: String, val resourceId: Int) {
+    DEV("amplify_outputs_dev", R.raw.amplify_outputs_dev),
+    PROD("amplify_outputs_prod", R.raw.amplify_outputs_prod);
+
+    val displayName: String
+        get() = when (this) {
+            DEV -> "Development"
+            PROD -> "Production"
+        }
+
+    companion object {
+        fun fromRawValue(value: String): EnvOptions {
+            return values().find { it.rawValue == value } ?: DEV
         }
     }
 }

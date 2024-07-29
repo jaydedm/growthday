@@ -4,8 +4,8 @@
   "description": "Growthday iOS App",
   "main": "index.js",
   "scripts": {
-    "codegen": "npx ampx generate graphql-client-code --out ./amplify/generated/models --format modelgen --model-target swift --app-id d9hho3eated2o --branch",
-    "configure": "npx ampx generate outputs --app-id d9hho3eated2o --branch",
+    "codegen": "npx ampx generate graphql-client-code --out ./amplify/generated/models --format modelgen --model-target swift --app-id dydv7v85qzfcy --branch",
+    "configure": "npx ampx generate outputs --out-dir ./prod --app-id dydv7v85qzfcy --branch",
     "sandbox": "npx ampx sandbox"
   },
   "repository": {

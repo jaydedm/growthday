@@ -11,7 +11,9 @@ struct AmplifyConfiguration {
         try Amplify.add(plugin: AWSS3StoragePlugin())
 
         // Load the amplify configuration from the bundle
-        if let path = Bundle.main.path(forResource: "amplify_outputs", ofType: "json"),
+        let defaults = UserDefaults.standard
+        let environment = defaults.string(forKey: "amplifyEnvironment") ?? EnvOptions.dev.rawValue
+        if let path = Bundle.main.path(forResource: environment, ofType: "json"),
            let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
            var config = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
 
@@ -39,6 +41,20 @@ struct AmplifyConfiguration {
             Analytics.configure()
         } else {
             print("Failed to load or parse the amplify_outputs.json")
+        }
+    }
+}
+
+enum EnvOptions: String, CaseIterable {
+    case dev = "amplify_outputs_dev"
+    case prod = "amplify_outputs_prod"
+    
+    var displayName: String {
+        switch self {
+        case .dev:
+            return "Development"
+        case .prod:
+            return "Production"
         }
     }
 }

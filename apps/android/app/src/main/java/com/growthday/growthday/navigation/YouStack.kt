@@ -1,4 +1,5 @@
 import android.annotation.SuppressLint
+import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -23,13 +24,17 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +43,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -65,8 +71,12 @@ import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.styles.Neutral100
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
+import com.growthday.growthday.utils.EnvOptions
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.Avatar
+import com.growthday.growthday.views.modifiers.Button
+import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
+import com.growthday.growthday.views.modifiers.ButtonType
 import com.growthday.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
 
@@ -231,6 +241,15 @@ fun YouStack() {
                         )
                         MenuSection(items = accountMenuItems)
 
+                        Text(
+                            text = "DEVELOPERS",
+                            fontSize = 10.sp,
+                            modifier = Modifier
+                                .padding(horizontal = 20.dp, vertical = 8.dp)
+                        )
+
+                        EnvironmentPicker()
+
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
@@ -350,6 +369,46 @@ fun MenuItem(item: MenuItemData) {
         )
     }
 }
+
+@Composable
+fun EnvironmentPicker() {
+    val context = LocalContext.current
+    val sharedPreferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
+    val editor = sharedPreferences.edit()
+
+    val initialEnvironment = EnvOptions.fromRawValue(sharedPreferences.getString("amplifyEnvironment", EnvOptions.DEV.rawValue) ?: EnvOptions.DEV.rawValue)
+    var selectedEnvironment by remember { mutableStateOf(initialEnvironment) }
+
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp)
+        ) {
+            EnvOptions.values().forEach { env ->
+                val isSelected = env == selectedEnvironment
+                Button(
+                    modifier = Modifier
+                        .buttonDefault()
+                        .weight(1f),
+                    type = if (isSelected) ButtonType.Primary else ButtonType.Secondary,
+                    onClick = {
+                        selectedEnvironment = env
+                        editor
+                            .putString("amplifyEnvironment", env.rawValue)
+                            .apply()
+                    })
+                {
+                    Text(
+                        text = env.displayName,
+                        style = typography(TextVariant.ButtonSmall)
+                    )
+                }
+            }
+        }
+    }
+}
+
 
 data class MenuItemData(
     val testTag: String,

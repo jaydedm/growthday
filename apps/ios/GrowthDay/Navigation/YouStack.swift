@@ -3,6 +3,8 @@ import SwiftUI
 struct YouStack: View {
     @Environment(AuthSessionModel.self) private var authSession
     let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    @State var selectedEnvironment: EnvOptions = .dev
+    let defaults = UserDefaults.standard
     
     // Todo user full name will be added later
     let name =  "John Doe"
@@ -44,7 +46,7 @@ struct YouStack: View {
                     }
                 }
                 
-                Section(header: Text("ACCOUNT").font(.system(size: 10)).padding(.horizontal, 20)) {
+                Section(header: Text("Account").typography(.overline).padding(.horizontal, 12)) {
                     MenuItem(iconName: "billing_membership", title: "Billing & Membership") {
                         PlaceHolderView(text: "Billing & Membership")
                     }
@@ -59,6 +61,19 @@ struct YouStack: View {
                             await authSession.signOut()
                         }
                     }){}
+                    
+                }
+                
+                Section(header: Text("Developers").typography(.overline).padding(.horizontal, 12)) {
+                    Picker("Choose Environment, then restart", selection: $selectedEnvironment) {
+                        ForEach(EnvOptions.allCases, id: \.self) {env in
+                            Text(env.displayName)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 12)
+                    .onAppear { selectedEnvironment = EnvOptions(rawValue: defaults.string(forKey: "amplifyEnvironment") ?? "amplify_outputs_dev") ?? .dev }
+                    .onChange(of: selectedEnvironment, { defaults.set(selectedEnvironment.rawValue, forKey: "amplifyEnvironment")})
                 }
                 
                 if let appVersion = appVersion{
@@ -73,8 +88,6 @@ struct YouStack: View {
                     .padding(.bottom, 20)
                     .background(Color(.systemGray6))
                 }
-                
-                
             }
             .padding(EdgeInsets(top: 0, leading: -20, bottom: 0, trailing: -20))
             .listStyle(PlainListStyle())
