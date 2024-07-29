@@ -3,7 +3,7 @@ import Combine
 import Amplify
 
 struct JournalScreen: View {
-    private var viewModel = SearchJournalModel()
+    @State private var viewModel = SearchJournalModel()
     var body: some View {
         VStack {
             JournalTopBar()

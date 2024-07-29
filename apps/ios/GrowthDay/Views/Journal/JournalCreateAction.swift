@@ -10,17 +10,20 @@ struct JournalCreateAction: View {
         VStack {
             Spacer()
             HStack {
-                ImagePicker(
-                    onChange: { inputs in
-                        model.imageInputs.append(contentsOf: inputs)
-                        saveToLocalStorage()
-                    },
-                    featureName: "journal",
-                    access: .private,
-                    onProcessingStateChange: { isProcessing in
-                        model.isImageProcessing = isProcessing
-                    }
-                )
+                if model.imageInputs.count < 10{
+                    ImagePicker(
+                        onChange: { inputs in
+                            model.imageInputs.append(contentsOf: inputs)
+                            saveToLocalStorage()
+                        },
+                        featureName: "journal",
+                        access: .private,
+                        onProcessingStateChange: { isProcessing in
+                            model.isImageProcessing = isProcessing
+                        },
+                        maxSelectionCount: 10 - model.imageInputs.count
+                    )
+                }
                 Spacer()
                 Button(action: {
                     if model.currentQuestionIndex < model.questions.count - 1 {

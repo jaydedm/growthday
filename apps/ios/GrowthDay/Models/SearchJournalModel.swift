@@ -117,8 +117,9 @@ class SearchJournalModel {
         Task {
             let response = await GrowthDayAPI.mutate(request: .create(journal, authMode: .amazonCognitoUserPools))
             
-            await MainActor.run {
-                if let newJournal = response {
+            if selectedJournalType == nil || selectedJournalType != response?.journalType,
+               let newJournal = response {
+                await MainActor.run {
                     self.journals.insert(newJournal, at: 0)
                 }
             }
@@ -151,6 +152,10 @@ extension Journal {
         } else {
             return []
         }
+    }
+    
+    var allowedImageCount: Int {
+        return 10 - (self.images?.count ?? 0)
     }
 }
 

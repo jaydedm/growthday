@@ -7,7 +7,7 @@ struct ImagePicker: View {
     var featureName: String
     var access: StorageAccessLevel
     var onProcessingStateChange: ((Bool) -> Void)? = nil
-
+    var maxSelectionCount = 10
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var isLoading = false
 
@@ -16,8 +16,10 @@ struct ImagePicker: View {
             // PhotosPicker allows the user to select images from the photo library
             PhotosPicker(
                 selection: $selectedItems,
+                maxSelectionCount: maxSelectionCount,
                 matching: .images,
                 photoLibrary: .shared()
+                
             ) {
                 if isLoading {
                     // Show a progress view while images are being uploaded
@@ -26,7 +28,7 @@ struct ImagePicker: View {
                     // Show an icon to indicate image selection
                     Image(systemName: "photo.badge.plus")
                         .resizable()
-                        .frame(width: 24, height: 24)
+                        .frame(width: 24, height: 20)
                         .foregroundColor(.gray)
                 }
             }

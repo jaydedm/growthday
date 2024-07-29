@@ -69,13 +69,39 @@ struct JournalList: View {
 
     @ViewBuilder
     private var loadingSection: some View {
-        HStack {
-            Spacer()
-            ProgressView()
-                .padding(.top, 50)
-            Spacer()
+        skeletonCard
+        skeletonCard
+    }
+    
+    @ViewBuilder
+    private var skeletonCard: some View {
+        HStack{
+            VStack(alignment: .leading, spacing: 10) {
+                SkeletonView(color: .neutral200)
+                    .frame( width: 100, height: 12)
+                    .cornerRadius(4)
+                    .padding(.bottom, 16)
+                    .padding(.top, 4)
+
+                SkeletonView(color: .neutral200)
+                    .frame(height: 20)
+                    .cornerRadius(4)
+                    .padding(.bottom, 4)
+
+                SkeletonView(color: .neutral200)
+                    .frame(height: 20)
+                    .cornerRadius(4)
+                Spacer()
+
+            }
+            .frame(height: 120)
+            .padding()
+            .background(Color(UIColor.systemBackground))
+            .cornerRadius(8)
         }
         .applyListRowStyling()
+        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
     }
 
    

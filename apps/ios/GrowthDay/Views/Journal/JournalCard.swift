@@ -72,7 +72,7 @@ struct JournalImageGalleryView: View {
                     }
                 }
             }
-            if showAddImage {
+            if showAddImage && journal.allowedImageCount > 0 {
                 ZStack(alignment: .center) {
                     ImagePicker(
                         onChange: { inputs in
@@ -83,11 +83,14 @@ struct JournalImageGalleryView: View {
                             viewModel?.update(journal: journal)
                         },
                         featureName: "journal",
-                        access: .private
+                        access: .private,
+                        maxSelectionCount: journal.allowedImageCount
                     ).padding()
                 }
                 .frame(width: 150, height: 150)
                 .background(.backgroundSecondary)
+                .cornerRadius(8)
+
             }
         }
     }

@@ -65,6 +65,7 @@ struct JournalUpdate: View {
                         }
                     }
                     .padding(.horizontal, 2)
+                    .padding(.bottom, 2)
                 }
                 Spacer()
             }
@@ -76,27 +77,33 @@ struct JournalUpdate: View {
     private var actionButtonsView: some View {
         VStack {
             Spacer()
+            
             HStack {
-                ImagePicker(
-                    onChange: { inputs in
-                        let newImages = inputs.map { input in
-                            JournalImage(height: input.height, width: input.width, s3Key: input.URL)
-                        }
-                        journal.images?.append(contentsOf: newImages)
-                        updateJournal()
-                    },
-                    featureName: "journal",
-                    access: .private,
-                    onProcessingStateChange: { isProcessing in
-                        isImageProcessing = isProcessing
-                    }
-                )
+                if journal.allowedImageCount > 0 {
+                    ImagePicker(
+                        onChange: { inputs in
+                            let newImages = inputs.map { input in
+                                JournalImage(height: input.height, width: input.width, s3Key: input.URL)
+                            }
+                            journal.images?.append(contentsOf: newImages)
+                            updateJournal()
+                        },
+                        featureName: "journal",
+                        access: .private,
+                        onProcessingStateChange: { isProcessing in
+                            isImageProcessing = isProcessing
+                        },
+                        maxSelectionCount: journal.allowedImageCount
+                    )
+                }
+               
                 Spacer()
                 Button(action: {
                     if currentQuestionIndex < journal.questions.count - 1 {
                         currentQuestionIndex += 1
                     } else {
                         updateJournal()
+                        dismiss()
                     }
                 }) {
                     Text(currentQuestionIndex < journal.questions.count - 1 ? "Next" : "Update")
@@ -122,6 +129,5 @@ struct JournalUpdate: View {
     private func updateJournal() {
         journal.responses = editedResponses
         viewModel.update(journal: journal)
-        dismiss()
     }
 }

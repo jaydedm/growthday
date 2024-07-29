@@ -33,7 +33,7 @@ struct JournalCreate: View {
                                 model.imageInputs.removeAll { $0.id == input.id }
                                 saveToLocalStorage()
                             }
-                            .padding(.horizontal, 2)
+                            .padding(.all, 2)
                         }
                         Spacer()
                     }

@@ -24,8 +24,7 @@ struct JournalInput: View {
                 ForEach(questions.indices, id: \.self) { index in
                     VStack(alignment: .leading) {
                         Text(questions[safe: index] ?? "")
-                            .typography(.body)
-                            .fontWeight(.bold)
+                            .typography(.subHeading2)
                         
                         ZStack(alignment: .topLeading) {
                             RichTextEditorView(

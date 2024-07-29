@@ -6,9 +6,11 @@ struct JournalCreatePlaceholder: View {
     @State var selectedItem: any Filterable = JournalType.custom
     
     var body: some View {
+        ZStack{
         VStack(alignment: .leading) {
             FilterBar(selectedItem: $selectedItem, filterItems: $journalTypes)
                 .allowsHitTesting(false)
+                .padding([.top, .trailing], 16)
             
             ZStack(alignment: .topLeading) {
                 Text("Write your thoughts...")
@@ -35,8 +37,8 @@ struct JournalCreatePlaceholder: View {
             .padding()
         }
         .background(Color(UIColor.systemBackground))
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .cornerRadius(8)}        .padding(.horizontal, 16)
+            .padding(.vertical, 8)
         .allowsHitTesting(false) // Disable all interactions for the entire view
     }
 }
