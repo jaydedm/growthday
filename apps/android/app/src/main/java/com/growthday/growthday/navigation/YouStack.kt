@@ -49,11 +49,12 @@ import com.growthday.growthday.BuildConfig
 import com.growthday.growthday.LocalAuthSession
 import com.growthday.growthday.R
 import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.growthday.navigation.LocalAuthNavController
+import com.growthday.growthday.navigation.Screen
 import com.growthday.growthday.screens.BillingScreen
 import com.growthday.growthday.screens.CheckListScreen
 import com.growthday.growthday.screens.FeedbackScreen
 import com.growthday.growthday.screens.GiftScreen
-import com.growthday.growthday.screens.LifeScoreScreen
 import com.growthday.growthday.screens.NotesScreen
 import com.growthday.growthday.screens.ProfileScreen
 import com.growthday.growthday.screens.ReferralScreen
@@ -72,7 +73,8 @@ import kotlinx.coroutines.launch
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun YouStack() {
-    val navController = rememberNavController()
+    val authNavController = LocalAuthNavController.current
+    val youNavController = rememberNavController()
     val appVersion = BuildConfig.VERSION_NAME
     val name = "John Doe"
 
@@ -107,9 +109,12 @@ fun YouStack() {
         MenuItemData(
             title = stringResource(R.string.life_scores_label),
             icon = R.drawable.lifescore,
-            route = "detail_screen/LifeScores",
-            screen = { LifeScoreScreen() },
-            testTag = Identifiers.Screens.You.lifeScoresButton
+            route = Screen.LifeScores.route,
+            screen = {},
+            testTag = Identifiers.Screens.You.lifeScoresButton,
+            onClick = {
+                authNavController.navigate(Screen.LifeScores.route)
+            }
         ),
         MenuItemData(
             title = stringResource(R.string.give_a_gift),
@@ -173,12 +178,23 @@ fun YouStack() {
         )
     )
 
-    CompositionLocalProvider(LocalYouScreenNavController provides navController) {
+    val currentRoute = youNavController.currentDestination?.route
+    val title = (menuItems + accountMenuItems).find { it.route == currentRoute }?.title ?: ""
+    val backStackEntry by youNavController.currentBackStackEntryAsState()
+    val canPop = backStackEntry != null && youNavController.previousBackStackEntry != null
+
+    CompositionLocalProvider(LocalYouScreenNavController provides youNavController) {
         Scaffold(
-            topBar = { BackNavBar(menuItems + accountMenuItems) },
+            topBar = {
+                BackNavBar(
+                    isVisible = canPop,
+                    title = title,
+                    onBackClick = { youNavController.popBackStack() }
+                )
+            },
         ) { paddingValues ->
             NavHost(
-                navController = navController,
+                navController = youNavController,
                 startDestination = "you_screen",
                 modifier = Modifier.padding(paddingValues)
             ) {
@@ -229,6 +245,7 @@ fun YouStack() {
                         }
                     }
                 }
+
                 (menuItems + accountMenuItems).forEach { item ->
                     composable(
                         route = item.route,
@@ -248,38 +265,33 @@ fun YouStack() {
 }
 
 @Composable
-private fun BackNavBar(menuItems: List<MenuItemData>) {
-    val navController = LocalYouScreenNavController.current
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navController.currentDestination?.route
-    val title = menuItems.find { it.route == currentRoute }?.title ?: ""
-    val canPop = backStackEntry != null && navController.previousBackStackEntry != null
-    val showTopBar = menuItems.find { it.route == currentRoute }?.showTopBar ?: true
+fun BackNavBar(
+    onBackClick: () -> Unit,
+    title: String,
+    isVisible: Boolean
+) {
 
-    if (showTopBar) {
-        AnimatedVisibility(
-            visible = canPop,
-            enter = fadeIn(),
-            exit = fadeOut()
+    AnimatedVisibility(
+        visible = isVisible,
+        enter = fadeIn(),
+        exit = fadeOut(),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
+            IconButton(
+                onClick = onBackClick
             ) {
-                IconButton(
-                    onClick = {
-                        navController.popBackStack()
-                    }
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.back_nav_content_desc)
-                    )
-                }
-                Text(
-                    text = title,
-                    style = typography(textVariant = TextVariant.Heading3)
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.back_nav_content_desc)
                 )
             }
+            Text(
+                text = title,
+                style = typography(textVariant = TextVariant.Heading3)
+            )
         }
     }
 }

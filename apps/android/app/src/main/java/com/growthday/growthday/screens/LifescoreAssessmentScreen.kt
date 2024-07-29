@@ -1,0 +1,333 @@
+package com.growthday.growthday.screens
+
+import androidx.compose.animation.core.EaseInExpo
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.DraggableAnchors
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.anchoredDraggable
+import androidx.compose.foundation.gestures.animateTo
+import androidx.compose.foundation.gestures.snapTo
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.growthday.growthday.R
+import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.navigation.LocalLifescoreViewModel
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun LifescoreAssessmentScreen() {
+
+    val viewModel = LocalLifescoreViewModel.current
+    val coroutineScope = rememberCoroutineScope()
+
+    val questions by viewModel.lifescoreQuestions.collectAsState()
+    val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
+    val currentScores by viewModel.assessmentScores.collectAsState()
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val currentQuestion = remember(questions, currentQuestionIndex) {
+        questions?.get(currentQuestionIndex)
+    }
+
+    val density = LocalDensity.current
+    val configuration = LocalConfiguration.current
+    val screenWidthDp = remember { configuration.screenWidthDp.dp }
+    val screenWidthPx = remember(screenWidthDp) {
+        with(density) { screenWidthDp.toPx() }
+    }
+
+    val anchors = remember(screenWidthPx, density) {
+        DraggableAnchors {
+            DragPosition.START at -screenWidthPx
+            DragPosition.CENTER at 0f
+            DragPosition.END at screenWidthPx
+        }
+    }
+    val state = remember(screenWidthPx) {
+        AnchoredDraggableState(
+            anchors = anchors,
+            initialValue = DragPosition.CENTER,
+            positionalThreshold = { distance -> distance * 0.3f },
+            velocityThreshold = { with(density) { 150.dp.toPx() } },
+            animationSpec = tween(
+                delayMillis = 0,
+                easing = EaseInExpo
+            )
+        )
+    }
+
+    LaunchedEffect(state.currentValue, currentQuestion, currentScores) {
+        // change to previous question if available
+        if (state.currentValue == DragPosition.END && currentQuestionIndex > 0) {
+            viewModel.setAssessmentQuestionIndex(currentQuestionIndex - 1)
+        }
+
+        val currentQuestionScore = currentScores[currentQuestion?.metric]
+        // change to next question if available and current question was answered
+        if (
+            currentQuestionScore != null &&
+            state.currentValue == DragPosition.START &&
+            currentQuestionIndex < (questions?.size ?: 0) - 1
+        ) {
+            viewModel.setAssessmentQuestionIndex(currentQuestionIndex + 1)
+        }
+
+        // reset state so that content is back in the center
+        launch {
+            state.snapTo(DragPosition.CENTER)
+        }
+    }
+
+    DisposableEffect(Unit) {
+       onDispose {
+           viewModel.resetAssessmentState()
+       }
+    }
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+    ) {
+        Column(
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxSize()
+                .offset {
+                    IntOffset(
+                        x = state
+                            .requireOffset()
+                            .roundToInt(),
+                        y = 0
+                    )
+                }
+                .anchoredDraggable(
+                    state = state,
+                    Orientation.Horizontal
+                )
+        ) {
+            if (currentQuestion != null) {
+                Image(
+                    painter = painterResource(id = currentQuestion.icon),
+                    contentDescription = "${currentQuestion.metric} icon",
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+                Text(
+                    text = currentQuestion.metric.toString(),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 28.sp
+                )
+                Text(
+                    text = stringResource(currentQuestion.questionId),
+                    textAlign = TextAlign.Center,
+                    color = Color.Gray,
+                    modifier = Modifier.padding(vertical = 16.dp, horizontal = 40.dp)
+                )
+
+                ButtonGroup(
+                    lifescoreType = lifescoreType,
+                    currentScore = currentScores[currentQuestion.metric],
+                    onClick = { score ->
+                        coroutineScope.launch {
+                            val currentScore = currentScores[currentQuestion.metric]
+                            if (currentScore == null) {
+                                state.animateTo(DragPosition.START)
+                            }
+
+                            viewModel.updateAssessmentScores(
+                                currentQuestion.metric,
+                                score
+                            )
+                        }
+                    }
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 32.dp)
+            ) {
+                Text(
+                    text = "Low"
+                )
+                Image(
+                    painter = painterResource(id = R.drawable.double_arrow),
+                    contentDescription = "Low to high icon",
+                    modifier = Modifier
+                        .scale(1.5f)
+                        .padding(horizontal = 16.dp)
+                )
+                Text(
+                    text = "High"
+                )
+            }
+
+        }
+
+        StepTracker(
+            currentStep = currentQuestionIndex + 1,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
+    }
+}
+
+@Composable
+fun StepTracker(
+    currentStep: Int,
+    modifier: Modifier
+) {
+
+    Row(modifier = modifier) {
+        (1..10).forEach { number ->
+
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .width(12.dp)
+                    .height(12.dp)
+                    .background(
+                        if (currentStep == number) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        }
+                    )
+            )
+
+            if (number != 10) {
+                Spacer(modifier = Modifier.width(12.dp))
+            }
+
+        }
+    }
+}
+
+@Composable
+fun ButtonGroup(
+    lifescoreType: LifescoreType,
+    onClick: (score: Int) -> Unit,
+    currentScore: Int?
+) {
+    Box {
+        Column {
+            Row(
+                modifier = Modifier.padding(top = 16.dp)
+            ) {
+                (1..5).forEach { score ->
+
+                    val isSelected = score == currentScore
+                    ScoreButton(
+                        onClick,
+                        score,
+                        isSelected = isSelected
+                    )
+                    if (score != 5) {
+                        Spacer(modifier = Modifier.width(24.dp))
+                    }
+                }
+            }
+
+            if (lifescoreType == LifescoreType.WHOLE_LIFE) {
+                Row(
+                    modifier = Modifier.padding(top = 16.dp)
+                ) {
+                    (6..10).forEach { score ->
+
+                        val isSelected = score == currentScore
+                        ScoreButton(
+                            onClick,
+                            score,
+                            isSelected = isSelected
+                        )
+                        if (score != 10) {
+                            Spacer(modifier = Modifier.width(24.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ScoreButton(
+    onClick: (score: Int) -> Unit,
+    score: Int,
+    isSelected: Boolean
+) {
+    Button(
+        shape = CircleShape,
+        onClick = { onClick(score) },
+        contentPadding = PaddingValues(0.dp),
+        border = BorderStroke(
+            color = Color.Gray,
+            width = 1.dp
+        ),
+        colors = ButtonColors(
+            contentColor = Color.Black,
+            containerColor = if (isSelected) Color.Gray else Color.White,
+            disabledContainerColor = Color.Gray,
+            disabledContentColor = Color.Black
+        ),
+        modifier = Modifier
+            .width(50.dp)
+            .height(50.dp)
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Text(
+                text = "$score",
+                fontSize = 20.sp
+            )
+        }
+    }
+}
+
+enum class DragPosition {
+    START,
+    CENTER,
+    END
+}

@@ -1,9 +1,6 @@
 package com.growthday.growthday.screens
 
-import android.content.Context
-import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -22,20 +18,24 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import com.growthday.growthday.R
+import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.navigation.LocalLifescoreNavController
+import com.growthday.growthday.navigation.LocalLifescoreViewModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
@@ -68,10 +68,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Preview
 @Composable
 fun LifeScoreScreen() {
-    val selectedTab = remember { mutableStateOf(LifescoreSections.DAILY_HABITS) }
+    val navController = LocalLifescoreNavController.current
+    val viewModel = LocalLifescoreViewModel.current
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
 
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
@@ -91,7 +92,11 @@ fun LifeScoreScreen() {
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
             ) {
-                LifescoreTabs(selectedTab, Modifier.weight(1f))
+                LifescoreTabs(
+                    lifescoreType,
+                    { lifescoreType -> viewModel.setLifescoreType(lifescoreType) },
+                    Modifier.weight(1f)
+                )
 
                 ShareButton(url = stringResource(R.string.lifescores_share_url),
                     title = stringResource(R.string.lifescores_share_title),
@@ -130,7 +135,7 @@ fun LifeScoreScreen() {
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter),
             type = ButtonType.Primary,
-            onClick = { /*TODO*/ }
+            onClick = { navController.navigate("lifescores_assessment") }
         ) {
             Text(stringResource(R.string.lifescores_take_assessment_button_text))
         }
@@ -139,19 +144,20 @@ fun LifeScoreScreen() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LifescoreTabs(selectedTabState: MutableState<LifescoreSections>, modifier: Modifier) {
-
-    var selectedTab by selectedTabState
-
+fun LifescoreTabs(
+    selectedTab: LifescoreType,
+    onClick: (lifescoreType: LifescoreType) -> Unit,
+    modifier: Modifier
+) {
     PrimaryTabRow(selectedTab.value, modifier = modifier, divider = {}) {
         Tab(text = { Text(stringResource(R.string.lifescores_daily_habits)) },
-            selected = selectedTab == LifescoreSections.DAILY_HABITS,
+            selected = selectedTab == LifescoreType.DAILY,
             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
-            onClick = { selectedTab = LifescoreSections.DAILY_HABITS })
+            onClick = { onClick(LifescoreType.DAILY) })
         Tab(text = { Text(stringResource(R.string.lifescores_whole_life)) },
-            selected = selectedTab == LifescoreSections.WHOLE_LIFE,
+            selected = selectedTab == LifescoreType.WHOLE_LIFE,
             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
-            onClick = { selectedTab = LifescoreSections.WHOLE_LIFE })
+            onClick = { onClick(LifescoreType.WHOLE_LIFE) })
     }
 }
 
@@ -251,9 +257,4 @@ internal fun LifescoreChart() {
         modifier = Modifier.padding(horizontal = 20.dp),
         zoomState = rememberVicoZoomState(zoomEnabled = false),
     )
-}
-
-enum class LifescoreSections(val value: Int) {
-    DAILY_HABITS(0),
-    WHOLE_LIFE(1)
 }

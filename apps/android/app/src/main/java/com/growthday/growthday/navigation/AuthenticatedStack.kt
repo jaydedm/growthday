@@ -86,12 +86,15 @@ fun AuthenticatedStack() {
         }
     }
 
+    val shouldRenderTopBar = currentRoute.value != Screen.You.route &&
+        currentRoute.value != Screen.LifeScores.route
+
     CompositionLocalProvider(
         LocalAuthNavController provides navController
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
-            topBar = { if (currentRoute.value != Screen.You.route) TopBar(navController) }, // Conditionally display TopBar
+            topBar = { if (shouldRenderTopBar) TopBar(navController) }, // Conditionally display TopBar
             bottomBar = { BottomBar(navController) }
         ) { paddingValues ->
             if (isVisible) {
@@ -109,6 +112,7 @@ fun AuthenticatedStack() {
                 composable(Screen.Journal.route) { JournalScreen() }
                 composable(Screen.Community.route) { CommunityScreen() }
                 composable(Screen.You.route) { YouStack() }
+                composable(Screen.LifeScores.route) { LifescoreStack() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",

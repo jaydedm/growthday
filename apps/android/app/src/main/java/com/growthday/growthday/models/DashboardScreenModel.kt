@@ -14,13 +14,23 @@ class DashboardScreenModel : ViewModel() {
 
     init {
         viewModelScope.launch {
-            listEntitiesByType(EntityType.DAILYFIRE, 5)?.first()?.let {
-                dailyFire.postValue(it)
+            val dailyFires = listEntitiesByType(EntityType.DAILYFIRE, 5)
+            val count = dailyFires?.items?.count()
+
+            if (count != null && count > 0) {
+                dailyFires.items.first().let {
+                    dailyFire.postValue(it)
+                }
             }
         }
         viewModelScope.launch {
-            listEntitiesByType(EntityType.FEATURED_VIDEO, 5)?.first()?.let {
-                featuredVideo.postValue(it)
+            val featuredVideos = listEntitiesByType(EntityType.FEATURED_VIDEO, 5)
+            val count = featuredVideos?.items?.count()
+
+            if (count != null && count > 0) {
+                featuredVideos.items.first().let {
+                    featuredVideo.postValue(it)
+                }
             }
         }
     }
