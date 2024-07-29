@@ -1,5 +1,6 @@
 'use client';
 
+import { JournalLoadingState } from './journal-loading-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { JournalType } from '@/__generated__/API';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
@@ -7,13 +8,13 @@ import { styled } from '@mui/material/styles';
 import { KeyboardEvent, useRef, useState } from 'react';
 import { journalPrompts } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
+import { useDebounceCallback } from 'usehooks-ts';
 import { SearchOutlined } from '@mui/icons-material';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { JournalEmptyState } from './journal-empty-state';
 import { JournalEntry } from './journal-entry';
-import { Loading } from '@/components/loading';
 import { useSearchJournals } from '../api/search';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
@@ -31,6 +32,7 @@ const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
 
 export function JournalHistory() {
   const [query, setQuery] = useState('');
+  const debouncedSetQuery = useDebounceCallback(setQuery, 500);
   const [journalType, setJournalType] = useState<'' | JournalType>('');
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -49,6 +51,15 @@ export function JournalHistory() {
     }
   };
 
+  // clear out value if empty
+  const handleInput = () => {
+    const value = inputRef.current?.value ?? '';
+    debouncedSetQuery.cancel?.();
+    if (!value) {
+      debouncedSetQuery(value);
+    }
+  };
+
   return (
     <Stack spacing={2} direction="column">
       <Stack alignItems="center" justifyContent="space-between">
@@ -57,9 +68,11 @@ export function JournalHistory() {
         </Typography>
         <Stack alignItems="center">
           <StyledTextField
+            type="search"
             inputRef={inputRef}
             defaultValue={query}
             onKeyDown={handleKeyDown}
+            onInput={handleInput}
             size="small"
             placeholder={i18n.t({
               id: 'journal.searchPlaceholder',
@@ -102,18 +115,19 @@ export function JournalHistory() {
             <JournalEntry query={query} journal={journal} key={journal.id} />
           ))}
           <InfiniteLoader
-            py={4}
             isLoading={isFetchingNextPage}
             hasMore={hasNextPage}
             loadMore={fetchNextPage}
           >
-            <Loading />
+            <Stack direction="column">
+              <JournalLoadingState />
+            </Stack>
           </InfiniteLoader>
         </Stack>
       ) : isLoading ? (
-        <Loading />
+        <JournalLoadingState />
       ) : (
-        <JournalEmptyState />
+        <JournalEmptyState query={query} journalType={journalType} />
       )}
     </Stack>
   );

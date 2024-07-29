@@ -324,7 +324,11 @@
     },
     "emptyStateImageAlt": "No journal",
     "emptyStateSubtitle": "Fill this space with your private observations, thoughts, and dreams.",
+    "emptyStateSubtitleWithQuery": "Revisit your search and try again",
+    "emptyStateSubtitleWithType": "Why not start now? Choose this prompt to create a new Journal entry.",
     "emptyStateTitle": "Ready to reflect?",
+    "emptyStateTitleWithQuery": "No results found for \"{query}\"",
+    "emptyStateTitleWithType": "You haven’t used this prompt yet.",
     "errors": {
       "create": "Error creating journal. Please try again later!",
       "delete": "Error deleting journal. Please try again later!",

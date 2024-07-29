@@ -324,7 +324,11 @@
     },
     "emptyStateImageAlt": "Sin diario",
     "emptyStateSubtitle": "Llena este espacio con tus observaciones, pensamientos y sueños privados.",
+    "emptyStateSubtitleWithQuery": "Vuelva a realizar la búsqueda e inténtelo de nuevo",
+    "emptyStateSubtitleWithType": "¿Por qué no empezar ahora? Elija este mensaje para crear una nueva entrada en el diario.",
     "emptyStateTitle": "¿Preparado para reflexionar?",
+    "emptyStateTitleWithQuery": "No se han encontrado resultados para \"{query}\"",
+    "emptyStateTitleWithType": "Aún no has usado este mensaje.",
     "errors": {
       "create": "Error al crear el diario. ¡Vuelva a intentarlo más tarde!",
       "delete": "Error al eliminar el diario. ¡Vuelve a intentarlo más tarde!",

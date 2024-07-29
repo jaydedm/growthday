@@ -3,6 +3,7 @@
 import { JournalImageInput, JournalType } from '@/__generated__/API';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
+import { StyledTab, StyledTabs } from './styled-tab';
 import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -10,9 +11,6 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import { styled } from '@mui/material/styles';
-import Tab, { tabClasses } from '@mui/material/Tab';
-import Tabs, { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useCallback, useMemo, useRef } from 'react';
@@ -24,37 +22,6 @@ import {
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
 import { ImageUploadList } from '@/components/image-upload-list';
-
-export const StyledTab = styled(Tab)(
-  ({ theme: { palette, shape, shadows, overlays, spacing } }) => ({
-    color: palette.text.primary,
-    backgroundColor: palette.background.paper,
-    borderRadius: shape.borderRadius * 1.5,
-    boxShadow: shadows[1],
-    backgroundImage: overlays[1],
-    minWidth: 0,
-    minHeight: 0,
-    padding: spacing(1, 1.5),
-
-    [`&.${tabClasses.selected}`]: {
-      color: palette.primary.contrastText,
-      backgroundColor: palette.primary.main,
-
-      'svg > path': {
-        fill: palette.primary.contrastText
-      }
-    }
-  })
-);
-
-const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
-  [`.${tabsClasses.flexContainer}`]: {
-    gap: spacing(1.5)
-  },
-  [`.${tabsClasses.indicator}`]: {
-    display: 'none'
-  }
-}));
 
 type CreateJournalProps = {
   hideJournalPrompts?: boolean;

@@ -324,7 +324,11 @@
     },
     "emptyStateImageAlt": "Sem revista",
     "emptyStateSubtitle": "Preencha este espaço com as suas observações privadas, pensamentos e sonhos.",
+    "emptyStateSubtitleWithQuery": "Revisite sua pesquisa e tente novamente",
+    "emptyStateSubtitleWithType": "Por que não começar agora? Escolha esse prompt para criar uma nova entrada no diário.",
     "emptyStateTitle": "Pronto para refletir?",
+    "emptyStateTitleWithQuery": "Nenhum resultado encontrado para \"{query}\"",
+    "emptyStateTitleWithType": "Você ainda não usou esse prompt.",
     "errors": {
       "create": "Erro ao criar diário. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao eliminar o diário. Por favor, tente novamente mais tarde!",

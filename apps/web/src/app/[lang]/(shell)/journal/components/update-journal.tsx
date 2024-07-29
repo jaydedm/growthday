@@ -110,6 +110,8 @@ export function UpdateJournal({
   const handleCancel = async () => {
     onCancel?.();
     onCancelOrFinish?.();
+    // clear localstorage on manually cancelling the entry
+    clearResponses();
   };
 
   const handleChange = useDebounceCallback(

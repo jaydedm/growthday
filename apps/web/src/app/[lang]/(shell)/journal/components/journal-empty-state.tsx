@@ -1,13 +1,25 @@
+import { JournalType } from '@/__generated__/API';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import img from '@/assets/images/journal-empty-state.webp';
 import Image from 'next/image';
 
-export function JournalEmptyState() {
+export type JournalEmptyStateProps = {
+  query?: string;
+  journalType?: JournalType | '';
+  onSearchClear?: () => void;
+};
+
+export function JournalEmptyState({
+  journalType,
+  query,
+  onSearchClear
+}: JournalEmptyStateProps) {
   const { i18n } = useLingui();
   return (
     <Card>
@@ -22,15 +34,46 @@ export function JournalEmptyState() {
               message: 'No journal'
             })}
           />
-          <Typography color="text.secondary" variant="h6">
-            <Trans id="journal.emptyStateTitle">Ready to reflect?</Trans>
-          </Typography>
-          <Typography color="text.secondary">
-            <Trans id="journal.emptyStateSubtitle">
-              Fill this space with your private observations, thoughts, and
-              dreams.
-            </Trans>
-          </Typography>
+          {query ? (
+            <>
+              <Typography color="text.secondary" variant="h6">
+                <Trans id="journal.emptyStateTitleWithQuery">
+                  No results found for &quot;{query}&quot;
+                </Trans>
+              </Typography>
+              <Typography color="text.secondary">
+                <Trans id="journal.emptyStateSubtitleWithQuery">
+                  Revisit your search and try again
+                </Trans>
+              </Typography>
+            </>
+          ) : journalType ? (
+            <>
+              <Typography color="text.secondary" variant="h6">
+                <Trans id="journal.emptyStateTitleWithType">
+                  You haven&apos;t used this prompt yet.
+                </Trans>
+              </Typography>
+              <Typography color="text.secondary">
+                <Trans id="journal.emptyStateSubtitleWithType">
+                  Why not start now? Choose this prompt to create a new Journal
+                  entry.
+                </Trans>
+              </Typography>
+            </>
+          ) : (
+            <>
+              <Typography color="text.secondary" variant="h6">
+                <Trans id="journal.emptyStateTitle">Ready to reflect?</Trans>
+              </Typography>
+              <Typography color="text.secondary">
+                <Trans id="journal.emptyStateSubtitle">
+                  Fill this space with your private observations, thoughts, and
+                  dreams.
+                </Trans>
+              </Typography>
+            </>
+          )}
         </Stack>
       </CardContent>
     </Card>

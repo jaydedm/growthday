@@ -324,7 +324,11 @@
     },
     "emptyStateImageAlt": "Pas de journal",
     "emptyStateSubtitle": "Remplissez cet espace de vos observations, de vos pensées et de vos rêves privés.",
+    "emptyStateSubtitleWithQuery": "Refaites votre recherche et réessayez",
+    "emptyStateSubtitleWithType": "Pourquoi ne pas commencer dès maintenant? Choisissez cette invite pour créer une nouvelle entrée de journal.",
     "emptyStateTitle": "Prêt à réfléchir?",
+    "emptyStateTitleWithQuery": "Aucun résultat pour \"{query}\"",
+    "emptyStateTitleWithType": "Vous n'avez pas encore utilisé cette invite.",
     "errors": {
       "create": "Erreur lors de la création du journal. Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression du journal. Veuillez réessayer plus tard!",
@@ -688,7 +692,7 @@
     "featured": "Vidéos en vedette",
     "featured-video": "Vidéo en vedette",
     "meta": {
-      "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel ! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie !",
+      "description": "Nous vous présentons GrowthDay, la première application de développement personnel tout-en-un au monde qui vous permet de réaliser votre plein potentiel! Tout votre suivi des habitudes, votre journalisation, votre planification d'objectifs, vos cours et votre coaching de vie en un seul endroit. Parce que l'amélioration de soi devrait être un mode de vie!",
       "title": "Remarques | Développement personnel de GrowthDay"
     },
     "no-notes": "Vous n'avez aucune note pour le moment.",
