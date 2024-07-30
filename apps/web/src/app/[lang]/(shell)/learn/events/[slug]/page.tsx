@@ -30,7 +30,7 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout open drawerContent={<MediaSidebar entity={event} />}>
+      <DrawerLayout drawerContent={<MediaSidebar entity={event} />}>
         <MediaView entity={event} />
       </DrawerLayout>
     </HydrationBoundary>

@@ -79,7 +79,6 @@ export default async function CoursePage(
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
-        open
         drawerContent={<MediaSidebar entity={lesson} parentEntity={course} />}
       >
         <MediaView entity={lesson} parentEntity={course} />

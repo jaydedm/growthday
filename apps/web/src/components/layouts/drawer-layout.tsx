@@ -1,7 +1,7 @@
 'use client';
 
 import { useLingui } from '@lingui/react';
-import { DrawerProps, Hidden, ModalProps } from '@mui/material';
+import { DrawerProps, Hidden, ModalProps, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Stack from '@mui/material/Stack';
@@ -9,8 +9,8 @@ import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
-import { ReactNode } from 'react';
-import { useControlledState } from 'use-controlled-state';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 const drawerWidth = 400;
 const headerHeight = 64;
@@ -118,7 +118,7 @@ const StyledChevronLeftIcon = styled(ChevronLeftIcon, {
       : `rotate(180deg)`
 }));
 
-export type DrawerLayoutProps = DrawerProps & {
+export type DrawerLayoutProps = Omit<DrawerProps, 'open'> & {
   drawerContent?: ReactNode;
 };
 
@@ -129,7 +129,26 @@ export function DrawerLayout({
   onClose,
   ...props
 }: DrawerLayoutProps) {
-  const [open, setOpen] = useControlledState(props.open ?? false);
+  // Check if the screen size is above the specified breakpoint
+  const theme = useTheme();
+  const isAboveBreakpoint = useMediaQuery(theme.breakpoints.up(breakpoint), {
+    // Do not re-render twice on the client.
+    noSsr: true,
+    defaultMatches: true
+  });
+
+  // Cannot set initial state due to SSR hydration issues
+  const [open, setOpen] = useState(false);
+
+  // Open the drawer on larger screens
+  const didUpdateOpen = useRef(false);
+  useEffect(() => {
+    if (!didUpdateOpen.current) {
+      didUpdateOpen.current = true;
+      setOpen(isAboveBreakpoint);
+    }
+  }, [isAboveBreakpoint]);
+
   const { i18n } = useLingui();
 
   const toggleDrawer = () => {
