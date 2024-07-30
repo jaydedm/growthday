@@ -22,8 +22,10 @@ struct JournalCreate: View {
                 HStack{
                     Spacer()
                     Button(action: { model.handleJournalTypeChange(.custom)}) {
-                        Text("Clear Prompt").typography(.bodySmall)
-                    }}
+                        Text("Clear Prompt")
+                    }.buttonStyle(.inline)
+                }
+
             }
             if !model.questions.isEmpty {
                 ScrollView(.horizontal) {

@@ -56,6 +56,7 @@ struct MediaNoteView: View {
         .onChange(of: noteViewModel.entityId) { newEntityId in
             noteViewModel.updateEntityId(newEntityId)
         }.onDisappear(){
+            noteViewModel.saveNote(content: noteViewModel.noteContent.text)
             isFocused = false
         }
     }
