@@ -1,30 +1,28 @@
 package com.growthday.growthday.ui
 
+import BackNavBar
 import RichTextEditor
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,12 +43,10 @@ import com.growthday.growthday.models.SearchNoteModel
 import com.growthday.growthday.styles.TextVariant
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.views.modifiers.Button
-import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
 import com.growthday.growthday.views.notes.NoteEntityCard
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavController) {
     var showActionSheet by remember { mutableStateOf(false) }
@@ -64,13 +60,10 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TopAppBar(
-            title = { Text("Note") },
-            navigationIcon = {
-                IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = null)
-                }
-            },
+        BackNavBar(
+            title = stringResource(R.string.notes),
+            isVisible = true,
+            onBackClick = {navController.popBackStack()},
             actions = {
                 IconButton(onClick = { togglePin(note, viewModel) }) {
                     Icon(
@@ -84,7 +77,6 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
                     Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.more))
                 }
             },
-            windowInsets = WindowInsets(top = 0, bottom = 0),
         )
         Column(
             modifier = Modifier
@@ -105,8 +97,8 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
             ) {
                 Button(
                     modifier = Modifier
-                        .buttonDefault(),
-                    type = ButtonType.Ghost,
+                        .padding(horizontal = 12.dp, vertical = 4.dp).height(34.dp),
+                    type = ButtonType.Primary,
                     enabled = content.isNotEmpty() && content != note.content,
                     onClick = {
                         keyboardController?.hide()

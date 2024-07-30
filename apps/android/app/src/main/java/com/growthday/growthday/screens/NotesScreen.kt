@@ -1,5 +1,6 @@
 package com.growthday.growthday.screens
 
+import BackNavBar
 import LocalYouScreenNavController
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,7 +37,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -107,7 +105,6 @@ fun NotesScreen() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun NotesContent(viewModel: SearchNoteModel) {
@@ -118,23 +115,10 @@ fun NotesContent(viewModel: SearchNoteModel) {
     val navController = LocalYouScreenNavController.current
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            modifier = Modifier.background(Color.Red),
-            title = {
-                Text(
-                    "Notes",
-                )
-            },
-            navigationIcon = {
-                IconButton(onClick = {navController.popBackStack()}) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.back_nav_content_desc)
-                    )
-                }
-            },
-            windowInsets = WindowInsets(top = 0, bottom = 0)
-
+        BackNavBar(
+            title = stringResource(R.string.notes),
+            isVisible = true,
+            onBackClick = {navController.popBackStack()}
         )
         SearchBar(viewModel = viewModel)
         EntityTypeSelector(viewModel = viewModel)

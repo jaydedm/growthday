@@ -1,3 +1,4 @@
+
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
@@ -8,8 +9,10 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,11 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,7 +45,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -192,12 +193,13 @@ fun YouStack() {
     val title = (menuItems + accountMenuItems).find { it.route == currentRoute }?.title ?: ""
     val backStackEntry by youNavController.currentBackStackEntryAsState()
     val canPop = backStackEntry != null && youNavController.previousBackStackEntry != null
+    val showTopBar = menuItems.find { it.route == currentRoute }?.showTopBar ?: true
 
     CompositionLocalProvider(LocalYouScreenNavController provides youNavController) {
         Scaffold(
             topBar = {
                 BackNavBar(
-                    isVisible = canPop,
+                    isVisible = canPop && showTopBar,
                     title = title,
                     onBackClick = { youNavController.popBackStack() }
                 )
@@ -206,7 +208,8 @@ fun YouStack() {
             NavHost(
                 navController = youNavController,
                 startDestination = "you_screen",
-                modifier = Modifier.padding(paddingValues)
+                modifier = Modifier
+                    .then(if (showTopBar) Modifier.padding(paddingValues) else Modifier)
             ) {
                 composable("you_screen") {
                     Column(
@@ -287,9 +290,9 @@ fun YouStack() {
 fun BackNavBar(
     onBackClick: () -> Unit,
     title: String,
-    isVisible: Boolean
+    isVisible: Boolean,
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
-
     AnimatedVisibility(
         visible = isVisible,
         enter = fadeIn(),
@@ -298,18 +301,28 @@ fun BackNavBar(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth().padding(8.dp)
         ) {
-            IconButton(
-                onClick = onBackClick
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.back_nav_content_desc)
+                IconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back_nav_content_desc)
+                    )
+                }
+                Text(
+                    text = title,
+                    style = typography(textVariant = TextVariant.Heading3)
                 )
             }
-            Text(
-                text = title,
-                style = typography(textVariant = TextVariant.Heading3)
+            Row(
+                horizontalArrangement = Arrangement.End,
+                modifier = Modifier.weight(1f),
+                content = actions
             )
         }
     }

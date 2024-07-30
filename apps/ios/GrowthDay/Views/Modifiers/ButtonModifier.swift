@@ -111,7 +111,7 @@ struct PrimarySmallButtonStyle: ButtonStyle {
             .typography(.buttonSmall)
             .foregroundStyle(Color.white)
             .padding(.horizontal, 14)
-            .padding(.vertical, 8)
+            .padding(.vertical, 10)
             .background(isDisabled ? Color.gray.opacity(0.5) : Color.blue)
             .cornerRadius(25)
             .scaleEffect(withAnimation {

@@ -21,8 +21,8 @@ class NoteModel: ObservableObject {
         noteContent.$debouncedText
             .sink { [weak self] newText in
                 guard let self = self else { return }
-                if self.hasFetchedNote && !newText.isEmpty {
-                    self.saveNote()
+                if self.hasFetchedNote {
+                    self.saveNote(content: newText)
                 }
             }
             .store(in: &cancellables)
@@ -51,8 +51,8 @@ class NoteModel: ObservableObject {
         noteContent.$debouncedText
             .sink { [weak self] newText in
                 guard let self = self else { return }
-                if self.hasFetchedNote && !newText.isEmpty {
-                    self.saveNote()
+                if self.hasFetchedNote {
+                    self.saveNote(content: newText)
                 }
             }
             .store(in: &cancellables)
@@ -81,10 +81,13 @@ class NoteModel: ObservableObject {
     }
 
     // Save note to API
-    func saveNote() {
+    func saveNote(content: String) {
+        let trimmedContent = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmedContent.isEmpty {
+            return
+        }
         Task {
             if let existingNote = note {
-                let trimmedContent = noteContent.debouncedText.trimmingCharacters(in: .whitespacesAndNewlines)
                 if existingNote.content != trimmedContent { // Only update if content has changed
                     var updatedNote = existingNote
                     updatedNote.content = trimmedContent
@@ -94,7 +97,7 @@ class NoteModel: ObservableObject {
                     }
                 }
             } else {
-                let newNote = Note(content: noteContent.debouncedText.trimmingCharacters(in: .whitespacesAndNewlines), pinned: false, entityPosition: 0, entityType: entityType, entityId: entityId)
+                let newNote = Note(content: trimmedContent, pinned: false, entityPosition: 0, entityType: entityType, entityId: entityId)
                 let response = await GrowthDayAPI.mutate(request: .create(newNote, authMode: .amazonCognitoUserPools))
                 DispatchQueue.main.async {
                     self.note = response
