@@ -50,7 +50,7 @@ export function AppSnackbarProvider() {
   return (
     <SnackbarProvider
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      autoHideDuration={3000}
+      autoHideDuration={10000}
       maxSnack={3}
       dense
       Components={{

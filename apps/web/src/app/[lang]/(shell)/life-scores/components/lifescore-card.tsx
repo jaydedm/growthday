@@ -19,13 +19,13 @@ import dayjs from 'dayjs';
 import LifescoreHistoryGraph from '../assessments/history/graph';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { getLifescoresAverage } from '../get-lifescores-average';
 
 export function LifescoreCard({
   lifescores,
   Header,
   PastTimeText,
   assessmentPageLink,
-  mostRecentLifescoreAveragePercentage,
   loading,
   scoreAmount,
   lifescoreType
@@ -35,7 +35,6 @@ export function LifescoreCard({
   PastTimeText: React.ReactNode;
   assessmentPageLink: string;
   loading: boolean;
-  mostRecentLifescoreAveragePercentage: number;
   scoreAmount: number;
   lifescoreType: LifescoreType;
 }) {
@@ -71,6 +70,12 @@ export function LifescoreCard({
     return dayjs().format('MMMM YYYY');
   };
 
+  const lifescoresAverage = useMemo(() => {
+    if (!lifescores) return 0;
+
+    return getLifescoresAverage(lifescores, 'all', lifescoreType);
+  }, [lifescores, lifescoreType]);
+
   const mostRecentLifescorePercentChange = useMemo(() => {
     if (!lifescores) return;
 
@@ -79,11 +84,11 @@ export function LifescoreCard({
 
     if (!previousLifescore) return;
 
-    const percentDifference = Math.ceil(
+    const percentDifference = Math.round(
       ((mostRecentLifescore.averageScorePercentage -
         previousLifescore.averageScorePercentage) /
         previousLifescore.averageScorePercentage) *
-        100
+      100
     );
 
     return (
@@ -95,7 +100,7 @@ export function LifescoreCard({
             color:
               percentDifference > 0
                 ? theme.palette.success.main
-                : theme.palette.grey[600]
+                : theme.palette.error.main
           })}
         >
           {percentDifference}%
@@ -107,7 +112,7 @@ export function LifescoreCard({
         )}
         {percentDifference < 0 && (
           <ArrowDropDownIcon
-            sx={(theme) => ({ color: theme.palette.grey[600] })}
+            sx={(theme) => ({ color: theme.palette.error.main })}
           />
         )}
       </Box>
@@ -180,7 +185,7 @@ export function LifescoreCard({
             }
           })}
         >
-          {!loading && !!mostRecentLifescoreAveragePercentage && (
+          {!loading && (
             <Box
               sx={{
                 display: 'flex',
@@ -190,9 +195,9 @@ export function LifescoreCard({
                 gap: '0.5rem'
               }}
             >
-              <CircularProgressWithLabel
-                value={mostRecentLifescoreAveragePercentage}
-              />
+              {!!lifescoresAverage && (
+                <CircularProgressWithLabel value={lifescoresAverage} />
+              )}
               {mostRecentLifescorePercentChange}
             </Box>
           )}

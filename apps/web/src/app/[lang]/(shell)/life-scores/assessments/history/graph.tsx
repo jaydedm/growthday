@@ -51,7 +51,7 @@ export default function LifescoreHistoryGraph({
     const metricKey = lifescoreMetric + 'Score';
     const metricValue = lifescore[metricKey as keyof Lifescore] as number;
     const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
-    const normalizedMetric = Math.ceil(
+    const normalizedMetric = Math.round(
       (metricValue / normalisationQuotient) * 100
     );
 

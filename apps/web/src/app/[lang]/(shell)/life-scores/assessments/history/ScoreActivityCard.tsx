@@ -51,7 +51,6 @@ export function ScoreActivityCard({
     ref: barChartParentRef
   });
 
-  const { i18n } = useLingui();
   const lifescoreType = useLifescoreType();
   const { mutateAsync: deleteLifescore } = useDeleteLifescore(lifescoreType);
 

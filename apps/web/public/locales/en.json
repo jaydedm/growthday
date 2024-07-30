@@ -570,6 +570,7 @@
         },
         "title": "Whole Life"
       },
+      "no-improvement": "Your scores remained the same since your last time.",
       "prompts": {
         "clarity": "I knew my 'why' and lived intentionally today.",
         "courage": "I shared my real self, thoughts, and feelings today.",

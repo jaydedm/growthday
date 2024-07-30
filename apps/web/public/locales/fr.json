@@ -570,6 +570,7 @@
         },
         "title": "Toute la vie"
       },
+      "no-improvement": "Vos scores sont restés les mêmes depuis votre dernière fois.",
       "prompts": {
         "clarity": "Je savais mon «pourquoi» et j'ai vécu intentionnellement aujourd'hui.",
         "courage": "J'ai partagé mon vrai moi, mes pensées et mes sentiments aujourd'hui.",

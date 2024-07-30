@@ -17,16 +17,10 @@ export function LifeScoresPageContent() {
   const { data: dailyLifescores, isLoading: dailyLifescoresIsLoading } =
     useLifescoreHistory('daily', daysWorthOfDailyLifescoresToRetrieve);
 
-  const mostRecentDailyLifescore =
-    dailyLifescores?.[dailyLifescores?.length - 1];
-
   const daysWorthOfWholeLifeLifescoresToRetrieve = 30 * 6;
 
   const { data: wholeLifeLifescores, isLoading: wholeLifeLifescoresIsLoading } =
     useLifescoreHistory('monthly', daysWorthOfWholeLifeLifescoresToRetrieve);
-
-  const mostRecentWholeLifeLifescore =
-    wholeLifeLifescores?.[wholeLifeLifescores?.length - 1];
 
   return (
     <Box>
@@ -62,9 +56,6 @@ export function LifeScoresPageContent() {
           PastTimeText={<Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>}
           assessmentPageLink="/life-scores/assessments/daily"
           loading={dailyLifescoresIsLoading}
-          mostRecentLifescoreAveragePercentage={
-            mostRecentDailyLifescore?.averageScorePercentage || 0
-          }
           scoreAmount={dailyLifescores?.length || 0}
         />
 
@@ -77,9 +68,6 @@ export function LifeScoresPageContent() {
           }
           assessmentPageLink="/life-scores/assessments/monthly"
           loading={wholeLifeLifescoresIsLoading}
-          mostRecentLifescoreAveragePercentage={
-            mostRecentWholeLifeLifescore?.averageScorePercentage || 0
-          }
           scoreAmount={wholeLifeLifescores?.length || 0}
         />
       </Box>

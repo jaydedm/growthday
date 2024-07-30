@@ -8,7 +8,6 @@ import {
   Select,
   SelectChangeEvent,
   Skeleton,
-  Stack,
   Typography,
   useTheme
 } from '@mui/material';
@@ -32,11 +31,14 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import { pageContainerStyles } from '../../styles';
 import { Virtuoso } from 'react-virtuoso';
+import { getLifescoresAverage } from '../../get-lifescores-average';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
   const lifescoreType = useLifescoreType();
   const dayRangeFilter = lifescoresStore.use.dayRangeHistoryFilter();
+  const lifescoreHistoryMetricFilter =
+    lifescoresStore.use.lifescoreMetricHistoryFilter();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
 
   useEffect(() => {
@@ -66,6 +68,16 @@ export default function LifescoreHistoryPage() {
 
     return Object.entries(metrics);
   }, [lifescores, lifescoreType]);
+
+  const lifescoresHistoryAverage = useMemo(() => {
+    if (!lifescores) return 0;
+
+    return getLifescoresAverage(
+      lifescores,
+      lifescoreHistoryMetricFilter,
+      lifescoreType
+    );
+  }, [lifescores, lifescoreHistoryMetricFilter, lifescoreType]);
 
   return (
     <Box sx={pageContainerStyles}>
@@ -102,6 +114,7 @@ export default function LifescoreHistoryPage() {
           <HistoryGraphFooter
             lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
             mostRecentLifescore={mostRecentLifescore}
+            lifescoreHistoryAverage={lifescoresHistoryAverage}
           />
         }
       />
@@ -217,11 +230,13 @@ function HistoryGraphHeader({ lifescoreMetrics }: HistoryGraphHeaderProps) {
 type HistoryGraphFooterProps = {
   lifescoresIsLoading: boolean;
   mostRecentLifescore: Lifescore | undefined;
+  lifescoreHistoryAverage: number;
 };
 
 function HistoryGraphFooter({
   lifescoresIsLoading,
-  mostRecentLifescore
+  mostRecentLifescore,
+  lifescoreHistoryAverage
 }: HistoryGraphFooterProps) {
   const theme = useTheme();
 
@@ -232,7 +247,7 @@ function HistoryGraphFooter({
     const currAve = mostRecentLifescore.averageScorePercentage;
     const prevAve =
       mostRecentLifescore.previousLifescore.averageScorePercentage;
-    const percentDifference = Math.ceil(((currAve - prevAve) / prevAve) * 100);
+    const percentDifference = Math.round(((currAve - prevAve) / prevAve) * 100);
 
     return percentDifference;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -292,9 +307,7 @@ function HistoryGraphFooter({
       {lifescoresIsLoading && <Skeleton variant="rounded" height={100} />}
       {mostRecentLifescore && (
         <>
-          <CircularProgressWithLabel
-            value={mostRecentLifescore.averageScorePercentage}
-          />
+          <CircularProgressWithLabel value={lifescoreHistoryAverage} />
           <Box>
             <Typography
               variant="body1"
@@ -309,13 +322,19 @@ function HistoryGraphFooter({
               </Trans>
             </Typography>
             <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
-              {Number(mostRecentLifescorePercentDifference) >= 0 && (
+              {Number(mostRecentLifescorePercentDifference) > 0 && (
                 <Trans id="life-scores.assessments.average-improvement">
                   Your scores have improved{' '}
                   {renderPercentDifference(
                     mostRecentLifescorePercentDifference!
                   )}{' '}
                   since your last time.
+                </Trans>
+              )}
+
+              {Number(mostRecentLifescorePercentDifference) === 0 && (
+                <Trans id="life-scores.assessments.no-improvement">
+                  Your scores remained the same since your last time.
                 </Trans>
               )}
 

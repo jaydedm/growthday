@@ -11,6 +11,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { PopperProps } from '@mui/x-charts/ChartsTooltip';
 import { Trans } from '@lingui/macro';
 import { useLifescoreType } from './useLifescoreType';
+import { useLingui } from '@lingui/react';
 
 type LifescoreMetricBarChartProps = {
   lifescore: Lifescore;
@@ -26,18 +27,19 @@ export function LifescoreMetricBarChart({
   height
 }: LifescoreMetricBarChartProps) {
   const muiTheme = useTheme();
+  const { i18n } = useLingui();
   const lifescoreType = useLifescoreType();
   const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.down('lg'));
 
   const convert5ScoreScaleTo100ScoreScale = (fiveScaleScore: number) =>
-    Math.ceil((fiveScaleScore / 5) * 100);
+    Math.round((fiveScaleScore / 5) * 100);
 
   const convert10ScoreScaleTo100ScoreScale = (tenScaleScore: number) =>
-    Math.ceil((tenScaleScore / 10) * 100);
+    Math.round((tenScaleScore / 10) * 100);
 
   const data = useMemo(
     () =>
-      lifescoreMetrics.map(([metricKey]) => {
+      lifescoreMetrics.map(([metricKey, metricLabel]) => {
         let currentScore = Number(
           lifescore[(metricKey + 'Score') as keyof Lifescore]
         );
@@ -49,10 +51,10 @@ export function LifescoreMetricBarChart({
           previousScore =
             Number(
               lifescore.previousLifescore[
-                (metricKey + 'Score') as keyof Lifescore
+              (metricKey + 'Score') as keyof Lifescore
               ]
             ) ?? null;
-          percentDifference = Math.ceil(
+          percentDifference = Math.round(
             ((currentScore - previousScore) / previousScore) * 100
           );
           previousScore =
@@ -77,7 +79,7 @@ export function LifescoreMetricBarChart({
         }
 
         return {
-          metric: metricKey[0].toUpperCase() + metricKey.slice(1),
+          metric: i18n.t((metricLabel as any).props.id),
           currentScore,
           previousScore,
           unalteredPreviousScore,
@@ -86,8 +88,6 @@ export function LifescoreMetricBarChart({
       }),
     [lifescore, lifescoreMetrics, lifescoreType]
   );
-
-  console.log({ data });
 
   const barLabelRenderer = useCallback(
     (barItem: BarItem) => {
@@ -179,8 +179,8 @@ export function LifescoreMetricBarChart({
   return (
     <BarChart
       axisHighlight={{
-        x: belowLgBreakpoint ? 'band' : 'none',
-        y: belowLgBreakpoint ? 'band' : 'none'
+        x: 'band',
+        y: 'band'
       }}
       dataset={data}
       // 110 max instead of 100 to give extra space to bar labels sitting at above 100
@@ -202,18 +202,28 @@ export function LifescoreMetricBarChart({
       ]}
       barLabel={barLabelRenderer}
       slots={{ barLabel: BarLabel, popper: Tooltip }}
-      tooltip={{ trigger: belowLgBreakpoint ? 'axis' : 'none' }}
+      tooltip={{ trigger: 'axis' }}
       xAxis={[
-        // @ts-ignore for some reason typescript thinks that categoryGapRatio does not exist
-        { scaleType: 'band', dataKey: 'metric', categoryGapRatio: 0.5 }
+        {
+          scaleType: 'band',
+          dataKey: 'metric',
+          // @ts-ignore for some reason typescript thinks that categoryGapRatio does not exist
+          categoryGapRatio: 0.5,
+          tickLabelStyle: {
+            lineHeight: 1.2
+          },
+          valueFormatter: (xLabel) => {
+            return xLabel.split(" ").join("\n");
+          }
+        }
       ]}
       grid={{ horizontal: true }}
       sx={{
         position: 'relative',
         '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
-          {
-            stroke: 'none'
-          },
+        {
+          stroke: 'none'
+        },
         '.MuiChartsAxis-directionX line': {
           stroke: muiTheme.palette.text.disabled
         },
