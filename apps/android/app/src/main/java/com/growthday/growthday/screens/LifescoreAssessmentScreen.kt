@@ -1,5 +1,6 @@
 package com.growthday.growthday.screens
 
+import LocalYouScreenNavController
 import androidx.compose.animation.core.EaseInExpo
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,8 +35,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,8 +53,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import aws.smithy.kotlin.runtime.util.length
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.navigation.LocalLifescoreNavController
 import com.growthday.growthday.navigation.LocalLifescoreViewModel
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -61,6 +68,7 @@ fun LifescoreAssessmentScreen() {
 
     val viewModel = LocalLifescoreViewModel.current
     val coroutineScope = rememberCoroutineScope()
+    val navController = LocalLifescoreNavController.current
 
     val questions by viewModel.lifescoreQuestions.collectAsState()
     val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
@@ -69,6 +77,7 @@ fun LifescoreAssessmentScreen() {
     val currentQuestion = remember(questions, currentQuestionIndex) {
         questions?.get(currentQuestionIndex)
     }
+    var lifescoreCreating by remember { mutableStateOf(false) }
 
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
@@ -120,9 +129,40 @@ fun LifescoreAssessmentScreen() {
     }
 
     DisposableEffect(Unit) {
-       onDispose {
-           viewModel.resetAssessmentState()
-       }
+        onDispose {
+            viewModel.resetAssessmentState()
+        }
+    }
+
+    val onScoringLifescore = fun (score: Int) {
+        coroutineScope.launch {
+            val currentScore = currentScores[currentQuestion?.metric]
+            if (currentScore == null) {
+                state.animateTo(DragPosition.START)
+            }
+
+            if (currentQuestion != null) {
+                viewModel.updateAssessmentScores(
+                    currentQuestion.metric,
+                    score
+                )
+            }
+
+            // time to submit lifescore
+            if (currentQuestionIndex == (questions?.size ?: 0) - 1) {
+                lifescoreCreating = true
+
+                val onSuccessfulCreate = fun() {
+                    navController.navigate("lifescores_landing")
+                }
+
+                if (lifescoreType == LifescoreType.DAILY) {
+                    viewModel.createDailyLifescore(onSuccessfulCreate)
+                } else {
+                    viewModel.createWholeLifeLifescore(onSuccessfulCreate)
+                }
+            }
+        }
     }
 
     Box(
@@ -147,6 +187,7 @@ fun LifescoreAssessmentScreen() {
                     Orientation.Horizontal
                 )
         ) {
+
             if (currentQuestion != null) {
                 Image(
                     painter = painterResource(id = currentQuestion.icon),
@@ -165,23 +206,20 @@ fun LifescoreAssessmentScreen() {
                     modifier = Modifier.padding(vertical = 16.dp, horizontal = 40.dp)
                 )
 
-                ButtonGroup(
-                    lifescoreType = lifescoreType,
-                    currentScore = currentScores[currentQuestion.metric],
-                    onClick = { score ->
-                        coroutineScope.launch {
-                            val currentScore = currentScores[currentQuestion.metric]
-                            if (currentScore == null) {
-                                state.animateTo(DragPosition.START)
-                            }
-
-                            viewModel.updateAssessmentScores(
-                                currentQuestion.metric,
-                                score
-                            )
-                        }
-                    }
-                )
+                if (!lifescoreCreating) {
+                    ButtonGroup(
+                        lifescoreType = lifescoreType,
+                        currentScore = currentScores[currentQuestion.metric],
+                        enabled = !lifescoreCreating,
+                        onClick = onScoringLifescore
+                    )
+                } else {
+                    CircularProgressIndicator(
+                        modifier = Modifier.width(64.dp).padding(vertical = 16.dp),
+                        color = MaterialTheme.colorScheme.secondary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
+                }
             }
 
             Row(
@@ -202,7 +240,6 @@ fun LifescoreAssessmentScreen() {
                     text = "High"
                 )
             }
-
         }
 
         StepTracker(
@@ -247,6 +284,7 @@ fun StepTracker(
 fun ButtonGroup(
     lifescoreType: LifescoreType,
     onClick: (score: Int) -> Unit,
+    enabled: Boolean,
     currentScore: Int?
 ) {
     Box {
@@ -255,12 +293,12 @@ fun ButtonGroup(
                 modifier = Modifier.padding(top = 16.dp)
             ) {
                 (1..5).forEach { score ->
-
                     val isSelected = score == currentScore
                     ScoreButton(
-                        onClick,
-                        score,
-                        isSelected = isSelected
+                        onClick = onClick,
+                        score = score,
+                        isSelected = isSelected,
+                        enabled = enabled
                     )
                     if (score != 5) {
                         Spacer(modifier = Modifier.width(24.dp))
@@ -276,9 +314,10 @@ fun ButtonGroup(
 
                         val isSelected = score == currentScore
                         ScoreButton(
-                            onClick,
-                            score,
-                            isSelected = isSelected
+                            onClick = onClick,
+                            score = score,
+                            isSelected = isSelected,
+                            enabled = enabled
                         )
                         if (score != 10) {
                             Spacer(modifier = Modifier.width(24.dp))
@@ -294,12 +333,14 @@ fun ButtonGroup(
 fun ScoreButton(
     onClick: (score: Int) -> Unit,
     score: Int,
-    isSelected: Boolean
+    isSelected: Boolean,
+    enabled: Boolean
 ) {
     Button(
         shape = CircleShape,
         onClick = { onClick(score) },
         contentPadding = PaddingValues(0.dp),
+        enabled = enabled,
         border = BorderStroke(
             color = Color.Gray,
             width = 1.dp

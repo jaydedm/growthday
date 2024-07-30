@@ -23,7 +23,8 @@
   <string name="lifescore_whole_life_spirit">I feel connected to the present moment and vitally alive in my spirit. I am congruent with my beliefs and behaviors and I keep my faith and values at the forefront of my decisions and daily actions.</string>
   <string name="lifescore_whole_life_finance">I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned.</string>
   <string name="lifescore_whole_life_learning">I\'m curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I\'ve created a personalized curriculum for myself so that I can develop the skills needed to succeed.</string>
-  <string name="menu_label">Menu</string>
+    <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+    <string name="menu_label">Menu</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Life Scores</string>
   <string name="plans_label">Plans</string>

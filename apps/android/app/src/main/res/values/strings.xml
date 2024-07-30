@@ -112,7 +112,7 @@
   <string name="lifescore_plural_score">SCORES</string>
   <string name="lifescore_singular_score">SCORE</string>
   <string name="lifescore_daily_clarity">I knew my “why” and lived intentionally today.</string>
-  <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
+    <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
   <string name="lifescore_daily_necessity">I felt it was necessary to be my best and made success a \"must\".</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
   <string name="lifescore_daily_influence">I guided or treated others well today.</string>
@@ -152,4 +152,5 @@
   <string name="close">Close</string>
   <string name="clear_prompt">Clear Prompt</string>
 
+    <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
 </resources>

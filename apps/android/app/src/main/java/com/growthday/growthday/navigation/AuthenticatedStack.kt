@@ -87,6 +87,9 @@ fun AuthenticatedStack() {
         }
     }
 
+    val shouldRenderTopBar = currentRoute.value != Screen.You.route &&
+        currentRoute.value != Screen.LifeScores.route
+
     CompositionLocalProvider(
         LocalAuthNavController provides navController
     ) {

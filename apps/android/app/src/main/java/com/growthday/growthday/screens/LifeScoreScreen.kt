@@ -23,46 +23,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavController
 import com.growthday.growthday.R
 import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.models.LifescoresViewModel
 import com.growthday.growthday.navigation.LocalLifescoreNavController
 import com.growthday.growthday.navigation.LocalLifescoreViewModel
 import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.LifescoreChart
+import com.growthday.growthday.views.LifescoreDataPoint
 import com.growthday.growthday.views.ShareButton
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
-import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
-import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
-import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineSpec
-import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
-import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
-import com.patrykandpatrick.vico.compose.common.shader.color
-import com.patrykandpatrick.vico.core.cartesian.axis.AxisItemPlacer
-import com.patrykandpatrick.vico.core.cartesian.data.AxisValueOverrider
-import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
-import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
-import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
-import com.patrykandpatrick.vico.core.common.component.LineComponent
-import com.patrykandpatrick.vico.core.common.data.ExtraStore
-import com.patrykandpatrick.vico.core.common.shader.DynamicShader
-import com.patrykandpatrick.vico.core.common.shape.Shape
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -72,15 +50,21 @@ import java.util.Locale
 fun LifeScoreScreen() {
     val navController = LocalLifescoreNavController.current
     val viewModel = LocalLifescoreViewModel.current
+    val dailyLifescores by viewModel.dailyLifescores.collectAsState()
+    val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
     val lifescoreType by viewModel.lifescoreType.collectAsState()
 
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
     val formattedDate = currentDate.format(formatter)
 
+    LaunchedEffect(Unit) {
+        viewModel.getDailyLifescores()
+        viewModel.getWholeLifeLifescores()
+    }
+
     Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
@@ -126,17 +110,31 @@ fun LifeScoreScreen() {
             }
 
             LifescoreCard()
-            LifescoreChart()
+            LifescoreChart(
+                lifescoreData = if (lifescoreType == LifescoreType.DAILY) {
+                    dailyLifescores.map {
+                        LifescoreDataPoint(
+                            createdAt = it.createdAt,
+                            scoreValue = it.averageScorePercentage
+                        )
+                    }
+                } else {
+                    wholeLifeLifescores.map {
+                        LifescoreDataPoint(
+                            createdAt = it.createdAt,
+                            scoreValue = it.averageScorePercentage
+                        )
+                    }
+                }
+            )
         }
 
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter),
+        Button(modifier = Modifier
+            .buttonDefault()
+            .fillMaxWidth()
+            .align(Alignment.BottomCenter),
             type = ButtonType.Primary,
-            onClick = { navController.navigate("lifescores_assessment") }
-        ) {
+            onClick = { navController.navigate("lifescores_assessment") }) {
             Text(stringResource(R.string.lifescores_take_assessment_button_text))
         }
     }
@@ -145,9 +143,7 @@ fun LifeScoreScreen() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LifescoreTabs(
-    selectedTab: LifescoreType,
-    onClick: (lifescoreType: LifescoreType) -> Unit,
-    modifier: Modifier
+    selectedTab: LifescoreType, onClick: (lifescoreType: LifescoreType) -> Unit, modifier: Modifier
 ) {
     PrimaryTabRow(selectedTab.value, modifier = modifier, divider = {}) {
         Tab(text = { Text(stringResource(R.string.lifescores_daily_habits)) },
@@ -163,10 +159,11 @@ fun LifescoreTabs(
 
 @Composable
 fun LifescoreCard() {
+    val viewModel = LocalLifescoreViewModel.current
+    val (averagePercent, pastDaysStringId, scores) = getLifescoreCardData(viewModel)
 
-    var scores = 0
-    var scoreText = scores.toString() + " " +
-        if (scores != 1) stringResource(R.string.lifescore_plural_score)
+    var scoreText =
+        scores.toString() + " " + if (scores != 1) stringResource(R.string.lifescore_plural_score)
         else stringResource(R.string.lifescore_singular_score)
 
     Box(
@@ -181,7 +178,7 @@ fun LifescoreCard() {
             Box(
                 contentAlignment = Alignment.Center,
             ) {
-                Text(text = "${90}%")
+                Text(text = "${averagePercent}%")
                 CircularProgressIndicator(
                     progress = { 0.9F },
                     modifier = Modifier.size(100.dp),
@@ -192,10 +189,9 @@ fun LifescoreCard() {
             Column(
                 modifier = Modifier.padding(start = 24.dp),
             ) {
-                Text(stringResource(R.string.lifescores_daily_past_30_days))
+                Text(stringResource(pastDaysStringId))
                 Text(
-                    fontWeight = FontWeight.Bold,
-                    text = scoreText
+                    fontWeight = FontWeight.Bold, text = scoreText
                 )
             }
         }
@@ -203,58 +199,45 @@ fun LifescoreCard() {
     }
 }
 
+data class LifescoreCardData(
+    val averagePercent: Int,
+    val pastDaysStringId: Int,
+    val scores: Int
+)
 
 @Composable
-internal fun LifescoreChart() {
-    val modelProducer = remember { CartesianChartModelProducer() }
-    val dates = listOf(
-        LocalDate.parse("2024-04-15"),
-        LocalDate.parse("2024-04-30"),
-        LocalDate.parse("2024-05-15")
-    )
-    val x = dates.map { it.toEpochDay().toFloat() }
-    val xToDates = x.zip(dates).toMap()
-    val xToDateMapKey = ExtraStore.Key<Map<Float, LocalDate>>()
-    val dateTimeFormatter = DateTimeFormatter.ofPattern("d MMM")
+fun getLifescoreCardData(viewModel: LifescoresViewModel): LifescoreCardData {
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val dailyLifescores by viewModel.dailyLifescores.collectAsState()
+    val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
 
-    LaunchedEffect(Unit) {
-        withContext(Dispatchers.Default) {
-            modelProducer.runTransaction {
-                /* Learn more:
-                https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
-                lineSeries { series(x, x.map { 0 }) }
-                extras { it[xToDateMapKey] = xToDates }
-            }
+    val averagePercent = remember(dailyLifescores, wholeLifeLifescores, lifescoreType) {
+        when {
+            lifescoreType == LifescoreType.DAILY && dailyLifescores.isNotEmpty() ->
+                dailyLifescores.first().averageScorePercentage
+            lifescoreType == LifescoreType.WHOLE_LIFE && wholeLifeLifescores.isNotEmpty() ->
+                wholeLifeLifescores.first().averageScorePercentage
+            else -> 0
         }
     }
 
-    CartesianChartHost(
-        chart = rememberCartesianChart(
-            rememberLineCartesianLayer(
-                listOf(rememberLineSpec(DynamicShader.color(Color.Gray))),
-                axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 100f),
-            ),
-            startAxis = rememberStartAxis(
-                axis = null,
-                tick = null,
-                itemPlacer = AxisItemPlacer.Vertical.step({ 50f }),
-                guideline = LineComponent(
-                    color = Color.Gray.toArgb(),
-                    shape = Shape.Rectangle
-                )
-            ),
-            bottomAxis = rememberBottomAxis(
-                tick = null,
-                guideline = null,
-                valueFormatter = CartesianValueFormatter { x, chartValues, _ ->
-                    (chartValues.model.extraStore[xToDateMapKey][x]
-                        ?: LocalDate.ofEpochDay(x.toLong()))
-                        .format(dateTimeFormatter)
-                }
-            ),
-        ),
-        modelProducer = modelProducer,
-        modifier = Modifier.padding(horizontal = 20.dp),
-        zoomState = rememberVicoZoomState(zoomEnabled = false),
+    val dailyLifescorePastDaysStringId = R.string.lifescores_daily_past_30_days
+    val wholeLifeLifescorePastDaysStringId = R.string.lifescores_whole_life_past_30_days
+
+    var pastDaysStringId: Int
+    var scores: Int
+
+    if (lifescoreType == LifescoreType.DAILY) {
+        pastDaysStringId = dailyLifescorePastDaysStringId
+        scores = dailyLifescores.size
+    } else {
+        pastDaysStringId = wholeLifeLifescorePastDaysStringId
+        scores = wholeLifeLifescores.size
+    }
+
+    return LifescoreCardData(
+        averagePercent,
+        pastDaysStringId,
+        scores
     )
 }

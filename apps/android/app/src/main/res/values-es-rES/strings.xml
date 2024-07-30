@@ -23,8 +23,9 @@
   <string name="lifescore_whole_life_spirit">Me siento conectada con el momento presente y vitalmente viva en mi espíritu. Soy congruente con mis creencias y comportamientos y mantengo mi fe y mis valores a la vanguardia de mis decisiones y acciones diarias</string>
   <string name="lifescore_whole_life_finance">Estoy siendo responsable en la forma en que gasto mi dinero. Estoy ahorrando dinero para mi futuro. Estoy aprendiendo las habilidades necesarias para desarrollar mi capacidad de ganar aún más. Estoy contento con mi estilo de vida y me permito disfrutar de lo que he construido y ganado</string>
   <string name="lifescore_whole_life_learning">Tengo curiosidad y presto atención al mundo que me rodea para poder aprender cosas nuevas. Hago preguntas. Busco descubrir cosas nuevas sobre mí y sobre los demás. He creado un plan de estudios personalizado para mí a fin de poder desarrollar las habilidades necesarias para tener éxito</string>
-  <string name="menu_label">Menú</string>
+    <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
+    <string name="menu_label">Menú</string>
   <string name="journal_label">Diario</string>
   <string name="life_scores_label">Puntuaciones de Vida</string>
   <string name="plans_label">Planes</string>

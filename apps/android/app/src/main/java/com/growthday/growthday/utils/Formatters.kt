@@ -2,6 +2,10 @@ package com.growthday.growthday.utils
 
 import com.amplifyframework.core.model.temporal.Temporal
 import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import kotlin.math.floor
@@ -31,5 +35,21 @@ object Formatters {
                 "$weeks week${if (weeks > 1) "s" else ""} ago"
             }
         }
+    }
+
+    fun nDaysAgoIsoString(daysAgo: Long): String {
+        val now = LocalDateTime.now()
+        // Convert to ZonedDateTime in the default timezone
+        val zonedNow = now.atZone(ZoneId.systemDefault())
+        // Truncate to the start of the day
+        val startOfDay = zonedNow.toLocalDate().atStartOfDay(zonedNow.zone)
+        // Subtract 30 days
+        val thirtyDaysAgo = startOfDay.minusDays(daysAgo)
+        // Convert to UTC
+        val thirtyDaysAgoUTC = thirtyDaysAgo.withZoneSameInstant(ZoneOffset.UTC)
+        // Convert to an ISO 8601 string
+        val isoString = thirtyDaysAgoUTC.format(DateTimeFormatter.ISO_INSTANT)
+
+        return isoString
     }
 }
