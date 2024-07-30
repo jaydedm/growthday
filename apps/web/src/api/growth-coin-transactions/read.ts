@@ -4,18 +4,15 @@ import type { Client } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
 import {
-  GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import dayjs from 'dayjs';
 
 export const getMostRecentGrowthCoinTransactions = async ({
   graphqlClient,
-  source,
   sourceEvent
 }: {
   graphqlClient: Client<Schema>;
-  source: GrowthCoinTransactionSource;
   sourceEvent: GrowthCoinTransactionSourceEvent;
 }) => {
   const userId = authStore.get.userId();
@@ -29,14 +26,11 @@ export const getMostRecentGrowthCoinTransactions = async ({
     );
 
   const fetchMostRecentTransactionBySourceEvent =
-    graphqlClient.models.GrowthCoinTransaction.listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt(
+    graphqlClient.models.GrowthCoinTransaction.listGrowthCoinTransactionBySourceEventAndCreatedAt(
       {
-        source,
-        sourceEventCreatedAt: {
-          ge: {
-            sourceEvent,
-            createdAt: dayjs().startOf('day').toISOString()
-          }
+        sourceEvent,
+        createdAt: {
+          ge: dayjs().startOf('day').toISOString()
         }
       },
       { sortDirection: 'DESC', limit: 1 }

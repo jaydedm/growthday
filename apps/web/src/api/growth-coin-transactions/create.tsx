@@ -8,9 +8,8 @@ import {
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { Box, Typography } from '@mui/material';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
-import { Plural, Trans } from '@lingui/macro';
+import { Plural } from '@lingui/macro';
 
 export type ShouldNotAddCoinsCallback = (
   mostRecentGrowthCoinTransaction: Awaited<
@@ -37,7 +36,6 @@ export const useCreateGrowthCoinTransactionMutation = () => {
       const { mostRecentTransaction, mostRecentTransactionBySourceEvent } =
         await getMostRecentGrowthCoinTransactions({
           graphqlClient,
-          source,
           sourceEvent
         });
 
