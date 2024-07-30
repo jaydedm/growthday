@@ -2,8 +2,9 @@
 
 import { JournalImageInput } from '@/__generated__/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
+import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
-import { setEditorContent } from '@/libs/editor/utils';
+import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { remove } from '@aws-amplify/storage';
 import differenceBy from 'lodash-es/differenceBy';
 import compact from 'lodash-es/compact';
@@ -21,7 +22,6 @@ import {
   journalPromptQuestions,
   journalPrompts
 } from '../constants/journal-prompts';
-import { JournalEditor } from './journal-editor';
 import { ImageUploadList } from '@/components/image-upload-list';
 
 type UpdateJournalProps = {
@@ -37,6 +37,7 @@ export function UpdateJournal({
   onCancelOrFinish,
   onCancel
 }: UpdateJournalProps) {
+  const [isValid, setIsValid] = useState(false);
   const existingResponses = (journal.responses?.slice() ?? []) as string[];
   const { journalType, customPrompts, id } = journal;
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
@@ -75,7 +76,7 @@ export function UpdateJournal({
   );
 
   const handleUpdate = useCallback(async () => {
-    if (isEmptyResponse) return;
+    if (isEmptyResponse || !isValid) return;
     await mutateAsync({
       id,
       responses,
@@ -96,6 +97,7 @@ export function UpdateJournal({
     // clear localstorage on successful save
     clearResponses();
   }, [
+    isValid,
     isEmptyResponse,
     id,
     images,
@@ -158,14 +160,20 @@ export function UpdateJournal({
               {question}
             </Typography>
           )}
-          <JournalEditor
+          <Editor
+            onValidate={(params) => setIsValid(params.isValid)}
+            maxLength={Math.floor(EDITOR_MAX_LENGTH / array.length)}
+            minRows={array.length > 1 ? 2 : 4}
+            placeholder={i18n.t({
+              id: 'journal.updatePlaceholder',
+              message: 'Write your thoughts...'
+            })}
             editorRef={(ref) => {
               editorRefMap.current[index] = ref;
             }}
-            autoFocus={index === 0}
-            size={array.length > 1 ? 'small' : 'medium'}
-            readOnly={isPending}
-            value={responses?.[index]}
+            autofocus={index === 0}
+            editable={!isPending}
+            content={responses?.[index]}
             onChange={(response) => handleChange(index, response)}
             onSubmit={handleUpdate}
           />
@@ -197,7 +205,7 @@ export function UpdateJournal({
           <Trans id="journal.cancel">Cancel</Trans>
         </Button>
         <LoadingButton
-          disabled={isEmptyResponse}
+          {...((isEmptyResponse || !isValid) && { disabled: true })}
           loading={isPending}
           onClick={handleUpdate}
         >

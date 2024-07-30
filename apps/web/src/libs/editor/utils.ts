@@ -1,6 +1,8 @@
 import type { Editor } from '@tiptap/core';
 import sanitize from 'sanitize-html';
 
+export const EDITOR_MAX_LENGTH = 350_000;
+
 export function setEditorContent(
   editor: Editor | null | undefined,
   content: string = ''

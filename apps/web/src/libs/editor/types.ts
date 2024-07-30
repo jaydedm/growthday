@@ -6,7 +6,7 @@ import {
   RichTextEditorProps,
   type RichTextEditorRef
 } from 'mui-tiptap';
-import { ForwardedRef, MutableRefObject, Ref } from 'react';
+import { ForwardedRef, MutableRefObject, ReactNode, Ref } from 'react';
 
 export type EditorProps = Partial<RichTextEditorProps> &
   MUIStyledCommonProps<Theme> & {
@@ -18,6 +18,13 @@ export type EditorProps = Partial<RichTextEditorProps> &
       | MutableRefObject<RichTextEditorRef>;
     onChange?: (content: string, editor: TipTapEditor) => void;
     onSubmit?: (content: string, editor: TipTapEditor) => void;
+    onValidate?: (params: {
+      isValid: boolean;
+      length: number;
+      maxLength: number;
+    }) => void;
+    maxLength?: number;
+    error?: ReactNode;
   };
 
 export type EditorRef = RichTextEditorRef;

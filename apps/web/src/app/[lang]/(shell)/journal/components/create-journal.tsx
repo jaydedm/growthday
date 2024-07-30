@@ -1,8 +1,9 @@
 'use client';
 
 import { JournalImageInput, JournalType } from '@/__generated__/API';
+import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
-import { setEditorContent } from '@/libs/editor/utils';
+import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { StyledTab, StyledTabs } from './styled-tab';
 import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -13,14 +14,13 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
 import { useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
   journalPrompts
 } from '../constants/journal-prompts';
-import { JournalEditor } from './journal-editor';
 import { ImageUploadList } from '@/components/image-upload-list';
 
 type CreateJournalProps = {
@@ -32,6 +32,7 @@ export function CreateJournal({
   hideJournalPrompts,
   paperContainerStyles = {}
 }: CreateJournalProps) {
+  const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
   const [responses, setResponses] = useLocalStorage<string[]>(
@@ -104,7 +105,7 @@ export function CreateJournal({
   );
 
   const handleSave = useCallback(async () => {
-    if (isEmptyResponse) return;
+    if (isEmptyResponse || !isValid) return;
     await mutateAsync({
       datetime: dayjs().tz().toISOString(),
       journalType,
@@ -116,6 +117,7 @@ export function CreateJournal({
     setJournalType(JournalType.CUSTOM);
     resetResponses(JournalType.CUSTOM);
   }, [
+    isValid,
     isEmptyResponse,
     mutateAsync,
     journalType,
@@ -185,14 +187,20 @@ export function CreateJournal({
                     {prompt}
                   </Typography>
                 )}
-                <JournalEditor
-                  size={array.length > 1 ? 'small' : 'medium'}
-                  autoFocus={index === 0}
+                <Editor
+                  onValidate={(params) => setIsValid(params.isValid)}
+                  maxLength={Math.floor(EDITOR_MAX_LENGTH / array.length)}
+                  minRows={array.length > 1 ? 2 : 4}
+                  placeholder={i18n.t({
+                    id: 'journal.createPlaceholder',
+                    message: 'Write your thoughts...'
+                  })}
+                  autofocus={index === 0}
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;
                   }}
-                  readOnly={isPending}
-                  value={responses?.[index]}
+                  editable={!isPending}
+                  content={responses?.[index]}
                   onChange={(response) => handleChange(index, response)}
                   onSubmit={handleSave}
                 />
@@ -206,7 +214,7 @@ export function CreateJournal({
           />
           <Stack justifyContent="flex-end">
             <LoadingButton
-              {...(isEmptyResponse && { disabled: true })}
+              {...((isEmptyResponse || !isValid) && { disabled: true })}
               loading={isPending}
               onClick={handleSave}
               size="large"

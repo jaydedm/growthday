@@ -2,7 +2,10 @@
 
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { getEditorContent } from '@/libs/editor/utils';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { FormHelperText } from '@mui/material';
+import FormControl from '@mui/material/FormControl';
 import { Editor, EditorEvents } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import {
@@ -18,7 +21,8 @@ import {
   MenuControlsContainer,
   MenuSelectHeading
 } from 'mui-tiptap';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useBoolean } from 'usehooks-ts';
 import { extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
@@ -31,8 +35,13 @@ export function InitializeEditor({
   onChange,
   onUpdate,
   onSubmit,
+  onValidate,
+  maxLength,
+  error,
   ...props
 }: EditorProps) {
+  const [isValidState, setIsValidState] = useState<boolean>();
+  const onValidateRef = useUpdatedValue(onValidate);
   const onSubmitRef = useUpdatedValue(onSubmit);
   const linguiContext = useLingui();
   const renderControls = useCallback(() => {
@@ -101,6 +110,7 @@ export function InitializeEditor({
       </MenuControlsContainer>
     );
   }, [linguiContext]);
+
   const renderBubbleMenu = useCallback(
     () => (
       <LinkBubbleMenu labels={linkBubbleMenuLabels} {...LinkBubbleMenuProps} />
@@ -108,9 +118,32 @@ export function InitializeEditor({
     [LinkBubbleMenuProps]
   );
 
+  const handleValidation = useCallback(
+    (content: string = '') => {
+      if (maxLength && onValidateRef.current) {
+        const length = content.length;
+        const isValid = length < maxLength;
+        if (isValid !== isValidState) {
+          setIsValidState(isValid);
+          onValidateRef.current({
+            isValid,
+            length,
+            maxLength
+          });
+        }
+      }
+    },
+    [maxLength, onValidateRef, isValidState]
+  );
+
+  useEffect(() => {
+    handleValidation(props.content as string);
+  }, [handleValidation, props.content]);
+
   const handleUpdate = useCallback(
     ({ editor, transaction }: EditorEvents['update']) => {
-      onChange?.(getEditorContent(editor), editor);
+      const content = getEditorContent(editor);
+      onChange?.(content, editor);
       onUpdate?.({ editor, transaction });
     },
     [onChange, onUpdate]
@@ -135,17 +168,29 @@ export function InitializeEditor({
   );
 
   return (
-    <RichTextEditorStyled
-      ref={editorRef}
-      extensions={extensionsWithProps}
-      renderControls={renderControls}
-      editorProps={{
-        attributes: { 'data-testid': 'rich-text-editor-input' }
-      }}
-      {...props}
-      onUpdate={handleUpdate}
-    >
-      {renderBubbleMenu}
-    </RichTextEditorStyled>
+    <>
+      <RichTextEditorStyled
+        ref={editorRef}
+        extensions={extensionsWithProps}
+        renderControls={renderControls}
+        editorProps={{
+          attributes: { 'data-testid': 'rich-text-editor-input' }
+        }}
+        {...props}
+        error={isValidState === false}
+        onUpdate={handleUpdate}
+      >
+        {renderBubbleMenu}
+      </RichTextEditorStyled>
+      {maxLength && isValidState === false && (
+        <FormHelperText sx={{ ml: 2, mt: 0.5 }} error>
+          {error || (
+            <Trans id="validations.max-length">
+              Should be less than {maxLength} characters
+            </Trans>
+          )}
+        </FormHelperText>
+      )}
+    </>
   );
 }
