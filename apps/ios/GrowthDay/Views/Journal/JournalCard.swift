@@ -17,7 +17,7 @@ struct JournalCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 headerView
                 JournalTypeChip(journalType: journal.journalType)
-                JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4)
+                JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
             }
             .padding()
@@ -102,23 +102,25 @@ struct JournalResponseListView: View {
     var questions: [String]
     var responses: [String]
     var lineLimit: Int? = nil
+    var hideEmpty: Bool = false
     
     var body: some View {
         ForEach(questions.indices, id: \.self) { index in
-            VStack(alignment: .leading, spacing: 5) {
-                if !questions[index].isEmpty {
-                    Text(questions[index])
-                        .typography(.subHeading2)
-                        .padding(.bottom, 2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {
+                VStack(alignment: .leading, spacing: 5) {
+                    if !questions[index].isEmpty {
+                        Text(questions[index])
+                            .typography(.subHeading2)
+                            .padding(.bottom, 2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    
+                    RichTextReaderView(responses[safe: index] ?? "")
+                        .typography(.body)
+                        .lineLimit(lineLimit)
                 }
-                
-                RichTextReaderView(responses[safe: index] ?? "")
-                    .typography(.body)
-                    .lineLimit(lineLimit)
+                .padding(.vertical, 2)
             }
-            .padding(.vertical, 2)
         }
-        
     }
 }
