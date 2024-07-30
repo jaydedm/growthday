@@ -24,7 +24,11 @@ export function useS3Uploader() {
             `${now.valueOf()}-${file.name.toLowerCase()}`
           ].join('/'),
         data: file,
-        options: { onProgress, contentType: file.type }
+        options: {
+          onProgress,
+          contentType: file.type,
+          useAccelerateEndpoint: true
+        }
       });
     },
     []

@@ -10,7 +10,8 @@ export async function getS3Image(s3Key: string) {
     path: s3Key,
     options: {
       validateObjectExistence: false,
-      expiresIn: S3_IMAGE_EXPIRY
+      expiresIn: S3_IMAGE_EXPIRY,
+      useAccelerateEndpoint: true
     }
   });
 }

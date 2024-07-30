@@ -9,6 +9,7 @@ import { joinReferralProgramHandler } from './functions/mutations/join-referral-
 import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
 import { getReferralEarningsSummaryHandler } from './functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from './functions/queries/get-referral-profile/resource';
+import { overrideStorageResources } from './storage/overrides';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
@@ -44,6 +45,7 @@ export type Backend = typeof backend;
 
 createCdnApiDataSource(backend);
 overrideAuthResources(backend.auth.resources.cfnResources);
+overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
 
 const strapiDataSync = new StrapiDataSync(
