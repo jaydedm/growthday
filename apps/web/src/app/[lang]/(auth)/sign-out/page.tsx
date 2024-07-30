@@ -19,7 +19,7 @@ export default function SignOut() {
         analytics.reset(true);
         authStore.set.reset();
       } catch (e) {}
-      router.replace('/sign-in');
+      window.location.href = '/sign-in';
     };
     void initialize();
   }, [router]);
