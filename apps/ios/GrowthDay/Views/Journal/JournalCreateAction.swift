@@ -6,6 +6,10 @@ struct JournalCreateAction: View {
     var saveToLocalStorage: () -> Void
     @Environment(\.dismiss) var dismiss
 
+    private var isDisabled: Bool {
+      return  model.isImageProcessing || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled)
+    }
+    
     var body: some View {
         VStack {
             Spacer()
@@ -35,12 +39,10 @@ struct JournalCreateAction: View {
                 }) {
                     Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
-                .cornerRadius(8)
-                .disabled(model.isImageProcessing || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled))
+                .buttonStyle(.primarySmall, isDisabled: isDisabled)
+                .disabled(isDisabled)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 4)
             .padding(.vertical, 8)
             .cornerRadius(8)
         }

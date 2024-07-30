@@ -26,6 +26,10 @@ struct JournalUpdate: View {
            return journal.responses?.map { $0 ?? "" } != editedResponses
     }
     
+    private var isDisabled: Bool {
+      return  isImageProcessing || (currentQuestionIndex < journal.questions.count - 1 ? false : isSaveDisabled && hasChanges)
+    }
+    
     var body: some View {
         VStack(alignment: .leading) {
             if !journal.questions.isEmpty {
@@ -108,10 +112,8 @@ struct JournalUpdate: View {
                 }) {
                     Text(currentQuestionIndex < journal.questions.count - 1 ? "Next" : "Update")
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
-                .cornerRadius(8)
-                .disabled(isImageProcessing || (currentQuestionIndex < journal.questions.count - 1 ? false : isSaveDisabled && hasChanges))
+                .buttonStyle(.primarySmall, isDisabled: isDisabled)
+                .disabled(isDisabled)
             }
             .padding(.vertical, 8)
             .cornerRadius(8)

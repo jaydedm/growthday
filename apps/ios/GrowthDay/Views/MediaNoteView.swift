@@ -37,7 +37,8 @@ struct MediaNoteView: View {
                     }
                 if noteViewModel.noteContent.text.isEmpty {
                     Text("Start taking notes")
-
+                        .padding(.top, 4)
+                        .padding(.leading, 6)
                         .allowsHitTesting(false)
                         .opacity(0.3)
                 }

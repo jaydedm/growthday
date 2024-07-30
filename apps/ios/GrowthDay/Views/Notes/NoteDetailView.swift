@@ -31,9 +31,7 @@ struct NoteDetailView: View {
                     Text("Submit")
                         .typography(.buttonSmall)
                 }
-                .padding(.horizontal, 8)
-                .padding(.top, 4)
-                .cornerRadius(8)
+                .buttonStyle(.primarySmall, isDisabled: !hasChanges)
                 .disabled(!hasChanges)
             }
 
@@ -41,7 +39,7 @@ struct NoteDetailView: View {
                 RichTextEditorView(content: $editedContent)
                 if editedContent.isEmpty {
                     Text("Start taking notes")
-                        .padding(.top, 10)
+                        .padding(.top, 4)
                         .padding(.leading, 6)
                         .allowsHitTesting(false)
                         .opacity(0.3)

@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 extension Button {
-    func buttonStyle(_ buttonVariant: ButtonVariant) -> some View {
+    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
             return AnyView(self.buttonStyle(PrimaryButtonStyle()))
@@ -12,12 +12,16 @@ extension Button {
             return AnyView(self.buttonStyle(GhostButtonStyle()))
         case .inline:
             return AnyView(self.buttonStyle(InlineButtonStyle()))
+        case .primarySmall:
+            return AnyView(self.buttonStyle(PrimarySmallButtonStyle(isDisabled: isDisabled)))
         }
+        
     }
 }
 
+
 extension NavigationLink {
-    func buttonStyle(_ buttonVariant: ButtonVariant) -> some View {
+    func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
             return AnyView(self.buttonStyle(PrimaryButtonStyle()))
@@ -27,6 +31,8 @@ extension NavigationLink {
             return AnyView(self.buttonStyle(GhostButtonStyle()))
         case .inline:
             return AnyView(self.buttonStyle(InlineButtonStyle()))
+        case .primarySmall:
+            return AnyView(self.buttonStyle(PrimarySmallButtonStyle(isDisabled: isDisabled)))
         }
     }
 }
@@ -96,9 +102,29 @@ struct InlineButtonStyle: ButtonStyle {
     }
 }
 
+struct PrimarySmallButtonStyle: ButtonStyle {
+    var isDisabled: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration
+            .label
+            .typography(.buttonSmall)
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(isDisabled ? Color.gray.opacity(0.5) : Color.blue)
+            .cornerRadius(25)
+            .scaleEffect(withAnimation {
+                configuration.isPressed ? 0.98 : 1.0
+            })
+            .disabled(isDisabled)
+    }
+}
+
 enum ButtonVariant {
     case primary
     case secondary
     case ghost
     case inline
+    case primarySmall
 }

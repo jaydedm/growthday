@@ -21,7 +21,7 @@ class NoteModel: ObservableObject {
         noteContent.$debouncedText
             .sink { [weak self] newText in
                 guard let self = self else { return }
-                if self.hasFetchedNote {
+                if self.hasFetchedNote && !newText.isEmpty {
                     self.saveNote()
                 }
             }

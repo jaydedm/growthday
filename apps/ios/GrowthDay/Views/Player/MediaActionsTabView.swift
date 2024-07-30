@@ -28,14 +28,14 @@ struct MediaActionsTabView: View {
             TabBar()
             
             TabView(selection: viewState.activeTabBinding) {
+                NotesView()
+                    .tag(MediaActions.notes)
                 if (player.currentItem?.entityType == .courseLesson) {
                     CourseOutlineView()
                         .tag(MediaActions.outline)
                 }
                 CommentListView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
-                NotesView()
-                    .tag(MediaActions.notes)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .presentationDetents([.height(viewState.detailsViewHeight)])
