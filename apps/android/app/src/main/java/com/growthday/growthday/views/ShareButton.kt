@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.growthday.growthday.R
 
 @Composable
 fun ShareButton(
@@ -24,21 +26,21 @@ fun ShareButton(
 ) {
     val context = LocalContext.current
     IconButton(onClick = {
-        shareContent(context, url, title, image);
+        ShareContent(context, url, title, image);
         if(onClick != null){
             onClick()
         }
     }) {
         Icon(
             imageVector = Icons.Outlined.Share,
-            contentDescription = "Share content",
+            contentDescription = stringResource(R.string.share),
             tint = color,
             modifier = modifier ?: Modifier
         )
     }
 }
 
-private fun shareContent(
+ fun ShareContent(
     context: Context,
     shareUrl: String,
     shareTitle: String?,

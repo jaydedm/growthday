@@ -132,4 +132,24 @@
   <string name="lifescore_whole_life_finance">I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned.</string>
   <string name="lifescore_whole_life_learning">I\'m curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I\'ve created a personalized curriculum for myself so that I can develop the skills needed to succeed.</string>
   <string name="submit">Submit</string>
+  <string name="no_journals_written_yet">Ready to reflect?</string>
+  <string name="share">Share</string>
+  <string name="privacy">Privacy</string>
+  <string name="journals">Journals</string>
+  <string name="journals_write_placeholder">Write your thoughts...</string>
+  <string name="add_photo">Add Photo</string>
+  <string name="change_journal_type">Change Journal Type</string>
+  <string name="journal_type_warning">By switching your prompt, all written content will be removed. Would you like to proceed?</string>
+  <string name="proceed">Proceed</string>
+  <string name="more">More</string>
+  <string name="edit">Edit</string>
+  <string name="activity">Activity</string>
+  <string name="all">All</string>
+  <string name="hundred_percent_private">100% private</string>
+  <string name="privacy_description">We take your privacy seriously. That’s why we’ve built GrowthDay with rock-solid security to ensure that your personal information is yours alone.</string>
+  <string name="privacy_title">How we protect your information?</string>
+  <string name="update">Update</string>
+  <string name="close">Close</string>
+  <string name="clear_prompt">Clear Prompt</string>
+
 </resources>

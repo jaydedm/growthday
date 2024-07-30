@@ -13,6 +13,7 @@
     aztec:historyEnable="false"
     aztec:textColor="@color/black"
     android:gravity="top|start"
+    android:textSize="14sp"
     />
 
   <org.wordpress.aztec.toolbar.AztecToolbar

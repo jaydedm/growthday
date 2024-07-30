@@ -1,0 +1,163 @@
+package com.growthday.growthday.views.journal
+
+import android.annotation.SuppressLint
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.amplifyframework.datastore.generated.model.Journal
+import com.amplifyframework.datastore.generated.model.JournalImage
+import com.growthday.growthday.R
+import com.growthday.growthday.models.SearchJournalModel
+import com.growthday.growthday.models.allowedImageCount
+import com.growthday.growthday.models.formattedDate
+import com.growthday.growthday.models.questions
+import com.growthday.growthday.utils.ShareUrls
+import com.growthday.growthday.views.ShareContent
+import dev.jeziellago.compose.markdowntext.MarkdownText
+
+
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController: NavController) {
+    val editedResponses = remember { mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf()) }
+    val context = LocalContext.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        TopAppBar(
+            title = { Text(journal.formattedDate) },
+            navigationIcon = {
+                IconButton(onClick = { navController.popBackStack() }) {
+                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = null)
+                }
+            },
+            actions = {
+                IconButton(onClick = {
+                    ShareContent(context, ShareUrls.JOURNAL, "Journal", null)
+                }) {
+                    Icon(imageVector = Icons.Default.Share, contentDescription = stringResource(R.string.share))
+                }
+                JournalActionButton(journal, viewModel)
+            },
+            windowInsets = WindowInsets(top = 0, bottom = 0),
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                JournalTypeChip(journalType = journal.journalType)
+                Spacer(modifier = Modifier.weight(1f))
+            }
+
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) {
+                itemsIndexed(editedResponses) { index, response ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 2.dp)
+                    ) {
+                        if (index < journal.questions.size) {
+                            Text(
+                                text = journal.questions[index],
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                modifier = Modifier.padding(bottom = 2.dp)
+                            )
+                        }
+                        MarkdownText(
+                            markdown = response,
+                            style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 4,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
+                }
+                item {
+                    DetailedJournalImageGrid(
+                        journalImages = journal.images ?: emptyList(),
+                        journal = journal,
+                        editedResponses = editedResponses,
+                        viewModel = viewModel
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+fun DetailedJournalImageGrid(
+    journalImages: List<JournalImage>,
+    journal: Journal,
+    editedResponses: List<String>,
+    viewModel: SearchJournalModel
+) {
+    JournalImageGrid(
+        images = journalImages,
+        enableFullScreen = true,
+        onDelete = { image ->
+            val updatedImages = journal.images?.toMutableList()?.apply {
+                removeIf { it.s3Key == image.url }
+            } ?: mutableListOf()
+            updateJournal(journal.copyOfBuilder().images(updatedImages).build(), editedResponses, viewModel)
+        },
+        onAddImage = { images ->
+            val newJournalImages = images.map { imageInput ->
+                JournalImage.builder().s3Key(imageInput.url).height(imageInput.height).width(imageInput.width).build()
+            }
+            val updatedImages = journal.images?.toMutableList()?.apply {
+                addAll(newJournalImages)
+            } ?: newJournalImages.toMutableList()
+            updateJournal(journal.copyOfBuilder().images(updatedImages).build(), editedResponses, viewModel)
+        },
+        allowedImageCount = journal.allowedImageCount
+    )
+}
+
+
+private fun updateJournal(journal: Journal, newResponses: List<String>, viewModel: SearchJournalModel) {
+    viewModel.updateJournal(journal.copyOfBuilder().responses(newResponses).build())
+}
+

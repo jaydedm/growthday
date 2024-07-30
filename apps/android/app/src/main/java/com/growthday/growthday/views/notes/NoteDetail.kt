@@ -81,7 +81,7 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
                         )
                 }
                 IconButton(onClick = { showActionSheet = true }) {
-                    Icon(imageVector = Icons.Default.MoreVert, contentDescription = "More")
+                    Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.more))
                 }
             },
             windowInsets = WindowInsets(top = 0, bottom = 0),

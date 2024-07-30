@@ -272,7 +272,7 @@ fun EntityTypeSelector(viewModel: SearchNoteModel) {
 
         // Add "All" filter button
         Text(
-            text = "All",
+            text = stringResource(R.string.all),
             color = if (selectedEntityType == null) Color.White else Color.Black,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
@@ -376,7 +376,7 @@ fun FilterSheetView(viewModel: SearchNoteModel, onDismissRequest: () -> Unit) {
                     IconButton(onClick = onDismissRequest) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.close),
                             tint = Color.Gray
                         )
                     }

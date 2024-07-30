@@ -51,12 +51,12 @@ import com.growthday.growthday.R
 import com.growthday.growthday.screens.BrendonAIWebView
 import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
-import com.growthday.growthday.screens.JournalScreen
 import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
 import com.growthday.growthday.screens.ViewAllScreen
 import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.ui.screens.JournalScreen
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.CastButton
 import com.growthday.growthday.views.player.MediaPlayerUIState
@@ -76,6 +76,7 @@ fun AuthenticatedStack() {
     val navController = rememberNavController()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
+    val routesWithoutTopBar = listOf(Screen.You.route, Screen.Journal.route, Screen.LifeScores.route)
 
     navController.addOnDestinationChangedListener { _: NavController,
                                                     navDestination: NavDestination,
@@ -86,15 +87,16 @@ fun AuthenticatedStack() {
         }
     }
 
-    val shouldRenderTopBar = currentRoute.value != Screen.You.route &&
-        currentRoute.value != Screen.LifeScores.route
-
     CompositionLocalProvider(
         LocalAuthNavController provides navController
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
-            topBar = { if (shouldRenderTopBar) TopBar(navController) }, // Conditionally display TopBar
+            topBar = {
+                if (currentRoute.value !in routesWithoutTopBar) {
+                    TopBar(navController)
+                }
+            }, // Conditionally display TopBar
             bottomBar = { BottomBar(navController) }
         ) { paddingValues ->
             if (isVisible) {
@@ -109,7 +111,7 @@ fun AuthenticatedStack() {
             ) {
                 composable(Screen.Dashboard.route) { DashboardScreen() }
                 composable(Screen.Learn.route) { LearnScreen() }
-                composable(Screen.Journal.route) { JournalScreen() }
+                composable(Screen.Journal.route) { JournalScreen()}
                 composable(Screen.Community.route) { CommunityScreen() }
                 composable(Screen.You.route) { YouStack() }
                 composable(Screen.LifeScores.route) { LifescoreStack() }

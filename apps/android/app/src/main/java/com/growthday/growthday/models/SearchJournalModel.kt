@@ -1,0 +1,210 @@
+package com.growthday.growthday.models
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.amplifyframework.api.aws.AppSyncGraphQLRequest
+import com.amplifyframework.api.graphql.model.ModelMutation
+import com.amplifyframework.datastore.generated.model.Journal
+import com.amplifyframework.datastore.generated.model.JournalType
+import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.queries.searchJournal
+import journalPromptQuestions
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Locale
+
+class SearchJournalModel : ViewModel() {
+
+    // State flows to hold the current list of journals, selected journal type, loading status, and query
+    val journals = MutableStateFlow<List<Journal>>(emptyList())
+    val selectedJournalType = MutableStateFlow<JournalType?>(null)
+    val isLoading = MutableStateFlow(false)
+    private val hasMoreData = MutableStateFlow(true)
+    val query = MutableStateFlow("")
+
+    private var currentFrom: Int = 0
+    private val pageSize: Int = 10
+    private var isFetching: Boolean = false
+
+    init {
+        searchJournals()
+    }
+
+    fun updateQuery(newQuery: String) {
+        query.value = newQuery
+    }
+
+    fun updateSelectedJournalType(journalType: JournalType?) {
+        selectedJournalType.value = journalType
+    }
+
+    // Reset the state of the view model
+    private fun resetState() {
+        journals.value = emptyList()
+        currentFrom = 0
+        hasMoreData.value = true
+        isLoading.value = true
+    }
+
+    fun searchJournals() {
+        resetState()
+        loadMoreJournals()
+    }
+
+    fun loadMoreJournals() {
+        if (isFetching || !hasMoreData.value) return
+
+        isFetching = true
+
+        viewModelScope.launch {
+            try {
+                val journalTypeStrings = selectedJournalType.value?.let { listOf(it.name) }
+                val response = searchJournal(query.value, journalTypeStrings, currentFrom, pageSize)
+
+                response?.let { newJournals ->
+                    journals.value = journals.value + newJournals
+                    // Check if there are more journals to load
+                    if (newJournals.size < pageSize) {
+                        hasMoreData.value = false
+                    } else {
+                        currentFrom += pageSize
+                    }
+                } ?: run {
+                    hasMoreData.value = false
+                }
+            } catch (e: Exception) {
+                println("Error loading more journals: ${e.message}")
+                hasMoreData.value = false
+            } finally {
+                isLoading.value = false
+                isFetching = false
+            }
+        }
+    }
+
+    fun deleteJournal(journal: Journal) {
+        viewModelScope.launch {
+            val index = journals.value.indexOfFirst { it.id == journal.id }
+
+            if (index == -1) {
+                // Journal is not in the list, perform API call without optimistic update
+                performDeleteRequest(journal)
+                return@launch
+            }
+
+            // Journal is found, perform optimistic update
+            val updatedJournals = journals.value.toMutableList()
+            val removedJournal = updatedJournals.removeAt(index)
+            journals.value = updatedJournals
+
+            val req = ModelMutation.delete(journal) as AppSyncGraphQLRequest
+            val response = GrowthDayAPI.mutate(req)
+
+            if (response == null) {
+                // Undo the optimistic update if the deletion fails
+                updatedJournals.add(index, removedJournal)
+                journals.value = updatedJournals
+            }
+        }
+    }
+
+    private suspend fun performDeleteRequest(journal: Journal) {
+        GrowthDayAPI.mutate(ModelMutation.delete(journal) as AppSyncGraphQLRequest)
+    }
+
+    fun updateJournal(journal: Journal) {
+        viewModelScope.launch {
+            val index = journals.value.indexOfFirst { it.id == journal.id }
+
+            if (index == -1) {
+                // Journal is not in the list, simply perform the API call
+                performUpdateRequest(journal)
+                return@launch
+            }
+
+            // Journal is found, perform optimistic update
+            val updatedJournals = journals.value.toMutableList()
+            val originalJournal = updatedJournals[index]
+            updatedJournals[index] = journal
+            journals.value = updatedJournals
+
+            val response = GrowthDayAPI.mutate(ModelMutation.update(journal.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+
+            if (response == null) {
+                // Undo the optimistic update if the update fails
+                updatedJournals[index] = originalJournal
+                journals.value = updatedJournals
+            } else {
+                // Update the journal with the response from the server
+                updatedJournals[index] = response
+                journals.value = updatedJournals
+            }
+        }
+    }
+
+    private suspend fun performUpdateRequest(journal: Journal) {
+        GrowthDayAPI.mutate(ModelMutation.update(journal.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+    }
+
+    fun createJournal(journal: Journal) {
+        viewModelScope.launch {
+            val response = GrowthDayAPI.mutate(ModelMutation.create(journal) as AppSyncGraphQLRequest)
+            response?.let {
+                if (selectedJournalType.value == null ||  response.journalType == selectedJournalType.value) {
+                    journals.value = listOf(it) + journals.value
+                }
+            }
+        }
+    }
+}
+
+// Extension property to get the display name of a JournalType
+val JournalType.displayName: String
+    get() = when (this) {
+        JournalType.MORNING_MINDSET -> "Morning Mindset"
+        JournalType.EVENING_REVIEW -> "Evening Review"
+        JournalType.GROWTH_PROMPT -> "Growth Prompt"
+        JournalType.WEEKLY_REVIEW -> "Weekly Review"
+        JournalType.MONTHLY_REVIEW -> "Monthly Review"
+        JournalType.CUSTOM -> "Custom"
+    }
+
+// Extension property to get the icon of a JournalType
+val JournalType.icon: ImageVector
+    get() = when (this) {
+        JournalType.MORNING_MINDSET -> Icons.Filled.WbSunny
+        JournalType.EVENING_REVIEW -> Icons.Filled.NightsStay
+        JournalType.GROWTH_PROMPT -> Icons.Filled.Eco
+        JournalType.WEEKLY_REVIEW -> Icons.Filled.CalendarToday
+        JournalType.MONTHLY_REVIEW -> Icons.Filled.Edit
+        JournalType.CUSTOM -> Icons.Filled.Tune
+    }
+
+// Extension property to questions
+val Journal.questions: List<String>
+    get() {
+        return if (!customPrompts.isNullOrEmpty()) {
+            customPrompts.map { it.trim() }
+        } else {
+            journalPromptQuestions[journalType] ?: emptyList()
+        }
+    }
+
+val Journal.formattedDate: String
+    get() {
+        val formatter = SimpleDateFormat("MMMM d, yyyy", Locale.getDefault())
+        return formatter.format(this.datetime.toDate())
+    }
+
+val Journal.allowedImageCount: Int
+    get() = 10 - (this.images?.count() ?: 0)
+

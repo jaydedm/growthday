@@ -7,6 +7,7 @@ import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
 import com.amplifyframework.core.configuration.AmplifyOutputs
 import com.amplifyframework.kotlin.core.Amplify
+import com.amplifyframework.storage.s3.AWSS3StoragePlugin
 import com.growthday.growthday.R
 import org.json.JSONArray
 import org.json.JSONObject
@@ -61,6 +62,8 @@ object AmplifyConfig {
 
             Amplify.addPlugin(AWSCognitoAuthPlugin())
             Amplify.addPlugin(AWSApiPlugin())
+            Amplify.addPlugin(AWSS3StoragePlugin())
+
             Amplify.configure(AmplifyOutputs(amplifyConfig.toString()), application)
         } catch (error: AmplifyException) {
             Log.e("AmplifyConfig", "Could not initialize Amplify", error) // NON-NLS

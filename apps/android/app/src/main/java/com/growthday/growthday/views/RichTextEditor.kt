@@ -26,12 +26,13 @@ import org.wordpress.aztec.toolbar.AztecToolbar
 import org.wordpress.aztec.toolbar.IAztecToolbarClickListener
 import org.wordpress.aztec.toolbar.ToolbarAction
 import org.wordpress.aztec.toolbar.ToolbarItems
-
 @Composable
 fun RichTextEditor(
     initialText: String,
     modifier: Modifier = Modifier,
-    onTextChanged: (String) -> Unit
+    onTextChanged: (String) -> Unit,
+    showToolbarAlways: Boolean = false,
+    autoFocus: Boolean = false,
 ) {
     var isTextSet by remember { mutableStateOf(false) }
     val keyboardState by keyboardAsState()
@@ -48,15 +49,20 @@ fun RichTextEditor(
             setupVisualEditor(visualEditor, toolbar, initialText, isTextSet, onTextChanged, Color.BLACK, 12)
 
             isTextSet = true
+            if (autoFocus) {
+                visualEditor.requestFocus()
+            }
+            visualEditor.setFocusOnVisible(autoFocus)
+
             view
         },
         update = { view ->
             val visualEditor = view.findViewById<AztecText>(R.id.aztec)
             val toolbar = view.findViewById<AztecToolbar>(R.id.formatting_toolbar)
-            toolbar.visibility = if (keyboardState == Keyboard.Opened) View.VISIBLE else View.GONE
+            toolbar.visibility = if (keyboardState == Keyboard.Opened || showToolbarAlways) View.VISIBLE else View.GONE
 
-            if (keyboardState == Keyboard.Closed) {
-                visualEditor.clearFocus()
+            if (initialText.isEmpty() && visualEditor.text.isNotEmpty()) {
+                visualEditor.text.clear()  // Clear the editor content
             }
         }
     )

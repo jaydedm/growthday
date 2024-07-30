@@ -85,12 +85,14 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.6.0")
     implementation ("com.github.jeziellago:compose-markdown:0.5.1")
     implementation ("com.google.accompanist:accompanist-swiperefresh:0.24.13-rc")
+    implementation( "androidx.datastore:datastore-preferences:1.0.0")
 
 
     // Amplify deps
     implementation("com.amplifyframework:aws-api:2.20.0")
     implementation("com.amplifyframework:aws-auth-cognito:2.20.0")
     implementation("com.amplifyframework:aws-datastore:2.20.0")
+    implementation ("com.amplifyframework:aws-storage-s3:2.20.0")
     implementation("com.amplifyframework:core-kotlin:2.20.0")
 
     // Core deps
@@ -113,6 +115,7 @@ dependencies {
     implementation("com.github.statsig-io:android-sdk:4.33.0")
     implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
     implementation("androidx.compose.material:material-icons-extended:1.6.8")
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
     implementation ("org.wordpress:aztec:v2.1.3")
 
 
