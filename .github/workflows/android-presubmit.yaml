@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{needs.changes.outputs.android == 'true'}}
     needs: [changes]
-    environment: dev
+    environment: prod
     permissions:
       contents: read
       id-token: write
@@ -62,24 +62,55 @@ jobs:
           cache-dependency-path: 'apps/android/app/build.gradle.kts'
       - name: Install Amplify Dependencies
         run: npm i
-      - name: Assume Bootstrap Role
+      - name: Assume DEV Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.DEV_AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+          aws-region: us-east-1
+      - name: Lookup DEV Amplify Pipeline Role
+        id: get-dev-amplify-pipeline-role
+        run: |
+          MATCH_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MobilePipelineRoleArn`].Value' --output text)
+          echo "match-pipeline-role=${MATCH_ROLE}" >> $GITHUB_OUTPUT
+      - name: Assume DEV Amplify Pipeline Role
+        id: assume-dev-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-dev-amplify-pipeline-role.outputs.match-pipeline-role}}
+          aws-region: us-east-1
+      - name: Generate DEV Amplify outputs
+        run: |
+          OUT_DIR="$RUNNER_TEMP/dev"
+          mkdir -p $OUT_DIR
+          npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR --outputs-version 1
+          echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
+      - name: Assume PROD Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
-      - name: Lookup Amplify Pipeline Role
-        id: get-amplify-pipeline-role
+      - name: Lookup PROD Amplify Pipeline Role
+        id: get-prod-amplify-pipeline-role
         run: |
-          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
-          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
-      - name: Assume Amplify Pipeline Role
+          MATCH_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:MobilePipelineRoleArn`].Value' --output text)
+          echo "match-pipeline-role=${MATCH_ROLE}" >> $GITHUB_OUTPUT
+      - name: Assume PROD Amplify Pipeline Role
         id: assume-pipeline-role
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+          role-to-assume: ${{steps.get-prod-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
-      - name: Generate Amplify outputs
-        run: npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir ./app/src/main/res/raw --outputs-version 1
+      - name: Generate PROD Amplify outputs
+        run: |
+          OUT_DIR="$RUNNER_TEMP/prod"
+          mkdir -p $OUT_DIR
+          npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR --outputs-version 1
+          echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
+      - name: Put Amplify Outputs Files in Correct Place
+        run: |
+          mkdir -p ./app/src/main/res/raw
+          mv -v $DEV_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json ./app/src/main/res/raw/amplify_outputs_dev.json
+          mv -v $PROD_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json ./app/src/main/res/raw/amplify_outputs_prod.json
       - name: Generate Amplify models
         run: npx ampx generate graphql-client-code --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --format modelgen --model-target java --out ./app/src/main/java
       - name: Build
