@@ -26,6 +26,7 @@ import org.wordpress.aztec.toolbar.AztecToolbar
 import org.wordpress.aztec.toolbar.IAztecToolbarClickListener
 import org.wordpress.aztec.toolbar.ToolbarAction
 import org.wordpress.aztec.toolbar.ToolbarItems
+
 @Composable
 fun RichTextEditor(
     initialText: String,
@@ -33,6 +34,7 @@ fun RichTextEditor(
     onTextChanged: (String) -> Unit,
     showToolbarAlways: Boolean = false,
     autoFocus: Boolean = false,
+    autoBlur: Boolean = true,
 ) {
     var isTextSet by remember { mutableStateOf(false) }
     val keyboardState by keyboardAsState()
@@ -61,6 +63,10 @@ fun RichTextEditor(
             val toolbar = view.findViewById<AztecToolbar>(R.id.formatting_toolbar)
             toolbar.visibility = if (keyboardState == Keyboard.Opened || showToolbarAlways) View.VISIBLE else View.GONE
 
+            if (autoBlur && keyboardState == Keyboard.Closed) {
+                visualEditor.clearFocus()
+            }
+
             if (initialText.isEmpty() && visualEditor.text.isNotEmpty()) {
                 visualEditor.text.clear()  // Clear the editor content
             }
@@ -76,7 +82,7 @@ private fun setupToolbar(toolbar: AztecToolbar) {
         ToolbarAction.ITALIC,
         ToolbarAction.UNDERLINE,
         ToolbarAction.LINK,
-        ToolbarAction.LIST,
+        ToolbarAction.ORDERED_LIST,
         ToolbarAction.UNORDERED_LIST,
         ToolbarAction.HORIZONTAL_RULE
     ))
@@ -113,7 +119,7 @@ fun setupVisualEditor(
     }
 
     visualEditor.addTextChangedListener {
-        onTextChanged(it.toString())
+        onTextChanged(visualEditor.toPlainHtml())
     }
 
     // Change cursor color

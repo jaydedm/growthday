@@ -81,9 +81,13 @@ fun JournalEditor(
                                 .fillMaxSize()
                                 .background(Color.Transparent)
                                 .padding(bottom = 50.dp),
-                            onTextChanged = { newValue -> onTextChanged(index, newValue) },
+                            onTextChanged = { newValue ->
+                                onTextChanged(index, newValue)
+                                            println(newValue)
+                                            },
                             autoFocus = index > 0,
-                            showToolbarAlways = true
+                            showToolbarAlways = true,
+                            autoBlur = false
                         )
                     }
                 }
