@@ -55,7 +55,7 @@ fun JournalEditor(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .consumeWindowInsets(PaddingValues(bottom = 130.dp))
+            .consumeWindowInsets(PaddingValues(bottom = 116.dp))
             .imePadding()
             .padding(vertical = 8.dp, horizontal = 16.dp)
     ) {
