@@ -119,7 +119,7 @@
   <string name="lifescore_singular_score">SCORE</string>
   <string name="share">Partager</string>
   <string name="privacy">Confidentialité</string>
-  <string name="journals">Journaux</string>
+  <string name="journal">Journal</string>
   <string name="journals_write_placeholder">Écrivez vos pensées...</string>
   <string name="add_photo">Ajouter une Photo</string>
   <string name="submit">Soumettre</string>

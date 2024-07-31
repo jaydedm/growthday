@@ -84,7 +84,7 @@ fun JournalSearch(viewModel: SearchJournalModel) {
     ) {
         TopAppBar(
             modifier = Modifier.background(MaterialTheme.colorScheme.primary),
-            title = { Text(stringResource(R.string.journals)) },
+            title = { Text(stringResource(R.string.journal)) },
             windowInsets = WindowInsets(top = 0, bottom = 0),
             actions = {
                 JournalShareButton()
