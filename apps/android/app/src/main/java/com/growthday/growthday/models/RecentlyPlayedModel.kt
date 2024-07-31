@@ -209,7 +209,9 @@ class RecentlyPlayedModel : ViewModel() {
                     Log.e(TAG, "onUpdate Subscription Error:", err)
                 }
                 .collect {
-                    updateLocalRecentlyPlayed(it.data)
+                    it.data?.let { data ->
+                        updateLocalRecentlyPlayed(data)
+                    }
                 }
         } catch (notEstablished: ApiException) {
             Log.e(TAG, "onUpdate Subscription not established", notEstablished)
