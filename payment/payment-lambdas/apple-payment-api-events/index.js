@@ -18,7 +18,8 @@ exports.handler = async (event) => {
 
 async function processAppleWebhook(eventData) {
   try {
-    const response = await fetch(APPLE_WEBHOOK_URL, {
+    // Response is not JSON and sometime takes more than 30 sec to process
+    await fetch(APPLE_WEBHOOK_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -26,11 +27,7 @@ async function processAppleWebhook(eventData) {
       body: JSON.stringify(eventData)
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-
-    return await response.json();
+    return;
   } catch (error) {
     console.error('Error calling Apple webhook API:', error);
     throw error;
