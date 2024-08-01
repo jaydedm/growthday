@@ -17,7 +17,7 @@ import { AppLoadingBar } from '@/components/app-loading-bar';
 
 const { APP_URL } = process.env;
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const viewport = async (): Promise<Viewport> => {
   const colorScheme = await getColorModeServer();

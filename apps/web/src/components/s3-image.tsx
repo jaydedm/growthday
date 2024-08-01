@@ -1,23 +1,18 @@
 import { useS3Images } from '@/hooks/use-s3-images';
 import { styled } from '@mui/material/styles';
-import {
-  DetailedHTMLProps,
-  ForwardedRef,
-  forwardRef,
-  ImgHTMLAttributes
-} from 'react';
+import Image, { ImageProps } from 'next/image';
+import { ForwardedRef, forwardRef } from 'react';
 
-export type S3ImageProps = DetailedHTMLProps<
-  ImgHTMLAttributes<HTMLImageElement>,
-  HTMLImageElement
-> & {
-  s3Key?: string;
-};
+export type S3ImageProps = Partial<
+  ImageProps & {
+    s3Key: string;
+  }
+>;
 
-const StyledImage = styled('img')(({ theme }) => ({
+const StyledImage = styled(Image)({
   display: 'block',
   width: '100%'
-}));
+});
 
 function S3ImageInternal(
   { s3Key, src, ...props }: S3ImageProps,
@@ -25,7 +20,12 @@ function S3ImageInternal(
 ) {
   const [{ data }] = useS3Images(s3Key);
   return (
-    <StyledImage alt="" ref={ref} {...props} src={data?.url?.href || src} />
+    <StyledImage
+      alt=""
+      ref={ref}
+      {...props}
+      src={data?.url?.href || src || ''}
+    />
   );
 }
 

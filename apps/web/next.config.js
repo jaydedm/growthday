@@ -1,9 +1,34 @@
+// @ts-check
+const output = require('./src/__generated__/amplify_outputs.json');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
   // disable next js image optimization and accept images as is
   images: {
-    unoptimized: true
+    dangerouslyAllowSVG: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: `${output.storage.bucket_name}.s3.amazonaws.com`,
+        port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: `${output.storage.bucket_name}.s3-accelerate.amazonaws.com`,
+        port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: 'd175kkmsn0biey.cloudfront.net',
+        port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.growthday.com',
+        port: ''
+      }
+    ]
   },
   experimental: {
     swcPlugins: [['@lingui/swc-plugin', {}]],
@@ -155,4 +180,4 @@ const nextConfig = {
   }
 };
 
-export default nextConfig;
+module.exports = nextConfig;

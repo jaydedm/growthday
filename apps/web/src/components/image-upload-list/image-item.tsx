@@ -44,7 +44,7 @@ export function ImageItem({
         bgcolor="var(--slate-5)"
         {...(width && height ? { ratio: [width, height] } : {})}
       >
-        <S3Image src={src} s3Key={s3Key} />
+        <S3Image src={src} s3Key={s3Key} fill />
       </AspectRatio>
       {children}
       {onRemove && (
