@@ -39,7 +39,8 @@ struct JournalInput: View {
                                 isFocused: Binding(
                                     get: { index == currentQuestionIndex },
                                     set: { _ in }
-                                )
+                                ),
+                                disableKeyboardClose: true
                             )
                             if responses[safe: index]?.isEmpty ?? true {
                                 Text("Write your thoughts...")

@@ -7,10 +7,13 @@ struct RichTextEditorView: UIViewControllerRepresentable {
     @Binding var contentHeight: Double?
     var isDisabled: Bool
     var isFocused: Binding<Bool>?
+    var disableKeyboardClose: Bool?
 
-    init(content: Binding<String>, isDisabled: Bool = false, isFocused: Binding<Bool>? = nil, contentHeight: Binding<Double?> = .constant(nil)) {
+
+    init(content: Binding<String>, isDisabled: Bool = false, isFocused: Binding<Bool>? = nil, contentHeight: Binding<Double?> = .constant(nil), disableKeyboardClose: Bool? = false) {
         self._content = content
         self.isDisabled = isDisabled
+        self.disableKeyboardClose = disableKeyboardClose
         self.isFocused = isFocused
         self._contentHeight = contentHeight
     }
@@ -35,7 +38,9 @@ struct RichTextEditorView: UIViewControllerRepresentable {
             if isFocused {
                 uiViewController.editorView.richTextView.becomeFirstResponder()
             } else {
-                uiViewController.editorView.richTextView.resignFirstResponder()
+                if !(disableKeyboardClose ?? false){
+                    uiViewController.editorView.richTextView.resignFirstResponder()
+                }
             }
         }
     }
