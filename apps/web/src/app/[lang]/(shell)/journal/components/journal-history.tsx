@@ -61,7 +61,7 @@ export function JournalHistory() {
   };
 
   return (
-    <Stack spacing={2} direction="column">
+    <Stack minHeight="calc(100vh - 128px)" spacing={2} direction="column">
       <Stack alignItems="center" justifyContent="space-between">
         <Typography variant="h6" component="h3">
           <Trans id="journal.historyTitle">Activity</Trans>
