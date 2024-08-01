@@ -76,11 +76,13 @@ struct JournalImageGalleryView: View {
                 ZStack(alignment: .center) {
                     ImagePicker(
                         onChange: { inputs in
-                            let newImages = inputs.map { input in
-                                JournalImage(height: input.height, width: input.width, s3Key: input.URL)
+                            if inputs.count > 0{
+                                let newImages = inputs.map { input in
+                                    JournalImage(height: input.height, width: input.width, s3Key: input.URL)
+                                }
+                                journal.images?.append(contentsOf: newImages)
+                                viewModel?.update(journal: journal)
                             }
-                            journal.images?.append(contentsOf: newImages)
-                            viewModel?.update(journal: journal)
                         },
                         featureName: "journal",
                         access: .private,

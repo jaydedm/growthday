@@ -62,10 +62,6 @@ struct JournalDetail: View {
         )
     }
 
-    private func updateJournal() {
-        viewModel.update(journal: journal)
-        dismissKeyboard()
-    }
 
     private func deleteJournal() {
         viewModel.delete(journal: journal)

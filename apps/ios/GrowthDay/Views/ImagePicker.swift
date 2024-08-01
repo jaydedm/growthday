@@ -62,11 +62,10 @@ struct ImagePicker: View {
                     }
                 }
             }
-            
+            onChange(imageInputs)
             isLoading = false
             selectedItems = []
             onProcessingStateChange?(false)
-            onChange(imageInputs)
         }
     }
 }

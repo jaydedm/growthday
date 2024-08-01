@@ -99,7 +99,10 @@ class SearchJournalModel {
     
     private func performUpdate(_ journal: Journal, index: Int? = nil, originalJournal: Journal? = nil) {
         Task {
-            let response = await GrowthDayAPI.mutate(request: .update(journal, authMode: .amazonCognitoUserPools))
+            var _journal  = journal
+            _journal.owner = nil
+            
+            let response = await GrowthDayAPI.mutate(request: .update(_journal, authMode: .amazonCognitoUserPools))
             guard let index, let originalJournal else { return }
             
             await MainActor.run {
