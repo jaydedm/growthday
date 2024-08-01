@@ -35,6 +35,7 @@ import { alpha, styled } from '@mui/material/styles';
 import { DefaultColorScheme } from '@mui/material/styles/experimental_extendTheme';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import jsCookie from 'js-cookie';
 import {
   bindPopover,
   bindTrigger,
@@ -72,6 +73,17 @@ const StyledAppBar = styled(AppBar)(({ theme }) => ({
     display: 'flex'
   }
 }));
+
+const handleClick = (element_id: string) => {
+  jsCookie.set('redirect-url', window.location.pathname, {
+    path: '/'
+  });
+  analytics.track('Click', {
+    element_id,
+    parent_id: 'app-header',
+    type: 'BUTTON'
+  });
+};
 
 function LanguageMenu({ popupState }: SubMenuProps) {
   const currentLocale = useCurrentLocale();
@@ -288,11 +300,14 @@ export function NavbarPopoverMenu() {
               data-testid="nav-user-profile-menu-profile"
               component={Link}
               href="/profile"
-              onClick={popupState.close}
               aria-label={i18n.t({
                 id: 'user-profile-menu.profile',
                 message: 'Profile'
               })}
+              onClick={() => {
+                handleClick('nav-profile');
+                popupState.close();
+              }}
             >
               <ListItemIcon>
                 <PersonOutlineOutlined />
@@ -306,11 +321,14 @@ export function NavbarPopoverMenu() {
               data-testid="nav-user-profile-menu-settings"
               component={Link}
               href="/settings"
-              onClick={popupState.close}
               aria-label={i18n.t({
                 id: 'user-profile-menu.settings',
                 message: 'Settings'
               })}
+              onClick={() => {
+                handleClick('nav-settings');
+                popupState.close();
+              }}
             >
               <ListItemIcon>
                 <TuneOutlined sx={{ transform: 'rotate(90deg)' }} />
@@ -325,11 +343,14 @@ export function NavbarPopoverMenu() {
             data-testid="nav-user-profile-menu-sign-in"
             component={Link}
             href="/sign-in"
-            onClick={popupState.close}
             aria-label={i18n.t({
               id: 'user-profile-menu.signIn',
               message: 'Sign in'
             })}
+            onClick={() => {
+              handleClick('nav-sign-in');
+              popupState.close();
+            }}
           >
             <ListItemIcon>
               <PersonOutlineOutlined />
@@ -404,11 +425,14 @@ export function NavbarPopoverMenu() {
               data-testid="nav-user-profile-menu-sign-out"
               component={Link}
               href="/sign-out"
-              onClick={popupState.close}
               aria-label={i18n.t({
                 id: 'user-profile-menu.logout',
                 message: 'Log out'
               })}
+              onClick={() => {
+                handleClick('nav-logout');
+                popupState.close();
+              }}
             >
               <ListItemIcon>
                 <LogoutOutlined fontSize="small" />
@@ -431,6 +455,9 @@ export function NavbarPopoverMenu() {
             data-testid="nav-user-profile-menu-sign-up"
             href="/sign-up"
             aria-label={i18n.t('user-profile-menu.sign-up')}
+            onClick={() => {
+              handleClick('nav-sign-up');
+            }}
           >
             <Trans id="user-profile-menu.sign-up">Start Free Trial</Trans>
           </Button>

@@ -2,10 +2,8 @@
 
 import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
-import { trackSignup } from '@/libs/firstpromoter/initialize';
 import { authStore } from '@/stores/auth-store';
 import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
-import { signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
@@ -16,7 +14,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -56,7 +53,6 @@ export function SignUpForm() {
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
     useRecaptcha();
   const locale = useCurrentLocale();
-  const router = useRouter();
   const { i18n } = useLingui();
 
   const formContext = useForm<SignUpFormInput>({
@@ -67,7 +63,6 @@ export function SignUpForm() {
   });
 
   const handleSignUp = async (data: SignUpFormInput) => {
-    let redirectUrl = jsCookie.get('redirect-url');
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
@@ -79,7 +74,7 @@ export function SignUpForm() {
 
       const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-      const signUpOutput = await signUp({
+      await authStore.set.signUp({
         username: data.email,
         password: data.password,
         options: {
@@ -98,20 +93,6 @@ export function SignUpForm() {
           }
         }
       });
-
-      trackSignup(data.email);
-
-      if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
-        try {
-          await authStore.set.signIn(data);
-          redirectUrl = '/plan';
-        } catch {
-          redirectUrl = '/sign-in';
-        }
-        router.push(redirectUrl);
-      } else {
-        throw new Error('signup failed');
-      }
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,

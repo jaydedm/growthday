@@ -18,7 +18,9 @@ export type ImageUploadListProps = {
   feature: string;
   value: UploadedImage[];
   access?: 'private' | 'protected';
-  onChange?: Dispatch<SetStateAction<UploadedImage[]>>;
+  onChange?: (
+    callback: (prevState: UploadedImage[]) => UploadedImage[]
+  ) => void;
   skipDelete?: boolean;
   maxFiles?: number;
 };

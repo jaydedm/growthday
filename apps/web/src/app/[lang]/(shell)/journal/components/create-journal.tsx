@@ -1,11 +1,12 @@
 'use client';
 
-import { JournalImageInput, JournalType } from '@/__generated__/API';
+import { JournalType } from '@/__generated__/API';
+import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
+import { journalStore } from '@/stores/journal-store';
 import { StyledTab, StyledTabs } from './styled-tab';
-import { MessageDescriptor } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -15,7 +16,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
+import { useDebounceCallback } from 'usehooks-ts';
 import { useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
@@ -35,26 +36,18 @@ export function CreateJournal({
   const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
-  const [responses, setResponses] = useLocalStorage<string[]>(
-    'create-new-journal',
-    []
-  );
-  const [journalType, setJournalType] = useLocalStorage<JournalType>(
-    'create-new-journal-type',
-    JournalType.CUSTOM
-  );
-  const [customPrompts, setCustomPrompts] = useLocalStorage<
-    MessageDescriptor[]
-  >('create-new-journal-custom-prompts', []);
-  const [images, setImages] = useLocalStorage<JournalImageInput[]>(
-    'create-new-journal-images',
-    []
-  );
+  const {
+    responses,
+    customPrompts,
+    images,
+    type: journalType
+  } = journalStore.useTracked.create();
+  const setCreateData = journalStore.set.setCreateData;
   const { isPending, mutateAsync } = useCreateJournal();
 
   const isEmptyResponse = useMemo(
-    () => !responses?.some?.(Boolean),
-    [responses]
+    () => !responses?.some?.(Boolean) && !images.length,
+    [responses, images]
   );
 
   const questions = useMemo(
@@ -75,14 +68,18 @@ export function CreateJournal({
       if (input === JournalType.GROWTH_PROMPT) {
         const growthPrompts = journalPromptQuestions[JournalType.GROWTH_PROMPT];
         const randomIndex = Math.floor(Math.random() * growthPrompts.length);
-        setCustomPrompts([growthPrompts[randomIndex]]);
-        setResponses(['']);
+        setCreateData({
+          customPrompts: [growthPrompts[randomIndex]],
+          responses: ['']
+        });
       } else {
-        setCustomPrompts([]);
-        setResponses(new Array(journalPromptQuestions[input].length).fill(''));
+        setCreateData({
+          customPrompts: [],
+          responses: new Array(journalPromptQuestions[input].length).fill('')
+        });
       }
     },
-    [setCustomPrompts, setResponses, editorRefMap]
+    [setCreateData]
   );
 
   const handleTabChange = useCallback(
@@ -97,11 +94,11 @@ export function CreateJournal({
           })
         )
       ) {
-        setJournalType(newJournalType);
+        setCreateData({ type: newJournalType });
         resetResponses(newJournalType);
       }
     },
-    [i18n, isEmptyResponse, resetResponses, setJournalType]
+    [i18n, isEmptyResponse, resetResponses, setCreateData]
   );
 
   const handleSave = useCallback(async () => {
@@ -113,30 +110,33 @@ export function CreateJournal({
       customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
       images
     });
-    setImages([]);
-    setJournalType(JournalType.CUSTOM);
+    setCreateData({
+      type: JournalType.CUSTOM,
+      images: []
+    });
     resetResponses(JournalType.CUSTOM);
   }, [
-    isValid,
     isEmptyResponse,
+    isValid,
     mutateAsync,
     journalType,
     responses,
     customPrompts,
     images,
-    setImages,
-    setJournalType,
+    setCreateData,
     resetResponses,
     i18n
   ]);
 
+  const handleImageChange = (
+    callback: (prevState: UploadedImage[]) => UploadedImage[]
+  ) => {
+    setCreateData({ images: callback(images) });
+  };
+
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
-      setResponses((responses) => {
-        responses = responses || [];
-        responses[index] = response;
-        return responses;
-      });
+      journalStore.set.setCreateIndexedResponse(index, response);
     },
     200
   );
@@ -210,7 +210,7 @@ export function CreateJournal({
           <ImageUploadList
             feature="journal"
             value={images}
-            onChange={setImages}
+            onChange={handleImageChange}
             maxFiles={10}
           />
           <Stack justifyContent="flex-end">

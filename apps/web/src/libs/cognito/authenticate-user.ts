@@ -5,15 +5,15 @@ import {
 } from 'amazon-cognito-identity-js';
 
 export async function authenticateUser(input: {
-  email: string;
+  username: string;
   password: string;
 }) {
   const authenticationDetails = new AuthenticationDetails({
-    Username: input.email,
+    Username: input.username,
     Password: input.password
   });
 
-  const cognitoUser = getCognitoUser(input.email);
+  const cognitoUser = getCognitoUser(input.username);
 
   return new Promise<CognitoUserSession>((onSuccess, onFailure) =>
     cognitoUser.authenticateUser(authenticationDetails, {

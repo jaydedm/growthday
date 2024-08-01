@@ -1,6 +1,7 @@
 'use client';
 
 import './vidstack-player.scss';
+import { playerLocalMediaStorage } from '@/stores/player-store';
 import { useTheme } from '@mui/material';
 import { useCallback } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
@@ -122,6 +123,8 @@ export function VidstackPlayer({
       src=""
       onProviderChange={onProviderChange}
       {...props}
+      // @ts-ignore
+      storage={playerLocalMediaStorage}
       ref={playerRef}
     >
       <MediaProvider />

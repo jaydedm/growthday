@@ -5,10 +5,11 @@ import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
+import { journalStore } from '@/stores/journal-store';
 import { remove } from '@aws-amplify/storage';
 import differenceBy from 'lodash-es/differenceBy';
 import compact from 'lodash-es/compact';
-import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
+import { useDebounceCallback } from 'usehooks-ts';
 import { useUpdateJournal } from '../api/update';
 import { JournalItem } from '../api/types';
 import { Trans } from '@lingui/macro';
@@ -38,14 +39,17 @@ export function UpdateJournal({
   onCancel
 }: UpdateJournalProps) {
   const [isValid, setIsValid] = useState(false);
-  const existingResponses = (journal.responses?.slice() ?? []) as string[];
   const { journalType, customPrompts, id } = journal;
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
   const { i18n } = useLingui();
-  const [responses, setResponses, clearResponses] = useLocalStorage<string[]>(
-    `update-journal-${id}`,
-    existingResponses
-  );
+
+  const existingResponses = (journal.responses?.slice() ?? []) as string[];
+  const draftJournal = journalStore.useTracked.update()[id];
+  const responses = draftJournal?.responses || existingResponses;
+
+  const setUpdateResponses = journalStore.set.setUpdateResponses;
+  const resetUpdateResponses = journalStore.set.resetUpdateResponses;
+
   const responsesRef = useUpdatedValue<string[]>(responses ?? []);
   const [images, setImages] = useState<JournalImageInput[]>(
     compact(journal.images)
@@ -54,8 +58,8 @@ export function UpdateJournal({
   const { isPending, mutateAsync } = useUpdateJournal();
 
   const isEmptyResponse = useMemo(
-    () => !responses?.some?.(Boolean),
-    [responses]
+    () => !responses?.some?.(Boolean) && !images.length,
+    [responses, images]
   );
 
   const prompt = useMemo(
@@ -95,7 +99,7 @@ export function UpdateJournal({
     onFinish?.();
     onCancelOrFinish?.();
     // clear localstorage on successful save
-    clearResponses();
+    resetUpdateResponses(id);
   }, [
     isValid,
     isEmptyResponse,
@@ -106,30 +110,26 @@ export function UpdateJournal({
     onCancelOrFinish,
     onFinish,
     responses,
-    clearResponses
+    resetUpdateResponses
   ]);
 
   const handleCancel = async () => {
     onCancel?.();
     onCancelOrFinish?.();
     // clear localstorage on manually cancelling the entry
-    clearResponses();
+    resetUpdateResponses(id);
   };
 
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
-      setResponses((responses) => {
-        responses = responses || [];
-        responses[index] = response;
-        return responses;
-      });
+      journalStore.set.setUpdateIndexedResponse(id, index, response);
     },
     200
   );
 
   // Reset to existing journal responses
   const handleReset = () => {
-    setResponses(existingResponses);
+    setUpdateResponses(id, existingResponses);
     try {
       existingResponses.forEach((response, index) => {
         setEditorContent(editorRefMap.current[index]?.editor, response);
@@ -144,7 +144,7 @@ export function UpdateJournal({
         (response, index) => existingResponses[index] !== response
       );
       if (!hasChanged) {
-        clearResponses();
+        resetUpdateResponses(id);
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps

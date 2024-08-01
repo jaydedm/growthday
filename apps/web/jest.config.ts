@@ -9,7 +9,8 @@ const esModules = [
   'lodash-es',
   'next-auth',
   '@auth/core',
-  'react-timezone-select'
+  'react-timezone-select',
+  '@vidstack/react'
 ].join('|');
 
 const createJestConfig = nextJest({

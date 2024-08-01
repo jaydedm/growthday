@@ -5,10 +5,8 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import jsCookie from 'js-cookie';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -47,7 +45,6 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 export function SignInForm() {
-  const router = useRouter();
   const { i18n } = useLingui();
 
   const formContext = useForm<SignInFormInput>({
@@ -67,8 +64,10 @@ export function SignInForm() {
       snackbarStore.set.close();
 
       try {
-        await authStore.set.signIn(data);
-        router.replace(jsCookie.get('redirect-url') || '/');
+        await authStore.set.signIn({
+          username: data.email,
+          password: data.password
+        });
       } catch {
         throw new Error('login failed');
       }

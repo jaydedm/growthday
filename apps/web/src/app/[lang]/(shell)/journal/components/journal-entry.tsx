@@ -1,4 +1,7 @@
+'use client';
+
 import { SocialShareButton } from '@/components/social-share/social-share-button';
+import { journalStore } from '@/stores/journal-store';
 import Link from '@mui/material/Link';
 import { RenderJournal } from './render-journal';
 import { JournalItem } from '../api/types';
@@ -19,7 +22,7 @@ import Typography from '@mui/material/Typography';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import dayjs from 'dayjs';
 import { useMemo, MouseEvent } from 'react';
-import { useBoolean, useReadLocalStorage } from 'usehooks-ts';
+import { useBoolean } from 'usehooks-ts';
 import { StyledTab } from './styled-tab';
 import {
   usePopupState,
@@ -35,9 +38,7 @@ export type JournalEntryProps = {
 };
 
 export function JournalEntry({ query, journal }: JournalEntryProps) {
-  const draftResponses = useReadLocalStorage<string[] | undefined>(
-    `update-journal-${journal.id}`
-  );
+  const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
   const { mutateAsync: deleteJournal } = useDeleteJournal();
   const popupState = usePopupState({

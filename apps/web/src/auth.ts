@@ -76,13 +76,13 @@ export const { handlers, auth } = NextAuth({
     Credentials({
       name: 'Credentials',
       credentials: {
-        email: { label: 'email', type: 'text' },
+        username: { label: 'username', type: 'text' },
         password: { label: 'password', type: 'password' }
       },
       async authorize(credentials) {
         try {
           const session = await authenticateUser({
-            email: credentials.email as string,
+            username: credentials.username as string,
             password: credentials.password as string
           });
 

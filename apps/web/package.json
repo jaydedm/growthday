@@ -84,6 +84,7 @@
     "dottie": "^2.0.6",
     "emoji-picker-react": "^4.9.4",
     "html-to-text": "^9.0.5",
+    "idb-keyval": "^6.2.1",
     "js-cookie": "^3.0.5",
     "lodash-es": "^4.17.21",
     "mark.js": "^8.11.1",
