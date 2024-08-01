@@ -24,7 +24,7 @@ struct JournalDetail: View {
             }
             VStack(alignment: .leading, spacing: 10) {
                 JournalTypeChip(journalType: journal.journalType)
-                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [])
+                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true)
                 Spacer(minLength: 20)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
                 Spacer()
