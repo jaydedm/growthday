@@ -44,7 +44,7 @@ const menuItems = [
         Notification preferences
       </Trans>
     ),
-    link: '/notifications'
+    link: '/notification-preferences'
   },
   {
     id: 'privacy',

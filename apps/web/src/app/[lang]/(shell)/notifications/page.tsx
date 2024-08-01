@@ -1,9 +1,10 @@
+'use client';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { PageLayout } from '@/components/layouts/page-layout';
 
-export default function CommunityPage() {
+export default function NotificationsPage() {
   return (
     <PageLayout>
       <Box>
