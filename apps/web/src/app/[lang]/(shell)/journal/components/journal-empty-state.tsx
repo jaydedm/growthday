@@ -3,22 +3,20 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import img from '@/assets/images/journal-empty-state.webp';
+import emptyStateImg from '@/assets/images/journal-empty-state.webp';
+import emptySearchStateImg from '@/assets/images/journal-empty-search-state.webp';
 import Image from 'next/image';
 
 export type JournalEmptyStateProps = {
   query?: string;
   journalType?: JournalType | '';
-  onSearchClear?: () => void;
 };
 
 export function JournalEmptyState({
   journalType,
-  query,
-  onSearchClear
+  query
 }: JournalEmptyStateProps) {
   const { i18n } = useLingui();
   return (
@@ -28,7 +26,7 @@ export function JournalEmptyState({
           <Image
             width={160}
             height={160}
-            src={img}
+            src={query ? emptySearchStateImg : emptyStateImg}
             alt={i18n.t({
               id: 'journal.emptyStateImageAlt',
               message: 'No journal'
