@@ -3,12 +3,12 @@
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ChevronLeft } from '@mui/icons-material';
-import Link from '@mui/material/Link';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { pageTitleStyles } from '../../styles';
 import LinearProgress from '@mui/material/LinearProgress';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { useLingui } from '@lingui/react';
+import { IconButton } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 export function AssessmentHeader({
   HeaderTitle,
@@ -17,7 +17,7 @@ export function AssessmentHeader({
   HeaderTitle: React.ReactNode;
   amountOfSteps: number;
 }) {
-  const { i18n } = useLingui();
+  const router = useRouter();
   const assessmentStep = lifescoresStore.use.assessmentStep();
 
   return (
@@ -37,13 +37,9 @@ export function AssessmentHeader({
           alignItems: 'center'
         })}
       >
-        <Link
-          href="/life-scores"
-          sx={{ color: 'black' }}
-          aria-label={i18n.t('life-scores.back-to-lifescores')}
-        >
-          <ChevronLeft fontSize="large" />
-        </Link>
+        <IconButton onClick={() => router.push('/life-scores')}>
+          <ChevronLeftIcon sx={{ fontSize: '2rem' }} />
+        </IconButton>
         <Typography variant="h1" sx={pageTitleStyles}>
           {HeaderTitle}
         </Typography>

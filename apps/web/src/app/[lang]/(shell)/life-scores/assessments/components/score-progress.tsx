@@ -23,30 +23,31 @@ export function ScoreProgress({
   const theme = useTheme();
 
   return (
-    <Box>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem'
-        }}
-      >
-        {icon}
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.5rem'
+      }}
+    >
+      {icon}
+
+      <Box sx={{ flex: 1 }}>
         <Typography variant="body1" sx={{ fontSize: '1.1rem' }}>
           {scoreLabel}
         </Typography>
-      </Box>
 
-      <LinearProgress
-        variant="determinate"
-        value={progress * (lifescoreType === 'daily' ? 20 : 10)}
-        aria-label={i18n.t('life-scores.progress-bar')}
-        sx={{
-          backgroundColor: theme.palette.grey[500],
-          borderRadius: '100px',
-          marginTop: '0.5rem'
-        }}
-      />
+        <LinearProgress
+          variant="determinate"
+          value={progress * (lifescoreType === 'daily' ? 20 : 10)}
+          aria-label={i18n.t('life-scores.progress-bar')}
+          sx={{
+            backgroundColor: theme.palette.grey[500],
+            borderRadius: '100px',
+            marginTop: '0.5rem'
+          }}
+        />
+      </Box>
     </Box>
   );
 }
