@@ -245,6 +245,7 @@
 		7C12B7C32C4FB720005316EC /* CreateJournalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */; };
 		7C12B7C52C4FBA41005316EC /* JournalInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C42C4FBA41005316EC /* JournalInput.swift */; };
 		7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C62C4FBA50005316EC /* JournalCreateAction.swift */; };
+		7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */; };
 		7C218B732C25700D00869501 /* DebounceText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C218B722C25700D00869501 /* DebounceText.swift */; };
 		7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C40687F2C51F8A900391D3B /* JournalUpdate.swift */; };
 		7C475C1D2C41593C0011F2FF /* JournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C475C1C2C41593C0011F2FF /* JournalScreen.swift */; };
@@ -558,6 +559,7 @@
 		7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateJournalModel.swift; sourceTree = "<group>"; };
 		7C12B7C42C4FBA41005316EC /* JournalInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalInput.swift; sourceTree = "<group>"; };
 		7C12B7C62C4FBA50005316EC /* JournalCreateAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreateAction.swift; sourceTree = "<group>"; };
+		7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapGestureModifier.swift; sourceTree = "<group>"; };
 		7C218B722C25700D00869501 /* DebounceText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebounceText.swift; sourceTree = "<group>"; };
 		7C40687F2C51F8A900391D3B /* JournalUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalUpdate.swift; sourceTree = "<group>"; };
 		7C475C1C2C41593C0011F2FF /* JournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalScreen.swift; sourceTree = "<group>"; };
@@ -1132,6 +1134,7 @@
 				7C218B722C25700D00869501 /* DebounceText.swift */,
 				523431572C359650007672AE /* Formatters.swift */,
 				4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */,
+				7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -1451,6 +1454,7 @@
 				7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				5285DD7C2C496B2B00BCDE8C /* EntityShareContent+Schema.swift in Sources */,
+				7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */,
 				5285DD8E2C496B2B00BCDE8C /* JournalType.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
 				5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */,

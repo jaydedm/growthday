@@ -21,7 +21,7 @@ struct NoteDetailView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            NoteEntityCard(note: note, showPin: false, showChevron: false)
+            NoteEntityCard(note: note, showPin: false, showChevron: false, isTappable: true)
             HStack {
                 Spacer()
                 Button(action: {

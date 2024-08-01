@@ -23,7 +23,7 @@ struct NoteCard: View {
             }.opacity(0)
             
             VStack(alignment: .leading) {
-                NoteEntityCard(note: note, showPin: true, showChevron: false)
+                NoteEntityCard(note: note, showPin: true, showChevron: false, isTappable: false)
                 RichTextReaderView(note.content)
                     .lineLimit(4)
                     .truncationMode(.tail)

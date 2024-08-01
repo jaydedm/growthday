@@ -13,7 +13,19 @@ struct DailyFire: Searchable, Playable {
     var rootSlugId: String?
     var playbackPercentage: Double?
     var shareUrl: String? { "https://app.growthday.com/dailyfire" }
+    var isExternal: Bool?
 
+    init(from entity: EntityWithoutChildren, isExternal: Bool) {
+        self.slugId = entity.slugId
+        self.title = entity.title
+        self.description = entity.description
+        self.entityType = entity.entityType
+        self.images = entity.images
+        self.assets = entity.assets
+        self.rootSlugId = entity.rootSlugId
+        self.isExternal = isExternal
+    }
+    
     
     var AVPlayerItems: [AVPlayerItem?] {
         if let item = self.asAVPlayerItem() {
@@ -32,9 +44,12 @@ struct DailyFire: Searchable, Playable {
     }
     
     func action(context: SearchContext) {
-        if context.player?.currentItem != nil { return }
-        
-        if let player = context.player {
+        guard let player = context.player else { return }
+
+        if isExternal ?? false {
+            player.add(self.AVPlayerItems, playerMode: .portrait, autoPlay: true)
+        } else {
+            guard player.currentItem == nil else { return }
             player.add(self.AVPlayerItems, playerMode: .hidden, autoPlay: false)
         }
     }

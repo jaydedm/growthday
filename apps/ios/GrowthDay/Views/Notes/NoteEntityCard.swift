@@ -6,10 +6,12 @@ struct NoteEntityCard: View {
     let note: Note
     let showPin: Bool
     let showChevron: Bool
+    let isTappable: Bool
     @State private var entity: NoteEntity?
     @State private var course: NoteEntity?
     @State private var isLoading: Bool = true
     @State private var image: URL?
+    @Environment(MediaPlayerModel.self) private var player
     
     
     let entityTypeBadgeMap: [EntityType: String] = [
@@ -74,6 +76,11 @@ struct NoteEntityCard: View {
                                     .typography(.buttonSmall).foregroundColor(.secondary)
                             }
                         }
+                        .modifier(TapGestureModifier(isTappable: isTappable, action: {
+                            Task {
+                                await onEntityTap()
+                            }
+                        }))
                         Spacer()
                     }
                 }
@@ -82,6 +89,32 @@ struct NoteEntityCard: View {
         .frame(maxWidth: .infinity)
         .onAppear {
             fetchEntity()
+        }
+    }
+    
+    private func onEntityTap() async {
+        guard let entity = await GrowthDayAPI.query(request: .getEntity(id: note.entityId)) else { return }
+        
+        let context = SearchContext(player: player)
+        
+        switch entity.entityType {
+        case .replay:
+            let replay = Replay(from: entity)
+            await replay.action(context: context)
+        case .courseLesson:
+            let lesson = CourseLesson(from: entity)
+            await lesson.action(context: context)
+        case .course:
+            let course = Course(from: entity)
+            await course.action(context: context)
+        case .dailyfire:
+            let dailyfire = DailyFire(from: entity, isExternal: true)
+            dailyfire.action(context: context)
+        case .featuredVideo:
+            let featuredvideo = FeaturedVideo(from: entity)
+            await featuredvideo.action(context: context)
+        default:
+            print("unable to play entity with type \(entity.entityType)")
         }
     }
     
