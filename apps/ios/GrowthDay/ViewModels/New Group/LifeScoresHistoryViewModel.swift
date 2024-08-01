@@ -209,10 +209,12 @@ extension LifeScoresHistoryScreen {
         func updateFilters() {
             selectedFilterItem = AssessmentPrompt.all
             
-            if selectedTab.text == "Daily Habits" {
-                filterItems = AssessmentPrompt.dailyFilters
-            } else {
-                filterItems = AssessmentPrompt.wholeLifeFilters
+            withAnimation(.snappy) {
+                if selectedTab.text == "Daily Habits" {
+                    filterItems = AssessmentPrompt.dailyFilters
+                } else {
+                    filterItems = AssessmentPrompt.wholeLifeFilters
+                }                
             }
         }
     }

@@ -24,9 +24,10 @@ struct LifeScoresHistoryScreen: View {
                 WholeLifeScoresHistoryView()
                     .tag(tabBarItems[1])
             }
-            .onAppear(perform: viewModel.updateFilters)
-            .onAppear(perform: viewModel.onAppear)
-            .onAppear(perform: setInitialSelectedTab)
+            .task {
+                initializeSelectedTab()
+                viewModel.onAppear()
+            }
             .onChange(of: viewModel.selectedTab, viewModel.updateFilters)
             .tabViewStyle(.page(indexDisplayMode: .never))
             
@@ -38,12 +39,14 @@ struct LifeScoresHistoryScreen: View {
         }
     }
     
-    private func setInitialSelectedTab() {
+    private func initializeSelectedTab() {
         switch initialTab {
         case .daily:
             viewModel.selectedTab = tabBarItems[0]
+            viewModel.filterItems = AssessmentPrompt.dailyFilters
         case .monthly:
             viewModel.selectedTab = tabBarItems[1]
+            viewModel.filterItems = AssessmentPrompt.dailyFilters
         }
     }
 }
