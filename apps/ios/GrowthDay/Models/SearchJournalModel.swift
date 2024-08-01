@@ -120,7 +120,7 @@ class SearchJournalModel {
         Task {
             let response = await GrowthDayAPI.mutate(request: .create(journal, authMode: .amazonCognitoUserPools))
             
-            if selectedJournalType == nil || selectedJournalType != response?.journalType,
+            if selectedJournalType == nil || selectedJournalType == response?.journalType,
                let newJournal = response {
                 await MainActor.run {
                     self.journals.insert(newJournal, at: 0)
