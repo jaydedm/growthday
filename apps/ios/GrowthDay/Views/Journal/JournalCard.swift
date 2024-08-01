@@ -117,7 +117,10 @@ struct JournalResponseListView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     
-                    RichTextReaderView(responses[safe: index] ?? "")
+                    RichTextReaderView(Binding(
+                        get: { responses[safe: index] ?? "" },
+                        set: { _ in }
+                    ))
                         .typography(.body)
                         .lineLimit(lineLimit)
                 }

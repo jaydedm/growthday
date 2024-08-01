@@ -4,7 +4,7 @@ import Amplify
 struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var dailyFire: DailyFire
-    @State var hasLikedDailyFire = false
+    @State private var hasLikedDailyFire = false
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
 
@@ -36,11 +36,13 @@ struct DailyFirePlayer: View {
                     VStack(alignment: .leading) {
                         Text(dailyFire.title)
                             .typography(.heading5)
-                        if let description = dailyFire.description {
-                            Text(.init(description))
-                                .tint(.white)
-                                .typography(.caption)
-                        }
+                        RichTextReaderView(
+                            Binding(
+                                get: { dailyFire.description ?? "" },
+                                set: { _ in }
+                            ),
+                            foregroundStyle: .white
+                        )
                     }
                     Spacer()
                     Button(action: handleExpandPlayer) {
@@ -142,10 +144,8 @@ struct DailyFirePlayer: View {
         }
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .clipped()
-            .onAppear {
-                Task {
-                    await socialProofModel.getOrCreate(dailyFire.slugId)
-                }
+            .task {
+                await socialProofModel.getOrCreate(dailyFire.slugId)
             }
     }
 

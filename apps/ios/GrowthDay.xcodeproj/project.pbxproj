@@ -214,6 +214,7 @@
 		52F3928A2BB30C040001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52F3928C2BB311600001885A /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3928B2BB311600001885A /* SignInUITests.swift */; };
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
+		52F415FD2C595DC200BE8E11 /* AttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F415FC2C595DC200BE8E11 /* AttributedString.swift */; };
 		52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F7A77E2C401B36003ED3F8 /* LifeScoresScreen.swift */; };
 		52F7A7812C401B44003ED3F8 /* LifeScoresHistoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F7A7802C401B44003ED3F8 /* LifeScoresHistoryScreen.swift */; };
 		52F7A7832C4020F7003ED3F8 /* DashboardCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F7A7822C4020F7003ED3F8 /* DashboardCard.swift */; };
@@ -531,6 +532,7 @@
 		52F1494B2C3CD68B00FFC7CB /* SocialProofRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofRequests.swift; sourceTree = "<group>"; };
 		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
+		52F415FC2C595DC200BE8E11 /* AttributedString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedString.swift; sourceTree = "<group>"; };
 		52F7A77E2C401B36003ED3F8 /* LifeScoresScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresScreen.swift; sourceTree = "<group>"; };
 		52F7A7802C401B44003ED3F8 /* LifeScoresHistoryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresHistoryScreen.swift; sourceTree = "<group>"; };
 		52F7A7822C4020F7003ED3F8 /* DashboardCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardCard.swift; sourceTree = "<group>"; };
@@ -900,6 +902,7 @@
 			children = (
 				524218132C21E2D000B50942 /* MediaPlayerExtension.swift */,
 				52A2E3DC2C58388D00DD8537 /* DateExtension.swift */,
+				52F415FC2C595DC200BE8E11 /* AttributedString.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -1626,6 +1629,7 @@
 				5285DD752C496B2B00BCDE8C /* Checklist.swift in Sources */,
 				5285DD942C496B2B00BCDE8C /* MonthlyLifescore.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				52F415FD2C595DC200BE8E11 /* AttributedString.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				5285DD972C496B2B00BCDE8C /* EntityImageType.swift in Sources */,
