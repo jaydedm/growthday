@@ -105,7 +105,7 @@ async function translateText(
   try {
     const { TranslatedText } = await translate.translateText(params);
     console.log(`Translated ${text} to ${TranslatedText}`);
-    return TranslatedText ?? '';
+    return (TranslatedText ?? '').replace(' ', '');
   } catch (error) {
     console.error('Error translating text:', error);
     throw error;

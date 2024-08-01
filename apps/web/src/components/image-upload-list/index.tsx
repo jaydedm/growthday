@@ -20,6 +20,7 @@ export type ImageUploadListProps = {
   access?: 'private' | 'protected';
   onChange?: Dispatch<SetStateAction<UploadedImage[]>>;
   skipDelete?: boolean;
+  maxFiles?: number;
 };
 
 export function ImageUploadList({
@@ -27,7 +28,8 @@ export function ImageUploadList({
   access,
   value,
   onChange,
-  skipDelete
+  skipDelete,
+  maxFiles
 }: ImageUploadListProps) {
   const {
     value: isLightBoxOpen,
@@ -77,10 +79,18 @@ export function ImageUploadList({
     return null;
   }
 
+  const currentFiles = value.length + imageFiles.length;
+
   return (
     <div>
       <ImageList sx={{ py: 0.5 }} variant="masonry" cols={cols} gap={12}>
-        {!readOnly && <ImageAddItem onAdd={handleAddImageFile} />}
+        {!readOnly && (
+          <ImageAddItem
+            maxFiles={maxFiles}
+            currentFiles={currentFiles}
+            onAdd={handleAddImageFile}
+          />
+        )}
         {value.map((image, index) => (
           <ImageItem
             onClick={() => {

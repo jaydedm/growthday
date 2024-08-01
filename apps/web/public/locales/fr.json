@@ -293,6 +293,9 @@
     "rotate": "Faire pivoter",
     "zoom": "Zoom"
   },
+  "image-upload": {
+    "max-limit": "Vous ne pouvez télécharger qu'un total d'images {maxFiles}"
+  },
   "imageUpload": {
     "error": "Échec du chargement",
     "retry": "Réessayez"
@@ -319,7 +322,7 @@
     "delete": {
       "dialogCancelText": "Annuler",
       "dialogConfirmText": "Oui, supprimer l'entrée",
-      "dialogContent": "Êtes-vous sûr de vouloir le supprimer ? Cette action ne peut pas être annulée.",
+      "dialogContent": "Êtes-vous sûr de vouloir le supprimer? Cette action ne peut pas être annulée.",
       "dialogTitle": "Supprimer une entrée de journal?"
     },
     "emptyStateImageAlt": "Pas de journal",
@@ -457,13 +460,14 @@
       "title": "Le meilleur journal numérique sur l'état d'esprit au monde pour une meilleure conscience de soi"
     },
     "success": {
-      "create": "Journal créé avec succès !",
-      "delete": "Journal supprimé avec succès !",
-      "update": "Journal mis à jour avec succès !"
+      "create": "Journal créé avec succès!",
+      "delete": "Journal supprimé avec succès!",
+      "update": "Journal mis à jour avec succès!"
     },
     "title": "Journal",
     "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer?",
     "update": "Mettre à jour",
+    "updatePlaceholder": "Écrivez vos pensées...",
     "weeklyReview": {
       "prompt1": "3 grandes choses qui me sont arrivées la semaine dernière sont...",
       "prompt2": "La principale difficulté que j'ai rencontrée la semaine dernière était... et si je devais conseiller ou encadrer quelqu'un aux prises avec les mêmes difficultés, je lui conseillerais de...",
@@ -626,8 +630,8 @@
     "delete-dialog": {
       "cancelText": "Annuler",
       "confirmText": "Oui, supprimer l'entrée",
-      "content": "Êtes-vous sûr de vouloir supprimer cette entrée Lifescore ? Cela ne peut pas être annulé.",
-      "title": "Supprimer l'entrée Lifescore ?"
+      "content": "Êtes-vous sûr de vouloir supprimer cette entrée Lifescore? Cela ne peut pas être annulé.",
+      "title": "Supprimer l'entrée Lifescore?"
     },
     "history": {
       "loadingOverlayMessage": "Chargement des données...",
@@ -686,7 +690,6 @@
     "errors": {
       "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard!",
-      "limit": "La taille maximale de la note est atteinte.",
       "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
     },
     "events": "Évènements",
@@ -711,9 +714,6 @@
     "aria": {
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
     }
-  },
-  "plan": {
-    "title": "Planifier"
   },
   "player": {
     "accessibility": "Accessibilité",

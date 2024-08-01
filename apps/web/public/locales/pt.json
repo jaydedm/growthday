@@ -293,6 +293,9 @@
     "rotate": "Girar",
     "zoom": "Zoom"
   },
+  "image-upload": {
+    "max-limit": "Você só pode fazer upload de um total de {maxFiles} imagens"
+  },
   "imageUpload": {
     "error": "Falha ao carregar",
     "retry": "Repetir"
@@ -464,6 +467,7 @@
     "title": "Revista",
     "unsavedWarning": "Ao mudar o seu prompt, todo o conteúdo escrito será removido. Gostaria de prosseguir?",
     "update": "Actualizar",
+    "updatePlaceholder": "Escreva seus pensamentos...",
     "weeklyReview": {
       "prompt1": "3 grandes coisas que me aconteceram na semana passada foram...",
       "prompt2": "A principal luta que enfrentei na semana passada foi... e se estivesse a aconselhar ou orientar alguém a lidar com a mesma luta, aconselharia a...",
@@ -686,7 +690,6 @@
     "errors": {
       "create": "Erro ao criar nota. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao eliminar nota. Por favor, tente novamente mais tarde!",
-      "limit": "A nota atingiu o tamanho máximo.",
       "update": "Erro ao atualizar nota. Por favor, tente novamente mais tarde!"
     },
     "events": "Eventos",
@@ -711,9 +714,6 @@
     "aria": {
       "password-visibility-toggle": "Alternar a visibilidade da senha"
     }
-  },
-  "plan": {
-    "title": "Planear"
   },
   "player": {
     "accessibility": "Acessibilidade",

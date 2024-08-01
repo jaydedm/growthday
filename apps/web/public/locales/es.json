@@ -293,6 +293,9 @@
     "rotate": "Rotar",
     "zoom": "Zoom"
   },
+  "image-upload": {
+    "max-limit": "Solo puedes subir un total de {maxFiles} imágenes"
+  },
   "imageUpload": {
     "error": "No se pudo cargar",
     "retry": "Reintentar"
@@ -464,6 +467,7 @@
     "title": "Diario",
     "unsavedWarning": "Al cambiar el mensaje, se eliminará todo el contenido escrito. ¿Desea continuar?",
     "update": "Actualización",
+    "updatePlaceholder": "Escribe tus pensamientos...",
     "weeklyReview": {
       "prompt1": "Tres cosas geniales que me pasaron la semana pasada fueron...",
       "prompt2": "La principal dificultad a la que me enfrenté la semana pasada fue... y si estuviera asesorando o asesorando a alguien que se enfrenta a la misma situación, le recomendaría que...",
@@ -686,7 +690,6 @@
     "errors": {
       "create": "Error al crear la nota. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar la nota. ¡Vuelve a intentarlo más tarde!",
-      "limit": "La nota ha alcanzado el tamaño máximo.",
       "update": "Error al actualizar la nota. ¡Vuelve a intentarlo más tarde!"
     },
     "events": "Eventos",
@@ -711,9 +714,6 @@
     "aria": {
       "password-visibility-toggle": "Alternar la visibilidad de la contraseña"
     }
-  },
-  "plan": {
-    "title": "Planear"
   },
   "player": {
     "accessibility": "Accesibilidad",

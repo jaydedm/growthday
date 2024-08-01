@@ -293,6 +293,9 @@
     "rotate": "Rotate",
     "zoom": "Zoom"
   },
+  "image-upload": {
+    "max-limit": "You can only upload a total of {maxFiles} images"
+  },
   "imageUpload": {
     "error": "Upload Failed",
     "retry": "Retry"
@@ -464,6 +467,7 @@
     "title": "Journal",
     "unsavedWarning": "By switching your prompt, all written content will be removed. Would you like to proceed?",
     "update": "Update",
+    "updatePlaceholder": "Write your thoughts...",
     "weeklyReview": {
       "prompt1": "3 great things that happened to me last week were ...",
       "prompt2": "The main struggle I faced this past week was... and if I were advising or mentoring someone dealing with the same struggle, I'd advise them to...",
@@ -686,7 +690,6 @@
     "errors": {
       "create": "Error creating note. Please try again later!",
       "delete": "Error deleting note. Please try again later!",
-      "limit": "Note has reached maximum size.",
       "update": "Error updating note. Please try again later!"
     },
     "events": "Events",
@@ -711,9 +714,6 @@
     "aria": {
       "password-visibility-toggle": "Toggle password visibility"
     }
-  },
-  "plan": {
-    "title": "Plan"
   },
   "player": {
     "accessibility": "Accessibility",

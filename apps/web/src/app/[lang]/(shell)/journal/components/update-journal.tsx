@@ -184,6 +184,7 @@ export function UpdateJournal({
         feature="journal"
         value={images}
         onChange={setImages}
+        maxFiles={10}
       />
       <Stack justifyContent="flex-end">
         <Button
