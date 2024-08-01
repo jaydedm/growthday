@@ -35,7 +35,7 @@ struct JournalList: View {
         }
         .listStyle(PlainListStyle())
         .padding(.top)
-        .background(Color.backgroundSecondary)
+        .background(.neutral100)
     }
 
     @ViewBuilder
