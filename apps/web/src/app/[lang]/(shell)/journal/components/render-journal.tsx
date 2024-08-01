@@ -48,7 +48,7 @@ export function RenderJournal({ query, journal }: RenderJournalProps) {
                 {questions[index]}
               </Typography>
             )}
-            <Marker mark={query} options={{ separateWordSearch: false }}>
+            <Marker mark={query}>
               <RenderHTML>{response}</RenderHTML>
             </Marker>
           </Stack>
