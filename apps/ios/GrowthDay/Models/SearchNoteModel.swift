@@ -80,7 +80,9 @@ class SearchNoteModel: ObservableObject {
             notes[index] = note
             
             Task {
-                let response = await GrowthDayAPI.mutate(request: .update(note, authMode: .amazonCognitoUserPools))
+                var _note  = note
+                _note.owner = nil
+                let response = await GrowthDayAPI.mutate(request: .update(_note, authMode: .amazonCognitoUserPools))
                 
                 DispatchQueue.main.async {
                     if response == nil {
@@ -95,7 +97,9 @@ class SearchNoteModel: ObservableObject {
         } else {
             // Note is not in the list, perform API call without optimistic update
             Task {
-                _ = await GrowthDayAPI.mutate(request: .update(note, authMode: .amazonCognitoUserPools))
+                var _note  = note
+                _note.owner = nil
+                _ = await GrowthDayAPI.mutate(request: .update(_note, authMode: .amazonCognitoUserPools))
             }
         }
     }

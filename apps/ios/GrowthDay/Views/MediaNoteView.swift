@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MediaNoteView: View {
-    @StateObject private var noteViewModel: NoteModel
+    @State private var noteViewModel: NoteModel
     @Environment(MediaPlayerViewState.self) private var viewState
     @State private var isTakingNotes = false
     @State private var isFocused = false
@@ -11,7 +11,7 @@ struct MediaNoteView: View {
     let entityType: EntityType
     
     init(entityId: String, entityType: EntityType, onFocusChange: @escaping (Bool) -> Void) {
-        _noteViewModel = StateObject(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
+        _noteViewModel = State(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
         self.entityId = entityId
         self.entityType = entityType
         self.onFocusChange = onFocusChange
@@ -51,12 +51,10 @@ struct MediaNoteView: View {
         .padding(.horizontal, 4)
         .onAppear {
             noteViewModel.updateEntityId(entityId)
-            noteViewModel.fetchNote()
         }
         .onChange(of: noteViewModel.entityId) { newEntityId in
             noteViewModel.updateEntityId(newEntityId)
         }.onDisappear(){
-            noteViewModel.saveNote(content: noteViewModel.noteContent.text)
             isFocused = false
         }
     }

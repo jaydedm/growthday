@@ -2,27 +2,33 @@ import SwiftUI
 import Combine
 import Amplify
 
-class NoteModel: ObservableObject {
-    @Published var note: Note? = nil
-    @Published var isLoading: Bool = true
-    @Published var hasFetchedNote: Bool = false
-    @Published var noteContent = DebounceText()
-    @Published var entityId: String
-    @Published var entityType: EntityType
-
+@Observable
+class NoteModel {
+    var isLoading: Bool = true
+    var noteContent = DebounceText()
+    
+    @ObservationIgnored
     private var cancellables = Set<AnyCancellable>()
+    @ObservationIgnored
+    var note: Note? = nil
+    @ObservationIgnored
+    var entityId: String
+    @ObservationIgnored
+    var entityType: EntityType
+    @ObservationIgnored
+    var hasFetchedNote: Bool = false
 
     init(entityId: String, entityType: EntityType) {
         self.entityId = entityId
         self.entityType = entityType
-        fetchNote()
+        fetchNote(entityId: entityId)
 
         // Observe debounced text changes to trigger saveNote
         noteContent.$debouncedText
             .sink { [weak self] newText in
                 guard let self = self else { return }
                 if self.hasFetchedNote {
-                    self.saveNote(content: newText)
+                    self.saveNote()
                 }
             }
             .store(in: &cancellables)
@@ -40,34 +46,23 @@ class NoteModel: ObservableObject {
         self.entityId = entityId
         self.note = nil
         self.isLoading = true
-        self.hasFetchedNote = false
-        self.noteContent = DebounceText()
-        observeDebouncedText()
-        fetchNote()
-    }
-
-    // Observe debounced text changes
-    private func observeDebouncedText() {
-        noteContent.$debouncedText
-            .sink { [weak self] newText in
-                guard let self = self else { return }
-                if self.hasFetchedNote {
-                    self.saveNote(content: newText)
-                }
-            }
-            .store(in: &cancellables)
+        self.noteContent.text = ""
+        self.noteContent.debouncedText = ""
+        fetchNote(entityId: entityId)
     }
 
     // Fetch note from API
-    func fetchNote() {
+    private func fetchNote(entityId: String) {
+        self.isLoading = true
+
         Task {
-            let response = await GrowthDayAPI.query(request: .getNote(entityId: entityId))
-            if let noteResponse = response?.items.first {
+            if let response = await GrowthDayAPI.query(request: .getNote(entityId: entityId))?.items.first {
                 DispatchQueue.main.async {
-                    self.note = noteResponse
-                    self.noteContent.text = noteResponse.content
+                    self.note = response
+                    self.noteContent.text = response.content
                     self.isLoading = false
                     self.hasFetchedNote = true
+
                 }
             } else {
                 DispatchQueue.main.async {
@@ -81,27 +76,43 @@ class NoteModel: ObservableObject {
     }
 
     // Save note to API
-    func saveNote(content: String) {
-        let trimmedContent = content.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmedContent.isEmpty {
-            return
-        }
+    func saveNote() {
+        let trimmedContent = noteContent.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedContent.isEmpty else { return }
+
         Task {
             if let existingNote = note {
-                if existingNote.content != trimmedContent { // Only update if content has changed
-                    var updatedNote = existingNote
-                    updatedNote.content = trimmedContent
-                    let response = await GrowthDayAPI.mutate(request: .update(updatedNote, authMode: .amazonCognitoUserPools))
-                    DispatchQueue.main.async {
-                        self.note = response
-                    }
+                if existingNote.content != trimmedContent {
+                    updateExistingNote(existingNote, with: trimmedContent)
                 }
             } else {
-                let newNote = Note(content: trimmedContent, pinned: false, entityPosition: 0, entityType: entityType, entityId: entityId)
-                let response = await GrowthDayAPI.mutate(request: .create(newNote, authMode: .amazonCognitoUserPools))
+                createNewNote(with: trimmedContent)
+            }
+        }
+    }
+
+    private func updateExistingNote(_ existingNote: Note, with content: String) {
+        Task {
+            var updatedNote = existingNote
+            updatedNote.content = content
+            updatedNote.owner = nil
+            if let response = await GrowthDayAPI.mutate(request: .update(updatedNote, authMode: .amazonCognitoUserPools)) {
                 DispatchQueue.main.async {
                     self.note = response
                 }
+            }
+        }
+    }
+
+    private func createNewNote(with content: String) {
+        let newNote = Note(content: content, pinned: false, entityPosition: 0, entityType: entityType, entityId: entityId)
+
+        Task {
+            if let response = await GrowthDayAPI.mutate(request: .create(newNote, authMode: .amazonCognitoUserPools)) {
+                DispatchQueue.main.async {
+                    self.note = response
+                }
+                fetchNote(entityId: entityId)
             }
         }
     }
