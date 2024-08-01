@@ -11,17 +11,17 @@ exports.handler = async (event) => {
   try {
     const originalEvent = JSON.parse(event.Records[0].body).detail.properties;
 
-    if (!isValidEventObject(originalEvent.object)) {
+    if (!isValidEventObject(originalEvent.type)) {
       return;
     }
 
-    const customerId = originalEvent.customer;
+    const customerId = originalEvent.data.object.customer;
     const userProfile = await getUserProfile(customerId);
 
     if (userProfile) {
       const revenueCatAuthKey = await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key');
-      await updateRevenueCatCustomer(revenueCatAuthKey, userProfile);
       const apiResponse = await createRevenueCatInvoice(revenueCatAuthKey, userProfile.uuid, originalEvent);
+      await updateRevenueCatCustomer(revenueCatAuthKey, userProfile);
       console.log('RevenueCat Invoice API response:', apiResponse);
     }
 
@@ -36,7 +36,7 @@ exports.handler = async (event) => {
 };
 
 function isValidEventObject(object) {
-  return ['invoice', 'subscription', 'charge', 'checkout session'].includes(object);
+  return ['customer.subscription.created', 'checkout.session.completed'].includes(object);
 }
 
 async function getUserProfile(customerId) {
@@ -93,7 +93,7 @@ async function updateRevenueCatCustomer(authKey, userProfile) {
 }
 
 async function createRevenueCatInvoice(authKey, userId, event) {
-  if (!event.subscription) {
+  if (!event.data.object.id) {
     return;
   }
 
@@ -107,7 +107,7 @@ async function createRevenueCatInvoice(authKey, userId, event) {
       },
       body: JSON.stringify({
         app_user_id: userId,
-        fetch_token: event.subscription
+        fetch_token: event.data.object.id
       })
     });
 

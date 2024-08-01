@@ -10,13 +10,17 @@ exports.handler = async (event) => {
 
   try {
     const originalEvent = JSON.parse(event.Records[0].body).detail.properties;
-    const userProfile = await getUserProfile(originalEvent.original_transaction_id);
 
+    let originalTransactionId;
+    if (originalEvent.unified_receipt.latest_receipt_info && originalEvent.unified_receipt.latest_receipt_info.length > 0) {
+      originalTransactionId = originalEvent.unified_receipt.latest_receipt_info[0].original_transaction_id;
+    }
+
+    const userProfile = await getUserProfile(originalTransactionId);
     if (userProfile) {
       const revenueCatAuthKey = await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key');
       await updateRevenueCatCustomer(revenueCatAuthKey, userProfile);
     }
-
     const apiResponse = await forwardToRevenueCat(originalEvent);
     console.log('RevenueCat Webhook API response:', apiResponse);
 
@@ -57,6 +61,16 @@ async function updateRevenueCatCustomer(authKey, userProfile) {
   const { uuid, fullName, email, phoneNumber } = userProfile;
 
   try {
+
+    // Call the GET endpoint
+    await fetch(`${REVENUECAT_CUSTOMER_API_URL}${uuid}`, {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + authKey,
+        'Content-Type': 'application/json'
+      }
+    });
+
     const response = await fetch(`${REVENUECAT_CUSTOMER_API_URL}${uuid}/attributes`, {
       method: 'POST',
       headers: {

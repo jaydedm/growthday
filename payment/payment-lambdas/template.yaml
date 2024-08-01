@@ -32,10 +32,9 @@ Resources:
           - "rudderstack"
         detail:
           properties:
-            object:
-              - "invoice"
-              - "subscription"
-              - "charge"
+            type:
+              - "customer.subscription.created"
+              - "checkout.session.completed"
       Targets:
         - Arn: !GetAtt StripePaymentRevenueCatEventsQueue.Arn
           Id: StripeEventsTarget
