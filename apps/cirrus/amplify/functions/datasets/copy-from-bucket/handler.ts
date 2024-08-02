@@ -31,7 +31,7 @@ export const handler: Handler = async () => {
       `Successfully copied folders ${folders.join(', ')} from ${BUCKET_SOURCE} to ${BUCKET_DESTINATION}`
     );
   } catch (error) {
-    console.error(`Error copying folders`, error);
+    logger.error(`Error copying folders`, { error });
   }
 };
 
