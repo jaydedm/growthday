@@ -37,7 +37,7 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchJournalModel
-import com.growthday.growthday.styles.Neutral50
+import com.growthday.growthday.styles.Neutral100
 import com.growthday.growthday.ui.components.JournalCard
 import com.growthday.growthday.views.SkeletonView
 
@@ -57,7 +57,7 @@ fun JournalList(viewModel: SearchJournalModel) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Neutral50)
+                .background(Neutral100)
         ) {
             item { JournalCreatePlaceholder() }
             item { JournalHeader(selectedJournalType, viewModel) }
