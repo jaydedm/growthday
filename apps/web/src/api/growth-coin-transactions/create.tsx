@@ -33,14 +33,20 @@ export const useCreateGrowthCoinTransactionMutation = () => {
       const { coinsAdded, source, sourceEvent, shouldNotAddCoinsCallback } =
         data;
 
-      const { mostRecentTransaction, mostRecentTransactionBySourceEvent } =
+      const {
+        mostRecentTransaction,
+        mostRecentTransactionBySource,
+        mostRecentTransactionBySourceEvent,
+      } =
         await getMostRecentGrowthCoinTransactions({
           graphqlClient,
+          source,
           sourceEvent
         });
 
       const shouldNotAddCoins = shouldNotAddCoinsCallback?.({
         mostRecentTransaction,
+        mostRecentTransactionBySource,
         mostRecentTransactionBySourceEvent
       });
 

@@ -22,12 +22,12 @@ import {
 } from '@/__generated__/API';
 
 const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
-  mostRecentTransactionBySourceEvent
+  mostRecentTransactionBySource,
 }) => {
-  if (!mostRecentTransactionBySourceEvent) return false;
+  if (!mostRecentTransactionBySource) return false;
 
   const mostRecentTransactionCreatedAt = dayjs(
-    mostRecentTransactionBySourceEvent.createdAt
+    mostRecentTransactionBySource.createdAt
   );
 
   return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
@@ -52,7 +52,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -112,7 +112,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-          100
+        100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({
