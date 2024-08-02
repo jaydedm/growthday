@@ -98,7 +98,7 @@ export function LifescoreMetricBarChart({
 
       const previousScore = data[barItem.dataIndex].previousScore ?? -Infinity;
       const unalteredPreviousScore =
-        data[barItem.dataIndex].unalteredPreviousScore ?? -Infinity;
+        data[barItem.dataIndex]?.unalteredPreviousScore ?? -Infinity;
       const currentScore = data[barItem.dataIndex].currentScore;
       const value = barItem.value;
 
@@ -131,7 +131,7 @@ export function LifescoreMetricBarChart({
     const { index } = props.children.props.axisData.x ?? {};
     const dataPoint = data[index];
 
-    const previousScore = dataPoint.unalteredPreviousScore;
+    const previousScore = dataPoint?.unalteredPreviousScore;
 
     return (
       <Popper open={props.open} anchorEl={props.anchorEl} placement="top">
@@ -195,7 +195,7 @@ export function LifescoreMetricBarChart({
           dataKey: 'previousScore',
           stack: 'lifescores',
           valueFormatter: (_, { dataIndex }) => {
-            const previousScore = data[dataIndex].unalteredPreviousScore;
+            const previousScore = data[dataIndex]?.unalteredPreviousScore ?? 0;
             return 'Previous: ' + previousScore + '%';
           }
         }
