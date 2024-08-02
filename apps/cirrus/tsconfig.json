@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -16,21 +12,11 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-    ],
+    "plugins": [],
     "paths": {
-      "@/*": [
-        "./amplify/*"
-      ]
+      "@/*": ["./amplify/*"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "dist/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    ".amplify"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", "dist/types/**/*.ts"],
+  "exclude": ["node_modules", ".amplify"]
 }

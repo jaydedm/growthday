@@ -5,6 +5,8 @@ import {
   copyDatasetsFromBucket,
   configureCopyDatasetsFromBucket
 } from './functions/datasets/copy-from-bucket/resource';
+import { PersonalizeApi } from './personalize/resource';
+import { PERSONALIZE_DATASETS_BUCKET } from './constants';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -23,3 +25,10 @@ addPersonalizePolicy(backend);
 
 // Configure lambdas
 configureCopyDatasetsFromBucket(backend);
+
+// Personalize API
+new PersonalizeApi(
+  backend.createStack('PersonalizeApiStack'),
+  'PersonalizeApi',
+  PERSONALIZE_DATASETS_BUCKET
+);

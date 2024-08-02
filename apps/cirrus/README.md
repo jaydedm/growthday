@@ -29,7 +29,7 @@ Your sandbox will be fully functional without migrating data from strapi by sett
 
 ### Deploy Sandbox
 
-Then, utilize *Amplify* to create the sandbox environments where necessary:
+Then, utilize _Amplify_ to create the sandbox environments where necessary:
 
 > Note: When running your sandbox, all changes will be hot-reloaded by default to push to AWS. Be cautious with how frequently you save, as your environment can end up pushing many changes to AWS queued up.
 > If you do not want to hot-reload, and deploy once, add `--once` argument to the command.
@@ -43,8 +43,6 @@ aws sso login --profile elrond-dev/gd-elrond
 npx ampx sandbox --profile elrond-dev/gd-elrond --once
 ```
 
-[//]: # (Links)
-
+[//]: # 'Links'
 [aws-personalise]: https://docs.aws.amazon.com/personalize/latest/dg/how-it-works.html
-
 [aws-cdk]: https://docs.aws.amazon.com/cdk/latest/guide/home.html
