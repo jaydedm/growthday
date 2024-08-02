@@ -40,7 +40,7 @@ export function AssessmentHeader({
         <IconButton onClick={() => router.push('/life-scores')}>
           <ChevronLeftIcon sx={{ fontSize: '2rem' }} />
         </IconButton>
-        <Typography variant="h1" sx={pageTitleStyles}>
+        <Typography variant="h5" component="h1" >
           {HeaderTitle}
         </Typography>
       </Box>

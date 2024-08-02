@@ -17,6 +17,7 @@ import {
 } from '../../api/create';
 import { LifescoreType } from '../constants/labels';
 import { ScoreButtonGroup } from './score-button';
+import { PageLayout } from '@/components/layouts/page-layout';
 
 export function DailyAndMonthlyAssessmentPage({
   habits,
@@ -71,9 +72,8 @@ export function DailyAndMonthlyAssessmentPage({
               element_id: 'lifescore-button-group',
               type: 'BUTTON',
               lifescoreType: lifescoreType,
-              description: `${
-                lifescoreType[0].toUpperCase() + lifescoreType.slice(1)
-              } Assessment Completed`
+              description: `${lifescoreType[0].toUpperCase() + lifescoreType.slice(1)
+                } Assessment Completed`
             });
           }
 
@@ -103,7 +103,7 @@ export function DailyAndMonthlyAssessmentPage({
   );
 
   return (
-    <Box sx={pageContainerStyles}>
+    <PageLayout>
       <AssessmentHeader HeaderTitle={HeaderTitle} amountOfSteps={10} />
 
       <Box sx={lifescoresPaperContainerStyles}>
@@ -122,6 +122,6 @@ export function DailyAndMonthlyAssessmentPage({
 
         {React.cloneElement(AssessmentBottomSection)}
       </Box>
-    </Box>
+    </PageLayout>
   );
 }

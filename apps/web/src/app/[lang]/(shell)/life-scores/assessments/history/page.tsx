@@ -32,6 +32,7 @@ import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import { pageContainerStyles } from '../../styles';
 import { Virtuoso } from 'react-virtuoso';
 import { getLifescoresAverage } from '../../get-lifescores-average';
+import { PageLayout } from '@/components/layouts/page-layout';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
@@ -80,7 +81,7 @@ export default function LifescoreHistoryPage() {
   }, [lifescores, lifescoreHistoryMetricFilter, lifescoreType]);
 
   return (
-    <Box sx={pageContainerStyles}>
+    <PageLayout>
       <Box
         sx={(theme) => ({
           display: 'flex',
@@ -93,7 +94,7 @@ export default function LifescoreHistoryPage() {
           }
         })}
       >
-        <Typography variant="h1" sx={{ fontSize: '2rem', fontWeight: 600 }}>
+        <Typography variant="h5" component="h1">
           <IconButton onClick={() => router.push('/life-scores')}>
             <ChevronLeftIcon sx={{ fontSize: '2rem' }} />
           </IconButton>
@@ -149,7 +150,7 @@ export default function LifescoreHistoryPage() {
           </>
         )}
       </Box>
-    </Box>
+    </PageLayout>
   );
 }
 
