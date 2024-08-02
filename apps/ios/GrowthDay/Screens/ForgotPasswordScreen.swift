@@ -5,6 +5,7 @@ struct ForgotPasswordScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(Navigation.self) private var navigation
     @Environment(ForgotPasswordForm.self) private var forgotPasswordForm
+    @Environment(\.dismiss) private var dismiss
     
     func handleResetPassword() {
         forgotPasswordForm.resetValidations()
@@ -76,17 +77,7 @@ struct ForgotPasswordScreen: View {
         .padding([.leading, .trailing], 24)
         .navigationBarBackButtonHidden(true)
         .toolbar {
-            ToolbarItem(placement: .navigation) {
-                Button(action: navigation.goBack) {
-                    SwiftUI.Image(systemName: "chevron.left")
-                        .foregroundStyle(.accent)
-                }
-            }
-            ToolbarItem(placement: .principal) {
-                GrowthDayLogo()
-                    .frame(width: 191, height: 36)
-                    .foregroundColor(.accent)
-            }
+            Toolbars.welcomeToolbar(dismiss: dismiss)
         }
     }
 }

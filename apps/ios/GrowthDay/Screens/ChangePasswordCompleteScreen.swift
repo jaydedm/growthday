@@ -4,6 +4,7 @@ struct ChangePasswordCompleteScreen: View {
     @Environment(Navigation.self) private var navigation
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(ForgotPasswordForm.self) private var forgotPasswordForm
+    @Environment(\.dismiss) private var dismiss
     
     func handleContinue() {
         Task {
@@ -31,17 +32,7 @@ struct ChangePasswordCompleteScreen: View {
         .padding([.leading, .trailing], 24)
         .navigationBarBackButtonHidden(true)
         .toolbar {
-            ToolbarItem(placement: .navigation) {
-                Button(action: navigation.goBack) {
-                    SwiftUI.Image(systemName: "chevron.left")
-                        .foregroundStyle(.accent)
-                }
-            }
-            ToolbarItem(placement: .principal) {
-                GrowthDayLogo()
-                    .frame(width: 191, height: 36)
-                    .foregroundColor(.accent)
-            }
+            Toolbars.welcomeToolbar(dismiss: dismiss)
         }
     }
 }

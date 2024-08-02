@@ -5,6 +5,7 @@ struct LifeScoresAssessmentView: View {
     let assessmentViewModel = LifeScoresAssessmentViewModel()
     
     @State var selectedTab: AssessmentPrompt = .clarity
+    @State var currentPromptIndex = 0
     @State var currentScores: [AssessmentPrompt: Int] = [:]
     @State var assessmentPrompts: [AssessmentPrompt] = []
     @Environment(\.dismiss) private var dismiss
@@ -12,44 +13,44 @@ struct LifeScoresAssessmentView: View {
     
     var body: some View {
         ZStack {
-            /// Toolbar
-            VStack {
-                HStack {
-                    Spacer()
-                    
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "xmark")
-                            .resizable()
-                            .fontWeight(.light)
-                            .frame(width: 16, height: 16)
-                    }
+            TabView(selection: $selectedTab) {
+                ForEach(assessmentPrompts, id: \.self) {
+                    AssessmentPromptView(prompt: $0, onResponse: { handleNewScore($0) })
+                        .tag($0)
                 }
-                .tint(.iconPrimary)
-                .padding(.top, 6)
-                .padding([.leading, .trailing], 20)
-                    
-                Spacer()
             }
-            .zIndex(2)
+            .tabViewStyle(.page(indexDisplayMode: .never))
             
-            /// Assessment Prompts
             VStack {
                 Spacer()
                 
-                TabView(selection: $selectedTab) {
-                    ForEach(assessmentPrompts, id: \.self) {
-                        AssessmentPromptView(prompt: $0, onResponse: { handleNewScore($0) })
+                HStack(alignment: .center) {
+                    ForEach(0...9, id: \.self) {index in
+                        if assessmentPrompts.count == 10 {
+                            let prompt = assessmentPrompts[index]
+                            let isComplete = currentScores[prompt] != nil
+                            let isSelected = index == currentPromptIndex
+                            
+                            Circle()
+                                .fill(isComplete ? .orange : .neutral300)
+                                .frame(width: 6, height: 6)
+                                .scaleEffect(isSelected ? 1.5 : 1)
+                        }
                     }
                 }
-                .onAppear(perform: onAppear)
-                .tabViewStyle(.page)
-                
-                Spacer()
+                .padding(.bottom, 48)
             }
-            .zIndex(1)
-            
+        }
+        .onAppear(perform: onAppear)
+        .onChange(of: selectedTab) {
+            withAnimation {
+                currentPromptIndex = assessmentPrompts.firstIndex(of: selectedTab) ?? 0
+            }
         }
         .frame(width: UIScreen.main.bounds.width)
+        .toolbar {
+            Toolbars.lifeScoresAssessmentToolbar(dismiss: dismiss)
+        }
     }
     
     private func onAppear() {
@@ -77,14 +78,34 @@ struct LifeScoresAssessmentView: View {
                 dismiss()
                 return
             }
+            
+            return
         }
         
-        withAnimation(.snappy) {
+        /// If the user forgot to answer one and gets to the end, let's help them get back to the one they forgot
+        if currentScores.keys.contains(.nutrition) || currentScores.keys.contains(.learning) && !isAssessmentComplete {
+            var _index = 0
+            var emptyFound = false
+            
+            while (!emptyFound) {
+                if currentScores[assessmentPrompts[_index]] == nil {
+                    withAnimation {
+                        selectedTab = assessmentPrompts[_index - 1]
+                    }
+                    emptyFound = true
+                    break
+                }
+                _index += 1
+            }
+        }
+        
+        withAnimation {
             nextPrompt()
         }
     }
     
     private func nextPrompt() {
+        
         if let index = assessmentPrompts.firstIndex(where: { $0 == selectedTab }), index < assessmentPrompts.count - 1 {
             selectedTab = assessmentPrompts[index + 1]
         }

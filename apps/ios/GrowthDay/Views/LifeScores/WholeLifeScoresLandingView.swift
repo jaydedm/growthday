@@ -45,7 +45,9 @@ struct WholeLifesScoresLandingView: View {
         .onChange(of: isTakingLifeScoreAssessment, refreshLifeScores)
         .onChange(of: viewModel.monthlyScores.count, updateMonthlyScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
-            LifeScoresAssessmentView(isAssessmentDaily: false).padding([.leading, .trailing], 48)
+            NavigationView {
+                LifeScoresAssessmentView(isAssessmentDaily: false)               
+            }
         }
     }
     

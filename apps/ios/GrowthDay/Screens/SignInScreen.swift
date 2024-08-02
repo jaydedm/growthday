@@ -3,6 +3,7 @@ import Amplify
 
 struct SignInScreen: View {
     @Environment(Navigation.self) private var navigation
+    @Environment(\.dismiss) private var dismiss
     
     func handleSignUp() {
         Analytics.track(event: Click(
@@ -37,17 +38,7 @@ struct SignInScreen: View {
         .ignoresSafeArea(.keyboard)
         .padding(.horizontal, 24)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button(action: {navigation.goBack()}) {
-                    SwiftUI.Image(systemName: "chevron.left")
-                        .foregroundStyle(.accent)
-                }.navigationBarBackButtonHidden(true)
-            }
-            ToolbarItem(placement: .principal) {
-                GrowthDayLogo()
-                    .frame(width: 191, height: 36)
-                    .foregroundColor(.accent)
-            }
+            Toolbars.welcomeToolbar(dismiss: dismiss)
         }
     }
 }

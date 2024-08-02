@@ -47,8 +47,9 @@ struct DailyLifeScoresHistoryView: View {
         .onChange(of: viewModel.lifeScoresPeriod, viewModel.filterDailyLifeScoresData)
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterDailyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
-            LifeScoresAssessmentView(isAssessmentDaily: true)
-                .padding([.leading, .trailing], 48)
+            NavigationView {
+                LifeScoresAssessmentView(isAssessmentDaily: true)                
+            }
         }
     }
 }
@@ -210,23 +211,37 @@ struct ScoresListItem: View {
         VStack {
             Text("\(score)")
                 .padding()
-                .typography(.heading3)
+                .typography(.heading2)
+                .foregroundStyle(.textPrimary)
+            
             Divider()
                 .padding(.bottom, 8)
-            Text(text)
-                .typography(.heading6)
-            if delta > 0 {
-                Text("+\(delta)%")
-                    .foregroundStyle(.green)
-                    .typography(.bodySmall)
-            } else {
-                Text("\(delta)%")
-                    .foregroundStyle(.red)
-                    .typography(.bodySmall)
+            
+            VStack {
+                Spacer()
+                 
+                Text(text)
+                    .typography(.subHeading2)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 4)
+                    .padding(.bottom, 2)
+                
+                
+                if delta > 0 {
+                    Text("+\(delta)%")
+                        .foregroundStyle(.green)
+                        .typography(.bodySmall)
+                } else {
+                    Text("\(delta)%")
+                        .foregroundStyle(.red)
+                        .typography(.bodySmall)
+                }
+
+                Spacer()
             }
         }
         .padding([.top, .bottom], 10)
-        .frame(width: 120)
+        .frame(width: 132)
         .background {
             RoundedRectangle(cornerRadius: 10)
                 .fill(.neutral100)

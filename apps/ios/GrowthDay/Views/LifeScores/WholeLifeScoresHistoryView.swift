@@ -48,8 +48,9 @@ struct WholeLifeScoresHistoryView: View {
         .onChange(of: viewModel.lifeScoresPeriod, viewModel.filterMonthlyLifeScoresData)
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterMonthlyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
-            LifeScoresAssessmentView(isAssessmentDaily: true)
-                .padding([.leading, .trailing], 48)
+            NavigationView {
+                LifeScoresAssessmentView(isAssessmentDaily: true)                
+            }
         }
     }
 }

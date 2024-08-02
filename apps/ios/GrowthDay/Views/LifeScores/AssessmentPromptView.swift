@@ -9,6 +9,8 @@ struct AssessmentPromptView: View {
     
     var body: some View {
         VStack(alignment: .center) {
+            Spacer()
+            
             if let iconName = prompt.iconName {
                 Image(systemName: iconName)
                     .frame(width: 32, height: 32)
@@ -30,7 +32,7 @@ struct AssessmentPromptView: View {
                 ForEach(1...prompt.maxValue, id: \.self) { Option($0) }
             }
             .padding(.bottom, 32)
-            
+
             HStack {
                 Text("Low")
                     .typography(.body)
@@ -47,25 +49,33 @@ struct AssessmentPromptView: View {
                     
             }
             .foregroundStyle(.textSecondary)
+            
+            Spacer()
         }
+        .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
         .padding([.leading, .trailing], 48)
     }
     
     @ViewBuilder
     private func Option(_ option: Int) -> some View {
+        let isSelectedOption = option == selectedOption
         ZStack {
             Circle()
-                .fill(option == selectedOption ? .accent : .clear)
+                .fill(isSelectedOption ? .accent : .clear)
                 .stroke(
-                    .iconPrimary.opacity(0.12),
+                    .iconPrimary.opacity(isSelectedOption ? 0 : 0.12),
                     style: StrokeStyle(lineWidth: 2, lineCap: .round)
                 )
             
             Text("\(option)")
-                .foregroundStyle(option == selectedOption ? .white : .textPrimary)
+                .foregroundStyle(isSelectedOption ? .white : .textPrimary)
         }
         .frame(width: 44, height: 44)
-        .onTapGesture(perform: { handleTap([prompt: option]) })
+        .highPriorityGesture(
+            TapGesture().onEnded {
+                handleTap([prompt: option])
+            }
+        )
     }
     
     private func handleTap(_ response: [AssessmentPrompt: Int]) {
