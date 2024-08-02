@@ -1,26 +1,25 @@
 import { snackbarStore } from '@/stores/snackbar-store';
-import { compressImage, ImageFile } from '@/utils/compress-image';
+import { ImageFile, compressImage } from '@/utils/compress-image';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { AddPhotoAlternateOutlined } from '@mui/icons-material';
-import { ImageListItem, Tooltip } from '@mui/material';
+import { Tooltip, Link, Typography, Box } from '@mui/material';
 import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
-import { ChangeEvent, ReactNode, useRef } from 'react';
-
-const StyledInput = styled('input')({
-  display: 'none'
-});
+import isNumber from 'lodash-es/isNumber';
+import { ReactNode, useCallback } from 'react';
+import {
+  DropzoneState,
+  ErrorCode,
+  FileRejection,
+  useDropzone
+} from 'react-dropzone';
 
 export type ImageAddProps = {
   currentFiles?: number;
   maxFiles?: number;
   onAdd?: (images: ImageFile[]) => void;
   multiple?: boolean;
-  children(props: ImageAddRenderProps): ReactNode;
-};
-
-export type ImageAddRenderProps = {
-  upload(): void;
+  children(getRootProps: DropzoneState['getRootProps']): ReactNode;
 };
 
 export function ImageAdd({
@@ -31,15 +30,28 @@ export function ImageAdd({
   multiple = true
 }: ImageAddProps) {
   const { i18n } = useLingui();
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  const remainingFiles = maxFiles && currentFiles && maxFiles - currentFiles;
-  const disabled = typeof remainingFiles === 'number' && remainingFiles <= 0;
+  const remainingFiles =
+    isNumber(maxFiles) && isNumber(currentFiles)
+      ? Math.max(0, maxFiles - currentFiles)
+      : undefined;
 
-  const handleImagesSelect = async (event: ChangeEvent<HTMLInputElement>) => {
+  const disabled = isNumber(remainingFiles) && remainingFiles === 0;
+
+  const onDrop = async (
+    acceptedFiles: File[],
+    fileRejections: FileRejection[]
+  ) => {
     if (!disabled) {
-      let files = Array.from(event.target.files ?? []);
-      if (typeof remainingFiles === 'number') {
+      const rejectedFiles = fileRejections
+        .filter(
+          (rejection) => rejection.errors[0].code === ErrorCode.TooManyFiles
+        )
+        .map((rejection) => rejection.file);
+
+      let files = [...acceptedFiles, ...rejectedFiles];
+
+      if (isNumber(remainingFiles) && files.length > remainingFiles) {
         files = files.slice(0, remainingFiles);
         snackbarStore.set.create(
           'warning',
@@ -50,48 +62,53 @@ export function ImageAdd({
           })
         );
       }
-      const images = await Promise.all(
-        files.map((image) => compressImage(image))
-      );
-      onAdd?.(images);
-      event.target.value = '';
+
+      if (files.length) {
+        const images = await Promise.all(
+          files.map((image) => compressImage(image))
+        );
+        onAdd?.(images);
+      }
     }
   };
 
-  const renderedChildren = children({
-    upload: () => !disabled && inputRef.current?.click()
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    multiple,
+    disabled,
+    maxFiles: remainingFiles,
+    accept: {
+      'image/jpeg': [],
+      'image/png': [],
+      'image/webp': []
+    },
+    onDrop
   });
+
+  const getChildrenProps = useCallback(() => {
+    return getRootProps({
+      disabled,
+      isDragActive
+    }) as any;
+  }, [disabled, isDragActive, getRootProps]);
 
   return (
     <>
-      <StyledInput
-        disabled={disabled}
-        multiple={multiple}
-        onChange={handleImagesSelect}
-        type="file"
-        accept="image/jpeg, image/png, image/webp"
-        ref={inputRef}
-      />
-
-      {renderedChildren}
+      <input {...getInputProps()} />
+      {children(getChildrenProps)}
     </>
   );
 }
 
 export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
   const { i18n } = useLingui();
-  const disabled = !!(
-    props.maxFiles &&
-    props.currentFiles &&
-    props.maxFiles - props.currentFiles <= 0
-  );
   return (
-    <ImageListItem>
-      <ImageAdd {...props}>
-        {({ upload }) => (
+    <ImageAdd {...props}>
+      {(getRootProps) => {
+        const { isDragActive, ...buttonProps } = getRootProps();
+        return (
           <Tooltip
             title={
-              disabled &&
+              buttonProps.disabled &&
               i18n.t({
                 id: 'image-upload.max-limit',
                 message: 'You can only upload a total of {maxFiles} images',
@@ -99,28 +116,45 @@ export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
               })
             }
           >
-            <div>
+            <Box
+              sx={{
+                height: 100,
+                width: { xs: '100%', md: 280 }
+              }}
+            >
               <Button
-                disabled={disabled}
-                onClick={upload}
-                variant="outlined"
-                color="inherit"
+                {...buttonProps}
+                color={isDragActive ? 'primary' : 'inherit'}
+                variant="text"
                 fullWidth
                 sx={{
+                  color: isDragActive ? 'primary.main' : 'text.secondary',
                   borderRadius: 1,
-                  borderColor: 'divider',
-                  height: 60
+                  borderWidth: 1,
+                  borderColor: isDragActive ? 'primary.main' : 'divider',
+                  borderStyle: isDragActive ? 'dashed' : 'solid',
+                  height: '100%'
                 }}
+                startIcon={
+                  <AddPhotoAlternateOutlined sx={{ color: 'inherit' }} />
+                }
               >
-                <AddPhotoAlternateOutlined
-                  sx={{ color: 'text.secondary' }}
-                  fontSize="medium"
-                />
+                <Trans id="image-upload.placeholder">
+                  Drag and drop, or&nbsp;
+                  <Typography
+                    component="span"
+                    variant="inherit"
+                    color="inherit"
+                    sx={{ textDecoration: 'underline' }}
+                  >
+                    browse
+                  </Typography>
+                </Trans>
               </Button>
-            </div>
+            </Box>
           </Tooltip>
-        )}
-      </ImageAdd>
-    </ImageListItem>
+        );
+      }}
+    </ImageAdd>
   );
 }

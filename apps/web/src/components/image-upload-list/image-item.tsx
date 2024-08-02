@@ -1,7 +1,8 @@
 import { AspectRatio } from '@/components/aspect-ratio';
 import { S3Image } from '@/components/s3-image';
 import { DeleteOutlined } from '@mui/icons-material';
-import { iconButtonClasses, ImageListItem } from '@mui/material';
+import { iconButtonClasses } from '@mui/material';
+import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import { MouseEvent, ReactNode } from 'react';
 
@@ -10,7 +11,7 @@ export type ImageItemProps = {
   src?: string;
   onRemove?: () => void;
   children?: ReactNode;
-  onClick?: (event: MouseEvent<HTMLLIElement>) => void;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 
   width?: number | null;
   height?: number | null;
@@ -26,9 +27,12 @@ export function ImageItem({
   onClick
 }: ImageItemProps) {
   return (
-    <ImageListItem
+    <ButtonBase
       onClick={onClick}
       sx={{
+        cursor: 'pointer',
+        width: '100%',
+        height: '100%',
         overflow: 'hidden',
         borderRadius: 1,
         position: 'relative',
@@ -71,6 +75,6 @@ export function ImageItem({
           <DeleteOutlined fontSize="small" />
         </IconButton>
       )}
-    </ImageListItem>
+    </ButtonBase>
   );
 }

@@ -120,8 +120,8 @@ function ProfilePictureEditDialogContent({
           onImageSelected={handleImageSelected}
           aspectRatio={USER_PROFILE_AVATAR_ASPECT_RATIO}
         >
-          {({ upload }) => (
-            <MenuItem sx={{ py: 1.5 }} onClick={upload}>
+          {(getRootProps) => (
+            <MenuItem {...getRootProps()} sx={{ py: 1.5 }}>
               <ListItemIcon>
                 <UploadIcon fontSize="small" />
               </ListItemIcon>
@@ -344,8 +344,8 @@ const OwnerProfilePicture = forwardRef<
           onImageSelected={handleImageSelected}
           aspectRatio={USER_PROFILE_AVATAR_ASPECT_RATIO}
         >
-          {({ upload }) => (
-            <ButtonBase disableRipple onClick={upload}>
+          {(getRootProps) => (
+            <ButtonBase {...getRootProps()} disableRipple>
               <Avatar
                 ref={avatarRef}
                 alt={lingui.i18n.t({

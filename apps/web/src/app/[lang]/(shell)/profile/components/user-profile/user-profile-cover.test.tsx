@@ -33,16 +33,10 @@ jest.mock('@/components/image-resize/upload-resize-image', () => ({
     children,
     onImageSelected
   }: UploadResizeImageProps) => {
-    const upload = jest.fn(() => onImageSelected?.(mockTemporaryImageFile));
+    const onClick = jest.fn(() => onImageSelected?.(mockTemporaryImageFile));
 
-    mockStartUpload.mockImplementation(upload);
-    return (
-      <>
-        {children({
-          upload
-        })}
-      </>
-    );
+    mockStartUpload.mockImplementation(onClick);
+    return <>{children(() => ({ onClick }) as any)}</>;
   }
 }));
 

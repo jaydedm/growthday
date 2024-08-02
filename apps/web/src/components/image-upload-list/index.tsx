@@ -1,9 +1,9 @@
 import { ImageItem } from '@/components/image-upload-list/image-item';
 import { useResponsiveValues } from '@/hooks/use-responsive-values';
 import { ImageFile } from '@/utils/compress-image';
-import { ImageList } from '@mui/material';
+import { ImageList, ImageListItem, Box } from '@mui/material';
 import dynamic from 'next/dynamic';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { ImageAddItem } from './image-add';
 import { ImageUploadItem, UploadedImage } from './image-upload-item';
@@ -41,9 +41,9 @@ export function ImageUploadList({
   const [imageIndex, setImageIndex] = useState(0);
   const [imageFiles, setImageFiles] = useState<ImageFile[]>([]);
   const cols = useResponsiveValues({
-    mobile: 3,
-    tablet: 6,
-    desktop: 10
+    mobile: 2,
+    tablet: 4,
+    desktop: 6
   });
 
   const handleAddImageFile = (newImages: ImageFile[]) => {
@@ -84,47 +84,61 @@ export function ImageUploadList({
   const currentFiles = value.length + imageFiles.length;
 
   return (
-    <div>
-      <ImageList sx={{ py: 0.5 }} variant="masonry" cols={cols} gap={12}>
-        {!readOnly && (
-          <ImageAddItem
-            maxFiles={maxFiles}
-            currentFiles={currentFiles}
-            onAdd={handleAddImageFile}
-          />
-        )}
+    <Box
+      display="flex"
+      alignItems="flex-start"
+      flexDirection={{ xs: 'column', md: 'row' }}
+      gap={2}
+    >
+      {!readOnly && (
+        <ImageAddItem
+          maxFiles={maxFiles}
+          currentFiles={currentFiles}
+          onAdd={handleAddImageFile}
+        />
+      )}
+      <ImageList
+        sx={{ py: 0.5, flex: 1, my: 0, width: '100%' }}
+        variant="masonry"
+        cols={cols}
+        gap={12}
+      >
         {value.map((image, index) => (
-          <ImageItem
-            onClick={() => {
-              setImageIndex(index);
-              openLightbox();
-            }}
-            s3Key={image.s3Key}
-            key={image.s3Key}
-            height={image.height}
-            width={image.width}
-            {...(!readOnly && { onRemove: () => handleRemove(image) })}
-          />
+          <ImageListItem key={image.s3Key}>
+            <ImageItem
+              onClick={() => {
+                setImageIndex(index);
+                openLightbox();
+              }}
+              s3Key={image.s3Key}
+              key={image.s3Key}
+              height={image.height}
+              width={image.width}
+              {...(!readOnly && { onRemove: () => handleRemove(image) })}
+            />
+          </ImageListItem>
         ))}
         {imageFiles.map((imageFile) => (
-          <ImageUploadItem
-            feature={feature}
-            access={access}
-            key={imageFile.id}
-            imageFile={imageFile}
-            onUpload={handleUpload}
-            onRemove={() => handleRemoveImageFile(imageFile.id)}
-          />
+          <ImageListItem key={imageFile.id}>
+            <ImageUploadItem
+              feature={feature}
+              access={access}
+              key={imageFile.id}
+              imageFile={imageFile}
+              onUpload={handleUpload}
+              onRemove={() => handleRemoveImageFile(imageFile.id)}
+            />
+          </ImageListItem>
         ))}
-        {value.length > 0 && isLightBoxOpen && (
-          <ImageLightbox
-            images={value}
-            open={isLightBoxOpen}
-            close={closeLightBox}
-            index={imageIndex}
-          />
-        )}
       </ImageList>
-    </div>
+      {value.length > 0 && isLightBoxOpen && (
+        <ImageLightbox
+          images={value}
+          open={isLightBoxOpen}
+          close={closeLightBox}
+          index={imageIndex}
+        />
+      )}
+    </Box>
   );
 }

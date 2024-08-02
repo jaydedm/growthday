@@ -166,8 +166,8 @@ function UserProfileEditCoverDialogContent({
           onImageSelected={handleImageSelected}
           aspectRatio={4}
         >
-          {({ upload }) => (
-            <MenuItem sx={{ py: 1.5 }} onClick={upload}>
+          {(getRootProps) => (
+            <MenuItem {...getRootProps()} sx={{ py: 1.5 }}>
               <ListItemIcon>
                 <UploadIcon fontSize="small" />
               </ListItemIcon>
@@ -369,11 +369,11 @@ const UserProfileEditCover = forwardRef<
           aspectRatio={USER_PROFILE_COVER_ASPECT_RATIO}
           onImageSelected={handleImageSelected}
         >
-          {({ upload }) => (
+          {(getRootProps) => (
             <>
               <Button
+                {...(getRootProps() as any)}
                 ref={uploadButton}
-                onClick={upload}
                 sx={{ display: 'none' }}
               >
                 <Trans id={'user-profile.cover-image.hidden-upload'}>
