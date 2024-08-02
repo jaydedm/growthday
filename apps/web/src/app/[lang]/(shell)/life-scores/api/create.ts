@@ -86,9 +86,7 @@ export const useCreateDailyLifescoreMutation = () => {
       });
     },
     onSettled: () => {
-      router.replace(
-        '/life-scores/assessments/history?initialLifescoreType=daily'
-      );
+      router.replace('/life-scores');
     }
   });
 };
@@ -146,9 +144,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       });
     },
     onSettled: () => {
-      router.replace(
-        '/life-scores/assessments/history?initialLifescoreType=monthly'
-      );
+      router.replace('/life-scores');
     }
   });
 };
