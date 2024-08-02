@@ -62,7 +62,8 @@ struct MediaPlayerView: View {
                 viewState.updateMode(playerMode: player.mode)
             })
             .onRotate { newOrientation in
-                guard player.mode == .portraitFocused || player.mode == .landscapeFocused else { return }
+                guard newOrientation.rawValue != 2 else { return }
+
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 }
@@ -235,7 +236,8 @@ struct PlayerBottomControls: View {
                         .tint(.accent)
                 }
             }
-            .zIndex(3)
+            .padding(.bottom, player.mode == .landscapeFocused ? 32 : 0)
+            .zIndex(10)
             .onAppear(perform: {
                 let progressCircleConfig = UIImage.SymbolConfiguration(scale: .small)
                 let thumbImage = UIImage(systemName: "circle.fill", withConfiguration: progressCircleConfig)
