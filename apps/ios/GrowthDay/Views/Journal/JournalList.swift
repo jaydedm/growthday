@@ -2,17 +2,21 @@ import SwiftUI
 
 struct JournalList: View {
     @Environment(SearchJournalModel.self) var viewModel
-
+    
     var body: some View {
         @Bindable var viewModel = viewModel
-        List {
+        
+        ScrollView {
             journalCreationSection
+            
+            Spacer(minLength: 32)
+            
             activitySection
+            
             if viewModel.isLoading {
                 loadingSection
             } else if viewModel.journals.isEmpty {
                 JournalEmptyState()
-                    .padding(.top, 50)
                     .applyListRowStyling()
             } else {
                 ForEach($viewModel.journals) { $journal in
@@ -27,46 +31,42 @@ struct JournalList: View {
                 if viewModel.isLoadingMore {
                     loadingSection
                 }
-               
+                
             }
         }
+        .listStyle(PlainListStyle())
+        .background(.backgroundSecondary)
+        .scrollIndicators(.hidden)
         .refreshable {
             viewModel.search()
         }
-        .listStyle(PlainListStyle())
-        .padding(.top)
-        .background(.neutral100)
     }
-
+    
     @ViewBuilder
     private var journalCreationSection: some View {
         Section {
-            ZStack {
+            NavigationLink {
+                JournalCreate(viewModel: viewModel)
+            } label: {
                 JournalCreatePlaceholder()
-                NavigationLink(destination: JournalCreate(viewModel: viewModel)) {
-                    EmptyView()
-                }
-                .opacity(0)
             }
         }
-        .applyListRowStyling()
     }
-
+    
     @ViewBuilder
     private var activitySection: some View {
         Section {
+            JournalSearchBar()
+        } header: {
             HStack {
                 Text("Activity")
                     .font(.headline)
                 Spacer()
                 journalTypeMenu
-            }
-            .padding([.leading, .trailing])
-            JournalSearchBar()
+            }.padding([.leading, .trailing], 20)
         }
-        .applyListRowStyling()
     }
-
+    
     @ViewBuilder
     private var loadingSection: some View {
         skeletonCard
@@ -82,17 +82,17 @@ struct JournalList: View {
                     .cornerRadius(4)
                     .padding(.bottom, 16)
                     .padding(.top, 4)
-
+                
                 SkeletonView(color: .neutral200)
                     .frame(height: 20)
                     .cornerRadius(4)
                     .padding(.bottom, 4)
-
+                
                 SkeletonView(color: .neutral200)
                     .frame(height: 20)
                     .cornerRadius(4)
                 Spacer()
-
+                
             }
             .frame(height: 120)
             .padding()
@@ -103,9 +103,9 @@ struct JournalList: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 4)
     }
-
-   
-
+    
+    
+    
     @ViewBuilder
     private var journalTypeMenu: some View {
         Menu {
@@ -145,11 +145,11 @@ extension View {
 
 struct JournalEmptyState: View {
     @Environment(SearchJournalModel.self) var viewModel
-
+    
     private var isInitialEmptyState: Bool {
         return viewModel.query == "" && viewModel.selectedJournalType == nil
     }
-
+    
     var body: some View {
         VStack(alignment: .center) {
             Image("JournalEmptyState")

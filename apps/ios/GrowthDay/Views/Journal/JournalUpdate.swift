@@ -8,6 +8,7 @@ struct JournalUpdate: View {
     @State private var editedResponses: [String]
     @State private var currentQuestionIndex = 0
     @State var isImageProcessing: Bool = false
+    @State var isPrivacyModalPresented = false
     @Environment(\.dismiss) var dismiss
 
     init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
@@ -53,9 +54,10 @@ struct JournalUpdate: View {
         .background(Color(UIColor.systemBackground))
         .padding(.vertical, 8)
         .padding(.horizontal, 16)
-        .navigationBarItems(trailing: navigationBarItems)
+        .toolbar {
+            Toolbars.journalEditToolbar(title: "Update Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: dismiss)
+        }
     }
-    
     
     @ViewBuilder
     private func imageScrollView(images: [JournalImage?]) -> some View {
@@ -117,14 +119,6 @@ struct JournalUpdate: View {
             }
             .padding(.vertical, 8)
             .cornerRadius(8)
-        }
-    }
-    
-    @ViewBuilder
-    private var navigationBarItems: some View {
-        HStack {
-            JournalShareButton()
-            JournalPrivacyButton()
         }
     }
     

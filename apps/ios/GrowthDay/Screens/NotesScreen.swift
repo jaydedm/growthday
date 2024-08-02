@@ -5,6 +5,7 @@ import Amplify
 
 
 struct SearchNotesView: View {
+    @Environment(\.dismiss) private var dismiss
     @StateObject private var viewModel = SearchNoteModel()
     @FocusState var fieldIsFocused: Bool
     
@@ -18,7 +19,11 @@ struct SearchNotesView: View {
     
     var body: some View {
         VStack {
+            Spacer(minLength: 8)
+            
             SearchBar()
+                .padding(.horizontal, 16)
+            
             EntityTypeSelector()
             
             if isEmptyState {
@@ -64,7 +69,7 @@ struct SearchNotesView: View {
                 Spacer()
             }
         }
-        .navigationTitle("Notes")
+        .toolbar { Toolbars.basic("Notes", dismiss: dismiss) }
         .environmentObject(viewModel)
         .contentShape(Rectangle())
         .onTapGesture {
@@ -104,7 +109,6 @@ struct SearchBar: View {
                 .strokeBorder()
                 .foregroundStyle(fieldIsFocused ? .accent : .neutral200)
         )
-        .padding(.trailing, 6).padding(.horizontal, 16)
     }
 }
 

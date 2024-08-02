@@ -82,6 +82,13 @@
 		52767D5D2BBF46E400E04C96 /* LearnShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52767D5C2BBF46E400E04C96 /* LearnShelf.swift */; };
 		52767D5F2BBF49EF00E04C96 /* LearnCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52767D5E2BBF49EF00E04C96 /* LearnCard.swift */; };
 		52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */; };
+		528443782C5C02BA00484671 /* LifeScoresLandingToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443772C5C02BA00484671 /* LifeScoresLandingToolbar.swift */; };
+		5284437A2C5C02FB00484671 /* LifeScoresHistoryToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443792C5C02FB00484671 /* LifeScoresHistoryToolbar.swift */; };
+		5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5284437B2C5C03A400484671 /* DashboardToolbar.swift */; };
+		5284437E2C5C0AD800484671 /* JournalDetailToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5284437D2C5C0AD800484671 /* JournalDetailToolbar.swift */; };
+		528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */; };
+		528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443812C5C124E00484671 /* NoteDetailToolbar.swift */; };
+		528443842C5C178600484671 /* JournalToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443832C5C178600484671 /* JournalToolbar.swift */; };
 		5285DD752C496B2B00BCDE8C /* Checklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2A2C496B2900BCDE8C /* Checklist.swift */; };
 		5285DD762C496B2B00BCDE8C /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2B2C496B2900BCDE8C /* MonthlyLifescore+Schema.swift */; };
 		5285DD772C496B2B00BCDE8C /* ThumbPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2C2C496B2900BCDE8C /* ThumbPreview.swift */; };
@@ -410,6 +417,13 @@
 		52767D5C2BBF46E400E04C96 /* LearnShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnShelf.swift; sourceTree = "<group>"; };
 		52767D5E2BBF49EF00E04C96 /* LearnCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnCard.swift; sourceTree = "<group>"; };
 		52767D602BBF4C9400E04C96 /* LearnScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnScreenModel.swift; sourceTree = "<group>"; };
+		528443772C5C02BA00484671 /* LifeScoresLandingToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresLandingToolbar.swift; sourceTree = "<group>"; };
+		528443792C5C02FB00484671 /* LifeScoresHistoryToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresHistoryToolbar.swift; sourceTree = "<group>"; };
+		5284437B2C5C03A400484671 /* DashboardToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardToolbar.swift; sourceTree = "<group>"; };
+		5284437D2C5C0AD800484671 /* JournalDetailToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalDetailToolbar.swift; sourceTree = "<group>"; };
+		5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEditToolbar.swift; sourceTree = "<group>"; };
+		528443812C5C124E00484671 /* NoteDetailToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDetailToolbar.swift; sourceTree = "<group>"; };
+		528443832C5C178600484671 /* JournalToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalToolbar.swift; sourceTree = "<group>"; };
 		5285DD2A2C496B2900BCDE8C /* Checklist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Checklist.swift; path = amplify/generated/models/Checklist.swift; sourceTree = "<group>"; };
 		5285DD2B2C496B2900BCDE8C /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
 		5285DD2C2C496B2900BCDE8C /* ThumbPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ThumbPreview.swift; path = amplify/generated/models/ThumbPreview.swift; sourceTree = "<group>"; };
@@ -953,6 +967,21 @@
 			path = extensions;
 			sourceTree = "<group>";
 		};
+		528443762C5C024C00484671 /* Toolbars */ = {
+			isa = PBXGroup;
+			children = (
+				525C679A2C45A40100C06569 /* ToolBars.swift */,
+				528443772C5C02BA00484671 /* LifeScoresLandingToolbar.swift */,
+				528443792C5C02FB00484671 /* LifeScoresHistoryToolbar.swift */,
+				5284437B2C5C03A400484671 /* DashboardToolbar.swift */,
+				5284437D2C5C0AD800484671 /* JournalDetailToolbar.swift */,
+				5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */,
+				528443812C5C124E00484671 /* NoteDetailToolbar.swift */,
+				528443832C5C178600484671 /* JournalToolbar.swift */,
+			);
+			path = Toolbars;
+			sourceTree = "<group>";
+		};
 		528E43492BAB651F00A9207D /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -1009,6 +1038,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				528443762C5C024C00484671 /* Toolbars */,
 				7C0C340B2C524F7E00AAD8B4 /* ImagePicker.swift */,
 				7C0C340A2C524F7E00AAD8B4 /* ImageViewer.swift */,
 				7C0C340E2C52519200AAD8B4 /* FullScreenImageViewer.swift */,
@@ -1036,7 +1066,6 @@
 				7CA8469C2C3516750071FA9E /* SkeletonCard.swift */,
 				52F149492C3CC48D00FFC7CB /* EntityLikesView.swift */,
 				52F7A7822C4020F7003ED3F8 /* DashboardCard.swift */,
-				525C679A2C45A40100C06569 /* ToolBars.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1444,6 +1473,7 @@
 				7CA8469B2C3515D90071FA9E /* NoteCard.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
+				528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
@@ -1501,6 +1531,7 @@
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */,
 				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
+				5284437A2C5C02FB00484671 /* LifeScoresHistoryToolbar.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52A2E3DD2C58388D00DD8537 /* DateExtension.swift in Sources */,
@@ -1572,6 +1603,7 @@
 				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
 				7CA846AA2C35831B0071FA9E /* NoteDetailView.swift in Sources */,
 				5285DDA92C496B2B00BCDE8C /* EntityTag.swift in Sources */,
+				5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				5285DDAC2C496B2B00BCDE8C /* GrowthCoinTransaction+Schema.swift in Sources */,
 				52B3AE102C07AFAF0086F801 /* GetCourse.swift in Sources */,
@@ -1672,6 +1704,7 @@
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				5285DD792C496B2B00BCDE8C /* SocialMediaLinks+Schema.swift in Sources */,
 				5285DD9F2C496B2B00BCDE8C /* AssetType.swift in Sources */,
+				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* SearchJournal.swift in Sources */,
@@ -1684,6 +1717,7 @@
 				03512FB4FEF656602094F31A /* (null) in Sources */,
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
+				528443782C5C02BA00484671 /* LifeScoresLandingToolbar.swift in Sources */,
 				5285DDAD2C496B2B00BCDE8C /* DayOfWeek.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
@@ -1704,6 +1738,7 @@
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
+				528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */,
 				5285DD952C496B2B00BCDE8C /* searchHitEntity+Schema.swift in Sources */,
 				5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
@@ -1741,6 +1776,7 @@
 				52F899B22BD858A700A96BD3 /* Playable.swift in Sources */,
 				5285DD992C496B2B00BCDE8C /* EntityTag+Schema.swift in Sources */,
 				52F9A3392C53BEFD00CB9D74 /* LifeScoresRequests.swift in Sources */,
+				5284437E2C5C0AD800484671 /* JournalDetailToolbar.swift in Sources */,
 				5285DD7F2C496B2B00BCDE8C /* RecentlyPlayed.swift in Sources */,
 				5285DDBC2C496B2B00BCDE8C /* ChecklistItem+Schema.swift in Sources */,
 				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,

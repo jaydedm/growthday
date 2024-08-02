@@ -3,6 +3,8 @@ import Amplify
 
 struct JournalCreate: View {
     @State private var model = CreateJournalModel()
+    @State private var isPrivacyModalPresented = false
+    @Environment(\.dismiss) private var dismiss
     var viewModel: SearchJournalModel
 
     @AppStorage("journal_type") private var localSelectedJournalTypeRaw: String = JournalType.custom.rawValue
@@ -57,18 +59,12 @@ struct JournalCreate: View {
         .background(Color(UIColor.systemBackground))
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .task {
-            loadFromLocalStorage()
-        }
-        .navigationTitle(currentDateFormatted())
-        .navigationBarItems(trailing:
-                                HStack{
-            JournalShareButton()
-            JournalPrivacyButton()
-        }
-        )
+        .onAppear(perform: loadFromLocalStorage)
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
+        .toolbar {
+            Toolbars.journalEditToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: dismiss)
+        }
     }
     func currentDateFormatted() -> String {
         let formatter = DateFormatter()

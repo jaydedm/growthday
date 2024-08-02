@@ -17,7 +17,6 @@ struct NoteCard: View {
     }
     
     var body: some View {
-        
         ZStack {
             NavigationLink(destination: NoteDetailView(note: $note, viewModel: viewModel), isActive: $linkIsActive)  {
             }.opacity(0)

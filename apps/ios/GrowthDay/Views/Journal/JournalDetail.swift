@@ -2,55 +2,46 @@ import SwiftUI
 import SwiftUIMasonry
 
 struct JournalDetail: View {
-    @Binding var journal: Journal
     var viewModel: SearchJournalModel
-    @State private var showActionSheet = false
-    @Environment(\.dismiss) var dismiss
+    @Binding var journal: Journal
+    
+    @State private var isActionSheetPresented = false
     @State private var isActive = false
-
+    @Environment(\.dismiss) var dismiss
+    
     init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
         self._journal = journal
         self.viewModel = viewModel
     }
-
+    
     var body: some View {
-        NavigationStack{
-        ScrollView(showsIndicators: false) {
-            ZStack {
-                NavigationLink(destination: JournalUpdate(journal: $journal, viewModel: viewModel), isActive: $isActive) {
-                    EmptyView()
+        NavigationStack {
+            ScrollView(showsIndicators: false) {
+                NavigationLink {
+                    JournalUpdate(journal: $journal, viewModel: viewModel)
+                } label: {
+                    VStack(alignment: .leading, spacing: 10) {
+                        JournalTypeChip(journalType: journal.journalType)
+                        JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [])
+                        Spacer(minLength: 20)
+                        JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
+                        Spacer()
+                    }
+                    .frame(maxWidth:.infinity,alignment:.topLeading)
                 }
-                .opacity(0)
+                .buttonStyle(PlainButtonStyle())
             }
-            VStack(alignment: .leading, spacing: 10) {
-                JournalTypeChip(journalType: journal.journalType)
-                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true)
-                Spacer(minLength: 20)
-                JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
-                Spacer()
-            }
-            .frame(maxWidth:.infinity,alignment:.topLeading)
-
-        }}
-        .navigationBarItems(trailing: navigationBarTrailingItems)
-        .actionSheet(isPresented: $showActionSheet, content: actionSheetContent)
+        }
+        .actionSheet(isPresented: $isActionSheetPresented, content: actionSheetContent)
         .padding()
         .background(Color(UIColor.systemBackground))
         .cornerRadius(8)
         .padding(.vertical, 4)
-        .navigationTitle(journal.formattedDate)
-    }
-
-    @ViewBuilder
-    private var navigationBarTrailingItems: some View {
-        HStack {
-            JournalShareButton()
-            Button(action: { showActionSheet = true }) {
-                Image(systemName: "ellipsis").foregroundColor(.textPrimary)
-            }
+        .toolbar {
+            Toolbars.journalDetailToolbar(journal.formattedDate, isActionSheetPresented: $isActionSheetPresented, dismiss: dismiss)
         }
     }
-
+    
     private func actionSheetContent() -> ActionSheet {
         ActionSheet(
             title: Text("Journal"),
@@ -61,8 +52,7 @@ struct JournalDetail: View {
             ]
         )
     }
-
-
+    
     private func deleteJournal() {
         viewModel.delete(journal: journal)
         dismiss()

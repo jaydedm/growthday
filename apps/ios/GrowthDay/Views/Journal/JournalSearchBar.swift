@@ -36,7 +36,6 @@ struct JournalSearchBar: View {
                 
             )
             .cornerRadius(8)
-            .padding(.trailing, 6)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
         

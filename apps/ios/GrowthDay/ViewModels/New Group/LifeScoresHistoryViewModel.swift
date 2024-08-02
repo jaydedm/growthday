@@ -225,3 +225,26 @@ enum LifeScoreType {
     case monthly
 }
 
+enum LifeScoresPeriods: Int, CaseIterable {
+    case week = 7
+    case month = 30
+    case quarter = 90
+    case semiAnnual = 180
+    case annual = 365
+    
+    var text: String {
+        switch self {
+        case .week:
+            return "7 Days"
+        case .month:
+            return "30 Days"
+        case .quarter:
+            return "3 Months"
+        case .semiAnnual:
+            return "6 Months"
+        case .annual:
+            return "12 Months"
+        }
+    }
+}
+

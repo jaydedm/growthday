@@ -29,9 +29,8 @@ struct LifeScoresScreen: View {
         }
         .task { viewModel.onAppear() }
         .toolbar {
-            Toolbars.lifeScoresToolbar(
+            Toolbars.lifeScoresLandingToolbar(
                 "Life Scores",
-                selectedTab: $selectedTab,
                 dismiss: dismiss
             )
         }
