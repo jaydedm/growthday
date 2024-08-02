@@ -24,6 +24,8 @@ app/.gitignore
 app/.DS_Store
 app/src/main/java/com/amplifyframework/*
 app/src/main/graphql/*
+app/src/main/res/raw/amplify_outputs_dev.json
+app/src/main/res/raw/amplify_outputs_prod.json
 
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend

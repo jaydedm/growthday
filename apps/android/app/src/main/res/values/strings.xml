@@ -63,16 +63,16 @@
   <string name="reset_password" translatable="false">resetPassword</string>
   <string name="welcome" translatable="false">Welcome Page</string>
   <string name="pick_your_plan">Pick Your Plan</string>
-  <string name="welcome_card_0_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Membership.png</string>
+  <string name="welcome_card_0_url" translatable="false">https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/419ec0fc-6b09-4155-a2ee-8c36d840bffe.png</string>
   <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>
-  <string name="welcome_card_1_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/DailyFire.png</string>
+  <string name="welcome_card_1_url" translatable="false">https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/ef25c2ea-522a-4d3f-aab3-c9a76a3c0833.png</string>
   <string name="welcome_card_1_title">Daily Motivation</string>
   <string name="welcome_card_1_description">Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach</string>
-  <string name="welcome_card_2_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Striver.png</string>
+  <string name="welcome_card_2_url" translatable="false">https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/1b8dea5b-3893-4acd-b726-112a08c05b13.png</string>
   <string name="welcome_card_2_title">Personal Growth Tools</string>
   <string name="welcome_card_2_description">Easy-to-use digital tools for journaling, goal setting and habit tracking</string>
-  <string name="welcome_card_3_url" translatable="false">https://d3f61nufdi54kf.cloudfront.net/public/Coaches.png</string>
+  <string name="welcome_card_3_url" translatable="false">https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/3045b95b-c522-4b24-b6ae-f932955a96f5.png</string>
   <string name="welcome_card_3_title">LIVE Classes Every Week</string>
   <string name="welcome_card_3_description">Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing</string>
   <string name="hello_striver">Hello, Striver!</string>

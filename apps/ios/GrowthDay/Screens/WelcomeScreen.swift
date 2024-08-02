@@ -58,10 +58,10 @@ struct WelcomeScreen: View {
 
 func getWelcomeItems() -> [WelcomeItem] {
     return [
-        WelcomeItem(id: 0, url: "https://d3f61nufdi54kf.cloudfront.net/public/Membership.png", title: String(localized: "Legendary Coaches and Speakers at Your Fingertips"), description: String(localized: "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world")),
-        WelcomeItem(id: 1, url: "https://d3f61nufdi54kf.cloudfront.net/public/DailyFire.png", title: String(localized: "Daily Motivation"), description: String(localized: "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach")),
-        WelcomeItem(id: 2, url: "https://d3f61nufdi54kf.cloudfront.net/public/Striver.png", title: String(localized: "Personal Growth Tools"), description: String(localized: "Easy-to-use digital tools for journaling, goal setting and habit tracking")),
-        WelcomeItem(id: 3, url: "https://d3f61nufdi54kf.cloudfront.net/public/Coaches.png", title: String(localized: "LIVE Classes Every Week"), description: String(localized: "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing"))
+        WelcomeItem(id: 0, url: "https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/419ec0fc-6b09-4155-a2ee-8c36d840bffe.png", title: String(localized: "Legendary Coaches and Speakers at Your Fingertips"), description: String(localized: "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world")),
+        WelcomeItem(id: 1, url: "https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/ef25c2ea-522a-4d3f-aab3-c9a76a3c0833.png", title: String(localized: "Daily Motivation"), description: String(localized: "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach")),
+        WelcomeItem(id: 2, url: "https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/1b8dea5b-3893-4acd-b726-112a08c05b13.png", title: String(localized: "Personal Growth Tools"), description: String(localized: "Easy-to-use digital tools for journaling, goal setting and habit tracking")),
+        WelcomeItem(id: 3, url: "https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/3045b95b-c522-4b24-b6ae-f932955a96f5.png", title: String(localized: "LIVE Classes Every Week"), description: String(localized: "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing"))
     ]
 }
 
