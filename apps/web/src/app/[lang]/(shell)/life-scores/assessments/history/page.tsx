@@ -115,6 +115,7 @@ export default function LifescoreHistoryPage() {
             lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
             mostRecentLifescore={mostRecentLifescore}
             lifescoreHistoryAverage={lifescoresHistoryAverage}
+            isOnlyLifescore={(lifescores?.length ?? 0) === 1}
           />
         }
       />
@@ -231,12 +232,14 @@ type HistoryGraphFooterProps = {
   lifescoresIsLoading: boolean;
   mostRecentLifescore: Lifescore | undefined;
   lifescoreHistoryAverage: number;
+  isOnlyLifescore: boolean;
 };
 
 function HistoryGraphFooter({
   lifescoresIsLoading,
   mostRecentLifescore,
-  lifescoreHistoryAverage
+  lifescoreHistoryAverage,
+  isOnlyLifescore,
 }: HistoryGraphFooterProps) {
   const theme = useTheme();
 
@@ -321,33 +324,35 @@ function HistoryGraphFooter({
                 AVG SCORE
               </Trans>
             </Typography>
-            <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
-              {Number(mostRecentLifescorePercentDifference) > 0 && (
-                <Trans id="life-scores.assessments.average-improvement">
-                  Your scores have improved{' '}
-                  {renderPercentDifference(
-                    mostRecentLifescorePercentDifference!
-                  )}{' '}
-                  since your last time.
-                </Trans>
-              )}
+            {!isOnlyLifescore && (
+              <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
+                {Number(mostRecentLifescorePercentDifference) > 0 && (
+                  <Trans id="life-scores.assessments.average-improvement">
+                    Your scores have improved{' '}
+                    {renderPercentDifference(
+                      mostRecentLifescorePercentDifference!
+                    )}{' '}
+                    since your last time.
+                  </Trans>
+                )}
 
-              {Number(mostRecentLifescorePercentDifference) === 0 && (
-                <Trans id="life-scores.assessments.no-improvement">
-                  Your scores remained the same since your last time.
-                </Trans>
-              )}
+                {Number(mostRecentLifescorePercentDifference) === 0 && (
+                  <Trans id="life-scores.assessments.no-improvement">
+                    Your scores remained the same since your last time.
+                  </Trans>
+                )}
 
-              {Number(mostRecentLifescorePercentDifference) < 0 && (
-                <Trans id="life-scores.assessments.average-unimprovement">
-                  Your scores have decreased{' '}
-                  {renderPercentDifference(
-                    mostRecentLifescorePercentDifference!
-                  )}{' '}
-                  since your last time.
-                </Trans>
-              )}
-            </Typography>
+                {Number(mostRecentLifescorePercentDifference) < 0 && (
+                  <Trans id="life-scores.assessments.average-unimprovement">
+                    Your scores have decreased{' '}
+                    {renderPercentDifference(
+                      mostRecentLifescorePercentDifference!
+                    )}{' '}
+                    since your last time.
+                  </Trans>
+                )}
+              </Typography>
+            )}
           </Box>
         </>
       )}
