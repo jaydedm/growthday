@@ -15,20 +15,33 @@ struct SignInScreen: View {
     }
     
     var body: some View {
-        Spacer()
-        
-        VStack(alignment: .leading) {
-            LoginForm()
-            SocialSignInButtons()
+        VStack {
+            
+            ScrollView {
+                Spacer(minLength: 48)
+                VStack(alignment: .leading) {
+                    LoginForm()
+                    SocialSignInButtons()
+                }
+            }.ignoresSafeArea(.keyboard)
+            
+            Spacer()
+            
+            VStack {
+                Button(action: handleSignUp) {
+                    Text("New to GrowthDay?").typography(.bodySmall).foregroundStyle(.textSecondary)
+                    Text("Start your free trial").typography(.bodySmall).foregroundStyle(.blue)
+                }
+            }.ignoresSafeArea(.keyboard)
         }
-        .padding([.leading, .trailing], 24)
-        .navigationBarBackButtonHidden(true)
+        .ignoresSafeArea(.keyboard)
+        .padding(.horizontal, 24)
         .toolbar {
-            ToolbarItem(placement: .navigation) {
+            ToolbarItem(placement: .topBarLeading) {
                 Button(action: {navigation.goBack()}) {
                     SwiftUI.Image(systemName: "chevron.left")
                         .foregroundStyle(.accent)
-                }
+                }.navigationBarBackButtonHidden(true)
             }
             ToolbarItem(placement: .principal) {
                 GrowthDayLogo()
@@ -36,15 +49,6 @@ struct SignInScreen: View {
                     .foregroundColor(.accent)
             }
         }
-        
-        Spacer()
-        
-        VStack {
-            Button(action: handleSignUp) {
-                Text("New to GrowthDay?").typography(.bodySmall).foregroundStyle(.textSecondary)
-                Text("Start your free trial").typography(.bodySmall).foregroundStyle(.blue)
-            }
-        }.padding([.leading, .trailing], 24)
     }
 }
 
