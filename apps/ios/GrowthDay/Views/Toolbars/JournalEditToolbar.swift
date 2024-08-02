@@ -19,14 +19,7 @@ struct JournalEditActions: View {
     
     var body: some View {
         HStack {
-            ShareLink(
-                item: URL(string: journalShareUrl)!,
-                preview: SharePreview("Journal", image: SwiftUI.Image("GrowthDayOrangLogo"))
-            ) {
-                ShareIcon()
-                    .stroke(.gray)
-                    .frame(width: 24, height: 24)
-            }
+            ShareButton(url: ShareUrls.journal, title: "Journal")
             
             Button {
                 isPrivacyModalPresented.toggle()

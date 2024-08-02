@@ -16,8 +16,8 @@ struct JournalPrivacyModal: View {
                 .foregroundColor(.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.vertical, 4)
-            Text("[How we protect your information?](https://www.growthday.com/privacy)") .typography(.body)
-
+            Text("[How we protect your information?](\(ShareUrls.privacy))")
+                .typography(.body)
             Spacer()
 
         }.padding()

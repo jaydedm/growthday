@@ -41,7 +41,7 @@
         }
       }
     },
-    "[How we protect your information?](https://www.growthday.com/privacy)" : {
+    "[How we protect your information?](%@)" : {
 
     },
     "/" : {
@@ -2293,9 +2293,6 @@
     "Lifescore" : {
 
     },
-    "LifeScores" : {
-
-    },
     "Like" : {
       "localizations" : {
         "en-GB" : {
@@ -3152,7 +3149,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -3871,7 +3867,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

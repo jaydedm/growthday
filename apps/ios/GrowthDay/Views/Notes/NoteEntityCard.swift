@@ -76,13 +76,14 @@ struct NoteEntityCard: View {
                                     .typography(.buttonSmall).foregroundColor(.secondary)
                             }
                         }
-                        .modifier(TapGestureModifier(isTappable: isTappable, action: {
-                            Task {
-                                await onEntityTap()
-                            }
-                        }))
                         Spacer()
                     }
+                    .contentShape(Rectangle())
+                    .modifier(TapGestureModifier(isTappable: isTappable, action: {
+                        Task {
+                            await onEntityTap()
+                        }
+                    }))
                 }
             }
         }
