@@ -57,7 +57,8 @@ fun JournalCard(journal: Journal) {
                         JournalResponseItem(
                             question = journal.questions[index],
                             response = response,
-                            hideEmpty = true
+                            hideEmpty = true,
+                            onClick = { navController.navigate("journal_detail/${journal.id}") }
                         )
                     }
                 }
@@ -74,7 +75,7 @@ fun JournalCard(journal: Journal) {
 }
 
 @Composable
-fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean = false) {
+fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean = false, onClick: (() -> Unit)? = null) {
     Column(
         modifier = Modifier.padding(vertical = 2.dp)
     ) {
@@ -90,7 +91,9 @@ fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean =
                 markdown = response,
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 4,
-                modifier = Modifier.padding(bottom = 4.dp)
+                modifier = Modifier.padding(bottom = 4.dp),
+                onClick = onClick
+
             )
         }
     }

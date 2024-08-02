@@ -93,24 +93,25 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
                     .fillMaxWidth()
             ) {
                 itemsIndexed(editedResponses) { index, response ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 2.dp)
-                    ) {
-                        if (index < journal.questions.size) {
-                            Text(
-                                text = journal.questions[index],
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                modifier = Modifier.padding(bottom = 2.dp)
+                    if (response.isNotEmpty()) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 2.dp)
+                        ) {
+                            if (index < journal.questions.size) {
+                                Text(
+                                    text = journal.questions[index],
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                    modifier = Modifier.padding(bottom = 2.dp)
+                                )
+                            }
+                            MarkdownText(
+                                markdown = response,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(bottom = 4.dp),
                             )
                         }
-                        MarkdownText(
-                            markdown = response,
-                            style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 4,
-                            modifier = Modifier.padding(bottom = 4.dp)
-                        )
                     }
                 }
                 item {
