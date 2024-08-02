@@ -294,7 +294,8 @@
     "zoom": "Zoom"
   },
   "image-upload": {
-    "max-limit": "Você só pode fazer upload de um total de {maxFiles} imagens"
+    "max-limit": "Você só pode fazer upload de um total de {maxFiles} imagens",
+    "placeholder": "Arraste e solte ou <0>navegue</0>"
   },
   "imageUpload": {
     "error": "Falha ao carregar",

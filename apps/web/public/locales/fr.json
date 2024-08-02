@@ -294,7 +294,8 @@
     "zoom": "Zoom"
   },
   "image-upload": {
-    "max-limit": "Vous ne pouvez télécharger qu'un total d'images {maxFiles}"
+    "max-limit": "Vous ne pouvez télécharger qu'un total d'images {maxFiles}",
+    "placeholder": "Faites glisser et déposez ou <0>parcourez</0>"
   },
   "imageUpload": {
     "error": "Échec du chargement",
