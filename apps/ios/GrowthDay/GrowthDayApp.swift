@@ -7,6 +7,7 @@ struct GrowthDayApp: App {
     init() {
         StatsigService.configure()
         DatadogService.configure()
+        RevenueCatService.configure()
         try? AmplifyConfiguration.configure()
         authSession = AuthSessionModel()
     }

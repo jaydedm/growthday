@@ -297,6 +297,10 @@
 		7CF9B43B2C5143CA00848C1A /* JournalCreatePlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF9B43A2C5143CA00848C1A /* JournalCreatePlaceholder.swift */; };
 		7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
+		C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C056EA952C5C6AB600833031 /* RevenueCat.swift */; };
+		C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1D2C5C65E800930C26 /* RevenueCat */; };
+		C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1F2C5C65E800930C26 /* RevenueCatUI */; };
+		C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0782B212C5C668B00930C26 /* StoreKit.framework */; };
 		F9CC59922BBF466600A98343 /* TestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10D12B66F91F002403B2 /* TestUtils.swift */; };
 		F9FFC8832C10CFF100B15F07 /* FeedbackE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FFC8822C10CFF100B15F07 /* FeedbackE2ETests.swift */; };
 		F9FFC8852C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FFC8842C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift */; };
@@ -616,6 +620,8 @@
 		7CF9B43A2C5143CA00848C1A /* JournalCreatePlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreatePlaceholder.swift; sourceTree = "<group>"; };
 		7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avatar.swift; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		C056EA952C5C6AB600833031 /* RevenueCat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCat.swift; sourceTree = "<group>"; };
+		C0782B212C5C668B00930C26 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
 		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9FFC8822C10CFF100B15F07 /* FeedbackE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackE2ETests.swift; sourceTree = "<group>"; };
 		F9FFC8842C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarNavigationE2ETests.swift; sourceTree = "<group>"; };
@@ -653,10 +659,12 @@
 			files = (
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
 				52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */,
+				C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */,
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
 				7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */,
+				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
 				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
@@ -665,6 +673,7 @@
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
 				52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */,
+				C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */,
 				52B5F3FA2BB5AF7C0028FE5D /* DatadogLogs in Frameworks */,
 				52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */,
 				52B1D2962B46F7590021E93F /* AWSDataStorePlugin in Frameworks */,
@@ -780,6 +789,7 @@
 		4C40E9D22BA38C9400F4BA33 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C0782B212C5C668B00930C26 /* StoreKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -990,6 +1000,7 @@
 				526008982BACE57300960968 /* AnalyticsEvents.swift */,
 				52FBD4D02BB4A13A002EECCB /* StatsigService.swift */,
 				52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */,
+				C056EA952C5C6AB600833031 /* RevenueCat.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -1284,6 +1295,8 @@
 				7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */,
 				7C0C34032C524F4D00AAD8B4 /* AWSS3StoragePlugin */,
 				7C0C34062C524F6400AAD8B4 /* SwiftUIMasonry */,
+				C0782B1D2C5C65E800930C26 /* RevenueCat */,
+				C0782B1F2C5C65E800930C26 /* RevenueCatUI */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -1387,6 +1400,7 @@
 				7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */,
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
+				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -1593,6 +1607,7 @@
 				7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */,
 				5285DDA52C496B2B00BCDE8C /* GrowthCoinTransaction.swift in Sources */,
 				7CA846992C3515C80071FA9E /* SearchNotes.swift in Sources */,
+				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				5285DDAE2C496B2B00BCDE8C /* CommentLike+Schema.swift in Sources */,
 				526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */,
@@ -2349,6 +2364,14 @@
 				kind = branch;
 			};
 		};
+		C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.2.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2436,6 +2459,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */;
 			productName = WordPressEditor;
+		};
+		C0782B1D2C5C65E800930C26 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		C0782B1F2C5C65E800930C26 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
