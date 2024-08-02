@@ -1,29 +1,38 @@
+import { ServerCache } from '@/utils/server-cache';
 import {
   CognitoRefreshToken,
   CognitoUserSession,
   CognitoUser
 } from 'amazon-cognito-identity-js';
-import { revalidateTag, unstable_cache } from 'next/cache';
 import { getCognitoUser } from './get-cognito-user';
 
 /**
- * Refreshes the Cognito user session using a refresh token, with caching support.
+ * An instance of the ServerCache for caching refresh tokens.
+ */
+export const refreshTokenCache = new ServerCache();
+
+type RefreshTokenInput = {
+  /**
+   * The email of the user.
+   */
+  email: string;
+
+  /**
+   * The refresh token for the Cognito user.
+   */
+  refreshToken: string;
+};
+
+/**
+ * Refreshes the Cognito user session using the provided refresh token.
  *
- * This function attempts to refresh a Cognito user session using the provided refresh token.
- * It uses Next.js's `unstable_cache` to cache the refreshed session, improving performance
- * for subsequent calls with the same parameters.
- *
- * @param {Object} params - The parameters for refreshing the token.
- * @param {string} params.email - The email address of the Cognito user.
- * @param {string} params.refreshToken - The refresh token to use for obtaining a new session.
- * @param {number} [revalidate=1800] - Cache revalidation time in seconds. Defaults to 1/2 hour.
- * @returns {Promise<CognitoUserSession>} A promise that resolves to the new Cognito user session.
- * @throws {Error} If the session refresh fails.
+ * @param input - The input containing the email and refresh token.
+ * @returns A promise that resolves to a CognitoUserSession.
  *
  * @example
  * ```typescript
  * try {
- *   const session = await refreshToken('user@example.com', 'refresh-token-string');
+ *   const session = await refreshToken({ email: 'user@example.com', refreshToken: 'refresh-token-string' });
  *   console.log('New access token:', session.getAccessToken().getJwtToken());
  * } catch (error) {
  *   console.error('Failed to refresh token:', error);
@@ -31,49 +40,33 @@ import { getCognitoUser } from './get-cognito-user';
  * ```
  */
 export async function refreshToken(
-  { email, refreshToken }: { email: string; refreshToken: string },
-  revalidate: number = 1800
+  input: RefreshTokenInput
 ): Promise<CognitoUserSession> {
-  const cacheKey = `refresh-token-${email}-${refreshToken}`;
-
-  return unstable_cache(
+  const cacheKey = input.email;
+  return refreshTokenCache.get(
+    cacheKey,
     async () => {
-      const cognitoUser: CognitoUser = getCognitoUser(email);
-
-      const RefreshToken = new CognitoRefreshToken({
-        RefreshToken: refreshToken
+      console.log(`[RefreshToken] Refreshing token for user: ${input.email}`);
+      const cognitoUser: CognitoUser = getCognitoUser(input.email);
+      const refreshToken = new CognitoRefreshToken({
+        RefreshToken: input.refreshToken
       });
-
       return new Promise<CognitoUserSession>((resolve, reject) => {
-        cognitoUser.refreshSession(RefreshToken, (err, session) => {
+        cognitoUser.refreshSession(refreshToken, (err, session) => {
           if (err) {
+            console.log(
+              `[RefreshToken] Error refreshing token for user: ${input.email} - ${err.message}`
+            );
             reject(new Error(`Failed to refresh session: ${err.message}`));
           } else {
+            console.log(
+              `[RefreshToken] Token refreshed successfully for user: ${input.email}`
+            );
             resolve(session);
           }
         });
       });
     },
-    [cacheKey],
-    {
-      revalidate,
-      tags: [`cognito-refresh-${email}`, 'cognito-refresh-sessions']
-    }
-  )();
-}
-
-/**
- * Invalidates the cache for a specific user's refresh token.
- *
- * @param {string} email - The email address of the Cognito user.
- */
-export function invalidateRefreshTokenCache(email: string): void {
-  revalidateTag(`cognito-refresh-${email}`);
-}
-
-/**
- * Invalidates the cache for all users.
- */
-export function invalidateAllRefreshTokenCache(): void {
-  revalidateTag('cognito-refresh-sessions');
+    60
+  );
 }

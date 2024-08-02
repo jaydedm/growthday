@@ -111,13 +111,30 @@ export const { handlers, auth } = NextAuth({
       }
       return session;
     },
+    /**
+     * Handles JWT creation and refresh logic.
+     *
+     * @param params - The parameters for the JWT function.
+     * @param params.token - The current JWT token.
+     * @param params.user - The user object, available on first login.
+     * @param params.session - The session object, available on session update trigger.
+     * @param params.trigger - The trigger event, can be 'update' or other custom triggers.
+     * @returns A promise that resolves to a JWT token.
+     * @throws If the refresh token is missing or refresh token fails.
+     */
     async jwt({ token, user, session, trigger }) {
       if (user) {
         // First login, use the user object to save token
+        console.log(
+          '[JWT] First login detected. Returning user object as JWT.'
+        );
         return user as unknown as JWT;
       }
 
       if (trigger === 'update' && session) {
+        console.log(
+          '[JWT] Session update trigger detected. Merging session data into token.'
+        );
         token = assign(token, session);
       }
 
@@ -127,26 +144,35 @@ export const { handlers, auth } = NextAuth({
 
       if (minutesUntilExpiry >= 5) {
         // Subsequent logins, if the `accessToken` is still valid, return the JWT
+        console.log('[JWT] Token is still valid. Returning existing token.');
         return token;
       } else {
         // Subsequent logins, if the `access_token` has expired, try to refresh it
         if (!token.refreshToken) {
+          console.log(
+            '[JWT] Missing refresh token. Cannot refresh access token.'
+          );
           throw new Error('MissingRefreshAccessToken');
         }
 
         try {
+          console.log(
+            '[JWT] Token expired or near expiry. Attempting to refresh token.'
+          );
           const session = await refreshToken({
             email: token.email as string,
             refreshToken: token.refreshToken
           });
 
           const newToken = sessionToToken(session!);
+          console.log('[JWT] Token refreshed successfully.');
 
           return {
             ...token,
             ...newToken
           };
-        } catch (error) {
+        } catch (error: any) {
+          console.log(`[JWT] Error refreshing token: ${error.message}`);
           // The error property can be used client-side to handle the refresh token error
           return { ...token, error: 'RefreshAccessTokenError' as const };
         }

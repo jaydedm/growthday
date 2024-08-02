@@ -1,5 +1,6 @@
 import { authStore } from '@/stores/auth-store';
 import dayjs from 'dayjs';
+import jsCookie from 'js-cookie';
 import { Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
 import { ReactNode, useEffect, useRef } from 'react';
@@ -9,6 +10,16 @@ function AuthProviderListener() {
   const { status, data: session, update } = useSession();
 
   const expiry = session?.expires;
+  const error = session?.error;
+
+  useEffect(() => {
+    if (error === 'RefreshAccessTokenError') {
+      jsCookie.set('redirect-url', window.location.pathname, {
+        path: '/'
+      });
+      void authStore.set.signOut();
+    }
+  }, [error]);
 
   useEffect(() => {
     if (expiry && !requestInFlight.current) {
