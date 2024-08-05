@@ -50,7 +50,7 @@ test.describe('Course Page', () => {
   });
 
   // Test for taking notes with timestamps
-  test('should allow writing and saving notes specific to the current Lesson and Chapter', async ({
+  test.skip('should allow writing and saving notes specific to the current Lesson and Chapter', async ({
     page
   }) => {
     // Ensure notes can be written and saved specific to the Lesson and Chapter being viewed

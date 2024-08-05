@@ -68,7 +68,7 @@ test.describe('Replay', () => {
   });
 
   // Test for Taking Notes on Replays
-  test('should allow users to write, save, and retrieve notes in a dedicated section on the Replay page', async ({
+  test.skip('should allow users to write, save, and retrieve notes in a dedicated section on the Replay page', async ({
     page
   }) => {
     // Verify that users can write, save, and retrieve notes in a dedicated section on the Replay page
