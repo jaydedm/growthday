@@ -12,7 +12,6 @@ export function useCreateNote() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
-  const listAllQueryKey = ['ListAllNotes'];
 
   return useMutation({
     mutationFn: async (
@@ -40,8 +39,9 @@ export function useCreateNote() {
         id: input.id || v4(),
         entityPosition: input.entityPosition || 1
       };
+      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: input.entityId }];
       const previousListAllData = queryClient.getQueriesData<NoteItem[]>({
-        queryKey: listAllQueryKey
+        queryKey: listAllByEntityIdQueryKey
       });
       previousListAllData.forEach(([queryKey, previousNoteData]) => {
         if (previousNoteData) {
@@ -70,8 +70,9 @@ export function useCreateNote() {
       });
     },
     onSettled: (data, error, variables, context) => {
+      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: variables.input.entityId }];
       queryClient.invalidateQueries({
-        queryKey: listAllQueryKey
+        queryKey: listAllByEntityIdQueryKey
       });
     }
   });
