@@ -3,3 +3,4 @@
 .github/CODEOWNERS @GrowthDay/devops-team @GrowthDay/team-elrond
 pipeline-infrastructure/ @GrowthDay/devops-team
 cdn/ @GrowthDay/devops-team
+apps/nimbus @ngmeyer
