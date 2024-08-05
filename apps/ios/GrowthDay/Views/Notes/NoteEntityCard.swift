@@ -109,8 +109,8 @@ struct NoteEntityCard: View {
             let course = Course(from: entity)
             await course.action(context: context)
         case .dailyfire:
-            let dailyfire = DailyFire(from: entity, isExternal: true)
-            dailyfire.action(context: context)
+            // do nothing in case of daily fire
+            return
         case .featuredVideo:
             let featuredvideo = FeaturedVideo(from: entity)
             await featuredvideo.action(context: context)
