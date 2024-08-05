@@ -12,6 +12,9 @@ struct GrowthDayApp: App {
         Task {
             RevenueCatService.configure()
         }
+        Task {
+            Analytics.configure()
+        }
     
         try? AmplifyConfiguration.configure()
         authSession = AuthSessionModel()

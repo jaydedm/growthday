@@ -37,8 +37,6 @@ struct AmplifyConfiguration {
 
             // Configure Amplify with the custom configuration
             try Amplify.configure(with: customAmplifyOutputs)
-
-            Analytics.configure()
         } else {
             print("Failed to load or parse the amplify_outputs.json")
         }
