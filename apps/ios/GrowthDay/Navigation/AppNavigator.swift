@@ -12,8 +12,12 @@ struct AppNavigator: View {
             UnauthenticatedStack()
         case .signedIn:
             AuthenticatedStack().onAppear {
-                if let userId = authSession.user?.userId {
-                    Analytics.identify(userId: userId)
+                Task {
+                    try await RevenueCatService.handleUserChange(authSession: authSession)
+                    
+                    if let userId = authSession.user?.userId {
+                        Analytics.identify(userId: userId)
+                    }
                 }
             }
         }

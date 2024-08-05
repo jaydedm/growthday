@@ -36,8 +36,54 @@ import AWSCognitoAuthPlugin
             self.user = user
         }
     }
+    
+    func fetchUUID() async -> String? {
+        do {
+            // Fetch user attributes
+            let attributesResult = try await fetchAttributes()
+            
+            // Extract the uuid attribute
+            if let uuidAttribute = attributesResult.first(where: { $0.key == .custom("uuid") }) {
+                return uuidAttribute.value
+            }
+        } catch {
+            print("Error fetching attributes: \(error)")
+        }
+        
+        return nil
+    }
 
-
+    func fetchAttributes() async throws -> [AuthUserAttribute] {
+        do {
+            return try await Amplify.Auth.fetchUserAttributes()
+        } catch let error as AuthError {
+            print("Fetching user attributes failed with AuthError: \(error)")
+            throw error
+        } catch {
+            print("Fetching user attributes failed with unexpected error: \(error)")
+            throw error
+        }
+    }
+    
+    func updateAttribute(attributeName: AuthUserAttributeKey, value: String) async {
+        do {
+            let updateResult = try await Amplify.Auth.update(
+                userAttribute: AuthUserAttribute(attributeName, value: value)
+            )
+            
+            switch updateResult.nextStep {
+            case .confirmAttributeWithCode(let deliveryDetails, let info):
+                print("Confirm the attribute with details sent to - \(deliveryDetails) \(String(describing: info))")
+            case .done:
+                print("Update completed")
+            }
+        } catch let error as AuthError {
+            print("Update attribute failed with error \(error)")
+        } catch {
+            print("Unexpected error: \(error)")
+        }
+    }
+    
     func socialSignIn(authProvider: AuthProvider, presentationAnchor: AuthUIPresentationAnchor? = nil) async throws -> () {
         let signInResult = try await Amplify.Auth.signInWithWebUI(for: authProvider, presentationAnchor: presentationAnchor, options: .preferPrivateSession())
         if signInResult.isSignedIn {
@@ -65,6 +111,10 @@ import AWSCognitoAuthPlugin
         )
 
         if (signUpResult.isSignUpComplete) {
+            // Set the User's uuid to the Cognito generated UUID, since this is a new user in 3.0
+            if let uuid = signUpResult.userID {
+                await updateAttribute(attributeName: .custom("uuid"), value: uuid)
+            }
             try await signIn(email: email, password: password)
         }
     }
