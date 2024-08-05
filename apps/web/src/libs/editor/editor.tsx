@@ -133,7 +133,7 @@ export function InitializeEditor({
         }
       }
     },
-    [maxLength, onValidateRef, isValidState]
+    [maxLength, onValidateRef, isValidState, props.content]
   );
 
   useEffect(() => {
