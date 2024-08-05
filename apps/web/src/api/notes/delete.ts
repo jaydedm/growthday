@@ -4,8 +4,11 @@ import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { NoteItem } from './types';
-import { getListAllNotesByOwnerQueryVariables } from './list';
-import { searchNotesQueryKey } from './search';
+import {
+  listNotesByEntityIdQueryKey,
+  listNotesByOwnerQueryKey,
+  searchNotesQueryKey
+} from './query-options';
 import { NotesInfiniteData } from './types';
 
 type CustomDeleteNoteMutationVariables = {
@@ -14,7 +17,7 @@ type CustomDeleteNoteMutationVariables = {
 }
 
 /**
- * Delete a note.  Updates the cache for both fetching by entity id and fetch all.
+ * A hook that returns a react query useMutation hook for deleting a Note.
  */
 export function useDeleteNote() {
   const queryClient = useQueryClient();
@@ -30,20 +33,19 @@ export function useDeleteNote() {
       return response.data;
     },
     onMutate: async ({ id, entityId }) => {
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId }];
-      const listAllByOwnerQueryVariables = getListAllNotesByOwnerQueryVariables();
-      const listAllByOwnerQueryKey = ['ListAllNotesByOwner', listAllByOwnerQueryVariables];
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(entityId);
+      const listAllByOwnerQueryKey = listNotesByOwnerQueryKey();
       const searchQueryKey = searchNotesQueryKey();
 
       // Cancel any outgoing refetches
       // (so they don't overwrite our optimistic update)
-      await queryClient.cancelQueries({ queryKey: listAllByEntityIdQueryKey });
+      await queryClient.cancelQueries({ queryKey: listByEntityIdQueryKey });
       await queryClient.cancelQueries({ queryKey: listAllByOwnerQueryKey });
       await queryClient.cancelQueries({ queryKey: searchQueryKey });
 
       // Snapshot the previous notes by entity id values
       const previousNotesByEntityIdData = queryClient.getQueriesData<NoteItem[]>({
-        queryKey: listAllByEntityIdQueryKey
+        queryKey: listByEntityIdQueryKey
       });
 
       // Optimistically update to the new value
@@ -121,12 +123,11 @@ export function useDeleteNote() {
     },
     // Always refetch after error or success:
     onSettled: (data, error, variables) => {
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: variables.entityId }];
-      const listAllByOwnerQueryVariables = getListAllNotesByOwnerQueryVariables();
-      const listAllByOwnerQueryKey = ['ListAllNotesByOwner', listAllByOwnerQueryVariables];
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.entityId);
+      const listAllByOwnerQueryKey = listNotesByOwnerQueryKey();
       const searchQueryKey = searchNotesQueryKey();
 
-      queryClient.invalidateQueries({ queryKey: listAllByEntityIdQueryKey });
+      queryClient.invalidateQueries({ queryKey: listByEntityIdQueryKey });
       queryClient.invalidateQueries({ queryKey: listAllByOwnerQueryKey });
       queryClient.invalidateQueries({ queryKey: searchQueryKey });
     }

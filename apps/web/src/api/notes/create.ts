@@ -1,13 +1,22 @@
 'use client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLingui } from '@lingui/react';
+import set from 'lodash-es/set';
 import { v4 } from 'uuid';
 import { produce } from 'immer';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { CreateNoteMutationVariables, CreateNoteInput } from '@/__generated__/API';
 import { NoteItem } from './types';
 import { snackbarStore } from '@/stores/snackbar-store';
+import {
+  listNotesByEntityIdQueryKey,
+  searchNotesQueryKey,
+} from './query-options';
+import { NotesInfiniteData } from './types';
 
+/**
+ * A hook that returns a react query useMutation hook for creating a new Note.
+ */
 export function useCreateNote() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
@@ -39,11 +48,13 @@ export function useCreateNote() {
         id: input.id || v4(),
         entityPosition: input.entityPosition || 1
       };
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: input.entityId }];
-      const previousListAllData = queryClient.getQueriesData<NoteItem[]>({
-        queryKey: listAllByEntityIdQueryKey
+
+      // update list all notes by entity id cache
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(input.entityId);
+      const previousListByEntityIdData = queryClient.getQueriesData<NoteItem[]>({
+        queryKey: listByEntityIdQueryKey
       });
-      previousListAllData.forEach(([queryKey, previousNoteData]) => {
+      previousListByEntityIdData.forEach(([queryKey, previousNoteData]) => {
         if (previousNoteData) {
           queryClient.setQueryData(queryKey, () => {
             return produce(previousNoteData ?? {}, (draft) => {
@@ -52,7 +63,28 @@ export function useCreateNote() {
           });
         }
       });
-      return { previousListAllData }
+
+      // update search notes cache
+      const searchQueryKey = searchNotesQueryKey();
+      const previousSearchData = queryClient.getQueriesData<NotesInfiniteData>({ queryKey: searchQueryKey });
+      previousSearchData.forEach(([queryKey, previousNotesData]) => {
+        if (previousNotesData) {
+          queryClient.setQueryData<NotesInfiniteData>(queryKey, () => {
+            return produce(
+              (previousNotesData ?? {}) as NotesInfiniteData,
+              (draft) => {
+                const existingNotes = draft?.pages?.[0]?.notes ?? [];
+                set(draft, 'pages.0.notes', existingNotes);
+                draft.pages[0].notes = [newNote as any, ...existingNotes];
+              }
+            );
+          });
+        }
+      });
+      return {
+        previousListByEntityIdData,
+        previousSearchData
+      }
     },
     onError: (error, variables, context) => {
       console.error('Error creating note: ', error, variables);
@@ -63,16 +95,21 @@ export function useCreateNote() {
           message: 'Error creating note. Please try again later!'
         })
       );
-      context?.previousListAllData.forEach(([queryKey, noteData]) => {
+      context?.previousListByEntityIdData.forEach(([queryKey, noteData]) => {
+        if (noteData) {
+          queryClient.setQueryData(queryKey, noteData);
+        }
+      });
+      context?.previousSearchData.forEach(([queryKey, noteData]) => {
         if (noteData) {
           queryClient.setQueryData(queryKey, noteData);
         }
       });
     },
     onSettled: (data, error, variables, context) => {
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: variables.input.entityId }];
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.input.entityId);
       queryClient.invalidateQueries({
-        queryKey: listAllByEntityIdQueryKey
+        queryKey: listByEntityIdQueryKey
       });
     }
   });

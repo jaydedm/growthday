@@ -9,11 +9,17 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { UpdateNoteInput, UpdateNoteMutationVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { NoteItem } from './types';
-import { getListAllNotesByOwnerQueryVariables } from './list';
-import { searchNotesQueryKey } from './search';
 import { NotesInfiniteData } from './types';
+import {
+  listNotesByEntityIdQueryKey,
+  listNotesByOwnerQueryKey,
+  searchNotesQueryKey,
+  noteContentQueryKey
+} from './query-options';
 
-// update note, with single variable query key update
+/**
+ * A hook that returns a react query useMutation hook for updating a Note.
+ */
 export function useUpdateNote() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
@@ -27,39 +33,47 @@ export function useUpdateNote() {
       }
       return response.data;
     },
-    onMutate: (variables: UpdateNoteMutationVariables) => {
+    onMutate: async (variables: UpdateNoteMutationVariables) => {
       const { input } = variables;
       const updatedNote: UpdateNoteInput = {
         ...input,
         entityPosition: input.entityPosition || 1
       };
+      
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.input.entityId!);
+      const listByOwnerQueryKey = listNotesByOwnerQueryKey();
+      const searchQueryKey = searchNotesQueryKey();
+      const contentQueryKey = noteContentQueryKey(updatedNote.id);
+
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey: listByEntityIdQueryKey });
+      await queryClient.cancelQueries({ queryKey: listByOwnerQueryKey });
+      await queryClient.cancelQueries({ queryKey: searchQueryKey });
+      await queryClient.cancelQueries({ queryKey: contentQueryKey });
+
       // update list all notes by entity id cache
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: input.entityId }];
-      const previousNotes = queryClient.getQueriesData({ queryKey: listAllByEntityIdQueryKey });
+      const previousNotes = queryClient.getQueriesData({ queryKey: listByEntityIdQueryKey });
       previousNotes.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
           queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => note.id === updatedNote.id ? updatedNote : note ));
         }
       });
       // update list all notes by owner cache
-      const listAllByOwnerQueryVariables = getListAllNotesByOwnerQueryVariables();
-      const listAllByOwnerQueryKey = ['ListAllNotesByOwner', listAllByOwnerQueryVariables];
-      const previousAllNotes = queryClient.getQueriesData({ queryKey: listAllByOwnerQueryKey });
+      const previousAllNotes = queryClient.getQueriesData({ queryKey: listByOwnerQueryKey });
       previousAllNotes.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
           queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => note.id === updatedNote.id ? updatedNote : note ));
         }
       });
       // update note content cache
-      const noteContentQueryKey = ['GetNoteContent', { id: updatedNote.id }];
-      const previousNoteContentData = queryClient.getQueriesData<string>({ queryKey: noteContentQueryKey });
+      const previousNoteContentData = queryClient.getQueriesData<string>({ queryKey: contentQueryKey });
       previousNoteContentData.forEach(([queryKey, previousNoteContent]) => {
         if (previousNoteContent) {
           queryClient.setQueryData(queryKey, updatedNote.content);
         }
       });
       // update the search notes cache
-      const searchQueryKey = searchNotesQueryKey();
       const previousSearchData = queryClient.getQueriesData({ queryKey: searchQueryKey });
       previousSearchData.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
@@ -117,23 +131,5 @@ export function useUpdateNote() {
         }
       });
     },
-    onSettled: (data, error, variables) => {
-      // reconcile note entries in media notes
-      const listAllByEntityIdQueryKey = ['ListAllNotesByEntityId', { entityId: variables.input.entityId }];
-      queryClient.invalidateQueries({ queryKey: listAllByEntityIdQueryKey });
-      
-      // reconcile note list
-      const listAllByOwnerQueryVariables = getListAllNotesByOwnerQueryVariables();
-      const listAllByOwnerQueryKey = ['ListAllNotesByOwner', listAllByOwnerQueryVariables];
-      queryClient.invalidateQueries({ queryKey: listAllByOwnerQueryKey });
-
-      // reconcile note content
-      const noteContentQueryKey = ['GetNoteContent', { id: variables.input.id }];
-      queryClient.invalidateQueries({ queryKey: noteContentQueryKey });
-
-      // reconcole note search
-      const searchQueryKey = searchNotesQueryKey();
-      queryClient.invalidateQueries({ queryKey: searchQueryKey });
-    }
   });
 }

@@ -2,14 +2,16 @@
 
 import { useQuery } from '@tanstack/react-query';
 import {
-  EntityType,
   ListNotesByEntityIdQueryVariables,
   ListNotesByOwnerQueryVariables
 } from '@/__generated__/API';
 import { NoteItem } from './types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { noteStore } from '@/stores/note-store';
-import { authStore } from '@/stores/auth-store';
+import { notesSelectionSet } from './query-options';
+import {
+  listNotesByEntityIdQueryKey,
+  listNotesByOwnerQueryKey
+} from './query-options';
 
 /**
  * Fetch all notes by entity id, using paginated queries.
@@ -17,10 +19,11 @@ import { authStore } from '@/stores/auth-store';
 export function useListAllNotesByEntityId(
   variables: ListNotesByEntityIdQueryVariables
 ) {
-  const queryKey = ['ListAllNotesByEntityId', { entityId: variables.entityId }];
+  const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.entityId);
   const graphqlClient = useGraphqlClient();
+
   return useQuery({
-    queryKey,
+    queryKey: listByEntityIdQueryKey,
     queryFn: async () => {
       const firstResponse = await graphqlClient.models.Note.listNotesByEntityId(variables as any);
       if (firstResponse.errors?.length) {
@@ -50,11 +53,11 @@ export function useListAllNotesByEntityId(
 export function useListAllNotesByOwner(
   variables: ListNotesByOwnerQueryVariables
 ) {
-  const queryKey = ['ListAllNotesByOwner', variables];
+  const listByOwnerQueryKey = listNotesByOwnerQueryKey(variables);
   const graphqlClient = useGraphqlClient();
 
   return useQuery({
-    queryKey,
+    queryKey: listByOwnerQueryKey,
     queryFn: async () => {
       const firstResponse = await graphqlClient.models.Note.listNotesByOwner(variables as any, {
         selectionSet: notesSelectionSet,
@@ -82,36 +85,3 @@ export function useListAllNotesByOwner(
     }
   });
 }
-
-/**
- * Creates the correct query variables from state for listing all notes by owner.
- */
-export function getListAllNotesByOwnerQueryVariables() {
-  const filter = noteStore.get.filter();
-  const pinned = noteStore.get.pinned();
-  let variables: ListNotesByOwnerQueryVariables = {
-    owner: authStore.get.userId()!,
-    filter: {}
-  };
-  
-  if (filter) {
-    variables.filter!.entityType = { eq: filter as EntityType };
-  }
-  if (pinned) {
-    variables.filter!.pinned = { eq: pinned };
-  }
-  return variables;
-};
-
-
-/**
- * Selection set for notes.
- */
-export const notesSelectionSet = [
-  'id',
-  'entityId',
-  'entityType',
-  'pinned',
-  'createdAt',
-  'owner'
-] as const;

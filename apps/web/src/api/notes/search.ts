@@ -1,26 +1,25 @@
 'use client';
 
 import compact from 'lodash-es/compact';
-import { QueryKey } from '@tanstack/react-query';
-import { EntityType } from '@/__generated__/API';
-
 import { authStore } from '@/stores/auth-store';
-import { searchStore } from '@/stores/search-store';
 import { noteStore } from '@/stores/note-store';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useInfiniteQuery } from '@tanstack/react-query';
-
+import { searchNotesQueryKey, searchNotesQueryVariables } from './query-options';
 
 export function useSearchNotesQueryKey() {
   const queryKey = searchNotesQueryKey();
   return queryKey;
 }
 
+/**
+ * A hook that returns a react query useInfiniteQuery hook for searching notes using opensearch.
+ */
 export function useSearchNotes() {
   const entityType = noteStore.use.filter();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const queryKey = useSearchNotesQueryKey();
-  const searchQueryVariables = searchNotesVariables();
+  const searchQueryVariables = searchNotesQueryVariables();
 
   const graphqlClient = useGraphqlClient();
 
@@ -52,20 +51,4 @@ export function useSearchNotes() {
         : undefined,
     enabled: isSignedIn
   });
-}
-
-export function searchNotesVariables() {
-  const query = searchStore.get.query();
-  const filter = noteStore.get.filter();
-  return {
-    size: 10,
-    sortFields: ['createdAt'],
-    sortDirections: ['DESC'],
-    ...(query ? { query } : {}),
-    ...(filter ? { entityType: filter } : {})
-  };
-}
-
-export function searchNotesQueryKey() {
-  return ['SearchNotes', searchNotesVariables()] as QueryKey;
 }
