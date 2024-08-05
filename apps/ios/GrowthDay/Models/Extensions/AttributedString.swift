@@ -36,7 +36,7 @@ extension AttributedString {
             let mutableAttributedString = NSMutableAttributedString(attributedString: nsAttributedString)
             
             mutableAttributedString.enumerateAttributes(in: NSRange(location: 0, length: mutableAttributedString.length), options: []) { attributes, range, _ in
-                if attributes[.link] != nil, foregroundStyle == nil {
+                if attributes[.link] != nil {
                     mutableAttributedString.addAttribute(.foregroundColor, value: UIColor.link, range: range)
                 } else {
                     mutableAttributedString.addAttribute(.foregroundColor, value: foregroundStyle, range: range)

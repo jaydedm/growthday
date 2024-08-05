@@ -15,30 +15,27 @@ struct JournalDetail: View {
     }
     
     var body: some View {
-        NavigationStack {
-            ScrollView(showsIndicators: false) {
-                NavigationLink {
-                    JournalUpdate(journal: $journal, viewModel: viewModel)
-                } label: {
-                    VStack(alignment: .leading, spacing: 10) {
-                        JournalTypeChip(journalType: journal.journalType)
-                        JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [])
-                        Spacer(minLength: 20)
-                        JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
-                        Spacer()
-                    }
-                    .frame(maxWidth:.infinity,alignment:.topLeading)
-                }
-                .buttonStyle(PlainButtonStyle())
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 10) {
+                JournalTypeChip(journalType: journal.journalType)
+                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true)
+                Spacer(minLength: 20)
+                JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
+                Spacer()
             }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding()
+            .background(Color(UIColor.systemBackground))
+            .cornerRadius(8)
+            .padding(.vertical, 4)
+            
         }
         .actionSheet(isPresented: $isActionSheetPresented, content: actionSheetContent)
-        .padding()
-        .background(Color(UIColor.systemBackground))
-        .cornerRadius(8)
-        .padding(.vertical, 4)
         .toolbar {
             Toolbars.journalDetailToolbar(journal.formattedDate, isActionSheetPresented: $isActionSheetPresented, dismiss: dismiss)
+        }
+        .navigationDestination(isPresented: $isActive) {
+            JournalUpdate(journal: $journal, viewModel: viewModel)
         }
     }
     
