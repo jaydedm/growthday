@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getI18nServer } from '@/i18n/server';
-import dynamic from 'next/dynamic';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { PageLayout } from '@/components/layouts/page-layout';
@@ -42,15 +41,11 @@ export async function generateMetadata({
   };
 }
 
-const NoteList = dynamic(() => import('./components/note-list'), {
-  ssr: false
-});
-
 export default async function NotesPage() {
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
-        <NoteList />
+        <>Under Construction</>
       </PageLayout>
     </HydrationBoundary>
   );

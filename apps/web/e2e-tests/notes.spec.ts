@@ -16,7 +16,7 @@ const assertNoteExists = async (page: Page, message: string) => {
 };
 
 test.describe('Notes', () => {
-  test('has correct page elements', async ({ page }) => {
+  test.skip('has correct page elements', async ({ page }) => {
     await test.step('should have title', async () => {
       await page.goto('/notes');
       await page.waitForURL('/notes');
@@ -144,7 +144,7 @@ test.describe('Notes', () => {
     });
   });
 
-  test('should create a course note', async ({ page }) => {
+  test.skip('should create a course note', async ({ page }) => {
     const courseNoteMessage = 'This is a course note.';
 
     await test.step('should create a course note', async () => {
@@ -178,7 +178,7 @@ test.describe('Notes', () => {
     });
   });
 
-  test('should create a replay note', async ({ page }) => {
+  test.skip('should create a replay note', async ({ page }) => {
     const replayNoteMessage = 'This is a replay note.';
 
     await test.step('should create a replay note', async () => {
@@ -208,7 +208,7 @@ test.describe('Notes', () => {
     });
   });
 
-  test('should create a daily fire note', async ({ page }) => {
+  test.skip('should create a daily fire note', async ({ page }) => {
     const dailyFireNoteMessage = 'This is a daily fire note.';
 
     await test.step('should create a daily fire note', async () => {
@@ -234,7 +234,7 @@ test.describe('Notes', () => {
     });
   });
 
-  test('should create a featured video note', async ({ page }) => {
+  test.skip('should create a featured video note', async ({ page }) => {
     const featuredVideoNoteMessage = 'This is a featured video note.';
 
     await test.step('should create a featured video note', async () => {
