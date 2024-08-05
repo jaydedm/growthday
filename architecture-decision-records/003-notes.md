@@ -282,3 +282,31 @@ sequenceDiagram
     UI-->>Striver: Display Actual Update
 
 ```
+
+### OpenSearch Latency Fix Suggestions
+---------------------------------------------------------------------------------------------------------------------------
+| Suggestion | Meets Feature Intent | Fixes New Note | Fixes Update Note | Alpha Release Timeline | Complexity (Relative) |
+|------------|----------------------|----------------|-------------------|------------------------|-----------------------|
+| use list rather than search | &cross; | &check; | &check; | &check; | Low |
+| split list from search | ? | &check; | &check; | &check; | Low |
+| recent added cache | &check; | &check; | &check; | &check; | High |
+| different UX | &check; | &check; | &check; | &cross; | High |
+| token | &check; | Lazy | Lazy | &check; | Medium |
+
+&cross; Use list rather than search.  
+Replace the search functionality with list.  Seems to fail feature intent.  
+
+&check; Split list from search.  
+When notes is initially loaded, it is with a list query, meaning fix may be applied from optimistic UI on create, update.  
+When the Striver interacts with the search bar, the query then shifts over to search, search results are displayed.  
+In addition, feedback could be displayed to the Striver on create, update, 'Changes may take a moment to appear in search results'.
+
+&check; Recently added cache.
+When a note is created or updated, the change is stored in a recent additions cache, which is compared with search results and used to updated search results to match expectations.  Concerns were expressed the need for complexity surrounding keeping state or cache of difference between UI and OpenSearch.
+
+&cross; Different UX  
+The OpenSearch latency was not visible as part of the initial design and UX considerations.  The idea that design could take another look at the intent, alongside the affordances of search, and create another UX that is more in alignment with the latency may better serve the Striver in the long term, but in the short term doesn't match the current release plan or schedule.
+
+&check; Refresh Token  
+The idea behind this strategy calls to question whether the immediate update is necessary, instead going in the direction of lazy updates. When a Striver creates or updates a record that would trigger the latency issue, a refresh timestamp in local or session storage is created, representing when another query should be called to reconcile the newly indexed data.
+
