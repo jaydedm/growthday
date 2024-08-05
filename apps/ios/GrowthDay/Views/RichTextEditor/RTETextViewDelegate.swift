@@ -5,11 +5,7 @@ extension RichTextEditorController: UITextViewDelegate {
     func textViewDidChange(_ textView: UITextView) {
         updateFormatBar()
         let updatedContent = editorView.getHTML()
-        let size = textView.sizeThatFits(CGSize(width: textView.frame.width, height: .infinity))
-
-        delegate?.editorContentDidChange(updatedContent, size.height)
-        delegate?.editorContentHeightDidChange(size.height)
-
+        delegate?.editorContentDidChange(updatedContent)
     }
 
     func textViewShouldBeginEditing(_ textView: UITextView) -> Bool {

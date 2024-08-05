@@ -40,7 +40,6 @@ struct JournalUpdate: View {
                 ZStack(alignment: .leading) {
                     JournalInput(
                         questions: journal.questions,
-                        autoFocus: true,
                         responses: $editedResponses,
                         currentQuestionIndex: $currentQuestionIndex ,
                         saveToLocalStorage: {}

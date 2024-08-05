@@ -46,7 +46,6 @@ struct JournalCreate: View {
 
                     JournalInput(
                         questions: model.questions,
-                        autoFocus: true,
                         responses: $model.responses,
                         currentQuestionIndex: $model.currentQuestionIndex ,
                         saveToLocalStorage: saveToLocalStorage

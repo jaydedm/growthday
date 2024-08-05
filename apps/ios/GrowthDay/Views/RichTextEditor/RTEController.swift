@@ -7,6 +7,7 @@ class RichTextEditorController: UIViewController {
     weak var delegate: RichTextEditorControllerDelegate?
     var initialContent: String = ""
     var isFocused: Binding<Bool>?
+    var autoFocus: Bool?
 
     fileprivate(set) lazy var formatBar: Aztec.FormatBar = self.createToolbar()
 
@@ -36,10 +37,10 @@ class RichTextEditorController: UIViewController {
         editorView.setHTML(initialContent)
         richTextView.delegate = self
         richTextView.showsVerticalScrollIndicator = false
-        updateContentHeight()
-        if (isFocused?.wrappedValue == true) {
+        if autoFocus == true {
             let endPosition = richTextView.endOfDocument
             richTextView.selectedTextRange = richTextView.textRange(from: endPosition, to: endPosition)
+            richTextView.becomeFirstResponder()
         }
         // Add observer for paste event
         NotificationCenter.default.addObserver(self, selector: #selector(handlePasteNotification), name: UIPasteboard.changedNotification, object: nil)
@@ -52,10 +53,6 @@ class RichTextEditorController: UIViewController {
     private func setupEditorView() {
         view.addSubview(editorView)
         editorView.translatesAutoresizingMaskIntoConstraints = false
-//        editorView.pasteConfiguration = UIPasteConfiguration
-//        pasteWithoutFormatting
-        
-        
         NSLayoutConstraint.activate([
             editorView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             editorView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -94,23 +91,13 @@ class RichTextEditorController: UIViewController {
         textView.linkTextAttributes = [.foregroundColor: UIColor.link, .underlineStyle: NSUnderlineStyle.single.rawValue]
     }
 
-    func updateContentHeight() {
-        let size = richTextView.sizeThatFits(CGSize(width: richTextView.frame.width, height: .infinity))
-        delegate?.editorContentHeightDidChange(size.height)
-    }
-
     // New method to handle paste event
     @objc func handlePasteNotification() {
         let updatedContent = editorView.getHTML()
-        let size = richTextView.sizeThatFits(CGSize(width: richTextView.frame.width, height: .infinity))
-
-        delegate?.editorContentDidChange(updatedContent, size.height)
-        delegate?.editorContentHeightDidChange(size.height)
+        delegate?.editorContentDidChange(updatedContent)
     }
 }
 
 protocol RichTextEditorControllerDelegate: AnyObject {
-    func editorContentDidChange(_ content: String, _ contentHeight: Double)
-    func editorContentHeightDidChange(_ contentHeight: Double)
+    func editorContentDidChange(_ content: String)
 }
-
