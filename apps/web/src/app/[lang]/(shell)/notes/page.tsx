@@ -3,6 +3,7 @@ import { getI18nServer } from '@/i18n/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { PageLayout } from '@/components/layouts/page-layout';
+import NoteList from './components/note-list';
 
 const { APP_URL } = process.env;
 
@@ -45,7 +46,7 @@ export default async function NotesPage() {
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
-        <>Under Construction</>
+        <NoteList />
       </PageLayout>
     </HydrationBoundary>
   );
