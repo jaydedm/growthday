@@ -3,32 +3,34 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    /// Query extension to fetch the entity note.
-    static func getNote(entityId: String) -> GraphQLRequest<Items<Note>> {
+    /// Query extension to fetch the entity note with entity position.
+    static func getNote(entityId: String, entityPosition: Int) -> GraphQLRequest<Items<Note>> {
         let operationName = "listNoteByEntityIdAndEntityPosition"
         var document: String {
-          """
-              query GetNote($entityId: ID!) {
-                listNoteByEntityIdAndEntityPosition(entityId: $entityId) {
-                  items {
-                    id
-                    content
-                    entityId
-                    entityType
-                    entityPosition
-                    pinned
-                  }
+            """
+            query GetNote($entityId: ID!, $entityPosition: Int!) {
+                listNoteByEntityIdAndEntityPosition(entityId: $entityId, entityPosition: {eq: $entityPosition}) {
+                    items {
+                        id
+                        content
+                        entityId
+                        entityType
+                        entityPosition
+                        pinned
+                    }
                 }
               }
           """
         }
         return GraphQLRequest<Items<Note>>(
             document: document,
-            variables: ["entityId": entityId],
+            variables: [
+                "entityId": entityId,
+                "entityPosition": entityPosition
+            ],
             responseType: Items<Note>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
-
         )
     }
 }

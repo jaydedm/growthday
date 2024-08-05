@@ -18,9 +18,7 @@ struct SearchNotesView: View {
     }
     
     var body: some View {
-        VStack {
-            Spacer(minLength: 8)
-            
+        VStack() {
             SearchBar()
                 .padding(.horizontal, 16)
             
@@ -46,7 +44,7 @@ struct SearchNotesView: View {
                         SkeletonCardView()
                         Divider().padding(.vertical,16)
                         SkeletonCardView()
-                    }.padding(.horizontal,16)
+                    }.padding(.horizontal,16).padding(.top,8)
                 } else if viewModel.notes.isEmpty {
                     VStack(alignment: .center) {
                         Spacer()

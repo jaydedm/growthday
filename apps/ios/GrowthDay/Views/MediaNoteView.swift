@@ -3,20 +3,19 @@ import SwiftUI
 struct MediaNoteView: View {
     @State private var noteViewModel: NoteModel
     @Environment(MediaPlayerViewState.self) private var viewState
-    @State private var isTakingNotes = false
     @State private var isFocused = false
     var onFocusChange: (Bool) -> Void
-    
+
     let entityId: String
     let entityType: EntityType
-    
+
     init(entityId: String, entityType: EntityType, onFocusChange: @escaping (Bool) -> Void) {
         _noteViewModel = State(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
         self.entityId = entityId
         self.entityType = entityType
         self.onFocusChange = onFocusChange
     }
-    
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             if(noteViewModel.isLoading){
@@ -29,11 +28,14 @@ struct MediaNoteView: View {
                 .padding(.top, 8)
                 .padding(.horizontal, 4)
 
-              
+
             }else{
                 RichTextEditorView(content: $noteViewModel.noteContent.text, isDisabled: noteViewModel.isLoading, isFocused: $isFocused)
                     .onChange(of: isFocused) { newValue in
                         onFocusChange(newValue)
+                        if newValue == false {
+                            noteViewModel.saveNote()
+                        }
                     }
                 if noteViewModel.noteContent.text.isEmpty {
                     Text("Start taking notes")
@@ -51,11 +53,16 @@ struct MediaNoteView: View {
         .padding(.horizontal, 4)
         .onAppear {
             noteViewModel.updateEntityId(entityId)
+            if noteViewModel.noteContent.text.isEmpty{
+                noteViewModel.fetchLatestNote()
+            }
         }
         .onChange(of: noteViewModel.entityId) { newEntityId in
             noteViewModel.updateEntityId(newEntityId)
-        }.onDisappear(){
+        }
+        .onDisappear {
             isFocused = false
+            noteViewModel.saveNote() // Ensure saving on exit
         }
     }
 }
