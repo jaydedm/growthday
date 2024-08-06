@@ -20,6 +20,7 @@ import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { visuallyHidden } from '@mui/utils';
+import { SearchInput } from '@/components/search-input';
 
 const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
   [`.${outlinedInputClasses.root}`]: {
@@ -67,24 +68,15 @@ export function JournalHistory() {
           <Trans id="journal.historyTitle">Activity</Trans>
         </Typography>
         <Stack alignItems="center">
-          <StyledTextField
-            type="search"
-            inputRef={inputRef}
+          <SearchInput
+            ref={inputRef}
             defaultValue={query}
             onKeyDown={handleKeyDown}
             onInput={handleInput}
-            size="small"
             placeholder={i18n.t({
               id: 'journal.searchPlaceholder',
               message: 'Search'
             })}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchOutlined />
-                </InputAdornment>
-              )
-            }}
           />
           <StyledTextField
             sx={{ minWidth: 120 }}

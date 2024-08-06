@@ -240,12 +240,12 @@ export function NoteHeader({ note }: NoteHeaderProps) {
           </Box>
           
           {entitiesLoading && (
-            <Skeleton variant="text" width={'200px'} />
+            <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
           )}
           {!entitiesLoading && (
             <Tooltip title={title} placement="top-start">
               <Link href={linkHref}>
-                <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+                <TruncatedTypography variant="body1" sx={{ mt: 1 }}>{title}</TruncatedTypography>
               </Link>
             </Tooltip>
           )}

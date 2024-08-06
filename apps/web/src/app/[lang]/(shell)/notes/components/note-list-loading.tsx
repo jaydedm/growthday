@@ -45,7 +45,7 @@ export function NoteListLoading() {
 
             </Box>
 
-            <Skeleton variant="text" width={'200px'} />
+            <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
 
           </Box>
         </Box>
@@ -91,7 +91,7 @@ export function NoteListLoading() {
 
             </Box>
 
-            <Skeleton variant="text" width={'200px'} />
+            <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
 
           </Box>
         </Box>

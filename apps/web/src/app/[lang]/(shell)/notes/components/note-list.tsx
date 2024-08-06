@@ -47,7 +47,7 @@ export default function NoteList() {
     owner: authStore.get.userId()!,
     filter: {}
   };
-  
+
   if (filter) {
     queryVariables.filter!.entityType = { eq: filter as EntityType };
   }
@@ -91,7 +91,8 @@ export default function NoteList() {
 
   return (
     <Box>
-      {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
+      <Box sx={{ display: { xs: 'block', md: 'none' } }}><NotePageHeaderMobile /></Box>
+      <Box sx={{ display: { xs: 'none', md: 'block' } }}><NotePageHeader /></Box>
       {isLoading && <NoteListLoading />}
       <Paper sx={{ mt: 2 }}>
         {!isLoading && query.length === 0 && notes.length === 0 && (

@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useRef, KeyboardEvent } from 'react';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -15,14 +15,34 @@ import { SearchOutlined } from '@mui/icons-material';
 import { searchStore } from '@/stores/search-store';
 import { noteStore } from '@/stores/note-store';
 import { EntityType } from '@/__generated__/API';
+import { StyledTextField } from '@/components/search-input';
 import { SearchInput } from '@/components/search-input';
 
 export function NotePageHeader() {
+  const searchRef = useRef<HTMLInputElement>(null);
   const query = searchStore.use.query();
   const filter = noteStore.use.filter();
   const pinned = noteStore.use.pinned();
   const selected = noteStore.use.selected();
   const { i18n } = useLingui();
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (selected) {
+      noteStore.set.selected(undefined);
+    }
+    const value = searchRef.current?.value ?? '';
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      searchStore.set.query(value);
+    }
+  };
+
+  const handleInput = () => {
+    const value = searchRef.current?.value ?? '';
+    if (!value) {
+      searchStore.set.query('');
+    }
+  };
 
   return (
     <>
@@ -38,24 +58,14 @@ export function NotePageHeader() {
         </Typography>
 
         <SearchInput
-          id="notes-search"
-          placeholder={i18n.t({ id: 'notes.search-label', message: 'Search Notes'})}
-          variant="outlined"
-          size="small"
-          value={query}
-          onChange={(e) => {
-            if (selected) {
-              noteStore.set.selected(undefined);
-            }
-            searchStore.set.query(e.target.value);
-          }}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchOutlined />
-              </InputAdornment>
-            )
-          }}
+          ref={searchRef}
+          defaultValue={query}
+          placeholder={i18n.t({
+            id: 'notes.search-label',
+            message: 'Search Notes'
+          })}
+          onKeyDown={handleKeyDown}
+          onInput={handleInput}
         />
 
       </Box>
