@@ -26,8 +26,6 @@ export const userSchema = {
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
 
       allow.group('content'),
       allow.owner()
@@ -46,8 +44,6 @@ export const userSchema = {
       index('userProfileId')
     ])
     .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
       allow.authenticated().to(['read']),
 
       allow.group('content'),
@@ -66,8 +62,6 @@ export const userSchema = {
         .authorization((allow) => [
           // This field must be readable by other roles
           // To allow for relationships. Otherwise the schema doesn't build
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
           allow.authenticated().to(['read']),
 
           allow.group('content'),
@@ -85,8 +79,6 @@ export const userSchema = {
     })
     .identifier(['owner'])
     .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
       allow.authenticated().to(['read']),
 
       allow.group('content'),

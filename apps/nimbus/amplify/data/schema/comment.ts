@@ -33,8 +33,6 @@ export const commentSchema = {
         .queryField('listCommentByType')
     ])
     .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
       allow.authenticated().to(['read']),
       allow.group('content'),
       allow.owner()
