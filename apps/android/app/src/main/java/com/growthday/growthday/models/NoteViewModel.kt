@@ -2,9 +2,11 @@ package com.growthday.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
+import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
 import com.growthday.growthday.services.api.GrowthDayAPI
@@ -89,7 +91,9 @@ class NoteViewModel : ViewModel() {
             .pinned(false)
             .entityType(entityType)
             .entityId(entityId)
-            .entityPosition(0)
+            .createdAt(
+                Temporal.DateTime(Instant.now().toString()))
+            .entityPosition(1)
             .build()
 
         val createdNote = GrowthDayAPI.mutate(ModelMutation.create(newNote))

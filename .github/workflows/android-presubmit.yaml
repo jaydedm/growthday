@@ -23,7 +23,7 @@ jobs:
             - './apps/android/**'
             - './.github/workflows/android-presubmit.yaml'
   android-build:
-    name: Android PR Build Check 
+    name: Android PR Build Check
     runs-on: ubuntu-latest
     if: ${{needs.changes.outputs.android == 'true'}}
     needs: [changes]
