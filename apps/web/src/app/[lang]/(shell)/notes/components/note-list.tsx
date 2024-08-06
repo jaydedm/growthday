@@ -1,5 +1,6 @@
 'use client';
 
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import Image from 'next/image';
 import { useEffect } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -91,6 +92,7 @@ export default function NoteList() {
 
   return (
     <Box>
+      <ReactQueryDevtools initialIsOpen={false} />
       {isMediumOrLargerScreen ? <NotePageHeader /> : <NotePageHeaderMobile />}
       {isLoading && <NoteListLoading />}
       <Paper sx={{ mt: 2 }}>

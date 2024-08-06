@@ -17,9 +17,10 @@ export function listNotesByEntityIdQueryKey(entityId: string) {
 /**
  * Returns the list notes by owner query variables.
  */
-export function listNotesByOwnerQueryVariables() {
-  const filter = noteStore.get.filter();
-  const pinned = noteStore.get.pinned();
+export function listNotesByOwnerQueryVariables(
+  filter: EntityType | undefined = noteStore.get.filter() || undefined,
+  pinned: boolean = noteStore.get.pinned()
+) {
   let variables: ListNotesByOwnerQueryVariables = {
     owner: authStore.get.userId()!,
     filter: {}
@@ -28,7 +29,7 @@ export function listNotesByOwnerQueryVariables() {
   if (filter) {
     variables.filter!.entityType = { eq: filter as EntityType };
   }
-  if (pinned) {
+  if (pinned === true) {
     variables.filter!.pinned = { eq: pinned };
   }
   return variables;
