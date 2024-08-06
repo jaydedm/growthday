@@ -1,26 +1,5 @@
 import { util } from '@aws-appsync/utils';
 
-/**
- * Converts a space-separated string query into a wildcard query suitable for
- * search engines that support wildcard operators. Each term in the input query
- * is appended with an asterisk (*) and all terms are joined with "OR".
- *
- * @param {string} query - The input search query as a space-separated string.
- * @returns {string} The converted wildcard query string.
- *
- * @example
- * // returns '(term1* OR term2* OR term3*)'
- * convertToWildcardQuery('term1 term2 term3');
- */
-function convertToWildcardQuery(query) {
-  const wildcardQuery = query
-    .split(' ')
-    .map((term) => `${term}*`)
-    .join(' OR ');
-
-  return `(${wildcardQuery})`;
-}
-
 function getSearchParams(ctx) {
   const { query, size, sortDirections, from, sortFields, entityType } =
     ctx.arguments || {};
@@ -40,7 +19,7 @@ function getSearchParams(ctx) {
         {
           query_string: {
             // reference: https://opensearch.org/docs/latest/query-dsl/full-text/query-string/#field-names
-            query: `content: ${convertToWildcardQuery(query)}`
+            query: `content: ${query}`
           }
         }
       ];
