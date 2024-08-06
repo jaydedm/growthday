@@ -2,6 +2,7 @@ package com.growthday.growthday.navigation
 
 import BackNavBar
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -9,15 +10,22 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.growthday.growthday.R
 import com.growthday.growthday.models.LifescoresViewModel
 import com.growthday.growthday.screens.LifeScoreScreen
 import com.growthday.growthday.screens.LifescoreAssessmentScreen
+import com.growthday.growthday.services.analytics.AnalyticsService
+import com.growthday.growthday.services.analytics.Click
+import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.views.ShareButton
 
 val LocalLifescoreNavController =
     compositionLocalOf<NavHostController> { error("No LifescoreNavController provided to Authenticated Stack") }
@@ -43,7 +51,7 @@ fun LifescoreStack() {
             val currentRoute = navBackStackEntry?.destination?.route
 
             if (currentRoute != "lifescores_landing") {
-               navController.popBackStack()
+                navController.popBackStack()
             } else {
                 authNavController.popBackStack()
             }
@@ -60,8 +68,23 @@ fun LifescoreStack() {
             topBar = {
                 BackNavBar(
                     isVisible = true,
-                    title = "Lifescores",
-                    onBackClick = onBackClick
+                    title = "Life Scores",
+                    onBackClick = onBackClick,
+                    actions = {
+                        ShareButton(url = stringResource(R.string.lifescores_share_url),
+                            title = stringResource(R.string.lifescores_share_title),
+                            color = MaterialTheme.colorScheme.primary,
+                            onClick = {
+                                AnalyticsService.track(
+                                    Click(
+                                        name = "Lifescores Share",
+                                        type = ElementType.BUTTON,
+                                        elementId = Identifiers.Screens.Lifescores.shareButton,
+                                    )
+                                )
+                            }
+                        )
+                    }
                 )
             },
         ) { paddingValues ->

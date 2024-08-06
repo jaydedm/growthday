@@ -62,7 +62,6 @@ class LifescoresViewModel() : ViewModel() {
     fun resetAssessmentState() {
         _assessmentScores.value = emptyMap()
         _currentAssessmentQuestionIndex.value = 0
-        _lifescoreType.value = LifescoreType.DAILY
     }
 
     fun getDailyLifescores(): Unit {

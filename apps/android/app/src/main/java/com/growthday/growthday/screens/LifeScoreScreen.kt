@@ -98,19 +98,6 @@ fun LifeScoreScreen() {
                     { lifescoreType -> viewModel.setLifescoreType(lifescoreType) },
                     Modifier.weight(1f)
                 )
-
-                ShareButton(url = stringResource(R.string.lifescores_share_url),
-                    title = stringResource(R.string.lifescores_share_title),
-                    color = MaterialTheme.colorScheme.primary,
-                    onClick = {
-                        AnalyticsService.track(
-                            Click(
-                                name = "Lifescores Share",
-                                type = ElementType.BUTTON,
-                                elementId = Identifiers.Screens.Lifescores.shareButton,
-                            )
-                        )
-                    })
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
@@ -217,8 +204,8 @@ fun LifescoreCard() {
             ) {
                 Text(text = "${averagePercent}%")
                 CircularProgressIndicator(
-                    progress = { 0.9F },
-                    modifier = Modifier.size(progressSize),
+                    progress = {averagePercent.toFloat() / 100},
+                    modifier = Modifier.size(100.dp),
                     trackColor = MaterialTheme.colorScheme.secondaryContainer
                 )
             }
