@@ -39,7 +39,7 @@ fun NoteCard(note: Note) {
             .padding(horizontal = 16.dp)
             .padding(top = 16.dp)
     ) {
-        NoteEntityCard(note = note, showPin = true, showChevron = false)
+        NoteEntityCard(note = note, showPin = true, showChevron = false, isClickable = false)
 
         MarkdownText(
             markdown = note.content,

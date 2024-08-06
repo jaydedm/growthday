@@ -1,6 +1,7 @@
 package com.growthday.growthday.views.notes
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,23 +33,30 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
+import com.growthday.growthday.extensions.ActionContext
+import com.growthday.growthday.extensions.act
+import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.services.api.queries.getEntity
 import com.growthday.growthday.views.SkeletonCardView
 import kotlinx.coroutines.launch
 
 @Composable
-fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean) {
+fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickable: Boolean = true) {
     var entity by remember { mutableStateOf<Entity?>(null) }
     var course by remember { mutableStateOf<Entity?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var imageUrl by remember { mutableStateOf<String?>(null) }
     val coroutineScope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope()
+    val playerModel = rememberPlayerViewModel()
+    val context = LocalContext.current
 
     val entityTypeBadgeMap = mapOf(
         EntityType.DAILYFIRE to "DAILY FIRE",
@@ -84,7 +92,23 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight(),
+                    .wrapContentHeight()
+                    .then(
+                        if (isClickable && entity!!.entityType != EntityType.DAILYFIRE) {
+                            Modifier.clickable {
+                                scope.launch {
+                                    it.act(
+                                        ActionContext(
+                                            playerModel = playerModel,
+                                            appContext = context
+                                        )
+                                    )
+                                }
+                            }
+                        } else {
+                            Modifier
+                        }
+                    ),
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically
             ) {
