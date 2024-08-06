@@ -143,7 +143,9 @@ export function useOnDeleteCommentSubscription(entityId: string) {
   const userId = authStore.useTracked.userId();
 
   useEffect(() => {
-    if (!graphqlClient || !entityId) return;
+    if (!entityId || !userId) {
+      return;
+    }
 
     const subscription = graphqlClient.models.Comment.onDelete({
       selectionSet: listCommentsSelectionSet,

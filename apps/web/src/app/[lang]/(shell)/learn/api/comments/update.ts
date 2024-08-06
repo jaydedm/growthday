@@ -127,6 +127,10 @@ export function useOnUpdateCommentSubscription(entityId: string) {
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
+    if (!userId) {
+      return;
+    }
+
     const subscription = graphqlClient.models.Comment.onUpdate({
       selectionSet: listCommentsSelectionSet,
       filter: {

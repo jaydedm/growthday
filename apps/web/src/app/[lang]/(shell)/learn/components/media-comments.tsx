@@ -16,6 +16,8 @@ import { useOnCreateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/c
 import { useOnDeleteCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/delete';
 import { CommentType } from '@/__generated__/API';
 import { HTMLAttributes } from 'react';
+import Skeleton from '@mui/material/Skeleton';
+import { MediaCommentSkeleton } from '@/app/[lang]/(shell)/learn/components/media-comment-skeleton';
 
 export type MediaCommentsProps = {
   parentId: CommentSelectionSetResponse['parentId'];
@@ -54,7 +56,7 @@ export default function MediaComments({
         direction="column"
         sx={{ marginTop: '8px', ...commentContainerStyles }}
       >
-        {!comments && <Loading />}
+        {isLoading && <MediaCommentSkeleton />}
 
         {!!comments?.length && (
           <>

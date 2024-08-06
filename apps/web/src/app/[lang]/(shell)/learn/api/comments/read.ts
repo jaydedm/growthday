@@ -3,6 +3,7 @@ import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import compact from 'lodash-es/compact';
 import { SelectionSet } from 'aws-amplify/data';
+import { authStore } from '@/stores/auth-store';
 
 const MAX_COMMENTS_PAGE_SIZE = 10;
 const MAX_COMMENT_REPLIES_PAGE_SIZE = 3;
@@ -54,9 +55,11 @@ export const ListCommentsQueryKey = (input: ListCommentsInput) => [
  */
 export function useListComments(input: ListCommentsInput) {
   const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId();
 
   return useInfiniteQuery({
     initialPageParam: '',
+    enabled: !!userId,
     queryKey: ListCommentsQueryKey(input),
     queryFn: async ({ pageParam }) => {
       const { type, parentId } = input;

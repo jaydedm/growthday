@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
 
-const protectedRoutes = ['/settings'];
+const protectedRoutes = ['/settings', '/profile'];
 
 export default auth((request) => {
   const nextResponse = i18nRouter(request, i18nConfig);

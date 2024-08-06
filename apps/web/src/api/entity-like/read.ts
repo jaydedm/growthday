@@ -30,6 +30,7 @@ export function useGetUserEntityLike(entityId: Entity['slugId']) {
 
   return useQuery<EntityLikeSelectionSetResponse | null>({
     queryKey: getUserEntityLikeQueryKey(entityId),
+    enabled: !!userId,
     queryFn: async () => {
       if (!userId) {
         return null;

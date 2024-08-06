@@ -124,6 +124,9 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
   const userId = authStore.useTracked.userId();
 
   useEffect(() => {
+    if (!userId) {
+      return;
+    }
     // Subscribe to new comments for the given entity ID
     const subscription = graphqlClient
       .graphql({

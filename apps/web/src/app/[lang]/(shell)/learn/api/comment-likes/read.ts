@@ -27,6 +27,7 @@ export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
 
   return useQuery<CommentLikeSelectionSetResponse | null>({
     queryKey: getUserCommentLikeQueryKey(commentId),
+    enabled: !!userId,
     queryFn: async () => {
       if (!userId) {
         return null;
