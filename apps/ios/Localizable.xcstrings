@@ -210,6 +210,9 @@
         }
       }
     },
+    "🔥" : {
+
+    },
     "0" : {
       "localizations" : {
         "en-GB" : {
@@ -1240,6 +1243,9 @@
         }
       }
     },
+    "Daily Fire" : {
+
+    },
     "Daily History" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2089,6 +2095,7 @@
       }
     },
     "Join us LIVE today!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -3995,6 +4002,9 @@
           }
         }
       }
+    },
+    "Your Daily 🔥" : {
+
     },
     "Your Password Has Been Changed" : {
       "localizations" : {

@@ -97,6 +97,13 @@ import AVKit
             if autoPlay { self.play() }
         }
     }
+    
+    func reset() {
+        AVPlayerInstance.removeAllItems()
+        mode = .hidden
+        isPlaying = false
+        currentItem = nil
+    }
 
     /// Reads the Start Time from metadata. Defaults to 0.
     private func getAVPlayerItemStartTime(item: AVPlayerItem) async -> CMTime {
@@ -129,7 +136,7 @@ import AVKit
             guard let newItem = change.newValue as? AVPlayerItem else { return }
             self.currentItem = CurrentItem(playerItem: newItem)
             self.createNowPlayingInfo()
-            Task { await self.progress.create(newItem)}
+            Task { await self.progress.create(newItem) }
         }
     }
 
@@ -139,17 +146,15 @@ import AVKit
     private func addPlaybackIntervalObserver() {
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
-            withAnimation {
-                guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
-                self.currentItem?.duration = duration.seconds
-                self.currentPosition = time.seconds
-                /// Update progress every 15 seconds
-                guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
-                guard let duration = self.currentItem?.duration else { return }
+            guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
+            self.currentItem?.duration = duration.seconds
+            self.currentPosition = time.seconds
+            /// Update progress every 15 seconds
+            guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
+            guard let duration = self.currentItem?.duration else { return }
 
-                Task {
-                    await self.progress.update((time.seconds / duration) * 100)
-                }
+            Task {
+                await self.progress.update((time.seconds / duration) * 100)
             }
         }
     }
@@ -168,6 +173,7 @@ import AVKit
     var shareUrl: String? = nil
     var entityId: String? = nil
     var entityType: EntityType? = nil
+    var mediaType: MediaType = .video
 
     init(playerItem: AVPlayerItem) {
         Task {
@@ -183,9 +189,9 @@ import AVKit
                 if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
                 if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
                 if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
-                if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String)
-                }
-
+                if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String) }
+                
+                self.mediaType = playerItem.tracks.contains(where: { $0.assetTrack?.mediaType == .video }) ? .video : .audio
             } catch {}
         }
     }
@@ -197,4 +203,9 @@ enum PlayerMode {
     case landscapeFocused
     case minimized
     case hidden
+}
+
+enum MediaType {
+    case audio
+    case video
 }

@@ -46,11 +46,13 @@ struct DailyFire: Searchable, Playable {
     func action(context: SearchContext) {
         guard let player = context.player else { return }
 
+        player.reset()
+        
         if isExternal ?? false {
-            player.add(self.AVPlayerItems, playerMode: .portrait, autoPlay: true)
+            player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
         } else {
             guard player.currentItem == nil else { return }
-            player.add(self.AVPlayerItems, playerMode: .hidden, autoPlay: false)
+            player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
         }
     }
 }

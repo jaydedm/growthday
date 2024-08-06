@@ -22,32 +22,50 @@ struct MediaPlayerView: View {
                 PlayerContainer {
                     Group {
                         Rectangle()
-                            .fill(.black.opacity(0.6))
+                            .fill(.black.opacity(player.currentItem?.entityType == EntityType.dailyfire ? 0 : 0.6))
                             .frame(
                                 width: viewState.playerViewDimensions.width,
                                 height: viewState.playerViewDimensions.height
                             )
                             .offset(x: viewState.playerViewOffset.width)
-                            .zIndex(3)
+                            .zIndex(4)
                         
                         PlayerTopControls()
-                            .zIndex(4)
+                            .zIndex(5)
                         
                         PlayerControls()
-                            .zIndex(4)
+                            .zIndex(5)
                         
                         PlayerBottomControls()
-                            .zIndex(4)
+                            .zIndex(5)
                     }.opacity(viewState.isShowingControls ? 1 : 0)
                     
-                    VideoPlayerView()
-                        .zIndex(2)
+                    if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
+                        HStack {
+                            Text("🔥")
+                            Spacer()
+                        }
+                            .padding(.leading, 24)
+                    }
+                    
+                    if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
+                        DailyFireBackground()
+                            .ignoresSafeArea(edges: .top)
+                            .zIndex(3)
+                    }
+                    
+                    if player.currentItem?.entityType != .dailyfire {
+                        VideoPlayerView()
+                            .zIndex(2)
+                    }
                     
                     MiniplayerControls()
                         .zIndex(1)
                 }
                 .zIndex(3)
             }
+            .statusBarHidden(false)
+            .ignoresSafeArea(edges: .top)
             .sheet(isPresented: $viewState.isPlayerDetailPresented) {
                 MediaDetails()
                 MediaActionsTabView()
@@ -74,10 +92,9 @@ struct MediaPlayerView: View {
             }
             .onChange(of: player.mode) {
                 viewState.safeAreaDimensions = geometry.size
-                viewState.updateMode(playerMode: player.mode)
+                viewState.updateMode(playerMode: player.mode, currentItem: player.currentItem)
             }
             .transition(.move(edge: .bottom))
-            
         }
     }
 }
@@ -101,27 +118,30 @@ struct PlayerTopControls: View {
                     
                     Spacer()
                     
+                    if player.currentItem?.entityType == .dailyfire {
+                        VStack {
+                            Text("Your Daily 🔥")
+                                .typography(.heading4)
+                            if let title = player.currentItem?.title {
+                                Text(title)
+                                    .typography(.body)
+                            }
+                        }
+                    }
+                    
+                    Spacer()
+                    
                     if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
                     {
                         ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                             ShareIcon()
                                 .stroke(.white)
                                 .frame(width: 24, height: 24)
-                                .padding(.trailing, 20)
                         }
                         .simultaneousGesture(TapGesture().onEnded {
                             viewState.isPlayerDetailPresented = false
                             handleShareIconTapped(entityId: entityId)
                         })
-                    }
-                    
-                    Button(action: {
-                        withAnimation {
-                            player.pause()
-                            player.mode = .hidden
-                        }
-                    }) {
-                        SwiftUI.Image(systemName: "xmark").tint(.iconPrimary)
                     }
                 }
                 .foregroundStyle(.white)
@@ -226,17 +246,35 @@ struct PlayerBottomControls: View {
                             .tint(.iconPrimary)
                     }
                 }
+                .padding(.horizontal, 16)
                 .typography(.caption)
-                .padding([.leading, .trailing], 12)
                 
                 if let duration = player.currentItem?.duration {
                     Slider(value: player.sliderPosition, in: 0...(duration))
                         .frame(height: 8)
                         .offset(y: 4)
-                        .tint(.accent)
+                        .tint(player.currentItem?.entityType == .dailyfire ? .white : .accent)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, player.mode == .landscapeFocused ? 32 : 12)
                 }
+                
+                if player.currentItem?.entityType == .dailyfire, let description = player.currentItem?.description {
+                   VStack {
+                       Spacer()
+                       RichTextReaderView(
+                           Binding(
+                               get: { description },
+                               set: { _ in }
+                           ),
+                           foregroundStyle: .white
+                       )
+                       .frame(maxHeight: 18)
+                       Spacer()
+                   }
+                   .frame(width: UIScreen.main.bounds.width, height: viewState.dailyFireCTAHeight)
+                   .background(.ultraThinMaterial.opacity(0.6))
+               }
             }
-            .padding(.bottom, player.mode == .landscapeFocused ? 32 : 0)
             .zIndex(10)
             .onAppear(perform: {
                 let progressCircleConfig = UIImage.SymbolConfiguration(scale: .small)
@@ -261,6 +299,7 @@ struct PlayerBottomControls: View {
         height: UIScreen.main.bounds.height
     )
     
+    let dailyFireCTAHeight = CGFloat(44)
     var initialDragOffset: CGFloat? = nil
     var lastVideoPlayerTap: Date?
     
@@ -284,31 +323,48 @@ struct PlayerBottomControls: View {
         UIScreen.main.bounds.height - UIScreen.main.bounds.width * (9/16) - 8
     )
     
-    func updateMode(playerMode: PlayerMode) {
+    func updateMode(playerMode: PlayerMode, currentItem: CurrentItem? = nil) {
         switch playerMode {
         case .portrait:
             withAnimation(.snappy) {
                 playerContainerRotation = 0
-                playerContainerDimensions = CGSize(
-                    width: safeAreaDimensions.width,
-                    height: safeAreaDimensions.width * (9/16)
-                )
                 playerViewDimensions = CGSize(
                     width: safeAreaDimensions.width,
                     height: safeAreaDimensions.width * (9/16)
-                )
-                playerContainerOffset = CGSize(
-                    width: 0,
-                    height: -safeAreaDimensions.height / 2 + playerViewDimensions.height / 2
                 )
                 playerViewOffset = CGSize(
                     width: 0,
                     height: 0
                 )
-                detailsViewHeight = CGFloat(
-                    safeAreaDimensions.height - playerContainerDimensions.height - 8
-                )
-                isShowingDetails = true
+                
+                if currentItem?.entityType == .dailyfire {
+                    playerContainerDimensions = CGSize(
+                        width: safeAreaDimensions.width,
+                        height: safeAreaDimensions.width * (9/16) + dailyFireCTAHeight
+                    )
+                    playerContainerOffset = CGSize(
+                        width: 0,
+                        height: -safeAreaDimensions.height / 2 + playerContainerDimensions.height / 2
+                    )
+                    detailsViewHeight = CGFloat(
+                        safeAreaDimensions.height - playerContainerDimensions.height + 16
+                    )
+                    isShowingDetails = false
+                } else {
+                    playerContainerDimensions = CGSize(
+                        width: safeAreaDimensions.width,
+                        height: safeAreaDimensions.width * (9/16)
+                    )
+                    playerContainerOffset = CGSize(
+                        width: 0,
+                        height: -safeAreaDimensions.height / 2 + playerContainerDimensions.height / 2
+                    )
+                    detailsViewHeight = CGFloat(
+                        safeAreaDimensions.height - playerContainerDimensions.height + 8
+                    )
+                    isShowingDetails = true
+                }
+                
                 isPlayerDetailPresented = true
             }
         case .portraitFocused:
@@ -365,7 +421,7 @@ struct PlayerBottomControls: View {
                 )
                 playerContainerOffset = CGSize(
                     width: 0,
-                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - 50
+                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - 36
                 )
                 playerViewDimensions = CGSize(
                     width: 128,
@@ -397,19 +453,42 @@ struct PlayerContainer<Content: View>: View {
     }
     
     func handlePlayerTap() {
-        let now = Date()
-        viewState.lastVideoPlayerTap = now
-        
-        if (player.mode == .minimized) {
+        if player.mode == .minimized {
             withAnimation {
                 player.mode = .portrait
             }
-            return
         }
+        
+        
+        let now = Date()
+        viewState.lastVideoPlayerTap = now
         
         withAnimation {
             viewState.isShowingControls.toggle()
         }
+        
+        guard player.currentItem?.entityType != EntityType.dailyfire else { return }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            let futureTime = Date().addingTimeInterval(5)
+            
+            withAnimation {
+                if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
+                    viewState.isShowingControls = false
+                }
+            }
+        }
+    }
+    
+    func onAppear() {
+        guard player.currentItem?.entityType != .dailyfire else { return }
+        withAnimation {
+            viewState.isShowingControls = true
+        }
+        
+        
+        let now = Date()
+        viewState.lastVideoPlayerTap = now
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)
@@ -426,7 +505,7 @@ struct PlayerContainer<Content: View>: View {
         ZStack(alignment: .center) {
             content
         }
-        .onAppear(perform: handlePlayerTap)
+        .onAppear(perform: onAppear)
         .rotationEffect(Angle(degrees: viewState.playerContainerRotation))
         .background(.backgroundSecondary.opacity(player.mode == .minimized ? 1 : 0))
         .frame(
@@ -508,30 +587,48 @@ struct MiniplayerControls: View {
     
     var body: some View {
         HStack {
-            Spacer(minLength: 128)
+            /// Adjust for whether the DF icon or video player is showing in miniplayer
+            if player.currentItem?.entityType == .dailyfire {
+                Spacer(minLength: 16)
+            } else {
+                Spacer(minLength: 128)
+            }
+            
             VStack(alignment: .leading) {
+                if player.currentItem?.entityType == .dailyfire {
+                    Text("Daily Fire")
+                        .typography(.heading6)
+                        .foregroundStyle(.textPrimary)
+                }
                 if let title = player.currentItem?.title {
                     Text(title)
                         .typography(.caption)
                         .foregroundStyle(.textPrimary)
                 }
-            }.padding([.leading, .trailing], 8)
-                .padding([.top, .bottom], 20)
+            }
+            .padding([.leading, .trailing], 8)
+            .padding([.top, .bottom], 20)
+            
             Spacer()
+            
             Button(action: player.togglePlayPause) {
                 SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                     .frame(width: 16, height: 16)
                     .foregroundStyle(.iconPrimary)
-            }.padding([.trailing, .leading], 12)
+                    .tint(.iconPrimary)
+            }
+            .padding([.trailing, .leading], 12)
+            
             Button(action: {
-                player.pause()
-                player.mode = .hidden
+                player.reset()
             }) {
                 SwiftUI.Image(systemName: "xmark")
                     .frame(width: 16, height: 16)
                     .foregroundStyle(.iconPrimary)
-            }.padding([.trailing, .leading], 12)
+            }
+            .padding([.trailing, .leading], 12)
         }
+        .frame(maxHeight: 60)
     }
 }
 

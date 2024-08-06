@@ -1,5 +1,6 @@
 import SwiftUI
 import Amplify
+import AVFoundation
 
 struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
@@ -7,79 +8,79 @@ struct DailyFirePlayer: View {
     @State private var hasLikedDailyFire = false
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
-
+    @State private var duration: Double? = nil
+    
     var body: some View {
         ZStack {
-            Rectangle()
-                .fill(LinearGradient(
-                    gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ))
-                .frame(height: 190)
-                .overlay {
-                    Circle()
-                        .fill(LinearGradient(
-                            gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ))
-                        .frame(width: 350, height: 350)
-                        .offset(x: 140,y: 130)
-                }
-
-
+            GeometryReader { geometry in
+                Rectangle()
+                    .fill(LinearGradient(
+                        gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .overlay {
+                        Circle()
+                            .fill(LinearGradient(
+                                gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ))
+                            .frame(width: 350, height: 350)
+                            .offset(x: -geometry.size.width / 2, y: -geometry.size.height * 0.65)
+                        Circle()
+                            .fill(LinearGradient(
+                                gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ))
+                            .frame(width: 350, height: 350)
+                            .offset(x: geometry.size.width / 2, y: geometry.size.height * 0.65)
+                    }
+            }
+            
             VStack(alignment: .leading) {
                 Spacer(minLength: 12)
-
+                
                 HStack(alignment: .top) {
                     VStack(alignment: .leading) {
-                        Text(dailyFire.title)
+                        Text("Your Daily 🔥")
                             .typography(.heading5)
-                        RichTextReaderView(
-                            Binding(
-                                get: { dailyFire.description ?? "" },
-                                set: { _ in }
-                            ),
-                            foregroundStyle: .white
-                        )
+                        Text(dailyFire.title)
+                            .typography(.body)
                     }
+                    
                     Spacer()
-                    Button(action: handleExpandPlayer) {
-                        SwiftUI.Image(systemName: "arrow.down.left.and.arrow.up.right")
-                            .fontWeight(.light)
-                            .frame(width: 16, height: 16)
-                    }
                 }
-                    .padding([.leading, .trailing], 12)
-
+                .padding([.leading, .trailing], 12)
+                
                 Spacer(minLength: 8)
-
+                
                 HStack {
-                    Button(action: player.togglePlayPause) {
+                    Button(action: handlePlayPause) {
                         SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                             .padding(.leading, 4)
                             .frame(width: 16, height: 16)
                             .tint(.iconPrimary)
                     }
+                    
                     Spacer()
-
-                    if let duration = player.currentItem?.duration {
+                    
+                    if let duration {
                         let time = Formatters.toPlaybackTime(seconds: duration)
                         Text(time).font(.caption)
                     }
                 }.padding([.leading, .trailing], 12)
-
+                
                 Spacer(minLength: 16)
-
-                if let duration = player.currentItem?.duration {
-                    ProgressView(value: player.sliderPosition.wrappedValue, total: duration)
-                        .progressViewStyle(DailyFireProgressViewStyle())
-                        .padding([.leading, .trailing], 12)
-                }
-
+                
+                ProgressView(value: 0, total: 1)
+                    .progressViewStyle(DailyFireProgressViewStyle())
+                    .padding([.leading, .trailing], 12)
+                
                 Spacer(minLength: 14)
-
+                
                 HStack {
                     Spacer()
                     EntityLikesView(
@@ -100,9 +101,9 @@ struct DailyFirePlayer: View {
                         Text("0")
                             .typography(.captionSemibold)
                     }
-
+                    
                     Spacer(minLength: 66)
-
+                    
                     if(dailyFire.slugId != "" ){
                         ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
                             ShareIcon()
@@ -121,40 +122,62 @@ struct DailyFirePlayer: View {
                     }
                     Spacer()
                 }.padding([.leading, .trailing], 12)
-
+                
                 Spacer(minLength: 12)
-
-                ZStack(alignment: .center) {
-                    Rectangle()
-                        .fill(.white.opacity(0.4))
-                        .frame(height: 1)
-                        .offset(y: -22)
-                    Text("Join us LIVE today!")
-                        .typography(.subHeading2)
-                    Rectangle()
-                        .fill(.white.opacity(0.24))
+                
+                if let description = dailyFire.description {
+                    ZStack(alignment: .center) {
+                        Rectangle()
+                            .fill(.white.opacity(0.4))
+                            .frame(height: 1)
+                            .offset(y: -22)
+                        VStack {
+                            Spacer()
+                            RichTextReaderView(
+                                Binding(
+                                    get: { description },
+                                    set: { _ in }
+                                ),
+                                foregroundStyle: .white
+                            )
+                            Spacer()
+                        }
+                    }
+                    .background(.ultraThinMaterial.opacity(0.8))
+                    .frame(height: 44)
+                    .clipped()
                 }
-                .frame(height: 44)
-                .clipped()
             }
             .frame(height: 190)
             .foregroundColor(.white)
-            .onAppear(perform: { dailyFire.action(context: SearchContext(player: player)) })
-
         }
-            .clipShape(RoundedRectangle(cornerRadius: 8))
-            .clipped()
-            .task {
-                await socialProofModel.getOrCreate(dailyFire.slugId)
+        .highPriorityGesture(TapGesture().onEnded {
+            handlePlayPause()
+        })
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .clipped()
+        .task {
+            await socialProofModel.getOrCreate(dailyFire.slugId)
+            if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
+                let asset = AVAsset(url: url)
+                let _duration = try? await asset.load(.duration).seconds
+                
+                withAnimation {
+                    duration = _duration
+                }
             }
-    }
-
-    func handleExpandPlayer() {
-        withAnimation {
-            player.mode = .portrait
         }
     }
-
+    
+    func handlePlayPause() {
+        if player.currentItem?.entityType == .dailyfire {
+            player.togglePlayPause()
+            return
+        }
+        
+        dailyFire.action(context: SearchContext(player: player))
+    }
+    
     func handleShareIconTapped(entityId: String) {
         Analytics.track(event: Click(
             id: entityId,
@@ -173,5 +196,57 @@ struct DailyFireProgressViewStyle: ProgressViewStyle {
             .background(.white.opacity(0.6))
             .tint(.white)
             .clipped()
+    }
+}
+
+struct DailyFireBackground: View {
+    @Environment(MediaPlayerModel.self) private var player
+    @State var heightMultiplier = 0.6
+    @State var widthMultiplier = 1.5
+    
+    var body: some View {
+        GeometryReader { geometry in
+            Rectangle()
+                .fill(LinearGradient(
+                    gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .overlay {
+                    Circle()
+                        .fill(LinearGradient(
+                            gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ))
+                        .frame(width: 350, height: 350)
+                        .offset(x: -geometry.size.width / widthMultiplier, y: -geometry.size.height * heightMultiplier)
+                    Circle()
+                        .fill(LinearGradient(
+                            gradient: Gradient(colors: [.dailyFireDarkOrange, .dailyFireLightOrange]),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ))
+                        .frame(width: 350, height: 350)
+                        .offset(x: geometry.size.width / widthMultiplier, y: geometry.size.height * heightMultiplier)
+                }
+                .clipped()
+                .onChange(of: player.mode, {
+                    withAnimation {
+                        switch player.mode {
+                        case .landscapeFocused:
+                            heightMultiplier = 0.45
+                            widthMultiplier = 2.0
+                        case .portraitFocused:
+                            heightMultiplier = 0.45
+                            widthMultiplier = 2.0
+                        default:
+                            heightMultiplier = 0.6
+                            widthMultiplier = 1.5
+                        }
+                    }
+                })
+        }
     }
 }

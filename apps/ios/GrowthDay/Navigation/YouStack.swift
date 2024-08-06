@@ -156,10 +156,16 @@ struct MenuItem<Destination: View>: View {
 
 struct PlaceHolderView: View {
     let text: String
+    @Environment(\.dismiss) private var dismiss
+    
     var body: some View {
         HStack {
             
-        }.navigationTitle(text)
+        }
+        .toolbar {
+            Toolbars.basic(text, dismiss: dismiss)
+        }
+        .navigationTitle(text)
     }
 }
 
