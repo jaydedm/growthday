@@ -6,18 +6,13 @@ import { useLingui } from '@lingui/react';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { snackbarStore } from '@/stores/snackbar-store';
-import {
-  EntityType,
-  UpdateNoteInput,
-  UpdateNoteMutationVariables
-} from '@/__generated__/API';
+import { UpdateNoteInput, UpdateNoteMutationVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { NoteItem } from './types';
 import { NotesInfiniteData } from './types';
 import {
   listNotesByEntityIdQueryKey,
   listNotesByOwnerQueryKey,
-  listNotesByOwnerQueryVariables,
   searchNotesQueryKey,
   noteContentQueryKey
 } from './query-options';
@@ -46,8 +41,7 @@ export function useUpdateNote() {
       };
       
       const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.input.entityId!);
-      const listByOwnerQueryVariables = listNotesByOwnerQueryVariables(undefined, false);
-      const listByOwnerQueryKey = listNotesByOwnerQueryKey(listByOwnerQueryVariables);
+      const listByOwnerQueryKey = listNotesByOwnerQueryKey();
       const searchQueryKey = searchNotesQueryKey();
       const contentQueryKey = noteContentQueryKey(updatedNote.id);
 
@@ -62,64 +56,16 @@ export function useUpdateNote() {
       const previousNotes = queryClient.getQueriesData({ queryKey: listByEntityIdQueryKey });
       previousNotes.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
-          queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => {
-            console.log('note.id/updatedNote.id: ', note.id, updatedNote.id);
-            return note.id === updatedNote.id ? updatedNote : note 
-          }));
+          queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => note.id === updatedNote.id ? updatedNote : note ));
         }
       });
-
       // update list all notes by owner cache
-      const previousAllNotes = queryClient.getQueriesData<NoteItem[]>({ queryKey: listByOwnerQueryKey });
+      const previousAllNotes = queryClient.getQueriesData({ queryKey: listByOwnerQueryKey });
       previousAllNotes.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
-          console.log('previousAllNotesData', previousNotesData);
           queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => note.id === updatedNote.id ? updatedNote : note ));
         }
       });
-
-      // add to list all filtered notes by owner cache
-      const listByOwnerFilteredQueryVariables = listNotesByOwnerQueryVariables(
-        updatedNote.entityType as EntityType || undefined,
-        updatedNote.pinned as boolean
-      );
-      const listByOwnerFilteredQueryKey = listNotesByOwnerQueryKey(listByOwnerFilteredQueryVariables);
-      const previousFilteredNotes = queryClient.getQueriesData<NoteItem[]>({ queryKey: listByOwnerFilteredQueryKey });
-      previousFilteredNotes.forEach(([queryKey, previousNotesData]) => {
-        if (previousNotesData) {
-          queryClient.setQueryData(queryKey, (old: NoteItem[]) => old.map(note => note.id === updatedNote.id ? updatedNote : note ));
-        }
-      });
-      
-      // if a note is being unpinned, the note must be removed from the pinned query cache
-      const pinnedListByOwnerFilteredQueryVariables = listNotesByOwnerQueryVariables(
-        updatedNote.entityType as EntityType || undefined,
-        !updatedNote.pinned as boolean
-      );
-      const pinnedListByOwnerFilteredQueryKey = listNotesByOwnerQueryKey(pinnedListByOwnerFilteredQueryVariables);
-      const pinnedPreviousFilteredNotes = queryClient.getQueriesData<NoteItem[]>({ queryKey: pinnedListByOwnerFilteredQueryKey });
-      
-      if (updatedNote.pinned === false) {
-        pinnedPreviousFilteredNotes.forEach(([queryKey, previousNotes]) => {
-          if (previousNotes) {
-            const filteredNotes = previousNotes.filter((note: NoteItem) => note.id !== updatedNote.id);
-            queryClient.setQueryData(queryKey, filteredNotes);
-          }
-        });
-      }
-
-      // if a note is being pinned, the note must be added to current listby owner query
-      if (updatedNote.pinned === true) {
-        previousFilteredNotes.forEach(([queryKey, previousNoteData]) => {
-          if (previousNoteData) {
-            queryClient.setQueryData(queryKey, () => {
-              return produce(previousNoteData ?? {}, (draft) => {
-                draft.push(updatedNote as NoteItem);
-              });
-            });
-          }
-        });
-      }
       // update note content cache
       const previousNoteContentData = queryClient.getQueriesData<string>({ queryKey: contentQueryKey });
       previousNoteContentData.forEach(([queryKey, previousNoteContent]) => {
@@ -151,14 +97,7 @@ export function useUpdateNote() {
           });
         }
       });
-      return {
-        previousNotes,
-        previousAllNotes,
-        previousNoteContentData,
-        previousSearchData,
-        previousFilteredNotes,
-        pinnedPreviousFilteredNotes
-      };
+      return { previousNotes, previousAllNotes, previousNoteContentData, previousSearchData };
     },
     onError: (error, updatedNote, context) => {
       console.error('Error updating note: ', error, updatedNote);
@@ -187,16 +126,6 @@ export function useUpdateNote() {
       });
       // rollback search data cache update
       context?.previousSearchData.forEach(([queryKey, noteData]) => {
-        if (noteData) {
-          queryClient.setQueryData(queryKey, noteData);
-        }
-      });
-      context?.previousFilteredNotes.forEach(([queryKey, noteData]) => {
-        if (noteData) {
-          queryClient.setQueryData(queryKey, noteData);
-        }
-      });
-      context?.pinnedPreviousFilteredNotes.forEach(([queryKey, noteData]) => {
         if (noteData) {
           queryClient.setQueryData(queryKey, noteData);
         }
