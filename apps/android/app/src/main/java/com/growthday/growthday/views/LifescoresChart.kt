@@ -1,8 +1,7 @@
 package com.growthday.growthday.views
 
-import android.text.TextUtils
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,10 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.amplifyframework.core.model.temporal.Temporal
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberAxisLabelComponent
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
@@ -42,6 +39,7 @@ import com.patrykandpatrick.vico.core.common.shape.Corner
 import com.patrykandpatrick.vico.core.common.shape.Shape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -52,20 +50,27 @@ data class LifescoreDataPoint(
 )
 
 @Composable
-internal fun LifescoreChart(lifescoreData: List<LifescoreDataPoint>) {
+internal fun LifescoreChart(
+    lifescoreData: List<LifescoreDataPoint>
+) {
     val modelProducer = remember { CartesianChartModelProducer() }
 
     val (x, y, xToYs, xToDates) = getChartXYData(lifescoreData)
     val (markerComponent, persistentMarkerMap) = getChartMarkerData(x, xToYs, xToDates)
 
     LaunchedEffect(lifescoreData) {
-        if (lifescoreData.isNotEmpty()) {
-            withContext(Dispatchers.Default) {
-                modelProducer.runTransaction {
-                    /* Learn more:
-                    https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
-                    lineSeries {
+        withContext(Dispatchers.Default) {
+            modelProducer.runTransaction {
+                /* Learn more:
+                https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
+                lineSeries {
+                    if (lifescoreData.isNotEmpty()) {
                         series(x, y)
+                    } else {
+                        // This library doesn't allow empty series data so we're
+                        // creating a default data point for when lifescoreData is empty.
+                        val currentTimestamp = Instant.now()
+                        series(listOf(currentTimestamp.epochSecond), listOf(50))
                     }
                 }
             }
@@ -76,7 +81,7 @@ internal fun LifescoreChart(lifescoreData: List<LifescoreDataPoint>) {
         chart = rememberCartesianChart(
             rememberLineCartesianLayer(
                 listOf(rememberLineSpec(DynamicShader.color(MaterialTheme.colorScheme.primary))),
-                axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 110f),
+                axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 100f),
                 spacing = 1.dp,
             ),
             startAxis = rememberStartAxis(
@@ -91,23 +96,27 @@ internal fun LifescoreChart(lifescoreData: List<LifescoreDataPoint>) {
                 tick = null,
                 guideline = null,
                 labelRotationDegrees = -90f,
-                label = rememberAxisLabelComponent(
-                    color = Color.Black,
-                    textSize = 12.sp,
-                    padding = Dimensions(10f),
-                    lineCount = 50,
-                    ellipsize = TextUtils.TruncateAt.MARQUEE
-                ),
                 valueFormatter = CartesianValueFormatter { _, _, _ -> "" }
             ),
             persistentMarkers = persistentMarkerMap,
         ),
+
         modelProducer = modelProducer,
         marker = markerComponent,
-        modifier = Modifier
-            .height(250.dp)
-            .padding(horizontal = 20.dp),
         zoomState = rememberVicoZoomState(zoomEnabled = false),
+        modifier = Modifier
+            .sizeIn(
+                // For some reason the marker property above affects the height of chart.
+                // The marker is null when lifescoreData is empty to avoid rendering the
+                // default data point. When the marker is null the chart seems to render
+                // bigger thus the discrepancy in maxHeight that follows.
+                maxHeight = if (lifescoreData.isNotEmpty()) {
+                    200.dp
+                } else {
+                    150.dp
+                }
+            )
+            .padding(horizontal = 24.dp),
     )
 }
 
@@ -171,7 +180,7 @@ fun getChartXYData(lifescoreData: List<LifescoreDataPoint>): ChartData {
 }
 
 data class ChartMarkerData(
-    val markerComponent: DefaultCartesianMarker,
+    val markerComponent: DefaultCartesianMarker?,
     val persistentMarkerMap: Map<Float, DefaultCartesianMarker>
 )
 
@@ -248,5 +257,14 @@ fun getChartMarkerData(
     val markers = x.map { persistentMarkers }
     val persistentMarkerMap = x.zip(markers).toMap()
 
-    return ChartMarkerData(markerComponent, persistentMarkerMap)
+    return ChartMarkerData(
+        persistentMarkerMap = persistentMarkerMap,
+        // markerComponent should be null when lifescoreData is empty to avoid
+        // rendering the default data point.
+        markerComponent = if (x.isNotEmpty()) {
+            markerComponent
+        } else {
+            null
+        },
+    )
 }

@@ -68,7 +68,7 @@ fun LifescoreStack() {
             NavHost(
                 navController = navController,
                 startDestination = "lifescores_landing",
-                modifier = Modifier.padding(paddingValues)
+                modifier = Modifier.padding(top = paddingValues.calculateTopPadding())
             ) {
                 composable("lifescores_landing") {
                     LifeScoreScreen()
