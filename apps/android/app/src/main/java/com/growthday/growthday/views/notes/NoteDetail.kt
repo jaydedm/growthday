@@ -63,7 +63,10 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
         BackNavBar(
             title = stringResource(R.string.notes),
             isVisible = true,
-            onBackClick = {navController.popBackStack()},
+            onBackClick = {
+                keyboardController?.hide()
+                navController.popBackStack()
+                          },
             actions = {
                 IconButton(onClick = { togglePin(note, viewModel) }) {
                     Icon(
