@@ -126,7 +126,7 @@ class NoteModel {
     }
 
     private func createNewNote(with content: String) async {
-        let newNote = Note(content: content, pinned: false, entityPosition: 1, entityType: entityType, entityId: entityId)
+        let newNote = Note(content: content, pinned: false, entityPosition: 1, entityType: entityType, entityId: entityId, createdAt: Temporal.DateTime.now())
 
         if let response = await GrowthDayAPI.mutate(request: .create(newNote, authMode: .amazonCognitoUserPools)) {
             DispatchQueue.main.async {
