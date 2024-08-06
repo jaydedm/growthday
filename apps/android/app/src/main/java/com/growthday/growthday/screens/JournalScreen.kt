@@ -12,6 +12,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchJournalModel
+import com.growthday.growthday.views.GrowthCoinSnackbar
 import com.growthday.growthday.views.journal.CreateJournal
 import com.growthday.growthday.views.journal.JournalDetail
 import com.growthday.growthday.views.journal.JournalList
@@ -77,6 +79,8 @@ fun JournalScreen() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JournalSearch(viewModel: SearchJournalModel) {
+    val growthCoin by viewModel.growthCoin.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -92,5 +96,8 @@ fun JournalSearch(viewModel: SearchJournalModel) {
             }
         )
         JournalList(viewModel = viewModel)
+        GrowthCoinSnackbar(title = stringResource(R.string.journal_submitted), coinCount = 1, visible = growthCoin != null, onDismiss = {
+            viewModel.resetGrowthCoin()
+        } )
     }
 }

@@ -12,6 +12,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.graphql.model.ModelMutation
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.growthday.services.api.GrowthDayAPI
@@ -20,6 +23,9 @@ import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 class SearchJournalModel : ViewModel() {
@@ -30,17 +36,22 @@ class SearchJournalModel : ViewModel() {
     val isLoading = MutableStateFlow(false)
     private val hasMoreData = MutableStateFlow(true)
     val query = MutableStateFlow("")
+    val growthCoin = MutableStateFlow<GrowthCoinTransaction?>(null)
 
     private var currentFrom: Int = 0
     private val pageSize: Int = 10
     private var isFetching: Boolean = false
-
+    private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
     init {
         searchJournals()
     }
 
     fun updateQuery(newQuery: String) {
         query.value = newQuery
+    }
+
+    fun resetGrowthCoin() {
+        growthCoin.value = null
     }
 
     fun updateSelectedJournalType(journalType: JournalType?) {
@@ -162,7 +173,28 @@ class SearchJournalModel : ViewModel() {
                 if (selectedJournalType.value == null ||  response.journalType == selectedJournalType.value) {
                     journals.value = listOf(it) + journals.value
                 }
+
+                val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                    coinsAdded = 1,
+                    source = GrowthCoinTransactionSource.JOURNAL,
+                    sourceEvent = GrowthCoinTransactionSourceEvent.JOURNAL_CREATED,
+                    shouldNotAddCoinsCallback = shouldNotAddCoinsCallback
+                )
+
+                if (coinTransaction != null) {
+                    growthCoin.value = coinTransaction
+                }
             }
+        }
+    }
+
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, mostRecentTransactionBySourceEvent ->
+        if (mostRecentTransactionBySourceEvent != null) {
+            val formatter = DateTimeFormatter.ISO_DATE_TIME
+            val mostRecentTransactionCreatedAt = LocalDateTime.parse(mostRecentTransactionBySourceEvent.createdAt.toString(), formatter)
+            LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
+        } else {
+            false
         }
     }
 }

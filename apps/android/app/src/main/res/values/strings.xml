@@ -151,6 +151,7 @@
   <string name="update">Update</string>
   <string name="close">Close</string>
   <string name="clear_prompt">Clear Prompt</string>
+  <string name="journal_submitted">Journal Submitted</string>
 
     <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
 </resources>
