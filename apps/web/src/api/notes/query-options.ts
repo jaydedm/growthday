@@ -11,34 +11,37 @@ import { noteStore } from '@/stores/note-store';
  * Returns the query key for the list notes by entity id query.
  */
 export function listNotesByEntityIdQueryKey(entityId: string) {
-  return ['ListAllNotesByEntityId', { entityId }] as QueryKey;
+  return ['ListAllNotesByEntityId', { entityId }] as const;
 }
 
 /**
  * Returns the list notes by owner query variables.
  */
-export function listNotesByOwnerQueryVariables() {
-  const filter = noteStore.get.filter();
-  const pinned = noteStore.get.pinned();
+export function listNotesByOwnerQueryVariables(
+  filter: EntityType | undefined = noteStore.get.filter() || undefined,
+  pinned: boolean = noteStore.get.pinned()
+) {
   let variables: ListNotesByOwnerQueryVariables = {
     owner: authStore.get.userId()!,
     filter: {}
   };
-  
+
   if (filter) {
     variables.filter!.entityType = { eq: filter as EntityType };
   }
-  if (pinned) {
+  if (pinned === true) {
     variables.filter!.pinned = { eq: pinned };
   }
   return variables;
-};
+}
 
 /**
  * Returns the query key for the list notes by owner query.
  */
-export function listNotesByOwnerQueryKey(variables: ListNotesByOwnerQueryVariables = listNotesByOwnerQueryVariables()) {
-  return ['ListAllNotesByOwner', variables] as QueryKey;
+export function listNotesByOwnerQueryKey(
+  variables: ListNotesByOwnerQueryVariables = listNotesByOwnerQueryVariables()
+) {
+  return ['ListAllNotesByOwner', variables] as const;
 }
 
 /**
@@ -61,14 +64,14 @@ export function searchNotesQueryVariables() {
  */
 export function searchNotesQueryKey() {
   const queryVariables = searchNotesQueryVariables();
-  return ['SearchNotes', queryVariables] as QueryKey;
+  return ['SearchNotes', queryVariables] as const;
 }
 
 /**
  * Returns the query key for fetching a notes content by id.
  */
 export function noteContentQueryKey(id: string) {
-  return ['GetNoteContent', { id }] as QueryKey;
+  return ['GetNoteContent', { id }] as const;
 }
 
 /**
