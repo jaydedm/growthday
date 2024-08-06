@@ -32,11 +32,11 @@ struct Replay: Searchable, Playable {
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
 
-        if let locator = assets?.items.first?.locator {
-            player.add([self.asAVPlayerItem()])
+        if let locator = assets?.items.first?.locator, let playerItem = self.asAVPlayerItem() {
+            player.add([playerItem])
         } else {
-            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)) {
-                player.add([Replay(from: entity).asAVPlayerItem()])
+            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)), let playerItem = Replay(from: entity).asAVPlayerItem() {
+                player.add([playerItem])
             }
         }
     }
