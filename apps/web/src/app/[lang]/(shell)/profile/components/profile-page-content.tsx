@@ -52,20 +52,17 @@ export function ProfilePageContentWithQuery({
     return <UserProfileLoadingSkeleton />;
   }
 
+  const isOwner =
+    !!publicProfile?.publicProfileId &&
+    publicProfile?.publicProfileId === currentUserProfile?.publicProfileId;
+
   return (
     <>
-      {publicProfile ? (
-        <ProfilePageContent
-          profile={publicProfile}
-          isOwner={
-            !!publicProfile.publicProfileId &&
-            publicProfile.publicProfileId ===
-              currentUserProfile?.publicProfileId
-          }
-        />
-      ) : currentUserProfile ? (
+      {isOwner ? (
         <ProfilePageContent profile={currentUserProfile} isOwner />
-      ) : null}
+      ) : (
+        <ProfilePageContent profile={publicProfile} />
+      )}
     </>
   );
 }
