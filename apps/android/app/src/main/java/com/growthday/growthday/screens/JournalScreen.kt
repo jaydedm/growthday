@@ -1,14 +1,11 @@
 package com.growthday.growthday.ui.screens
 
+import ToolBar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -76,7 +73,6 @@ fun JournalScreen() {
 }
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JournalSearch(viewModel: SearchJournalModel) {
     val growthCoin by viewModel.growthCoin.collectAsState()
@@ -86,14 +82,14 @@ fun JournalSearch(viewModel: SearchJournalModel) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        TopAppBar(
-            modifier = Modifier.background(MaterialTheme.colorScheme.primary),
-            title = { Text(stringResource(R.string.journal)) },
-            windowInsets = WindowInsets(top = 0, bottom = 0),
+        ToolBar(
+            title = stringResource(R.string.journal),
+            isVisible = true,
+            onBackClick = null,
             actions = {
                 JournalShareButton()
                 JournalPrivacyButton()
-            }
+            },
         )
         JournalList(viewModel = viewModel)
         GrowthCoinSnackbar(title = stringResource(R.string.journal_submitted), coinCount = 1, visible = growthCoin != null, onDismiss = {

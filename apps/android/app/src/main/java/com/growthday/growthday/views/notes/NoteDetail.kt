@@ -1,6 +1,6 @@
 package com.growthday.growthday.ui
 
-import BackNavBar
+import ToolBar
 import RichTextEditor
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +60,7 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        BackNavBar(
+        ToolBar(
             title = stringResource(R.string.notes),
             isVisible = true,
             onBackClick = {

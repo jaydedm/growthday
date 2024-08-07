@@ -1,6 +1,6 @@
 package com.growthday.growthday.screens
 
-import BackNavBar
+import ToolBar
 import LocalYouScreenNavController
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
@@ -123,7 +123,7 @@ fun NotesContent(viewModel: SearchNoteModel) {
             focusManager.clearFocus()
         })
     },) {
-        BackNavBar(
+        ToolBar(
             title = stringResource(R.string.notes),
             isVisible = true,
             onBackClick = {navController.popBackStack()}

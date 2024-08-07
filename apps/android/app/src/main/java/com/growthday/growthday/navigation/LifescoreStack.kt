@@ -1,8 +1,7 @@
 package com.growthday.growthday.navigation
 
-import BackNavBar
+import ToolBar
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -25,6 +24,7 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.Identifiers
+import com.growthday.growthday.utils.ShareUrls
 import com.growthday.growthday.views.ShareButton
 
 val LocalLifescoreNavController =
@@ -66,14 +66,13 @@ fun LifescoreStack() {
     ) {
         Scaffold(
             topBar = {
-                BackNavBar(
+                ToolBar(
                     isVisible = true,
                     title = "Life Scores",
                     onBackClick = onBackClick,
                     actions = {
-                        ShareButton(url = stringResource(R.string.lifescores_share_url),
+                        ShareButton(url = ShareUrls.LIFE_SCORE,
                             title = stringResource(R.string.lifescores_share_title),
-                            color = MaterialTheme.colorScheme.primary,
                             onClick = {
                                 AnalyticsService.track(
                                     Click(

@@ -39,13 +39,8 @@ import com.growthday.growthday.models.LifescoreType
 import com.growthday.growthday.models.LifescoresViewModel
 import com.growthday.growthday.navigation.LocalLifescoreNavController
 import com.growthday.growthday.navigation.LocalLifescoreViewModel
-import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.services.analytics.Click
-import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.LifescoreChart
 import com.growthday.growthday.views.LifescoreDataPoint
-import com.growthday.growthday.views.ShareButton
 import com.growthday.growthday.views.modifiers.Button
 import com.growthday.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.growthday.views.modifiers.ButtonType
@@ -53,7 +48,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LifeScoreScreen() {
     val navController = LocalLifescoreNavController.current

@@ -198,7 +198,7 @@ fun YouStack() {
     CompositionLocalProvider(LocalYouScreenNavController provides youNavController) {
         Scaffold(
             topBar = {
-                BackNavBar(
+                ToolBar(
                     isVisible = canPop && showTopBar,
                     title = title,
                     onBackClick = { youNavController.popBackStack() }
@@ -287,8 +287,8 @@ fun YouStack() {
 }
 
 @Composable
-fun BackNavBar(
-    onBackClick: () -> Unit,
+fun ToolBar(
+    onBackClick: (() -> Unit)? = null,
     title: String,
     isVisible: Boolean,
     actions: @Composable RowScope.() -> Unit = {}
@@ -308,11 +308,13 @@ fun BackNavBar(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                IconButton(onClick = onBackClick) {
-                    Icon(
-                        imageVector = Icons.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.back_nav_content_desc)
-                    )
+                if (onBackClick != null) {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back_nav_content_desc)
+                        )
+                    }
                 }
                 Text(
                     text = title,
@@ -321,7 +323,6 @@ fun BackNavBar(
             }
             Row(
                 horizontalArrangement = Arrangement.End,
-                modifier = Modifier.weight(1f),
                 content = actions
             )
         }

@@ -138,6 +138,7 @@ fun TopControls() {
                             url = shareUrl,
                             title = mediaItem.mediaMetadata.title.toString(),
                             image = mediaItem.mediaMetadata.artworkUri.toString(),
+                            color = MaterialTheme.colorScheme.background,
                             onClick = {
                                 AnalyticsService.track(
                                     Click(

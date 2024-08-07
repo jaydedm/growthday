@@ -1,11 +1,11 @@
 package com.growthday.growthday.views.journal
 
+import ToolBar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -13,14 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -56,13 +54,10 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        TopAppBar(
-            title = { Text(journal.formattedDate) },
-            navigationIcon = {
-                IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = null)
-                }
-            },
+        ToolBar(
+            title = journal.formattedDate,
+            isVisible = true,
+            onBackClick = {navController.popBackStack() },
             actions = {
                 IconButton(onClick = {
                     ShareContent(context, ShareUrls.JOURNAL, "Journal", null)
@@ -71,7 +66,6 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
                 }
                 JournalActionButton(journal, viewModel)
             },
-            windowInsets = WindowInsets(top = 0, bottom = 0),
         )
         Column(
             modifier = Modifier
