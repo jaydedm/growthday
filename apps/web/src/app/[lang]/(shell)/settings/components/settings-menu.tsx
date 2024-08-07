@@ -21,22 +21,23 @@ const menuItems = [
       </Trans>
     ),
     link: '/membership-and-billing'
-  },
+  } /*
   {
     id: 'give-a-gift',
     label: <Trans id="settings.menu.give-a-gift">Give a Gift</Trans>,
     link: '/gift'
-  },
+  },*/,
   {
     id: 'referral-program',
     label: <Trans id="settings.menu.referral-program">Referral program</Trans>,
     link: '/referral'
-  },
+  } /*
   {
     id: 'teams',
     label: <Trans id="settings.menu.teams">Teams</Trans>,
     link: '/teams'
-  },
+  } 
+  */,
   {
     id: 'privacy',
     label: <Trans id="settings.menu.privacy">Privacy</Trans>,

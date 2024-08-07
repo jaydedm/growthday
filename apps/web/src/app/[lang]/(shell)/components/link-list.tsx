@@ -68,6 +68,7 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.journal">Journal</Trans>,
       ariaLabel: i18n.t('left-nav.journal')
     },
+    /* TODO(GD3-799): Unhide when community work begins.
     {
       id: 'nav-community',
       href: '/community',
@@ -75,6 +76,7 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.community">Community</Trans>,
       ariaLabel: i18n.t('left-nav.community')
     },
+    */
     {
       id: 'nav-life-scores',
       href: '/life-scores',
@@ -82,6 +84,7 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
       ariaLabel: i18n.t('left-nav.life-scores')
     },
+    /*
     {
       id: 'nav-checklists',
       href: '/checklists',
@@ -89,6 +92,7 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.checklists">Checklists</Trans>,
       ariaLabel: i18n.t('left-nav.checklists')
     },
+    */
     {
       id: 'nav-notes',
       href: '/notes',

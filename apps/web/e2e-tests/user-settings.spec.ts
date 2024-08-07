@@ -20,11 +20,11 @@ test.describe('User Settings', () => {
     ).toHaveAttribute('aria-selected', 'true');
 
     // Verify the presence of other tabs
-    await expect(page.getByRole('tab', { name: 'Give a gift' })).toBeVisible();
+    //await expect(page.getByRole('tab', { name: 'Give a gift' })).toBeVisible();
     await expect(
       page.getByRole('tab', { name: 'Referral program' })
     ).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Teams' })).toBeVisible();
+    //await expect(page.getByRole('tab', { name: 'Teams' })).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Privacy' })).toBeVisible();
     await expect(
       page.getByRole('tab', { name: 'Sign in & security' })
