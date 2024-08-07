@@ -53,8 +53,7 @@ export function ProfilePageContentWithQuery({
   }
 
   const isOwner =
-    !!publicProfile?.publicProfileId &&
-    publicProfile?.publicProfileId === currentUserProfile?.publicProfileId;
+    !publicProfileId || publicProfileId === currentUserProfile?.publicProfileId;
 
   return (
     <>
