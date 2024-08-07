@@ -18,6 +18,9 @@ import { createDynamodbStreamingResources } from './functions/dynamodb/create-dy
 import { storage } from './storage/resource';
 import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
+import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
+import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
+import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -38,7 +41,12 @@ const backend = defineBackend({
   joinReferralProgramHandler,
   updateReferralProfileHandler,
   getReferralEarningsSummaryHandler,
-  getReferralProfileHandler
+  getReferralProfileHandler,
+
+  // payment handlers
+  getPaymentMethodHandler,
+  addPaymentMethodHandler,
+  updatePaymentMethodHandler
 });
 
 export type Backend = typeof backend;
@@ -71,5 +79,8 @@ overrideParameterStorePermissions(
   backend.joinReferralProgramHandler.resources.lambda,
   backend.updateReferralProfileHandler.resources.lambda,
   backend.getReferralEarningsSummaryHandler.resources.lambda,
-  backend.getReferralProfileHandler.resources.lambda
+  backend.getReferralProfileHandler.resources.lambda,
+  backend.getPaymentMethodHandler.resources.lambda,
+  backend.addPaymentMethodHandler.resources.lambda,
+  backend.updatePaymentMethodHandler.resources.lambda
 );

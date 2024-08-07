@@ -18,6 +18,7 @@ import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 import { cdnSchema } from './schema/cdn';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { EntityViewSchema } from './schema/entity-views';
+import { paymentSchema } from './schema/payment';
 
 const schema = a
   .schema({
@@ -36,7 +37,8 @@ const schema = a
     ...socialProofSchema,
     ...growthCoinTransactionSchema,
     ...referralSchema,
-    ...EntityViewSchema
+    ...EntityViewSchema,
+    ...paymentSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

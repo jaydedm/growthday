@@ -25,6 +25,16 @@ export function overrideAuthResources({
       Name: 'first_promoter_id',
       AttributeDataType: 'Number',
       Mutable: true
+    },
+    {
+      Name: 'stripe_payment_id',
+      AttributeDataType: 'String',
+      Mutable: true
+    },
+    {
+      Name: 'stripe_customer_id',
+      AttributeDataType: 'String',
+      Mutable: true
     }
   ]);
   cfnUserPool.addPropertyOverride('Policies', {

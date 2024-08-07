@@ -9,6 +9,9 @@ import { getReferralProfileHandler } from '../functions/queries/get-referral-pro
 import { getResourceName } from '../utils/get-resource-name';
 import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
+import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
+import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
+import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -120,6 +123,13 @@ export const auth = defineAuth({
     allow.resource(joinReferralProgramHandler).to(['manageUsers']),
     allow.resource(updateReferralProfileHandler).to(['manageUsers']),
     allow.resource(getReferralProfileHandler).to(['manageUsers']),
-    allow.resource(getReferralEarningsSummaryHandler).to(['manageUsers'])
+    allow.resource(getReferralEarningsSummaryHandler).to(['manageUsers']),
+    allow
+      .resource(addPaymentMethodHandler)
+      .to(['updateUserAttributes', 'getUser']),
+    allow
+      .resource(updatePaymentMethodHandler)
+      .to(['updateUserAttributes', 'getUser']),
+    allow.resource(getPaymentMethodHandler).to(['getUser'])
   ]
 });
