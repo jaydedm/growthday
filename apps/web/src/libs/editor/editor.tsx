@@ -133,20 +133,22 @@ export function InitializeEditor({
         }
       }
     },
-    [maxLength, onValidateRef, isValidState, props.content]
+    [maxLength, onValidateRef, isValidState]
   );
 
   useEffect(() => {
     handleValidation(props.content as string);
-  }, [handleValidation, props.content]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.content]);
 
   const handleUpdate = useCallback(
     ({ editor, transaction }: EditorEvents['update']) => {
       const content = getEditorContent(editor);
       onChange?.(content, editor);
       onUpdate?.({ editor, transaction });
+      handleValidation(content);
     },
-    [onChange, onUpdate]
+    [handleValidation, onChange, onUpdate]
   );
 
   const extensionsWithProps = useMemo(
