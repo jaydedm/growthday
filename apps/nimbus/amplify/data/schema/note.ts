@@ -5,7 +5,6 @@ export const noteSchema = {
     .model({
       content: a.string().required(),
       pinned: a.boolean().required().default(false),
-      /* @deprecated */
       entityPosition: a.integer(),
       entityType: a.ref('EntityType').required(),
       entityId: a.id().required(),
@@ -17,7 +16,6 @@ export const noteSchema = {
         ])
     })
     .secondaryIndexes((index) => [
-
       index('owner')
         .sortKeys(['createdAt'])
         .name('byOwner')
@@ -28,7 +26,6 @@ export const noteSchema = {
         .name('byEntityId')
         .queryField('listNotesByEntityId'),
 
-      /* @deprecated */
       index('entityId').sortKeys(['entityPosition'])
     ])
     .authorization((allow) => [allow.owner()]),
