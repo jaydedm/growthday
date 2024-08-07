@@ -19,8 +19,8 @@
   },
   "homepage": "https://github.com/GrowthDay/client#readme",
   "devDependencies": {
-    "@aws-amplify/backend": "^1.0.2",
-    "@aws-amplify/backend-cli": "^1.0.3",
-    "typescript": "^5.4.5"
+    "@aws-amplify/backend": "^1.0.4",
+    "@aws-amplify/backend-cli": "^1.2.2",
+    "typescript": "^5.5.4"
   }
 }
