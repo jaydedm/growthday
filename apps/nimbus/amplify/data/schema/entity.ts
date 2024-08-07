@@ -10,7 +10,12 @@ export const entitySchema = {
     'COURSE_LESSON',
     'COURSE_CHAPTER',
     'COURSE',
-    'EVENT'
+    'EVENT',
+    'CHALLENGE',
+    'CHALLENGE_DAY',
+    'CHALLENGE_TASK_ITEM',
+    'CHALLENGE_TASK_JOURNAL',
+    'CHALLENGE_TASK_SHARE'
   ]),
   EntityImageType: a.enum([
     'BACKGROUND',
