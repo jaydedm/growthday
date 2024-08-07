@@ -187,6 +187,8 @@ jobs:
         run: unzip -q build-artifacts.zip
       - name: Run Playwright Install
         run: npx playwright install --with-deps
+      - name: Install latest Chrome
+        run: sudo apt-get update && sudo apt-get install -y google-chrome-stable
       - name: Run E2E Tests
         run: npm run e2e
       - name: Upload Playwright Report

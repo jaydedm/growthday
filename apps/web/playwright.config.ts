@@ -1,5 +1,42 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
+import { sync as whichSync } from 'which';
+
+// Log the PATH for debugging purposes
+//console.log('System PATH:', process.env.PATH);
+
+// Function to find Chrome executable with fallback paths
+function findChromeExecutable() {
+  const possibleExecutables = [
+    'google-chrome',
+    'chrome',
+    'chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chrome',
+    '/usr/bin/chromium',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+  ];
+
+  for (const executable of possibleExecutables) {
+    const path = whichSync(executable, { nothrow: true });
+    if (path) {
+      return path;
+    }
+  }
+  return null;
+}
+
+// Find the Chrome executable path
+const chromePath = findChromeExecutable();
+
+// Log the found Chrome path for debugging purposes
+//console.log('Found Chrome executable:', chromePath);
+
+// Throw an error if Chrome is not found in the PATH or fallback paths
+if (!chromePath) {
+  throw new Error('Chrome executable not found in PATH or fallback paths');
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -34,27 +71,42 @@ export default defineConfig({
     /* Set browser headers for i18n */
     extraHTTPHeaders: {
       'Accept-Language': 'en-US,en;q=0.9'
-    }
+    },
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: {
+          executablePath: chromePath, // Use the dynamically found Chrome path
+        },
+      },
       testMatch: '*/*.spec.ts',
       testIgnore: ['*/*.mobile.spec.ts', '*/*.performance.spec.ts'],
       fullyParallel: true
     },
     {
       name: 'mobile chromium',
-      use: { ...devices['Pixel 5'] },
+      use: {
+        ...devices['Pixel 5'],
+        launchOptions: {
+          executablePath: chromePath, // Use the dynamically found Chrome path
+        },
+      },
       testMatch: '**/*.mobile.spec.ts',
       fullyParallel: true
     },
     {
       name: 'performance',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: {
+          executablePath: chromePath, // Use the dynamically found Chrome path
+        },
+      },
       testMatch: '*/*.performance.spec.ts',
       fullyParallel: false
     },
