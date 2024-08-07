@@ -1,7 +1,7 @@
 package com.growthday.growthday.ui
 
-import ToolBar
 import RichTextEditor
+import ToolBar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -117,7 +117,7 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
             RichTextEditor(
                 initialText=content,
                 modifier = Modifier
-                    .consumeWindowInsets(PaddingValues(bottom = (174).dp))
+                    .consumeWindowInsets(PaddingValues(bottom = (120).dp))
                     .imePadding()
                     .fillMaxSize(),
                 onTextChanged = {
