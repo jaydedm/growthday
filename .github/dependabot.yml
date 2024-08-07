@@ -61,7 +61,7 @@ updates:
       development-dependencies:
         dependency-type: "development"
 
-  # Maintain dependencies for npm for nimbus
+  # Maintain dependencies for npm for android
   - package-ecosystem: 'gradle'
     directory: '/apps/android'
     allow:
@@ -77,8 +77,24 @@ updates:
       development-dependencies:
         dependency-type: "development"
 
-  # Maintain dependencies for npm for nimbus
+  # Maintain dependencies for npm for ios
   - package-ecosystem: 'swift'
+    directory: '/apps/ios'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: "all"
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - "chriswindings"
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+      development-dependencies:
+        dependency-type: "development"
+  
+  # Maintain dependencies for npm for ios
+  - package-ecosystem: 'npm'
     directory: '/apps/ios'
     allow:
       # Allow both direct and indirect updates for all packages
