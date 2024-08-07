@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.growthday.models.formattedDate
 import com.growthday.growthday.models.questions
+import com.growthday.growthday.styles.DeepBlue
 import com.growthday.growthday.ui.screens.LocalJournalNavController
 import com.growthday.growthday.views.journal.JournalImageGrid
 import com.growthday.growthday.views.journal.JournalTypeChip
@@ -92,6 +93,7 @@ fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean =
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 4,
                 modifier = Modifier.padding(bottom = 4.dp),
+                linkColor = DeepBlue,
                 onClick = onClick
 
             )

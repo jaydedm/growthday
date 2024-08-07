@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Note
 import com.growthday.growthday.screens.LocalNoteNavController
+import com.growthday.growthday.styles.DeepBlue
 import com.growthday.growthday.views.notes.NoteEntityCard
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import java.text.SimpleDateFormat
@@ -48,6 +49,7 @@ fun NoteCard(note: Note) {
             onClick = {
                 navController.navigate("note_detail/${note.id}")
             },
+            linkColor = DeepBlue,
             modifier = Modifier.padding(bottom = 4.dp)
         )
 

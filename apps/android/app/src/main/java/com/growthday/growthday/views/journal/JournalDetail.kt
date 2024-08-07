@@ -38,6 +38,7 @@ import com.growthday.growthday.models.SearchJournalModel
 import com.growthday.growthday.models.allowedImageCount
 import com.growthday.growthday.models.formattedDate
 import com.growthday.growthday.models.questions
+import com.growthday.growthday.styles.DeepBlue
 import com.growthday.growthday.utils.ShareUrls
 import com.growthday.growthday.views.ShareContent
 import dev.jeziellago.compose.markdowntext.MarkdownText
@@ -110,6 +111,7 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
                                 markdown = response,
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.padding(bottom = 4.dp),
+                                linkColor = DeepBlue,
                             )
                         }
                     }
