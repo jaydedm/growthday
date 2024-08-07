@@ -149,18 +149,6 @@ export function AppHeader() {
                     <Trans id="app-header.upgrade">Upgrade</Trans>
                   </Button>
                 </Stack>
-                <IconButton
-                  id="nav-notifications"
-                  data-testid="nav-notifications"
-                  color="inherit"
-                  href="/notifications"
-                  onClick={() => {
-                    handleClick('nav-notifications');
-                  }}
-                  aria-label={i18n.t('app-header.notifications')}
-                >
-                  <NotificationIcon />
-                </IconButton>
               </>
             ) : (
               <Button

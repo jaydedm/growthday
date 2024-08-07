@@ -25,9 +25,6 @@ test.describe('User Settings', () => {
       page.getByRole('tab', { name: 'Referral program' })
     ).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Teams' })).toBeVisible();
-    await expect(
-      page.getByRole('tab', { name: 'Notification preferences' })
-    ).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Privacy' })).toBeVisible();
     await expect(
       page.getByRole('tab', { name: 'Sign in & security' })

@@ -28,11 +28,6 @@ test.describe('Header Bar Navigation', () => {
     await expect(referral).toBeVisible();
     await expect(referral).toHaveAttribute('href', '/settings/referral');
 
-    // should display the notifications button and functional link
-    const notifications = page.getByTestId('nav-notifications');
-    await expect(notifications).toBeVisible();
-    await expect(notifications).toHaveAttribute('href', '/notifications');
-
     // should display the user menu
     const userMenu = page.getByTestId('nav-user-profile-menu');
     await expect(userMenu).toBeVisible();

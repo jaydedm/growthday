@@ -38,15 +38,6 @@ const menuItems = [
     link: '/teams'
   },
   {
-    id: 'notification-preferences',
-    label: (
-      <Trans id="settings.menu.notification-preferences">
-        Notification preferences
-      </Trans>
-    ),
-    link: '/notification-preferences'
-  },
-  {
     id: 'privacy',
     label: <Trans id="settings.menu.privacy">Privacy</Trans>,
     link: '/privacy'

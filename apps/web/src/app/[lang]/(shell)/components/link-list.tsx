@@ -111,15 +111,7 @@ export function LinkList(props: ListProps) {
       href: '/settings',
       Icon: SettingsIcon,
       title: <Trans id="left-nav.settings">Settings</Trans>,
-      ariaLabel: i18n.t('left-nav.settings'),
-      divider: true
-    },
-    {
-      id: 'nav-notifications',
-      href: '/notifications',
-      Icon: NotificationIcon,
-      title: <Trans id="left-nav.notifications">Notifications</Trans>,
-      ariaLabel: i18n.t('left-nav.notifications')
+      ariaLabel: i18n.t('left-nav.settings')
     }
   ];
 

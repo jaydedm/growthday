@@ -12,8 +12,7 @@ test.describe('Side Bar Navigation', () => {
     { id: '#nav-learn', name: 'Learn', url: '/learn' },
     { id: '#nav-community', name: 'Community', url: '/community' },
     { id: '#nav-feedback', name: 'Feedback', url: '/feedback' },
-    { id: '#nav-settings', name: 'Settings', url: '/settings' },
-    { id: '#nav-notifications', name: 'Notifications', url: '/notifications' }
+    { id: '#nav-settings', name: 'Settings', url: '/settings' }
   ];
 
   // TODO: Remove flakiness by reducing surrounding calls to navigation
