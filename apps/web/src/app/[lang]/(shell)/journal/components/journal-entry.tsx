@@ -33,11 +33,10 @@ import {
 import { UpdateJournal } from './update-journal';
 
 export type JournalEntryProps = {
-  query?: string;
   journal: JournalItem;
 };
 
-export function JournalEntry({ query, journal }: JournalEntryProps) {
+export function JournalEntry({ journal }: JournalEntryProps) {
   const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
   const { mutateAsync: deleteJournal } = useDeleteJournal();
@@ -150,7 +149,7 @@ export function JournalEntry({ query, journal }: JournalEntryProps) {
                   journal={journal}
                 />
               ) : (
-                <RenderJournal query={query} journal={journal} />
+                <RenderJournal journal={journal} />
               )}
             </Stack>
           </Stack>

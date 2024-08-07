@@ -10,14 +10,12 @@ import { useMemo } from 'react';
 import { JournalItem } from '../api/types';
 import Typography from '@mui/material/Typography';
 import { ImageUploadList } from '@/components/image-upload-list';
-import { Marker } from 'react-mark.js';
 
 export type RenderJournalProps = {
   journal: JournalItem;
-  query?: string;
 };
 
-export function RenderJournal({ query, journal }: RenderJournalProps) {
+export function RenderJournal({ journal }: RenderJournalProps) {
   const { journalType, customPrompts, responses } = journal;
   const { i18n } = useLingui();
 
@@ -48,9 +46,7 @@ export function RenderJournal({ query, journal }: RenderJournalProps) {
                 {questions[index]}
               </Typography>
             )}
-            <Marker mark={query}>
-              <RenderHTML>{response}</RenderHTML>
-            </Marker>
+            <RenderHTML>{response}</RenderHTML>
           </Stack>
         ) : null
       )}

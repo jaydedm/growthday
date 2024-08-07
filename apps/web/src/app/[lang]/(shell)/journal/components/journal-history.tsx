@@ -104,7 +104,7 @@ export function JournalHistory() {
       {!!data?.length ? (
         <Stack direction="column">
           {data.map((journal) => (
-            <JournalEntry query={query} journal={journal} key={journal.id} />
+            <JournalEntry journal={journal} key={journal.id} />
           ))}
           <InfiniteLoader
             isLoading={isFetchingNextPage}
