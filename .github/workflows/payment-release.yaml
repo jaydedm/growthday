@@ -19,7 +19,7 @@ jobs:
           token: ''
           filters: |
             payment:
-            - './payment/**'
+            - './apps/payment/**'
             - './.github/workflows/payment-release.yaml'
   deploy-payment-shared-infrastructure:
     needs: [changes]
@@ -32,7 +32,7 @@ jobs:
       cancel-in-progress: false
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
-      template-path: ./payment/payment-shared-infrastructure/template.yaml
+      template-path: ./apps/payment/payment-shared-infrastructure/template.yaml
       stack-name: payment-shared-infrastructure
       environment: data
   deploy-payment-lambdas:
@@ -46,6 +46,6 @@ jobs:
     uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
     with:
       environment: data
-      template-path:  ./payment/payment-lambdas/template.yaml
+      template-path: ./apps/payment/payment-lambdas/template.yaml
       stack-name: payment-lambdas
       use-container: 'true'

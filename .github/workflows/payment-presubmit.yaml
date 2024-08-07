@@ -23,7 +23,7 @@ jobs:
           token: ''
           filters: |
             payment:
-            - './payment/**'
+            - './apps/payment/**'
             - './.github/workflows/payment-*.yaml'
   validate-payment-cloudformation:
     name: Validate Payments Cloudformation
@@ -34,8 +34,8 @@ jobs:
     strategy:
       matrix:
         template:
-          - payment/payment-shared-infrastructure/template.yaml
-          - payment/payment-lambdas/template.yaml
+          - apps/payment/payment-shared-infrastructure/template.yaml
+          - apps/payment/payment-lambdas/template.yaml
     if: ${{ (needs.changes.outputs.payment == 'true') }}
     steps:
       - name: Check out code
