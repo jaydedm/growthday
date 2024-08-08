@@ -27,7 +27,7 @@ export function NotePageHeaderMobile() {
     if (selected) {
       noteStore.set.selected(undefined);
     }
-    const value = searchRef.current?.value ?? '';
+    const value = (searchRef.current?.value ?? '').trim();
     if (e.key === 'Enter') {
       e.preventDefault();
       searchStore.set.query(value);
@@ -35,7 +35,7 @@ export function NotePageHeaderMobile() {
   };
 
   const handleInput = () => {
-    const value = searchRef.current?.value ?? '';
+    const value = (searchRef.current?.value ?? '').trim();
     if (!value) {
       searchStore.set.query('');
     }

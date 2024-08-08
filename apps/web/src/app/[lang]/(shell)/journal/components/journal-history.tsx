@@ -43,7 +43,7 @@ export function JournalHistory() {
     });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    const value = inputRef.current?.value ?? '';
+    const value = (inputRef.current?.value ?? '').trim();
     if (e.key === 'Enter') {
       e.preventDefault();
       setQuery(value);
@@ -52,7 +52,7 @@ export function JournalHistory() {
 
   // clear out value if empty
   const handleInput = () => {
-    const value = inputRef.current?.value ?? '';
+    const value = (inputRef.current?.value ?? '').trim();
     debouncedSetQuery.cancel?.();
     if (!value) {
       debouncedSetQuery(value);

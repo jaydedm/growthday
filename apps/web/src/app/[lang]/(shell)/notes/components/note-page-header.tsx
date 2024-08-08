@@ -30,7 +30,7 @@ export function NotePageHeader() {
     if (selected) {
       noteStore.set.selected(undefined);
     }
-    const value = searchRef.current?.value ?? '';
+    const value = (searchRef.current?.value ?? '').trim();
     if (e.key === 'Enter') {
       e.preventDefault();
       searchStore.set.query(value);
@@ -38,7 +38,7 @@ export function NotePageHeader() {
   };
 
   const handleInput = () => {
-    const value = searchRef.current?.value ?? '';
+    const value = (searchRef.current?.value ?? '').trim();
     if (!value) {
       searchStore.set.query('');
     }
@@ -67,7 +67,6 @@ export function NotePageHeader() {
           onKeyDown={handleKeyDown}
           onInput={handleInput}
         />
-
       </Box>
 
       <Box
@@ -133,7 +132,17 @@ export function NotePageHeader() {
             id="notes-filter-by-courses-button"
             disableElevation
             variant="filter"
-            className={filter ? [EntityType.COURSE, EntityType.COURSE_CHAPTER, EntityType.COURSE_LESSON].includes(filter) ? 'Mui-selected' : '' : undefined}
+            className={
+              filter
+                ? [
+                    EntityType.COURSE,
+                    EntityType.COURSE_CHAPTER,
+                    EntityType.COURSE_LESSON
+                  ].includes(filter)
+                  ? 'Mui-selected'
+                  : ''
+                : undefined
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-courses-button',
@@ -149,7 +158,13 @@ export function NotePageHeader() {
             id="notes-filter-by-event-button"
             disableElevation
             variant="filter"
-            className={filter ? [EntityType.EVENT, EntityType.REPLAY].includes(filter) ? 'Mui-selected' : '' : undefined}
+            className={
+              filter
+                ? [EntityType.EVENT, EntityType.REPLAY].includes(filter)
+                  ? 'Mui-selected'
+                  : ''
+                : undefined
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-event-button',

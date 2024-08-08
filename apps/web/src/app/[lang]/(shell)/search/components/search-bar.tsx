@@ -94,7 +94,7 @@ export function SearchBar(props: SearchBarProps) {
   const searchParams = useSearchParams();
   const { i18n } = useLingui();
 
-  const query = searchParams.get('query') ?? '';
+  const query = (searchParams.get('query') ?? '').trim();
   const [debouncedValue, setDebouncedValue] = useDebounceValue('', 500);
   const [inputValue, setInputValue] = useState(query);
 
@@ -117,14 +117,15 @@ export function SearchBar(props: SearchBarProps) {
       });
       router.push(getEntityPath(details.option));
     }
-    if (reason === 'createOption') {
+    const trimmedValue = (value as string)?.trim();
+    if (reason === 'createOption' && trimmedValue) {
       event.preventDefault();
       analytics.track('Search', {
         element_id: 'search',
         parent_id: props.parent_id,
         type: 'BUTTON'
       });
-      router.push(`/search?query=${value}`);
+      router.push(`/search?query=${trimmedValue}`);
     }
   };
 
@@ -137,7 +138,7 @@ export function SearchBar(props: SearchBarProps) {
   }, [pathname, query]);
 
   useEffect(() => {
-    setDebouncedValue(inputValue);
+    setDebouncedValue(inputValue?.trim());
     return () => setDebouncedValue.cancel();
   }, [setDebouncedValue, inputValue]);
 
