@@ -1,5 +1,5 @@
 import type { GraphQLResult } from '@aws-amplify/api-graphql';
-import { client } from '../client';
+import { appsyncClient } from './client';
 
 export async function runGraphqlQuery(
   query: string,
@@ -11,7 +11,7 @@ export async function runGraphqlQuery(
       JSON.stringify({ query, variables }, null, 2)
     );
 
-    const { data, errors } = (await client.graphql({
+    const { data, errors } = (await appsyncClient.graphql({
       query,
       variables,
       authMode: 'iam'

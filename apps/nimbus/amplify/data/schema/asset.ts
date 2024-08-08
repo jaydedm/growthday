@@ -2,6 +2,7 @@ import { a } from '@aws-amplify/backend';
 
 export const assetSchema = {
   AssetType: a.enum([
+    'IMAGE_URL',
     'AUDIO_URL',
     'PDF_URL',
     'VIDEO_URL',
@@ -13,6 +14,7 @@ export const assetSchema = {
     .model({
       locator: a.string().required(),
       title: a.string(),
+      description: a.string(),
       assetType: a.ref('AssetType').required(),
       entityId: a.id(),
       entity: a.belongsTo('Entity', 'entityId')

@@ -17,7 +17,7 @@ export const commentSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ]),
       author: a.belongsTo('UserProfile', 'owner'),
-      visibility: a.ref('CommentVisibility'), // @default(value: "VISIBLE")
+      visibility: a.ref('CommentVisibility'),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
       createdAt: a.datetime().required()

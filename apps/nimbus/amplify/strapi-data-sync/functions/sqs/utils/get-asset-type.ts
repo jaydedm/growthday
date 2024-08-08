@@ -15,7 +15,9 @@ const AUDIO_EXTENSIONS =
 const VIDEO_EXTENSIONS =
   /\.(mp4|avi|mov|flv|wmv|mkv|m4v|webm|ogv|mpg|mpeg|vob|rm|3gp|divx|xvid|ts|m2ts|mts|mpd|m3u8)($|\?)/i;
 
-const DOC_EXTENSION = /\.(pdf|png|jpg)($|\?)/i;
+const IMAGE_EXTENSION = /\.(png|jpg)($|\?)/i;
+
+const DOC_EXTENSION = /\.(pdf)($|\?)/i;
 
 function retrieveYoutubeIdFromUrl(input?: string | null) {
   return input?.match(YOUTUBE_VIDEO_ID_REGEX)?.[7] || null;
@@ -56,6 +58,8 @@ export function getAssetTypeFromUrl(input?: string): {
         return { locator: input, assetType: 'AUDIO_URL' };
       case DOC_EXTENSION.test(input):
         return { locator: input, assetType: 'PDF_URL' };
+      case IMAGE_EXTENSION.test(input):
+        return { locator: input, assetType: 'IMAGE_URL' };
     }
   }
   return { locator: input ?? '' };
@@ -74,11 +78,12 @@ export function getAssetTypeFromType(input?: string): AssetType | undefined {
         return 'VIDEO_URL';
       case input.includes('audio'):
         return 'AUDIO_URL';
-      case input.includes('pdf') ||
-        input.includes('image') ||
+      case input.includes('pdf'):
+        return 'PDF_URL';
+      case input.includes('image') ||
         input.includes('png') ||
         input.includes('jpg'):
-        return 'PDF_URL';
+        return 'IMAGE_URL';
     }
   }
 }

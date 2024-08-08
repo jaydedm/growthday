@@ -20,6 +20,16 @@ export const socialProofSchema = {
           allow.group('content'),
           allow.owner()
         ]),
+      joinCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.authenticated(),
+          allow.group('content'),
+          allow.owner()
+        ]),
       commentsCount: a
         .integer()
         .default(0)

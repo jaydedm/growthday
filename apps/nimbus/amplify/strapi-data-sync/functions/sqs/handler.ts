@@ -1,44 +1,13 @@
 import type { SQSHandler } from 'aws-lambda';
-import { Amplify } from 'aws-amplify';
-import { env } from '$amplify/env/data-sync-sqs';
-
-const key = Object.keys(env).find((k) =>
-  k.endsWith('DATA_GRAPHQL_ENDPOINT')
-) as keyof typeof env;
-
-const endpoint = env[key];
-
-Amplify.configure(
-  {
-    API: {
-      GraphQL: {
-        endpoint,
-        region: env.AWS_REGION,
-        defaultAuthMode: 'iam'
-      }
-    }
-  },
-  {
-    Auth: {
-      credentialsProvider: {
-        getCredentialsAndIdentityId: async () => ({
-          credentials: {
-            accessKeyId: env.AWS_ACCESS_KEY_ID,
-            secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
-            sessionToken: env.AWS_SESSION_TOKEN
-          }
-        }),
-        clearCredentialsAndIdentityId: () => {
-          /* noop */
-        }
-      }
-    }
-  }
-);
-
+import dayjs from 'dayjs';
 import { getStrapiItem } from '../../utils/strapi-axios';
 import { handlers } from './handlers';
 import { StrapiEventData, StrapiEventEntry, StrapiEventEnum } from './types';
+import utc from 'dayjs/plugin/utc';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+
+dayjs.extend(customParseFormat);
+dayjs.extend(utc);
 
 export async function syncToStrapi(message: StrapiEventData) {
   const handler = handlers[message.model];

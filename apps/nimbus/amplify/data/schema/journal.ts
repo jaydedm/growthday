@@ -25,14 +25,22 @@ export const journalSchema = {
       datetime: a.datetime().required(),
       journalType: a.ref('JournalType').required(),
       customPrompts: a.string().array(),
-      responses: a.string().array()
+      responses: a.string().array(),
+      parentId: a.string()
     })
     .secondaryIndexes((index) => [
-      index('owner')
-        .sortKeys(['journalType', 'datetime'])
+      index('journalType')
+        .sortKeys(['datetime'])
         .name('byType')
-        .queryField('listJournalByType'),
-      index('owner').sortKeys(['datetime'])
+        .queryField('listByType'),
+      index('owner')
+        .sortKeys(['datetime'])
+        .name('byOwner')
+        .queryField('listByOwner'),
+      index('parentId')
+        .sortKeys(['datetime'])
+        .name('byParentId')
+        .queryField('listByParentId')
     ])
     .authorization((allow) => [allow.owner()]),
   searchJournals: a
