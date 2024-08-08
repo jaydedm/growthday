@@ -1,4 +1,3 @@
-
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
@@ -204,12 +203,10 @@ fun YouStack() {
                     onBackClick = { youNavController.popBackStack() }
                 )
             },
-        ) { paddingValues ->
+        ) {
             NavHost(
                 navController = youNavController,
                 startDestination = "you_screen",
-                modifier = Modifier
-                    .then(if (showTopBar) Modifier.padding(paddingValues) else Modifier)
             ) {
                 composable("you_screen") {
                     Column(
@@ -223,7 +220,7 @@ fun YouStack() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 20.dp)
+                                .padding(vertical = 12.dp)
                         ) {
                             Avatar(name = name, size = 71.dp)
                             Text(
@@ -302,7 +299,9 @@ fun ToolBar(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth().padding(8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -390,7 +389,12 @@ fun EnvironmentPicker() {
     val sharedPreferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
     val editor = sharedPreferences.edit()
 
-    val initialEnvironment = EnvOptions.fromRawValue(sharedPreferences.getString("amplifyEnvironment", EnvOptions.DEV.rawValue) ?: EnvOptions.DEV.rawValue)
+    val initialEnvironment = EnvOptions.fromRawValue(
+        sharedPreferences.getString(
+            "amplifyEnvironment",
+            EnvOptions.DEV.rawValue
+        ) ?: EnvOptions.DEV.rawValue
+    )
     var selectedEnvironment by remember { mutableStateOf(initialEnvironment) }
 
     Column {
@@ -437,4 +441,3 @@ data class MenuItemData(
 val LocalYouScreenNavController = compositionLocalOf<NavHostController> {
     error("NavController not provided")
 }
-
