@@ -90,7 +90,7 @@ fun JournalCreatePlaceholder() {
                 .fillMaxWidth()
                 .height(80.dp)
                 .padding(horizontal = 16.dp)
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.colorScheme.background)
                 .alpha(0.3f)
         ) {
             Text(

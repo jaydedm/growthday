@@ -94,13 +94,13 @@ fun LifeScoreScreen() {
                 )
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
+            HorizontalDivider(color = MaterialTheme.colorScheme.primary)
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dataBoxHeight)
-                    .background(MaterialTheme.colorScheme.secondaryContainer),
+                    .background(MaterialTheme.colorScheme.tertiary),
             ) {
                 Text(
                     text = formattedDate, modifier = Modifier.padding(16.dp)
@@ -200,7 +200,7 @@ fun LifescoreCard() {
                 CircularProgressIndicator(
                     progress = {averagePercent.toFloat() / 100},
                     modifier = Modifier.size(100.dp),
-                    trackColor = MaterialTheme.colorScheme.secondaryContainer
+                    trackColor = MaterialTheme.colorScheme.tertiary
                 )
             }
 

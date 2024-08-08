@@ -300,7 +300,7 @@ fun StepTracker(
                         if (currentStep == number) {
                             MaterialTheme.colorScheme.secondary
                         } else {
-                            MaterialTheme.colorScheme.secondaryContainer
+                            MaterialTheme.colorScheme.tertiary
                         }
                     )
             )

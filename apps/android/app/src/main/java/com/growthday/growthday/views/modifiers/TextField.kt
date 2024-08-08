@@ -92,12 +92,14 @@ private object TextFieldStyles {
     fun default(): TextFieldStyle {
         return TextFieldStyle(
             colors = OutlinedTextFieldDefaults.colors(
-                unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                unfocusedBorderColor = Color.LightGray,
-                focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                focusedContainerColor = MaterialTheme.colorScheme.background,
+                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceVariant,
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
                 focusedLabelColor = MaterialTheme.colorScheme.primary,
-                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                focusedTextColor = MaterialTheme.colorScheme.surfaceDim,
+                unfocusedTextColor = MaterialTheme.colorScheme.surfaceDim,
+                errorTextColor = MaterialTheme.colorScheme.surfaceDim,
                 cursorColor = MaterialTheme.colorScheme.onSurface
             ),
             singleLine = true,
