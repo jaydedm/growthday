@@ -39,14 +39,12 @@ export class AssetHandler extends SyncHandler {
 
     const fileName = path.basename(locator);
     const title = entry.title || entry.name || fileName || '';
-    const description = entry.description || '';
 
     return {
       id: uuidV5(entry.parentId + locator + assetType, UUID_NAMESPACE),
       locator,
       title,
-      assetType,
-      description
+      assetType
     };
   }
 }

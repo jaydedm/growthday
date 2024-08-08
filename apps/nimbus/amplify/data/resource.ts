@@ -2,7 +2,6 @@ import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { assetSchema } from './schema/asset';
-import { challengeProgressSchema } from './schema/challenge-progress';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
 import { entitySchema } from './schema/entity';
@@ -25,7 +24,6 @@ const schema = a
   .schema({
     ...assetSchema,
     ...cdnSchema,
-    ...challengeProgressSchema,
     ...cognitoUserSchema,
     ...commentSchema,
     ...entitySchema,
