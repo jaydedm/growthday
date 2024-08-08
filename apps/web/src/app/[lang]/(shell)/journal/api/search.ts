@@ -1,59 +1,49 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
-import SearchJournalsQuery from './search-journals.graphql';
-import { JournalItem } from './types';
-import { GraphQLResult } from '@aws-amplify/api-graphql';
-import compact from 'lodash-es/compact';
-import {
-  searchJournalsVariables,
-  SearchJournalsFilterInput,
-  searchJournalsQueryKey
-} from './query-options';
-
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useInfiniteQuery } from '@tanstack/react-query';
+import compact from 'lodash-es/compact';
+import { ListJournalsPageParam } from '../types';
+import {
+  ListJournalsFilterInput,
+  listJournalsQueryKey,
+  listJournalsVariables
+} from './query-options';
 
-export function useSearchJournals(filterInput: SearchJournalsFilterInput = {}) {
-  const isSignedIn = authStore.useTracked.isSignedIn();
-  const queryKey = searchJournalsQueryKey(filterInput);
-  const listOptions = searchJournalsVariables(filterInput);
+export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
+  const owner = authStore.useTracked.userId();
+  const queryKey = listJournalsQueryKey(filterInput);
+  const { journalType, query, size } = listJournalsVariables(filterInput);
   const graphqlClient = useGraphqlClient();
 
   return useInfiniteQuery({
-    initialPageParam: 0,
+    initialPageParam: {} as ListJournalsPageParam,
     queryKey,
-    queryFn: async ({ pageParam = 0 }) => {
-      // const { data: journals, errors } =
-      //   await graphqlClient.queries.searchJournals({
-      //     ...listOptions,
-      //     from: pageParam,
-      //   });
-      // TODO: Switch back to searchJournals query when selectionSet with custom queries is available in aws sdk
-      const { data, errors } = (await graphqlClient.graphql({
-        query: SearchJournalsQuery,
-        variables: {
-          ...listOptions,
-          from: pageParam
-        }
-      })) as GraphQLResult<{ searchJournals: JournalItem[] }>;
+    queryFn: async ({ pageParam }) => {
+      const { data, errors } = await graphqlClient.queries.searchJournals({
+        query,
+        size,
+        from: pageParam?.from ?? 0,
+        sortDirections: ['DESC'],
+        sortFields: ['datetime'],
+        ...(journalType ? { journalType: [journalType] } : {})
+      });
 
       if (errors?.length) {
         throw errors;
       }
 
       return {
-        journals: compact(data.searchJournals) as JournalItem[],
-        pageParam: pageParam + listOptions.size
+        data,
+        pageParam:
+          data?.length === size ? { from: size + (pageParam?.from ?? 0) } : {}
       };
     },
     select: (infiniteData) =>
-      compact(infiniteData.pages.flatMap((page) => page.journals)),
+      compact(infiniteData.pages.flatMap((page) => page.data)),
 
-    getNextPageParam: (lastPage) =>
-      (lastPage.journals ?? []).length === listOptions.size
-        ? lastPage.pageParam
-        : undefined,
-    enabled: isSignedIn
+    getNextPageParam: (lastPage) => lastPage.pageParam,
+    enabled: Boolean(owner && query)
   });
 }

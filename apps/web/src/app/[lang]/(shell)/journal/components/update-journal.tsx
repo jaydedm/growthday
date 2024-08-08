@@ -11,7 +11,7 @@ import differenceBy from 'lodash-es/differenceBy';
 import compact from 'lodash-es/compact';
 import { useDebounceCallback } from 'usehooks-ts';
 import { useUpdateJournal } from '../api/update';
-import { JournalItem } from '../api/types';
+import { JournalItem } from '../types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';

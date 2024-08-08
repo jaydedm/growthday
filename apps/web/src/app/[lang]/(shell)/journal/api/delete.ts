@@ -2,17 +2,17 @@
 
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { JournalsInfiniteData } from './types';
+import { JournalsInfiniteData } from '../types';
 import { produce } from 'immer';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { searchJournalsQueryKey } from './query-options';
+import { listJournalsQueryKey } from './query-options';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export function useDeleteJournal() {
   const { i18n } = useLingui();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1);
+  const queryKey = listJournalsQueryKey().slice(0, -1);
 
   return useMutation({
     async mutationFn(
@@ -34,8 +34,8 @@ export function useDeleteJournal() {
           queryClient.setQueryData<JournalsInfiniteData>(queryKey, () =>
             produce(journalData, (draft) => {
               draft?.pages.forEach((page) => {
-                if (page.journals) {
-                  page.journals = page.journals.filter(
+                if (page.data) {
+                  page.data = page.data.filter(
                     (journal) => journal?.id !== input.id
                   );
                 }

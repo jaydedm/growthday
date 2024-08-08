@@ -1,5 +1,6 @@
 'use client';
 
+import { useListJournalQuery } from '../hooks/use-list-journal-query';
 import { JournalLoadingState } from './journal-loading-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { JournalType } from '@/__generated__/API';
@@ -9,13 +10,10 @@ import { KeyboardEvent, useRef, useState } from 'react';
 import { journalPrompts } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
 import { useDebounceCallback } from 'usehooks-ts';
-import { SearchOutlined } from '@mui/icons-material';
-import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { JournalEmptyState } from './journal-empty-state';
 import { JournalEntry } from './journal-entry';
-import { useSearchJournals } from '../api/search';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -39,9 +37,9 @@ export function JournalHistory() {
   const inputRef = useRef<HTMLInputElement>(null);
   const { i18n } = useLingui();
   const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useSearchJournals({
+    useListJournalQuery({
       query,
-      journalType: journalType ? [journalType] : undefined
+      journalType
     });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {

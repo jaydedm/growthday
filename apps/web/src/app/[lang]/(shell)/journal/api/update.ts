@@ -2,11 +2,11 @@
 
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { JournalItem, JournalsInfiniteData } from './types';
+import { JournalItem, JournalsInfiniteData } from '../types';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
-import { SearchJournalQueryKey, searchJournalsQueryKey } from './query-options';
+import { ListJournalQueryKey, listJournalsQueryKey } from './query-options';
 import {
   QueryClient,
   useMutation,
@@ -15,7 +15,7 @@ import {
 
 const updateJournalInQueryData = (
   queryClient: QueryClient,
-  previousJournals: [SearchJournalQueryKey, JournalsInfiniteData | undefined][],
+  previousJournals: [ListJournalQueryKey, JournalsInfiniteData | undefined][],
   updatedJournal: JournalItem
 ) => {
   previousJournals.forEach(([queryKey, previousJournalData]) => {
@@ -25,7 +25,7 @@ const updateJournalInQueryData = (
           (previousJournalData ?? {}) as JournalsInfiniteData,
           (draft) => {
             draft?.pages?.forEach((page) => {
-              page.journals?.forEach((journal) => {
+              page.data?.forEach((journal) => {
                 if (
                   journal &&
                   updatedJournal &&
@@ -45,7 +45,7 @@ const updateJournalInQueryData = (
 export function useUpdateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1);
+  const queryKey = listJournalsQueryKey().slice(0, -1);
   const { i18n } = useLingui();
 
   return useMutation({
@@ -61,7 +61,7 @@ export function useUpdateJournal() {
     onMutate: (input) => {
       const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
         { queryKey }
-      ) as [SearchJournalQueryKey, JournalsInfiniteData | undefined][];
+      ) as [ListJournalQueryKey, JournalsInfiniteData | undefined][];
       updateJournalInQueryData(
         queryClient,
         previousJournals,

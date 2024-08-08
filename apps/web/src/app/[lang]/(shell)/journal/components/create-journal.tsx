@@ -5,6 +5,7 @@ import { UploadedImage } from '@/components/image-upload-list/image-upload-item'
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
+import { authStore } from '@/stores/auth-store';
 import { journalStore } from '@/stores/journal-store';
 import { StyledTab, StyledTabs } from './styled-tab';
 import { Trans } from '@lingui/macro';
@@ -33,6 +34,7 @@ export function CreateJournal({
   hideJournalPrompts,
   paperContainerStyles = {}
 }: CreateJournalProps) {
+  const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
@@ -46,8 +48,13 @@ export function CreateJournal({
   const { isPending, mutateAsync } = useCreateJournal();
 
   const isEmptyResponse = useMemo(
-    () => !responses?.some?.(Boolean) && !images.length,
-    [responses, images]
+    () => !responses?.some?.(Boolean),
+    [responses]
+  );
+
+  const disabledState = useMemo(
+    () => isEmptyResponse && !images.length,
+    [images.length, isEmptyResponse]
   );
 
   const questions = useMemo(
@@ -102,8 +109,9 @@ export function CreateJournal({
   );
 
   const handleSave = useCallback(async () => {
-    if (isEmptyResponse || !isValid) return;
+    if (disabledState || !isValid) return;
     await mutateAsync({
+      owner: userId,
       datetime: dayjs().tz().toISOString(),
       journalType,
       responses,
@@ -116,7 +124,8 @@ export function CreateJournal({
     });
     resetResponses(JournalType.CUSTOM);
   }, [
-    isEmptyResponse,
+    userId,
+    disabledState,
     isValid,
     mutateAsync,
     journalType,
@@ -215,7 +224,9 @@ export function CreateJournal({
           />
           <Stack justifyContent="flex-end">
             <LoadingButton
-              {...((isEmptyResponse || !isValid) && { disabled: true })}
+              {...((disabledState || !isValid) && {
+                disabled: true
+              })}
               loading={isPending}
               onClick={handleSave}
               size="large"

@@ -7,7 +7,7 @@ import {
 } from '../constants/journal-prompts';
 import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
-import { JournalItem } from '../api/types';
+import { JournalItem } from '../types';
 import Typography from '@mui/material/Typography';
 import { ImageUploadList } from '@/components/image-upload-list';
 

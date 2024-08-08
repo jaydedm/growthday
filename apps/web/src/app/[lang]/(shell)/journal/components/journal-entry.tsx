@@ -4,7 +4,7 @@ import { SocialShareButton } from '@/components/social-share/social-share-button
 import { journalStore } from '@/stores/journal-store';
 import Link from '@mui/material/Link';
 import { RenderJournal } from './render-journal';
-import { JournalItem } from '../api/types';
+import { JournalItem } from '../types';
 import { useDeleteJournal } from '../api/delete';
 import { DeleteJournalDialog } from './delete-journal-dialog';
 import { journalPrompts } from '../constants/journal-prompts';

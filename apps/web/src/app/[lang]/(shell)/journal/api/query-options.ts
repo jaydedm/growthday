@@ -1,34 +1,27 @@
 import { JournalType } from '@/__generated__/API';
-import { QueryKey } from '@tanstack/react-query';
 
-export type SearchJournalsFilterInput = {
+export type ListJournalsFilterInput = {
   query?: string;
-  journalType?: JournalType[];
-  sortFields?: string[];
-  sortDirections?: string[];
+  journalType?: JournalType | '';
   size?: number;
 };
 
-export function searchJournalsVariables({
+export function listJournalsVariables({
   query,
   journalType,
-  size,
-  sortDirections,
-  sortFields
-}: SearchJournalsFilterInput = {}) {
+  size
+}: ListJournalsFilterInput = {}) {
   return {
-    size: size || 50,
-    sortFields: sortFields || ['datetime'],
-    sortDirections: sortDirections || ['DESC'],
+    size: size || 10,
     ...(query ? { query } : {}),
-    ...(journalType?.length ? { journalType } : {})
+    ...(journalType ? { journalType } : {})
   };
 }
 
-export function searchJournalsQueryKey(
-  variablesInput: SearchJournalsFilterInput = {}
+export function listJournalsQueryKey(
+  variablesInput: ListJournalsFilterInput = {}
 ) {
-  return ['SearchJournals', searchJournalsVariables(variablesInput)] as const;
+  return ['ListJournals', listJournalsVariables(variablesInput)] as const;
 }
 
-export type SearchJournalQueryKey = ReturnType<typeof searchJournalsQueryKey>;
+export type ListJournalQueryKey = ReturnType<typeof listJournalsQueryKey>;

@@ -2,8 +2,7 @@
 
 import {
   GrowthCoinTransactionSource,
-  GrowthCoinTransactionSourceEvent,
-  JournalType
+  GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import {
   ShouldNotAddCoinsCallback,
@@ -14,7 +13,6 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useLingui } from '@lingui/react';
 import {
   QueryClient,
-  QueryKey,
   useMutation,
   useQueryClient
 } from '@tanstack/react-query';
@@ -22,29 +20,30 @@ import dayjs from 'dayjs';
 import { produce } from 'immer';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
-import { JournalItem, JournalsInfiniteData } from './types';
-import { SearchJournalQueryKey, searchJournalsQueryKey } from './query-options';
+import { JournalItem, JournalsInfiniteData } from '../types';
+import { ListJournalQueryKey, listJournalsQueryKey } from './query-options';
 
 const addJournalToQueryData = (
   queryClient: QueryClient,
-  previousJournals: [SearchJournalQueryKey, JournalsInfiniteData | undefined][],
+  previousJournals: [ListJournalQueryKey, JournalsInfiniteData | undefined][],
   newJournal: JournalItem
 ) => {
   previousJournals.forEach(([queryKey, previousJournalData]) => {
+    const [, filters] = queryKey;
     if (
       previousJournalData &&
-      (!queryKey[1]?.journalType ||
-        queryKey[1]?.journalType?.includes(
-          newJournal.journalType as JournalType
-        ))
+      // Do not add to search query
+      !filters?.query &&
+      // Do not add to any other journal type
+      (!filters?.journalType || filters?.journalType === newJournal.journalType)
     ) {
       queryClient.setQueryData<JournalsInfiniteData>(queryKey, () => {
         return produce(
           (previousJournalData ?? {}) as JournalsInfiniteData,
           (draft) => {
-            const existingJournals = draft?.pages?.[0]?.journals ?? [];
-            set(draft, 'pages.0.journals', existingJournals);
-            draft.pages[0].journals = [newJournal, ...existingJournals];
+            const existingJournals = draft?.pages?.[0]?.data ?? [];
+            set(draft, 'pages.0.data', existingJournals);
+            draft.pages[0].data = [newJournal, ...existingJournals];
           }
         );
       });
@@ -67,7 +66,7 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
 export function useCreateJournal() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const queryKey = searchJournalsQueryKey().slice(0, -1);
+  const queryKey = listJournalsQueryKey().slice(0, -1);
   const { i18n } = useLingui();
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
@@ -85,7 +84,7 @@ export function useCreateJournal() {
     onMutate: (input) => {
       const previousJournals = queryClient.getQueriesData<JournalsInfiniteData>(
         { queryKey }
-      ) as [SearchJournalQueryKey, JournalsInfiniteData | undefined][];
+      ) as [ListJournalQueryKey, JournalsInfiniteData | undefined][];
       const newJournal = {
         ...input,
         id: v4()

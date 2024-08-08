@@ -1,10 +1,9 @@
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { PageProps } from '@/types';
 import { staticImages } from '@/utils/static-images';
 import type { Metadata } from 'next';
-import { searchJournals } from './api/search-server';
+import { listJournals } from './api/list-server';
 import { JournalPrivacy } from './components/journal-privacy';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/utils/react-query-server';
@@ -41,12 +40,9 @@ export async function generateMetadata({
 }
 
 export default async function JournalPage({ params }: PageProps) {
-  const user = await getCurrentUserServer();
   const i18n = await getI18nServer(params.lang);
 
-  if (user) {
-    await searchJournals();
-  }
+  await listJournals();
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
