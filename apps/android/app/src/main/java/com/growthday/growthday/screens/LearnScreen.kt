@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,7 +37,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.growthday.R
 import com.growthday.growthday.extensions.ActionContext
 import com.growthday.growthday.extensions.act
@@ -132,6 +132,7 @@ fun LearnScreen() {
 
 @Composable
 fun EntityShelf(entities: List<Entity>) {
+    val context = LocalContext.current
     LazyRow(
         Modifier
             .height(180.dp)
@@ -139,7 +140,15 @@ fun EntityShelf(entities: List<Entity>) {
         horizontalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         items(count = entities.size) {
-            EntityCard(entity = entities[it])
+            entities[it].getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        entities[it].act(ActionContext(appContext = context))
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = entities[it].description
+                )
+            }
         }
     }
 }
@@ -148,6 +157,8 @@ fun EntityShelf(entities: List<Entity>) {
 fun RecentlyPlayedShelf() {
     val recentlyPlayedModel = LocalRecentlyPlayedModel.current
     val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
+    val playerModel = rememberPlayerViewModel()
+    val context = LocalContext.current
     recentlyPlayed.let { recentlyPlayedItems ->
         if (recentlyPlayedItems.isNotEmpty()) {
             Column(Modifier.padding(horizontal = 8.dp)) {
@@ -171,7 +182,20 @@ fun RecentlyPlayedShelf() {
                     horizontalArrangement = Arrangement.spacedBy(15.dp)
                 ) {
                     items(count = recentlyPlayedItems.size) {
-                        RecentlyPlayedCard(recentlyPlayed = recentlyPlayedItems[it])
+                        recentlyPlayedItems[it].getImageUrl()?.let { imageUrl ->
+                            EntityCard(
+                                handleClick = {
+                                    recentlyPlayedItems[it].act(
+                                        ActionContext(
+                                            appContext = context,
+                                            playerModel = playerModel
+                                        )
+                                    )
+                                },
+                                imageUrl = imageUrl,
+                                contentDescription = "" // TODO
+                            )
+                        }
                     }
                 }
             }
@@ -216,67 +240,32 @@ fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus
 }
 
 @Composable
-fun EntityCard(entity: Entity) {
+fun EntityCard(
+    handleClick: suspend () -> Unit,
+    imageUrl: String,
+    contentDescription: String,
+) {
     val scope = rememberCoroutineScope()
-    val playerModel = rememberPlayerViewModel()
-    val context = LocalContext.current
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.clickable {
             scope.launch {
-                entity.act(
-                    ActionContext(
-                        playerModel = playerModel,
-                        appContext = context
-                    )
-                )
+                handleClick()
             }
         }
     ) {
         SubcomposeAsyncImage(
-            model = entity.getImageUrl(),
+            model = imageUrl,
             error = { /* TODO */ },
             success = {
                 SubcomposeAsyncImageContent(
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .height(180.dp)
+                        .aspectRatio(16 / 9f)
                         .clip(RoundedCornerShape(12.dp)),
                 )
             },
-            contentDescription = entity.description
-        )
-    }
-}
-
-@Composable
-fun RecentlyPlayedCard(recentlyPlayed: RecentlyPlayed) {
-    val scope = rememberCoroutineScope()
-    val playerModel = rememberPlayerViewModel()
-    val context = LocalContext.current
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.clickable {
-            scope.launch {
-                recentlyPlayed.act(
-                    ActionContext(
-                        playerModel = playerModel,
-                        appContext = context
-                    )
-                )
-            }
-        }
-    ) {
-        SubcomposeAsyncImage(
-            model = recentlyPlayed.getImageUrl(),
-            error = { /* TODO */ },
-            success = {
-                SubcomposeAsyncImageContent(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp)),
-                )
-            },
-            contentDescription = "TODO" // TODO
+            contentDescription = contentDescription
         )
     }
 }
