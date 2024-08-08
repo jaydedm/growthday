@@ -52,7 +52,7 @@ export const entitySchema = {
       title: a.string().required(),
       description: a.string(),
       publishAt: a.date(),
-      validUntil: a.date(),
+      validUntil: a.datetime(),
       liveState: a.ref('EntityLiveState'),
       startTime: a.datetime(),
       duration: a.integer(),
@@ -133,7 +133,8 @@ export const entitySchema = {
       order: a.integer(),
       updatedAt: a.datetime(),
       publishAt: a.date(),
-      validUntil: a.datetime()
+      validUntil: a.datetime(),
+      redirectId: a.string()
     })
   }),
   searchResults: a.customType({

@@ -70,12 +70,13 @@ export class ChallengeHandler extends SyncHandler {
      * If neither end date nor start date exists, it returns an empty string.
      */
     const validUntil = entry.endDate
-      ? dayjs.utc(entry.endDate).format('YYYY-MM-DD')
+      ? dayjs.utc(entry.endDate).endOf('d').toISOString()
       : startTime
         ? dayjs
             .utc(startTime)
             .add(Math.max(0, entry.customChallenge.length - 1), 'd')
-            .format('YYYY-MM-DD')
+            .endOf('d')
+            .toISOString()
         : '';
 
     /**
