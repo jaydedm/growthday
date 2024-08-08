@@ -65,7 +65,7 @@ export const userSchema = {
           allow.authenticated().to(['read']),
 
           allow.group('content'),
-          allow.owner().to(['create', 'read'])
+          allow.owner().to(['read'])
         ]),
       displayName: a.string(),
       bio: a.string(),

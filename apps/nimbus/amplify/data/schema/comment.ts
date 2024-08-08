@@ -14,7 +14,8 @@ export const commentSchema = {
       owner: a
         .string()
         .authorization((allow) => [
-          allow.owner().to(['create', 'read', 'delete'])
+          allow.owner().to(['create', 'read', 'delete']),
+          allow.authenticated().to(['read'])
         ]),
       author: a.belongsTo('UserProfile', 'owner'),
       visibility: a.ref('CommentVisibility'),
