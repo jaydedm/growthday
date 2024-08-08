@@ -26,7 +26,7 @@ export async function listJournals(filterInput: ListJournalsFilterInput = {}) {
     queryKey,
     queryFn: async () => {
       const { data, errors, nextToken } =
-        await graphqlClient.models.Journal.listByOwner(
+        await graphqlClient.models.Journal.listJournalByOwner(
           { owner: user.id },
           {
             limit: size,

@@ -24,7 +24,7 @@ export function useListJournalsByType(
     queryKey,
     queryFn: async ({ pageParam }) => {
       const { data, errors, nextToken } =
-        await graphqlClient.models.Journal.listByType(
+        await graphqlClient.models.Journal.listJournalByType(
           {
             journalType: journalType!
           },

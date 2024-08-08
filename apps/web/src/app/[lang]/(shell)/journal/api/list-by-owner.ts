@@ -24,7 +24,7 @@ export function useListJournalsByOwner(
     queryKey,
     queryFn: async ({ pageParam }) => {
       const { data, errors, nextToken } =
-        await graphqlClient.models.Journal.listByOwner(
+        await graphqlClient.models.Journal.listJournalByOwner(
           {
             owner: owner!
           },
