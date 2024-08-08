@@ -926,6 +926,9 @@
         "resend-code-link": "Renvoyer le code"
       },
       "login-title": "Se connecter",
+      "meta": {
+        "title": "Connexion et sécurité | GrowthDay Personal Development"
+      },
       "title": "Connexion et sécurité",
       "user-info-form": {
         "countryLabel": "Pays",

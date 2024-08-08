@@ -926,6 +926,9 @@
         "resend-code-link": "Resend code"
       },
       "login-title": "Login",
+      "meta": {
+        "title": "Sign In And Security | GrowthDay Personal Development"
+      },
       "title": "Sign In And Security",
       "user-info-form": {
         "countryLabel": "Country",
@@ -1037,7 +1040,7 @@
     },
     "edit-menu": {
       "edit-cover-photo": "Edit Cover Photo",
-      "edit-name": "Edit name",
+      "edit-name": "Edit Name",
       "edit-profile-photo": "Edit Profile Photo",
       "upload-cover-photo": "Upload Cover Photo",
       "upload-profile-photo": "Upload Profile Photo"

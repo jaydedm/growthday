@@ -926,6 +926,9 @@
         "resend-code-link": "Reenviar código"
       },
       "login-title": "Iniciar sesión",
+      "meta": {
+        "title": "Inicio de sesión y seguridad | GrowthDay Personal Development"
+      },
       "title": "Inicio de sesión y seguridad",
       "user-info-form": {
         "countryLabel": "País",

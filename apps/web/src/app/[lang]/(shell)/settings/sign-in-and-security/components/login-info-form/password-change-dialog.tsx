@@ -14,7 +14,7 @@ import {
   useForm
 } from 'react-hook-form-mui';
 import { useLingui } from '@lingui/react';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import DialogActions from '@mui/material/DialogActions';
@@ -24,6 +24,7 @@ import { useUpdatePassword } from '@/app/[lang]/(shell)/settings/sign-in-and-sec
 import Stack from '@mui/material/Stack';
 import { getChangePasswordError } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/utils/get-change-password-error';
 import PasswordElement from '@/app/[lang]/(auth)/components/password-element';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 const passwordFormId =
   'settings.sign-in-and-security.login-info.password-change-dialog-form';
@@ -39,6 +40,18 @@ type PasswordChangeDialogContentProps = {
 function PasswordChangeDialogContent({
   closeDialog
 }: PasswordChangeDialogContentProps) {
+  const onMount = useStableCallback(() => {
+    analytics.track('Element Visible', {
+      element_id: `password-change-form`,
+      parent_id: `/settings/sign-in-and-security`,
+      type: 'FORM'
+    });
+  });
+
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
+
   const lingui = useLingui();
 
   const defaultValues = {
@@ -82,6 +95,11 @@ function PasswordChangeDialogContent({
     typeof defaultValues
   >['onSuccess'] = async (values) => {
     snackbarStore.set.close();
+    analytics.track('Click', {
+      element_id: `submit`,
+      parent_id: `password-change-form`,
+      type: 'BUTTON'
+    });
     try {
       // Update attributes
       await updatePassword({
@@ -97,6 +115,11 @@ function PasswordChangeDialogContent({
       );
       closeDialog?.();
     } catch (error) {
+      analytics.track('Element Visible', {
+        element_id: `error`,
+        parent_id: `password-change-form`,
+        type: 'TEXT'
+      });
       snackbarStore.set.create(
         'error',
         getChangePasswordError(error, lingui.i18n)

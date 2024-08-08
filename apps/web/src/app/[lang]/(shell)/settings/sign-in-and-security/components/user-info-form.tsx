@@ -1,3 +1,4 @@
+'use client';
 import { ZIPCODE_REGEX } from '@/utils/regex';
 import {
   FormContainer,
@@ -61,6 +62,18 @@ function getDefaultValues(user: User | null | undefined): UserInfoFormInput {
  * Component for displaying and managing user information - name, address, phone number etc.
  */
 export function UserInfoForm() {
+  const onMount = useStableCallback(() => {
+    analytics.track('Element Visible', {
+      element_id: `user-info-form`,
+      parent_id: `/settings/sign-in-and-security`,
+      type: 'FORM'
+    });
+  });
+
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
+
   const user = authStore.useTracked.user();
 
   // Form default values
@@ -106,6 +119,11 @@ export function UserInfoForm() {
   const onSubmit: FormContainerProps<UserInfoFormInput>['onSuccess'] = async (
     values
   ) => {
+    analytics.track('Click', {
+      element_id: `submit`,
+      parent_id: `user-info-form`,
+      type: 'BUTTON'
+    });
     snackbarStore.set.close();
     try {
       const oldTimezone = user?.zoneinfo;
@@ -125,6 +143,11 @@ export function UserInfoForm() {
         i18n.t('settings.sign-in-and-security.user-info-form.successMessage')
       );
     } catch {
+      analytics.track('Element Visible', {
+        element_id: `error`,
+        parent_id: `user-info-form`,
+        type: 'TEXT'
+      });
       snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
     }
   };

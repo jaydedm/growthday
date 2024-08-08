@@ -15,7 +15,7 @@ import {
   useForm
 } from 'react-hook-form-mui';
 import { useLingui } from '@lingui/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import DialogActions from '@mui/material/DialogActions';
@@ -27,6 +27,7 @@ import Link from '@mui/material/Link';
 import { useConfirmUserEmailChange } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/confirm';
 import Typography from '@mui/material/Typography';
 import { getConfirmEmailError } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/utils/get-confirm-email-error';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 const emailFormId =
   'settings.sign-in-and-security.login-info.email-change-dialog-form';
@@ -49,6 +50,18 @@ function EmailChangeForm({
   onEmailUpdateRequested
 }: EmailChangeFormProps) {
   const lingui = useLingui();
+
+  const onMount = useStableCallback(() => {
+    analytics.track('Element Visible', {
+      element_id: `email-change-form`,
+      parent_id: `/settings/sign-in-and-security`,
+      type: 'FORM'
+    });
+  });
+
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
 
   const defaultValues = {
     email: currentEmail ?? ''
@@ -76,6 +89,11 @@ function EmailChangeForm({
     typeof defaultValues
   >['onSuccess'] = async (values) => {
     snackbarStore.set.close();
+    analytics.track('Click', {
+      element_id: `submit`,
+      parent_id: `email-change-form`,
+      type: 'BUTTON'
+    });
     try {
       // Update attributes
       await updateAttributes({
@@ -85,6 +103,11 @@ function EmailChangeForm({
       });
       onEmailUpdateRequested?.(values.email);
     } catch {
+      analytics.track('Element Visible', {
+        element_id: `error`,
+        parent_id: `email-change-form`,
+        type: 'TEXT'
+      });
       snackbarStore.set.create(
         'error',
         lingui.i18n.t('error.something-went-wrong')
@@ -163,6 +186,18 @@ type EmailConfirmFormProps = {
 function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
   const lingui = useLingui();
 
+  const onMount = useStableCallback(() => {
+    analytics.track('Element Visible', {
+      element_id: `email-confirm-form`,
+      parent_id: `email_change_form`,
+      type: 'FORM'
+    });
+  });
+
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
+
   const defaultValues = {
     code: ''
   };
@@ -192,6 +227,11 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
     typeof defaultValues
   >['onSuccess'] = async (values) => {
     snackbarStore.set.close();
+    analytics.track('Click', {
+      element_id: `submit`,
+      parent_id: `email-confirm-form`,
+      type: 'BUTTON'
+    });
     try {
       // Update attributes
       await confirmEmailChange({
@@ -207,6 +247,11 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
       );
       closeDialog?.();
     } catch (error) {
+      analytics.track('Element Visible', {
+        element_id: `error`,
+        parent_id: `email-confirm-form`,
+        type: 'TEXT'
+      });
       snackbarStore.set.create(
         'error',
         getConfirmEmailError(error, lingui.i18n)
