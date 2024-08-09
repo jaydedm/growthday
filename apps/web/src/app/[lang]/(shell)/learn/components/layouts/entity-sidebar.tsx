@@ -3,43 +3,57 @@
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import dynamic from 'next/dynamic';
 import { Trans } from '@lingui/macro';
-import { MediaOutline } from './media-outline';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
-import { CommentParentType } from '@/__generated__/API';
+import { CommentParentType, EntityType } from '@/__generated__/API';
 
-const MediaNote = dynamic(() => import('./media-note'), {
-  ssr: false
-});
-const MediaComments = dynamic(() => import('./media-comments'), {
-  ssr: false
-});
+const EntityOutline = dynamic(
+  () => import('../outline/entity-outline').then((mod) => mod.EntityOutline),
+  {
+    ssr: false
+  }
+);
 
-// const MediaComments = dynamic(() => import('./media-comments'), { ssr: false });
+const EntityComments = dynamic(
+  () => import('../comments/entity-comments').then((mod) => mod.EntityComments),
+  {
+    ssr: false
+  }
+);
 
-export type MediaSidebarProps = {
+const EntityNote = dynamic(
+  () => import('../notes/entity-note').then((mod) => mod.EntityNote),
+  {
+    ssr: false
+  }
+);
+
+export type EntitySidebarProps = {
   parentEntity?: ParentEntityItem;
   entity: EntityItem;
 };
 
-enum MediaTabsEnum {
+enum EntityTabsEnum {
   Outline = 'outline',
   Notes = 'notes',
   Comments = 'comments'
 }
 
-export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
-  const hasOutline = !!parentEntity?.children?.entities?.length;
-
-  const [value, setValue] = useState<MediaTabsEnum>(
-    hasOutline ? MediaTabsEnum.Outline : MediaTabsEnum.Notes
+export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
+  const hasOutline = Boolean(
+    parentEntity?.entityType === EntityType.COURSE &&
+      parentEntity?.children?.entities?.length
   );
 
-  const handleChange = (event: SyntheticEvent, newValue: MediaTabsEnum) => {
+  const [value, setValue] = useState<EntityTabsEnum>(
+    hasOutline ? EntityTabsEnum.Outline : EntityTabsEnum.Notes
+  );
+
+  const handleChange = (event: SyntheticEvent, newValue: EntityTabsEnum) => {
     setValue(newValue);
   };
 
@@ -59,29 +73,29 @@ export function MediaSidebar({ entity, parentEntity }: MediaSidebarProps) {
           {hasOutline && parentEntity && (
             <Tab
               label={<Trans id="learn.tabOutline">Outline</Trans>}
-              value={MediaTabsEnum.Outline}
+              value={EntityTabsEnum.Outline}
             />
           )}
           <Tab
             label={<Trans id="learn.tabNotes">Notes</Trans>}
-            value={MediaTabsEnum.Notes}
+            value={EntityTabsEnum.Notes}
           />
           <Tab
             label={<Trans id="learn.tabComments">Comments</Trans>}
-            value={MediaTabsEnum.Comments}
+            value={EntityTabsEnum.Comments}
           />
         </TabList>
       </Box>
       {hasOutline && parentEntity && (
-        <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Outline}>
-          <MediaOutline parentEntity={parentEntity} />
+        <TabPanel sx={{ p: 0 }} value={EntityTabsEnum.Outline}>
+          <EntityOutline parentEntity={parentEntity} />
         </TabPanel>
       )}
-      <TabPanel sx={{ p: 0 }} value={MediaTabsEnum.Notes}>
-        <MediaNote fill entity={entity} />
+      <TabPanel sx={{ p: 0 }} value={EntityTabsEnum.Notes}>
+        <EntityNote fill entity={entity} />
       </TabPanel>
-      <TabPanel sx={{ p: 2 }} value={MediaTabsEnum.Comments}>
-        <MediaComments
+      <TabPanel sx={{ p: 2 }} value={EntityTabsEnum.Comments}>
+        <EntityComments
           parentType={CommentParentType.ENTITY}
           parentId={entity.slugId}
         />

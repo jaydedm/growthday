@@ -1,28 +1,28 @@
 'use client';
 
-import { CommentsEditor } from './media-comment-editor';
-import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { useUpdateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/update';
+import { EntityCommentsEditor } from './entity-comment-editor';
+import { CommentSelectionSetResponse } from '../../api/comments/read';
+import { useUpdateCommentMutation } from '../../api/comments/update';
 
-export type MediaCommentUpdateProps = {
+export type EntityCommentUpdateProps = {
   comment: CommentSelectionSetResponse;
   onCancel(): void;
 };
 
 /**
  * Component to update an existing comment.
- * It uses the CommentsEditor component for the UI and handles the submission of the updated comment content.
+ * It uses the EntityCommentsEditor component for the UI and handles the submission of the updated comment content.
  *
  * @param props - The properties for the component.
  */
-export function MediaCommentUpdate({
+export function EntityCommentUpdate({
   comment,
   onCancel
-}: MediaCommentUpdateProps) {
+}: EntityCommentUpdateProps) {
   const { mutate: updateComment, isPending } = useUpdateCommentMutation();
 
   return (
-    <CommentsEditor
+    <EntityCommentsEditor
       commentParentType={comment.parentType}
       parentId={comment.parentId}
       mode="EDIT"

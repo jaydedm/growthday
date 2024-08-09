@@ -9,13 +9,13 @@ import Image from 'next/image';
 import { ListEntityItem } from '@/api/entities/types';
 import { ReactNode } from 'react';
 
-export type MediaCardProps = {
+export type EntityCardProps = {
   entity: ListEntityItem;
   children?: ReactNode;
 };
 
-export function MediaCard({ entity, children }: MediaCardProps) {
-  const mediaImage = Array.isArray(entity.images)
+export function EntityCard({ entity, children }: EntityCardProps) {
+  const entityImage = Array.isArray(entity.images)
     ? findEntityImages(
         entity,
         EntityImageType.TITLE,
@@ -32,11 +32,11 @@ export function MediaCard({ entity, children }: MediaCardProps) {
     <Card>
       <CardActionArea href={href ?? ''}>
         <AspectRatio sx={{ flexShrink: 0 }}>
-          {mediaImage ? (
+          {entityImage ? (
             <Image
               fill
               style={{ objectFit: 'contain' }}
-              src={mediaImage.url}
+              src={entityImage.url}
               alt={entity.title}
             />
           ) : (

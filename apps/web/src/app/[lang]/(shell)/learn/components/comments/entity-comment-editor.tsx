@@ -11,11 +11,11 @@ import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
-import { useCreateCommentMutation } from '../api/comments/create';
+import { useCreateCommentMutation } from '../../api/comments/create';
 import { authStore } from '@/stores/auth-store';
 import { CommentParentType, CommentType } from '@/__generated__/API';
 
-export function CommentsEditor({
+export function EntityCommentsEditor({
   parentId,
   commentParentType,
   commentContent,
@@ -90,7 +90,7 @@ export function CommentsEditor({
         ref={editorRef}
         content={value}
         onChange={setValue}
-        placeholder={i18n.t('media-comment.editor-placeholder')}
+        placeholder={i18n.t('entity-comment.editor-placeholder')}
       />
 
       <Divider sx={{ opacity: 0.5, marginBottom: 1 }} />
@@ -108,7 +108,7 @@ export function CommentsEditor({
             onClick={submitComment}
             disabled={!userProfileId || isEmpty}
           >
-            <Trans id="media-comment.comment">Comment</Trans>
+            <Trans id="entity-comment.comment">Comment</Trans>
           </OrangeButton>
         </Box>
       )}
@@ -116,7 +116,7 @@ export function CommentsEditor({
       {mode === 'REPLY' && (
         <Box sx={{ display: 'flex', padding: '8px 16px' }}>
           <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="media-comment.cancel">Cancel</Trans>
+            <Trans id="entity-comment.cancel">Cancel</Trans>
           </Typography>
           <OrangeButton
             loading={onSubmitLoading}
@@ -125,7 +125,7 @@ export function CommentsEditor({
               onSubmitHandler?.(value);
             }}
           >
-            <Trans id="media-comment.reply">Reply</Trans>
+            <Trans id="entity-comment.reply">Reply</Trans>
           </OrangeButton>
         </Box>
       )}
@@ -133,14 +133,14 @@ export function CommentsEditor({
       {mode === 'EDIT' && (
         <Box sx={{ display: 'flex', padding: '8px 16px' }}>
           <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="media-comment.cancel">Cancel</Trans>
+            <Trans id="entity-comment.cancel">Cancel</Trans>
           </Typography>
           <OrangeButton
             disabled={!userProfileId || isEmpty}
             loading={onSubmitLoading}
             onClick={() => onSubmitHandler?.(value)}
           >
-            <Trans id="media-comment.edit">Edit</Trans>
+            <Trans id="entity-comment.edit">Edit</Trans>
           </OrangeButton>
         </Box>
       )}

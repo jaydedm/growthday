@@ -13,14 +13,14 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { MediaPlayback } from './media-playback';
+import { EntityPlayback } from '../playback/entity-playback';
 
-export type MediaViewProps = {
+export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
   entity: EntityItem;
 };
 
-export async function MediaView({ parentEntity, entity }: MediaViewProps) {
+export async function EntityView({ parentEntity, entity }: EntityViewProps) {
   const resources = findEntityAssets(entity, AssetType.PDF_URL);
   const { title, description } = generateEntityMetadata(entity);
   return (
@@ -39,7 +39,7 @@ export async function MediaView({ parentEntity, entity }: MediaViewProps) {
           </Typography>
         )}
         <Card sx={{ overflow: 'visible' }}>
-          <MediaPlayback
+          <EntityPlayback
             title={entity.title}
             subtitle={parentEntity?.title}
             entity={entity}

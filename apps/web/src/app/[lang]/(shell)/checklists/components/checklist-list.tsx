@@ -6,9 +6,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import AddIcon from '@mui/icons-material/Add';
-import {
-  useGetChecklist
-} from '@/api/checklists/use-checklist';
+import { useGetChecklist } from '@/api/checklists/use-checklist';
 import { useListAllChecklistItems } from '@/api/checklists/use-checklist-item';
 import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
@@ -26,10 +24,8 @@ export function ChecklistList() {
     data: checklistItemsData,
     isLoading: checklistItemsLoading,
     isSuccess: checklistItemSuccess
-  } =
-    useListAllChecklistItems();
-  const isLoading =
-    checklistLoading || checklistItemsLoading;
+  } = useListAllChecklistItems();
+  const isLoading = checklistLoading || checklistItemsLoading;
 
   useEffect(() => {
     const minNumberOfNewItems = 3;
@@ -41,7 +37,7 @@ export function ChecklistList() {
     if (!isLoading && !checklistItemsData) {
       setNewChecklistItemCount(minNumberOfNewItems);
     }
-  }, [checklistItemsData, checklistData, selectedDate]);
+  }, [isLoading, checklistItemsData, checklistData, selectedDate]);
 
   const checklistItems = (checklistItemsData || []).map((checklistItem) => {
     const listItem = (checklistData?.items || []).find(
@@ -63,7 +59,9 @@ export function ChecklistList() {
 
   return (
     <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px' }}>
-      {isLoading && !checklistItemSuccess && !checklistSuccess && <Trans id="checklist.loading">Loading Checklist...</Trans>}
+      {isLoading && !checklistItemSuccess && !checklistSuccess && (
+        <Trans id="checklist.loading">Loading Checklist...</Trans>
+      )}
       {!isLoading && (
         <Box>
           {checklistItems}

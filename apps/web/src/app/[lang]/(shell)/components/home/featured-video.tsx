@@ -1,13 +1,13 @@
-import { MediaPlayback } from '@/app/[lang]/(shell)/learn/components/media-playback';
+import { EntityPlayback } from '@/app/[lang]/(shell)/learn/components/playback/entity-playback';
 import { HomeTimelineItem } from './home-timeline-item';
-import { HomeMediaCard, HomeMediaCardProps } from './home-media-card';
+import { HomeEntityCard, HomeEntityCardProps } from './home-entity-card';
 
-export function FeaturedVideo({ entity }: HomeMediaCardProps) {
+export function FeaturedVideo({ entity }: HomeEntityCardProps) {
   return (
     <HomeTimelineItem>
-      <HomeMediaCard sharePathname="/featured" entity={entity}>
-        <MediaPlayback entity={entity} />
-      </HomeMediaCard>
+      <HomeEntityCard sharePathname="/featured" entity={entity}>
+        <EntityPlayback entity={entity} />
+      </HomeEntityCard>
     </HomeTimelineItem>
   );
 }

@@ -10,8 +10,8 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound, redirect, RedirectType } from 'next/navigation';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
-import { MediaSidebar } from '../../components/media-sidebar';
-import { MediaView } from '../../components/media-view';
+import { EntitySidebar } from '../../components/layouts/entity-sidebar';
+import { EntityView } from '../../components/layouts/entity-view';
 
 async function getCourseAndLesson(
   courseSlugId: string,
@@ -79,9 +79,9 @@ export default async function CoursePage(
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
-        drawerContent={<MediaSidebar entity={lesson} parentEntity={course} />}
+        drawerContent={<EntitySidebar entity={lesson} parentEntity={course} />}
       >
-        <MediaView entity={lesson} parentEntity={course} />
+        <EntityView entity={lesson} parentEntity={course} />
       </DrawerLayout>
     </HydrationBoundary>
   );

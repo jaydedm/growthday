@@ -51,7 +51,7 @@ export function LifescoreMetricBarChart({
           previousScore =
             Number(
               lifescore.previousLifescore[
-              (metricKey + 'Score') as keyof Lifescore
+                (metricKey + 'Score') as keyof Lifescore
               ]
             ) ?? null;
           percentDifference = Math.round(
@@ -86,7 +86,7 @@ export function LifescoreMetricBarChart({
           percentDifference
         };
       }),
-    [lifescore, lifescoreMetrics, lifescoreType]
+    [lifescore, lifescoreMetrics, lifescoreType, i18n]
   );
 
   const barLabelRenderer = useCallback(
@@ -213,7 +213,7 @@ export function LifescoreMetricBarChart({
             lineHeight: 1.2
           },
           valueFormatter: (xLabel) => {
-            return xLabel.split(" ").join("\n");
+            return xLabel.split(' ').join('\n');
           }
         }
       ]}
@@ -221,9 +221,9 @@ export function LifescoreMetricBarChart({
       sx={{
         position: 'relative',
         '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
-        {
-          stroke: 'none'
-        },
+          {
+            stroke: 'none'
+          },
         '.MuiChartsAxis-directionX line': {
           stroke: muiTheme.palette.text.disabled
         },

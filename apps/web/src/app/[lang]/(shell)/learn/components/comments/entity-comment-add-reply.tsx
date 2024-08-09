@@ -1,31 +1,31 @@
 'use client';
 
-import { CommentsEditor } from './media-comment-editor';
-import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { CommentParentType, CommentType } from '@/__generated__/API';
+import { useCreateCommentMutation } from '../../api/comments/create';
+import { CommentSelectionSetResponse } from '../../api/comments/read';
+import { EntityCommentsEditor } from './entity-comment-editor';
 
-export type MediaCommentAddReplyProps = {
+export type EntityCommentAddReplyProps = {
   comment: CommentSelectionSetResponse;
   onCancel(): void;
 };
 
 /**
  * Component to add a reply to a comment.
- * It uses the CommentsEditor component for the UI and handles the submission of the reply.
+ * It uses the EntityCommentsEditor component for the UI and handles the submission of the reply.
  *
  * @param props - The properties for the component.
  */
-export function MediaCommentAddReply({
+export function EntityCommentAddReply({
   comment,
   onCancel
-}: MediaCommentAddReplyProps) {
+}: EntityCommentAddReplyProps) {
   const { mutate: createComment, isPending } = useCreateCommentMutation({
     onSuccess: onCancel
   });
 
   return (
-    <CommentsEditor
+    <EntityCommentsEditor
       parentId={comment.id}
       commentParentType={CommentParentType.COMMENT}
       mode="REPLY"

@@ -10,25 +10,31 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ReactNode } from 'react';
-import { MediaCard } from './media-card';
-import Grid from '@mui/material/Unstable_Grid2';
+import { ComponentType, ReactNode } from 'react';
+import { EntityCard, EntityCardProps } from '../cards/entity-card';
+import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
 import { ListEntityItem } from '@/api/entities/types';
 
-export type MediaGridLayoutProps = {
+export type EntityGridLayoutProps = {
   title: ReactNode;
+  subtitle?: ReactNode;
   variables: ListEntitiesFilterInput;
   emptyState?: {
     title: ReactNode;
     subtitle: ReactNode;
   };
+  Component?: ComponentType<EntityCardProps>;
+  GridProps?: Grid2Props;
 };
 
-export function MediaGridLayout({
+export function EntityGridLayout({
   title,
+  subtitle,
   emptyState,
-  variables
-}: MediaGridLayoutProps) {
+  variables,
+  Component = EntityCard,
+  GridProps
+}: EntityGridLayoutProps) {
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useListEntities(variables);
 
@@ -38,13 +44,18 @@ export function MediaGridLayout({
         <PageLayout>
           <Stack spacing={2} direction="column">
             <Typography
-              gutterBottom
+              gutterBottom={!subtitle}
               fontWeight={500}
               variant="h5"
               component="h1"
             >
               {title}
             </Typography>
+            {subtitle && (
+              <Typography gutterBottom color="text.secondary" variant="body2">
+                {subtitle}
+              </Typography>
+            )}
             <Card>
               <CardContent>
                 <Typography gutterBottom variant="h5" fontWeight={600}>
@@ -64,13 +75,30 @@ export function MediaGridLayout({
     <PageLayout>
       <Stack spacing={2} direction="column">
         <BackLink href="/learn" />
-        <Typography gutterBottom fontWeight={500} variant="h5" component="h1">
+        <Typography
+          gutterBottom={!subtitle}
+          fontWeight={500}
+          variant="h5"
+          component="h1"
+        >
           {title}
         </Typography>
+        {subtitle && (
+          <Typography gutterBottom color="text.secondary" variant="body2">
+            {subtitle}
+          </Typography>
+        )}
         <Grid container spacing={2}>
           {data?.map((entity: ListEntityItem) => (
-            <Grid key={entity.slugId} xs={12} sm={6} md={4} lg={3}>
-              <MediaCard entity={entity} />
+            <Grid
+              key={entity.slugId}
+              xs={12}
+              sm={6}
+              md={4}
+              lg={3}
+              {...GridProps}
+            >
+              <Component entity={entity} />
             </Grid>
           ))}
         </Grid>

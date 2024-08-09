@@ -23,13 +23,14 @@ import { NotePageHeaderMobile } from './note-page-header-mobile';
 import { authStore } from '@/stores/auth-store';
 import { searchStore } from '@/stores/search-store';
 import { noteStore } from '@/stores/note-store';
-import {
-  useListAllNotesByOwner
-} from '@/api/notes/list';
+import { useListAllNotesByOwner } from '@/api/notes/list';
 import { NoteListLoading } from './note-list-loading';
-import { EntityType, ListNotesByOwnerQueryVariables } from '@/__generated__/API';
+import {
+  EntityType,
+  ListNotesByOwnerQueryVariables
+} from '@/__generated__/API';
 
-export default function NoteList() {
+export function NoteList() {
   const query = searchStore.use.query();
   const filter = noteStore.use.filter();
   const pinned = noteStore.use.pinned();
@@ -54,23 +55,24 @@ export default function NoteList() {
   if (pinned) {
     queryVariables.filter!.pinned = { eq: pinned };
   }
-  const { data: allNotesData, isLoading: allNotesLoading } = useListAllNotesByOwner(queryVariables);
+  const { data: allNotesData, isLoading: allNotesLoading } =
+    useListAllNotesByOwner(queryVariables);
 
   const shouldShowSearchResults = query && query.length > 0;
 
-  const notes = (shouldShowSearchResults ? searchNotesData : allNotesData) ?? [];
+  const notes =
+    (shouldShowSearchResults ? searchNotesData : allNotesData) ?? [];
 
-  const noteListItems = notes
-    .map((note: NoteItem, idx: number) => (
-      <Box key={note.id || `note-${idx}`}>
-        {isMediumOrLargerScreen ? (
-          <NoteListItem note={note} />
-        ) : (
-          <NoteListItemMobile note={note} />
-        )}
-        {idx < notes.length && <Divider />}
-      </Box>
-    ));
+  const noteListItems = notes.map((note: NoteItem, idx: number) => (
+    <Box key={note.id || `note-${idx}`}>
+      {isMediumOrLargerScreen ? (
+        <NoteListItem note={note} />
+      ) : (
+        <NoteListItemMobile note={note} />
+      )}
+      {idx < notes.length && <Divider />}
+    </Box>
+  ));
 
   const handleEscape = useDebounceCallback(async (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
@@ -87,12 +89,16 @@ export default function NoteList() {
     return () => {
       document.removeEventListener('keyup', handleEscape);
     };
-  }, []);
+  }, [handleEscape]);
 
   return (
     <Box>
-      <Box sx={{ display: { xs: 'block', md: 'none' } }}><NotePageHeaderMobile /></Box>
-      <Box sx={{ display: { xs: 'none', md: 'block' } }}><NotePageHeader /></Box>
+      <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+        <NotePageHeaderMobile />
+      </Box>
+      <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+        <NotePageHeader />
+      </Box>
       {isLoading && <NoteListLoading />}
       <Paper sx={{ mt: 2 }}>
         {!isLoading && query.length === 0 && notes.length === 0 && (

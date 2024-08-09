@@ -1,35 +1,34 @@
 'use client';
 
-import compact from 'lodash-es/compact';
+import { CommentType } from '@/__generated__/API';
+import { InfiniteLoader } from '@/components/infinite-loader';
+import { Loading } from '@/components/loading';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { CommentsEditor } from './media-comment-editor';
-import { MediaComment } from './media-comment';
-import { InfiniteLoader } from '@/components/infinite-loader';
-import Loading from '../loading';
+import compact from 'lodash-es/compact';
+import { HTMLAttributes } from 'react';
+import { useOnCreateCommentSubscription } from '../../api/comments/create';
+import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import {
   CommentSelectionSetResponse,
   useListComments
-} from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { useOnUpdateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/update';
-import { useOnCreateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/create';
-import { useOnDeleteCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/delete';
-import { CommentType } from '@/__generated__/API';
-import { HTMLAttributes } from 'react';
-import Skeleton from '@mui/material/Skeleton';
-import { MediaCommentSkeleton } from '@/app/[lang]/(shell)/learn/components/media-comment-skeleton';
+} from '../../api/comments/read';
+import { useOnUpdateCommentSubscription } from '../../api/comments/update';
+import { EntityComment } from './entity-comment';
+import { EntityCommentsEditor } from './entity-comment-editor';
+import { EntityCommentSkeleton } from './entity-comment-skeleton';
 
-export type MediaCommentsProps = {
+export type EntityCommentsProps = {
   parentId: CommentSelectionSetResponse['parentId'];
   parentType: CommentSelectionSetResponse['parentType'];
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
 };
 
-export default function MediaComments({
+export function EntityComments({
   parentId,
   commentContainerStyles = {},
   parentType
-}: MediaCommentsProps) {
+}: EntityCommentsProps) {
   // List the direct children comments under given entity
   const {
     data: comments,
@@ -46,7 +45,7 @@ export default function MediaComments({
 
   return (
     <Box sx={{ position: 'relative' }}>
-      <CommentsEditor
+      <EntityCommentsEditor
         commentParentType={parentType}
         parentId={parentId}
         mode="CREATE"
@@ -56,12 +55,12 @@ export default function MediaComments({
         direction="column"
         sx={{ marginTop: '8px', ...commentContainerStyles }}
       >
-        {isLoading && <MediaCommentSkeleton />}
+        {isLoading && <EntityCommentSkeleton />}
 
         {!!comments?.length && (
           <>
             {compact(comments).map((comment) => (
-              <MediaComment key={comment.id} comment={comment} />
+              <EntityComment key={comment.id} comment={comment} />
             ))}
 
             <InfiniteLoader
@@ -70,7 +69,7 @@ export default function MediaComments({
               loadMore={fetchNextPage}
               isLoading={isLoading || isFetchingNextPage}
             >
-              <Loading />
+              <Loading fill />
             </InfiniteLoader>
           </>
         )}

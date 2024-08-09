@@ -5,8 +5,8 @@ import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
 import { playerStore } from '@/stores/player-store';
 import round from 'lodash-es/round';
-import { useGetRecentlyPlayed } from '../api/recently-played/get';
-import { useUpdateRecentlyPlayed } from '../api/recently-played/update';
+import { useGetRecentlyPlayed } from '../../api/recently-played/get';
+import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
@@ -16,7 +16,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 
-type MediaPlaybackChildProps = Pick<
+type EntityPlaybackChildProps = Pick<
   PlayerProps,
   'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'assetType'
 > & {
@@ -27,14 +27,14 @@ type MediaPlaybackChildProps = Pick<
   images: EntityItem['images'];
 };
 
-function MediaPlaybackChild({
+function EntityPlaybackChild({
   childrenEntityIds,
   parentEntityId,
   entityId,
   entityType,
   images,
   ...playerProps
-}: MediaPlaybackChildProps) {
+}: EntityPlaybackChildProps) {
   const { recentPlayed, isLoading: isProgressLoading } = useGetRecentlyPlayed({
     parentEntityId,
     entityId
@@ -137,7 +137,7 @@ function MediaPlaybackChild({
   );
 }
 
-export type MediaPlaybackProps = Pick<
+export type EntityPlaybackProps = Pick<
   PlayerProps,
   'title' | 'subtitle' | 'className'
 > & {
@@ -145,11 +145,11 @@ export type MediaPlaybackProps = Pick<
   entity: EntityItem;
 };
 
-export function MediaPlayback({
+export function EntityPlayback({
   parentEntity,
   entity,
   ...playerProps
-}: MediaPlaybackProps) {
+}: EntityPlaybackProps) {
   const thumbnailImage = useMemo(() => {
     const image =
       findEntityImages(
@@ -190,7 +190,7 @@ export function MediaPlayback({
   }
 
   return (
-    <MediaPlaybackChild
+    <EntityPlaybackChild
       title={entity.title}
       {...playerProps}
       images={parentEntity?.images || entity.images}

@@ -4,7 +4,7 @@ import { ListEntitiesFilterInput } from '@/api/entities/query-options';
 import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { MediaGridLayout } from '../components/media-grid-layout';
+import { EntityGridLayout } from '../components/layouts/entity-grid-layout';
 
 const variables: ListEntitiesFilterInput = { entityType: EntityType.EVENT };
 
@@ -12,7 +12,7 @@ export default async function EventsPage() {
   await listEntities(variables);
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <MediaGridLayout
+      <EntityGridLayout
         title={<Trans id="learn.eventsTitle">Upcoming Event</Trans>}
         variables={variables}
         emptyState={{

@@ -4,7 +4,7 @@ import { EntityItem } from '@/api/entities/types';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
 import { useEffect, useRef } from 'react';
-import { NoteEditor } from '../../notes/components/note-editor';
+import { NoteEditor } from '@/app/[lang]/(shell)/notes/components/note-editor';
 import { useListAllNotesByEntityId } from '@/api/notes/list';
 import { useUpdateNote } from '@/api/notes/update';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -16,18 +16,17 @@ import { useCreateNote } from '@/api/notes/create';
 import dayjs from 'dayjs';
 import { authStore } from '@/stores/auth-store';
 
-export type MediaNoteProps = {
+export type EntityNoteProps = {
   entity: EntityItem;
   fill?: boolean;
 };
 
-export default function MediaNote({ entity, fill }: MediaNoteProps) {
+export function EntityNote({ entity, fill }: EntityNoteProps) {
   const editorRef = useRef<EditorRef>(null);
 
-  const listNotesVariables: ListNotesByEntityIdQueryVariables =
-    {
-      entityId: entity.slugId,
-    };
+  const listNotesVariables: ListNotesByEntityIdQueryVariables = {
+    entityId: entity.slugId
+  };
 
   const { data: notes } = useListAllNotesByEntityId(listNotesVariables);
   const note = notes ? notes[0] : null;
@@ -57,7 +56,7 @@ export default function MediaNote({ entity, fill }: MediaNoteProps) {
           entityId: entity.slugId,
           entityType: entity.entityType as EntityType,
           content: newValue,
-          pinned: false,
+          pinned: false
         }
       });
       return;
@@ -80,12 +79,12 @@ export default function MediaNote({ entity, fill }: MediaNoteProps) {
 
   return (
     <>
-    <NoteEditor
-      fill={fill}
-      editorRef={editorRef}
-      value={note?.content}
-      onChange={handleChange}
-    />
+      <NoteEditor
+        fill={fill}
+        editorRef={editorRef}
+        value={note?.content}
+        onChange={handleChange}
+      />
     </>
   );
 }

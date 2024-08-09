@@ -5,7 +5,6 @@ import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { noteStore } from '@/stores/note-store';
 import { useLingui } from '@lingui/react';
-import Typography from '@mui/material/Typography';
 
 export type NoteEditorProps = {
   value?: string;
@@ -33,19 +32,19 @@ export function NoteEditor({
         ContainerProps={
           fill
             ? {
-              minHeight: {
-                xs: 'calc(100vh - 49px)',
-                lg: 'calc(100vh - 112px)'
-              },
-              maxHeight: undefined
-            }
+                minHeight: {
+                  xs: 'calc(100vh - 49px)',
+                  lg: 'calc(100vh - 112px)'
+                },
+                maxHeight: undefined
+              }
             : {}
         }
         sx={
           fill
             ? {
-              backgroundColor: 'transparent'
-            }
+                backgroundColor: 'transparent'
+              }
             : {}
         }
         RichTextFieldProps={{ variant: 'standard' }}
@@ -59,7 +58,9 @@ export function NoteEditor({
         content={value ?? ''}
         onChange={onChange}
         maxLength={maxLength}
-        onValidate={(params) => noteStore.set.selectedContentValid(params.isValid)}
+        onValidate={(params) =>
+          noteStore.set.selectedContentValid(params.isValid)
+        }
       />
     </>
   );

@@ -1,4 +1,5 @@
 'use client';
+
 import { Plural } from '@lingui/macro';
 import { useState, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
@@ -8,7 +9,7 @@ export type CreatedAtInfo = {
   timeUnit: 'seconds' | 'minutes' | 'hours' | 'days' | 'months' | 'years';
 };
 
-export const MediaCommentCreatedAtTime = ({
+export const EntityCommentCreatedAtTime = ({
   commentCreatedAt
 }: {
   commentCreatedAt: string;
@@ -42,7 +43,7 @@ export const MediaCommentCreatedAtTime = ({
     <Typography variant="body1" sx={{ fontSize: '0.65rem' }}>
       {createdAtInfo.timeUnit === 'seconds' && (
         <Plural
-          id="media-comment.created-at-seconds-ago"
+          id="entity-comment.created-at-seconds-ago"
           value={createdAtInfo.time}
           one="1 second ago"
           other="# seconds ago"
@@ -50,7 +51,7 @@ export const MediaCommentCreatedAtTime = ({
       )}
       {createdAtInfo.timeUnit === 'minutes' && (
         <Plural
-          id="media-comment.created-at-minutes-ago"
+          id="entity-comment.created-at-minutes-ago"
           value={createdAtInfo.time}
           one="1 minute ago"
           other="# minutes ago"
@@ -58,7 +59,7 @@ export const MediaCommentCreatedAtTime = ({
       )}
       {createdAtInfo.timeUnit === 'hours' && (
         <Plural
-          id="media-comment.created-at-hours-ago"
+          id="entity-comment.created-at-hours-ago"
           value={createdAtInfo.time}
           one="1 hour ago"
           other="# hours ago"
@@ -66,7 +67,7 @@ export const MediaCommentCreatedAtTime = ({
       )}
       {createdAtInfo.timeUnit === 'days' && (
         <Plural
-          id="media-comment.created-at-days-ago"
+          id="entity-comment.created-at-days-ago"
           value={createdAtInfo.time}
           one="1 day ago"
           other="# days ago"
@@ -74,7 +75,7 @@ export const MediaCommentCreatedAtTime = ({
       )}
       {createdAtInfo.timeUnit === 'months' && (
         <Plural
-          id="media-comment.created-at-months-ago"
+          id="entity-comment.created-at-months-ago"
           value={createdAtInfo.time}
           one="1 month ago"
           other="# months ago"
@@ -82,7 +83,7 @@ export const MediaCommentCreatedAtTime = ({
       )}
       {createdAtInfo.timeUnit === 'years' && (
         <Plural
-          id="media-comment.created-at-years-ago"
+          id="entity-comment.created-at-years-ago"
           value={createdAtInfo.time}
           one="1 year ago"
           other="# years ago"

@@ -655,7 +655,7 @@
     "title": "Puntuaciones de vida",
     "write-journal": "Escribir entrada en el diario"
   },
-  "media-comment": {
+  "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentar",
     "created-at-days-ago": "{0, plural, one {hace 1 día} other {hace # días}}",

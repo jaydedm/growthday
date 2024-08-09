@@ -13,11 +13,11 @@ import { useCallback, useMemo } from 'react';
 import compact from 'lodash-es/compact';
 import last from 'lodash-es/last';
 
-export type MediaOutlineProps = {
+export type EntityOutlineProps = {
   parentEntity: ParentEntityItem;
 };
 
-export function MediaOutline({ parentEntity }: MediaOutlineProps) {
+export function EntityOutline({ parentEntity }: EntityOutlineProps) {
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { slug = [] } = useParams<{ slug: string[] | string }>();
   const activeSlugId = last(coerceArray(slug));

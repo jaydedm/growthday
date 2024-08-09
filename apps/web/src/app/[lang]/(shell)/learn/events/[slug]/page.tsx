@@ -6,8 +6,8 @@ import { getServerQueryClient } from '@/utils/react-query-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { MediaSidebar } from '../../components/media-sidebar';
-import { MediaView } from '../../components/media-view';
+import { EntitySidebar } from '../../components/layouts/entity-sidebar';
+import { EntityView } from '../../components/layouts/entity-view';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -30,8 +30,8 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout drawerContent={<MediaSidebar entity={event} />}>
-        <MediaView entity={event} />
+      <DrawerLayout drawerContent={<EntitySidebar entity={event} />}>
+        <EntityView entity={event} />
       </DrawerLayout>
     </HydrationBoundary>
   );

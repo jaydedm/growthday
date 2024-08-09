@@ -1,20 +1,28 @@
 import { ListEntityItem } from '@/api/entities/types';
-import { Carousel } from '@/components/carousel';
+import { EntityCard, EntityCardProps } from '../cards/entity-card';
+import { Carousel, CarouselProps } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ReactElement } from 'react';
-import { MediaCard } from './media-card';
+import { ComponentType, ReactElement } from 'react';
 
-export type MediaCarouselProps = {
+export type EntityCarouselProps = {
   title: ReactElement;
   path?: string;
   items?: ListEntityItem[];
+  Component?: ComponentType<EntityCardProps>;
+  CarouselProps?: CarouselProps;
 };
 
-export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
+export function EntityCarousel({
+  title,
+  items,
+  path,
+  Component = EntityCard,
+  CarouselProps
+}: EntityCarouselProps) {
   if (!items?.length) {
     return null;
   }
@@ -33,10 +41,10 @@ export function MediaCarousel({ title, items, path }: MediaCarouselProps) {
           <Trans id="learn.viewAll">View All</Trans>
         </Link>
       )}
-      <Carousel>
+      <Carousel {...CarouselProps}>
         {items.map((item) => (
           <Box key={item.slugId} p={1}>
-            <MediaCard entity={item} />
+            <Component entity={item} />
           </Box>
         ))}
       </Carousel>

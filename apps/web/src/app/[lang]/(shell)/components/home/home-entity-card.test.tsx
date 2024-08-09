@@ -1,4 +1,4 @@
-import { HomeMediaCard } from '@/app/[lang]/(shell)/components/home/home-media-card';
+import { HomeEntityCard } from './home-entity-card';
 import type { EntityItem } from '@/api/entities/types';
 import { act, render, screen, waitFor } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
@@ -138,7 +138,7 @@ function createSessionFromUser(inputUser: User): Session {
 
 async function renderUI({ children }: RenderUIProps = {}) {
   const result = render(
-    <HomeMediaCard entity={entity}>{children}</HomeMediaCard>
+    <HomeEntityCard entity={entity}>{children}</HomeEntityCard>
   );
 
   await screen.findByTestId('rich-text-editor-input');

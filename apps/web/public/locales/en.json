@@ -655,7 +655,7 @@
     "title": "Life Scores",
     "write-journal": "Write Journal Entry"
   },
-  "media-comment": {
+  "entity-comment": {
     "cancel": "Cancel",
     "comment": "Comment",
     "created-at-days-ago": "{0, plural, one {1 day ago} other {# days ago}}",

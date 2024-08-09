@@ -655,7 +655,7 @@
     "title": "Scores de vie",
     "write-journal": "Écrire une entrée de journal"
   },
-  "media-comment": {
+  "entity-comment": {
     "cancel": "Annuler",
     "comment": "Commenter",
     "created-at-days-ago": "{0, plural, one {il y a 1 jour} other {il y a # jours}}",

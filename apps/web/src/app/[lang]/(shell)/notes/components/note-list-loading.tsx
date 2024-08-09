@@ -1,4 +1,5 @@
 'use client';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
@@ -18,13 +19,8 @@ export function NoteListLoading() {
         }}
       >
         <Box display="flex">
-
           <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Skeleton
-              variant="rectangular"
-              width={'108px'}
-              height={'60px'}
-            />
+            <Skeleton variant="rectangular" width={'108px'} height={'60px'} />
           </Box>
 
           <Box flexGrow={1} overflow="hidden">
@@ -42,35 +38,27 @@ export function NoteListLoading() {
                   borderRadius: '10px'
                 }}
               />
-
             </Box>
 
             <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
-
           </Box>
         </Box>
         <Box sx={{ mt: 2 }}>
           <Skeleton variant="text" />
           <Skeleton variant="text" />
         </Box>
-
       </Paper>
       <Paper
         sx={{
           p: 2,
           height: '190px',
           borderTopLeftRadius: '0',
-          borderTopRightRadius: '0',
+          borderTopRightRadius: '0'
         }}
       >
         <Box display="flex">
-
           <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Skeleton
-              variant="rectangular"
-              width={'108px'}
-              height={'60px'}
-            />
+            <Skeleton variant="rectangular" width={'108px'} height={'60px'} />
           </Box>
 
           <Box flexGrow={1} overflow="hidden">
@@ -88,11 +76,9 @@ export function NoteListLoading() {
                   borderRadius: '10px'
                 }}
               />
-
             </Box>
 
             <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
-
           </Box>
         </Box>
         <Box sx={{ mt: 2 }}>
@@ -101,5 +87,5 @@ export function NoteListLoading() {
         </Box>
       </Paper>
     </>
-  )
+  );
 }

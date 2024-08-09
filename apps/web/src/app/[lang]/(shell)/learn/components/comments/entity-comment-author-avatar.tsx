@@ -1,8 +1,8 @@
-import { MediaCommentProps } from '@/app/[lang]/(shell)/learn/components/media-comment';
 import { useS3Images } from '@/hooks/use-s3-images';
 import { Avatar, Box } from '@mui/material';
+import { EntityCommentProps } from './entity-comment';
 
-export type MediaCommentAuthorProps = Pick<MediaCommentProps, 'comment'>;
+export type EntityCommentAuthorProps = Pick<EntityCommentProps, 'comment'>;
 
 /**
  * Component to render avatar of comment's author
@@ -10,7 +10,9 @@ export type MediaCommentAuthorProps = Pick<MediaCommentProps, 'comment'>;
  *
  * @param comment - The comment object
  */
-export function MediaCommentAuthorAvatar({ comment }: MediaCommentAuthorProps) {
+export function EntityCommentAuthorAvatar({
+  comment
+}: EntityCommentAuthorProps) {
   const author = comment.author;
   const [{ data: profileImage }] = useS3Images(author?.profileImage?.s3Key);
 

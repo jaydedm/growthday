@@ -1,33 +1,33 @@
 'use client';
 
+import { CommentType } from '@/__generated__/API';
+import { useGetSocialProof } from '@/api/social-proof/read';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { ThumbUp, ThumbUpOutlined } from '@mui/icons-material';
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { useCallback, useState } from 'react';
-import { MediaCommentCreatedAtTime } from './comment-created-at-time';
-import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { MediaCommentUpdate } from '@/app/[lang]/(shell)/learn/components/media-comment-update';
-import IconButton from '@mui/material/IconButton';
-import { MediaCommentAddReply } from '@/app/[lang]/(shell)/learn/components/media-comment-add-reply';
-import { useGetUserCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
-import { useCreateCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/create';
-import { useDeleteCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/delete';
-import { MediaCommentReplies } from '@/app/[lang]/(shell)/learn/components/media-comment-replies';
-import { useGetSocialProof } from '@/api/social-proof/read';
-import { CommentType } from '@/__generated__/API';
-import { useDeleteCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/delete';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { MediaCommentAuthorAvatar } from '@/app/[lang]/(shell)/learn/components/media-comment-author-avatar';
+import { useCreateCommentLike } from '../../api/comment-likes/create';
+import { useDeleteCommentLike } from '../../api/comment-likes/delete';
+import { useGetUserCommentLike } from '../../api/comment-likes/read';
+import { useDeleteCommentMutation } from '../../api/comments/delete';
+import { CommentSelectionSetResponse } from '../../api/comments/read';
+import { EntityCommentAddReply } from './entity-comment-add-reply';
+import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
+import { EntityCommentCreatedAtTime } from './entity-comment-created-at-time';
+import { EntityCommentReplies } from './entity-comment-replies';
+import { EntityCommentUpdate } from './entity-comment-update';
 
-export type MediaCommentProps = {
+export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
 };
 
-export function MediaComment({ comment }: MediaCommentProps) {
+export function EntityComment({ comment }: EntityCommentProps) {
   const userProfileId = authStore.useTracked.userId();
   const { data: currentUserProfile } = useGetCurrentUserProfile();
   const isOwner =
@@ -106,14 +106,14 @@ export function MediaComment({ comment }: MediaCommentProps) {
         }}
       >
         <Box>
-          <MediaCommentAuthorAvatar comment={comment} />
+          <EntityCommentAuthorAvatar comment={comment} />
         </Box>
         <Box>
           <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
             {comment.author?.displayName}
           </Typography>
 
-          <MediaCommentCreatedAtTime commentCreatedAt={comment.createdAt} />
+          <EntityCommentCreatedAtTime commentCreatedAt={comment.createdAt} />
 
           {!editMode && (
             <>
@@ -165,7 +165,6 @@ export function MediaComment({ comment }: MediaCommentProps) {
                 >
                   {commentSocialProof?.likesCount ?? 0}
                 </Typography>
-
                 {/*Do not allow comment nesting past maximum specified depth*/}
                 {comment.type !== CommentType.REPLY && (
                   <Link
@@ -185,10 +184,9 @@ export function MediaComment({ comment }: MediaCommentProps) {
                       toggleReplyMode();
                     }}
                   >
-                    <Trans id="media-comment.reply">Reply</Trans>
+                    <Trans id="entity-comment.reply">Reply</Trans>
                   </Link>
                 )}
-
                 {isOwner && (
                   <>
                     <Link
@@ -208,7 +206,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                       }}
                       href="#"
                     >
-                      <Trans id="media-comment.edit">Edit</Trans>
+                      <Trans id="entity-comment.edit">Edit</Trans>
                     </Link>
                     <Link
                       color="text.secondary"
@@ -224,7 +222,7 @@ export function MediaComment({ comment }: MediaCommentProps) {
                         deleteCommentMutation({ comment });
                       }}
                     >
-                      <Trans id="media-comment.delete">Delete</Trans>
+                      <Trans id="entity-comment.delete">Delete</Trans>
                     </Link>
                   </>
                 )}
@@ -233,21 +231,18 @@ export function MediaComment({ comment }: MediaCommentProps) {
           )}
         </Box>
       </Box>
-
       {replyMode && (
         <Box sx={{ paddingLeft: '40px' }}>
-          <MediaCommentAddReply comment={comment} onCancel={closeReplyMode} />
+          <EntityCommentAddReply comment={comment} onCancel={closeReplyMode} />
         </Box>
       )}
-
       {editMode && (
         <Box sx={{ paddingLeft: '40px' }}>
-          <MediaCommentUpdate comment={comment} onCancel={closeEditMode} />
+          <EntityCommentUpdate comment={comment} onCancel={closeEditMode} />
         </Box>
       )}
-
       {/*Recursively render comment replies*/}
-      <MediaCommentReplies
+      <EntityCommentReplies
         replyCount={commentSocialProof?.commentsCount ?? 0}
         comment={comment}
       />

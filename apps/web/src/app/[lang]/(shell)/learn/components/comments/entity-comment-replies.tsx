@@ -1,31 +1,28 @@
-import {
-  MediaComment,
-  MediaCommentProps
-} from '@/app/[lang]/(shell)/learn/components/media-comment';
-import { useListComments } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import Box from '@mui/material/Box';
-import compact from 'lodash-es/compact';
-import { Plural } from '@lingui/macro';
-import Button from '@mui/material/Button';
-import { useOnUpdateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/update';
-import { useOnCreateCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/create';
-import { useOnDeleteCommentSubscription } from '@/app/[lang]/(shell)/learn/api/comments/delete';
 import { CommentType } from '@/__generated__/API';
+import { Plural } from '@lingui/macro';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import compact from 'lodash-es/compact';
+import { useOnCreateCommentSubscription } from '../../api/comments/create';
+import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
+import { useListComments } from '../../api/comments/read';
+import { useOnUpdateCommentSubscription } from '../../api/comments/update';
+import { EntityComment, EntityCommentProps } from './entity-comment';
 
-export type MediaCommentRepliesProps = Pick<MediaCommentProps, 'comment'> & {
+export type EntityCommentRepliesProps = Pick<EntityCommentProps, 'comment'> & {
   replyCount: number;
 };
 
 /**
  * Component to display replies to a comment.
- * It fetches replies using useListCommentsByParentId and displays them recursively using MediaComment.
+ * It fetches replies using useListCommentsByParentId and displays them recursively using EntityComment.
  *
  * @param props - The properties for the component.
  */
-export function MediaCommentReplies({
+export function EntityCommentReplies({
   comment,
   replyCount
-}: MediaCommentRepliesProps) {
+}: EntityCommentRepliesProps) {
   // Keep replies query disabled by default
   const {
     data: replies,
@@ -50,7 +47,7 @@ export function MediaCommentReplies({
       <Box sx={{ paddingLeft: '30px' }}>
         {/* Waterfall of comment replies */}
         {compact(replies).map((commentReply) => (
-          <MediaComment key={commentReply.id} comment={commentReply} />
+          <EntityComment key={commentReply.id} comment={commentReply} />
         ))}
         {repliesNotLoaded > 0 && (
           <Button
@@ -61,14 +58,14 @@ export function MediaCommentReplies({
                 parent_id: comment.id,
                 type: 'BUTTON'
               });
-              fetchNextPage();
+              void fetchNextPage();
             }}
             size="small"
             variant="text"
             color={'secondary'}
           >
             <Plural
-              id="media-comment.loadMore"
+              id="entity-comment.loadMore"
               value={repliesNotLoaded}
               one="View 1 reply"
               other="View # replies"

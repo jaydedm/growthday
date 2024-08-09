@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useResizeObserver } from 'usehooks-ts';
 import { EditorRef } from '@/libs/editor/types';
 import { Trans } from '@lingui/macro';
@@ -22,7 +22,7 @@ export type NoteListItemProps = {
 };
 
 export function NoteListItem({ note }: NoteListItemProps) {
-  const editorContainerRef = useRef<HTMLDivElement>(null)
+  const editorContainerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<EditorRef>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [fullHeight, setFullHeight] = useState<number | undefined>(undefined);
@@ -33,7 +33,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
 
   const { height: noteHeight = 0 } = useResizeObserver({
     ref: editorContainerRef,
-    box: 'border-box',
+    box: 'border-box'
   });
 
   const handleChange = async (content: string) => {
@@ -48,7 +48,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
         }
       });
     }
-  }
+  };
 
   const handleChangeDebounced = useDebounceCallback(async (content) => {
     if (contentValid) {
@@ -69,15 +69,16 @@ export function NoteListItem({ note }: NoteListItemProps) {
 
   const isSelected = selected?.id === note.id;
 
-  const setInitialFullNoteHeight = () => {
+  const setInitialFullNoteHeight = useCallback(() => {
     if (!isExpanded && !fullHeight && noteHeight > 300) {
       setFullHeight(noteHeight);
     }
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [noteHeight]);
 
   useEffect(() => {
     setInitialFullNoteHeight();
-  }, [noteHeight])
+  }, [setInitialFullNoteHeight]);
 
   useEffect(() => () => handleChangeDebounced.flush(), [handleChangeDebounced]);
 
@@ -86,15 +87,19 @@ export function NoteListItem({ note }: NoteListItemProps) {
       <NoteHeader note={note} />
 
       {isSelected ? (
-        <Box
-          sx={{ mt: 1 }}
-        >
+        <Box sx={{ mt: 1 }}>
           <NoteEditor
             editorRef={editorRef}
             value={noteContent}
             onChange={handleChangeDebounced}
           />
-          <Box display="flex" flexGrow={1} flexDirection="row" justifyContent="flex-end" sx={{ mt: 1 }}>
+          <Box
+            display="flex"
+            flexGrow={1}
+            flexDirection="row"
+            justifyContent="flex-end"
+            sx={{ mt: 1 }}
+          >
             <Button
               variant="contained"
               onClick={() => handleChange(note.content)}
@@ -107,7 +112,11 @@ export function NoteListItem({ note }: NoteListItemProps) {
         <Box
           ref={editorContainerRef}
           sx={{
-            maxHeight: fullHeight ? isExpanded ? fullHeight : '100px' : 'auto',
+            maxHeight: fullHeight
+              ? isExpanded
+                ? fullHeight
+                : '100px'
+              : 'auto',
             overflow: 'hidden'
           }}
         >
@@ -126,10 +135,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
       )}
       {!isSelected && fullHeight && (
         <Box display="flex" flexGrow={1} justifyContent="flex-end">
-          <Button
-            variant="text"
-            onClick={toggleHeight}
-          >
+          <Button variant="text" onClick={toggleHeight}>
             {isExpanded ? (
               <Trans id="notes.show-less">Show Less</Trans>
             ) : (

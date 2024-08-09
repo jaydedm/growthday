@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Skeleton } from '@mui/material';
 
-export function MediaCommentSkeleton() {
+export function EntityCommentSkeleton() {
   return (
     <Box
       sx={{

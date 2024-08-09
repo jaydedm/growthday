@@ -29,17 +29,23 @@ import { useCreateEntityLike } from '@/api/entity-like/create';
 import { useDeleteEntityLike } from '@/api/entity-like/delete';
 import { CommentParentType } from '@/__generated__/API';
 
-const MediaComments = dynamic(
-  () => import('@/app/[lang]/(shell)/learn/components/media-comments'),
+const EntityComments = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/comments/entity-comments'
+    ).then((mod) => mod.EntityComments),
   { ssr: false }
 );
 
-const MediaNote = dynamic(
-  () => import('@/app/[lang]/(shell)/learn/components/media-note'),
+const EntityNote = dynamic(
+  () =>
+    import('@/app/[lang]/(shell)/learn/components/notes/entity-note').then(
+      (mod) => mod.EntityNote
+    ),
   { ssr: false }
 );
 
-export type HomeMediaCardProps = {
+export type HomeEntityCardProps = {
   entity: EntityItem;
   children?: ReactNode;
   sharePathname?: string;
@@ -67,11 +73,11 @@ const StyledTab = styled(Tab)(({ theme }) => ({
   }
 }));
 
-export function HomeMediaCard({
+export function HomeEntityCard({
   entity,
   children,
   sharePathname
-}: HomeMediaCardProps) {
+}: HomeEntityCardProps) {
   const user = authStore.get.user();
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
 
@@ -207,10 +213,10 @@ export function HomeMediaCard({
             />
           </StyledTabList>
           <TabPanel sx={{ p: 2 }} value={TabsEnum.Notes}>
-            <MediaNote entity={entity} />
+            <EntityNote entity={entity} />
           </TabPanel>
           <TabPanel sx={{ p: 2 }} value={TabsEnum.Comments}>
-            <MediaComments
+            <EntityComments
               parentType={CommentParentType.ENTITY}
               parentId={entity.slugId}
               commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}

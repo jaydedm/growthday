@@ -4,7 +4,7 @@ import { linearProgressClasses } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import { alpha, styled } from '@mui/material/styles';
 import { orderBy } from 'lodash-es';
-import { RecentlyPlayedItem } from '../api/recently-played/types';
+import { RecentlyPlayedItem } from '../../api/recently-played/types';
 import { Carousel } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -12,7 +12,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ReactElement, useMemo } from 'react';
-import { MediaCard } from './media-card';
+import { EntityCard } from '../cards/entity-card';
 
 export type RecentlyPlayedCarouselProps = {
   title: ReactElement;
@@ -66,7 +66,7 @@ export function RecentlyPlayedCarousel({
 
         return (
           <Box position="relative" key={slugId} p={1}>
-            <MediaCard
+            <EntityCard
               entity={{
                 title: '',
                 entityType: item.entityType,
@@ -82,7 +82,7 @@ export function RecentlyPlayedCarousel({
                   value={item.playbackPercentage}
                 />
               </StyledBox>
-            </MediaCard>
+            </EntityCard>
           </Box>
         );
       }),
