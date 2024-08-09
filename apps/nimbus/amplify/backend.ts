@@ -21,6 +21,7 @@ import { overrideParameterStorePermissions } from './utils/override-parameter-st
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
+import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
 
 /**
@@ -48,7 +49,8 @@ const backend = defineBackend({
   getPaymentMethodHandler,
   addPaymentMethodHandler,
   updatePaymentMethodHandler,
-  purchaseOfferHandler
+  purchaseOfferHandler,
+  cancelSubscriptionHandler
 });
 
 export type Backend = typeof backend;
@@ -85,5 +87,6 @@ overrideParameterStorePermissions(
   backend.getPaymentMethodHandler.resources.lambda,
   backend.addPaymentMethodHandler.resources.lambda,
   backend.updatePaymentMethodHandler.resources.lambda,
-  backend.purchaseOfferHandler.resources.lambda
+  backend.purchaseOfferHandler.resources.lambda,
+  backend.cancelSubscriptionHandler.resources.lambda
 );

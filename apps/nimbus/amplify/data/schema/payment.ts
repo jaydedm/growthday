@@ -2,6 +2,7 @@ import { a } from '@aws-amplify/backend';
 import { getPaymentMethodHandler } from '../../functions/payment/queries/get-payment-method/resource';
 import { addPaymentMethodHandler } from '../../functions/payment/mutations/add-payment-method/resource';
 import { updatePaymentMethodHandler } from '../../functions/payment/mutations/update-payment-method/resource';
+import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 
 export const paymentSchema = {
@@ -28,6 +29,14 @@ export const paymentSchema = {
     expYear: a.integer().required(),
     name: a.string(),
     address: a.ref('Address')
+  }),
+
+  /**
+   * Represents the cancel subscription response type
+   */
+  CancelSubscriptionResult: a.customType({
+    success: a.boolean(),
+    message: a.string()
   }),
 
   /**
@@ -82,6 +91,18 @@ export const paymentSchema = {
     })
     .returns(a.ref('PaymentMethod'))
     .handler(a.handler.function(updatePaymentMethodHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Mutation to cancel subscription both offer subscription and plan subscriptions
+   */
+  cancelSubscription: a
+    .mutation()
+    .arguments({
+      subscriptionId: a.string().required()
+    })
+    .returns(a.ref('CancelSubscriptionResult'))
+    .handler(a.handler.function(cancelSubscriptionHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**
