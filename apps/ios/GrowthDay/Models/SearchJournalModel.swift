@@ -9,7 +9,8 @@ class SearchJournalModel {
     var query: String = ""
     var selectedJournalType: JournalType? = nil
     var isLoadingMore: Bool = false
-    
+    var growthCoin: GrowthCoinTransaction?
+
     @ObservationIgnored
     private var currentFrom: Int = 0
     @ObservationIgnored
@@ -99,7 +100,7 @@ class SearchJournalModel {
     
     private func performUpdate(_ journal: Journal, index: Int? = nil, originalJournal: Journal? = nil) {
         Task {
-            var _journal  = journal
+            var _journal = journal
             _journal.owner = nil
             
             let response = await GrowthDayAPI.mutate(request: .update(_journal, authMode: .amazonCognitoUserPools))
@@ -126,7 +127,27 @@ class SearchJournalModel {
                     self.journals.insert(newJournal, at: 0)
                 }
             }
+            
+            // Create Growth Coin Transaction
+            let coinTransaction = await GrowthCoinTransactionModel.createGrowthCoinTransaction(
+                coinsAdded: 1,
+                source: .journal,
+                sourceEvent: .journalCreated,
+                        coinTransactionValidator: coinTransactionValidator
+            )
+            
+            if let coinTransaction {
+                await MainActor.run {
+                    self.growthCoin = coinTransaction
+                }
+            }
         }
+    }
+    
+    private var coinTransactionValidator: coinTransactionValidator = { _, mostRecentTransactionBySourceEvent in
+        guard let mostRecentTransactionBySourceEvent else { return true }
+        let mostRecentTransactionCreatedAt = mostRecentTransactionBySourceEvent.createdAt.iso8601Date
+        return !Calendar.current.isDateInToday(mostRecentTransactionCreatedAt)
     }
 }
 

@@ -267,6 +267,11 @@
 		7C71CC042C41151D00C1A8D9 /* JournalSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CC032C41151D00C1A8D9 /* JournalSearchBar.swift */; };
 		7C71CC062C4115D900C1A8D9 /* JournalPrivacyModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CC052C4115D900C1A8D9 /* JournalPrivacyModal.swift */; };
 		7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */; };
+		7C9E66702C6372A30064541C /* GrowthCoinRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */; };
+		7C9E66722C6373340064541C /* GrowthCoinTransactionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66712C6373340064541C /* GrowthCoinTransactionModel.swift */; };
+		7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */; };
+		7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 7C9E667C2C63AA4A0064541C /* PopupView */; };
+		7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E667E2C63B4420064541C /* DateExtensions.swift */; };
 		7CA74D3B2C3FBB9B00CC8F1E /* SearchJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3A2C3FBB9B00CC8F1E /* SearchJournal.swift */; };
 		7CA74D3D2C3FBC8000CC8F1E /* SearchJournalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */; };
 		7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846962C35158C0071FA9E /* NotesScreen.swift */; };
@@ -597,6 +602,10 @@
 		7C71CC032C41151D00C1A8D9 /* JournalSearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalSearchBar.swift; sourceTree = "<group>"; };
 		7C71CC052C4115D900C1A8D9 /* JournalPrivacyModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPrivacyModal.swift; sourceTree = "<group>"; };
 		7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplifyConfiguration.swift; sourceTree = "<group>"; };
+		7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinRequests.swift; sourceTree = "<group>"; };
+		7C9E66712C6373340064541C /* GrowthCoinTransactionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinTransactionModel.swift; sourceTree = "<group>"; };
+		7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinSnackbar.swift; sourceTree = "<group>"; };
+		7C9E667E2C63B4420064541C /* DateExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtensions.swift; sourceTree = "<group>"; };
 		7CA74D3A2C3FBB9B00CC8F1E /* SearchJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchJournal.swift; sourceTree = "<group>"; };
 		7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchJournalModel.swift; sourceTree = "<group>"; };
 		7CA846962C35158C0071FA9E /* NotesScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesScreen.swift; sourceTree = "<group>"; };
@@ -680,6 +689,7 @@
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
+				7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */,
 				52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */,
 				C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */,
 				52B5F3FA2BB5AF7C0028FE5D /* DatadogLogs in Frameworks */,
@@ -1035,6 +1045,7 @@
 				5211502A2C3D5C1800B91CC3 /* EntityLikeRequests.swift */,
 				7CA74D3A2C3FBB9B00CC8F1E /* SearchJournal.swift */,
 				52F9A3382C53BEFD00CB9D74 /* LifeScoresRequests.swift */,
+				7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -1088,6 +1099,7 @@
 				52F149492C3CC48D00FFC7CB /* EntityLikesView.swift */,
 				52F7A7822C4020F7003ED3F8 /* DashboardCard.swift */,
 				7CFCC79E2C5C9194005ACDCF /* ShareButton.swift */,
+				7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1113,6 +1125,7 @@
 				7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */,
 				7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */,
 				7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */,
+				7C9E66712C6373340064541C /* GrowthCoinTransactionModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1190,6 +1203,7 @@
 				4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */,
 				7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */,
 				7CFCC79C2C5C9181005ACDCF /* ShareUrls.swift */,
+				7C9E667E2C63B4420064541C /* DateExtensions.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -1309,6 +1323,7 @@
 				7C0C34062C524F6400AAD8B4 /* SwiftUIMasonry */,
 				C0782B1D2C5C65E800930C26 /* RevenueCat */,
 				C0782B1F2C5C65E800930C26 /* RevenueCatUI */,
+				7C9E667C2C63AA4A0064541C /* PopupView */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -1413,6 +1428,7 @@
 				7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */,
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -1480,6 +1496,7 @@
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
 				5285DD9A2C496B2B00BCDE8C /* AmplifyModels.swift in Sources */,
+				7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */,
 				7CA846A52C3569FA0071FA9E /* SearchNoteModel.swift in Sources */,
 				7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
@@ -1513,6 +1530,7 @@
 				7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				5285DD7C2C496B2B00BCDE8C /* EntityShareContent+Schema.swift in Sources */,
+				7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */,
 				7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */,
 				5285DD8E2C496B2B00BCDE8C /* JournalType.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
@@ -1791,11 +1809,13 @@
 				7C12B7BB2C4F8DE7005316EC /* JournalDetail.swift in Sources */,
 				524C4B742BC09F7100CBE815 /* GDImage.swift in Sources */,
 				525C67952C459F2E00C06569 /* LifeScoresProgressView.swift in Sources */,
+				7C9E66722C6373340064541C /* GrowthCoinTransactionModel.swift in Sources */,
 				5285DDB02C496B2B00BCDE8C /* searchHitEntity.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				5285DD822C496B2B00BCDE8C /* EntityType.swift in Sources */,
+				7C9E66702C6372A30064541C /* GrowthCoinRequests.swift in Sources */,
 				5285DDAB2C496B2B00BCDE8C /* EntityImage+Schema.swift in Sources */,
 				5285DDAA2C496B2B00BCDE8C /* UserProfileImage.swift in Sources */,
 				5285DD7A2C496B2B00BCDE8C /* SocialProof+Schema.swift in Sources */,
@@ -2364,6 +2384,14 @@
 				kind = branch;
 			};
 		};
+		7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/exyte/PopupView";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.5;
+			};
+		};
 		7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
@@ -2460,6 +2488,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */;
 			productName = SwiftUIMasonry;
+		};
+		7C9E667C2C63AA4A0064541C /* PopupView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */;
+			productName = PopupView;
 		};
 		7CA846AE2C35B8EB0071FA9E /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;

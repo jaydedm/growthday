@@ -5,4 +5,7 @@ import Foundation
 public enum GrowthCoinTransactionSourceEvent: String, EnumPersistable {
   case dailyLifescoreAssessmentCompleted = "DAILY_LIFESCORE_ASSESSMENT_COMPLETED"
   case wholeLifeLifescoreAssessmentCompleted = "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED"
+  case journalCreated = "JOURNAL_CREATED"
+  case issueReported = "ISSUE_REPORTED"
+  case feedbackReported = "FEEDBACK_REPORTED"
 }
