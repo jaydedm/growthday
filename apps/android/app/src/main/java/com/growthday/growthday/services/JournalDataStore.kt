@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "journal_preferences")
-
+fun createJournalKey(journalId: String): Preferences.Key<String> {
+    return stringPreferencesKey("journal-$journalId")
+}
 object JournalPreferencesKeys {
     val JOURNAL_TYPE = stringPreferencesKey("journal_type")
     val RESPONSES = stringPreferencesKey("responses")

@@ -154,6 +154,12 @@
   <string name="image_added">Images added successfully!</string>
   <string name="image_deleted">Images deleted successfully!</string>
   <string name="journal_submitted">Journal Submitted</string>
+  <string name="reset">Reset</string>
+  <string name="draft">Draft</string>
+  <string name="unsaved_change">Unsaved Changes</string>
+  <string name="discard_changes_title">Are you sure you want to discard your changes?</string>
+  <string name="keep_editing">Keep Editing</string>
+  <string name="discard_changes">Discard Changes</string>
 
     <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
 </resources>

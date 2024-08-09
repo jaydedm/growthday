@@ -3,6 +3,7 @@ package com.growthday.growthday.views.journal
 import ToolBar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,18 +11,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,6 +44,8 @@ import com.growthday.growthday.models.SearchJournalModel
 import com.growthday.growthday.models.allowedImageCount
 import com.growthday.growthday.models.formattedDate
 import com.growthday.growthday.models.questions
+import com.growthday.growthday.services.createJournalKey
+import com.growthday.growthday.services.readFromDataStore
 import com.growthday.growthday.styles.DeepBlue
 import com.growthday.growthday.utils.ShareUrls
 import com.growthday.growthday.views.ShareContent
@@ -48,6 +58,15 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController: NavController) {
     val editedResponses = remember { mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf()) }
     val context = LocalContext.current
+
+    val localStorageKey = createJournalKey(journal.id)
+
+    var isDraft by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val unsavedChanges = readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
+        isDraft = unsavedChanges != null && unsavedChanges != journal.responses?.toList()
+    }
 
     Column(
         modifier = Modifier
@@ -80,6 +99,28 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
             ) {
                 JournalTypeChip(journalType = journal.journalType)
                 Spacer(modifier = Modifier.weight(1f))
+                if (isDraft) {
+                    Row(
+                        modifier = Modifier
+                            .padding(horizontal = 8.dp)
+                            .clickable {
+                                navController.navigate("journal_update/${journal.id}")
+                            },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector =  Icons.Outlined.Edit,
+                            contentDescription = stringResource(R.string.draft),
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(2.dp))
+                        Text(
+                            text = stringResource(R.string.draft),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+
+                }
             }
 
             LazyColumn(
