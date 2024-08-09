@@ -20,6 +20,7 @@ import { cdnSchema } from './schema/cdn';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { EntityViewSchema } from './schema/entity-views';
 import { paymentSchema } from './schema/payment';
+import { recommendationSchema } from './schema/recommendation';
 
 const schema = a
   .schema({
@@ -38,6 +39,7 @@ const schema = a
     ...userSchema,
     ...socialProofSchema,
     ...growthCoinTransactionSchema,
+    ...recommendationSchema,
     ...referralSchema,
     ...EntityViewSchema,
     ...paymentSchema

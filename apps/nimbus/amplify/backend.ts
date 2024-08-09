@@ -14,6 +14,7 @@ import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/ove
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { createOpenSearchResources } from './createOpenSearchResources';
+import { createPersonalizeDataSource } from './createPersonalizeDataSource';
 import { createDynamodbStreamingResources } from './functions/dynamodb/create-dynamodb-streaming-resources';
 import { storage } from './storage/resource';
 import { createCdnApiDataSource } from './createCdnApiDataSource';
@@ -75,6 +76,7 @@ overrideSqsHandlerResource(
 // and hence is created later via CDK
 createDynamodbStreamingResources(backend);
 createOpenSearchResources(backend);
+createPersonalizeDataSource(backend);
 
 overrideParameterStorePermissions(
   backend.preSignUp.resources.lambda,
