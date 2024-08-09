@@ -22,13 +22,7 @@ export const createChecklistAPI = (
   listAll: async () => {
     // set the query variables
     const queryVariables = {
-      owner: authStore.get.userId(),
-      date: {
-        between: [
-          calendarStore.get.startDate().format('YYYY-MM-DD'),
-          calendarStore.get.startDate().add(1, 'week').format('YYYY-MM-DD')
-        ] as [string, string]
-      }
+      owner: authStore.get.userId()
     };
     // fetch first time to check for next token
     const firstResponse =

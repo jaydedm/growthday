@@ -10,6 +10,11 @@ import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { useCreateChecklistItem } from '@/api/checklists/use-checklist-item';
+import {
+  useCreateChecklist,
+  useUpdateChecklist,
+  useGetChecklist
+} from '@/api/checklists/use-checklist';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
 
 type InputPropsType = TextFieldProps['InputProps'] & {
@@ -21,10 +26,13 @@ type ChecklistNewItemProps = {
 };
 
 export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
+  const selectedDate = calendarStore.use.selectedDate();
   const [title, setTitle] = useState<string>('');
   const [checked, setChecked] = useState<boolean>(false);
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
-  const selectedDate = calendarStore.use.selectedDate();
+  const { data: checklist, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const { mutateAsync: createChecklist } = useCreateChecklist();
+  const { mutateAsync: updateChecklist } = useUpdateChecklist();
 
   const handleCreate = async () => {
     try {
@@ -38,7 +46,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
       const userId = authStore.get.userId();
 
       if (userId) {
-        await createChecklistItem({
+        const newChecklistItem = await createChecklistItem({
           id: v4(),
           owner: userId,
           title,
@@ -46,6 +54,34 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
           frequency: ItemFrequency.NONE,
           weekday: DayOfWeek.NONE
         });
+        if (newChecklistItem && !isLoading) {
+          if (checklist) {
+            const updatedItems = [
+              ...checklist.items,
+              {
+                itemId: newChecklistItem.id,
+                completed: false,
+                deleted: false
+              }
+            ];
+            const updatedChecklist = await updateChecklist({
+              ...checklist,
+              items: updatedItems
+            });
+          } else {
+            const newChecklist = await createChecklist({
+              owner: userId,
+              date: selectedDate.format('YYYY-MM-DD'),
+              items: [
+                {
+                  itemId: newChecklistItem.id,
+                  completed: false,
+                  deleted: false
+                }
+              ]
+            });
+          }
+        }
       }
     } catch (e) {
       console.log('update error: ', e);
@@ -65,6 +101,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         variant="contained"
         size="small"
         onClick={handleCreate}
+        disabled={isLoading}
       >
         <Trans id="checklist-new-item.save">Save</Trans>
       </Button>
@@ -96,7 +133,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
           setTitle(event.target.value);
         }}
         variant="standard"
-        sx={{ display: 'flex' }}
+        sx={{ pt: '1px', display: 'flex' }}
         InputProps={inputProps}
         disabled={!authStore.useTracked.isSignedIn()}
       />

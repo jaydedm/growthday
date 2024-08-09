@@ -37,10 +37,7 @@ export function useListAllChecklistsQueryKey() {
  */
 export function useCreateChecklist() {
   const queryKey = useListAllChecklistsQueryKey();
-  const getQueryKey = [
-    'GetChecklist',
-    { date: calendarStore.get.selectedDate().format('YYYY-MM-DD') }
-  ];
+  const getQueryKey = getChecklistQueryKey();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
@@ -107,7 +104,7 @@ export function useListAllChecklists() {
  * A hook that returns a react query function for fetching a checklist by date.
  */
 export function useGetChecklist(date: string) {
-  const queryKey = ['GetChecklist', { date }];
+  const queryKey = getChecklistQueryKey(date);
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
   const { i18n } = useLingui();
@@ -197,4 +194,14 @@ export function useDeleteChecklist() {
       );
     }
   });
+}
+
+/**
+ * Returns the query key for the get checklist query.
+ */
+export function getChecklistQueryKey(
+  date: string = calendarStore.get.selectedDate().format('YYYY-MM-DD')
+) {
+  const queryKey = ['GetChecklist', { date }];
+  return queryKey;
 }

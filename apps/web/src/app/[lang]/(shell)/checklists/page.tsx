@@ -5,6 +5,7 @@ import { ChecklistPageHeader } from './components/checklist-page-header';
 import { ChecklistCalendar } from './components/checklist-calendar';
 import { ChecklistDate } from './components/checklist-date';
 import { ChecklistList } from './components/checklist-list';
+import { ChecklistDevTools } from './components/checklist-dev-tools';
 
 const { APP_URL } = process.env;
 
@@ -44,6 +45,7 @@ export default async function ChecklistsPage() {
       <ChecklistDate />
       <ChecklistCalendar />
       <ChecklistList />
+      {/* <ChecklistDevTools /> */}
     </PageLayout>
   );
 }

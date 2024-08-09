@@ -1,6 +1,7 @@
 'use client';
 
 import { ChangeEvent, MouseEvent, useState } from 'react';
+import dayjs from 'dayjs';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -13,7 +14,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import LoopIcon from '@mui/icons-material/Loop';
 import DeleteIcon from '@mui/icons-material/DeleteOutline';
-import { ItemFrequency } from '@/__generated__/API';
+import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
 import {
   useUpdateChecklistItem,
   useDeleteChecklistItem
@@ -24,6 +25,7 @@ import {
   ChecklistItem,
   ChecklistChildItem
 } from '@/api/checklists/types';
+import { calendarStore } from '@/stores/calendar-store';
 
 export type ChecklistListItemProps = {
   list?: Checklist;
@@ -58,8 +60,6 @@ export function ChecklistListItem({
       );
       const updatedList: Checklist = { ...list, items: updatedListItems };
       await updateChecklist(updatedList);
-    } else {
-      console.log('no list or list item: ', list, listItem);
     }
   };
 
@@ -75,12 +75,51 @@ export function ChecklistListItem({
   const handleChangeRecurrence = async (frequency: ItemFrequency) => {
     setRecurrenceAnchorEl(null);
     if (item) {
-      await updateChecklistItem({ ...item, frequency: frequency });
+      if ([ItemFrequency.NONE, ItemFrequency.DAILY].includes(frequency)) {
+        await updateChecklistItem({
+          ...item,
+          frequency: frequency,
+          weekday: DayOfWeek.NONE
+        });
+      }
+      if (frequency === ItemFrequency.WEEKLY) {
+        await updateChecklistItem({
+          ...item,
+          frequency: frequency,
+          weekday: [
+            DayOfWeek.SUNDAY,
+            DayOfWeek.MONDAY,
+            DayOfWeek.TUESDAY,
+            DayOfWeek.WEDNESDAY,
+            DayOfWeek.THURSDAY,
+            DayOfWeek.FRIDAY,
+            DayOfWeek.SATURDAY
+          ][calendarStore.get.selectedDate().day()]
+        });
+      }
     }
   };
 
   const handleDelete = async () => {
-    await deleteChecklistItem(item.id as any);
+    if (list && listItem) {
+      const updatedListItems = list.items.map(childItem => {
+        return childItem.itemId === listItem.itemId ? {
+          itemId: listItem.itemId,
+          completed: listItem.completed,
+          deleted: true
+        } : childItem;
+      })
+      await updateChecklist({
+        ...list,
+        items: updatedListItems
+      });
+      await updateChecklistItem({
+        ...item,
+        endDate: dayjs().format('YYYY-MM-DD')
+      });
+    } else {
+      await deleteChecklistItem(item.id)
+    }
   };
 
   const hasRecurrence = [ItemFrequency.WEEKLY, ItemFrequency.DAILY].includes(
@@ -103,6 +142,7 @@ export function ChecklistListItem({
           }}
         />
         <TextField
+          id={`checklist-item-${item.id}`}
           placeholder={i18n.t({
             id: 'checklist-item.placeholder',
             message: 'Checklist item'
@@ -113,8 +153,9 @@ export function ChecklistListItem({
             handleTitleChange(event);
           }}
           variant="standard"
-          sx={{ display: 'flex' }}
+          sx={{ pt: '4px', display: 'flex' }}
           fullWidth
+          multiline
           InputProps={{
             disableUnderline: true,
             sx: { paddingTop: '5px' },

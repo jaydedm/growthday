@@ -27,7 +27,7 @@ export interface Checklist extends ChecklistRecord {
 }
 
 /**
- * An interface describing a Checklist item.
+ * An interface describing a ChecklistItem.
  */
 export interface ChecklistItem extends ChecklistRecord {
   id: string;
@@ -47,7 +47,7 @@ export type CreateChecklistInput = {
 };
 
 /**
- * The input for creating a new Checklist Item.
+ * The input for creating a new ChecklistItem.
  */
 export type CreateChecklistItemInput = {
   id: string;
