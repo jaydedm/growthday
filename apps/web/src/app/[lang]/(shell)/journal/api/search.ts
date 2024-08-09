@@ -37,7 +37,9 @@ export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
       return {
         data,
         pageParam:
-          data?.length === size ? { from: size + (pageParam?.from ?? 0) } : {}
+          data?.length === size
+            ? { from: size + (pageParam?.from ?? 0) }
+            : undefined
       };
     },
     select: (infiniteData) =>
