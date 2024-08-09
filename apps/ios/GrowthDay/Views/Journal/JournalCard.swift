@@ -13,9 +13,7 @@ struct JournalCard: View {
     }
     
     var body: some View {
-        NavigationLink {
-            JournalDetail(journal: $journal, viewModel: viewModel)
-        } label: {
+        ZStack {
             VStack(alignment: .leading, spacing: 10) {
                 headerView
                 JournalTypeChip(journalType: journal.journalType)
@@ -27,9 +25,12 @@ struct JournalCard: View {
             .cornerRadius(8)
             .padding(.horizontal)
             .padding(.vertical, 4)
-            .multilineTextAlignment(.leading)
             .foregroundColor(.primary)
             .allowsHitTesting(false)
+            NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                EmptyView()
+            }
+            .opacity(0)
         }
     }
     

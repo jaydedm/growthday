@@ -5,18 +5,14 @@ struct JournalList: View {
     
     var body: some View {
         @Bindable var viewModel = viewModel
-        
-        ScrollView {
+        List {
             journalCreationSection
-            
-            Spacer(minLength: 32)
-            
             activitySection
-            
             if viewModel.isLoading {
                 loadingSection
             } else if viewModel.journals.isEmpty {
                 JournalEmptyState()
+                    .padding(.top, 50)
                     .applyListRowStyling()
             } else {
                 ForEach($viewModel.journals) { $journal in
@@ -34,37 +30,41 @@ struct JournalList: View {
                 
             }
         }
-        .listStyle(PlainListStyle())
-        .background(.backgroundSecondary)
-        .scrollIndicators(.hidden)
         .refreshable {
             viewModel.search()
         }
+        .listStyle(PlainListStyle())
+        .padding(.top)
+        .background(.neutral100)
     }
     
     @ViewBuilder
     private var journalCreationSection: some View {
         Section {
-            NavigationLink {
-                JournalCreate(viewModel: viewModel)
-            } label: {
+            ZStack {
                 JournalCreatePlaceholder()
+                NavigationLink(destination: JournalCreate(viewModel: viewModel)) {
+                    EmptyView()
+                }
+                .opacity(0)
             }
         }
+        .applyListRowStyling()
     }
     
     @ViewBuilder
     private var activitySection: some View {
         Section {
-            JournalSearchBar()
-        } header: {
             HStack {
                 Text("Activity")
                     .font(.headline)
                 Spacer()
                 journalTypeMenu
-            }.padding([.leading, .trailing], 20)
+            }
+            .padding([.leading, .trailing])
+            JournalSearchBar()
         }
+        .applyListRowStyling()
     }
     
     @ViewBuilder
