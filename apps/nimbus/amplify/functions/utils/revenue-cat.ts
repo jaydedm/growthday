@@ -1,0 +1,107 @@
+import axios, { AxiosError } from 'axios';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
+
+let revenueCatApiKey: string | undefined;
+const revenueCatApiBaseUrl = 'https://api.revenuecat.com/v1/';
+
+/**
+ * Retrieves the RevenueCat API key from AWS Parameter Store.
+ * @returns A Promise that resolves to the RevenueCat API key.
+ * @throws Error if the API key cannot be retrieved.
+ */
+async function getRevenueCatApiKey(): Promise<string> {
+  if (!revenueCatApiKey) {
+    revenueCatApiKey = await getParameter(
+      '/amplify/nimbus/function/prod/revenuecat/api-key'
+    );
+    if (!revenueCatApiKey) {
+      throw new Error('Failed to retrieve RevenueCat API key');
+    }
+  }
+  return revenueCatApiKey;
+}
+
+/**
+ * Retrieves customer information from RevenueCat.
+ * @param customerUuid - The UUID of the customer to retrieve information for.
+ * @returns A Promise that resolves to the customer information object.
+ * @throws Error if the API request fails.
+ */
+export async function getCustomerInfo(customerUuid: string): Promise<any> {
+  const apiKey = await getRevenueCatApiKey();
+  try {
+    const response = await axios.get(
+      `${revenueCatApiBaseUrl}subscribers/${customerUuid}`,
+      {
+        headers: { Authorization: `Bearer ${apiKey}` }
+      }
+    );
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      // This is an Axios error
+      const axiosError = error as AxiosError;
+      throw new Error(
+        `Failed to retrieve customer info: ${axiosError.message}`
+      );
+    } else {
+      // This is an unknown error
+      throw new Error('Failed to retrieve customer info: Unknown error');
+    }
+  }
+}
+
+/**
+ * Updates a receipt in RevenueCat.
+ * @param customerUuid - The UUID of the customer associated with the receipt.
+ * @param receiptInfo - The receipt information (stripe subscription Id) to update.
+ * @throws Error if the API request fails.
+ */
+export async function updateRevenueCatReceipt(
+  customerUuid: string,
+  receiptInfo: string
+): Promise<void> {
+  const apiKey = await getRevenueCatApiKey();
+  try {
+    await axios.post(
+      `${revenueCatApiBaseUrl}receipts`,
+      {
+        app_user_id: customerUuid,
+        fetch_token: receiptInfo
+      },
+      {
+        headers: { Authorization: `Bearer ${apiKey}` }
+      }
+    );
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      // This is an Axios error
+      const axiosError = error as AxiosError;
+      throw new Error(
+        `Failed to update RevenueCat receipt: ${axiosError.message}`
+      );
+    } else {
+      // This is an unknown error
+      throw new Error('Failed to update RevenueCat receipt: Unknown error');
+    }
+  }
+}
+
+/**
+ * Retrieves entitlement information for a specific offer from RevenueCat.
+ * @param customerUuid - The UUID of the customer.
+ * @param offerId - The ID of the offer to retrieve entitlement for.
+ * @returns A Promise that resolves to the entitlement information.
+ * @throws Error if the entitlement is not found or if the API request fails.
+ */
+export async function getEntitlement(
+  customerUuid: string,
+  offerId: string
+): Promise<any> {
+  const customerInfo = await getCustomerInfo(customerUuid);
+  const entitlement = customerInfo.entitlements[offerId];
+  if (!entitlement) {
+    throw new Error(`Entitlement not found for offer: ${offerId}`);
+  }
+  return entitlement;
+}

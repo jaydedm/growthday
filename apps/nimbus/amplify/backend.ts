@@ -21,6 +21,7 @@ import { overrideParameterStorePermissions } from './utils/override-parameter-st
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
+import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -46,7 +47,8 @@ const backend = defineBackend({
   // payment handlers
   getPaymentMethodHandler,
   addPaymentMethodHandler,
-  updatePaymentMethodHandler
+  updatePaymentMethodHandler,
+  purchaseOfferHandler
 });
 
 export type Backend = typeof backend;
@@ -82,5 +84,6 @@ overrideParameterStorePermissions(
   backend.getReferralProfileHandler.resources.lambda,
   backend.getPaymentMethodHandler.resources.lambda,
   backend.addPaymentMethodHandler.resources.lambda,
-  backend.updatePaymentMethodHandler.resources.lambda
+  backend.updatePaymentMethodHandler.resources.lambda,
+  backend.purchaseOfferHandler.resources.lambda
 );

@@ -12,6 +12,7 @@ import { postSignupConfirmation } from '../functions/auth/post-signup-confirmati
 import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
 import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
+import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -130,6 +131,7 @@ export const auth = defineAuth({
     allow
       .resource(updatePaymentMethodHandler)
       .to(['updateUserAttributes', 'getUser']),
-    allow.resource(getPaymentMethodHandler).to(['getUser'])
+    allow.resource(getPaymentMethodHandler).to(['getUser']),
+    allow.resource(purchaseOfferHandler).to(['getUser'])
   ]
 });
