@@ -3,6 +3,16 @@ import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 
 let stripeInstance: Stripe | null = null;
 
+export enum StripeSubscriptionStatus {
+  ACTIVE = 'active',
+  TRIALING = 'trialing'
+}
+
+export enum StripeIntentType {
+  SETUP_INTENT = 'setup_intent',
+  PAYMENT_INTENT = 'payment_intent'
+}
+
 /**
  * Creates and returns a Stripe client instance.
  *

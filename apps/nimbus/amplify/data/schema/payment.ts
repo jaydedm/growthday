@@ -6,6 +6,7 @@ import { cancelSubscriptionHandler } from '../../functions/payment/mutations/can
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
+import { renewOfferHandler } from '../../functions/payment/mutations/renew-offer/resource';
 
 export const paymentSchema = {
   /**
@@ -118,6 +119,21 @@ export const paymentSchema = {
   }),
 
   /**
+   * Represents the offer renewal response
+   */
+  RenewOfferResponse: a.customType({
+    success: a.boolean().required(),
+    message: a.string().required(),
+    requiresAction: a.boolean(),
+    paymentIntent: a.customType({
+      id: a.string(),
+      clientSecret: a.string(),
+      type: a.string(),
+      subscriptionId: a.string()
+    })
+  }),
+
+  /**
    * Query to retrieve the user's current payment method.
    */
   getPaymentMethod: a
@@ -196,5 +212,20 @@ export const paymentSchema = {
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(purchaseOfferHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   *  Mutation to renew cancelled offers
+   */
+  renewOffer: a
+    .mutation()
+    .arguments({
+      offerId: a.string().required(),
+      stripeIntentId: a.string(),
+      stripeIntentType: a.string(),
+      stripeSubscriptionId: a.string()
+    })
+    .returns(a.ref('RenewOfferResponse'))
+    .handler(a.handler.function(renewOfferHandler))
     .authorization((allow) => [allow.authenticated()])
 };

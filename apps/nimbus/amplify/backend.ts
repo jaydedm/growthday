@@ -26,6 +26,7 @@ import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-
 import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
+import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -55,7 +56,8 @@ const backend = defineBackend({
   purchaseOfferHandler,
   cancelSubscriptionHandler,
   getEntitlementsHandler,
-  getStripeTransactionsHandler
+  getStripeTransactionsHandler,
+  renewOfferHandler
 });
 
 export type Backend = typeof backend;
@@ -99,5 +101,6 @@ overrideParameterStorePermissions(
   backend.purchaseOfferHandler.resources.lambda,
   backend.cancelSubscriptionHandler.resources.lambda,
   backend.getEntitlementsHandler.resources.lambda,
-  backend.getStripeTransactionsHandler.resources.lambda
+  backend.getStripeTransactionsHandler.resources.lambda,
+  backend.renewOfferHandler.resources.lambda
 );

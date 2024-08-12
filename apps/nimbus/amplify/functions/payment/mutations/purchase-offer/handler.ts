@@ -5,15 +5,14 @@ import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { getUserAttributes } from '../../../utils/cognito';
-import { stripeClient } from '../../../utils/stripe';
+import {
+  stripeClient,
+  StripeIntentType,
+  StripeSubscriptionStatus
+} from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import { updateRevenueCatReceipt } from '../../../utils/revenue-cat';
 import Stripe from 'stripe';
-
-const STRIPE_SUBSCRIPTION_ACTIVE = 'active';
-const STRIPE_SUBSCRIPTION_TRIALING = 'trialing';
-const STRIPE_SETUP_INTENT = 'setup_intent';
-const STRIPE_PAYMENT_INTENT = 'payment_intent';
 
 const logger = new Logger({
   serviceName: 'PurchaseOfferHandler',
@@ -152,14 +151,14 @@ async function verifyPaymentIntent(
   const verificationResults = await Promise.all(
     stripeIntentRequests.map(async (request) => {
       try {
-        if (request.type === STRIPE_PAYMENT_INTENT) {
+        if (request.type === StripeIntentType.PAYMENT_INTENT) {
           const paymentIntent = await stripe.paymentIntents.retrieve(
             request.id
           );
           if (paymentIntent.status !== 'succeeded') {
             throw new Error('PAYMENT_VERIFICATION_FAILED');
           }
-        } else if (request.type === STRIPE_SETUP_INTENT) {
+        } else if (request.type === StripeIntentType.SETUP_INTENT) {
           const setupIntent = await stripe.setupIntents.retrieve(request.id);
           if (setupIntent.status !== 'succeeded') {
             throw new Error('SETUP_VERIFICATION_FAILED');
@@ -256,7 +255,7 @@ async function processOneTimeOffer(
   }
 
   const expandedInvoice = await stripe.invoices.retrieve(invoice.id, {
-    expand: [STRIPE_PAYMENT_INTENT]
+    expand: [StripeIntentType.PAYMENT_INTENT]
   });
   const intent = expandedInvoice.payment_intent as Stripe.PaymentIntent;
 
@@ -329,8 +328,8 @@ async function processRecurringOffer(
   const subscription = await createSubscription(stripe, offer, userInfo);
 
   if (
-    subscription.status !== STRIPE_SUBSCRIPTION_ACTIVE &&
-    subscription.status !== STRIPE_SUBSCRIPTION_TRIALING
+    subscription.status !== StripeSubscriptionStatus.ACTIVE &&
+    subscription.status !== StripeSubscriptionStatus.TRIALING
   ) {
     // Check if subscription requires SCA check
     if (subscription.pending_setup_intent) {
@@ -339,7 +338,7 @@ async function processRecurringOffer(
 
       return {
         id: setupIntent.id,
-        type: STRIPE_SETUP_INTENT,
+        type: StripeIntentType.SETUP_INTENT,
         clientSecret: setupIntent.client_secret,
         invoiceId: subscription.id,
         offerId: offer.id
@@ -355,7 +354,7 @@ async function processRecurringOffer(
 
       return {
         id: paymentIntent.id,
-        type: STRIPE_PAYMENT_INTENT,
+        type: StripeIntentType.PAYMENT_INTENT,
         clientSecret: paymentIntent.client_secret,
         invoiceId: subscription.id,
         offerId: offer.id
