@@ -1,7 +1,7 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { overrideAuthResources } from './auth/overrides';
 import { auth } from './auth/resource';
-import { data } from './data/resource';
+import { addTablesToParameterStore, data } from './data/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
@@ -81,6 +81,9 @@ overrideSqsHandlerResource(
 createDynamodbStreamingResources(backend);
 createOpenSearchResources(backend);
 createPersonalizeDataSource(backend);
+
+// Share resources via Parameter Store
+addTablesToParameterStore(backend);
 
 overrideParameterStorePermissions(
   backend.preSignUp.resources.lambda,

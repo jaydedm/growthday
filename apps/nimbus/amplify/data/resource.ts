@@ -1,4 +1,5 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { assetSchema } from './schema/asset';
@@ -21,6 +22,8 @@ import { postSignupConfirmation } from '../functions/auth/post-signup-confirmati
 import { EntityViewSchema } from './schema/entity-views';
 import { paymentSchema } from './schema/payment';
 import { recommendationSchema } from './schema/recommendation';
+import { Backend } from '../backend';
+import { getParamStoreName } from '../utils/parameter-store';
 
 const schema = a
   .schema({
@@ -61,3 +64,28 @@ export const data = defineData({
     }
   }
 });
+
+/**
+ * Adds table ARNs to Parameter Store.
+ * @param {Backend} backend - The backend object.
+ * @returns {void}
+ */
+export const addTablesToParameterStore = (backend: Backend): void => {
+  addTableArnToPramStore(backend, 'Entity');
+  addTableArnToPramStore(backend, 'DailyLifescore');
+  addTableArnToPramStore(backend, 'UserProfile');
+};
+
+function addTableArnToPramStore(backend: Backend, tableName: string) {
+  const table = backend.data.resources.tables[tableName];
+  const stack = table.stack;
+
+  // Define table ARN as SSM Parameter
+  new ssm.StringParameter(stack, `${tableName}TableArn`, {
+    parameterName: getParamStoreName('dynamo-table', tableName),
+    simpleName: false,
+    stringValue: table.tableArn,
+    description: `${tableName} DynamoDB table ARN`,
+    tier: ssm.ParameterTier.STANDARD
+  });
+}
