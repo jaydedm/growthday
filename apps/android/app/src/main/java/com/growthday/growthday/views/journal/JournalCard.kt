@@ -39,7 +39,7 @@ fun JournalCard(journal: Journal) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.White)
+                .background( MaterialTheme.colorScheme.background)
                 .padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             // Display the formatted date
@@ -85,12 +85,14 @@ fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean =
                 Text(
                     text = question,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(bottom = 2.dp)
                 )
             }
             MarkdownText(
                 markdown = response,
                 style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 4,
                 modifier = Modifier.padding(bottom = 4.dp),
                 linkColor = DeepBlue,

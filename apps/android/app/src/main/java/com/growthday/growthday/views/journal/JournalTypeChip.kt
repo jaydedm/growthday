@@ -34,10 +34,12 @@ fun JournalTypeChip(journalType: JournalType) {
             Icon(
                 imageVector = journalType.icon,
                 contentDescription = journalType.name,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(20.dp),
+                tint = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
+                color = MaterialTheme.colorScheme.onBackground,
                 text = journalType.displayName,
                 style = MaterialTheme.typography.bodyMedium
             )

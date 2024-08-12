@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
+import com.amplifyframework.api.graphql.GraphQLRequest
+import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
@@ -18,6 +20,7 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.queries.listJournalByOwner
 import com.growthday.growthday.services.api.queries.searchJournal
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,12 +45,15 @@ class SearchJournalModel : ViewModel() {
     private val pageSize: Int = 10
     private var isFetching: Boolean = false
     private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
+
+    private var nextRequest: GraphQLRequest<PaginatedResult<Journal>>? = null
+
     init {
         searchJournals()
     }
 
     fun updateQuery(newQuery: String) {
-        query.value = newQuery
+        query.value = newQuery.trim()
     }
 
     fun resetGrowthCoin() {
@@ -64,6 +70,7 @@ class SearchJournalModel : ViewModel() {
         currentFrom = 0
         hasMoreData.value = true
         isLoading.value = true
+        nextRequest = null
     }
 
     fun searchJournals() {
@@ -78,19 +85,32 @@ class SearchJournalModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val journalTypeStrings = selectedJournalType.value?.let { listOf(it.name) }
-                val response = searchJournal(query.value, journalTypeStrings, currentFrom, pageSize)
+                if (query.value.isNotEmpty() || selectedJournalType.value != null) {
+                    val journalTypeStrings = selectedJournalType.value?.let { listOf(it.name) }
+                    val response = searchJournal(query.value, journalTypeStrings, currentFrom, pageSize)
 
-                response?.let { newJournals ->
-                    journals.value = journals.value + newJournals
-                    // Check if there are more journals to load
-                    if (newJournals.size < pageSize) {
+                    response?.let { newJournals ->
+                        journals.value = journals.value + newJournals
+                        hasMoreData.value = newJournals.size == pageSize
+                        if (hasMoreData.value) {
+                            currentFrom += pageSize
+                        }
+                    } ?: run {
                         hasMoreData.value = false
-                    } else {
-                        currentFrom += pageSize
                     }
-                } ?: run {
-                    hasMoreData.value = false
+                } else {
+                    val owner = AuthSessionModel.getUser().userId
+                    val response = listJournalByOwner("$owner::$owner" ,pageSize, "DESC", null)
+                    response.let { result ->
+                        journals.value += result.items
+                        if(result.hasNextResult()) {
+                            nextRequest = result.requestForNextResult
+                            hasMoreData.value =  true
+                        }else{
+                            hasMoreData.value = false
+                            nextRequest = null
+                        }
+                    }
                 }
             } catch (e: Exception) {
                 println("Error loading more journals: ${e.message}")
