@@ -7,7 +7,6 @@
       "search": "Rechercher"
     },
     "earn": "Gagnez 100$",
-    "notifications": "Notifications",
     "profile-picture": "Photo de profil",
     "sign-up": "Commencez l'essai gratuit",
     "upgrade": "Mettre à niveau"
@@ -35,7 +34,24 @@
     "user-not-confirmed-error": "Utilisateur non confirmé. Veuillez vérifier vos e-mails pour confirmer votre compte.",
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
+  "challenge": {
+    "coinsCount": "{coinsEarnedCount}/{0} pièces",
+    "daysCount": "{numberOfDays, plural, other {# jours} one {# jour}}",
+    "joinChallenge": "Participez au défi",
+    "joinedCount": "{0} a rejoint",
+    "tasksCount": "{completedTasksCount}/{0} tâches"
+  },
   "challenges": {
+    "activeEmptyStateSubitle": "Explorez les défis les plus populaires et participez à l'action!",
+    "activeEmptyStateTitle": "Aucun défi actif",
+    "completedEmptyStateSubitle": "Terminez un défi pour voir vos réalisations ici!",
+    "completedEmptyStateTitle": "Aucun défi terminé",
+    "exploreEmptyStateSubitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
+    "exploreEmptyStateTitle": "Prêt à relever un nouveau défi?",
+    "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
+    "tabActive": "Actif",
+    "tabCompleted": "Terminé",
+    "tabExplore": "Explorez",
     "title": "Difficultés"
   },
   "checklist-calendar": {
@@ -90,7 +106,9 @@
   },
   "common": {
     "backLink": "Retour",
+    "breadcrumbs": "Chapelure",
     "brendonAI": "Brendon AI",
+    "emptyState": "État vide",
     "share": "Partagez",
     "shareOn": "Partagez sur:"
   },
@@ -172,6 +190,21 @@
       "paragraph": "Paragraphe",
       "tooltipTitle": "Styles"
     }
+  },
+  "entity-comment": {
+    "cancel": "Annuler",
+    "comment": "Commenter",
+    "created-at-days-ago": "{0, plural, one {il y a 1 jour} other {il y a # jours}}",
+    "created-at-hours-ago": "{0, plural, one {il y a 1 heure} other {il y a # heures}}",
+    "created-at-minutes-ago": "{0, plural, one {il y a 1 minute} other {il y a # minutes}}",
+    "created-at-months-ago": "{0, plural, one {il y a 1 mois} other {il y a # mois}}",
+    "created-at-seconds-ago": "{0, plural, one {il y a 1 seconde} other {il y a # secondes}}",
+    "created-at-years-ago": "{0, plural, one {il y a 1 an} other {il y a # ans}}",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "editor-placeholder": "Ajoutez un commentaire public.",
+    "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
+    "reply": "Réponse"
   },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
@@ -485,6 +518,7 @@
     }
   },
   "learn": {
+    "challenges": "Difficultés",
     "classesTitle": "Les derniers cours",
     "continueLearningTitle": "Poursuivre l'apprentissage",
     "courseTitle": "Cours",
@@ -496,21 +530,19 @@
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",
+    "title": "Apprenez",
     "viewAll": "Afficher tout"
   },
   "left-nav": {
     "aria": {
       "left-navigation": "Navigation vers la gauche"
     },
-    "checklists": "Listes de contrôle",
-    "community": "Communauté",
     "feedback": "Feedback",
     "home": "Accueil",
     "journal": "Journal",
     "learn": "Apprenez",
     "life-scores": "Scores de vie",
     "notes": "Remarques",
-    "notifications": "Notifications",
     "settings": "Réglages"
   },
   "life-scores": {
@@ -612,7 +644,6 @@
       },
       "trendline": "Lignes de tendance"
     },
-    "back-to-lifescores": "Retourner à: Lifescores",
     "card": {
       "cta": {
         "button": "Effectuez une évaluation"
@@ -655,21 +686,6 @@
     "title": "Scores de vie",
     "write-journal": "Écrire une entrée de journal"
   },
-  "entity-comment": {
-    "cancel": "Annuler",
-    "comment": "Commenter",
-    "created-at-days-ago": "{0, plural, one {il y a 1 jour} other {il y a # jours}}",
-    "created-at-hours-ago": "{0, plural, one {il y a 1 heure} other {il y a # heures}}",
-    "created-at-minutes-ago": "{0, plural, one {il y a 1 minute} other {il y a # minutes}}",
-    "created-at-months-ago": "{0, plural, one {il y a 1 mois} other {il y a # mois}}",
-    "created-at-seconds-ago": "{0, plural, one {il y a 1 seconde} other {il y a # secondes}}",
-    "created-at-years-ago": "{0, plural, one {il y a 1 an} other {il y a # ans}}",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "editor-placeholder": "Ajoutez un commentaire public.",
-    "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
-    "reply": "Réponse"
-  },
   "note-editor": {
     "delete": "Supprimer"
   },
@@ -688,11 +704,6 @@
     "courses": "Cours",
     "createPlaceholder": "Rédigez vos notes personnelles...",
     "daily-fire": "Incendie quotidien",
-    "errors": {
-      "create": "Erreur lors de la création de la note. Veuillez réessayer plus tard!",
-      "delete": "Erreur lors de la suppression de la note. Veuillez réessayer plus tard!",
-      "update": "Erreur de mise à jour de la note. Veuillez réessayer plus tard!"
-    },
     "events": "Évènements",
     "featured": "Vidéos en vedette",
     "featured-video": "Vidéo en vedette",
@@ -709,9 +720,6 @@
     "show-more": "Afficher plus",
     "submit": "Soumettre",
     "title": "Remarques"
-  },
-  "notifications": {
-    "title": "Notifications"
   },
   "password-element": {
     "aria": {
@@ -874,15 +882,11 @@
       "title": "Adhésion et facturation"
     },
     "menu": {
-      "give-a-gift": "Offrez un cadeau",
       "membership-and-billing": "Adhésion et facturation",
-      "notification-preferences": "Préférences de notification",
       "privacy": "Confidentialité",
       "referral-program": "Programme de référence",
-      "sign-in-and-security": "Connexion et sécurité",
-      "teams": "Équipes"
+      "sign-in-and-security": "Connexion et sécurité"
     },
-    "notification-preferences-title": "Préférences de notification",
     "privacy": {
       "delete-account-action": "Supprimer des informations",
       "delete-account-content-1": "Êtes-vous sûr de vouloir supprimer votre compte?",
