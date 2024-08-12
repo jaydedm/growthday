@@ -3,6 +3,7 @@ import AWSPluginsCore
 import Amplify
 
 extension GraphQLRequest {
+    
     static func searchJournals(query: String, journalType: [String]? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["datetime"]) -> GraphQLRequest<[Journal]> {
         let operationName = "searchJournals"
         let document = """
@@ -49,4 +50,56 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
+    
+    static func listJournalByOwner(
+        sortDirection: String? = "DESC",
+        limit: Int? = 10,
+        nextToken: String?
+    ) async -> GraphQLRequest<Items<Journal>> {
+        let user = await AuthSessionModel.getCurrentUser()
+
+        let operationName = "listJournalByOwner"
+        let document = """
+        query ($owner: String!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String = null) {
+          \(operationName)(
+            owner: $owner
+            sortDirection: $sortDirection
+            limit: $limit
+            nextToken: $nextToken
+          ) {
+            items {
+              id
+              owner
+              images {
+                height
+                width
+                s3Key
+              }
+              datetime
+              journalType
+              customPrompts
+              responses
+              createdAt
+            }
+            nextToken
+          }
+        }
+        """
+        
+        let variables: [String: Any] = [
+            "owner":  "\(user?.userId ?? "")::\(user?.userId ?? "")" as Any,
+            "sortDirection": sortDirection as Any,
+            "limit": limit as Any,
+            "nextToken": nextToken as Any
+        ]
+        
+        return GraphQLRequest<Items<Journal>>(
+            document: document,
+            variables: variables,
+            responseType: Items<Journal>.self,
+            decodePath: operationName,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
 }

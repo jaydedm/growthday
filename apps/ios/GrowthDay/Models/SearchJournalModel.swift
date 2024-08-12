@@ -5,7 +5,7 @@ import Amplify
 class SearchJournalModel {
     var journals: [Journal] = []
     var isLoading: Bool = false
-  
+
     var query: String = ""
     var selectedJournalType: JournalType? = nil
     var isLoadingMore: Bool = false
@@ -19,59 +19,81 @@ class SearchJournalModel {
     private var isFetching: Bool = false
     @ObservationIgnored
     var hasMoreData: Bool = true
-    
+    @ObservationIgnored
+    private var nextToken: String? = nil
+
     init(){
         self.search()
     }
-    
+
     private func resetState() {
         self.journals = []
         self.currentFrom = 0
         self.hasMoreData = true
         self.isLoading = true
+        self.nextToken = nil
     }
-    
+
     func search() {
         resetState()
         loadMore()
     }
-    
+
     func loadMore() {
         guard !isFetching && hasMoreData else { return }
         isFetching = true
-        let journalTypes = selectedJournalType.map { [$0.rawValue] }
         isLoadingMore = true
-        
+
         Task {
-            let response = await GrowthDayAPI.query(request: .searchJournals(query: query, journalType: journalTypes, from: currentFrom, size: pageSize))
-            
-            await MainActor.run {
-                if let journals = response {
-                    self.journals.append(contentsOf: journals)
-                    self.hasMoreData = journals.count == self.pageSize
-                    self.currentFrom += journals.count
-                } else {
-                    self.hasMoreData = false
+            if !query.trimmingCharacters(in: .whitespaces).isEmpty || selectedJournalType != nil {
+                // Use searchJournals query when query is not empty
+                let journalTypes = selectedJournalType.map { [$0.rawValue] }
+                let response = await GrowthDayAPI.query(request: .searchJournals(query: query, journalType: journalTypes, from: currentFrom, size: pageSize))
+
+                await MainActor.run {
+                    if let journals = response {
+                        self.journals.append(contentsOf: journals)
+                        self.hasMoreData = journals.count == self.pageSize
+                        self.currentFrom += journals.count
+                    } else {
+                        self.hasMoreData = false
+                    }
                 }
-                self.isLoading = false
-                self.isLoadingMore = false
-                self.isFetching = false
+
+            } else {
+                // Use listJournalByOwner query when no query or journalType is selected
+                let response = await GrowthDayAPI.query(request: .listJournalByOwner(sortDirection: "DESC", limit: pageSize, nextToken: self.nextToken))
+
+                await MainActor.run {
+                    if let response {
+                        self.journals.append(contentsOf: response.items)
+                        self.nextToken = response.nextToken
+                        self.hasMoreData = response.nextToken != nil
+                        self.currentFrom += response.items.count
+                    } else {
+                        self.hasMoreData = false
+                    }
+                }
             }
+
+            self.isLoading = false
+            self.isLoadingMore = false
+            self.isFetching = false
         }
     }
-    
+
     func delete(journal: Journal) {
         guard let index = journals.firstIndex(where: { $0.id == journal.id }) else {
             print("Journal not found in list requested for deletion: \(journal.id)")
             performDelete(journal)
             return
         }
-        
+
         // Optimistically remove the journal from the list
         let removedJournal = journals.remove(at: index)
         performDelete(journal, index: index, removedJournal: removedJournal)
     }
-    
+
     private func performDelete(_ journal: Journal, index: Int? = nil, removedJournal: Journal? = nil) {
         Task {
             let response = await GrowthDayAPI.mutate(request: .delete(journal, authMode: .amazonCognitoUserPools))
@@ -84,28 +106,28 @@ class SearchJournalModel {
             }
         }
     }
-    
+
     func update(journal: Journal) {
         guard let index = journals.firstIndex(where: { $0.id == journal.id }) else {
             print("Journal not found in list requested for update: \(journal.id)")
             performUpdate(journal)
             return
         }
-        
+
         // Optimistically update the journal in the list
         let originalJournal = journals[index]
         journals[index] = journal
         performUpdate(journal, index: index, originalJournal: originalJournal)
     }
-    
+
     private func performUpdate(_ journal: Journal, index: Int? = nil, originalJournal: Journal? = nil) {
         Task {
             var _journal = journal
             _journal.owner = nil
-            
+
             let response = await GrowthDayAPI.mutate(request: .update(_journal, authMode: .amazonCognitoUserPools))
             guard let index, let originalJournal else { return }
-            
+
             await MainActor.run {
                 if let response {
                     self.journals[index] = response
@@ -116,18 +138,18 @@ class SearchJournalModel {
             }
         }
     }
-    
+
     func create(journal: Journal) {
         Task {
             let response = await GrowthDayAPI.mutate(request: .create(journal, authMode: .amazonCognitoUserPools))
-            
+
             if selectedJournalType == nil || selectedJournalType == response?.journalType,
                let newJournal = response {
                 await MainActor.run {
                     self.journals.insert(newJournal, at: 0)
                 }
             }
-            
+
             // Create Growth Coin Transaction
             let coinTransaction = await GrowthCoinTransactionModel.createGrowthCoinTransaction(
                 coinsAdded: 1,
@@ -135,7 +157,7 @@ class SearchJournalModel {
                 sourceEvent: .journalCreated,
                         coinTransactionValidator: coinTransactionValidator
             )
-            
+
             if let coinTransaction {
                 await MainActor.run {
                     self.growthCoin = coinTransaction
@@ -143,7 +165,7 @@ class SearchJournalModel {
             }
         }
     }
-    
+
     private var coinTransactionValidator: coinTransactionValidator = { _, mostRecentTransactionBySourceEvent in
         guard let mostRecentTransactionBySourceEvent else { return true }
         let mostRecentTransactionCreatedAt = mostRecentTransactionBySourceEvent.createdAt.iso8601Date
@@ -155,7 +177,7 @@ extension Journal: Identifiable, Hashable {
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
-    
+
     public static func == (lhs: Journal, rhs: Journal) -> Bool {
         return lhs.id == rhs.id
     }
@@ -167,7 +189,7 @@ extension Journal {
         let createdAt = self.datetime.foundationDate
         return formatter.string(from: createdAt)
     }
-    
+
     var questions: [String] {
         if let customPrompts = self.customPrompts, !customPrompts.isEmpty {
             return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
@@ -177,7 +199,7 @@ extension Journal {
             return []
         }
     }
-    
+
     var allowedImageCount: Int {
         return 10 - (self.images?.count ?? 0)
     }
@@ -211,7 +233,7 @@ extension JournalType: CaseIterable, Filterable {
                 return "Custom"
         }
     }
-    
+
     var iconName: String? {
         switch self {
             case .morningMindset:
