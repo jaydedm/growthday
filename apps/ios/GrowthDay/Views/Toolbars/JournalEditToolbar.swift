@@ -2,14 +2,27 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func journalEditToolbar(title: String, isPrivacyModalPresented: Binding<Bool>, dismiss: DismissAction) -> some ToolbarContent {
+    static func journalEditToolbar(title: String, isPrivacyModalPresented: Binding<Bool>, dismiss: @escaping () -> Void) -> some ToolbarContent {
         
+        // Use the custom dismiss closure
         self.backButton(dismiss: dismiss)
         
         self.title(content: title)
         
         ToolbarItem(placement: .topBarTrailing) {
             JournalEditActions(isPrivacyModalPresented: isPrivacyModalPresented)
+        }
+    }
+    
+    static func backButton(dismiss: @escaping () -> Void) -> ToolbarItem<Void, some View> {
+        ToolbarItem(placement: .navigationBarLeading) {
+            Button(action: { dismiss() }) {
+                SwiftUI.Image(systemName: "chevron.left")
+                    .fontWeight(.light)
+                    .frame(width: 24, height: 24)
+            }
+            .foregroundColor(.textPrimary)
+            .navigationBarBackButtonHidden()
         }
     }
 }

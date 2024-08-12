@@ -285,6 +285,7 @@
 		7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846AB2C35B28D0071FA9E /* GetNoteEntity.swift */; };
 		7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 7CA846AE2C35B8EB0071FA9E /* Kingfisher */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDFFE942C665AD90062063C /* UnsavedJournal.swift */; };
 		7CE0546C2C22C88F007B7A1F /* GetNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0546B2C22C88F007B7A1F /* GetNote.swift */; };
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
 		7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */; };
@@ -619,6 +620,7 @@
 		7CA846A92C35831B0071FA9E /* NoteDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDetailView.swift; sourceTree = "<group>"; };
 		7CA846AB2C35B28D0071FA9E /* GetNoteEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNoteEntity.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
+		7CDFFE942C665AD90062063C /* UnsavedJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsavedJournal.swift; sourceTree = "<group>"; };
 		7CE0546B2C22C88F007B7A1F /* GetNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNote.swift; sourceTree = "<group>"; };
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
 		7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaNoteView.swift; sourceTree = "<group>"; };
@@ -1127,6 +1129,7 @@
 				7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */,
 				7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */,
 				7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */,
+				7CDFFE942C665AD90062063C /* UnsavedJournal.swift */,
 				7C9E66712C6373340064541C /* GrowthCoinTransactionModel.swift */,
 			);
 			path = Models;
@@ -1655,6 +1658,7 @@
 				5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
 				5285DDAC2C496B2B00BCDE8C /* GrowthCoinTransaction+Schema.swift in Sources */,
+				7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */,
 				52B3AE102C07AFAF0086F801 /* GetCourse.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,

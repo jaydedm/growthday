@@ -11,7 +11,7 @@ extension Button {
         case .ghost:
             return AnyView(self.buttonStyle(GhostButtonStyle()))
         case .inline:
-            return AnyView(self.buttonStyle(InlineButtonStyle()))
+            return AnyView(self.buttonStyle(InlineButtonStyle(isDisabled: isDisabled)))
         case .primarySmall:
             return AnyView(self.buttonStyle(PrimarySmallButtonStyle(isDisabled: isDisabled)))
         }
@@ -30,7 +30,7 @@ extension NavigationLink {
         case .ghost:
             return AnyView(self.buttonStyle(GhostButtonStyle()))
         case .inline:
-            return AnyView(self.buttonStyle(InlineButtonStyle()))
+            return AnyView(self.buttonStyle(InlineButtonStyle(isDisabled: isDisabled)))
         case .primarySmall:
             return AnyView(self.buttonStyle(PrimarySmallButtonStyle(isDisabled: isDisabled)))
         }
@@ -91,6 +91,7 @@ struct GhostButtonStyle: ButtonStyle {
 }
 
 struct InlineButtonStyle: ButtonStyle {
+    var isDisabled: Bool
     func makeBody(configuration: Configuration) -> some View {
         configuration
             .label
@@ -98,7 +99,8 @@ struct InlineButtonStyle: ButtonStyle {
             .scaleEffect(withAnimation {
                 configuration.isPressed ? 0.98 : 1.0
             })
-            .foregroundStyle(Color.blue)
+            .foregroundStyle(isDisabled ? Color.gray.opacity(0.5) : Color.blue)
+            .disabled(isDisabled)
     }
 }
 

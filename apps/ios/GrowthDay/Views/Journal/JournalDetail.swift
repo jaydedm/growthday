@@ -1,23 +1,43 @@
 import SwiftUI
-import SwiftUIMasonry
+import SwiftData
 
 struct JournalDetail: View {
     var viewModel: SearchJournalModel
     @Binding var journal: Journal
-    
+
     @State private var isActionSheetPresented = false
     @State private var isActive = false
     @Environment(\.dismiss) var dismiss
-    
+    @Environment(\.modelContext) private var modelContext
+    @State private var isDraft = false
+
+    private let localStorageKey: String
+
     init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
         self._journal = journal
         self.viewModel = viewModel
+        self.localStorageKey = "journal-\(journal.wrappedValue.id)"
     }
-    
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 10) {
-                JournalTypeChip(journalType: journal.journalType)
+                HStack{
+                    JournalTypeChip(journalType: journal.journalType)
+                    Spacer()
+                    if isDraft {
+                        HStack {
+                            Image(systemName: "pencil")
+                                .resizable()
+                                .frame(width: 14, height: 14)
+                            Text("Draft")
+                                .typography(.bodySmall)
+                        }
+                        .onTapGesture {
+                            isActive = true
+                        }
+                    }
+                }
                 JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true)
                 Spacer(minLength: 20)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
@@ -28,7 +48,10 @@ struct JournalDetail: View {
             .background(Color(UIColor.systemBackground))
             .cornerRadius(8)
             .padding(.vertical, 4)
-            
+
+        }
+        .onAppear{
+            checkForDraft()
         }
         .actionSheet(isPresented: $isActionSheetPresented, content: actionSheetContent)
         .toolbar {
@@ -38,7 +61,7 @@ struct JournalDetail: View {
             JournalUpdate(journal: $journal, viewModel: viewModel)
         }
     }
-    
+
     private func actionSheetContent() -> ActionSheet {
         ActionSheet(
             title: Text("Journal"),
@@ -49,9 +72,34 @@ struct JournalDetail: View {
             ]
         )
     }
-    
+
     private func deleteJournal() {
         viewModel.delete(journal: journal)
         dismiss()
+    }
+
+    private func checkForDraft() {
+        let request = FetchDescriptor<UnsavedJournal>(
+            predicate: #Predicate { $0.id == localStorageKey }
+        )
+
+        do {
+            if let savedJournal = try modelContext.fetch(request).first {
+                let journalResponses = journal.responses ?? []
+                let hasChanges = !zip(journalResponses, savedJournal.responses).allSatisfy { ($0 ?? "") == $1 }
+
+                if hasChanges {
+                    isDraft = true
+                } else {
+                    isDraft = false
+                    modelContext.delete(savedJournal)
+                    try modelContext.save()
+                }
+            } else {
+                isDraft = false
+            }
+        } catch {
+            print("Failed to check draft status: \(error)")
+        }
     }
 }

@@ -748,6 +748,9 @@
         }
       }
     },
+    "Are you sure you want to discard your changes?" : {
+
+    },
     "Back" : {
       "localizations" : {
         "en-GB" : {
@@ -1379,6 +1382,9 @@
     "Developers" : {
 
     },
+    "Discard Changes" : {
+
+    },
     "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it." : {
       "localizations" : {
         "en-GB" : {
@@ -1418,6 +1424,9 @@
           }
         }
       }
+    },
+    "Draft" : {
+
     },
     "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
       "localizations" : {
@@ -2177,6 +2186,9 @@
           }
         }
       }
+    },
+    "Keep Editing" : {
+
     },
     "Learn" : {
       "localizations" : {
@@ -3786,6 +3798,9 @@
     },
     "Unordered List" : {
       "comment" : "Button to toggle unordered list formatting."
+    },
+    "Unsaved Changes" : {
+
     },
     "Update" : {
 

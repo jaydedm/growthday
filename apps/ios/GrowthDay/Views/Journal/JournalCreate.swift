@@ -1,16 +1,14 @@
 import SwiftUI
 import Amplify
+import SwiftData
 
 struct JournalCreate: View {
     @State private var model = CreateJournalModel()
     @State private var isPrivacyModalPresented = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     var viewModel: SearchJournalModel
-
-    @AppStorage("journal_type") private var localSelectedJournalTypeRaw: String = JournalType.custom.rawValue
-    @AppStorage("journal_responses") private var responsesData: Data = Data()
-    @AppStorage("journal_images") private var imageInputsData: Data = Data()
-    @AppStorage("journal_questions") private var questionsData: Data = Data()
+    let localStorageKey = "journal-create"
 
     var body: some View {
 
@@ -62,7 +60,7 @@ struct JournalCreate: View {
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
         .toolbar {
-            Toolbars.journalEditToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: dismiss)
+            Toolbars.journalEditToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: {dismiss()})
         }
     }
     func currentDateFormatted() -> String {
@@ -88,24 +86,36 @@ struct JournalCreate: View {
     }
 
     private func saveToLocalStorage() {
-        localSelectedJournalTypeRaw = model.selectedJournalType.rawValue
-        responsesData = try! JSONEncoder().encode(model.responses)
-        imageInputsData = try! JSONEncoder().encode(model.imageInputs)
-        questionsData = try! JSONEncoder().encode(model.questions)
+        let encodedImages = try? JSONEncoder().encode(model.imageInputs)
+        let imagesString = encodedImages.flatMap { String(data: $0, encoding: .utf8) }
+        let unsavedJournal = UnsavedJournal(
+            id: localStorageKey,
+            responses: model.responses,
+            questions: model.questions,
+            images: imagesString,
+            type: model.selectedJournalType.rawValue
+        )
+        modelContext.insert(unsavedJournal)
+        try? modelContext.save()
     }
 
     private func loadFromLocalStorage() {
-        if let _localSelectedJournalType = JournalType(rawValue: localSelectedJournalTypeRaw) {
-            model.selectedJournalType = _localSelectedJournalType
-            if let _questions = (try? JSONDecoder().decode([String].self, from: questionsData)) {
-                model.questions = _questions
+
+        do {
+            if let savedJournal = try modelContext.fetch(FetchDescriptor<UnsavedJournal>(predicate: #Predicate { $0.id == localStorageKey })).first {
+                model.responses = savedJournal.responses
+                model.questions = savedJournal.questions ?? []
+                model.selectedJournalType = JournalType(rawValue: savedJournal.type ?? JournalType.custom.rawValue) ?? .custom
+                if let imagesData = savedJournal.images?.data(using: .utf8) {
+                    model.imageInputs = (try? JSONDecoder().decode([ImageInput].self, from: imagesData)) ?? []
+                } else {
+                    model.imageInputs = []
+                }
             } else {
                 model.initializeQuestionsAndResponses()
             }
-            model.responses = (try? JSONDecoder().decode([String].self, from: responsesData)) ?? []
-            model.imageInputs = (try? JSONDecoder().decode([ImageInput].self, from: imageInputsData)) ?? []
-
-        } else {
+        } catch {
+            print("Failed to fetch unsaved journal: \(error)")
             model.initializeQuestionsAndResponses()
         }
     }
