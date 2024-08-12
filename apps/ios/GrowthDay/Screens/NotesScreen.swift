@@ -72,6 +72,14 @@ struct SearchNotesView: View {
         .contentShape(Rectangle())
         .onTapGesture {
             dismissKeyboard()
+        }.onAppear{
+            guard let refetchNote = UserDefaults.standard.bool(forKey: "refetch-note") as? Bool else {
+                return
+            }
+            if refetchNote {
+                viewModel.searchNotes()
+                UserDefaults.standard.removeObject(forKey: "refetch-note")
+            }
         }
     }
 }

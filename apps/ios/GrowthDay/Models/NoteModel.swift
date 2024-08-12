@@ -122,6 +122,7 @@ class NoteModel {
             DispatchQueue.main.async {
                 self.note = response
             }
+            UserDefaults.standard.set(true, forKey: "refetch-note")
         }
     }
 
@@ -132,6 +133,7 @@ class NoteModel {
             DispatchQueue.main.async {
                 self.note = response
             }
+            UserDefaults.standard.set(true, forKey: "refetch-note")
         }
     }
 }
