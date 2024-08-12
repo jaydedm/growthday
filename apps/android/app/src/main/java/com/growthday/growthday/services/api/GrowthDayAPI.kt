@@ -69,7 +69,8 @@ enum class CustomQueryOperation : Operation {
     LIST_MONTHLY_LIFESCORE_BY_OWNER_AND_CREATED_AT,
     LIST_GROWTH_COIN_TRANSACTION_BY_SOURCE_EVENT_AND_CREATED_AT,
     LIST_GROWTH_COIN_TRANSACTION_BY_OWNER_AND_CREATED_AT,
-    LIST_JOURNAL_BY_OWNER;
+    LIST_JOURNAL_BY_OWNER,
+    LIST_NOTES_BY_OWNER;
 
     override fun getOperationType(): OperationType {
         return OperationType.QUERY

@@ -3,10 +3,13 @@ package com.growthday.growthday.models
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
+import com.amplifyframework.api.graphql.GraphQLRequest
+import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
 import com.growthday.growthday.services.api.GrowthDayAPI
+import com.growthday.growthday.services.api.queries.listNotesByOwner
 import com.growthday.growthday.services.api.queries.searchNotes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +38,7 @@ class SearchNoteModel : ViewModel() {
     private var currentFrom: Int = 0
     private val pageSize: Int = 10
     private var isFetching: Boolean = false
+    private var nextRequest: GraphQLRequest<PaginatedResult<Note>>? = null
 
     init {
         searchNotes()
@@ -57,6 +61,7 @@ class SearchNoteModel : ViewModel() {
         currentFrom = 0
         _hasMoreData.value = true
         _isLoading.value = true
+        nextRequest = null
     }
 
     fun searchNotes() {
@@ -70,24 +75,44 @@ class SearchNoteModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val entityTypeString = _selectedEntityType.value?.toString()
-                val response = searchNotes(query.value, entityTypeString, currentFrom, pageSize)
+                val trimmedQuery = _query.value.trim()
+                val entityType = _selectedEntityType.value
+                val showPinned = _showPinned.value
 
-                response?.let { newNotes ->
-                    val filteredNotes = newNotes.filter { !showPinned.value || it.pinned }
-                    _notes.value = _notes.value + filteredNotes
+                if (trimmedQuery.isNotEmpty() || entityType != null || showPinned) {
+                    // Use searchNotes query
+                    val entityTypeString = entityType?.toString()
+                    val response = searchNotes(trimmedQuery, entityTypeString, currentFrom, pageSize)
 
-                    if (filteredNotes.size < pageSize) {
+                    response?.let { newNotes ->
+                        val filteredNotes = newNotes.filter { !showPinned || it.pinned }
+                        _notes.value = _notes.value + filteredNotes
+
+                        if (filteredNotes.size < pageSize) {
+                            _hasMoreData.value = false
+                        } else {
+                            currentFrom += pageSize
+                        }
+                    } ?: run {
                         _hasMoreData.value = false
-                    } else {
-                        currentFrom += pageSize
                     }
-                } ?: run {
-                    _hasMoreData.value = false
+                } else {
+                    val owner = AuthSessionModel.getUser().userId
+                    val response = listNotesByOwner(owner = "$owner::$owner", limit = pageSize, nextRequest = nextRequest)
+                    response.let { result ->
+                        _notes.value = _notes.value + result.items
+                        if(result.hasNextResult()) {
+                            nextRequest = result.requestForNextResult
+                            _hasMoreData.value =  true
+                        }else{
+                            _hasMoreData.value = false
+                            nextRequest = null
+                        }
+                    }
                 }
             } catch (e: Exception) {
                 // Handle error appropriately
-                println("Error loading more notes: ${e.message}")
+                println("Error loading notes: ${e.message}")
                 _hasMoreData.value = false
             } finally {
                 _isLoading.value = false
