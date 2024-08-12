@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -203,10 +204,11 @@ fun LifescoreAssessmentScreen() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.weight(0.6f)
                 ) {
-                    Image(
+                    Icon(
                         painter = painterResource(id = currentQuestion.icon),
                         contentDescription = "${currentQuestion.metric} icon",
-                        modifier = Modifier.padding(bottom = 16.dp)
+                        modifier = Modifier.padding(bottom = 16.dp),
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = currentQuestion.metric.toString(),

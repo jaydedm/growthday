@@ -60,7 +60,7 @@ fun JournalCreatePlaceholder() {
             JournalType.entries.forEach { type ->
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                       Neutral300
+                       MaterialTheme.colorScheme.surfaceContainerLow
                     ),
                     shape = RoundedCornerShape(10),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
@@ -74,11 +74,11 @@ fun JournalCreatePlaceholder() {
                         modifier = Modifier
                             .size(20.dp)
                             .padding(end = 4.dp),
-                        tint =  Color.Black
+                        tint =  MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = type.displayName,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,25 +33,33 @@ fun JournalTypeSelector(
             .horizontalScroll(rememberScrollState())
     ) {
         JournalType.entries.forEach { type ->
+            val journalTypeButtonColor =
+                if (localSelectedJournalType == type) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.surfaceContainerLow
+
             Button(
                 onClick = { onJournalTypeChange(type) },
                 colors = ButtonDefaults.buttonColors(
-                    if (localSelectedJournalType == type) DeepBlue else Neutral300
+                    journalTypeButtonColor
                 ),
                 shape = RoundedCornerShape(10),
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
             ) {
+
+                val contentColor =
+                    if (localSelectedJournalType == type) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+
                 Icon(
                     imageVector = type.icon,
                     contentDescription = type.name,
                     modifier = Modifier
                         .size(20.dp)
                         .padding(end = 4.dp),
-                    tint = if (localSelectedJournalType == type) Color.White else Color.Black
+                    tint = contentColor
                 )
                 Text(
                     text = type.displayName,
-                    color = if (localSelectedJournalType == type) Color.White else Color.Black
+                    color = contentColor
                 )
             }
         }

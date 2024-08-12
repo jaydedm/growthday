@@ -1,6 +1,7 @@
 package com.growthday.growthday.views
 
 import androidx.appcompat.view.ContextThemeWrapper
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -12,12 +13,19 @@ import com.growthday.growthday.R
 @Composable
 fun CastButton() {
     val context = LocalContext.current
+    val isDarkTheme = isSystemInDarkTheme()
+
     AndroidView(
         factory = { ctx ->
-            ContextThemeWrapper(ctx, R.style.CustomMediaRouteButtonStyle).let { themedContext ->
-                MediaRouteButton(themedContext).apply {
-                    CastButtonFactory.setUpMediaRouteButton(context, this)
-                }
+            val styleResId = if (isDarkTheme) {
+                R.style.CustomMediaRouteButtonStyle_Dark
+            } else {
+                R.style.CustomMediaRouteButtonStyle_Light
+            }
+
+            val themedContext = ContextThemeWrapper(ctx, styleResId)
+            MediaRouteButton(themedContext).apply {
+                CastButtonFactory.setUpMediaRouteButton(context, this)
             }
         },
         modifier = Modifier

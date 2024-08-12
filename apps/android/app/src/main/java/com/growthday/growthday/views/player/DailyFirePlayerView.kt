@@ -124,8 +124,9 @@ fun DailyFirePlayer(dailyFire: Entity) {
                             Text(
                                 text = dailyFire.title,
                                 style = typography(textVariant = TextVariant.Heading5),
+                                color = MaterialTheme.colorScheme.onSecondary
                             )
-                            MarkdownText(markdown = dailyFire.description)
+                            MarkdownText(markdown = dailyFire.description, linkColor = MaterialTheme.colorScheme.onSecondary)
                         }
                         ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
                     }
@@ -154,12 +155,17 @@ fun DailyFirePlayer(dailyFire: Entity) {
                             .padding(horizontal = 14.dp, vertical = 8.dp)
                             .height(30.dp)
                     ) {
-                        EntityLikesView(socialProofViewModel, entityLikesViewModel, EntityLikesThemeVariant.White)
+                        EntityLikesView(
+                            socialProofViewModel,
+                            entityLikesViewModel,
+                            EntityLikesThemeVariant.White
+                        )
                         CommentButton()
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             ShareButton(
+                                color = MaterialTheme.colorScheme.onSecondary,
                                 url = dailyFire.getShareUrl(),
                                 title = stringResource(R.string.daily_fire_share_title),
                                 image = dailyFire.getImageUrl(),
@@ -175,7 +181,10 @@ fun DailyFirePlayer(dailyFire: Entity) {
                                 }
                             )
                             socialProof?.let {
-                                Text(text = socialProof?.sharesCount.toString())
+                                Text(
+                                    text = socialProof?.sharesCount.toString(),
+                                    color = MaterialTheme.colorScheme.onSecondary
+                                )
                             }
                         }
                     }
@@ -295,7 +304,7 @@ private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
         Icon(
             painterResource(R.drawable.maximize),
             contentDescription = "Open Media Player",
-            tint = MaterialTheme.colorScheme.background,
+            tint = MaterialTheme.colorScheme.onSecondary,
             modifier = Modifier
                 .size(24.dp)
         )
@@ -370,10 +379,11 @@ private fun CommentButton() {
         IconButton(onClick = { /*TODO*/ }) {
             Icon(
                 painterResource(id = R.drawable.comment),
-                contentDescription = "Comment on Daily Fire Icon"
+                contentDescription = "Comment on Daily Fire Icon",
+                tint = MaterialTheme.colorScheme.onSecondary
             )
         }
-        Text(text = "24")
+        Text(text = "24", color = MaterialTheme.colorScheme.onSecondary)
     }
 }
 
@@ -407,7 +417,7 @@ fun JoinUsLiveButton() {
 private fun getButtonColors(): ButtonColors {
     return ButtonColors(
         containerColor = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onSecondary,
         disabledContainerColor = Color.Transparent,
         disabledContentColor = Color.Transparent
     )

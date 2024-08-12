@@ -57,7 +57,7 @@ fun JournalList(viewModel: SearchJournalModel) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Neutral100)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
         ) {
             item { JournalCreatePlaceholder() }
             item { JournalHeader(selectedJournalType, viewModel) }

@@ -100,7 +100,7 @@ fun LifeScoreScreen() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dataBoxHeight)
-                    .background(MaterialTheme.colorScheme.tertiary),
+                    .background(MaterialTheme.colorScheme.background),
             ) {
                 Text(
                     text = formattedDate, modifier = Modifier.padding(16.dp)
@@ -149,7 +149,12 @@ fun LifeScoreScreen() {
 fun LifescoreTabs(
     selectedTab: LifescoreType, onClick: (lifescoreType: LifescoreType) -> Unit, modifier: Modifier
 ) {
-    PrimaryTabRow(selectedTab.value, modifier = modifier, divider = {}) {
+    PrimaryTabRow(
+        selectedTab.value,
+        modifier = modifier,
+        divider = { HorizontalDivider(color = MaterialTheme.colorScheme.tertiary) },
+        containerColor = MaterialTheme.colorScheme.background
+    ) {
         Tab(text = { Text(stringResource(R.string.lifescores_daily_habits)) },
             selected = selectedTab == LifescoreType.DAILY,
             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
@@ -198,7 +203,7 @@ fun LifescoreCard() {
             ) {
                 Text(text = "${averagePercent}%")
                 CircularProgressIndicator(
-                    progress = {averagePercent.toFloat() / 100},
+                    progress = { averagePercent.toFloat() / 100 },
                     modifier = Modifier.size(100.dp),
                     trackColor = MaterialTheme.colorScheme.tertiary
                 )

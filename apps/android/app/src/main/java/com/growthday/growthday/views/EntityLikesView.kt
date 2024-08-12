@@ -80,8 +80,8 @@ fun EntityLikesView(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val tint = if (themeVariant == EntityLikesThemeVariant.Normal) MaterialTheme.colorScheme.secondary else Color.White
-        val textColor = if (themeVariant == EntityLikesThemeVariant.Normal) MaterialTheme.colorScheme.onSurface else Color.White
+        val tint = if (themeVariant == EntityLikesThemeVariant.Normal) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSecondary
+        val textColor = if (themeVariant == EntityLikesThemeVariant.Normal) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSecondary
         val icon = if (userLikesEntity.value) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder
 
         IconButton(onClick = { handleLike() }) {

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -211,7 +212,7 @@ fun YouStack() {
                 composable("you_screen") {
                     Column(
                         modifier = Modifier
-                            .background(Neutral100)
+                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
                             .fillMaxSize()
                             .testTag(Identifiers.Screens.You.title)
                             .verticalScroll(rememberScrollState())
@@ -317,7 +318,7 @@ fun ToolBar(
                 }
                 Text(
                     text = title,
-                    style = typography(textVariant = TextVariant.Heading3)
+                    style = typography(textVariant = TextVariant.Heading3),
                 )
             }
             Row(
@@ -340,7 +341,7 @@ fun MenuSection(title: String? = null, items: List<MenuItemData>) {
     }
     Column(
         modifier = Modifier
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         items.forEach { item ->
             MenuItem(item)
@@ -362,10 +363,11 @@ fun MenuItem(item: MenuItemData) {
                 }
                 .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
-            Image(
+            Icon(
                 painter = painterResource(id = item.icon),
                 contentDescription = null,
-                modifier = Modifier.size(24.dp)
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.size(24.dp),
             )
             Spacer(modifier = Modifier.width(16.dp))
             Text(
@@ -378,7 +380,7 @@ fun MenuItem(item: MenuItemData) {
             modifier = Modifier
                 .height(0.1.dp)
                 .fillMaxWidth(),
-            color = Color.LightGray
+            color = MaterialTheme.colorScheme.surfaceContainerLow
         )
     }
 }

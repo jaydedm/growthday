@@ -1,6 +1,7 @@
 package com.growthday.growthday.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,9 +50,11 @@ import com.growthday.growthday.services.analytics.AnalyticsService
 import com.growthday.growthday.services.analytics.Click
 import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.services.analytics.ElementVisible
+import com.growthday.growthday.styles.Neutral100_Dark
+import com.growthday.growthday.styles.Neutral200
+import com.growthday.growthday.styles.Neutral300
+import com.growthday.growthday.styles.Neutral50_Dark
 import com.growthday.growthday.styles.TextVariant
-import com.growthday.growthday.styles.dashboardCardDarkerGrey
-import com.growthday.growthday.styles.dashboardCardLightGrey
 import com.growthday.growthday.styles.typography
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.views.player.DailyFirePlayer
@@ -88,17 +92,20 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
     val scope = rememberCoroutineScope()
     val cornerRadius = with(density) { 12.dp.toPx() }
 
+    val gradientColors =
+        if (isSystemInDarkTheme())
+            listOf(Neutral100_Dark, Neutral50_Dark)
+        else
+            listOf(Neutral300, Neutral200)
+
     val gradient = Brush.horizontalGradient(
-        colors = listOf(
-            dashboardCardDarkerGrey,
-            dashboardCardLightGrey
-        ),
+        colors = gradientColors,
         startX = 0f,
         endX = Float.POSITIVE_INFINITY,
         tileMode = TileMode.Clamp
     )
 
-    val gradientColors = CardDefaults.cardColors().copy(
+    val cardColors = CardDefaults.cardColors().copy(
         containerColor = Color.Transparent,
         disabledContainerColor = Color.Transparent,
         disabledContentColor = Color.Transparent
@@ -117,7 +124,7 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
         }
 
         Card(
-            colors = gradientColors,
+            colors = cardColors,
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
@@ -159,7 +166,8 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
                 ) {
                     Text(
                         text = featuredVideo.title,
-                        style = typography(textVariant = TextVariant.Heading5)
+                        style = typography(textVariant = TextVariant.Heading5),
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))

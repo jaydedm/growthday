@@ -5,6 +5,14 @@
   </style>
 
   <style name="CustomMediaRouteButtonStyle" parent="Widget.MediaRouter.Light.MediaRouteButton">
-    <item name="mediaRouteButtonTint">#FF83878A</item>
+    <item name="mediaRouteButtonTint">?attr/castButtonTint</item>
+  </style>
+
+  <style name="CustomMediaRouteButtonStyle.Light" parent="CustomMediaRouteButtonStyle">
+    <item name="castButtonTint">#FF83878A</item>
+  </style>
+
+  <style name="CustomMediaRouteButtonStyle.Dark" parent="CustomMediaRouteButtonStyle">
+    <item name="castButtonTint">#FFBDBDBD</item>
   </style>
 </resources>

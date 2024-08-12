@@ -4,6 +4,7 @@ import SocialProofViewModel
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -138,7 +140,7 @@ fun TopControls() {
                             url = shareUrl,
                             title = mediaItem.mediaMetadata.title.toString(),
                             image = mediaItem.mediaMetadata.artworkUri.toString(),
-                            color = MaterialTheme.colorScheme.background,
+                            color = rememberButtonTint(),
                             onClick = {
                                 AnalyticsService.track(
                                     Click(
@@ -152,14 +154,6 @@ fun TopControls() {
                         )
                     }
                 }
-            }
-            IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
-                Icon(
-                    imageVector = Icons.Outlined.Settings,
-                    contentDescription = "Close Player",
-                    tint = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
             CloseButton()
         }
@@ -182,7 +176,7 @@ fun CenterControls() {
                 painterResource(R.drawable.rewind),
                 contentDescription = "Rewind",
                 modifier = Modifier.size(32.dp),
-                tint = MaterialTheme.colorScheme.background
+                tint = rememberButtonTint()
             )
         }
         if (isPlaying) {
@@ -195,7 +189,7 @@ fun CenterControls() {
                 painterResource(R.drawable.fast_forward),
                 contentDescription = "Fast Forward",
                 modifier = Modifier.size(32.dp),
-                tint = MaterialTheme.colorScheme.background
+                tint = rememberButtonTint()
             )
         }
     }
@@ -234,7 +228,7 @@ fun BottomControls() {
             ) {
                 Text(
                     text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
-                    color = MaterialTheme.colorScheme.background,
+                    color = rememberButtonTint(),
                     style = typography(TextVariant.Caption)
                 )
                 Row {
@@ -275,14 +269,14 @@ fun ToggleFullScreenButton(modifier: Modifier? = Modifier) {
                 painterResource(R.drawable.fullscreen),
                 contentDescription = "Enter Fullscreen",
                 modifier = modifier ?: Modifier,
-                tint = MaterialTheme.colorScheme.background
+                tint = rememberButtonTint()
             )
         } else {
             Icon(
                 painterResource(R.drawable.fullscreen_exit),
                 contentDescription = "Exit Fullscreen",
                 modifier = modifier ?: Modifier,
-                tint = MaterialTheme.colorScheme.background
+                tint = rememberButtonTint()
             )
         }
     }
@@ -299,7 +293,7 @@ fun MinimizeButton() {
         Icon(
             imageVector = Icons.Filled.KeyboardArrowDown,
             contentDescription = "Toggle Miniplayer",
-            tint = MaterialTheme.colorScheme.background,
+            tint = rememberButtonTint(),
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -311,7 +305,7 @@ fun SettingsButton(modifier: Modifier? = Modifier) {
         Icon(
             imageVector = Icons.Outlined.Settings,
             contentDescription = "Close Player",
-            tint = MaterialTheme.colorScheme.background,
+            tint = rememberButtonTint(),
             modifier = modifier ?: Modifier
         )
     }
@@ -321,12 +315,10 @@ fun SettingsButton(modifier: Modifier? = Modifier) {
 private fun PauseButton() {
     val playerModel = rememberPlayerViewModel()
     val mode by MediaPlayerUIState.mode.observeAsState()
-    val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
-    var color = MaterialTheme.colorScheme.background
     val scope = rememberCoroutineScope()
     var size = 120.dp
+    val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
     if (isMinimized) {
-        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(
@@ -340,7 +332,7 @@ private fun PauseButton() {
             painterResource(R.drawable.pause_mini),
             modifier = Modifier.size(size),
             contentDescription = "Pause Media",
-            tint = color
+            tint = rememberButtonTint()
         )
     }
 }
@@ -350,10 +342,8 @@ private fun PlayButton() {
     val mode by MediaPlayerUIState.mode.observeAsState()
     val playerModel = rememberPlayerViewModel()
     val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
-    var color = MaterialTheme.colorScheme.background
     var size = 120.dp
     if (isMinimized) {
-        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(onClick = { playerModel.play() }) {
@@ -361,7 +351,7 @@ private fun PlayButton() {
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
             contentDescription = "Play Media",
-            tint = color
+            tint = rememberButtonTint()
         )
     }
 }
@@ -370,13 +360,6 @@ private fun PlayButton() {
 fun CloseButton() {
     val exoPlayerModel = LocalExoPlayerViewModel.current
     val castPlayerModel = LocalCastPlayerViewModel.current
-    val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-    val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
-    val tintColor =
-        if (isMinimized)
-            MaterialTheme.colorScheme.onSurface
-        else
-            MaterialTheme.colorScheme.background
     Box(
         Modifier
             .layoutId("closeButton"),
@@ -391,7 +374,7 @@ fun CloseButton() {
                 painterResource(id = R.drawable.close),
                 modifier = Modifier.fillMaxWidth(),
                 contentDescription = "Close Player",
-                tint = tintColor
+                tint = rememberButtonTint()
             )
         }
     }
@@ -433,5 +416,24 @@ fun PlaybackProgressIndicator(modifier: Modifier) {
                 .fillMaxWidth(),
             color = MaterialTheme.colorScheme.secondary,
         )
+    }
+}
+
+@Composable
+private fun rememberButtonTint(): Color {
+    val mode by MediaPlayerUIState.mode.observeAsState()
+    val surfaceContainerLow = MaterialTheme.colorScheme.surfaceContainerLow
+    val onSurface = MaterialTheme.colorScheme.onSurface
+
+    if (isSystemInDarkTheme()) {
+        return onSurface
+    }
+
+    return remember(mode) {
+        if (mode == PlayerMode.LandscapeMini || mode == PlayerMode.PortraitMini) {
+            onSurface
+        } else {
+            surfaceContainerLow
+        }
     }
 }

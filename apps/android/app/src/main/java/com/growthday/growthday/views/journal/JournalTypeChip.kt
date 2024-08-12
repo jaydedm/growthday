@@ -27,7 +27,7 @@ fun JournalTypeChip(journalType: JournalType) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(Neutral100)
+                .background(MaterialTheme.colorScheme.secondary)
                 .padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

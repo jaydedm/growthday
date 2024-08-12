@@ -9,12 +9,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.addTextChangedListener
 import com.growthday.growthday.R
@@ -38,6 +40,8 @@ fun RichTextEditor(
 ) {
     var isTextSet by remember { mutableStateOf(false) }
     val keyboardState by keyboardAsState()
+    val cursorColor = MaterialTheme.colorScheme.onBackground.toArgb()
+    val toolbarBackgroundColor = MaterialTheme.colorScheme.background.toArgb()
 
     AndroidView(
         modifier = modifier,
@@ -47,8 +51,8 @@ fun RichTextEditor(
             val visualEditor = view.findViewById<AztecText>(R.id.aztec)
             val toolbar = view.findViewById<AztecToolbar>(R.id.formatting_toolbar)
 
-            setupToolbar(toolbar)
-            setupVisualEditor(visualEditor, toolbar, initialText, isTextSet, onTextChanged, Color.BLACK, 12)
+            setupToolbar(toolbar, toolbarBackgroundColor)
+            setupVisualEditor(visualEditor, toolbar, initialText, isTextSet, onTextChanged, cursorColor, cursorColor, 12)
 
             isTextSet = true
             if (autoFocus) {
@@ -74,8 +78,9 @@ fun RichTextEditor(
     )
 }
 
-private fun setupToolbar(toolbar: AztecToolbar) {
+private fun setupToolbar(toolbar: AztecToolbar, backgroundColor: Int) {
     toolbar.enableMediaMode(false)
+    toolbar.setBackgroundColor(backgroundColor)
     toolbar.setToolbarItems(ToolbarItems.BasicLayout(
         ToolbarAction.HEADING,
         ToolbarAction.BOLD,
@@ -95,6 +100,7 @@ fun setupVisualEditor(
     isTextSet: Boolean,
     onTextChanged: (String) -> Unit,
     cursorColor: Int, // Color resource
+    textColor: Int,
     cursorHeight: Int // Height in pixels
 ) {
     visualEditor.enableSamsungPredictiveBehaviorOverride()
@@ -108,6 +114,8 @@ fun setupVisualEditor(
         override fun onToolbarListButtonClicked() {}
         override fun onToolbarMediaButtonClicked(): Boolean = false
     })
+
+    visualEditor.setTextColor(textColor)
 
     visualEditor.enableCrashLogging(object : AztecExceptionHandler.ExceptionHandlerHelper {
         override fun shouldLog(ex: Throwable): Boolean = true

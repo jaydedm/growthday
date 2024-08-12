@@ -21,6 +21,8 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemColors
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -92,7 +94,7 @@ private fun OutlineChapterView(chapter: CourseOutline.Chapter) {
     val expandedState = remember { mutableStateOf(initialExpanded) }
     val expanded by expandedState
 
-    Column {
+    Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
         Row {
             ListItem(
                 modifier = Modifier.clickable { expandedState.value = !expanded },
@@ -140,6 +142,7 @@ private fun OutlineLessonView(lesson: CourseOutline.Lesson) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable {
                 scope.launch {
                     lesson.progress.postValue(0.0)
@@ -150,6 +153,17 @@ private fun OutlineLessonView(lesson: CourseOutline.Lesson) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         ListItem(
+            colors = ListItemColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                headlineColor = Color.Unspecified,
+                trailingIconColor = Color.Unspecified,
+                disabledHeadlineColor = Color.Unspecified,
+                disabledTrailingIconColor = Color.Unspecified,
+                disabledLeadingIconColor = Color.Unspecified,
+                leadingIconColor = Color.Unspecified,
+                overlineColor = Color.Unspecified,
+                supportingTextColor = Color.Unspecified
+            ),
             headlineContent = {
                 Text(
                     text = lesson.title,

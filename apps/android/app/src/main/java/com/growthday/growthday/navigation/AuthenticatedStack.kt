@@ -178,7 +178,7 @@ fun TopBar(navController: NavHostController) {
                 Icon(
                     painterResource(R.drawable.baseline_notifications),
                     stringResource(R.string.home_label),
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.tertiary
                 )
             }
             IconButton(onClick = {
@@ -187,7 +187,7 @@ fun TopBar(navController: NavHostController) {
                 Icon(
                     painterResource(R.drawable.ic_bottom_nav_search),
                     stringResource(R.string.home_label),
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.tertiary
                 )
             }
         },
@@ -201,13 +201,13 @@ fun TopBar(navController: NavHostController) {
                     Icon(
                         painterResource(R.drawable.account_circle),
                         stringResource(R.string.home_label),
-                        tint = MaterialTheme.colorScheme.onSurface
+                        tint = MaterialTheme.colorScheme.tertiary
                     )
                 }
                 // TODO: Use User's name
                 Text(
                     text = stringResource(R.string.hello_striver),
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.tertiary
                 )
             }
         },
@@ -242,9 +242,9 @@ fun BottomBar(
                     modifier = Modifier.testTag("${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${screen.route}"), // NON-NLS
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = MaterialTheme.colorScheme.secondary,
-                        unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                        unselectedIconColor = MaterialTheme.colorScheme.tertiary,
                         selectedTextColor = MaterialTheme.colorScheme.secondary,
-                        unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unselectedTextColor = MaterialTheme.colorScheme.tertiary,
                         indicatorColor = MaterialTheme.colorScheme.background
                     ),
                     alwaysShowLabel = true,

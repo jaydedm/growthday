@@ -127,9 +127,9 @@ fun CommentListView(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color.White)
-                    .padding(horizontal = 16.dp)
-                    .padding(vertical = 16.dp),
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(horizontal = 4.dp)
+                    .padding(vertical = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
