@@ -4,6 +4,8 @@ import { addPaymentMethodHandler } from '../../functions/payment/mutations/add-p
 import { updatePaymentMethodHandler } from '../../functions/payment/mutations/update-payment-method/resource';
 import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
+import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
+import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 
 export const paymentSchema = {
   /**
@@ -61,12 +63,85 @@ export const paymentSchema = {
   }),
 
   /**
+   * Represents a subscriber object from revenue cat (It will be a proxy endpoint response)
+   */
+  RevenueCatSubscriber: a.customType({
+    // This field is map so the keys are dynamic only json type supports this
+    entitlements: a.json(),
+    firstSeen: a.string(),
+    managementUrl: a.string(),
+    // This field is map so the keys are dynamic only json type supports this
+    nonSubscriptions: a.json(),
+    originalAppUserId: a.string(),
+    originalApplicationVersion: a.string(),
+    originalPurchaseDate: a.string(),
+    // This field is map so the keys are dynamic only json type supports this
+    otherPurchases: a.json(),
+    // This field is map so the keys are dynamic only json type supports this
+    subscriptions: a.json()
+  }),
+
+  /**
+   * Represents the main subscription response from the RevenueCat API
+   */
+  RevenueCatEntitlementResponse: a.customType({
+    requestDate: a.string().required(),
+    subscriber: a.ref('RevenueCatSubscriber').required()
+  }),
+
+  /**
+   * Represents the Stripe invoice line item for
+   */
+  StripeTransactionLineItem: a.customType({
+    title: a.string().required(),
+    description: a.string().required(),
+    periodStart: a.string(),
+    periodEnd: a.string(),
+    priceId: a.string(),
+    amount: a.integer().required(),
+    tax: a.integer().required(),
+    quantity: a.integer().required()
+  }),
+
+  /**
+   * Represents the Stripe invoice object
+   */
+  StripeTransaction: a.customType({
+    id: a.string().required(),
+    amount: a.integer().required(),
+    tax: a.integer().required(),
+    currency: a.string().required(),
+    status: a.string().required(),
+    date: a.string().required(),
+    description: a.string().required(),
+    lineItems: a.ref('StripeTransactionLineItem').array().required()
+  }),
+
+  /**
    * Query to retrieve the user's current payment method.
    */
   getPaymentMethod: a
     .query()
     .returns(a.ref('PaymentMethod'))
     .handler(a.handler.function(getPaymentMethodHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to retrieve the user's entitlements from revenue cat
+   */
+  getEntitlements: a
+    .query()
+    .returns(a.ref('RevenueCatEntitlementResponse'))
+    .handler(a.handler.function(getEntitlementsHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to retrieve the user's paid stripe invoices
+   */
+  getStripeTransactions: a
+    .query()
+    .returns(a.ref('StripeTransaction').array())
+    .handler(a.handler.function(getStripeTransactionsHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**

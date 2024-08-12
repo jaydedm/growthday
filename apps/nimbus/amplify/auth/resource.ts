@@ -14,6 +14,8 @@ import { updatePaymentMethodHandler } from '../functions/payment/mutations/updat
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
+import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
+import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -134,6 +136,8 @@ export const auth = defineAuth({
       .to(['updateUserAttributes', 'getUser']),
     allow.resource(getPaymentMethodHandler).to(['getUser']),
     allow.resource(cancelSubscriptionHandler).to(['getUser']),
-    allow.resource(purchaseOfferHandler).to(['getUser'])
+    allow.resource(purchaseOfferHandler).to(['getUser']),
+    allow.resource(getEntitlementsHandler).to(['getUser']),
+    allow.resource(getStripeTransactionsHandler).to(['getUser'])
   ]
 });

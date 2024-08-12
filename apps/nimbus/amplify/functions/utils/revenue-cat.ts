@@ -36,7 +36,21 @@ export async function getCustomerInfo(customerUuid: string): Promise<any> {
         headers: { Authorization: `Bearer ${apiKey}` }
       }
     );
-    return response.data;
+    return {
+      requestDate: response.data.request_date,
+      subscriber: {
+        entitlements: response.data.subscriber.entitlements,
+        firstSeen: response.data.subscriber.first_seen,
+        managementUrl: response.data.subscriber.management_url,
+        nonSubscriptions: response.data.subscriber.non_subscriptions,
+        originalAppUserId: response.data.subscriber.original_app_user_id,
+        originalApplicationVersion:
+          response.data.subscriber.original_application_version,
+        originalPurchase_date: response.data.subscriber.original_purchase_date,
+        otherPurchases: response.data.subscriber.other_purchases,
+        subscriptions: response.data.subscriber.subscriptions
+      }
+    };
   } catch (error) {
     if (axios.isAxiosError(error)) {
       // This is an Axios error

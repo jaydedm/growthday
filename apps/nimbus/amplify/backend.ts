@@ -24,6 +24,8 @@ import { addPaymentMethodHandler } from './functions/payment/mutations/add-payme
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
 import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
+import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
+import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -51,7 +53,9 @@ const backend = defineBackend({
   addPaymentMethodHandler,
   updatePaymentMethodHandler,
   purchaseOfferHandler,
-  cancelSubscriptionHandler
+  cancelSubscriptionHandler,
+  getEntitlementsHandler,
+  getStripeTransactionsHandler
 });
 
 export type Backend = typeof backend;
@@ -90,5 +94,7 @@ overrideParameterStorePermissions(
   backend.addPaymentMethodHandler.resources.lambda,
   backend.updatePaymentMethodHandler.resources.lambda,
   backend.purchaseOfferHandler.resources.lambda,
-  backend.cancelSubscriptionHandler.resources.lambda
+  backend.cancelSubscriptionHandler.resources.lambda,
+  backend.getEntitlementsHandler.resources.lambda,
+  backend.getStripeTransactionsHandler.resources.lambda
 );

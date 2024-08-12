@@ -71,7 +71,7 @@ describe('cancelSubscription handler', () => {
     });
     expect(result).toEqual({
       success: true,
-      message: 'Recurring subscription cancelled successfully'
+      message: 'SUBSCRIPTION_CANCELLED_SUCCESSFULLY'
     });
   });
 
@@ -87,7 +87,7 @@ describe('cancelSubscription handler', () => {
     expect(mockStripe.subscriptions.update).not.toHaveBeenCalled();
     expect(result).toEqual({
       success: true,
-      message: 'Recurring subscription cancelled successfully'
+      message: 'SUBSCRIPTION_ALREADY_CANCELLED'
     });
   });
 

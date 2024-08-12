@@ -114,23 +114,36 @@ async function cancelSubscription(
       throw new Error('SUBSCRIPTION_DOES_NOT_EXISTS');
     }
 
-    // Update subscription to cancel at period end if not already cancelled
+    // Check if the subscription is already cancelled
     if (subscription.status === 'canceled') {
       logger.info('Subscription already cancelled', {
         subscriptionId: subscriptionId
       });
+      return {
+        success: true,
+        message: 'SUBSCRIPTION_ALREADY_CANCELLED'
+      };
+    }
+
+    // If the subscription is in trial, cancel immediately
+    if (subscription.status === 'trialing') {
+      await stripe.subscriptions.cancel(subscriptionId);
+      logger.info('Trial subscription cancelled immediately', {
+        subscriptionId: subscriptionId
+      });
     } else {
+      // For active subscriptions, cancel at period end
       await stripe.subscriptions.update(subscriptionId, {
         cancel_at_period_end: true
       });
-      logger.info('Subscription updated to cancel at period end', {
+      logger.info('Active subscription updated to cancel at period end', {
         subscriptionId: subscriptionId
       });
     }
 
     return {
       success: true,
-      message: 'Recurring subscription cancelled successfully'
+      message: 'SUBSCRIPTION_CANCELLED_SUCCESSFULLY'
     };
   } catch (error) {
     // Log and throw an error if subscription cancellation fails
