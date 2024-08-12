@@ -56,6 +56,21 @@ const nextConfig = {
         permanent: false
       },
       {
+        source: '/challenges/available',
+        destination: '/learn/challenges/active',
+        permanent: false
+      },
+      {
+        source: '/challenges/completed',
+        destination: '/learn/challenges/completed',
+        permanent: false
+      },
+      {
+        source: '/challenges/view/:slug*',
+        destination: '/learn/challenges/:slug*',
+        permanent: false
+      },
+      {
         source: '/learn/dashboard/courses',
         destination: '/learn/courses',
         permanent: false
