@@ -93,6 +93,12 @@ export const StyledTab = styled(Tab)(
  * @returns A styled `Tabs` component.
  */
 export const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
+  [`&.${tabsClasses.root}`]: {
+    minHeight: 0
+  },
+  [`.${tabsClasses.scroller}`]: {
+    display: 'inline-flex'
+  },
   [`.${tabsClasses.flexContainer}`]: {
     gap: spacing(1.5)
   },

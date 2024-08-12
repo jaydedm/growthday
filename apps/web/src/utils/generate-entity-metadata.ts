@@ -3,11 +3,8 @@ import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { staticImages } from '@/utils/static-images';
 import { findEntityImages } from './find-entity';
 import { htmlToText } from 'html-to-text';
-import type { Metadata } from 'next';
 
-export function generateEntityMetadata(
-  entity: EntityItem | ParentEntityItem
-): Metadata {
+export function generateEntityMetadata(entity: EntityItem | ParentEntityItem) {
   const title = entity.shareContent?.title || entity.title;
 
   const description = htmlToText(

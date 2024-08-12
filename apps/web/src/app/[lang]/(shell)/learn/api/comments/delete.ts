@@ -7,7 +7,7 @@ import {
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
-} from '@/app/[lang]/(shell)/learn/api/comments/read';
+} from './read';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
 import { authStore } from '@/stores/auth-store';

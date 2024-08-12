@@ -23,7 +23,7 @@ import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import dayjs from 'dayjs';
 import { useMemo, MouseEvent } from 'react';
 import { useBoolean } from 'usehooks-ts';
-import { StyledTab } from './styled-tab';
+import { StyledTab } from '@/components/styled-tab';
 import {
   usePopupState,
   bindTrigger,

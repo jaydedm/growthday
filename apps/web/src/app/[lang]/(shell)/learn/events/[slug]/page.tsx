@@ -3,11 +3,12 @@ import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/utils/react-query-server';
+import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { EntitySidebar } from '../../components/layouts/entity-sidebar';
-import { EntityView } from '../../components/layouts/entity-view';
+import { EntitySidebar } from '../../components/entities/entity-sidebar';
+import { EntityView } from '../../components/entities/entity-view';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -28,9 +29,29 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
     return notFound();
   }
 
+  const { title, description } = generateEntityMetadata(event);
+
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout drawerContent={<EntitySidebar entity={event} />}>
+      <DrawerLayout
+        PageTitleProps={{
+          title: <Trans id="learn.eventsTitle">Upcoming Event</Trans>
+        }}
+        PageBreadcrumbsProps={{
+          breadcrumbs: [
+            {
+              label: <Trans id="learn.title">Learn</Trans>,
+              href: '/learn'
+            },
+            {
+              label: <Trans id="learn.eventsTitle">Upcoming Event</Trans>,
+              href: '/learn/events'
+            }
+          ]
+        }}
+        SocialShareButtonProps={{ title, description }}
+        drawerContent={<EntitySidebar entity={event} />}
+      >
         <EntityView entity={event} />
       </DrawerLayout>
     </HydrationBoundary>

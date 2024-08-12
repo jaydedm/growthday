@@ -11,10 +11,10 @@ import {
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
-} from '@/app/[lang]/(shell)/learn/api/comments/read';
+} from './read';
 import { useCallback, useEffect } from 'react';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
-import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
+import { commentCreateSubscription } from './graphql';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,

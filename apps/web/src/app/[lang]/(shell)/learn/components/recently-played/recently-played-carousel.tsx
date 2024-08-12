@@ -12,7 +12,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ReactElement, useMemo } from 'react';
-import { EntityCard } from '../cards/entity-card';
+import { EntityCard } from '../entities/entity-card';
 
 export type RecentlyPlayedCarouselProps = {
   title: ReactElement;

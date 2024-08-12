@@ -34,7 +34,7 @@ const EntityNote = dynamic(
 
 export type EntitySidebarProps = {
   parentEntity?: ParentEntityItem;
-  entity: EntityItem;
+  entity: EntityItem | ParentEntityItem;
 };
 
 enum EntityTabsEnum {

@@ -1,5 +1,4 @@
 import { ListEntityItem } from '@/api/entities/types';
-import { EntityCard, EntityCardProps } from '../cards/entity-card';
 import { Carousel, CarouselProps } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -7,22 +6,23 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ComponentType, ReactElement } from 'react';
+import { EntityCard } from './entity-card';
 
-export type EntityCarouselProps = {
+export type EntityCarouselProps<T = ListEntityItem> = {
   title: ReactElement;
   path?: string;
-  items?: ListEntityItem[];
-  Component?: ComponentType<EntityCardProps>;
+  items?: T[];
+  Component?: ComponentType<{ entity: T }>;
   CarouselProps?: CarouselProps;
 };
 
-export function EntityCarousel({
+export function EntityCarousel<T = ListEntityItem>({
   title,
   items,
   path,
-  Component = EntityCard,
+  Component = EntityCard as ComponentType<{ entity: T }>,
   CarouselProps
-}: EntityCarouselProps) {
+}: EntityCarouselProps<T>) {
   if (!items?.length) {
     return null;
   }
@@ -43,7 +43,7 @@ export function EntityCarousel({
       )}
       <Carousel {...CarouselProps}>
         {items.map((item) => (
-          <Box key={item.slugId} p={1}>
+          <Box key={(item as any).slugId} p={1}>
             <Component entity={item} />
           </Box>
         ))}

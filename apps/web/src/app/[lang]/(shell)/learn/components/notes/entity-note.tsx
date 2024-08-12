@@ -1,6 +1,6 @@
 'use client';
 
-import { EntityItem } from '@/api/entities/types';
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
 import { useEffect, useRef } from 'react';
@@ -17,7 +17,7 @@ import dayjs from 'dayjs';
 import { authStore } from '@/stores/auth-store';
 
 export type EntityNoteProps = {
-  entity: EntityItem;
+  entity: EntityItem | ParentEntityItem;
   fill?: boolean;
 };
 

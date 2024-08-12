@@ -12,6 +12,7 @@ export const parentEntitySelectionSet = [
   'description',
   'order',
   'rootSlugId',
+  'startTime',
   'images.*',
   'shareContent.*',
 
@@ -27,6 +28,7 @@ export const parentEntitySelectionSet = [
   'children.entities.assets.id',
   'children.entities.assets.locator',
   'children.entities.assets.title',
+  'children.entities.assets.description',
   'children.entities.assets.assetType',
 
   // entity children - children relations fields
@@ -41,6 +43,7 @@ export const parentEntitySelectionSet = [
   'children.entities.children.entities.assets.id',
   'children.entities.children.entities.assets.locator',
   'children.entities.children.entities.assets.title',
+  'children.entities.children.entities.assets.description',
   'children.entities.children.entities.assets.assetType'
 ] as const;
 export type ParentEntityItem = OverridePathToArray<

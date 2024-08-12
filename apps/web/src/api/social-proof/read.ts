@@ -2,7 +2,7 @@
 
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useQuery } from '@tanstack/react-query';
-import { Entity, SocialProof } from '@/__generated__/API';
+import { SocialProof } from '@/__generated__/API';
 import { SelectionSet } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
 
@@ -12,6 +12,7 @@ export const getSocialProofQueryKey = (parentId: SocialProof['parentId']) => [
 ];
 
 export const socialProofSelectionSet = [
+  'joinCount',
   'likesCount',
   'commentsCount',
   'sharesCount',

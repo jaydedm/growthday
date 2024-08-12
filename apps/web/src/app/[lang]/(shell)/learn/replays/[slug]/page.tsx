@@ -3,11 +3,12 @@ import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/utils/react-query-server';
+import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { EntitySidebar } from '../../components/layouts/entity-sidebar';
-import { EntityView } from '../../components/layouts/entity-view';
+import { EntitySidebar } from '../../components/entities/entity-sidebar';
+import { EntityView } from '../../components/entities/entity-view';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -28,9 +29,27 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
     return notFound();
   }
 
+  const { title, description } = generateEntityMetadata(replay);
+
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout drawerContent={<EntitySidebar entity={replay} />}>
+      <DrawerLayout
+        PageTitleProps={{ title: replay.title }}
+        PageBreadcrumbsProps={{
+          breadcrumbs: [
+            {
+              label: <Trans id="learn.title">Learn</Trans>,
+              href: '/learn'
+            },
+            {
+              label: <Trans id="learn.classesTitle">Latest Classes</Trans>,
+              href: '/learn/replays'
+            }
+          ]
+        }}
+        SocialShareButtonProps={{ title, description }}
+        drawerContent={<EntitySidebar entity={replay} />}
+      >
         <EntityView entity={replay} />
       </DrawerLayout>
     </HydrationBoundary>

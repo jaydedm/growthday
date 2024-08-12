@@ -70,6 +70,7 @@ export function listEntitiesVariables({
   ...rest
 }: ListEntitiesFilterInput) {
   return {
+    sortDirection: ModelSortDirection.DESC,
     ...rest,
     limit: limit || 48
   };

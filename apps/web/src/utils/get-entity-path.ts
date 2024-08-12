@@ -5,37 +5,40 @@ import {
   EntityItem,
   ListEntityItem
 } from '@/api/entities/types';
-import urlJoin from 'proper-url-join';
+import urlJoin, { Options } from 'proper-url-join';
 
 const routeMap: Partial<Record<EntityType, string[]>> = {
+  // challenge
+  [EntityType.CHALLENGE]: ['learn', 'challenges'],
+  [EntityType.CHALLENGE_DAY]: ['learn', 'challenges'],
+  [EntityType.CHALLENGE_TASK_ITEM]: ['learn', 'challenges'],
+  [EntityType.CHALLENGE_TASK_JOURNAL]: ['learn', 'challenges'],
+  [EntityType.CHALLENGE_TASK_SHARE]: ['learn', 'challenges'],
+
+  // course
   [EntityType.COURSE]: ['learn', 'courses'],
   [EntityType.COURSE_LESSON]: ['learn', 'courses'],
   [EntityType.COURSE_CHAPTER]: ['learn', 'courses'],
+
+  // replay
   [EntityType.REPLAY]: ['learn', 'replays'],
+
+  // keynotes
   [EntityType.EVENT]: ['learn', 'events']
 };
 
 export function getEntityPath(
-  entity?: ListEntityItem | SearchEntityItem | ParentEntityItem | EntityItem
+  entity?: ListEntityItem | SearchEntityItem | ParentEntityItem | EntityItem,
+  query?: Options['query']
 ) {
   const parts: string[] = [];
-  if (entity?.entityType) {
-    if (
-      [EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO].includes(
-        entity.entityType as EntityType
-      )
-    ) {
-      return '/';
-    }
+
+  if (entity && (entity.entityType as EntityType) in routeMap) {
     const entityPath = routeMap[entity.entityType as EntityType];
     if (entityPath) {
       parts.push(...entityPath);
     }
-    if (
-      entity.rootSlugId &&
-      entity.rootSlugId !== entity.slugId &&
-      entity.entityType !== EntityType.DAILYFIRE
-    ) {
+    if (entity.rootSlugId && entity.rootSlugId !== entity.slugId) {
       parts.push(entity.rootSlugId);
     }
     if (entity.slugId) {
@@ -44,5 +47,5 @@ export function getEntityPath(
   }
 
   // @ts-ignore
-  return urlJoin(...parts);
+  return urlJoin(...parts, { query });
 }

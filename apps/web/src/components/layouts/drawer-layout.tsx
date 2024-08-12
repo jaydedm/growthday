@@ -1,7 +1,8 @@
 'use client';
 
+import { PageLayout, PageLayoutProps } from '@/components/layouts/page-layout';
 import { useLingui } from '@lingui/react';
-import { DrawerProps, Hidden, ModalProps, useTheme } from '@mui/material';
+import { DrawerProps, ModalProps, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Stack from '@mui/material/Stack';
@@ -118,16 +119,19 @@ const StyledChevronLeftIcon = styled(ChevronLeftIcon, {
       : `rotate(180deg)`
 }));
 
-export type DrawerLayoutProps = Omit<DrawerProps, 'open'> & {
-  drawerContent?: ReactNode;
-};
+export type DrawerLayoutProps = PageLayoutProps &
+  Pick<DrawerProps, 'anchor' | 'onClose'> & {
+    DrawerProps?: Omit<DrawerProps, 'open' | 'anchor' | 'onClose'>;
+    drawerContent?: ReactNode;
+  };
 
 export function DrawerLayout({
   anchor = 'right',
+  onClose,
   children,
   drawerContent,
-  onClose,
-  ...props
+  DrawerProps,
+  ...pageLayoutProps
 }: DrawerLayoutProps) {
   // Check if the screen size is above the specified breakpoint
   const theme = useTheme();
@@ -167,7 +171,7 @@ export function DrawerLayout({
       position="relative"
     >
       <StyledContent open={open} anchor={anchor}>
-        {children}
+        <PageLayout {...pageLayoutProps}>{children}</PageLayout>
       </StyledContent>
       <Box
         sx={{
@@ -188,25 +192,23 @@ export function DrawerLayout({
           <StyledChevronLeftIcon open={open} anchor={anchor} />
         </StyledIconButton>
       </Box>
-      <Hidden {...{ [`${breakpoint}Up`]: true }}>
-        <StyledMobileDrawer
-          {...props}
-          variant="temporary"
-          anchor={anchor}
-          open={open}
-          ModalProps={{
-            keepMounted: true
-          }}
-          sx={{
-            display: { xs: 'block', [breakpoint]: 'none' }
-          }}
-          onClose={handleClose}
-        >
-          {drawerContent}
-        </StyledMobileDrawer>
-      </Hidden>
+      <StyledMobileDrawer
+        {...DrawerProps}
+        variant="temporary"
+        anchor={anchor}
+        open={open}
+        ModalProps={{
+          keepMounted: true
+        }}
+        sx={{
+          display: { xs: 'block', [breakpoint]: 'none' }
+        }}
+        onClose={handleClose}
+      >
+        {drawerContent}
+      </StyledMobileDrawer>
       <StyledDrawer
-        {...props}
+        {...DrawerProps}
         variant="persistent"
         anchor={anchor}
         open={open}

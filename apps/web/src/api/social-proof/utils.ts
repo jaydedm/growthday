@@ -7,7 +7,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
 export type SocialProofUpdate = Partial<
-  Pick<SocialProof, 'sharesCount' | 'likesCount' | 'commentsCount'>
+  Pick<
+    SocialProof,
+    'sharesCount' | 'joinCount' | 'likesCount' | 'commentsCount'
+  >
 >;
 
 export function useUpdateSocialProofInStore() {
@@ -24,6 +27,7 @@ export function useUpdateSocialProofInStore() {
           return {
             parentId,
             likesCount: old?.likesCount ?? 0,
+            joinCount: old?.joinCount ?? 0,
             commentsCount: old?.commentsCount ?? 0,
             sharesCount: old?.sharesCount ?? 0,
             version: (old?.version ?? 0) + 1,

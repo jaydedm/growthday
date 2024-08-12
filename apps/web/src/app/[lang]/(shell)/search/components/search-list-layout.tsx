@@ -26,33 +26,32 @@ export function SearchListLayout({ variables }: SearchListLayoutProps) {
   if (!isLoading && !data?.total) {
     const searchTerm = variables.query;
     return (
-      <PageLayout>
-        <Stack spacing={2} direction="column">
-          <Typography gutterBottom fontWeight={500} variant="h5" component="h1">
-            <Trans id="search.title">Search Results</Trans>
-          </Typography>
-          <Card>
-            <CardContent>
-              <Typography gutterBottom variant="h5" fontWeight={600}>
-                {searchTerm ? (
-                  <Trans id="search.notResultsTitle">
-                    We couldn&apos;t find results for &quot;{searchTerm}
-                    &quot;
-                  </Trans>
-                ) : (
-                  <Trans id="search.noQueryTitle">
-                    You have to type a search term
-                  </Trans>
-                )}
-              </Typography>
-              <Typography>
-                <Trans id="search.notResultsSubtitle">
-                  Search again or browse from our popular topics and courses
+      <PageLayout
+        PageTitleProps={{
+          title: <Trans id="search.title">Search Results</Trans>
+        }}
+      >
+        <Card>
+          <CardContent>
+            <Typography gutterBottom variant="h5" fontWeight={600}>
+              {searchTerm ? (
+                <Trans id="search.notResultsTitle">
+                  We couldn&apos;t find results for &quot;{searchTerm}
+                  &quot;
                 </Trans>
-              </Typography>
-            </CardContent>
-          </Card>
-        </Stack>
+              ) : (
+                <Trans id="search.noQueryTitle">
+                  You have to type a search term
+                </Trans>
+              )}
+            </Typography>
+            <Typography>
+              <Trans id="search.notResultsSubtitle">
+                Search again or browse from our popular topics and courses
+              </Trans>
+            </Typography>
+          </CardContent>
+        </Card>
       </PageLayout>
     );
   }
@@ -61,59 +60,58 @@ export function SearchListLayout({ variables }: SearchListLayoutProps) {
   const actualQuery = variables.query;
 
   return (
-    <PageLayout>
-      <Stack spacing={2} direction="column">
-        <Typography fontWeight={500} variant="h5" component="h1">
-          <Trans id="search.title">Search Results</Trans>
-        </Typography>
-        {actualQuery && actualQuery !== query && (
-          <Stack spacing={0} direction="column">
-            <Typography>
-              <Trans id="search.showingResults">
-                You&apos;re seeing results for{' '}
-                <Link
-                  href={`/search?query=${query}`}
-                  variant="inherit"
-                  color="primary"
-                  fontStyle="italic"
-                  fontWeight="bold"
-                >
-                  {query}
-                </Link>
-              </Trans>
-            </Typography>
-            <Typography variant="body2">
-              <Trans id="search.originalResult">
-                You originally searched{' '}
-                <Typography
-                  variant="inherit"
-                  component="span"
-                  color="primary"
-                  fontWeight="medium"
-                >
-                  {actualQuery}
-                </Typography>
-              </Trans>
-            </Typography>
-          </Stack>
-        )}
-        <Paper sx={{ p: 3 }}>
-          <Stack py={1} spacing={3} direction="column">
-            {data?.entities?.map((entity: SearchEntityItem) => (
-              <SearchCard entity={entity} key={entity.slugId} />
-            ))}
-          </Stack>
-          {isLoading && <Loading />}
-        </Paper>
-        <InfiniteLoader
-          py={8}
-          hasMore={hasNextPage}
-          loadMore={fetchNextPage}
-          isLoading={isLoading || isFetchingNextPage}
-        >
-          <Loading />
-        </InfiniteLoader>
-      </Stack>
+    <PageLayout
+      PageTitleProps={{
+        title: <Trans id="search.title">Search Results</Trans>
+      }}
+    >
+      {actualQuery && actualQuery !== query && (
+        <Stack spacing={0} direction="column">
+          <Typography>
+            <Trans id="search.showingResults">
+              You&apos;re seeing results for{' '}
+              <Link
+                href={`/search?query=${query}`}
+                variant="inherit"
+                color="primary"
+                fontStyle="italic"
+                fontWeight="bold"
+              >
+                {query}
+              </Link>
+            </Trans>
+          </Typography>
+          <Typography variant="body2">
+            <Trans id="search.originalResult">
+              You originally searched{' '}
+              <Typography
+                variant="inherit"
+                component="span"
+                color="primary"
+                fontWeight="medium"
+              >
+                {actualQuery}
+              </Typography>
+            </Trans>
+          </Typography>
+        </Stack>
+      )}
+      <Paper sx={{ p: 3 }}>
+        <Stack py={1} spacing={3} direction="column">
+          {data?.entities?.map((entity: SearchEntityItem) => (
+            <SearchCard entity={entity} key={entity.slugId} />
+          ))}
+        </Stack>
+        {isLoading && <Loading />}
+      </Paper>
+      <InfiniteLoader
+        py={8}
+        hasMore={hasNextPage}
+        loadMore={fetchNextPage}
+        isLoading={isLoading || isFetchingNextPage}
+      >
+        <Loading />
+      </InfiniteLoader>
     </PageLayout>
   );
 }

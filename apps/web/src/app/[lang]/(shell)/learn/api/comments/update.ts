@@ -6,7 +6,7 @@ import {
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
-} from '@/app/[lang]/(shell)/learn/api/comments/read';
+} from './read';
 import { CommentType, UpdateCommentInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { produce } from 'immer';

@@ -37,7 +37,6 @@ async function getDashboardEntity(
 
   const filterInput: ListEntitiesFilterInput = {
     entityType,
-    sortDirection: ModelSortDirection.DESC,
     limit: 1,
     publishAt: { le: endOfDayTime }
   };

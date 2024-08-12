@@ -15,16 +15,15 @@ export type EntityCardProps = {
 };
 
 export function EntityCard({ entity, children }: EntityCardProps) {
-  const entityImage = Array.isArray(entity.images)
-    ? findEntityImages(
-        entity,
-        EntityImageType.TITLE,
-        EntityImageType.BACKGROUND,
-        EntityImageType.THUMBNAIL,
-        EntityImageType.LANDSCAPE,
-        EntityImageType.PORTRAIT
-      )[0] || entity.images[0]
-    : undefined;
+  const entityImage =
+    findEntityImages(
+      entity,
+      EntityImageType.TITLE,
+      EntityImageType.BACKGROUND,
+      EntityImageType.THUMBNAIL,
+      EntityImageType.LANDSCAPE,
+      EntityImageType.PORTRAIT
+    )[0] || entity.images[0];
 
   const href = entity ? getEntityPath(entity) : undefined;
 

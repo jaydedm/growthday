@@ -4,8 +4,8 @@ import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
-} from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
-import { InfiniteCommentsPaginatedResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+} from './read';
+import { InfiniteCommentsPaginatedResponse } from '../comments/read';
 import { getSocialProofQueryKey } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 

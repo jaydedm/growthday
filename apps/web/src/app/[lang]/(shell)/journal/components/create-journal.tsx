@@ -7,7 +7,7 @@ import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
 import { journalStore } from '@/stores/journal-store';
-import { StyledTab, StyledTabs } from './styled-tab';
+import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
