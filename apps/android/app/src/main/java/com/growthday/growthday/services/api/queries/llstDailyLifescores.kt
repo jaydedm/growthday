@@ -25,20 +25,6 @@ suspend fun getLastNDaysDailyLifescores(userId: String, nDays: Long): List<Daily
         .variable("owner", "String!", userId)
         .variable("sortDirection", "ModelSortDirection", ModelSortDirection.DESC)
         .variable("createdAt", "ModelStringKeyConditionInput", createdAtFilter)
-        .selectionSet(
-            SelectionSet(
-                " ",
-                hashSetOf(
-                    SelectionSet(
-                        "items",
-                        hashSetOf(
-                            SelectionSet("averageScorePercentage"),
-                            SelectionSet("createdAt")
-                        )
-                    )
-                )
-            )
-        )
         .build<PaginatedResult<DailyLifescore>>()
 
     val response = GrowthDayAPI.query(req)

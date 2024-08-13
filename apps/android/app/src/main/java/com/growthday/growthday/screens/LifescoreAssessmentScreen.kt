@@ -68,13 +68,15 @@ fun LifescoreAssessmentScreen() {
     val coroutineScope = rememberCoroutineScope()
     val navController = LocalLifescoreNavController.current
 
-    val questions by viewModel.lifescoreQuestions.collectAsState()
+    val questions by viewModel.currentPrompts.collectAsState()
     val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
     val currentScores by viewModel.assessmentScores.collectAsState()
     val lifescoreType by viewModel.lifescoreType.collectAsState()
+
     val currentQuestion = remember(questions, currentQuestionIndex) {
-        questions?.get(currentQuestionIndex)
+        questions[currentQuestionIndex]
     }
+
     var lifescoreCreating by remember { mutableStateOf(false) }
 
     val density = LocalDensity.current
@@ -122,7 +124,7 @@ fun LifescoreAssessmentScreen() {
             viewModel.setAssessmentQuestionIndex(currentQuestionIndex - 1)
         }
 
-        val currentQuestionScore = currentScores[currentQuestion?.metric]
+        val currentQuestionScore = currentScores[currentQuestion]
         // change to next question if available and current question was answered
         if (
             currentQuestionScore != null &&
@@ -146,14 +148,14 @@ fun LifescoreAssessmentScreen() {
 
     val onScoringLifescore = fun(score: Int) {
         coroutineScope.launch {
-            val currentScore = currentScores[currentQuestion?.metric]
+            val currentScore = currentScores[currentQuestion]
             if (currentScore == null) {
                 state.animateTo(DragPosition.START)
             }
 
             if (currentQuestion != null) {
                 viewModel.updateAssessmentScores(
-                    currentQuestion.metric,
+                    currentQuestion,
                     score
                 )
             }
@@ -206,12 +208,11 @@ fun LifescoreAssessmentScreen() {
                 ) {
                     Icon(
                         painter = painterResource(id = currentQuestion.icon),
-                        contentDescription = "${currentQuestion.metric} icon",
-                        modifier = Modifier.padding(bottom = 16.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
+                        contentDescription = "${currentQuestion} icon",
+                        modifier = Modifier.padding(bottom = 16.dp)
                     )
                     Text(
-                        text = currentQuestion.metric.toString(),
+                        text = currentQuestion.displayName,
                         fontWeight = FontWeight.Bold,
                         fontSize = boldFontSize
                     )
@@ -232,7 +233,7 @@ fun LifescoreAssessmentScreen() {
                 if (!lifescoreCreating) {
                     ButtonGroup(
                         lifescoreType = lifescoreType,
-                        currentScore = currentScores[currentQuestion.metric],
+                        currentScore = currentScores[currentQuestion],
                         enabled = !lifescoreCreating,
                         onClick = onScoringLifescore,
                         modifier = Modifier.weight(0.2f)

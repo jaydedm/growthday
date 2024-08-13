@@ -16,7 +16,8 @@
   <string name="notifications_label">Notifications</string>
   <string name="profile_label">Profile</string>
   <string name="sign_in">Sign In</string>
-  <string name="forgot_password">Forgot your password?</string> // TODO: UPDATE LOCALIZED STRINGS
+  <string name="forgot_password">Forgot your password?</string>
+  // TODO: UPDATE LOCALIZED STRINGS
   <string name="password_label">Password</string>
   <string name="email_label">Email Address</string>
   <string name="sign_in_title">Log in</string>
@@ -87,7 +88,7 @@
   <string name="account_already_exists"> Account Already Exists</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="notes_placeholder">Start taking notes</string>
-    <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
+  <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
   <string name="my_profile">My Profile</string>
   <string name="notes">Notes</string>
   <string name="checklists">Checklists</string>
@@ -112,7 +113,7 @@
   <string name="lifescore_plural_score">SCORES</string>
   <string name="lifescore_singular_score">SCORE</string>
   <string name="lifescore_daily_clarity">I knew my “why” and lived intentionally today.</string>
-    <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
+  <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
   <string name="lifescore_daily_necessity">I felt it was necessary to be my best and made success a \"must\".</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
   <string name="lifescore_daily_influence">I guided or treated others well today.</string>
@@ -161,5 +162,11 @@
   <string name="keep_editing">Keep Editing</string>
   <string name="discard_changes">Discard Changes</string>
 
-    <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="lifescore_view_history">View History</string>
+  <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
+  <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
+  <string name="lifescores_percent_change_part_2">since your last time.</string>
+  <string name="lifescores_no_improvement_percent_change">Your scores remained the same since your last time.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Your scores have decreased</string>
 </resources>

@@ -289,7 +289,7 @@ fun ToolBar(
     onBackClick: (() -> Unit)? = null,
     title: String,
     isVisible: Boolean,
-    actions: @Composable RowScope.() -> Unit = {}
+    actions: @Composable RowScope.() -> Unit = {},
 ) {
     AnimatedVisibility(
         visible = isVisible,
@@ -323,6 +323,8 @@ fun ToolBar(
             }
             Row(
                 horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f),
                 content = actions
             )
         }

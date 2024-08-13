@@ -12,6 +12,7 @@ import com.amplifyframework.datastore.generated.model.DailyLifescore
 import com.amplifyframework.datastore.generated.model.MonthlyLifescore
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.growthday.R
+import com.growthday.growthday.extensions.getScorePercentages
 import com.growthday.growthday.services.api.queries.getLastNDaysDailyLifescores
 import com.growthday.growthday.services.api.queries.getLastNMonthsWholeLifeLifescores
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,73 +24,51 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import kotlin.math.roundToInt
 
-class LifescoresViewModel() : ViewModel() {
-    private val _assessmentScores = MutableStateFlow<Map<LifescoreMetric, Int>>(emptyMap())
-    val assessmentScores: StateFlow<Map<LifescoreMetric, Int>> = _assessmentScores
-
-    private val _currentAssessmentQuestionIndex = MutableStateFlow(0)
-    val currentAssessmentQuestionIndex: StateFlow<Int> = _currentAssessmentQuestionIndex
-
-    private val _lifescoreType = MutableStateFlow(LifescoreType.DAILY)
-    val lifescoreType: StateFlow<LifescoreType> = _lifescoreType
-
-    val lifescoreQuestions = lifescoreType.map {
-        lifescoreQuestionsMap[it]
-    }.stateIn(
-        viewModelScope, SharingStarted.WhileSubscribed(), lifescoreQuestionsMap[LifescoreType.DAILY]
-    )
-
-    private val _dailyLifescores = MutableStateFlow<List<DailyLifescore>>(emptyList())
-    val dailyLifescores: StateFlow<List<DailyLifescore>> = _dailyLifescores
-
-    private val _wholeLifeLifescores = MutableStateFlow<List<MonthlyLifescore>>(emptyList())
-    val wholeLifeLifescores: StateFlow<List<MonthlyLifescore>> = _wholeLifeLifescores
-
-    fun updateAssessmentScores(metric: LifescoreMetric, score: Int) {
+class LifescoresViewModel : ViewModel() {
+    private val _assessmentScores = MutableStateFlow<Map<AssessmentPrompt, Int>>(emptyMap())
+    val assessmentScores: StateFlow<Map<AssessmentPrompt, Int>> = _assessmentScores
+    fun updateAssessmentScores(metric: AssessmentPrompt, score: Int) {
         _assessmentScores.value = _assessmentScores.value.toMutableMap().apply {
             this[metric] = score
         }
     }
 
+    private val _currentAssessmentQuestionIndex = MutableStateFlow(0)
+    val currentAssessmentQuestionIndex: StateFlow<Int> = _currentAssessmentQuestionIndex
     fun setAssessmentQuestionIndex(currentQuestionIndex: Int) {
         _currentAssessmentQuestionIndex.value = currentQuestionIndex
     }
 
+    private val _lifescoreType = MutableStateFlow(LifescoreType.DAILY)
+    val lifescoreType: StateFlow<LifescoreType> = _lifescoreType
     fun setLifescoreType(lifescoreType: LifescoreType) {
         _lifescoreType.value = lifescoreType
     }
 
-    fun resetAssessmentState() {
-        _assessmentScores.value = emptyMap()
-        _currentAssessmentQuestionIndex.value = 0
-    }
+    val currentPrompts = lifescoreType.map {
+        if (it == LifescoreType.DAILY) {
+            AssessmentPrompt.dailyPrompts
+        } else {
+            AssessmentPrompt.wholeLifePrompts
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), AssessmentPrompt.dailyPrompts)
 
-    fun getDailyLifescores(): Unit {
+    private val _dailyLifescores = MutableStateFlow<List<DailyLifescore>>(emptyList())
+    val dailyLifescores: StateFlow<List<DailyLifescore>> = _dailyLifescores
+    fun getDailyLifescores(nDaysInThePast: Long): Unit {
         viewModelScope.launch {
             try {
+                _lifescoreLoading.value = true
                 val userId = AuthSessionModel.getUser().userId
                 val dailyLifescores = getLastNDaysDailyLifescores(
                     userId = "$userId::$userId",
-                    nDays = 30
+                    nDays = nDaysInThePast
                 )
                 _dailyLifescores.value = dailyLifescores
             } catch (e: ApiException) {
                 Log.e("DailyLifescoreReadError", "Create failed", e)
-            }
-        }
-    }
-
-    fun getWholeLifeLifescores(): Unit {
-        viewModelScope.launch {
-            try {
-                val userId = AuthSessionModel.getUser().userId
-                val wholeLifeLifescores = getLastNMonthsWholeLifeLifescores(
-                    ownerId = "$userId::$userId",
-                    nDays = 30 * 6
-                )
-                _wholeLifeLifescores.value = wholeLifeLifescores
-            } catch (e: ApiException) {
-                Log.e("WholeLifeLifescoreReadError", "Create failed", e)
+            } finally {
+                _lifescoreLoading.value = false
             }
         }
     }
@@ -103,16 +82,16 @@ class LifescoresViewModel() : ViewModel() {
         val currentDateTime = Instant.now().toString()
 
         val dailyLifescore = DailyLifescore.builder()
-            .clarityScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.CLARITY)])
-            .energyScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.ENERGY)])
-            .necessityScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.NECESSITY)])
-            .productivityScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.PRODUCTIVITY)])
-            .influenceScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.INFLUENCE)])
-            .courageScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.COURAGE)])
-            .movementScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.MOVEMENT)])
-            .moodScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.MOOD)])
-            .sleepScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.SLEEP)])
-            .nutritionScore(assessmentScores.value[LifescoreMetric.Daily(DailyLifescoreMetric.NUTRITION)])
+            .clarityScore(assessmentScores.value[AssessmentPrompt.CLARITY])
+            .energyScore(assessmentScores.value[AssessmentPrompt.ENERGY])
+            .necessityScore(assessmentScores.value[AssessmentPrompt.NECESSITY])
+            .productivityScore(assessmentScores.value[AssessmentPrompt.PRODUCTIVITY])
+            .influenceScore(assessmentScores.value[AssessmentPrompt.INFLUENCE])
+            .courageScore(assessmentScores.value[AssessmentPrompt.COURAGE])
+            .movementScore(assessmentScores.value[AssessmentPrompt.MOVEMENT])
+            .moodScore(assessmentScores.value[AssessmentPrompt.MOOD])
+            .sleepScore(assessmentScores.value[AssessmentPrompt.SLEEP])
+            .nutritionScore(assessmentScores.value[AssessmentPrompt.NUTRITION])
             .averageScorePercentage(averageScorePercentage.roundToInt())
             .createdAt(Temporal.DateTime(currentDateTime))
             .build()
@@ -135,6 +114,26 @@ class LifescoresViewModel() : ViewModel() {
         }
     }
 
+    private val _wholeLifeLifescores = MutableStateFlow<List<MonthlyLifescore>>(emptyList())
+    val wholeLifeLifescores: StateFlow<List<MonthlyLifescore>> = _wholeLifeLifescores
+    fun getWholeLifeLifescores(nDaysInThePast: Long): Unit {
+        viewModelScope.launch {
+            try {
+                _lifescoreLoading.value = true
+                val userId = AuthSessionModel.getUser().userId
+                val wholeLifeLifescores = getLastNMonthsWholeLifeLifescores(
+                    ownerId = "$userId::$userId",
+                    nDays = nDaysInThePast
+                )
+                _wholeLifeLifescores.value = wholeLifeLifescores
+            } catch (e: ApiException) {
+                Log.e("WholeLifeLifescoreReadError", "Create failed", e)
+            } finally {
+                _lifescoreLoading.value = false
+            }
+        }
+    }
+
     fun createWholeLifeLifescore(onCreateSuccessfull: () -> Unit) {
 
         val MAX_WHOLE_LIFE_LIFESCORE = 100f
@@ -144,28 +143,22 @@ class LifescoresViewModel() : ViewModel() {
         val currentDateTime = Instant.now().toString()
 
         val wholeLifeLifescore = MonthlyLifescore.builder()
-            .healthScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.HEALTH)])
+            .healthScore(assessmentScores.value[AssessmentPrompt.HEALTH])
             .mentalAndEmotionalScore(
-                assessmentScores.value[LifescoreMetric.WholeLife(
-                    WholeLifeLifescoreMetric.MENTAL_AND_EMOTIONAL
-                )]
+                assessmentScores.value[AssessmentPrompt.MENTAL_AND_EMOTIONAL]
             )
             .partnerAndLoveScore(
-                assessmentScores.value[LifescoreMetric.WholeLife(
-                    WholeLifeLifescoreMetric.PARTNER_AND_LOVE
-                )]
+                assessmentScores.value[AssessmentPrompt.PARTNER_AND_LOVE]
             )
-            .familyScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FAMILY)])
-            .friendScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FRIENDS)])
-            .missionScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.MISSION)])
+            .familyScore(assessmentScores.value[AssessmentPrompt.FAMILY])
+            .friendScore(assessmentScores.value[AssessmentPrompt.FRIENDS])
+            .missionScore(assessmentScores.value[AssessmentPrompt.MISSION])
             .experienceScore(
-                assessmentScores.value[LifescoreMetric.WholeLife(
-                    WholeLifeLifescoreMetric.EXPERIENCE
-                )]
+                assessmentScores.value[AssessmentPrompt.EXPERIENCE]
             )
-            .spiritScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.SPIRIT)])
-            .financeScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FINANCE)])
-            .learningScore(assessmentScores.value[LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.LEARNING)])
+            .spiritScore(assessmentScores.value[AssessmentPrompt.SPIRIT])
+            .financeScore(assessmentScores.value[AssessmentPrompt.FINANCE])
+            .learningScore(assessmentScores.value[AssessmentPrompt.LEARNING])
             .averageScorePercentage(averageScorePercentage.roundToInt())
             .createdAt(Temporal.DateTime(currentDateTime))
             .build()
@@ -187,165 +180,141 @@ class LifescoresViewModel() : ViewModel() {
             }
         }
     }
+
+    private val _timeRangeFilter = MutableStateFlow(LifescoreTimeRange.THIRTY_DAYS)
+    val timeRangeFilter: StateFlow<LifescoreTimeRange> = _timeRangeFilter
+    fun setTimeRangeFilter(timeRange: LifescoreTimeRange) {
+        _timeRangeFilter.value = timeRange
+    }
+
+    private val _lifescoreMetricFilter = MutableStateFlow(
+        AssessmentPrompt.ALL
+    )
+
+    val lifescoreMetricFilter: StateFlow<AssessmentPrompt> = _lifescoreMetricFilter
+
+    fun setLifescoreMetricFilter(filter: AssessmentPrompt) {
+        _lifescoreMetricFilter.value = filter
+    }
+
+    private val _lifescoreLoading = MutableStateFlow(false)
+    val lifescoreLoading: StateFlow<Boolean> = _lifescoreLoading
+
+    fun resetAssessmentState() {
+        _assessmentScores.value = emptyMap()
+        _currentAssessmentQuestionIndex.value = 0
+    }
 }
+
+data class LifescoreMetricFilter(
+    val filterLabel: String,
+    val filterDbField: String
+)
 
 enum class LifescoreType(val value: Int) {
     DAILY(0), WHOLE_LIFE(1)
 }
 
-enum class DailyLifescoreMetric(val displayName: String) {
-    CLARITY("Clarity"),
-    ENERGY("Energy"),
-    NECESSITY("Necessity"),
-    PRODUCTIVITY("Productivity"),
-    INFLUENCE("Influence"),
-    COURAGE("Courage"),
-    MOVEMENT("Movement"),
-    MOOD("Mood"),
-    SLEEP("Sleep"),
-    NUTRITION("Nutrition");
-
-    override fun toString(): String {
-        return displayName
-    }
+enum class LifescoreTimeRange(val displayName: String, val daysInt: Int) {
+    SEVEN_DAYS("7 Days", 7),
+    THIRTY_DAYS("30 Days", 30),
+    THREE_MONTHS("3 Months", 3 * 30),
+    SIX_MONTHS("6 Months", 6 * 30),
+    TWELVE_MONTHS("12 Months", 12 * 30),
 }
 
-enum class WholeLifeLifescoreMetric(val displayName: String) {
-    HEALTH("Health"),
-    MENTAL_AND_EMOTIONAL("Mental and Emotional"),
-    PARTNER_AND_LOVE("Partner and Love"),
-    FAMILY("Family"),
-    FRIENDS("Friends"),
-    MISSION("Mission"),
-    EXPERIENCE("Experience"),
-    SPIRIT("Spirit"),
-    FINANCE("Finance"),
-    LEARNING("Learning");
+sealed class Lifescore {
+    abstract fun getScore(metric: AssessmentPrompt): Int
 
-    override fun toString(): String {
-        return displayName
-    }
-}
-
-sealed class LifescoreMetric {
-    data class Daily(val metric: DailyLifescoreMetric) : LifescoreMetric() {
-        override fun toString(): String {
-            return metric.displayName
+    data class Daily(val dailyLifescore: DailyLifescore) : Lifescore() {
+        override fun getScore(metric: AssessmentPrompt): Int {
+            return dailyLifescore.getScorePercentages()[metric] ?: 0
         }
     }
 
-    data class WholeLife(val metric: WholeLifeLifescoreMetric) : LifescoreMetric() {
-        override fun toString(): String {
-            return metric.displayName
+    data class WholeLife(val wholeLifeLifescore: MonthlyLifescore) : Lifescore() {
+        override fun getScore(metric: AssessmentPrompt): Int {
+            return wholeLifeLifescore.getScorePercentages()[metric] ?: 0
         }
     }
 }
 
-data class LifescoreQuestion(
-    val questionId: Int,
-    val icon: Int,
-    val metric: LifescoreMetric
-)
 
-val lifescoreQuestionsMap: Map<LifescoreType, List<LifescoreQuestion>> = mapOf(
-    LifescoreType.DAILY to listOf(
-        LifescoreQuestion(
-            questionId = R.string.lifescore_daily_clarity,
-            icon = R.drawable.lifescore_daily_clarity,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.CLARITY)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_energy,
-            icon = R.drawable.lifescore_daily_energy,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.ENERGY)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_necessity,
-            icon = R.drawable.lifescore_daily_necessity,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.NECESSITY)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_productivity,
-            icon = R.drawable.lifescore_daily_productivity,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.PRODUCTIVITY)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_influence,
-            icon = R.drawable.lifescore_daily_influence,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.INFLUENCE)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_courage,
-            icon = R.drawable.lifescore_daily_courage,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.COURAGE)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_movement,
-            icon = R.drawable.lifescore_daily_movement,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.MOVEMENT)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_mood,
-            icon = R.drawable.lifescore_daily_mood,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.MOOD)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_sleep,
-            icon = R.drawable.lifescore_daily_sleep,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.SLEEP)
-        ), LifescoreQuestion(
-            questionId = R.string.lifescore_daily_nutrition,
-            icon = R.drawable.lifescore_daily_nutrition,
-            metric = LifescoreMetric.Daily(DailyLifescoreMetric.NUTRITION)
-        )
+enum class AssessmentPrompt(
+    val displayName: String,
+    val icon: Int = -1,
+    val questionId: Int = -1
+) {
+    CLARITY("Clarity", R.drawable.lifescore_daily_clarity, R.string.lifescore_daily_clarity),
+    ENERGY("Energy", R.drawable.lifescore_daily_energy, R.string.lifescore_daily_energy),
+    NECESSITY(
+        "Necessity",
+        R.drawable.lifescore_daily_necessity,
+        R.string.lifescore_daily_necessity
     ),
-    LifescoreType.WHOLE_LIFE to listOf(
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_health,
-            icon = R.drawable.lifescore_whole_life_health,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.HEALTH)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_mental,
-            icon = R.drawable.lifescore_whole_life_mental,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.MENTAL_AND_EMOTIONAL)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_love,
-            icon = R.drawable.lifescore_whole_life_love,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.PARTNER_AND_LOVE)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_family,
-            icon = R.drawable.lifescore_whole_life_family,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FAMILY)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_friends,
-            icon = R.drawable.lifescore_whole_life_friends,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FRIENDS)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_mission,
-            icon = R.drawable.lifescore_whole_life_mission,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.MISSION)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_experience,
-            icon = R.drawable.lifescore_whole_life_experience,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.EXPERIENCE)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_spirit,
-            icon = R.drawable.lifescore_whole_life_spirit,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.SPIRIT)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_finance,
-            icon = R.drawable.lifescore_whole_life_finance,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.FINANCE)
-        ),
-        LifescoreQuestion(
-            questionId = R.string.lifescore_whole_life_learning,
-            icon = R.drawable.lifescore_whole_life_learning,
-            metric = LifescoreMetric.WholeLife(WholeLifeLifescoreMetric.LEARNING)
-        ),
-    )
-)
+    PRODUCTIVITY(
+        "Productivity",
+        R.drawable.lifescore_daily_productivity,
+        R.string.lifescore_daily_productivity
+    ),
+    INFLUENCE(
+        "Influence",
+        R.drawable.lifescore_daily_influence,
+        R.string.lifescore_daily_influence
+    ),
+    COURAGE("Courage", R.drawable.lifescore_daily_courage, R.string.lifescore_daily_courage),
+    MOVEMENT("Movement", R.drawable.lifescore_daily_movement, R.string.lifescore_daily_movement),
+    MOOD("Mood", R.drawable.lifescore_daily_mood, R.string.lifescore_daily_mood),
+    SLEEP("Sleep", R.drawable.lifescore_daily_sleep, R.string.lifescore_daily_sleep),
+    NUTRITION(
+        "Nutrition",
+        R.drawable.lifescore_daily_nutrition,
+        R.string.lifescore_daily_nutrition
+    ),
+    HEALTH("Health", R.drawable.lifescore_whole_life_health, R.string.lifescore_whole_life_health),
+    MENTAL_AND_EMOTIONAL(
+        "Mental and Emotional",
+        R.drawable.lifescore_whole_life_mental,
+        R.string.lifescore_whole_life_mental
+    ),
+    PARTNER_AND_LOVE(
+        "Partner and Love",
+        R.drawable.lifescore_whole_life_love,
+        R.string.lifescore_whole_life_love
+    ),
+    FAMILY("Family", R.drawable.lifescore_whole_life_family, R.string.lifescore_whole_life_family),
+    FRIENDS(
+        "Friends",
+        R.drawable.lifescore_whole_life_friends,
+        R.string.lifescore_whole_life_friends
+    ),
+    MISSION(
+        "Mission",
+        R.drawable.lifescore_whole_life_mission,
+        R.string.lifescore_whole_life_mission
+    ),
+    EXPERIENCE(
+        "Experience",
+        R.drawable.lifescore_whole_life_experience,
+        R.string.lifescore_whole_life_experience
+    ),
+    SPIRIT("Spirit", R.drawable.lifescore_whole_life_spirit, R.string.lifescore_whole_life_spirit),
+    FINANCE(
+        "Finance",
+        R.drawable.lifescore_whole_life_finance,
+        R.string.lifescore_whole_life_finance
+    ),
+    LEARNING(
+        "Learning",
+        R.drawable.lifescore_whole_life_learning,
+        R.string.lifescore_whole_life_learning
+    ),
+    ALL("All");
 
-data class LifescoreStats(
-    val averageScore: Int,
-    val scoreAmount: Int
-)
+    companion object {
+        val dailyPrompts = entries.take(10)
+        val wholeLifePrompts = entries.drop(10).dropLast(1)
+        val dailyFilters = listOf(ALL) + dailyPrompts
+        val wholeLifeFilters = listOf(ALL) + wholeLifePrompts
+    }
+}

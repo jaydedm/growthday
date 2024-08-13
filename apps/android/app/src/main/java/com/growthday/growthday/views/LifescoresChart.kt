@@ -1,16 +1,25 @@
 package com.growthday.growthday.views
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.core.model.temporal.Temporal
+import com.growthday.growthday.extensions.getScorePercentages
+import com.growthday.growthday.models.AssessmentPrompt
+import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.navigation.LocalLifescoreViewModel
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
@@ -39,7 +48,6 @@ import com.patrykandpatrick.vico.core.common.shape.Corner
 import com.patrykandpatrick.vico.core.common.shape.Shape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -51,10 +59,13 @@ data class LifescoreDataPoint(
 
 @Composable
 internal fun LifescoreChart(
-    lifescoreData: List<LifescoreDataPoint>
+    lifescoreLoading: Boolean,
+    modifierCallback: (lifescoreData: List<LifescoreDataPoint>) -> Modifier = { Modifier },
+    verticalAxisStep: Float = 50f
 ) {
-    val modelProducer = remember { CartesianChartModelProducer() }
 
+    val modelProducer = remember { CartesianChartModelProducer() }
+    val lifescoreData = getLifescoreData()
     val (x, y, xToYs, xToDates) = getChartXYData(lifescoreData)
     val (markerComponent, persistentMarkerMap) = getChartMarkerData(x, xToYs, xToDates)
 
@@ -64,60 +75,101 @@ internal fun LifescoreChart(
                 /* Learn more:
                 https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
                 lineSeries {
-                    if (lifescoreData.isNotEmpty()) {
-                        series(x, y)
-                    } else {
-                        // This library doesn't allow empty series data so we're
-                        // creating a default data point for when lifescoreData is empty.
-                        val currentTimestamp = Instant.now()
-                        series(listOf(currentTimestamp.epochSecond), listOf(50))
-                    }
+                    series(x, y)
                 }
             }
         }
     }
 
-    CartesianChartHost(
-        chart = rememberCartesianChart(
-            rememberLineCartesianLayer(
-                listOf(rememberLineSpec(DynamicShader.color(MaterialTheme.colorScheme.primary))),
-                axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 100f),
-                spacing = 1.dp,
-            ),
-            startAxis = rememberStartAxis(
-                axis = null,
-                tick = null,
-                itemPlacer = AxisItemPlacer.Vertical.step({ 50f }),
-                guideline = LineComponent(
-                    color = Color.Gray.toArgb(), shape = Shape.Rectangle
-                )
-            ),
-            bottomAxis = rememberBottomAxis(
-                tick = null,
-                guideline = null,
-                labelRotationDegrees = -90f,
-                valueFormatter = CartesianValueFormatter { _, _, _ -> "" }
-            ),
-            persistentMarkers = persistentMarkerMap,
-        ),
-
-        modelProducer = modelProducer,
-        marker = markerComponent,
-        zoomState = rememberVicoZoomState(zoomEnabled = false),
-        modifier = Modifier
-            .sizeIn(
-                // For some reason the marker property above affects the height of chart.
-                // The marker is null when lifescoreData is empty to avoid rendering the
-                // default data point. When the marker is null the chart seems to render
-                // bigger thus the discrepancy in maxHeight that follows.
-                maxHeight = if (lifescoreData.isNotEmpty()) {
-                    200.dp
-                } else {
-                    150.dp
-                }
+    Box {
+        if (lifescoreLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(48.dp)
             )
-            .padding(horizontal = 24.dp),
-    )
+        }
+        CartesianChartHost(
+            chart = rememberCartesianChart(
+                rememberLineCartesianLayer(
+                    listOf(rememberLineSpec(DynamicShader.color(MaterialTheme.colorScheme.primary))),
+                    axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 100f),
+                    spacing = 1.dp,
+                ),
+                startAxis = rememberStartAxis(
+                    axis = null,
+                    tick = null,
+                    label = rememberTextComponent(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        padding = Dimensions.of(horizontal = 4.dp),
+                    ),
+                    itemPlacer = AxisItemPlacer.Vertical.step({ verticalAxisStep }),
+                    guideline = LineComponent(
+                        color = Color.Gray.toArgb(), shape = Shape.Rectangle
+                    )
+                ),
+                bottomAxis = rememberBottomAxis(
+                    tick = null,
+                    guideline = null,
+                    labelRotationDegrees = -90f,
+                    valueFormatter = CartesianValueFormatter { _, _, _ -> "" }
+                ),
+                persistentMarkers = persistentMarkerMap,
+            ),
+            placeholder = { Text("Placeholder") },
+            modelProducer = modelProducer,
+            marker = markerComponent,
+            zoomState = rememberVicoZoomState(zoomEnabled = false),
+            modifier = modifierCallback(lifescoreData)
+        )
+    }
+}
+
+@Composable
+fun getLifescoreData(): List<LifescoreDataPoint> {
+
+    val viewModel = LocalLifescoreViewModel.current
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val lifescoreMetricFilter by viewModel.lifescoreMetricFilter.collectAsState()
+    val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
+    val dailyLifescores by viewModel.dailyLifescores.collectAsState()
+    val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
+
+    val lifescoreData = remember(
+        lifescoreType,
+        lifescoreMetricFilter,
+        dailyLifescores,
+        wholeLifeLifescores,
+        lifescoreLoading
+    ) {
+        if (lifescoreLoading) {
+            return@remember emptyList()
+        }
+
+        if (lifescoreType == LifescoreType.DAILY) {
+            dailyLifescores.map { lifescore ->
+                val metricValue = lifescore.getScorePercentages()[lifescoreMetricFilter] ?: 0
+                LifescoreDataPoint(
+                    createdAt = lifescore.createdAt,
+                    scoreValue = metricValue
+                )
+            }
+        } else {
+            wholeLifeLifescores.map { lifescore ->
+                val metricValue = lifescore.getScorePercentages()[lifescoreMetricFilter] ?: 0
+                LifescoreDataPoint(
+                    createdAt = lifescore.createdAt,
+                    scoreValue = if (lifescoreMetricFilter == AssessmentPrompt.ALL) {
+                        lifescore.averageScorePercentage
+                    } else {
+                        metricValue
+                    }
+                )
+            }
+        }
+    }
+
+    return lifescoreData
 }
 
 data class ChartData(
@@ -134,7 +186,7 @@ fun getChartXYData(lifescoreData: List<LifescoreDataPoint>): ChartData {
     // scores that belong to the same day.
     val xToYs: MutableMap<Float, MutableList<Int>> = mutableMapOf()
 
-    val dates = remember(lifescoreData) {
+    val dates =
         if (lifescoreData.isNotEmpty()) {
             lifescoreData.fold(mutableListOf<LocalDate>()) { acc, lifescore ->
                 val localDate = lifescore.createdAt
@@ -153,21 +205,30 @@ fun getChartXYData(lifescoreData: List<LifescoreDataPoint>): ChartData {
                     acc.add(localDate)
                     acc
                 }
-
             }
         } else {
             emptyList()
         }
-    }
+
 
     // Scores for a particular day should be displayed in descending order
     xToYs.forEach { (_, yValues) ->
         yValues.sortDescending()
     }
 
-    val x = xToYs.keys.toList()
-    // Use highest scores for drawing line chart
-    val y = xToYs.values.map { it[0] }
+    val x = if (lifescoreData.isNotEmpty()) {
+        xToYs.keys.toList()
+    } else {
+        listOf(0f)
+    }
+
+    // Use for converting back to date from float value
+    val y = if (lifescoreData.isNotEmpty()) {
+        xToYs.values.map { it[0] }
+    } else {
+        listOf(0)
+    }
+
     // Use for converting back to date from float value
     val xToDates = x.zip(dates).toMap()
 
@@ -245,9 +306,12 @@ fun getChartMarkerData(
         labelPosition = DefaultCartesianMarker.LabelPosition.AbovePoint,
         indicator = indicator,
         setIndicatorColor = {
-            indicatorRearComponent.color = Color.White.toArgb()
-            indicatorCenterComponent.color = Color.Blue.toArgb()
-            indicatorFrontComponent.color = Color.White.toArgb()
+            indicatorRearComponent.color =
+                if (x.sum() > 0f) Color.White.toArgb() else Color.Transparent.toArgb()
+            indicatorCenterComponent.color =
+                if (x.sum() > 0f) Color.Blue.toArgb() else Color.Transparent.toArgb()
+            indicatorFrontComponent.color =
+                if (x.sum() > 0f) Color.White.toArgb() else Color.Transparent.toArgb()
         },
         label = rememberTextComponent(),
         valueFormatter = CartesianMarkerValueFormatter { context, targets ->
@@ -259,12 +323,6 @@ fun getChartMarkerData(
 
     return ChartMarkerData(
         persistentMarkerMap = persistentMarkerMap,
-        // markerComponent should be null when lifescoreData is empty to avoid
-        // rendering the default data point.
-        markerComponent = if (x.isNotEmpty()) {
-            markerComponent
-        } else {
-            null
-        },
+        markerComponent = markerComponent
     )
 }

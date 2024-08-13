@@ -21,20 +21,6 @@ suspend fun getLastNMonthsWholeLifeLifescores(ownerId: String, nDays: Long): Lis
         .variable("owner", "String!", ownerId)
         .variable("sortDirection", "ModelSortDirection", ModelSortDirection.DESC)
         .variable("createdAt", "ModelStringKeyConditionInput", createdAtFilter)
-        .selectionSet(
-            SelectionSet(
-                " ",
-                hashSetOf(
-                    SelectionSet(
-                        "items",
-                        hashSetOf(
-                            SelectionSet("averageScorePercentage"),
-                            SelectionSet("createdAt")
-                        )
-                    )
-                )
-            )
-        )
         .build<PaginatedResult<MonthlyLifescore>>()
 
     val response = GrowthDayAPI.query(req)

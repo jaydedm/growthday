@@ -1,15 +1,34 @@
 package com.growthday.growthday.navigation
 
 import ToolBar
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -26,6 +45,9 @@ import com.growthday.growthday.services.analytics.ElementType
 import com.growthday.growthday.utils.Identifiers
 import com.growthday.growthday.utils.ShareUrls
 import com.growthday.growthday.views.ShareButton
+import com.growthday.growthday.models.LifescoreTimeRange
+import com.growthday.growthday.models.LifescoreType
+import com.growthday.growthday.screens.LifescoreHistoryScreen
 
 val LocalLifescoreNavController =
     compositionLocalOf<NavHostController> { error("No LifescoreNavController provided to Authenticated Stack") }
@@ -71,6 +93,10 @@ fun LifescoreStack() {
                     title = "Life Scores",
                     onBackClick = onBackClick,
                     actions = {
+                        if (navController.currentDestination?.route == "lifescores_history") {
+                            LifescoreTimeRangeFilter()
+                        }
+
                         ShareButton(url = ShareUrls.LIFE_SCORE,
                             title = stringResource(R.string.lifescores_share_title),
                             onClick = {
@@ -98,6 +124,62 @@ fun LifescoreStack() {
                 composable("lifescores_assessment") {
                     LifescoreAssessmentScreen()
                 }
+                composable("lifescores_history") {
+                    LifescoreHistoryScreen()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun LifescoreTimeRangeFilter() {
+
+    val viewModel = LocalLifescoreViewModel.current
+    val timeRangeFilter by viewModel.timeRangeFilter.collectAsState()
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val expanded = remember { mutableStateOf(false) }
+
+    val onMenuItemClick = fun (timeRange: LifescoreTimeRange) {
+        viewModel.setTimeRangeFilter(timeRange)
+        expanded.value = false
+
+        if (timeRange != timeRangeFilter && lifescoreType == LifescoreType.DAILY) {
+            viewModel.getDailyLifescores(timeRange.daysInt.toLong())
+        }
+
+        if (timeRange != timeRangeFilter && lifescoreType == LifescoreType.WHOLE_LIFE) {
+            viewModel.getWholeLifeLifescores(timeRange.daysInt.toLong())
+        }
+    }
+
+    Box {
+        Row(
+            modifier = Modifier
+                .border(BorderStroke(1.dp, color = MaterialTheme.colorScheme.surface), RoundedCornerShape(10.dp))
+                .padding(6.dp)
+                .clickable {
+                    expanded.value = true
+                }
+        ) {
+            Text(text = timeRangeFilter.displayName)
+            Icon(
+                imageVector = Icons.Outlined.KeyboardArrowDown,
+                contentDescription = stringResource(R.string.delete),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+        DropdownMenu(
+            expanded = expanded.value,
+            onDismissRequest = { expanded.value = false },
+            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+        ) {
+            LifescoreTimeRange.values().forEach { timeRange ->
+                DropdownMenuItem(
+                    text = { Text(text = timeRange.displayName) },
+                    onClick = { onMenuItemClick(timeRange) },
+                )
             }
         }
     }
