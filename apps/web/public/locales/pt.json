@@ -35,12 +35,16 @@
     "user-not-found-error": "Utilizador não encontrado. Verifique as suas credenciais e tente novamente."
   },
   "challenge": {
-    "coinsCount": "{coinsEarnedCount}/{0} moedas",
-    "daysCount": "{numberOfDays, plural, other {# dias} one {# dia}}",
+    "activeEmptyStateSubtitle": "Estamos trabalhando em uma nova rodada de desafios. Volte em breve!",
+    "activeEmptyStateTitle": "Sem desafios ativos",
+    "coinsCount": "{0}/{totalDaysCount} moedas",
+    "coinsCountOnly": "{0} moedas",
+    "completedEmptyStateSubtitle": "Conclua um desafio para ver suas conquistas aqui!",
+    "completedEmptyStateTitle": "Sem desafios concluídos",
+    "completedTime": "Concluído {0}",
+    "daysCount": "{totalDaysCount, plural, other {# dias} one {# dia}}",
+    "daysCountLong": "{totalDaysCount, plural, other {Desafio de # dias} one {# desafio do dia}}",
     "future-start": {
-      "days": "{0, plural, one {# dia} other {# dias}}",
-      "hours": "{0, plural, one {# hora} other {# horas}}",
-      "minutes": "{0, plural, one {# minuto} other {# minutos}}",
       "title": "Desbloqueia em"
     },
     "header": {
@@ -48,30 +52,16 @@
     },
     "joinChallenge": "Participe do desafio",
     "joinedCount": "{0} entrou",
-    "task": {
-      "join-to-unlock": "Participe do desafio para desbloquear"
-    },
-    "tasksCount": "{completedTasksCount}/{0} tarefas"
-  },
-  "challenges": {
-    "activeEmptyStateSubtitle": "Estamos trabalhando em uma nova rodada de desafios. Volte em breve!",
-    "activeEmptyStateTitle": "Sem desafios ativos",
-    "coinsCount": "{0}/{totalDaysCount} moedas",
-    "coinsCountOnly": "{0} moedas",
-    "completeChallenge": "Desafio completo",
-    "completedEmptyStateSubtitle": "Conclua um desafio para ver suas conquistas aqui!",
-    "completedEmptyStateTitle": "Sem desafios concluídos",
-    "completedTime": "Concluído {0}",
-    "daysCount": "{totalDaysCount, plural, other {# dias} one {# dia}}",
-    "joinChallenge": "Participe do desafio",
-    "joinedCount": "{0} entrou",
     "locked": "Desbloqueia em {0}",
     "progressAriaLabel": "{completedTasksCount} de {totalTasksCount} tarefas concluídas",
     "subtitle": "Os desafios são uma ótima maneira de criar hábitos saudáveis. Participe da comunidade e ganhe recompensas ao continuar no caminho certo!",
     "tabAllChallenges": "Todos os desafios",
     "tabCompleted": "Concluído",
+    "task": {
+      "join-to-unlock": "Participe do desafio para desbloquear"
+    },
+    "taskLabel": "",
     "tasksCount": "{completedTasksCount}/{totalTasksCount} tarefas",
-    "tasksCountOnly": "",
     "title": "Impulsione seu crescimento com nossos desafios!"
   },
   "checklist-calendar": {

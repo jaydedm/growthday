@@ -5,7 +5,6 @@ import {
   Tab,
   Card,
   Typography,
-  styled,
   tabsClasses,
   Chip
 } from '@mui/material';
@@ -19,12 +18,6 @@ export type ChallengeDayTabs = {
   progressMap: Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
 };
 
-const StyledTabs = styled(Tabs)(() => ({
-  [`.${tabsClasses.indicator}`]: {
-    display: 'none'
-  }
-}));
-
 export function ChallengeDayTabs({
   tab,
   onChange,
@@ -37,12 +30,18 @@ export function ChallengeDayTabs({
 
   return (
     <Box>
-      <StyledTabs
+      <Tabs
         variant="scrollable"
         scrollButtons
         allowScrollButtonsMobile
         value={tab}
+        centered
         onChange={handleChange}
+        sx={{
+          [`.${tabsClasses.indicator}`]: {
+            display: 'none'
+          }
+        }}
       >
         {days.map((day, index) => {
           const completedTasks =
@@ -64,7 +63,7 @@ export function ChallengeDayTabs({
                       boxShadow: 'none'
                     },
                     {
-                      width: 200,
+                      width: 225,
                       height: '100%',
                       transition: 'background-color 300ms'
                     }
@@ -77,10 +76,11 @@ export function ChallengeDayTabs({
                     alignItems="center"
                     justifyContent="center"
                     py={2}
-                    px={1}
+                    px={3}
                   >
                     <Typography
-                      variant="body1"
+                      variant="body2"
+                      fontWeight={'bold'}
                       component="div"
                       align="center"
                       gutterBottom
@@ -88,6 +88,7 @@ export function ChallengeDayTabs({
                       {day.title}
                     </Typography>
                     <Chip
+                      size="small"
                       sx={[
                         !isActive && {
                           background: 'transparent'
@@ -111,7 +112,7 @@ export function ChallengeDayTabs({
             />
           );
         })}
-      </StyledTabs>
+      </Tabs>
     </Box>
   );
 }

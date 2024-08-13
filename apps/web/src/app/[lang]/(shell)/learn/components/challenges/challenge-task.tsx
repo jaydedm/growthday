@@ -8,6 +8,7 @@ import { EntityImageType } from '@/__generated__/API';
 import { findEntityImages } from '@/utils/find-entity';
 import Image from 'next/image';
 import { RestrictChallengeTask } from './restrict-challenge-task';
+import { Trans } from '@lingui/react';
 
 export type ChallengeTaskProps = {
   task: EntityItem;
@@ -43,8 +44,16 @@ export function ChallengeTask({
         allowAccessWhenLive={dayIndex == 0 && taskIndex == 0}
       />
       <CardContent>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          gutterBottom
+          component={'p'}
+        >
+          <Trans id="challenge.taskLabel">Task</Trans> {taskIndex + 1}
+        </Typography>
         <Typography variant="h6" gutterBottom>
-          Task {taskIndex + 1}: {task.title}
+          {task.title}
         </Typography>
         {task.description && <RenderHTML>{task.description}</RenderHTML>}
         {image && <Image fill src={image} alt={task.title} />}

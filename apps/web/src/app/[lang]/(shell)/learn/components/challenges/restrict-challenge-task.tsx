@@ -3,9 +3,9 @@ import { useForceUpdate } from '@/hooks/use-force-update';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { absoluteFill, centeredContent } from '@/utils/styles';
-import { Plural, Trans } from '@lingui/macro';
+import { Trans } from '@lingui/macro';
 import { LockOutlined } from '@mui/icons-material';
-import { Box, Typography, Button } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
@@ -59,7 +59,7 @@ export function ChallengeFutureStart({ challenge }: ChallengeFutureStartProps) {
     return () => {
       timer && clearTimeout(timer);
     };
-  }, [challenge.startTime]);
+  }, [challenge, challenge.startTime]);
 
   if (timeLeft.asMilliseconds() <= 0) {
     return null;

@@ -24,6 +24,7 @@ const StyledContent = styled('div', {
   open: boolean;
   anchor: DrawerProps['anchor'];
 }>(({ theme, open, anchor }) => ({
+  minWidth: 0,
   flexGrow: 1,
   transition: open
     ? theme.transitions.create('margin', {

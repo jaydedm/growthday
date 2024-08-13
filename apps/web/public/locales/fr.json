@@ -35,12 +35,16 @@
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
   "challenge": {
-    "coinsCount": "{coinsEarnedCount}/{0} pièces",
-    "daysCount": "{numberOfDays, plural, other {# jours} one {# jour}}",
+    "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
+    "activeEmptyStateTitle": "Aucun défi actif",
+    "coinsCount": "{0}/{totalDaysCount} pièces",
+    "coinsCountOnly": "{0} pièces",
+    "completedEmptyStateSubtitle": "Terminez un défi pour voir vos réalisations ici!",
+    "completedEmptyStateTitle": "Aucun défi terminé",
+    "completedTime": "Terminé {0}",
+    "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
+    "daysCountLong": "{totalDaysCount, plural, other {Défi du nombre de jours} one {# défi d'une journée}}",
     "future-start": {
-      "days": "{0, plural, one {# jour} other {# jours}}",
-      "hours": "{0, plural, one {# heure} other {# heures}}",
-      "minutes": "{0, plural, one {# minute} other {# minutes}}",
       "title": "Déverrouille"
     },
     "header": {
@@ -48,30 +52,16 @@
     },
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
-    "task": {
-      "join-to-unlock": "Participez au défi pour débloquer"
-    },
-    "tasksCount": "{completedTasksCount}/{0} tâches"
-  },
-  "challenges": {
-    "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
-    "activeEmptyStateTitle": "Aucun défi actif",
-    "coinsCount": "{0}/{totalDaysCount} pièces",
-    "coinsCountOnly": "{0} pièces",
-    "completeChallenge": "Défi complet",
-    "completedEmptyStateSubtitle": "Terminez un défi pour voir vos réalisations ici!",
-    "completedEmptyStateTitle": "Aucun défi terminé",
-    "completedTime": "Terminé {0}",
-    "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
-    "joinChallenge": "Participez au défi",
-    "joinedCount": "{0} a rejoint",
     "locked": "Déverrouille dans {0}",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
     "tabAllChallenges": "Tous les défis",
     "tabCompleted": "Terminé",
+    "task": {
+      "join-to-unlock": "Participez au défi pour débloquer"
+    },
+    "taskLabel": "",
     "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
-    "tasksCountOnly": "",
     "title": "Stimulez votre croissance grâce à nos défis!"
   },
   "checklist-calendar": {
