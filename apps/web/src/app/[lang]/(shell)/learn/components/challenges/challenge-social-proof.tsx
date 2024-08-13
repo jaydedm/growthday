@@ -1,0 +1,65 @@
+import { useCurrentLocale } from '@/i18n';
+import { formatNumber } from '@/utils/format-number';
+import { Plural, Trans } from '@lingui/macro';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
+import Stack from '@mui/material/Stack';
+import Typography, { TypographyProps } from '@mui/material/Typography';
+
+export type ChallengeSocialProofProps = {
+  totalDaysCount: number;
+  joinCount: number;
+  variant?: 'short' | 'long';
+  textVariant?: TypographyProps['variant'];
+  textColor?: TypographyProps['color'];
+};
+
+export function ChallengeSocialProof({
+  totalDaysCount,
+  joinCount,
+  variant = 'long',
+  textVariant = 'body2',
+  textColor = 'inherit'
+}: ChallengeSocialProofProps) {
+  const locale = useCurrentLocale();
+  return (
+    <Stack whiteSpace="nowrap" spacing={2}>
+      {/* Display the total number of days for the challenge */}
+      <Typography variant={textVariant} color={textColor}>
+        <AccessTimeIcon
+          sx={{
+            fontSize: textVariant === 'caption' ? 15 : 18,
+            verticalAlign: 'text-top'
+          }}
+        />{' '}
+        {variant === 'short' ? (
+          <Plural
+            id="challenge.daysCount"
+            value={totalDaysCount}
+            other="# days"
+            one="# day"
+          />
+        ) : (
+          <Plural
+            id="challenge.daysCountLong"
+            value={totalDaysCount}
+            other="# days challenge"
+            one="# day challenge"
+          />
+        )}
+      </Typography>
+      {/* Display the number of participants who have joined the challenge */}
+      <Typography variant={textVariant} color={textColor}>
+        <PersonOutlineOutlinedIcon
+          sx={{
+            fontSize: textVariant === 'caption' ? 15 : 18,
+            verticalAlign: 'text-top'
+          }}
+        />{' '}
+        <Trans id="challenge.joinedCount">
+          {formatNumber(joinCount ?? 0, locale)} joined
+        </Trans>
+      </Typography>
+    </Stack>
+  );
+}

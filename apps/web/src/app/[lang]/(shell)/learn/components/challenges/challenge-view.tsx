@@ -4,19 +4,22 @@ import { useGetChallengeProgress } from '@/api/challenges/get';
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { ChallengeCoin } from './challenge-coin';
+import { ChallengeProgressBar } from './challenge-progress-bar';
+import { ChallengeSocialProof } from './challenge-social-proof';
+import { challengeUtils } from '../../utils/challenge-utils';
 import { PageTitle } from '@/components/page-title';
 import { RenderHTML } from '@/libs/editor/html';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
+import Paper from '@mui/material/Paper';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
@@ -32,6 +35,8 @@ export function ChallengeView({
   const { data: progress, isLoading } = useGetChallengeProgress(progressId);
   const { data: socialProof } = useGetSocialProof(entity.slugId);
   const { mutateAsync: joinChallenge, isPending } = useJoinChallengeMutation();
+  const { totalDaysCount, totalTasksCount, completedTasksCount } =
+    challengeUtils(entity, progress);
 
   const challengeStartTime = dayjs.tz(entity.startTime);
 
@@ -88,20 +93,28 @@ export function ChallengeView({
           </LoadingButton>
         )}
       </Stack>
-      <Card sx={{ overflow: 'visible' }}>
-        <CardContent>
-          <Stack direction={{ xs: 'column', lg: 'row' }}>
-            <Stack flex="1" direction="column">
-              <Typography fontWeight={500} variant="h6" component="h2">
-                {entity.title}
-              </Typography>
-              <RenderHTML color="text.secondary">
-                {entity.description}
-              </RenderHTML>
-            </Stack>
-          </Stack>
-        </CardContent>
-      </Card>
+      <ChallengeSocialProof
+        totalDaysCount={totalDaysCount}
+        joinCount={socialProof?.joinCount ?? 0}
+      />
+      <RenderHTML>{entity.description}</RenderHTML>
+      {progress && (
+        <Stack whiteSpace="nowrap" spacing={2}>
+          {/* Render a linear progress bar showing the percentage of tasks completed */}
+          <ChallengeProgressBar
+            totalTasksCount={totalTasksCount}
+            completedTasksCount={completedTasksCount}
+            maxWidth={280}
+            showCount
+          />
+          {/* Display the number of coins earned out of the total */}
+          <Paper sx={{ py: '2px', px: '6px', borderRadius: 8 }}>
+            <Typography variant="body2" fontWeight={600}>
+              <ChallengeCoin /> {progress.coinsEarned}
+            </Typography>
+          </Paper>
+        </Stack>
+      )}
     </>
   );
 }

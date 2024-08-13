@@ -8,7 +8,7 @@ export function ChallengeCoin(props: SvgIconProps) {
       component="span"
       sx={{
         backgroundColor: yellow[600],
-        padding: '2px',
+        padding: '3px',
         borderRadius: '50%',
         display: 'inline-flex'
       }}
@@ -18,10 +18,11 @@ export function ChallengeCoin(props: SvgIconProps) {
         {...props}
         sx={[
           {
+            color: 'white',
             borderRadius: 'inherit',
             fontSize: 10,
             verticalAlign: 'text-top',
-            backgroundColor: 'rgba(0,0,0,0.3)'
+            backgroundColor: 'rgba(0,0,0,0.2)'
           },
           ...(Array.isArray(props.sx) ? props.sx : [props.sx])
         ]}

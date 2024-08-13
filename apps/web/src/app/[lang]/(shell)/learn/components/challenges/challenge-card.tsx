@@ -2,16 +2,15 @@
 
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { ChallengeSocialProof } from './challenge-social-proof';
+import { ChallengeProgressBar } from './challenge-progress-bar';
 import { ChallengeCoin } from './challenge-coin';
 import { challengeUtils } from '../../utils/challenge-utils';
 import { useCurrentLocale } from '@/i18n';
 import { formatDuration } from '@/utils/format-duration';
-import { formatNumber } from '@/utils/format-number';
 import { absoluteFill } from '@/utils/styles';
-import { Plural, Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
+import { Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
-import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
@@ -20,7 +19,6 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -32,17 +30,14 @@ export type ChallengeCardProps = {
 };
 
 export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
-  const { i18n } = useLingui();
   const locale = useCurrentLocale();
   const { data: socialProof } = useGetSocialProof(entity.slugId);
   const {
     image,
     href,
     completedTasksCount,
-    progressTasks,
-    progressInPercentage,
-    totalDaysCount,
     totalTasksCount,
+    totalDaysCount,
     isInFuture,
     secondsToStart,
     isComplete,
@@ -96,29 +91,13 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
             </TypographyEllipsis>
             {!progress && (
               // This block renders when there is no progress on the challenge
-              <Stack whiteSpace="nowrap" justifyContent="center" spacing={2}>
-                {/* Display the total number of days for the challenge */}
-                <Typography variant="caption" color="grey.300">
-                  <AccessTimeIcon
-                    sx={{ fontSize: 15, verticalAlign: 'text-top' }}
-                  />{' '}
-                  <Plural
-                    id="challenge.daysCount"
-                    value={totalDaysCount}
-                    other="# days"
-                    one="# day"
-                  />
-                </Typography>
-                {/* Display the number of participants who have joined the challenge */}
-                <Typography variant="caption" color="grey.300">
-                  <PersonOutlineOutlinedIcon
-                    sx={{ fontSize: 15, verticalAlign: 'text-top' }}
-                  />{' '}
-                  <Trans id="challenge.joinedCount">
-                    {formatNumber(socialProof?.joinCount ?? 0, locale)} joined
-                  </Trans>
-                </Typography>
-              </Stack>
+              <ChallengeSocialProof
+                totalDaysCount={totalDaysCount}
+                joinCount={socialProof?.joinCount ?? 0}
+                variant="short"
+                textVariant="caption"
+                textColor="grey.300"
+              />
             )}
 
             {isInFuture && (
@@ -189,46 +168,13 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
 
             {progress && (
               // This block renders the progress bar for the challenge if there is progress
-              <Stack
-                whiteSpace="nowrap"
-                width="100%"
-                alignItems="center"
-                justifyContent="space-between"
-              >
-                {/* Render a linear progress bar showing the percentage of tasks completed */}
-                <LinearProgress
-                  sx={{
-                    width: '100%',
-                    backgroundColor: 'grey.500',
-                    borderRadius: 1,
-                    flex: 1
-                  }}
-                  variant="determinate"
-                  aria-label={i18n.t({
-                    id: 'challenge.progressAriaLabel',
-                    message:
-                      '{completedTasksCount} out of {totalTasksCount} tasks completed',
-                    values: {
-                      totalTasksCount,
-                      completedTasksCount
-                    }
-                  })}
-                  value={progressInPercentage}
-                  color={
-                    completedTasksCount === progressTasks.length
-                      ? 'success'
-                      : 'secondary'
-                  }
-                />
-                {isComplete && (
-                  // Display the number of tasks completed out of the total when the challenge is complete
-                  <Typography variant="caption" color="grey.300">
-                    <Trans id="challenge.tasksCountOnly">
-                      {completedTasksCount}/{totalTasksCount}
-                    </Trans>
-                  </Typography>
-                )}
-              </Stack>
+              <ChallengeProgressBar
+                totalTasksCount={totalTasksCount}
+                completedTasksCount={completedTasksCount}
+                showCount={isComplete}
+                textColor="grey.300"
+                textVariant="caption"
+              />
             )}
           </Stack>
         </AspectRatio>

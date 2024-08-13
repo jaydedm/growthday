@@ -1,5 +1,6 @@
 import { EntityImageType } from '@/__generated__/API';
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
+import { ParentEntityItem } from '@/api/entities/types';
 import { findEntityImages } from '@/utils/find-entity';
 import { getEntityPath } from '@/utils/get-entity-path';
 import dayjs from 'dayjs';
@@ -7,7 +8,7 @@ import compact from 'lodash-es/compact';
 import sumBy from 'lodash-es/sumBy';
 
 export function challengeUtils(
-  entity: ListChallengeItem,
+  entity: ListChallengeItem | ParentEntityItem,
   challengeProgress?: ChallengeProgress
 ) {
   const secondsToStart = dayjs.tz(entity.startTime).diff(dayjs(), 'seconds');
@@ -21,20 +22,16 @@ export function challengeUtils(
   const completedTasksCount =
     sumBy(progressTasks, (task) => (task.completeTime ? 1 : 0)) || 0;
 
-  const progressInPercentage =
-    progressTasks.length > 0
-      ? (completedTasksCount / progressTasks.length) * 100
-      : 0;
-
-  const image =
-    findEntityImages(
-      entity,
-      EntityImageType.PORTRAIT,
-      EntityImageType.TITLE,
-      EntityImageType.LANDSCAPE,
-      EntityImageType.THUMBNAIL,
-      EntityImageType.BACKGROUND
-    )[0] || entity.images[0];
+  const image = Array.isArray(entity.images)
+    ? findEntityImages(
+        entity,
+        EntityImageType.PORTRAIT,
+        EntityImageType.TITLE,
+        EntityImageType.LANDSCAPE,
+        EntityImageType.THUMBNAIL,
+        EntityImageType.BACKGROUND
+      )[0] || entity.images?.[0]
+    : null;
 
   const href = entity
     ? getEntityPath(
@@ -63,7 +60,6 @@ export function challengeUtils(
     progressTasks,
     completedTasksCount,
     totalTasksCount: progressTasks.length,
-    progressInPercentage,
     image,
     href,
     isComplete: Boolean(completeOrEndTime),
