@@ -12,6 +12,8 @@ export const RichTextEditorStyled = styled(RichTextEditor, {
   minHeight: 'inherit',
   maxHeight: 'inherit',
   height: 'inherit',
+  zIndex: 0,
+  position: 'relative',
 
   '& .MuiTiptap-MenuBar-root': {
     borderBottom: 'none',

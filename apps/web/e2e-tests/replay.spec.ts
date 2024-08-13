@@ -34,7 +34,10 @@ test.describe('Replay', () => {
     page
   }) => {
     await page.goto('/learn/replays/mel-robbins-on-confidence');
-    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await page
+      .getByLabel('Breadcrumbs')
+      .getByRole('link', { name: 'Learn', exact: true })
+      .click();
     await page.waitForURL('/learn');
     expect(await page.url()).toContain('/learn');
   });

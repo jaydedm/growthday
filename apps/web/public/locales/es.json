@@ -35,24 +35,25 @@
     "user-not-found-error": "No se encontró el usuario. Comprueba tus credenciales e inténtalo de nuevo."
   },
   "challenge": {
-    "coinsCount": "{coinsEarnedCount}/{0} monedas",
-    "daysCount": "{numberOfDays, plural, other {# días} one {# día}}",
+    "activeEmptyStateSubtitle": "Estamos trabajando en una nueva ronda de desafíos. ¡Vuelve pronto!",
+    "activeEmptyStateTitle": "Sin desafíos activos",
+    "coinsCount": "{0}/{totalDaysCount} monedas",
+    "coinsCountOnly": "{0} monedas",
+    "completeChallenge": "Completa el desafío",
+    "completedEmptyStateSubtitle": "¡Termina un desafío para ver tus logros aquí!",
+    "completedEmptyStateTitle": "No hay desafíos completados",
+    "completedTime": "Completado {0}",
+    "daysCount": "{totalDaysCount, plural, other {# días} one {# día}}",
     "joinChallenge": "Únete al desafío",
     "joinedCount": "{0} se unió",
-    "tasksCount": "{completedTasksCount}/{0} tareas"
-  },
-  "challenges": {
-    "activeEmptyStateSubitle": "¡Explora los desafíos más populares y únete a la acción!",
-    "activeEmptyStateTitle": "Sin desafíos activos",
-    "completedEmptyStateSubitle": "¡Termina un desafío para ver tus logros aquí!",
-    "completedEmptyStateTitle": "No hay desafíos completados",
-    "exploreEmptyStateSubitle": "Estamos trabajando en una nueva ronda de desafíos. ¡Vuelve pronto!",
-    "exploreEmptyStateTitle": "¿Estás listo para enfrentarte a un nuevo desafío?",
+    "locked": "Se desbloquea en {0}",
+    "progressAriaLabel": "{completedTasksCount} de las {totalTasksCount} tareas completadas",
     "subtitle": "Los desafíos son una excelente manera de desarrollar hábitos saludables. ¡Participa en la comunidad y gana recompensas si te mantienes en el buen camino!",
-    "tabActive": "Activo",
+    "tabAllChallenges": "Todos los desafíos",
     "tabCompleted": "Completado",
-    "tabExplore": "Explorar",
-    "title": "Desafíos"
+    "tasksCount": "Tareas de {completedTasksCount}/{totalTasksCount}",
+    "tasksCountOnly": "",
+    "title": "¡Impulse su crecimiento con nuestros desafíos!"
   },
   "checklist-calendar": {
     "aria": {

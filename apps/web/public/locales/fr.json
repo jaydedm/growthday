@@ -35,24 +35,25 @@
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
   "challenge": {
-    "coinsCount": "{coinsEarnedCount}/{0} pièces",
-    "daysCount": "{numberOfDays, plural, other {# jours} one {# jour}}",
+    "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
+    "activeEmptyStateTitle": "Aucun défi actif",
+    "coinsCount": "{0}/{totalDaysCount} pièces",
+    "coinsCountOnly": "{0} pièces",
+    "completeChallenge": "Défi complet",
+    "completedEmptyStateSubtitle": "Terminez un défi pour voir vos réalisations ici!",
+    "completedEmptyStateTitle": "Aucun défi terminé",
+    "completedTime": "Terminé {0}",
+    "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
-    "tasksCount": "{completedTasksCount}/{0} tâches"
-  },
-  "challenges": {
-    "activeEmptyStateSubitle": "Explorez les défis les plus populaires et participez à l'action!",
-    "activeEmptyStateTitle": "Aucun défi actif",
-    "completedEmptyStateSubitle": "Terminez un défi pour voir vos réalisations ici!",
-    "completedEmptyStateTitle": "Aucun défi terminé",
-    "exploreEmptyStateSubitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
-    "exploreEmptyStateTitle": "Prêt à relever un nouveau défi?",
+    "locked": "Déverrouille dans {0}",
+    "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
-    "tabActive": "Actif",
+    "tabAllChallenges": "Tous les défis",
     "tabCompleted": "Terminé",
-    "tabExplore": "Explorez",
-    "title": "Difficultés"
+    "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
+    "tasksCountOnly": "",
+    "title": "Stimulez votre croissance grâce à nos défis!"
   },
   "checklist-calendar": {
     "aria": {

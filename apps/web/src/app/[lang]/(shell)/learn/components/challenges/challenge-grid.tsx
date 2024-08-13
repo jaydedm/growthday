@@ -12,11 +12,12 @@ import Stack from '@mui/material/Stack';
 import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
 import dayjs from 'dayjs';
 import keyBy from 'lodash-es/keyBy';
-import { ReactNode, useMemo } from 'react';
+import { useMemo } from 'react';
 import { ChallengeCard } from './challenge-card';
+import sortBy from 'lodash-es/sortBy';
 
 export type ChallengeGridProps = {
-  variant: 'active' | 'completed' | 'explore';
+  variant: 'active' | 'completed';
   EmptyStateProps: EmptyStateProps;
   GridProps?: Grid2Props;
 };
@@ -31,7 +32,7 @@ export function ChallengeGrid({
   const challengeProgressResult = useListChallengeProgress({
     // Sort the challenge progress data:
     // - If the variant is 'completed', sort in descending order to show the most recently completed challenges first.
-    // - If the variant is 'active' or 'explore', sort in ascending order to show ongoing or upcoming challenges first.
+    // - If the variant is 'active', sort in ascending order to show ongoing or upcoming challenges first.
     sortDirection:
       variant === 'completed'
         ? ModelSortDirection.DESC
@@ -39,7 +40,7 @@ export function ChallengeGrid({
 
     // Filter the challenges based on their end time:
     // - If the variant is 'completed', only fetch challenges that have ended before the current time.
-    // - For 'active' and 'explore', fetch challenges that are still ongoing or will end in the future.
+    // - For 'active', fetch challenges that are still ongoing or will end in the future.
     endTime: variant === 'completed' ? { lt: currentTime } : { ge: currentTime }
   });
 
@@ -94,9 +95,8 @@ export function ChallengeGrid({
       );
     }
 
-    // For 'active' or 'explore' variants:
-    // - 'Active' should include only one active challenge progress at a time.
-    // - 'Explore' should include only challenges that the user has not yet joined, meaning there should be no active progress.
+    // For 'active' variants:
+    // - A user can only have one active challenge progress at a time.
 
     // Create a map of the user's progress using the entityId as the key.
     const challengeProgressMap = keyBy(
@@ -105,21 +105,17 @@ export function ChallengeGrid({
     );
 
     // Combine the challenge data with the user's progress:
-    // - For each challenge, pair it with the corresponding progress entry (if any).
-    const result =
+    // - For each challenge, pair it with the corresponding progress entry (if any) sorted by the `endTime` of the progress.
+    // - Challenges without progress data will be placed at the end of the list.
+    return sortBy(
       challengeResult.data?.map((challenge) => ({
         progress: challengeProgressMap[challenge.slugId],
         challenge
-      })) ?? [];
-
-    // Filter the combined results based on the variant:
-    // - If the variant is 'active', filter the results to include only challenges where the user has an active progress entry.
-    //   This ensures that only the currently active challenge is shown.
-    // - If the variant is 'explore', filter the results to include only challenges where the user has no active progress.
-    //   This ensures that only challenges that the user has not joined yet are shown.
-    return variant === 'active'
-      ? result.filter((item) => item.progress)
-      : result.filter((item) => !item.progress);
+      })) ?? [],
+      // Sorting criteria: endTime of the progress.
+      // Challenges without progress or endTime are assigned a value of Infinity, so they appear last.
+      (item) => item.progress?.endTime || Infinity
+    );
   }, [isLoading, variant, challengeResult.data, challengeProgressResult.data]);
 
   if (!isLoading && !challengeWithProgress?.length) {

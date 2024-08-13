@@ -12,12 +12,12 @@ export default async function ChallengesTabLayout({ children }: LayoutProps) {
       <PageLayout
         PageTitleProps={{
           title: (
-            <Trans id="challenges.title">
+            <Trans id="challenge.title">
               Supercharge your growth with our challenges!
             </Trans>
           ),
           subtitle: (
-            <Trans id="challenges.subtitle">
+            <Trans id="challenge.subtitle">
               Challenges are a great way to build healthy habits. Take part with
               the community and earn rewards when you stay on track!
             </Trans>

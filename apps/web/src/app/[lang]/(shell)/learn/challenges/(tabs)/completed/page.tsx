@@ -14,23 +14,23 @@ export default function CompletedChallengesPage() {
           // @ts-ignore
           href="/learn/challenges/active"
           value="active"
-          label={<Trans id="challenges.tabActive">Active</Trans>}
+          label={<Trans id="challenge.tabAllChallenges">All Challenges</Trans>}
         />
         <StyledTab
           value="completed"
-          label={<Trans id="challenges.tabCompleted">Completed</Trans>}
+          label={<Trans id="challenge.tabCompleted">Completed</Trans>}
         />
       </StyledTabs>
       <ChallengeGrid
         variant="completed"
         EmptyStateProps={{
           title: (
-            <Trans id="challenges.completedEmptyStateTitle">
+            <Trans id="challenge.completedEmptyStateTitle">
               No Completed Challenges
             </Trans>
           ),
           subtitle: (
-            <Trans id="challenges.completedEmptyStateSubitle">
+            <Trans id="challenge.completedEmptyStateSubtitle">
               Finish a challenge to see your accomplishments here!
             </Trans>
           )

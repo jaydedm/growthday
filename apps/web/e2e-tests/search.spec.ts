@@ -113,7 +113,10 @@ test.describe('Search', () => {
         "Welcome to Brendon Burchard's High Performance Habits Builder!Clarity Habit"
       )
     ).toBeVisible();
-    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await page
+      .getByLabel('Breadcrumbs')
+      .getByRole('link', { name: 'Learn', exact: true })
+      .click();
   });
 });
 

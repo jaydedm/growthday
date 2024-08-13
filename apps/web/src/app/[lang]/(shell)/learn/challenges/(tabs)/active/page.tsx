@@ -13,44 +13,25 @@ export default function ActiveChallengesPage() {
       <StyledTabs value="active">
         <StyledTab
           value="active"
-          label={<Trans id="challenges.tabActive">Active</Trans>}
+          label={<Trans id="challenge.tabAllChallenges">All Challenges</Trans>}
         />
         <StyledTab
           // @ts-ignore
           href="/learn/challenges/completed"
           value="completed"
-          label={<Trans id="challenges.tabCompleted">Completed</Trans>}
+          label={<Trans id="challenge.tabCompleted">Completed</Trans>}
         />
       </StyledTabs>
       <ChallengeGrid
         variant="active"
         EmptyStateProps={{
           title: (
-            <Trans id="challenges.activeEmptyStateTitle">
+            <Trans id="challenge.activeEmptyStateTitle">
               No Active Challenges
             </Trans>
           ),
           subtitle: (
-            <Trans id="challenges.activeEmptyStateSubitle">
-              Explore popular challenges and join the action!
-            </Trans>
-          )
-        }}
-      />
-      <Box />
-      <Typography fontWeight="bold" variant="h5" component="h3">
-        <Trans id="challenges.tabExplore">Explore</Trans>
-      </Typography>
-      <ChallengeGrid
-        variant="explore"
-        EmptyStateProps={{
-          title: (
-            <Trans id="challenges.exploreEmptyStateTitle">
-              Ready to take on a new challenge?
-            </Trans>
-          ),
-          subtitle: (
-            <Trans id="challenges.exploreEmptyStateSubitle">
+            <Trans id="challenge.activeEmptyStateSubtitle">
               We&apos;re working on a new round of challenges. Check back soon!
             </Trans>
           )

@@ -10,6 +10,7 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
+import Box from '@mui/material/Box';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -28,12 +29,9 @@ export async function EntityView({ parentEntity, entity }: EntityViewProps) {
       />
       <CardContent>
         <Stack direction={{ xs: 'column', lg: 'row' }}>
-          <Stack flex="1" direction="column">
-            <Typography fontWeight={500} variant="h6" component="h2">
-              {entity.title}
-            </Typography>
+          <Box flex="1">
             <RenderHTML color="text.secondary">{entity.description}</RenderHTML>
-          </Stack>
+          </Box>
           {resources.length > 0 && (
             <Stack
               direction="column"

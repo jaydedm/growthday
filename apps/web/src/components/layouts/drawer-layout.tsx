@@ -2,7 +2,7 @@
 
 import { PageLayout, PageLayoutProps } from '@/components/layouts/page-layout';
 import { useLingui } from '@lingui/react';
-import { DrawerProps, ModalProps, useTheme } from '@mui/material';
+import { DrawerProps, ModalProps, NoSsr, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Stack from '@mui/material/Stack';
@@ -59,6 +59,10 @@ const StyledDrawer = styled(Drawer)({
 });
 
 const StyledMobileDrawer = styled(Drawer)({
+  '&, & > .MuiModal-backdrop, & > .MuiDrawer-paper': {
+    top: headerHeight,
+    height: `calc(100vh - ${headerHeight}px)`
+  },
   '& > .MuiDrawer-paper': {
     boxSizing: 'border-box',
     width: drawerWidth
@@ -192,21 +196,25 @@ export function DrawerLayout({
           <StyledChevronLeftIcon open={open} anchor={anchor} />
         </StyledIconButton>
       </Box>
-      <StyledMobileDrawer
-        {...DrawerProps}
-        variant="temporary"
-        anchor={anchor}
-        open={open}
-        ModalProps={{
-          keepMounted: true
-        }}
-        sx={{
-          display: { xs: 'block', [breakpoint]: 'none' }
-        }}
-        onClose={handleClose}
-      >
-        {drawerContent}
-      </StyledMobileDrawer>
+      <NoSsr>
+        {!isAboveBreakpoint && (
+          <StyledMobileDrawer
+            {...DrawerProps}
+            variant="temporary"
+            anchor={anchor}
+            open={open}
+            ModalProps={{
+              keepMounted: true
+            }}
+            sx={{
+              display: { xs: 'block', [breakpoint]: 'none' }
+            }}
+            onClose={handleClose}
+          >
+            {drawerContent}
+          </StyledMobileDrawer>
+        )}
+      </NoSsr>
       <StyledDrawer
         {...DrawerProps}
         variant="persistent"

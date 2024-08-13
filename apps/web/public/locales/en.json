@@ -35,23 +35,24 @@
     "user-not-found-error": "User not found. Please check your credentials and try again."
   },
   "challenge": {
-    "coinsCount": "{coinsEarnedCount}/{0} coins",
-    "daysCount": "{numberOfDays, plural, other {# days} one {# day}}",
+    "activeEmptyStateSubtitle": "We're working on a new round of challenges. Check back soon!",
+    "activeEmptyStateTitle": "No Active Challenges",
+    "coinsCount": "{0}/{totalDaysCount} coins",
+    "coinsCountOnly": "{0} coins",
+    "completeChallenge": "Complete Challenge",
+    "completedEmptyStateSubtitle": "Finish a challenge to see your accomplishments here!",
+    "completedEmptyStateTitle": "No Completed Challenges",
+    "completedTime": "Completed {0}",
+    "daysCount": "{totalDaysCount, plural, other {# days} one {# day}}",
     "joinChallenge": "Join Challenge",
     "joinedCount": "{0} joined",
-    "tasksCount": "{completedTasksCount}/{0} tasks"
-  },
-  "challenges": {
-    "activeEmptyStateSubitle": "Explore popular challenges and join the action!",
-    "activeEmptyStateTitle": "No Active Challenges",
-    "completedEmptyStateSubitle": "Finish a challenge to see your accomplishments here!",
-    "completedEmptyStateTitle": "No Completed Challenges",
-    "exploreEmptyStateSubitle": "We're working on a new round of challenges. Check back soon!",
-    "exploreEmptyStateTitle": "Ready to take on a new challenge?",
+    "locked": "Unlocks in {0}",
+    "progressAriaLabel": "{completedTasksCount} out of {totalTasksCount} tasks completed",
     "subtitle": "Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!",
-    "tabActive": "Active",
+    "tabAllChallenges": "All Challenges",
     "tabCompleted": "Completed",
-    "tabExplore": "Explore",
+    "tasksCount": "{completedTasksCount}/{totalTasksCount} tasks",
+    "tasksCountOnly": "{completedTasksCount}/{totalTasksCount}",
     "title": "Supercharge your growth with our challenges!"
   },
   "checklist-calendar": {

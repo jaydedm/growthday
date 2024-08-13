@@ -43,7 +43,7 @@ export function PageBreadcrumbs({
           ...(Array.isArray(sx) ? sx : [sx])
         ]}
       >
-        {breadcrumbs.map(({ label, href }, index, array) => (
+        {breadcrumbs.map(({ label, href }) => (
           <Link color="inherit" variant="body2" href={href} key={href}>
             {label}
           </Link>

@@ -65,10 +65,7 @@ jobs:
           aws-region: us-east-1
       - name: Install backend dependencies
         working-directory: apps/nimbus
-        run: |
-          mv package.json package.json.bkp
-          npm install --no-save @aws-amplify/backend
-          mv package.json.bkp package.json
+        run: npm ci
       - name: Install dependencies
         run: npm ci
       - name: Build app

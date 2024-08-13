@@ -75,7 +75,7 @@ export function ChallengeView({
 
   return (
     <>
-      <Stack justifyContent="space-between" alignItems="center">
+      <Stack justifyContent="space-between" alignItems="flex-start">
         <PageTitle title={entity.title} />
         {!isLoading && !progress && (
           <LoadingButton
