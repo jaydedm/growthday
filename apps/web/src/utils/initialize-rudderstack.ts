@@ -12,8 +12,8 @@ declare global {
 }
 
 const {
-  RUDDERSTACK_WRITE_KEY = '2bNHUInCScFN8PGAkfhYEWge947',
-  RUDDERSTACK_DATA_PLANE_URL = 'https://growthdayfgltw.dataplane.rudderstack.com'
+  RUDDERSTACK_WRITE_KEY = '2dsVLf22orxm3JAWLCjjJxVbxjq',
+  RUDDERSTACK_DATA_PLANE_URL = 'https://growthdayypnkm.dataplane.rudderstack.com'
 } = process.env;
 
 export async function initializeRudderStack() {
