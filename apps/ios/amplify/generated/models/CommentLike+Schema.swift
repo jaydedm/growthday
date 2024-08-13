@@ -19,8 +19,6 @@ extension CommentLike {
     let commentLike = CommentLike.keys
     
     model.authRules = [
-      rule(allow: .public, provider: .iam, operations: [.read]),
-      rule(allow: .public, provider: .apiKey, operations: [.read]),
       rule(allow: .private, operations: [.read]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
       rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])

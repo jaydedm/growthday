@@ -20,8 +20,8 @@ extension EntityShareContent {
     model.syncPluralName = "EntityShareContents"
     
     model.fields(
-      .field(entityShareContent.title, is: .required, ofType: .string),
-      .field(entityShareContent.description, is: .required, ofType: .string),
+      .field(entityShareContent.title, is: .optional, ofType: .string),
+      .field(entityShareContent.description, is: .optional, ofType: .string),
       .field(entityShareContent.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self))
     )
     }

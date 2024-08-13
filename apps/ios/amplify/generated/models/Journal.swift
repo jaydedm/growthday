@@ -10,6 +10,7 @@ public struct Journal: Model {
   public var journalType: JournalType
   public var customPrompts: [String?]?
   public var responses: [String?]?
+  public var parentId: String?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -19,7 +20,8 @@ public struct Journal: Model {
       datetime: Temporal.DateTime,
       journalType: JournalType,
       customPrompts: [String?]? = nil,
-      responses: [String?]? = nil) {
+      responses: [String?]? = nil,
+      parentId: String? = nil) {
     self.init(id: id,
       owner: owner,
       images: images,
@@ -27,6 +29,7 @@ public struct Journal: Model {
       journalType: journalType,
       customPrompts: customPrompts,
       responses: responses,
+      parentId: parentId,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -37,6 +40,7 @@ public struct Journal: Model {
       journalType: JournalType,
       customPrompts: [String?]? = nil,
       responses: [String?]? = nil,
+      parentId: String? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
@@ -46,6 +50,7 @@ public struct Journal: Model {
       self.journalType = journalType
       self.customPrompts = customPrompts
       self.responses = responses
+      self.parentId = parentId
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }

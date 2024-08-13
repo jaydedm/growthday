@@ -8,6 +8,7 @@ extension SocialProof {
     case parentId
     case version
     case likesCount
+    case joinCount
     case commentsCount
     case sharesCount
     case entityLikes
@@ -41,6 +42,7 @@ extension SocialProof {
       .field(socialProof.parentId, is: .required, ofType: .string),
       .field(socialProof.version, is: .optional, ofType: .int),
       .field(socialProof.likesCount, is: .optional, ofType: .int),
+      .field(socialProof.joinCount, is: .optional, ofType: .int),
       .field(socialProof.commentsCount, is: .optional, ofType: .int),
       .field(socialProof.sharesCount, is: .optional, ofType: .int),
       .hasMany(socialProof.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.socialProof]),
@@ -73,6 +75,9 @@ extension ModelPath where ModelType == SocialProof {
     }
   public var likesCount: FieldPath<Int>   {
       int("likesCount") 
+    }
+  public var joinCount: FieldPath<Int>   {
+      int("joinCount") 
     }
   public var commentsCount: FieldPath<Int>   {
       int("commentsCount") 

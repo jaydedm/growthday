@@ -6,6 +6,7 @@ public struct Asset: Model {
   public let id: String
   public var locator: String
   public var title: String?
+  public var description: String?
   public var assetType: AssetType
   internal var _entity: LazyReference<Entity>
   public var entity: Entity?   {
@@ -19,11 +20,13 @@ public struct Asset: Model {
   public init(id: String = UUID().uuidString,
       locator: String,
       title: String? = nil,
+      description: String? = nil,
       assetType: AssetType,
       entity: Entity? = nil) {
     self.init(id: id,
       locator: locator,
       title: title,
+      description: description,
       assetType: assetType,
       entity: entity,
       createdAt: nil,
@@ -32,6 +35,7 @@ public struct Asset: Model {
   internal init(id: String = UUID().uuidString,
       locator: String,
       title: String? = nil,
+      description: String? = nil,
       assetType: AssetType,
       entity: Entity? = nil,
       createdAt: Temporal.DateTime? = nil,
@@ -39,6 +43,7 @@ public struct Asset: Model {
       self.id = id
       self.locator = locator
       self.title = title
+      self.description = description
       self.assetType = assetType
       self._entity = LazyReference(entity)
       self.createdAt = createdAt
@@ -52,6 +57,7 @@ public struct Asset: Model {
       id = try values.decode(String.self, forKey: .id)
       locator = try values.decode(String.self, forKey: .locator)
       title = try? values.decode(String?.self, forKey: .title)
+      description = try? values.decode(String?.self, forKey: .description)
       assetType = try values.decode(AssetType.self, forKey: .assetType)
       _entity = try values.decodeIfPresent(LazyReference<Entity>.self, forKey: .entity) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
@@ -62,6 +68,7 @@ public struct Asset: Model {
       try container.encode(id, forKey: .id)
       try container.encode(locator, forKey: .locator)
       try container.encode(title, forKey: .title)
+      try container.encode(description, forKey: .description)
       try container.encode(assetType, forKey: .assetType)
       try container.encode(_entity, forKey: .entity)
       try container.encode(createdAt, forKey: .createdAt)

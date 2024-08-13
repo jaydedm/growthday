@@ -10,10 +10,7 @@ struct NoteCard: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM d, YYYY"
         
-        if let createdAt = note.createdAt?.foundationDate {
-            return formatter.string(from: createdAt)
-        }
-        return ""
+        return formatter.string(from: note.createdAt.foundationDate)
     }
     
     var body: some View {

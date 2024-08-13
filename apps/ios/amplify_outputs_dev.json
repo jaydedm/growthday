@@ -4,6 +4,7 @@
     "aws_region": "us-east-1",
     "user_pool_client_id": "osob5g6v4vl8d2tgh3kvnph3a",
     "identity_pool_id": "us-east-1:5db0c590-4007-4afd-ae49-5fc1aa4de855",
+    "mfa_methods": [],
     "standard_required_attributes": [
       "email"
     ],
@@ -13,6 +14,7 @@
     "user_verification_types": [
       "email"
     ],
+    "mfa_configuration": "OFF",
     "password_policy": {
       "min_length": 8,
       "require_numbers": true,
@@ -30,12 +32,15 @@
         "https://main.d1okir3iopxxtu.amplifyapp.com/api/auth/callback/google",
         "https://main.d1okir3iopxxtu.amplifyapp.com/api/auth/callback/facebook",
         "http://localhost:3000/api/auth/callback/google",
-        "http://localhost:3000/api/auth/callback/facebook"
+        "http://localhost:3000/api/auth/callback/facebook",
+        "https://web.elrond-dev.gday-stack.com/api/auth/callback/google",
+        "https://web.elrond-dev.gday-stack.com/api/auth/callback/facebook"
       ],
       "redirect_sign_out_uri": [
         "growthday-elrond://sign-out",
         "https://main.d1okir3iopxxtu.amplifyapp.com/sign-out",
-        "http://localhost:3000/sign-out"
+        "http://localhost:3000/sign-out",
+        "https://web.elrond-dev.gday-stack.com/sign-out"
       ],
       "response_type": "code",
       "scopes": [
@@ -80,6 +85,13 @@
             },
             "title": {
               "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
               "isArray": false,
               "type": "String",
               "isRequired": false,
@@ -181,6 +193,129 @@
                     "groups": [
                       "content"
                     ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
+        "ChallengeProgress": {
+          "name": "ChallengeProgress",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "endTime": {
+              "name": "endTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "completeTime": {
+              "name": "completeTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "coinsEarned": {
+              "name": "coinsEarned",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "children": {
+              "name": "children",
+              "isArray": true,
+              "type": {
+                "nonModel": "ChallengeDayProgress"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "ChallengeProgresses",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "challengeProgressesByOwnerAndEndTime",
+                "queryField": "listChallengeProgressByOwnerAndEndTime",
+                "fields": [
+                  "owner",
+                  "endTime"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
                     "operations": [
                       "create",
                       "update",
@@ -366,20 +501,6 @@
               "properties": {
                 "rules": [
                   {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
                     "allow": "private",
                     "operations": [
                       "read"
@@ -464,7 +585,37 @@
             "validUntil": {
               "name": "validUntil",
               "isArray": false,
-              "type": "AWSDate",
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": {
+                "enum": "EntityLiveState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "duration": {
+              "name": "duration",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "redirectId": {
+              "name": "redirectId",
+              "isArray": false,
+              "type": "ID",
               "isRequired": false,
               "attributes": []
             },
@@ -1090,6 +1241,13 @@
               "attributes": [],
               "isArrayNullable": true
             },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
             "createdAt": {
               "name": "createdAt",
               "isArray": false,
@@ -1117,10 +1275,32 @@
             {
               "type": "key",
               "properties": {
-                "name": "journalsByOwnerAndDatetime",
-                "queryField": "listJournalByOwnerAndDatetime",
+                "name": "byOwner",
+                "queryField": "listJournalByOwner",
                 "fields": [
                   "owner",
+                  "datetime"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "byType",
+                "queryField": "listJournalByType",
+                "fields": [
+                  "journalType",
+                  "datetime"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "byParentId",
+                "queryField": "listJournalByParentId",
+                "fields": [
+                  "parentId",
                   "datetime"
                 ]
               }
@@ -1506,20 +1686,19 @@
               "isRequired": true,
               "attributes": []
             },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
             "owner": {
               "name": "owner",
               "isArray": false,
               "type": "String",
               "isRequired": false,
               "attributes": []
-            },
-            "createdAt": {
-              "name": "createdAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
             },
             "updatedAt": {
               "name": "updatedAt",
@@ -1540,11 +1719,22 @@
             {
               "type": "key",
               "properties": {
-                "name": "notesByEntityIdAndEntityPosition",
-                "queryField": "listNoteByEntityIdAndEntityPosition",
+                "name": "byEntityId",
+                "queryField": "listNotesByEntityId",
                 "fields": [
                   "entityId",
-                  "entityPosition"
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "byOwner",
+                "queryField": "listNotesByOwner",
+                "fields": [
+                  "owner",
+                  "createdAt"
                 ]
               }
             },
@@ -2027,20 +2217,6 @@
                     ]
                   },
                   {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
                     "groupClaim": "cognito:groups",
                     "provider": "userPools",
                     "allow": "groups",
@@ -2179,20 +2355,6 @@
               "type": "auth",
               "properties": {
                 "rules": [
-                  {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
                   {
                     "allow": "private",
                     "operations": [
@@ -2388,20 +2550,6 @@
               "properties": {
                 "rules": [
                   {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
                     "allow": "private",
                     "operations": [
                       "read"
@@ -2462,6 +2610,13 @@
             },
             "likesCount": {
               "name": "likesCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "joinCount": {
+              "name": "joinCount",
               "isArray": false,
               "type": "Int",
               "isRequired": false,
@@ -2685,10 +2840,20 @@
             {
               "type": "key",
               "properties": {
-                "name": "growthCoinTransactionsBySourceAndSourceEventAndCreatedAt",
-                "queryField": "listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt",
+                "name": "growthCoinTransactionsBySourceAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionBySourceAndCreatedAt",
                 "fields": [
                   "source",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "growthCoinTransactionsBySourceEventAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionBySourceEventAndCreatedAt",
+                "fields": [
                   "sourceEvent",
                   "createdAt"
                 ]
@@ -2730,12 +2895,300 @@
             "primaryKeyFieldName": "id",
             "sortKeyFieldNames": []
           }
+        },
+        "EntityViews": {
+          "name": "EntityViews",
+          "fields": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "version": {
+              "name": "version",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "viewerCount": {
+              "name": "viewerCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "sessions": {
+              "name": "sessions",
+              "isArray": true,
+              "type": {
+                "model": "ViewSession"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "entityId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "EntityViews",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "entityId"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "create",
+                      "read",
+                      "update"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "entityId",
+            "sortKeyFieldNames": []
+          }
+        },
+        "ViewSession": {
+          "name": "ViewSession",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfileId": {
+              "name": "userProfileId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "joinTime": {
+              "name": "joinTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "lastHeartbeat": {
+              "name": "lastHeartbeat",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "leaveTime": {
+              "name": "leaveTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityView": {
+              "name": "entityView",
+              "isArray": false,
+              "type": {
+                "model": "EntityViews"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "entityId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "ViewSessions",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "viewSessionsByEntityIdAndUserProfileId",
+                "queryField": "listViewSessionByEntityIdAndUserProfileId",
+                "fields": [
+                  "entityId",
+                  "userProfileId"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "viewSessionsByUserProfileId",
+                "queryField": "listViewSessionByUserProfileId",
+                "fields": [
+                  "userProfileId"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
         }
       },
       "enums": {
         "AssetType": {
           "name": "AssetType",
           "values": [
+            "IMAGE_URL",
             "AUDIO_URL",
             "PDF_URL",
             "VIDEO_URL",
@@ -2767,7 +3220,13 @@
             "FEATURED_VIDEO",
             "COURSE_LESSON",
             "COURSE_CHAPTER",
-            "COURSE"
+            "COURSE",
+            "EVENT",
+            "CHALLENGE",
+            "CHALLENGE_DAY",
+            "CHALLENGE_TASK_ITEM",
+            "CHALLENGE_TASK_JOURNAL",
+            "CHALLENGE_TASK_SHARE"
           ]
         },
         "EntityImageType": {
@@ -2778,7 +3237,19 @@
             "LANDSCAPE",
             "PORTRAIT",
             "THUMBNAIL",
-            "TITLE"
+            "TITLE",
+            "ENDED_BANNER",
+            "REPLAY_BANNER"
+          ]
+        },
+        "EntityLiveState": {
+          "name": "EntityLiveState",
+          "values": [
+            "UPCOMING",
+            "LIVE",
+            "ENDED",
+            "ON_DEMAND",
+            "REDIRECT"
           ]
         },
         "JournalType": {
@@ -2816,14 +3287,19 @@
         "GrowthCoinTransactionSource": {
           "name": "GrowthCoinTransactionSource",
           "values": [
-            "LIFESCORE"
+            "LIFESCORE",
+            "JOURNAL",
+            "FEEDBACK"
           ]
         },
         "GrowthCoinTransactionSourceEvent": {
           "name": "GrowthCoinTransactionSourceEvent",
           "values": [
             "DAILY_LIFESCORE_ASSESSMENT_COMPLETED",
-            "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED"
+            "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED",
+            "JOURNAL_CREATED",
+            "ISSUE_REPORTED",
+            "FEEDBACK_REPORTED"
           ]
         },
         "CommentParentType": {
@@ -2841,9 +3317,139 @@
             "COMMENT",
             "REPLY"
           ]
+        },
+        "GetRecommendationsRecommenderType": {
+          "name": "GetRecommendationsRecommenderType",
+          "values": [
+            "TOP_PICKS"
+          ]
+        },
+        "CdnAssetUploadResponseUploadUrlRequestMethod": {
+          "name": "CdnAssetUploadResponseUploadUrlRequestMethod",
+          "values": [
+            "PUT"
+          ]
         }
       },
       "nonModels": {
+        "CdnAssetUploadResponse": {
+          "name": "CdnAssetUploadResponse",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "cdnUrl": {
+              "name": "cdnUrl",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "uploadUrl": {
+              "name": "uploadUrl",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "uploadUrlExpiration": {
+              "name": "uploadUrlExpiration",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "uploadUrlRequestMethod": {
+              "name": "uploadUrlRequestMethod",
+              "isArray": false,
+              "type": {
+                "enum": "CdnAssetUploadResponseUploadUrlRequestMethod"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "ChallengeTaskProgress": {
+          "name": "ChallengeTaskProgress",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "completeTime": {
+              "name": "completeTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "ChallengeDayProgress": {
+          "name": "ChallengeDayProgress",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "completeTime": {
+              "name": "completeTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "coinsEarned": {
+              "name": "coinsEarned",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "children": {
+              "name": "children",
+              "isArray": true,
+              "type": {
+                "nonModel": "ChallengeTaskProgress"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            }
+          }
+        },
         "EntityImage": {
           "name": "EntityImage",
           "fields": {
@@ -2886,14 +3492,14 @@
               "name": "title",
               "isArray": false,
               "type": "String",
-              "isRequired": true,
+              "isRequired": false,
               "attributes": []
             },
             "description": {
               "name": "description",
               "isArray": false,
               "type": "String",
-              "isRequired": true,
+              "isRequired": false,
               "attributes": []
             },
             "images": {
@@ -3269,6 +3875,596 @@
             }
           }
         },
+        "recommendedItem": {
+          "name": "recommendedItem",
+          "fields": {
+            "itemId": {
+              "name": "itemId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "recommendedResult": {
+          "name": "recommendedResult",
+          "fields": {
+            "itemList": {
+              "name": "itemList",
+              "isArray": true,
+              "type": {
+                "nonModel": "recommendedItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            }
+          }
+        },
+        "ReferralProfile": {
+          "name": "ReferralProfile",
+          "fields": {
+            "referralCode": {
+              "name": "referralCode",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "paypalEmail": {
+              "name": "paypalEmail",
+              "isArray": false,
+              "type": "AWSEmail",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "ReferralTransactionDetail": {
+          "name": "ReferralTransactionDetail",
+          "fields": {
+            "customerCount": {
+              "name": "customerCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "earnings": {
+              "name": "earnings",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "leadsCount": {
+              "name": "leadsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "transactionMonth": {
+              "name": "transactionMonth",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "visitorCount": {
+              "name": "visitorCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "ReferralEarningsSummary": {
+          "name": "ReferralEarningsSummary",
+          "fields": {
+            "currentMonthEarnings": {
+              "name": "currentMonthEarnings",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalCustomerCount": {
+              "name": "totalCustomerCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "transactions": {
+              "name": "transactions",
+              "isArray": true,
+              "type": {
+                "nonModel": "ReferralTransactionDetail"
+              },
+              "isRequired": true,
+              "attributes": [],
+              "isArrayNullable": false
+            },
+            "totalLeadsCount": {
+              "name": "totalLeadsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "nextPayDay": {
+              "name": "nextPayDay",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalEarningsPaid": {
+              "name": "totalEarningsPaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalVisitorCount": {
+              "name": "totalVisitorCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "Address": {
+          "name": "Address",
+          "fields": {
+            "line1": {
+              "name": "line1",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "line2": {
+              "name": "line2",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "city": {
+              "name": "city",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "state": {
+              "name": "state",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "zip": {
+              "name": "zip",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "country": {
+              "name": "country",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "PaymentMethod": {
+          "name": "PaymentMethod",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "brand": {
+              "name": "brand",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "last4": {
+              "name": "last4",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "expMonth": {
+              "name": "expMonth",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "expYear": {
+              "name": "expYear",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "name": {
+              "name": "name",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "address": {
+              "name": "address",
+              "isArray": false,
+              "type": {
+                "nonModel": "Address"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "CancelSubscriptionResult": {
+          "name": "CancelSubscriptionResult",
+          "fields": {
+            "success": {
+              "name": "success",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "message": {
+              "name": "message",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "PurchaseResult": {
+          "name": "PurchaseResult",
+          "fields": {
+            "success": {
+              "name": "success",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "message": {
+              "name": "message",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "requiresAction": {
+              "name": "requiresAction",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "paymentIntents": {
+              "name": "paymentIntents",
+              "isArray": true,
+              "type": {
+                "nonModel": "StripeIntentResponse"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            }
+          }
+        },
+        "StripeIntentResponse": {
+          "name": "StripeIntentResponse",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "clientSecret": {
+              "name": "clientSecret",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "invoiceId": {
+              "name": "invoiceId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "offerId": {
+              "name": "offerId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "RevenueCatSubscriber": {
+          "name": "RevenueCatSubscriber",
+          "fields": {
+            "entitlements": {
+              "name": "entitlements",
+              "isArray": false,
+              "type": "AWSJSON",
+              "isRequired": false,
+              "attributes": []
+            },
+            "firstSeen": {
+              "name": "firstSeen",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "managementUrl": {
+              "name": "managementUrl",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "nonSubscriptions": {
+              "name": "nonSubscriptions",
+              "isArray": false,
+              "type": "AWSJSON",
+              "isRequired": false,
+              "attributes": []
+            },
+            "originalAppUserId": {
+              "name": "originalAppUserId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "originalApplicationVersion": {
+              "name": "originalApplicationVersion",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "originalPurchaseDate": {
+              "name": "originalPurchaseDate",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "otherPurchases": {
+              "name": "otherPurchases",
+              "isArray": false,
+              "type": "AWSJSON",
+              "isRequired": false,
+              "attributes": []
+            },
+            "subscriptions": {
+              "name": "subscriptions",
+              "isArray": false,
+              "type": "AWSJSON",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "RevenueCatEntitlementResponse": {
+          "name": "RevenueCatEntitlementResponse",
+          "fields": {
+            "requestDate": {
+              "name": "requestDate",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "subscriber": {
+              "name": "subscriber",
+              "isArray": false,
+              "type": {
+                "nonModel": "RevenueCatSubscriber"
+              },
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "StripeTransactionLineItem": {
+          "name": "StripeTransactionLineItem",
+          "fields": {
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "periodStart": {
+              "name": "periodStart",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "periodEnd": {
+              "name": "periodEnd",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "priceId": {
+              "name": "priceId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "amount": {
+              "name": "amount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "tax": {
+              "name": "tax",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "quantity": {
+              "name": "quantity",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "StripeTransaction": {
+          "name": "StripeTransaction",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "amount": {
+              "name": "amount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "tax": {
+              "name": "tax",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "currency": {
+              "name": "currency",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "status": {
+              "name": "status",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "lineItems": {
+              "name": "lineItems",
+              "isArray": true,
+              "type": {
+                "nonModel": "StripeTransactionLineItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": false
+            }
+          }
+        },
+        "RenewOfferResponse": {
+          "name": "RenewOfferResponse",
+          "fields": {
+            "success": {
+              "name": "success",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "message": {
+              "name": "message",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "requiresAction": {
+              "name": "requiresAction",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "paymentIntent": {
+              "name": "paymentIntent",
+              "isArray": false,
+              "type": {
+                "nonModel": "RenewOfferResponsePaymentIntent"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
         "SearchHitEntity_source": {
           "name": "SearchHitEntity_source",
           "fields": {
@@ -3324,6 +4520,29 @@
               "isRequired": false,
               "attributes": []
             },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": {
+                "enum": "EntityLiveState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "duration": {
+              "name": "duration",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
             "title": {
               "name": "title",
               "isArray": false,
@@ -3363,6 +4582,46 @@
               "name": "validUntil",
               "isArray": false,
               "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "redirectId": {
+              "name": "redirectId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "RenewOfferResponsePaymentIntent": {
+          "name": "RenewOfferResponsePaymentIntent",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "clientSecret": {
+              "name": "clientSecret",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "subscriptionId": {
+              "name": "subscriptionId",
+              "isArray": false,
+              "type": "String",
               "isRequired": false,
               "attributes": []
             }
@@ -3427,13 +4686,6 @@
             },
             "journalType": {
               "name": "journalType",
-              "isArray": true,
-              "type": "String",
-              "isRequired": false,
-              "isArrayNullable": true
-            },
-            "fields": {
-              "name": "fields",
               "isArray": true,
               "type": "String",
               "isRequired": false,
@@ -3545,9 +4797,96 @@
               "isRequired": true
             }
           }
+        },
+        "getRecommendations": {
+          "name": "getRecommendations",
+          "isArray": false,
+          "type": {
+            "nonModel": "recommendedResult"
+          },
+          "isRequired": true,
+          "arguments": {
+            "recommenderType": {
+              "name": "recommenderType",
+              "isArray": false,
+              "type": {
+                "enum": "GetRecommendationsRecommenderType"
+              },
+              "isRequired": false
+            },
+            "numResults": {
+              "name": "numResults",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            }
+          }
+        },
+        "getReferralProfile": {
+          "name": "getReferralProfile",
+          "isArray": false,
+          "type": {
+            "nonModel": "ReferralProfile"
+          },
+          "isRequired": false
+        },
+        "getReferralEarningsSummary": {
+          "name": "getReferralEarningsSummary",
+          "isArray": false,
+          "type": {
+            "nonModel": "ReferralEarningsSummary"
+          },
+          "isRequired": false
+        },
+        "getPaymentMethod": {
+          "name": "getPaymentMethod",
+          "isArray": false,
+          "type": {
+            "nonModel": "PaymentMethod"
+          },
+          "isRequired": false
+        },
+        "getEntitlements": {
+          "name": "getEntitlements",
+          "isArray": false,
+          "type": {
+            "nonModel": "RevenueCatEntitlementResponse"
+          },
+          "isRequired": false
+        },
+        "getStripeTransactions": {
+          "name": "getStripeTransactions",
+          "isArray": true,
+          "type": {
+            "nonModel": "StripeTransaction"
+          },
+          "isRequired": false,
+          "isArrayNullable": true
         }
       },
       "mutations": {
+        "createCdnImage": {
+          "name": "createCdnImage",
+          "isArray": false,
+          "type": {
+            "nonModel": "CdnAssetUploadResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "filename": {
+              "name": "filename",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
         "updateCognitoUser": {
           "name": "updateCognitoUser",
           "isArray": false,
@@ -3571,6 +4910,185 @@
               "isArray": false,
               "type": "String",
               "isRequired": true
+            }
+          }
+        },
+        "updateReferralProfile": {
+          "name": "updateReferralProfile",
+          "isArray": false,
+          "type": {
+            "nonModel": "ReferralProfile"
+          },
+          "isRequired": false,
+          "arguments": {
+            "paypalEmail": {
+              "name": "paypalEmail",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "referralCode": {
+              "name": "referralCode",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "joinReferralProgram": {
+          "name": "joinReferralProgram",
+          "isArray": false,
+          "type": {
+            "nonModel": "ReferralProfile"
+          },
+          "isRequired": false,
+          "arguments": {
+            "paypalEmail": {
+              "name": "paypalEmail",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "addPaymentMethod": {
+          "name": "addPaymentMethod",
+          "isArray": false,
+          "type": {
+            "nonModel": "PaymentMethod"
+          },
+          "isRequired": false,
+          "arguments": {
+            "paymentMethodId": {
+              "name": "paymentMethodId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "updatePaymentMethod": {
+          "name": "updatePaymentMethod",
+          "isArray": false,
+          "type": {
+            "nonModel": "PaymentMethod"
+          },
+          "isRequired": false,
+          "arguments": {
+            "paymentMethodId": {
+              "name": "paymentMethodId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "cancelSubscription": {
+          "name": "cancelSubscription",
+          "isArray": false,
+          "type": {
+            "nonModel": "CancelSubscriptionResult"
+          },
+          "isRequired": false,
+          "arguments": {
+            "subscriptionId": {
+              "name": "subscriptionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "purchaseOffer": {
+          "name": "purchaseOffer",
+          "isArray": false,
+          "type": {
+            "nonModel": "PurchaseResult"
+          },
+          "isRequired": false,
+          "arguments": {
+            "offerIds": {
+              "name": "offerIds",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": false
+            },
+            "offerTypes": {
+              "name": "offerTypes",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": false
+            },
+            "stripeIntentIds": {
+              "name": "stripeIntentIds",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "stripeIntentTypes": {
+              "name": "stripeIntentTypes",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "stripeIntentClientSecrets": {
+              "name": "stripeIntentClientSecrets",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "stripeIntentInvoiceIds": {
+              "name": "stripeIntentInvoiceIds",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "stripeIntentOfferIds": {
+              "name": "stripeIntentOfferIds",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            }
+          }
+        },
+        "renewOffer": {
+          "name": "renewOffer",
+          "isArray": false,
+          "type": {
+            "nonModel": "RenewOfferResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "offerId": {
+              "name": "offerId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "stripeIntentId": {
+              "name": "stripeIntentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "stripeIntentType": {
+              "name": "stripeIntentType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "stripeSubscriptionId": {
+              "name": "stripeSubscriptionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
             }
           }
         }

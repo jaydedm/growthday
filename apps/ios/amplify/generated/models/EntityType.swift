@@ -9,4 +9,10 @@ public enum EntityType: String, EnumPersistable {
   case courseLesson = "COURSE_LESSON"
   case courseChapter = "COURSE_CHAPTER"
   case course = "COURSE"
+  case event = "EVENT"
+  case challenge = "CHALLENGE"
+  case challengeDay = "CHALLENGE_DAY"
+  case challengeTaskItem = "CHALLENGE_TASK_ITEM"
+  case challengeTaskJournal = "CHALLENGE_TASK_JOURNAL"
+  case challengeTaskShare = "CHALLENGE_TASK_SHARE"
 }

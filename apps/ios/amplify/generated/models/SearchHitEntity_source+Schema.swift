@@ -12,12 +12,16 @@ extension SearchHitEntity_source {
     case entityType
     case rootSlugId
     case description
+    case liveState
+    case startTime
+    case duration
     case title
     case parentId
     case order
     case updatedAt
     case publishAt
     case validUntil
+    case redirectId
   }
   
   public static let keys = CodingKeys.self
@@ -37,12 +41,16 @@ extension SearchHitEntity_source {
       .field(searchHitEntity_source.entityType, is: .optional, ofType: .string),
       .field(searchHitEntity_source.rootSlugId, is: .optional, ofType: .string),
       .field(searchHitEntity_source.description, is: .optional, ofType: .string),
+      .field(searchHitEntity_source.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
+      .field(searchHitEntity_source.startTime, is: .optional, ofType: .dateTime),
+      .field(searchHitEntity_source.duration, is: .optional, ofType: .int),
       .field(searchHitEntity_source.title, is: .optional, ofType: .string),
       .field(searchHitEntity_source.parentId, is: .optional, ofType: .string),
       .field(searchHitEntity_source.order, is: .optional, ofType: .int),
       .field(searchHitEntity_source.updatedAt, is: .optional, ofType: .dateTime),
       .field(searchHitEntity_source.publishAt, is: .optional, ofType: .date),
-      .field(searchHitEntity_source.validUntil, is: .optional, ofType: .dateTime)
+      .field(searchHitEntity_source.validUntil, is: .optional, ofType: .dateTime),
+      .field(searchHitEntity_source.redirectId, is: .optional, ofType: .string)
     )
     }
 }

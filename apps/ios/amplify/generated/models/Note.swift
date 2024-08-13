@@ -9,8 +9,8 @@ public struct Note: Model {
   public var entityPosition: Int?
   public var entityType: EntityType
   public var entityId: String
+  public var createdAt: Temporal.DateTime
   public var owner: String?
-  public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
@@ -19,6 +19,7 @@ public struct Note: Model {
       entityPosition: Int? = nil,
       entityType: EntityType,
       entityId: String,
+      createdAt: Temporal.DateTime,
       owner: String? = nil) {
     self.init(id: id,
       content: content,
@@ -26,8 +27,8 @@ public struct Note: Model {
       entityPosition: entityPosition,
       entityType: entityType,
       entityId: entityId,
+      createdAt: createdAt,
       owner: owner,
-      createdAt: nil,
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
@@ -36,8 +37,8 @@ public struct Note: Model {
       entityPosition: Int? = nil,
       entityType: EntityType,
       entityId: String,
+      createdAt: Temporal.DateTime,
       owner: String? = nil,
-      createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
@@ -45,8 +46,8 @@ public struct Note: Model {
       self.entityPosition = entityPosition
       self.entityType = entityType
       self.entityId = entityId
-      self.owner = owner
       self.createdAt = createdAt
+      self.owner = owner
       self.updatedAt = updatedAt
   }
 }

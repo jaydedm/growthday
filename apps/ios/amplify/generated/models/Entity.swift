@@ -8,7 +8,11 @@ public struct Entity: Model {
   public var title: String
   public var description: String?
   public var publishAt: Temporal.Date?
-  public var validUntil: Temporal.Date?
+  public var validUntil: Temporal.DateTime?
+  public var liveState: EntityLiveState?
+  public var startTime: Temporal.DateTime?
+  public var duration: Int?
+  public var redirectId: String?
   public var visibility: EntityVisibility
   public var shareContent: EntityShareContent?
   public var images: [EntityImage?]?
@@ -36,7 +40,11 @@ public struct Entity: Model {
       title: String,
       description: String? = nil,
       publishAt: Temporal.Date? = nil,
-      validUntil: Temporal.Date? = nil,
+      validUntil: Temporal.DateTime? = nil,
+      liveState: EntityLiveState? = nil,
+      startTime: Temporal.DateTime? = nil,
+      duration: Int? = nil,
+      redirectId: String? = nil,
       visibility: EntityVisibility,
       shareContent: EntityShareContent? = nil,
       images: [EntityImage?]? = nil,
@@ -52,6 +60,10 @@ public struct Entity: Model {
       description: description,
       publishAt: publishAt,
       validUntil: validUntil,
+      liveState: liveState,
+      startTime: startTime,
+      duration: duration,
+      redirectId: redirectId,
       visibility: visibility,
       shareContent: shareContent,
       images: images,
@@ -69,7 +81,11 @@ public struct Entity: Model {
       title: String,
       description: String? = nil,
       publishAt: Temporal.Date? = nil,
-      validUntil: Temporal.Date? = nil,
+      validUntil: Temporal.DateTime? = nil,
+      liveState: EntityLiveState? = nil,
+      startTime: Temporal.DateTime? = nil,
+      duration: Int? = nil,
+      redirectId: String? = nil,
       visibility: EntityVisibility,
       shareContent: EntityShareContent? = nil,
       images: [EntityImage?]? = nil,
@@ -87,6 +103,10 @@ public struct Entity: Model {
       self.description = description
       self.publishAt = publishAt
       self.validUntil = validUntil
+      self.liveState = liveState
+      self.startTime = startTime
+      self.duration = duration
+      self.redirectId = redirectId
       self.visibility = visibility
       self.shareContent = shareContent
       self.images = images
@@ -112,7 +132,11 @@ public struct Entity: Model {
       title = try values.decode(String.self, forKey: .title)
       description = try? values.decode(String?.self, forKey: .description)
       publishAt = try? values.decode(Temporal.Date?.self, forKey: .publishAt)
-      validUntil = try? values.decode(Temporal.Date?.self, forKey: .validUntil)
+      validUntil = try? values.decode(Temporal.DateTime?.self, forKey: .validUntil)
+      liveState = try? values.decode(EntityLiveState?.self, forKey: .liveState)
+      startTime = try? values.decode(Temporal.DateTime?.self, forKey: .startTime)
+      duration = try? values.decode(Int?.self, forKey: .duration)
+      redirectId = try? values.decode(String?.self, forKey: .redirectId)
       visibility = try values.decode(EntityVisibility.self, forKey: .visibility)
       shareContent = try? values.decode(EntityShareContent?.self, forKey: .shareContent)
       images = try? values.decode([EntityImage].self, forKey: .images)
@@ -133,6 +157,10 @@ public struct Entity: Model {
       try container.encode(description, forKey: .description)
       try container.encode(publishAt, forKey: .publishAt)
       try container.encode(validUntil, forKey: .validUntil)
+      try container.encode(liveState, forKey: .liveState)
+      try container.encode(startTime, forKey: .startTime)
+      try container.encode(duration, forKey: .duration)
+      try container.encode(redirectId, forKey: .redirectId)
       try container.encode(visibility, forKey: .visibility)
       try container.encode(shareContent, forKey: .shareContent)
       try container.encode(images, forKey: .images)

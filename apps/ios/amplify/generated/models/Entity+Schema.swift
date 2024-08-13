@@ -11,6 +11,10 @@ extension Entity {
     case description
     case publishAt
     case validUntil
+    case liveState
+    case startTime
+    case duration
+    case redirectId
     case visibility
     case shareContent
     case images
@@ -52,7 +56,11 @@ extension Entity {
       .field(entity.title, is: .required, ofType: .string),
       .field(entity.description, is: .optional, ofType: .string),
       .field(entity.publishAt, is: .optional, ofType: .date),
-      .field(entity.validUntil, is: .optional, ofType: .date),
+      .field(entity.validUntil, is: .optional, ofType: .dateTime),
+      .field(entity.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
+      .field(entity.startTime, is: .optional, ofType: .dateTime),
+      .field(entity.duration, is: .optional, ofType: .int),
+      .field(entity.redirectId, is: .optional, ofType: .string),
       .field(entity.visibility, is: .required, ofType: .enum(type: EntityVisibility.self)),
       .field(entity.shareContent, is: .optional, ofType: .embedded(type: EntityShareContent.self)),
       .field(entity.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
@@ -60,7 +68,7 @@ extension Entity {
       .hasMany(entity.tags, is: .optional, ofType: EntityTag.self, associatedFields: [EntityTag.keys.entity]),
       .field(entity.order, is: .optional, ofType: .int),
       .field(entity.rootSlugId, is: .optional, ofType: .string),
-      .hasOne(entity.children, is: .optional, ofType: EntityRelations.self, associatedWith: EntityRelations.keys.entity),
+      .hasOne(entity.children, is: .optional, ofType: EntityRelations.self, associatedFields: [EntityRelations.keys.entity]),
       .belongsTo(entity.parent, is: .optional, ofType: EntityRelations.self, targetNames: ["parentId"]),
       .field(entity.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(entity.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -94,8 +102,17 @@ extension ModelPath where ModelType == Entity {
   public var publishAt: FieldPath<Temporal.Date>   {
       date("publishAt") 
     }
-  public var validUntil: FieldPath<Temporal.Date>   {
-      date("validUntil") 
+  public var validUntil: FieldPath<Temporal.DateTime>   {
+      datetime("validUntil") 
+    }
+  public var startTime: FieldPath<Temporal.DateTime>   {
+      datetime("startTime") 
+    }
+  public var duration: FieldPath<Int>   {
+      int("duration") 
+    }
+  public var redirectId: FieldPath<String>   {
+      string("redirectId") 
     }
   public var assets: ModelPath<Asset>   {
       Asset.Path(name: "assets", isCollection: true, parent: self) 

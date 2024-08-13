@@ -15,6 +15,128 @@
 		28D587D390C46D4775F88DE6 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		2E7822109E2BB66A8E9309AA /* (null) in Sources */ = {isa = PBXBuildFile; };
 		2E856B0435F0C7E07613EED0 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		34B349892C6BB3A700267473 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3490F2C6BB3A300267473 /* Tag.swift */; };
+		34B3498A2C6BB3A700267473 /* StripeTransactionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349102C6BB3A300267473 /* StripeTransactionLineItem+Schema.swift */; };
+		34B3498B2C6BB3A700267473 /* ThumbPreview+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349112C6BB3A300267473 /* ThumbPreview+Schema.swift */; };
+		34B3498C2C6BB3A700267473 /* DailyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349122C6BB3A300267473 /* DailyLifescore+Schema.swift */; };
+		34B3498D2C6BB3A700267473 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349132C6BB3A300267473 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */; };
+		34B3498E2C6BB3A700267473 /* PlaybackMedia+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349142C6BB3A300267473 /* PlaybackMedia+Schema.swift */; };
+		34B3498F2C6BB3A700267473 /* RevenueCatEntitlementResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349152C6BB3A300267473 /* RevenueCatEntitlementResponse+Schema.swift */; };
+		34B349902C6BB3A700267473 /* ChallengeTaskProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349162C6BB3A300267473 /* ChallengeTaskProgress+Schema.swift */; };
+		34B349912C6BB3A700267473 /* CommentLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349172C6BB3A300267473 /* CommentLike+Schema.swift */; };
+		34B349922C6BB3A700267473 /* ChecklistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349182C6BB3A300267473 /* ChecklistItem.swift */; };
+		34B349932C6BB3A700267473 /* searchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349192C6BB3A300267473 /* searchResults.swift */; };
+		34B349942C6BB3A700267473 /* SearchHitEntity_source+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491A2C6BB3A400267473 /* SearchHitEntity_source+Schema.swift */; };
+		34B349952C6BB3A700267473 /* GrowthCoinTransactionSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491B2C6BB3A400267473 /* GrowthCoinTransactionSource.swift */; };
+		34B349962C6BB3A700267473 /* EntityLiveState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491C2C6BB3A400267473 /* EntityLiveState.swift */; };
+		34B349972C6BB3A700267473 /* CommentParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491D2C6BB3A400267473 /* CommentParentType.swift */; };
+		34B349982C6BB3A700267473 /* DayOfWeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491E2C6BB3A400267473 /* DayOfWeek.swift */; };
+		34B349992C6BB3A700267473 /* Note+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3491F2C6BB3A400267473 /* Note+Schema.swift */; };
+		34B3499A2C6BB3A700267473 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349202C6BB3A400267473 /* Journal.swift */; };
+		34B3499B2C6BB3A700267473 /* recommendedItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349212C6BB3A400267473 /* recommendedItem.swift */; };
+		34B3499C2C6BB3A700267473 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349222C6BB3A400267473 /* Track.swift */; };
+		34B3499D2C6BB3A700267473 /* RenewOfferResponsePaymentIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349232C6BB3A400267473 /* RenewOfferResponsePaymentIntent.swift */; };
+		34B3499E2C6BB3A700267473 /* SocialMediaLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349242C6BB3A400267473 /* SocialMediaLinks.swift */; };
+		34B3499F2C6BB3A700267473 /* EntityTag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349252C6BB3A400267473 /* EntityTag+Schema.swift */; };
+		34B349A02C6BB3A700267473 /* UserProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349262C6BB3A400267473 /* UserProfileImage+Schema.swift */; };
+		34B349A12C6BB3A700267473 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349272C6BB3A400267473 /* RenewOfferResponsePaymentIntent+Schema.swift */; };
+		34B349A22C6BB3A700267473 /* SocialProof.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349282C6BB3A400267473 /* SocialProof.swift */; };
+		34B349A32C6BB3A700267473 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349292C6BB3A400267473 /* Note.swift */; };
+		34B349A42C6BB3A700267473 /* GrowthCoinTransactionSourceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492A2C6BB3A400267473 /* GrowthCoinTransactionSourceEvent.swift */; };
+		34B349A52C6BB3A700267473 /* SocialMediaLinks+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492B2C6BB3A400267473 /* SocialMediaLinks+Schema.swift */; };
+		34B349A62C6BB3A700267473 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492C2C6BB3A400267473 /* Comment.swift */; };
+		34B349A72C6BB3A700267473 /* StripeIntentResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492D2C6BB3A400267473 /* StripeIntentResponse+Schema.swift */; };
+		34B349A82C6BB3A700267473 /* StripeTransactionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492E2C6BB3A400267473 /* StripeTransactionLineItem.swift */; };
+		34B349A92C6BB3A700267473 /* RenewOfferResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3492F2C6BB3A400267473 /* RenewOfferResponse.swift */; };
+		34B349AA2C6BB3A700267473 /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349302C6BB3A400267473 /* Entity+Schema.swift */; };
+		34B349AB2C6BB3A700267473 /* recommendedResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349312C6BB3A400267473 /* recommendedResult.swift */; };
+		34B349AC2C6BB3A700267473 /* Address+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349322C6BB3A400267473 /* Address+Schema.swift */; };
+		34B349AD2C6BB3A700267473 /* EntityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349332C6BB3A400267473 /* EntityViews.swift */; };
+		34B349AE2C6BB3A700267473 /* Comment+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349342C6BB3A400267473 /* Comment+Schema.swift */; };
+		34B349AF2C6BB3A700267473 /* JournalImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349352C6BB3A400267473 /* JournalImage+Schema.swift */; };
+		34B349B02C6BB3A700267473 /* GetRecommendationsRecommenderType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349362C6BB3A400267473 /* GetRecommendationsRecommenderType.swift */; };
+		34B349B12C6BB3A700267473 /* ReferralTransactionDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349372C6BB3A400267473 /* ReferralTransactionDetail.swift */; };
+		34B349B22C6BB3A700267473 /* PaymentMethod+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349382C6BB3A400267473 /* PaymentMethod+Schema.swift */; };
+		34B349B32C6BB3A700267473 /* SocialProof+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349392C6BB3A500267473 /* SocialProof+Schema.swift */; };
+		34B349B42C6BB3A700267473 /* EntityImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493A2C6BB3A500267473 /* EntityImage.swift */; };
+		34B349B52C6BB3A700267473 /* EntityRelations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493B2C6BB3A500267473 /* EntityRelations.swift */; };
+		34B349B62C6BB3A700267473 /* MonthlyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493C2C6BB3A500267473 /* MonthlyLifescore.swift */; };
+		34B349B72C6BB3A700267473 /* RecentlyPlayedChild+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493D2C6BB3A500267473 /* RecentlyPlayedChild+Schema.swift */; };
+		34B349B82C6BB3A700267473 /* PurchaseResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493E2C6BB3A500267473 /* PurchaseResult+Schema.swift */; };
+		34B349B92C6BB3A700267473 /* ChallengeDayProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3493F2C6BB3A500267473 /* ChallengeDayProgress.swift */; };
+		34B349BA2C6BB3A700267473 /* RevenueCatSubscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349402C6BB3A500267473 /* RevenueCatSubscriber.swift */; };
+		34B349BB2C6BB3A700267473 /* Entity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349412C6BB3A500267473 /* Entity.swift */; };
+		34B349BC2C6BB3A700267473 /* JournalType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349422C6BB3A500267473 /* JournalType.swift */; };
+		34B349BD2C6BB3A700267473 /* StripeTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349432C6BB3A500267473 /* StripeTransaction+Schema.swift */; };
+		34B349BE2C6BB3A700267473 /* Tag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349442C6BB3A500267473 /* Tag+Schema.swift */; };
+		34B349BF2C6BB3A700267473 /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349452C6BB3A500267473 /* MonthlyLifescore+Schema.swift */; };
+		34B349C02C6BB3A700267473 /* ReferralEarningsSummary+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349462C6BB3A500267473 /* ReferralEarningsSummary+Schema.swift */; };
+		34B349C12C6BB3A700267473 /* CancelSubscriptionResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349472C6BB3A500267473 /* CancelSubscriptionResult+Schema.swift */; };
+		34B349C22C6BB3A700267473 /* ItemCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349482C6BB3A500267473 /* ItemCompletion.swift */; };
+		34B349C32C6BB3A700267473 /* CdnAssetUploadResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349492C6BB3A500267473 /* CdnAssetUploadResponse.swift */; };
+		34B349C42C6BB3A700267473 /* ItemFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494A2C6BB3A500267473 /* ItemFrequency.swift */; };
+		34B349C52C6BB3A700267473 /* recommendedResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494B2C6BB3A500267473 /* recommendedResult+Schema.swift */; };
+		34B349C62C6BB3A700267473 /* PlaybackMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494C2C6BB3A500267473 /* PlaybackMedia.swift */; };
+		34B349C72C6BB3A700267473 /* ViewSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494D2C6BB3A500267473 /* ViewSession.swift */; };
+		34B349C82C6BB3A700267473 /* ItemCompletion+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494E2C6BB3A500267473 /* ItemCompletion+Schema.swift */; };
+		34B349C92C6BB3A700267473 /* EntityViews+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3494F2C6BB3A500267473 /* EntityViews+Schema.swift */; };
+		34B349CA2C6BB3A700267473 /* JournalImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349502C6BB3A500267473 /* JournalImage.swift */; };
+		34B349CB2C6BB3A700267473 /* RevenueCatEntitlementResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349512C6BB3A500267473 /* RevenueCatEntitlementResponse.swift */; };
+		34B349CC2C6BB3A700267473 /* ViewSession+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349522C6BB3A500267473 /* ViewSession+Schema.swift */; };
+		34B349CD2C6BB3A700267473 /* EntityLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349532C6BB3A500267473 /* EntityLike.swift */; };
+		34B349CE2C6BB3A700267473 /* ChallengeDayProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349542C6BB3A500267473 /* ChallengeDayProgress+Schema.swift */; };
+		34B349CF2C6BB3A700267473 /* RecentlyPlayedChild.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349552C6BB3A500267473 /* RecentlyPlayedChild.swift */; };
+		34B349D02C6BB3A700267473 /* AssetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349562C6BB3A500267473 /* AssetType.swift */; };
+		34B349D12C6BB3A700267473 /* EntityImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349572C6BB3A500267473 /* EntityImage+Schema.swift */; };
+		34B349D22C6BB3A700267473 /* PurchaseResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349582C6BB3A500267473 /* PurchaseResult.swift */; };
+		34B349D32C6BB3A700267473 /* EntityRelations+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349592C6BB3A500267473 /* EntityRelations+Schema.swift */; };
+		34B349D42C6BB3A700267473 /* GrowthCoinTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495A2C6BB3A600267473 /* GrowthCoinTransaction.swift */; };
+		34B349D52C6BB3A700267473 /* ChallengeTaskProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495B2C6BB3A600267473 /* ChallengeTaskProgress.swift */; };
+		34B349D62C6BB3A700267473 /* RenewOfferResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495C2C6BB3A600267473 /* RenewOfferResponse+Schema.swift */; };
+		34B349D72C6BB3A700267473 /* CommentVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495D2C6BB3A600267473 /* CommentVisibility.swift */; };
+		34B349D82C6BB3A700267473 /* ThumbPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495E2C6BB3A600267473 /* ThumbPreview.swift */; };
+		34B349D92C6BB3A700267473 /* Asset+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3495F2C6BB3A600267473 /* Asset+Schema.swift */; };
+		34B349DA2C6BB3A700267473 /* GrowthCoinTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349602C6BB3A600267473 /* GrowthCoinTransaction+Schema.swift */; };
+		34B349DB2C6BB3A700267473 /* DailyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349612C6BB3A600267473 /* DailyLifescore.swift */; };
+		34B349DC2C6BB3A700267473 /* ChallengeProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349622C6BB3A600267473 /* ChallengeProgress+Schema.swift */; };
+		34B349DD2C6BB3A700267473 /* RecentlyPlayed+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349632C6BB3A600267473 /* RecentlyPlayed+Schema.swift */; };
+		34B349DE2C6BB3A700267473 /* StripeTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349642C6BB3A600267473 /* StripeTransaction.swift */; };
+		34B349DF2C6BB3A700267473 /* RecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349652C6BB3A600267473 /* RecentlyPlayed.swift */; };
+		34B349E02C6BB3A700267473 /* StripeIntentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349662C6BB3A600267473 /* StripeIntentResponse.swift */; };
+		34B349E12C6BB3A700267473 /* UserProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349672C6BB3A600267473 /* UserProfile+Schema.swift */; };
+		34B349E22C6BB3A700267473 /* searchResults+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349682C6BB3A600267473 /* searchResults+Schema.swift */; };
+		34B349E32C6BB3A700267473 /* ReferralEarningsSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349692C6BB3A600267473 /* ReferralEarningsSummary.swift */; };
+		34B349E42C6BB3A700267473 /* EntityLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496A2C6BB3A600267473 /* EntityLike+Schema.swift */; };
+		34B349E52C6BB3A700267473 /* searchHitEntity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496B2C6BB3A600267473 /* searchHitEntity+Schema.swift */; };
+		34B349E62C6BB3A700267473 /* Journal+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496C2C6BB3A600267473 /* Journal+Schema.swift */; };
+		34B349E72C6BB3A700267473 /* EntityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496D2C6BB3A600267473 /* EntityType.swift */; };
+		34B349E82C6BB3A700267473 /* CancelSubscriptionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496E2C6BB3A600267473 /* CancelSubscriptionResult.swift */; };
+		34B349E92C6BB3A700267473 /* EntityTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3496F2C6BB3A600267473 /* EntityTag.swift */; };
+		34B349EA2C6BB3A700267473 /* ChecklistItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349702C6BB3A600267473 /* ChecklistItem+Schema.swift */; };
+		34B349EB2C6BB3A700267473 /* Address.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349712C6BB3A600267473 /* Address.swift */; };
+		34B349EC2C6BB3A700267473 /* ReferralProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349722C6BB3A600267473 /* ReferralProfile+Schema.swift */; };
+		34B349ED2C6BB3A700267473 /* Checklist+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349732C6BB3A600267473 /* Checklist+Schema.swift */; };
+		34B349EE2C6BB3A700267473 /* CommentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349742C6BB3A600267473 /* CommentType.swift */; };
+		34B349EF2C6BB3A700267473 /* CdnAssetUploadResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349752C6BB3A600267473 /* CdnAssetUploadResponse+Schema.swift */; };
+		34B349F02C6BB3A700267473 /* CommentLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349762C6BB3A600267473 /* CommentLike.swift */; };
+		34B349F12C6BB3A700267473 /* SearchHitEntity_source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349772C6BB3A600267473 /* SearchHitEntity_source.swift */; };
+		34B349F22C6BB3A700267473 /* Track+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349782C6BB3A600267473 /* Track+Schema.swift */; };
+		34B349F32C6BB3A700267473 /* ChallengeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349792C6BB3A600267473 /* ChallengeProgress.swift */; };
+		34B349F42C6BB3A700267473 /* searchHitEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497A2C6BB3A600267473 /* searchHitEntity.swift */; };
+		34B349F52C6BB3A700267473 /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497B2C6BB3A600267473 /* Asset.swift */; };
+		34B349F62C6BB3A700267473 /* EntityVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497C2C6BB3A700267473 /* EntityVisibility.swift */; };
+		34B349F72C6BB3A700267473 /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497D2C6BB3A700267473 /* PaymentMethod.swift */; };
+		34B349F82C6BB3A700267473 /* Checklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497E2C6BB3A700267473 /* Checklist.swift */; };
+		34B349F92C6BB3A700267473 /* EntityImageType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B3497F2C6BB3A700267473 /* EntityImageType.swift */; };
+		34B349FA2C6BB3A700267473 /* EntityShareContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349802C6BB3A700267473 /* EntityShareContent.swift */; };
+		34B349FB2C6BB3A700267473 /* ReferralTransactionDetail+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349812C6BB3A700267473 /* ReferralTransactionDetail+Schema.swift */; };
+		34B349FC2C6BB3A700267473 /* RevenueCatSubscriber+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349822C6BB3A700267473 /* RevenueCatSubscriber+Schema.swift */; };
+		34B349FD2C6BB3A700267473 /* recommendedItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349832C6BB3A700267473 /* recommendedItem+Schema.swift */; };
+		34B349FE2C6BB3A700267473 /* UserProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349842C6BB3A700267473 /* UserProfileImage.swift */; };
+		34B349FF2C6BB3A700267473 /* ReferralProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349852C6BB3A700267473 /* ReferralProfile.swift */; };
+		34B34A002C6BB3A700267473 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349862C6BB3A700267473 /* UserProfile.swift */; };
+		34B34A012C6BB3A700267473 /* EntityShareContent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349872C6BB3A700267473 /* EntityShareContent+Schema.swift */; };
+		34B34A022C6BB3A700267473 /* AmplifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B349882C6BB3A700267473 /* AmplifyModels.swift */; };
 		42CB881B35BACFEFD60FBD6D /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4A1576EBC3809B45AABF57D6 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */ = {isa = PBXBuildFile; };
@@ -91,81 +213,6 @@
 		528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */; };
 		528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443812C5C124E00484671 /* NoteDetailToolbar.swift */; };
 		528443842C5C178600484671 /* JournalToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443832C5C178600484671 /* JournalToolbar.swift */; };
-		5285DD752C496B2B00BCDE8C /* Checklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2A2C496B2900BCDE8C /* Checklist.swift */; };
-		5285DD762C496B2B00BCDE8C /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2B2C496B2900BCDE8C /* MonthlyLifescore+Schema.swift */; };
-		5285DD772C496B2B00BCDE8C /* ThumbPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2C2C496B2900BCDE8C /* ThumbPreview.swift */; };
-		5285DD782C496B2B00BCDE8C /* RecentlyPlayedChild+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2D2C496B2900BCDE8C /* RecentlyPlayedChild+Schema.swift */; };
-		5285DD792C496B2B00BCDE8C /* SocialMediaLinks+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2E2C496B2900BCDE8C /* SocialMediaLinks+Schema.swift */; };
-		5285DD7A2C496B2B00BCDE8C /* SocialProof+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD2F2C496B2900BCDE8C /* SocialProof+Schema.swift */; };
-		5285DD7B2C496B2B00BCDE8C /* PlaybackMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD302C496B2900BCDE8C /* PlaybackMedia.swift */; };
-		5285DD7C2C496B2B00BCDE8C /* EntityShareContent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD312C496B2900BCDE8C /* EntityShareContent+Schema.swift */; };
-		5285DD7D2C496B2B00BCDE8C /* EntityVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD322C496B2900BCDE8C /* EntityVisibility.swift */; };
-		5285DD7E2C496B2B00BCDE8C /* ChecklistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD332C496B2900BCDE8C /* ChecklistItem.swift */; };
-		5285DD7F2C496B2B00BCDE8C /* RecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD342C496B2900BCDE8C /* RecentlyPlayed.swift */; };
-		5285DD802C496B2B00BCDE8C /* EntityRelations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD352C496B2900BCDE8C /* EntityRelations.swift */; };
-		5285DD812C496B2B00BCDE8C /* SearchHitEntity_source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD362C496B2900BCDE8C /* SearchHitEntity_source.swift */; };
-		5285DD822C496B2B00BCDE8C /* EntityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD372C496B2900BCDE8C /* EntityType.swift */; };
-		5285DD832C496B2B00BCDE8C /* UserProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD382C496B2900BCDE8C /* UserProfile+Schema.swift */; };
-		5285DD842C496B2B00BCDE8C /* JournalImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD392C496B2900BCDE8C /* JournalImage+Schema.swift */; };
-		5285DD852C496B2B00BCDE8C /* Track+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3A2C496B2900BCDE8C /* Track+Schema.swift */; };
-		5285DD862C496B2B00BCDE8C /* EntityLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3B2C496B2900BCDE8C /* EntityLike+Schema.swift */; };
-		5285DD872C496B2B00BCDE8C /* Asset+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3C2C496B2900BCDE8C /* Asset+Schema.swift */; };
-		5285DD882C496B2B00BCDE8C /* searchResults+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3D2C496B2900BCDE8C /* searchResults+Schema.swift */; };
-		5285DD892C496B2B00BCDE8C /* Tag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3E2C496B2900BCDE8C /* Tag+Schema.swift */; };
-		5285DD8A2C496B2B00BCDE8C /* Journal+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD3F2C496B2900BCDE8C /* Journal+Schema.swift */; };
-		5285DD8B2C496B2B00BCDE8C /* EntityShareContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD402C496B2900BCDE8C /* EntityShareContent.swift */; };
-		5285DD8C2C496B2B00BCDE8C /* SocialProof.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD412C496B2900BCDE8C /* SocialProof.swift */; };
-		5285DD8D2C496B2B00BCDE8C /* CommentParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD422C496B2900BCDE8C /* CommentParentType.swift */; };
-		5285DD8E2C496B2B00BCDE8C /* JournalType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD432C496B2900BCDE8C /* JournalType.swift */; };
-		5285DD8F2C496B2B00BCDE8C /* PlaybackMedia+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD442C496B2900BCDE8C /* PlaybackMedia+Schema.swift */; };
-		5285DD902C496B2B00BCDE8C /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD452C496B2900BCDE8C /* Entity+Schema.swift */; };
-		5285DD912C496B2B00BCDE8C /* DailyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD462C496B2900BCDE8C /* DailyLifescore.swift */; };
-		5285DD922C496B2B00BCDE8C /* RecentlyPlayedChild.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD472C496B2900BCDE8C /* RecentlyPlayedChild.swift */; };
-		5285DD932C496B2B00BCDE8C /* EntityImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD482C496B2900BCDE8C /* EntityImage.swift */; };
-		5285DD942C496B2B00BCDE8C /* MonthlyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD492C496B2900BCDE8C /* MonthlyLifescore.swift */; };
-		5285DD952C496B2B00BCDE8C /* searchHitEntity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4A2C496B2A00BCDE8C /* searchHitEntity+Schema.swift */; };
-		5285DD962C496B2B00BCDE8C /* ItemCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4B2C496B2A00BCDE8C /* ItemCompletion.swift */; };
-		5285DD972C496B2B00BCDE8C /* EntityImageType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4C2C496B2A00BCDE8C /* EntityImageType.swift */; };
-		5285DD982C496B2B00BCDE8C /* searchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4D2C496B2A00BCDE8C /* searchResults.swift */; };
-		5285DD992C496B2B00BCDE8C /* EntityTag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4E2C496B2A00BCDE8C /* EntityTag+Schema.swift */; };
-		5285DD9A2C496B2B00BCDE8C /* AmplifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD4F2C496B2A00BCDE8C /* AmplifyModels.swift */; };
-		5285DD9B2C496B2B00BCDE8C /* DailyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD502C496B2A00BCDE8C /* DailyLifescore+Schema.swift */; };
-		5285DD9C2C496B2B00BCDE8C /* Checklist+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD512C496B2A00BCDE8C /* Checklist+Schema.swift */; };
-		5285DD9D2C496B2B00BCDE8C /* CommentLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD522C496B2A00BCDE8C /* CommentLike.swift */; };
-		5285DD9E2C496B2B00BCDE8C /* Comment+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD532C496B2A00BCDE8C /* Comment+Schema.swift */; };
-		5285DD9F2C496B2B00BCDE8C /* AssetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD542C496B2A00BCDE8C /* AssetType.swift */; };
-		5285DDA02C496B2B00BCDE8C /* ThumbPreview+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD552C496B2A00BCDE8C /* ThumbPreview+Schema.swift */; };
-		5285DDA12C496B2B00BCDE8C /* UserProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD562C496B2A00BCDE8C /* UserProfileImage+Schema.swift */; };
-		5285DDA22C496B2B00BCDE8C /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD572C496B2A00BCDE8C /* Comment.swift */; };
-		5285DDA32C496B2B00BCDE8C /* Note+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD582C496B2A00BCDE8C /* Note+Schema.swift */; };
-		5285DDA42C496B2B00BCDE8C /* SocialMediaLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD592C496B2A00BCDE8C /* SocialMediaLinks.swift */; };
-		5285DDA52C496B2B00BCDE8C /* GrowthCoinTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5A2C496B2A00BCDE8C /* GrowthCoinTransaction.swift */; };
-		5285DDA62C496B2B00BCDE8C /* GrowthCoinTransactionSourceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5B2C496B2A00BCDE8C /* GrowthCoinTransactionSourceEvent.swift */; };
-		5285DDA72C496B2B00BCDE8C /* CommentVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5C2C496B2A00BCDE8C /* CommentVisibility.swift */; };
-		5285DDA82C496B2B00BCDE8C /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5D2C496B2A00BCDE8C /* Tag.swift */; };
-		5285DDA92C496B2B00BCDE8C /* EntityTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5E2C496B2A00BCDE8C /* EntityTag.swift */; };
-		5285DDAA2C496B2B00BCDE8C /* UserProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD5F2C496B2A00BCDE8C /* UserProfileImage.swift */; };
-		5285DDAB2C496B2B00BCDE8C /* EntityImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD602C496B2A00BCDE8C /* EntityImage+Schema.swift */; };
-		5285DDAC2C496B2B00BCDE8C /* GrowthCoinTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD612C496B2A00BCDE8C /* GrowthCoinTransaction+Schema.swift */; };
-		5285DDAD2C496B2B00BCDE8C /* DayOfWeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD622C496B2A00BCDE8C /* DayOfWeek.swift */; };
-		5285DDAE2C496B2B00BCDE8C /* CommentLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD632C496B2A00BCDE8C /* CommentLike+Schema.swift */; };
-		5285DDAF2C496B2B00BCDE8C /* SearchHitEntity_source+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD642C496B2A00BCDE8C /* SearchHitEntity_source+Schema.swift */; };
-		5285DDB02C496B2B00BCDE8C /* searchHitEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD652C496B2A00BCDE8C /* searchHitEntity.swift */; };
-		5285DDB12C496B2B00BCDE8C /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD662C496B2A00BCDE8C /* Asset.swift */; };
-		5285DDB22C496B2B00BCDE8C /* Entity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD672C496B2A00BCDE8C /* Entity.swift */; };
-		5285DDB32C496B2B00BCDE8C /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD682C496B2A00BCDE8C /* UserProfile.swift */; };
-		5285DDB42C496B2B00BCDE8C /* GrowthCoinTransactionSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD692C496B2A00BCDE8C /* GrowthCoinTransactionSource.swift */; };
-		5285DDB52C496B2B00BCDE8C /* EntityLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6A2C496B2A00BCDE8C /* EntityLike.swift */; };
-		5285DDB62C496B2B00BCDE8C /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6B2C496B2A00BCDE8C /* Track.swift */; };
-		5285DDB72C496B2B00BCDE8C /* ItemFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6C2C496B2B00BCDE8C /* ItemFrequency.swift */; };
-		5285DDB82C496B2B00BCDE8C /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6D2C496B2B00BCDE8C /* Note.swift */; };
-		5285DDB92C496B2B00BCDE8C /* EntityRelations+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6E2C496B2B00BCDE8C /* EntityRelations+Schema.swift */; };
-		5285DDBA2C496B2B00BCDE8C /* ItemCompletion+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD6F2C496B2B00BCDE8C /* ItemCompletion+Schema.swift */; };
-		5285DDBB2C496B2B00BCDE8C /* JournalImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD702C496B2B00BCDE8C /* JournalImage.swift */; };
-		5285DDBC2C496B2B00BCDE8C /* ChecklistItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD712C496B2B00BCDE8C /* ChecklistItem+Schema.swift */; };
-		5285DDBD2C496B2B00BCDE8C /* RecentlyPlayed+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD722C496B2B00BCDE8C /* RecentlyPlayed+Schema.swift */; };
-		5285DDBE2C496B2B00BCDE8C /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD732C496B2B00BCDE8C /* Journal.swift */; };
-		5285DDBF2C496B2B00BCDE8C /* CommentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285DD742C496B2B00BCDE8C /* CommentType.swift */; };
 		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
 		529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529694662BD9424700228F3B /* DailyFirePlayerView.swift */; };
 		529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745932BE954D3005E7730 /* GrowthDayAPI.swift */; };
@@ -272,7 +319,6 @@
 		7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */; };
 		7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 7C9E667C2C63AA4A0064541C /* PopupView */; };
 		7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E667E2C63B4420064541C /* DateExtensions.swift */; };
-		7CA74D3B2C3FBB9B00CC8F1E /* SearchJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3A2C3FBB9B00CC8F1E /* SearchJournal.swift */; };
 		7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3A2C3FBB9B00CC8F1E /* JournalQueries.swift */; };
 		7CA74D3D2C3FBC8000CC8F1E /* SearchJournalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */; };
 		7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846962C35158C0071FA9E /* NotesScreen.swift */; };
@@ -367,6 +413,128 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		34B3490F2C6BB3A300267473 /* Tag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Tag.swift; path = amplify/generated/models/Tag.swift; sourceTree = "<group>"; };
+		34B349102C6BB3A300267473 /* StripeTransactionLineItem+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeTransactionLineItem+Schema.swift"; path = "amplify/generated/models/StripeTransactionLineItem+Schema.swift"; sourceTree = "<group>"; };
+		34B349112C6BB3A300267473 /* ThumbPreview+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ThumbPreview+Schema.swift"; path = "amplify/generated/models/ThumbPreview+Schema.swift"; sourceTree = "<group>"; };
+		34B349122C6BB3A300267473 /* DailyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "DailyLifescore+Schema.swift"; path = "amplify/generated/models/DailyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		34B349132C6BB3A300267473 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CdnAssetUploadResponseUploadUrlRequestMethod.swift; path = amplify/generated/models/CdnAssetUploadResponseUploadUrlRequestMethod.swift; sourceTree = "<group>"; };
+		34B349142C6BB3A300267473 /* PlaybackMedia+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "PlaybackMedia+Schema.swift"; path = "amplify/generated/models/PlaybackMedia+Schema.swift"; sourceTree = "<group>"; };
+		34B349152C6BB3A300267473 /* RevenueCatEntitlementResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RevenueCatEntitlementResponse+Schema.swift"; path = "amplify/generated/models/RevenueCatEntitlementResponse+Schema.swift"; sourceTree = "<group>"; };
+		34B349162C6BB3A300267473 /* ChallengeTaskProgress+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ChallengeTaskProgress+Schema.swift"; path = "amplify/generated/models/ChallengeTaskProgress+Schema.swift"; sourceTree = "<group>"; };
+		34B349172C6BB3A300267473 /* CommentLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "CommentLike+Schema.swift"; path = "amplify/generated/models/CommentLike+Schema.swift"; sourceTree = "<group>"; };
+		34B349182C6BB3A300267473 /* ChecklistItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChecklistItem.swift; path = amplify/generated/models/ChecklistItem.swift; sourceTree = "<group>"; };
+		34B349192C6BB3A300267473 /* searchResults.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchResults.swift; path = amplify/generated/models/searchResults.swift; sourceTree = "<group>"; };
+		34B3491A2C6BB3A400267473 /* SearchHitEntity_source+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SearchHitEntity_source+Schema.swift"; path = "amplify/generated/models/SearchHitEntity_source+Schema.swift"; sourceTree = "<group>"; };
+		34B3491B2C6BB3A400267473 /* GrowthCoinTransactionSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSource.swift; path = amplify/generated/models/GrowthCoinTransactionSource.swift; sourceTree = "<group>"; };
+		34B3491C2C6BB3A400267473 /* EntityLiveState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityLiveState.swift; path = amplify/generated/models/EntityLiveState.swift; sourceTree = "<group>"; };
+		34B3491D2C6BB3A400267473 /* CommentParentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentParentType.swift; path = amplify/generated/models/CommentParentType.swift; sourceTree = "<group>"; };
+		34B3491E2C6BB3A400267473 /* DayOfWeek.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DayOfWeek.swift; path = amplify/generated/models/DayOfWeek.swift; sourceTree = "<group>"; };
+		34B3491F2C6BB3A400267473 /* Note+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Note+Schema.swift"; path = "amplify/generated/models/Note+Schema.swift"; sourceTree = "<group>"; };
+		34B349202C6BB3A400267473 /* Journal.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Journal.swift; path = amplify/generated/models/Journal.swift; sourceTree = "<group>"; };
+		34B349212C6BB3A400267473 /* recommendedItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = recommendedItem.swift; path = amplify/generated/models/recommendedItem.swift; sourceTree = "<group>"; };
+		34B349222C6BB3A400267473 /* Track.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Track.swift; path = amplify/generated/models/Track.swift; sourceTree = "<group>"; };
+		34B349232C6BB3A400267473 /* RenewOfferResponsePaymentIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RenewOfferResponsePaymentIntent.swift; path = amplify/generated/models/RenewOfferResponsePaymentIntent.swift; sourceTree = "<group>"; };
+		34B349242C6BB3A400267473 /* SocialMediaLinks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialMediaLinks.swift; path = amplify/generated/models/SocialMediaLinks.swift; sourceTree = "<group>"; };
+		34B349252C6BB3A400267473 /* EntityTag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityTag+Schema.swift"; path = "amplify/generated/models/EntityTag+Schema.swift"; sourceTree = "<group>"; };
+		34B349262C6BB3A400267473 /* UserProfileImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfileImage+Schema.swift"; path = "amplify/generated/models/UserProfileImage+Schema.swift"; sourceTree = "<group>"; };
+		34B349272C6BB3A400267473 /* RenewOfferResponsePaymentIntent+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponsePaymentIntent+Schema.swift"; path = "amplify/generated/models/RenewOfferResponsePaymentIntent+Schema.swift"; sourceTree = "<group>"; };
+		34B349282C6BB3A400267473 /* SocialProof.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialProof.swift; path = amplify/generated/models/SocialProof.swift; sourceTree = "<group>"; };
+		34B349292C6BB3A400267473 /* Note.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Note.swift; path = amplify/generated/models/Note.swift; sourceTree = "<group>"; };
+		34B3492A2C6BB3A400267473 /* GrowthCoinTransactionSourceEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSourceEvent.swift; path = amplify/generated/models/GrowthCoinTransactionSourceEvent.swift; sourceTree = "<group>"; };
+		34B3492B2C6BB3A400267473 /* SocialMediaLinks+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialMediaLinks+Schema.swift"; path = "amplify/generated/models/SocialMediaLinks+Schema.swift"; sourceTree = "<group>"; };
+		34B3492C2C6BB3A400267473 /* Comment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Comment.swift; path = amplify/generated/models/Comment.swift; sourceTree = "<group>"; };
+		34B3492D2C6BB3A400267473 /* StripeIntentResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeIntentResponse+Schema.swift"; path = "amplify/generated/models/StripeIntentResponse+Schema.swift"; sourceTree = "<group>"; };
+		34B3492E2C6BB3A400267473 /* StripeTransactionLineItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeTransactionLineItem.swift; path = amplify/generated/models/StripeTransactionLineItem.swift; sourceTree = "<group>"; };
+		34B3492F2C6BB3A400267473 /* RenewOfferResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RenewOfferResponse.swift; path = amplify/generated/models/RenewOfferResponse.swift; sourceTree = "<group>"; };
+		34B349302C6BB3A400267473 /* Entity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
+		34B349312C6BB3A400267473 /* recommendedResult.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = recommendedResult.swift; path = amplify/generated/models/recommendedResult.swift; sourceTree = "<group>"; };
+		34B349322C6BB3A400267473 /* Address+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Address+Schema.swift"; path = "amplify/generated/models/Address+Schema.swift"; sourceTree = "<group>"; };
+		34B349332C6BB3A400267473 /* EntityViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityViews.swift; path = amplify/generated/models/EntityViews.swift; sourceTree = "<group>"; };
+		34B349342C6BB3A400267473 /* Comment+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Comment+Schema.swift"; path = "amplify/generated/models/Comment+Schema.swift"; sourceTree = "<group>"; };
+		34B349352C6BB3A400267473 /* JournalImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "JournalImage+Schema.swift"; path = "amplify/generated/models/JournalImage+Schema.swift"; sourceTree = "<group>"; };
+		34B349362C6BB3A400267473 /* GetRecommendationsRecommenderType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GetRecommendationsRecommenderType.swift; path = amplify/generated/models/GetRecommendationsRecommenderType.swift; sourceTree = "<group>"; };
+		34B349372C6BB3A400267473 /* ReferralTransactionDetail.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ReferralTransactionDetail.swift; path = amplify/generated/models/ReferralTransactionDetail.swift; sourceTree = "<group>"; };
+		34B349382C6BB3A400267473 /* PaymentMethod+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "PaymentMethod+Schema.swift"; path = "amplify/generated/models/PaymentMethod+Schema.swift"; sourceTree = "<group>"; };
+		34B349392C6BB3A500267473 /* SocialProof+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialProof+Schema.swift"; path = "amplify/generated/models/SocialProof+Schema.swift"; sourceTree = "<group>"; };
+		34B3493A2C6BB3A500267473 /* EntityImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImage.swift; path = amplify/generated/models/EntityImage.swift; sourceTree = "<group>"; };
+		34B3493B2C6BB3A500267473 /* EntityRelations.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityRelations.swift; path = amplify/generated/models/EntityRelations.swift; sourceTree = "<group>"; };
+		34B3493C2C6BB3A500267473 /* MonthlyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MonthlyLifescore.swift; path = amplify/generated/models/MonthlyLifescore.swift; sourceTree = "<group>"; };
+		34B3493D2C6BB3A500267473 /* RecentlyPlayedChild+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayedChild+Schema.swift"; path = "amplify/generated/models/RecentlyPlayedChild+Schema.swift"; sourceTree = "<group>"; };
+		34B3493E2C6BB3A500267473 /* PurchaseResult+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "PurchaseResult+Schema.swift"; path = "amplify/generated/models/PurchaseResult+Schema.swift"; sourceTree = "<group>"; };
+		34B3493F2C6BB3A500267473 /* ChallengeDayProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChallengeDayProgress.swift; path = amplify/generated/models/ChallengeDayProgress.swift; sourceTree = "<group>"; };
+		34B349402C6BB3A500267473 /* RevenueCatSubscriber.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RevenueCatSubscriber.swift; path = amplify/generated/models/RevenueCatSubscriber.swift; sourceTree = "<group>"; };
+		34B349412C6BB3A500267473 /* Entity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Entity.swift; path = amplify/generated/models/Entity.swift; sourceTree = "<group>"; };
+		34B349422C6BB3A500267473 /* JournalType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
+		34B349432C6BB3A500267473 /* StripeTransaction+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeTransaction+Schema.swift"; path = "amplify/generated/models/StripeTransaction+Schema.swift"; sourceTree = "<group>"; };
+		34B349442C6BB3A500267473 /* Tag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Tag+Schema.swift"; path = "amplify/generated/models/Tag+Schema.swift"; sourceTree = "<group>"; };
+		34B349452C6BB3A500267473 /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		34B349462C6BB3A500267473 /* ReferralEarningsSummary+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ReferralEarningsSummary+Schema.swift"; path = "amplify/generated/models/ReferralEarningsSummary+Schema.swift"; sourceTree = "<group>"; };
+		34B349472C6BB3A500267473 /* CancelSubscriptionResult+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "CancelSubscriptionResult+Schema.swift"; path = "amplify/generated/models/CancelSubscriptionResult+Schema.swift"; sourceTree = "<group>"; };
+		34B349482C6BB3A500267473 /* ItemCompletion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ItemCompletion.swift; path = amplify/generated/models/ItemCompletion.swift; sourceTree = "<group>"; };
+		34B349492C6BB3A500267473 /* CdnAssetUploadResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CdnAssetUploadResponse.swift; path = amplify/generated/models/CdnAssetUploadResponse.swift; sourceTree = "<group>"; };
+		34B3494A2C6BB3A500267473 /* ItemFrequency.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ItemFrequency.swift; path = amplify/generated/models/ItemFrequency.swift; sourceTree = "<group>"; };
+		34B3494B2C6BB3A500267473 /* recommendedResult+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "recommendedResult+Schema.swift"; path = "amplify/generated/models/recommendedResult+Schema.swift"; sourceTree = "<group>"; };
+		34B3494C2C6BB3A500267473 /* PlaybackMedia.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PlaybackMedia.swift; path = amplify/generated/models/PlaybackMedia.swift; sourceTree = "<group>"; };
+		34B3494D2C6BB3A500267473 /* ViewSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ViewSession.swift; path = amplify/generated/models/ViewSession.swift; sourceTree = "<group>"; };
+		34B3494E2C6BB3A500267473 /* ItemCompletion+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ItemCompletion+Schema.swift"; path = "amplify/generated/models/ItemCompletion+Schema.swift"; sourceTree = "<group>"; };
+		34B3494F2C6BB3A500267473 /* EntityViews+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityViews+Schema.swift"; path = "amplify/generated/models/EntityViews+Schema.swift"; sourceTree = "<group>"; };
+		34B349502C6BB3A500267473 /* JournalImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalImage.swift; path = amplify/generated/models/JournalImage.swift; sourceTree = "<group>"; };
+		34B349512C6BB3A500267473 /* RevenueCatEntitlementResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RevenueCatEntitlementResponse.swift; path = amplify/generated/models/RevenueCatEntitlementResponse.swift; sourceTree = "<group>"; };
+		34B349522C6BB3A500267473 /* ViewSession+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ViewSession+Schema.swift"; path = "amplify/generated/models/ViewSession+Schema.swift"; sourceTree = "<group>"; };
+		34B349532C6BB3A500267473 /* EntityLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityLike.swift; path = amplify/generated/models/EntityLike.swift; sourceTree = "<group>"; };
+		34B349542C6BB3A500267473 /* ChallengeDayProgress+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ChallengeDayProgress+Schema.swift"; path = "amplify/generated/models/ChallengeDayProgress+Schema.swift"; sourceTree = "<group>"; };
+		34B349552C6BB3A500267473 /* RecentlyPlayedChild.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayedChild.swift; path = amplify/generated/models/RecentlyPlayedChild.swift; sourceTree = "<group>"; };
+		34B349562C6BB3A500267473 /* AssetType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AssetType.swift; path = amplify/generated/models/AssetType.swift; sourceTree = "<group>"; };
+		34B349572C6BB3A500267473 /* EntityImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityImage+Schema.swift"; path = "amplify/generated/models/EntityImage+Schema.swift"; sourceTree = "<group>"; };
+		34B349582C6BB3A500267473 /* PurchaseResult.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PurchaseResult.swift; path = amplify/generated/models/PurchaseResult.swift; sourceTree = "<group>"; };
+		34B349592C6BB3A500267473 /* EntityRelations+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityRelations+Schema.swift"; path = "amplify/generated/models/EntityRelations+Schema.swift"; sourceTree = "<group>"; };
+		34B3495A2C6BB3A600267473 /* GrowthCoinTransaction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransaction.swift; path = amplify/generated/models/GrowthCoinTransaction.swift; sourceTree = "<group>"; };
+		34B3495B2C6BB3A600267473 /* ChallengeTaskProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChallengeTaskProgress.swift; path = amplify/generated/models/ChallengeTaskProgress.swift; sourceTree = "<group>"; };
+		34B3495C2C6BB3A600267473 /* RenewOfferResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponse+Schema.swift"; path = "amplify/generated/models/RenewOfferResponse+Schema.swift"; sourceTree = "<group>"; };
+		34B3495D2C6BB3A600267473 /* CommentVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentVisibility.swift; path = amplify/generated/models/CommentVisibility.swift; sourceTree = "<group>"; };
+		34B3495E2C6BB3A600267473 /* ThumbPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ThumbPreview.swift; path = amplify/generated/models/ThumbPreview.swift; sourceTree = "<group>"; };
+		34B3495F2C6BB3A600267473 /* Asset+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Asset+Schema.swift"; path = "amplify/generated/models/Asset+Schema.swift"; sourceTree = "<group>"; };
+		34B349602C6BB3A600267473 /* GrowthCoinTransaction+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "GrowthCoinTransaction+Schema.swift"; path = "amplify/generated/models/GrowthCoinTransaction+Schema.swift"; sourceTree = "<group>"; };
+		34B349612C6BB3A600267473 /* DailyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DailyLifescore.swift; path = amplify/generated/models/DailyLifescore.swift; sourceTree = "<group>"; };
+		34B349622C6BB3A600267473 /* ChallengeProgress+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ChallengeProgress+Schema.swift"; path = "amplify/generated/models/ChallengeProgress+Schema.swift"; sourceTree = "<group>"; };
+		34B349632C6BB3A600267473 /* RecentlyPlayed+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayed+Schema.swift"; path = "amplify/generated/models/RecentlyPlayed+Schema.swift"; sourceTree = "<group>"; };
+		34B349642C6BB3A600267473 /* StripeTransaction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeTransaction.swift; path = amplify/generated/models/StripeTransaction.swift; sourceTree = "<group>"; };
+		34B349652C6BB3A600267473 /* RecentlyPlayed.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayed.swift; path = amplify/generated/models/RecentlyPlayed.swift; sourceTree = "<group>"; };
+		34B349662C6BB3A600267473 /* StripeIntentResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeIntentResponse.swift; path = amplify/generated/models/StripeIntentResponse.swift; sourceTree = "<group>"; };
+		34B349672C6BB3A600267473 /* UserProfile+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfile+Schema.swift"; path = "amplify/generated/models/UserProfile+Schema.swift"; sourceTree = "<group>"; };
+		34B349682C6BB3A600267473 /* searchResults+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchResults+Schema.swift"; path = "amplify/generated/models/searchResults+Schema.swift"; sourceTree = "<group>"; };
+		34B349692C6BB3A600267473 /* ReferralEarningsSummary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ReferralEarningsSummary.swift; path = amplify/generated/models/ReferralEarningsSummary.swift; sourceTree = "<group>"; };
+		34B3496A2C6BB3A600267473 /* EntityLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityLike+Schema.swift"; path = "amplify/generated/models/EntityLike+Schema.swift"; sourceTree = "<group>"; };
+		34B3496B2C6BB3A600267473 /* searchHitEntity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchHitEntity+Schema.swift"; path = "amplify/generated/models/searchHitEntity+Schema.swift"; sourceTree = "<group>"; };
+		34B3496C2C6BB3A600267473 /* Journal+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Journal+Schema.swift"; path = "amplify/generated/models/Journal+Schema.swift"; sourceTree = "<group>"; };
+		34B3496D2C6BB3A600267473 /* EntityType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityType.swift; path = amplify/generated/models/EntityType.swift; sourceTree = "<group>"; };
+		34B3496E2C6BB3A600267473 /* CancelSubscriptionResult.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CancelSubscriptionResult.swift; path = amplify/generated/models/CancelSubscriptionResult.swift; sourceTree = "<group>"; };
+		34B3496F2C6BB3A600267473 /* EntityTag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityTag.swift; path = amplify/generated/models/EntityTag.swift; sourceTree = "<group>"; };
+		34B349702C6BB3A600267473 /* ChecklistItem+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ChecklistItem+Schema.swift"; path = "amplify/generated/models/ChecklistItem+Schema.swift"; sourceTree = "<group>"; };
+		34B349712C6BB3A600267473 /* Address.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Address.swift; path = amplify/generated/models/Address.swift; sourceTree = "<group>"; };
+		34B349722C6BB3A600267473 /* ReferralProfile+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ReferralProfile+Schema.swift"; path = "amplify/generated/models/ReferralProfile+Schema.swift"; sourceTree = "<group>"; };
+		34B349732C6BB3A600267473 /* Checklist+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Checklist+Schema.swift"; path = "amplify/generated/models/Checklist+Schema.swift"; sourceTree = "<group>"; };
+		34B349742C6BB3A600267473 /* CommentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentType.swift; path = amplify/generated/models/CommentType.swift; sourceTree = "<group>"; };
+		34B349752C6BB3A600267473 /* CdnAssetUploadResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "CdnAssetUploadResponse+Schema.swift"; path = "amplify/generated/models/CdnAssetUploadResponse+Schema.swift"; sourceTree = "<group>"; };
+		34B349762C6BB3A600267473 /* CommentLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentLike.swift; path = amplify/generated/models/CommentLike.swift; sourceTree = "<group>"; };
+		34B349772C6BB3A600267473 /* SearchHitEntity_source.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SearchHitEntity_source.swift; path = amplify/generated/models/SearchHitEntity_source.swift; sourceTree = "<group>"; };
+		34B349782C6BB3A600267473 /* Track+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Track+Schema.swift"; path = "amplify/generated/models/Track+Schema.swift"; sourceTree = "<group>"; };
+		34B349792C6BB3A600267473 /* ChallengeProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChallengeProgress.swift; path = amplify/generated/models/ChallengeProgress.swift; sourceTree = "<group>"; };
+		34B3497A2C6BB3A600267473 /* searchHitEntity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchHitEntity.swift; path = amplify/generated/models/searchHitEntity.swift; sourceTree = "<group>"; };
+		34B3497B2C6BB3A600267473 /* Asset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Asset.swift; path = amplify/generated/models/Asset.swift; sourceTree = "<group>"; };
+		34B3497C2C6BB3A700267473 /* EntityVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityVisibility.swift; path = amplify/generated/models/EntityVisibility.swift; sourceTree = "<group>"; };
+		34B3497D2C6BB3A700267473 /* PaymentMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PaymentMethod.swift; path = amplify/generated/models/PaymentMethod.swift; sourceTree = "<group>"; };
+		34B3497E2C6BB3A700267473 /* Checklist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Checklist.swift; path = amplify/generated/models/Checklist.swift; sourceTree = "<group>"; };
+		34B3497F2C6BB3A700267473 /* EntityImageType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImageType.swift; path = amplify/generated/models/EntityImageType.swift; sourceTree = "<group>"; };
+		34B349802C6BB3A700267473 /* EntityShareContent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityShareContent.swift; path = amplify/generated/models/EntityShareContent.swift; sourceTree = "<group>"; };
+		34B349812C6BB3A700267473 /* ReferralTransactionDetail+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ReferralTransactionDetail+Schema.swift"; path = "amplify/generated/models/ReferralTransactionDetail+Schema.swift"; sourceTree = "<group>"; };
+		34B349822C6BB3A700267473 /* RevenueCatSubscriber+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RevenueCatSubscriber+Schema.swift"; path = "amplify/generated/models/RevenueCatSubscriber+Schema.swift"; sourceTree = "<group>"; };
+		34B349832C6BB3A700267473 /* recommendedItem+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "recommendedItem+Schema.swift"; path = "amplify/generated/models/recommendedItem+Schema.swift"; sourceTree = "<group>"; };
+		34B349842C6BB3A700267473 /* UserProfileImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfileImage.swift; path = amplify/generated/models/UserProfileImage.swift; sourceTree = "<group>"; };
+		34B349852C6BB3A700267473 /* ReferralProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ReferralProfile.swift; path = amplify/generated/models/ReferralProfile.swift; sourceTree = "<group>"; };
+		34B349862C6BB3A700267473 /* UserProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfile.swift; path = amplify/generated/models/UserProfile.swift; sourceTree = "<group>"; };
+		34B349872C6BB3A700267473 /* EntityShareContent+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityShareContent+Schema.swift"; path = "amplify/generated/models/EntityShareContent+Schema.swift"; sourceTree = "<group>"; };
+		34B349882C6BB3A700267473 /* AmplifyModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AmplifyModels.swift; path = amplify/generated/models/AmplifyModels.swift; sourceTree = "<group>"; };
 		4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetKeyWindow.swift; sourceTree = "<group>"; };
 		4C246EA32BAA42F300C23BBA /* AnalyticsServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsServiceTest.swift; sourceTree = "<group>"; };
 		4C2F3B3D2B69B4F100B34956 /* GrowthDay.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = GrowthDay.xctestplan; sourceTree = "<group>"; };
@@ -441,81 +609,6 @@
 		5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEditToolbar.swift; sourceTree = "<group>"; };
 		528443812C5C124E00484671 /* NoteDetailToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDetailToolbar.swift; sourceTree = "<group>"; };
 		528443832C5C178600484671 /* JournalToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalToolbar.swift; sourceTree = "<group>"; };
-		5285DD2A2C496B2900BCDE8C /* Checklist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Checklist.swift; path = amplify/generated/models/Checklist.swift; sourceTree = "<group>"; };
-		5285DD2B2C496B2900BCDE8C /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
-		5285DD2C2C496B2900BCDE8C /* ThumbPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ThumbPreview.swift; path = amplify/generated/models/ThumbPreview.swift; sourceTree = "<group>"; };
-		5285DD2D2C496B2900BCDE8C /* RecentlyPlayedChild+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayedChild+Schema.swift"; path = "amplify/generated/models/RecentlyPlayedChild+Schema.swift"; sourceTree = "<group>"; };
-		5285DD2E2C496B2900BCDE8C /* SocialMediaLinks+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialMediaLinks+Schema.swift"; path = "amplify/generated/models/SocialMediaLinks+Schema.swift"; sourceTree = "<group>"; };
-		5285DD2F2C496B2900BCDE8C /* SocialProof+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SocialProof+Schema.swift"; path = "amplify/generated/models/SocialProof+Schema.swift"; sourceTree = "<group>"; };
-		5285DD302C496B2900BCDE8C /* PlaybackMedia.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PlaybackMedia.swift; path = amplify/generated/models/PlaybackMedia.swift; sourceTree = "<group>"; };
-		5285DD312C496B2900BCDE8C /* EntityShareContent+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityShareContent+Schema.swift"; path = "amplify/generated/models/EntityShareContent+Schema.swift"; sourceTree = "<group>"; };
-		5285DD322C496B2900BCDE8C /* EntityVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityVisibility.swift; path = amplify/generated/models/EntityVisibility.swift; sourceTree = "<group>"; };
-		5285DD332C496B2900BCDE8C /* ChecklistItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChecklistItem.swift; path = amplify/generated/models/ChecklistItem.swift; sourceTree = "<group>"; };
-		5285DD342C496B2900BCDE8C /* RecentlyPlayed.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayed.swift; path = amplify/generated/models/RecentlyPlayed.swift; sourceTree = "<group>"; };
-		5285DD352C496B2900BCDE8C /* EntityRelations.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityRelations.swift; path = amplify/generated/models/EntityRelations.swift; sourceTree = "<group>"; };
-		5285DD362C496B2900BCDE8C /* SearchHitEntity_source.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SearchHitEntity_source.swift; path = amplify/generated/models/SearchHitEntity_source.swift; sourceTree = "<group>"; };
-		5285DD372C496B2900BCDE8C /* EntityType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityType.swift; path = amplify/generated/models/EntityType.swift; sourceTree = "<group>"; };
-		5285DD382C496B2900BCDE8C /* UserProfile+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfile+Schema.swift"; path = "amplify/generated/models/UserProfile+Schema.swift"; sourceTree = "<group>"; };
-		5285DD392C496B2900BCDE8C /* JournalImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "JournalImage+Schema.swift"; path = "amplify/generated/models/JournalImage+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3A2C496B2900BCDE8C /* Track+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Track+Schema.swift"; path = "amplify/generated/models/Track+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3B2C496B2900BCDE8C /* EntityLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityLike+Schema.swift"; path = "amplify/generated/models/EntityLike+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3C2C496B2900BCDE8C /* Asset+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Asset+Schema.swift"; path = "amplify/generated/models/Asset+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3D2C496B2900BCDE8C /* searchResults+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchResults+Schema.swift"; path = "amplify/generated/models/searchResults+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3E2C496B2900BCDE8C /* Tag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Tag+Schema.swift"; path = "amplify/generated/models/Tag+Schema.swift"; sourceTree = "<group>"; };
-		5285DD3F2C496B2900BCDE8C /* Journal+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Journal+Schema.swift"; path = "amplify/generated/models/Journal+Schema.swift"; sourceTree = "<group>"; };
-		5285DD402C496B2900BCDE8C /* EntityShareContent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityShareContent.swift; path = amplify/generated/models/EntityShareContent.swift; sourceTree = "<group>"; };
-		5285DD412C496B2900BCDE8C /* SocialProof.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialProof.swift; path = amplify/generated/models/SocialProof.swift; sourceTree = "<group>"; };
-		5285DD422C496B2900BCDE8C /* CommentParentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentParentType.swift; path = amplify/generated/models/CommentParentType.swift; sourceTree = "<group>"; };
-		5285DD432C496B2900BCDE8C /* JournalType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
-		5285DD442C496B2900BCDE8C /* PlaybackMedia+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "PlaybackMedia+Schema.swift"; path = "amplify/generated/models/PlaybackMedia+Schema.swift"; sourceTree = "<group>"; };
-		5285DD452C496B2900BCDE8C /* Entity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
-		5285DD462C496B2900BCDE8C /* DailyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DailyLifescore.swift; path = amplify/generated/models/DailyLifescore.swift; sourceTree = "<group>"; };
-		5285DD472C496B2900BCDE8C /* RecentlyPlayedChild.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayedChild.swift; path = amplify/generated/models/RecentlyPlayedChild.swift; sourceTree = "<group>"; };
-		5285DD482C496B2900BCDE8C /* EntityImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImage.swift; path = amplify/generated/models/EntityImage.swift; sourceTree = "<group>"; };
-		5285DD492C496B2900BCDE8C /* MonthlyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MonthlyLifescore.swift; path = amplify/generated/models/MonthlyLifescore.swift; sourceTree = "<group>"; };
-		5285DD4A2C496B2A00BCDE8C /* searchHitEntity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "searchHitEntity+Schema.swift"; path = "amplify/generated/models/searchHitEntity+Schema.swift"; sourceTree = "<group>"; };
-		5285DD4B2C496B2A00BCDE8C /* ItemCompletion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ItemCompletion.swift; path = amplify/generated/models/ItemCompletion.swift; sourceTree = "<group>"; };
-		5285DD4C2C496B2A00BCDE8C /* EntityImageType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityImageType.swift; path = amplify/generated/models/EntityImageType.swift; sourceTree = "<group>"; };
-		5285DD4D2C496B2A00BCDE8C /* searchResults.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchResults.swift; path = amplify/generated/models/searchResults.swift; sourceTree = "<group>"; };
-		5285DD4E2C496B2A00BCDE8C /* EntityTag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityTag+Schema.swift"; path = "amplify/generated/models/EntityTag+Schema.swift"; sourceTree = "<group>"; };
-		5285DD4F2C496B2A00BCDE8C /* AmplifyModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AmplifyModels.swift; path = amplify/generated/models/AmplifyModels.swift; sourceTree = "<group>"; };
-		5285DD502C496B2A00BCDE8C /* DailyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "DailyLifescore+Schema.swift"; path = "amplify/generated/models/DailyLifescore+Schema.swift"; sourceTree = "<group>"; };
-		5285DD512C496B2A00BCDE8C /* Checklist+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Checklist+Schema.swift"; path = "amplify/generated/models/Checklist+Schema.swift"; sourceTree = "<group>"; };
-		5285DD522C496B2A00BCDE8C /* CommentLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentLike.swift; path = amplify/generated/models/CommentLike.swift; sourceTree = "<group>"; };
-		5285DD532C496B2A00BCDE8C /* Comment+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Comment+Schema.swift"; path = "amplify/generated/models/Comment+Schema.swift"; sourceTree = "<group>"; };
-		5285DD542C496B2A00BCDE8C /* AssetType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AssetType.swift; path = amplify/generated/models/AssetType.swift; sourceTree = "<group>"; };
-		5285DD552C496B2A00BCDE8C /* ThumbPreview+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ThumbPreview+Schema.swift"; path = "amplify/generated/models/ThumbPreview+Schema.swift"; sourceTree = "<group>"; };
-		5285DD562C496B2A00BCDE8C /* UserProfileImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfileImage+Schema.swift"; path = "amplify/generated/models/UserProfileImage+Schema.swift"; sourceTree = "<group>"; };
-		5285DD572C496B2A00BCDE8C /* Comment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Comment.swift; path = amplify/generated/models/Comment.swift; sourceTree = "<group>"; };
-		5285DD582C496B2A00BCDE8C /* Note+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Note+Schema.swift"; path = "amplify/generated/models/Note+Schema.swift"; sourceTree = "<group>"; };
-		5285DD592C496B2A00BCDE8C /* SocialMediaLinks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SocialMediaLinks.swift; path = amplify/generated/models/SocialMediaLinks.swift; sourceTree = "<group>"; };
-		5285DD5A2C496B2A00BCDE8C /* GrowthCoinTransaction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransaction.swift; path = amplify/generated/models/GrowthCoinTransaction.swift; sourceTree = "<group>"; };
-		5285DD5B2C496B2A00BCDE8C /* GrowthCoinTransactionSourceEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSourceEvent.swift; path = amplify/generated/models/GrowthCoinTransactionSourceEvent.swift; sourceTree = "<group>"; };
-		5285DD5C2C496B2A00BCDE8C /* CommentVisibility.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentVisibility.swift; path = amplify/generated/models/CommentVisibility.swift; sourceTree = "<group>"; };
-		5285DD5D2C496B2A00BCDE8C /* Tag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Tag.swift; path = amplify/generated/models/Tag.swift; sourceTree = "<group>"; };
-		5285DD5E2C496B2A00BCDE8C /* EntityTag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityTag.swift; path = amplify/generated/models/EntityTag.swift; sourceTree = "<group>"; };
-		5285DD5F2C496B2A00BCDE8C /* UserProfileImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfileImage.swift; path = amplify/generated/models/UserProfileImage.swift; sourceTree = "<group>"; };
-		5285DD602C496B2A00BCDE8C /* EntityImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityImage+Schema.swift"; path = "amplify/generated/models/EntityImage+Schema.swift"; sourceTree = "<group>"; };
-		5285DD612C496B2A00BCDE8C /* GrowthCoinTransaction+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "GrowthCoinTransaction+Schema.swift"; path = "amplify/generated/models/GrowthCoinTransaction+Schema.swift"; sourceTree = "<group>"; };
-		5285DD622C496B2A00BCDE8C /* DayOfWeek.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DayOfWeek.swift; path = amplify/generated/models/DayOfWeek.swift; sourceTree = "<group>"; };
-		5285DD632C496B2A00BCDE8C /* CommentLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "CommentLike+Schema.swift"; path = "amplify/generated/models/CommentLike+Schema.swift"; sourceTree = "<group>"; };
-		5285DD642C496B2A00BCDE8C /* SearchHitEntity_source+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SearchHitEntity_source+Schema.swift"; path = "amplify/generated/models/SearchHitEntity_source+Schema.swift"; sourceTree = "<group>"; };
-		5285DD652C496B2A00BCDE8C /* searchHitEntity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchHitEntity.swift; path = amplify/generated/models/searchHitEntity.swift; sourceTree = "<group>"; };
-		5285DD662C496B2A00BCDE8C /* Asset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Asset.swift; path = amplify/generated/models/Asset.swift; sourceTree = "<group>"; };
-		5285DD672C496B2A00BCDE8C /* Entity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Entity.swift; path = amplify/generated/models/Entity.swift; sourceTree = "<group>"; };
-		5285DD682C496B2A00BCDE8C /* UserProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfile.swift; path = amplify/generated/models/UserProfile.swift; sourceTree = "<group>"; };
-		5285DD692C496B2A00BCDE8C /* GrowthCoinTransactionSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSource.swift; path = amplify/generated/models/GrowthCoinTransactionSource.swift; sourceTree = "<group>"; };
-		5285DD6A2C496B2A00BCDE8C /* EntityLike.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityLike.swift; path = amplify/generated/models/EntityLike.swift; sourceTree = "<group>"; };
-		5285DD6B2C496B2A00BCDE8C /* Track.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Track.swift; path = amplify/generated/models/Track.swift; sourceTree = "<group>"; };
-		5285DD6C2C496B2B00BCDE8C /* ItemFrequency.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ItemFrequency.swift; path = amplify/generated/models/ItemFrequency.swift; sourceTree = "<group>"; };
-		5285DD6D2C496B2B00BCDE8C /* Note.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Note.swift; path = amplify/generated/models/Note.swift; sourceTree = "<group>"; };
-		5285DD6E2C496B2B00BCDE8C /* EntityRelations+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityRelations+Schema.swift"; path = "amplify/generated/models/EntityRelations+Schema.swift"; sourceTree = "<group>"; };
-		5285DD6F2C496B2B00BCDE8C /* ItemCompletion+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ItemCompletion+Schema.swift"; path = "amplify/generated/models/ItemCompletion+Schema.swift"; sourceTree = "<group>"; };
-		5285DD702C496B2B00BCDE8C /* JournalImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalImage.swift; path = amplify/generated/models/JournalImage.swift; sourceTree = "<group>"; };
-		5285DD712C496B2B00BCDE8C /* ChecklistItem+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ChecklistItem+Schema.swift"; path = "amplify/generated/models/ChecklistItem+Schema.swift"; sourceTree = "<group>"; };
-		5285DD722C496B2B00BCDE8C /* RecentlyPlayed+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayed+Schema.swift"; path = "amplify/generated/models/RecentlyPlayed+Schema.swift"; sourceTree = "<group>"; };
-		5285DD732C496B2B00BCDE8C /* Journal.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Journal.swift; path = amplify/generated/models/Journal.swift; sourceTree = "<group>"; };
-		5285DD742C496B2B00BCDE8C /* CommentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentType.swift; path = amplify/generated/models/CommentType.swift; sourceTree = "<group>"; };
 		528E43472BAB651F00A9207D /* AnalyticsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		529694662BD9424700228F3B /* DailyFirePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyFirePlayerView.swift; sourceTree = "<group>"; };
 		529745932BE954D3005E7730 /* GrowthDayAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GrowthDayAPI.swift; sourceTree = "<group>"; };
@@ -608,7 +701,6 @@
 		7C9E66712C6373340064541C /* GrowthCoinTransactionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinTransactionModel.swift; sourceTree = "<group>"; };
 		7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinSnackbar.swift; sourceTree = "<group>"; };
 		7C9E667E2C63B4420064541C /* DateExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtensions.swift; sourceTree = "<group>"; };
-		7CA74D3A2C3FBB9B00CC8F1E /* SearchJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchJournal.swift; sourceTree = "<group>"; };
 		7CA74D3A2C3FBB9B00CC8F1E /* JournalQueries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalQueries.swift; sourceTree = "<group>"; };
 		7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchJournalModel.swift; sourceTree = "<group>"; };
 		7CA846962C35158C0071FA9E /* NotesScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesScreen.swift; sourceTree = "<group>"; };
@@ -729,81 +821,128 @@
 		24BA99ED710E340DAD417678 /* AmplifyModels */ = {
 			isa = PBXGroup;
 			children = (
-				5285DD4F2C496B2A00BCDE8C /* AmplifyModels.swift */,
-				5285DD662C496B2A00BCDE8C /* Asset.swift */,
-				5285DD3C2C496B2900BCDE8C /* Asset+Schema.swift */,
-				5285DD542C496B2A00BCDE8C /* AssetType.swift */,
-				5285DD2A2C496B2900BCDE8C /* Checklist.swift */,
-				5285DD512C496B2A00BCDE8C /* Checklist+Schema.swift */,
-				5285DD332C496B2900BCDE8C /* ChecklistItem.swift */,
-				5285DD712C496B2B00BCDE8C /* ChecklistItem+Schema.swift */,
-				5285DD572C496B2A00BCDE8C /* Comment.swift */,
-				5285DD532C496B2A00BCDE8C /* Comment+Schema.swift */,
-				5285DD522C496B2A00BCDE8C /* CommentLike.swift */,
-				5285DD632C496B2A00BCDE8C /* CommentLike+Schema.swift */,
-				5285DD422C496B2900BCDE8C /* CommentParentType.swift */,
-				5285DD742C496B2B00BCDE8C /* CommentType.swift */,
-				5285DD5C2C496B2A00BCDE8C /* CommentVisibility.swift */,
-				5285DD462C496B2900BCDE8C /* DailyLifescore.swift */,
-				5285DD502C496B2A00BCDE8C /* DailyLifescore+Schema.swift */,
-				5285DD622C496B2A00BCDE8C /* DayOfWeek.swift */,
-				5285DD672C496B2A00BCDE8C /* Entity.swift */,
-				5285DD452C496B2900BCDE8C /* Entity+Schema.swift */,
-				5285DD482C496B2900BCDE8C /* EntityImage.swift */,
-				5285DD602C496B2A00BCDE8C /* EntityImage+Schema.swift */,
-				5285DD4C2C496B2A00BCDE8C /* EntityImageType.swift */,
-				5285DD6A2C496B2A00BCDE8C /* EntityLike.swift */,
-				5285DD3B2C496B2900BCDE8C /* EntityLike+Schema.swift */,
-				5285DD352C496B2900BCDE8C /* EntityRelations.swift */,
-				5285DD6E2C496B2B00BCDE8C /* EntityRelations+Schema.swift */,
-				5285DD402C496B2900BCDE8C /* EntityShareContent.swift */,
-				5285DD312C496B2900BCDE8C /* EntityShareContent+Schema.swift */,
-				5285DD5E2C496B2A00BCDE8C /* EntityTag.swift */,
-				5285DD4E2C496B2A00BCDE8C /* EntityTag+Schema.swift */,
-				5285DD372C496B2900BCDE8C /* EntityType.swift */,
-				5285DD322C496B2900BCDE8C /* EntityVisibility.swift */,
-				5285DD5A2C496B2A00BCDE8C /* GrowthCoinTransaction.swift */,
-				5285DD612C496B2A00BCDE8C /* GrowthCoinTransaction+Schema.swift */,
-				5285DD692C496B2A00BCDE8C /* GrowthCoinTransactionSource.swift */,
-				5285DD5B2C496B2A00BCDE8C /* GrowthCoinTransactionSourceEvent.swift */,
-				5285DD4B2C496B2A00BCDE8C /* ItemCompletion.swift */,
-				5285DD6F2C496B2B00BCDE8C /* ItemCompletion+Schema.swift */,
-				5285DD6C2C496B2B00BCDE8C /* ItemFrequency.swift */,
-				5285DD732C496B2B00BCDE8C /* Journal.swift */,
-				5285DD3F2C496B2900BCDE8C /* Journal+Schema.swift */,
-				5285DD702C496B2B00BCDE8C /* JournalImage.swift */,
-				5285DD392C496B2900BCDE8C /* JournalImage+Schema.swift */,
-				5285DD432C496B2900BCDE8C /* JournalType.swift */,
-				5285DD492C496B2900BCDE8C /* MonthlyLifescore.swift */,
-				5285DD2B2C496B2900BCDE8C /* MonthlyLifescore+Schema.swift */,
-				5285DD6D2C496B2B00BCDE8C /* Note.swift */,
-				5285DD582C496B2A00BCDE8C /* Note+Schema.swift */,
-				5285DD302C496B2900BCDE8C /* PlaybackMedia.swift */,
-				5285DD442C496B2900BCDE8C /* PlaybackMedia+Schema.swift */,
-				5285DD342C496B2900BCDE8C /* RecentlyPlayed.swift */,
-				5285DD722C496B2B00BCDE8C /* RecentlyPlayed+Schema.swift */,
-				5285DD472C496B2900BCDE8C /* RecentlyPlayedChild.swift */,
-				5285DD2D2C496B2900BCDE8C /* RecentlyPlayedChild+Schema.swift */,
-				5285DD362C496B2900BCDE8C /* SearchHitEntity_source.swift */,
-				5285DD642C496B2A00BCDE8C /* SearchHitEntity_source+Schema.swift */,
-				5285DD652C496B2A00BCDE8C /* searchHitEntity.swift */,
-				5285DD4A2C496B2A00BCDE8C /* searchHitEntity+Schema.swift */,
-				5285DD4D2C496B2A00BCDE8C /* searchResults.swift */,
-				5285DD3D2C496B2900BCDE8C /* searchResults+Schema.swift */,
-				5285DD592C496B2A00BCDE8C /* SocialMediaLinks.swift */,
-				5285DD2E2C496B2900BCDE8C /* SocialMediaLinks+Schema.swift */,
-				5285DD412C496B2900BCDE8C /* SocialProof.swift */,
-				5285DD2F2C496B2900BCDE8C /* SocialProof+Schema.swift */,
-				5285DD5D2C496B2A00BCDE8C /* Tag.swift */,
-				5285DD3E2C496B2900BCDE8C /* Tag+Schema.swift */,
-				5285DD2C2C496B2900BCDE8C /* ThumbPreview.swift */,
-				5285DD552C496B2A00BCDE8C /* ThumbPreview+Schema.swift */,
-				5285DD6B2C496B2A00BCDE8C /* Track.swift */,
-				5285DD3A2C496B2900BCDE8C /* Track+Schema.swift */,
-				5285DD682C496B2A00BCDE8C /* UserProfile.swift */,
-				5285DD382C496B2900BCDE8C /* UserProfile+Schema.swift */,
-				5285DD5F2C496B2A00BCDE8C /* UserProfileImage.swift */,
-				5285DD562C496B2A00BCDE8C /* UserProfileImage+Schema.swift */,
+				34B349712C6BB3A600267473 /* Address.swift */,
+				34B349322C6BB3A400267473 /* Address+Schema.swift */,
+				34B349882C6BB3A700267473 /* AmplifyModels.swift */,
+				34B3497B2C6BB3A600267473 /* Asset.swift */,
+				34B3495F2C6BB3A600267473 /* Asset+Schema.swift */,
+				34B349562C6BB3A500267473 /* AssetType.swift */,
+				34B3496E2C6BB3A600267473 /* CancelSubscriptionResult.swift */,
+				34B349472C6BB3A500267473 /* CancelSubscriptionResult+Schema.swift */,
+				34B349492C6BB3A500267473 /* CdnAssetUploadResponse.swift */,
+				34B349752C6BB3A600267473 /* CdnAssetUploadResponse+Schema.swift */,
+				34B349132C6BB3A300267473 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */,
+				34B3493F2C6BB3A500267473 /* ChallengeDayProgress.swift */,
+				34B349542C6BB3A500267473 /* ChallengeDayProgress+Schema.swift */,
+				34B349792C6BB3A600267473 /* ChallengeProgress.swift */,
+				34B349622C6BB3A600267473 /* ChallengeProgress+Schema.swift */,
+				34B3495B2C6BB3A600267473 /* ChallengeTaskProgress.swift */,
+				34B349162C6BB3A300267473 /* ChallengeTaskProgress+Schema.swift */,
+				34B3497E2C6BB3A700267473 /* Checklist.swift */,
+				34B349732C6BB3A600267473 /* Checklist+Schema.swift */,
+				34B349182C6BB3A300267473 /* ChecklistItem.swift */,
+				34B349702C6BB3A600267473 /* ChecklistItem+Schema.swift */,
+				34B3492C2C6BB3A400267473 /* Comment.swift */,
+				34B349342C6BB3A400267473 /* Comment+Schema.swift */,
+				34B349762C6BB3A600267473 /* CommentLike.swift */,
+				34B349172C6BB3A300267473 /* CommentLike+Schema.swift */,
+				34B3491D2C6BB3A400267473 /* CommentParentType.swift */,
+				34B349742C6BB3A600267473 /* CommentType.swift */,
+				34B3495D2C6BB3A600267473 /* CommentVisibility.swift */,
+				34B349612C6BB3A600267473 /* DailyLifescore.swift */,
+				34B349122C6BB3A300267473 /* DailyLifescore+Schema.swift */,
+				34B3491E2C6BB3A400267473 /* DayOfWeek.swift */,
+				34B349412C6BB3A500267473 /* Entity.swift */,
+				34B349302C6BB3A400267473 /* Entity+Schema.swift */,
+				34B3493A2C6BB3A500267473 /* EntityImage.swift */,
+				34B349572C6BB3A500267473 /* EntityImage+Schema.swift */,
+				34B3497F2C6BB3A700267473 /* EntityImageType.swift */,
+				34B349532C6BB3A500267473 /* EntityLike.swift */,
+				34B3496A2C6BB3A600267473 /* EntityLike+Schema.swift */,
+				34B3491C2C6BB3A400267473 /* EntityLiveState.swift */,
+				34B3493B2C6BB3A500267473 /* EntityRelations.swift */,
+				34B349592C6BB3A500267473 /* EntityRelations+Schema.swift */,
+				34B349802C6BB3A700267473 /* EntityShareContent.swift */,
+				34B349872C6BB3A700267473 /* EntityShareContent+Schema.swift */,
+				34B3496F2C6BB3A600267473 /* EntityTag.swift */,
+				34B349252C6BB3A400267473 /* EntityTag+Schema.swift */,
+				34B3496D2C6BB3A600267473 /* EntityType.swift */,
+				34B349332C6BB3A400267473 /* EntityViews.swift */,
+				34B3494F2C6BB3A500267473 /* EntityViews+Schema.swift */,
+				34B3497C2C6BB3A700267473 /* EntityVisibility.swift */,
+				34B349362C6BB3A400267473 /* GetRecommendationsRecommenderType.swift */,
+				34B3495A2C6BB3A600267473 /* GrowthCoinTransaction.swift */,
+				34B349602C6BB3A600267473 /* GrowthCoinTransaction+Schema.swift */,
+				34B3491B2C6BB3A400267473 /* GrowthCoinTransactionSource.swift */,
+				34B3492A2C6BB3A400267473 /* GrowthCoinTransactionSourceEvent.swift */,
+				34B349482C6BB3A500267473 /* ItemCompletion.swift */,
+				34B3494E2C6BB3A500267473 /* ItemCompletion+Schema.swift */,
+				34B3494A2C6BB3A500267473 /* ItemFrequency.swift */,
+				34B349202C6BB3A400267473 /* Journal.swift */,
+				34B3496C2C6BB3A600267473 /* Journal+Schema.swift */,
+				34B349502C6BB3A500267473 /* JournalImage.swift */,
+				34B349352C6BB3A400267473 /* JournalImage+Schema.swift */,
+				34B349422C6BB3A500267473 /* JournalType.swift */,
+				34B3493C2C6BB3A500267473 /* MonthlyLifescore.swift */,
+				34B349452C6BB3A500267473 /* MonthlyLifescore+Schema.swift */,
+				34B349292C6BB3A400267473 /* Note.swift */,
+				34B3491F2C6BB3A400267473 /* Note+Schema.swift */,
+				34B3497D2C6BB3A700267473 /* PaymentMethod.swift */,
+				34B349382C6BB3A400267473 /* PaymentMethod+Schema.swift */,
+				34B3494C2C6BB3A500267473 /* PlaybackMedia.swift */,
+				34B349142C6BB3A300267473 /* PlaybackMedia+Schema.swift */,
+				34B349582C6BB3A500267473 /* PurchaseResult.swift */,
+				34B3493E2C6BB3A500267473 /* PurchaseResult+Schema.swift */,
+				34B349652C6BB3A600267473 /* RecentlyPlayed.swift */,
+				34B349632C6BB3A600267473 /* RecentlyPlayed+Schema.swift */,
+				34B349552C6BB3A500267473 /* RecentlyPlayedChild.swift */,
+				34B3493D2C6BB3A500267473 /* RecentlyPlayedChild+Schema.swift */,
+				34B349212C6BB3A400267473 /* recommendedItem.swift */,
+				34B349832C6BB3A700267473 /* recommendedItem+Schema.swift */,
+				34B349312C6BB3A400267473 /* recommendedResult.swift */,
+				34B3494B2C6BB3A500267473 /* recommendedResult+Schema.swift */,
+				34B349692C6BB3A600267473 /* ReferralEarningsSummary.swift */,
+				34B349462C6BB3A500267473 /* ReferralEarningsSummary+Schema.swift */,
+				34B349852C6BB3A700267473 /* ReferralProfile.swift */,
+				34B349722C6BB3A600267473 /* ReferralProfile+Schema.swift */,
+				34B349372C6BB3A400267473 /* ReferralTransactionDetail.swift */,
+				34B349812C6BB3A700267473 /* ReferralTransactionDetail+Schema.swift */,
+				34B3492F2C6BB3A400267473 /* RenewOfferResponse.swift */,
+				34B3495C2C6BB3A600267473 /* RenewOfferResponse+Schema.swift */,
+				34B349232C6BB3A400267473 /* RenewOfferResponsePaymentIntent.swift */,
+				34B349272C6BB3A400267473 /* RenewOfferResponsePaymentIntent+Schema.swift */,
+				34B349512C6BB3A500267473 /* RevenueCatEntitlementResponse.swift */,
+				34B349152C6BB3A300267473 /* RevenueCatEntitlementResponse+Schema.swift */,
+				34B349402C6BB3A500267473 /* RevenueCatSubscriber.swift */,
+				34B349822C6BB3A700267473 /* RevenueCatSubscriber+Schema.swift */,
+				34B349772C6BB3A600267473 /* SearchHitEntity_source.swift */,
+				34B3491A2C6BB3A400267473 /* SearchHitEntity_source+Schema.swift */,
+				34B3497A2C6BB3A600267473 /* searchHitEntity.swift */,
+				34B3496B2C6BB3A600267473 /* searchHitEntity+Schema.swift */,
+				34B349192C6BB3A300267473 /* searchResults.swift */,
+				34B349682C6BB3A600267473 /* searchResults+Schema.swift */,
+				34B349242C6BB3A400267473 /* SocialMediaLinks.swift */,
+				34B3492B2C6BB3A400267473 /* SocialMediaLinks+Schema.swift */,
+				34B349282C6BB3A400267473 /* SocialProof.swift */,
+				34B349392C6BB3A500267473 /* SocialProof+Schema.swift */,
+				34B349662C6BB3A600267473 /* StripeIntentResponse.swift */,
+				34B3492D2C6BB3A400267473 /* StripeIntentResponse+Schema.swift */,
+				34B349642C6BB3A600267473 /* StripeTransaction.swift */,
+				34B349432C6BB3A500267473 /* StripeTransaction+Schema.swift */,
+				34B3492E2C6BB3A400267473 /* StripeTransactionLineItem.swift */,
+				34B349102C6BB3A300267473 /* StripeTransactionLineItem+Schema.swift */,
+				34B3490F2C6BB3A300267473 /* Tag.swift */,
+				34B349442C6BB3A500267473 /* Tag+Schema.swift */,
+				34B3495E2C6BB3A600267473 /* ThumbPreview.swift */,
+				34B349112C6BB3A300267473 /* ThumbPreview+Schema.swift */,
+				34B349222C6BB3A400267473 /* Track.swift */,
+				34B349782C6BB3A600267473 /* Track+Schema.swift */,
+				34B349862C6BB3A700267473 /* UserProfile.swift */,
+				34B349672C6BB3A600267473 /* UserProfile+Schema.swift */,
+				34B349842C6BB3A700267473 /* UserProfileImage.swift */,
+				34B349262C6BB3A400267473 /* UserProfileImage+Schema.swift */,
+				34B3494D2C6BB3A500267473 /* ViewSession.swift */,
+				34B349522C6BB3A500267473 /* ViewSession+Schema.swift */,
 			);
 			name = AmplifyModels;
 			sourceTree = "<group>";
@@ -1497,76 +1636,102 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				34B349B62C6BB3A700267473 /* MonthlyLifescore.swift in Sources */,
 				7CA846A52C3569FA0071FA9E /* SearchNoteModel.swift in Sources */,
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
-				5285DD9A2C496B2B00BCDE8C /* AmplifyModels.swift in Sources */,
+				34B349D42C6BB3A700267473 /* GrowthCoinTransaction.swift in Sources */,
 				7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */,
+				34B349BB2C6BB3A700267473 /* Entity.swift in Sources */,
 				7CA846A52C3569FA0071FA9E /* SearchNoteModel.swift in Sources */,
+				34B349F32C6BB3A700267473 /* ChallengeProgress.swift in Sources */,
 				7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				34B349E32C6BB3A700267473 /* ReferralEarningsSummary.swift in Sources */,
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
-				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
-				5285DD7E2C496B2B00BCDE8C /* ChecklistItem.swift in Sources */,
-				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				34B349DA2C6BB3A700267473 /* GrowthCoinTransaction+Schema.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				34B349B82C6BB3A700267473 /* PurchaseResult+Schema.swift in Sources */,
+				34B349D82C6BB3A700267473 /* ThumbPreview.swift in Sources */,
+				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
+				34B349F82C6BB3A700267473 /* Checklist.swift in Sources */,
+				34B349AE2C6BB3A700267473 /* Comment+Schema.swift in Sources */,
 				525C67912C459EC700C06569 /* WholeLifeScoresHistoryView.swift in Sources */,
+				34B349B52C6BB3A700267473 /* EntityRelations.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				34B349EC2C6BB3A700267473 /* ReferralProfile+Schema.swift in Sources */,
+				34B349A82C6BB3A700267473 /* StripeTransactionLineItem.swift in Sources */,
+				34B349F62C6BB3A700267473 /* EntityVisibility.swift in Sources */,
 				7C0C34092C524F7400AAD8B4 /* AmplifyImageService.swift in Sources */,
+				34B349E52C6BB3A700267473 /* searchHitEntity+Schema.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
 				7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */,
-				5285DDB12C496B2B00BCDE8C /* Asset.swift in Sources */,
 				5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */,
 				7CA8469B2C3515D90071FA9E /* NoteCard.swift in Sources */,
+				34B349D62C6BB3A700267473 /* RenewOfferResponse+Schema.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
+				34B349D22C6BB3A700267473 /* PurchaseResult.swift in Sources */,
+				34B349D52C6BB3A700267473 /* ChallengeTaskProgress.swift in Sources */,
+				34B349C82C6BB3A700267473 /* ItemCompletion+Schema.swift in Sources */,
 				528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
+				34B349CE2C6BB3A700267473 /* ChallengeDayProgress+Schema.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
+				34B349DD2C6BB3A700267473 /* RecentlyPlayed+Schema.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				34B349A72C6BB3A700267473 /* StripeIntentResponse+Schema.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
+				34B349A12C6BB3A700267473 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
-				5285DDA02C496B2B00BCDE8C /* ThumbPreview+Schema.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				34B349DF2C6BB3A700267473 /* RecentlyPlayed.swift in Sources */,
 				7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
-				5285DD7C2C496B2B00BCDE8C /* EntityShareContent+Schema.swift in Sources */,
+				34B349B02C6BB3A700267473 /* GetRecommendationsRecommenderType.swift in Sources */,
 				7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */,
 				7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */,
-				5285DD8E2C496B2B00BCDE8C /* JournalType.swift in Sources */,
+				34B349F12C6BB3A700267473 /* SearchHitEntity_source.swift in Sources */,
 				52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */,
 				5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */,
 				7CA8469B2C3515D90071FA9E /* NoteCard.swift in Sources */,
+				34B349FE2C6BB3A700267473 /* UserProfileImage.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
 				52F7A7812C401B44003ED3F8 /* LifeScoresHistoryScreen.swift in Sources */,
+				34B349EA2C6BB3A700267473 /* ChecklistItem+Schema.swift in Sources */,
+				34B349BA2C6BB3A700267473 /* RevenueCatSubscriber.swift in Sources */,
+				34B349C12C6BB3A700267473 /* CancelSubscriptionResult+Schema.swift in Sources */,
+				34B3498C2C6BB3A700267473 /* DailyLifescore+Schema.swift in Sources */,
+				34B34A012C6BB3A700267473 /* EntityShareContent+Schema.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
 				520ADEBA2C5D1A99009E13E3 /* LifeScoresAssessmentToolbar.swift in Sources */,
+				34B349E82C6BB3A700267473 /* CancelSubscriptionResult.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
-				5285DDA12C496B2B00BCDE8C /* UserProfileImage+Schema.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
+				34B349F92C6BB3A700267473 /* EntityImageType.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				525C67992C45A1C500C06569 /* AssessmentPromptsEnum.swift in Sources */,
 				7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
-				5285DD882C496B2B00BCDE8C /* searchResults+Schema.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				34B349CB2C6BB3A700267473 /* RevenueCatEntitlementResponse.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
-				5285DD812C496B2B00BCDE8C /* SearchHitEntity_source.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				7CF0F94F2C4E4EB20054AFB1 /* RTELinkDialog.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				34B349BD2C6BB3A700267473 /* StripeTransaction+Schema.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
-				5285DDBF2C496B2B00BCDE8C /* CommentType.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
@@ -1574,95 +1739,102 @@
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */,
-				5285DDB82C496B2B00BCDE8C /* Note.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */,
 				52F3928A2BB30C040001885A /* Tattle.swift in Sources */,
+				34B349C22C6BB3A700267473 /* ItemCompletion.swift in Sources */,
 				5284437A2C5C02FB00484671 /* LifeScoresHistoryToolbar.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52A2E3DD2C58388D00DD8537 /* DateExtension.swift in Sources */,
-				5285DD872C496B2B00BCDE8C /* Asset+Schema.swift in Sources */,
 				7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */,
-				5285DDB52C496B2B00BCDE8C /* EntityLike.swift in Sources */,
 				7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */,
+				34B349932C6BB3A700267473 /* searchResults.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
-				5285DD862C496B2B00BCDE8C /* EntityLike+Schema.swift in Sources */,
-				5285DDA32C496B2B00BCDE8C /* Note+Schema.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
-				5285DD8F2C496B2B00BCDE8C /* PlaybackMedia+Schema.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
+				34B349952C6BB3A700267473 /* GrowthCoinTransactionSource.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
+				34B349B32C6BB3A700267473 /* SocialProof+Schema.swift in Sources */,
 				525C67972C45A11600C06569 /* LifeScoresAssessmentView.swift in Sources */,
-				5285DD852C496B2B00BCDE8C /* Track+Schema.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
+				34B349AD2C6BB3A700267473 /* EntityViews.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
-				5285DD842C496B2B00BCDE8C /* JournalImage+Schema.swift in Sources */,
-				5285DD8A2C496B2B00BCDE8C /* Journal+Schema.swift in Sources */,
+				34B349E92C6BB3A700267473 /* EntityTag.swift in Sources */,
+				34B3498F2C6BB3A700267473 /* RevenueCatEntitlementResponse+Schema.swift in Sources */,
 				4C4B5EB32C3CC6A300902164 /* FeaturedVideoCard.swift in Sources */,
+				34B349F22C6BB3A700267473 /* Track+Schema.swift in Sources */,
 				7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */,
+				34B349912C6BB3A700267473 /* CommentLike+Schema.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
+				34B3499F2C6BB3A700267473 /* EntityTag+Schema.swift in Sources */,
+				34B349F02C6BB3A700267473 /* CommentLike.swift in Sources */,
+				34B349F42C6BB3A700267473 /* searchHitEntity.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
 				52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */,
 				7CFCC79D2C5C9181005ACDCF /* ShareUrls.swift in Sources */,
-				5285DD902C496B2B00BCDE8C /* Entity+Schema.swift in Sources */,
 				52491E792C25F3CE00300158 /* CourseOutlineView.swift in Sources */,
 				7C475C1D2C41593C0011F2FF /* JournalScreen.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
 				7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */,
 				7CA74D3D2C3FBC8000CC8F1E /* SearchJournalModel.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
+				34B349F72C6BB3A700267473 /* PaymentMethod.swift in Sources */,
+				34B349D92C6BB3A700267473 /* Asset+Schema.swift in Sources */,
+				34B3499C2C6BB3A700267473 /* Track.swift in Sources */,
+				34B349A42C6BB3A700267473 /* GrowthCoinTransactionSourceEvent.swift in Sources */,
+				34B349A62C6BB3A700267473 /* Comment.swift in Sources */,
 				7CF0F9512C4E4EB20054AFB1 /* RTETextViewDelegate.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
+				34B349C72C6BB3A700267473 /* ViewSession.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
 				7C71CC022C4112B500C1A8D9 /* JournalList.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
 				7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */,
+				34B349D02C6BB3A700267473 /* AssetType.swift in Sources */,
+				34B349F52C6BB3A700267473 /* Asset.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
-				5285DDB42C496B2B00BCDE8C /* GrowthCoinTransactionSource.swift in Sources */,
-				5285DD772C496B2B00BCDE8C /* ThumbPreview.swift in Sources */,
 				7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
-				5285DDB62C496B2B00BCDE8C /* Track.swift in Sources */,
+				34B3498E2C6BB3A700267473 /* PlaybackMedia+Schema.swift in Sources */,
 				52E1F5752BDAA7490054493C /* ShareIcon.swift in Sources */,
+				34B349E72C6BB3A700267473 /* EntityType.swift in Sources */,
 				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
-				5285DD802C496B2B00BCDE8C /* EntityRelations.swift in Sources */,
-				5285DDA22C496B2B00BCDE8C /* Comment.swift in Sources */,
 				7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */,
-				5285DDA52C496B2B00BCDE8C /* GrowthCoinTransaction.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
+				34B349992C6BB3A700267473 /* Note+Schema.swift in Sources */,
 				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
-				5285DDAE2C496B2B00BCDE8C /* CommentLike+Schema.swift in Sources */,
+				34B349C02C6BB3A700267473 /* ReferralEarningsSummary+Schema.swift in Sources */,
+				34B349D12C6BB3A700267473 /* EntityImage+Schema.swift in Sources */,
 				526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
+				34B349922C6BB3A700267473 /* ChecklistItem.swift in Sources */,
 				7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
 				7CA846AA2C35831B0071FA9E /* NoteDetailView.swift in Sources */,
-				5285DDA92C496B2B00BCDE8C /* EntityTag.swift in Sources */,
+				34B349982C6BB3A700267473 /* DayOfWeek.swift in Sources */,
 				5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
-				5285DDAC2C496B2B00BCDE8C /* GrowthCoinTransaction+Schema.swift in Sources */,
 				7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */,
 				52B3AE102C07AFAF0086F801 /* GetCourse.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
-				5285DDB92C496B2B00BCDE8C /* EntityRelations+Schema.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
 				52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
@@ -1670,196 +1842,210 @@
 				7CF0F94A2C4E4EB20054AFB1 /* RTEController.swift in Sources */,
 				52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */,
 				7C218B732C25700D00869501 /* DebounceText.swift in Sources */,
+				34B349FD2C6BB3A700267473 /* recommendedItem+Schema.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				34B349CA2C6BB3A700267473 /* JournalImage.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				34B349EB2C6BB3A700267473 /* Address.swift in Sources */,
 				52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */,
+				34B349A02C6BB3A700267473 /* UserProfileImage+Schema.swift in Sources */,
+				34B349E62C6BB3A700267473 /* Journal+Schema.swift in Sources */,
 				7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
-				5285DD762C496B2B00BCDE8C /* MonthlyLifescore+Schema.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
-				5285DD962C496B2B00BCDE8C /* ItemCompletion.swift in Sources */,
 				52F9A33D2C53CF5300CB9D74 /* WholeLifeScoresLandingView.swift in Sources */,
 				7CF0F94B2C4E4EB20054AFB1 /* RTEFormatBar.swift in Sources */,
-				5285DD9B2C496B2B00BCDE8C /* DailyLifescore+Schema.swift in Sources */,
-				5285DDBE2C496B2B00BCDE8C /* Journal.swift in Sources */,
 				52F9A33B2C53CF4100CB9D74 /* DailyLifeScoresLandingView.swift in Sources */,
-				5285DDAF2C496B2B00BCDE8C /* SearchHitEntity_source+Schema.swift in Sources */,
 				52CCB93C2C4AB8B7005FB044 /* FilterBar.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				34B349B22C6BB3A700267473 /* PaymentMethod+Schema.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
-				5285DD782C496B2B00BCDE8C /* RecentlyPlayedChild+Schema.swift in Sources */,
-				5285DDB72C496B2B00BCDE8C /* ItemFrequency.swift in Sources */,
 				525C67932C459EF200C06569 /* DailyLifeScoresHistoryView.swift in Sources */,
 				5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */,
+				34B349A22C6BB3A700267473 /* SocialProof.swift in Sources */,
 				52A2E3D92C56877600DD8537 /* LifeScoresHistoryViewModel.swift in Sources */,
+				34B349E42C6BB3A700267473 /* EntityLike+Schema.swift in Sources */,
+				34B349DB2C6BB3A700267473 /* DailyLifescore.swift in Sources */,
+				34B349CD2C6BB3A700267473 /* EntityLike.swift in Sources */,
 				7CFCC79F2C5C9194005ACDCF /* ShareButton.swift in Sources */,
 				52144F862C405C1500B2F364 /* TabBar.swift in Sources */,
 				521536862C32F19600B4FE0C /* CommentList.swift in Sources */,
 				7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */,
 				52767D5D2BBF46E400E04C96 /* LearnShelf.swift in Sources */,
-				5285DDA42C496B2B00BCDE8C /* SocialMediaLinks.swift in Sources */,
-				5285DDA82C496B2B00BCDE8C /* Tag.swift in Sources */,
 				7CE0546C2C22C88F007B7A1F /* GetNote.swift in Sources */,
 				52B1D29E2B4764DD0021E93F /* SignInScreen.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				52F9A3372C53BE1A00CB9D74 /* LifeScoresLandingViewModel.swift in Sources */,
-				5285DD752C496B2B00BCDE8C /* Checklist.swift in Sources */,
-				5285DD942C496B2B00BCDE8C /* MonthlyLifescore.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				34B349EE2C6BB3A700267473 /* CommentType.swift in Sources */,
+				34B349BC2C6BB3A700267473 /* JournalType.swift in Sources */,
+				34B349B12C6BB3A700267473 /* ReferralTransactionDetail.swift in Sources */,
 				520ADEB82C5D1853009E13E3 /* WelcomeToolbar.swift in Sources */,
 				52F415FD2C595DC200BE8E11 /* AttributedString.swift in Sources */,
+				34B349DC2C6BB3A700267473 /* ChallengeProgress+Schema.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
-				5285DD972C496B2B00BCDE8C /* EntityImageType.swift in Sources */,
+				34B3498B2C6BB3A700267473 /* ThumbPreview+Schema.swift in Sources */,
+				34B3499D2C6BB3A700267473 /* RenewOfferResponsePaymentIntent.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
+				34B349B72C6BB3A700267473 /* RecentlyPlayedChild+Schema.swift in Sources */,
 				7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */,
+				34B349ED2C6BB3A700267473 /* Checklist+Schema.swift in Sources */,
 				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
 				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
+				34B349972C6BB3A700267473 /* CommentParentType.swift in Sources */,
 				7C71CC042C41151D00C1A8D9 /* JournalSearchBar.swift in Sources */,
+				34B349892C6BB3A700267473 /* Tag.swift in Sources */,
 				52F899B02BD8492900A96BD3 /* Searchable.swift in Sources */,
 				522B6C152BB5E25A00AA87B4 /* NotificationsScreen.swift in Sources */,
 				7C12B7BF2C4F98AD005316EC /* DismissKeyboard.swift in Sources */,
 				7CA8469D2C3516750071FA9E /* SkeletonCard.swift in Sources */,
+				34B349AC2C6BB3A700267473 /* Address+Schema.swift in Sources */,
 				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCard.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
 				52FC58CB2BBF587A0000BC4D /* SearchModel.swift in Sources */,
-				5285DDB22C496B2B00BCDE8C /* Entity.swift in Sources */,
 				52767D5F2BBF49EF00E04C96 /* LearnCard.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
-				5285DD9D2C496B2B00BCDE8C /* CommentLike.swift in Sources */,
-				5285DDB32C496B2B00BCDE8C /* UserProfile.swift in Sources */,
+				34B349FC2C6BB3A700267473 /* RevenueCatSubscriber+Schema.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
+				34B3499E2C6BB3A700267473 /* SocialMediaLinks.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7C12B7C32C4FB720005316EC /* CreateJournalModel.swift in Sources */,
+				34B349CC2C6BB3A700267473 /* ViewSession+Schema.swift in Sources */,
 				7CF9B43B2C5143CA00848C1A /* JournalCreatePlaceholder.swift in Sources */,
-				5285DD8D2C496B2B00BCDE8C /* CommentParentType.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
+				34B349962C6BB3A700267473 /* EntityLiveState.swift in Sources */,
+				34B349EF2C6BB3A700267473 /* CdnAssetUploadResponse+Schema.swift in Sources */,
+				34B349BF2C6BB3A700267473 /* MonthlyLifescore+Schema.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
+				34B349E02C6BB3A700267473 /* StripeIntentResponse.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
+				34B349C92C6BB3A700267473 /* EntityViews+Schema.swift in Sources */,
+				34B349FF2C6BB3A700267473 /* ReferralProfile.swift in Sources */,
+				34B349FB2C6BB3A700267473 /* ReferralTransactionDetail+Schema.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
-				5285DD9C2C496B2B00BCDE8C /* Checklist+Schema.swift in Sources */,
+				34B349D32C6BB3A700267473 /* EntityRelations+Schema.swift in Sources */,
 				52F1494A2C3CC48D00FFC7CB /* EntityLikesView.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
-				5285DD792C496B2B00BCDE8C /* SocialMediaLinks+Schema.swift in Sources */,
-				5285DD9F2C496B2B00BCDE8C /* AssetType.swift in Sources */,
 				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
+				34B349C62C6BB3A700267473 /* PlaybackMedia.swift in Sources */,
+				34B349A92C6BB3A700267473 /* RenewOfferResponse.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
+				34B349E22C6BB3A700267473 /* searchResults+Schema.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
-				5285DD922C496B2B00BCDE8C /* RecentlyPlayedChild.swift in Sources */,
-				5285DD892C496B2B00BCDE8C /* Tag+Schema.swift in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
 				03512FB4FEF656602094F31A /* (null) in Sources */,
+				34B349D72C6BB3A700267473 /* CommentVisibility.swift in Sources */,
+				34B349AF2C6BB3A700267473 /* JournalImage+Schema.swift in Sources */,
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
 				528443782C5C02BA00484671 /* LifeScoresLandingToolbar.swift in Sources */,
-				5285DDAD2C496B2B00BCDE8C /* DayOfWeek.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				34B349FA2C6BB3A700267473 /* EntityShareContent.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
-				5285DDBD2C496B2B00BCDE8C /* RecentlyPlayed+Schema.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				34B349E12C6BB3A700267473 /* UserProfile+Schema.swift in Sources */,
 				52A2E3DB2C56F16C00DD8537 /* LifeScoreChart.swift in Sources */,
-				5285DDA62C496B2B00BCDE8C /* GrowthCoinTransactionSourceEvent.swift in Sources */,
 				52A94F6B2C20736400ADDB13 /* ListRecentlyPlayed.swift in Sources */,
 				7C12B7C52C4FBA41005316EC /* JournalInput.swift in Sources */,
 				52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */,
 				7C71CC062C4115D900C1A8D9 /* JournalPrivacyModal.swift in Sources */,
-				5285DD932C496B2B00BCDE8C /* EntityImage.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
+				34B349B92C6BB3A700267473 /* ChallengeDayProgress.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
 				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
 				528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */,
-				5285DD952C496B2B00BCDE8C /* searchHitEntity+Schema.swift in Sources */,
 				5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				525C679B2C45A40100C06569 /* ToolBars.swift in Sources */,
 				5211502B2C3D5C1800B91CC3 /* EntityLikeRequests.swift in Sources */,
+				34B349942C6BB3A700267473 /* SearchHitEntity_source+Schema.swift in Sources */,
 				7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */,
-				5285DD7B2C496B2B00BCDE8C /* PlaybackMedia.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
+				34B349C42C6BB3A700267473 /* ItemFrequency.swift in Sources */,
+				34B3498A2C6BB3A700267473 /* StripeTransactionLineItem+Schema.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
+				34B34A002C6BB3A700267473 /* UserProfile.swift in Sources */,
+				34B349A52C6BB3A700267473 /* SocialMediaLinks+Schema.swift in Sources */,
 				523431582C359650007672AE /* Formatters.swift in Sources */,
 				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
+				34B349A32C6BB3A700267473 /* Note.swift in Sources */,
 				5271D81D2C2DA0540051348E /* CommentListView.swift in Sources */,
-				5285DDBB2C496B2B00BCDE8C /* JournalImage.swift in Sources */,
-				5285DD8B2C496B2B00BCDE8C /* EntityShareContent.swift in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
 				7C12B7BB2C4F8DE7005316EC /* JournalDetail.swift in Sources */,
 				524C4B742BC09F7100CBE815 /* GDImage.swift in Sources */,
 				525C67952C459F2E00C06569 /* LifeScoresProgressView.swift in Sources */,
+				34B349AB2C6BB3A700267473 /* recommendedResult.swift in Sources */,
 				7C9E66722C6373340064541C /* GrowthCoinTransactionModel.swift in Sources */,
-				5285DDB02C496B2B00BCDE8C /* searchHitEntity.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
+				34B349902C6BB3A700267473 /* ChallengeTaskProgress+Schema.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
-				5285DD822C496B2B00BCDE8C /* EntityType.swift in Sources */,
+				34B349DE2C6BB3A700267473 /* StripeTransaction.swift in Sources */,
 				7C9E66702C6372A30064541C /* GrowthCoinRequests.swift in Sources */,
-				5285DDAB2C496B2B00BCDE8C /* EntityImage+Schema.swift in Sources */,
-				5285DDAA2C496B2B00BCDE8C /* UserProfileImage.swift in Sources */,
-				5285DD7A2C496B2B00BCDE8C /* SocialProof+Schema.swift in Sources */,
-				5285DD8C2C496B2B00BCDE8C /* SocialProof.swift in Sources */,
-				5285DD9E2C496B2B00BCDE8C /* Comment+Schema.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
+				34B3499A2C6BB3A700267473 /* Journal.swift in Sources */,
 				52D3577A2BB07CF600E7B881 /* ForgotPasswordScreen.swift in Sources */,
-				5285DDBA2C496B2B00BCDE8C /* ItemCompletion+Schema.swift in Sources */,
 				52F899B22BD858A700A96BD3 /* Playable.swift in Sources */,
-				5285DD992C496B2B00BCDE8C /* EntityTag+Schema.swift in Sources */,
 				52F9A3392C53BEFD00CB9D74 /* LifeScoresRequests.swift in Sources */,
 				5284437E2C5C0AD800484671 /* JournalDetailToolbar.swift in Sources */,
-				5285DD7F2C496B2B00BCDE8C /* RecentlyPlayed.swift in Sources */,
-				5285DDBC2C496B2B00BCDE8C /* ChecklistItem+Schema.swift in Sources */,
 				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
+				34B349AA2C6BB3A700267473 /* Entity+Schema.swift in Sources */,
 				52F1494C2C3CD68B00FFC7CB /* SocialProofRequests.swift in Sources */,
+				34B349B42C6BB3A700267473 /* EntityImage.swift in Sources */,
+				34B3498D2C6BB3A700267473 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */,
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
 				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
-				5285DD912C496B2B00BCDE8C /* DailyLifescore.swift in Sources */,
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */,
+				34B3499B2C6BB3A700267473 /* recommendedItem.swift in Sources */,
 				7CF0F94D2C4E4EB20054AFB1 /* RTEFormatting.swift in Sources */,
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
-				5285DD982C496B2B00BCDE8C /* searchResults.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
 				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
-				5285DDA72C496B2B00BCDE8C /* CommentVisibility.swift in Sources */,
+				34B349C32C6BB3A700267473 /* CdnAssetUploadResponse.swift in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				34B34A022C6BB3A700267473 /* AmplifyModels.swift in Sources */,
 				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
 				522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */,
 				7CA846A82C3582E10071FA9E /* NoteEntityCard.swift in Sources */,
 				5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */,
-				5285DD7D2C496B2B00BCDE8C /* EntityVisibility.swift in Sources */,
+				34B349CF2C6BB3A700267473 /* RecentlyPlayedChild.swift in Sources */,
 				529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */,
-				5285DD832C496B2B00BCDE8C /* UserProfile+Schema.swift in Sources */,
+				34B349BE2C6BB3A700267473 /* Tag+Schema.swift in Sources */,
+				34B349C52C6BB3A700267473 /* recommendedResult+Schema.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2073,6 +2259,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrowthDay/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses access to camera to upload pictures";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses access to microphone to support Brendon AI call";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app uses access to photo gallery to upload pictures";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -2093,7 +2282,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app.elrond;
+				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
@@ -2125,6 +2314,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrowthDay/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses access to camera to upload pictures";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses access to microphone to support Brendon AI call";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app uses access to photo gallery to upload pictures";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -2145,10 +2337,10 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app.elrond;
+				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.growthday.app.elrond";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.growthday.app 1723560700";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

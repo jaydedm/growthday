@@ -6,6 +6,7 @@ public struct SocialProof: Model {
   public let parentId: String
   public var version: Int?
   public var likesCount: Int?
+  public var joinCount: Int?
   public var commentsCount: Int?
   public var sharesCount: Int?
   public var entityLikes: List<EntityLike>?
@@ -16,6 +17,7 @@ public struct SocialProof: Model {
   public init(parentId: String,
       version: Int? = nil,
       likesCount: Int? = nil,
+      joinCount: Int? = nil,
       commentsCount: Int? = nil,
       sharesCount: Int? = nil,
       entityLikes: List<EntityLike>? = [],
@@ -23,6 +25,7 @@ public struct SocialProof: Model {
     self.init(parentId: parentId,
       version: version,
       likesCount: likesCount,
+      joinCount: joinCount,
       commentsCount: commentsCount,
       sharesCount: sharesCount,
       entityLikes: entityLikes,
@@ -33,6 +36,7 @@ public struct SocialProof: Model {
   internal init(parentId: String,
       version: Int? = nil,
       likesCount: Int? = nil,
+      joinCount: Int? = nil,
       commentsCount: Int? = nil,
       sharesCount: Int? = nil,
       entityLikes: List<EntityLike>? = [],
@@ -42,6 +46,7 @@ public struct SocialProof: Model {
       self.parentId = parentId
       self.version = version
       self.likesCount = likesCount
+      self.joinCount = joinCount
       self.commentsCount = commentsCount
       self.sharesCount = sharesCount
       self.entityLikes = entityLikes

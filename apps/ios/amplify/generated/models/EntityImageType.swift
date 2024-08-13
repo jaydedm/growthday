@@ -9,4 +9,6 @@ public enum EntityImageType: String, EnumPersistable {
   case portrait = "PORTRAIT"
   case thumbnail = "THUMBNAIL"
   case title = "TITLE"
+  case endedBanner = "ENDED_BANNER"
+  case replayBanner = "REPLAY_BANNER"
 }

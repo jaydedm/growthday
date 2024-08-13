@@ -11,8 +11,8 @@ extension Note {
     case entityPosition
     case entityType
     case entityId
-    case owner
     case createdAt
+    case owner
     case updatedAt
   }
   
@@ -30,7 +30,8 @@ extension Note {
     model.syncPluralName = "Notes"
     
     model.attributes(
-      .index(fields: ["entityId", "entityPosition"], name: "notesByEntityIdAndEntityPosition"),
+      .index(fields: ["entityId", "createdAt"], name: "byEntityId"),
+      .index(fields: ["owner", "createdAt"], name: "byOwner"),
       .primaryKey(fields: [note.id])
     )
     
@@ -41,8 +42,8 @@ extension Note {
       .field(note.entityPosition, is: .optional, ofType: .int),
       .field(note.entityType, is: .required, ofType: .enum(type: EntityType.self)),
       .field(note.entityId, is: .required, ofType: .string),
+      .field(note.createdAt, is: .required, ofType: .dateTime),
       .field(note.owner, is: .optional, ofType: .string),
-      .field(note.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(note.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }
@@ -71,11 +72,11 @@ extension ModelPath where ModelType == Note {
   public var entityId: FieldPath<String>   {
       string("entityId") 
     }
-  public var owner: FieldPath<String>   {
-      string("owner") 
-    }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 
+    }
+  public var owner: FieldPath<String>   {
+      string("owner") 
     }
   public var updatedAt: FieldPath<Temporal.DateTime>   {
       datetime("updatedAt") 
