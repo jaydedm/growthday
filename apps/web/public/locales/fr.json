@@ -35,6 +35,25 @@
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
   "challenge": {
+    "coinsCount": "{coinsEarnedCount}/{0} pièces",
+    "daysCount": "{numberOfDays, plural, other {# jours} one {# jour}}",
+    "future-start": {
+      "days": "{0, plural, one {# jour} other {# jours}}",
+      "hours": "{0, plural, one {# heure} other {# heures}}",
+      "minutes": "{0, plural, one {# minute} other {# minutes}}",
+      "title": "Déverrouille"
+    },
+    "header": {
+      "task-count": "de"
+    },
+    "joinChallenge": "Participez au défi",
+    "joinedCount": "{0} a rejoint",
+    "task": {
+      "join-to-unlock": "Participez au défi pour débloquer"
+    },
+    "tasksCount": "{completedTasksCount}/{0} tâches"
+  },
+  "challenges": {
     "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
     "activeEmptyStateTitle": "Aucun défi actif",
     "coinsCount": "{0}/{totalDaysCount} pièces",

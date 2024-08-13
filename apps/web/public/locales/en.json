@@ -35,6 +35,25 @@
     "user-not-found-error": "User not found. Please check your credentials and try again."
   },
   "challenge": {
+    "coinsCount": "{coinsEarnedCount}/{0} coins",
+    "daysCount": "{numberOfDays, plural, other {# days} one {# day}}",
+    "future-start": {
+      "days": "{0, plural, one {# day} other {# days}}",
+      "hours": "{0, plural, one {# hour} other {# hours}}",
+      "minutes": "{0, plural, one {# minute} other {# minutes}}",
+      "title": "Unlocks in"
+    },
+    "header": {
+      "task-count": "of"
+    },
+    "joinChallenge": "Join Challenge",
+    "joinedCount": "{0} joined",
+    "task": {
+      "join-to-unlock": "Join Challenge to Unlock"
+    },
+    "tasksCount": "{completedTasksCount}/{0} tasks"
+  },
+  "challenges": {
     "activeEmptyStateSubtitle": "We're working on a new round of challenges. Check back soon!",
     "activeEmptyStateTitle": "No Active Challenges",
     "coinsCount": "{0}/{totalDaysCount} coins",

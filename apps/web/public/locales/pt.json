@@ -35,6 +35,25 @@
     "user-not-found-error": "Utilizador não encontrado. Verifique as suas credenciais e tente novamente."
   },
   "challenge": {
+    "coinsCount": "{coinsEarnedCount}/{0} moedas",
+    "daysCount": "{numberOfDays, plural, other {# dias} one {# dia}}",
+    "future-start": {
+      "days": "{0, plural, one {# dia} other {# dias}}",
+      "hours": "{0, plural, one {# hora} other {# horas}}",
+      "minutes": "{0, plural, one {# minuto} other {# minutos}}",
+      "title": "Desbloqueia em"
+    },
+    "header": {
+      "task-count": "do"
+    },
+    "joinChallenge": "Participe do desafio",
+    "joinedCount": "{0} entrou",
+    "task": {
+      "join-to-unlock": "Participe do desafio para desbloquear"
+    },
+    "tasksCount": "{completedTasksCount}/{0} tarefas"
+  },
+  "challenges": {
     "activeEmptyStateSubtitle": "Estamos trabalhando em uma nova rodada de desafios. Volte em breve!",
     "activeEmptyStateTitle": "Sem desafios ativos",
     "coinsCount": "{0}/{totalDaysCount} moedas",

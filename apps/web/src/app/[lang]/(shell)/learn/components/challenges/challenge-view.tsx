@@ -20,6 +20,8 @@ import { useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
 import Paper from '@mui/material/Paper';
+import { ChallengeDays } from './challenge-days';
+import { useRouter } from 'next/navigation';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
@@ -27,9 +29,9 @@ export type ChallengeViewProps = {
 };
 
 export function ChallengeView({
-  entity,
-  progressId: progressIdProp
-}: ChallengeViewProps) {
+                                entity,
+                                progressId: progressIdProp
+                              }: ChallengeViewProps) {
   const [progressId, setProgressId] = useState(progressIdProp);
   const userId = authStore.useTracked.userId();
   const { data: progress, isLoading } = useGetChallengeProgress(progressId);
@@ -39,8 +41,14 @@ export function ChallengeView({
     challengeUtils(entity, progress);
 
   const challengeStartTime = dayjs.tz(entity.startTime);
+  const isSignedIn = authStore.useTracked.isSignedIn();
+  const router = useRouter();
 
   const handleJoin = async () => {
+    if (!isSignedIn) {
+      router.push('/sign-in');
+      return;
+    }
     let startTime = dayjs.tz();
 
     if (challengeStartTime.isAfter(startTime)) {
@@ -115,6 +123,11 @@ export function ChallengeView({
           </Paper>
         </Stack>
       )}
+      <ChallengeDays
+        entity={entity}
+        progress={progress}
+        handleJoin={handleJoin}
+      />
     </>
   );
 }
