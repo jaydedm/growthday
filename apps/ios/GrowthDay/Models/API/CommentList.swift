@@ -38,8 +38,9 @@ import Amplify
     
     func create(content: String, parentId: String) {
         Task {
+            let htmlContent = "<p>\(content)</p>"
             await GrowthDayAPI.mutate(
-                request: .createComment(content: content, parentId: parentId)
+                request: .createComment(content: htmlContent, parentId: parentId)
             )
         }
     }

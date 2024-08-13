@@ -7,34 +7,32 @@ extension GraphQLRequest {
         let operationName = "listCommentByType"
         let document = """
             query ListCommentsByType($parentId: ID) {
-              \(operationName)(type: COMMENT, parentIdCreatedAt: {beginsWith: {parentId: $parentId}}, sortDirection: ASC) {
-                items {
-                  content
-                  id
-                  replies(sortDirection: ASC) {
-                    items {
-                      content
-                      id
-                      createdAt
-                      parentId
-                      parentType
-                      type
-                      updatedAt
-                      version
-                      visibility
+              \(operationName)(type: COMMENT, parentIdCreatedAt: {beginsWith: {parentId: $parentId}}, sortDirection: ASC)
+            {
+              items {
+                author {
+                  profileImage {
+                      s3Key
+                      height
+                      width
                     }
-                    nextToken
-                  }
+                  displayName
+                  bio
+                  owner
+                  publicProfileId
                   createdAt
-                  author {
-                    displayName
-                    owner
-                    profileImage {
-                      url
-                    }
-                  }
-                  parentId
-                  parentType
+                  updatedAt
+                }
+                content
+                id
+                createdAt
+                parentId
+                parentType
+                type
+                updatedAt
+                owner
+                version
+                visibility
                 }
               }
             }
@@ -82,26 +80,31 @@ extension GraphQLRequest {
         let document = """
             subscription MySubscription($parentId: ID!) {
               \(operationName)(filter: {parentId: {beginsWith: $parentId}}) {
-                id
-                owner
-                content
-                parentId
                 author {
-                  displayName
-                  owner
                   profileImage {
-                    url
-                  }
+                      s3Key
+                      height
+                      width
+                    }
+                  displayName
+                  bio
+                  owner
+                  publicProfileId
+                  createdAt
+                  updatedAt
                 }
-                owner
+                content
+                id
+                createdAt
+                parentId
                 parentType
                 type
-                createdAt
                 updatedAt
+                owner
                 version
                 visibility
+                }
               }
-            }
         """
         
         return GraphQLRequest<Comment>(

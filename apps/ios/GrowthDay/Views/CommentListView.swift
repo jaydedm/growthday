@@ -1,4 +1,5 @@
 import Foundation
+import AWSS3StoragePlugin
 import SwiftUI
 import Amplify
 
@@ -9,23 +10,37 @@ struct CommentListView: View {
     @State private var commentModel = CommentList()
     @State private var isShowingCommentTextField = false
     @State private var commentText = ""
-    @State var name: String = "Growthday User"
+    @State var displayName: String = "Growthday User"
+    @State var profileImage: UIImage? = nil
     
     @ViewBuilder
     func CommentView(_ comment: Comment) -> some View {
         let commentAge = Formatters.howLongAgo(comment.createdAt)
         
         HStack(alignment: .top) {
-            Circle()
-                .frame(width: 36)
-                .padding(.trailing, 10)
+            if let profileImage {
+                Image(uiImage: profileImage)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 36, maxHeight: 36)
+                    .clipShape(Circle())
+                    .padding(.trailing, 10)
+            } else {
+                Circle()
+                    .fill(.neutral50)
+                    .frame(width: 36)
+                    .padding(.trailing, 10)
+            }
+            
             VStack(alignment: .leading) {
                 HStack(alignment: .lastTextBaseline) {
-                    Text(name)
+                    Text(displayName)
                         .typography(.subHeading1)
+                    
                     Text(commentAge)
                         .typography(.caption)
                         .foregroundStyle(.textSecondary)
+                    
                     Spacer()
                     
                     /// Leaving the EDIT/DELETE operation until next PR. There are some design convos to be had due to limitations with Amplify iOS models. 
@@ -40,9 +55,10 @@ struct CommentListView: View {
                 }
                 .padding(.bottom, 2)
                 
-                Text(comment.content)
-                    .typography(.body)
-                    .padding(.bottom, 8)
+                RichTextReaderView(Binding(
+                    get: { comment.content },
+                    set: { _ in }
+                ))
                 
                 HStack {
                     Button("Like") {
@@ -51,6 +67,22 @@ struct CommentListView: View {
                     .buttonStyle(.inline)
                     .foregroundColor(.textSecondary)
                     Spacer()
+                }
+            }
+        }
+        .onAppear(perform: { setProfileInfo(comment) })
+    }
+    
+    private func setProfileInfo(_ comment: Comment) {
+        Task {
+            if let author = try? await comment.author, let _displayName = author.displayName {
+                displayName = _displayName
+            }
+            
+            if let profileImageKey = try? await comment.author?.profileImage?.s3Key {
+                let _profileImage = await AmplifyImageService.download(key: profileImageKey)
+                withAnimation {
+                    profileImage = _profileImage
                 }
             }
         }
@@ -107,23 +139,22 @@ struct CommentListView: View {
         VStack(spacing: 0) {
             /// Scrolling Comment list
             ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(spacing: 12) {
-                        ForEach(commentModel.list, id: \.id) { comment in
-                            CommentView(comment)
-                            .padding(.bottom, 12)
+                List {
+                    ForEach(commentModel.list, id: \.id) { comment in
+                        CommentView(comment)
+                            .listRowSeparator(.hidden)
                             .id(comment.id)
-                        }
                     }
                 }
+                .listStyle(.plain)
                 .task {
                     await commentModel.getCommentList(parentId: player.currentItem?.entityId)
                     commentModel.subscribeToCommentCreateEvents(parentId: player.currentItem?.entityId)
                     scrollToBottom(proxy: proxy)
                 }
                 .onChange(of: commentModel.list.count, perform: {_ in scrollToBottom(proxy: proxy) })
+                .contentMargins(16, for: .scrollContent)
                 .scrollIndicators(.hidden)
-                .padding([.leading, .trailing], 16)
             }
             
             /// New Comment Section

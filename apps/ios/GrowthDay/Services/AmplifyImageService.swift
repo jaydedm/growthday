@@ -57,12 +57,25 @@ struct AmplifyImageService {
         return nil
     }
     
-    // Downloads an image from Amplify Storage
+    /// Downloads an image from Amplify Storage
     static func download(path: String) async -> UIImage? {
         // Create a download task
         let task = Amplify.Storage.downloadData(
             path: .fromString(path)
         )
+        if let data = try? await task.value {
+            return UIImage(data: data)
+        } else {
+          return nil
+        }
+    }
+    
+    /// Downloads an image from Amplify Storage using the s3Key
+    static func download(key: String) async -> UIImage? {
+        let task = Amplify.Storage.downloadData(
+            path: .fromString(key)
+        )
+        
         if let data = try? await task.value {
             return UIImage(data: data)
         } else {
