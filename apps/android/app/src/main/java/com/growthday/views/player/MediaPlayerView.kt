@@ -256,7 +256,9 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     },
             ) {
                 Column {
-                    if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE) {
+                    val isDailyFire =
+                        currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
+                    if (isDailyFire) {
                         FullScreenDailyFirePlayer()
                     } else {
                         Player()

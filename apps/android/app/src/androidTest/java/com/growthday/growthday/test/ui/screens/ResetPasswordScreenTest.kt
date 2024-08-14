@@ -17,16 +17,14 @@ import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.LocalAuthSession
 import com.growthday.test.ui.MockWithThemeAndProviders
-import com.growthday.models.AuthSessionModel
 import com.growthday.models.AuthStatus
 import com.growthday.navigation.AppNavigator
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
-import com.growthday.growthday.test.ui.Mock
-import com.growthday.growthday.utils.Identifiers
+import com.growthday.test.ui.Mock
+import com.growthday.utils.Identifiers
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -34,7 +32,6 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
-import io.mockk.unmockkObject
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule

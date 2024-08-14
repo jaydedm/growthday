@@ -14,8 +14,8 @@ import com.growthday.navigation.AuthenticatedStack
 import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
 import com.growthday.utils.Identifiers
-import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.test.ui.Mock
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.test.ui.Mock
 import io.mockk.clearAllMocks
 import io.mockk.coVerify
 import io.mockk.every

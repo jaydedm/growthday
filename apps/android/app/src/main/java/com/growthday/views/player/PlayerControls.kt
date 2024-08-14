@@ -23,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +41,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.LocalCastPlayerViewModel
 import com.growthday.LocalExoPlayerViewModel
 import com.growthday.R
@@ -50,6 +52,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
+import com.growthday.styles.Orange700
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CastButton
@@ -385,18 +388,32 @@ fun ProgressSlider() {
     val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
     if (!isShowingControlOverlay) return
     val playerModel = rememberPlayerViewModel()
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val videoTime by playerModel.currentPosition.observeAsState(0f)
     val duration by playerModel.mediaItemDuration.observeAsState(0f)
+    val isDailyFireSlider =
+        currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
+
+
+    var colors: SliderColors = SliderDefaults.colors().copy(
+        thumbColor = MaterialTheme.colorScheme.secondary,
+        activeTrackColor = MaterialTheme.colorScheme.secondary
+    )
+
+    if (isDailyFireSlider) {
+        colors = SliderDefaults.colors().copy(
+            thumbColor = Orange700,
+            activeTrackColor = Orange700,
+        )
+    }
+
     Slider(
         value = videoTime.toFloat(),
         valueRange = 0F..duration.toFloat(),
         onValueChange = { newVal ->
             playerModel.seekTo(newVal.toLong())
         },
-        colors = SliderDefaults.colors(
-            thumbColor = MaterialTheme.colorScheme.secondary,
-            activeTrackColor = MaterialTheme.colorScheme.secondary
-        ),
+        colors = colors,
         modifier = Modifier
             .fillMaxWidth()
             .height(4.dp),

@@ -3,6 +3,7 @@ package com.growthday.styles
 import androidx.compose.ui.graphics.Color
 
 val DayBreak = Color(0xFFF67000)
+val Orange700 = Color(0xFFC74407)
 val Background = Color(0xFFF8F9FB)
 val Background_Dark = Color(0xFF222325)
 val Grey70 = Color(0xFF83878A)
