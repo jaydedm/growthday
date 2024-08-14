@@ -11,6 +11,11 @@ import {
   configureRecommenderEntityTopPicks,
   recommenderEntityTopPicks
 } from './functions/recommender/resource';
+import {
+  configureDynamoStreamEntityPutItem,
+  dynamoStreamEntityPutItem
+} from './functions/dynamodb/entity-put-item/resource';
+import { SsmParameterResolver } from './utils/parameter-store';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -20,10 +25,14 @@ const backend = defineBackend({
 
   // Lambdas
   copyDatasetsFromBucket,
+  dynamoStreamEntityPutItem,
   recommenderEntityTopPicks
 });
 
 export type Backend = typeof backend;
+
+// SSM custom parameter resolver
+const ssmParamResolver = new SsmParameterResolver(backend);
 
 // Define access
 addPersonalizePolicy(backend);
@@ -42,4 +51,11 @@ const personalizeApi = new PersonalizeApi(
 configureRecommenderEntityTopPicks(
   backend,
   personalizeApi.datasetGroup.attrDatasetGroupArn
+);
+
+// Configure personalise lambdas
+configureDynamoStreamEntityPutItem(
+  backend,
+  ssmParamResolver,
+  personalizeApi.datasetItems.attrDatasetArn
 );

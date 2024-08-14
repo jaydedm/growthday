@@ -2,7 +2,7 @@ import * as personalize from 'aws-cdk-lib/aws-personalize';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as cdk from 'aws-cdk-lib';
 import * as constructs from 'constructs';
-import { CfnDatasetGroup } from 'aws-cdk-lib/aws-personalize';
+import { CfnDatasetGroup, CfnDataset } from 'aws-cdk-lib/aws-personalize';
 import { getLowercaseResourceName, getResourceName } from '../utils/resource';
 
 /**
@@ -15,6 +15,8 @@ export class PersonalizeApi extends constructs.Construct {
   readonly stack: cdk.Stack;
   readonly datasetGroup: CfnDatasetGroup;
   readonly datasetRole: iam.Role;
+  readonly datasetItems: CfnDataset;
+  readonly datasetItemInteractions: CfnDataset;
 
   constructor(
     scope: constructs.Construct,
@@ -31,8 +33,8 @@ export class PersonalizeApi extends constructs.Construct {
     this.datasetRole = this.createDatasetRole();
 
     // Initialize datasets
-    this.createEntityInteractionsDataSet();
-    this.createEntityItemsDataSet();
+    this.datasetItemInteractions = this.createEntityInteractionsDataSet();
+    this.datasetItems = this.createEntityItemsDataSet();
   }
 
   // Initialize dataset group
@@ -59,7 +61,7 @@ export class PersonalizeApi extends constructs.Construct {
     });
   }
 
-  createEntityInteractionsDataSet() {
+  createEntityInteractionsDataSet(): CfnDataset {
     // Create the Interactions Schema
     const schema = new personalize.CfnSchema(this.stack, 'PersonalizeSchema', {
       name: getResourceName('EntityInteractionsSchema'),
@@ -104,9 +106,11 @@ export class PersonalizeApi extends constructs.Construct {
     // Ensure the dataset is created only after the dataset group and schema
     dataset.node.addDependency(this.datasetGroup);
     dataset.node.addDependency(schema);
+
+    return dataset;
   }
 
-  createEntityItemsDataSet() {
+  createEntityItemsDataSet(): CfnDataset {
     // Create the Items Schema
     const schema = new personalize.CfnSchema(this.stack, 'ItemsSchema', {
       name: getResourceName('EntitySchema'),
@@ -143,5 +147,7 @@ export class PersonalizeApi extends constructs.Construct {
     // Ensure the dataset is created only after the dataset group and schema
     dataset.node.addDependency(this.datasetGroup);
     dataset.node.addDependency(schema);
+
+    return dataset;
   }
 }
