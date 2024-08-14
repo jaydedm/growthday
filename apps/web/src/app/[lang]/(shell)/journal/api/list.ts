@@ -11,9 +11,7 @@ import {
   listJournalsVariables
 } from './query-options';
 
-export function useListJournalsByType(
-  filterInput: ListJournalsFilterInput = {}
-) {
+export function useListJournals(filterInput: ListJournalsFilterInput = {}) {
   const owner = authStore.useTracked.userId();
   const queryKey = listJournalsQueryKey(filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);
@@ -24,9 +22,9 @@ export function useListJournalsByType(
     queryKey,
     queryFn: async ({ pageParam }) => {
       const { data, errors, nextToken } =
-        await graphqlClient.models.Journal.listJournalByType(
+        await graphqlClient.models.Journal.listJournalByOwner(
           {
-            journalType: journalType!
+            owner: owner!
           },
           {
             nextToken: pageParam?.nextToken,
@@ -48,6 +46,6 @@ export function useListJournalsByType(
       compact(infiniteData.pages.flatMap((page) => page.data)),
 
     getNextPageParam: (lastPage) => lastPage.pageParam,
-    enabled: Boolean(owner && journalType && !query)
+    enabled: Boolean(owner && !journalType && !query)
   });
 }

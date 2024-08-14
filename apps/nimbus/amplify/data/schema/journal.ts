@@ -29,10 +29,6 @@ export const journalSchema = {
       parentId: a.string()
     })
     .secondaryIndexes((index) => [
-      index('journalType')
-        .sortKeys(['datetime'])
-        .name('byType')
-        .queryField('listJournalByType'),
       index('owner')
         .sortKeys(['datetime'])
         .name('byOwner')

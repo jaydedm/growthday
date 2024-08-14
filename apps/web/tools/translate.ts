@@ -28,7 +28,11 @@ interface StructuredText {
 }
 
 function isStructuredText(input: string) {
-  return input[0] === '{' && input[input.length - 1] === '}';
+  return (
+    input[0] === '{' &&
+    input[input.length - 2] === '}' &&
+    input[input.length - 1] === '}'
+  );
 }
 
 function parseStructuredText(input: string): StructuredText | null {

@@ -22,11 +22,11 @@ export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
     queryKey,
     queryFn: async ({ pageParam }) => {
       const { data, errors } = await graphqlClient.queries.searchJournals({
-        query,
         size,
         from: pageParam?.from ?? 0,
         sortDirections: ['DESC'],
         sortFields: ['datetime'],
+        ...(query ? { query } : {}),
         ...(journalType ? { journalType: [journalType] } : {})
       });
 
@@ -46,6 +46,6 @@ export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
       compact(infiniteData.pages.flatMap((page) => page.data)),
 
     getNextPageParam: (lastPage) => lastPage.pageParam,
-    enabled: Boolean(owner && query)
+    enabled: Boolean(owner && (query || journalType))
   });
 }
