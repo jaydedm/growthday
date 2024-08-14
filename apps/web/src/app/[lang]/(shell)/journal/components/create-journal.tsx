@@ -11,6 +11,7 @@ import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { Theme, useMediaQuery } from '@mui/material';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -48,6 +49,9 @@ export function CreateJournal({
   } = journalStore.useTracked.create();
   const setCreateData = journalStore.set.setCreateData;
   const { isPending, mutateAsync } = useCreateJournal();
+  const isMobileView = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
 
   const isEmptyResponse = useMemo(
     () => !responses?.some?.(Boolean),
@@ -218,13 +222,20 @@ export function CreateJournal({
               </Stack>
             );
           })}
+
+          <Stack
+            sx={{width:"100%",
+              alignItems:"end",
+              flexDirection : (isMobileView ? "column": "row"),
+              justifyContent:"space-between"
+            }}
+            >
           <ImageUploadList
             feature="journal"
             value={images}
             onChange={handleImageChange}
             maxFiles={10}
           />
-          <Stack justifyContent="flex-end">
             <LoadingButton
               {...((disabledState || !isValid) && {
                 disabled: true
