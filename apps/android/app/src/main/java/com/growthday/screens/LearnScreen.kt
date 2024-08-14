@@ -133,6 +133,7 @@ fun LearnScreen() {
 @Composable
 fun EntityShelf(entities: List<Entity>) {
     val context = LocalContext.current
+    val playerModel = rememberPlayerViewModel()
     LazyRow(
         Modifier
             .height(180.dp)
@@ -143,7 +144,7 @@ fun EntityShelf(entities: List<Entity>) {
             entities[it].getImageUrl()?.let { imageUrl ->
                 EntityCard(
                     handleClick = {
-                        entities[it].act(ActionContext(appContext = context))
+                        entities[it].act(ActionContext(appContext = context, playerModel = playerModel))
                     },
                     imageUrl = imageUrl,
                     contentDescription = entities[it].description
