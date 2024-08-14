@@ -51,6 +51,7 @@ import com.growthday.growthday.R
 import com.growthday.growthday.screens.BrendonAIWebView
 import com.growthday.growthday.screens.CommunityScreen
 import com.growthday.growthday.screens.DashboardScreen
+import com.growthday.growthday.screens.FeedbackModal
 import com.growthday.growthday.screens.LearnScreen
 import com.growthday.growthday.screens.NotificationsScreen
 import com.growthday.growthday.screens.SearchScreen
@@ -146,6 +147,8 @@ fun AuthenticatedStack() {
                     BrendonAIWebView()
                 }
             }
+
+            FeedbackModal()
         }
     }
 }

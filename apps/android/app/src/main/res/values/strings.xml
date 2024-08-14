@@ -16,8 +16,7 @@
   <string name="notifications_label">Notifications</string>
   <string name="profile_label">Profile</string>
   <string name="sign_in">Sign In</string>
-  <string name="forgot_password">Forgot your password?</string>
-  // TODO: UPDATE LOCALIZED STRINGS
+  <string name="forgot_password">Forgot your password?</string> // TODO: UPDATE LOCALIZED STRINGS
   <string name="password_label">Password</string>
   <string name="email_label">Email Address</string>
   <string name="sign_in_title">Log in</string>
@@ -88,7 +87,7 @@
   <string name="account_already_exists"> Account Already Exists</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="notes_placeholder">Start taking notes</string>
-  <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
+    <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
   <string name="my_profile">My Profile</string>
   <string name="notes">Notes</string>
   <string name="checklists">Checklists</string>
@@ -113,7 +112,7 @@
   <string name="lifescore_plural_score">SCORES</string>
   <string name="lifescore_singular_score">SCORE</string>
   <string name="lifescore_daily_clarity">I knew my “why” and lived intentionally today.</string>
-  <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
+    <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
   <string name="lifescore_daily_necessity">I felt it was necessary to be my best and made success a \"must\".</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
   <string name="lifescore_daily_influence">I guided or treated others well today.</string>
@@ -161,6 +160,27 @@
   <string name="discard_changes_title">Are you sure you want to discard your changes?</string>
   <string name="keep_editing">Keep Editing</string>
   <string name="discard_changes">Discard Changes</string>
+  <string name="select">Select</string>
+  <string name="select_topic">Select Topic</string>
+  <string name="subject">Subject</string>
+  <string name="shake_to_feedback">Shake for Feedback</string>
+  <string name="shake_to_feedback_description">"Shake to leave feedback about your GrowthDay experience</string>
+  <string name="type">Type</string>
+  <string name="feature_request_for">Feature Request for</string>
+  <string name="how_can_we_help">How can we help you?</string>
+  <string name="feedback_submitted">Feedback Submitted</string>
+  <string name="give_issue_a_title">Give your issue a title</string>
+  <string name="give_feedback_a_title">"Give your feedback a title.</string>
+  <string name="get_support">"Get Support</string>
+  <string name="report_issue">Report issue</string>
+  <string name="describe_your_issue">Describe your issue</string>
+  <string name="location_of_issue">Location of issue</string>
+  <string name="or_email_us_at">Or email us at:</string>
+  <string name="general_question">General question</string>
+  <string name="membership_question">Membership/billing question</string>
+  <string name="feature_suggestion">Feature suggestion</string>
+  <string name="inappropriate_content">Inappropriate Content</string>
+
 
   <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
   <string name="lifescore_view_history">View History</string>

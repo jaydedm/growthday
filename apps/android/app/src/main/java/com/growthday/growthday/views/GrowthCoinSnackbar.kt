@@ -55,19 +55,22 @@ fun GrowthCoinSnackbar(
                         fontSize = 16.sp
                     )
                     Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-                    Icon(
-                        painter = painterResource(id = R.drawable.growthcoin),
-                        contentDescription = null,
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Text(
-                        text = "+$coinCount",
-                        color = Color.White,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontSize = 16.sp,
-                        modifier = Modifier.padding(start = 4.dp)
-                    )
+                    if(coinCount > 0){
+                        Icon(
+                            painter = painterResource(id = R.drawable.growthcoin),
+                            contentDescription = null,
+                            tint = Color.Unspecified,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = "+$coinCount",
+                            color = Color.White,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
                 }
             }
         }
