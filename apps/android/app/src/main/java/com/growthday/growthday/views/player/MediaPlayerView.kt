@@ -3,6 +3,7 @@ package com.growthday.growthday.views.player
 import android.content.res.Configuration
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
@@ -169,6 +170,13 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
 
             else -> {}
         }
+    }
+
+    BackHandler(enabled = !isPlayerMinimized(currentMode)) {
+        updatePlayerMode(
+            orientation = configuration.orientation,
+            currentMode = currentMode
+        )
     }
 
     Box(
@@ -359,8 +367,7 @@ private fun Player() {
     val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(0.dp)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val isCasting by MediaPlayerService.isCasting.observeAsState(false)
-    val isMinimized =
-        (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
+    val isMinimized = isPlayerMinimized(currentMode)
 
     Box(
         contentAlignment = Alignment.Center,
@@ -411,3 +418,7 @@ private fun Player() {
         }
     }
 }
+
+@Composable
+private fun isPlayerMinimized(currentMode: PlayerMode?) =
+    (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
