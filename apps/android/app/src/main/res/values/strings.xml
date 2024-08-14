@@ -180,16 +180,15 @@
   <string name="membership_question">Membership/billing question</string>
   <string name="feature_suggestion">Feature suggestion</string>
   <string name="inappropriate_content">Inappropriate Content</string>
-
-
   <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="daily_fire">Daily Fire</string>
   <string name="lifescore_view_history">View History</string>
   <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
   <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
   <string name="lifescores_percent_change_part_2">since your last time.</string>
   <string name="lifescores_no_improvement_percent_change">Your scores remained the same since your last time.</string>
   <string name="lifescores_negative_improvement_percent_change_part_1">Your scores have decreased</string>
-    <string name="lifescore_history_journal_button">Write Journal Entry</string>
+  <string name="lifescore_history_journal_button">Write Journal Entry</string>
   <string name="lifescore_history_activity_section">Score Activity</string>
   <string name="lifescore_history_average_score">AVG SCORE</string>
 </resources>

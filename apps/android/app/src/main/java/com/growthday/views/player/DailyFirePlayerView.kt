@@ -1,17 +1,20 @@
 package com.growthday.views.player
 
 import SocialProofViewModel
-import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.CardColors
@@ -122,11 +124,15 @@ fun DailyFirePlayer(dailyFire: Entity) {
 
                         Column(modifier = Modifier.padding(top = 14.dp)) {
                             Text(
-                                text = dailyFire.title,
+                                text = stringResource(R.string.daily_fire),
                                 style = typography(textVariant = TextVariant.Heading5),
                                 color = MaterialTheme.colorScheme.onSecondary
                             )
-                            MarkdownText(markdown = dailyFire.description, linkColor = MaterialTheme.colorScheme.onSecondary)
+                            Text(
+                                text = dailyFire.title,
+                                style = typography(textVariant = TextVariant.Body),
+                                color = MaterialTheme.colorScheme.onSecondary
+                            )
                         }
                         ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
                     }
@@ -193,7 +199,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
                         color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
                     )
 
-                    JoinUsLiveButton()
+                    Description(dailyFire.description)
                 }
             }
         }
@@ -360,12 +366,14 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.clock),
+                tint = MaterialTheme.colorScheme.onSecondary,
                 contentDescription = "Daily Fire Duration Icon",
                 modifier = Modifier.size(16.dp)
             )
             Text(
                 text = mediaItemDuration.toHourMinSecString(),
-                style = typography(textVariant = TextVariant.BodySmall)
+                style = typography(textVariant = TextVariant.BodySmall),
+                color = MaterialTheme.colorScheme.onSecondary
             )
         }
     }
@@ -388,8 +396,8 @@ private fun CommentButton() {
 }
 
 @Composable
-fun JoinUsLiveButton() {
-    Row(
+fun Description(description: String) {
+    Box(
         Modifier
             .fillMaxWidth()
             .background(
@@ -402,14 +410,14 @@ fun JoinUsLiveButton() {
                     end = Offset.Infinite
                 )
             ),
-        horizontalArrangement = Arrangement.Center
+        contentAlignment = Alignment.Center,
     ) {
-        Button(
-            onClick = { /*TODO*/ },
-            colors = getButtonColors()
-        ) {
-            Text(text = "Join us LIVE today!")
-        }
+        MarkdownText(
+            markdown = description,
+            linkColor = MaterialTheme.colorScheme.onSecondary,
+            modifier = Modifier
+                .padding(top = 16.dp)
+        )
     }
 }
 

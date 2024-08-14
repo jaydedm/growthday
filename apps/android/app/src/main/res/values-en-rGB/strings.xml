@@ -3,7 +3,7 @@
   <string name="home_label">Home</string>
   <string name="search_label">Search</string>
   <string name="lifescores_daily_habits">Daily Habits</string>
-    <string name="lifescore_daily_clarity">I knew my “why” and lived intentionally today.</string>
+  <string name="lifescore_daily_clarity">I knew my “why” and lived intentionally today.</string>
   <string name="lifescore_daily_energy">I managed my mental and physical energy well.</string>
   <string name="lifescore_daily_necessity">I felt it was necessary to be my best and made success a \"must\".</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
@@ -23,7 +23,7 @@
   <string name="lifescore_whole_life_spirit">I feel connected to the present moment and vitally alive in my spirit. I am congruent with my beliefs and behaviors and I keep my faith and values at the forefront of my decisions and daily actions.</string>
   <string name="lifescore_whole_life_finance">I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned.</string>
   <string name="lifescore_whole_life_learning">I\'m curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I\'ve created a personalized curriculum for myself so that I can develop the skills needed to succeed.</string>
-    <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
   <string name="lifescore_view_history">View History</string>
   <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
   <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
@@ -34,6 +34,7 @@
   <string name="lifescore_history_activity_section">Score Activity</string>
   <string name="lifescore_history_average_score">AVG SCORE</string>
   <string name="menu_label">Menu</string>
+  <string name="daily_fire">Daily Fire</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Life Scores</string>
   <string name="plans_label">Plans</string>
@@ -83,7 +84,7 @@
   <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
   <string name="already_have_a_code">Already have a code?</string>
   <string name="back_to_sign_in">Back to Sign in</string>
-    <string name="change">Change</string>
+  <string name="change">Change</string>
   <string name="pick_your_plan">Pick Your Plan</string>
   <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>
@@ -93,18 +94,18 @@
   <string name="welcome_card_2_description">Easy-to-use digital tools for journaling, goal setting and habit tracking</string>
   <string name="welcome_card_3_title">LIVE Classes Every Week</string>
   <string name="welcome_card_3_description">Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing</string>
-    <string name="hello_striver">Hello, Striver!</string>
+  <string name="hello_striver">Hello, Striver!</string>
   <string name="search_topics_or_teachers">Search Topics or Teachers</string>
   <string name="no_results_found">We couldn\'t find results for: %1$s</string>
   <string name="please_try_searching_again">Please try searching again.</string>
   <string name="courses">Courses</string>
   <string name="replays">Replays</string>
-    <string name="something_went_wrong">Something went wrong, please try again</string>
+  <string name="something_went_wrong">Something went wrong, please try again</string>
   <string name="view_all">View All</string>
-    <string name="continue_watching">Continue Watching</string>
+  <string name="continue_watching">Continue Watching</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="notes_placeholder">Start taking notes</string>
-    <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
+  <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
   <string name="my_profile">My Profile</string>
   <string name="notes">Notes</string>
   <string name="checklists">Checklists</string>
@@ -120,7 +121,7 @@
   <string name="delete_note">Delete note?</string>
   <string name="delete">Delete</string>
   <string name="cancel">Cancel</string>
-    <string name="lifescores_share_title">Powerful Tools to Measure Your Habits, Mood, and Productivity</string>
+  <string name="lifescores_share_title">Powerful Tools to Measure Your Habits, Mood, and Productivity</string>
   <string name="lifescores_take_assessment_button_text">Take Assessment</string>
   <string name="lifescores_whole_life">Whole Life</string>
   <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>

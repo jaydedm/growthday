@@ -2,7 +2,7 @@
 <resources>
   <string name="home_label">Início</string>
   <string name="search_label">Pesquisar</string>
-    <string name="lifescores_daily_habits">Hábitos diários</string>
+  <string name="lifescores_daily_habits">Hábitos diários</string>
   <string name="lifescore_daily_clarity">Sabia o meu \'porquê\' e vivi intencionalmente hoje.</string>
   <string name="lifescore_daily_energy">Consegui bem a minha energia mental e física.</string>
   <string name="lifescore_daily_necessity">Senti que era necessário dar o meu melhor e fiz do sucesso uma \'obrigação\'.</string>
@@ -23,7 +23,7 @@
   <string name="lifescore_whole_life_spirit">Sinto-me ligado ao momento presente e vitalmente vivo no meu espírito. Sou congruente com as minhas crenças e comportamentos e mantenho a minha fé e valores na linha da frente das minhas decisões e ações diárias</string>
   <string name="lifescore_whole_life_finance">Estou a ser responsável na forma como gasto o meu dinheiro. Estou a poupar dinheiro para o meu futuro. Estou a aprender as competências necessárias para desenvolver a minha capacidade de ganhar ainda mais. Estou feliz com o meu estilo de vida e permito-me desfrutar do que construí e ganhei</string>
   <string name="lifescore_whole_life_learning">Estou curioso e preste atenção ao mundo à minha volta para poder aprender coisas novas. Faço perguntas. Procuro descobrir coisas novas sobre mim e sobre os outros. Criei um currículo personalizado para mim para poder desenvolver as competências necessárias para ter sucesso</string>
-    <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
+  <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
   <string name="lifescore_view_history">Exibir histórico</string>
   <string name="lifescores_history_link_content_description">Vá para a tela de histórico do Life Score</string>
   <string name="lifescores_improvement_percent_change_part_1">Suas pontuações melhoraram</string>
@@ -33,6 +33,7 @@
   <string name="lifescore_history_journal_button">Escrever entrada no diário</string>
   <string name="lifescore_history_activity_section">Atividade de pontuação</string>
   <string name="lifescore_history_average_score">PONTUAÇÃO MÉDIA</string>
+  <string name="daily_fire">Fogo diário</string>
   <string name="menu_label">Menu</string>
   <string name="journal_label">Diário</string>
   <string name="life_scores_label">Pontuações de Vida</string>
@@ -83,7 +84,7 @@
   <string name="forgot_password_subtitle">Não te preocupes, acontece. Diga-nos o seu endereço de e-mail e enviaremos um código de verificação.</string>
   <string name="already_have_a_code">Já tem um código?</string>
   <string name="back_to_sign_in">De volta para Login</string>
-    <string name="change">Altere</string>
+  <string name="change">Altere</string>
   <string name="pick_your_plan">Escolha o seu plano</string>
   <string name="welcome_card_0_title">Treinadores e oradores lendários na ponta dos seus dedos</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins e os melhores treinadores de mentalidade e desempenho do mundo</string>
@@ -93,18 +94,18 @@
   <string name="welcome_card_2_description">Ferramentas digitais fáceis de usar para registro no diário, definição de metas e rastreamento de hábitos</string>
   <string name="welcome_card_3_title">Aulas AO VIVO todas as semanas</string>
   <string name="welcome_card_3_description">Participe de aulas ao vivo e sob demanda de famosos especialistas em bem-estar, mentores de negócios e treinadores de vida para se manter motivado e crescendo</string>
-    <string name="hello_striver">Olá, Striver!</string>
+  <string name="hello_striver">Olá, Striver!</string>
   <string name="search_topics_or_teachers">Procurem temas ou professores</string>
   <string name="no_results_found">Não conseguimos encontrar resultados para: %1$s</string>
   <string name="please_try_searching_again">Por favor, tente pesquisar novamente.</string>
   <string name="courses">Aulas</string>
   <string name="replays">Gravações Antigas</string>
-    <string name="something_went_wrong">Alguma coisa correu mal, tente novamente</string>
+  <string name="something_went_wrong">Alguma coisa correu mal, tente novamente</string>
   <string name="view_all">Ver Todos</string>
-    <string name="continue_watching">Continuar a Ver</string>
+  <string name="continue_watching">Continuar a Ver</string>
   <string name="daily_fire_share_title">Ouça o áudio do Daily Life Coaching de Brendon Burchard!</string>
   <string name="notes_placeholder">Começar a tomar notas</string>
-    <string name="featured_video_thumbnail_image">Imagem em miniatura do vídeo em destaque</string>
+  <string name="featured_video_thumbnail_image">Imagem em miniatura do vídeo em destaque</string>
   <string name="my_profile">Meu Perfil</string>
   <string name="notes">Notas</string>
   <string name="checklists">Listas de Verificação</string>
