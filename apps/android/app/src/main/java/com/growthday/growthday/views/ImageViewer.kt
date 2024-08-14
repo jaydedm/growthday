@@ -41,7 +41,8 @@ fun ImageViewer(
     width: Dp,
     enableFullScreen: Boolean = false,
     showDeleteIcon: Boolean = false,
-    onDelete: ((ImageInput) -> Unit)? = null
+    onDelete: ((ImageInput) -> Unit)? = null,
+    cornerRadius: Dp = 8.dp
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -63,7 +64,7 @@ fun ImageViewer(
                 contentDescription = null,
                 modifier = Modifier
                     .size(width, height)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(cornerRadius))
                     .clickable { isFullScreen = true },
                 contentScale = ContentScale.Crop
             )
@@ -78,7 +79,7 @@ fun ImageViewer(
                 model = imageUrl,
                 contentDescription = null,
                 modifier = Modifier.size(width, height)
-                    .clip(RoundedCornerShape(8.dp)),
+                    .clip(RoundedCornerShape(cornerRadius)),
                 contentScale = ContentScale.Crop
             )
         }
@@ -97,7 +98,7 @@ fun ImageViewer(
                         }
                     }
                     .align(Alignment.TopEnd)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(cornerRadius))
                     .background(Color.White)
                     .padding(2.dp)
                     .size(14.dp),

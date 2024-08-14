@@ -5,7 +5,6 @@ import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.GraphQLRequest
 import com.amplifyframework.api.graphql.model.ModelSubscription
 import com.amplifyframework.datastore.generated.model.SocialProof
-import com.growthday.growthday.services.api.subscriptions.BeginsWithFilter
 
 object SocialProofRequests {
     fun onUpdate(parentId: String): GraphQLRequest<SocialProof> {

@@ -29,6 +29,7 @@ import com.growthday.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.growthday.views.CommentListView
 import com.growthday.growthday.views.EntityLikesView
 import com.growthday.growthday.views.MediaNote
+import com.growthday.growthday.views.player.CourseOutlineView
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

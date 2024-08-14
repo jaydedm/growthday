@@ -8,9 +8,7 @@ import com.amplifyframework.datastore.generated.model.Comment
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.growthday.services.api.mutations.createComment
-import com.growthday.growthday.services.api.queries.listCommentsByType
-import com.growthday.growthday.services.api.subscriptions.CommentSubscriptions
+import com.growthday.growthday.services.api.requests.CommentRequests
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -26,8 +24,8 @@ class CommentViewModel : ViewModel() {
 
     fun getCommentList(parentId: String) {
         viewModelScope.launch {
-            listCommentsByType(CommentType.COMMENT, parentId).let { comments ->
-                _comments.value = comments?.toMutableList()
+            CommentRequests.listCommentsByType(CommentType.COMMENT, parentId)?.let { comments ->
+                _comments.value = comments.toMutableList()
             }
         }
     }
@@ -35,7 +33,7 @@ class CommentViewModel : ViewModel() {
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun subscribe(parentId: String) {
         onCreateSubscription = viewModelScope.launch {
-            val req = CommentSubscriptions.onCreate(parentId)
+            val req = CommentRequests.onCreate(parentId)
             try {
                 Amplify.API.subscribe(req)
                     .catch { Log.e("CommentViewModel", "Failed to process Subscription event", it) }
@@ -50,7 +48,8 @@ class CommentViewModel : ViewModel() {
 
     fun create(content: String, parentId: String, parentType: CommentParentType) {
         viewModelScope.launch {
-            createComment(content, parentId, parentType)
+            val htmlContent = "<p>${content}</p>"
+            CommentRequests.create(htmlContent, parentId, parentType)
         }
     }
 

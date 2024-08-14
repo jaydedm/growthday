@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,19 +41,17 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.Comment
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.growthday.growthday.models.CommentViewModel
+import com.growthday.growthday.models.ImageInput
 import com.growthday.growthday.utils.Formatters
 import com.growthday.growthday.views.modifiers.TextField
 import com.growthday.growthday.views.modifiers.TextFieldType
+import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.temporal.ChronoUnit
-import kotlin.math.abs
-import kotlin.math.floor
 
 @Composable
 fun CommentListView(
@@ -100,15 +98,12 @@ fun CommentListView(
 
     Box(modifier = Modifier
         .imePadding()
-        .navigationBarsPadding(),) {
+        .navigationBarsPadding()
+    ) {
         LazyColumn(
             modifier = Modifier
                 .padding(bottom = commentInputHeight)
                 .fillMaxHeight(),
-            contentPadding = PaddingValues(
-                start = 24.dp,
-                end = 12.dp
-            ),
             state = listState
         ) {
             comments?.forEach { comment ->
@@ -128,8 +123,7 @@ fun CommentListView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
-                    .padding(horizontal = 4.dp)
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -167,23 +161,53 @@ fun CommentListView(
 
 @Composable
 fun CommentView(comment: Comment) {
-    Row(modifier = Modifier
-        .padding(16.dp)
-        .fillMaxWidth()) {
-        Column(modifier = Modifier.padding(end = 16.dp)) {
-            Canvas(modifier = Modifier.size(40.dp)) {
-                drawCircle(
-                    color = Color.Black,
-                    radius = size.minDimension / 2
+    val name = remember { mutableStateOf("GrowthDay Striver") }
+    val imageKey: MutableState<String?> = remember { mutableStateOf(null) }
+
+    LaunchedEffect(comment) {
+        val author = (comment.author as? LoadedModelReference)?.value
+        author?.displayName?.let {
+            name.value = it
+        }
+
+        author?.profileImage?.s3Key?.let {
+            imageKey.value = it
+        }
+    }
+
+    Row(horizontalArrangement = Arrangement.Start, modifier = Modifier
+        .padding(vertical = 12.dp)
+        .padding(horizontal = 16.dp)
+        .fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(end = 12.dp)) {
+            if (imageKey.value != null) {
+                ImageViewer(
+                    imageInput = ImageInput(
+                        height = 40,
+                        width = 40,
+                        url = imageKey.value ?: ""
+                    ),
+                    height = 40.dp,
+                    width = 40.dp,
+                    enableFullScreen = false,
+                    cornerRadius = 100.dp
                 )
+            } else {
+                Canvas(modifier = Modifier.size(40.dp)) {
+                    drawCircle(
+                        color = Color.LightGray,
+                        radius = size.minDimension / 2
+                    )
+                }
             }
         }
         Column {
             Row(modifier = Modifier.padding(bottom = 8.dp)) {
-                Text(text = "Chris Windings", modifier = Modifier.padding(end = 8.dp))
+                Text(text = name.value, modifier = Modifier.padding(end = 8.dp))
                 Text(text = Formatters.howLongAgo(comment.createdAt))
             }
-            Text(text = comment.content, modifier = Modifier.padding(bottom = 8.dp))
+            MarkdownText(markdown = comment.content, modifier = Modifier.padding(bottom = 8.dp))
             Text(text = "Like", modifier = Modifier.clickable { println("like") })
         }
     }

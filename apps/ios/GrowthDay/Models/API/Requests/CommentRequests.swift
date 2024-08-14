@@ -47,11 +47,25 @@ extension GraphQLRequest {
         )
     }
     
-    static func createComment(content: String, parentId: String) -> GraphQLRequest<Comment> {
+    static func createComment(content: String, parentId: String) async -> GraphQLRequest<Comment> {
+        let user = await AuthSessionModel.getCurrentUser()
         let operationName = "createComment"
         let document = """
-            mutation CreateComment($content: String!, $parentId: ID!) {
-              \(operationName)(input: {content: $content, parentId: $parentId, type: COMMENT}) {
+            mutation CreateComment($content: String!, $parentId: ID!, $owner: String) {
+              \(operationName)(input: {content: $content, parentId: $parentId, type: COMMENT, owner: $owner}) {
+                author {
+                  profileImage {
+                      s3Key
+                      height
+                      width
+                    }
+                  displayName
+                  bio
+                  owner
+                  publicProfileId
+                  createdAt
+                  updatedAt
+                }
                 id
                 content
                 createdAt
@@ -68,7 +82,7 @@ extension GraphQLRequest {
         
         return GraphQLRequest<Comment>(
             document: document,
-            variables: ["content": content, "parentId": parentId],
+            variables: ["content": content, "parentId": parentId, "owner": user?.userId as Any],
             responseType: Comment.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
