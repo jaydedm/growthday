@@ -1,4 +1,5 @@
 import SwiftUI
+import PopupView
 
 struct JournalList: View {
     @Environment(SearchJournalModel.self) var viewModel
@@ -32,6 +33,16 @@ struct JournalList: View {
         }
         .refreshable {
             viewModel.search()
+        }
+        .popup(isPresented:  Binding(
+            get: { viewModel.growthCoin != nil },
+            set: { _ in viewModel.growthCoin = nil }
+        )) {
+            GrowthCoinSnackbar(title: "Journal Submitted", coinCount: viewModel.growthCoin?.coinsAdded ?? 1)
+        } customize: {
+            $0.autohideIn(5)
+                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
+                .position(.top)
         }
         .listStyle(PlainListStyle())
         .padding(.top)
