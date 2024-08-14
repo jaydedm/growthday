@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.ui.screens
+package com.growthday.test.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -8,17 +8,17 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.growthday.growthday.test.ui.MockWithThemeAndProviders
-import com.growthday.growthday.navigation.LocalLogoOffset
-import com.growthday.growthday.navigation.LocalUnauthNavController
-import com.growthday.growthday.screens.WelcomeScreen
-import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.services.analytics.ElementVisible
-import com.growthday.growthday.services.analytics.InteractionType
-import com.growthday.growthday.services.analytics.Scroll
-import com.growthday.growthday.utils.Identifiers
-import com.growthday.growthday.utils.kebabToTitleCase
+import com.growthday.test.ui.MockWithThemeAndProviders
+import com.growthday.navigation.LocalLogoOffset
+import com.growthday.navigation.LocalUnauthNavController
+import com.growthday.screens.WelcomeScreen
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.ElementType
+import com.growthday.services.analytics.ElementVisible
+import com.growthday.services.analytics.InteractionType
+import com.growthday.services.analytics.Scroll
+import com.growthday.utils.Identifiers
+import com.growthday.utils.kebabToTitleCase
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.mockkObject

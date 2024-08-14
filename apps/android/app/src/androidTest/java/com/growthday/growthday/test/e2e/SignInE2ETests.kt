@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.e2e
+package com.growthday.test.e2e
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -8,15 +8,15 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.growthday.MainActivity
-import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.test.utils.Skip
+import com.growthday.MainActivity
+import com.growthday.models.AuthSessionModel
+import com.growthday.test.utils.Skip
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import com.growthday.growthday.test.utils.SkipTestRunner
-import com.growthday.growthday.utils.Identifiers
+import com.growthday.test.utils.SkipTestRunner
+import com.growthday.utils.Identifiers
 import org.junit.Before
 import androidx.compose.ui.test.*
 import kotlin.system.measureTimeMillis

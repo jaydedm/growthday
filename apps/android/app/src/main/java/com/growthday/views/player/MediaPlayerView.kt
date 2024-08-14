@@ -1,0 +1,424 @@
+package com.growthday.views.player
+
+import android.content.res.Configuration
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.MutableLiveData
+import androidx.media3.ui.PlayerView
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
+import com.amplifyframework.datastore.generated.model.AssetType
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.extensions.getCustomMetadata
+import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.services.MediaPlayerService
+import com.growthday.views.ShimmerLoadingIndicator
+
+object MediaPlayerUIState {
+    val isVisible = MutableLiveData(false)
+    val controlsOverlayVisible = MutableLiveData(true)
+    val controlsOverlayHeight = MutableLiveData(1F)
+    val playerContainerWidth = MutableLiveData(0.dp)
+    val playerContainerHeight = MutableLiveData(0.dp)
+    val playerWidth = MutableLiveData(0.dp)
+    val mode = MutableLiveData(PlayerMode.PortraitFull)
+    val shouldApplyWindowInsets = MutableLiveData(true)
+    val progressSliderVerticalOffset = MutableLiveData(0.dp)
+    val settingsDialogueVisible = MutableLiveData(false)
+
+    fun reset() {
+        isVisible.value = false
+        controlsOverlayVisible.value = true
+        controlsOverlayHeight.value = 1F
+        playerContainerWidth.value = 0.dp
+        playerContainerHeight.value = 0.dp
+        playerWidth.value = 0.dp
+        mode.value = PlayerMode.PortraitFull
+        shouldApplyWindowInsets.value = true
+        progressSliderVerticalOffset.value = 0.dp
+        settingsDialogueVisible.value = false
+    }
+}
+
+enum class PlayerMode {
+    LandscapeFull, LandscapeMini, PortraitFull, PortraitMini,
+}
+
+@Composable
+fun MediaPlayerView(paddingValues: PaddingValues) {
+    val playerModel = rememberPlayerViewModel()
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val screenDensity = LocalDensity.current
+    val configuration = LocalConfiguration.current
+    val screenHeightPx = with(screenDensity) { configuration.screenHeightDp.dp.roundToPx() }
+    val screenWidthPx = with(screenDensity) { configuration.screenWidthDp.dp.roundToPx() }
+    val maxHeight = screenHeightPx.dp - WindowInsetsCompat.Type.systemBars().dp
+    val maxWidth = screenWidthPx.dp
+    val minHeight = 65.dp
+    val minWidth = 120.dp
+    val maxLandscapeMiniPlayerWidth = 400.dp
+    val shouldApplyWindowInsets by MediaPlayerUIState.shouldApplyWindowInsets.observeAsState(true)
+    val currentPlayerContainerWidth by MediaPlayerUIState.playerContainerWidth.observeAsState(0.dp)
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val settingsDialogVisible by MediaPlayerUIState.settingsDialogueVisible.observeAsState(false)
+    val currentPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(
+        maxHeight
+    )
+
+    LaunchedEffect(configuration.orientation) {
+        when (configuration.orientation) {
+            Configuration.ORIENTATION_PORTRAIT -> {
+                if (currentPlayerContainerHeight == minHeight) {
+                    MediaPlayerUIState.mode.value = PlayerMode.PortraitMini
+                } else {
+                    MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+                }
+            }
+
+            Configuration.ORIENTATION_LANDSCAPE -> {
+                if (currentPlayerContainerHeight == minHeight) {
+                    MediaPlayerUIState.mode.value = PlayerMode.LandscapeMini
+                } else {
+                    MediaPlayerUIState.mode.value = PlayerMode.LandscapeFull
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(currentMode) {
+        when (currentMode) {
+
+            PlayerMode.PortraitFull -> {
+                MediaPlayerUIState.playerContainerWidth.postValue(maxWidth)
+                MediaPlayerUIState.playerContainerHeight.postValue(maxHeight)
+                MediaPlayerUIState.playerWidth.postValue(maxWidth)
+                MediaPlayerUIState.shouldApplyWindowInsets.postValue(true)
+                MediaPlayerUIState.controlsOverlayHeight.postValue(1F)
+                MediaPlayerUIState.progressSliderVerticalOffset.postValue(0.dp)
+            }
+
+            PlayerMode.PortraitMini -> {
+                MediaPlayerUIState.playerContainerWidth.postValue(maxWidth)
+                MediaPlayerUIState.playerContainerHeight.postValue(minHeight)
+                MediaPlayerUIState.playerWidth.postValue(minWidth)
+                MediaPlayerUIState.shouldApplyWindowInsets.postValue(false)
+                MediaPlayerUIState.controlsOverlayHeight.postValue(1F)
+                MediaPlayerUIState.progressSliderVerticalOffset.postValue(0.dp)
+            }
+
+            PlayerMode.LandscapeFull -> {
+                MediaPlayerUIState.playerContainerWidth.postValue(maxWidth)
+                MediaPlayerUIState.playerContainerHeight.postValue(maxHeight)
+                MediaPlayerUIState.playerWidth.postValue(maxWidth)
+                MediaPlayerUIState.shouldApplyWindowInsets.postValue(false)
+                MediaPlayerUIState.controlsOverlayHeight.postValue(0.75F)
+                MediaPlayerUIState.progressSliderVerticalOffset.postValue((-35).dp)
+            }
+
+            PlayerMode.LandscapeMini -> {
+                MediaPlayerUIState.playerContainerWidth.postValue(maxLandscapeMiniPlayerWidth)
+                MediaPlayerUIState.playerContainerHeight.postValue(minHeight)
+                MediaPlayerUIState.playerWidth.postValue(minWidth)
+                MediaPlayerUIState.shouldApplyWindowInsets.postValue(false)
+                MediaPlayerUIState.controlsOverlayHeight.postValue(1F)
+                MediaPlayerUIState.progressSliderVerticalOffset.postValue(0.dp)
+            }
+
+
+            else -> {}
+        }
+    }
+
+    BackHandler(enabled = !isPlayerMinimized(currentMode)) {
+        updatePlayerMode(
+            orientation = configuration.orientation,
+            currentMode = currentMode
+        )
+    }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .let { baseModifier ->
+                var mod = baseModifier
+                if (shouldApplyWindowInsets) {
+                    mod = mod.then(Modifier.systemBarsPadding())
+                }
+                mod
+            },
+    ) {
+        val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+        val bottomPaddingDp = paddingValues.calculateBottomPadding().value.dp
+        val yOffset = when (mode) {
+            PlayerMode.PortraitMini, PlayerMode.LandscapeMini -> (-bottomPaddingDp)
+            else -> 0.dp
+        }
+        if (settingsDialogVisible) {
+            SettingsDialog()
+        }
+        // PLAYER CONTAINER
+        Box(Modifier
+            .align(Alignment.BottomCenter)
+            .offset(
+                y = animateDpAsState(
+                    targetValue = yOffset, animationSpec = tween()
+                ).value
+            )
+            .height(
+                animateDpAsState(
+                    targetValue = currentPlayerContainerHeight, animationSpec = tween()
+                ).value
+            )
+            .width(
+                animateDpAsState(
+                    targetValue = currentPlayerContainerWidth, animationSpec = tween()
+                ).value
+            )
+            .background(MaterialTheme.colorScheme.background)
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() }) {
+                updatePlayerMode(
+                    configuration.orientation, currentMode
+                )
+            }
+            .pointerInput(Unit) {
+                detectVerticalDragGestures(onDragEnd = {
+                    updatePlayerMode(
+                        configuration.orientation, currentMode
+                    )
+                }) { change, dragAmount ->
+                    change.consume()
+                    val newHeight = (currentPlayerContainerHeight - (dragAmount * .5F).dp).coerceIn(
+                        minHeight, maxHeight
+                    )
+                    MediaPlayerUIState.playerContainerHeight.postValue(newHeight)
+
+                    // Adjust width proportionally if needed or keep it separate
+                    val heightRatio = (newHeight - minHeight) / (maxHeight - minHeight)
+                    MediaPlayerUIState.playerWidth.postValue(minWidth + (maxWidth - minWidth) * heightRatio)
+                }
+            }) {
+            Box(
+                Modifier
+                    .align(Alignment.TopStart)
+                    .let { baseModifier ->
+                        var mod = baseModifier
+                        if (currentMode == PlayerMode.LandscapeFull) {
+                            mod = mod.then(
+                                Modifier.background(Color.Black)
+                            )
+                        }
+                        mod
+                    },
+            ) {
+                Column {
+                    if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE) {
+                        FullScreenDailyFirePlayer()
+                    } else {
+                        Player()
+                    }
+                    if (currentMode == PlayerMode.PortraitFull) {
+                        Box {
+                            PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
+                            ProgressSlider()
+                        }
+                        Spacer(modifier = Modifier.padding(6.dp))
+                        PlayerDetailsView()
+                    }
+                }
+            }
+            Box(
+                Modifier.align(Alignment.BottomEnd)
+            ) {
+                MiniPlayerContentView(maxWidth, maxLandscapeMiniPlayerWidth, minHeight)
+            }
+        }
+    }
+}
+
+/**
+ * Container holding MiniPlayer controls and Mini player details
+ * */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun MiniPlayerContentView(maxWidth: Dp, maxLandscapeMiniPlayerWidth: Dp, minHeight: Dp) {
+    val playerModel = rememberPlayerViewModel()
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val currentMode by MediaPlayerUIState.mode.observeAsState()
+    val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(maxWidth)
+    val configuration = LocalConfiguration.current
+
+    AnimatedVisibility(
+        visible = (currentMode == PlayerMode.PortraitMini || currentMode == PlayerMode.LandscapeMini),
+        enter = fadeIn(animationSpec = tween(durationMillis = 300)),
+        exit = fadeOut(animationSpec = tween(durationMillis = 50))
+    ) {
+        Box(Modifier
+            .animateContentSize()
+            .height(
+                animateDpAsState(
+                    targetValue = minHeight, animationSpec = tween()
+                ).value
+            )
+            .let { baseModifier ->
+                var mod = baseModifier
+                // Don't reserve space for the Player when playing Daily Fire - no video content to display
+                if (currentMediaItem?.getCustomMetadata()?.assetType != AssetType.AUDIO_URL) {
+                    mod = mod.then(
+                        Modifier.width(
+                            animateDpAsState(
+                                targetValue = if (currentMode == PlayerMode.PortraitMini) (configuration.screenWidthDp.dp - currentPlayerWidth)
+                                else (maxLandscapeMiniPlayerWidth - currentPlayerWidth),
+                                animationSpec = tween()
+                            ).value
+                        )
+                    )
+                }
+                mod
+            }
+            .padding(start = 16.dp), contentAlignment = Alignment.Center) {
+            Row(
+                Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.6F)
+                        .basicMarquee()
+                ) {
+                    Title()
+                }
+                MiniPlayerControls()
+            }
+        }
+    }
+}
+
+fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
+    if (orientation == Configuration.ORIENTATION_PORTRAIT) {
+        when (currentMode) {
+            PlayerMode.PortraitFull -> MediaPlayerUIState.mode.postValue(PlayerMode.PortraitMini)
+
+            PlayerMode.PortraitMini -> MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+
+            else -> {}
+        }
+    } else {
+        when (currentMode) {
+            PlayerMode.LandscapeFull -> MediaPlayerUIState.mode.postValue(PlayerMode.LandscapeMini)
+
+            PlayerMode.LandscapeMini -> MediaPlayerUIState.mode.postValue(PlayerMode.LandscapeFull)
+
+            else -> {}
+        }
+    }
+}
+
+@Composable
+private fun Player() {
+    val playerModel = rememberPlayerViewModel()
+    val controlsOverlayVisible by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
+    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(0.dp)
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val isCasting by MediaPlayerService.isCasting.observeAsState(false)
+    val isMinimized = isPlayerMinimized(currentMode)
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .animateContentSize()
+            .width(
+                animateDpAsState(
+                    targetValue = currentPlayerWidth, animationSpec = tween()
+                ).value
+            )
+            .clickable(
+                enabled = !isMinimized
+            ) {
+                MediaPlayerUIState.controlsOverlayVisible.postValue(!controlsOverlayVisible)
+            },
+    ) {
+        Box(Modifier.aspectRatio(16F / 9F)) {
+            currentMediaItem?.let {
+                if (isCasting) {
+                    SubcomposeAsyncImage(
+                        model = currentMediaItem?.mediaMetadata?.artworkUri,
+                        error = { /* TODO */ },
+                        success = {
+                            SubcomposeAsyncImageContent(
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        },
+                        contentDescription = currentMediaItem?.mediaMetadata?.title.toString()
+                    )
+                } else {
+                    AndroidView(factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            player = MediaPlayerService.mediaSession?.player
+                            useController = false
+                            layoutParams = FrameLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                            )
+                        }
+                    }, update = {
+                        it.player = MediaPlayerService.mediaSession?.player
+                    })
+                }
+            } ?: ShimmerLoadingIndicator()
+        }
+        if (controlsOverlayVisible && !isMinimized) {
+            PlayerControlsOverlay()
+        }
+    }
+}
+
+@Composable
+private fun isPlayerMinimized(currentMode: PlayerMode?) =
+    (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)

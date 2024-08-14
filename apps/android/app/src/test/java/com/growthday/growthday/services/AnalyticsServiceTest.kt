@@ -1,12 +1,12 @@
-package com.growthday.growthday.services
+package com.growthday.services
 
-import com.growthday.growthday.services.analytics.Click
-import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.services.analytics.ElementVisible
-import com.growthday.growthday.services.analytics.InteractionType
-import com.growthday.growthday.services.analytics.Scroll
-import com.growthday.growthday.utils.Identifiers
-import com.growthday.growthday.utils.kebabToTitleCase
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
+import com.growthday.services.analytics.ElementVisible
+import com.growthday.services.analytics.InteractionType
+import com.growthday.services.analytics.Scroll
+import com.growthday.utils.Identifiers
+import com.growthday.utils.kebabToTitleCase
 import org.junit.Test
 
 class AnalyticsServiceTest {

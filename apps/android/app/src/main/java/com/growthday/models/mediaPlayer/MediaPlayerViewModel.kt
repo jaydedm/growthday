@@ -1,0 +1,129 @@
+package com.growthday.models.mediaPlayer
+
+import androidx.annotation.OptIn
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.MediaController
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.extensions.getMediaItems
+import com.growthday.services.MediaPlayerService
+import com.growthday.services.api.queries.getEntity
+
+/**
+ * The [MediaPlayerViewModel] interface contains the state of the current Media3 Player instance and
+ * exposes methods to control playback.
+ * */
+abstract class MediaPlayerViewModel : ViewModel() {
+    abstract val statusListener: MediaPlayerStatusListener
+    abstract val progressListener: MediaPlayerProgressListener
+    private val currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
+    var mediaController: MediaController? = null
+    val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
+    val currentPosition: LiveData<Long> get() = statusListener.currentPosition
+    val currentMediaItem: LiveData<MediaItem?> get() = statusListener.currentMediaItem
+    val mediaItemDuration: LiveData<Long> get() = statusListener.mediaItemDuration
+    val recentlyPlayed: LiveData<RecentlyPlayed?> get() = progressListener.recentlyPlayed
+    val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
+
+    fun add(mediaItems: List<MediaItem?>, autoPlay: Boolean = true) {
+        mediaController?.apply {
+            stop()
+            clearMediaItems()
+            setMediaItems(mediaItems.filterNotNull())
+            playWhenReady = autoPlay
+            prepare()
+        }
+    }
+
+    fun play() {
+        mediaController?.play()
+    }
+
+    open fun pause() {
+        mediaController?.pause()
+    }
+
+    fun seekTo(newPosition: Long) {
+        mediaController?.seekTo(newPosition)
+    }
+
+    fun seekBack() {
+        mediaController?.seekBack()
+    }
+
+    fun seekForward() {
+        mediaController?.seekForward()
+    }
+
+    fun stop() {
+        mediaController?.apply {
+            stop()
+            clearMediaItems()
+        }
+    }
+
+    fun setPlaybackSpeed(speed: PlaybackSpeedOptions) {
+        mediaController?.setPlaybackSpeed(speed.value)
+        playbackSpeed.postValue(speed)
+    }
+
+    fun togglePlayPause() {
+        if (isPlaying.value == true) {
+            pause()
+        } else {
+            play()
+        }
+    }
+
+    /**
+     * [changeTrack] Is used to change tracks in the current playlist. Currently just for Courses, but could
+     * be used in the future if we have other entities the contain multiple Playable Assets
+     *
+     * It first checks to see if the selected track exists in the current playlist; if so, the player seeks to that item
+     * at the start position
+     *
+     * If the selected track is not present in the playlist, fetches the associated entity, builds the media item,
+     * inserts it into the playlist in the appropriate position, and seeks to it.
+     * */
+    suspend fun changeTrack(newMediaId: String) {
+        mediaController?.apply {
+            currentMediaItems.value?.let { mediaItems ->
+                val existingItemIndex = mediaItems.indexOfFirst { it.mediaId == newMediaId }
+                if (existingItemIndex != -1) {
+                    seekTo(existingItemIndex, 0)
+                } else {
+                    getEntity(newMediaId)?.getMediaItems()?.firstOrNull()?.let { newMediaItem ->
+                        val insertIndex = mediaItems.indexOfFirst {
+                            (it.mediaMetadata.trackNumber
+                                ?: Int.MIN_VALUE) > (newMediaItem.mediaMetadata.trackNumber
+                                ?: Int.MIN_VALUE)
+                        }.let { index ->
+                            if (index == -1) mediaItems.size else index // If no larger order found, insert at the end
+                        }
+                        addMediaItem(insertIndex, newMediaItem)
+                        seekTo(insertIndex, 0)
+                    }
+                }
+            }
+        }
+    }
+}
+
+class CastPlayerViewModel : MediaPlayerViewModel() {
+    override val statusListener: CastPlayerStatusListener by lazy { MediaPlayerService.castPlayerStatusListener }
+    override val progressListener: CastPlayerProgressListener by lazy { MediaPlayerService.castPlayerProgressListener }
+}
+
+class ExoPlayerViewModel : MediaPlayerViewModel() {
+    override val statusListener: ExoPlayerStatusListener by lazy { MediaPlayerService.exoPlayerStatusListener }
+    override val progressListener: ExoPlayerProgressListener by lazy { MediaPlayerService.exoPlayerProgressListener }
+
+    @OptIn(UnstableApi::class)
+    override fun pause() {
+        super.pause()
+        MediaPlayerAnalyticsListener.instance?.handlePauseEvent()
+    }
+}

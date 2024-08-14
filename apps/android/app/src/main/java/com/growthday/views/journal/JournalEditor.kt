@@ -1,0 +1,199 @@
+package com.growthday.views.journal
+
+import RichTextEditor
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.amplifyframework.storage.StorageAccessLevel
+import com.growthday.R
+import com.growthday.models.ImageInput
+import com.growthday.views.ImagePicker
+
+@Composable
+fun JournalEditor(
+    questions: List<String>,
+    responses: List<String>,
+    onTextChanged: (Int, String) -> Unit,
+    onSubmit: (List<String>) -> Unit,
+    isSaveDisabled: Boolean,
+    buttonLabel: String,
+    onImageAdd: (List<ImageInput>) -> Unit,
+    currentQuestionIndex: Int,
+    setCurrentQuestionIndex: (Int) -> Unit,
+    maxImageCount: Int,
+    containerModifier: Modifier? = Modifier
+) {
+    var focusedEditorIndex by remember { mutableIntStateOf(-1) }
+    val defaultContainerModifier = Modifier
+            .fillMaxWidth()
+            .consumeWindowInsets(PaddingValues(bottom = 116.dp))
+            .imePadding()
+            .padding(vertical = 8.dp, horizontal = 16.dp)
+
+    val finalModifier = if (containerModifier != null) {
+        defaultContainerModifier.then(containerModifier)
+    } else {
+        defaultContainerModifier
+    }
+
+    Box(
+        modifier = finalModifier
+    ) {
+        Column {
+            questions.forEachIndexed { index, question ->
+                if (index == currentQuestionIndex) {
+                    Text(
+                        question,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Box {
+                        if (responses.getOrElse(index) { "" }.isEmpty()) {
+                            Text(
+                                stringResource(R.string.journals_write_placeholder),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(vertical = 10.dp)
+                            )
+                        }
+                        RichTextEditor(
+                            initialText = responses.getOrElse(index) { "" },
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(Color.Transparent)
+                                .padding(bottom = 50.dp),
+                            onTextChanged = { newValue ->
+                                onTextChanged(index, newValue)
+                                            println(newValue)
+                                            },
+                            autoFocus = index > 0,
+                            showToolbarAlways = true,
+                            autoBlur = false
+                        )
+                    }
+                }
+            }
+        }
+        JournalEditorFooter(
+            questions = questions,
+            currentQuestionIndex = currentQuestionIndex,
+            onNavigationDotTap = { index ->
+                setCurrentQuestionIndex(index)
+                focusedEditorIndex = index
+            },
+            onNextClick = {
+                if (currentQuestionIndex < questions.size - 1) {
+                    setCurrentQuestionIndex(currentQuestionIndex+1)
+                    focusedEditorIndex = currentQuestionIndex
+                } else {
+                    onSubmit(responses)
+                }
+            },
+            isSaveDisabled = isSaveDisabled,
+            buttonLabel = buttonLabel,
+            onImageAdd = onImageAdd,
+            maxImageCount = maxImageCount
+        )
+    }
+}
+
+@Composable
+fun JournalEditorFooter(
+    questions: List<String>,
+    currentQuestionIndex: Int,
+    onNavigationDotTap: (Int) -> Unit,
+    onNextClick: () -> Unit,
+    isSaveDisabled: Boolean,
+    buttonLabel: String,
+    onImageAdd: (List<ImageInput>) -> Unit,
+    maxImageCount: Int
+
+) {
+    Row(
+        modifier = Modifier.fillMaxSize(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Bottom
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (maxImageCount > 0) {
+                ImagePicker(
+                    multiSelection = true,
+                    onChange = onImageAdd,
+                    featureName = "journal",
+                    access = StorageAccessLevel.PRIVATE
+                ) {}
+            }
+            if (questions.size > 1) {
+                JournalNavigationDots(
+                    questions = questions,
+                    currentQuestionIndex = currentQuestionIndex,
+                    onNavigationDotTap = onNavigationDotTap
+                )
+            } else {
+                Spacer(modifier = Modifier)
+            }
+
+            Button(
+                onClick = onNextClick,
+                enabled = currentQuestionIndex < (questions.size - 1) || !isSaveDisabled,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+            ) {
+                Text(if (currentQuestionIndex < questions.size - 1) stringResource(R.string.next) else buttonLabel)
+            }
+        }
+    }
+}
+
+@Composable
+fun JournalNavigationDots(
+    questions: List<String>,
+    currentQuestionIndex: Int,
+    onNavigationDotTap: (Int) -> Unit
+) {
+    Row {
+        repeat(questions.size) { index ->
+            Spacer(modifier = Modifier.width(4.dp))
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(if (index == currentQuestionIndex) Color.Red else Color.Gray)
+                    .clickable { onNavigationDotTap(index) }
+            )
+        }
+    }
+}

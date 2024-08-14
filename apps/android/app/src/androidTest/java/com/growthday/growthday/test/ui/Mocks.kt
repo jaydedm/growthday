@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.ui
+package com.growthday.test.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -7,14 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidedValue
 import androidx.compose.ui.Modifier
-import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.LocalCastPlayerViewModel
-import com.growthday.growthday.LocalExoPlayerViewModel
-import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.models.RecentlyPlayedModel
-import com.growthday.growthday.models.mediaPlayer.CastPlayerViewModel
-import com.growthday.growthday.models.mediaPlayer.ExoPlayerViewModel
-import com.growthday.growthday.styles.GrowthDayTheme
+import com.growthday.LocalAuthSession
+import com.growthday.LocalCastPlayerViewModel
+import com.growthday.LocalExoPlayerViewModel
+import com.growthday.models.AuthSessionModel
+import com.growthday.models.RecentlyPlayedModel
+import com.growthday.models.mediaPlayer.CastPlayerViewModel
+import com.growthday.models.mediaPlayer.ExoPlayerViewModel
+import com.growthday.styles.GrowthDayTheme
 import io.mockk.mockk
 
 object Mock {

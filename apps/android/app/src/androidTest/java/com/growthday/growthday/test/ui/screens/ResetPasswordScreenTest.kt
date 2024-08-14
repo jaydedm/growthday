@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.ui.screens
+package com.growthday.test.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,14 +17,14 @@ import com.amplifyframework.auth.cognito.exceptions.service.CodeExpiredException
 import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchException
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidParameterException
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.growthday.LocalAuthSession
-import com.growthday.growthday.test.ui.MockWithThemeAndProviders
-import com.growthday.growthday.models.AuthSessionModel
-import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.navigation.AppNavigator
-import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.services.analytics.Click
-import com.growthday.growthday.services.analytics.ElementType
+import com.growthday.LocalAuthSession
+import com.growthday.test.ui.MockWithThemeAndProviders
+import com.growthday.models.AuthSessionModel
+import com.growthday.models.AuthStatus
+import com.growthday.navigation.AppNavigator
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.growthday.test.ui.Mock
 import com.growthday.growthday.utils.Identifiers
 import io.mockk.clearAllMocks

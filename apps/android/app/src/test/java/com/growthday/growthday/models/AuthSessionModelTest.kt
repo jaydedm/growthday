@@ -1,4 +1,4 @@
-package com.growthday.growthday.models
+package com.growthday.models
 
 import android.util.Log
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule

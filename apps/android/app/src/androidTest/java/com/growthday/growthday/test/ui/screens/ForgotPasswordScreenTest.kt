@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.ui.screens
+package com.growthday.test.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
@@ -12,14 +12,14 @@ import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.cognito.exceptions.service.LimitExceededException
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.growthday.models.AuthStatus
-import com.growthday.growthday.navigation.AppNavigator
-import com.growthday.growthday.services.analytics.AnalyticsService
-import com.growthday.growthday.services.analytics.Click
-import com.growthday.growthday.services.analytics.ElementType
-import com.growthday.growthday.test.ui.Mock
-import com.growthday.growthday.test.ui.MockWithThemeAndProviders
-import com.growthday.growthday.utils.Identifiers
+import com.growthday.models.AuthStatus
+import com.growthday.navigation.AppNavigator
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
+import com.growthday.test.ui.Mock
+import com.growthday.test.ui.MockWithThemeAndProviders
+import com.growthday.utils.Identifiers
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify

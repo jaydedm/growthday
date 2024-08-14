@@ -1,0 +1,125 @@
+package com.growthday.utils
+
+import org.jetbrains.annotations.NonNls
+
+@NonNls
+object Identifiers {
+
+    const val SHOW_PASSWORD_ICON = "show-password-icon-button"
+    const val HIDE_PASSWORD_ICON = "hide-password-icon-button"
+    const val TOGGLE_VISIBILITY_BUTTON = "toggle-password-visible"
+    const val LOADING_INDICATOR = "loading"
+
+    object Nav {
+
+        object AuthenticatedStack {
+            const val bottomNavItem = "Bottom Nav Item - "
+            const val title = "Unauthenticated Stack"
+            const val bottomNav = "bottom-nav-bar"
+            const val topAppBar = "top-app-bar"
+        }
+
+        object UnauthenticatedStack {
+            const val title = "Authenticated Stack"
+            const val backNavButton = "navigate-back-icon-button"
+        }
+    }
+
+    object Screens {
+
+        object Journal {
+            const val title = "Journal"
+        }
+
+        object Learn {
+            const val title = "Learn"
+        }
+
+        object Dashboard {
+            const val title = "Home"
+            const val featuredVideoCard = "featured-video-card"
+        }
+
+        object You {
+            const val title = "You"
+            const val signOutButton = "sign-out-button"
+            const val feedbackButton = "feedback-button"
+            const val settingsButton = "settings-button"
+            const val billingButton = "billing-button"
+            const val referralButton = "referral-button"
+            const val giveAGiftButton = "give-a-gift-button"
+            const val lifeScoresButton = "life-scores-button"
+            const val checklistsButton = "checklists-button"
+            const val notesButton = "notes-button"
+            const val myProfileButton = "my-profile-button"
+        }
+
+        object Search {
+            const val title = "Search"
+        }
+
+        object SignUp {
+            const val title = "Sign Up"
+            const val emailField = "sign-up-email-input"
+            const val passwordField = "sign-up-password-input"
+            const val submitButton = "sign-up-button"
+        }
+
+        object SignIn {
+            const val title = "Sign In"
+            const val submitButton = "sign-in-button"
+            const val emailField = "sign-in-email-input"
+            const val passwordField = "sign-in-password-input"
+            const val googleSsoButton = "google-sign-in-button"
+            const val facebookSsoButton = "facebook-sign-in-button"
+            const val freeTrialButton = "free-trial-button"
+            const val forgotPasswordButton = "forgot-password-button"
+        }
+
+        object ForgotPassword {
+            const val title = "Forgot Password"
+            const val emailField = "forgot-password-email-input"
+            const val sendCodeButton = "send-code-button"
+            const val haveCodeButton = "have-code-button"
+            const val backToSignInButton = "back-to-sign-in-button"
+        }
+
+        object ResetPassword {
+            const val title = "Reset Password"
+            const val passwordField = "reset-password-password-input"
+            const val confirmPasswordField = "reset-password-confirm-password-input"
+            const val verificationCodeField = "verification-code-input"
+            const val submitCodeButton = "submit-code-button"
+            const val changeEmailButton = "change-email-button"
+            const val resendCodeButton = "resend-code-button"
+        }
+
+        object Welcome {
+            const val title = "Welcome"
+            const val carousel = "welcome-screen-carousel"
+            const val carouselCard = "welcome-screen-carousel-card"
+            const val pickPlanButton = "welcome-page-pick-plan-button"
+            const val signInButton = "welcome-page-sign-in-button"
+        }
+
+        object PasswordChangeComplete {
+            const val title = "Password Change Complete"
+            const val continueToAppButton = "continue-to-app-button"
+        }
+
+        object Lifescores {
+            const val title = "Lifescores"
+            const val shareButton = "lifescores-share-button"
+        }
+    }
+}
+
+fun String.kebabToTitleCase(): String {
+    return this.split("-")
+        .joinToString(" ") { id ->
+            id.replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase()
+                else it.toString()
+            }
+        }
+}

@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.utils
+package com.growthday.test.utils
 
 import org.junit.runners.BlockJUnit4ClassRunner
 import org.junit.runners.model.FrameworkMethod

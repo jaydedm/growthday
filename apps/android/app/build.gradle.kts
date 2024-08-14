@@ -12,11 +12,11 @@ val statsigProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.growthday.growthday"
+    namespace = "com.growthday"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.growthday.growthday"
+        applicationId = "com.growthday"
         minSdk = 26
         targetSdk = 34
         versionCode = 5

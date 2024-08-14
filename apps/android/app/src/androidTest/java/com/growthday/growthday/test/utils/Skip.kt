@@ -1,4 +1,4 @@
-package com.growthday.growthday.test.utils
+package com.growthday.test.utils
 
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)

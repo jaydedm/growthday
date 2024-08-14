@@ -24,7 +24,7 @@
     tools:targetApi="33">
     <meta-data
       android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-      android:value="com.growthday.growthday.CastOptionsProvider" />
+      android:value="com.growthday.CastOptionsProvider" />
     <activity
       android:name=".MainActivity"
       android:exported="true"
