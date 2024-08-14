@@ -1,5 +1,6 @@
 package com.growthday.growthday.services
 
+import android.app.PendingIntent
 import android.content.Intent
 import androidx.annotation.OptIn
 import androidx.lifecycle.MutableLiveData
@@ -11,6 +12,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.android.gms.cast.framework.CastContext
+import com.growthday.growthday.MainActivity
 import com.growthday.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.growthday.models.mediaPlayer.CastPlayerStatusListener
 import com.growthday.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
@@ -38,12 +40,30 @@ class MediaPlayerService : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
         val sessionId = UUID.randomUUID().toString()
+        val pendingIntent = createPendingIntent()
+
         initExoPlayer()
         initCastPlayer()
+
         exoPlayer?.let {
-            mediaSession = MediaSession.Builder(this, it).setId(sessionId).build()
+            mediaSession = MediaSession.Builder(this, it)
+                .setId(sessionId)
+                .setSessionActivity(pendingIntent)
+                .build()
             currentPlayer = it
         }
+    }
+
+    private fun createPendingIntent(): PendingIntent {
+        val intent = Intent(this, MainActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return pendingIntent
     }
 
     @OptIn(UnstableApi::class)
