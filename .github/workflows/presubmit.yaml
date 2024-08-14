@@ -30,6 +30,8 @@ jobs:
             - './pipeline-infrastructure/**'
             nimbus:
             - './apps/nimbus/**'
+            cirrus:
+            - './apps/cirrus/**'
             ios:
             - './apps/ios/**'
             android:
