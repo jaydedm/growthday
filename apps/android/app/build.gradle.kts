@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = 5
-        versionName = "1.0"
+        versionName = "3.0.0"
         vectorDrawables.useSupportLibrary = true
         buildConfigField("String", "STATSIG_CLIENT_KEY","\"${statsigProperties["STATSIG_CLIENT_KEY"]}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
