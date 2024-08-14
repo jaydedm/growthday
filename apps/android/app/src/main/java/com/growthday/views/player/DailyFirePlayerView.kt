@@ -1,20 +1,13 @@
 package com.growthday.views.player
 
 import SocialProofViewModel
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -80,9 +73,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
-    val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val mediaItemType: EntityType? = currentMediaItem?.getCustomMetadata()?.entityType
-    val showDashboardPlayer = !isVisible || mediaItemType != EntityType.DAILYFIRE
     val entityLikesViewModel: EntityLikesViewModel = viewModel()
     val socialProofViewModel: SocialProofViewModel = viewModel()
     val socialProof by socialProofViewModel.socialProof.collectAsState()
@@ -102,106 +93,100 @@ fun DailyFirePlayer(dailyFire: Entity) {
     CompositionLocalProvider(
         LocalDailyFire provides dailyFire
     ) {
-        AnimatedVisibility(
-            visible = showDashboardPlayer,
-            enter = fadeIn(),
-            exit = fadeOut()
+        ElevatedCard(
+            modifier = Modifier
+                .fillMaxWidth(),
+            colors = colors
         ) {
-            ElevatedCard(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                colors = colors
-            ) {
-                Column {
+            Column {
 
-                    // Title, Description & player expansion icon button
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 14.dp)
-                    ) {
+                // Title, Description & player expansion icon button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 14.dp)
+                ) {
 
-                        Column(modifier = Modifier.padding(top = 14.dp)) {
-                            Text(
-                                text = stringResource(R.string.daily_fire),
-                                style = typography(textVariant = TextVariant.Heading5),
-                                color = MaterialTheme.colorScheme.onSecondary
-                            )
-                            Text(
-                                text = dailyFire.title,
-                                style = typography(textVariant = TextVariant.Body),
-                                color = MaterialTheme.colorScheme.onSecondary
-                            )
-                        }
-                        ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
-                    }
-
-                    // Play button and Daily Fire Duration
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 10.dp)
-                            .height(30.dp)
-                    ) {
-                        PlayPauseButton(mediaItemType, isPlaying)
-                        DurationIndicator(mediaItemType, mediaItemDuration)
-                    }
-
-                    ProgressIndicator(mediaItemType)
-
-                    // Like, Comment, and Share buttons
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceAround,
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                            .height(30.dp)
-                    ) {
-                        EntityLikesView(
-                            socialProofViewModel,
-                            entityLikesViewModel,
-                            EntityLikesThemeVariant.White
+                    Column(modifier = Modifier.padding(top = 14.dp)) {
+                        Text(
+                            text = stringResource(R.string.daily_fire),
+                            style = typography(textVariant = TextVariant.Heading5),
+                            color = MaterialTheme.colorScheme.onSecondary
                         )
-                        CommentButton()
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            ShareButton(
-                                color = MaterialTheme.colorScheme.onSecondary,
-                                url = dailyFire.getShareUrl(),
-                                title = stringResource(R.string.daily_fire_share_title),
-                                image = dailyFire.getImageUrl(),
-                                onClick = {
-                                    AnalyticsService.track(
-                                        Click(
-                                            elementId = dailyFire.slugId,
-                                            type = ElementType.BUTTON,
-                                            name = "Share"
-                                        )
+                        Text(
+                            text = dailyFire.title,
+                            style = typography(textVariant = TextVariant.Body),
+                            color = MaterialTheme.colorScheme.onSecondary
+                        )
+                    }
+                    ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
+                }
+
+                // Play button and Daily Fire Duration
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                        .height(30.dp)
+                ) {
+                    PlayPauseButton(mediaItemType, isPlaying)
+                    DurationIndicator(mediaItemType, mediaItemDuration)
+                }
+
+                ProgressIndicator(mediaItemType)
+
+                // Like, Comment, and Share buttons
+                Row(
+                    horizontalArrangement = Arrangement.SpaceAround,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 8.dp)
+                        .height(30.dp)
+                ) {
+                    EntityLikesView(
+                        socialProofViewModel,
+                        entityLikesViewModel,
+                        EntityLikesThemeVariant.White
+                    )
+                    CommentButton()
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ShareButton(
+                            color = MaterialTheme.colorScheme.onSecondary,
+                            url = dailyFire.getShareUrl(),
+                            title = stringResource(R.string.daily_fire_share_title),
+                            image = dailyFire.getImageUrl(),
+                            onClick = {
+                                AnalyticsService.track(
+                                    Click(
+                                        elementId = dailyFire.slugId,
+                                        type = ElementType.BUTTON,
+                                        name = "Share"
                                     )
-                                    socialProofViewModel.incrementShareCount()
-                                }
-                            )
-                            socialProof?.let {
-                                Text(
-                                    text = socialProof?.sharesCount.toString(),
-                                    color = MaterialTheme.colorScheme.onSecondary
                                 )
+                                socialProofViewModel.incrementShareCount()
                             }
+                        )
+                        socialProof?.let {
+                            Text(
+                                text = socialProof?.sharesCount.toString(),
+                                color = MaterialTheme.colorScheme.onSecondary
+                            )
                         }
                     }
-
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
-                    )
-
-                    Description(dailyFire.description)
                 }
+
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
+                )
+
+                Description(dailyFire.description)
             }
         }
     }
