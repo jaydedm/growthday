@@ -93,7 +93,6 @@
   <string name="delete">Delete</string>
   <string name="cancel">Cancel</string>
   <string name="lifescores_share_title">Powerful Tools to Measure Your Habits, Mood, and Productivity</string>
-  <string name="lifescores_share_url" translatable="false">https://app.growthday.com/life-scores</string>
   <string name="lifescores_take_assessment_button_text">Take Assessment</string>
   <string name="lifescores_whole_life">Whole Life</string>
   <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>
@@ -140,5 +139,15 @@
   <string name="update">Update</string>
   <string name="close">Close</string>
   <string name="clear_prompt">Clear Prompt</string>
+  <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="lifescore_view_history">View History</string>
+  <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
+  <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
+  <string name="lifescores_percent_change_part_2">since your last time.</string>
+  <string name="lifescores_no_improvement_percent_change">Your scores remained the same since your last time.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Your scores have decreased</string>
+  <string name="lifescore_history_journal_button">Write Journal Entry</string>
+  <string name="lifescore_history_activity_section">Score Activity</string>
+  <string name="lifescore_history_average_score">AVG SCORE</string>
 
 </resources>

@@ -24,7 +24,16 @@
   <string name="lifescore_whole_life_finance">I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned.</string>
   <string name="lifescore_whole_life_learning">I\'m curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I\'ve created a personalized curriculum for myself so that I can develop the skills needed to succeed.</string>
     <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
-    <string name="menu_label">Menu</string>
+  <string name="lifescore_view_history">View History</string>
+  <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
+  <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
+  <string name="lifescores_percent_change_part_2">since your last time.</string>
+  <string name="lifescores_no_improvement_percent_change">Your scores remained the same since your last time.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Your scores have decreased</string>
+  <string name="lifescore_history_journal_button">Write Journal Entry</string>
+  <string name="lifescore_history_activity_section">Score Activity</string>
+  <string name="lifescore_history_average_score">AVG SCORE</string>
+  <string name="menu_label">Menu</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Life Scores</string>
   <string name="plans_label">Plans</string>

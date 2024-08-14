@@ -46,7 +46,7 @@ fun JournalScreen() {
                 JournalSearch(viewModel)
             }
             composable("journal_create") {
-                CreateJournal(viewModel)
+                CreateJournal(viewModel, navController)
             }
             composable(
                 "journal_update/{journalId}",

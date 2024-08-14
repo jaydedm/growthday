@@ -24,7 +24,16 @@
   <string name="lifescore_whole_life_finance">Estou a ser responsável na forma como gasto o meu dinheiro. Estou a poupar dinheiro para o meu futuro. Estou a aprender as competências necessárias para desenvolver a minha capacidade de ganhar ainda mais. Estou feliz com o meu estilo de vida e permito-me desfrutar do que construí e ganhei</string>
   <string name="lifescore_whole_life_learning">Estou curioso e preste atenção ao mundo à minha volta para poder aprender coisas novas. Faço perguntas. Procuro descobrir coisas novas sobre mim e sobre os outros. Criei um currículo personalizado para mim para poder desenvolver as competências necessárias para ter sucesso</string>
     <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
-    <string name="menu_label">Menu</string>
+  <string name="lifescore_view_history">Exibir histórico</string>
+  <string name="lifescores_history_link_content_description">Vá para a tela de histórico do Life Score</string>
+  <string name="lifescores_improvement_percent_change_part_1">Suas pontuações melhoraram</string>
+  <string name="lifescores_percent_change_part_2">desde sua última vez.</string>
+  <string name="lifescores_no_improvement_percent_change">Sua pontuação permaneceu a mesma desde a última vez.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Suas pontuações diminuíram</string>
+  <string name="lifescore_history_journal_button">Escrever entrada no diário</string>
+  <string name="lifescore_history_activity_section">Atividade de pontuação</string>
+  <string name="lifescore_history_average_score">PONTUAÇÃO MÉDIA</string>
+  <string name="menu_label">Menu</string>
   <string name="journal_label">Diário</string>
   <string name="life_scores_label">Pontuações de Vida</string>
   <string name="plans_label">Planos</string>

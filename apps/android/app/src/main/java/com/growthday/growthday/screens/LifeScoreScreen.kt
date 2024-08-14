@@ -210,6 +210,7 @@ fun LifescoreCard() {
                     fontWeight = FontWeight.Bold, text = scoreText
                 )
                 Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .clickable {
                             navController.navigate("lifescores_history")
@@ -223,7 +224,7 @@ fun LifescoreCard() {
                     Icon(
                         imageVector = Icons.Outlined.ChevronRight,
                         contentDescription = stringResource(R.string.lifescores_history_link_content_description),
-                        tint = Color.Black,
+                        tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }

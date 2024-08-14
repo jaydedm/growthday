@@ -49,15 +49,24 @@ fun JournalEditor(
     onImageAdd: (List<ImageInput>) -> Unit,
     currentQuestionIndex: Int,
     setCurrentQuestionIndex: (Int) -> Unit,
-    maxImageCount: Int
+    maxImageCount: Int,
+    containerModifier: Modifier? = Modifier
 ) {
     var focusedEditorIndex by remember { mutableIntStateOf(-1) }
-    Box(
-        modifier = Modifier
+    val defaultContainerModifier = Modifier
             .fillMaxWidth()
             .consumeWindowInsets(PaddingValues(bottom = 116.dp))
             .imePadding()
             .padding(vertical = 8.dp, horizontal = 16.dp)
+
+    val finalModifier = if (containerModifier != null) {
+        defaultContainerModifier.then(containerModifier)
+    } else {
+        defaultContainerModifier
+    }
+
+    Box(
+        modifier = finalModifier
     ) {
         Column {
             questions.forEachIndexed { index, question ->

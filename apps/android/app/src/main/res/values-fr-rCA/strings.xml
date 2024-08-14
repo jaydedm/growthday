@@ -24,7 +24,16 @@
   <string name="lifescore_whole_life_finance">Je fais preuve de responsabilité dans la façon dont je dépense mon argent. J\'économise de l\'argent pour mon avenir. J\'apprends les compétences nécessaires pour développer ma capacité à gagner encore plus. Je suis heureuse de mon style de vie et je me permets de profiter de ce que j\'ai construit et gagné.</string>
   <string name="lifescore_whole_life_learning">Je suis curieuse et je fais attention au monde qui m\'entoure pour pouvoir apprendre de nouvelles choses. Je pose des questions. Je cherche à découvrir de nouvelles choses sur moi-même et sur les autres. J\'ai créé un programme personnalisé pour moi-même afin de développer les compétences nécessaires pour réussir</string>
     <string name="lifescores_whole_life_past_30_days">6 DERNIERS MOIS</string>
-    <string name="menu_label">Menu</string>
+  <string name="lifescore_view_history">Afficher l\'historique</string>
+  <string name="lifescores_history_link_content_description">Accédez à l\'écran d\'historique Life Score</string>
+  <string name="lifescores_improvement_percent_change_part_1">Vos scores se sont améliorés</string>
+  <string name="lifescores_percent_change_part_2">depuis ta dernière fois.</string>
+  <string name="lifescores_no_improvement_percent_change">Vos scores sont restés les mêmes depuis votre dernière fois.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Vos scores ont diminué</string>
+  <string name="lifescore_history_journal_button">Écrire une entrée de journal</string>
+  <string name="lifescore_history_activity_section">Activité de score</string>
+  <string name="lifescore_history_average_score">SCORE MOYEN</string>
+  <string name="menu_label">Menu</string>
   <string name="journal_label">Journal</string>
   <string name="life_scores_label">Scores de vie</string>
   <string name="plans_label">Plans</string>

@@ -12,17 +12,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.growthday.R
 import com.growthday.growthday.models.CreateJournalViewModel
 import com.growthday.growthday.models.SearchJournalModel
-import com.growthday.growthday.ui.screens.LocalJournalNavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateJournal(viewModel: SearchJournalModel) {
+fun CreateJournal(
+    viewModel: SearchJournalModel,
+    navController: NavController? = null,
+    editorContainerModifier: Modifier? = Modifier
+  ) {
     val context = LocalContext.current
-    val navController = LocalJournalNavController.current
 
     val createJournalViewModel: CreateJournalViewModel = viewModel()
 
@@ -45,13 +48,15 @@ fun CreateJournal(viewModel: SearchJournalModel) {
             .fillMaxWidth()
             .background(color = MaterialTheme.colorScheme.background)
     ) {
-        JournalTopAppBar(
-            formattedDate = TodaysFormattedDate(),
-            onBackClick = {
-                keyboardController?.hide()
-                navController.popBackStack()
-            },
-        )
+        if (navController != null) {
+            JournalTopAppBar(
+                formattedDate = TodaysFormattedDate(),
+                onBackClick = {
+                    keyboardController?.hide()
+                    navController.popBackStack()
+                },
+            )
+        }
 
         JournalTypeSelector(
             localSelectedJournalType = localSelectedJournalType,
@@ -77,7 +82,7 @@ fun CreateJournal(viewModel: SearchJournalModel) {
                 onSubmit = {
                     createJournalViewModel.saveJournal(context, localSelectedJournalType, responses, imageInputs, viewModel)
                     createJournalViewModel.initializeQuestionsAndResponses(context, localSelectedJournalType)
-                    navController.popBackStack()
+                    navController?.popBackStack()
                     keyboardController?.hide()
                 },
                 isSaveDisabled = isSaveDisabled,
@@ -85,7 +90,8 @@ fun CreateJournal(viewModel: SearchJournalModel) {
                 onImageAdd = { inputs -> createJournalViewModel.addImageInputs(context, inputs) },
                 currentQuestionIndex = currentQuestionIndex,
                 setCurrentQuestionIndex = { createJournalViewModel.setCurrentQuestionIndex(it) },
-                maxImageCount = 10 - createJournalViewModel.imageInputs.value.size
+                maxImageCount = 10 - createJournalViewModel.imageInputs.value.size,
+                containerModifier = editorContainerModifier
             )
         }
 

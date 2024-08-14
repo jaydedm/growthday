@@ -25,7 +25,16 @@
   <string name="lifescore_whole_life_learning">Tengo curiosidad y presto atención al mundo que me rodea para poder aprender cosas nuevas. Hago preguntas. Busco descubrir cosas nuevas sobre mí y sobre los demás. He creado un plan de estudios personalizado para mí a fin de poder desarrollar las habilidades necesarias para tener éxito</string>
     <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
-    <string name="menu_label">Menú</string>
+  <string name="lifescore_view_history">Ver historial</string>
+  <string name="lifescores_history_link_content_description">Ir a la pantalla del historial de Life Score</string>
+  <string name="lifescores_improvement_percent_change_part_1">Tus puntajes han mejorado</string>
+  <string name="lifescores_percent_change_part_2">desde tu última vez.</string>
+  <string name="lifescores_no_improvement_percent_change">Sus puntuaciones siguen siendo las mismas desde la última vez.</string>
+  <string name="lifescores_negative_improvement_percent_change_part_1">Sus puntajes han disminuido</string>
+  <string name="lifescore_history_journal_button">Escribir entrada en el diario</string>
+  <string name="lifescore_history_activity_section">Actividad de puntuación</string>
+  <string name="lifescore_history_average_score">PUNTUACIÓN MEDIA</string>
+  <string name="menu_label">Menú</string>
   <string name="journal_label">Diario</string>
   <string name="life_scores_label">Puntuaciones de Vida</string>
   <string name="plans_label">Planes</string>

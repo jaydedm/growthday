@@ -169,4 +169,7 @@
   <string name="lifescores_percent_change_part_2">since your last time.</string>
   <string name="lifescores_no_improvement_percent_change">Your scores remained the same since your last time.</string>
   <string name="lifescores_negative_improvement_percent_change_part_1">Your scores have decreased</string>
+    <string name="lifescore_history_journal_button">Write Journal Entry</string>
+  <string name="lifescore_history_activity_section">Score Activity</string>
+  <string name="lifescore_history_average_score">AVG SCORE</string>
 </resources>
