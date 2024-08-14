@@ -1,7 +1,7 @@
 package com.growthday.growthday.screens
 
-import ToolBar
 import LocalYouScreenNavController
+import ToolBar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -266,11 +266,11 @@ fun EntityTypeSelector(viewModel: SearchNoteModel, onClick: (() -> Unit)? = null
         // Add "All" filter button
         Text(
             text = stringResource(R.string.all),
-            color = if (selectedEntityType == null) Color.White else Color.Black,
+            color = if (selectedEntityType == null) Color.White else MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
                 .background(
-                    if (selectedEntityType == null) Color.Black else Color.LightGray,
+                    if (selectedEntityType == null) Color.Black else MaterialTheme.colorScheme.surfaceContainerLow,
                     shape = MaterialTheme.shapes.small
                 )
                 .padding(8.dp)
@@ -291,10 +291,10 @@ fun EntityTypeSelector(viewModel: SearchNoteModel, onClick: (() -> Unit)? = null
                     text = entityTypeMap[entityType] ?: entityType.name,
                     style = MaterialTheme.typography.bodyMedium,
 
-                    color = if (isSelected) Color.White else Color.Black,
+                    color = if (isSelected) Color.White else MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .background(
-                            if (isSelected) Color.Black else Color.LightGray,
+                            if (isSelected) Color.Black else MaterialTheme.colorScheme.surfaceContainerLow,
                             shape = MaterialTheme.shapes.small
                         )
                         .padding(8.dp)

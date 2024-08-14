@@ -2,7 +2,6 @@ package com.growthday.growthday.views.journal
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -52,7 +51,7 @@ fun JournalPrivacyDetails() {
         verticalArrangement = Arrangement.Center
     ) {
 
-        Image(
+        Icon(
             imageVector = Icons.Filled.PrivacyTip,
             contentDescription = stringResource(R.string.privacy),
             modifier = Modifier.height(60.dp).fillMaxWidth(),
@@ -114,6 +113,7 @@ fun JournalPrivacyButton(
             },
             sheetState = modalBottomSheetState,
             dragHandle = { BottomSheetDefaults.DragHandle() },
+            containerColor = MaterialTheme.colorScheme.background
         ) {
             JournalPrivacyDetails()
         }

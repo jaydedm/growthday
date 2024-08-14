@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.JournalImage
 import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.growthday.models.ImageInput
-import com.growthday.growthday.styles.Neutral50
 import com.growthday.growthday.views.ImagePicker
 import com.growthday.growthday.views.ImageViewer
 
@@ -74,7 +74,7 @@ fun JournalAddImageButton(onAddImage: (List<ImageInput>) -> Unit, allowedImageCo
         modifier = Modifier
             .padding(2.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(Neutral50)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .height(90.dp)
             .width(90.dp),
         verticalAlignment = Alignment.CenterVertically,

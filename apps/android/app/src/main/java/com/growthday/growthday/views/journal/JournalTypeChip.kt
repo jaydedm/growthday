@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.growthday.models.displayName
 import com.growthday.growthday.models.icon
-import com.growthday.growthday.styles.Neutral100
 
 @Composable
 fun JournalTypeChip(journalType: JournalType) {
@@ -27,7 +26,7 @@ fun JournalTypeChip(journalType: JournalType) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(MaterialTheme.colorScheme.secondary)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

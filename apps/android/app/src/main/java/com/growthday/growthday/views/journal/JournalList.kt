@@ -37,7 +37,6 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.growthday.R
 import com.growthday.growthday.models.SearchJournalModel
-import com.growthday.growthday.styles.Neutral100
 import com.growthday.growthday.ui.components.JournalCard
 import com.growthday.growthday.views.SkeletonView
 
@@ -124,14 +123,14 @@ fun JournalSkeleton() {
         modifier = Modifier
             .fillMaxWidth()
             .height(120.dp)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
-                .background(Color.White)
-                .padding(horizontal = 16.dp, vertical = 16.dp)
+                .background(color =  MaterialTheme.colorScheme.background)
+                .padding(horizontal = 16.dp, vertical = 16.dp),
         ) {
             SkeletonView(
                 color = secondaryColor,

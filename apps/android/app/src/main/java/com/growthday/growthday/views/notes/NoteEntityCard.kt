@@ -133,7 +133,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color.LightGray)
+                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                         ) {
                             Text(
                                 text = entityTypeBadgeMap[it.entityType] ?: it.entityType.name,
