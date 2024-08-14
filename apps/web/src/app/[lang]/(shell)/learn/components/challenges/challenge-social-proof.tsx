@@ -3,10 +3,10 @@ import { formatNumber } from '@/utils/format-number';
 import { Plural, Trans } from '@lingui/macro';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
-import Stack from '@mui/material/Stack';
+import Stack, { StackProps } from '@mui/material/Stack';
 import Typography, { TypographyProps } from '@mui/material/Typography';
 
-export type ChallengeSocialProofProps = {
+export type ChallengeSocialProofProps = StackProps & {
   totalDaysCount: number;
   joinCount: number;
   variant?: 'short' | 'long';
@@ -19,13 +19,14 @@ export function ChallengeSocialProof({
   joinCount,
   variant = 'long',
   textVariant = 'body2',
-  textColor = 'inherit'
+  textColor = 'inherit',
+  ...stackProps
 }: ChallengeSocialProofProps) {
   const locale = useCurrentLocale();
   return (
-    <Stack whiteSpace="nowrap" spacing={2}>
+    <Stack spacing={2} {...stackProps}>
       {/* Display the total number of days for the challenge */}
-      <Typography variant={textVariant} color={textColor}>
+      <Typography whiteSpace="nowrap" variant={textVariant} color={textColor}>
         <AccessTimeIcon
           sx={{
             fontSize: textVariant === 'caption' ? 15 : 18,
@@ -49,7 +50,7 @@ export function ChallengeSocialProof({
         )}
       </Typography>
       {/* Display the number of participants who have joined the challenge */}
-      <Typography variant={textVariant} color={textColor}>
+      <Typography whiteSpace="nowrap" variant={textVariant} color={textColor}>
         <PersonOutlineOutlinedIcon
           sx={{
             fontSize: textVariant === 'caption' ? 15 : 18,

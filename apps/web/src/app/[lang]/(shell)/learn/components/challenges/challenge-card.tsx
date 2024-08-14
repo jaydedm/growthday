@@ -2,12 +2,12 @@
 
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 import { ChallengeSocialProof } from './challenge-social-proof';
 import { ChallengeProgressBar } from './challenge-progress-bar';
 import { ChallengeCoin } from './challenge-coin';
+import { ChallengeCompletedOn } from './challenge-completed-on';
 import { challengeUtils } from '../../utils/challenge-utils';
-import { useCurrentLocale } from '@/i18n';
-import { formatDuration } from '@/utils/format-duration';
 import { absoluteFill } from '@/utils/styles';
 import { Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
@@ -21,7 +21,6 @@ import Image from 'next/image';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import dayjs from 'dayjs';
 
 export type ChallengeCardProps = {
@@ -30,7 +29,6 @@ export type ChallengeCardProps = {
 };
 
 export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
-  const locale = useCurrentLocale();
   const { data: socialProof } = useGetSocialProof(entity.slugId);
   const {
     image,
@@ -102,47 +100,47 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
 
             {isInFuture && (
               // This block renders when the challenge will start in the future
-              <Stack whiteSpace="nowrap" justifyContent="center">
-                {/* Display the time remaining until the challenge unlocks */}
-                <Typography variant="caption" color="secondary.light">
-                  <LockOutlinedIcon
-                    sx={{ fontSize: 15, verticalAlign: 'text-top' }}
-                  />{' '}
-                  <Trans id="challenge.locked">
-                    Unlocks in {formatDuration(secondsToStart, locale)}
-                  </Trans>
-                </Typography>
-              </Stack>
+              <ChallengeUnlocksIn
+                secondsToStart={secondsToStart}
+                variant="caption"
+                justifyContent="center"
+              />
             )}
 
             {progress &&
               !isInFuture &&
               (isComplete ? (
                 // This block renders when the challenge is completed
-                <Stack whiteSpace="nowrap" justifyContent="center" spacing={2}>
+                <Stack justifyContent="center" spacing={2}>
                   {/* Display the number of coins earned for completing the challenge */}
-                  <Typography variant="caption" color="grey.300">
+                  <Typography
+                    whiteSpace="nowrap"
+                    variant="caption"
+                    color="grey.300"
+                  >
                     <ChallengeCoin />{' '}
                     <Trans id="challenge.coinsCountOnly">
                       {progress.coinsEarned} coins
                     </Trans>
                   </Typography>
-                  {/* Display the date when the challenge was completed */}
-                  <Typography variant="caption" color="grey.300">
-                    <AccessTimeIcon
-                      sx={{ fontSize: 15, verticalAlign: 'text-top' }}
-                    />{' '}
-                    <Trans id="challenge.completedTime">
-                      Completed{' '}
-                      {dayjs.tz(completeOrEndTime).format('MMM DD, YYYY')}
-                    </Trans>
-                  </Typography>
+                  {completeOrEndTime && (
+                    // Display the date when the challenge was completed
+                    <ChallengeCompletedOn
+                      completeOrEndTime={completeOrEndTime}
+                      variant="caption"
+                      color="grey.300"
+                    />
+                  )}
                 </Stack>
               ) : (
                 // This block renders when the challenge is active but not yet completed
-                <Stack whiteSpace="nowrap" justifyContent="center" spacing={2}>
+                <Stack justifyContent="center" spacing={2}>
                   {/* Display the number of tasks completed out of the total */}
-                  <Typography variant="caption" color="grey.300">
+                  <Typography
+                    whiteSpace="nowrap"
+                    variant="caption"
+                    color="grey.300"
+                  >
                     {completedTasksCount > 0 ? (
                       <CheckCircleIcon
                         sx={{ fontSize: 15, verticalAlign: 'text-top' }}
@@ -157,7 +155,11 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                     </Trans>
                   </Typography>
                   {/* Display the number of coins earned out of the total */}
-                  <Typography variant="caption" color="grey.300">
+                  <Typography
+                    whiteSpace="nowrap"
+                    variant="caption"
+                    color="grey.300"
+                  >
                     <ChallengeCoin />{' '}
                     <Trans id="challenge.coinsCount">
                       {progress.coinsEarned}/{totalDaysCount} coins

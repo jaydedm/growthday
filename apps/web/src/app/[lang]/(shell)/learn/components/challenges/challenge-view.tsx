@@ -4,6 +4,7 @@ import { useGetChallengeProgress } from '@/api/challenges/get';
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { ChallengeCompletedOn } from './challenge-completed-on';
 import { ChallengeCoin } from './challenge-coin';
 import { ChallengeProgressBar } from './challenge-progress-bar';
 import { ChallengeSocialProof } from './challenge-social-proof';
@@ -18,10 +19,10 @@ import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
-import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
 import Paper from '@mui/material/Paper';
 import { ChallengeDays } from './challenge-days';
 import { useRouter } from 'next/navigation';
+import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
@@ -29,16 +30,23 @@ export type ChallengeViewProps = {
 };
 
 export function ChallengeView({
-                                entity,
-                                progressId: progressIdProp
-                              }: ChallengeViewProps) {
+  entity,
+  progressId: progressIdProp
+}: ChallengeViewProps) {
   const [progressId, setProgressId] = useState(progressIdProp);
   const userId = authStore.useTracked.userId();
   const { data: progress, isLoading } = useGetChallengeProgress(progressId);
   const { data: socialProof } = useGetSocialProof(entity.slugId);
   const { mutateAsync: joinChallenge, isPending } = useJoinChallengeMutation();
-  const { totalDaysCount, totalTasksCount, completedTasksCount } =
-    challengeUtils(entity, progress);
+  const {
+    totalDaysCount,
+    totalTasksCount,
+    completedTasksCount,
+    isInFuture,
+    secondsToStart,
+    isComplete,
+    completeOrEndTime
+  } = challengeUtils(entity, progress);
 
   const challengeStartTime = dayjs.tz(entity.startTime);
   const isSignedIn = authStore.useTracked.isSignedIn();
@@ -88,26 +96,50 @@ export function ChallengeView({
 
   return (
     <>
-      <Stack justifyContent="space-between" alignItems="flex-start">
+      <Stack
+        flexWrap="wrap"
+        justifyContent={{ xs: 'flex-start', md: 'space-between' }}
+        alignItems={{ xs: 'stretch', sm: 'flex-start' }}
+        direction={{ xs: 'column', md: 'row' }}
+      >
         <PageTitle title={entity.title} />
         {!isLoading && !progress && (
           <LoadingButton
-            endIcon={<ChevronRightOutlinedIcon />}
             loading={isPending}
             onClick={handleJoin}
-            sx={{ whiteSpace: 'nowrap' }}
+            sx={{ whiteSpace: 'nowrap', marginTop: { md: '-5px!important' } }}
           >
             <Trans id="challenge.joinChallenge">Join Challenge</Trans>
           </LoadingButton>
         )}
       </Stack>
-      <ChallengeSocialProof
-        totalDaysCount={totalDaysCount}
-        joinCount={socialProof?.joinCount ?? 0}
-      />
+      <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1, md: 2 }}>
+        {isComplete && completeOrEndTime ? (
+          // Display the date when the challenge was completed
+          <ChallengeCompletedOn
+            completeOrEndTime={completeOrEndTime}
+            variant="caption"
+            color="grey.300"
+          />
+        ) : (
+          isInFuture && (
+            // This block renders when the challenge will start in the future
+            <ChallengeUnlocksIn
+              secondsToStart={secondsToStart}
+              color="inherit"
+            />
+          )
+        )}
+        <ChallengeSocialProof
+          totalDaysCount={totalDaysCount}
+          joinCount={socialProof?.joinCount ?? 0}
+          direction={{ xs: 'column', md: 'row' }}
+          spacing={{ xs: 1, md: 2 }}
+        />
+      </Stack>
       <RenderHTML>{entity.description}</RenderHTML>
       {progress && (
-        <Stack whiteSpace="nowrap" spacing={2}>
+        <Stack spacing={2}>
           {/* Render a linear progress bar showing the percentage of tasks completed */}
           <ChallengeProgressBar
             totalTasksCount={totalTasksCount}
@@ -117,7 +149,7 @@ export function ChallengeView({
           />
           {/* Display the number of coins earned out of the total */}
           <Paper sx={{ py: '2px', px: '6px', borderRadius: 8 }}>
-            <Typography variant="body2" fontWeight={600}>
+            <Typography whiteSpace="nowrap" variant="body2" fontWeight={600}>
               <ChallengeCoin /> {progress.coinsEarned}
             </Typography>
           </Paper>
