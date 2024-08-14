@@ -9,10 +9,9 @@ import { getCdkContext } from './get-cdk-context';
  */
 export function getParamStoreName(resourceType: string, resourceName: string): string {
   const {
-    namespace,
     name,
     type
   } = getCdkContext();
 
-  return `/amplify/${namespace}/${name}-${type}/${resourceType}/${resourceName}`;
+  return `/amplify/nimbus/${name}-${type}/${resourceType}/${resourceName}`;
 }
