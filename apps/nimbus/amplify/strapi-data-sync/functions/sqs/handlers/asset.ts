@@ -17,6 +17,7 @@ export class AssetHandler extends SyncHandler {
     super.transform(entry);
     let locator = entry.url;
     let entryType: AssetType = entry.mime || entry.type;
+    let assetType: AssetType;
 
     if (entry.url) {
       locator = entry.url;
@@ -31,11 +32,13 @@ export class AssetHandler extends SyncHandler {
       entryType = entry.file?.mime || entry.file?.type;
     }
 
-    const assetType = (
-      entryType
-        ? getAssetTypeFromType(entryType.toLowerCase())
-        : getAssetTypeFromUrl(locator).assetType
-    )!;
+    if (entryType) {
+      assetType = getAssetTypeFromType(entryType.toLowerCase())!;
+    } else {
+      const fromUrl = getAssetTypeFromUrl(locator);
+      locator = fromUrl.locator;
+      assetType = fromUrl.assetType!;
+    }
 
     const fileName = path.basename(locator);
     const title = entry.title || entry.name || fileName || '';
