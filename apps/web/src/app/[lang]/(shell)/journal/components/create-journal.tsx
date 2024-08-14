@@ -28,10 +28,12 @@ import { ImageUploadList } from '@/components/image-upload-list';
 type CreateJournalProps = {
   hideJournalPrompts?: boolean;
   paperContainerStyles?: Record<string, string | number>;
+  disableAutofocus?: boolean;
 };
 
 export function CreateJournal({
   hideJournalPrompts,
+  disableAutofocus,
   paperContainerStyles = {}
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
@@ -204,7 +206,7 @@ export function CreateJournal({
                     id: 'journal.createPlaceholder',
                     message: 'Write your thoughts...'
                   })}
-                  autofocus={index === 0}
+                  autofocus={!disableAutofocus && index === 0}
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;
                   }}

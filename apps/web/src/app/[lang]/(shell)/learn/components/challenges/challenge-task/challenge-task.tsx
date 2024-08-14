@@ -1,14 +1,16 @@
 import React, { useMemo } from 'react';
 import { Card, CardContent, Typography } from '@mui/material';
 import { RenderHTML } from '@/libs/editor/html';
-import { EntityPlayback } from '../playback/entity-playback';
-import { ChallengeDayProps } from './challenge-day';
+import { EntityPlayback } from '../../playback/entity-playback';
+import { ChallengeDayProps } from '../challenge-day';
 import { EntityItem } from '@/api/entities/types';
 import { EntityImageType } from '@/__generated__/API';
 import { findEntityImages } from '@/utils/find-entity';
 import Image from 'next/image';
-import { RestrictChallengeTask } from './restrict-challenge-task';
-import { Trans } from '@lingui/react';
+import { RestrictChallengeTask } from '../restrict-challenge-task';
+import { Trans } from '@lingui/macro';
+import { CustomChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
+import Box from '@mui/material/Box';
 
 export type ChallengeTaskProps = {
   task: EntityItem;
@@ -35,6 +37,8 @@ export function ChallengeTask({
     return image?.url;
   }, [task]);
 
+  const taskNumber = taskIndex + 1;
+
   return (
     <Card sx={{ mb: 3, position: 'relative' }}>
       <RestrictChallengeTask
@@ -50,7 +54,7 @@ export function ChallengeTask({
           gutterBottom
           component={'p'}
         >
-          <Trans id="challenge.taskLabel">Task</Trans> {taskIndex + 1}
+          <Trans id="challenge.task.number-label">Task {taskNumber}</Trans>
         </Typography>
         <Typography variant="h6" gutterBottom>
           {task.title}
@@ -58,6 +62,9 @@ export function ChallengeTask({
         {task.description && <RenderHTML>{task.description}</RenderHTML>}
         {image && <Image fill src={image} alt={task.title} />}
         <EntityPlayback entity={task as EntityItem} />
+        <Box mt={2}>
+          <CustomChallengeTask task={task} />
+        </Box>
       </CardContent>
     </Card>
   );

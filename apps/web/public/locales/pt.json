@@ -42,13 +42,13 @@
     "completedEmptyStateSubtitle": "Conclua um desafio para ver suas conquistas aqui!",
     "completedEmptyStateTitle": "Sem desafios concluídos",
     "completedTime": "Concluído {0}",
+    "days-header": {
+      "task-count": "{completedTasks} de {0}"
+    },
     "daysCount": "{totalDaysCount, plural, other {# dias} one {# dia}}",
     "daysCountLong": "{totalDaysCount, plural, other {Desafio de # dias} one {# desafio do dia}}",
     "future-start": {
       "title": "Desbloqueia em"
-    },
-    "header": {
-      "task-count": "do"
     },
     "joinChallenge": "Participe do desafio",
     "joinedCount": "{0} entrou",
@@ -58,9 +58,9 @@
     "tabAllChallenges": "Todos os desafios",
     "tabCompleted": "Concluído",
     "task": {
-      "join-to-unlock": "Participe do desafio para desbloquear"
+      "join-to-unlock": "Participe do desafio para desbloquear",
+      "number-label": "Tarefa {taskNumber}"
     },
-    "taskLabel": "",
     "tasksCount": "{completedTasksCount}/{totalTasksCount} tarefas",
     "title": "Impulsione seu crescimento com nossos desafios!"
   },

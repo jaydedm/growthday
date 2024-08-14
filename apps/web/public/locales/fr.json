@@ -42,13 +42,13 @@
     "completedEmptyStateSubtitle": "Terminez un défi pour voir vos réalisations ici!",
     "completedEmptyStateTitle": "Aucun défi terminé",
     "completedTime": "Terminé {0}",
+    "days-header": {
+      "task-count": "{completedTasks} de {0}"
+    },
     "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
     "daysCountLong": "{totalDaysCount, plural, other {Défi du nombre de jours} one {# défi d'une journée}}",
     "future-start": {
       "title": "Déverrouille"
-    },
-    "header": {
-      "task-count": "de"
     },
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
@@ -58,9 +58,9 @@
     "tabAllChallenges": "Tous les défis",
     "tabCompleted": "Terminé",
     "task": {
-      "join-to-unlock": "Participez au défi pour débloquer"
+      "join-to-unlock": "Participez au défi pour débloquer",
+      "number-label": "Tâche {taskNumber}"
     },
-    "taskLabel": "",
     "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
     "title": "Stimulez votre croissance grâce à nos défis!"
   },

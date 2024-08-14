@@ -42,13 +42,13 @@
     "completedEmptyStateSubtitle": "Finish a challenge to see your accomplishments here!",
     "completedEmptyStateTitle": "No Completed Challenges",
     "completedTime": "Completed {0}",
+    "days-header": {
+      "task-count": "{completedTasks} of {0}"
+    },
     "daysCount": "{totalDaysCount, plural, other {# days} one {# day}}",
     "daysCountLong": "{totalDaysCount, plural, other {# days challenge} one {# day challenge}}",
     "future-start": {
       "title": "Unlocks in"
-    },
-    "header": {
-      "task-count": "of"
     },
     "joinChallenge": "Join Challenge",
     "joinedCount": "{0} joined",
@@ -58,9 +58,9 @@
     "tabAllChallenges": "All Challenges",
     "tabCompleted": "Completed",
     "task": {
-      "join-to-unlock": "Join Challenge to Unlock"
+      "join-to-unlock": "Join Challenge to Unlock",
+      "number-label": "Task {taskNumber}"
     },
-    "taskLabel": "",
     "tasksCount": "{completedTasksCount}/{totalTasksCount} tasks",
     "title": "Supercharge your growth with our challenges!"
   },

@@ -6,10 +6,11 @@ import {
   Card,
   Typography,
   tabsClasses,
-  Chip
+  Chip,
+  buttonClasses
 } from '@mui/material';
 import { ChallengeDayProgress } from '@/__generated__/API';
-import { Trans } from '@lingui/react';
+import { Trans } from '@lingui/macro';
 
 export type ChallengeDayTabs = {
   tab: number;
@@ -32,7 +33,6 @@ export function ChallengeDayTabs({
     <Box>
       <Tabs
         variant="scrollable"
-        scrollButtons
         allowScrollButtonsMobile
         value={tab}
         centered
@@ -40,6 +40,9 @@ export function ChallengeDayTabs({
         sx={{
           [`.${tabsClasses.indicator}`]: {
             display: 'none'
+          },
+          [`.${tabsClasses.scrollButtons}.${buttonClasses.disabled}`]: {
+            opacity: 0.3
           }
         }}
       >
@@ -100,9 +103,9 @@ export function ChallengeDayTabs({
                           color="text.secondary"
                           align="center"
                         >
-                          {completedTasks}{' '}
-                          <Trans id="challenge.header.task-count">of</Trans>{' '}
-                          {day.children.entities.length}
+                          <Trans id="challenge.days-header.task-count">
+                            {completedTasks} of {day.children.entities.length}
+                          </Trans>
                         </Typography>
                       }
                     ></Chip>
