@@ -31,13 +31,28 @@ struct Replay: Searchable, Playable {
 
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
-
-        if let locator = assets?.items.first?.locator, let playerItem = self.asAVPlayerItem() {
-            player.add([playerItem])
-        } else {
-            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)), let playerItem = Replay(from: entity).asAVPlayerItem() {
-                player.add([playerItem])
+        
+        player.mode = .portrait
+        
+        /// There are cases on the Learn screen where Replays are listed without assets. Here, we want to load the assets, then re-call this action.
+        guard let asset = assets?.items.first(
+            where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }
+        )
+        else {
+            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)) {
+                await Replay(from: entity).action(context: context)
             }
+            
+            return
+        }
+        
+        /// Get the playback url from the `getPlaybackMedia` query.
+        if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)),
+           let url = URL(string: playbackContents.src)
+        {
+            let playerItem = AVPlayerItem(url: url)
+            playerItem.externalMetadata = externalMetadata()
+            player.add([playerItem])
         }
     }
 }

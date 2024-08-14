@@ -366,6 +366,7 @@
 		52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */; };
 		52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */; };
 		52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D522D12C11DB52007D7ECA /* GetEntity.swift */; };
+		52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */; };
 		52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */; };
 		52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5722BDAA70B0054493C /* ChatIcon.swift */; };
 		52E1F5752BDAA7490054493C /* ShareIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5742BDAA7490054493C /* ShareIcon.swift */; };
@@ -858,6 +859,7 @@
 		52D3577B2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
 		52D3577D2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
 		52D522D12C11DB52007D7ECA /* GetEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetEntity.swift; sourceTree = "<group>"; };
+		52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackMediaRequests.swift; sourceTree = "<group>"; };
 		52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreenModel.swift; sourceTree = "<group>"; };
 		52E1F5722BDAA70B0054493C /* ChatIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIcon.swift; sourceTree = "<group>"; };
 		52E1F5742BDAA7490054493C /* ShareIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareIcon.swift; sourceTree = "<group>"; };
@@ -1504,6 +1506,7 @@
 				7CA74D3A2C3FBB9B00CC8F1E /* JournalQueries.swift */,
 				52F9A3382C53BEFD00CB9D74 /* LifeScoresRequests.swift */,
 				7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */,
+				52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -2203,7 +2206,7 @@
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
 				34B349992C6BB3A700267473 /* Note+Schema.swift in Sources */,
 				52729D5F2C66517C00D6C23A /* StripeIntentResponse.swift in Sources */,
-				7CA846992C3515C80071FA9E /* SearchNotes.swift in Sources */,
+				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
 				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				52729D942C66517C00D6C23A /* CommentParentType.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
@@ -2317,6 +2320,7 @@
 				7CA8469D2C3516750071FA9E /* SkeletonCard.swift in Sources */,
 				34B349AC2C6BB3A700267473 /* Address+Schema.swift in Sources */,
 				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
+				52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCard.swift in Sources */,
 				52729DA32C66517C00D6C23A /* Comment.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
@@ -2359,7 +2363,7 @@
 				34B349C62C6BB3A700267473 /* PlaybackMedia.swift in Sources */,
 				34B349A92C6BB3A700267473 /* RenewOfferResponse.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
-				7CA74D3B2C3FBB9B00CC8F1E /* SearchJournal.swift in Sources */,
+				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				52729D5D2C66517C00D6C23A /* ReferralProfile.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				52729D9C2C66517C00D6C23A /* PurchaseResult+Schema.swift in Sources */,
