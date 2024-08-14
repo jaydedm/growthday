@@ -1,6 +1,17 @@
 # GrowthDay 3.0
 
-### AWS CLI 
+- ### [Initial Setup](#initial-setup-1)
+- ### [Nimbus (Amplify Backend) Guide]((./apps/nimbus/README.md))
+- ### [Web Development Guide](./apps/web/README.md)
+- ### [iOS Development Guide](./apps/ios/README.md)
+- ### [Android Development Guide](./apps/android/README.md)
+- ### [Amplify Tips & Tricks](#amplify-tips--tricks-1)
+
+---
+
+## Initial Setup
+
+### 1. Install the AWS CLI
 
 ```
 curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
@@ -9,7 +20,7 @@ sudo installer -pkg AWSCLIV2.pkg -target /
 
 Delete the AWSCLIV2.pkg file when installation is completed.
 
-### Granted
+### 2. Install Granted to manage AWS Profiles
 
 ```
 brew tap common-fate/granted
@@ -23,69 +34,75 @@ granted sso populate --sso-region us-east-1 https://growthday.awsapps.com/start
 assume elrond-dev/gd-elrond
 ```
 
-## Clone
+### 3. Clone the GrowthDay Client repo
 
 ```
 git clone https://github.com/GrowthDay/client.git
 cd client
 ```
 
-## Web setup
 
-[Refer to Web Development Guide](./apps/web/README.md)
+## Amplify Tips & Tricks
+### Subscriptions
+If you're running into an issue where certain fields (that you know data exists for) are coming back null in your subscription event, double check the mutation to make sure the fields you're expecting are being returned by that mutation. 
 
-## Nimbus setup
-
-[Refer to Nimbus Development Guide](./apps/nimbus/README.md)
-
-
-## Mobile setup
-
-### iOS:
-
-Before starting the app, you'll need to add the generated ios/amplifyconfiguration.json file to your project via Xcode.
-
-Next, generate models (Like amplifyconfiguration.json, these will also need to be manually added to your project via Xcode after they're generated):
-
-```
-npx amplify generate graphql-client-code --format=modelgen --model-target=swift --out=apps/ios
+For example, I have this mutation to create a comment:
+```gql
+   mutation CreateComment($content: String! = "hey there") {
+      createComment(input: {content: $content}) {
+         id
+         content
+         ...
+      }
+   }
 ```
 
-### Android
+while I'm subscribed to any onCommentCreate events with this subscription:
 
-#### Prerequisites:
-1. Install [Android studio](https://developer.android.com/studio?gad_source=1&gclid=Cj0KCQjwgJyyBhCGARIsAK8LVLNdArzJeRoyCzwA74eQkZdat4d1BiH-s753O7Q7tmkB6M6sPLN_6HoaAljmEALw_wcB&gclsrc=aw.ds) if you don't have it (latest version should be okay)
-2. Install npm project dependencies for Amplify outputs generation
-   - ``` cd apps/android && npm i```
-   
-3. Generate Amplify artifacts
-
-#### Running your Amplify sandbox:
+```gql
+subscription MySubscription {
+   onCreateComment {
+      author { // I expect the comment author to be in this event
+         profileImage {
+            s3Key
+            height
+            width
+            }
+         displayName
+         bio
+         owner
+         publicProfileId
+         createdAt
+         updatedAt
+      }
+      content
+      id
+      ...
+   }
+}
 ```
-npm run sandbox
+
+Even though the subscription is asking for the comment author's information, the returned fields in the `createComment` mutation are not providing that information to any consumers that are subscribed to those events. 
+
+I would need to add the author information to my mutation for the fields to be passed through, like this:
+```gql
+   mutation CreateComment($content: String! = "hey there") {
+      createComment(input: {content: $content}) {
+         author { // Add these author-specific fields to the mutation response
+            profileImage {
+               s3Key
+               height
+               width
+               }
+            displayName
+            bio
+            owner
+            publicProfileId
+            createdAt
+            updatedAt
+         }
+         id
+         ...
+      }
+   }
 ```
-Note: This will automatically generate amplify_outputs.json, no need 
-to run makeconfig after this. Each time a change is made to the backend definition 
-in your sandbox, it will regenerate this file. 
-
-#### Generate Amplify artifacts:
-
-amplify_outputs.json (From main):
-
-```
-npm run makeconfig
-```
-
-Appsync models:
-```
-From Main:
-npm run modelgen
-
-From your sandbox:
-npm run modelgen --stack=<your-stack-name>
-```
-Note: If generating models from your sandbox, you'll need to run modelgen
-each time you deploy changes to any schema to get your updated models.
-
-#### Running the project
-Open the project in android studio, wait for indexing to finish and click play.
