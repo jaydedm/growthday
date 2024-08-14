@@ -1,7 +1,7 @@
 package com.growthday.models
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
@@ -9,29 +9,67 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.extensions.fetchAssets
 import com.growthday.extensions.getChildList
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.models.state.CourseOutlineState
 import com.growthday.services.api.queries.getEntity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 class CourseOutlineViewModel : ViewModel() {
-    val outline = MutableLiveData<CourseOutline?>(null)
-    private val courseEntity = MutableLiveData<Entity?>(null)
 
-    fun clear() {
-        courseEntity.postValue(null)
-        outline.postValue(null)
-    }
+    private val outline = MutableStateFlow<CourseOutline?>(null)
+    private val progressUpdates = MutableStateFlow<Map<String, Double>>(emptyMap())
+    private val isLoading = MutableStateFlow(false)
+    private val courseEntity = MutableStateFlow<Entity?>(null)
 
-    suspend fun updateOutline(currentMediaItem: MediaItem?, recentlyPlayed: RecentlyPlayed?) {
-        val course = courseEntity.value
-        val parentId = currentMediaItem?.getCustomMetadata()?.parentId
-        if (outline.value != null && course != null && parentId == course.slugId) {
-            buildCourseOutline(course.getChildList(), recentlyPlayed)
-        } else {
-            parentId?.let {
-                getEntity(slugId = it, withChildren = true)?.let { course ->
-                    courseEntity.value = course
-                    buildCourseOutline(course.getChildList(), recentlyPlayed)
+    val state: StateFlow<CourseOutlineState> =
+        combine(outline, progressUpdates, isLoading) { courseOutline, progressMap, loading ->
+            courseOutline?.let {
+                val updatedLessons = it.lessons.map { lesson ->
+                    lesson.copy(progress = progressMap[lesson.lessonId] ?: lesson.progress)
+                }
+                val updatedChapters = it.chapters.map { chapter ->
+                    val updatedChapterLessons = chapter.lessons.map { lesson ->
+                        lesson.copy(progress = progressMap[lesson.lessonId] ?: lesson.progress)
+                    }
+                    chapter.copy(lessons = updatedChapterLessons)
+                }
+                CourseOutlineState(
+                    courseOutline = it.copy(lessons = updatedLessons, chapters = updatedChapters),
+                    parentId = it.courseId,
+                    isLoading = loading
+                )
+            } ?: CourseOutlineState(null, null, loading)
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.Lazily,
+            CourseOutlineState(null, null)
+        )
+
+    fun fetchCourseOutline(currentMediaItem: MediaItem?, recentlyPlayed: RecentlyPlayed?) {
+        viewModelScope.launch {
+            val newParentId = currentMediaItem?.getCustomMetadata()?.parentId
+            if (newParentId != null && newParentId != state.value.parentId) {
+                flow {
+                    emit(getEntity(slugId = newParentId, withChildren = true))
+                }.onStart {
+                    isLoading.value = true
+                }.collect { course ->
+                    course?.let {
+                        courseEntity.value = course
+                        buildCourseOutline(it.getChildList(), recentlyPlayed)
+                    }
+                    isLoading.value = false
+                }
+            } else {
+                courseEntity.value?.getChildList()?.let {
+                    buildCourseOutline(it, recentlyPlayed)
                 }
             }
         }
@@ -39,93 +77,88 @@ class CourseOutlineViewModel : ViewModel() {
 
     private suspend fun buildCourseOutline(
         children: List<Entity>,
-        recentlyPlayed: RecentlyPlayed? = null
+        recentlyPlayed: RecentlyPlayed? = null,
     ) {
-        val chapters: MutableList<CourseOutline.Chapter> = mutableListOf()
-        val courseLessons: MutableList<CourseOutline.Lesson> = mutableListOf()
-        children.sortedBy { it.order }.map { child ->
+        val chapters = mutableListOf<Chapter>()
+        val courseLessons = mutableListOf<Lesson>()
+        val newProgressUpdates = mutableMapOf<String, Double>()
+
+        children.sortedBy { it.order }.forEach { child ->
             when (child.entityType) {
                 EntityType.COURSE_CHAPTER -> {
-                    val chapterLessons: MutableList<CourseOutline.Lesson> = mutableListOf()
-                    chapterLessons.addAll(
-                        child.getChildList().sortedBy { it.order }.mapNotNull { lesson ->
+                    val chapterLessons = child.getChildList()
+                        .sortedBy { it.order }
+                        .mapNotNull { lesson ->
                             if (lesson.fetchAssets().isNotEmpty()) {
-                                CourseOutline.Lesson(
+                                val progress = recentlyPlayed?.children
+                                    ?.firstOrNull { it.entityId == lesson.slugId }
+                                    ?.playbackPercentage ?: 0.0
+
+                                newProgressUpdates[lesson.slugId] = progress
+
+                                Lesson(
                                     lessonId = lesson.slugId,
                                     title = lesson.title,
-                                    progress = MutableLiveData(
-                                        recentlyPlayed?.children?.firstOrNull { it.entityId == lesson.slugId }?.playbackPercentage
-                                            ?: 0.0
-                                    )
+                                    progress = progress
                                 )
                             } else {
                                 null
                             }
                         }
-                    )
                     chapters.add(
-                        CourseOutline.Chapter(
+                        Chapter(
                             chapterId = child.slugId,
                             title = child.title,
                             lessons = chapterLessons,
-                            progress = MutableLiveData(
-                                chapterLessons.sumOf { it.progress.value ?: 0.0 }
-                                    .div(chapterLessons.size)
-                            )
+                            progress = chapterLessons.sumOf { it.progress }
+                                .div(chapterLessons.size)
                         )
                     )
                 }
 
                 EntityType.COURSE_LESSON -> {
                     if (child.fetchAssets().isNotEmpty()) {
+                        val progress = recentlyPlayed?.children
+                            ?.firstOrNull { it.entityId == child.slugId }
+                            ?.playbackPercentage ?: 0.0
+
+                        newProgressUpdates[child.slugId] = progress
+
                         courseLessons.add(
-                            CourseOutline.Lesson(
+                            Lesson(
                                 lessonId = child.slugId,
                                 title = child.title,
-                                progress = MutableLiveData(
-                                    recentlyPlayed?.children?.firstOrNull { it.entityId == child.slugId }?.playbackPercentage
-                                        ?: 0.0
-                                )
+                                progress = progress
                             )
                         )
-                    } else {
-                        null
                     }
                 }
 
                 else -> {}
             }
         }
-        withContext(Dispatchers.Main) {
-            outline.postValue(
-                CourseOutline(
-                    courseId = children.first().rootSlugId,
-                    lessons = courseLessons,
-                    chapters = chapters,
-                    progress = MutableLiveData(
-                        recentlyPlayed?.playbackPercentage ?: 0.0
-                    )
-                )
+
+        progressUpdates.update { currentProgressMap ->
+            currentProgressMap.toMutableMap().apply {
+                putAll(newProgressUpdates)
+            }
+        }
+
+        outline.update {
+            CourseOutline(
+                courseId = children.first().rootSlugId,
+                lessons = courseLessons,
+                chapters = chapters,
+                progress = recentlyPlayed?.playbackPercentage ?: 0.0
             )
         }
     }
-}
 
-data class CourseOutline(
-    val courseId: String,
-    val lessons: List<Lesson>,
-    val chapters: List<Chapter>,
-    val progress: MutableLiveData<Double>
-) {
-    data class Lesson(
-        val lessonId: String,
-        val title: String,
-        val progress: MutableLiveData<Double>
-    )
-    data class Chapter(
-        val chapterId: String,
-        val title: String,
-        val lessons: List<Lesson>,
-        val progress: MutableLiveData<Double>
-    )
+    fun updateLessonProgress(lessonId: String, newProgress: Double) {
+        progressUpdates.update { currentProgressMap ->
+            currentProgressMap.toMutableMap().apply {
+                this[lessonId] = newProgress
+            }
+        }
+    }
 }
