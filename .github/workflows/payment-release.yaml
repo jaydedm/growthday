@@ -22,6 +22,7 @@ jobs:
             - './apps/payment/**'
             - './.github/workflows/payment-release.yaml'
   deploy-payment-shared-infrastructure:
+    name: Deploy Payment Shared Infrastructure
     needs: [changes]
     if: ${{needs.changes.outputs.payment == 'true'}}
     permissions:
@@ -36,6 +37,7 @@ jobs:
       stack-name: payment-shared-infrastructure
       environment: data
   deploy-payment-lambdas:
+    name: Prod Payment Lambdas Deploy
     needs: [deploy-payment-shared-infrastructure]
     permissions:
       contents: read

@@ -23,6 +23,7 @@ jobs:
             - './apps/ios/**'
             - './.github/workflows/ios-release.yaml'
   ios-deploy:
+    name: iOS App Deploy
     runs-on: macos-14
     name: iOS App Deploy
     if: ${{needs.changes.outputs.ios == 'true'}}

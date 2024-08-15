@@ -26,6 +26,7 @@ jobs:
             - './.github/workflows/web-release.yaml'
             - './.github/workflows/amplify-gen2-deploy.yaml'
   web-deploy-dev:
+    name: Deploy Web Dev
     needs: [changes]
     concurrency:
         group: dev-web-deploy
@@ -38,9 +39,10 @@ jobs:
       amplify-app-name: 'nimbus'
       webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
   web-deploy-prod:
+    name: Prod Nimbus Deploy
     needs: [web-deploy-dev]
     concurrency:
-        group: dev-web-deploy
+        group: prod-web-deploy
         cancel-in-progress: false
     if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/amplify-gen2-deploy.yaml

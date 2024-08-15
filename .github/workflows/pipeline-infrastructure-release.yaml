@@ -25,6 +25,7 @@ jobs:
             - './pipeline-infrastructure/**'
             - './.github/workflows/pipeline-infrastructure-release.yaml'
   deploy-pipeline-infrastructure:
+    name: Deploy Pipeline Infrastructure
     needs: [changes]
     if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
     permissions:
