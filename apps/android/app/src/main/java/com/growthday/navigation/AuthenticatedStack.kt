@@ -2,9 +2,6 @@ package com.growthday.navigation
 
 import YouStack
 import android.os.Bundle
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,19 +15,23 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -53,6 +54,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DashboardScreen
@@ -67,6 +69,7 @@ import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
+import kotlinx.coroutines.launch
 
 /**
  * Builds content that should be displayed to an authenticated user
@@ -81,7 +84,11 @@ fun AuthenticatedStack() {
     val navController = rememberNavController()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
-    val routesWithoutTopBar = listOf(Screen.You.route, Screen.Journal.route, Screen.LifeScores.route)
+    val routesWithoutTopBar =
+        listOf(Screen.You.route, Screen.Journal.route, Screen.LifeScores.route)
+    val snackbarHostState = remember { SnackbarHostState() }
+    val snackbarState by SnackbarManager.snackbarState.collectAsState()
+    val coroutineScope = rememberCoroutineScope()
 
     navController.addOnDestinationChangedListener { _: NavController,
                                                     navDestination: NavDestination,
@@ -92,14 +99,30 @@ fun AuthenticatedStack() {
         }
     }
 
-    val shouldRenderTopBar = currentRoute.value != Screen.You.route &&
-        currentRoute.value != Screen.LifeScores.route
+    LaunchedEffect(snackbarState) {
+        snackbarState?.let { state ->
+            coroutineScope.launch {
+                val result = snackbarHostState.showSnackbar(
+                    message = state.message,
+                    actionLabel = state.action?.label,
+                    duration = state.duration
+                )
+
+                if (result == SnackbarResult.ActionPerformed) {
+                    state.action?.handler?.invoke()
+                }
+
+                SnackbarManager.dismiss()
+            }
+        }
+    }
 
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 if (currentRoute.value !in routesWithoutTopBar) {
                     TopBar(navController)
@@ -119,7 +142,7 @@ fun AuthenticatedStack() {
             ) {
                 composable(Screen.Dashboard.route) { DashboardScreen() }
                 composable(Screen.Learn.route) { LearnScreen() }
-                composable(Screen.Journal.route) { JournalScreen()}
+                composable(Screen.Journal.route) { JournalScreen() }
                 composable(Screen.Community.route) { CommunityScreen() }
                 composable(Screen.You.route) { YouStack() }
                 composable(Screen.LifeScores.route) { LifescoreStack() }
