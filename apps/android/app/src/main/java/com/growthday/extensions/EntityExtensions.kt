@@ -3,6 +3,7 @@ package com.growthday.extensions
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.navigation.NavHostController
@@ -23,86 +24,109 @@ import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
 import kotlinx.datetime.LocalDate
 
+private val TAG = "EntityExtensions"
+
 suspend fun Entity.act(context: ActionContext) {
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.REPLAY -> {
-            val recentlyPlayed: RecentlyPlayed? =
-                RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
-            if (recentlyPlayed == null) {
-                RecentlyPlayedModel.createReplayRecentlyPlayed(this)
+            try {
+                val recentlyPlayed: RecentlyPlayed? =
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                if (recentlyPlayed == null) {
+                    RecentlyPlayedModel.createReplayRecentlyPlayed(this)
+                }
+                getMediaItems()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
+                emptyList()
             }
-            getMediaItems()
         }
 
         EntityType.FEATURED_VIDEO -> {
-            val recentlyPlayed: RecentlyPlayed? =
-                RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
-            if (recentlyPlayed == null) {
-                RecentlyPlayedModel.createFeaturedVideoRecentlyPlayed(this)
+            try {
+                val recentlyPlayed: RecentlyPlayed? =
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                if (recentlyPlayed == null) {
+                    RecentlyPlayedModel.createFeaturedVideoRecentlyPlayed(this)
+                }
+                getMediaItems()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
+                emptyList()
             }
-            getMediaItems()
         }
 
         EntityType.COURSE_LESSON -> {
-            getEntity(
-                slugId = rootSlugId,
-                withChildren = true
-            )?.let { course ->
-                var recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
-                course.getChildList().let { childList ->
+            try {
+                getEntity(
+                    slugId = rootSlugId,
+                    withChildren = true
+                )?.let { course ->
+                    var recentlyPlayed: RecentlyPlayed? =
+                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                    course.getChildList().let { childList ->
 
-                    if (recentlyPlayed == null) {
-                        recentlyPlayed =
-                            RecentlyPlayedModel.createLessonRecentlyPlayed(course, this)
-                    }
+                        if (recentlyPlayed == null) {
+                            recentlyPlayed =
+                                RecentlyPlayedModel.createLessonRecentlyPlayed(course, this)
+                        }
 
-                    // Build list of completed lesson ids
-                    val completedLessonIds = recentlyPlayed?.children
-                        ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
-                        ?.map { it.entityId }
-                        .orEmpty()
+                        // Build list of completed lesson ids
+                        val completedLessonIds = recentlyPlayed?.children
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                            ?.map { it.entityId }
+                            .orEmpty()
 
-                    childList.flatMap { childEntity ->
-                        val lessonMediaItems = childEntity.getMediaItems()
-                        lessonMediaItems.subList((this.order - 1), lessonMediaItems.size)
-                            .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                        childList.flatMap { childEntity ->
+                            val lessonMediaItems = childEntity.getMediaItems()
+                            lessonMediaItems.subList((this.order - 1), lessonMediaItems.size)
+                                .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                        }
                     }
                 }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Course Lesson: ${e.message}")
+                emptyList()
             }
         }
 
         EntityType.COURSE -> {
-            getEntity(
-                slugId = slugId,
-                withChildren = true
-            )?.let { course ->
-                var recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
-                course.getChildList().sortedBy { it.order }.let { childList ->
-                    if (recentlyPlayed == null) {
-                        recentlyPlayed = RecentlyPlayedModel.createCourseRecentlyPlayed(course)
+            try {
+                getEntity(
+                    slugId = slugId,
+                    withChildren = true
+                )?.let { course ->
+                    var recentlyPlayed: RecentlyPlayed? =
+                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                    course.getChildList().sortedBy { it.order }.let { childList ->
+                        if (recentlyPlayed == null) {
+                            recentlyPlayed = RecentlyPlayedModel.createCourseRecentlyPlayed(course)
+                        }
+
+                        // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                        val recentlyPlayedMap =
+                            recentlyPlayed?.children?.associateBy { it.entityId }
+
+                        // Build list of completed lesson ids
+                        val completedLessonIds = recentlyPlayed?.children
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                            ?.map { it.entityId }
+                            .orEmpty()
+
+                        // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                        childList.flatMap { childEntity ->
+                            childEntity.getMediaItems()
+                        }
+                            .filter { it.mediaId !in completedLessonIds }
+                            .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
                     }
-
-                    // Create a map of entityId to RecentlyPlayedChild for quick lookup
-                    val recentlyPlayedMap = recentlyPlayed?.children?.associateBy { it.entityId }
-
-                    // Build list of completed lesson ids
-                    val completedLessonIds = recentlyPlayed?.children
-                        ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
-                        ?.map { it.entityId }
-                        .orEmpty()
-
-                    // Filter out completed media items, sort remaining lessons by lastPlayedAt
-                    childList.flatMap { childEntity ->
-                        childEntity.getMediaItems()
-                    }
-                        .filter { it.mediaId !in completedLessonIds }
-                        .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
                 }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing MediaItems for Course: ${e.message}")
+                emptyList()
             }
         }
 
