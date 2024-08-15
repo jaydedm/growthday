@@ -15,7 +15,6 @@ jobs:
       nimbus: ${{ steps.filter.outputs.nimbus }}
       cirrus: ${{ steps.filter.outputs.cirrus }}
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      web: ${{ steps.filter.outputs.web }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -30,8 +29,6 @@ jobs:
             - './apps/cirrus/**'
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
-            web:
-            - './apps/web/**'
   deploy-pipeline-infrastructure:
     needs: [changes]
     if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
@@ -86,27 +83,3 @@ jobs:
       environment: dev
       amplify-app-name: 'cirrus'
       build-backend: 'true'
-  web-deploy-dev:
-    needs: [changes]
-    concurrency:
-        group: dev-web-deploy
-        cancel-in-progress: false
-    if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/web
-      environment: dev
-      amplify-app-name: 'nimbus'
-      webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
-  web-deploy-prod:
-    needs: [web-deploy-dev]
-    concurrency:
-        group: dev-web-deploy
-        cancel-in-progress: false
-    if: ${{needs.changes.outputs.web == 'true'}}
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/web
-      environment: prod
-      amplify-app-name: 'nimbus'
-      webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
