@@ -1,5 +1,6 @@
 package com.growthday.extensions
 
+import android.util.Log
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.models.RecentlyPlayedModel
@@ -7,42 +8,57 @@ import com.growthday.services.api.queries.getEntity
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
 
+private val TAG = "RecentlyPlayedExtensions"
+
 suspend fun RecentlyPlayed.act(context: ActionContext) {
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.COURSE -> {
-            getEntity(
-                slugId = entityId,
-                withChildren = true
-            )?.let { course ->
-                val childList = course.getChildList().sortedBy { it.order }
+            try {
+                getEntity(
+                    slugId = entityId,
+                    withChildren = true
+                )?.let { course ->
+                    val childList = course.getChildList().sortedBy { it.order }
 
-                // Create a map of entityId to RecentlyPlayedChild for quick lookup
-                val recentlyPlayedMap = this.children.associateBy { it.entityId }
+                    // Create a map of entityId to RecentlyPlayedChild for quick lookup
+                    val recentlyPlayedMap = this.children.associateBy { it.entityId }
 
-                // Build list of completed lesson ids
-                val completedLessonIds = this.children
-                    .filter { it.playbackPercentage > RecentlyPlayedModel.COMPLETION_THRESHOLD }
-                    .map { it.entityId }
+                    // Build list of completed lesson ids
+                    val completedLessonIds = this.children
+                        .filter { it.playbackPercentage > RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                        .map { it.entityId }
 
-                // Filter out completed media items, sort remaining lessons by lastPlayedAt
-                childList.flatMap { childEntity ->
-                    childEntity.getMediaItems()
+                    // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                    childList.flatMap { childEntity ->
+                        childEntity.getMediaItems()
+                    }
+                        .filter { it.mediaId !in completedLessonIds }
+                        .sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
                 }
-                    .filter { it.mediaId !in completedLessonIds }
-                    .sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing Course media items from RecentlyPlayed: ${e.message}")
+                emptyList()
             }
+
         }
 
         EntityType.REPLAY -> {
-            getEntity(entityId)?.getMediaItems()
+            try {
+                getEntity(entityId)?.getMediaItems()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error preparing Replay media items from RecentlyPlayed: ${e.message}")
+                emptyList()
+            }
         }
 
         else -> null
     }?.let { mediaItems ->
-        context.playerModel?.add(mediaItems)
+        if (mediaItems.isNotEmpty()) {
+            context.playerModel?.add(mediaItems)
+        }
     }
 }
 
