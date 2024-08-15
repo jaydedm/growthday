@@ -41,12 +41,18 @@ class SearchModel {
                         it.result.total.toInt()
                     )
                 )
-                if (it.result.hits.isEmpty()) {
+
+                val filteredResults = it.result.hits.filter { hit ->
+                    hit._source.entityType != null &&
+                        hit._source.images.isNotEmpty()
+                }
+
+                if (filteredResults.isEmpty()) {
                     status.postValue(FetchStatus.NO_RESULTS)
                 } else {
                     val currentResults = searchResults.value
                     val updatedResults = currentResults?.plus(
-                        it.result.hits.map { hit -> hit._source }
+                        filteredResults.map { hit -> hit._source }
                     )
                     status.postValue(FetchStatus.SUCCESS)
                     resultPage.postValue(resultPage.value?.plus(1))
@@ -69,9 +75,16 @@ class SearchModel {
             GrowthDayAPI.query(searchEntitiesRequest(limit, query.value, offset))
                 ?.let {
                     val currentResults = searchResults.value
+
+                    val filteredResults = it.result.hits.filter { hit ->
+                        hit._source.entityType != null &&
+                            hit._source.images.isNotEmpty()
+                    }
+
                     val updatedResults = currentResults?.plus(
-                        it.result.hits.map { hit -> hit._source }
+                        filteredResults.map { hit -> hit._source }
                     )
+
                     status.postValue(FetchStatus.SUCCESS)
                     resultPage.postValue(resultPage.value?.plus(1))
                     total.postValue(totalResults.plus(it.result.total.toInt()))
