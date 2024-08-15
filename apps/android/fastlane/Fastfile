@@ -56,10 +56,16 @@ platform :android do
       track: "alpha",
       json_key: ENV['PLAY_STORE_KEY_JSON_PATH']
     )
-    updated_version_code = version_codes[0] + 1
+  
+    if !version_codes
+      updated_version_code = 1
+    else
+      updated_version_code = version_codes[0] + 1
+    end
+  
     increment_version_code(
       version_code: updated_version_code,
-      gradle_file_path: "./app/build.gradle.kts",
+      gradle_file_path: "./app/build.gradle.kts"
     )
   end
 
