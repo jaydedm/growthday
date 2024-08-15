@@ -34,7 +34,7 @@
     "aws-cdk-lib": "^2.151.0",
     "aws-lambda": "^1.0.7",
     "aws-sdk": "^2.1670.0",
-    "axios": "^1.7.3",
+    "axios": "^1.7.4",
     "constructs": "^10.3.0",
     "dayjs": "^1.11.12",
     "dotenv": "^16.4.5",
