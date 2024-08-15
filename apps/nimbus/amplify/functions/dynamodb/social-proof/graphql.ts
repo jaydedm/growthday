@@ -6,6 +6,7 @@ export const getSocialProofQuery = `
       likesCount
       commentsCount
       sharesCount
+      viewerCount
       version
       createdAt
       updatedAt
@@ -21,6 +22,7 @@ export const createSocialProofMutation = `
       likesCount
       commentsCount
       sharesCount
+      viewerCount
       version
       createdAt
       updatedAt
@@ -36,6 +38,7 @@ export const updateSocialProofMutation = `
       likesCount
       commentsCount
       sharesCount
+      viewerCount
       version
       createdAt
       updatedAt

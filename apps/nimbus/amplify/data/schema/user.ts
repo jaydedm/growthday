@@ -49,6 +49,30 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
+  ActiveViewSession: a
+    .model({
+      id: a.id().required(),
+      entityId: a.id().required(),
+      userProfileId: a.id().required(),
+      userProfile: a.belongsTo('UserProfile', 'userProfileId'),
+      socialProof: a.belongsTo('SocialProof', 'entityId'),
+      heartbeatCount: a.integer().required().default(0),
+      createdAt: a.datetime().required(),
+      updatedAt: a.datetime().required()
+    })
+    .secondaryIndexes((index) => [
+      // Get active sessions sorted by last update.
+      index('entityId').sortKeys(['updatedAt']),
+      // Get all Active sessions by user
+      index('userProfileId')
+    ])
+    .authorization((allow) => [
+      allow.authenticated().to(['read']),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.group('content'),
+      allow.owner()
+    ]),
   UserProfileImage: a.customType({
     height: a.integer(),
     width: a.integer(),
@@ -75,6 +99,7 @@ export const userSchema = {
       socialMediaLinks: a.ref('SocialMediaLinks'),
       entityLikes: a.hasMany('EntityLike', 'userProfileId'),
       commentLikes: a.hasMany('CommentLike', 'userProfileId'),
+      activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
       comments: a.hasMany('Comment', 'owner')
     })
     .identifier(['owner'])

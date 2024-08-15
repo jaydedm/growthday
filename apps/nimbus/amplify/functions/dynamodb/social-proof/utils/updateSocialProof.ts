@@ -8,7 +8,7 @@ import { SocialProofSelectedSet } from '../types';
 import { Logger } from '@aws-lambda-powertools/logger';
 
 export type SocialProofUpdate = Partial<
-  Pick<SocialProofSelectedSet, 'likesCount' | 'commentsCount'>
+  Pick<SocialProofSelectedSet, 'likesCount' | 'commentsCount' | 'viewerCount'>
 >;
 
 /**

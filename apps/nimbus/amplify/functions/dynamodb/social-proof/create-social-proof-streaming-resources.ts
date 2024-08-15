@@ -16,6 +16,9 @@ export function createSocialProofStreamingResources(backend: Backend) {
   const commentLikeTable = backend.data.resources.tables['CommentLike'];
   // Table for events to trigger social proof comment update handler
   const commentTable = backend.data.resources.tables['Comment'];
+  // Table for events to trigger social proof viewer count update handler
+  const activeViewSessionTable =
+    backend.data.resources.tables['ActiveViewSession'];
 
   // Name of the stack of resources
   const stack = backend.createStack('UpdateSocialProof');
@@ -61,6 +64,20 @@ export function createSocialProofStreamingResources(backend: Backend) {
     }
   );
 
+  // Lambda resource to update viewer counts
+  const socialProofViewerCountHandlerHandler = new SocialProofHandler(
+    stack,
+    'ActiveViewSessionCountUpdateHandler',
+    {
+      sourceTable: activeViewSessionTable,
+      graphqlUrl: backend.data.graphqlUrl,
+      handlerUrl: url.fileURLToPath(
+        new URL('viewer-count/handler.ts', import.meta.url)
+      ),
+      graphqlApi: backend.data.resources.graphqlApi
+    }
+  );
+
   // Attach the entity like table as trigger source for the entity like lambda
   socialProofEntityLikesHandler.handler.addEventSource(
     new lambdaEventSources.DynamoEventSource(entityLikeTable, {
@@ -84,6 +101,16 @@ export function createSocialProofStreamingResources(backend: Backend) {
   // Attach the comments table as trigger source for the comment replies and entity comment lambda
   socialProofCommentsHandlerHandler.handler.addEventSource(
     new lambdaEventSources.DynamoEventSource(commentTable, {
+      startingPosition: lambda.StartingPosition.LATEST,
+      batchSize: 5,
+      bisectBatchOnError: true,
+      retryAttempts: 10
+    })
+  );
+
+  // Attach the Active View Session table as trigger source for the view count lambda
+  socialProofViewerCountHandlerHandler.handler.addEventSource(
+    new lambdaEventSources.DynamoEventSource(activeViewSessionTable, {
       startingPosition: lambda.StartingPosition.LATEST,
       batchSize: 5,
       bisectBatchOnError: true,

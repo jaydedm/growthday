@@ -19,7 +19,6 @@ import { checklistSchema } from './schema/checklist';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 import { cdnSchema } from './schema/cdn';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
-import { EntityViewSchema } from './schema/entity-views';
 import { paymentSchema } from './schema/payment';
 import { recommendationSchema } from './schema/recommendation';
 import { Backend } from '../backend';
@@ -44,7 +43,6 @@ const schema = a
     ...growthCoinTransactionSchema,
     ...recommendationSchema,
     ...referralSchema,
-    ...EntityViewSchema,
     ...paymentSchema
   })
   .authorization((allow) => [
