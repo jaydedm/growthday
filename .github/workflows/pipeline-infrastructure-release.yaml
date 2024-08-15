@@ -1,6 +1,6 @@
 # AWS_ACCOUNT_ID below is set via a variable in each
 # environment configured in the repo
-name: Release Pipeline
+name: Pipeline Infrastructure Release Pipeline
 on:
   push:
     branches:
@@ -23,6 +23,7 @@ jobs:
           filters: |
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
+            - './.github/workflows/pipeline-infrastructure-release.yaml'
   deploy-pipeline-infrastructure:
     needs: [changes]
     if: ${{needs.changes.outputs.pipeline-infrastructure == 'true'}}
