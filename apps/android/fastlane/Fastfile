@@ -30,7 +30,7 @@ platform :android do
       skip_upload_screenshots: true,
       skip_upload_images: true,
       skip_upload_changelogs: true,
-      track: "alpha",
+      track: "internal",
       json_key: ENV['PLAY_STORE_KEY_JSON_PATH']
     )
   end
@@ -53,7 +53,7 @@ platform :android do
   desc "Increment version code"
   private_lane :increment_vc do
     version_codes = google_play_track_version_codes(
-      track: "alpha",
+      track: "internal",
       json_key: ENV['PLAY_STORE_KEY_JSON_PATH']
     )
   
