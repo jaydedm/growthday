@@ -1,0 +1,40 @@
+# AWS_ACCOUNT_ID below is set via a variable in each
+# environment configured in the repo
+name: Cirrus Release Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    name: Get Changed Files
+    permissions:
+      contents: read
+    outputs:
+      cirrus: ${{ steps.filter.outputs.cirrus }}
+      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use Github's API
+          token: ""
+          filters: |
+            cirrus:
+            - './apps/cirrus/**'
+            - './.github/workflows/cirrus-release.yaml'
+            - './.github/workflows/amplify-gen2-deploy.yaml'
+  cirrus-deploy-dev:
+    needs: [changes]
+    if: ${{needs.changes.outputs.cirrus == 'true'}}
+    concurrency:
+        group: dev-cirrus-deploy
+        cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/cirrus
+      environment: dev
+      amplify-app-name: 'cirrus'
+      build-backend: 'true'

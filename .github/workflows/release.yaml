@@ -12,7 +12,6 @@ jobs:
     permissions:
       contents: read
     outputs:
-      cirrus: ${{ steps.filter.outputs.cirrus }}
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +21,6 @@ jobs:
           # required to get the action to not use Github's API
           token: ""
           filters: |
-            cirrus:
-            - './apps/cirrus/**'
             pipeline-infrastructure:
             - './pipeline-infrastructure/**'
   deploy-pipeline-infrastructure:
@@ -43,15 +40,3 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
-  cirrus-deploy-dev:
-    needs: [changes]
-    if: ${{needs.changes.outputs.cirrus == 'true'}}
-    concurrency:
-        group: dev-cirrus-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/cirrus
-      environment: dev
-      amplify-app-name: 'cirrus'
-      build-backend: 'true'
