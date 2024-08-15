@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.asFlow
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import com.growthday.extensions.getCurrentMediaItems
 import com.growthday.services.MediaPlayerService
@@ -27,6 +28,8 @@ abstract class MediaPlayerStatusListener : Player.Listener {
     private val _currentPosition = MutableLiveData(0L)
     private val _currentMediaItem = MutableLiveData<MediaItem?>(null)
     private val _currentMediaItems = MutableLiveData<List<MediaItem>>(emptyList())
+    private val _playbackException = MutableLiveData<PlaybackException?>(null)
+    val playbackException: LiveData<PlaybackException?> = _playbackException
     val isPlaying: LiveData<Boolean> = _isPlaying
     val mediaItemDuration: LiveData<Long> = _mediaItemDuration
     val currentPosition: LiveData<Long> = _currentPosition
@@ -61,7 +64,13 @@ abstract class MediaPlayerStatusListener : Player.Listener {
                 _mediaItemDuration.postValue(player.duration.coerceAtLeast(0L))
                 _currentPosition.postValue(player.currentPosition.coerceAtLeast(0L))
             }
+
         }
+    }
+
+    override fun onPlayerErrorChanged(error: PlaybackException?) {
+        super.onPlayerErrorChanged(error)
+        _playbackException.postValue(error)
     }
 
     /**
@@ -130,4 +139,3 @@ abstract class MediaPlayerStatusListener : Player.Listener {
 
 class ExoPlayerStatusListener : MediaPlayerStatusListener()
 class CastPlayerStatusListener : MediaPlayerStatusListener()
-

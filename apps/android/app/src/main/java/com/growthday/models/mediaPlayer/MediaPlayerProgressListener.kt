@@ -1,5 +1,6 @@
 package com.growthday.models.mediaPlayer
 
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -27,6 +28,7 @@ import kotlinx.coroutines.launch
  * while the media is playing.
  * */
 abstract class MediaPlayerProgressListener : Player.Listener {
+    private val TAG = "MediaPlayerProgressListener"
     abstract val player: Player
     private val _isPlaying get() = player.isPlaying
     private var _updateProgressJob: Job? = null
@@ -87,22 +89,26 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     override fun onTracksChanged(tracks: Tracks) { // TODO: Use progress to fast forward
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
-        _currentRecentlyPlayed?.let {
-            player.apply {
-                var targetPosition = 0L
-                if (it.children != null && it.children.isNotEmpty()) {
-                    val playbackPercentage = it.children.firstOrNull { child ->
-                        child.entityId == currentMediaItem?.mediaId
-                    }?.playbackPercentage ?: 0.0
-                    targetPosition =
-                        (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
-                } else {
-                    val playbackPercentage = it.playbackPercentage
-                    targetPosition =
-                        (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
+        try {
+            _currentRecentlyPlayed?.let {
+                player.apply {
+                    var targetPosition = 0L
+                    if (it.children != null && it.children.isNotEmpty()) {
+                        val playbackPercentage = it.children.firstOrNull { child ->
+                            child.entityId == currentMediaItem?.mediaId
+                        }?.playbackPercentage ?: 0.0
+                        targetPosition =
+                            (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
+                    } else {
+                        val playbackPercentage = it.playbackPercentage
+                        targetPosition =
+                            (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
+                    }
+                    seekTo(targetPosition)
                 }
-                seekTo(targetPosition)
             }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while handling onTracksChanged: ${e.message}")
         }
     }
 
@@ -132,18 +138,22 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      * Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateReplayPlaybackProgress() {
-        _currentRecentlyPlayed?.let {
-            val input = UpdateRecentlyPlayedInput(
-                images = it.images ?: emptyList(),
-                entityType = it.entityType,
-                entityId = it.entityId,
-                lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
-                playbackPercentage = getCurrentPlaybackPercentage(),
-                id = it.id
-            )
-            updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                _recentlyPlayed.postValue(updatedRecentlyPlayed)
+        try {
+            _currentRecentlyPlayed?.let {
+                val input = UpdateRecentlyPlayedInput(
+                    images = it.images ?: emptyList(),
+                    entityType = it.entityType,
+                    entityId = it.entityId,
+                    lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
+                    playbackPercentage = getCurrentPlaybackPercentage(),
+                    id = it.id
+                )
+                updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
+                    _recentlyPlayed.postValue(updatedRecentlyPlayed)
+                }
             }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while updating replay progress: ${e.message}")
         }
     }
 
@@ -176,33 +186,39 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      *  Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateCoursePlaybackProgress() {
-        val lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt()
-        _currentRecentlyPlayed?.let {
-            val updatedLessons = updateRecentlyPlayedCourseLessons(it.children).toMutableList()
-            if (it.children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
-                updatedLessons.add(
-                    RecentlyPlayedChild.builder()
-                        .lastPlayedAt(lastPlayedAt)
-                        .playbackPercentage(getCurrentPlaybackPercentage())
-                        .entityId(currentMediaItem?.mediaId)
-                        .build()
-                )
+        try {
+            val lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt()
+            _currentRecentlyPlayed?.let { recentlyPlayed ->
+                recentlyPlayed.children?.let { children ->
+                    val updatedLessons = updateRecentlyPlayedCourseLessons(children).toMutableList()
+                    if (children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
+                        updatedLessons.add(
+                            RecentlyPlayedChild.builder()
+                                .lastPlayedAt(lastPlayedAt)
+                                .playbackPercentage(getCurrentPlaybackPercentage())
+                                .entityId(currentMediaItem?.mediaId)
+                                .build()
+                        )
+                    }
+                    val courseProgress = computeCourseProgress(updatedLessons)
+                    val input = UpdateRecentlyPlayedInput(
+                        children = updatedLessons,
+                        images = recentlyPlayed.images ?: emptyList(),
+                        entityType = recentlyPlayed.entityType,
+                        entityId = recentlyPlayed.entityId,
+                        lastPlayedAt = lastPlayedAt,
+                        playbackPercentage = courseProgress,
+                        id = recentlyPlayed.id
+                    )
+                    updateRecentlyPlayed(recentlyPlayed, input)?.let { updatedRecentlyPlayed ->
+                        _recentlyPlayed.postValue(updatedRecentlyPlayed)
+                    }
+                }
             }
-
-            val courseProgress = computeCourseProgress(updatedLessons)
-            val input = UpdateRecentlyPlayedInput(
-                children = updatedLessons,
-                images = it.images ?: emptyList(),
-                entityType = it.entityType,
-                entityId = it.entityId,
-                lastPlayedAt = lastPlayedAt,
-                playbackPercentage = courseProgress,
-                id = it.id
-            )
-            updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                _recentlyPlayed.postValue(updatedRecentlyPlayed)
-            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while updating course progress: ${e.message}")
         }
+
     }
 
     /**
@@ -215,17 +231,22 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      *  @return A list of [RecentlyPlayedChild] with the updated lesson
      */
     private fun updateRecentlyPlayedCourseLessons(lessons: List<RecentlyPlayedChild>): List<RecentlyPlayedChild> {
-        return lessons.map { recentLesson ->
-            if (recentLesson.entityId == currentMediaItem?.mediaId) {
-                // Update the existing lesson
-                recentLesson.copyOfBuilder()
-                    .lastPlayedAt(RecentlyPlayedModel.computeLastPlayedAt())
-                    .playbackPercentage(getCurrentPlaybackPercentage())
-                    .build()
-            } else {
-                // Return the lesson unchanged
-                recentLesson
+        return try {
+            lessons.map { recentLesson ->
+                if (recentLesson.entityId == currentMediaItem?.mediaId) {
+                    // Update the existing lesson
+                    recentLesson.copyOfBuilder()
+                        .lastPlayedAt(RecentlyPlayedModel.computeLastPlayedAt())
+                        .playbackPercentage(getCurrentPlaybackPercentage())
+                        .build()
+                } else {
+                    // Return the lesson unchanged
+                    recentLesson
+                }
             }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while updating course lesson progress: ${e.message}")
+            emptyList()
         }
     }
 
@@ -233,22 +254,33 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      * Computes the progress of a course based on the number of completed lessons
      */
     private fun computeCourseProgress(lessons: List<RecentlyPlayedChild?>): Double {
-        if (lessons.isNotEmpty()) {
-            val numCompletedLessons = lessons.filterNotNull().filter {
-                it.playbackPercentage == 100.0
+        return try {
+            if (lessons.isNotEmpty()) {
+                val numCompletedLessons = lessons.filterNotNull().filter {
+                    it.playbackPercentage == 100.0
+                }
+                val progress = (numCompletedLessons.size.toDouble() / lessons.size.toDouble()) * 100
+                return progress
             }
-            val progress = (numCompletedLessons.size.toDouble() / lessons.size.toDouble()) * 100
-            return progress
+            return 0.0
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while computing course progress: ${e.message}")
+            0.0
         }
-        return 0.0
+
     }
 
     /**
      * Computes the current playback percentage of a mediaItem
      */
     private fun getCurrentPlaybackPercentage(): Double {
-        val percentage = (_currentPosition.toDouble() / _mediaItemDuration.toDouble()) * 100
-        return String.format("%.1f", percentage).toDouble()
+        try {
+            val percentage = (_currentPosition.toDouble() / _mediaItemDuration.toDouble()) * 100
+            return String.format("%.1f", percentage).toDouble()
+        } catch (e: Exception) {
+            Log.e(TAG, "Error while computing current playback percentage: ${e.message}")
+            return 0.0
+        }
     }
 }
 

@@ -4,13 +4,20 @@ import androidx.annotation.OptIn
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asFlow
+import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.extensions.getMediaItems
-import com.growthday.services.MediaPlayerService
 import com.growthday.services.api.queries.getEntity
+import com.growthday.services.MediaPlayerService
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 /**
  * The [MediaPlayerViewModel] interface contains the state of the current Media3 Player instance and
@@ -19,7 +26,10 @@ import com.growthday.services.api.queries.getEntity
 abstract class MediaPlayerViewModel : ViewModel() {
     abstract val statusListener: MediaPlayerStatusListener
     abstract val progressListener: MediaPlayerProgressListener
-    private val currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
+    private val _currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
+    private val _playerState = MutableStateFlow(PlayerState.LOADING)
+    private var _playbackExceptionObserver: Job? = null
+    val playerState: StateFlow<PlayerState> = _playerState
     var mediaController: MediaController? = null
     val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
     val currentPosition: LiveData<Long> get() = statusListener.currentPosition
@@ -35,7 +45,16 @@ abstract class MediaPlayerViewModel : ViewModel() {
             setMediaItems(mediaItems.filterNotNull())
             playWhenReady = autoPlay
             prepare()
+            _playerState.value = PlayerState.READY
         }
+
+        if (_playbackExceptionObserver == null) {
+            _playbackExceptionObserver = playbackExceptionObserver()
+        }
+    }
+
+    fun setError() {
+        _playerState.value = PlayerState.ERROR
     }
 
     fun play() {
@@ -58,11 +77,15 @@ abstract class MediaPlayerViewModel : ViewModel() {
         mediaController?.seekForward()
     }
 
+    /**
+     * Stops the player, clears the media items, and resets the player state.
+     * */
     fun stop() {
         mediaController?.apply {
             stop()
             clearMediaItems()
         }
+        _playerState.value = PlayerState.LOADING
     }
 
     fun setPlaybackSpeed(speed: PlaybackSpeedOptions) {
@@ -90,7 +113,7 @@ abstract class MediaPlayerViewModel : ViewModel() {
      * */
     suspend fun changeTrack(newMediaId: String) {
         mediaController?.apply {
-            currentMediaItems.value?.let { mediaItems ->
+            _currentMediaItems.value?.let { mediaItems ->
                 val existingItemIndex = mediaItems.indexOfFirst { it.mediaId == newMediaId }
                 if (existingItemIndex != -1) {
                     seekTo(existingItemIndex, 0)
@@ -110,6 +133,22 @@ abstract class MediaPlayerViewModel : ViewModel() {
             }
         }
     }
+
+    private fun playbackExceptionObserver(): Job {
+        return viewModelScope.launch {
+            statusListener.playbackException.asFlow().collectLatest { playbackException ->
+                if (playbackException != null) {
+                    _playerState.value = PlayerState.ERROR
+                }
+            }
+        }
+    }
+}
+
+enum class PlayerState {
+    LOADING,
+    ERROR,
+    READY
 }
 
 class CastPlayerViewModel : MediaPlayerViewModel() {

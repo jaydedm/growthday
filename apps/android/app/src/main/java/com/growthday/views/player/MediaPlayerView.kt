@@ -31,8 +31,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -53,6 +55,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.MediaPlayerService
 import com.growthday.views.ShimmerLoadingIndicator
@@ -90,6 +93,7 @@ enum class PlayerMode {
 @Composable
 fun MediaPlayerView(paddingValues: PaddingValues) {
     val playerModel = rememberPlayerViewModel()
+    val playerState by playerModel.playerState.collectAsState(PlayerState.LOADING)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val screenDensity = LocalDensity.current
     val configuration = LocalConfiguration.current
@@ -107,6 +111,14 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     val currentPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(
         maxHeight
     )
+
+    LaunchedEffect(playerState) {
+        if (playerState == PlayerState.ERROR) {
+            MediaPlayerUIState.reset()
+            playerModel.stop()
+            // TODO: Display Snackbar with error message
+        }
+    }
 
     LaunchedEffect(configuration.orientation) {
         when (configuration.orientation) {
@@ -256,12 +268,24 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     },
             ) {
                 Column {
-                    val isDailyFire =
-                        currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
-                    if (isDailyFire) {
-                        FullScreenDailyFirePlayer()
-                    } else {
-                        Player()
+                    when (playerState) {
+                        PlayerState.LOADING -> {
+                            Box(modifier = Modifier.aspectRatio(16f / 9f)) {
+                                ShimmerLoadingIndicator()
+                            }
+                        }
+
+                        PlayerState.READY -> {
+                            val isDailyFire =
+                                currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
+                            if (isDailyFire) {
+                                FullScreenDailyFirePlayer()
+                            } else {
+                                Player()
+                            }
+                        }
+
+                        else -> {}
                     }
                     if (currentMode == PlayerMode.PortraitFull) {
                         Box {
@@ -387,33 +411,31 @@ private fun Player() {
             },
     ) {
         Box(Modifier.aspectRatio(16F / 9F)) {
-            currentMediaItem?.let {
-                if (isCasting) {
-                    SubcomposeAsyncImage(
-                        model = currentMediaItem?.mediaMetadata?.artworkUri,
-                        error = { /* TODO */ },
-                        success = {
-                            SubcomposeAsyncImageContent(
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        },
-                        contentDescription = currentMediaItem?.mediaMetadata?.title.toString()
-                    )
-                } else {
-                    AndroidView(factory = { ctx ->
-                        PlayerView(ctx).apply {
-                            player = MediaPlayerService.mediaSession?.player
-                            useController = false
-                            layoutParams = FrameLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                            )
-                        }
-                    }, update = {
-                        it.player = MediaPlayerService.mediaSession?.player
-                    })
-                }
-            } ?: ShimmerLoadingIndicator()
+            if (isCasting) {
+                SubcomposeAsyncImage(
+                    model = currentMediaItem?.mediaMetadata?.artworkUri,
+                    error = { /* TODO */ },
+                    success = {
+                        SubcomposeAsyncImageContent(
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    },
+                    contentDescription = currentMediaItem?.mediaMetadata?.title.toString()
+                )
+            } else {
+                AndroidView(factory = { ctx ->
+                    PlayerView(ctx).apply {
+                        player = MediaPlayerService.mediaSession?.player
+                        useController = false
+                        layoutParams = FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                        )
+                    }
+                }, update = {
+                    it.player = MediaPlayerService.mediaSession?.player
+                })
+            }
         }
         if (controlsOverlayVisible && !isMinimized) {
             PlayerControlsOverlay()
