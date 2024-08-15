@@ -3,6 +3,7 @@
   <string name="home_label">Accueil</string>
   <string name="search_label">Recherche</string>
   <string name="lifescores_daily_habits">Habitudes quotidiennes</string>
+  <string name="add_new_checklist_item">Ajouter une nouvelle tâche</string>
   <string name="lifescore_daily_clarity">e savais mon «pourquoi» et j\'ai vécu intentionnellement aujourd\'hui.</string>
   <string name="lifescore_daily_energy">J\'ai bien géré mon énergie mentale et physique.</string>
   <string name="lifescore_daily_necessity">J\'ai estimé qu\'il était nécessaire de donner le meilleur de moi-même et j\'ai fait de la réussite un «must».</string>
@@ -146,4 +147,13 @@
   <string name="update">Mettre à jour</string>
   <string name="close">Fermer</string>
   <string name="clear_prompt">Effacer la Demande</string>
+  <string name="checklist_item_placeholder">Nouvelle tâche</string>
+  <string name="save">Sauvegarder</string>
+  <string name="delete_item">Supprimer l\'élément</string>
+  <string name="add_new_checklist_item_icon">Icône Ajouter un nouvel élément de la liste de contrôle</string>
+  <string name="repeat_item">Répéter l\'objet</string>
+  <string name="repeat_weekly">Répéter chaque semaine</string>
+  <string name="remove_recurrence">Supprimer la récurrence</string>
+  <string name="remove_weekly">Supprimer Hebdomadaire</string>
+  <string name="remove_daily">Supprimer tous les jours</string>
 </resources>

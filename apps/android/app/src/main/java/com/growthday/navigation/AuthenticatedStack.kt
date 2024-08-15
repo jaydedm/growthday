@@ -2,6 +2,9 @@ package com.growthday.navigation
 
 import YouStack
 import android.os.Bundle
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -21,11 +24,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -71,7 +76,6 @@ import com.growthday.views.player.MediaPlayerView
 val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
 
-
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
@@ -92,7 +96,7 @@ fun AuthenticatedStack() {
         currentRoute.value != Screen.LifeScores.route
 
     CompositionLocalProvider(
-        LocalAuthNavController provides navController
+        LocalAuthNavController provides navController,
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
@@ -309,4 +313,3 @@ fun NavHostController.handleNavigation(route: String) {
         }
     }
 }
-

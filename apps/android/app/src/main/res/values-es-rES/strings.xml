@@ -25,6 +25,7 @@
   <string name="lifescore_whole_life_learning">Tengo curiosidad y presto atención al mundo que me rodea para poder aprender cosas nuevas. Hago preguntas. Busco descubrir cosas nuevas sobre mí y sobre los demás. He creado un plan de estudios personalizado para mí a fin de poder desarrollar las habilidades necesarias para tener éxito</string>
   <string name="lifescores_whole_life_past_30_days">ÚLTIMOS 6 MESES</string>
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
+  <string name="add_new_checklist_item">Agregar nueva tarea</string>
   <string name="lifescore_view_history">Ver historial</string>
   <string name="lifescores_history_link_content_description">Ir a la pantalla del historial de Life Score</string>
   <string name="lifescores_improvement_percent_change_part_1">Tus puntajes han mejorado</string>
@@ -120,7 +121,6 @@
   <string name="no_results">No hay resultados</string>
   <string name="show_only_pinned">Mostrar solo fijadas</string>
   <string name="delete_note">¿Eliminar nota?</string>
-  <string name="delete">Eliminar</string>
   <string name="cancel">Cancelar</string>
   <string name="lifescores_share_title">Herramientas poderosas para medir sus hábitos, estado de ánimo y productividad</string>
   <string name="lifescores_take_assessment_button_text">Realice una evaluación</string>
@@ -128,6 +128,8 @@
   <string name="lifescores_daily_past_30_days">ÚLTIMOS 30 DÍAS</string>
   <string name="lifescore_plural_score">PUNTAJES</string>
   <string name="lifescore_singular_score">PUNTUACIÓN</string>
+  <string name="checklist_item_placeholder">Nueva tarea</string>
+  <string name="save">Guardar</string>
   <string name="no_journals_written_yet">¿Listo para reflexionar?</string>
   <string name="share">Compartir</string>
   <string name="privacy">Privacidad</string>
@@ -148,4 +150,11 @@
   <string name="update">Actualizar</string>
   <string name="close">Cerrar</string>
   <string name="clear_prompt">Limpiar Solicitud</string>
+  <string name="delete_item">Eliminar artículo</string>
+  <string name="add_new_checklist_item_icon">Icono de agregar un nuevo elemento de la lista de verificación</string>
+  <string name="repeat_item">Repetir artículo</string>
+  <string name="repeat_weekly">Repite semanalmente</string>
+  <string name="remove_recurrence">Eliminar la recurrencia</string>
+  <string name="remove_weekly">Eliminar semanalmente</string>
+  <string name="remove_daily">Eliminar a diario</string>
 </resources>

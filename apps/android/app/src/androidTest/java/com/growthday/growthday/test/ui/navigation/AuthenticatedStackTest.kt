@@ -14,8 +14,6 @@ import com.growthday.services.analytics.AnalyticsService
 import com.growthday.test.ui.Mock
 import com.growthday.test.ui.MockWithThemeAndProviders
 import com.growthday.utils.Identifiers
-import com.growthday.services.analytics.AnalyticsService
-import com.growthday.test.ui.Mock
 import io.mockk.clearAllMocks
 import io.mockk.coVerify
 import io.mockk.every

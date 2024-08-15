@@ -34,7 +34,7 @@
   <string name="lifescore_history_activity_section">Atividade de pontuação</string>
   <string name="lifescore_history_average_score">PONTUAÇÃO MÉDIA</string>
   <string name="daily_fire">Fogo diário</string>
-  <string name="menu_label">Menu</string>
+  <string name="add_new_checklist_item">Adicionar nova tarefa</string>
   <string name="journal_label">Diário</string>
   <string name="life_scores_label">Pontuações de Vida</string>
   <string name="plans_label">Planos</string>
@@ -147,4 +147,13 @@
   <string name="update">Atualizar</string>
   <string name="close">Fechar</string>
   <string name="clear_prompt">Limpar Prompt</string>
+  <string name="checklist_item_placeholder">Nova tarefa</string>
+  <string name="save">Salvar</string>
+  <string name="delete_item">Excluir item</string>
+  <string name="add_new_checklist_item_icon">Adicionar novo ícone de item da lista de verificação</string>
+  <string name="repeat_item">Repita o item</string>
+  <string name="repeat_weekly">Repita semanalmente</string>
+  <string name="remove_recurrence">Remover a recorrência</string>
+  <string name="remove_weekly">Remover semanalmente</string>
+  <string name="remove_daily">Remover diariamente</string>
 </resources>

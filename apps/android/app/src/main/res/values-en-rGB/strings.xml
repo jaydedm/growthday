@@ -24,6 +24,7 @@
   <string name="lifescore_whole_life_finance">I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned.</string>
   <string name="lifescore_whole_life_learning">I\'m curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I\'ve created a personalized curriculum for myself so that I can develop the skills needed to succeed.</string>
   <string name="lifescores_whole_life_past_30_days">PAST 6 MONTHS</string>
+  <string name="add_new_checklist_item">Add New Task</string>
   <string name="lifescore_view_history">View History</string>
   <string name="lifescores_history_link_content_description">Go to Life Score History Screen</string>
   <string name="lifescores_improvement_percent_change_part_1">Your scores have improved</string>
@@ -127,6 +128,10 @@
   <string name="lifescores_daily_past_30_days">PAST 30 DAYS</string>
   <string name="lifescore_plural_score">SCORES</string>
   <string name="lifescore_singular_score">SCORE</string>
+  <string name="checklist_item_placeholder">New Task</string>
+  <string name="save">Save</string>
+  <string name="delete_item">Delete item</string>
+  <string name="add_new_checklist_item_icon">Add New Checklist Item Icon</string>
   <string name="no_journals_written_yet">Ready to reflect?</string>
   <string name="share">Share</string>
   <string name="privacy">Privacy</string>
@@ -147,4 +152,9 @@
   <string name="update">Update</string>
   <string name="close">Close</string>
   <string name="clear_prompt">Clear Prompt</string>
+  <string name="repeat_item">Repeat item</string>
+  <string name="repeat_weekly">Repeat Weekly</string>
+  <string name="remove_recurrence">Remove recurrence</string>
+  <string name="remove_weekly">Remove Weekly</string>
+  <string name="remove_daily">Remove Daily</string>
 </resources>

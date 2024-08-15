@@ -1,9 +1,9 @@
 import java.util.Properties
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
+  id("com.android.application")
+  id("org.jetbrains.kotlin.android")
+  id("org.jetbrains.kotlin.plugin.compose")
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -12,129 +12,132 @@ val statsigProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.growthday"
-    compileSdk = 34
+  namespace = "com.growthday"
+  compileSdk = 34
 
-    defaultConfig {
-        applicationId = "com.growthday"
-        minSdk = 26
-        targetSdk = 34
-        versionCode = 5
-        versionName = "3.0.0"
-        vectorDrawables.useSupportLibrary = true
-        buildConfigField("String", "STATSIG_CLIENT_KEY","\"${statsigProperties["STATSIG_CLIENT_KEY"]}\"")
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
+  defaultConfig {
+    applicationId = "com.growthday"
+    minSdk = 26
+    targetSdk = 34
+    versionCode = 5
+    versionName = "3.0.0"
+    vectorDrawables.useSupportLibrary = true
+    buildConfigField(
+      "String",
+      "STATSIG_CLIENT_KEY",
+      "\"${statsigProperties["STATSIG_CLIENT_KEY"]}\""
+    )
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-        debug {
-          kotlinOptions{
-            freeCompilerArgs = listOf("-Xdebug")
-          }
-        }
+  buildTypes {
+    release {
+      isMinifyEnabled = false
+      proguardFiles(
+        getDefaultProguardFile("proguard-android-optimize.txt"),
+        "proguard-rules.pro"
+      )
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+    debug {
+      kotlinOptions {
+        freeCompilerArgs = listOf("-Xdebug")
+      }
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
-    buildFeatures {
-        viewBinding = true
-        compose = true
-        buildConfig = true
-    }
+  }
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+  }
+  kotlinOptions {
+    jvmTarget = "1.8"
+  }
+  buildFeatures {
+    viewBinding = true
+    compose = true
+    buildConfig = true
+  }
 
-    packaging {
-        resources.excludes.addAll(
-            listOf(
-                "META-INF/LICENSE.md",
-                "META-INF/LICENSE-notice.md",
-            )
-        )
-        jniLibs {
-            useLegacyPackaging = true
-        }
+  packaging {
+    resources.excludes.addAll(
+      listOf(
+        "META-INF/LICENSE.md",
+        "META-INF/LICENSE-notice.md",
+      )
+    )
+    jniLibs {
+      useLegacyPackaging = true
     }
+  }
 }
 
 dependencies {
 
-    implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.22")
-    val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
-    val navVersion = "2.7.7"
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.22")
+  val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+  val navVersion = "2.7.7"
 
-    // Compose deps
-    implementation(composeBom)
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.ui:ui-text-google-fonts")
-    implementation("androidx.compose.runtime:runtime-livedata")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
-    implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-    implementation("io.coil-kt:coil-compose:2.6.0")
-    implementation ("com.github.jeziellago:compose-markdown:0.5.2")
-    implementation ("com.google.accompanist:accompanist-swiperefresh:0.24.13-rc")
-    implementation( "androidx.datastore:datastore-preferences:1.0.0")
+  // Compose deps
+  implementation(composeBom)
+  implementation("androidx.compose.material3:material3")
+  implementation("androidx.compose.ui:ui-tooling-preview")
+  implementation("androidx.compose.ui:ui-text-google-fonts")
+  implementation("androidx.compose.runtime:runtime-livedata")
+  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+  implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+  implementation("io.coil-kt:coil-compose:2.6.0")
+  implementation("com.github.jeziellago:compose-markdown:0.5.2")
+  implementation("com.google.accompanist:accompanist-swiperefresh:0.24.13-rc")
+  implementation("androidx.datastore:datastore-preferences:1.0.0")
 
 
-    // Amplify deps
-    implementation("com.amplifyframework:aws-api:2.20.0")
-    implementation("com.amplifyframework:aws-auth-cognito:2.20.0")
-    implementation("com.amplifyframework:aws-datastore:2.20.0")
-    implementation ("com.amplifyframework:aws-storage-s3:2.20.0")
-    implementation("com.amplifyframework:core-kotlin:2.20.0")
+  // Amplify deps
+  implementation("com.amplifyframework:aws-api:2.20.0")
+  implementation("com.amplifyframework:aws-auth-cognito:2.20.0")
+  implementation("com.amplifyframework:aws-datastore:2.20.0")
+  implementation("com.amplifyframework:aws-storage-s3:2.20.0")
+  implementation("com.amplifyframework:core-kotlin:2.20.0")
 
-    // Core deps
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
-    implementation("com.google.code.gson:gson:2.11.0")
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("androidx.navigation:navigation-compose:$navVersion")
-    implementation("androidx.media3:media3-exoplayer:1.3.1")
-    implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
-    implementation("androidx.media3:media3-session:1.3.1")
-    implementation("androidx.media3:media3-ui:1.3.1")
-    implementation("androidx.media3:media3-cast:1.3.1")
-    implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
-    implementation("androidx.activity:activity-compose:1.9.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.3")
-    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-    implementation("com.rudderstack.android.sdk:core:1.23.3")
-    implementation("com.github.statsig-io:android-sdk:4.33.0")
-    implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
-    implementation("androidx.compose.material:material-icons-extended:1.6.8")
-    implementation("androidx.work:work-runtime-ktx:2.9.0")
-    implementation ("org.wordpress:aztec:v2.1.3")
-
+  // Core deps
+  implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
+  implementation("com.google.code.gson:gson:2.11.0")
+  implementation("androidx.core:core-ktx:1.13.1")
+  implementation("androidx.appcompat:appcompat:1.7.0")
+  implementation("androidx.navigation:navigation-compose:$navVersion")
+  implementation("androidx.media3:media3-exoplayer:1.3.1")
+  implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
+  implementation("androidx.media3:media3-session:1.3.1")
+  implementation("androidx.media3:media3-ui:1.3.1")
+  implementation("androidx.media3:media3-cast:1.3.1")
+  implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
+  implementation("androidx.activity:activity-compose:1.9.0")
+  implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.3")
+  implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+  implementation("com.rudderstack.android.sdk:core:1.23.3")
+  implementation("com.github.statsig-io:android-sdk:4.33.0")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
+  implementation("androidx.compose.material:material-icons-extended:1.6.8")
+  implementation("androidx.work:work-runtime-ktx:2.9.0")
+  implementation("org.wordpress:aztec:v2.1.3")
 
   // Unit test deps
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.13")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
-    testImplementation("io.mockk:mockk:1.13.12")
-    testImplementation("androidx.arch.core:core-testing:2.2.0")
+  testImplementation("junit:junit:4.13.2")
+  testImplementation("org.robolectric:robolectric:4.13")
+  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+  testImplementation("io.mockk:mockk:1.13.12")
+  testImplementation("androidx.arch.core:core-testing:2.2.0")
 
-    // Integration test deps
-    androidTestImplementation(composeBom)
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
-    androidTestImplementation("androidx.test:runner:1.6.1")
-    androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
-    androidTestImplementation("io.mockk:mockk-android:1.13.12")
-    androidTestImplementation("androidx.test:core-ktx:1.6.1")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
-    debugImplementation("androidx.compose.ui:ui-tooling")
+  // Integration test deps
+  androidTestImplementation(composeBom)
+  androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+  androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+  androidTestImplementation("androidx.test:runner:1.6.1")
+  androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
+  androidTestImplementation("io.mockk:mockk-android:1.13.12")
+  androidTestImplementation("androidx.test:core-ktx:1.6.1")
+  debugImplementation("androidx.compose.ui:ui-test-manifest")
+  debugImplementation("androidx.compose.ui:ui-tooling")
 }
 

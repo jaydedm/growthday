@@ -34,7 +34,7 @@
   <string name="lifescore_history_activity_section">Atividade de pontuação</string>
   <string name="lifescore_history_average_score">PONTUAÇÃO MÉDIA</string>
   <string name="daily_fire">Fogo diário</string>
-  <string name="menu_label">Menu</string>
+  <string name="add_new_checklist_item">Adicionar Nova Tarefa</string>
   <string name="journal_label">Diário</string>
   <string name="life_scores_label">Pontuações de Vida</string>
   <string name="plans_label">Planos</string>
@@ -127,6 +127,8 @@
   <string name="lifescores_daily_past_30_days">ÚLTIMOS 30 DIAS</string>
   <string name="lifescore_plural_score">PONTUAÇÕES</string>
   <string name="lifescore_singular_score">PONTUAÇÃO</string>
+  <string name="checklist_item_placeholder">Nova Tarefa</string>
+  <string name="save">Salvar</string>
   <string name="no_journals_written_yet">Pronto para refletir?</string>
   <string name="share">Compartilhar</string>
   <string name="privacy">Privacidade</string>
@@ -147,4 +149,11 @@
   <string name="update">Atualizar</string>
   <string name="close">Fechar</string>
   <string name="clear_prompt">Limpar Prompt</string>
+  <string name="delete_item">Eliminar item</string>
+  <string name="add_new_checklist_item_icon">Adicionar Novo Ícone de Item da Lista de Verificação</string>
+  <string name="repeat_item">Repetir item</string>
+  <string name="repeat_weekly">Repetir Semanalmente</string>
+  <string name="remove_recurrence">Remover recorrência</string>
+  <string name="remove_weekly">Remover Semanalmente</string>
+  <string name="remove_daily">Remover Diariamente</string>
 </resources>
