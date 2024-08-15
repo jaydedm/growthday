@@ -23,6 +23,7 @@ import { paymentSchema } from './schema/payment';
 import { recommendationSchema } from './schema/recommendation';
 import { Backend } from '../backend';
 import { getParamStoreName } from '../utils/parameter-store';
+import { chatSchema } from './schema/chat';
 
 const schema = a
   .schema({
@@ -32,6 +33,7 @@ const schema = a
     ...cognitoUserSchema,
     ...commentSchema,
     ...entitySchema,
+    ...chatSchema,
     ...journalSchema,
     ...lifescoreSchema,
     ...noteSchema,

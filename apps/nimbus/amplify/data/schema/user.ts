@@ -99,8 +99,9 @@ export const userSchema = {
       socialMediaLinks: a.ref('SocialMediaLinks'),
       entityLikes: a.hasMany('EntityLike', 'userProfileId'),
       commentLikes: a.hasMany('CommentLike', 'userProfileId'),
-      activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
-      comments: a.hasMany('Comment', 'owner')
+      comments: a.hasMany('Comment', 'owner'),
+      messages: a.hasMany('Message', 'owner'),
+      activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId')
     })
     .identifier(['owner'])
     .authorization((allow) => [

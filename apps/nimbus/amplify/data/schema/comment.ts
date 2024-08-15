@@ -9,6 +9,8 @@ export const commentSchema = {
       parentId: a.id().required(),
       parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
       type: a.enum(['COMMENT', 'REPLY']),
+      // Indicates if the comment is pinned
+      isPinned: a.boolean().default(false),
       // Add versioning for appsync level transaction
       version: a.integer().default(1),
       owner: a
