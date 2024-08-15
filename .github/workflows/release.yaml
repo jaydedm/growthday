@@ -12,7 +12,6 @@ jobs:
     permissions:
       contents: read
     outputs:
-      nimbus: ${{ steps.filter.outputs.nimbus }}
       cirrus: ${{ steps.filter.outputs.cirrus }}
       pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
     steps:
@@ -23,8 +22,6 @@ jobs:
           # required to get the action to not use Github's API
           token: ""
           filters: |
-            nimbus:
-            - './apps/nimbus/**'
             cirrus:
             - './apps/cirrus/**'
             pipeline-infrastructure:
@@ -46,31 +43,6 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
-  nimbus-deploy-dev:
-    needs: [changes]
-    if: ${{needs.changes.outputs.nimbus == 'true'}}
-    concurrency:
-        group: dev-nimbus-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/nimbus
-      environment: dev
-      amplify-app-name: 'nimbus'
-      build-backend: 'true'
-      webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
-  nimbus-deploy-prod:
-    needs: [nimbus-deploy-dev]
-    concurrency:
-        group: prod-nimbus-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/nimbus
-      environment: prod
-      amplify-app-name: 'nimbus'
-      build-backend: 'true'
-      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
   cirrus-deploy-dev:
     needs: [changes]
     if: ${{needs.changes.outputs.cirrus == 'true'}}
