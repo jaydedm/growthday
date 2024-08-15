@@ -142,7 +142,6 @@ private fun WelcomeCarousel() {
             modifier = Modifier
                 .fillMaxHeight(0.70f)
                 .testTag(Identifiers.Screens.Welcome.carousel),
-            beyondBoundsPageCount = beyondBoundsPageCount,
             state = pagerState
         ) {
             WelcomeCard(cards[it])

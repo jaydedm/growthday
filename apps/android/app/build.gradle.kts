@@ -72,7 +72,7 @@ android {
 
 dependencies {
 
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.22")
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
   val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
   val navVersion = "2.7.7"
 
@@ -82,22 +82,22 @@ dependencies {
   implementation("androidx.compose.ui:ui-tooling-preview")
   implementation("androidx.compose.ui:ui-text-google-fonts")
   implementation("androidx.compose.runtime:runtime-livedata")
-  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4")
   implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-  implementation("io.coil-kt:coil-compose:2.6.0")
+  implementation("io.coil-kt:coil-compose:2.7.0")
   implementation("com.github.jeziellago:compose-markdown:0.5.2")
-  implementation("com.google.accompanist:accompanist-swiperefresh:0.24.13-rc")
-  implementation("androidx.datastore:datastore-preferences:1.0.0")
+  implementation("com.google.accompanist:accompanist-swiperefresh:0.35.1-alpha")
+  implementation("androidx.datastore:datastore-preferences:1.1.1")
 
 
   // Amplify deps
-  implementation("com.amplifyframework:aws-api:2.20.0")
-  implementation("com.amplifyframework:aws-auth-cognito:2.20.0")
-  implementation("com.amplifyframework:aws-datastore:2.20.0")
-  implementation("com.amplifyframework:aws-storage-s3:2.20.0")
-  implementation("com.amplifyframework:core-kotlin:2.20.0")
+  implementation("com.amplifyframework:aws-api:2.21.0")
+  implementation("com.amplifyframework:aws-auth-cognito:2.21.0")
+  implementation("com.amplifyframework:aws-datastore:2.21.0")
+  implementation("com.amplifyframework:aws-storage-s3:2.21.0")
+  implementation("com.amplifyframework:core-kotlin:2.21.0")
 
   // Core deps
   implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
@@ -105,22 +105,22 @@ dependencies {
   implementation("androidx.core:core-ktx:1.13.1")
   implementation("androidx.appcompat:appcompat:1.7.0")
   implementation("androidx.navigation:navigation-compose:$navVersion")
-  implementation("androidx.media3:media3-exoplayer:1.3.1")
-  implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
-  implementation("androidx.media3:media3-session:1.3.1")
-  implementation("androidx.media3:media3-ui:1.3.1")
-  implementation("androidx.media3:media3-cast:1.3.1")
+  implementation("androidx.media3:media3-exoplayer:1.4.0")
+  implementation("androidx.media3:media3-exoplayer-hls:1.4.0")
+  implementation("androidx.media3:media3-session:1.4.0")
+  implementation("androidx.media3:media3-ui:1.4.0")
+  implementation("androidx.media3:media3-cast:1.4.0")
   implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
-  implementation("androidx.activity:activity-compose:1.9.0")
+  implementation("androidx.activity:activity-compose:1.9.1")
   implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.3")
+  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
   implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-  implementation("com.rudderstack.android.sdk:core:1.23.3")
-  implementation("com.github.statsig-io:android-sdk:4.33.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.11.0-debug")
+  implementation("com.rudderstack.android.sdk:core:1.24.0")
+  implementation("com.github.statsig-io:android-sdk:4.34.0")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.12.0")
   implementation("androidx.compose.material:material-icons-extended:1.6.8")
-  implementation("androidx.work:work-runtime-ktx:2.9.0")
-  implementation("org.wordpress:aztec:v2.1.3")
+  implementation("androidx.work:work-runtime-ktx:2.9.1")
+  implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

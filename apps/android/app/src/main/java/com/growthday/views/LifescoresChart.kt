@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,27 +22,28 @@ import com.growthday.navigation.LocalLifescoreViewModel
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
+import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
-import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineSpec
+import com.patrykandpatrick.vico.compose.cartesian.layer.rememberPoint
 import com.patrykandpatrick.vico.compose.cartesian.marker.rememberDefaultCartesianMarker
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
-import com.patrykandpatrick.vico.compose.common.component.rememberLayeredComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
 import com.patrykandpatrick.vico.compose.common.of
-import com.patrykandpatrick.vico.compose.common.shader.color
 import com.patrykandpatrick.vico.compose.common.shape.markerCornered
-import com.patrykandpatrick.vico.core.cartesian.axis.AxisItemPlacer
+import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.AxisValueOverrider
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
+import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.core.cartesian.marker.CartesianMarkerValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.marker.DefaultCartesianMarker
 import com.patrykandpatrick.vico.core.common.Dimensions
+import com.patrykandpatrick.vico.core.common.Fill
 import com.patrykandpatrick.vico.core.common.component.LineComponent
-import com.patrykandpatrick.vico.core.common.shader.DynamicShader
+import com.patrykandpatrick.vico.core.common.component.ShapeComponent
 import com.patrykandpatrick.vico.core.common.shape.Corner
 import com.patrykandpatrick.vico.core.common.shape.Shape
 import kotlinx.coroutines.Dispatchers
@@ -61,13 +61,14 @@ data class LifescoreDataPoint(
 internal fun LifescoreChart(
     lifescoreLoading: Boolean,
     modifierCallback: (lifescoreData: List<LifescoreDataPoint>) -> Modifier = { Modifier },
-    verticalAxisStep: Float = 50f
+    verticalAxisStep: Double = 50.0
 ) {
 
     val modelProducer = remember { CartesianChartModelProducer() }
     val lifescoreData = getLifescoreData()
     val (x, y, xToYs, xToDates) = getChartXYData(lifescoreData)
-    val (markerComponent, persistentMarkerMap) = getChartMarkerData(x, xToYs, xToDates)
+    val (markerComponent) = getChartMarkerData(x, xToYs, xToDates)
+    val lineColor = MaterialTheme.colorScheme.primary.toArgb()
 
     LaunchedEffect(lifescoreData) {
         withContext(Dispatchers.Default) {
@@ -92,18 +93,40 @@ internal fun LifescoreChart(
         CartesianChartHost(
             chart = rememberCartesianChart(
                 rememberLineCartesianLayer(
-                    listOf(rememberLineSpec(DynamicShader.color(MaterialTheme.colorScheme.primary))),
-                    axisValueOverrider = AxisValueOverrider.fixed(minY = 0f, maxY = 100f),
-                    spacing = 1.dp,
+                    lineProvider = LineCartesianLayer.LineProvider.series(
+                        rememberLine(
+                            fill = LineCartesianLayer.LineFill.single(
+                                fill = Fill(
+                                    color = lineColor
+                                )
+                            ),
+                            areaFill = LineCartesianLayer.AreaFill.single(
+                                fill = Fill(
+                                    color = Color.Transparent.toArgb()
+                                )
+                            ),
+                            thickness = 2.dp,
+                            pointProvider = LineCartesianLayer.PointProvider.single(
+                                rememberPoint(
+                                    component = ShapeComponent(
+                                        shape = Shape.Pill,
+                                        color = Color.Transparent.toArgb(),
+                                        strokeColor = if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb(),
+                                        strokeThicknessDp = 1.5f
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    axisValueOverrider = AxisValueOverrider.fixed(minY = 0.0, maxY = 100.0),
                 ),
                 startAxis = rememberStartAxis(
-                    axis = null,
                     tick = null,
+                    itemPlacer = VerticalAxis.ItemPlacer.step({ verticalAxisStep }),
                     label = rememberTextComponent(
                         color = MaterialTheme.colorScheme.onSurface,
                         padding = Dimensions.of(horizontal = 4.dp),
                     ),
-                    itemPlacer = AxisItemPlacer.Vertical.step({ verticalAxisStep }),
                     guideline = LineComponent(
                         color = Color.Gray.toArgb(), shape = Shape.Rectangle
                     )
@@ -114,11 +137,9 @@ internal fun LifescoreChart(
                     labelRotationDegrees = -90f,
                     valueFormatter = CartesianValueFormatter { _, _, _ -> "" }
                 ),
-                persistentMarkers = persistentMarkerMap,
+                marker = markerComponent,
             ),
-            placeholder = { Text("Placeholder") },
             modelProducer = modelProducer,
-            marker = markerComponent,
             zoomState = rememberVicoZoomState(zoomEnabled = false),
             modifier = modifierCallback(lifescoreData)
         )
@@ -251,39 +272,24 @@ fun getChartMarkerData(
     xToYs: MutableMap<Float, MutableList<Int>>,
     xToDates: Map<Float, LocalDate>
 ): ChartMarkerData {
-
     val dateTimeFormatter = DateTimeFormatter.ofPattern("MMM d")
-    val indicatorFrontComponent =
-        rememberShapeComponent(Shape.Pill, MaterialTheme.colorScheme.secondary)
-    val indicatorCenterComponent = rememberShapeComponent(Shape.Pill, margins = Dimensions.of(0.dp))
-    val indicatorRearComponent = rememberShapeComponent(
-        shape = Shape.Pill,
-        margins = Dimensions.of(0.dp)
-    )
 
     // This is the actual dot that is rendered on the chart to represent
     // a group of lifescore submissions for a particular day.
-    val indicator = rememberLayeredComponent(
-        rear = indicatorRearComponent,
-        front = rememberLayeredComponent(
-            rear = indicatorCenterComponent,
-            front = indicatorFrontComponent,
-            padding = Dimensions.of(1.dp),
-            margins = Dimensions.of(1.dp)
-        ),
-        padding = Dimensions.of(0.dp),
-        margins = Dimensions.of(0.dp)
+    val indicatorStrokeColor =
+        if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb()
+    val indicator = ShapeComponent(
+        shape = Shape.Pill,
+        color = Color.Transparent.toArgb(),
+        strokeColor = indicatorStrokeColor,
+        strokeThicknessDp = 1.5f
     )
 
     // This component is responsible for displaying the label that renders when
     // a user interacts with a point to view lifescore data for a particular day.
     val markerComponent = rememberDefaultCartesianMarker(
         labelPosition = DefaultCartesianMarker.LabelPosition.AbovePoint,
-        indicator = indicator,
-        setIndicatorColor = {
-            indicatorRearComponent.color = Color.White.toArgb()
-            indicatorFrontComponent.color = Color.White.toArgb()
-        },
+        indicator = { indicator },
         label = rememberTextComponent(
             lineCount = 2,
             color = Color.White,
@@ -292,11 +298,16 @@ fun getChartMarkerData(
                 shape = Shape.markerCornered(Corner.FullyRounded),
             )
         ),
-        valueFormatter = CartesianMarkerValueFormatter { context, targets ->
-            val target = targets[0]
-            val date = xToDates[target.x]?.format(dateTimeFormatter)
-            val percentages = xToYs[target.x]?.map { "$it%" }?.joinToString(", ")
-            "$date - $percentages"
+        valueFormatter = { _, targets ->
+            val target = targets.firstOrNull()
+            if (target != null) {
+                val xFloat = target.x.toFloat()  // Explicitly convert to Float
+                val date = xToDates[xFloat]?.format(dateTimeFormatter) ?: "Unknown Date"
+                val percentages = xToYs[xFloat]?.joinToString(", ") { "$it%" } ?: "No Data"
+                "$date - $percentages"
+            } else {
+                "No Data Available"
+            }
         }
     )
 
@@ -304,19 +315,8 @@ fun getChartMarkerData(
     // you're not directly interacting with the chart.
     val persistentMarkers = rememberDefaultCartesianMarker(
         labelPosition = DefaultCartesianMarker.LabelPosition.AbovePoint,
-        indicator = indicator,
-        setIndicatorColor = {
-            indicatorRearComponent.color =
-                if (x.sum() > 0f) Color.White.toArgb() else Color.Transparent.toArgb()
-            indicatorCenterComponent.color =
-                if (x.sum() > 0f) Color.Blue.toArgb() else Color.Transparent.toArgb()
-            indicatorFrontComponent.color =
-                if (x.sum() > 0f) Color.White.toArgb() else Color.Transparent.toArgb()
-        },
+        indicator = { indicator },
         label = rememberTextComponent(),
-        valueFormatter = CartesianMarkerValueFormatter { context, targets ->
-            ""
-        }
     )
     val markers = x.map { persistentMarkers }
     val persistentMarkerMap = x.zip(markers).toMap()

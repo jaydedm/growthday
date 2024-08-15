@@ -1,6 +1,7 @@
 package com.growthday.screens
 
 import androidx.compose.animation.core.EaseInExpo
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -109,12 +110,10 @@ fun LifescoreAssessmentScreen() {
         AnchoredDraggableState(
             anchors = anchors,
             initialValue = DragPosition.CENTER,
-            positionalThreshold = { distance -> distance * 0.3f },
+            positionalThreshold = { distance: Float -> distance * 0.3f },
             velocityThreshold = { with(density) { 150.dp.toPx() } },
-            animationSpec = tween(
-                delayMillis = 0,
-                easing = EaseInExpo
-            )
+            snapAnimationSpec = tween(),
+            decayAnimationSpec = exponentialDecay(),
         )
     }
 

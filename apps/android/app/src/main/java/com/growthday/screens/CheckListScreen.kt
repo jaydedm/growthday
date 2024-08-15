@@ -2,6 +2,7 @@ package com.growthday.screens
 
 import LocalYouScreenNavController
 import ToolBar
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -439,14 +440,15 @@ private fun rememberChecklistItemDraggableState(buttonsContainerWidthPx: Float):
         DragValue.Start at 0f
         DragValue.End at -buttonsContainerWidthPx
     }
-
     return remember {
         AnchoredDraggableState(
             initialValue = DragValue.Start,
             anchors = anchors,
             positionalThreshold = { distance: Float -> distance * 0.5f },
             velocityThreshold = { with(density) { 100.dp.toPx() } },
-            animationSpec = tween(),
+            snapAnimationSpec = tween(),
+            decayAnimationSpec = exponentialDecay(),
+            confirmValueChange = { true }
         )
     }
 }

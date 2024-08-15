@@ -97,7 +97,7 @@ fun LifescoreHistoryScreen() {
             LifescoreMetricFilter()
             LifescoreChart(
                 lifescoreLoading = lifescoreLoading,
-                verticalAxisStep = 25f,
+                verticalAxisStep = 25.0,
                 modifierCallback = { lifescoreData ->
                     Modifier
                         .fillMaxWidth()
