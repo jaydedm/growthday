@@ -7,8 +7,8 @@ import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { EntitySidebar } from '../../components/entities/entity-sidebar';
 import { EntityView } from '../../components/entities/entity-view';
+import { KeynoteSidebar } from '../../components/entities/keynote-sidebar';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -50,7 +50,7 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
           ]
         }}
         SocialShareButtonProps={{ title, description }}
-        drawerContent={<EntitySidebar entity={event} />}
+        drawerContent={<KeynoteSidebar entity={event} />}
       >
         <EntityView entity={event} />
       </DrawerLayout>
