@@ -1,5 +1,6 @@
 import path from 'path';
 import { v5 as uuidV5 } from 'uuid';
+import { EntityModel } from '../appsync-models/entity';
 import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
@@ -9,18 +10,14 @@ import { AssetHandler } from './asset';
 
 export class DailyFireHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          asset: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        asset: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
-      },
-      'slugId'
-    );
+      }
+    });
   }
 
   getSlugId(entry: any) {

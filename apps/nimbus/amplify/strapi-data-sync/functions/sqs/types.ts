@@ -57,6 +57,12 @@ export type Relationships = {
   manyToMany?: ManyToManyRelationship;
 };
 
+export type AppSyncModel = {
+  name: keyof Schema;
+  primaryKey: string;
+  selectionSet: string[];
+};
+
 // Schema Types
 
 export type AssetType = Schema['Asset']['type']['assetType'];

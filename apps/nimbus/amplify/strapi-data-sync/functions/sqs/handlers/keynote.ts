@@ -1,3 +1,4 @@
+import { EntityModel } from '../appsync-models/entity';
 import { CreateEntityInput, EntityLiveState, EntityVisibility } from '../types';
 import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
@@ -8,18 +9,14 @@ import dayjs from 'dayjs';
 
 export class KeynoteHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          assets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        assets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
-      },
-      'slugId'
-    );
+      }
+    });
   }
 
   /**

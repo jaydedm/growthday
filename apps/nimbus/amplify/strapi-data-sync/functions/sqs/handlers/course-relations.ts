@@ -1,3 +1,4 @@
+import { EntityRelationsModel } from '../appsync-models/entity';
 import { CreateEntityRelationsInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { SyncHandler } from '../sync-handler';
@@ -7,7 +8,7 @@ import { v5 as uuidV5 } from 'uuid';
 
 export class CourseRelationshipsHandler extends SyncHandler {
   constructor() {
-    super('EntityRelations', {
+    super(EntityRelationsModel, {
       hasMany: {
         chapters: {
           modelKey: 'parentId',

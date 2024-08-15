@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
+import { EntityModel } from '../appsync-models/entity';
 import { IChallenges } from '../strapi';
 import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
@@ -14,24 +15,20 @@ import { ChallengeTask } from './challenge-task';
 
 export class ChallengeHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          assets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
-        },
-        hasOne: {
-          relations: {
-            modelKey: 'childId',
-            handler: new ChallengeRelationshipsHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        assets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
       },
-      'slugId'
-    );
+      hasOne: {
+        relations: {
+          modelKey: 'childId',
+          handler: new ChallengeRelationshipsHandler()
+        }
+      }
+    });
   }
 
   /**

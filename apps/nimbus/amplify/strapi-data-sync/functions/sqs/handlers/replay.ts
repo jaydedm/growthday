@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { EntityModel } from '../appsync-models/entity';
 import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
@@ -9,30 +10,26 @@ import { TagHandler } from './tag';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          assets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          },
-          worksheetContents: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        assets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         },
-        manyToMany: {
-          tags: {
-            relationName: 'EntityTag',
-            modelKey: 'entityId',
-            targetKey: 'tagId',
-            handler: new TagHandler()
-          }
+        worksheetContents: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
       },
-      'slugId'
-    );
+      manyToMany: {
+        tags: {
+          relationName: 'EntityTag',
+          modelKey: 'entityId',
+          targetKey: 'tagId',
+          handler: new TagHandler()
+        }
+      }
+    });
   }
 
   getSlugId(entry: any) {

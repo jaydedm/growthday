@@ -1,5 +1,6 @@
 import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { EnumCustomChallengeItemsType, ICustomChallengeItems } from '../strapi';
 import { SyncHandler } from '../sync-handler';
@@ -15,18 +16,14 @@ export type ChallengeTask = ICustomChallengeItems & {
 
 export class ChallengeTaskHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          assets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        assets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
-      },
-      'slugId'
-    );
+      }
+    });
   }
 
   /**

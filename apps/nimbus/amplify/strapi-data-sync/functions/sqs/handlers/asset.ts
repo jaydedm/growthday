@@ -1,5 +1,6 @@
 import { v5 as uuidV5 } from 'uuid';
 import path from 'path';
+import { AssetModel } from '../appsync-models/asset';
 import { AssetType, CreateAssetInput } from '../types';
 import {
   getAssetTypeFromType,
@@ -10,7 +11,7 @@ import { SyncHandler } from '../sync-handler';
 
 export class AssetHandler extends SyncHandler {
   constructor() {
-    super('Asset');
+    super(AssetModel);
   }
 
   transform(entry: any): CreateAssetInput {

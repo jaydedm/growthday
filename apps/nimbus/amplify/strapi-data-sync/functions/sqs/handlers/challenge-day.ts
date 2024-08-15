@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
+import { EntityModel } from '../appsync-models/entity';
 import { ICustomChallenge } from '../strapi';
 import { CreateEntityInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
@@ -17,18 +18,14 @@ export type ChallengeDay = ICustomChallenge & {
 
 export class ChallengeDayHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasOne: {
-          relations: {
-            modelKey: 'childId',
-            handler: new ChallengeDayRelationshipsHandler()
-          }
+    super(EntityModel, {
+      hasOne: {
+        relations: {
+          modelKey: 'childId',
+          handler: new ChallengeDayRelationshipsHandler()
         }
-      },
-      'slugId'
-    );
+      }
+    });
   }
 
   /**

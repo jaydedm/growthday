@@ -1,22 +1,21 @@
 import pluralize from 'pluralize';
 import { coerceArray } from '../../../utils/coerce-array';
 import { keyBy } from '../../../utils/key-by';
+import { generateGraphQLQuery } from './utils/generate-graphql-query';
 import { runGraphqlQuery } from './utils/run-graphql-query';
-import { Relationships } from './types';
+import { AppSyncModel, Relationships } from './types';
 
 export class SyncHandler {
   modelName: string;
+  appSyncModel: AppSyncModel;
   relationships: Relationships;
   primaryKey: string;
 
-  constructor(
-    modelName: string,
-    relationships: Relationships = {},
-    primaryKey: string = 'id'
-  ) {
-    this.modelName = modelName;
+  constructor(appSyncModel: AppSyncModel, relationships: Relationships = {}) {
+    this.appSyncModel = appSyncModel;
+    this.primaryKey = appSyncModel.primaryKey;
+    this.modelName = appSyncModel.name;
     this.relationships = relationships;
-    this.primaryKey = primaryKey;
   }
 
   transformRawEntry(entry: any): any {
@@ -601,7 +600,10 @@ export class SyncHandler {
   }
 
   get queryReturnFields() {
-    return [this.primaryKey].join('\n');
+    return generateGraphQLQuery([
+      this.primaryKey,
+      ...this.appSyncModel.selectionSet
+    ]);
   }
 
   get queryForGet() {

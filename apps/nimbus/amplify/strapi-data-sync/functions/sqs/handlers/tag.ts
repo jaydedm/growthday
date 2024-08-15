@@ -1,11 +1,12 @@
 import { v5 as uuidV5 } from 'uuid';
+import { TagModel } from '../appsync-models/tag';
 import { CreateTagInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { SyncHandler } from '../sync-handler';
 
 export class TagHandler extends SyncHandler {
   constructor() {
-    super('Tag');
+    super(TagModel);
   }
 
   transform(entry: any): CreateTagInput {

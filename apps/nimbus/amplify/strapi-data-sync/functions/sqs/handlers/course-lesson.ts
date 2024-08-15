@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { EntityModel } from '../appsync-models/entity';
 import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
@@ -7,22 +8,18 @@ import { AssetHandler } from './asset';
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
-    super(
-      'Entity',
-      {
-        hasMany: {
-          assets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          },
-          worksheets: {
-            modelKey: 'entityId',
-            handler: new AssetHandler()
-          }
+    super(EntityModel, {
+      hasMany: {
+        assets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
+        },
+        worksheets: {
+          modelKey: 'entityId',
+          handler: new AssetHandler()
         }
-      },
-      'slugId'
-    );
+      }
+    });
   }
 
   getSlugId(entry: any) {
