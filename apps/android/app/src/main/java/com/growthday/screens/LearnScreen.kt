@@ -144,7 +144,12 @@ fun EntityShelf(entities: List<Entity>) {
             entities[it].getImageUrl()?.let { imageUrl ->
                 EntityCard(
                     handleClick = {
-                        entities[it].act(ActionContext(appContext = context, playerModel = playerModel))
+                        entities[it].act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel
+                            )
+                        )
                     },
                     imageUrl = imageUrl,
                     contentDescription = entities[it].description
