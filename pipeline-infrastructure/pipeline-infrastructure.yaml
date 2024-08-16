@@ -168,24 +168,8 @@ Resources:
             Action:
               - sts:AssumeRole
       ManagedPolicyArns:
-        - "arn:aws:iam::aws:policy/AdministratorAccess-Amplify"
-        # The AmplifyBackendDeployFullAccess policy has some permissions
-        # that for some reason aren't in the AdministratorAccess-Amplify policy
-        - "arn:aws:iam::aws:policy/service-role/AmplifyBackendDeployFullAccess"
-  AdditionalAmplifyAppCognitoPolicy:
-    Type: AWS::IAM::Policy
-    Properties:
-      PolicyName: AdditionalAmplifyAppCognitoPolicy
-      PolicyDocument:
-        Version: 2012-10-17
-        Statement:
-          - Effect: Allow
-            Action:
-              - cognito-idp:AddCustomAttributes
-              - cognito-idp:UpdateUserPoolClient
-            Resource: "*"
-      Roles:
-        - !Ref AmplifyServiceRole
+        - "arn:aws:iam::aws:policy/AdministratorAccess"
+        
   AmplifyBuildPipelineRole:
     Type: AWS::IAM::Role
     Properties:
