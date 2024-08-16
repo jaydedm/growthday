@@ -86,26 +86,21 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      * @see [Player.Listener.onTracksChanged]
      * Use the [_currentRecentlyPlayed] to resume playback from the previous position
      * */
-    override fun onTracksChanged(tracks: Tracks) { // TODO: Use progress to fast forward
+    override fun onTracksChanged(tracks: Tracks) {
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
         try {
-            _currentRecentlyPlayed?.let {
-                player.apply {
-                    var targetPosition = 0L
-                    if (it.children != null && it.children.isNotEmpty()) {
-                        val playbackPercentage = it.children.firstOrNull { child ->
-                            child.entityId == currentMediaItem?.mediaId
-                        }?.playbackPercentage ?: 0.0
-                        targetPosition =
-                            (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
-                    } else {
-                        val playbackPercentage = it.playbackPercentage
-                        targetPosition =
-                            (duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
-                    }
-                    seekTo(targetPosition)
+            _currentRecentlyPlayed?.let { recentlyPlayed ->
+                val targetPosition = if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex)) {
+                    0L
+                } else {
+                    val playbackPercentage = recentlyPlayed.children
+                        ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
+                        ?.playbackPercentage
+                        ?: recentlyPlayed.playbackPercentage
+                    (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
                 }
+                player.seekTo(targetPosition)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error while handling onTracksChanged: ${e.message}")
