@@ -86,6 +86,7 @@ fun AuthenticatedStack() {
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val routesWithoutTopBar =
         listOf(Screen.You.route, Screen.Journal.route, Screen.LifeScores.route)
+    val routesWithoutBottomBar = listOf(Screen.LifeScores.route)
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
@@ -128,7 +129,11 @@ fun AuthenticatedStack() {
                     TopBar(navController)
                 }
             }, // Conditionally display TopBar
-            bottomBar = { BottomBar(navController) }
+            bottomBar = {
+                if (currentRoute.value !in routesWithoutBottomBar) {
+                    BottomBar(navController)
+                }
+            }
         ) { paddingValues ->
             if (isVisible) {
                 Box(Modifier.zIndex(1f)) {

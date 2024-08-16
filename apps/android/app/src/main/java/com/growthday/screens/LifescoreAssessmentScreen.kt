@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.AnchoredDraggableState
 import androidx.compose.foundation.gestures.DraggableAnchors
 import androidx.compose.foundation.gestures.Orientation
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.growthday.R
+import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
@@ -277,7 +279,7 @@ fun LifescoreAssessmentScreen() {
 
                 StepTracker(
                     currentStep = currentQuestionIndex + 1,
-                    modifier = Modifier.padding(top = 16.dp)
+                    modifier = Modifier.padding(vertical = 16.dp)
                 )
             }
         }
@@ -289,17 +291,36 @@ fun StepTracker(
     currentStep: Int,
     modifier: Modifier
 ) {
+    val viewModel = LocalLifescoreViewModel.current
+    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
+    val assessmentScores by viewModel.assessmentScores.collectAsState()
+    val prompts = if (lifescoreType == LifescoreType.DAILY) {
+        AssessmentPrompt.dailyPrompts
+    } else {
+        AssessmentPrompt.wholeLifePrompts
+    }
 
     Row(modifier = modifier) {
         (1..10).forEach { number ->
+            val currentScore = assessmentScores[prompts[number - 1]]
 
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
                     .width(12.dp)
                     .height(12.dp)
+                    .border(
+                        width = if (currentQuestionIndex + 1 == number) {
+                            1.dp
+                        } else {
+                            0.dp
+                        },
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = CircleShape
+                    )
                     .background(
-                        if (currentStep == number) {
+                        if (currentScore != null) {
                             MaterialTheme.colorScheme.secondary
                         } else {
                             MaterialTheme.colorScheme.tertiary
