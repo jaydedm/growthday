@@ -72,7 +72,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import com.growthday.R
 import com.growthday.models.ChecklistViewModel
 
@@ -271,7 +273,8 @@ private fun PlaceholderCheckListItem() {
                     value = taskName,
                     onValueChange = { taskName = it },
                     singleLine = true,
-                    textStyle = typography(textVariant = TextVariant.Body),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                    textStyle = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface),
                     modifier = Modifier
                         .focusRequester(focusRequester)
                 )
