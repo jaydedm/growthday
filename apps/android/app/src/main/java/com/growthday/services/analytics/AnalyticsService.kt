@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NonNls
 
 // TODO: Events should not be triggered on lifecycle change (ie, screen rotation)
 object AnalyticsService {
-    private lateinit var analytics: RudderClient
+    private var analytics: RudderClient? = null
 
     fun configure(application: Application) {
         @NonNls val config = Statsig.getConfig("elrond")
@@ -28,19 +28,19 @@ object AnalyticsService {
     }
 
     fun track(event: Trackable) {
-        analytics.track(event.eventName, event.properties)
+        analytics?.track(event.eventName, event.properties)
     }
 
     fun screen(screenName: String) {
-        analytics.identify(RudderTraits().put("Current Screen", screenName))
-        analytics.screen(screenName)
+        analytics?.identify(RudderTraits().put("Current Screen", screenName))
+        analytics?.screen(screenName)
     }
 
     fun identify(userId: String) {
-        analytics.identify(userId)
+        analytics?.identify(userId)
     }
 
     fun reset(clearAnonymousId: Boolean = false) {
-        analytics.reset(clearAnonymousId)
+        analytics?.reset(clearAnonymousId)
     }
 }

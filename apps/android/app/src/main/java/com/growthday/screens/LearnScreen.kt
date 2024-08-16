@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -46,6 +47,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
+import com.growthday.services.DataDogService
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography

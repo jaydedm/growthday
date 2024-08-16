@@ -5,6 +5,7 @@ import com.datadog.android.Datadog
 import com.datadog.android.core.configuration.Configuration
 import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
+import com.datadog.android.ndk.NdkCrashReports
 import com.datadog.android.rum.RumConfiguration
 import com.statsig.androidsdk.Statsig
 import org.jetbrains.annotations.NonNls
@@ -27,6 +28,7 @@ object DataDogService {
             .build()
 
         Datadog.initialize(application, dataDogConfiguration, TrackingConsent.GRANTED)
+        NdkCrashReports.enable()
         Rum.enable(rumConfiguration)
     }
 }

@@ -118,6 +118,8 @@ dependencies {
   implementation("com.rudderstack.android.sdk:core:1.24.0")
   implementation("com.github.statsig-io:android-sdk:4.34.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.12.0")
+  implementation("com.datadoghq:dd-sdk-android-ndk:2.12.0")
+  implementation("com.datadoghq:dd-sdk-android-logs:2.12.0")
   implementation("androidx.compose.material:material-icons-extended:1.6.8")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
