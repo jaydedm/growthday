@@ -1,6 +1,14 @@
 /**
  * A subset of `EntityType` enum defined in `nimbus`.
  */
+export enum DatasetType {
+  ITEMS = 'Items',
+  USERS = 'Users'
+}
+
+/**
+ * A subset of `EntityType` enum defined in `nimbus`.
+ */
 export enum EntityType {
   COURSE = 'COURSE',
   COURSE_LESSON = 'COURSE_LESSON',
@@ -19,4 +27,29 @@ export type Entity = {
   updatedAt?: string | null;
   publishAt?: string | null;
   [key: string]: any;
+};
+
+/**
+ * A generic object for AWS Personalize `Users` dataset.
+ */
+export type User<T> = {
+  userId: string;
+  properties: T;
+};
+
+/**
+ * Represents properties from `DailyLifescore` table in `nimbus`.
+ */
+export type DailyLifescoreProps = {
+  averageScore?: string | null;
+  clarityScore?: string | null;
+  courageScore?: string | null;
+  energyScore?: string | null;
+  influenceScore?: string | null;
+  moodScore?: string | null;
+  movementScore?: string | null;
+  necessityScore?: string | null;
+  nutritionScore?: string | null;
+  productivityScore?: string | null;
+  sleepScore?: string | null;
 };

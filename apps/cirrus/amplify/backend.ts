@@ -16,6 +16,10 @@ import {
   dynamoStreamEntityPutItem
 } from './functions/dynamodb/entity-put-item/resource';
 import { SsmParameterResolver } from './utils/parameter-store';
+import {
+  configureDynamoStreamUserLifescoreSync,
+  dynamoStreamUserLifescoreSync
+} from './functions/dynamodb/user-life-score-sync/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -26,6 +30,7 @@ const backend = defineBackend({
   // Lambdas
   copyDatasetsFromBucket,
   dynamoStreamEntityPutItem,
+  dynamoStreamUserLifescoreSync,
   recommenderEntityTopPicks
 });
 
@@ -55,6 +60,11 @@ configureRecommenderEntityTopPicks(
 
 // Configure personalise lambdas
 configureDynamoStreamEntityPutItem(
+  backend,
+  ssmParamResolver,
+  personalizeApi.datasetItems.attrDatasetArn
+);
+configureDynamoStreamUserLifescoreSync(
   backend,
   ssmParamResolver,
   personalizeApi.datasetItems.attrDatasetArn

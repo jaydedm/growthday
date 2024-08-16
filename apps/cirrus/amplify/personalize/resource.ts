@@ -17,6 +17,7 @@ export class PersonalizeApi extends constructs.Construct {
   readonly datasetRole: iam.Role;
   readonly datasetItems: CfnDataset;
   readonly datasetItemInteractions: CfnDataset;
+  readonly datasetUserLifescores: CfnDataset | null;
 
   constructor(
     scope: constructs.Construct,
@@ -35,6 +36,7 @@ export class PersonalizeApi extends constructs.Construct {
     // Initialize datasets
     this.datasetItemInteractions = this.createEntityInteractionsDataSet();
     this.datasetItems = this.createEntityItemsDataSet();
+    this.datasetUserLifescores = this.createUserLifescoresDataSet();
   }
 
   // Initialize dataset group
@@ -143,6 +145,93 @@ export class PersonalizeApi extends constructs.Construct {
       name: getResourceName('EntityDataset'),
       schemaArn: schema.attrSchemaArn
     });
+
+    // Ensure the dataset is created only after the dataset group and schema
+    dataset.node.addDependency(this.datasetGroup);
+    dataset.node.addDependency(schema);
+
+    return dataset;
+  }
+
+  /**
+   * Creates a user life scores dataset.
+   * User metadata follow the assessment categories for daily life scores.
+   *
+   * Note: An initial dataset must include a header row that complies with
+   * the schema and at least one non-empty row. Only the user ID is mandatory,
+   * the scores can be null or empty.
+   *
+   * @returns {CfnDataset} The created user lifescores dataset.
+   */
+  createUserLifescoresDataSet(): CfnDataset {
+    // Create the Users Schema
+    const schema = new personalize.CfnSchema(
+      this.stack,
+      'UserLifescoreSchema',
+      {
+        name: getResourceName('UserLifescoreSchema'),
+        domain: 'VIDEO_ON_DEMAND',
+        schema: JSON.stringify({
+          type: 'record',
+          name: 'Users',
+          namespace: 'com.amazonaws.personalize.schema',
+          fields: [
+            { name: 'USER_ID', type: 'string' },
+            { name: 'AVERAGE_SCORE', type: ['int', 'null'], categorical: true },
+            { name: 'CLARITY_SCORE', type: ['int', 'null'], categorical: true },
+            { name: 'COURAGE_SCORE', type: ['int', 'null'], categorical: true },
+            { name: 'ENERGY_SCORE', type: ['int', 'null'], categorical: true },
+            {
+              name: 'INFLUENCE_SCORE',
+              type: ['int', 'null'],
+              categorical: true
+            },
+            { name: 'MOOD_SCORE', type: ['int', 'null'], categorical: true },
+            {
+              name: 'MOVEMENT_SCORE',
+              type: ['int', 'null'],
+              categorical: true
+            },
+            {
+              name: 'NECESSITY_SCORE',
+              type: ['int', 'null'],
+              categorical: true
+            },
+            {
+              name: 'NUTRITION_SCORE',
+              type: ['int', 'null'],
+              categorical: true
+            },
+            {
+              name: 'PRODUCTIVITY_SCORE',
+              type: ['int', 'null'],
+              categorical: true
+            },
+            { name: 'SLEEP_SCORE', type: ['int', 'null'], categorical: true }
+          ],
+          version: '1.0'
+        })
+      }
+    );
+
+    // Create the User Dataset
+    const dataset = new personalize.CfnDataset(
+      this.stack,
+      'UserLifescoreDataset',
+      {
+        datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
+        datasetImportJob: {
+          dataSource: {
+            DataLocation: `s3://${this.bucket}/user-life-scores/`
+          },
+          jobName: getLowercaseResourceName('user-life-scores-import-job'),
+          roleArn: this.datasetRole.roleArn
+        },
+        datasetType: 'Users',
+        name: getResourceName('UserLifescoreDataset'),
+        schemaArn: schema.attrSchemaArn
+      }
+    );
 
     // Ensure the dataset is created only after the dataset group and schema
     dataset.node.addDependency(this.datasetGroup);
