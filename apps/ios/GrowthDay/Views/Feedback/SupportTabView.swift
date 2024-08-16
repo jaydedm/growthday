@@ -1,0 +1,68 @@
+import SwiftUI
+import PopupView
+
+struct SupportTabView: View {
+    @State private var viewModel = FeedbackViewModel()
+    @State private var isSuccessToastPresented = false
+
+    private let supportCategories = ["General question", "Membership/billing question"]
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+
+                FeedbackCategoryPicker(title: "Select Topic", selection: $viewModel.primaryCategory, categories: supportCategories)
+
+                TextField("Subject", text: $viewModel.title)
+                    .fieldStyle(.primary, bottomPadding: 0)
+
+                FeedbackDescriptionEditor(text: $viewModel.description, placeholder: "How can we help you?")
+
+                emailSupportLink
+
+                FeedbackSubmitButton(isSubmitting: viewModel.isSubmitting, isDisabled: viewModel.title.isEmpty || viewModel.description.isEmpty) {
+                    viewModel.submitFeedback {
+                        dismissKeyboard()
+                        isSuccessToastPresented = true
+                    }
+                }
+            }
+            .padding()
+            .onTapGesture {
+                dismissKeyboard()
+            }
+        }
+        .popup(isPresented: $isSuccessToastPresented) {
+            GrowthCoinSnackbar(title: "Feedback Submitted", coinCount: 0)
+        } customize: {
+            $0.autohideIn(5)
+                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
+                .position(.bottom)
+        }
+    }
+
+    // MARK: - View Builders
+
+    private var emailSupportLink: some View {
+        HStack {
+            Text("Or email us at:")
+                .typography(.body)
+            Button(action: {
+                if let url = URL(string: "mailto:support@growthday.com") {
+                    UIApplication.shared.open(url)
+                }
+            }) {
+                Text("support@growthday.com")
+                    .typography(.body)
+                    .foregroundColor(.blue)
+            }
+            .buttonStyle(.inline)
+        }
+    }
+}
+
+struct SupportTabView_Previews: PreviewProvider {
+    static var previews: some View {
+        SupportTabView()
+    }
+}

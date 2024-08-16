@@ -51,10 +51,10 @@ struct YouStack: View {
                         PlaceHolderView(text: "Billing & Membership")
                     }
                     MenuItem(iconName: "settings", title: "Settings") {
-                        PlaceHolderView(text: "Settings")
+                        Settings()
                     }
                     MenuItem(iconName: "feedback", title: "Feedback") {
-                        PlaceHolderView(text: "Feedback")
+                        FeedbackScreen()
                     }
                     MenuItem(iconName: "logout", title: "Log out", action: {
                         Task {

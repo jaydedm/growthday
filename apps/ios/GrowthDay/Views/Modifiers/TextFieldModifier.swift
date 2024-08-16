@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 
 struct ApplyTextFieldModifier: ViewModifier {
+    var bottomPadding: CGFloat?
     
     func body(content: Content) -> some View {
         return AnyView(
@@ -14,20 +15,20 @@ struct ApplyTextFieldModifier: ViewModifier {
                     RoundedRectangle(cornerRadius: 6)
                         .stroke(.neutral300, lineWidth: 1)
                 )
-                .padding(.bottom, 16)
+                .padding(.bottom, bottomPadding ?? 16) 
         )
     }
 }
 
 extension TextField {
-    func fieldStyle(_ textFieldVariant: textFieldVariant) -> some View {
-        return self.modifier(ApplyTextFieldModifier())
+    func fieldStyle(_ textFieldVariant: textFieldVariant, bottomPadding: CGFloat? = nil) -> some View {
+        return self.modifier(ApplyTextFieldModifier(bottomPadding: bottomPadding))
     }
 }
 
 extension SecureField {
-    func fieldStyle(_ textFieldVariant: textFieldVariant) -> some View {
-        return self.modifier(ApplyTextFieldModifier())
+    func fieldStyle(_ textFieldVariant: textFieldVariant, bottomPadding: CGFloat? = nil) -> some View {
+        return self.modifier(ApplyTextFieldModifier(bottomPadding: bottomPadding))
     }
 }
 

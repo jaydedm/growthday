@@ -708,6 +708,9 @@
         }
       }
     },
+    "Additional info" : {
+
+    },
     "All" : {
       "localizations" : {
         "en-GB" : {
@@ -1836,6 +1839,12 @@
         }
       }
     },
+    "Give your feedback a title." : {
+
+    },
+    "Give your issue a title" : {
+
+    },
     "Growthday version %@" : {
       "localizations" : {
         "en-GB" : {
@@ -2963,6 +2972,9 @@
         }
       }
     },
+    "Or email us at:" : {
+
+    },
     "Ordered List" : {
       "comment" : "Button to toggle ordered list formatting."
     },
@@ -3548,6 +3560,12 @@
         }
       }
     },
+    "Shake for Feedback" : {
+
+    },
+    "Shake to leave feedback about your GrowthDay experience" : {
+
+    },
     "Show only pinned" : {
       "localizations" : {
         "en-GB" : {
@@ -3748,7 +3766,13 @@
         }
       }
     },
+    "Subject" : {
+
+    },
     "Submit" : {
+
+    },
+    "support@growthday.com" : {
 
     },
     "Take Assessment" : {

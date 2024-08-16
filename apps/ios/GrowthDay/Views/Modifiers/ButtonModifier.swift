@@ -5,7 +5,7 @@ extension Button {
     func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
-            return AnyView(self.buttonStyle(PrimaryButtonStyle()))
+            return AnyView(self.buttonStyle(PrimaryButtonStyle(isDisabled: isDisabled)))
         case .secondary:
             return AnyView(self.buttonStyle(SecondaryButtonStyle()))
         case .ghost:
@@ -24,7 +24,7 @@ extension NavigationLink {
     func buttonStyle(_ buttonVariant: ButtonVariant, isDisabled : Bool = false) -> some View {
         switch buttonVariant {
         case .primary:
-            return AnyView(self.buttonStyle(PrimaryButtonStyle()))
+            return AnyView(self.buttonStyle(PrimaryButtonStyle(isDisabled: isDisabled)))
         case .secondary:
             return AnyView(self.buttonStyle(SecondaryButtonStyle()))
         case .ghost:
@@ -38,6 +38,8 @@ extension NavigationLink {
 }
 
 struct PrimaryButtonStyle: ButtonStyle {
+    var isDisabled: Bool
+
     func makeBody(configuration: Configuration) -> some View {
         configuration
             .label
@@ -46,11 +48,12 @@ struct PrimaryButtonStyle: ButtonStyle {
             .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
             .padding([.leading, .trailing], 24)
             .padding([.top, .bottom], 12)
-            .background(Color.blue)
+            .background(isDisabled ? Color.gray.opacity(0.5) : Color.blue)
             .clipShape(RoundedRectangle(cornerRadius: 50))
             .scaleEffect(withAnimation {
                 configuration.isPressed ? 0.98 : 1.0
             })
+            .disabled(isDisabled)
     }
 }
 

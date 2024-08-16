@@ -4,14 +4,16 @@ import SwiftUI
 struct AuthenticatedStack: View {
     @State var selectedTab = 0
     @State var player = MediaPlayerModel()
-    
+    @State var isFeedbackModalPresented: Bool = false
+    @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
+
     var body: some View {
         ZStack(alignment: .bottom) {
             if (player.mode != .hidden) {
                 MediaPlayerView()
-                    .zIndex(100)                
+                    .zIndex(100)
             }
-            
+
             TabView(selection: $selectedTab) {
                 Group {
                     HomeStack()
@@ -44,6 +46,14 @@ struct AuthenticatedStack: View {
                 .toolbarBackground(.visible, for: .tabBar)
             }
             .accentColor(.accent)
+        }
+        .sheet(isPresented: $isFeedbackModalPresented) {
+            FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
+        }
+        .onShake {
+            if isShakeToFeedbackEnabled {
+                isFeedbackModalPresented = true
+            }
         }
         .environment(player)
     }
