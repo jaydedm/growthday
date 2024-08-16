@@ -54,7 +54,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
-import com.growthday.growthday.models.SnackbarManager
+import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DashboardScreen

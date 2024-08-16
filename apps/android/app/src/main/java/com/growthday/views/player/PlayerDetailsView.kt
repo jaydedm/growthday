@@ -94,7 +94,6 @@ private fun Description(description: String, expanded: MutableState<Boolean>) {
             markdown = description,
             style = typography(TextVariant.BodySmall),
             maxLines = if (expanded.value) 3000 else 1,
-            truncateOnTextOverflow = true
         )
     }
     Spacer(Modifier.padding(2.dp))

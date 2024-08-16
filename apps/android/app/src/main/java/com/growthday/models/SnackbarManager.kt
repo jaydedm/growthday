@@ -1,4 +1,4 @@
-package com.growthday.growthday.models
+package com.growthday.models
 
 import androidx.compose.material3.SnackbarDuration
 import kotlinx.coroutines.flow.MutableStateFlow

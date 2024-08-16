@@ -55,6 +55,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.MediaPlayerService
@@ -116,7 +117,9 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
         if (playerState == PlayerState.ERROR) {
             MediaPlayerUIState.reset()
             playerModel.stop()
-            // TODO: Display Snackbar with error message
+            SnackbarManager.show(
+                "An error occurred while playing the media."
+            )
         }
     }
 

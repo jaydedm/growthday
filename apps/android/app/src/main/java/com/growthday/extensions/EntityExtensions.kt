@@ -41,6 +41,7 @@ suspend fun Entity.act(context: ActionContext) {
                 getMediaItems()
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
+                context.playerModel?.setError()
                 emptyList()
             }
         }
@@ -55,6 +56,7 @@ suspend fun Entity.act(context: ActionContext) {
                 getMediaItems()
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
+                context.playerModel?.setError()
                 emptyList()
             }
         }
@@ -66,29 +68,30 @@ suspend fun Entity.act(context: ActionContext) {
                     withChildren = true
                 )?.let { course ->
                     var recentlyPlayed: RecentlyPlayed? =
-                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
-                    course.getChildList().let { childList ->
+                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == course.slugId }
 
+                    course.getChildList().let { childList ->
                         if (recentlyPlayed == null) {
                             recentlyPlayed =
                                 RecentlyPlayedModel.createLessonRecentlyPlayed(course, this)
                         }
 
-                        // Build list of completed lesson ids
                         val completedLessonIds = recentlyPlayed?.children
                             ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
                             ?.map { it.entityId }
                             .orEmpty()
 
-                        childList.flatMap { childEntity ->
-                            val lessonMediaItems = childEntity.getMediaItems()
-                            lessonMediaItems.subList((this.order - 1), lessonMediaItems.size)
-                                .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                        val mediaItems = childList.flatMap { childEntity ->
+                            childEntity.getMediaItems()
                         }
+
+                        val startIndex = mediaItems.indexOfFirst { it.mediaId == slugId }.coerceAtLeast(0)
+                        mediaItems.subList(startIndex, mediaItems.size).filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
                     }
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Course Lesson: ${e.message}")
+                context.playerModel?.setError()
                 emptyList()
             }
         }
@@ -126,6 +129,7 @@ suspend fun Entity.act(context: ActionContext) {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Course: ${e.message}")
+                context.playerModel?.setError()
                 emptyList()
             }
         }
@@ -134,6 +138,8 @@ suspend fun Entity.act(context: ActionContext) {
     }?.apply {
         if (isNotEmpty()) {
             context.playerModel?.add(this)
+        } else {
+            context.playerModel?.setError()
         }
     }
 }
@@ -183,17 +189,25 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
             (children as LoadedModelReference<EntityRelations>).let { lessonsRef ->
                 (lessonsRef.value?.entities as LoadedModelList<Entity>).items.sortedBy { it.order }
                     .flatMap { lesson ->
-                        (lesson.assets as LoadedModelList<Asset>).items.mapNotNull { asset ->
-                            lesson.prepareMediaItem(asset)
-                        }
+                        lesson.getMediaItems()
                     }
             }
         }
 
         EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO -> {
-            fetchAssets().mapNotNull { asset ->
-                prepareMediaItem(asset)
-            }
+            val assets = fetchAssets()
+
+            val videoAssetTypes = setOf(
+                AssetType.VIDEO_URL,
+                AssetType.VIMEO_ID,
+                AssetType.WISTIA_ID,
+                AssetType.YOUTUBE_ID
+            )
+
+            return assets.filter { it.assetType in videoAssetTypes }
+                .takeIf { it.isNotEmpty() }
+                ?.mapNotNull { prepareMediaItem(it) }
+                ?: assets.mapNotNull { prepareMediaItem(it) }
         }
 
         else -> emptyList()
