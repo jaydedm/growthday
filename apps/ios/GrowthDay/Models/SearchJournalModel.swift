@@ -151,11 +151,10 @@ class SearchJournalModel {
             }
 
             // Create Growth Coin Transaction
-            let coinTransaction = await GrowthCoinTransactionModel.createGrowthCoinTransaction(
+            let coinTransaction = await GrowthCoinModel.createTransaction(
                 coinsAdded: 1,
                 source: .journal,
-                sourceEvent: .journalCreated,
-                        coinTransactionValidator: coinTransactionValidator
+                sourceEvent: .journalCreated
             )
 
             if let coinTransaction {
@@ -164,12 +163,6 @@ class SearchJournalModel {
                 }
             }
         }
-    }
-
-    private var coinTransactionValidator: coinTransactionValidator = { _, mostRecentTransactionBySourceEvent in
-        guard let mostRecentTransactionBySourceEvent else { return true }
-        let mostRecentTransactionCreatedAt = mostRecentTransactionBySourceEvent.createdAt.iso8601Date
-        return !Calendar.current.isDateInToday(mostRecentTransactionCreatedAt)
     }
 }
 

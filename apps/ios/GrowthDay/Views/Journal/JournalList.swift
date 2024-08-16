@@ -3,6 +3,7 @@ import PopupView
 
 struct JournalList: View {
     @Environment(SearchJournalModel.self) var viewModel
+    @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -34,15 +35,10 @@ struct JournalList: View {
         .refreshable {
             viewModel.search()
         }
-        .popup(isPresented:  Binding(
-            get: { viewModel.growthCoin != nil },
-            set: { _ in viewModel.growthCoin = nil }
-        )) {
-            GrowthCoinSnackbar(title: "Journal Submitted", coinCount: viewModel.growthCoin?.coinsAdded ?? 1)
-        } customize: {
-            $0.autohideIn(5)
-                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
-                .position(.top)
+        .onChange(of: viewModel.growthCoin?.coinsAdded) {
+            growthCoinSnackBar.title = "Journal Submitted"
+            growthCoinSnackBar.transaction = viewModel.growthCoin
+
         }
         .listStyle(PlainListStyle())
         .padding(.top)

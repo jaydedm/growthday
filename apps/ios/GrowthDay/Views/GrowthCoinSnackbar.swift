@@ -1,21 +1,23 @@
 import SwiftUI
 
-struct GrowthCoinSnackbar: View {
-    let title: String
-    let coinCount: Int
-
+struct GrowthCoinSnackbarView: View {
+    let title: String?
+    let coinCount: Int?
+    
     var body: some View {
         HStack(spacing: 8) {
-            Text(title)
-                .font(.system(size: 16, weight: .medium))
-                .foregroundColor(.white)
-                .padding(.trailing, 4)
-            if coinCount > 0{
-                Image("growthcoin")
-                    .resizable()
-                    .frame(width: 20, height: 20)
+            if let title {
+                Text(title)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundColor(.white)
+                    .padding(.trailing, 4)
             }
-            if coinCount > 0{
+            
+            Image("growthcoin")
+                .resizable()
+                .frame(width: 20, height: 20)
+            
+            if let coinCount {
                 Text("+\(coinCount)")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.white)
@@ -31,9 +33,9 @@ struct GrowthCoinSnackbar: View {
 
 }
 
-struct GrowthCoinSnackbar_Previews: PreviewProvider {
+struct GrowthCoinSnackbarView_Previews: PreviewProvider {
     static var previews: some View {
-        GrowthCoinSnackbar(title: "Journal Submitted", coinCount: 1)
+        GrowthCoinSnackbarView(title: "Journal Submitted", coinCount: 1)
             .previewLayout(.sizeThatFits)
             .padding()
     }

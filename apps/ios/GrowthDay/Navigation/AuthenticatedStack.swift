@@ -1,9 +1,11 @@
 import Foundation
 import SwiftUI
+import PopupView
 
 struct AuthenticatedStack: View {
     @State var selectedTab = 0
     @State var player = MediaPlayerModel()
+    @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
 
@@ -56,6 +58,20 @@ struct AuthenticatedStack: View {
             }
         }
         .environment(player)
+        .environment(growthCoinSnackbar)
+        .popup(isPresented:  Binding(
+            get: { growthCoinSnackbar.transaction != nil },
+            set: { _ in
+                growthCoinSnackbar.title = nil
+                growthCoinSnackbar.transaction = nil
+            }
+        )) {
+            GrowthCoinSnackbarView(title: growthCoinSnackbar.title, coinCount: growthCoinSnackbar.transaction?.coinsAdded)
+        } customize: {
+            $0.autohideIn(5)
+                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
+                .position(.top)
+        }
     }
 }
 

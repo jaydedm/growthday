@@ -1,15 +1,13 @@
 import Foundation
 import Amplify
 
-typealias coinTransactionValidator = (_ mostRecentTransaction: GrowthCoinTransaction?, _ mostRecentTransactionBySourceEvent: GrowthCoinTransaction?) -> Bool
-
-struct GrowthCoinTransactionModel {
+struct GrowthCoinModel {
     
-    static func createGrowthCoinTransaction(
+    static func createTransaction(
         coinsAdded: Int,
         source: GrowthCoinTransactionSource,
         sourceEvent: GrowthCoinTransactionSourceEvent,
-        coinTransactionValidator: coinTransactionValidator? = nil
+        validator: GrowthCoinTransactionValidator? = .oncePerDay
     ) async -> GrowthCoinTransaction? {
         
         let createdAt = ISO8601DateFormatter().string(from: Date().startOfDayUTC())
@@ -33,7 +31,7 @@ struct GrowthCoinTransactionModel {
         let mostRecentTransactionBySourceEvent = mostRecentTransactionBySourceEventResponse?.items.first
         
         // Determine if coins should not be added
-        let shouldProcessTransaction = coinTransactionValidator?(mostRecentTransaction, mostRecentTransactionBySourceEvent) ?? false
+        let shouldProcessTransaction = validator?.validate(mostRecentTransaction, mostRecentTransactionBySourceEvent) ?? false
         
         if shouldProcessTransaction {
             // Calculate balances
@@ -56,6 +54,23 @@ struct GrowthCoinTransactionModel {
             )
         }
         return nil
+    }
+}
+
+enum GrowthCoinTransactionValidator {
+    case oncePerDay
+    
+    func validate(_ mostRecentTransaction: GrowthCoinTransaction?, _ mostRecentTransactionBySourceEvent: GrowthCoinTransaction?) -> Bool {
+        switch self {
+        case .oncePerDay:
+            return validateOncePerDay(mostRecentTransaction, mostRecentTransactionBySourceEvent)
+        }
+    }
+    
+    private func validateOncePerDay(_ mostRecentTransaction: GrowthCoinTransaction?, _ mostRecentTransactionBySourceEvent: GrowthCoinTransaction?) -> Bool {
+        guard let mostRecentTransactionBySourceEvent else { return true }
+        let mostRecentTransactionCreatedAt = mostRecentTransactionBySourceEvent.createdAt.iso8601Date
+        return !Calendar.current.isDateInToday(mostRecentTransactionCreatedAt)
     }
 }
 

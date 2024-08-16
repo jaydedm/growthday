@@ -34,6 +34,9 @@ struct LifeScoresScreen: View {
                 dismiss: dismiss
             )
         }
+        .listStyle(PlainListStyle())
+        .padding(.top)
+        .background(.neutral100)
     }
 }
 

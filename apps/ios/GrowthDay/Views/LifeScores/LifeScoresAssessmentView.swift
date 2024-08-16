@@ -9,6 +9,7 @@ struct LifeScoresAssessmentView: View {
     @State var currentScores: [AssessmentPrompt: Int] = [:]
     @State var assessmentPrompts: [AssessmentPrompt] = []
     @Environment(\.dismiss) private var dismiss
+    @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
     
     
     var body: some View {
@@ -75,7 +76,15 @@ struct LifeScoresAssessmentView: View {
         if isAssessmentComplete {
             Task {
                 await assessmentViewModel.createLifeScore(from: currentScores)
+                
                 dismiss()
+                
+                if let coinTransaction = await assessmentViewModel.createGrowthCoins(
+                    sourceEvent: isAssessmentDaily ? .dailyLifescoreAssessmentCompleted : .wholeLifeLifescoreAssessmentCompleted
+                ) {
+                    growthCoinSnackBar.title = "Life Score Submitted"
+                    growthCoinSnackBar.transaction = coinTransaction
+                }
                 return
             }
             

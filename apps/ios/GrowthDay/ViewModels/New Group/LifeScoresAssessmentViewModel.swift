@@ -43,6 +43,20 @@ class LifeScoresAssessmentViewModel {
         }
     }
     
+    func createGrowthCoins(sourceEvent: GrowthCoinTransactionSourceEvent) async -> GrowthCoinTransaction? {
+        let coinTransaction = await GrowthCoinModel.createTransaction(
+            coinsAdded: 1,
+            source: .lifescore,
+            sourceEvent: sourceEvent
+        )
+
+        if let coinTransaction {
+            return coinTransaction
+        }
+        
+        return nil
+    }
+    
     private func getAverageScorePercentage(scores: [AssessmentPrompt: Int], maxScore: Int) -> Int {
         let sum = scores.values.reduce(0) { $0 + $1 }
         let average = Double(sum) / Double(maxScore) * 100
