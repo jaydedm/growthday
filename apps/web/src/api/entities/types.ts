@@ -13,6 +13,7 @@ export const parentEntitySelectionSet = [
   'order',
   'rootSlugId',
   'startTime',
+  'validUntil',
   'images.*',
   'shareContent.*',
 

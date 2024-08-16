@@ -52,7 +52,6 @@
     },
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
-    "locked": "Déverrouille dans {0}",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
     "tabAllChallenges": "Tous les défis",
@@ -62,7 +61,8 @@
       "number-label": "Tâche {taskNumber}"
     },
     "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
-    "title": "Stimulez votre croissance grâce à nos défis!"
+    "title": "Stimulez votre croissance grâce à nos défis!",
+    "locked": "Déverrouille <0/>"
   },
   "checklist-calendar": {
     "aria": {

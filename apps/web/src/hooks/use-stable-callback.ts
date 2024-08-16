@@ -13,5 +13,13 @@ export default function useStableCallback<
 >(callback: ((...args: ArgsTypes) => ReturnValue) | null | undefined) {
   const ref = useRef(callback);
   ref.current = callback;
-  return useCallback((...args: ArgsTypes) => ref.current?.(...args), [ref]);
+  return useCallback(
+    (...args: ArgsTypes) =>
+      ref.current?.(...args) as typeof callback extends null
+        ? null
+        : typeof callback extends undefined
+          ? undefined
+          : ReturnValue,
+    [ref]
+  );
 }

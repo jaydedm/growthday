@@ -35,7 +35,6 @@ export function ChallengeDayTabs({
         variant="scrollable"
         allowScrollButtonsMobile
         value={tab}
-        centered
         onChange={handleChange}
         sx={{
           [`.${tabsClasses.indicator}`]: {

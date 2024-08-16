@@ -48,10 +48,7 @@ export function ChallengeDays({
   ) as Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
 
   const activeDay = days.at(activeTab) ?? null;
-  const activeDayProgress =
-    (activeDay?.slugId ? progressMap[activeDay?.slugId] : null) ?? null;
-
-  const isJoined = !!progress?.startTime;
+  ``;
 
   return (
     <>
@@ -65,10 +62,9 @@ export function ChallengeDays({
         <ChallengeDay
           challenge={entity}
           dayIndex={activeTab}
-          isJoined={isJoined}
           handleJoin={handleJoin}
           day={activeDay}
-          progress={activeDayProgress}
+          challengeProgress={progress}
         />
       )}
     </>

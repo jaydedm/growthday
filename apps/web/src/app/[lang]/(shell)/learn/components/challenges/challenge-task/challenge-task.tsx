@@ -16,16 +16,15 @@ export type ChallengeTaskProps = {
   task: EntityItem;
   taskIndex: number;
   dayIndex: number;
-  isJoined: boolean;
-} & Pick<ChallengeDayProps, 'handleJoin' | 'challenge'>;
+} & Pick<ChallengeDayProps, 'handleJoin' | 'challenge' | 'challengeProgress'>;
 
 export function ChallengeTask({
   task,
   taskIndex,
   dayIndex,
   handleJoin,
-  isJoined,
-  challenge
+  challenge,
+  challengeProgress
 }: ChallengeTaskProps) {
   const image = useMemo(() => {
     const image = findEntityImages(
@@ -43,9 +42,10 @@ export function ChallengeTask({
     <Card sx={{ mb: 3, position: 'relative' }}>
       <RestrictChallengeTask
         challenge={challenge}
-        isJoined={isJoined}
         onJoin={handleJoin}
-        allowAccessWhenLive={dayIndex == 0 && taskIndex == 0}
+        dayIndex={dayIndex}
+        taskIndex={taskIndex}
+        challengeProgress={challengeProgress}
       />
       <CardContent>
         <Typography
@@ -59,7 +59,11 @@ export function ChallengeTask({
         <Typography variant="h6" gutterBottom>
           {task.title}
         </Typography>
-        {task.description && <RenderHTML>{task.description}</RenderHTML>}
+        {task.description && (
+          <Box mb={2}>
+            <RenderHTML>{task.description}</RenderHTML>
+          </Box>
+        )}
         {image && <Image fill src={image} alt={task.title} />}
         <EntityPlayback entity={task as EntityItem} />
         <Box mt={2}>

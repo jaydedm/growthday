@@ -52,7 +52,7 @@
     },
     "joinChallenge": "Join Challenge",
     "joinedCount": "{0} joined",
-    "locked": "Unlocks in {0}",
+    "locked": "Unlocks in <0/>",
     "progressAriaLabel": "{completedTasksCount} out of {totalTasksCount} tasks completed",
     "subtitle": "Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!",
     "tabAllChallenges": "All Challenges",
