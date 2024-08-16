@@ -1,4 +1,4 @@
-package com.growthday.views
+package com.growthday.views.lifescores
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -63,7 +63,6 @@ internal fun LifescoreChart(
     modifierCallback: (lifescoreData: List<LifescoreDataPoint>) -> Modifier = { Modifier },
     verticalAxisStep: Double = 50.0
 ) {
-
     val modelProducer = remember { CartesianChartModelProducer() }
     val lifescoreData = getLifescoreData()
     val (x, y, xToYs, xToDates) = getChartXYData(lifescoreData)
@@ -90,6 +89,7 @@ internal fun LifescoreChart(
                     .size(48.dp)
             )
         }
+
         CartesianChartHost(
             chart = rememberCartesianChart(
                 rememberLineCartesianLayer(

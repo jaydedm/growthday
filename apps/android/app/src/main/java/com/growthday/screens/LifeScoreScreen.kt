@@ -45,7 +45,8 @@ import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
-import com.growthday.views.LifescoreChart
+import com.growthday.views.lifescores.FirstLifescoreTipSheet
+import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
@@ -59,6 +60,13 @@ fun LifeScoreScreen() {
     val viewModel = LocalLifescoreViewModel.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
+    val dailyLifescores by viewModel.dailyLifescores.collectAsState()
+    val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
+    val lifescores = if (lifescoreType == LifescoreType.DAILY) {
+        dailyLifescores
+    } else {
+        wholeLifeLifescores
+    }
 
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
@@ -107,6 +115,10 @@ fun LifeScoreScreen() {
                     .verticalScroll(rememberScrollState())
             ) {
                 Column {
+                    if (lifescores.isEmpty() && !lifescoreLoading) {
+                        FirstLifescoreTipSheet()
+                    }
+
                     LifescoreCard()
                     LifescoreChart(
                         lifescoreLoading = lifescoreLoading,

@@ -156,4 +156,17 @@
   <string name="remove_recurrence">Remover recorrência</string>
   <string name="remove_weekly">Remover Semanalmente</string>
   <string name="remove_daily">Remover Diariamente</string>
+    <string name="lifescore_first_daily_assessment_title">Vamos fazer sua primeira avaliação diária de hábitos</string>
+  <string name="lifescore_first_whole_life_assessment_title">Vamos fazer sua primeira avaliação de vida inteira</string>
+  <string name="lifescore_first_lifescore_assessment_description">O objetivo não é ser perfeito; é tornar-se mais autoconsciente a cada dia sobre os hábitos que mais importam para ajudar você a alcançar o sucesso a longo prazo.</string>
+  <string name="lifescore_first_lifescore_cta">Leia mais...</string>
+  <string name="lifescore_first_daily_lifescore_info_icon">Informações sobre o Daily Life Score</string>
+  <string name="lifescore_first_daily_lifescore_info">Sobre a avaliação diária de hábitos</string>
+  <string name="lifescore_first_whole_life_lifescore_info_icon">Informações sobre o Whole Life Life Score</string>
+  <string name="lifescore_first_whole_life_lifescore_info">Sobre a avaliação de toda a vida</string>
+  <string name="lifescore_sheet_selection_close_icon">Retornar à seleção do conteúdo da pasta</string>
+  <string name="lifescore_first_daily_lifescore_tip">Dê a si mesmo uma pontuação de 1 a 5 nas seguintes afirmações relacionadas aos hábitos do livro Hábitos de Alto Desempenho. Um “1” é baixo e um “5” é alto. O objetivo não é ser perfeito, é tornar-se mais autoconsciente a cada dia sobre os hábitos que mais importam para ajudar você a alcançar o sucesso a longo prazo.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_1">O objetivo dessa avaliação é ajudá-lo a identificar áreas de melhoria nas principais áreas de sua vida.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_2">"Como em qualquer autoavaliação, o objetivo não é um retrato completo de todas as nuances da sua vida, mas sim uma boa oportunidade para uma autorreflexão geral. Portanto, não se preocupe com o texto exato dessas descrições. Em vez disso, dê uma impressão geral de como você se classifica em cada categoria com base nos últimos 30 dias de sua vida. Depois de terminar, reserve um tempo para registrar sua avaliação e cada área de sua vida. "</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_3">Se você não gosta de suas pontuações, é apenas uma indicação para se concentrar um pouco mais nessa área neste mês. As melhorias levam tempo. Estabeleça algumas metas, inicie novos hábitos e seja paciente e persistente em sua jornada para o próximo nível de desempenho. Você é mais forte do que pensa, e o futuro reserva coisas boas para você.</string>
 </resources>

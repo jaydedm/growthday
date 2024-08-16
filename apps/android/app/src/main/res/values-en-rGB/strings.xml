@@ -157,4 +157,17 @@
   <string name="remove_recurrence">Remove recurrence</string>
   <string name="remove_weekly">Remove Weekly</string>
   <string name="remove_daily">Remove Daily</string>
+    <string name="lifescore_first_daily_assessment_title">Let\'s do your first Daily Habits Assessment</string>
+  <string name="lifescore_first_whole_life_assessment_title">Let\'s do your first Whole Life Assessment</string>
+  <string name="lifescore_first_lifescore_assessment_description">The goal isn’t to be perfect; it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
+  <string name="lifescore_first_lifescore_cta">Read more...</string>
+  <string name="lifescore_first_daily_lifescore_info_icon">Daily Life Score Info</string>
+  <string name="lifescore_first_daily_lifescore_info">About Daily Habit Assessment</string>
+  <string name="lifescore_first_whole_life_lifescore_info_icon">Whole Life Life Score Info</string>
+  <string name="lifescore_first_whole_life_lifescore_info">About Whole Life Assessment</string>
+  <string name="lifescore_sheet_selection_close_icon">Return to sheet content selection</string>
+  <string name="lifescore_first_daily_lifescore_tip">Give yourself a score of 1 to 5 on the following statements related to the habits in the . book High Performance Habits. A “1” is low, and a “5” is high. The goal isn’t to be perfect it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_1">The goal of this assessment is to help you identify areas for improvement in the major areas of your life.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_2">"As with any self-assessment, the goal isn’t a complete snapshot of every nuance of your life, but rather a good opportunity for overall self-reflection. So, don’t stress about the exact wording od these descriptions. Instead, just give your overall impression of how you rate in each category based on the past 30 days of your life. After you finish, take time to journal about your rating and each area of your life. "</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_3">If you don’t like your scores, it’s just an indication to focus on that area a little more this month. Improvements take time. Set some goals, start some new habits, and be patient and persistent in your journey to the next level of performance.  You’re stronger than you think, and the future holds good things for you.</string>
 </resources>

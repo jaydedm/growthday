@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,7 +54,7 @@ import com.growthday.styles.Success
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.ExpandableCard
-import com.growthday.views.LifescoreChart
+import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.journal.CreateJournal
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
