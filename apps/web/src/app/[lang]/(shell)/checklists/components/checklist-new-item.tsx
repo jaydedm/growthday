@@ -93,7 +93,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
     sx: { paddingTop: title.length > 0 ? '5px' : '9px' }
   } as const;
 
-  // Add a save button as the end adornment if the title length is greater than 1
+  // Add a save button as the end adornment if the title length is greater than 0
   if (title.length > 0) {
     inputProps.endAdornment = (
       <Button
@@ -131,6 +131,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         disabled
       />
       <TextField
+        id={`new-checklist-item-input-${order}`}
         placeholder={`Task Item #${order}`}
         value={title}
         autoComplete="off"

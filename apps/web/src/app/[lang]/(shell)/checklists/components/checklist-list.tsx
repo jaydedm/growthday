@@ -29,7 +29,7 @@ export function ChecklistList() {
     data: checklistData,
     isLoading: checklistLoading
   } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
-  
+
   const {
     data: checklistItemsData,
     isLoading: checklistItemsLoading
@@ -75,7 +75,7 @@ export function ChecklistList() {
       const isSoftDeleted = listItem && listItem.deleted === true;
       const isAfterEndDate = !listItem && checklistItem.endDate ?
         dayjs(checklistItem.date).isBefore(dayjs(checklistItem.endDate)) : false;
-      
+
       return !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate ? (
         <ChecklistRecurringItem
           key={checklistItem.id}
@@ -108,6 +108,20 @@ export function ChecklistList() {
   const newItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
     <ChecklistNewItem key={`checklist-new-item-${i}`} order={i + 1} />
   ));
+
+  const handleAddNew = () => {
+    analytics.track('Click', {
+      element_id: 'checklist-add-new-button',
+      type: 'BUTTON'
+    });
+    setNewChecklistItemCount((prev) => prev + 1);
+    setTimeout(() => {
+      const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
+      if (inputElement) {
+        inputElement.focus();
+      }
+    }, 200);
+  }
 
   useEffect(() => {
     if (!isLoading) {
@@ -142,13 +156,7 @@ export function ChecklistList() {
             id="checklist-add-new-button"
             variant="text"
             startIcon={<AddIcon />}
-            onClick={() => {
-              analytics.track('Click', {
-                element_id: 'checklist-add-new-button',
-                type: 'BUTTON'
-              });
-              setNewChecklistItemCount((prev) => prev + 1);
-            }}
+            onClick={handleAddNew}
             sx={{ mt: 1 }}
           >
             <Trans id="checklist.add">Add New</Trans>
