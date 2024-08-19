@@ -52,6 +52,7 @@
     },
     "joinChallenge": "Únete al desafío",
     "joinedCount": "{0} se unió",
+    "locked": "Se desbloquea en <0/>",
     "progressAriaLabel": "{completedTasksCount} de las {totalTasksCount} tareas completadas",
     "subtitle": "Los desafíos son una excelente manera de desarrollar hábitos saludables. ¡Participa en la comunidad y gana recompensas si te mantienes en el buen camino!",
     "tabAllChallenges": "Todos los desafíos",
@@ -61,8 +62,7 @@
       "number-label": "Tarea {taskNumber}"
     },
     "tasksCount": "Tareas de {completedTasksCount}/{totalTasksCount}",
-    "title": "¡Impulse su crecimiento con nuestros desafíos!",
-    "locked": "Se desbloquea en <0/>"
+    "title": "¡Impulse su crecimiento con nuestros desafíos!"
   },
   "checklist-calendar": {
     "aria": {
@@ -87,11 +87,8 @@
       "update": "Error al actualizar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!"
     },
     "placeholder": "Elemento de la lista de verificación",
-    "recurrence": {
-      "daily": "Repite todos los días",
-      "none": "No se repite",
-      "weekly": "Repite semanalmente"
-    }
+    "recurrence": "Recurrencia",
+    "recurrence-label": "Recurrencia"
   },
   "checklist-new-item": {
     "save": "Guardar"

@@ -87,6 +87,7 @@
       "update": "Error updating Checklist Item. Please try again later!"
     },
     "placeholder": "Checklist item",
+    "recurrence-label": "Recurrence",
     "recurrence": {
       "daily": "Repeat Daily",
       "none": "Does not repeat",

@@ -2,7 +2,6 @@
 
 import { ChangeEvent, MouseEvent, useState } from 'react';
 import { v4 } from 'uuid';
-import { useDebounceCallback } from 'usehooks-ts';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -12,6 +11,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/DeleteOutline';
 import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
 import {
@@ -247,19 +247,28 @@ export function ChecklistRecurringItem({
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <IconButton
-                  id="checklist-item-delete-menu-button"
-                  sx={{ height: 25, width: 25 }}
-                  onClick={(event: MouseEvent<HTMLElement>) => {
-                    analytics.track('Click', {
-                      element_id: 'checklist-item-delete-menu-button',
-                      type: 'BUTTON'
-                    });
-                    setDeleteAnchorEl(event.currentTarget);
-                  }}
+                <Tooltip
+                  title={
+                    i18n.t({
+                      id: 'checklist-item.delete',
+                      message: 'Delete'
+                    })
+                  }
                 >
-                  <DeleteIcon />
-                </IconButton>
+                  <IconButton
+                    id="checklist-item-delete-menu-button"
+                    sx={{ height: 25, width: 25 }}
+                    onClick={(event: MouseEvent<HTMLElement>) => {
+                      analytics.track('Click', {
+                        element_id: 'checklist-item-delete-menu-button',
+                        type: 'BUTTON'
+                      });
+                      setDeleteAnchorEl(event.currentTarget);
+                    }}
+                  >
+                    <DeleteIcon />
+                  </IconButton>
+                </Tooltip>
               </Box>
             )
           }}

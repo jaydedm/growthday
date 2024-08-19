@@ -52,6 +52,7 @@
     },
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
+    "locked": "Déverrouille <0/>",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
     "tabAllChallenges": "Tous les défis",
@@ -61,8 +62,7 @@
       "number-label": "Tâche {taskNumber}"
     },
     "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
-    "title": "Stimulez votre croissance grâce à nos défis!",
-    "locked": "Déverrouille <0/>"
+    "title": "Stimulez votre croissance grâce à nos défis!"
   },
   "checklist-calendar": {
     "aria": {
@@ -87,11 +87,8 @@
       "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard!"
     },
     "placeholder": "Élément de la liste",
-    "recurrence": {
-      "daily": "Répétez tous les jours",
-      "none": "Ne se répète pas",
-      "weekly": "Répéter chaque semaine"
-    }
+    "recurrence": "Récurrence",
+    "recurrence-label": "Récurrence"
   },
   "checklist-new-item": {
     "save": "Enregistrer"

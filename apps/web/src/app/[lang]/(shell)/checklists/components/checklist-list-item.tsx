@@ -12,6 +12,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import LoopIcon from '@mui/icons-material/Loop';
 import DeleteIcon from '@mui/icons-material/DeleteOutline';
 import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
@@ -167,37 +168,55 @@ export function ChecklistListItem({
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <IconButton
-                  id="checklist-item-recurrence-menu-button"
-                  sx={{ height: 25, width: 25 }}
-                  onClick={(event: MouseEvent<HTMLElement>) => {
-                    analytics.track('Click', {
-                      element_id: 'checklist-item-recurrence-menu-button',
-                      type: 'BUTTON'
-                    });
-                    setRecurrenceAnchorEl(event.currentTarget);
-                  }}
+                <Tooltip
+                  title={
+                    i18n.t({
+                      id: 'checklist-item.recurrence-label',
+                      message: 'Recurrence'
+                    })
+                  }
                 >
-                  <LoopIcon
-                    sx={{
-                      color: (theme) =>
-                        hasRecurrence ? theme.palette.secondary.main : 'inherit'
+                  <IconButton
+                    id="checklist-item-recurrence-menu-button"
+                    sx={{ height: 25, width: 25 }}
+                    onClick={(event: MouseEvent<HTMLElement>) => {
+                      analytics.track('Click', {
+                        element_id: 'checklist-item-recurrence-menu-button',
+                        type: 'BUTTON'
+                      });
+                      setRecurrenceAnchorEl(event.currentTarget);
                     }}
-                  />
-                </IconButton>
-                <IconButton
-                  id="checklist-item-delete-menu-button"
-                  sx={{ height: 25, width: 25 }}
-                  onClick={(event: MouseEvent<HTMLElement>) => {
-                    analytics.track('Click', {
-                      element_id: 'checklist-item-delete-menu-button',
-                      type: 'BUTTON'
-                    });
-                    setDeleteAnchorEl(event.currentTarget);
-                  }}
+                  >
+                    <LoopIcon
+                      sx={{
+                        color: (theme) =>
+                          hasRecurrence ? theme.palette.secondary.main : 'inherit'
+                      }}
+                    />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip
+                  title={
+                    i18n.t({
+                      id: 'checklist-item.delete',
+                      message: 'Delete'
+                    })
+                  }
                 >
-                  <DeleteIcon />
-                </IconButton>
+                  <IconButton
+                    id="checklist-item-delete-menu-button"
+                    sx={{ height: 25, width: 25 }}
+                    onClick={(event: MouseEvent<HTMLElement>) => {
+                      analytics.track('Click', {
+                        element_id: 'checklist-item-delete-menu-button',
+                        type: 'BUTTON'
+                      });
+                      setDeleteAnchorEl(event.currentTarget);
+                    }}
+                  >
+                    <DeleteIcon />
+                  </IconButton>
+                </Tooltip>
               </Box>
             )
           }}
