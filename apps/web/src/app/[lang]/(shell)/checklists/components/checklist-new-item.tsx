@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, ChangeEvent } from 'react';
+import { useState, ChangeEvent, KeyboardEvent } from 'react';
 import { Trans } from '@lingui/macro';
 import { v4 } from 'uuid';
 import Button from '@mui/material/Button';
@@ -108,6 +108,13 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
     );
   }
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' && title.trim()) {
+      event.preventDefault();
+      handleCreate();
+    }
+  };
+
   return (
     <Stack>
       <Checkbox
@@ -127,8 +134,8 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         placeholder={`Task Item #${order}`}
         value={title}
         autoComplete="off"
-        multiline
         fullWidth
+        onKeyDown={handleKeyDown}
         onChange={(event: ChangeEvent<HTMLInputElement>) => {
           setTitle(event.target.value);
         }}
