@@ -16,6 +16,7 @@ import {
   dynamoStreamEntityPutItem
 } from './functions/dynamodb/entity-put-item/resource';
 import { SsmParameterResolver } from './utils/parameter-store';
+import { EventResources } from './events/resource';
 import {
   configureDynamoStreamUserLifescoreSync,
   dynamoStreamUserLifescoreSync
@@ -44,6 +45,12 @@ addPersonalizePolicy(backend);
 
 // Configure dataset lambda
 configureCopyDatasetsFromBucket(backend);
+
+// Event bus and interactions SQS
+new EventResources(
+  backend.createStack('EventResourcesStack'),
+  'EventResources'
+);
 
 // Personalize API
 const personalizeApi = new PersonalizeApi(

@@ -11,6 +11,11 @@ export function getResourceName(resource: string, length = 64) {
   return [resource, context.name].join('-').slice(0, length);
 }
 
+export function getResourceNameWithContextPrefix(resource: string) {
+  const context = getCdkContext();
+  return `${context.name}${resource}`;
+}
+
 /**
  * Gets the lowercase form of resource name:
  * {resource-name}-{amplify-backend-name}

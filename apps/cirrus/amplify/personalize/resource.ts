@@ -4,6 +4,8 @@ import * as cdk from 'aws-cdk-lib';
 import * as constructs from 'constructs';
 import { CfnDatasetGroup, CfnDataset } from 'aws-cdk-lib/aws-personalize';
 import { getLowercaseResourceName, getResourceName } from '../utils/resource';
+import { EventTracker } from './types';
+import { createEventTracker } from './event-tracker';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -18,6 +20,8 @@ export class PersonalizeApi extends constructs.Construct {
   readonly datasetItems: CfnDataset;
   readonly datasetItemInteractions: CfnDataset;
   readonly datasetUserLifescores: CfnDataset | null;
+
+  readonly eventTracker: EventTracker;
 
   constructor(
     scope: constructs.Construct,
@@ -37,6 +41,13 @@ export class PersonalizeApi extends constructs.Construct {
     this.datasetItemInteractions = this.createEntityInteractionsDataSet();
     this.datasetItems = this.createEntityItemsDataSet();
     this.datasetUserLifescores = this.createUserLifescoresDataSet();
+
+    // Initialize event tracker
+    this.eventTracker = createEventTracker(
+      this.stack,
+      getResourceName('EntityEventTracker'),
+      this.datasetGroup
+    );
   }
 
   // Initialize dataset group
