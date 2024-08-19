@@ -1,4 +1,10 @@
-import { CustomResource, Duration, Stack } from 'aws-cdk-lib';
+import {
+  CustomResource,
+  Duration,
+  Stack,
+  NestedStack,
+  NestedStackProps
+} from 'aws-cdk-lib';
 import * as opensearchserverless from 'aws-cdk-lib/aws-opensearchserverless';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { searchableTables } from './data/schema/searchableTableMappings';
@@ -17,15 +23,21 @@ import {
   Provider
 } from 'aws-cdk-lib/custom-resources';
 
-export function createOpenSearchResources(backend: Backend) {
-  // Get the data stack
-  const dataStack = Stack.of(backend.data);
+class OpenSearchTableStack extends NestedStack {
+  constructor(
+    scope: Stack,
+    id: string,
+    props: NestedStackProps,
+    backend: Backend,
+    tableName: string
+  ) {
+    super(scope, id, props);
 
-  searchableTables.forEach((tableName) => {
+    const dataStack = Stack.of(this);
+
     const tableWrapper =
       backend.data.resources.cfnResources.amplifyDynamoDbTables[tableName];
 
-    // Check if the table resource is defined
     if (!tableWrapper) {
       console.log(
         'amplifyDynamoDbTables:',
@@ -35,13 +47,11 @@ export function createOpenSearchResources(backend: Backend) {
       return;
     }
 
-    // Get the DynamoDB table ARN and name
     const table = backend.data.resources.tables[tableName];
 
-    // Create an OpenSearch Serverless collection
     const collectionName = getSearchResourceName(tableName, 'collection');
     const openSearchCollection = new opensearchserverless.CfnCollection(
-      dataStack,
+      this,
       `${tableName}OpenSearchCollection`,
       {
         name: collectionName,
@@ -50,11 +60,10 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    // Get the region
     const region = dataStack.region;
 
     const ddbStreamingFunction = new PythonFunction(
-      dataStack,
+      this,
       `${tableName}DDBStreamingFunction`,
       {
         entry: 'amplify/functions/ddb_python_streaming_function/',
@@ -64,7 +73,7 @@ export function createOpenSearchResources(backend: Backend) {
         environment: {
           OPENSEARCH_ENDPOINT: openSearchCollection.attrCollectionEndpoint,
           OPENSEARCH_REGION: region,
-          DEBUG: '0', // Set as per your need
+          DEBUG: '0',
           OPENSEARCH_USE_EXTERNAL_VERSIONING: 'true'
         },
         memorySize: 512,
@@ -91,7 +100,6 @@ export function createOpenSearchResources(backend: Backend) {
       })
     );
 
-    // Add Opensearch as a source for AppSync
     const httpDataSource = backend.data.addHttpDataSource(
       `${tableName}HttpDataSource`,
       openSearchCollection.attrCollectionEndpoint,
@@ -114,7 +122,7 @@ export function createOpenSearchResources(backend: Backend) {
     );
 
     const updateIndexFunction = new nodeJsLambda.NodejsFunction(
-      dataStack,
+      this,
       `${tableName}UpdateIndexFunction`,
       {
         entry: url.fileURLToPath(
@@ -130,7 +138,6 @@ export function createOpenSearchResources(backend: Backend) {
           STREAMING_LAMBDA_ARN: ddbStreamingFunction.functionArn
         },
         runtime: lambda.Runtime.NODEJS_20_X,
-        // Keeping this high for tables having thousands of records
         timeout: Duration.minutes(5)
       }
     );
@@ -159,9 +166,8 @@ export function createOpenSearchResources(backend: Backend) {
       })
     );
 
-    // Create a data access policy for the OpenSearch Serverless collection
     const dataAccessPolicy = new opensearchserverless.CfnAccessPolicy(
-      dataStack,
+      this,
       `${tableName}DataAccessPolicy`,
       {
         name: getSearchResourceName(tableName, 'access-policy'),
@@ -203,9 +209,8 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    // Create an encryption policy for the OpenSearch Serverless collection
     const encryptionPolicy = new opensearchserverless.CfnSecurityPolicy(
-      dataStack,
+      this,
       `${tableName}EncryptionPolicy`,
       {
         name: getSearchResourceName(tableName, 'encryption-policy'),
@@ -222,9 +227,8 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    // Create a network policy for the OpenSearch Serverless collection
     const networkPolicy = new opensearchserverless.CfnSecurityPolicy(
-      dataStack,
+      this,
       `${tableName}NetworkPolicy`,
       {
         name: getSearchResourceName(tableName, 'network-policy'),
@@ -247,7 +251,6 @@ export function createOpenSearchResources(backend: Backend) {
       }
     );
 
-    // Make sure the collection depends on the encryption policy and network policy
     openSearchCollection.node.addDependency(encryptionPolicy);
     openSearchCollection.node.addDependency(networkPolicy);
     openSearchCollection.node.addDependency(dataAccessPolicy);
@@ -264,7 +267,7 @@ export function createOpenSearchResources(backend: Backend) {
     };
 
     const customResource = new AwsCustomResource(
-      dataStack,
+      this,
       `${tableName}AWSCustomResourceStream`,
       {
         policy: AwsCustomResourcePolicy.fromStatements([
@@ -294,16 +297,30 @@ export function createOpenSearchResources(backend: Backend) {
     );
 
     const version = updateIndexFunction.currentVersion.version;
-    const provider = new Provider(dataStack, `${tableName}ProviderLambda`, {
+    const provider = new Provider(this, `${tableName}ProviderLambda`, {
       onEventHandler: updateIndexFunction
     });
     provider.node.addDependency(openSearchCollection);
 
-    new CustomResource(dataStack, `${tableName}CustomResourceServiceToken`, {
+    new CustomResource(this, `${tableName}CustomResourceServiceToken`, {
       serviceToken: provider.serviceToken,
       properties: {
         Version: version
       }
     });
+  }
+}
+
+export function createOpenSearchResources(backend: Backend) {
+  const dataStack = Stack.of(backend.data);
+
+  searchableTables.forEach((tableName) => {
+    new OpenSearchTableStack(
+      dataStack,
+      `${tableName}OpenSearchTableStack`,
+      {},
+      backend,
+      tableName
+    );
   });
 }
