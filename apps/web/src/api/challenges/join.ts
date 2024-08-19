@@ -4,10 +4,12 @@ import { getChallengeProgressQueryKey } from '@/api/challenges/query-options';
 import { useGraphqlClient } from '@/utils/amplify-utils-client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from './types';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 export function useJoinChallengeMutation() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
   return useMutation({
     mutationFn: async (
@@ -23,6 +25,9 @@ export function useJoinChallengeMutation() {
     },
     onSuccess: (data, variables, context) => {
       queryClient.setQueryData(getChallengeProgressQueryKey(data.id), data);
+      updateSocialProof(variables.entityId, (old) => ({
+        joinCount: (old?.joinCount ?? 0) + 1
+      }));
     }
   });
 }
