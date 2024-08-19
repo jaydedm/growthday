@@ -56,7 +56,14 @@ module.exports = async () => {
       '^.+\\.(gql|graphql)$': '@graphql-tools/jest-transform',
       '^.+\\.(js|jsx|ts|tsx|mjs)$': [
         'babel-jest',
-        { presets: ['next/babel'], plugins: ['macros'] }
+        {
+          presets: ['next/babel'],
+          plugins: [
+            'macros',
+            '@babel/plugin-transform-private-methods',
+            '@babel/plugin-transform-class-static-block'
+          ]
+        }
       ]
     },
     transformIgnorePatterns: [

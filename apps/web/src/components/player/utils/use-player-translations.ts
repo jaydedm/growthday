@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react';
-import { DefaultLayoutTranslations } from '@vidstack/react';
+import { DefaultLayoutProps } from '@vidstack/react';
 import { useMemo } from 'react';
 
-export function usePlayerTranslations(): DefaultLayoutTranslations {
+export function usePlayerTranslations(): DefaultLayoutProps['translations'] {
   const lingui = useLingui();
   return useMemo(
-    (): DefaultLayoutTranslations => ({
+    (): DefaultLayoutProps['translations'] => ({
       AirPlay: lingui.i18n.t({ id: 'player.airPlay', message: 'AirPlay' }),
       Audio: lingui.i18n.t({ id: 'player.audio', message: 'Audio' }),
       Auto: lingui.i18n.t({ id: 'player.auto', message: 'Auto' }),
