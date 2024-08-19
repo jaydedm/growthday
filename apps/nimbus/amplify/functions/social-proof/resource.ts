@@ -3,7 +3,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as cdk from 'aws-cdk-lib';
-import { getResourceName } from '../../../utils/get-resource-name';
+import { getResourceName } from '../../utils/get-resource-name';
 import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
 
 /**

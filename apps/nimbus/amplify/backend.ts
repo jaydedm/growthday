@@ -15,7 +15,7 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { createPersonalizeDataSource } from './createPersonalizeDataSource';
-import { createDynamodbStreamingResources } from './functions/dynamodb/create-dynamodb-streaming-resources';
+import { createSocialProofStreamingResources } from './functions/social-proof/create-social-proof-streaming-resources';
 import { storage } from './storage/resource';
 import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
@@ -80,7 +80,7 @@ overrideSqsHandlerResource(
 // Create lambdas that rely on dynamodb as event source
 // Lambda needs the dynamodb resource to exist before creation
 // and hence is created later via CDK
-createDynamodbStreamingResources(backend);
+createSocialProofStreamingResources(backend);
 createOpenSearchResources(backend);
 createPersonalizeDataSource(backend);
 

@@ -1,14 +1,13 @@
-import { handler } from './handler';
+import { handler } from './comment-like-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
-
 import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
-} from '../graphql';
+} from './graphql';
 
 // Mocking the AppSync client to simulate GraphQL responses
-jest.mock('../../../utils/appsync-client', () => {
+jest.mock('../utils/appsync-client', () => {
   return {
     appsyncClient: {
       graphql: jest.fn()
@@ -28,7 +27,7 @@ jest.mock('@aws-lambda-powertools/logger', () => {
   };
 });
 
-describe('Social Proof View Sessions Count Handler', () => {
+describe('Social Proof Comments Like Count Handler', () => {
   // Define a mock for the graphql method of the appsyncClient
   let mockGraphql: jest.Mock<
     { data: Record<string, any> },
@@ -37,8 +36,8 @@ describe('Social Proof View Sessions Count Handler', () => {
 
   // Reset the mock before each test to ensure a clean state
   beforeEach(() => {
-    const mockAppSyncClient: typeof import('../../../utils/appsync-client') =
-      jest.requireMock('../../../utils/appsync-client');
+    const mockAppSyncClient: typeof import('../utils/appsync-client') =
+      jest.requireMock('../utils/appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
   });
@@ -52,7 +51,7 @@ describe('Social Proof View Sessions Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-1' }
+              commentId: { S: 'entity-id-1' }
             },
             SequenceNumber: '1'
           }
@@ -81,7 +80,7 @@ describe('Social Proof View Sessions Count Handler', () => {
     // Verify that the creates a new social proof with 1 comment count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', viewerCount: 1 } }
+      variables: { input: { parentId: 'entity-id-1', likesCount: 1 } }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -97,7 +96,7 @@ describe('Social Proof View Sessions Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-2' }
+              commentId: { S: 'entity-id-2' }
             },
             SequenceNumber: '2'
           }
@@ -112,7 +111,8 @@ describe('Social Proof View Sessions Count Handler', () => {
           data: {
             getSocialProof: {
               parentId: 'entity-id-2',
-              viewerCount: 1,
+              commentsCount: 0,
+              likesCount: 1,
               version: 1
             }
           }
@@ -140,7 +140,7 @@ describe('Social Proof View Sessions Count Handler', () => {
         },
         input: {
           parentId: 'entity-id-2',
-          viewerCount: 2,
+          likesCount: 2,
           version: 2
         }
       }
@@ -159,7 +159,7 @@ describe('Social Proof View Sessions Count Handler', () => {
           eventName: 'REMOVE',
           dynamodb: {
             OldImage: {
-              entityId: { S: 'entity-id-4' }
+              commentId: { S: 'entity-id-4' }
             },
             SequenceNumber: '4'
           }
@@ -173,8 +173,9 @@ describe('Social Proof View Sessions Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              parentId: 'entity-id-4',
-              viewerCount: 4,
+              entityId: 'entity-id-4',
+              likesCount: 1,
+              commentsCount: 0,
               version: 1
             }
           }
@@ -202,7 +203,7 @@ describe('Social Proof View Sessions Count Handler', () => {
         },
         input: {
           parentId: 'entity-id-4',
-          viewerCount: 3,
+          likesCount: 0,
           version: 2
         }
       }
@@ -220,7 +221,7 @@ describe('Social Proof View Sessions Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-3' }
+              commentId: { S: 'entity-id-3' }
             },
             SequenceNumber: '3'
           }

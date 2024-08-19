@@ -1,17 +1,29 @@
-import { handler } from './handler';
+import { handler } from './comment-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
 import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
-} from '../graphql';
+} from './graphql';
 
 // Mocking the AppSync client to simulate GraphQL responses
-jest.mock('../../../utils/appsync-client', () => {
+jest.mock('../utils/appsync-client', () => {
   return {
     appsyncClient: {
       graphql: jest.fn()
     }
+  };
+});
+
+// Mock the Logger
+jest.mock('@aws-lambda-powertools/logger', () => {
+  return {
+    Logger: jest.fn().mockImplementation(() => ({
+      debug: jest.fn(),
+      info: jest.fn(),
+      error: jest.fn(),
+      warn: jest.fn()
+    }))
   };
 });
 
@@ -24,8 +36,8 @@ describe('Social Proof Comments Count Handler', () => {
 
   // Reset the mock before each test to ensure a clean state
   beforeEach(() => {
-    const mockAppSyncClient: typeof import('../../../utils/appsync-client') =
-      jest.requireMock('../../../utils/appsync-client');
+    const mockAppSyncClient: typeof import('../utils/appsync-client') =
+      jest.requireMock('../utils/appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
   });

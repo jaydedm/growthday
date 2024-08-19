@@ -1,13 +1,14 @@
-import { handler } from './handler';
+import { handler } from './viewer-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
+
 import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
-} from '../graphql';
+} from './graphql';
 
-// Mocking the AppSync client to simulate GraphQL responses.
-jest.mock('../../../utils/appsync-client', () => {
+// Mocking the AppSync client to simulate GraphQL responses
+jest.mock('../utils/appsync-client', () => {
   return {
     appsyncClient: {
       graphql: jest.fn()
@@ -15,7 +16,19 @@ jest.mock('../../../utils/appsync-client', () => {
   };
 });
 
-describe('Social Proof Entity Like Count Handler', () => {
+// Mock the Logger
+jest.mock('@aws-lambda-powertools/logger', () => {
+  return {
+    Logger: jest.fn().mockImplementation(() => ({
+      debug: jest.fn(),
+      info: jest.fn(),
+      error: jest.fn(),
+      warn: jest.fn()
+    }))
+  };
+});
+
+describe('Social Proof View Sessions Count Handler', () => {
   // Define a mock for the graphql method of the appsyncClient
   let mockGraphql: jest.Mock<
     { data: Record<string, any> },
@@ -24,8 +37,8 @@ describe('Social Proof Entity Like Count Handler', () => {
 
   // Reset the mock before each test to ensure a clean state
   beforeEach(() => {
-    const mockAppSyncClient: typeof import('../../../utils/appsync-client') =
-      jest.requireMock('../../../utils/appsync-client');
+    const mockAppSyncClient: typeof import('../utils/appsync-client') =
+      jest.requireMock('../utils/appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
   });
@@ -65,10 +78,10 @@ describe('Social Proof Entity Like Count Handler', () => {
       variables: { parentId: 'entity-id-1' }
     });
 
-    // Verify that the creates a new social proof with 1 like count
+    // Verify that the creates a new social proof with 1 comment count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', likesCount: 1 } }
+      variables: { input: { parentId: 'entity-id-1', viewerCount: 1 } }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -99,8 +112,7 @@ describe('Social Proof Entity Like Count Handler', () => {
           data: {
             getSocialProof: {
               parentId: 'entity-id-2',
-              commentsCount: 0,
-              likesCount: 1,
+              viewerCount: 1,
               version: 1
             }
           }
@@ -128,7 +140,7 @@ describe('Social Proof Entity Like Count Handler', () => {
         },
         input: {
           parentId: 'entity-id-2',
-          likesCount: 2,
+          viewerCount: 2,
           version: 2
         }
       }
@@ -161,9 +173,8 @@ describe('Social Proof Entity Like Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-4',
-              likesCount: 1,
-              commentsCount: 0,
+              parentId: 'entity-id-4',
+              viewerCount: 4,
               version: 1
             }
           }
@@ -191,7 +202,7 @@ describe('Social Proof Entity Like Count Handler', () => {
         },
         input: {
           parentId: 'entity-id-4',
-          likesCount: 0,
+          viewerCount: 3,
           version: 2
         }
       }
