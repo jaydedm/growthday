@@ -13,6 +13,8 @@ import com.amplifyframework.core.model.Model
 import com.amplifyframework.core.model.ModelSchema
 import com.amplifyframework.kotlin.core.Amplify
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
@@ -53,8 +55,14 @@ object GrowthDayAPI {
         }
     }
 
-    suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>> {
-        return Amplify.API.subscribe(request)
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+    suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>>? {
+        return try {
+            Amplify.API.subscribe(request)
+        } catch (e: ApiException) {
+            Log.e(TAG, e.toString())
+            null
+        }
     }
 }
 

@@ -1,22 +1,27 @@
 package com.growthday.models
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EntityLike
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
+import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.SocialProofRequests
 import com.growthday.services.api.requests.listEntityLikeByEntityIdAndUserProfileId
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-class EntityLikesViewModel: ViewModel() {
+class EntityLikesViewModel : ViewModel() {
     val userLikesEntity = MutableStateFlow<Boolean>(false)
     val likesCount = MutableStateFlow<Int>(0)
     private var onUpdateSubscription: Job? = null
@@ -37,8 +42,10 @@ class EntityLikesViewModel: ViewModel() {
 
     suspend fun createEntityLike(socialProof: SocialProof) {
         val userId = AuthSessionModel.getUser().userId
-        val userProfile = UserProfile.builder().owner(userId).publicProfileId(userId).displayName("").build()
-        val entityLike = EntityLike.builder().userProfile(userProfile).socialProof(socialProof).build()
+        val userProfile =
+            UserProfile.builder().owner(userId).publicProfileId(userId).displayName("").build()
+        val entityLike =
+            EntityLike.builder().userProfile(userProfile).socialProof(socialProof).build()
         val request = (ModelMutation.create(entityLike) as AppSyncGraphQLRequest).newBuilder()
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
             .build<EntityLike>()
@@ -62,8 +69,8 @@ class EntityLikesViewModel: ViewModel() {
         onUpdateSubscription = viewModelScope.launch {
             val request = SocialProofRequests.onUpdate(parentId)
             GrowthDayAPI.subscribe(request)
-                .catch { println("ERROR: Failed to process Subscription event") }
-                .collect { socialProof ->
+                ?.catch { println("ERROR: Failed to process Subscription event") }
+                ?.collect { socialProof ->
                     likesCount.value = socialProof.data.likesCount
                 }
         }
