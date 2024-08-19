@@ -1,6 +1,7 @@
+@file:OptIn(ExperimentalFoundationApi::class)
+
 package com.growthday.screens
 
-import androidx.compose.animation.core.EaseInExpo
 import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -40,7 +41,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,11 +55,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.growthday.R
 import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
+import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -80,34 +83,24 @@ fun LifescoreAssessmentScreen() {
         questions[currentQuestionIndex]
     }
 
-    var lifescoreCreating by remember { mutableStateOf(false) }
+    val lifescoreCreating by remember { mutableStateOf(false) }
 
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
-    val screenWidthDp = remember { configuration.screenWidthDp.dp }
-    val screenWidthPx = remember(screenWidthDp) {
-        with(density) { screenWidthDp.toPx() }
-    }
+    val screenWidthDp = configuration.screenWidthDp.dp
+    val screenWidthPx = with(density) { screenWidthDp.toPx() }
 
-    val boldFontSize = if (screenWidthDp <= 360.dp) {
-        20.sp
-    } else {
-        28.sp
-    }
+    val boldFontSize = if (screenWidthDp <= 360.dp) 20.sp else 28.sp
+    val fontSize = if (screenWidthDp <= 360.dp) 12.sp else 20.sp
 
-    val fontSize = if (screenWidthDp <= 360.dp) {
-        12.sp
-    } else {
-        20.sp
-    }
-
-    val anchors = remember(screenWidthPx, density) {
+    val anchors = remember(screenWidthPx) {
         DraggableAnchors {
             DragPosition.START at -screenWidthPx
             DragPosition.CENTER at 0f
             DragPosition.END at screenWidthPx
         }
     }
+
     val state = remember(screenWidthPx) {
         AnchoredDraggableState(
             anchors = anchors,
@@ -120,23 +113,16 @@ fun LifescoreAssessmentScreen() {
     }
 
     LaunchedEffect(state.currentValue, currentQuestion, currentScores) {
-        // change to previous question if available
         if (state.currentValue == DragPosition.END && currentQuestionIndex > 0) {
             viewModel.setAssessmentQuestionIndex(currentQuestionIndex - 1)
         }
 
         val currentQuestionScore = currentScores[currentQuestion]
-        // change to next question if available and current question was answered
-        if (
-            currentQuestionScore != null &&
-            state.currentValue == DragPosition.START &&
-            currentQuestionIndex < (questions?.size ?: 0) - 1
-        ) {
+        if (currentQuestionScore != null && state.currentValue == DragPosition.START && currentQuestionIndex < (questions.size) - 1) {
             viewModel.setAssessmentQuestionIndex(currentQuestionIndex + 1)
         }
 
-        // reset state so that content is back in the center
-        launch {
+        coroutineScope.launch {
             state.snapTo(DragPosition.CENTER)
         }
     }
@@ -147,40 +133,9 @@ fun LifescoreAssessmentScreen() {
         }
     }
 
-    val onScoringLifescore = fun(score: Int) {
-        coroutineScope.launch {
-            val currentScore = currentScores[currentQuestion]
-            if (currentScore == null) {
-                state.animateTo(DragPosition.START)
-            }
-
-            if (currentQuestion != null) {
-                viewModel.updateAssessmentScores(
-                    currentQuestion,
-                    score
-                )
-            }
-
-            // time to submit lifescore
-            if (currentQuestionIndex == (questions?.size ?: 0) - 1) {
-                lifescoreCreating = true
-
-                val onSuccessfulCreate = fun() {
-                    navController.navigate("lifescores_landing")
-                }
-
-                if (lifescoreType == LifescoreType.DAILY) {
-                    viewModel.createDailyLifescore(onSuccessfulCreate)
-                } else {
-                    viewModel.createWholeLifeLifescore(onSuccessfulCreate)
-                }
-            }
-        }
-    }
-
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier
+        modifier = Modifier.fillMaxSize()
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
@@ -197,9 +152,15 @@ fun LifescoreAssessmentScreen() {
                 }
                 .anchoredDraggable(
                     state = state,
-                    Orientation.Horizontal
+                    Orientation.Horizontal,
+                    enabled = currentScores[currentQuestion] != null
                 )
         ) {
+            StepTracker(
+                modifier = Modifier
+                    .padding(vertical = 16.dp)
+                    .weight(0.2f)
+            )
 
             if (currentQuestion != null) {
                 Column(
@@ -209,7 +170,7 @@ fun LifescoreAssessmentScreen() {
                 ) {
                     Icon(
                         painter = painterResource(id = currentQuestion.icon),
-                        contentDescription = "${currentQuestion} icon",
+                        contentDescription = "${currentQuestion.displayName} icon",
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                     Text(
@@ -222,11 +183,7 @@ fun LifescoreAssessmentScreen() {
                         textAlign = TextAlign.Center,
                         color = Color.Gray,
                         fontSize = fontSize,
-                        lineHeight = if (screenWidthDp <= 360.dp) {
-                            16.sp
-                        } else {
-                            26.sp
-                        },
+                        lineHeight = if (screenWidthDp <= 360.dp) 16.sp else 26.sp,
                         modifier = Modifier.padding(vertical = 16.dp, horizontal = 40.dp)
                     )
                 }
@@ -236,7 +193,17 @@ fun LifescoreAssessmentScreen() {
                         lifescoreType = lifescoreType,
                         currentScore = currentScores[currentQuestion],
                         enabled = !lifescoreCreating,
-                        onClick = onScoringLifescore,
+                        onClick = { score ->
+                            onScoringLifescore(
+                                score,
+                                viewModel,
+                                currentQuestion,
+                                lifescoreType,
+                                navController,
+                                coroutineScope,
+                                state
+                            )
+                        },
                         modifier = Modifier.weight(0.2f)
                     )
                 } else {
@@ -254,9 +221,10 @@ fun LifescoreAssessmentScreen() {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Bottom,
-                modifier = Modifier.weight(0.2f)
+                modifier = Modifier
+                    .weight(0.2f)
+                    .padding(bottom = 24.dp)
             ) {
-
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -276,21 +244,44 @@ fun LifescoreAssessmentScreen() {
                         fontSize = fontSize,
                     )
                 }
+            }
+        }
+    }
+}
 
-                StepTracker(
-                    currentStep = currentQuestionIndex + 1,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                )
+private fun onScoringLifescore(
+    score: Int,
+    viewModel: LifescoresViewModel,
+    currentQuestion: AssessmentPrompt,
+    lifescoreType: LifescoreType,
+    navController: NavController,
+    coroutineScope: CoroutineScope,
+    state: AnchoredDraggableState<DragPosition>,
+) {
+    coroutineScope.launch {
+        val currentScore = viewModel.assessmentScores.value[currentQuestion]
+        if (currentScore == null) {
+            state.animateTo(DragPosition.START)
+        }
+
+        viewModel.updateAssessmentScores(currentQuestion, score)
+
+        if (viewModel.currentAssessmentQuestionIndex.value == viewModel.currentPrompts.value.size - 1) {
+            val onSuccessfulCreate = {
+                navController.navigate("lifescores_landing")
+            }
+
+            if (lifescoreType == LifescoreType.DAILY) {
+                viewModel.createDailyLifescore(onSuccessfulCreate)
+            } else {
+                viewModel.createWholeLifeLifescore(onSuccessfulCreate)
             }
         }
     }
 }
 
 @Composable
-fun StepTracker(
-    currentStep: Int,
-    modifier: Modifier
-) {
+fun StepTracker(modifier: Modifier, ) {
     val viewModel = LocalLifescoreViewModel.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
@@ -331,7 +322,6 @@ fun StepTracker(
             if (number != 10) {
                 Spacer(modifier = Modifier.width(12.dp))
             }
-
         }
     }
 }
@@ -342,7 +332,7 @@ fun ButtonGroup(
     onClick: (score: Int) -> Unit,
     enabled: Boolean,
     modifier: Modifier,
-    currentScore: Int?
+    currentScore: Int?,
 ) {
     Box(modifier = modifier) {
         Column {
@@ -389,7 +379,7 @@ fun ScoreButton(
     onClick: (score: Int) -> Unit,
     score: Int,
     isSelected: Boolean,
-    enabled: Boolean
+    enabled: Boolean,
 ) {
     val configuration = LocalConfiguration.current
     val screenWidth = configuration.screenWidthDp.dp
