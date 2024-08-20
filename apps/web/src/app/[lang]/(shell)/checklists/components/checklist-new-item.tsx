@@ -19,6 +19,7 @@ import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
 
 type InputPropsType = TextFieldProps['InputProps'] & {
   endAdornment?: React.ReactNode;
+  maxLength?: number;
 };
 
 type ChecklistNewItemProps = {
@@ -90,7 +91,8 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
 
   const inputProps: InputPropsType = {
     disableUnderline: true,
-    sx: { paddingTop: title.length > 0 ? '5px' : '9px' }
+    maxLength: 300,
+    sx: { paddingTop: title.length > 0 ? '5px' : '9px' },
   } as const;
 
   // Add a save button as the end adornment if the title length is greater than 0
