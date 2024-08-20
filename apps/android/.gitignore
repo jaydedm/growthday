@@ -19,7 +19,6 @@ amplify/*
 app/build/*
 captures
 local.properties
-analytics.properties
 app/.gitignore
 app/.DS_Store
 app/src/main/java/com/amplifyframework/*
