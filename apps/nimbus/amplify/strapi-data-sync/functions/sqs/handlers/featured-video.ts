@@ -46,6 +46,7 @@ export class FeaturedVideoHandler extends SyncHandler {
     super.transform(entry);
     return {
       slugId: this.getSlugId(entry),
+      rootSlugId: null,
       entityType: 'FEATURED_VIDEO',
       title: entry.title,
       order: entry.order || 0,

@@ -157,6 +157,7 @@ export class KeynoteHandler extends SyncHandler {
 
     return {
       slugId: this.getSlugId(entry),
+      rootSlugId: null,
       entityType: 'EVENT',
       title: entry.title,
       description: toHTML(entry.agenda),

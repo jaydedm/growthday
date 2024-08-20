@@ -193,6 +193,7 @@ export class ChallengeHandler extends SyncHandler {
 
     return {
       slugId,
+      rootSlugId: null,
       title: entry.title || '',
       order: 0,
       description: toHTML(entry.description),

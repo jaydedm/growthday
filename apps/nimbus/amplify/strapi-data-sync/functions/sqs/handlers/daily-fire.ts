@@ -57,6 +57,7 @@ export class DailyFireHandler extends SyncHandler {
 
     return {
       slugId: this.getSlugId(entry),
+      rootSlugId: null,
       title: entry.title,
       order: entry.order || 0,
       description: toHTML(entry.subTitle),

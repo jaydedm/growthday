@@ -99,6 +99,7 @@ export class CourseHandler extends SyncHandler {
 
     return {
       slugId: this.getSlugId(entry),
+      rootSlugId: null,
       title: entry.title,
       order: entry.order || 0,
       description: toHTML(entry.description),

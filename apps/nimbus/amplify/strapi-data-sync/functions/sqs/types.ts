@@ -1,5 +1,4 @@
 import type { Schema } from '../../../data/resource';
-import { appsyncClient } from './utils/client';
 import { SyncHandler } from './sync-handler';
 
 // Strapi Typings
@@ -72,21 +71,14 @@ export type EntityImageType = NonNullable<
 export type EntityType = Schema['Entity']['type']['entityType'];
 export type EntityVisibility = Schema['Entity']['type']['visibility'];
 export type EntityLiveState = Schema['Entity']['type']['liveState'];
-export type CreateAssetInput = NonNullable<
-  Parameters<typeof appsyncClient.models.Asset.create>[0]
->;
-export type CreateEntityInput = NonNullable<
-  Parameters<typeof appsyncClient.models.Entity.create>[0]
->;
+export type CreateAssetInput = Schema['Asset']['createType'];
+export type CreateEntityInput = Schema['Entity']['createType'];
 export type EntityImageInput = NonNullable<
   NonNullable<CreateEntityInput['images']>[0]
 >;
 export type EntityShareContentInput = NonNullable<
   CreateEntityInput['shareContent']
 >;
-export type CreateEntityRelationsInput = NonNullable<
-  Parameters<typeof appsyncClient.models.EntityRelations.create>[0]
->;
-export type CreateTagInput = NonNullable<
-  Parameters<typeof appsyncClient.models.Tag.create>[0]
->;
+export type CreateEntityRelationsInput =
+  Schema['EntityRelations']['createType'];
+export type CreateTagInput = Schema['Tag']['createType'];

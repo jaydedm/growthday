@@ -115,6 +115,7 @@ export class ReplayHandler extends SyncHandler {
     super.transform(entry);
     return {
       slugId: this.getSlugId(entry),
+      rootSlugId: null,
       title: entry.name,
       order: entry.order || 0,
       description: toHTML(entry.description),
