@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.media3.cast.CastPlayer
 import androidx.media3.cast.SessionAvailabilityListener
 import androidx.media3.common.Player
+import androidx.media3.common.util.Log
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
@@ -20,10 +21,13 @@ import com.growthday.models.mediaPlayer.ExoPlayerProgressListener
 import com.growthday.models.mediaPlayer.ExoPlayerStatusListener
 import java.util.UUID
 
+private const val TAG = "MediaPlayerService"
+
 class MediaPlayerService : MediaSessionService() {
     private var exoPlayer: Player? = null
     private var castPlayer: Player? = null
     private var currentPlayer: Player? = null
+
     companion object {
         var mediaSession: MediaSession? = null
         val isCasting = MutableLiveData(false)
@@ -68,41 +72,57 @@ class MediaPlayerService : MediaSessionService() {
 
     @OptIn(UnstableApi::class)
     private fun initExoPlayer() {
-        val player = ExoPlayer.Builder(this).build()
-        exoPlayerProgressListener = ExoPlayerProgressListener(player)
-        exoPlayerStatusListener = ExoPlayerStatusListener()
-        player.addListener(exoPlayerStatusListener)
-        player.addListener(exoPlayerProgressListener)
-        player.addAnalyticsListener(MediaPlayerAnalyticsListener(player))
-        exoPlayer = player
+        try {
+            val player = ExoPlayer.Builder(this).build()
+            exoPlayerProgressListener = ExoPlayerProgressListener(player)
+            exoPlayerStatusListener = ExoPlayerStatusListener()
+            player.addListener(exoPlayerStatusListener)
+            player.addListener(exoPlayerProgressListener)
+            player.addAnalyticsListener(MediaPlayerAnalyticsListener(player))
+            exoPlayer = player
+        } catch (e: IllegalStateException) {
+            Log.e(TAG, "IllegalStateException during ExoPlayer initialization", e)
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "RuntimeException during ExoPlayer initialization", e)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unexpected error during ExoPlayer initialization", e)
+        }
     }
 
     @OptIn(UnstableApi::class)
     private fun initCastPlayer() {
-        val castContext = CastContext.getSharedInstance(this)
-        val player = CastPlayer(castContext).apply {
-            castPlayerProgressListener = CastPlayerProgressListener(this@apply)
-            castPlayerStatusListener = CastPlayerStatusListener()
-            addListener(castPlayerStatusListener)
-            addListener(castPlayerProgressListener)
+        try {
+            val castContext = CastContext.getSharedInstance(this)
+            val player = CastPlayer(castContext).apply {
+                castPlayerProgressListener = CastPlayerProgressListener(this@apply)
+                castPlayerStatusListener = CastPlayerStatusListener()
+                addListener(castPlayerStatusListener)
+                addListener(castPlayerProgressListener)
 
-            setSessionAvailabilityListener(
-                object : SessionAvailabilityListener {
-                    override fun onCastSessionAvailable() {
-                        switchToPlayer(this@apply)
-                        isCasting.postValue(true)
-                    }
+                setSessionAvailabilityListener(
+                    object : SessionAvailabilityListener {
+                        override fun onCastSessionAvailable() {
+                            switchToPlayer(this@apply)
+                            isCasting.postValue(true)
+                        }
 
-                    override fun onCastSessionUnavailable() {
-                        exoPlayer?.let {
-                            switchToPlayer(it)
-                            isCasting.postValue(false)
+                        override fun onCastSessionUnavailable() {
+                            exoPlayer?.let {
+                                switchToPlayer(it)
+                                isCasting.postValue(false)
+                            }
                         }
                     }
-                }
-            )
+                )
+            }
+            castPlayer = player
+        } catch (e: IllegalStateException) {
+            Log.e(TAG, "IllegalStateException during CastPlayer initialization", e)
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "RuntimeException during CastPlayer initialization", e)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unexpected error during CastPlayer initialization", e)
         }
-        castPlayer = player
     }
 
     @OptIn(UnstableApi::class)
@@ -141,9 +161,6 @@ class MediaPlayerService : MediaSessionService() {
     private fun releaseResources() {
         mediaSession?.run {
             player.release()
-            release()
-        }
-        castPlayer?.apply {
             release()
         }
         exoPlayer?.release()
