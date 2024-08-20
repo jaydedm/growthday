@@ -16,14 +16,13 @@ import { GraphQLResult } from 'aws-amplify/api';
 
 /**
  * Generalized handler function for processing DynamoDB stream events and updating social proof data.
- * @param event - The DynamoDB stream event.
  * @param countField - The specific count field to update (e.g., 'commentsCount', 'viewerCount').
  * @param loggerServiceName - The service name to use for the logger.
  * @param getEntityIdFn - The function to get the entity ID from the DynamoDB record.
  * @returns - The response containing any batch item failures.
  */
 export const createStreamHandler = (
-  countField: 'commentsCount' | 'viewerCount' | `likesCount`,
+  countField: 'commentsCount' | 'viewerCount' | `likesCount` | 'joinCount',
   loggerServiceName: string,
   getEntityIdFn: (record: DynamoDBRecord) => string | null
 ): DynamoDBStreamHandler => {

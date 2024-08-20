@@ -51,6 +51,14 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+  const challengeJoinCountHandler = createSocialProofHandler(
+    stack,
+    'ChallengeJoinCountUpdateHandler',
+    'challenge-join-count-handler.ts',
+    tables['ChallengeProgress'],
+    graphqlUrl,
+    graphqlApi
+  );
 }
 
 /**

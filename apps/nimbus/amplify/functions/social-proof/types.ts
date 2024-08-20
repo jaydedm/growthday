@@ -4,9 +4,9 @@ import { Schema } from '../../data/resource';
 // Social proof object fetched from appsync
 export type SocialProofSelectedSet = SelectionSet<
   Schema['SocialProof']['type'],
-  ['version', 'parentId', 'likesCount', 'commentsCount', 'viewerCount']
+  ['version', 'parentId', 'likesCount', 'commentsCount', 'viewerCount', 'joinCount']
 >;
 
 export type SocialProofUpdate = Partial<
-  Pick<SocialProofSelectedSet, 'likesCount' | 'commentsCount' | 'viewerCount'>
+  Pick<SocialProofSelectedSet, 'likesCount' | 'commentsCount' | 'viewerCount' | 'joinCount'>
 >;
