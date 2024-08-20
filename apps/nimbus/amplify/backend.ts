@@ -81,7 +81,7 @@ overrideSqsHandlerResource(
 // Lambda needs the dynamodb resource to exist before creation
 // and hence is created later via CDK
 createSocialProofStreamingResources(backend);
-// createOpenSearchResources(backend);
+createOpenSearchResources(backend);
 createPersonalizeDataSource(backend);
 
 // Share resources via Parameter Store

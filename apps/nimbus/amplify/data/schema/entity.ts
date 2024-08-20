@@ -142,7 +142,7 @@ export const entitySchema = {
     total: a.integer(),
     hits: a.ref('searchHitEntity').array(),
     suggest: a.string()
-  })
+  }),
   /**
    * Intended for usage as the full string query.
    * Used for a query_string based search for COURSES, COURSE_LESSONS, REPLAYS, ETC.
@@ -157,21 +157,21 @@ export const entitySchema = {
    * @param {boolean} [args.enableSuggestions] - Whether to enable suggestions in case of no results.
    * @param {boolean} [args.autocomplete] - Whether to give autocompletion in results.
    */
-  // searchEntities: a
-  //   .query()
-  //   .arguments({
-  //     query: a.string().required(),
-  //     pageSize: a.integer(),
-  //     pageStart: a.integer(),
-  //     enableSuggestions: a.boolean(),
-  //     enableAutocomplete: a.boolean()
-  //   })
-  //   .returns(a.ref('searchResults'))
-  //   .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-  //   .handler(
-  //     a.handler.custom({
-  //       dataSource: 'EntityHttpDataSource',
-  //       entry: '../resolvers/search-entities.js'
-  //     })
-  //   )
+  searchEntities: a
+    .query()
+    .arguments({
+      query: a.string().required(),
+      pageSize: a.integer(),
+      pageStart: a.integer(),
+      enableSuggestions: a.boolean(),
+      enableAutocomplete: a.boolean()
+    })
+    .returns(a.ref('searchResults'))
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: 'EntityHttpDataSource',
+        entry: '../resolvers/search-entities.js'
+      })
+    )
 };
