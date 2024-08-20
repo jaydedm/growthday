@@ -61,7 +61,7 @@ class LifescoresViewModel : ViewModel() {
                 _lifescoreLoading.value = true
                 val userId = AuthSessionModel.getUser().userId
                 val dailyLifescores = getLastNDaysDailyLifescores(
-                    userId = "$userId::$userId",
+                    userId = userId,
                     nDays = nDaysInThePast
                 )
                 _dailyLifescores.value = dailyLifescores

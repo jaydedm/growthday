@@ -98,7 +98,7 @@ class SearchNoteModel : ViewModel() {
                     }
                 } else {
                     val owner = AuthSessionModel.getUser().userId
-                    val response = listNotesByOwner(owner = "$owner::$owner", limit = pageSize, nextRequest = nextRequest)
+                    val response = listNotesByOwner(owner = owner, limit = pageSize, nextRequest = nextRequest)
                     response.let { result ->
                         _notes.value = _notes.value + result.items
                         if(result.hasNextResult()) {

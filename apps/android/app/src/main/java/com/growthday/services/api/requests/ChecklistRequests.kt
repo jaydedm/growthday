@@ -27,7 +27,7 @@ object CheckListRequests {
                     "eq" to date.format()
                 )
             )
-            .variable("owner", "String!", "$owner::$owner")
+            .variable("owner", "String!", owner)
             .build<PaginatedResult<Checklist>>()
 
         return GrowthDayAPI.query(req)?.items?.firstOrNull()
@@ -47,7 +47,7 @@ object CheckListRequests {
         val req = GrowthDayAPI.buildBaseCustomListRequest<ChecklistItem>().newBuilder()
             .operation(CustomQueryOperation.LIST_CHECKLIST_ITEM_BY_OWNER_AND_FREQUENCY_AND_WEEKDAY)
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable("owner", "String!", "$owner::$owner")
+            .variable("owner", "String!", owner)
             .variable(
                 "frequencyWeekday",
                 "ModelChecklistItemChecklistItemsByOwnerAndFrequencyAndWeekdayCompositeKeyConditionInput",
@@ -62,7 +62,7 @@ object CheckListRequests {
         val req = GrowthDayAPI.buildBaseCustomListRequest<ChecklistItem>().newBuilder()
             .operation(CustomQueryOperation.LIST_CHECKLIST_ITEM_BY_OWNER_AND_DATE)
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable("owner", "String!", "$owner::$owner")
+            .variable("owner", "String!", owner)
             .variable(
                 "date", "ModelStringKeyConditionInput", mapOf(
                     "eq" to date.format()

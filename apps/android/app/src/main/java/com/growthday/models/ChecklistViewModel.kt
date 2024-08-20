@@ -207,7 +207,7 @@ class ChecklistViewModel : ViewModel() {
 
             // Build the new ChecklistItem
             val checkListItem = ChecklistItem.builder()
-                .owner("$owner::$owner")
+                .owner(owner)
                 .title(taskName)
                 .frequency(ItemFrequency.NONE)
                 .date(date)
@@ -283,7 +283,7 @@ class ChecklistViewModel : ViewModel() {
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
             val newChecklist = Checklist.builder()
-                .owner("$owner::$owner")
+                .owner(owner)
                 .date(date)
                 .items(listOf(itemCompletion))
                 .build()

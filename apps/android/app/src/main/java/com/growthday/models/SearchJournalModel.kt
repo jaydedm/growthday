@@ -100,7 +100,7 @@ class SearchJournalModel : ViewModel() {
                     }
                 } else {
                     val owner = AuthSessionModel.getUser().userId
-                    val response = listJournalByOwner("$owner::$owner" ,pageSize, "DESC", null)
+                    val response = listJournalByOwner(owner ,pageSize, "DESC", null)
                     response.let { result ->
                         journals.value += result.items
                         if(result.hasNextResult()) {
@@ -188,7 +188,9 @@ class SearchJournalModel : ViewModel() {
 
     fun createJournal(journal: Journal) {
         viewModelScope.launch {
-            val response = GrowthDayAPI.mutate(ModelMutation.create(journal) as AppSyncGraphQLRequest)
+            val owner = AuthSessionModel.getUser().userId
+            val updatedJournal = journal.copyOfBuilder().owner(owner).build()
+            val response = GrowthDayAPI.mutate(ModelMutation.create(updatedJournal) as AppSyncGraphQLRequest)
             response?.let {
                 if (selectedJournalType.value == null ||  response.journalType == selectedJournalType.value) {
                     journals.value = listOf(it) + journals.value

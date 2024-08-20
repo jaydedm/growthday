@@ -105,7 +105,7 @@ class RecentlyPlayedModel : ViewModel() {
                     entityType = course.entityType,
                     playbackPercentage = 0.0,
                     entityId = course.slugId,
-                    owner = "$owner::$owner",
+                    owner = owner,
                     lastPlayedAt = computeLastPlayedAt(),
                 )
                 result = createRecentlyPlayed(input)
@@ -141,7 +141,7 @@ class RecentlyPlayedModel : ViewModel() {
                     entityType = course.entityType,
                     playbackPercentage = 0.0,
                     entityId = course.slugId,
-                    owner = "$owner::$owner",
+                    owner = owner,
                     lastPlayedAt = computeLastPlayedAt(),
                 )
                 result = createRecentlyPlayed(input)
@@ -161,7 +161,7 @@ class RecentlyPlayedModel : ViewModel() {
                     images = replay.images,
                     entityType = EntityType.REPLAY,
                     entityId = replay.slugId,
-                    owner = "$owner::$owner",
+                    owner = owner,
                     lastPlayedAt =  computeLastPlayedAt(),
                     playbackPercentage = 0.0
                 )
@@ -182,7 +182,7 @@ class RecentlyPlayedModel : ViewModel() {
                     images = featuredVideo.images ?: emptyList(),
                     entityType = EntityType.FEATURED_VIDEO,
                     entityId = featuredVideo.slugId,
-                    owner = "$owner::$owner",
+                    owner = owner,
                     lastPlayedAt =  computeLastPlayedAt(),
                     playbackPercentage = 0.0
                 )
@@ -265,7 +265,7 @@ class RecentlyPlayedModel : ViewModel() {
     init {
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
-            listUserRecentlyPlayed(owner = "$owner::$owner", limit = 20).let {
+            listUserRecentlyPlayed(owner = owner, limit = 20).let {
                 _recentlyPlayed.value = it
             }
         }
