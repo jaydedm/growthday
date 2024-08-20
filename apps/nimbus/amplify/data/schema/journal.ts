@@ -38,23 +38,23 @@ export const journalSchema = {
         .name('byParentId')
         .queryField('listJournalByParentId')
     ])
-    .authorization((allow) => [allow.owner()]),
-  searchJournals: a
-    .query()
-    .arguments({
-      query: a.string(),
-      journalType: a.string().array(),
-      sortFields: a.string().array(),
-      sortDirections: a.string().array(),
-      from: a.integer(),
-      size: a.integer()
-    })
-    .returns(a.ref('Journal').required().array().required())
-    .authorization((allow) => [allow.authenticated()])
-    .handler(
-      a.handler.custom({
-        dataSource: 'JournalHttpDataSource',
-        entry: '../resolvers/search-journals.js'
-      })
-    )
+    .authorization((allow) => [allow.owner()])
+  // searchJournals: a
+  //   .query()
+  //   .arguments({
+  //     query: a.string(),
+  //     journalType: a.string().array(),
+  //     sortFields: a.string().array(),
+  //     sortDirections: a.string().array(),
+  //     from: a.integer(),
+  //     size: a.integer()
+  //   })
+  //   .returns(a.ref('Journal').required().array().required())
+  //   .authorization((allow) => [allow.authenticated()])
+  //   .handler(
+  //     a.handler.custom({
+  //       dataSource: 'JournalHttpDataSource',
+  //       entry: '../resolvers/search-journals.js'
+  //     })
+  //   )
 };
