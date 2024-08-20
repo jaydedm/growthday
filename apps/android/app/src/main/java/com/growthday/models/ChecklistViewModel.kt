@@ -80,7 +80,7 @@ class ChecklistViewModel : ViewModel() {
 
             // Create a map of CompletableChecklistItems with all ChecklistItems and their associated ItemCompletion
             // If an ItemCompletion isn't present for a ChecklistItem, build one for it.
-            (filteredWeeklyItems + filteredDailyItems + items.values).map { checklistItem ->
+            (filteredDailyItems + filteredWeeklyItems + items.values).map { checklistItem ->
                 val itemCompletion = itemCompletionMap[checklistItem.id] ?: ItemCompletion.builder()
                     .itemId(checklistItem.id)
                     .completed(false)
