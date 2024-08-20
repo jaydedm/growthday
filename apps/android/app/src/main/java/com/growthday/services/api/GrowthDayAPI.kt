@@ -37,7 +37,13 @@ object GrowthDayAPI {
                 else -> null
             }
         } catch (e: ApiException) {
-            Log.e(TAG, e.toString())
+            Log.e(TAG, "ApiException", e)
+            null
+        } catch (e: NullPointerException) {
+            Log.e(TAG, "NullPointerException", e)
+            null
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
             null
         }
     }
@@ -50,7 +56,13 @@ object GrowthDayAPI {
                 else -> null
             }
         } catch (e: ApiException) {
-            Log.e(TAG, e.toString())
+            Log.e(TAG, "ApiException", e)
+            null
+        } catch (e: NullPointerException) {
+            Log.e(TAG, "NullPointerException", e)
+            null
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
             null
         }
     }
@@ -60,7 +72,13 @@ object GrowthDayAPI {
         return try {
             Amplify.API.subscribe(request)
         } catch (e: ApiException) {
-            Log.e(TAG, e.toString())
+            Log.e(TAG, "ApiException", e)
+            null
+        } catch (e: NullPointerException) {
+            Log.e(TAG, "NullPointerException", e)
+            null
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
             null
         }
     }

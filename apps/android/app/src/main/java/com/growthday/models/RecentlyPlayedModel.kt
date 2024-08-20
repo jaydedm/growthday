@@ -14,6 +14,7 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.extensions.getChildList
+import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.mutations.CreateRecentlyPlayedInput
 import com.growthday.services.api.mutations.createRecentlyPlayed
 import com.growthday.services.api.queries.listUserRecentlyPlayed
@@ -72,107 +73,125 @@ class RecentlyPlayedModel : ViewModel() {
     }
 
     private fun createCourseRecentlyPlayed(course: Entity): RecentlyPlayed? {
+
         var result: RecentlyPlayed? = null
-        viewModelScope.launch {
-            val owner = AuthSessionModel.getUser().userId
-            var children: List<RecentlyPlayedChild>? = null
-            val firstLesson = course.getChildList()
-                .flatMap {
-                    when (it.entityType) {
-                        EntityType.COURSE_LESSON -> listOf(it)
-                        EntityType.COURSE_CHAPTER -> it.getChildList()
-                        else -> emptyList()
+        try {
+            viewModelScope.launch {
+                val owner = AuthSessionModel.getUser().userId
+                var children: List<RecentlyPlayedChild>? = null
+                val firstLesson = course.getChildList()
+                    .flatMap {
+                        when (it.entityType) {
+                            EntityType.COURSE_LESSON -> listOf(it)
+                            EntityType.COURSE_CHAPTER -> it.getChildList()
+                            else -> emptyList()
+                        }
                     }
+                    .filter { it.entityType == EntityType.COURSE_LESSON }
+                    .sortedBy { it.order }
+                    .firstOrNull()
+                firstLesson?.let {
+                    children = listOf(
+                        RecentlyPlayedChild.builder()
+                            .lastPlayedAt(computeLastPlayedAt())
+                            .playbackPercentage(0.0)
+                            .entityId(it.slugId)
+                            .build()
+                    )
                 }
-                .filter { it.entityType == EntityType.COURSE_LESSON }
-                .sortedBy { it.order }
-                .firstOrNull()
-            firstLesson?.let {
-                children = listOf(
-                    RecentlyPlayedChild.builder()
-                        .lastPlayedAt(computeLastPlayedAt())
-                        .playbackPercentage(0.0)
-                        .entityId(it.slugId)
-                        .build()
+                val input = CreateRecentlyPlayedInput(
+                    images = course.images,
+                    children = children,
+                    entityType = course.entityType,
+                    playbackPercentage = 0.0,
+                    entityId = course.slugId,
+                    owner = "$owner::$owner",
+                    lastPlayedAt = computeLastPlayedAt(),
                 )
+                result = createRecentlyPlayed(input)
             }
-            val input = CreateRecentlyPlayedInput(
-                images = course.images,
-                children = children,
-                entityType = course.entityType,
-                playbackPercentage = 0.0,
-                entityId = course.slugId,
-                owner = "$owner::$owner",
-                lastPlayedAt = computeLastPlayedAt(),
-            )
-            result = createRecentlyPlayed(input)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
         return result
     }
 
     fun createLessonRecentlyPlayed(course: Entity, selectedLesson: Entity): RecentlyPlayed? {
         var result: RecentlyPlayed? = null
-        var children: List<RecentlyPlayedChild>? = null
-        viewModelScope.launch {
-            val owner = AuthSessionModel.getUser().userId
-            val lesson = course.getChildList()
-                .flatMap { it.getChildList() }
-                .filter { it.entityType == EntityType.COURSE_LESSON }
-                .firstOrNull { it.slugId == selectedLesson.slugId }
-            lesson?.let {
-                children = listOf(
-                    RecentlyPlayedChild.builder()
-                        .lastPlayedAt(computeLastPlayedAt())
-                        .playbackPercentage(0.0)
-                        .entityId(it.slugId)
-                        .build()
+        try {
+            var children: List<RecentlyPlayedChild>? = null
+            viewModelScope.launch {
+                val owner = AuthSessionModel.getUser().userId
+                val lesson = course.getChildList()
+                    .flatMap { it.getChildList() }
+                    .filter { it.entityType == EntityType.COURSE_LESSON }
+                    .firstOrNull { it.slugId == selectedLesson.slugId }
+                lesson?.let {
+                    children = listOf(
+                        RecentlyPlayedChild.builder()
+                            .lastPlayedAt(computeLastPlayedAt())
+                            .playbackPercentage(0.0)
+                            .entityId(it.slugId)
+                            .build()
+                    )
+                }
+                val input = CreateRecentlyPlayedInput(
+                    images = course.images,
+                    children = children,
+                    entityType = course.entityType,
+                    playbackPercentage = 0.0,
+                    entityId = course.slugId,
+                    owner = "$owner::$owner",
+                    lastPlayedAt = computeLastPlayedAt(),
                 )
+                result = createRecentlyPlayed(input)
             }
-            val input = CreateRecentlyPlayedInput(
-                images = course.images,
-                children = children,
-                entityType = course.entityType,
-                playbackPercentage = 0.0,
-                entityId = course.slugId,
-                owner = "$owner::$owner",
-                lastPlayedAt = computeLastPlayedAt(),
-            )
-            result = createRecentlyPlayed(input)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
         return result
     }
 
     fun createReplayRecentlyPlayed(replay: Entity): RecentlyPlayed? {
         var result: RecentlyPlayed? = null
-        viewModelScope.launch {
-            val owner = AuthSessionModel.getUser().userId
-            val input = CreateRecentlyPlayedInput(
-                images = replay.images,
-                entityType = EntityType.REPLAY,
-                entityId = replay.slugId,
-                owner = "$owner::$owner",
-                lastPlayedAt =  computeLastPlayedAt(),
-                playbackPercentage = 0.0
-            )
-            result = createRecentlyPlayed(input)
+        try {
+            viewModelScope.launch {
+                val owner = AuthSessionModel.getUser().userId
+                val input = CreateRecentlyPlayedInput(
+                    images = replay.images,
+                    entityType = EntityType.REPLAY,
+                    entityId = replay.slugId,
+                    owner = "$owner::$owner",
+                    lastPlayedAt =  computeLastPlayedAt(),
+                    playbackPercentage = 0.0
+                )
+                result = createRecentlyPlayed(input)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
         return result
     }
 
     fun createFeaturedVideoRecentlyPlayed(featuredVideo: Entity): RecentlyPlayed? {
         var result: RecentlyPlayed? = null
-        viewModelScope.launch {
-            val owner = AuthSessionModel.getUser().userId
-            val input = CreateRecentlyPlayedInput(
-                images = featuredVideo.images ?: emptyList(),
-                entityType = EntityType.FEATURED_VIDEO,
-                entityId = featuredVideo.slugId,
-                owner = "$owner::$owner",
-                lastPlayedAt =  computeLastPlayedAt(),
-                playbackPercentage = 0.0
-            )
-            result = createRecentlyPlayed(input)
+        try {
+            viewModelScope.launch {
+                val owner = AuthSessionModel.getUser().userId
+                val input = CreateRecentlyPlayedInput(
+                    images = featuredVideo.images ?: emptyList(),
+                    entityType = EntityType.FEATURED_VIDEO,
+                    entityId = featuredVideo.slugId,
+                    owner = "$owner::$owner",
+                    lastPlayedAt =  computeLastPlayedAt(),
+                    playbackPercentage = 0.0
+                )
+                result = createRecentlyPlayed(input)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
+
         return result
     }
 
@@ -193,6 +212,10 @@ class RecentlyPlayedModel : ViewModel() {
                 }
         } catch (notEstablished: ApiException) {
             Log.e(TAG, "onCreate Subscription not established", notEstablished)
+        } catch (e: NullPointerException) {
+            Log.e(TAG, "NullPointerException", e)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
     }
 
@@ -215,7 +238,12 @@ class RecentlyPlayedModel : ViewModel() {
                 }
         } catch (notEstablished: ApiException) {
             Log.e(TAG, "onUpdate Subscription not established", notEstablished)
+        } catch (e: NullPointerException) {
+            Log.e(TAG, "NullPointerException", e)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unknown Exception", e)
         }
+
     }
 
     private fun updateLocalRecentlyPlayed(newRecentlyPlayed: RecentlyPlayed) {

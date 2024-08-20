@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
+private const val TAG = "CommentsViewModel"
+
 class CommentViewModel : ViewModel() {
     private val _comments = MutableStateFlow<List<Comment>?>(null)
     val comments: StateFlow<List<Comment>?> = _comments
@@ -41,7 +43,11 @@ class CommentViewModel : ViewModel() {
                         _comments.value = _comments.value.orEmpty() + comment.data
                     }
             } catch (notEstablished: ApiException) {
-                Log.e("ApiQuickStart", "Subscription not established", notEstablished)
+                Log.e(TAG, "Subscription not established", notEstablished)
+            } catch (e: NullPointerException) {
+                Log.e(TAG, "NullPointerException", e)
+            } catch (e: Exception) {
+                Log.e(TAG, "Unknown Exception", e)
             }
         }
     }

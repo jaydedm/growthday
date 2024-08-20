@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -54,6 +55,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.CommunityScreen
@@ -78,10 +80,14 @@ import kotlinx.coroutines.launch
 
 val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
+val LocalRecentlyPlayedModel =
+    compositionLocalOf<RecentlyPlayedModel> { error("No RecentlyPlayedModel provided to AppNavigator") }
+
 
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
+    val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val routesWithoutTopBar =
@@ -120,6 +126,7 @@ fun AuthenticatedStack() {
 
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
+        LocalRecentlyPlayedModel provides recentlyPlayedModel
     ) {
         Scaffold(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),

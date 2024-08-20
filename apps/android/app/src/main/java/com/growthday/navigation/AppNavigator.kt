@@ -48,12 +48,7 @@ fun AppNavigator() {
         }
 
         AuthStatus.SIGNED_IN -> {
-            val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
-            CompositionLocalProvider(
-                LocalRecentlyPlayedModel provides recentlyPlayedModel
-            ) {
-                AuthenticatedStack()
-            }
+            AuthenticatedStack()
         }
 
         AuthStatus.SIGNED_OUT -> {
@@ -63,6 +58,3 @@ fun AppNavigator() {
         else -> {}
     }
 }
-
-val LocalRecentlyPlayedModel =
-    compositionLocalOf<RecentlyPlayedModel> { error("No RecentlyPlayedModel provided to AppNavigator") }

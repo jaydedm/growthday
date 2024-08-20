@@ -1,9 +1,11 @@
+import com.datadog.gradle.plugin.SdkCheckLevel
 import java.util.Properties
 
 plugins {
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
   id("org.jetbrains.kotlin.plugin.compose")
+  id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -21,6 +23,9 @@ android {
     targetSdk = 34
     versionCode = 5
     versionName = "3.0.0"
+    ndk {
+      debugSymbolLevel = "FULL"
+    }
     vectorDrawables.useSupportLibrary = true
     buildConfigField(
       "String",
@@ -68,6 +73,10 @@ android {
       useLegacyPackaging = true
     }
   }
+}
+
+datadog {
+  checkProjectDependencies = SdkCheckLevel.WARN
 }
 
 dependencies {
