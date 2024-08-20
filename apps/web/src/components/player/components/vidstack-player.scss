@@ -16,6 +16,7 @@
 }
 
 [data-media-player] {
+  z-index: 0;
   .vds-heading {
     display: inline-flex;
     flex-direction: column;

@@ -21,7 +21,7 @@ import { useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import Paper from '@mui/material/Paper';
 import { ChallengeDays } from './challenge-days';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 
 export type ChallengeViewProps = {
@@ -51,6 +51,7 @@ export function ChallengeView({
   const challengeStartTime = dayjs.tz(entity.startTime);
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleJoin = async () => {
     if (!isSignedIn) {
@@ -92,6 +93,8 @@ export function ChallengeView({
     });
 
     setProgressId(newProgress.id);
+    router.replace(`${pathname}?ref=${newProgress.id}`);
+    router.refresh();
   };
 
   return (
@@ -103,13 +106,18 @@ export function ChallengeView({
         direction={{ xs: 'column', md: 'row' }}
       >
         <PageTitle title={entity.title} />
-        {!isLoading && !progress && (
+        {!isLoading && (!progress || isComplete) && (
           <LoadingButton
+            variant={isComplete ? 'outlined' : 'contained'}
             loading={isPending}
             onClick={handleJoin}
             sx={{ whiteSpace: 'nowrap', marginTop: { md: '-5px!important' } }}
           >
-            <Trans id="challenge.joinChallenge">Join Challenge</Trans>
+            {isComplete ? (
+              <Trans id="challenge.retakeChallenge">Retake Challenge</Trans>
+            ) : (
+              <Trans id="challenge.joinChallenge">Join Challenge</Trans>
+            )}
           </LoadingButton>
         )}
       </Stack>
@@ -118,8 +126,7 @@ export function ChallengeView({
           // Display the date when the challenge was completed
           <ChallengeCompletedOn
             completeOrEndTime={completeOrEndTime}
-            variant="caption"
-            color="grey.300"
+            color="inherit"
           />
         ) : (
           isInFuture && (
@@ -146,6 +153,7 @@ export function ChallengeView({
             completedTasksCount={completedTasksCount}
             maxWidth={280}
             showCount
+            progressColor="primary"
           />
           {/* Display the number of coins earned out of the total */}
           <Paper sx={{ py: '2px', px: '6px', borderRadius: 8 }}>

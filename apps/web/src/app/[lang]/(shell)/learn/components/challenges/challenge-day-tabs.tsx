@@ -56,6 +56,7 @@ export function ChallengeDayTabs({
             <Tab
               key={day.slugId}
               disableRipple
+              sx={{ px: 1 }}
               label={
                 <Card
                   elevation={!isActive ? 0 : undefined}
@@ -65,7 +66,6 @@ export function ChallengeDayTabs({
                       boxShadow: 'none'
                     },
                     {
-                      width: 225,
                       height: '100%',
                       transition: 'background-color 300ms'
                     }
@@ -77,8 +77,7 @@ export function ChallengeDayTabs({
                     flexDirection="column"
                     alignItems="center"
                     justifyContent="center"
-                    py={2}
-                    px={3}
+                    p={2}
                   >
                     <Typography
                       variant="body2"

@@ -114,7 +114,10 @@ export function ChallengeGrid({
       })) ?? [],
       // Sorting criteria: endTime of the progress.
       // Challenges without progress or endTime are assigned a value of Infinity, so they appear last.
-      (item) => item.progress?.endTime || Infinity
+      (item) =>
+        item.progress?.endTime
+          ? dayjs(item.progress.endTime).valueOf()
+          : Infinity
     );
   }, [isLoading, variant, challengeResult.data, challengeProgressResult.data]);
 

@@ -1,5 +1,7 @@
 import { useLingui } from '@lingui/react';
-import LinearProgress from '@mui/material/LinearProgress';
+import LinearProgress, {
+  LinearProgressProps
+} from '@mui/material/LinearProgress';
 import Stack, { StackProps } from '@mui/material/Stack';
 import Typography, { TypographyProps } from '@mui/material/Typography';
 
@@ -9,6 +11,7 @@ export type ChallengeProgressBarProps = StackProps & {
   showCount?: boolean;
   textVariant?: TypographyProps['variant'];
   textColor?: TypographyProps['color'];
+  progressColor?: LinearProgressProps['color'];
 };
 
 export function ChallengeProgressBar({
@@ -17,6 +20,7 @@ export function ChallengeProgressBar({
   showCount,
   textVariant = 'body2',
   textColor = 'inherit',
+  progressColor = 'secondary',
   ...stackProps
 }: ChallengeProgressBarProps) {
   const { i18n } = useLingui();
@@ -51,7 +55,7 @@ export function ChallengeProgressBar({
           }
         })}
         value={progressInPercentage}
-        color={progressInPercentage === 100 ? 'success' : 'secondary'}
+        color={progressInPercentage === 100 ? 'success' : progressColor}
       />
       {showCount && (
         // Display the number of tasks completed out of the total when the challenge is complete
