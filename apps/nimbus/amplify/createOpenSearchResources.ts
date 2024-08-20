@@ -170,7 +170,7 @@ class OpenSearchTableStack extends NestedStack {
       this,
       `${tableName}DataAccessPolicy`,
       {
-        name: getSearchResourceName(tableName, 'access-policy-opensearch'),
+        name: getSearchResourceName(tableName, 'access-policy'),
         type: 'data',
         policy: JSON.stringify([
           {
@@ -213,7 +213,7 @@ class OpenSearchTableStack extends NestedStack {
       this,
       `${tableName}EncryptionPolicy`,
       {
-        name: getSearchResourceName(tableName, 'encryption-policy-opensearch'),
+        name: getSearchResourceName(tableName, 'encryption-policy'),
         type: 'encryption',
         policy: JSON.stringify({
           Rules: [
@@ -231,7 +231,7 @@ class OpenSearchTableStack extends NestedStack {
       this,
       `${tableName}NetworkPolicy`,
       {
-        name: getSearchResourceName(tableName, 'network-policy-opensearch'),
+        name: getSearchResourceName(tableName, 'network-policy'),
         type: 'network',
         policy: JSON.stringify([
           {
