@@ -11,7 +11,9 @@ import {
   listJournalsVariables
 } from './query-options';
 
-export function useListJournals(filterInput: ListJournalsFilterInput = {}) {
+export function useListJournals(
+  filterInput: Omit<ListJournalsFilterInput, 'parentId'> = {}
+) {
   const owner = authStore.useTracked.userId();
   const queryKey = listJournalsQueryKey(filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);
@@ -47,5 +49,47 @@ export function useListJournals(filterInput: ListJournalsFilterInput = {}) {
 
     getNextPageParam: (lastPage) => lastPage.pageParam,
     enabled: Boolean(owner && !journalType && !query)
+  });
+}
+
+export function useListJournalsByParentId(
+  filterInput: Omit<ListJournalsFilterInput, 'parentId'> &
+    Required<Pick<ListJournalsFilterInput, 'parentId'>>
+) {
+  const owner = authStore.useTracked.userId();
+  const queryKey = listJournalsQueryKey(filterInput);
+  const { size } = listJournalsVariables(filterInput);
+  const graphqlClient = useGraphqlClient();
+
+  return useInfiniteQuery({
+    initialPageParam: {} as ListJournalsPageParam,
+    queryKey,
+    queryFn: async ({ pageParam }) => {
+      const { data, errors, nextToken } =
+        await graphqlClient.models.Journal.listJournalByParentId(
+          {
+            parentId: filterInput.parentId || ''
+          },
+          {
+            nextToken: pageParam?.nextToken,
+            limit: size,
+            sortDirection: 'DESC'
+          }
+        );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return {
+        data,
+        pageParam: nextToken ? { nextToken } : undefined
+      };
+    },
+    select: (infiniteData) =>
+      compact(infiniteData.pages.flatMap((page) => page.data)),
+
+    getNextPageParam: (lastPage) => lastPage.pageParam,
+    enabled: Boolean(owner && filterInput.parentId)
   });
 }

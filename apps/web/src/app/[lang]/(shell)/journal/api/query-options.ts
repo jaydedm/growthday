@@ -4,17 +4,20 @@ export type ListJournalsFilterInput = {
   query?: string;
   journalType?: JournalType | '';
   size?: number;
+  parentId?: string;
 };
 
 export function listJournalsVariables({
   query,
   journalType,
-  size
+  size,
+  parentId
 }: ListJournalsFilterInput = {}) {
   return {
     size: size || 10,
     ...(query ? { query } : {}),
-    ...(journalType ? { journalType } : {})
+    ...(journalType ? { journalType } : {}),
+    ...(parentId ? { parentId } : {})
   };
 }
 

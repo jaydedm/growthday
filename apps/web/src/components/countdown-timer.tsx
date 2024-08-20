@@ -27,10 +27,6 @@ export const CountdownTimer = ({ timeLeft }: CountdownTimerProps) => {
 
       if (remainingTime.asDays() >= 1) {
         nextUpdate = dayjs.duration(now.endOf('day').diff(now));
-      } else if (remainingTime.asHours() >= 1) {
-        nextUpdate = dayjs.duration(now.endOf('hour').diff(now));
-      } else if (remainingTime.asMinutes() >= 1) {
-        nextUpdate = dayjs.duration(now.endOf('minute').diff(now));
       } else {
         nextUpdate = dayjs.duration(1, 'second');
       }

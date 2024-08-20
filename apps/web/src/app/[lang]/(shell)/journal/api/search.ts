@@ -46,6 +46,7 @@ export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
       compact(infiniteData.pages.flatMap((page) => page.data)),
 
     getNextPageParam: (lastPage) => lastPage.pageParam,
-    enabled: Boolean(owner && (query || journalType))
+    enabled: Boolean(owner && (query || journalType)),
+    staleTime: 10000
   });
 }

@@ -39,7 +39,7 @@ export function useRestrictionState(
       const { secondsToStart } = challengeUtils(challenge as ListChallengeItem);
       const startTime = dayjs.tz().add(secondsToStart, 'second');
       const currentTime = dayjs.tz();
-      const validUntil = dayjs.tz(challenge.validUntil);
+      const validUntil = dayjs.utc(challenge.validUntil).tz();
 
       // Challenge premier
       if (currentTime.isBefore(startTime)) {
@@ -78,9 +78,8 @@ export function useRestrictionState(
         }
       } else {
         // Challenge is ended (evergreen) now, can be joined anytime
-        const userJoinTime = dayjs.tz(progress.startTime);
+        const userJoinTime = dayjs.utc(progress.startTime).tz();
         const daysSinceJoined = currentTime.diff(userJoinTime, 'day');
-
         // Unlock days one by one, relative to when user started the challenge
         if (dayIndex <= daysSinceJoined) {
           return { type: ChallengeRestrictionType.NONE };

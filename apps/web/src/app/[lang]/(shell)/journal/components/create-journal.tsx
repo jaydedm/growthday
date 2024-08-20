@@ -1,6 +1,6 @@
 'use client';
 
-import { JournalType } from '@/__generated__/API';
+import { Journal, JournalType } from '@/__generated__/API';
 import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
@@ -30,12 +30,16 @@ type CreateJournalProps = {
   hideJournalPrompts?: boolean;
   paperContainerStyles?: Record<string, string | number>;
   disableAutofocus?: boolean;
+  parentId?: NonNullable<Journal['parentId']>;
+  onCreate?(): void;
 };
 
 export function CreateJournal({
   hideJournalPrompts,
   disableAutofocus,
-  paperContainerStyles = {}
+  paperContainerStyles = {},
+  parentId,
+  onCreate
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
@@ -46,9 +50,9 @@ export function CreateJournal({
     customPrompts,
     images,
     type: journalType
-  } = journalStore.useTracked.create();
+  } = journalStore.useTracked.getCreateByParentId(parentId);
   const setCreateData = journalStore.set.setCreateData;
-  const { isPending, mutateAsync } = useCreateJournal();
+  const { isPending, mutateAsync } = useCreateJournal({ onSuccess: onCreate });
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -81,18 +85,24 @@ export function CreateJournal({
       if (input === JournalType.GROWTH_PROMPT) {
         const growthPrompts = journalPromptQuestions[JournalType.GROWTH_PROMPT];
         const randomIndex = Math.floor(Math.random() * growthPrompts.length);
-        setCreateData({
-          customPrompts: [growthPrompts[randomIndex]],
-          responses: ['']
-        });
+        setCreateData(
+          {
+            customPrompts: [growthPrompts[randomIndex]],
+            responses: ['']
+          },
+          parentId
+        );
       } else {
-        setCreateData({
-          customPrompts: [],
-          responses: new Array(journalPromptQuestions[input].length).fill('')
-        });
+        setCreateData(
+          {
+            customPrompts: [],
+            responses: new Array(journalPromptQuestions[input].length).fill('')
+          },
+          parentId
+        );
       }
     },
-    [setCreateData]
+    [parentId, setCreateData]
   );
 
   const handleTabChange = useCallback(
@@ -107,11 +117,11 @@ export function CreateJournal({
           })
         )
       ) {
-        setCreateData({ type: newJournalType });
+        setCreateData({ type: newJournalType }, parentId);
         resetResponses(newJournalType);
       }
     },
-    [i18n, isEmptyResponse, resetResponses, setCreateData]
+    [i18n, isEmptyResponse, parentId, resetResponses, setCreateData]
   );
 
   const handleSave = useCallback(async () => {
@@ -122,22 +132,27 @@ export function CreateJournal({
       journalType,
       responses,
       customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
-      images
+      images,
+      parentId
     });
-    setCreateData({
-      type: JournalType.CUSTOM,
-      images: []
-    });
+    setCreateData(
+      {
+        type: JournalType.CUSTOM,
+        images: []
+      },
+      parentId
+    );
     resetResponses(JournalType.CUSTOM);
   }, [
-    userId,
     disabledState,
     isValid,
     mutateAsync,
+    userId,
     journalType,
     responses,
     customPrompts,
     images,
+    parentId,
     setCreateData,
     resetResponses,
     i18n
@@ -146,12 +161,12 @@ export function CreateJournal({
   const handleImageChange = (
     callback: (prevState: UploadedImage[]) => UploadedImage[]
   ) => {
-    setCreateData({ images: callback(images) });
+    setCreateData({ images: callback(images) }, parentId);
   };
 
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
-      journalStore.set.setCreateIndexedResponse(index, response);
+      journalStore.set.setCreateIndexedResponse(index, response, parentId);
     },
     200
   );
@@ -224,18 +239,19 @@ export function CreateJournal({
           })}
 
           <Stack
-            sx={{width:"100%",
-              alignItems:"end",
-              flexDirection : (isMobileView ? "column": "row"),
-              justifyContent:"space-between"
+            sx={{
+              width: '100%',
+              alignItems: 'end',
+              flexDirection: isMobileView ? 'column' : 'row',
+              justifyContent: 'space-between'
             }}
-            >
-          <ImageUploadList
-            feature="journal"
-            value={images}
-            onChange={handleImageChange}
-            maxFiles={10}
-          />
+          >
+            <ImageUploadList
+              feature="journal"
+              value={images}
+              onChange={handleImageChange}
+              maxFiles={10}
+            />
             <LoadingButton
               {...((disabledState || !isValid) && {
                 disabled: true

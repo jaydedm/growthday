@@ -58,7 +58,9 @@
     "tabAllChallenges": "Todos los desafíos",
     "tabCompleted": "Completado",
     "task": {
+      "completed": "Completado",
       "join-to-unlock": "Únete al desafío para desbloquear",
+      "mark-complete": "Marcar como completado",
       "number-label": "Tarea {taskNumber}"
     },
     "tasksCount": "Tareas de {completedTasksCount}/{totalTasksCount}",

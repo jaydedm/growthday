@@ -58,7 +58,9 @@
     "tabAllChallenges": "All Challenges",
     "tabCompleted": "Completed",
     "task": {
+      "completed": "Completed",
       "join-to-unlock": "Join Challenge to Unlock",
+      "mark-complete": "Mark Complete",
       "number-label": "Task {taskNumber}"
     },
     "tasksCount": "{completedTasksCount}/{totalTasksCount} tasks",

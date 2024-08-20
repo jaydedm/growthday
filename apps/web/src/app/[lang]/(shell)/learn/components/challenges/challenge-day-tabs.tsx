@@ -79,13 +79,7 @@ export function ChallengeDayTabs({
                     justifyContent="center"
                     p={2}
                   >
-                    <Typography
-                      variant="body2"
-                      fontWeight={'bold'}
-                      component="div"
-                      align="center"
-                      gutterBottom
-                    >
+                    <Typography variant="subtitle2" align="center" gutterBottom>
                       {day.title}
                     </Typography>
                     <Chip

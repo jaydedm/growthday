@@ -4,19 +4,25 @@ import { RenderHTML } from '@/libs/editor/html';
 import { EntityPlayback } from '../../playback/entity-playback';
 import { ChallengeDayProps } from '../challenge-day';
 import { EntityItem } from '@/api/entities/types';
-import { EntityImageType } from '@/__generated__/API';
+import { ChallengeTaskProgress, EntityImageType } from '@/__generated__/API';
 import { findEntityImages } from '@/utils/find-entity';
 import Image from 'next/image';
 import { RestrictChallengeTask } from '../restrict-challenge-task';
 import { Trans } from '@lingui/macro';
 import { CustomChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import { CompleteChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/complete-challenge-task';
 
 export type ChallengeTaskProps = {
   task: EntityItem;
   taskIndex: number;
   dayIndex: number;
-} & Pick<ChallengeDayProps, 'handleJoin' | 'challenge' | 'challengeProgress'>;
+  taskProgress: ChallengeTaskProgress | null | undefined;
+} & Pick<
+  ChallengeDayProps,
+  'handleJoin' | 'challenge' | 'challengeProgress' | 'day'
+>;
 
 export function ChallengeTask({
   task,
@@ -24,7 +30,9 @@ export function ChallengeTask({
   dayIndex,
   handleJoin,
   challenge,
-  challengeProgress
+  challengeProgress,
+  taskProgress,
+  day
 }: ChallengeTaskProps) {
   const image = useMemo(() => {
     const image = findEntityImages(
@@ -56,9 +64,17 @@ export function ChallengeTask({
         >
           <Trans id="challenge.task.number-label">Task {taskNumber}</Trans>
         </Typography>
-        <Typography variant="h6" gutterBottom>
-          {task.title}
-        </Typography>
+        <Stack alignItems={'center'} justifyContent={'space-between'} mb={2}>
+          <Typography variant="subtitle2">{task.title}</Typography>
+          {!!challengeProgress && (
+            <CompleteChallengeTask
+              day={day}
+              task={task}
+              taskProgress={taskProgress}
+              challengeProgress={challengeProgress}
+            />
+          )}
+        </Stack>
         {task.description && (
           <Box mb={2}>
             <RenderHTML>{task.description}</RenderHTML>
@@ -66,9 +82,17 @@ export function ChallengeTask({
         )}
         {image && <Image fill src={image} alt={task.title} />}
         <EntityPlayback entity={task as EntityItem} />
-        <Box mt={2}>
-          <CustomChallengeTask task={task} />
-        </Box>
+        {!!challengeProgress && (
+          <Box mt={2}>
+            <CustomChallengeTask
+              day={day}
+              task={task}
+              taskProgress={taskProgress}
+              challengeProgress={challengeProgress}
+              challenge={challenge}
+            />
+          </Box>
+        )}
       </CardContent>
     </Card>
   );

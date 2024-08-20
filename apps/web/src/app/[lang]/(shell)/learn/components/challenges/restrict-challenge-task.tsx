@@ -1,5 +1,5 @@
 import { ParentEntityItem } from '@/api/entities/types';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { absoluteFill, centeredContent } from '@/utils/styles';
 import { Trans } from '@lingui/macro';
 import { LockOutlined } from '@mui/icons-material';
@@ -50,7 +50,7 @@ export function RestrictChallengeTask({
     }
   });
 
-  const getLockMessage = () => {
+  const lockMessage = useMemo(() => {
     if (
       challengeRestriction.type === ChallengeRestrictionType.LOCKED_DAY ||
       challengeRestriction.type === ChallengeRestrictionType.NOT_STARTED
@@ -80,7 +80,7 @@ export function RestrictChallengeTask({
     }
 
     return null;
-  };
+  }, [challengeRestriction, handleJoin, loading]);
 
   if (challengeRestriction.type === ChallengeRestrictionType.NONE) {
     return null;
@@ -99,7 +99,7 @@ export function RestrictChallengeTask({
           gap: 2
         }}
       >
-        {getLockMessage()}
+        {lockMessage}
       </Box>
     </Box>
   );

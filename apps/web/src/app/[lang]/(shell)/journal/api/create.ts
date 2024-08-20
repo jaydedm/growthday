@@ -35,7 +35,10 @@ const addJournalToQueryData = (
       // Do not add to search query
       !filters?.query &&
       // Do not add to any other journal type
-      (!filters?.journalType || filters?.journalType === newJournal.journalType)
+      (!filters?.journalType ||
+        filters?.journalType === newJournal.journalType) &&
+      // Do not add to any other entry with given parent
+      (!filters?.parentId || filters?.parentId === newJournal.parentId)
     ) {
       queryClient.setQueryData<JournalsInfiniteData>(queryKey, () => {
         return produce(
@@ -63,7 +66,11 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
   return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
 };
 
-export function useCreateJournal() {
+type CreateJournalOptions = {
+  onSuccess?(): void;
+};
+
+export function useCreateJournal(options: CreateJournalOptions = {}) {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const queryKey = listJournalsQueryKey().slice(0, -1);
@@ -132,6 +139,7 @@ export function useCreateJournal() {
         queryKey,
         refetchType: 'none'
       });
+      options.onSuccess?.();
     }
   });
 }

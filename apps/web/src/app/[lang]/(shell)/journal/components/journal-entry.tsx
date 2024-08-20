@@ -31,12 +31,14 @@ import {
   bindDialog
 } from 'material-ui-popup-state/hooks';
 import { UpdateJournal } from './update-journal';
+import { SxProps } from '@mui/material/styles';
 
 export type JournalEntryProps = {
   journal: JournalItem;
+  cardProps?: SxProps;
 };
 
-export function JournalEntry({ journal }: JournalEntryProps) {
+export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
   const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
   const { mutateAsync: deleteJournal } = useDeleteJournal();
@@ -73,7 +75,7 @@ export function JournalEntry({ journal }: JournalEntryProps) {
   return (
     <>
       <DeleteJournalDialog onDelete={onDelete} {...bindDialog(dialogState)} />
-      <Card>
+      <Card sx={cardProps}>
         <CardContent>
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
             <Stack spacing={0} direction={{ xs: 'row', md: 'column' }}>

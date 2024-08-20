@@ -26,17 +26,25 @@ export type JournalStoreUpdateItem = {
 
 /** Represents the overall structure of the journal store. */
 export type JournalStore = {
-  create: JournalStoreCreateItem;
   update: Record<string, JournalStoreUpdateItem>;
+  create: Record<string, JournalStoreCreateItem>;
 };
 
+export const DefaultJournalParent = 'DEFAULT';
+const DefaultCreateItem: JournalStoreCreateItem = {
+  type: JournalType.CUSTOM,
+  images: [],
+  responses: [],
+  customPrompts: []
+};
 /** The initial value for the journal store. */
 const initialValue: JournalStore = {
+  // Create state is kept separate for different parent IDs
   create: {
-    type: JournalType.CUSTOM,
-    images: [],
-    responses: [],
-    customPrompts: []
+    [DefaultJournalParent]: assign(
+      {},
+      DefaultCreateItem
+    ) as JournalStoreCreateItem
   },
   update: {}
 };
@@ -50,71 +58,101 @@ export const journalStore = createStore('journal')<JournalStore>(initialValue, {
     enabled: true,
     storage: createJSONStorage(() => idbStorage)
   }
-}).extendActions((set, get, api) => ({
-  /**
-   * Sets a response in the create object at the specified index.
-   * @param index - The index of the response to set.
-   * @param response - The response string to set.
-   */
-  setCreateIndexedResponse(index: number, response: string) {
-    set.state((draft) => {
-      draft.create.responses[index] = response;
-    });
-  },
+})
+  .extendSelectors((state, get) => ({
+    getCreateByParentId(parentId = DefaultJournalParent) {
+      return (
+        get.create()[parentId] ||
+        (assign({}, DefaultCreateItem) as JournalStoreCreateItem)
+      );
+    }
+  }))
+  .extendActions((set, get, api) => ({
+    /**
+     * Sets a response in the create object at the specified index.
+     * @param index - The index of the response to set.
+     * @param response - The response string to set.
+     * @param [parentId] - parent ID for journal entry
+     */
+    setCreateIndexedResponse(
+      index: number,
+      response: string,
+      parentId = DefaultJournalParent
+    ) {
+      console.log('Creating indexed entry for parent', parentId);
+      set.state((draft) => {
+        if (!draft.create[parentId]) {
+          draft.create[parentId] = assign(
+            {},
+            DefaultCreateItem
+          ) as JournalStoreCreateItem;
+        }
+        draft.create[parentId].responses[index] = response;
+      });
+    },
 
-  /**
-   * Sets partial data in the create object.
-   * @param input - The partial data to assign to the create object.
-   */
-  setCreateData(input: Partial<JournalStoreCreateItem>) {
-    set.state((draft) => {
-      assign(draft.create, input);
-    });
-  },
+    /**
+     * Sets partial data in the create object.
+     * @param input - The partial data to assign to the create object.
+     * @param [parentId] - parent ID for journal entry
+     */
+    setCreateData(
+      input: Partial<JournalStoreCreateItem>,
+      parentId = DefaultJournalParent
+    ) {
+      set.state((draft) => {
+        if (!draft.create[parentId]) {
+          draft.create[parentId] = assign(
+            {},
+            DefaultCreateItem
+          ) as JournalStoreCreateItem;
+        }
+        assign(draft.create[parentId], input);
+      });
+    },
+    /**
+     * Sets a response in the update object for the specified ID at the specified index.
+     * @param id - The ID of the update object.
+     * @param index - The index of the response to set.
+     * @param response - The response string to set.
+     */
+    setUpdateIndexedResponse(id: string, index: number, response: string) {
+      set.state((draft) => {
+        if (!draft.update[id]) {
+          draft.update[id] = { responses: [] };
+        }
+        draft.update[id].responses[index] = response;
+      });
+    },
 
-  /**
-   * Sets a response in the update object for the specified ID at the specified index.
-   * @param id - The ID of the update object.
-   * @param index - The index of the response to set.
-   * @param response - The response string to set.
-   */
-  setUpdateIndexedResponse(id: string, index: number, response: string) {
-    set.state((draft) => {
-      if (!draft.update[id]) {
-        draft.update[id] = { responses: [] };
-      }
-      draft.update[id].responses[index] = response;
-    });
-  },
+    /**
+     * Sets the responses array for the specified ID in the update object.
+     * @param id - The ID of the update object.
+     * @param responses - The responses array to set.
+     */
+    setUpdateResponses(id: string, responses: string[]) {
+      set.state((draft) => {
+        draft.update[id] = { responses };
+      });
+    },
 
-  /**
-   * Sets the responses array for the specified ID in the update object.
-   * @param id - The ID of the update object.
-   * @param responses - The responses array to set.
-   */
-  setUpdateResponses(id: string, responses: string[]) {
-    set.state((draft) => {
-      draft.update[id] = { responses };
-    });
-  },
+    /**
+     * Resets the responses for the specified ID in the update object.
+     * @param id - The ID of the update object to reset.
+     */
+    resetUpdateResponses(id: string) {
+      set.state((draft) => {
+        delete draft.update[id];
+      });
+    },
 
-  /**
-   * Resets the responses for the specified ID in the update object.
-   * @param id - The ID of the update object to reset.
-   */
-  resetUpdateResponses(id: string) {
-    set.state((draft) => {
-      delete draft.update[id];
-    });
-  },
-
-  /**
-   * Resets the entire journal store to its initial value.
-   */
-  reset() {
-    set.state((draft) => {
-      draft.create = initialValue.create;
-      draft.update = initialValue.update;
-    });
-  }
-}));
+    /**
+     * Resets the entire journal store to its initial value.
+     */
+    reset() {
+      set.state((draft) => {
+        draft.create = initialValue.create;
+        draft.update = initialValue.update;
+      });
+    }
+  }));

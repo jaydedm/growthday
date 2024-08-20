@@ -2,15 +2,44 @@ import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challe
 import { EntityType } from '@/__generated__/API';
 import { JournalChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/journal-challenge-task';
 import { ShareChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/share-challenge-task';
+import { ChallengeProgress } from '@/api/challenges/types';
 
-export type CustomChallengeTaskProps = Pick<ChallengeTaskProps, 'task'>;
+export type CustomChallengeTaskProps = Pick<
+  ChallengeTaskProps,
+  'task' | 'taskProgress' | 'day' | 'challenge'
+> & { challengeProgress: ChallengeProgress };
 
-export function CustomChallengeTask({ task }: CustomChallengeTaskProps) {
+export function isCustomChallengeTask(task: CustomChallengeTaskProps['task']) {
+  return task.entityType !== EntityType.CHALLENGE_TASK_ITEM;
+}
+
+export function CustomChallengeTask({
+  task,
+  challengeProgress,
+  taskProgress,
+  day,
+  challenge
+}: CustomChallengeTaskProps) {
   switch (task.entityType) {
     case EntityType.CHALLENGE_TASK_JOURNAL:
-      return <JournalChallengeTask />;
+      return (
+        <JournalChallengeTask
+          taskProgress={taskProgress}
+          task={task}
+          day={day}
+          challengeProgress={challengeProgress}
+          challenge={challenge}
+        />
+      );
     case EntityType.CHALLENGE_TASK_SHARE:
-      return <ShareChallengeTask />;
+      return (
+        <ShareChallengeTask
+          taskProgress={taskProgress}
+          task={task}
+          day={day}
+          challengeProgress={challengeProgress}
+        />
+      );
     default:
       return null;
   }

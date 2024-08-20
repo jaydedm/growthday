@@ -22,33 +22,29 @@ export function ChallengeDays({
     [entity.children.entities]
   );
 
-  const lastCompletedIndex = useMemo(() => {
-    const lastProgress = progress?.children?.find(
-      (child) => !child?.completeTime
-    );
-
-    if (lastProgress) {
-      const lastCompletedDay = days.findIndex(
-        (day) => day.slugId === lastProgress.entityId
-      );
-
-      if (lastCompletedDay != -1 && lastCompletedDay + 1 < days.length) {
-        return lastCompletedDay + 1;
-      }
-    }
-
-    return 0;
-  }, [progress, days]);
-
-  const [activeTab, setActiveTab] = useState(lastCompletedIndex);
-
   const progressMap = useMemo(
     () => keyBy(progress?.children, 'entityId'),
     [progress?.children]
   ) as Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
 
+  const lastCompletedIndex = useMemo(() => {
+    const lastCompletedDay = days.findIndex(
+      (day) => !!progressMap[day.slugId]?.completeTime
+    );
+
+    if (lastCompletedDay !== -1 && lastCompletedDay + 1 < days.length) {
+      return lastCompletedDay + 1;
+    }
+
+    return 0;
+  }, [progressMap, days]);
+
+  const [activeTab, setActiveTab] = useState(lastCompletedIndex);
+
   const activeDay = days.at(activeTab) ?? null;
-  ``;
+  const activeDayProgress = activeDay
+    ? (progressMap[activeDay.slugId] ?? null)
+    : null;
 
   return (
     <>
@@ -65,6 +61,7 @@ export function ChallengeDays({
           handleJoin={handleJoin}
           day={activeDay}
           challengeProgress={progress}
+          dayProgress={activeDayProgress}
         />
       )}
     </>
