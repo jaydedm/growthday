@@ -8,8 +8,8 @@ import {
 import { PersonalizeApi } from './personalize/resource';
 import { PERSONALIZE_DATASETS_BUCKET } from './constants';
 import {
-  configureRecommenderEntityTopPicks,
-  recommenderEntityTopPicks
+  configureRecommenderCreator,
+  recommenderCreator
 } from './functions/recommender/resource';
 import {
   configureDynamoStreamEntityPutItem,
@@ -32,7 +32,7 @@ const backend = defineBackend({
   copyDatasetsFromBucket,
   dynamoStreamEntityPutItem,
   dynamoStreamUserLifescoreSync,
-  recommenderEntityTopPicks
+  recommenderCreator
 });
 
 export type Backend = typeof backend;
@@ -60,7 +60,7 @@ const personalizeApi = new PersonalizeApi(
 );
 
 // Configure recommender lambda
-configureRecommenderEntityTopPicks(
+configureRecommenderCreator(
   backend,
   personalizeApi.datasetGroup.attrDatasetGroupArn
 );

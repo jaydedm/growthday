@@ -1,30 +1,38 @@
 import { defineFunction } from '@aws-amplify/backend';
-import { getResourceName } from '../../utils/resource';
 import { Backend } from '../../backend';
 import * as iam from 'aws-cdk-lib/aws-iam';
 
 /**
- * Creates a recommender associated with a domain dataset group.
+ * A lambda that creates a recommender by provided recommender type:
+ * - BECAUSE_YOU_WATCHED_X
+ * - MORE_LIKE_X
+ * - MOST_POPULAR
+ * - TRENDING_NOW
+ * - TOP_PICKS
+ *
+ *  The input payload
+ * ```json
+ * {
+ *   "recommenderType": "TOP_PICKS"
+ * }
+ * ```
  *
  * It is not possible to create a recommender as a CloudFormation stack resource.
  * A recommender can only be created using the CLI or SDK.
  */
-export const recommenderEntityTopPicks = defineFunction({
-  name: 'recommender-entity-top-picks',
+export const recommenderCreator = defineFunction({
+  name: 'recommender-creator',
   entry: './handler.ts',
   environment: {
-    DATASET_GROUP_ARN: '',
-    RECIPE_ARN: 'arn:aws:personalize:::recipe/aws-vod-top-picks',
-    RECIPE_NAME: 'Top picks for you',
-    RECOMMENDER_NAME: getResourceName('EntityTopPicks')
+    DATASET_GROUP_ARN: ''
   }
 });
 
-export const configureRecommenderEntityTopPicks = (
+export const configureRecommenderCreator = (
   backend: Backend,
   datasetGroup: string
 ) => {
-  const lambda = backend.recommenderEntityTopPicks;
+  const lambda = backend.recommenderCreator;
 
   lambda.addEnvironment('DATASET_GROUP_ARN', datasetGroup);
 
