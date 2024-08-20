@@ -129,12 +129,13 @@ export function Player(props: PlayerProps) {
 
   const handlePlay = useCallback(
     (nativeEvent: MediaPlayEvent) => {
+      playerStore.set.pauseOtherPlayers(entityIdRef.current);
       if (playerStore.get.miniPlayerEntityId()) {
         playerStore.set.miniPlayerEntityId(undefined);
       }
       onPlayRef.current?.(nativeEvent);
     },
-    [onPlayRef]
+    [onPlayRef, entityIdRef]
   );
 
   return (

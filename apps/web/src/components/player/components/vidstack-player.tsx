@@ -122,6 +122,7 @@ export function VidstackPlayer({
     <MediaPlayer
       src=""
       onProviderChange={onProviderChange}
+      playsInline
       {...props}
       // @ts-ignore
       storage={playerLocalMediaStorage}

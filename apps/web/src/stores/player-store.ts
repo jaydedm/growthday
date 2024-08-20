@@ -202,6 +202,21 @@ export const playerStore = createStore('player')<PlayerStore>(
       }
     },
     /**
+     * Pause all other players except for current player
+     * @param currentEntityId - The ID of the player entity.
+     */
+    pauseOtherPlayers: (currentEntityId: string) => {
+      const playerInstancesMap = get.playerInstancesMap();
+      for (const [entityId, instance] of Object.entries(playerInstancesMap)) {
+        if (entityId !== currentEntityId) {
+          const player = instance.ref.current;
+          if (player?.state?.playing) {
+            player.pause();
+          }
+        }
+      }
+    },
+    /**
      * Resets the player store and clears storage.
      */
     reset: () => {
