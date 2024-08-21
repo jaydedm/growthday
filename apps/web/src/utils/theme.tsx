@@ -22,6 +22,7 @@ import {
   ptPT as gridPt
 } from '@mui/x-data-grid/locales';
 import { Localization as GridLocalization } from '@mui/x-data-grid/utils/getGridLocalization';
+import { buttonClasses } from '@mui/material/Button';
 
 const shadows = [...defaultShadows] as Shadows;
 shadows[1] = '0 0 8px #0000000a';
@@ -83,9 +84,12 @@ const baseThemeOptions: ThemeOptions = {
         variant: 'contained'
       },
       styleOverrides: {
-        root: {
-          borderRadius: 24
-        }
+        root: ({ theme }) => ({
+          borderRadius: 24,
+          [`&.${buttonClasses.outlined}.${buttonClasses.colorInherit}`]: {
+            borderColor: theme.palette.action.focus
+          }
+        })
       },
       variants: [
         {

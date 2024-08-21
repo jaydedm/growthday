@@ -155,13 +155,15 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   const _forceUpdate = useForcedRerendering();
   const forceUpdate = useDebounceCallback(_forceUpdate, 100);
   const user = authStore.useTracked.user();
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const { data: ub } = useUserbackWidget({
     after_send: async (data) => {
       await afterSendRef.current?.(data);
       ub?.close();
       onCloseRef.current?.();
-    }
+    },
+    on_load: () => setIsLoaded(true)
   });
 
   useEffect(() => {
@@ -277,7 +279,7 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
    * Updates the capturing state and forces a component re-render based on observed changes.
    */
   useEffect(() => {
-    if (ub) {
+    if (isLoaded && ub) {
       let observer: MutationObserver | null;
       const el = getUserbackContainerEl();
       if (el) {
@@ -298,7 +300,7 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
         observer?.disconnect();
       };
     }
-  }, [afterSendRef, forceUpdate, onCloseRef, ub]);
+  }, [isLoaded, afterSendRef, forceUpdate, onCloseRef, ub]);
 
   return {
     isOpen,
