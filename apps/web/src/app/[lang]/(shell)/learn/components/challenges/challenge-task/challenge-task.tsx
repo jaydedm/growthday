@@ -54,46 +54,47 @@ export function ChallengeTask({
         dayIndex={dayIndex}
         taskIndex={taskIndex}
         challengeProgress={challengeProgress}
-      />
-      <CardContent>
-        <Typography
-          variant="caption"
-          color="text.secondary"
-          gutterBottom
-          component={'p'}
-        >
-          <Trans id="challenge.task.number-label">Task {taskNumber}</Trans>
-        </Typography>
-        <Stack alignItems={'center'} justifyContent={'space-between'} mb={2}>
-          <Typography variant="subtitle2">{task.title}</Typography>
-          {!!challengeProgress && (
-            <CompleteChallengeTask
-              day={day}
-              task={task}
-              taskProgress={taskProgress}
-              challengeProgress={challengeProgress}
-            />
+      >
+        <CardContent>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            gutterBottom
+            component={'p'}
+          >
+            <Trans id="challenge.task.number-label">Task {taskNumber}</Trans>
+          </Typography>
+          <Stack alignItems={'center'} justifyContent={'space-between'} mb={2}>
+            <Typography variant="subtitle2">{task.title}</Typography>
+            {!!challengeProgress && (
+              <CompleteChallengeTask
+                day={day}
+                task={task}
+                taskProgress={taskProgress}
+                challengeProgress={challengeProgress}
+              />
+            )}
+          </Stack>
+          {task.description && (
+            <Box mb={2}>
+              <RenderHTML>{task.description}</RenderHTML>
+            </Box>
           )}
-        </Stack>
-        {task.description && (
-          <Box mb={2}>
-            <RenderHTML>{task.description}</RenderHTML>
-          </Box>
-        )}
-        {image && <Image fill src={image} alt={task.title} />}
-        <EntityPlayback entity={task as EntityItem} />
-        {!!challengeProgress && (
-          <Box mt={2}>
-            <CustomChallengeTask
-              day={day}
-              task={task}
-              taskProgress={taskProgress}
-              challengeProgress={challengeProgress}
-              challenge={challenge}
-            />
-          </Box>
-        )}
-      </CardContent>
+          {image && <Image fill src={image} alt={task.title} />}
+          <EntityPlayback entity={task as EntityItem} />
+          {!!challengeProgress && (
+            <Box mt={2}>
+              <CustomChallengeTask
+                day={day}
+                task={task}
+                taskProgress={taskProgress}
+                challengeProgress={challengeProgress}
+                challenge={challenge}
+              />
+            </Box>
+          )}
+        </CardContent>
+      </RestrictChallengeTask>
     </Card>
   );
 }

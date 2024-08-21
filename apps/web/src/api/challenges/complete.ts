@@ -91,7 +91,7 @@ export function useCompleteChallengeTask() {
       });
 
       const response = await graphql.models.ChallengeProgress.update(
-        pick(updatedProgress, 'id', 'children', 'completeTime')
+        pick(updatedProgress, 'id', 'children', 'completeTime', 'coinsEarned')
       );
 
       if ('errors' in response && response.errors?.length) {

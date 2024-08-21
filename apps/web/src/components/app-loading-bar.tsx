@@ -8,10 +8,5 @@ import { alpha } from '@mui/material/styles';
  */
 export function AppLoadingBar() {
   const theme = useTheme();
-  return (
-    <AppProgressBar
-      color={alpha(theme.palette.common.white, 0.4)}
-      delay={200}
-    />
-  );
+  return <AppProgressBar color={theme.palette.common.white} delay={200} />;
 }

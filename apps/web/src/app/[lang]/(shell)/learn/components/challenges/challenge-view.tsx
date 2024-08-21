@@ -1,7 +1,6 @@
 'use client';
 
 import { useGetChallengeProgress } from '@/api/challenges/get';
-import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
 import { ChallengeCompletedOn } from './challenge-completed-on';
@@ -11,33 +10,29 @@ import { ChallengeSocialProof } from './challenge-social-proof';
 import { challengeUtils } from '../../utils/challenge-utils';
 import { PageTitle } from '@/components/page-title';
 import { RenderHTML } from '@/libs/editor/html';
-import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import dayjs from 'dayjs';
-import { useState } from 'react';
-import { v4 as uuidV4 } from 'uuid';
 import Paper from '@mui/material/Paper';
 import { ChallengeDays } from './challenge-days';
-import { usePathname, useRouter } from 'next/navigation';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
+import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
   progressId?: string;
 };
 
-export function ChallengeView({
-  entity,
-  progressId: progressIdProp
-}: ChallengeViewProps) {
-  const [progressId, setProgressId] = useState(progressIdProp);
-  const userId = authStore.useTracked.userId();
-  const { data: progress, isLoading } = useGetChallengeProgress(progressId);
+export function ChallengeView({ entity, progressId }: ChallengeViewProps) {
+  const { handleJoin, currentProgressId, isJoining } = useJoinChallenge({
+    entity,
+    progressId
+  });
+
+  const { data: progress, isLoading } =
+    useGetChallengeProgress(currentProgressId);
   const { data: socialProof } = useGetSocialProof(entity.slugId);
-  const { mutateAsync: joinChallenge, isPending } = useJoinChallengeMutation();
   const {
     totalDaysCount,
     totalTasksCount,
@@ -47,55 +42,6 @@ export function ChallengeView({
     isComplete,
     completeOrEndTime
   } = challengeUtils(entity, progress);
-
-  const challengeStartTime = dayjs.tz(entity.startTime);
-  const isSignedIn = authStore.useTracked.isSignedIn();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const handleJoin = async () => {
-    if (!isSignedIn) {
-      router.push('/sign-in');
-      return;
-    }
-    let startTime = dayjs.tz();
-
-    if (challengeStartTime.isAfter(startTime)) {
-      startTime = challengeStartTime;
-    }
-
-    const endTime = dayjs
-      .tz(startTime)
-      .add(entity.children.entities.length, 'days')
-      .subtract(1, 'milliseconds');
-
-    const children = entity.children.entities.map((day, index) => ({
-      id: uuidV4(),
-      startTime: startTime.add(index, 'days').toISOString(),
-      completeTime: null,
-      entityId: day.slugId,
-      coinsEarned: 0,
-      children: day.children.entities.map((task) => ({
-        id: uuidV4(),
-        completeTime: null,
-        entityId: task.slugId
-      }))
-    }));
-
-    const newProgress = await joinChallenge({
-      entityId: entity.slugId,
-      startTime: startTime.toISOString(),
-      endTime: endTime.toISOString(),
-      coinsEarned: 0,
-      owner: userId,
-      completeTime: null,
-      children
-    });
-
-    setProgressId(newProgress.id);
-    router.replace(`${pathname}?ref=${newProgress.id}`);
-    router.refresh();
-  };
 
   return (
     <>
@@ -109,7 +55,7 @@ export function ChallengeView({
         {!isLoading && (!progress || isComplete) && (
           <LoadingButton
             variant={isComplete ? 'outlined' : 'contained'}
-            loading={isPending}
+            loading={isJoining}
             onClick={handleJoin}
             sx={{ whiteSpace: 'nowrap', marginTop: { md: '-5px!important' } }}
           >

@@ -11,8 +11,16 @@ import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { EntitySidebar } from '../../components/entities/entity-sidebar';
+import dynamic from 'next/dynamic';
+const RestrictChallengeSidebar = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/restrict-challenge-sidebar'
+    ).then((module) => module.RestrictChallengeSidebar),
+  { ssr: false }
+);
 
 export async function generateMetadata(
   props: PageProps<{ slug: [string, string | undefined] }>
@@ -75,7 +83,14 @@ export default async function ChallengePage({
           ]
         }}
         SocialShareButtonProps={{ title, description }}
-        drawerContent={<EntitySidebar entity={challenge} />}
+        drawerContent={
+          <RestrictChallengeSidebar
+            challenge={challenge}
+            progressId={progressId}
+          >
+            <EntitySidebar entity={challenge} />
+          </RestrictChallengeSidebar>
+        }
       >
         <ChallengeView entity={challenge} progressId={progressId} />
       </DrawerLayout>

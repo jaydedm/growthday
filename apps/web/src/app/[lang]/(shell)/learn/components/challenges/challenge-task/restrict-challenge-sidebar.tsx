@@ -1,0 +1,35 @@
+'use client';
+import { ParentEntityItem } from '@/api/entities/types';
+import { RestrictChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/restrict-challenge-task';
+import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
+import { PropsWithChildren } from 'react';
+import { useGetChallengeProgress } from '@/api/challenges/get';
+
+export type RestrictChallengeSidebarProps = {
+  challenge: ParentEntityItem;
+  progressId?: string;
+};
+
+export function RestrictChallengeSidebar({
+  challenge,
+  progressId,
+  children
+}: PropsWithChildren<RestrictChallengeSidebarProps>) {
+  const { handleJoin, currentProgressId } = useJoinChallenge({
+    entity: challenge,
+    progressId
+  });
+  const { data: progress } = useGetChallengeProgress(currentProgressId);
+
+  return (
+    <RestrictChallengeTask
+      onJoin={handleJoin}
+      challenge={challenge}
+      dayIndex={0}
+      taskIndex={-1}
+      challengeProgress={progress}
+    >
+      {children}
+    </RestrictChallengeTask>
+  );
+}

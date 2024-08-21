@@ -1,5 +1,5 @@
 import { ParentEntityItem } from '@/api/entities/types';
-import { useMemo, useState } from 'react';
+import { PropsWithChildren, useMemo, useState } from 'react';
 import { absoluteFill, centeredContent } from '@/utils/styles';
 import { Trans } from '@lingui/macro';
 import { LockOutlined } from '@mui/icons-material';
@@ -25,8 +25,9 @@ export function RestrictChallengeTask({
   challenge,
   taskIndex,
   dayIndex,
-  challengeProgress
-}: RestrictChallengeTaskProps) {
+  challengeProgress,
+  children
+}: PropsWithChildren<RestrictChallengeTaskProps>) {
   const [loading, setLoading] = useState(false);
   const challengeRestriction = useRestrictionState(
     challenge,
@@ -82,12 +83,14 @@ export function RestrictChallengeTask({
     return null;
   }, [challengeRestriction, handleJoin, loading]);
 
-  if (challengeRestriction.type === ChallengeRestrictionType.NONE) {
-    return null;
+  const isLocked = challengeRestriction.type !== ChallengeRestrictionType.NONE;
+
+  if (!isLocked) {
+    return <>{children}</>;
   }
 
   return (
-    <Box borderRadius="inherit" sx={absoluteFill}>
+    <>
       <Box
         sx={{
           ...absoluteFill,
@@ -101,6 +104,19 @@ export function RestrictChallengeTask({
       >
         {lockMessage}
       </Box>
-    </Box>
+      {/* @ts-ignore */}
+      <Box
+        // Needs to be set to an empty string for React to work with native inert attribute
+        // Refer: https://github.com/facebook/react/issues/17157
+        inert={''}
+        tabIndex={-1}
+        sx={{
+          pointerEvents: 'none',
+          userSelect: 'none'
+        }}
+      >
+        {children}
+      </Box>
+    </>
   );
 }
