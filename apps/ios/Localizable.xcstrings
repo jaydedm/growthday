@@ -665,6 +665,9 @@
         }
       }
     },
+    "Account Info" : {
+
+    },
     "Activity" : {
 
     },
@@ -708,7 +711,7 @@
         }
       }
     },
-    "Additional info" : {
+    "Additional Info" : {
 
     },
     "All" : {
@@ -795,6 +798,7 @@
       }
     },
     "Back To Login" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -1005,6 +1009,9 @@
         }
       }
     },
+    "Check your email for a verification code from us. We'll use this code to transfer the account to your new email." : {
+
+    },
     "Checklist" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1092,6 +1099,9 @@
         }
       }
     },
+    "Confirm New Password" : {
+
+    },
     "Confirm Password" : {
       "localizations" : {
         "en-GB" : {
@@ -1131,6 +1141,9 @@
           }
         }
       }
+    },
+    "Confirmation Code" : {
+
     },
     "Continue to App" : {
       "localizations" : {
@@ -1251,6 +1264,9 @@
           }
         }
       }
+    },
+    "Current Password" : {
+
     },
     "Daily Fire" : {
 
@@ -2649,6 +2665,12 @@
         }
       }
     },
+    "New Email" : {
+
+    },
+    "New Password" : {
+
+    },
     "New to GrowthDay?" : {
       "localizations" : {
         "en-GB" : {
@@ -3183,7 +3205,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -3560,10 +3581,7 @@
         }
       }
     },
-    "Shake for Feedback" : {
-
-    },
-    "Shake to leave feedback about your GrowthDay experience" : {
+    "Shake to Leave Feedback" : {
 
     },
     "Show only pinned" : {
@@ -3917,7 +3935,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

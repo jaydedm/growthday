@@ -2,24 +2,26 @@ import SwiftUI
 import Amplify
 
 struct ConfirmPasswordScreen: View {
-    @Environment(Navigation.self) private var navigation
-    @Environment(ForgotPasswordForm.self) private var forgotPasswordForm
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.dismiss) private var dismiss
+    
     @State private var shouldShowPassword = false
+    @State private var isPasswordChangeComplete = false
+    @Binding var form: ForgotPasswordForm
+
     
     func resetPassword() {
-        forgotPasswordForm.resetValidations()
-        forgotPasswordForm.validateNewPassword()
+        form.resetValidations()
+        form.validateNewPassword()
         
-        if (forgotPasswordForm.hasError) { return }
+        if (form.hasError) { return }
         
         Task {
             do {
                 try await authSession.confirmResetPassword(
-                    username: forgotPasswordForm.email,
-                    newPassword: forgotPasswordForm.newPassword,
-                    confirmationCode: forgotPasswordForm.code
+                    username: form.email,
+                    newPassword: form.newPassword,
+                    confirmationCode: form.code
                 )
                 
                 Analytics.track(event: Click(
@@ -27,54 +29,50 @@ struct ConfirmPasswordScreen: View {
                     type: .button,
                     name: "Next"
                 ))
-                
-                navigation.navigate(screen: .changePasswordComplete)
             } catch let error as AuthError {
-                withAnimation { forgotPasswordForm.hasError = true }
-                forgotPasswordForm.errorMessage = error.errorDescription
+                withAnimation { form.hasError = true }
+                form.errorMessage = error.errorDescription
             }
         }
     }
     
     func resendCode() {
-        forgotPasswordForm.resetValidations()
+        form.resetValidations()
         
         Task {
             do {
-                try await authSession.resetPassword(email: forgotPasswordForm.email)
+                try await authSession.resetPassword(email: form.email)
                 Analytics.track(event: Click(
                     id: Identifiers.Screens.ForgotPassword.resendCodeButton,
                     type: .button,
                     name: "Resend Code"
                 ))
             } catch let error as AuthError {
-                withAnimation { forgotPasswordForm.hasError = true }
-                forgotPasswordForm.errorMessage = error.errorDescription
+                withAnimation { form.hasError = true }
+                form.errorMessage = error.errorDescription
             }
         }
     }
     
     var body: some View {
-        @Bindable var forgotPasswordForm = forgotPasswordForm
-        
         VStack(alignment: .leading) {
             Spacer()
             
             Text("Enter the 6-digit code").typography(.heading2)
                 .padding(.bottom, 8)
             
-            Text("Check \(forgotPasswordForm.email) for a verification code.")
+            Text("Check \(form.email) for a verification code.")
                 .typography(.bodySmall)
                 .foregroundStyle(.textSecondary)
                 .padding(.bottom, 20)
             
-            if (forgotPasswordForm.hasError) {
-                Text(forgotPasswordForm.errorMessage)
+            if (form.hasError) {
+                Text(form.errorMessage)
                     .typography(.bodySmall)
                     .foregroundStyle(.red)
             }
             
-            TextField("6 Digit-Code", text: $forgotPasswordForm.code).fieldStyle(.primary)
+            TextField("6 Digit-Code", text: $form.code).fieldStyle(.primary)
             
             Button(action: resendCode) {
                 Spacer()
@@ -86,10 +84,10 @@ struct ConfirmPasswordScreen: View {
             ZStack(alignment: .trailingLastTextBaseline) {
                 Group {
                     if (shouldShowPassword) {
-                        TextField("Password", text: $forgotPasswordForm.newPassword)
+                        TextField("Password", text: $form.newPassword)
                             .fieldStyle(.primary)
                     } else {
-                        SecureField("Password", text: $forgotPasswordForm.newPassword)
+                        SecureField("Password", text: $form.newPassword)
                             .fieldStyle(.primary)
                     }
                 }
@@ -101,11 +99,13 @@ struct ConfirmPasswordScreen: View {
                 }.padding(.trailing, 16)
             }
             
-            SecureField("Confirm Password", text: $forgotPasswordForm.confirmNewPassword)
+            SecureField("Confirm Password", text: $form.confirmNewPassword)
                 .fieldStyle(.primary)
             
             Button("Next", action: resetPassword)
                 .buttonStyle(.primary)
+                .navigationDestination(isPresented: $isPasswordChangeComplete, destination: { ChangePasswordCompleteScreen(form: $form)
+                })
             
             Spacer()
             
@@ -122,9 +122,19 @@ struct ConfirmPasswordScreen: View {
     }
 }
 
-#Preview {
-    ConfirmPasswordScreen()
-        .environment(AuthSessionModel())
-        .environment(Navigation())
-        .environment(ForgotPasswordForm())
+struct ConfirmPasswordScreenWrapper: View {
+    @State var form = ForgotPasswordForm()
+    
+    var body: some View {
+        ConfirmPasswordScreen(form: $form)
+            .environment(AuthSessionModel())
+    }
+}
+
+struct ConfirmPasswordScreenPreview: PreviewProvider {
+    static var previews: some View {
+        NavigationStack {
+            ConfirmPasswordScreenWrapper()
+        }
+    }
 }

@@ -5,7 +5,6 @@ struct ReportIssueTabView: View {
     @State private var viewModel = FeedbackViewModel()
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
 
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -25,6 +24,8 @@ struct ReportIssueTabView: View {
                         dismissKeyboard()
                         Task{
                             await viewModel.rewardCoin(sourceEvent: .issueReported)
+                            growthCoinSnackBar.title = "Feedback Submitted"
+                            growthCoinSnackBar.transaction = viewModel.growthCoin
                         }
                     }
                 }
@@ -33,10 +34,6 @@ struct ReportIssueTabView: View {
             .onTapGesture {
                 dismissKeyboard()
             }
-        }
-        .onChange(of: viewModel.growthCoin?.coinsAdded) {
-            growthCoinSnackBar.title = "Feedback Submitted"
-            growthCoinSnackBar.transaction = viewModel.growthCoin
         }
     }
 }

@@ -59,11 +59,14 @@ struct GrowthCoinModel {
 
 enum GrowthCoinTransactionValidator {
     case oncePerDay
+    case noValidation
     
     func validate(_ mostRecentTransaction: GrowthCoinTransaction?, _ mostRecentTransactionBySourceEvent: GrowthCoinTransaction?) -> Bool {
         switch self {
         case .oncePerDay:
             return validateOncePerDay(mostRecentTransaction, mostRecentTransactionBySourceEvent)
+        case .noValidation:
+            return true
         }
     }
     

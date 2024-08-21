@@ -3,26 +3,21 @@ import SwiftUI
 
 struct WelcomeScreen: View {
     @State var welcomeItems = getWelcomeItems()
-    @Environment(Navigation.self) private var navigation
     
-    func handlePickPlan() {
+    func trackPickPlan() {
         Analytics.track(event: Click(
             id: Identifiers.Screens.Welcome.PickPlanButton,
             type: .button,
             name: "Pick Your Plan"
         ))
-        
-        navigation.navigate(screen: .signUp)
     }
     
-    func handleSignIn() {
+    func trackSignIn() {
         Analytics.track(event: Click(
             id: Identifiers.Screens.Welcome.SignInButton,
             type: .button,
             name: "Sign In"
         ))
-        
-        navigation.navigate(screen: .signIn)
     }
     
      var body: some View {
@@ -45,11 +40,17 @@ struct WelcomeScreen: View {
 
             Spacer(minLength: 32)
              
-            Button("Pick Your Plan", action: handlePickPlan)
+            NavigationLink("Pick Your Plan") {
+                trackPickPlan()
+                return SignUpScreen()
+            }
             .buttonStyle(.primary)
             .accessibilityIdentifier(Identifiers.Screens.Welcome.PickPlanButton)
             
-            Button("Sign In", action: handleSignIn)
+            NavigationLink("Sign In") {
+                trackSignIn()
+                return SignInScreen()
+            }
             .buttonStyle(.ghost)
             .accessibilityIdentifier(Identifiers.Screens.Welcome.SignInButton)
         }.padding([.leading, .trailing], 24)
@@ -109,6 +110,7 @@ struct WelcomeCard: View {
 }
 
 #Preview {
-    WelcomeScreen()
-        .environment(Navigation())
+    NavigationStack {
+        WelcomeScreen()
+    }
 }

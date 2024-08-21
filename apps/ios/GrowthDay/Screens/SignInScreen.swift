@@ -2,8 +2,8 @@ import SwiftUI
 import Amplify
 
 struct SignInScreen: View {
-    @Environment(Navigation.self) private var navigation
     @Environment(\.dismiss) private var dismiss
+    @State private var isShowingSignUp = false
     
     func handleSignUp() {
         Analytics.track(event: Click(
@@ -12,7 +12,7 @@ struct SignInScreen: View {
             name: "Start your free trial"
         ))
         
-        navigation.navigate(screen: .signUp)
+        isShowingSignUp = true
     }
     
     var body: some View {
@@ -33,6 +33,7 @@ struct SignInScreen: View {
                     Text("New to GrowthDay?").typography(.bodySmall).foregroundStyle(.textSecondary)
                     Text("Start your free trial").typography(.bodySmall).foregroundStyle(.blue)
                 }
+                .navigationDestination(isPresented: $isShowingSignUp, destination: { SignUpScreen() })
             }.ignoresSafeArea(.keyboard)
         }
         .ignoresSafeArea(.keyboard)
@@ -45,12 +46,12 @@ struct SignInScreen: View {
 
 struct LoginForm: View {
     @Environment(AuthSessionModel.self) private var authSession
-    @Environment(Navigation.self) private var navigation
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var shouldShowPassword: Bool = false
     @State private var hasError = false
     @State private var errorMessage = ""
+    @State private var isPasswordForgotten = false
     
     func handleSignIn() {
         withAnimation { hasError = false }
@@ -91,7 +92,8 @@ struct LoginForm: View {
             type: .button,
             name: "Forgot Password?"
         ))
-        navigation.navigate(screen: .forgotPassword)
+        
+        isPasswordForgotten = true
     }
     
     var body: some View {
@@ -134,7 +136,9 @@ struct LoginForm: View {
         Button(action: handleForgotPassword) {
             Spacer()
             Text("Forgot Password?").typography(.bodySmall).foregroundStyle(.blue)
-        }.padding(.bottom, 24)
+        }
+        .padding(.bottom, 24)
+        .navigationDestination(isPresented: $isPasswordForgotten, destination: { ForgotPasswordScreen() })
         
         Button("Sign In", action: handleSignIn)
         .buttonStyle(.primary)
@@ -145,7 +149,8 @@ struct LoginForm: View {
 
 
 #Preview {
-    SignInScreen()
-        .environment(Navigation())
-        .environment(AuthSessionModel())
+    NavigationStack {
+        SignInScreen()
+            .environment(AuthSessionModel())        
+    }
 }

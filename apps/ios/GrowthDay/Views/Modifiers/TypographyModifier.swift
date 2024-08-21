@@ -46,11 +46,11 @@ enum textVariant {
 
 // Design System Typography Reference: https://www.figma.com/file/nzYXr5nyR7wJbcq3QWIGHy/00---Web-%7C-Foundation?type=design&node-id=86%3A82&mode=design&t=Dph2q4onwfE9MH49-1
 let textVariantStyles: [textVariant: TextStyle] = [
-    .body: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 3),
+    .body: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
     .bodySmall: TextStyle(size: 14, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 2),
     .button: TextStyle(size: 16, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 2),
     .buttonSmall: TextStyle(size: 14, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 2),
-    .caption: TextStyle(size: 12, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 2),
+    .caption: TextStyle(size: 12, fontFamily: "Inter-Regular", fontWeight: .regular, lineSpacing: 4),
     .captionSemibold: TextStyle(size: 12, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 2),
     .overline: TextStyle(size: 10, fontFamily: "Inter-Medium", fontWeight: .medium, lineSpacing: 1, textCase: .uppercase),
     .subHeading1: TextStyle(size: 16, fontFamily: "Inter-SemiBold", fontWeight: .semibold, lineSpacing: 2),

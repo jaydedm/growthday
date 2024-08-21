@@ -2,42 +2,41 @@ import SwiftUI
 import Amplify
 
 struct ForgotPasswordScreen: View {
+    @State var form: ForgotPasswordForm = ForgotPasswordForm()
+    @State var isPasswordReset = false
+    
     @Environment(AuthSessionModel.self) private var authSession
-    @Environment(Navigation.self) private var navigation
-    @Environment(ForgotPasswordForm.self) private var forgotPasswordForm
     @Environment(\.dismiss) private var dismiss
     
     func handleResetPassword() {
-        forgotPasswordForm.resetValidations()
-        forgotPasswordForm.validateEmail()
+        form.resetValidations()
+        form.validateEmail()
         
         Task {
             do {
-                try await authSession.resetPassword(email: forgotPasswordForm.email)
-                
+                try await authSession.resetPassword(email: form.email)
+
                 Analytics.track(event: Click(
                     id: Identifiers.Screens.ForgotPassword.sendCodeButton,
                     type: .button,
                     name: "Next"
                 ))
                 
-                navigation.navigate(screen: .confirmPassword)
+                isPasswordReset = true
             } catch let error as AuthError {
-                withAnimation { forgotPasswordForm.hasError = true }
+                withAnimation { form.hasError = true }
                 
                 if (error.errorDescription.starts(with: "Exception migrating user")) {
-                    forgotPasswordForm.errorMessage = "A user with this email address was not found"
+                    form.errorMessage = "A user with this email address was not found"
                     return
                 }
                 
-                forgotPasswordForm.errorMessage = error.errorDescription
+                form.errorMessage = error.errorDescription
             }
         }
     }
     
     var body: some View {
-        @Bindable var forgotPasswordForm = forgotPasswordForm
-        
         VStack(alignment: .leading) {
             Spacer()
             
@@ -49,30 +48,22 @@ struct ForgotPasswordScreen: View {
                 .foregroundStyle(.textSecondary)
                 .padding(.bottom, 20)
             
-            if (forgotPasswordForm.hasError) {
-                Text(forgotPasswordForm.errorMessage)
+            if (form.hasError) {
+                Text(form.errorMessage)
                     .typography(.bodySmall)
                     .foregroundStyle(.red)
             }
             
-            TextField("Email Address", text: $forgotPasswordForm.email)
+            TextField("Email Address", text: $form.email)
                 .fieldStyle(.primary)
                 .textInputAutocapitalization(.never)
             
             Button("Next", action: handleResetPassword)
                 .buttonStyle(.primary)
+                .navigationDestination(isPresented: $isPasswordReset, destination: { ConfirmPasswordScreen(form: $form)
+                })
             
             Spacer()
-            
-            Button(action: navigation.goBack) {
-                Spacer()
-                
-                Text("Back To Login")
-                    .typography(.bodySmall)
-                    .foregroundStyle(.blue)
-                
-                Spacer()
-            }
         }
         .padding([.leading, .trailing], 24)
         .navigationBarBackButtonHidden(true)
@@ -82,9 +73,11 @@ struct ForgotPasswordScreen: View {
     }
 }
 
-#Preview {
-    ForgotPasswordScreen()
-        .environment(AuthSessionModel())
-        .environment(Navigation())
-        .environment(ForgotPasswordForm())
+struct ForgotPasswordScreenPreview: PreviewProvider {
+    static var previews: some View {
+        NavigationStack {
+            ForgotPasswordScreen()
+                .environment(AuthSessionModel())
+        }
+    }
 }

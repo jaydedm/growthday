@@ -319,6 +319,14 @@
 		528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */; };
 		528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443812C5C124E00484671 /* NoteDetailToolbar.swift */; };
 		528443842C5C178600484671 /* JournalToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528443832C5C178600484671 /* JournalToolbar.swift */; };
+		52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F832C6FEFB200492EF3 /* ChangePasswordScreen.swift */; };
+		52855F862C73818800492EF3 /* ForgotPasswordForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F852C73818800492EF3 /* ForgotPasswordForm.swift */; };
+		52855F882C73894D00492EF3 /* AccountInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F872C73894D00492EF3 /* AccountInfoView.swift */; };
+		52855F8A2C739F8400492EF3 /* SettingsToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F892C739F8400492EF3 /* SettingsToolbar.swift */; };
+		52855F8C2C73CDC900492EF3 /* AlertPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F8B2C73CDC900492EF3 /* AlertPopupView.swift */; };
+		52855F8E2C73D41900492EF3 /* AlertPopupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */; };
+		5287CB2C2C74DD2000DC74B2 /* ChangeEmailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */; };
+		5287CB2E2C74FD6500DC74B2 /* Validators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5287CB2D2C74FD6500DC74B2 /* Validators.swift */; };
 		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
 		529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529694662BD9424700228F3B /* DailyFirePlayerView.swift */; };
 		529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745932BE954D3005E7730 /* GrowthDayAPI.swift */; };
@@ -428,7 +436,7 @@
 		7C96E38A2C6A38D4002241F1 /* DeviceShakeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3892C6A38D4002241F1 /* DeviceShakeViewModifier.swift */; };
 		7C96E38E2C6B4006002241F1 /* FeedbackTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E38D2C6B4006002241F1 /* FeedbackTabs.swift */; };
 		7C96E3902C6B44E4002241F1 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E38F2C6B44E4002241F1 /* Settings.swift */; };
-		7C96E3932C6B454A002241F1 /* FeedbackSettingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3922C6B454A002241F1 /* FeedbackSettingView.swift */; };
+		7C96E3932C6B454A002241F1 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3922C6B454A002241F1 /* FeedbackView.swift */; };
 		7C96E3952C6B51B0002241F1 /* UserBackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3942C6B51B0002241F1 /* UserBackService.swift */; };
 		7C96E3972C6B5239002241F1 /* FeedbackImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3962C6B5239002241F1 /* FeedbackImage.swift */; };
 		7C96E3992C6B5E36002241F1 /* FeedbackDescriptionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3982C6B5E36002241F1 /* FeedbackDescriptionEditor.swift */; };
@@ -836,6 +844,14 @@
 		5284437F2C5C0DC300484671 /* JournalEditToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEditToolbar.swift; sourceTree = "<group>"; };
 		528443812C5C124E00484671 /* NoteDetailToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDetailToolbar.swift; sourceTree = "<group>"; };
 		528443832C5C178600484671 /* JournalToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalToolbar.swift; sourceTree = "<group>"; };
+		52855F832C6FEFB200492EF3 /* ChangePasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordScreen.swift; sourceTree = "<group>"; };
+		52855F852C73818800492EF3 /* ForgotPasswordForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordForm.swift; sourceTree = "<group>"; };
+		52855F872C73894D00492EF3 /* AccountInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountInfoView.swift; sourceTree = "<group>"; };
+		52855F892C739F8400492EF3 /* SettingsToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsToolbar.swift; sourceTree = "<group>"; };
+		52855F8B2C73CDC900492EF3 /* AlertPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPopupView.swift; sourceTree = "<group>"; };
+		52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPopupModel.swift; sourceTree = "<group>"; };
+		5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailScreen.swift; sourceTree = "<group>"; };
+		5287CB2D2C74FD6500DC74B2 /* Validators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validators.swift; sourceTree = "<group>"; };
 		528E43472BAB651F00A9207D /* AnalyticsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		529694662BD9424700228F3B /* DailyFirePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyFirePlayerView.swift; sourceTree = "<group>"; };
 		529745932BE954D3005E7730 /* GrowthDayAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GrowthDayAPI.swift; sourceTree = "<group>"; };
@@ -932,7 +948,7 @@
 		7C96E3892C6A38D4002241F1 /* DeviceShakeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceShakeViewModifier.swift; sourceTree = "<group>"; };
 		7C96E38D2C6B4006002241F1 /* FeedbackTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTabs.swift; sourceTree = "<group>"; };
 		7C96E38F2C6B44E4002241F1 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
-		7C96E3922C6B454A002241F1 /* FeedbackSettingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackSettingView.swift; sourceTree = "<group>"; };
+		7C96E3922C6B454A002241F1 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		7C96E3942C6B51B0002241F1 /* UserBackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserBackService.swift; sourceTree = "<group>"; };
 		7C96E3962C6B5239002241F1 /* FeedbackImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackImage.swift; sourceTree = "<group>"; };
 		7C96E3982C6B5E36002241F1 /* FeedbackDescriptionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackDescriptionEditor.swift; sourceTree = "<group>"; };
@@ -1499,8 +1515,19 @@
 				528443832C5C178600484671 /* JournalToolbar.swift */,
 				520ADEB72C5D1853009E13E3 /* WelcomeToolbar.swift */,
 				520ADEB92C5D1A99009E13E3 /* LifeScoresAssessmentToolbar.swift */,
+				52855F892C739F8400492EF3 /* SettingsToolbar.swift */,
 			);
 			path = Toolbars;
+			sourceTree = "<group>";
+		};
+		52855F822C6FEF9B00492EF3 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				7C96E38F2C6B44E4002241F1 /* Settings.swift */,
+				52855F832C6FEFB200492EF3 /* ChangePasswordScreen.swift */,
+				5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		528E43492BAB651F00A9207D /* Services */ = {
@@ -1595,6 +1622,7 @@
 				52F7A7822C4020F7003ED3F8 /* DashboardCard.swift */,
 				7CFCC79E2C5C9194005ACDCF /* ShareButton.swift */,
 				7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */,
+				52855F8B2C73CDC900492EF3 /* AlertPopupView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1621,8 +1649,10 @@
 				7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */,
 				7C12B7C22C4FB720005316EC /* CreateJournalModel.swift */,
 				7CDFFE942C665AD90062063C /* UnsavedJournal.swift */,
-				7C9E66712C6373340064541C /* GrowthCoinModel.swift */,
 				52450B512C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift */,
+				7C9E66712C6373340064541C /* GrowthCoinModel.swift */,
+				52855F852C73818800492EF3 /* ForgotPasswordForm.swift */,
+				52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1630,6 +1660,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				52855F822C6FEF9B00492EF3 /* Settings */,
 				7CA846962C35158C0071FA9E /* NotesScreen.swift */,
 				52B1D2992B4761630021E93F /* DashboardScreen.swift */,
 				52B1D29D2B4764DD0021E93F /* SignInScreen.swift */,
@@ -1648,7 +1679,6 @@
 				52F7A77E2C401B36003ED3F8 /* LifeScoresScreen.swift */,
 				52F7A7802C401B44003ED3F8 /* LifeScoresHistoryScreen.swift */,
 				7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */,
-				7C96E38F2C6B44E4002241F1 /* Settings.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -1704,6 +1734,7 @@
 				7CFCC79C2C5C9181005ACDCF /* ShareUrls.swift */,
 				7C9E667E2C63B4420064541C /* DateExtensions.swift */,
 				7C96E3892C6A38D4002241F1 /* DeviceShakeViewModifier.swift */,
+				5287CB2D2C74FD6500DC74B2 /* Validators.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -1744,7 +1775,8 @@
 		7C96E3912C6B4542002241F1 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				7C96E3922C6B454A002241F1 /* FeedbackSettingView.swift */,
+				7C96E3922C6B454A002241F1 /* FeedbackView.swift */,
+				52855F872C73894D00492EF3 /* AccountInfoView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -2019,6 +2051,7 @@
 				7CA846A52C3569FA0071FA9E /* SearchNoteModel.swift in Sources */,
 				52729D582C66517C00D6C23A /* SocialMediaLinks.swift in Sources */,
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
+				52855F862C73818800492EF3 /* ForgotPasswordForm.swift in Sources */,
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
 				34B349D42C6BB3A700267473 /* GrowthCoinTransaction.swift in Sources */,
 				7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */,
@@ -2050,7 +2083,6 @@
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				7C96E3902C6B44E4002241F1 /* Settings.swift in Sources */,
-				5285DD7E2C496B2B00BCDE8C /* ChecklistItem.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				52729DA72C66517C00D6C23A /* EntityImage.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
@@ -2121,6 +2153,7 @@
 				34B349EA2C6BB3A700267473 /* ChecklistItem+Schema.swift in Sources */,
 				34B349BA2C6BB3A700267473 /* RevenueCatSubscriber.swift in Sources */,
 				34B349C12C6BB3A700267473 /* CancelSubscriptionResult+Schema.swift in Sources */,
+				52855F8E2C73D41900492EF3 /* AlertPopupModel.swift in Sources */,
 				34B3498C2C6BB3A700267473 /* DailyLifescore+Schema.swift in Sources */,
 				34B34A012C6BB3A700267473 /* EntityShareContent+Schema.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
@@ -2146,6 +2179,7 @@
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52729D892C66517C00D6C23A /* JournalImage.swift in Sources */,
 				52729D492C66517C00D6C23A /* JournalType.swift in Sources */,
+				5287CB2C2C74DD2000DC74B2 /* ChangeEmailScreen.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				52729D722C66517C00D6C23A /* ItemCompletion.swift in Sources */,
 				52729D612C66517C00D6C23A /* EntityVisibility.swift in Sources */,
@@ -2193,9 +2227,7 @@
 				52729D6A2C66517C00D6C23A /* Journal+Schema.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
-				5285DD862C496B2B00BCDE8C /* EntityLike+Schema.swift in Sources */,
 				7C96E38E2C6B4006002241F1 /* FeedbackTabs.swift in Sources */,
-				5285DDA32C496B2B00BCDE8C /* Note+Schema.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */,
 				34B349952C6BB3A700267473 /* GrowthCoinTransactionSource.swift in Sources */,
@@ -2263,13 +2295,10 @@
 				52729D682C66517C00D6C23A /* searchHitEntity.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
-				5285DDB42C496B2B00BCDE8C /* GrowthCoinTransactionSource.swift in Sources */,
 				7C96E39B2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift in Sources */,
-				5285DD772C496B2B00BCDE8C /* ThumbPreview.swift in Sources */,
 				7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
 				7C96E38A2C6A38D4002241F1 /* DeviceShakeViewModifier.swift in Sources */,
-				5285DDB62C496B2B00BCDE8C /* Track.swift in Sources */,
 				7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
 				34B3498E2C6BB3A700267473 /* PlaybackMedia+Schema.swift in Sources */,
@@ -2282,7 +2311,7 @@
 				34B349992C6BB3A700267473 /* Note+Schema.swift in Sources */,
 				52729D5F2C66517C00D6C23A /* StripeIntentResponse.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
-				7C96E3932C6B454A002241F1 /* FeedbackSettingView.swift in Sources */,
+				7C96E3932C6B454A002241F1 /* FeedbackView.swift in Sources */,
 				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				52729D942C66517C00D6C23A /* CommentParentType.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
@@ -2361,6 +2390,7 @@
 				34B349DB2C6BB3A700267473 /* DailyLifescore.swift in Sources */,
 				34B349CD2C6BB3A700267473 /* EntityLike.swift in Sources */,
 				7CFCC79F2C5C9194005ACDCF /* ShareButton.swift in Sources */,
+				52855F8C2C73CDC900492EF3 /* AlertPopupView.swift in Sources */,
 				52729D5A2C66517C00D6C23A /* ChallengeDayProgress+Schema.swift in Sources */,
 				52144F862C405C1500B2F364 /* TabBar.swift in Sources */,
 				52729D832C66517C00D6C23A /* ReferralTransactionDetail.swift in Sources */,
@@ -2437,8 +2467,6 @@
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7C96E39D2C6B5E77002241F1 /* FeedbackSubmitButton.swift in Sources */,
-				5285DD792C496B2B00BCDE8C /* SocialMediaLinks+Schema.swift in Sources */,
-				5285DD9F2C496B2B00BCDE8C /* AssetType.swift in Sources */,
 				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
 				52729D8C2C66517C00D6C23A /* ReferralProfile+Schema.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
@@ -2462,6 +2490,7 @@
 				52729D772C66517C00D6C23A /* SearchHitEntity_source+Schema.swift in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
 				528443782C5C02BA00484671 /* LifeScoresLandingToolbar.swift in Sources */,
+				52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
@@ -2512,6 +2541,7 @@
 				52729D7C2C66517C00D6C23A /* ItemCompletion+Schema.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
+				52855F8A2C739F8400492EF3 /* SettingsToolbar.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				34B34A002C6BB3A700267473 /* UserProfile.swift in Sources */,
 				34B349A52C6BB3A700267473 /* SocialMediaLinks+Schema.swift in Sources */,
@@ -2534,6 +2564,8 @@
 				34B349AB2C6BB3A700267473 /* recommendedResult.swift in Sources */,
 				7C9E66722C6373340064541C /* GrowthCoinModel.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
+				52855F882C73894D00492EF3 /* AccountInfoView.swift in Sources */,
+				5287CB2E2C74FD6500DC74B2 /* Validators.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				34B349902C6BB3A700267473 /* ChallengeTaskProgress+Schema.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
@@ -2579,7 +2611,6 @@
 				7CA846A82C3582E10071FA9E /* NoteEntityCard.swift in Sources */,
 				5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */,
 				7C96E3862C6A3142002241F1 /* ReportIssueTabView.swift in Sources */,
-				5285DD7D2C496B2B00BCDE8C /* EntityVisibility.swift in Sources */,
 				34B349CF2C6BB3A700267473 /* RecentlyPlayedChild.swift in Sources */,
 				529745992BE95731005E7730 /* GetCoursesAndReplays.swift in Sources */,
 				34B349BE2C6BB3A700267473 /* Tag+Schema.swift in Sources */,

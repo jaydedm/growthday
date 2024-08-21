@@ -27,8 +27,10 @@ struct FeedbackTabView: View {
                 FeedbackSubmitButton(isSubmitting: viewModel.isSubmitting, isDisabled: viewModel.title.isEmpty || viewModel.description.isEmpty) {
                     viewModel.submitFeedback {
                         dismissKeyboard()
-                        Task{
+                        Task {
                             await viewModel.rewardCoin(sourceEvent: .feedbackReported)
+                            growthCoinSnackBar.title = "Feeback Submitted"
+                            growthCoinSnackBar.transaction = viewModel.growthCoin
                         }
                     }
                 }
@@ -37,10 +39,6 @@ struct FeedbackTabView: View {
             .onTapGesture {
                 dismissKeyboard()
             }
-        }
-        .onChange(of: viewModel.growthCoin?.coinsAdded) {
-            growthCoinSnackBar.title = "Feedback Submitted"
-            growthCoinSnackBar.transaction = viewModel.growthCoin
         }
     }
 }

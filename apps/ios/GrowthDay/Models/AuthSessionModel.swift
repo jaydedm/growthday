@@ -7,16 +7,19 @@ import AWSCognitoAuthPlugin
         return TestingHelper.isTesting ? MockAuthService() : Amplify.Auth
     }
     var authStatus: authStatusEnum = .initializing
-    var user: AuthUser?
+    var user: User? = nil
 
 
     init() {
+        self.user = User()
+        
         Task {
             let session = try await authService.fetchAuthSession(options: nil)
             if (session.isSignedIn) {
                 let user = try await authService.getCurrentUser()
                 authStatus = .signedIn
-                self.user = user
+                self.user?.userId = await fetchUUID()
+                self.user?.email = await fetchEmail()
             } else { authStatus = .signedOut }
         }
     }
@@ -31,9 +34,14 @@ import AWSCognitoAuthPlugin
         )
 
         if signInResult.isSignedIn {
-            let user = try await authService.getCurrentUser()
-            authStatus = .signedIn
-            self.user = user
+            let userId = await fetchUUID()
+            let email = await fetchEmail()
+            
+            if let email, let userId {
+                authStatus = .signedIn
+                self.user?.userId = userId
+                self.user?.email = email
+            }
         }
     }
     
@@ -44,6 +52,20 @@ import AWSCognitoAuthPlugin
             
             // Extract the uuid attribute
             if let uuidAttribute = attributesResult.first(where: { $0.key == .custom("uuid") }) {
+                return uuidAttribute.value
+            }
+        } catch {
+            print("Error fetching attributes: \(error)")
+        }
+        
+        return nil
+    }
+    
+    func fetchEmail() async -> String? {
+        do {
+            let attributesResult = try await fetchAttributes()
+
+            if let uuidAttribute = attributesResult.first(where: { $0.key == .email }) {
                 return uuidAttribute.value
             }
         } catch {
@@ -75,6 +97,9 @@ import AWSCognitoAuthPlugin
             case .confirmAttributeWithCode(let deliveryDetails, let info):
                 print("Confirm the attribute with details sent to - \(deliveryDetails) \(String(describing: info))")
             case .done:
+                if attributeName == .email {
+                    user?.email = value
+                }
                 print("Update completed")
             }
         } catch let error as AuthError {
@@ -87,9 +112,10 @@ import AWSCognitoAuthPlugin
     func socialSignIn(authProvider: AuthProvider, presentationAnchor: AuthUIPresentationAnchor? = nil) async throws -> () {
         let signInResult = try await Amplify.Auth.signInWithWebUI(for: authProvider, presentationAnchor: presentationAnchor, options: .preferPrivateSession())
         if signInResult.isSignedIn {
-            let user = try await authService.getCurrentUser()
-            authStatus = .signedIn
-            self.user = user
+            if let userId = await fetchUUID() {
+                authStatus = .signedIn
+                self.user?.userId = userId
+            }
         }
     }
 
@@ -138,7 +164,8 @@ import AWSCognitoAuthPlugin
     func signOut() async -> () {
         _ = await authService.signOut(options: nil)
         authStatus = .signedOut
-        user = nil
+        self.user?.email = nil
+        self.user?.userId = nil
     }
 
     static func getCurrentUser() async -> AuthUser? {
@@ -155,4 +182,9 @@ enum authStatusEnum {
     case initializing
     case signedOut
     case signedIn
+}
+
+class User {
+    var userId: String? = nil
+    var email: String? = nil
 }
