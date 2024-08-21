@@ -131,7 +131,7 @@ export default function LifescoreHistoryPage() {
       >
         {lifescores && (
           <Virtuoso
-            style={{ height: '600px' }}
+            useWindowScroll
             data={lifescores.toReversed()}
             itemContent={(_, lifescore) => (
               <ScoreActivityCard
