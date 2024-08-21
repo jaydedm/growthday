@@ -10,7 +10,14 @@ export const recommendationSchema = {
   getRecommendations: a
     .query()
     .arguments({
-      recommenderType: a.enum(['TOP_PICKS']),
+      recommenderType: a.enum([
+        'BECAUSE_YOU_WATCHED_X',
+        'MORE_LIKE_X',
+        'MOST_POPULAR',
+        'TRENDING_NOW',
+        'TOP_PICKS'
+      ]),
+      itemId: a.string(),
       numResults: a.integer()
     })
     .returns(a.ref('recommendedResult').required())
