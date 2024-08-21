@@ -94,7 +94,7 @@ export function RecentlyPlayedCarousel({
           </Box>
         );
       }),
-    [items]
+    [i18n, items]
   );
   if (!items?.length) {
     return null;

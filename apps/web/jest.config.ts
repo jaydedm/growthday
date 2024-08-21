@@ -10,7 +10,12 @@ const esModules = [
   'next-auth',
   '@auth/core',
   'react-timezone-select',
-  '@vidstack/react'
+  '@vidstack/react',
+  '@panva/hkdf',
+  'jose',
+  'preact',
+  'preact-render-to-string',
+  'oauth4webapi'
 ].join('|');
 
 const createJestConfig = nextJest({

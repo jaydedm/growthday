@@ -1,13 +1,26 @@
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { i18nRouter } from 'next-i18n-router';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
-
 const protectedRoutes = ['/settings', '/profile'];
 
-export default auth((request) => {
+export default async function middleware(request: NextRequest) {
+  const session = await auth();
+  const isAuth = !!session?.user;
+
+  const isAuthPage = authRoutes.includes(request.nextUrl.pathname);
+  const isProtectedPage = protectedRoutes.includes(request.nextUrl.pathname);
+
+  if (!isAuth && isProtectedPage) {
+    return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
+  }
+
+  if (isAuth && isAuthPage) {
+    return NextResponse.redirect(new URL('/', request.nextUrl));
+  }
+
   const nextResponse = i18nRouter(request, i18nConfig);
 
   let pathname = request.nextUrl.pathname;
@@ -17,19 +30,8 @@ export default auth((request) => {
   }
   nextResponse.headers.set('x-pathname', pathname);
 
-  if (request.auth && authRoutes.includes(request.nextUrl.pathname)) {
-    return NextResponse.redirect(new URL('/', request.nextUrl));
-  }
-
-  if (
-    !request.auth &&
-    protectedRoutes.some((route) => request.nextUrl.pathname.startsWith(route))
-  ) {
-    return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
-  }
-
   return nextResponse;
-});
+}
 
 export const config = {
   matcher: [

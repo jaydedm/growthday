@@ -21,7 +21,7 @@ import {
   MenuControlsContainer,
   MenuSelectHeading
 } from 'mui-tiptap';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';

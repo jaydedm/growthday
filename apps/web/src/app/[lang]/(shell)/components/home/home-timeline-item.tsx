@@ -65,7 +65,9 @@ export function HomeTimelineItem({ children, active }: HomeTimelineItemProps) {
         </StyledTimelineDot>
         <StyledTimelineConnector />
       </TimelineSeparator>
-      <TimelineContent>{children}</TimelineContent>
+      <TimelineContent sx={{ maxWidth: 'calc(100% - 32px)' }}>
+        {children}
+      </TimelineContent>
     </StyledTimelineItem>
   );
 }
