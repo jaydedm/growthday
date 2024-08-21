@@ -4,6 +4,7 @@ import PopupView
 struct SupportTabView: View {
     @State private var viewModel = FeedbackViewModel()
     @State private var isSuccessToastPresented = false
+    @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
 
     private let supportCategories = ["General question", "Membership/billing question"]
 
@@ -32,12 +33,9 @@ struct SupportTabView: View {
                 dismissKeyboard()
             }
         }
-        .popup(isPresented: $isSuccessToastPresented) {
-            GrowthCoinSnackbar(title: "Feedback Submitted", coinCount: 0)
-        } customize: {
-            $0.autohideIn(5)
-                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
-                .position(.bottom)
+        .onChange(of: viewModel.growthCoin?.coinsAdded) {
+            growthCoinSnackBar.title = "Feedback Submitted"
+            growthCoinSnackBar.transaction = viewModel.growthCoin
         }
     }
 

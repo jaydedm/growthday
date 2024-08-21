@@ -3,6 +3,7 @@ import PopupView
 
 struct ReportIssueTabView: View {
     @State private var viewModel = FeedbackViewModel()
+    @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
 
 
     var body: some View {
@@ -33,15 +34,9 @@ struct ReportIssueTabView: View {
                 dismissKeyboard()
             }
         }
-        .popup(isPresented:  Binding(
-            get: { viewModel.growthCoin != nil },
-            set: { _ in viewModel.growthCoin = nil }
-        )) {
-            GrowthCoinSnackbar(title: "Feedback Submitted", coinCount: viewModel.growthCoin?.coinsAdded ?? 1)
-        } customize: {
-            $0.autohideIn(5)
-                .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
-                .position(.bottom)
+        .onChange(of: viewModel.growthCoin?.coinsAdded) {
+            growthCoinSnackBar.title = "Feedback Submitted"
+            growthCoinSnackBar.transaction = viewModel.growthCoin
         }
     }
 }

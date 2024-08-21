@@ -39,20 +39,17 @@ class FeedbackViewModel {
             }
         }
     }
-
+    
     func rewardCoin(sourceEvent: GrowthCoinTransactionSourceEvent) async{
-        if let coinTransaction = await GrowthCoinTransactionModel.createGrowthCoinTransaction(
+        if let coinTransaction = await
+        GrowthCoinModel.createTransaction(
             coinsAdded: 1,
             source: .feedback,
             sourceEvent: sourceEvent,
-            coinTransactionValidator: coinTransactionValidator
+            validator: GrowthCoinTransactionValidator.oncePerDay
         ) {
             self.growthCoin = coinTransaction
         }
-    }
-
-    private var coinTransactionValidator: coinTransactionValidator = { _, _ in
-        return true
     }
 
     func reset() {
@@ -65,5 +62,3 @@ class FeedbackViewModel {
         isSubmitting = false
     }
 }
-
-
