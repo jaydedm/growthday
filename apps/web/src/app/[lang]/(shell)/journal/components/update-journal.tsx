@@ -1,8 +1,8 @@
 'use client';
 
 import { JournalImageInput } from '@/__generated__/API';
+import { JournalEditor } from './journal-editor';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
-import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { journalStore } from '@/stores/journal-store';
@@ -160,14 +160,9 @@ export function UpdateJournal({
               {question}
             </Typography>
           )}
-          <Editor
+          <JournalEditor
             onValidate={(params) => setIsValid(params.isValid)}
-            maxLength={Math.floor(EDITOR_MAX_LENGTH / array.length)}
-            minRows={array.length > 1 ? 2 : 4}
-            placeholder={i18n.t({
-              id: 'journal.updatePlaceholder',
-              message: 'Write your thoughts...'
-            })}
+            promptCount={array.length}
             editorRef={(ref) => {
               editorRefMap.current[index] = ref;
             }}

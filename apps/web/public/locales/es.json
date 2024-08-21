@@ -47,13 +47,11 @@
     },
     "daysCount": "{totalDaysCount, plural, other {# días} one {# día}}",
     "daysCountLong": "{totalDaysCount, plural, other {# desafío de 3 días} one {# desafío de un día}}",
-    "future-start": {
-      "title": "Se desbloquea en"
-    },
     "joinChallenge": "Únete al desafío",
     "joinedCount": "{0} se unió",
     "locked": "Se desbloquea en <0/>",
     "progressAriaLabel": "{completedTasksCount} de las {totalTasksCount} tareas completadas",
+    "retakeChallenge": "Retomar el desafío",
     "subtitle": "Los desafíos son una excelente manera de desarrollar hábitos saludables. ¡Participa en la comunidad y gana recompensas si te mantienes en el buen camino!",
     "tabAllChallenges": "Todos los desafíos",
     "tabCompleted": "Completado",
@@ -89,8 +87,12 @@
       "update": "Error al actualizar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!"
     },
     "placeholder": "Elemento de la lista de verificación",
-    "recurrence": "Recurrencia",
-    "recurrence-label": "Recurrencia"
+    "recurrence-label": "Recurrencia",
+    "recurrence": {
+      "daily": "Repite todos los días",
+      "none": "No se repite",
+      "weekly": "Repite semanalmente"
+    }
   },
   "checklist-new-item": {
     "save": "Guardar"
@@ -189,7 +191,7 @@
     },
     "menuSelectHeading": {
       "ariaLabel": "Encabezados de texto",
-      "empty": "Cambiar a...",
+      "empty": "Cambiar",
       "heading1": "Título 1",
       "heading2": "Epígrafe 2",
       "heading3": "Título 3",
@@ -356,7 +358,6 @@
     },
     "cancel": "Cancelar",
     "clearPrompt": "Borrar mensaje",
-    "createPlaceholder": "Escribe tus pensamientos...",
     "createSubmit": "Enviar",
     "custom": {
       "prompt1": " ",
@@ -368,6 +369,7 @@
       "dialogContent": "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer.",
       "dialogTitle": "¿Eliminar entrada del diario?"
     },
+    "editorPlaceholder": "Escribe tus pensamientos...",
     "emptyStateImageAlt": "Sin diario",
     "emptyStateSubtitle": "Llena este espacio con tus observaciones, pensamientos y sueños privados.",
     "emptyStateSubtitleWithQuery": "Vuelva a realizar la búsqueda e inténtelo de nuevo",
@@ -510,7 +512,6 @@
     "title": "Diario",
     "unsavedWarning": "Al cambiar el mensaje, se eliminará todo el contenido escrito. ¿Desea continuar?",
     "update": "Actualización",
-    "updatePlaceholder": "Escribe tus pensamientos...",
     "weeklyReview": {
       "prompt1": "Tres cosas geniales que me pasaron la semana pasada fueron...",
       "prompt2": "La principal dificultad a la que me enfrenté la semana pasada fue... y si estuviera asesorando o asesorando a alguien que se enfrenta a la misma situación, le recomendaría que...",

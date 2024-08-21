@@ -5,9 +5,9 @@ import { getEditorContent } from '@/libs/editor/utils';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { FormHelperText } from '@mui/material';
-import FormControl from '@mui/material/FormControl';
 import { Editor, EditorEvents } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extension-placeholder';
+import { clsx } from 'clsx';
 import {
   LinkBubbleMenu,
   MenuButtonBold,
@@ -21,8 +21,7 @@ import {
   MenuControlsContainer,
   MenuSelectHeading
 } from 'mui-tiptap';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useBoolean } from 'usehooks-ts';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
@@ -40,6 +39,7 @@ export function InitializeEditor({
   error,
   ...props
 }: EditorProps) {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isValidState, setIsValidState] = useState<boolean>();
   const onValidateRef = useUpdatedValue(onValidate);
   const onSubmitRef = useUpdatedValue(onSubmit);
@@ -59,6 +59,8 @@ export function InitializeEditor({
             message: 'Styles'
           })}
           labels={menuSelectHeadingLabels}
+          onOpen={() => setIsPopupOpen(true)}
+          onClose={() => setIsPopupOpen(false)}
         />
         <MenuButtonBold
           tooltipLabel={i18n.t({
@@ -184,6 +186,7 @@ export function InitializeEditor({
           attributes: { 'data-testid': 'rich-text-editor-input' }
         }}
         {...props}
+        className={clsx(props.className, { 'Mui-popupOpen': isPopupOpen })}
         error={isValidState === false}
         onUpdate={handleUpdate}
       >

@@ -47,13 +47,11 @@
     },
     "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
     "daysCountLong": "{totalDaysCount, plural, other {Défi du nombre de jours} one {# défi d'une journée}}",
-    "future-start": {
-      "title": "Déverrouille"
-    },
     "joinChallenge": "Participez au défi",
     "joinedCount": "{0} a rejoint",
     "locked": "Déverrouille <0/>",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
+    "retakeChallenge": "Relever le défi",
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
     "tabAllChallenges": "Tous les défis",
     "tabCompleted": "Terminé",
@@ -89,8 +87,12 @@
       "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard!"
     },
     "placeholder": "Élément de la liste",
-    "recurrence": "Récurrence",
-    "recurrence-label": "Récurrence"
+    "recurrence-label": "Récurrence",
+    "recurrence": {
+      "daily": "Répétez tous les jours",
+      "none": "Ne se répète pas",
+      "weekly": "Répéter chaque semaine"
+    }
   },
   "checklist-new-item": {
     "save": "Enregistrer"
@@ -189,7 +191,7 @@
     },
     "menuSelectHeading": {
       "ariaLabel": "En-têtes de texte",
-      "empty": "Passez à...",
+      "empty": "Changement",
       "heading1": "Rubrique 1",
       "heading2": "Rubrique 2",
       "heading3": "Rubrique 3",
@@ -356,7 +358,6 @@
     },
     "cancel": "Annuler",
     "clearPrompt": "Effacer l'invite",
-    "createPlaceholder": "Écrivez vos pensées...",
     "createSubmit": "Soumettre",
     "custom": {
       "prompt1": " ",
@@ -368,6 +369,7 @@
       "dialogContent": "Êtes-vous sûr de vouloir le supprimer? Cette action ne peut pas être annulée.",
       "dialogTitle": "Supprimer une entrée de journal?"
     },
+    "editorPlaceholder": "Écrivez vos pensées...",
     "emptyStateImageAlt": "Pas de journal",
     "emptyStateSubtitle": "Remplissez cet espace de vos observations, de vos pensées et de vos rêves privés.",
     "emptyStateSubtitleWithQuery": "Refaites votre recherche et réessayez",
@@ -510,7 +512,6 @@
     "title": "Journal",
     "unsavedWarning": "En modifiant votre invite, tout le contenu écrit sera supprimé. Désirez-vous continuer?",
     "update": "Mettre à jour",
-    "updatePlaceholder": "Écrivez vos pensées...",
     "weeklyReview": {
       "prompt1": "3 grandes choses qui me sont arrivées la semaine dernière sont...",
       "prompt2": "La principale difficulté que j'ai rencontrée la semaine dernière était... et si je devais conseiller ou encadrer quelqu'un aux prises avec les mêmes difficultés, je lui conseillerais de...",

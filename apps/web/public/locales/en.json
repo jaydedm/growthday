@@ -47,13 +47,11 @@
     },
     "daysCount": "{totalDaysCount, plural, other {# days} one {# day}}",
     "daysCountLong": "{totalDaysCount, plural, other {# days challenge} one {# day challenge}}",
-    "future-start": {
-      "title": "Unlocks in"
-    },
     "joinChallenge": "Join Challenge",
     "joinedCount": "{0} joined",
     "locked": "Unlocks in <0/>",
     "progressAriaLabel": "{completedTasksCount} out of {totalTasksCount} tasks completed",
+    "retakeChallenge": "Retake Challenge",
     "subtitle": "Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!",
     "tabAllChallenges": "All Challenges",
     "tabCompleted": "Completed",
@@ -193,7 +191,7 @@
     },
     "menuSelectHeading": {
       "ariaLabel": "Text headings",
-      "empty": "Change to…",
+      "empty": "Change",
       "heading1": "Heading 1",
       "heading2": "Heading 2",
       "heading3": "Heading 3",
@@ -360,7 +358,6 @@
     },
     "cancel": "Cancel",
     "clearPrompt": "Clear Prompt",
-    "createPlaceholder": "Write your thoughts...",
     "createSubmit": "Submit",
     "custom": {
       "prompt1": " ",
@@ -372,6 +369,7 @@
       "dialogContent": "Are you sure you want to delete this? This action can't be undone.",
       "dialogTitle": "Delete journal entry?"
     },
+    "editorPlaceholder": "Write your thoughts...",
     "emptyStateImageAlt": "No journal",
     "emptyStateSubtitle": "Fill this space with your private observations, thoughts, and dreams.",
     "emptyStateSubtitleWithQuery": "Revisit your search and try again",
@@ -514,7 +512,6 @@
     "title": "Journal",
     "unsavedWarning": "By switching your prompt, all written content will be removed. Would you like to proceed?",
     "update": "Update",
-    "updatePlaceholder": "Write your thoughts...",
     "weeklyReview": {
       "prompt1": "3 great things that happened to me last week were ...",
       "prompt2": "The main struggle I faced this past week was... and if I were advising or mentoring someone dealing with the same struggle, I'd advise them to...",

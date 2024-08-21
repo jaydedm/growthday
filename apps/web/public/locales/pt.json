@@ -47,13 +47,11 @@
     },
     "daysCount": "{totalDaysCount, plural, other {# dias} one {# dia}}",
     "daysCountLong": "{totalDaysCount, plural, other {Desafio de # dias} one {# desafio do dia}}",
-    "future-start": {
-      "title": "Desbloqueia em"
-    },
     "joinChallenge": "Participe do desafio",
     "joinedCount": "{0} entrou",
     "locked": "Desbloqueia em <0/>",
     "progressAriaLabel": "{completedTasksCount} de {totalTasksCount} tarefas concluídas",
+    "retakeChallenge": "Refaça o desafio",
     "subtitle": "Os desafios são uma ótima maneira de criar hábitos saudáveis. Participe da comunidade e ganhe recompensas ao continuar no caminho certo!",
     "tabAllChallenges": "Todos os desafios",
     "tabCompleted": "Concluído",
@@ -89,8 +87,12 @@
       "update": "Erro ao atualizar o item da lista de verificação. Por favor, tente novamente mais tarde!"
     },
     "placeholder": "Item da lista de verificação",
-    "recurrence": "Recorrência",
-    "recurrence-label": "Recorrência"
+    "recurrence-label": "Recorrência",
+    "recurrence": {
+      "daily": "Repita diariamente",
+      "none": "Não se repete",
+      "weekly": "Repita semanalmente"
+    }
   },
   "checklist-new-item": {
     "save": "Salvar"
@@ -189,7 +191,7 @@
     },
     "menuSelectHeading": {
       "ariaLabel": "Títulos de texto",
-      "empty": "Mudar para...",
+      "empty": "Mudança",
       "heading1": "Título 1",
       "heading2": "Título 2",
       "heading3": "Título 3",
@@ -356,7 +358,6 @@
     },
     "cancel": "Cancelar",
     "clearPrompt": "Limpar Prompt",
-    "createPlaceholder": "Escreve os teus pensamentos...",
     "createSubmit": "Enviar",
     "custom": {
       "prompt1": " ",
@@ -368,6 +369,7 @@
       "dialogContent": "Tem certeza de que deseja excluir isso? Essa ação não pode ser desfeita.",
       "dialogTitle": "Eliminar entrada no diário?"
     },
+    "editorPlaceholder": "Escreva seus pensamentos...",
     "emptyStateImageAlt": "Sem revista",
     "emptyStateSubtitle": "Preencha este espaço com as suas observações privadas, pensamentos e sonhos.",
     "emptyStateSubtitleWithQuery": "Revisite sua pesquisa e tente novamente",
@@ -510,7 +512,6 @@
     "title": "Revista",
     "unsavedWarning": "Ao mudar o seu prompt, todo o conteúdo escrito será removido. Gostaria de prosseguir?",
     "update": "Actualizar",
-    "updatePlaceholder": "Escreva seus pensamentos...",
     "weeklyReview": {
       "prompt1": "3 grandes coisas que me aconteceram na semana passada foram...",
       "prompt2": "A principal luta que enfrentei na semana passada foi... e se estivesse a aconselhar ou orientar alguém a lidar com a mesma luta, aconselharia a...",

@@ -1,8 +1,8 @@
 'use client';
 
 import { Journal, JournalType } from '@/__generated__/API';
+import { JournalEditor } from './journal-editor';
 import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
-import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
@@ -217,14 +217,9 @@ export function CreateJournal({
                     {prompt}
                   </Typography>
                 )}
-                <Editor
+                <JournalEditor
                   onValidate={(params) => setIsValid(params.isValid)}
-                  maxLength={Math.floor(EDITOR_MAX_LENGTH / array.length)}
-                  minRows={array.length > 1 ? 2 : 4}
-                  placeholder={i18n.t({
-                    id: 'journal.createPlaceholder',
-                    message: 'Write your thoughts...'
-                  })}
+                  promptCount={array.length}
                   autofocus={!disableAutofocus && index === 0}
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;
