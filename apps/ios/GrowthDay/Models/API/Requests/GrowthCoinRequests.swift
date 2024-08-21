@@ -8,7 +8,7 @@ extension GraphQLRequest {
         sortDirection: String? = "DESC"
     ) async -> GraphQLRequest<Items<GrowthCoinTransaction>> {
         let user = await AuthSessionModel.getCurrentUser()
-        let owner = "\(user?.userId ?? "")::\(user?.userId ?? "")"
+        let owner = "\(user?.userId ?? "")"
         let operationName = "listGrowthCoinTransactionByOwnerAndCreatedAt"
         let document = """
         query ($owner: String!, $sortDirection: ModelSortDirection, $limit: Int) {

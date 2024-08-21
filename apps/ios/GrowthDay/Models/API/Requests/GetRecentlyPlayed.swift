@@ -34,7 +34,7 @@ extension GraphQLRequest {
         
         return GraphQLRequest<Items<RecentlyPlayed>>(
             document: recentlyPlayedDocument,
-            variables: ["entityId": entityId, "owner": "\(user?.userId ?? "")::\(user?.userId ?? "")" as Any],
+            variables: ["entityId": entityId, "owner": "\(user?.userId ?? "")" as Any],
             responseType: Items<RecentlyPlayed>.self,
             decodePath: "listRecentlyPlayedByEntityId",
             authMode: AWSAuthorizationType.amazonCognitoUserPools

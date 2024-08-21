@@ -12,7 +12,7 @@ extension GraphQLRequest {
         let document = """
             query ListDailyLifeScores($nextToken: String = null) {
                 \(operationName)(
-                    owner: "\(userId)::\(userId)",
+                    owner: "\(userId)",
                     sortDirection: ASC,
                     createdAt: { between: ["\(daysAgo)","\(now)"] },
                     nextToken: $nextToken
@@ -57,7 +57,7 @@ extension GraphQLRequest {
         let document = """
             query ListMonthlyLifeScores($nextToken: String = null) {
                 \(operationName)(
-                    owner: "\(userId)::\(userId)",
+                    owner: "\(userId)",
                     sortDirection: ASC,
                     createdAt: { between: ["\(daysAgo)","\(now)"] },
                     nextToken: $nextToken
@@ -102,7 +102,7 @@ extension GraphQLRequest {
         let document = """
             query listDailyAndMonthlyLifeScores {
               daily: listDailyLifescoreByOwnerAndCreatedAt(
-                    owner: "\(userId)::\(userId)",
+                    owner: "\(userId)",
                     sortDirection: ASC,
                     createdAt: { between: ["\(thirtyDaysAgo)","\(now)"] }
                 ) {
@@ -124,7 +124,7 @@ extension GraphQLRequest {
                 }
               }
               monthly: listMonthlyLifescoreByOwnerAndCreatedAt(
-                    owner: "\(userId)::\(userId)",
+                    owner: "\(userId)",
                     sortDirection: ASC,
                     createdAt: { between: ["\(sixMonthsAgo)","\(now)"] }
                 ) {

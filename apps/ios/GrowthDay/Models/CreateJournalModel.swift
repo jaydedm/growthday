@@ -65,25 +65,29 @@ class CreateJournalModel {
 
 
     func saveJournal(viewModel: SearchJournalModel) {
-        var customPrompts: [String] = []
+        Task {
+            let owner = await AuthSessionModel.getCurrentUser()?.userId
+            var customPrompts: [String] = []
 
-        if selectedJournalType == .growthPrompt {
-            if let firstQuestion = questions.first {
-                customPrompts.append(firstQuestion)
+            if selectedJournalType == .growthPrompt {
+                if let firstQuestion = questions.first {
+                    customPrompts.append(firstQuestion)
+                }
             }
-        }
 
-        let images: [JournalImage?] = imageInputs.map {
-                   JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
-               }
-               // Call the createJournal function from viewModel
-               viewModel.create(journal: Journal(
-                   images: images,
-                   datetime: Temporal.DateTime.now(),
-                   journalType: selectedJournalType,
-                   customPrompts: customPrompts,
-                   responses: responses
-               ))
+            let images: [JournalImage?] = imageInputs.map {
+                       JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
+                   }
+                   // Call the createJournal function from viewModel
+                   viewModel.create(journal: Journal(
+                       owner: owner,
+                       images: images,
+                       datetime: Temporal.DateTime.now(),
+                       journalType: selectedJournalType,
+                       customPrompts: customPrompts,
+                       responses: responses
+                   ))
+        }
         dismissKeyboard()
         selectedJournalType = .custom
         initializeQuestionsAndResponses()
