@@ -117,6 +117,18 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
     }
   };
 
+  /**
+  * Limit characters to 300.
+  * onPaste event is been overwritten by onChange event
+  */
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    let newTitle = event.target.value.trim();
+    if (newTitle.length > (inputProps.maxLength || 300)) {
+      newTitle = newTitle.substring(0, inputProps.maxLength || 300);
+    }
+    setTitle(newTitle);
+  }
+
   return (
     <Stack>
       <Checkbox
@@ -139,9 +151,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         autoComplete="off"
         fullWidth
         onKeyDown={handleKeyDown}
-        onChange={(event: ChangeEvent<HTMLInputElement>) => {
-          setTitle(event.target.value);
-        }}
+        onChange={handleChange}
         variant="standard"
         sx={{ pt: '1px', display: 'flex' }}
         InputProps={inputProps}
