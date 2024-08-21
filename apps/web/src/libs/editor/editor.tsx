@@ -44,6 +44,7 @@ export function InitializeEditor({
   const onValidateRef = useUpdatedValue(onValidate);
   const onSubmitRef = useUpdatedValue(onSubmit);
   const linguiContext = useLingui();
+  const lastContentRef = useRef<string>('');
   const renderControls = useCallback(() => {
     const { i18n } = linguiContext;
     return (
@@ -144,7 +145,11 @@ export function InitializeEditor({
   const handleUpdate = useCallback(
     ({ editor, transaction }: EditorEvents['update']) => {
       const content = getEditorContent(editor);
-      onChange?.(content, editor);
+
+      if (content !== lastContentRef.current) {
+        lastContentRef.current = content;
+        onChange?.(content, editor);
+      }
       onUpdate?.({ editor, transaction });
       handleValidation(content);
     },
