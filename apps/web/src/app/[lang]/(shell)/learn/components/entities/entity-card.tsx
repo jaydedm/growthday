@@ -29,7 +29,7 @@ export function EntityCard({ entity, children }: EntityCardProps) {
 
   return (
     <Card>
-      <CardActionArea href={href ?? ''}>
+      <CardActionArea href={href ?? ''} aria-label={entity.title}>
         <AspectRatio sx={{ flexShrink: 0 }}>
           {entityImage ? (
             <Image

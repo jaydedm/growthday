@@ -120,6 +120,9 @@
     "breadcrumbs": "Pan rallado",
     "brendonAI": "Brendon AI",
     "emptyState": "Estado vacío",
+    "next": "Próxima",
+    "previous": "Anterior",
+    "search": "Búsqueda",
     "share": "Compartir",
     "shareOn": "Compartir en:"
   },
@@ -536,6 +539,7 @@
     "eventsTitle": "Próximo evento",
     "latestClasses": "Últimas clases",
     "play": "Juega",
+    "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",

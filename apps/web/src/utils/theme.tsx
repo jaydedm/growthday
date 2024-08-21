@@ -170,7 +170,7 @@ const baseThemeOptions: ThemeOptions = {
         component: LinkBehaviour,
         fontWeight: 500,
         underline: 'hover',
-        color: 'primary'
+        color: 'primary.dark'
       },
       styleOverrides: {
         root: {

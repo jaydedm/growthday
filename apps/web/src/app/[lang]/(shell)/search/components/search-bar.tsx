@@ -145,6 +145,7 @@ export function SearchBar(props: SearchBarProps) {
   return (
     <>
       <IconButton
+        aria-label={i18n.t('common.search')}
         onClick={() => setVisible(true)}
         sx={{ display: { xs: 'flex', lg: 'none' } }}
         color="inherit"
@@ -175,7 +176,10 @@ export function SearchBar(props: SearchBarProps) {
           />
         )}
         {visible && isSmallView && (
-          <IconButton onClick={() => setVisible(false)}>
+          <IconButton
+            aria-label={i18n.t('common.backLink')}
+            onClick={() => setVisible(false)}
+          >
             <ChevronLeft />
           </IconButton>
         )}
@@ -251,6 +255,7 @@ export function SearchBar(props: SearchBarProps) {
           data-testid="nav-brendon-ai"
           id="brendon-ai-button"
           href="/ai/brendon"
+          aria-label={i18n.t('common.brendonAI')}
           onClick={() => {
             analytics.track('Click', {
               element_id: 'brendon-ai-button',

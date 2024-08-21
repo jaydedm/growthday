@@ -13,6 +13,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { ReactElement, useMemo } from 'react';
 import { EntityCard } from '../entities/entity-card';
+import { useLingui } from '@lingui/react';
 
 export type RecentlyPlayedCarouselProps = {
   title: ReactElement;
@@ -51,9 +52,11 @@ export function RecentlyPlayedCarousel({
   items,
   path
 }: RecentlyPlayedCarouselProps) {
+  const { i18n } = useLingui();
   const children = useMemo(
     () =>
       items?.map((item, index) => {
+        const playbackPercentage = item.playbackPercentage;
         const childEntity =
           Array.isArray(item.children) && item.children.length
             ? orderBy(item.children, 'lastPlayedAt', 'desc')[0]
@@ -68,7 +71,7 @@ export function RecentlyPlayedCarousel({
           <Box position="relative" key={slugId} p={1}>
             <EntityCard
               entity={{
-                title: '',
+                title: slugId,
                 entityType: item.entityType,
                 images: item.images as any,
                 slugId,
@@ -78,6 +81,11 @@ export function RecentlyPlayedCarousel({
             >
               <StyledBox>
                 <StyledLinearProgress
+                  aria-label={i18n.t({
+                    id: 'learn.recentlyPlayedProgress',
+                    message: `{playbackPercentage}% completed`,
+                    values: { playbackPercentage }
+                  })}
                   variant="determinate"
                   value={item.playbackPercentage}
                 />
