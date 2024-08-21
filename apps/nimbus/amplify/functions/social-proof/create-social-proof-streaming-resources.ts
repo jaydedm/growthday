@@ -59,6 +59,14 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+  const eventRSVPCountHandler = createSocialProofHandler(
+    stack,
+    'EventRSVPCountHandler',
+    'event-rsvp-count-handler.ts',
+    tables['EventRSVP'],
+    graphqlUrl,
+    graphqlApi
+  );
 }
 
 /**

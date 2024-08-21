@@ -60,9 +60,20 @@ export const socialProofSchema = {
           allow.group('content'),
           allow.owner()
         ]),
+      rsvpCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.authenticated(),
+          allow.group('content'),
+          allow.owner()
+        ]),
       entityLikes: a.hasMany('EntityLike', 'entityId'),
       commentLikes: a.hasMany('CommentLike', 'commentId'),
-      viewSessions: a.hasMany('ActiveViewSession', 'entityId')
+      viewSessions: a.hasMany('ActiveViewSession', 'entityId'),
+      rsvps: a.hasMany('EventRSVP', 'entityId')
     })
     .identifier(['parentId'])
     .authorization((allow) => [

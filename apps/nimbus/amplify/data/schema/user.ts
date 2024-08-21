@@ -73,6 +73,23 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
+  EventRSVP: a
+    .model({
+      entityId: a.id().required(),
+      userProfileId: a.id().required(),
+      userProfile: a.belongsTo('UserProfile', 'userProfileId'),
+      socialProof: a.belongsTo('SocialProof', 'entityId'),
+      createdAt: a.datetime().required()
+    })
+    .identifier(['entityId', 'userProfileId'])
+    .secondaryIndexes((index) => [index('entityId'), index('userProfileId')])
+    .authorization((allow) => [
+      allow.authenticated().to(['read']),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.group('content'),
+      allow.owner()
+    ]),
   UserProfileImage: a.customType({
     height: a.integer(),
     width: a.integer(),
@@ -101,7 +118,8 @@ export const userSchema = {
       commentLikes: a.hasMany('CommentLike', 'userProfileId'),
       comments: a.hasMany('Comment', 'owner'),
       messages: a.hasMany('Message', 'owner'),
-      activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId')
+      activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
+      rsvps: a.hasMany('EventRSVP', 'userProfileId')
     })
     .identifier(['owner'])
     .authorization((allow) => [

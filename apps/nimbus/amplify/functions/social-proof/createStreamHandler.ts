@@ -22,7 +22,12 @@ import { GraphQLResult } from 'aws-amplify/api';
  * @returns - The response containing any batch item failures.
  */
 export const createStreamHandler = (
-  countField: 'commentsCount' | 'viewerCount' | `likesCount` | 'joinCount',
+  countField:
+    | 'commentsCount'
+    | 'viewerCount'
+    | 'likesCount'
+    | 'joinCount'
+    | 'rsvpCount',
   loggerServiceName: string,
   getEntityIdFn: (record: DynamoDBRecord) => string | null
 ): DynamoDBStreamHandler => {
