@@ -121,6 +121,9 @@ export default function LifescoreHistoryPage() {
         }
       />
 
+      <Typography variant="h6" component="h3">
+        <Trans id="life-scores.assessments.score-activity">Score Activity</Trans>
+      </Typography>
       <Box
         sx={{
           display: 'flex',
