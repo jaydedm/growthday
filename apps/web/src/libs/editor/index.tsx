@@ -25,12 +25,12 @@ export const Editor = forwardRef<
     maxRows?: number;
     ContainerProps?: BoxProps<'div'>;
   }
->(({ minRows = 2, maxRows = 10, ContainerProps, ...props }, ref) => (
+>(({ minRows = 2, maxRows = 0, ContainerProps, ...props }, ref) => (
   <Box
     component="div"
     position="relative"
     minHeight={TOOLBAR_HEIGHT + EXTRA_PADDING + minRows * LINE_HEIGHT}
-    maxHeight={TOOLBAR_HEIGHT + EXTRA_PADDING + maxRows * LINE_HEIGHT}
+    maxHeight={maxRows ? TOOLBAR_HEIGHT + EXTRA_PADDING + maxRows * LINE_HEIGHT : undefined}
     {...ContainerProps}
   >
     <InitializeEditor editorRef={ref} {...props} />
