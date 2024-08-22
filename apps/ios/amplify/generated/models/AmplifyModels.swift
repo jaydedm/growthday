@@ -5,7 +5,7 @@ import Foundation
 // Contains the set of classes that conforms to the `Model` protocol. 
 
 final public class AmplifyModels: AmplifyModelRegistration {
-  public let version: String = "c76646bc47c7213a11fb051490fdfc1b"
+  public let version: String = "dfd2b1fa956c9cc49235e9cd39f28755"
   
   public func registerModels(registry: ModelRegistry.Type) {
     ModelRegistry.register(modelType: Asset.self)
@@ -15,6 +15,8 @@ final public class AmplifyModels: AmplifyModelRegistration {
     ModelRegistry.register(modelType: EntityRelations.self)
     ModelRegistry.register(modelType: EntityTag.self)
     ModelRegistry.register(modelType: Tag.self)
+    ModelRegistry.register(modelType: Message.self)
+    ModelRegistry.register(modelType: ChatRoom.self)
     ModelRegistry.register(modelType: Journal.self)
     ModelRegistry.register(modelType: DailyLifescore.self)
     ModelRegistry.register(modelType: MonthlyLifescore.self)
@@ -24,10 +26,10 @@ final public class AmplifyModels: AmplifyModelRegistration {
     ModelRegistry.register(modelType: ChecklistItem.self)
     ModelRegistry.register(modelType: EntityLike.self)
     ModelRegistry.register(modelType: CommentLike.self)
+    ModelRegistry.register(modelType: ActiveViewSession.self)
+    ModelRegistry.register(modelType: EventRSVP.self)
     ModelRegistry.register(modelType: UserProfile.self)
     ModelRegistry.register(modelType: SocialProof.self)
     ModelRegistry.register(modelType: GrowthCoinTransaction.self)
-    ModelRegistry.register(modelType: EntityViews.self)
-    ModelRegistry.register(modelType: ViewSession.self)
   }
 }

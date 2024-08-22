@@ -95,6 +95,8 @@ export const userSchema = {
           allow.group('content'),
           allow.owner()
         ]),
+        /* Has the same value as owner, must be separate since fields 
+           used in belongsTo relationships can't be used in identifiers */
       userProfileId: a
         .id()
         .required()
@@ -106,7 +108,19 @@ export const userSchema = {
           allow.owner()
         ]),
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
-      socialProof: a.belongsTo('SocialProof', 'entityId'),
+      /* Has the same value as owner, must be separate since fields 
+         used in belongsTo relationships can't be used in identifiers */
+      socialProofId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      socialProof: a.belongsTo('SocialProof', 'socialProofId'),
       createdAt: a.datetime()
     })
     .identifier(['owner', 'entityId'])

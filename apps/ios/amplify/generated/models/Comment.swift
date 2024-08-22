@@ -7,6 +7,7 @@ public struct Comment: Model {
   public var content: String
   public var parentType: CommentParentType?
   public var type: CommentType?
+  public var isPinned: Bool?
   public var version: Int?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
@@ -29,6 +30,7 @@ public struct Comment: Model {
       content: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
+      isPinned: Bool? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
       visibility: CommentVisibility? = nil,
@@ -39,6 +41,7 @@ public struct Comment: Model {
       content: content,
       parentType: parentType,
       type: type,
+      isPinned: isPinned,
       version: version,
       author: author,
       visibility: visibility,
@@ -51,6 +54,7 @@ public struct Comment: Model {
       content: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
+      isPinned: Bool? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
       visibility: CommentVisibility? = nil,
@@ -62,6 +66,7 @@ public struct Comment: Model {
       self.content = content
       self.parentType = parentType
       self.type = type
+      self.isPinned = isPinned
       self.version = version
       self._author = LazyReference(author)
       self.visibility = visibility
@@ -82,6 +87,7 @@ public struct Comment: Model {
       content = try values.decode(String.self, forKey: .content)
       parentType = try? values.decode(CommentParentType?.self, forKey: .parentType)
       type = try? values.decode(CommentType?.self, forKey: .type)
+      isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
       version = try? values.decode(Int?.self, forKey: .version)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       visibility = try? values.decode(CommentVisibility?.self, forKey: .visibility)
@@ -96,6 +102,7 @@ public struct Comment: Model {
       try container.encode(content, forKey: .content)
       try container.encode(parentType, forKey: .parentType)
       try container.encode(type, forKey: .type)
+      try container.encode(isPinned, forKey: .isPinned)
       try container.encode(version, forKey: .version)
       try container.encode(_author, forKey: .author)
       try container.encode(visibility, forKey: .visibility)

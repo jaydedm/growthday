@@ -13,6 +13,9 @@ public struct UserProfile: Model {
   public var entityLikes: List<EntityLike>?
   public var commentLikes: List<CommentLike>?
   public var comments: List<Comment>?
+  public var messages: List<Message>?
+  public var activeViewSessions: List<ActiveViewSession>?
+  public var rsvps: List<EventRSVP>?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -25,7 +28,10 @@ public struct UserProfile: Model {
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
-      comments: List<Comment>? = []) {
+      comments: List<Comment>? = [],
+      messages: List<Message>? = [],
+      activeViewSessions: List<ActiveViewSession>? = [],
+      rsvps: List<EventRSVP>? = []) {
     self.init(owner: owner,
       displayName: displayName,
       bio: bio,
@@ -36,6 +42,9 @@ public struct UserProfile: Model {
       entityLikes: entityLikes,
       commentLikes: commentLikes,
       comments: comments,
+      messages: messages,
+      activeViewSessions: activeViewSessions,
+      rsvps: rsvps,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -49,6 +58,9 @@ public struct UserProfile: Model {
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
       comments: List<Comment>? = [],
+      messages: List<Message>? = [],
+      activeViewSessions: List<ActiveViewSession>? = [],
+      rsvps: List<EventRSVP>? = [],
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.owner = owner
@@ -61,6 +73,9 @@ public struct UserProfile: Model {
       self.entityLikes = entityLikes
       self.commentLikes = commentLikes
       self.comments = comments
+      self.messages = messages
+      self.activeViewSessions = activeViewSessions
+      self.rsvps = rsvps
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }

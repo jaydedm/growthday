@@ -9,8 +9,12 @@ public struct SocialProof: Model {
   public var joinCount: Int?
   public var commentsCount: Int?
   public var sharesCount: Int?
+  public var viewerCount: Int?
+  public var rsvpCount: Int?
   public var entityLikes: List<EntityLike>?
   public var commentLikes: List<CommentLike>?
+  public var viewSessions: List<ActiveViewSession>?
+  public var rsvps: List<EventRSVP>?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -20,16 +24,24 @@ public struct SocialProof: Model {
       joinCount: Int? = nil,
       commentsCount: Int? = nil,
       sharesCount: Int? = nil,
+      viewerCount: Int? = nil,
+      rsvpCount: Int? = nil,
       entityLikes: List<EntityLike>? = [],
-      commentLikes: List<CommentLike>? = []) {
+      commentLikes: List<CommentLike>? = [],
+      viewSessions: List<ActiveViewSession>? = [],
+      rsvps: List<EventRSVP>? = []) {
     self.init(parentId: parentId,
       version: version,
       likesCount: likesCount,
       joinCount: joinCount,
       commentsCount: commentsCount,
       sharesCount: sharesCount,
+      viewerCount: viewerCount,
+      rsvpCount: rsvpCount,
       entityLikes: entityLikes,
       commentLikes: commentLikes,
+      viewSessions: viewSessions,
+      rsvps: rsvps,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -39,8 +51,12 @@ public struct SocialProof: Model {
       joinCount: Int? = nil,
       commentsCount: Int? = nil,
       sharesCount: Int? = nil,
+      viewerCount: Int? = nil,
+      rsvpCount: Int? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
+      viewSessions: List<ActiveViewSession>? = [],
+      rsvps: List<EventRSVP>? = [],
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.parentId = parentId
@@ -49,8 +65,12 @@ public struct SocialProof: Model {
       self.joinCount = joinCount
       self.commentsCount = commentsCount
       self.sharesCount = sharesCount
+      self.viewerCount = viewerCount
+      self.rsvpCount = rsvpCount
       self.entityLikes = entityLikes
       self.commentLikes = commentLikes
+      self.viewSessions = viewSessions
+      self.rsvps = rsvps
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }

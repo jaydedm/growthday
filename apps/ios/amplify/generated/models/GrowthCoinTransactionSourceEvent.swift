@@ -8,4 +8,5 @@ public enum GrowthCoinTransactionSourceEvent: String, EnumPersistable {
   case journalCreated = "JOURNAL_CREATED"
   case issueReported = "ISSUE_REPORTED"
   case feedbackReported = "FEEDBACK_REPORTED"
+  case challengeTaskCompleted = "CHALLENGE_TASK_COMPLETED"
 }

@@ -9,6 +9,7 @@ extension Comment {
     case content
     case parentType
     case type
+    case isPinned
     case version
     case author
     case visibility
@@ -44,6 +45,7 @@ extension Comment {
       .field(comment.content, is: .required, ofType: .string),
       .field(comment.parentType, is: .optional, ofType: .enum(type: CommentParentType.self)),
       .field(comment.type, is: .optional, ofType: .enum(type: CommentType.self)),
+      .field(comment.isPinned, is: .optional, ofType: .bool),
       .field(comment.version, is: .optional, ofType: .int),
       .belongsTo(comment.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
       .field(comment.visibility, is: .optional, ofType: .enum(type: CommentVisibility.self)),
@@ -68,6 +70,9 @@ extension ModelPath where ModelType == Comment {
     }
   public var content: FieldPath<String>   {
       string("content") 
+    }
+  public var isPinned: FieldPath<Bool>   {
+      bool("isPinned") 
     }
   public var version: FieldPath<Int>   {
       int("version") 

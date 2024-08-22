@@ -1,0 +1,85 @@
+// swiftlint:disable all
+import Amplify
+import Foundation
+
+extension Message {
+  // MARK: - CodingKeys 
+   public enum CodingKeys: String, ModelKey {
+    case id
+    case content
+    case metadata
+    case room
+    case type
+    case isPinned
+    case authorId
+    case createdAt
+    case updatedAt
+  }
+  
+  public static let keys = CodingKeys.self
+  //  MARK: - ModelSchema 
+  
+  public static let schema = defineSchema { model in
+    let message = Message.keys
+    
+    model.authRules = [
+      rule(allow: .private, operations: [.read]),
+      rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
+      rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
+    ]
+    
+    model.listPluralName = "Messages"
+    model.syncPluralName = "Messages"
+    
+    model.attributes(
+      .index(fields: ["roomId", "createdAt"], name: "byRoom"),
+      .primaryKey(fields: [message.id])
+    )
+    
+    model.fields(
+      .field(message.id, is: .required, ofType: .string),
+      .field(message.content, is: .required, ofType: .string),
+      .field(message.metadata, is: .optional, ofType: .string),
+      .belongsTo(message.room, is: .optional, ofType: ChatRoom.self, targetNames: ["roomId"]),
+      .field(message.type, is: .required, ofType: .enum(type: MessageType.self)),
+      .field(message.isPinned, is: .optional, ofType: .bool),
+      .belongsTo(message.authorId, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
+      .field(message.createdAt, is: .required, ofType: .dateTime),
+      .field(message.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
+    )
+    }
+    public class Path: ModelPath<Message> { }
+    
+    public static var rootPath: PropertyContainerPath? { Path() }
+}
+
+extension Message: ModelIdentifiable {
+  public typealias IdentifierFormat = ModelIdentifierFormat.Default
+  public typealias IdentifierProtocol = DefaultModelIdentifier<Self>
+}
+extension ModelPath where ModelType == Message {
+  public var id: FieldPath<String>   {
+      string("id") 
+    }
+  public var content: FieldPath<String>   {
+      string("content") 
+    }
+  public var metadata: FieldPath<String>   {
+      string("metadata") 
+    }
+  public var room: ModelPath<ChatRoom>   {
+      ChatRoom.Path(name: "room", parent: self) 
+    }
+  public var isPinned: FieldPath<Bool>   {
+      bool("isPinned") 
+    }
+  public var authorId: ModelPath<UserProfile>   {
+      UserProfile.Path(name: "authorId", parent: self) 
+    }
+  public var createdAt: FieldPath<Temporal.DateTime>   {
+      datetime("createdAt") 
+    }
+  public var updatedAt: FieldPath<Temporal.DateTime>   {
+      datetime("updatedAt") 
+    }
+}

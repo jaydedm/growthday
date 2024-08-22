@@ -11,8 +11,12 @@ extension SocialProof {
     case joinCount
     case commentsCount
     case sharesCount
+    case viewerCount
+    case rsvpCount
     case entityLikes
     case commentLikes
+    case viewSessions
+    case rsvps
     case createdAt
     case updatedAt
   }
@@ -45,8 +49,12 @@ extension SocialProof {
       .field(socialProof.joinCount, is: .optional, ofType: .int),
       .field(socialProof.commentsCount, is: .optional, ofType: .int),
       .field(socialProof.sharesCount, is: .optional, ofType: .int),
+      .field(socialProof.viewerCount, is: .optional, ofType: .int),
+      .field(socialProof.rsvpCount, is: .optional, ofType: .int),
       .hasMany(socialProof.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.socialProof]),
       .hasMany(socialProof.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.socialProof]),
+      .hasMany(socialProof.viewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.socialProof]),
+      .hasMany(socialProof.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.socialProof]),
       .field(socialProof.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(socialProof.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -85,11 +93,23 @@ extension ModelPath where ModelType == SocialProof {
   public var sharesCount: FieldPath<Int>   {
       int("sharesCount") 
     }
+  public var viewerCount: FieldPath<Int>   {
+      int("viewerCount") 
+    }
+  public var rsvpCount: FieldPath<Int>   {
+      int("rsvpCount") 
+    }
   public var entityLikes: ModelPath<EntityLike>   {
       EntityLike.Path(name: "entityLikes", isCollection: true, parent: self) 
     }
   public var commentLikes: ModelPath<CommentLike>   {
       CommentLike.Path(name: "commentLikes", isCollection: true, parent: self) 
+    }
+  public var viewSessions: ModelPath<ActiveViewSession>   {
+      ActiveViewSession.Path(name: "viewSessions", isCollection: true, parent: self) 
+    }
+  public var rsvps: ModelPath<EventRSVP>   {
+      EventRSVP.Path(name: "rsvps", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

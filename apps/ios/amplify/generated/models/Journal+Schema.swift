@@ -32,7 +32,6 @@ extension Journal {
     
     model.attributes(
       .index(fields: ["owner", "datetime"], name: "byOwner"),
-      .index(fields: ["journalType", "datetime"], name: "byType"),
       .index(fields: ["parentId", "datetime"], name: "byParentId"),
       .primaryKey(fields: [journal.id])
     )

@@ -73,7 +73,7 @@ export const socialProofSchema = {
       entityLikes: a.hasMany('EntityLike', 'entityId'),
       commentLikes: a.hasMany('CommentLike', 'commentId'),
       viewSessions: a.hasMany('ActiveViewSession', 'entityId'),
-      rsvps: a.hasMany('EventRSVP', 'entityId')
+      rsvps: a.hasMany('EventRSVP', 'socialProofId')
     })
     .identifier(['parentId'])
     .authorization((allow) => [

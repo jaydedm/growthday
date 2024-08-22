@@ -6,4 +6,5 @@ public enum GrowthCoinTransactionSource: String, EnumPersistable {
   case lifescore = "LIFESCORE"
   case journal = "JOURNAL"
   case feedback = "FEEDBACK"
+  case challenge = "CHALLENGE"
 }

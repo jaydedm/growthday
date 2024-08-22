@@ -15,6 +15,9 @@ extension UserProfile {
     case entityLikes
     case commentLikes
     case comments
+    case messages
+    case activeViewSessions
+    case rsvps
     case createdAt
     case updatedAt
   }
@@ -51,6 +54,9 @@ extension UserProfile {
       .hasMany(userProfile.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.userProfile]),
       .hasMany(userProfile.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.userProfile]),
       .hasMany(userProfile.comments, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.author]),
+      .hasMany(userProfile.messages, is: .optional, ofType: Message.self, associatedFields: [Message.keys.authorId]),
+      .hasMany(userProfile.activeViewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.userProfile]),
+      .hasMany(userProfile.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.userProfile]),
       .field(userProfile.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(userProfile.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -91,6 +97,15 @@ extension ModelPath where ModelType == UserProfile {
     }
   public var comments: ModelPath<Comment>   {
       Comment.Path(name: "comments", isCollection: true, parent: self) 
+    }
+  public var messages: ModelPath<Message>   {
+      Message.Path(name: "messages", isCollection: true, parent: self) 
+    }
+  public var activeViewSessions: ModelPath<ActiveViewSession>   {
+      ActiveViewSession.Path(name: "activeViewSessions", isCollection: true, parent: self) 
+    }
+  public var rsvps: ModelPath<EventRSVP>   {
+      EventRSVP.Path(name: "rsvps", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 
