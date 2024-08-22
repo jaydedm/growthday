@@ -75,14 +75,42 @@ export const userSchema = {
     ]),
   EventRSVP: a
     .model({
-      entityId: a.id().required(),
-      userProfileId: a.id().required(),
+      entityId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      owner: a
+        .string()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      userProfileId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
       socialProof: a.belongsTo('SocialProof', 'entityId'),
-      createdAt: a.datetime().required()
+      createdAt: a.datetime()
     })
-    .identifier(['entityId', 'userProfileId'])
-    .secondaryIndexes((index) => [index('entityId'), index('userProfileId')])
+    .identifier(['owner', 'entityId'])
+    .secondaryIndexes((index) => [index('entityId').sortKeys(['createdAt'])])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.guest().to(['read']),
