@@ -922,6 +922,12 @@
         }
       }
     },
+    "Buyers:" : {
+
+    },
+    "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our [Referral Partner Agreement](https://www.growthday.com/partners) . For additional information, please visit the [GrowthDay Referral Program FAQs](https://www.growthday.com/referral-faqs). \n\nAll commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay. \n\nPlease note: You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards." : {
+
+    },
     "By switching your prompt, all written content will be removed. Would you like to proceed?" : {
 
     },
@@ -1057,6 +1063,9 @@
 
     },
     "Clear Prompt" : {
+
+    },
+    "Clicks:" : {
 
     },
     "Community" : {
@@ -1268,6 +1277,18 @@
     "Current Password" : {
 
     },
+    "Copied!" : {
+
+    },
+    "Copy Link" : {
+
+    },
+    "Copy your custom referral link" : {
+
+    },
+    "Customize your referral link" : {
+
+    },
     "Daily Fire" : {
 
     },
@@ -1447,6 +1468,9 @@
     "Draft" : {
 
     },
+    "Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!" : {
+
+    },
     "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
       "localizations" : {
         "en-GB" : {
@@ -1609,6 +1633,12 @@
           }
         }
       }
+    },
+    "Enter your PayPal email" : {
+
+    },
+    "Enter your PayPal email address so we can pay you." : {
+
     },
     "Feedback" : {
       "extractionState" : "manual",
@@ -1861,6 +1891,18 @@
     "Give your issue a title" : {
 
     },
+    "GrowthDay Mastery Annual: $499/yr" : {
+
+    },
+    "GrowthDay Mastery Monthly: $49/mo" : {
+
+    },
+    "GrowthDay Pro Annual: $299/yr" : {
+
+    },
+    "GrowthDay Pro Monthly: $29/mo" : {
+
+    },
     "Growthday version %@" : {
       "localizations" : {
         "en-GB" : {
@@ -1900,6 +1942,9 @@
           }
         }
       }
+    },
+    "Guidelines" : {
+
     },
     "Heading 1" : {
       "comment" : "Button to set heading 1 formatting."
@@ -2213,6 +2258,9 @@
       }
     },
     "Keep Editing" : {
+
+    },
+    "Leads :" : {
 
     },
     "Learn" : {
@@ -2994,11 +3042,17 @@
         }
       }
     },
+    "OK" : {
+
+    },
     "Or email us at:" : {
 
     },
     "Ordered List" : {
       "comment" : "Button to toggle ordered list formatting."
+    },
+    "Paid rewards" : {
+
     },
     "Paragraph" : {
       "comment" : "Button to set paragraph formatting."
@@ -3287,6 +3341,9 @@
         }
       }
     },
+    "Promote GrowthDay with your custom referral link via email and social media to earn 25% commission" : {
+
+    },
     "Read More" : {
       "localizations" : {
         "en-GB" : {
@@ -3330,6 +3387,12 @@
     "Ready to reflect?" : {
 
     },
+    "Referral Code" : {
+
+    },
+    "Referral link copied to clipboard" : {
+
+    },
     "Referral Program" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3370,6 +3433,12 @@
           }
         }
       }
+    },
+    "REFERRAL PROGRAM" : {
+
+    },
+    "Referral Rewards" : {
+
     },
     "Remove Link" : {
       "comment" : "Label action for removing a link from the editor"
@@ -3416,6 +3485,9 @@
     },
     "Rich Content" : {
       "comment" : "Editor"
+    },
+    "Save" : {
+
     },
     "Score Activity" : {
 
@@ -3582,6 +3654,15 @@
       }
     },
     "Shake to Leave Feedback" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share GrowthDay with a friend" : {
+
+    },
+    "Share your story about why you LOVE GrowthDay and why others should join. You’ll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer’s link last. We credit the sale on “last click” so the more frequent you can promote, the better!" : {
 
     },
     "Show only pinned" : {
@@ -3784,6 +3865,15 @@
         }
       }
     },
+    "Step 1" : {
+
+    },
+    "Step 2" : {
+
+    },
+    "Step 3" : {
+
+    },
     "Subject" : {
 
     },
@@ -3833,7 +3923,16 @@
         }
       }
     },
+    "This link allows us to track and credit you with people you have referred" : {
+
+    },
     "Time Period" : {
+
+    },
+    "Track the number of people who signed up for GrowthDay with your link and get paid!" : {
+
+    },
+    "Track the number of people who signed up for GrowthDay with your link and get Paid!" : {
 
     },
     "Underline" : {
@@ -4063,6 +4162,12 @@
           }
         }
       }
+    },
+    "You’ll earn 25% first order commissions on these referred member levels:" : {
+
+    },
+    "You’ll earn 25% recurring commission on these referred member levels:" : {
+
     },
     "Your Daily 🔥" : {
 

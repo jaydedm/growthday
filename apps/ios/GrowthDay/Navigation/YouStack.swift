@@ -42,7 +42,7 @@ struct YouStack: View {
                         PlaceHolderView(text: "Give a Gift")
                     }
                     MenuItem(iconName: "referral_program", title: "Referral Program") {
-                        PlaceHolderView(text: "Referral Program")
+                        ReferralScreen()
                     }
                 }
                 
