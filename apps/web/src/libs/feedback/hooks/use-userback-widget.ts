@@ -25,9 +25,6 @@ export function useUserbackWidget(ubOptions?: UserbackOptions) {
     queryKey: ['userback'],
     queryFn: () =>
       Userback(USERBACK_WIDGET_ACCESS_TOKEN, {
-        native_screenshot:
-          typeof window !== 'undefined' &&
-          window.location.protocol.slice(0, -1) === 'https',
         ...ubOptions,
         widget_settings: {
           // @ts-ignore
