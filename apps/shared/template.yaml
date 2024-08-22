@@ -1,0 +1,81 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: |
+  A stack with shared resources. The stack includes:
+  - custom EventBus used primarily as RudderStack destination
+  - IAM role with trust relationship to RudderStack AWS account
+
+Parameters:
+  BillingTag:
+    Type: String
+    Default: GrowthDay 3.0
+  RepoUrl:
+    Type: String
+    Default: https://github.com/GrowthDay/client
+  # RudderStack account and workspace IDs are required for “trust relationship”
+  # to authenticate RudderStack to put events on event bus.
+  # Note: We can move the IDs to param store.
+  # https://www.rudderstack.com/docs/destinations/aws-iam-role-for-rudderstack/
+  RudderstackAccountId:
+    Type: String
+    Default: '422074288268'
+  RudderstackExternalId:
+    Type: String
+    Default: '2QAVKRUaSU3wcaROFDT0czAvAjj'
+
+Resources:
+  EventBus:
+    Type: AWS::Events::EventBus
+    Properties:
+      Name: custom-main
+      Tags:
+        - Key: billing
+          Value: !Ref BillingTag
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: !Ref RepoUrl
+
+  RudderstackIntegrationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${RudderstackAccountId}:root
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId: !Ref RudderstackExternalId
+      Policies:
+        - PolicyName: EventBridgePutEventsPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - events:PutEvents
+                Resource: !GetAtt EventBus.Arn
+      RoleName: String
+
+  EventBusArnParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /shared/event-bus/custom-main
+      Type: String
+      Value: !GetAtt EventBus.Arn
+      Description: ARN of the custom-main event bus
+      Tags:
+        billing: !Ref BillingTag
+        stack: !Ref AWS::StackName
+        repo: !Ref RepoUrl
+
+Outputs:
+  EventBusArn:
+    Description: 'EventBus ARN'
+    Value: !GetAtt EventBus.Arn
+  EventBusArnParameter:
+    Description: 'SSM Parameter for EventBus ARN'
+    Value: !Ref EventBusArnParameter

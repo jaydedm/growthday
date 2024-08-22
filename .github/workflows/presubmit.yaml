@@ -4,7 +4,7 @@ on:
       - main
 jobs:
   # This is the best way to ensure no work is done on PR that doesn't need to be
-  # Github Actions doesn't support "sometimes" required checks in monorepos
+  # GitHub Actions doesn't support "sometimes" required checks in monorepos
   # so the workaround is to get a list of changes files and then run subsequent
   # jobs based on what changed in the PR
   changes:
@@ -13,11 +13,12 @@ jobs:
     permissions:
       contents: read
     outputs:
-      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
-      nimbus: ${{ steps.filter.outputs.nimbus }}
+      android: ${{ steps.filter.outputs.android }}
       cirrus: ${{ steps.filter.outputs.cirrus }}
       ios: ${{ steps.filter.outputs.ios }}
-      android: ${{ steps.filter.outputs.android }}
+      nimbus: ${{ steps.filter.outputs.nimbus }}
+      pipeline-infrastructure: ${{ steps.filter.outputs.pipeline-infrastructure }}
+      shared: ${{ steps.filter.outputs.shared }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -26,18 +27,20 @@ jobs:
           # required to get the action to not use Github's API
           token: ''
           filters: |
-            pipeline-infrastructure:
-            - './pipeline-infrastructure/**'
+            android:
+            - './apps/android/**'
+            ios:
+            - './apps/ios/**'
             nimbus:
             - './apps/nimbus/**'
             cirrus:
             - './apps/cirrus/**'
-            ios:
-            - './apps/ios/**'
-            android:
-            - './apps/android/**'
-  validate-cloudformation:
-    name: Validate Cloudformation
+            pipeline-infrastructure:
+            - './pipeline-infrastructure/**'
+            shared:
+            - './apps/shared/**'
+  validate-pipeline-cloudformation:
+    name: Validate Pipeline Cloudformation
     runs-on: ubuntu-latest
     needs: [changes]
     permissions:
@@ -53,6 +56,26 @@ jobs:
         run: |
           set -e
           for i in pipeline-infrastructure/*.yaml
+          do
+              sam validate --lint --template-file $i
+          done
+  validate-shared-cloudformation:
+    name: Validate Shared Cloudformation
+    runs-on: ubuntu-latest
+    needs: [changes]
+    permissions:
+      contents: read
+    if: ${{ (needs.changes.outputs.shared == 'true') }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+      - name: Validate Template
+        run: |
+          set -e
+          for i in apps/shared/*.yaml
           do
               sam validate --lint --template-file $i
           done

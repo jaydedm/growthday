@@ -1,0 +1,44 @@
+# AWS_ACCOUNT_ID below is set via a variable in each
+# environment configured in the repo
+name: Shared Infrastructure Release Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    name: Get Changed Files
+    permissions:
+      contents: read
+    outputs:
+      shared: ${{ steps.filter.outputs.shared }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          # required to get the action to not use GitHub's API
+          token: ""
+          filters: |
+            shared:
+            - './apps/shared/**'
+            - './.github/workflows/shared-release.yaml'
+  deploy-pipeline-infrastructure:
+    name: Deploy Shared Infrastructure
+    needs: [changes]
+    if: ${{needs.changes.outputs.shared == 'true'}}
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: ${{matrix.environment}}-shared
+      cancel-in-progress: false
+    strategy:
+      matrix:
+        environment: ["dev", "prod"]
+    uses: GrowthDay/GrowthDayWorkflows/.github/workflows/deploy-cloudformation.yml@main
+    with:
+      template-path: ./apps/shared/template.yaml
+      stack-name: shared-infrastructure
+      environment: ${{matrix.environment}}
