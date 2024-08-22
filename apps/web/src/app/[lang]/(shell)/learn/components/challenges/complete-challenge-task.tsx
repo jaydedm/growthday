@@ -13,19 +13,18 @@ import { useEffect } from 'react';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 
-type CompleteChallengeTaskProps = Pick<
-  ChallengeTaskProps,
-  'task' | 'taskProgress' | 'day'
-> & { challengeProgress: ChallengeProgress };
+type CompleteChallengeTaskProps = Pick<ChallengeTaskProps, 'task' | 'day'> & {
+  isCompleted?: boolean;
+  challengeProgress: ChallengeProgress;
+};
 
 export function CompleteChallengeTask({
   task,
-  taskProgress,
+  isCompleted,
   challengeProgress,
   day
 }: CompleteChallengeTaskProps) {
   const isCustomTask = isCustomChallengeTask(task);
-  const isCompleted = !!taskProgress?.completeTime;
 
   const {
     mutate: complete,
