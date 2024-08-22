@@ -38,6 +38,7 @@ struct ReferralStep1: View {
                 }
             }
             .buttonStyle(.primary, isDisabled: isUpdating || paypalEmail == initialPaypalEmail)
+            .disabled(isUpdating || paypalEmail == initialPaypalEmail)
             
             Spacer()
         }
@@ -59,13 +60,10 @@ struct ReferralStep1: View {
             } else {
                 await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: paypalEmail))
             }
-            dismissKeyboard()
         }
+        dismissKeyboard()
     }
     
-    private func dismissKeyboard() {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-    }
 }
 
 struct ReferralStep1_Previews: PreviewProvider {

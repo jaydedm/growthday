@@ -162,6 +162,7 @@ struct JournalUpdate: View {
                     Text(currentQuestionIndex < journal.questions.count - 1 ? "Next" : "Update")
                 }
                 .buttonStyle(.primarySmall, isDisabled: isDisabled)
+                .disabled(isDisabled)
             }
             .padding(.vertical, 8)
             .cornerRadius(8)
