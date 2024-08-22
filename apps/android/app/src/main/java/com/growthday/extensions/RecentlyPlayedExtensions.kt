@@ -57,6 +57,7 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
         else -> null
     }?.let { mediaItems ->
         if (mediaItems.isNotEmpty()) {
+            context.playerModel?.initialize()
             context.playerModel?.add(mediaItems)
         }
     }

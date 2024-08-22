@@ -23,7 +23,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -273,6 +272,7 @@ private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
             MediaPlayerUIState.isVisible.value = true
             dailyFire?.apply {
                 getMediaItems().let {
+                    playerModel.initialize()
                     playerModel.add(it)
                 }
             }
@@ -308,6 +308,7 @@ private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
             MediaPlayerUIState.reset()
             dailyFire?.apply {
                 getMediaItems().let {
+                    playerModel.initialize()
                     playerModel.add(it)
                 }
             }

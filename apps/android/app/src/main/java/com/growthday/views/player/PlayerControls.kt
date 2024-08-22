@@ -27,6 +27,7 @@ import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -48,6 +49,7 @@ import com.growthday.R
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.toHourMinSecString
 import com.growthday.getActivity
+import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -93,15 +95,18 @@ fun PlayerControlsOverlay() {
 fun MiniPlayerControls() {
     val playerModel = rememberPlayerViewModel()
     val isPlaying by playerModel.isPlaying.observeAsState(false)
+    val playerState by playerModel.playerState.collectAsState()
     Box {
         Row(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (isPlaying) {
-                PauseButton()
-            } else {
-                PlayButton()
+            if (playerState != PlayerState.BANNER) {
+                if (isPlaying) {
+                    PauseButton()
+                } else {
+                    PlayButton()
+                }
             }
             CloseButton()
         }

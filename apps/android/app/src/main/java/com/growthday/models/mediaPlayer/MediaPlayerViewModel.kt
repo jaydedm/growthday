@@ -11,8 +11,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.extensions.getMediaItems
-import com.growthday.services.api.queries.getEntity
 import com.growthday.services.MediaPlayerService
+import com.growthday.services.api.queries.getEntity
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +29,7 @@ abstract class MediaPlayerViewModel : ViewModel() {
     private val _currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
     private val _playerState = MutableStateFlow(PlayerState.LOADING)
     private var _playbackExceptionObserver: Job? = null
+    private var _textLessonObserver: Job? = null
     val playerState: StateFlow<PlayerState> = _playerState
     var mediaController: MediaController? = null
     val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
@@ -38,18 +39,22 @@ abstract class MediaPlayerViewModel : ViewModel() {
     val recentlyPlayed: LiveData<RecentlyPlayed?> get() = progressListener.recentlyPlayed
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
 
-    fun add(mediaItems: List<MediaItem?>, autoPlay: Boolean = true) {
+    fun initialize() {
+        if (_playbackExceptionObserver == null) {
+            _playbackExceptionObserver = playbackExceptionObserver()
+        }
+
+        if (_textLessonObserver == null) {
+            _textLessonObserver = textLessonObserver()
+        }
+    }
+
+    fun add(mediaItems: List<MediaItem?>) {
         mediaController?.apply {
             stop()
             clearMediaItems()
             setMediaItems(mediaItems.filterNotNull())
-            playWhenReady = autoPlay
             prepare()
-            _playerState.value = PlayerState.READY
-        }
-
-        if (_playbackExceptionObserver == null) {
-            _playbackExceptionObserver = playbackExceptionObserver()
         }
     }
 
@@ -143,12 +148,25 @@ abstract class MediaPlayerViewModel : ViewModel() {
             }
         }
     }
+
+    private fun textLessonObserver(): Job {
+        return viewModelScope.launch {
+            statusListener.isTextLesson.asFlow().collectLatest { isTextLesson ->
+                when (isTextLesson) {
+                    true -> _playerState.value = PlayerState.BANNER
+                    false -> _playerState.value = PlayerState.READY
+                    null -> {}
+                }
+            }
+        }
+    }
 }
 
 enum class PlayerState {
     LOADING,
     ERROR,
-    READY
+    READY,
+    BANNER,
 }
 
 class CastPlayerViewModel : MediaPlayerViewModel() {

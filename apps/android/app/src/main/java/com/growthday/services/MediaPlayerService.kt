@@ -16,9 +16,9 @@ import com.google.android.gms.cast.framework.CastContext
 import com.growthday.MainActivity
 import com.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.models.mediaPlayer.CastPlayerStatusListener
-import com.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
 import com.growthday.models.mediaPlayer.ExoPlayerProgressListener
 import com.growthday.models.mediaPlayer.ExoPlayerStatusListener
+import com.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
 import java.util.UUID
 
 private const val TAG = "MediaPlayerService"

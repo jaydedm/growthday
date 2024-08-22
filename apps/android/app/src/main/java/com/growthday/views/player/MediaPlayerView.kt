@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -49,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.MutableLiveData
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
@@ -59,6 +59,7 @@ import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.MediaPlayerService
+import com.growthday.utils.isTextLesson
 import com.growthday.views.ShimmerLoadingIndicator
 
 object MediaPlayerUIState {
@@ -291,9 +292,11 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                         else -> {}
                     }
                     if (currentMode == PlayerMode.PortraitFull) {
-                        Box {
-                            PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
-                            ProgressSlider()
+                        if (playerState == PlayerState.READY) {
+                            Box {
+                                PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
+                                ProgressSlider()
+                            }
                         }
                         Spacer(modifier = Modifier.padding(6.dp))
                         PlayerDetailsView()
@@ -336,7 +339,7 @@ private fun MiniPlayerContentView(maxWidth: Dp, maxLandscapeMiniPlayerWidth: Dp,
             .let { baseModifier ->
                 var mod = baseModifier
                 // Don't reserve space for the Player when playing Daily Fire - no video content to display
-                if (currentMediaItem?.getCustomMetadata()?.assetType != AssetType.AUDIO_URL) {
+                if (currentMediaItem?.getCustomMetadata()?.assetType != AssetType.AUDIO_URL && currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson() == false) {
                     mod = mod.then(
                         Modifier.width(
                             animateDpAsState(
@@ -388,6 +391,7 @@ fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
     }
 }
 
+@androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 private fun Player() {
     val playerModel = rememberPlayerViewModel()
@@ -429,6 +433,7 @@ private fun Player() {
                 AndroidView(factory = { ctx ->
                     PlayerView(ctx).apply {
                         player = MediaPlayerService.mediaSession?.player
+                        useArtwork = true
                         useController = false
                         layoutParams = FrameLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,

@@ -12,16 +12,17 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
-import com.growthday.extensions.getCurrentMediaItems
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.services.api.mutations.updateRecentlyPlayed
+import com.growthday.utils.isTextLesson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /**
  * [MediaPlayerProgressListener] is responsible for recording updates to [RecentlyPlayed] items
@@ -40,7 +41,6 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     private val _currentPosition get() = player.currentPosition
     private val _mediaItemDuration get() = player.duration
     val currentMediaItem get() = player.currentMediaItem
-    val currentMediaItems get() = player.getCurrentMediaItems()
     val recentlyPlayed: LiveData<RecentlyPlayed?> = _recentlyPlayed
 
     fun reset() {
@@ -71,14 +71,22 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
         if (isPlaying) {
-            _updateProgressJob.let {
-                if (it == null) {
-                    _updateProgressJob = startProgressUpdateJob()
-                }
-            }
+            updateProgress(isTextLesson = false)
         } else {
-            _updateProgressJob?.cancel()
-            _updateProgressJob = null
+            if (currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson() == true) {
+                updateProgress(isTextLesson = true)
+            } else {
+                _updateProgressJob?.cancel()
+                _updateProgressJob = null
+            }
+        }
+    }
+
+    private fun updateProgress(isTextLesson: Boolean) {
+        _updateProgressJob.let {
+            if (it == null) {
+                _updateProgressJob = startProgressUpdateJob(isTextLesson)
+            }
         }
     }
 
@@ -91,15 +99,17 @@ abstract class MediaPlayerProgressListener : Player.Listener {
         if (tracks.isEmpty) return
         try {
             _currentRecentlyPlayed?.let { recentlyPlayed ->
-                val targetPosition = if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex)) {
-                    0L
-                } else {
-                    val playbackPercentage = recentlyPlayed.children
-                        ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
-                        ?.playbackPercentage
-                        ?: recentlyPlayed.playbackPercentage
-                    (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
-                }
+                val playbackPercentage = recentlyPlayed.children
+                    ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
+                    ?.playbackPercentage
+                    ?: recentlyPlayed.playbackPercentage
+
+                val targetPosition =
+                    if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex) && playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD) {
+                        0L
+                    } else {
+                        (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
+                    }
                 player.seekTo(targetPosition)
             }
         } catch (e: Exception) {
@@ -110,9 +120,9 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     /**
      * Starts a new [_updateProgressJob]
      * */
-    private fun startProgressUpdateJob(): Job {
+    private fun startProgressUpdateJob(isTextLesson: Boolean): Job {
         return CoroutineScope(Dispatchers.Main).launch {
-            while (_isPlaying) {
+            while (_isPlaying || isTextLesson) {
                 _currentRecentlyPlayed?.entityType?.let {
                     when (it) {
                         EntityType.REPLAY -> updateReplayPlaybackProgress()
@@ -186,7 +196,19 @@ abstract class MediaPlayerProgressListener : Player.Listener {
             _currentRecentlyPlayed?.let { recentlyPlayed ->
                 recentlyPlayed.children?.let { children ->
                     val updatedLessons = updateRecentlyPlayedCourseLessons(children).toMutableList()
-                    if (children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
+                    val isTextLesson = currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson()
+                    if (isTextLesson == true) {
+                        updatedLessons.find { it.entityId == currentMediaItem?.mediaId }
+                            ?.let { lesson ->
+                                updatedLessons.remove(lesson)
+                                updatedLessons.add(
+                                    lesson.copyOfBuilder()
+                                        .playbackPercentage(100.00)
+                                        .lastPlayedAt(lastPlayedAt)
+                                        .build()
+                                )
+                            }
+                    } else if (children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
                         updatedLessons.add(
                             RecentlyPlayedChild.builder()
                                 .lastPlayedAt(lastPlayedAt)
@@ -271,7 +293,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     private fun getCurrentPlaybackPercentage(): Double {
         try {
             val percentage = (_currentPosition.toDouble() / _mediaItemDuration.toDouble()) * 100
-            return String.format("%.1f", percentage).toDouble()
+            return String.format(Locale.US, "%.1f", percentage).toDouble()
         } catch (e: Exception) {
             Log.e(TAG, "Error while computing current playback percentage: ${e.message}")
             return 0.0

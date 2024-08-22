@@ -117,21 +117,19 @@ class CourseOutlineViewModel : ViewModel() {
                 }
 
                 EntityType.COURSE_LESSON -> {
-                    if (child.fetchAssets().isNotEmpty()) {
-                        val progress = recentlyPlayed?.children
-                            ?.firstOrNull { it.entityId == child.slugId }
-                            ?.playbackPercentage ?: 0.0
+                    val progress = recentlyPlayed?.children
+                        ?.firstOrNull { it.entityId == child.slugId }
+                        ?.playbackPercentage ?: 0.0
 
-                        newProgressUpdates[child.slugId] = progress
+                    newProgressUpdates[child.slugId] = progress
 
-                        courseLessons.add(
-                            Lesson(
-                                lessonId = child.slugId,
-                                title = child.title,
-                                progress = progress
-                            )
+                    courseLessons.add(
+                        Lesson(
+                            lessonId = child.slugId,
+                            title = child.title,
+                            progress = progress
                         )
-                    }
+                    )
                 }
 
                 else -> {}

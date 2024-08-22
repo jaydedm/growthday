@@ -4,8 +4,11 @@ import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavHostController
 import com.amplifyframework.core.model.LazyModelList
 import com.amplifyframework.core.model.LazyModelReference
@@ -24,7 +27,8 @@ import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
 import kotlinx.datetime.LocalDate
 
-private val TAG = "EntityExtensions"
+private const val TAG = "EntityExtensions"
+private const val TEXT_LESSON_URL = "https://fast.wistia.com/embed/medias/ujef37gur7.m3u8"
 
 suspend fun Entity.act(context: ActionContext) {
     context.playerModel?.stop()
@@ -85,8 +89,10 @@ suspend fun Entity.act(context: ActionContext) {
                             childEntity.getMediaItems()
                         }
 
-                        val startIndex = mediaItems.indexOfFirst { it.mediaId == slugId }.coerceAtLeast(0)
-                        mediaItems.subList(startIndex, mediaItems.size).filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                        val startIndex =
+                            mediaItems.indexOfFirst { it.mediaId == slugId }.coerceAtLeast(0)
+                        mediaItems.subList(startIndex, mediaItems.size)
+                            .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
                     }
                 }
             } catch (e: Exception) {
@@ -137,6 +143,7 @@ suspend fun Entity.act(context: ActionContext) {
         else -> emptyList()
     }?.apply {
         if (isNotEmpty()) {
+            context.playerModel?.initialize()
             context.playerModel?.add(this)
         } else {
             context.playerModel?.setError()
@@ -183,6 +190,7 @@ fun Entity.getShareUrl(): String {
  * For an Entity of type [EntityType.COURSE_CHAPTER], the list of [MediaItem]s will be built from
  * the assets of each Lesson in the Chapter
  */
+@OptIn(UnstableApi::class)
 suspend fun Entity.getMediaItems(): List<MediaItem> {
     return when (entityType) {
         EntityType.COURSE_CHAPTER -> {
@@ -197,6 +205,12 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
         EntityType.COURSE_LESSON, EntityType.REPLAY, EntityType.DAILYFIRE, EntityType.FEATURED_VIDEO -> {
             val assets = fetchAssets()
 
+            val textLessons = if (assets.isEmpty() && entityType == EntityType.COURSE_LESSON) {
+                listOf(prepareTextLessonMediaItem())
+            } else {
+                emptyList()
+            }
+
             val videoAssetTypes = setOf(
                 AssetType.VIDEO_URL,
                 AssetType.VIMEO_ID,
@@ -207,7 +221,8 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
             return assets.filter { it.assetType in videoAssetTypes }
                 .takeIf { it.isNotEmpty() }
                 ?.mapNotNull { prepareMediaItem(it) }
-                ?: assets.mapNotNull { prepareMediaItem(it) }
+                ?: assets.mapNotNull { prepareMediaItem(it) }.toMutableList().plus(textLessons)
+                    .sortedBy { it.mediaMetadata.trackNumber }
         }
 
         else -> emptyList()
@@ -266,6 +281,32 @@ fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
         ?.setMediaId(slugId)
         ?.setMediaMetadata(metadata)
         ?.build()
+    return mediaItem
+}
+
+fun Entity.prepareTextLessonMediaItem(): MediaItem {
+    val customMetadata = Bundle().apply {
+        putString("parentId", rootSlugId)
+        putString("entityType", entityType.name)
+        putString("shareUrl", getShareUrl())
+    }
+
+    val metadata = MediaMetadata.Builder()
+        .setTitle(title)
+        .setMediaType(MediaMetadata.MEDIA_TYPE_MIXED)
+        .setArtist(" ") // TODO: Implement custom lockscreen media player notification, for now just hiding this so it doesn't show 'Unknown'
+        .setTrackNumber(order ?: 0)
+        .setExtras(customMetadata)
+        .setArtworkUri(Uri.parse(images?.firstOrNull()?.url.orEmpty()))
+        .setDescription(description)
+        .build()
+
+    val mediaItem = MediaItem.Builder()
+        .setUri(Uri.parse(TEXT_LESSON_URL))
+        .setMimeType(MimeTypes.APPLICATION_M3U8)
+        .setMediaId(slugId)
+        .setMediaMetadata(metadata)
+        .build()
     return mediaItem
 }
 

@@ -8,6 +8,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import com.growthday.extensions.getCurrentMediaItems
 import com.growthday.services.MediaPlayerService
+import com.growthday.utils.isTextLesson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -29,6 +30,8 @@ abstract class MediaPlayerStatusListener : Player.Listener {
     private val _currentMediaItem = MutableLiveData<MediaItem?>(null)
     private val _currentMediaItems = MutableLiveData<List<MediaItem>>(emptyList())
     private val _playbackException = MutableLiveData<PlaybackException?>(null)
+    private val _isTextLesson = MutableLiveData<Boolean?>(null)
+    val isTextLesson: LiveData<Boolean?> = _isTextLesson
     val playbackException: LiveData<PlaybackException?> = _playbackException
     val isPlaying: LiveData<Boolean> = _isPlaying
     val mediaItemDuration: LiveData<Long> = _mediaItemDuration
@@ -57,6 +60,15 @@ abstract class MediaPlayerStatusListener : Player.Listener {
         if (events.contains(Player.EVENT_TRACKS_CHANGED)) {
             _currentMediaItem.postValue(player.currentMediaItem)
             _currentMediaItems.postValue(player.getCurrentMediaItems())
+            player.currentMediaItem?.let {
+                if (it.mediaMetadata.mediaType?.isTextLesson() == true) {
+                    player.playWhenReady = false
+                    _isTextLesson.postValue(true)
+                } else {
+                    player.playWhenReady = true
+                    _isTextLesson.postValue(false)
+                }
+            }
         }
 
         if (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)) {
