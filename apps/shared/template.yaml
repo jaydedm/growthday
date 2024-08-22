@@ -17,11 +17,11 @@ Parameters:
   # Note: We can move the IDs to param store.
   # https://www.rudderstack.com/docs/destinations/aws-iam-role-for-rudderstack/
   RudderstackAccountId:
-    Type: String
-    Default: '422074288268'
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /rudderstack/account-id
   RudderstackExternalId:
-    Type: String
-    Default: '2QAVKRUaSU3wcaROFDT0czAvAjj'
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /rudderstack/workspace-id
 
 Resources:
   EventBus:
