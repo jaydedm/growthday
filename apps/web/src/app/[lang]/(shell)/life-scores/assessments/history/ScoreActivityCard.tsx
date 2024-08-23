@@ -122,11 +122,10 @@ export function ScoreActivityCard({
         onChange={toggleAccordion}
         sx={{
           borderRadius: '10px',
-          marginTop: '1rem',
           '&::before': {
             backgroundColor: 'none !important',
             opacity: '0 !important'
-          }
+          },
         }}
       >
         <AccordionSummary

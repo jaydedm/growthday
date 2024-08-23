@@ -8,6 +8,7 @@ import {
   Select,
   SelectChangeEvent,
   Skeleton,
+  Stack,
   Typography,
   useTheme
 } from '@mui/material';
@@ -129,7 +130,6 @@ export default function LifescoreHistoryPage() {
           display: 'flex',
           flexDirection: 'column',
           gap: '0.8rem',
-          marginTop: '0.8rem'
         }}
       >
         {lifescores && (
@@ -137,12 +137,14 @@ export default function LifescoreHistoryPage() {
             useWindowScroll
             data={lifescores.toReversed()}
             itemContent={(index, lifescore) => (
-              <ScoreActivityCard
-                key={lifescore.id}
-                lifescore={lifescore}
-                lifescoreMetrics={lifescoreMetrics}
-                isFirstCard={index === 0}
-              />
+              <Box pt="0.8rem" >
+                <ScoreActivityCard
+                  key={lifescore.id}
+                  lifescore={lifescore}
+                  lifescoreMetrics={lifescoreMetrics}
+                  isFirstCard={index === 0}
+                />
+              </Box>
             )}
           />
         )}
