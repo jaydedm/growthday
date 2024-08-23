@@ -210,7 +210,7 @@ class SearchJournalModel : ViewModel() {
         }
     }
 
-    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, mostRecentTransactionBySourceEvent ->
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, mostRecentTransactionBySourceEvent, _ ->
         if (mostRecentTransactionBySourceEvent != null) {
             val formatter = DateTimeFormatter.ISO_DATE_TIME
             val mostRecentTransactionCreatedAt = LocalDateTime.parse(mostRecentTransactionBySourceEvent.createdAt.toString(), formatter)

@@ -45,6 +45,7 @@ import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
 import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.modifiers.Button
@@ -67,6 +68,7 @@ fun LifeScoreScreen() {
     } else {
         wholeLifeLifescores
     }
+    val growthCoin by viewModel.growthCoin.collectAsState()
 
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
@@ -118,6 +120,12 @@ fun LifeScoreScreen() {
                     if (lifescores.isEmpty() && !lifescoreLoading) {
                         FirstLifescoreTipSheet()
                     }
+                    GrowthCoinSnackbar(
+                        title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
+                        coinCount = 1,
+                        visible = growthCoin != null,
+                        onDismiss = { viewModel.resetGrowthCoin() }
+                    )
 
                     LifescoreCard()
                     LifescoreChart(

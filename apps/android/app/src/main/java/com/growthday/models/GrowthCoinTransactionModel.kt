@@ -6,6 +6,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
+import com.growthday.growthday.services.api.queries.listGrowthCoinTransactionBySourceAndCreatedAt
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listGrowthCoinTransactionByOwnerAndCreatedAt
 import com.growthday.services.api.queries.listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt
@@ -13,7 +14,11 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
-typealias ShouldNotAddCoinsCallback = (mostRecentTransaction: GrowthCoinTransaction?, mostRecentTransactionBySourceEvent: GrowthCoinTransaction?) -> Boolean
+typealias ShouldNotAddCoinsCallback = (
+    mostRecentTransaction: GrowthCoinTransaction?,
+    mostRecentTransactionBySourceEvent: GrowthCoinTransaction?,
+    mostRecentTransactionBySource: GrowthCoinTransaction?
+) -> Boolean
 
 class GrowthCoinTransactionModel : ViewModel() {
 
@@ -28,6 +33,11 @@ class GrowthCoinTransactionModel : ViewModel() {
             val createdAt = LocalDateTime.now().toLocalDate().atStartOfDay().atOffset(ZoneOffset.UTC).format(
                 DateTimeFormatter.ISO_INSTANT)
             val mostRecentTransaction = listGrowthCoinTransactionByOwnerAndCreatedAt("$userId::$userId", 1).firstOrNull()
+            val mostRecentTransactionBySource = listGrowthCoinTransactionBySourceAndCreatedAt(
+                source.name,
+                createdAt,
+                1
+            ).firstOrNull()
             val mostRecentTransactionBySourceEvent = listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt(
                 sourceEvent.name,
                 createdAt,
@@ -35,7 +45,8 @@ class GrowthCoinTransactionModel : ViewModel() {
 
             val shouldNotAddCoins = shouldNotAddCoinsCallback?.invoke(
                 mostRecentTransaction,
-                mostRecentTransactionBySourceEvent
+                mostRecentTransactionBySourceEvent,
+                mostRecentTransactionBySource
             ) ?: false
 
             if (shouldNotAddCoins) {

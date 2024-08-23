@@ -9,6 +9,9 @@ import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DailyLifescore
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.MonthlyLifescore
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.extensions.getScorePercentages
@@ -22,9 +25,18 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
 class LifescoresViewModel : ViewModel() {
+    private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
+    val growthCoin = MutableStateFlow<GrowthCoinTransaction?>(null)
+    fun resetGrowthCoin() {
+        growthCoin.value = null
+    }
+
     private val _assessmentScores = MutableStateFlow<Map<AssessmentPrompt, Int>>(emptyMap())
     val assessmentScores: StateFlow<Map<AssessmentPrompt, Int>> = _assessmentScores
     fun updateAssessmentScores(metric: AssessmentPrompt, score: Int) {
@@ -61,7 +73,7 @@ class LifescoresViewModel : ViewModel() {
                 _lifescoreLoading.value = true
                 val userId = AuthSessionModel.getUser().userId
                 val dailyLifescores = getLastNDaysDailyLifescores(
-                    userId = userId,
+                    ownerId = "$userId::$userId",
                     nDays = nDaysInThePast
                 )
                 _dailyLifescores.value = dailyLifescores
@@ -105,6 +117,17 @@ class LifescoresViewModel : ViewModel() {
                 val response = Amplify.API.mutate(req)
                 if (response.errors.isEmpty()) {
                     onCreateSuccessfull()
+
+                    val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                        coinsAdded = 1,
+                        source = GrowthCoinTransactionSource.LIFESCORE,
+                        sourceEvent = GrowthCoinTransactionSourceEvent.DAILY_LIFESCORE_ASSESSMENT_COMPLETED,
+                        shouldNotAddCoinsCallback = shouldNotAddCoinsCallback
+                    )
+
+                    if (coinTransaction != null) {
+                        growthCoin.value = coinTransaction
+                    }
                 } else {
                     Log.e("DailyLifescoreCreateError", response.errors.toString())
                 }
@@ -172,12 +195,33 @@ class LifescoresViewModel : ViewModel() {
                 val response = Amplify.API.mutate(req)
                 if (response.errors.isEmpty()) {
                     onCreateSuccessfull()
+
+                    val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                        coinsAdded = 1,
+                        source = GrowthCoinTransactionSource.LIFESCORE,
+                        sourceEvent = GrowthCoinTransactionSourceEvent.WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED,
+                        shouldNotAddCoinsCallback = shouldNotAddCoinsCallback
+                    )
+
+                    if (coinTransaction != null) {
+                        growthCoin.value = coinTransaction
+                    }
                 } else {
                     Log.e("WholeLifeLifescoreCreateError", response.errors.toString())
                 }
             } catch (error: ApiException) {
                 Log.e("WholeLifeLifescoreCreateError", "Create failed", error)
             }
+        }
+    }
+
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, _, mostRecentTransactionBySource ->
+        if (mostRecentTransactionBySource != null) {
+            val formatter = DateTimeFormatter.ISO_DATE_TIME
+            val mostRecentTransactionCreatedAt = LocalDateTime.parse(mostRecentTransactionBySource.createdAt.toString(), formatter)
+            LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
+        } else {
+            false
         }
     }
 

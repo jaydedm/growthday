@@ -255,4 +255,5 @@
   <string name="clicks_label">Clicks: %1$d</string>
   <string name="leads_label">Leads: %1$d</string>
   <string name="buyers_label">Buyers: %1$d</string>
+  <string name="lifescore_daily_whole_life_score_submitted">Daily/Whole Life Score Submitted</string>
 </resources>

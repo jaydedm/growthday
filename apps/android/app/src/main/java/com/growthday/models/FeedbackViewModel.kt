@@ -68,7 +68,7 @@ class FeedbackViewModel : ViewModel() {
         }
     }
 
-    private val coinTransactionValidator: (Any?, Any?) -> Boolean = { _, _ ->
+    private val coinTransactionValidator: (Any?, Any?, Any?) -> Boolean = { _, _, _ ->
         false
     }
 

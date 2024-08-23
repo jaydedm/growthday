@@ -3,8 +3,8 @@ package com.growthday.views
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,18 +44,22 @@ fun GrowthCoinSnackbar(
                     .background(color = Color(0xFF1C1C1E), shape = RoundedCornerShape(12.dp))
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
-                        text = title,
-                        color = Color.White,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontSize = 16.sp
-                    )
-                    Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-                    if(coinCount > 0){
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        Text(
+                            text = title,
+                            color = Color.White,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontSize = 16.sp,
+                        )
+                    }
+
+                    Row {
                         Icon(
                             painter = painterResource(id = R.drawable.growthcoin),
                             contentDescription = null,
@@ -67,10 +71,9 @@ fun GrowthCoinSnackbar(
                             color = Color.White,
                             style = MaterialTheme.typography.bodyLarge,
                             fontSize = 16.sp,
-                            modifier = Modifier.padding(start = 4.dp)
+                            modifier = Modifier.padding(start = 4.dp),
                         )
                     }
-
                 }
             }
         }
