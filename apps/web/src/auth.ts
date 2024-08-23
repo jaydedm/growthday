@@ -51,7 +51,7 @@ export const { handlers, auth } = NextAuth({
         client: {
           token_endpoint_auth_method: 'none'
         },
-        checks: ['pkce', 'state'],
+        checks: ['pkce', 'state', 'nonce'],
         issuer,
         wellKnown: `${issuer}/.well-known/openid-configuration`,
         authorization: {
