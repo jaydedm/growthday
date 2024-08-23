@@ -11,7 +11,6 @@ import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Theme, useMediaQuery } from '@mui/material';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -53,9 +52,6 @@ export function CreateJournal({
   } = journalStore.useTracked.getCreateByParentId(parentId);
   const setCreateData = journalStore.set.setCreateData;
   const { isPending, mutateAsync } = useCreateJournal({ onSuccess: onCreate });
-  const isMobileView = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm')
-  );
 
   const isEmptyResponse = useMemo(
     () => !responses?.some?.(Boolean),
@@ -234,10 +230,10 @@ export function CreateJournal({
           })}
 
           <Stack
+            direction={{ xs: 'column', sm: 'row' }}
             sx={{
               width: '100%',
               alignItems: 'end',
-              flexDirection: isMobileView ? 'column' : 'row',
               justifyContent: 'space-between'
             }}
           >

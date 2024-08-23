@@ -89,6 +89,7 @@ export function ImageUploadList({
       alignItems="flex-start"
       flexDirection={{ xs: 'column', md: 'row' }}
       gap={2}
+      width="100%"
     >
       {!readOnly && (
         <ImageAddItem
