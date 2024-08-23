@@ -43,9 +43,7 @@ export function EntityCarousel<T = ListEntityItem>({
       )}
       <Carousel {...CarouselProps}>
         {items.map((item) => (
-          <Box key={(item as any).slugId} p={1}>
-            <Component entity={item} />
-          </Box>
+          <Component key={(item as any).slugId} entity={item} />
         ))}
       </Carousel>
     </Stack>

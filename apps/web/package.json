@@ -20,7 +20,6 @@
     "postlhci": "npx tsx tools/generate-lighthouse-report.ts"
   },
   "dependencies": {
-    "@ant-design/react-slick": "^1.1.2",
     "@aws-amplify/adapter-nextjs": "^1.2.12",
     "@aws-amplify/datastore": "^5.0.44",
     "@aws-sdk/client-cognito-identity": "^3.624.0",
@@ -114,7 +113,7 @@
     "sanitize-html": "^2.13.0",
     "server-only": "^0.0.1",
     "sharp": "^0.33.4",
-    "slick-carousel": "^1.8.1",
+    "swiper": "^11.1.10",
     "use-controlled-state": "^0.0.3",
     "usehooks-ts": "^3.1.0",
     "uuid": "^10.0.0",

@@ -1,4 +1,5 @@
 import { EntityImageType } from '@/__generated__/API';
+import { ENTITY_BLUR_HASH } from '../../constants/blur-hash';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { findEntityImages } from '@/utils/find-entity';
 import { getEntityPath } from '@/utils/get-entity-path';
@@ -33,6 +34,9 @@ export function EntityCard({ entity, children }: EntityCardProps) {
         <AspectRatio sx={{ flexShrink: 0 }}>
           {entityImage ? (
             <Image
+              placeholder="blur"
+              blurDataURL={ENTITY_BLUR_HASH}
+              loading="lazy"
               fill
               style={{ objectFit: 'contain' }}
               src={entityImage.url}

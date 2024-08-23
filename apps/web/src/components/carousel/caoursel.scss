@@ -1,0 +1,61 @@
+/**
+ * Styles for the Swiper component when it is not initialized.
+ *
+ * The `.swiper-slide` elements are styled based on custom properties (`--space-between`, `--slides-xs`, etc.)
+ * to control their width and spacing. The width of each slide is calculated using a `calc` expression
+ * that takes into account the total number of slides per view and the space between them.
+ *
+ * Media queries are used to adjust the width of the slides based on the current viewport width,
+ * corresponding to different Material-UI breakpoints (xs, sm, md, lg, xl).
+ *
+ */
+.swiper:not(.swiper-initialized) {
+  .swiper-slide {
+    margin-right: var(--space-between);
+    flex: 0 0
+      calc(
+        (100% / var(--slides-xs)) -
+          ((var(--space-between) * (var(--slides-xs) - 1)) / var(--slides-xs))
+      );
+  }
+
+  @media (min-width: 600px) {
+    .swiper-slide {
+      flex: 0 0
+        calc(
+          (100% / var(--slides-sm)) -
+            ((var(--space-between) * (var(--slides-sm) - 1)) / var(--slides-sm))
+        );
+    }
+  }
+
+  @media (min-width: 900px) {
+    .swiper-slide {
+      flex: 0 0
+        calc(
+          (100% / var(--slides-md)) -
+            ((var(--space-between) * (var(--slides-md) - 1)) / var(--slides-md))
+        );
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .swiper-slide {
+      flex: 0 0
+        calc(
+          (100% / var(--slides-lg)) -
+            ((var(--space-between) * (var(--slides-lg) - 1)) / var(--slides-lg))
+        );
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .swiper-slide {
+      flex: 0 0
+        calc(
+          (100% / var(--slides-xl)) -
+            ((var(--space-between) * (var(--slides-xl) - 1)) / var(--slides-xl))
+        );
+    }
+  }
+}

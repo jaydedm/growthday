@@ -18,10 +18,9 @@ import { AspectRatio } from '@/components/aspect-ratio';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import { CHALLENGE_BLUR_HASH } from '../../constants/blur-hash';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import dayjs from 'dayjs';
 
 export type ChallengeCardProps = {
   entity: ListChallengeItem;
@@ -48,6 +47,9 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
         <AspectRatio ratio={[3, 4]} sx={{ flexShrink: 0 }}>
           {image && (
             <Image
+              placeholder="blur"
+              blurDataURL={CHALLENGE_BLUR_HASH}
+              loading="lazy"
               fill
               style={{ objectFit: 'cover' }}
               src={image.url}

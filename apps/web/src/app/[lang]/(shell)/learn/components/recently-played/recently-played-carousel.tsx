@@ -5,7 +5,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { alpha, styled } from '@mui/material/styles';
 import { orderBy } from 'lodash-es';
 import { RecentlyPlayedItem } from '../../api/recently-played/types';
-import { Carousel } from '@/components/carousel';
+import { Carousel, CarouselProps } from '@/components/carousel';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -19,6 +19,7 @@ export type RecentlyPlayedCarouselProps = {
   title: ReactElement;
   path?: string;
   items?: RecentlyPlayedItem[];
+  CarouselProps?: CarouselProps;
 };
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
@@ -50,7 +51,8 @@ const StyledBox = styled(Box)(({ theme }) => ({
 export function RecentlyPlayedCarousel({
   title,
   items,
-  path
+  path,
+  CarouselProps
 }: RecentlyPlayedCarouselProps) {
   const { i18n } = useLingui();
   const children = useMemo(
@@ -68,30 +70,29 @@ export function RecentlyPlayedCarousel({
           : item.entityId;
 
         return (
-          <Box position="relative" key={slugId} p={1}>
-            <EntityCard
-              entity={{
-                title: slugId,
-                entityType: item.entityType,
-                images: item.images as any,
-                slugId,
-                rootSlugId,
-                order: index
-              }}
-            >
-              <StyledBox>
-                <StyledLinearProgress
-                  aria-label={i18n.t({
-                    id: 'learn.recentlyPlayedProgress',
-                    message: `{playbackPercentage}% completed`,
-                    values: { playbackPercentage }
-                  })}
-                  variant="determinate"
-                  value={item.playbackPercentage}
-                />
-              </StyledBox>
-            </EntityCard>
-          </Box>
+          <EntityCard
+            key={slugId}
+            entity={{
+              title: slugId,
+              entityType: item.entityType,
+              images: item.images as any,
+              slugId,
+              rootSlugId,
+              order: index
+            }}
+          >
+            <StyledBox>
+              <StyledLinearProgress
+                aria-label={i18n.t({
+                  id: 'learn.recentlyPlayedProgress',
+                  message: `{playbackPercentage}% completed`,
+                  values: { playbackPercentage }
+                })}
+                variant="determinate"
+                value={item.playbackPercentage}
+              />
+            </StyledBox>
+          </EntityCard>
         );
       }),
     [i18n, items]
@@ -114,7 +115,7 @@ export function RecentlyPlayedCarousel({
           <Trans id="learn.viewAll">View All</Trans>
         </Link>
       )}
-      <Carousel>{children}</Carousel>
+      <Carousel {...CarouselProps}>{children}</Carousel>
     </Stack>
   );
 }

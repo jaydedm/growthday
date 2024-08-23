@@ -15,7 +15,8 @@ const esModules = [
   'jose',
   'preact',
   'preact-render-to-string',
-  'oauth4webapi'
+  'oauth4webapi',
+  'swiper'
 ].join('|');
 
 const createJestConfig = nextJest({
@@ -40,6 +41,9 @@ const config: Config = {
     'next-auth/react': '<rootDir>/__mocks__/next-auth-react.ts',
     '@auth/core/(.*)': '<rootDir>/node_modules/@auth/core/$1',
     'next-auth/(.*)': '<rootDir>/node_modules/next-auth/$1',
+    'swiper/css': '<rootDir>/node_modules/swiper/swiper.css',
+    'swiper/css/navigation':
+      '<rootDir>/node_modules/swiper/modules/navigation.css',
     '^react-timezone-select$':
       '<rootDir>/node_modules/react-timezone-select/dist/index.js'
   },
