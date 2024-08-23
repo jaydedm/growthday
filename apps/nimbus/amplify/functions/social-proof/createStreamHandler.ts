@@ -29,7 +29,8 @@ export const createStreamHandler = (
     | 'joinCount'
     | 'rsvpCount',
   loggerServiceName: string,
-  getEntityIdFn: (record: DynamoDBRecord) => string | null
+  getEntityIdFn: (record: DynamoDBRecord) => string | null,
+  onSuccessFn: (logger: Logger) => Promise<void> = async (logger: Logger) => {}
 ): DynamoDBStreamHandler => {
   const logger = new Logger({
     logLevel: 'INFO',
@@ -78,6 +79,7 @@ export const createStreamHandler = (
     }
 
     logger.info(`Processed ${event.Records.length} records.`);
+    await onSuccessFn(logger);
     return errors;
   };
 };

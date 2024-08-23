@@ -19,6 +19,8 @@ export type SocialProofHandlerProps = {
   // Graphql API of the backend stack - used to grant access to required
   // queries and mutations
   graphqlApi: IGraphqlApi;
+  // Environment variables to add to the Lambda's environment
+  environmentVars: { [key: string]: string } | undefined;
 };
 
 /**
@@ -61,7 +63,8 @@ export class SocialProofHandler extends constructs.Construct {
     graphqlUrl,
     handlerUrl,
     graphqlApi,
-    sourceTable
+    sourceTable,
+    environmentVars
   }: SocialProofHandlerProps): lambda.IFunction {
     // Define the IAM role for the Lambda function
     const role = new iam.Role(this, `${this.id}Role`, {
@@ -101,6 +104,7 @@ export class SocialProofHandler extends constructs.Construct {
       role,
       functionName: this.createName(this.id),
       environment: {
+        ...environmentVars,
         GRAPHQL_URL: graphqlUrl
       }
     });

@@ -80,7 +80,7 @@ overrideSqsHandlerResource(
 // Create lambdas that rely on dynamodb as event source
 // Lambda needs the dynamodb resource to exist before creation
 // and hence is created later via CDK
-createSocialProofStreamingResources(backend);
+const socialProofLambdas = createSocialProofStreamingResources(backend);
 createOpenSearchResources(backend);
 createPersonalizeDataSource(backend);
 
@@ -102,5 +102,6 @@ overrideParameterStorePermissions(
   backend.cancelSubscriptionHandler.resources.lambda,
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
-  backend.renewOfferHandler.resources.lambda
+  backend.renewOfferHandler.resources.lambda,
+  socialProofLambdas.viewSessionWatchdogHandler.handler
 );

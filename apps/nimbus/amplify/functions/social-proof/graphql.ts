@@ -51,3 +51,37 @@ export const updateSocialProofMutation = `
     }
   }
 `;
+
+// Query to list active view sessions updated before a specific time
+export const listActiveViewSessions = `
+  query ListActiveViewSessions($before: String!, $nextToken: String) {
+    listActiveViewSessions(filter: { updatedAt: { lt: $before } }, nextToken: $nextToken) {
+      nextToken
+      items {
+        updatedAt
+        id
+      }
+    }
+  }
+`;
+
+// Query to list the next active session
+export const listNextActiveSession = `
+  query ListNextActiveSession {
+    listActiveViewSessions(limit: 1) {
+      nextToken
+      items {
+        id
+      }
+    }
+  }
+`;
+
+// Mutation to delete an active session by ID
+export const deleteActiveViewSession = `
+  mutation DeleteActiveViewSession($id: ID!) {
+    deleteActiveViewSession(input: { id: $id }) {
+      id
+    }
+  }
+`;

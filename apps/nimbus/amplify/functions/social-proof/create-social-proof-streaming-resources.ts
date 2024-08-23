@@ -1,9 +1,11 @@
 import type { Backend } from '../../backend';
+import { ViewSessionWatchdogHandler } from './view-sessions/create-view-session-watchdog';
 import { SocialProofHandler } from './resource';
 import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
-import url from 'node:url';
-import { Stack } from 'aws-cdk-lib';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as cdk from 'aws-cdk-lib';
+import * as url from 'node:url';
 import { ITable } from 'aws-cdk-lib/aws-dynamodb';
 import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
 
@@ -11,6 +13,7 @@ import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
  * Function to create lambdas to update social proof asynchronously
  * and attach them to DynamoDB tables as event sources for triggering updates.
  * @param backend - Amplify backend for the application
+ * @returns An object containing references to the created Lambda functions
  */
 export function createSocialProofStreamingResources(backend: Backend) {
   const { tables, graphqlApi } = backend.data.resources;
@@ -18,7 +21,6 @@ export function createSocialProofStreamingResources(backend: Backend) {
 
   const stack = backend.createStack('UpdateSocialProof');
 
-  // Create Lambda handlers for each type of social proof update
   const entityLikeHandler = createSocialProofHandler(
     stack,
     'EntityLikesCountUpdateHandler',
@@ -27,6 +29,7 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+
   const commentLikeHandler = createSocialProofHandler(
     stack,
     'CommentLikesCountUpdateHandler',
@@ -35,6 +38,7 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+
   const commentHandler = createSocialProofHandler(
     stack,
     'CommentsCountUpdateHandler',
@@ -43,14 +47,33 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+
+  const viewSessionWatchdogHandler = new ViewSessionWatchdogHandler(
+    stack,
+    'ViewSessionWatchdogHandler',
+    graphqlUrl,
+    graphqlApi
+  );
+
   const viewerCountHandler = createSocialProofHandler(
     stack,
     'ActiveViewSessionCountUpdateHandler',
     'viewer-count-handler.ts',
     tables['ActiveViewSession'],
     graphqlUrl,
-    graphqlApi
+    graphqlApi,
+    {
+      SCHEDULER_NAME: viewSessionWatchdogHandler.paramStore.stringValue
+    }
   );
+
+  viewerCountHandler.handler.role?.addToPrincipalPolicy(
+    new iam.PolicyStatement({
+      actions: ['events:DescribeRule', 'events:PutRule', 'events:PutTargets'],
+      resources: [viewSessionWatchdogHandler.rule.ruleArn]
+    })
+  );
+
   const challengeJoinCountHandler = createSocialProofHandler(
     stack,
     'ChallengeJoinCountUpdateHandler',
@@ -59,6 +82,7 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+
   const eventRSVPCountHandler = createSocialProofHandler(
     stack,
     'EventRSVPCountHandler',
@@ -67,6 +91,16 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlUrl,
     graphqlApi
   );
+
+  return {
+    entityLikeHandler,
+    commentLikeHandler,
+    commentHandler,
+    viewerCountHandler,
+    viewSessionWatchdogHandler,
+    challengeJoinCountHandler,
+    eventRSVPCountHandler
+  };
 }
 
 /**
@@ -80,18 +114,20 @@ export function createSocialProofStreamingResources(backend: Backend) {
  * @returns The created SocialProofHandler instance
  */
 function createSocialProofHandler(
-  stack: Stack,
+  stack: cdk.Stack,
   handlerName: string,
   handlerFileName: string,
   sourceTable: ITable,
   graphqlUrl: string,
-  graphqlApi: IGraphqlApi
+  graphqlApi: IGraphqlApi,
+  environmentVars: { [key: string]: string } = {}
 ): SocialProofHandler {
   const handler = new SocialProofHandler(stack, handlerName, {
     sourceTable,
     graphqlUrl,
     handlerUrl: url.fileURLToPath(new URL(handlerFileName, import.meta.url)),
-    graphqlApi
+    graphqlApi,
+    environmentVars
   });
   addDynamoEventSource(handler, sourceTable);
   return handler;
