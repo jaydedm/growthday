@@ -1,0 +1,165 @@
+WITH strapi_tables AS (
+SELECT 
+        id,
+        item_id,
+        entity_type,
+        entity_title,
+        item_type
+    FROM 
+    (
+        SELECT id, item_id,entity_type,entity_title, 'courses' AS item_type FROM production.public.strapi_courses
+        UNION ALL
+        SELECT id, item_id,entity_type,entity_title, 'course-lesson' AS item_type FROM production.public.strapi_course_lessons
+        UNION ALL
+        SELECT id, item_id,entity_type,entity_title, 'events' AS item_type FROM production.public.strapi_events
+    )
+),
+
+web_clicks AS (
+    SELECT
+        a.user_id,
+        CASE
+        WHEN context_page_path LIKE '%/event/%' THEN
+            SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
+        WHEN context_collection = 'course' THEN
+            SUBSTRING(context_page_path, CHARINDEX('/course/', context_page_path) + LEN('/course/'))
+        WHEN context_collection = 'course-lesson' THEN
+            REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
+        ELSE
+            NULL
+        END AS item_id,
+        b.entity_type,
+        a.channel,
+        a.context_traits_plan_level AS plan_level,
+        a.parent_id AS event_source,
+        'Click' AS event_type,
+        a.received_at,
+        a."timestamp",
+        a.name AS title,
+        a.context_collection,
+        NULL AS sub_course_name, -- Added to align with other tables
+        a.element_id,
+        a.context_page_path AS page_url, -- Renamed to align with mobile
+        a.context_traits_plan_name
+    FROM
+        "production"."rudderstack_web"."click" a
+    LEFT JOIN strapi_tables b
+ON CONCAT(a.element_id, a.context_collection) = CONCAT(b.id, b.item_type)
+    WHERE
+        parent_id IN ('Search Results')
+        AND user_id IS NOT NULL
+        AND context_collection IN ('event','course-lesson','course')
+        AND b.entity_type IS NOT NULL
+),
+mobile_clicks AS (
+    SELECT
+    a.user_id,
+    b.item_id,
+    b.entity_type,
+    a.channel,
+    a.context_traits_plan_level AS plan_level,
+    a.parent_id AS event_source,
+    'Click' AS event_type,
+    a.received_at,
+    a."timestamp",
+    a.name AS title,
+    a.context_collection,
+    NULL AS sub_course_name, -- Added to align with other tables
+    a.element_id,
+    a.context_link AS page_url, -- Renamed to align with web
+    a.context_traits_plan_name
+FROM
+    "production"."growth_day_mobile_prod"."click" a
+LEFT JOIN strapi_tables b
+ON CONCAT(a.element_id, a.context_collection) = CONCAT(b.id, b.item_type)
+WHERE
+    a.parent_id IN ('Search Results')
+    AND a.user_id IS NOT NULL
+    AND a.context_collection IN ('events', 'course-lesson', 'courses')
+    AND CONCAT(b.id, b.item_type) IS NOT NULL
+),
+
+web_course_content_start AS (
+    SELECT 
+        a.user_id,
+        CASE
+        WHEN context_page_path LIKE '%/event/%' THEN
+            SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
+        WHEN context_page_path LIKE '%/course/%' THEN
+            REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
+        ELSE
+            NULL
+        END AS item_id,
+        b.entity_type,
+        a.channel,
+        a.context_traits_plan_level AS plan_level,
+        a.event_text AS event_source,
+        'Watch' AS event_type,
+        a.received_at,
+        a."timestamp",
+        a.course_name AS title,
+        'course' AS context_collection, -- Added to align with other tables
+        a.sub_course_name,
+        NULL AS element_id, -- Added to align with other tables
+        a.context_page_tab_url AS page_url, -- Renamed to align with mobile
+        a.context_traits_plan_name
+    FROM
+        "production"."rudderstack_web"."course_content_start" a
+    LEFT JOIN strapi_tables b
+    ON item_id = b.item_id
+    WHERE
+        user_id IS NOT NULL
+        AND context_collection IN ('event','course-lesson','course')
+        AND b.entity_type IS NOT NULL
+),
+mobile_course_content_start AS (
+    SELECT        
+    a.user_id,
+    b.item_id,
+    b.entity_type,
+    a.channel,
+    a.context_traits_plan_level AS plan_level,
+    a.event_text AS event_source,
+    'Watch' AS event_type,
+    a.received_at,
+    a."timestamp",
+    a.course_name AS title,
+    'course' AS context_collection,
+    a.sub_course_name,
+    NULL AS element_id, -- Added to align with other tables
+    NULL AS page_url, -- Added to align with other tables
+    a.context_traits_plan_name        
+FROM
+    "production"."growth_day_mobile_prod"."course_content_start" a
+LEFT JOIN  strapi_tables b
+ON 
+    CASE 
+        WHEN a.sub_course_name IS NOT NULL THEN a.sub_course_name = b.entity_title
+        ELSE a.course_name = b.entity_title
+    END
+WHERE
+    a.user_id IS NOT NULL
+    AND b.item_id IS NOT NULL
+),
+
+-- Union the tables
+Interactions_without_count AS
+(
+SELECT * FROM web_clicks
+UNION ALL
+SELECT * FROM mobile_clicks
+UNION ALL
+SELECT * FROM web_course_content_start
+UNION ALL
+SELECT * FROM mobile_course_content_start
+),
+
+Interactions as
+(
+    SELECT *, COUNT(*) OVER (PARTITION BY user_id) AS interactions_count
+    FROM Interactions_without_count
+)
+
+SELECT * FROM Interactions
+WHERE interactions_count > 2
+AND item_id IS NOT NULL
