@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import { ChallengeDayProgress } from '@/__generated__/API';
 import { Trans } from '@lingui/macro';
+import { CheckCircle } from '@mui/icons-material';
 
 export type ChallengeDayTabs = {
   tab: number;
@@ -51,7 +52,10 @@ export function ChallengeDayTabs({
               (child) => !!child?.completeTime
             )?.length ?? 0;
 
+          const totalTasks = day.children.entities.length;
           const isActive = index === tab;
+          const isComplete = completedTasks === totalTasks;
+
           return (
             <Tab
               key={day.slugId}
@@ -90,15 +94,25 @@ export function ChallengeDayTabs({
                         }
                       ]}
                       label={
-                        <Typography
-                          variant="caption"
-                          color="text.secondary"
-                          align="center"
+                        <Box
+                          display="flex"
+                          flexDirection={'row'}
+                          alignItems={'center'}
+                          gap={0.5}
                         >
-                          <Trans id="challenge.days-header.task-count">
-                            {completedTasks} of {day.children.entities.length}
-                          </Trans>
-                        </Typography>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            align="center"
+                          >
+                            <Trans id="challenge.days-header.task-count">
+                              {completedTasks} of {day.children.entities.length}
+                            </Trans>
+                          </Typography>
+                          {isComplete && (
+                            <CheckCircle color="success" fontSize="inherit" />
+                          )}
+                        </Box>
                       }
                     ></Chip>
                   </Box>
