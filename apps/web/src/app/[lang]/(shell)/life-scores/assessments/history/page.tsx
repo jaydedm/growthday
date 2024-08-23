@@ -109,6 +109,9 @@ export default function LifescoreHistoryPage() {
         lifescores={lifescores}
         lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
         lifescoresFailedToLoad={isError}
+        chartStyles={() => ({
+          top: '1rem',
+        })}
         HistoryGraphHeader={
           <HistoryGraphHeader lifescoreMetrics={lifescoreMetrics} />
         }
