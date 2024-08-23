@@ -136,11 +136,12 @@ export default function LifescoreHistoryPage() {
           <Virtuoso
             useWindowScroll
             data={lifescores.toReversed()}
-            itemContent={(_, lifescore) => (
+            itemContent={(index, lifescore) => (
               <ScoreActivityCard
                 key={lifescore.id}
                 lifescore={lifescore}
                 lifescoreMetrics={lifescoreMetrics}
+                isFirstCard={index === 0}
               />
             )}
           />

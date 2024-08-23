@@ -33,12 +33,15 @@ import { DeleteLifescoreDialog } from '../components/delete-lifescore-dialog';
 type ScoreActivityCardProps = {
   lifescore: Lifescore;
   lifescoreMetrics: Array<[string, React.ReactNode]>;
+  isFirstCard: boolean;
 };
 
 export function ScoreActivityCard({
   lifescore,
-  lifescoreMetrics
+  lifescoreMetrics,
+  isFirstCard
 }: ScoreActivityCardProps) {
+  const [expanded, setExpanded] = useState(isFirstCard);
   const [showJournalEditor, setShowJournalEditor] = useState(false);
   const [deletingLifescore, setDeletingLifescore] = useState(false);
 
@@ -90,6 +93,7 @@ export function ScoreActivityCard({
         type: 'BUTTON'
       });
     }
+    setExpanded(expanded);
   };
 
   const toggleJournalEditor = () =>
@@ -114,6 +118,7 @@ export function ScoreActivityCard({
 
       <Accordion
         id="lifescore-activity-card"
+        expanded={expanded}
         onChange={toggleAccordion}
         sx={{
           borderRadius: '10px',
