@@ -122,12 +122,14 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   * onPaste event is been overwritten by onChange event
   */
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    let newTitle = event.target.value.trim();
+    // clearing white spaces prevents the use of space, handle change is use on every keystroke
+    let newTitle = event.target.value;
     if (newTitle.length > (inputProps.maxLength || 300)) {
       newTitle = newTitle.substring(0, inputProps.maxLength || 300);
+      newTitle = newTitle.trim();
     }
     setTitle(newTitle);
-  }
+  };
 
   return (
     <Stack>
