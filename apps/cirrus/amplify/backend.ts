@@ -49,6 +49,7 @@ configureCopyDatasetsFromBucket(backend);
 // Event bus and interactions SQS
 new EventResources(
   backend.createStack('EventResourcesStack'),
+  ssmParamResolver,
   'EventResources'
 );
 

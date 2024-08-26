@@ -1,11 +1,18 @@
 import * as constructs from 'constructs';
 import * as cdk from 'aws-cdk-lib';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as targets from 'aws-cdk-lib/aws-events-targets';
 import {
   getResourceName,
   getResourceNameWithContextPrefix
 } from '../utils/resource';
-import { EventBus, IEventBus, Rule } from 'aws-cdk-lib/aws-events';
+import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
+import { SsmParameterResolver } from '../utils/parameter-store';
+
+/**
+ * Event bus is created as a shared resource, defined in `apps/shared/`.
+ */
+const SSM_KEY_EVENT_BUS = '/shared/event-bus/custom-main';
 
 /**
  * Represents a class that encapsulates event related entities like:
@@ -19,39 +26,25 @@ export class EventResources extends constructs.Construct {
   readonly id: string;
   readonly stack: cdk.Stack;
 
-  readonly eventBus: IEventBus;
+  readonly eventBusRule: Rule;
   readonly interactionsQueue: sqs.Queue;
+  readonly ssmParamResolver: SsmParameterResolver;
 
-  constructor(scope: constructs.Construct, id: string) {
+  constructor(
+    scope: constructs.Construct,
+    ssmParamResolver: SsmParameterResolver,
+    id: string
+  ) {
     super(scope, id);
     this.id = id;
+    this.ssmParamResolver = ssmParamResolver;
     this.stack = cdk.Stack.of(this);
-
-    // Initialize event bus
-    this.eventBus = this.createEventBus();
 
     // Initialize SQS
     this.interactionsQueue = this.createSqsResources();
-  }
 
-  createEventBus(): IEventBus {
-    const eventBus = new EventBus(
-      this.stack,
-      getResourceName('CirrusEventBus'),
-      {
-        eventBusName: getResourceName('cirrus')
-      }
-    );
-
-    // Create a rule to catch all events
-    new Rule(this, getResourceName('CatchAllRule'), {
-      eventBus: eventBus,
-      eventPattern: {
-        source: ['app']
-      }
-    });
-
-    return eventBus;
+    // Initialize event bus
+    this.eventBusRule = this.createEventBusRule();
   }
 
   /**
@@ -75,6 +68,26 @@ export class EventResources extends constructs.Construct {
         maxReceiveCount: 1,
         queue: deadLetterQueue
       }
+    });
+  }
+
+  createEventBusRule(): Rule {
+    const eventBus = EventBus.fromEventBusArn(
+      this,
+      'CustomMainEventBus',
+      cdk.Lazy.string({
+        produce: () => this.ssmParamResolver.valueFromLookup(SSM_KEY_EVENT_BUS)
+      })
+    );
+
+    // Create a rule to catch RudderStack events
+    return new Rule(this, getResourceName('AllRudderStackEventsRule'), {
+      enabled: true,
+      eventBus: eventBus,
+      eventPattern: {
+        source: ['rudderstack']
+      },
+      targets: [new targets.SqsQueue(this.interactionsQueue)]
     });
   }
 }

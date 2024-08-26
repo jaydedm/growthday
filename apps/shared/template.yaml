@@ -58,7 +58,6 @@ Resources:
                 Action:
                   - events:PutEvents
                 Resource: !GetAtt EventBus.Arn
-      RoleName: String
 
   EventBusArnParameter:
     Type: AWS::SSM::Parameter
