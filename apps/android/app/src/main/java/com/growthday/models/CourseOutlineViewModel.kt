@@ -6,7 +6,6 @@ import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.growthday.extensions.fetchAssets
 import com.growthday.extensions.getChildList
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.state.CourseOutlineState
@@ -88,22 +87,18 @@ class CourseOutlineViewModel : ViewModel() {
                 EntityType.COURSE_CHAPTER -> {
                     val chapterLessons = child.getChildList()
                         .sortedBy { it.order }
-                        .mapNotNull { lesson ->
-                            if (lesson.fetchAssets().isNotEmpty()) {
-                                val progress = recentlyPlayed?.children
-                                    ?.firstOrNull { it.entityId == lesson.slugId }
-                                    ?.playbackPercentage ?: 0.0
+                        .map { lesson ->
+                            val progress = recentlyPlayed?.children
+                                ?.firstOrNull { it.entityId == lesson.slugId }
+                                ?.playbackPercentage ?: 0.0
 
-                                newProgressUpdates[lesson.slugId] = progress
+                            newProgressUpdates[lesson.slugId] = progress
 
-                                Lesson(
-                                    lessonId = lesson.slugId,
-                                    title = lesson.title,
-                                    progress = progress
-                                )
-                            } else {
-                                null
-                            }
+                            Lesson(
+                                lessonId = lesson.slugId,
+                                title = lesson.title,
+                                progress = progress
+                            )
                         }
                     chapters.add(
                         Chapter(
