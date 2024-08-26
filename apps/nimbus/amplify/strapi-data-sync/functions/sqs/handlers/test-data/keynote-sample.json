@@ -1,0 +1,143 @@
+{
+  "id": 42,
+  "title": "How to use GrowthDay",
+  "type": "PUBLIC",
+  "channel": "VIDEO",
+  "agenda": "Sample agenda content",
+  "date": "2024-07-18",
+  "time": "10:00:00",
+  "duration": 1260,
+  "slug": "how-to-use-growth-day-w2",
+  "endTime": "2024-07-25T18:45:00.000Z",
+  "state": "ENDED",
+  "createdAt": "2024-07-18T18:43:27.386Z",
+  "updatedAt": "2024-08-09T20:41:29.135Z",
+  "publishedAt": "2024-07-18T18:43:29.913Z",
+  "eventSlug": null,
+  "banner": {
+    "id": 5384,
+    "name": "Event - Replay-Master GrowthDay_ Essential Tools & Techniques with Drew Bridewell.png",
+    "alternativeText": null,
+    "caption": null,
+    "width": 2560,
+    "height": 1440,
+    "formats": {
+      "large": {
+        "ext": ".png",
+        "url": "https://example.com/large.png",
+        "hash": "large_Event_Replay_Master_Growth_Day_Essential_Tools_and_Techniques_with_Drew_Bridewell_3895770f50",
+        "mime": "image/png",
+        "name": "large_Event - Replay-Master GrowthDay_ Essential Tools & Techniques with Drew Bridewell.png",
+        "path": null,
+        "size": 372.63,
+        "width": 1000,
+        "height": 563
+      },
+      "thumbnail": {
+        "ext": ".png",
+        "url": "https://example.com/thumbnail.png",
+        "hash": "thumbnail_Event_Replay_Master_Growth_Day_Essential_Tools_and_Techniques_with_Drew_Bridewell_3895770f50",
+        "mime": "image/png",
+        "name": "thumbnail_Event - Replay-Master GrowthDay_ Essential Tools & Techniques with Drew Bridewell.png",
+        "path": null,
+        "size": 113.3,
+        "width": 500,
+        "height": 281
+      }
+    },
+    "hash": "Event_Replay_Master_Growth_Day_Essential_Tools_and_Techniques_with_Drew_Bridewell_3895770f50",
+    "ext": ".png",
+    "mime": "image/png",
+    "size": 346.57,
+    "url": "https://example.com/banner.png",
+    "provider": "strapi-provider-upload-aws-s3-plus-cdn",
+    "createdAt": "2024-07-16T22:37:43.664Z",
+    "updatedAt": "2024-07-16T22:37:43.664Z"
+  },
+  "liveMedia": {
+    "id": 2352,
+    "vimeoId": null,
+    "wistiaId": null,
+    "url": "https://example.com/video.m3u8",
+    "file": null,
+    "cover": {
+      "id": 5282,
+      "name": "how-to-use-growthDay-thumb.png",
+      "alternativeText": null,
+      "caption": null,
+      "width": 1280,
+      "height": 720,
+      "formats": {
+        "large": {
+          "ext": ".png",
+          "url": "https://example.com/large_how_to_use_growth_Day_thumb.png",
+          "hash": "large_how_to_use_growth_Day_thumb",
+          "mime": "image/png",
+          "name": "large_how-to-use-growthDay-thumb.png",
+          "path": null,
+          "size": 355.08,
+          "width": 1000,
+          "height": 563
+        },
+        "thumbnail": {
+          "ext": ".png",
+          "url": "https://example.com/thumbnail_how_to_use_growth_Day_thumb.png",
+          "hash": "thumbnail_how_to_use_growth_Day_thumb",
+          "mime": "image/png",
+          "name": "thumbnail_how-to-use-growthDay-thumb.png",
+          "path": null,
+          "size": 31.76,
+          "width": 245,
+          "height": 138
+        }
+      },
+      "hash": "how_to_use_growth_Day_thumb",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 118.86,
+      "url": "https://example.com/how_to_use_growth_Day_thumb.png"
+    }
+  },
+  "rsvpNotification": {
+    "id": 99,
+    "notificationHeader": "🔴 LIVE Thursday Training ",
+    "notificationBody": "🎉 Join Drew Bridewell for his LIVE training on How to Use GrowthDay! Tune in now! 🚀",
+    "notificationImage": {
+      "id": 5375,
+      "name": "drew-tan-background.png",
+      "alternativeText": null,
+      "caption": null,
+      "width": 400,
+      "height": 400,
+      "formats": {
+        "thumbnail": {
+          "ext": ".png",
+          "url": "https://example.com/thumbnail_drew_tan_background.png",
+          "hash": "thumbnail_drew_tan_background",
+          "mime": "image/png",
+          "name": "thumbnail_drew-tan-background.png",
+          "path": null,
+          "size": 29.13,
+          "width": 156,
+          "height": 156
+        }
+      },
+      "hash": "drew_tan_background",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 38.22,
+      "url": "https://example.com/drew_tan_background.png"
+    }
+  },
+  "videoOverlay": {
+    "id": 8,
+    "upgradeLevel": "ALL_ACCESS_MONTH",
+    "status": "STOP_STREAM",
+    "content": {
+      "id": 8,
+      "title": "Enjoying the training?",
+      "description": "Get another extra 30 min of Advanced High Performance training with Drew",
+      "ctaLabel": "Upgrade to Mastery"
+    }
+  }
+}

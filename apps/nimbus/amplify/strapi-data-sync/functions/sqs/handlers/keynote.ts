@@ -4,9 +4,24 @@ import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
-import { IKeynote } from '../strapi/keynote';
+import { EnumKeynoteState, EnumKeynoteType, IKeynote } from '../strapi/keynote';
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
+/**
+ * @class KeynoteHandler
+ * @extends SyncHandler
+ *
+ * This class extends the SyncHandler to handle syncing keynote entries from
+ * Strapi to the AppSync layer. It maps Strapi data models to the appropriate
+ * AppSync models, handling various Strapi event types (CREATE, UPDATE, DELETE).
+ *
+ * This handler specifically processes keynote entries, transforming them into
+ * the correct format for AppSync and managing related media assets.
+ */
 export class KeynoteHandler extends SyncHandler {
   constructor() {
     super(EntityModel, {
@@ -20,86 +35,89 @@ export class KeynoteHandler extends SyncHandler {
   }
 
   /**
-   * Get the slug ID from the entry.
-   * @param {IKeynote} entry - The entry object.
-   * @returns {string} The slug ID.
+   * Retrieves the slug ID from the entry.
+   *
+   * @param entry - The entry object.
+   * @returns The slug ID.
+   * @throws If the slug is missing in the entry.
    */
   getSlugId(entry: IKeynote): string {
     if (!entry || !entry.slug) {
+      this.logger.error('Invalid entry: slug is required', { entry });
       throw new Error('Invalid entry: slug is required');
     }
     return entry.slug;
   }
 
   /**
-   * Get the live state based on the state string.
-   * @param {string} state - The state string.
-   * @returns {EntityLiveState} The corresponding live state.
-   */
-  convertStateToLiveState(state: string): EntityLiveState {
-    switch (state) {
-      case 'STARTS_IN_FUTURE':
-        return 'UPCOMING';
-      case 'LIVE':
-        return 'LIVE';
-      case 'ENDED':
-        return 'ENDED';
-      case 'REPLAY':
-        return 'ON_DEMAND';
-      case 'REDIRECT_TO_EVENT':
-        return 'REDIRECT';
-      default:
-        throw new Error(`Invalid state: ${state}`);
-    }
-  }
-
-  /**
-   * Convert entry type to visibility.
+   * Converts the keynote state to a corresponding live state.
    *
-   * @param {string} type - The entry type.
-   * @returns {string} The visibility status.
-   * @throws {Error} Throws an error for invalid entry type.
+   * @param state - The state string.
+   * @returns The corresponding live state.
    */
-  convertEntryTypeToVisibility(type: string): EntityVisibility {
-    switch (type) {
-      case 'PUBLIC':
-        return 'PUBLIC';
-      case 'PRIVATE':
-        return 'PRIVATE';
-      default:
-        throw new Error(`Invalid entry type: ${type}`);
+  convertStateToLiveState(state: EnumKeynoteState): EntityLiveState {
+    switch (state) {
+      case EnumKeynoteState.STARTS_IN_FUTURE:
+        return 'UPCOMING';
+      case EnumKeynoteState.LIVE:
+        return 'LIVE';
+      case EnumKeynoteState.ENDED:
+        return 'ENDED';
+      case EnumKeynoteState.REPLAY:
+        return 'ON_DEMAND';
+      case EnumKeynoteState.REDIRECT_TO_EVENT:
+        return 'REDIRECT';
     }
   }
 
   /**
-   * Combine date and time into a single date-time string using Day.js.
-   * @param {string} date - The date string.
-   * @param {string} time - The time string.
-   * @returns {string} The combined and formatted date-time string.
+   * Converts the entry type to visibility.
+   *
+   * @param type - The entry type.
+   * @returns The visibility status.
    */
-  combineDateTime(date: string, time: string): string | undefined {
+  convertEntryTypeToVisibility(type: EnumKeynoteType): EntityVisibility {
+    switch (type) {
+      case EnumKeynoteType.PUBLIC:
+        return 'PUBLIC';
+      case EnumKeynoteType.PRIVATE:
+        return 'PRIVATE';
+    }
+  }
+
+  /**
+   * Combines the date and time into a single date-time string using Day.js.
+   *
+   * @param date - The date string (in YYYY-MM-DD format).
+   * @param time - The time string (in HH:mm:ss format).
+   * @returns The combined and formatted date-time string, or undefined if invalid.
+   */
+  combineDateAndTimeToISO(date: string, time: string): string | undefined {
     if (!date || !time) {
+      this.logger.warn('Date or time is missing', { date, time });
       return undefined;
     }
 
     const dateTimeString = `${date}T${time}`;
-    const parsedDateTime = dayjs(dateTimeString);
+    const parsedDateTime = dayjs.tz(dateTimeString, 'America/Los_Angeles');
 
     if (!parsedDateTime.isValid()) {
+      this.logger.warn('Invalid date-time string', { dateTimeString });
       return undefined;
     }
 
-    // Format the date-time
-    return parsedDateTime.format();
+    // Return the formatted date-time string in ISO form.
+    return parsedDateTime.toISOString();
   }
 
   /**
-   * Add media assets to the entry.
-   * @param {Keynote} entry - The entry object.
-   * @param {any[]} assets - The assets array to be populated.
-   * @param {string} slugId - The slug ID of the entry.
+   * Adds media assets to the entry.
+   *
+   * @param entry - The entry object.
+   * @param assets - The assets array to be populated.
+   * @param slugId - The slug ID of the entry.
    */
-  getMediaAssets(entry: IKeynote, assets: any[], slugId: string) {
+  getMediaAssets(entry: IKeynote, assets: any[], slugId: string): void {
     const { wistiaId, vimeoId, file, url } = entry.liveMedia || {};
     if (wistiaId) {
       assets.push({ wistiaId, parentId: slugId });
@@ -113,9 +131,10 @@ export class KeynoteHandler extends SyncHandler {
   }
 
   /**
-   * Transform the raw entry by adding assets.
-   * @param {Keynote} entry - The entry object.
-   * @returns {any} The transformed entry.
+   * Transforms the raw entry by adding assets.
+   *
+   * @param entry - The entry object.
+   * @returns The transformed entry.
    */
   transformRawEntry(entry: IKeynote): any {
     super.transformRawEntry(entry);
@@ -125,17 +144,15 @@ export class KeynoteHandler extends SyncHandler {
     this.getMediaAssets(entry, assets, slugId);
 
     const transformedEntry = { ...entry, assets };
-    console.log(
-      `[transformedEntry ${this.modelName}] Transformed Entry `,
-      JSON.stringify(transformedEntry, null, 2)
-    );
+    this.logger.info('Transformed entry', { transformedEntry });
     return transformedEntry;
   }
 
   /**
-   * Transform the entry to the desired output format.
-   * @param {Keynote} entry - The entry object.
-   * @returns {CreateEntityInput} The transformed entry.
+   * Transforms the entry to the desired output format.
+   *
+   * @param entry - The entry object.
+   * @returns The transformed entry.
    */
   transform(entry: IKeynote): CreateEntityInput {
     super.transform(entry);
@@ -155,7 +172,7 @@ export class KeynoteHandler extends SyncHandler {
         : [])
     ];
 
-    return {
+    const transformedEntry: CreateEntityInput = {
       slugId: this.getSlugId(entry),
       rootSlugId: null,
       entityType: 'EVENT',
@@ -164,7 +181,7 @@ export class KeynoteHandler extends SyncHandler {
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,
-      startTime: this.combineDateTime(entry.date, entry.time),
+      startTime: this.combineDateAndTimeToISO(entry.date, entry.time),
       liveState: this.convertStateToLiveState(entry.state),
       duration: entry.duration,
       redirectId: entry.eventSlug,
@@ -172,5 +189,8 @@ export class KeynoteHandler extends SyncHandler {
       images,
       shareContent: null
     };
+
+    this.logger.info('Final transformed entry', { transformedEntry });
+    return transformedEntry;
   }
 }

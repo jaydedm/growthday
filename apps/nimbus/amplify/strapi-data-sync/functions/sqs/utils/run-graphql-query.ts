@@ -1,12 +1,14 @@
 import type { GraphQLResult } from '@aws-amplify/api-graphql';
 import { appsyncClient } from './client';
+import { Logger } from '@aws-lambda-powertools/logger';
 
 export async function runGraphqlQuery(
   query: string,
+  logger: Logger,
   variables: Record<string, any> = {}
 ) {
   try {
-    console.log(
+    logger.debug(
       'Preparing to run GraphQL query',
       JSON.stringify({ query, variables }, null, 2)
     );
@@ -17,19 +19,19 @@ export async function runGraphqlQuery(
       authMode: 'iam'
     })) as GraphQLResult<any>;
 
-    console.log(
+    logger.debug(
       'GraphQL query response received',
       JSON.stringify(data, null, 2)
     );
 
     if (errors?.length) {
-      console.error('GraphQL query errors', JSON.stringify(errors, null, 2));
+      logger.error('GraphQL query errors', JSON.stringify(errors, null, 2));
       throw new Error(errors[0].message);
     }
 
     return data;
   } catch (error: any) {
-    console.error('Error', JSON.stringify(error, null, 2));
+    logger.error('Error', JSON.stringify(error, null, 2));
     throw error;
   }
 }
