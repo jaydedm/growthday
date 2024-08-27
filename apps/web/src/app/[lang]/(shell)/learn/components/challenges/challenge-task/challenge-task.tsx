@@ -36,11 +36,7 @@ export function ChallengeTask({
   day
 }: ChallengeTaskProps) {
   const image = useMemo(() => {
-    const image = findEntityImages(
-      task,
-      EntityImageType.THUMBNAIL,
-      EntityImageType.BACKGROUND
-    )[0];
+    const image = findEntityImages(task, EntityImageType.BANNER)[0];
 
     return image?.url;
   }, [task]);
