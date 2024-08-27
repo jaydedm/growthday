@@ -14,6 +14,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { CompleteChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/complete-challenge-task';
 import { CheckCircleOutlined, CheckCircle } from '@mui/icons-material';
+import { isChallengeComplete } from '../../../utils/challenge-utils';
 
 export type ChallengeTaskProps = {
   task: EntityItem;
@@ -43,6 +44,9 @@ export function ChallengeTask({
 
   const taskNumber = taskIndex + 1;
   const isCompleted = !!taskProgress?.completeTime;
+
+  const { isComplete: isChallengeReadOnly } =
+    isChallengeComplete(challengeProgress);
 
   return (
     <Card sx={{ mb: 3, position: 'relative' }}>
@@ -77,6 +81,7 @@ export function ChallengeTask({
                 task={task}
                 isCompleted={isCompleted}
                 challengeProgress={challengeProgress}
+                disabled={isChallengeReadOnly}
               />
             )}
           </Stack>
@@ -95,6 +100,7 @@ export function ChallengeTask({
                 taskProgress={taskProgress}
                 challengeProgress={challengeProgress}
                 challenge={challenge}
+                isChallengeReadOnly={isChallengeReadOnly}
               />
             </Box>
           )}

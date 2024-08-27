@@ -12,7 +12,7 @@ import sumBy from 'lodash-es/sumBy';
  * @param challengeProgress - The progress of the challenge.
  * @returns An object indicating whether the challenge is complete and the completion time or end time.
  */
-export function isChallengeComplete(challengeProgress?: ChallengeProgress) {
+export function isChallengeComplete(challengeProgress?: ChallengeProgress | null | undefined) {
   if (!challengeProgress) {
     return { isComplete: false, completionTime: null };
   }
@@ -37,7 +37,7 @@ export function isChallengeComplete(challengeProgress?: ChallengeProgress) {
  */
 export function getChallengePath(
   entity: ListChallengeItem | ParentEntityItem,
-  challengeProgress?: ChallengeProgress
+  challengeProgress?: ChallengeProgress | null | undefined
 ) {
   if (!entity) {
     return { href: undefined };

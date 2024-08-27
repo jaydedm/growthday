@@ -6,46 +6,12 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { CustomChallengeTaskProps } from './custom-challenge-task';
 
-type ShareChallengeTaskProps = Pick<
-  ChallengeTaskProps,
-  'task' | 'taskProgress' | 'day'
-> & { challengeProgress: ChallengeProgress };
+type ShareChallengeTaskProps = {
+  onShare(): void;
+};
 
-export function ShareChallengeTask({
-  task,
-  challengeProgress,
-  day,
-  taskProgress
-}: ShareChallengeTaskProps) {
-  const isCompleted = !!taskProgress?.completeTime;
-
-  const {
-    mutate: complete,
-    isPending: isCompleting,
-    error: completeError
-  } = useCompleteChallengeTask();
-
-  const handleShare = useStableCallback(() => {
-    if (isCompleting || isCompleted) {
-      return;
-    }
-    complete({
-      progress: challengeProgress,
-      taskId: task.slugId,
-      dayId: day.slugId
-    });
-  });
-
-  const lingui = useLingui();
-  useEffect(() => {
-    if (completeError) {
-      snackbarStore.set.create(
-        'error',
-        lingui.i18n.t('error.something-went-wrong')
-      );
-    }
-  }, [completeError, lingui]);
-
-  return <SocialShareBar onShare={handleShare} />;
+export function ShareChallengeTask({ onShare }: ShareChallengeTaskProps) {
+  return <SocialShareBar onShare={onShare} />;
 }

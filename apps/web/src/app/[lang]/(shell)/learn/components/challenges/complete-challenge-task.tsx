@@ -16,13 +16,15 @@ import { useLingui } from '@lingui/react';
 type CompleteChallengeTaskProps = Pick<ChallengeTaskProps, 'task' | 'day'> & {
   isCompleted?: boolean;
   challengeProgress: ChallengeProgress;
+  disabled?: boolean;
 };
 
 export function CompleteChallengeTask({
   task,
   isCompleted,
   challengeProgress,
-  day
+  day,
+  disabled
 }: CompleteChallengeTaskProps) {
   const isCustomTask = isCustomChallengeTask(task);
 
@@ -48,9 +50,10 @@ export function CompleteChallengeTask({
   }, [completeError, lingui, uncompleteError]);
 
   const isLoading = isCompleting || isUncompleting;
+  const isDisabled = isCustomTask || !!disabled;
 
   const handleCompleteClick = useStableCallback(() => {
-    if (isLoading) {
+    if (isLoading || isDisabled) {
       return;
     }
     complete({
@@ -61,7 +64,7 @@ export function CompleteChallengeTask({
   });
 
   const handleUncompleteClick = useStableCallback(() => {
-    if (isLoading) {
+    if (isLoading || isDisabled) {
       return;
     }
     uncomplete({
@@ -76,7 +79,7 @@ export function CompleteChallengeTask({
       <Button
         variant={'text'}
         startIcon={<CheckIcon />}
-        disabled={isCustomTask}
+        disabled={isDisabled}
         onClick={handleCompleteClick}
       >
         <Trans id={'challenge.task.mark-complete'}>Mark Complete</Trans>
@@ -88,6 +91,7 @@ export function CompleteChallengeTask({
     <Button
       variant={'text'}
       startIcon={<CheckIcon />}
+      disabled={isDisabled}
       onClick={handleUncompleteClick}
     >
       <Trans id={'challenge.task.completed'}>Completed</Trans>

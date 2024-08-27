@@ -9,6 +9,7 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalEntry } from '@/app/[lang]/(shell)/journal/components/journal-entry';
 import Box from '@mui/material/Box';
+import { CustomChallengeTaskProps } from './custom-challenge-task';
 
 type ListJournalTaskEntriesProps = {
   parentId: string;
@@ -36,54 +37,20 @@ function ListJournalTaskEntries({ parentId }: ListJournalTaskEntriesProps) {
   return null;
 }
 
-export type JournalChallengeTaskProps = Pick<
-  ChallengeTaskProps,
-  'task' | 'taskProgress' | 'day' | 'challenge'
-> & { challengeProgress: ChallengeProgress };
+export type JournalChallengeTaskProps = {
+  parentId: string;
+  onCreate?(): void | Promise<void>;
+}
 
 export function JournalChallengeTask({
-  challengeProgress,
-  task,
-  taskProgress,
-  day,
-  challenge
+  parentId, onCreate
 }: JournalChallengeTaskProps) {
-  const isCompleted = !!taskProgress?.completeTime;
-
-  const {
-    mutate: complete,
-    isPending: isCompleting,
-    error: completeError
-  } = useCompleteChallengeTask();
-
-  const handleCreate = useStableCallback(() => {
-    if (isCompleting || isCompleted) {
-      return;
-    }
-    complete({
-      progress: challengeProgress,
-      taskId: task.slugId,
-      dayId: day.slugId
-    });
-  });
-
-  const lingui = useLingui();
-  useEffect(() => {
-    if (completeError) {
-      snackbarStore.set.create(
-        'error',
-        lingui.i18n.t('error.something-went-wrong')
-      );
-    }
-  }, [completeError, lingui]);
-
-  const parentId = `${challenge.slugId}#${day.slugId}#${task.slugId}`;
 
   return (
     <>
       <CreateJournal
         parentId={parentId}
-        onCreate={handleCreate}
+        onCreate={onCreate}
         paperContainerStyles={{ boxShadow: 'none', pb: 0, px: 0 }}
         disableAutofocus
         hideJournalPrompts
