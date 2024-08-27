@@ -22,16 +22,18 @@ export function ChecklistCalendarDate({
   date
 }: ChecklistCalendarDateProps): JSX.Element {
   const selectedDate = calendarStore.use.selectedDate();
+  
+  // Future days are disabled from selection
+  const isDisabled = date.isAfter(dayjs(), 'day');
 
-  /**
-   * Add a11y keyboard equivalent to the calendar date onClick event.
-   */
+
+  // Add a11y keyboard equivalent to the calendar date onClick event.
   const handleKeyDown = (
     event: React.KeyboardEvent<HTMLDivElement>,
     action: () => void
   ) => {
-    // allow either enter or space key to simulate the mouse click
-    if (event.key === 'Enter' || event.key === ' ') {
+    // Allow either enter or space key to simulate the mouse click
+    if (!isDisabled && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
       action();
     }
@@ -58,6 +60,16 @@ export function ChecklistCalendarDate({
     displayMonth = isStartOfMonth || isEndOfMonth;
   }
 
+  const handleClick = () => {
+    if (isDisabled) return;
+
+    analytics.track('Click', {
+      element_id: 'checklist-calendar-date',
+      type: 'BUTTON'
+    });
+    calendarStore.set.selectedDate(date);
+  };
+
   return (
     <Tooltip title={dayjs(date.toString()).format('dddd | LL')}>
       <Stack
@@ -65,29 +77,23 @@ export function ChecklistCalendarDate({
         data-date={date.toISOString()}
         direction="column"
         spacing={0.5}
-        tabIndex={0}
+        tabIndex={isDisabled ? undefined : 0}
         role="button"
         onKeyDown={(event) =>
           handleKeyDown(event, () => calendarStore.set.selectedDate(date))
         }
-        onClick={() => {
-          analytics.track('Click', {
-            element_id: 'checklist-calendar-date',
-            type: 'BUTTON'
-          });
-          calendarStore.set.selectedDate(date);
-        }}
+        onClick={handleClick}
         sx={{
           '&:hover': {
-            cursor: 'pointer'
+            cursor: isDisabled ? 'default' : 'pointer'
           }
         }}
       >
-        <DayOfWeek align="center" selected={isSelectedDate}>
+        <DayOfWeek align="center" selected={isSelectedDate} disabled={isDisabled}>
           {dayjs(date.toString()).format('dd')}
         </DayOfWeek>
         <CircleContainer selected={isSelectedDate}>
-          <DayOfMonth align="center" component="span" selected={isSelectedDate}>
+          <DayOfMonth align="center" component="span" selected={isSelectedDate} disabled={isDisabled}>
             {date.date()}
           </DayOfMonth>
         </CircleContainer>

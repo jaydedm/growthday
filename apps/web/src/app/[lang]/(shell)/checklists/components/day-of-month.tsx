@@ -6,6 +6,7 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
  */
 export interface DayOfMonthProps extends TypographyProps {
   selected?: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -13,9 +14,13 @@ export interface DayOfMonthProps extends TypographyProps {
  */
 export const DayOfMonth = styled(Typography, {
   // Prevent forwarding the 'selected' prop to the DOM element
-  shouldForwardProp: (propName) => propName !== 'selected'
-})<DayOfMonthProps>(({ theme, selected }) => ({
-  color: selected ? theme.palette.secondary.contrastText : 'inherit',
+  shouldForwardProp: (propName) => !['selected', 'disabled'].includes(propName as string)
+})<DayOfMonthProps>(({ theme, selected, disabled }) => ({
+  color: selected
+    ? theme.palette.secondary.contrastText
+    : disabled
+      ? theme.palette.text.disabled
+      : 'inherit',
   fontWeight: '700',
   fontSize: '14px'
 }));

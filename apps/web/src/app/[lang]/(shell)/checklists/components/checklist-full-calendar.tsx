@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { styled } from '@mui/system';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import { PickersDay } from '@mui/x-date-pickers/PickersDay';
+import { PickersDay, PickersDayProps } from '@mui/x-date-pickers/PickersDay';
 import { calendarStore } from '@/stores/calendar-store';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -21,7 +21,19 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 /**
  * Styled custom day picker component for the calendar.
  */
-const CustomPickersDay = styled(PickersDay)(({ theme }) => ({
+const CustomPickersDay = styled((props: PickersDayProps<Dayjs>) => {
+  const { day, outsideCurrentMonth, ...other } = props;
+  const isFutureDate = day.isAfter(dayjs(), 'day'); // Disable future dates
+
+  return (
+    <PickersDay
+      {...other}
+      day={day}
+      outsideCurrentMonth={outsideCurrentMonth}
+      disabled={isFutureDate} // Disable future dates
+    />
+  );
+})(({ theme }) => ({
   '&.Mui-selected': {
     backgroundColor:
       theme.palette.mode === 'dark'
@@ -108,7 +120,7 @@ export function ChecklistFullCalendar(): JSX.Element {
                 setDate(newValue);
               }}
               slots={{
-                day: CustomPickersDay
+                day: CustomPickersDay // Custom day picker with future dates disabled
               }}
             />
           </LocalizationProvider>

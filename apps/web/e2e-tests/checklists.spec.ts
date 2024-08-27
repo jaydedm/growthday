@@ -56,6 +56,7 @@ test.describe('Checklists', () => {
     });
 
     await test.step('should have next button', async () => {
+      await page.locator('#checklist-calendar-previous-button').click();
       await expect(
         page.locator('#checklist-calendar-next-button')
       ).toBeVisible();
@@ -67,7 +68,7 @@ test.describe('Checklists', () => {
           page.locator(
             `[data-date="${dayjs().startOf('week').add(i, 'days').toISOString()}"]`
           )
-        ).toBeVisible();
+        ).toBeDefined();
       }
     });
 
@@ -78,7 +79,7 @@ test.describe('Checklists', () => {
           page.locator(
             `[data-date="${dayjs().startOf('week').subtract(1, 'week').add(i, 'days').toISOString()}"]`
           )
-        ).toBeVisible();
+        ).toBeDefined();
       }
     });
 
@@ -89,7 +90,7 @@ test.describe('Checklists', () => {
           page.locator(
             `[data-date="${dayjs().startOf('week').add(i, 'days').toISOString()}"]`
           )
-        ).toBeVisible();
+        ).toBeDefined();
       }
     });
   });

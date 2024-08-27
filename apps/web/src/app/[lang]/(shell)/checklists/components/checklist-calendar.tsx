@@ -1,5 +1,6 @@
 'use client';
 
+import dayjs from 'dayjs';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Tooltip from '@mui/material/Tooltip';
@@ -13,12 +14,15 @@ import { PaperIconButton } from './paper-icon-button';
  * A weekly checklist calendar component.
  */
 export function ChecklistCalendar() {
+  const startDate = calendarStore.use.startDate();
   const { i18n } = useLingui();
 
   const calendarDates = Array.from({ length: 7 }, (_, i) => {
     const date = calendarStore.use.startDate().add(i, 'days');
     return <ChecklistCalendarDate key={`calendar-date-${i}`} date={date} />;
   });
+
+  const isCurrentWeek = startDate.isSame(dayjs(), 'week');
 
   return (
     <Box
@@ -55,21 +59,23 @@ export function ChecklistCalendar() {
           {calendarDates}
         </Box>
       </Box>
-      <Tooltip title={i18n.t('checklist-calendar.aria.next-week')}>
-        <PaperIconButton
-          id="checklist-calendar-next-button"
-          color="inherit"
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'checklist-calendar-next-button',
-              type: 'BUTTON'
-            });
-            calendarStore.set.nextPage();
-          }}
-        >
-          <NextIcon />
-        </PaperIconButton>
-      </Tooltip>
+      {!isCurrentWeek && (
+        <Tooltip title={i18n.t('checklist-calendar.aria.next-week')}>
+          <PaperIconButton
+            id="checklist-calendar-next-button"
+            color="inherit"
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'checklist-calendar-next-button',
+                type: 'BUTTON'
+              });
+              calendarStore.set.nextPage();
+            }}
+          >
+            <NextIcon />
+          </PaperIconButton>
+        </Tooltip>
+      )}
     </Box>
   );
 }

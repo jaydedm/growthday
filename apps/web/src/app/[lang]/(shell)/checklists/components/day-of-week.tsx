@@ -6,6 +6,7 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
  */
 export interface DayOfWeekProps extends TypographyProps {
   selected?: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -13,13 +14,15 @@ export interface DayOfWeekProps extends TypographyProps {
  */
 export const DayOfWeek = styled(Typography, {
   // Prevent forwarding the 'selected' prop to the DOM element
-  shouldForwardProp: (propName) => propName !== 'selected'
-})<DayOfWeekProps>(({ theme, selected }) => ({
+  shouldForwardProp: (propName) => !['selected', 'disabled'].includes(propName as string)
+})<DayOfWeekProps>(({ theme, selected, disabled }) => ({
   color: selected
     ? theme.palette.mode === 'light'
       ? theme.palette.secondary.main
       : theme.palette.secondary.dark
-    : 'inherit',
+    : disabled
+      ? theme.palette.text.disabled
+      : 'inherit',
   fontWeight: selected ? '700' : 'auto',
   fontSize: '14px'
 }));
