@@ -188,6 +188,5 @@ object TextFieldModifiers {
     fun Modifier.textFieldDefault(): Modifier = this.then(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
     )
 }

@@ -26,6 +26,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
 
     val authStatus = MutableLiveData(AuthStatus.INITIALIZING)
     val userId = MutableLiveData<String?>(null)
+    val email = MutableLiveData<String?>(null)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -38,6 +39,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val session = auth.fetchAuthSession()
             if (session.isSignedIn) {
                 val user = auth.getCurrentUser()
+                val email = getEmail()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
                 userId.postValue(user.userId)
             } else {
@@ -58,6 +60,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val signInResult = auth.signIn(email, password, options)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
+                val email = getEmail()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
                 userId.postValue(user.userId)
             }
@@ -105,6 +108,17 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             error = e
         }
         return error
+    }
+
+    private suspend fun getEmail() {
+        try {
+            val attributesResult = auth.fetchUserAttributes()
+
+            val emailAttribute = attributesResult.firstOrNull { it.key == AuthUserAttributeKey.email() }
+            email.postValue(emailAttribute?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
     }
 
     suspend fun sendVerificationCode(email: String): AuthException? {

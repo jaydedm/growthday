@@ -61,6 +61,7 @@ import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
+import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
 import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.SearchScreen
@@ -91,7 +92,12 @@ fun AuthenticatedStack() {
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val routesWithoutTopBar =
-        listOf(Screen.You.route, Screen.Journal.route, Screen.LifeScores.route)
+        listOf(
+            Screen.You.route, 
+            Screen.Journal.route, 
+            Screen.LifeScores.route,
+            Screen.ForgotPassword.route
+            )
     val routesWithoutBottomBar = listOf(Screen.LifeScores.route)
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
@@ -126,6 +132,7 @@ fun AuthenticatedStack() {
 
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
+        LocalUnauthNavController provides navController,
         LocalRecentlyPlayedModel provides recentlyPlayedModel
     ) {
         Scaffold(
@@ -159,6 +166,7 @@ fun AuthenticatedStack() {
                 composable(Screen.You.route) { YouStack() }
                 composable(Screen.LifeScores.route) { LifescoreStack() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
+                composable(Screen.ForgotPassword.route) { ForgotPasswordScreen() }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",
                     dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
