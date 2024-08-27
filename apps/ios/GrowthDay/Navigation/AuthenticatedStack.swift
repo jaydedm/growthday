@@ -8,6 +8,7 @@ struct AuthenticatedStack: View {
     @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
+    @State private var userProfileViewModel = UserProfileViewModel()
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -59,6 +60,7 @@ struct AuthenticatedStack: View {
         }
         .environment(player)
         .environment(growthCoinSnackbar)
+        .environment(userProfileViewModel)
         .popup(isPresented:  Binding(
             get: { growthCoinSnackbar.transaction != nil },
             set: { _ in

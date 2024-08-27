@@ -2,42 +2,26 @@ import SwiftUI
 
 struct AvatarView: View {
     var name: String
-    var imageUrl: String? = nil
+    var imageInput: ImageInput? = nil
     var size: CGFloat = 100
     var foreground: Color = .white
     var background: Color = .gray
     var showBorder: Bool = true
-    
+    var borderColor: Color = .accent
+
     var body: some View {
         ZStack {
-            if let imageUrl = imageUrl, let url = URL(string: imageUrl) {
-                AsyncImage(url: url) { phase in
-                    if let image = phase.image {
-                        image
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                            .frame(width: size, height: size)
-                            .clipShape(Circle())
-                            .padding(showBorder ? 4 : 0)
-                            .background(Circle().stroke(.accent, lineWidth: showBorder ? 2 : 0))
-                    } else if phase.error != nil {
-                        Text(initials)
-                            .font(.system(size: size / 2))
-                            .foregroundColor(foreground)
-                            .frame(width: size, height: size)
-                            .background(background)
-                            .clipShape(Circle())
-                            .padding(showBorder ? 4 : 0)
-                            .background(Circle().stroke(.accent, lineWidth: showBorder ? 2 : 0))
-                    } else {
-                        ProgressView()
-                            .frame(width: size, height: size)
-                            .background(background)
-                            .clipShape(Circle())
-                            .padding(showBorder ? 4 : 0)
-                            .background(Circle().stroke(.accent, lineWidth: showBorder ? 2 : 0))
-                    }
-                }
+            if let imageInput = imageInput {
+                ImageViewer(
+                    imageInput: imageInput,
+                    height: size,
+                    width: size,
+                    enableFullScreen: false
+                ).frame(width: size, height: size)
+                    .clipShape(Circle())
+                    .padding(showBorder ? 4 : 0)
+                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? 2 : 0))
+                
             } else {
                 Text(initials)
                     .font(.system(size: size / 2))
@@ -46,7 +30,7 @@ struct AvatarView: View {
                     .background(background)
                     .clipShape(Circle())
                     .padding(showBorder ? 4 : 0)
-                    .background(Circle().stroke(.accent, lineWidth: showBorder ? 2 : 0))
+                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? 2 : 0))
             }
         }
         .frame(width: size + (showBorder ? 8 : 0), height: size + (showBorder ? 6 : 0))

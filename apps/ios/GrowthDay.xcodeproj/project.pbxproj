@@ -382,7 +382,9 @@
 		7CE0546C2C22C88F007B7A1F /* GetNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0546B2C22C88F007B7A1F /* GetNote.swift */; };
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
 		7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */; };
+		7CE593392C7DB01E0068EEEE /* UserProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE593382C7DB01E0068EEEE /* UserProfileViewModel.swift */; };
 		7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */; };
+		7CECFAC12C78CB8B00E96725 /* UserProfileRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CECFAC02C78CB8B00E96725 /* UserProfileRequest.swift */; };
 		7CECFABD2C78928000E96725 /* TimezonePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CECFABC2C78928000E96725 /* TimezonePicker.swift */; };
 		7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */; };
 		7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */ = {isa = PBXBuildFile; productRef = 7CF0F93B2C4E4E6C0054AFB1 /* Aztec */; };
@@ -810,7 +812,9 @@
 		7CE0546B2C22C88F007B7A1F /* GetNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNote.swift; sourceTree = "<group>"; };
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
 		7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaNoteView.swift; sourceTree = "<group>"; };
+		7CE593382C7DB01E0068EEEE /* UserProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileViewModel.swift; sourceTree = "<group>"; };
 		7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofModel.swift; sourceTree = "<group>"; };
+		7CECFAC02C78CB8B00E96725 /* UserProfileRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileRequest.swift; sourceTree = "<group>"; };
 		7CECFABC2C78928000E96725 /* TimezonePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimezonePicker.swift; sourceTree = "<group>"; };
 		7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreate.swift; sourceTree = "<group>"; };
 		7CF0F93F2C4E4EB20054AFB1 /* RichTextEditorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RichTextEditorView.swift; sourceTree = "<group>"; };
@@ -1184,6 +1188,7 @@
 			children = (
 				52F9A3352C53BDB800CB9D74 /* LifeScores */,
 				7C96E39E2C6B65EC002241F1 /* FeedbackViewModel.swift */,
+				7CE593382C7DB01E0068EEEE /* UserProfileViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -1312,6 +1317,7 @@
 				7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */,
 				52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */,
 				7C2A767D2C72EF5100A9786C /* ReferralRequests.swift */,
+				7CECFAC02C78CB8B00E96725 /* UserProfileRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -1973,6 +1979,7 @@
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				525C67972C45A11600C06569 /* LifeScoresAssessmentView.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
+				7CECFAC12C78CB8B00E96725 /* UserProfileRequest.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				4C4B5EB32C3CC6A300902164 /* FeaturedVideoCard.swift in Sources */,
 				4C4B5EB32C3CC6A300902164 /* FeaturedVideoCard.swift in Sources */,
@@ -2229,6 +2236,7 @@
 				5249C30B2C7781EF00CCE436 /* CancelSubscriptionResult.swift in Sources */,
 				7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
+				7CE593392C7DB01E0068EEEE /* UserProfileViewModel.swift in Sources */,
 				7C2A76912C731B8100A9786C /* ReferralSummary.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,

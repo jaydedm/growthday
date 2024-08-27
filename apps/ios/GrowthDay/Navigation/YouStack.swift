@@ -1,25 +1,32 @@
 import SwiftUI
+import Amplify
 
 struct YouStack: View {
     @Environment(AuthSessionModel.self) private var authSession
     let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
     @State var selectedEnvironment: EnvOptions = .dev
     let defaults = UserDefaults.standard
-    
-    // Todo user full name will be added later
-    let name =  "John Doe"
-    
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
     
     var body: some View {
         NavigationStack {
             List {
                 VStack {
-                    AvatarView(name:name, size: 71)
-                    Text(name)
-                        .font(.title2)
-                        .fontWeight(.medium)
+                    if let name = userProfileViewModel.userProfile?.displayName, let profileImage = userProfileViewModel.userProfile?.profileImage {
+                        VStack {
+                            AvatarView(
+                                name: name,
+                                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.s3Key),
+                                size: 71
+                            )
+                            Text(name)
+                                .font(.title2)
+                                .fontWeight(.medium)
+                        }
+                    }
+                    
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 120)
                 .padding(.top, 20)
                 .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
                 .padding(.bottom, 20)
@@ -94,6 +101,7 @@ struct YouStack: View {
             .background(Color(.systemGray6))
         }
     }
+    
 }
 struct MenuItem<Destination: View>: View {
     let iconName: String
