@@ -24,6 +24,7 @@ object CheckListRequests {
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
             .variable(
                 "date", "ModelStringKeyConditionInput", mapOf(
+//                    TODO: beginsWith
                     "eq" to date.format()
                 )
             )
@@ -65,6 +66,7 @@ object CheckListRequests {
             .variable("owner", "String!", owner)
             .variable(
                 "date", "ModelStringKeyConditionInput", mapOf(
+                    // TODO: beginsWith
                     "eq" to date.format()
                 )
             )
