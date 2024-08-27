@@ -67,7 +67,8 @@ export function ChallengeDayTabs({
                   sx={[
                     !isActive && {
                       background: 'transparent',
-                      boxShadow: 'none'
+                      boxShadow: 'none',
+                      opacity: 0.5
                     },
                     {
                       height: '100%',
