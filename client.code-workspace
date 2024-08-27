@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"name": "android",
+			"path": "apps/android"
+		},
+		{
+			"name": "cirrus",
+			"path": "apps/cirrus"
+		},
+		{
+			"name": "ios",
+			"path": "apps/ios"
+		},
+		{
+			"name": "nimbus",
+			"path": "apps/nimbus"
+		},
+		{
+			"name": "payment",
+			"path": "apps/payment"
+		},
+		{
+			"name": "web",
+			"path": "apps/web"
+		}
+	],
+	"settings": {}
+}

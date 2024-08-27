@@ -119,6 +119,14 @@ describe('KeynoteHandler', () => {
     });
   });
 
+  it('should return undefined and log a warning if date and time are invalid', () => {
+    const result = handler.combineDateAndTimeToISO('foobar', '12121212');
+    expect(result).toBeUndefined();
+    expect(mockLogger.warn).toHaveBeenCalledWith(
+      'Invalid date-time string: foobarT12121212 error: RangeError: Invalid time value'
+    );
+  });
+
   it('should correctly transform a keynote entry', () => {
     const sampleKeynote: IKeynote = loadKeynoteFromJSON('keynote-sample.json');
 

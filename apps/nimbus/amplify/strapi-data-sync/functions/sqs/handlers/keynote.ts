@@ -99,15 +99,16 @@ export class KeynoteHandler extends SyncHandler {
     }
 
     const dateTimeString = `${date}T${time}`;
-    const parsedDateTime = dayjs.tz(dateTimeString, 'America/Los_Angeles');
-
-    if (!parsedDateTime.isValid()) {
-      this.logger.warn('Invalid date-time string', { dateTimeString });
+    try {
+      const parsedDateTime = dayjs.tz(dateTimeString, 'America/Los_Angeles');
+      // Return the formatted date-time string in ISO form.
+      return parsedDateTime.toISOString();
+    } catch (error) {
+      this.logger.warn(
+        `Invalid date-time string: ${dateTimeString} error: ${error}`
+      );
       return undefined;
     }
-
-    // Return the formatted date-time string in ISO form.
-    return parsedDateTime.toISOString();
   }
 
   /**
