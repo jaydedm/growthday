@@ -42,7 +42,6 @@ if (!chromePath) {
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  timeout: 60000,
   expect: {
     timeout: 30000
   },

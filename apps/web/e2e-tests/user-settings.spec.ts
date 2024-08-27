@@ -71,6 +71,8 @@ test.describe('User Settings', () => {
 
   // Test for Membership and Billing
   test('should display Membership and Billing page', async ({ page }) => {
+    test.setTimeout(60000);
+    
     // Navigate directly to Membership and Billing page
     await page.goto('/settings/membership-and-billing');
     await page.waitForURL('/settings/membership-and-billing');

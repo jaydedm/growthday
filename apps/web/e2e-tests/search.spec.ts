@@ -31,6 +31,7 @@ test.describe('Search', () => {
   test('should display search results when a search is initiated', async ({
     page
   }) => {
+    test.setTimeout(60000);
     await performSearch(page, 'High Performance Habits');
 
     // Sample of search results

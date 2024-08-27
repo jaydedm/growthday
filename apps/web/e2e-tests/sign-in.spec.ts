@@ -43,6 +43,7 @@ test.describe('Sign In Page Tests', () => {
 
   // Functional Tests
   test('can sign in successfully', async ({ page }) => {
+    test.setTimeout(60000);
     await signIn(page, striver.email, striver.password);
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).toBeVisible();
     await openUserMenu(page);

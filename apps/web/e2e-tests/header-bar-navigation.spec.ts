@@ -126,6 +126,7 @@ test.describe('Header Bar Navigation', () => {
 
   // Test for changing language
   test('should display language selector', async ({ page }) => {
+    test.setTimeout(60000);
     for (let i = 0; i < i18nConfig.locales.length; i++) {
       const locale = i18nConfig.locales[i];
       const localeName = localeNameMap[locale];
