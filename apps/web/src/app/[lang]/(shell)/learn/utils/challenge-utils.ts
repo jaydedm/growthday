@@ -7,62 +7,130 @@ import dayjs from 'dayjs';
 import compact from 'lodash-es/compact';
 import sumBy from 'lodash-es/sumBy';
 
-export function challengeUtils(
+/**
+ * Determines if the challenge is complete based on the progress.
+ * @param challengeProgress - The progress of the challenge.
+ * @returns An object indicating whether the challenge is complete and the completion time or end time.
+ */
+export function isChallengeComplete(challengeProgress?: ChallengeProgress) {
+  if (!challengeProgress) {
+    return { isComplete: false, completionTime: null };
+  }
+
+  const completionTime =
+    challengeProgress.completeTime ||
+    (dayjs(challengeProgress.endTime).isBefore(dayjs())
+      ? challengeProgress.endTime
+      : null);
+
+  return {
+    isComplete: Boolean(completionTime),
+    completionTime
+  };
+}
+
+/**
+ * Generates the path for the challenge entity.
+ * @param entity - The challenge entity.
+ * @param challengeProgress - The progress of the challenge.
+ * @returns The path (href) for the challenge entity.
+ */
+export function getChallengePath(
   entity: ListChallengeItem | ParentEntityItem,
   challengeProgress?: ChallengeProgress
 ) {
-  const secondsToStart = dayjs.tz(entity.startTime).diff(dayjs(), 'seconds');
-  const isInFuture = secondsToStart > 0;
+  if (!entity) {
+    return { href: undefined };
+  }
 
-  const totalDaysCount = entity.children?.entities?.length || 0;
-
-  const progressDays = compact(challengeProgress?.children);
-  const progressTasks = compact(progressDays.flatMap((day) => day?.children));
-
-  const completedTasksCount =
-    sumBy(progressTasks, (task) => (task.completeTime ? 1 : 0)) || 0;
-
-  const image = Array.isArray(entity.images)
-    ? findEntityImages(
-        entity,
-        EntityImageType.PORTRAIT,
-        EntityImageType.TITLE,
-        EntityImageType.LANDSCAPE,
-        EntityImageType.THUMBNAIL,
-        EntityImageType.BACKGROUND
-      )[0] || entity.images?.[0]
-    : null;
-
-  const href = entity
-    ? getEntityPath(
-        entity,
-        challengeProgress ? { ref: challengeProgress.id } : {}
-      )
+  const pathParams = challengeProgress
+    ? { ref: challengeProgress.id }
     : undefined;
 
-  /**
-   * - If `challengeProgress.completeTime` is defined, it is returned.
-   * - Otherwise, if the `challengeProgress.endTime` has passed, it is returned as the completion time.
-   * - If neither condition is met, or if `challengeProgress` is not available, `null` is returned.
-   */
-  const completeOrEndTime = challengeProgress
-    ? challengeProgress.completeTime ||
-      (dayjs(challengeProgress.endTime).isBefore(dayjs())
-        ? challengeProgress.endTime
-        : null)
-    : null;
+  return { href: getEntityPath(entity, pathParams) };
+}
 
+/**
+ * Calculates the time in seconds until the challenge starts.
+ * @param entity - The challenge entity.
+ * @returns An object with the time to start in seconds and whether the challenge is in the future.
+ */
+export function calculateChallengeStartTime(
+  entity: ListChallengeItem | ParentEntityItem
+) {
+  const secondsToStart = dayjs.tz(entity.startTime).diff(dayjs(), 'seconds');
   return {
     secondsToStart,
-    isInFuture,
+    isInFuture: secondsToStart > 0
+  };
+}
+
+/**
+ * Retrieves the image for the challenge entity.
+ * @param entity - The challenge entity.
+ * @returns The image associated with the challenge entity.
+ */
+export function getChallengeImage(
+  entity: ListChallengeItem | ParentEntityItem
+) {
+  if (!Array.isArray(entity.images)) {
+    return { image: undefined };
+  }
+
+  const primaryImage =
+    findEntityImages(
+      entity,
+      EntityImageType.PORTRAIT,
+      EntityImageType.TITLE,
+      EntityImageType.LANDSCAPE,
+      EntityImageType.THUMBNAIL,
+      EntityImageType.BACKGROUND
+    )[0] || entity.images[0];
+
+  return { image: primaryImage };
+}
+
+/**
+ * Calculates various counts related to the challenge's progress.
+ * @param entity - The challenge entity.
+ * @param challengeProgress - The progress of the challenge.
+ * @returns An object with counts of total days, completed tasks, and total tasks.
+ */
+export function calculateChallengeCounts(
+  entity: ListChallengeItem | ParentEntityItem,
+  challengeProgress?: ChallengeProgress
+) {
+  const totalDaysCount = entity.children?.entities?.length || 0;
+  const progressDays = compact(challengeProgress?.children);
+  const progressTasks = compact(progressDays.flatMap((day) => day?.children));
+  const completedTasksCount = sumBy(progressTasks, (task) =>
+    task.completeTime ? 1 : 0
+  );
+
+  return {
     totalDaysCount,
     progressDays,
     progressTasks,
     completedTasksCount,
-    totalTasksCount: progressTasks.length,
-    image,
-    href,
-    isComplete: Boolean(completeOrEndTime),
-    completeOrEndTime
+    totalTasksCount: progressTasks.length
+  };
+}
+
+/**
+ * Utility function to retrieve all challenge-related information.
+ * @param entity - The challenge entity.
+ * @param challengeProgress - The progress of the challenge.
+ * @returns An object with various challenge-related details.
+ */
+export function challengeUtils(
+  entity: ListChallengeItem | ParentEntityItem,
+  challengeProgress?: ChallengeProgress
+) {
+  return {
+    ...calculateChallengeCounts(entity, challengeProgress),
+    ...getChallengeImage(entity),
+    ...calculateChallengeStartTime(entity),
+    ...getChallengePath(entity, challengeProgress),
+    ...isChallengeComplete(challengeProgress)
   };
 }

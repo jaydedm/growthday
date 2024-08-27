@@ -4,11 +4,11 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
 import dayjs from 'dayjs';
 
 export type ChallengeCompletedOnProps = TypographyProps & {
-  completeOrEndTime: string;
+  completionTime: string;
 };
 
 export function ChallengeCompletedOn({
-  completeOrEndTime,
+  completionTime,
   variant = 'body2',
   color = 'inherit',
   ...typographyProps
@@ -22,7 +22,7 @@ export function ChallengeCompletedOn({
     >
       <AccessTimeIcon sx={{ fontSize: 15, verticalAlign: 'text-top' }} />{' '}
       <Trans id="challenge.completedTime">
-        Completed {dayjs.tz(completeOrEndTime).format('MMM DD, YYYY')}
+        Completed {dayjs.tz(completionTime).format('MMM DD, YYYY')}
       </Trans>
     </Typography>
   );

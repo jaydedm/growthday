@@ -3,7 +3,6 @@ import {
   ModelSortDirection,
   ModelStringInput
 } from '@/__generated__/API';
-import { QueryKey } from '@tanstack/react-query';
 
 export type ListChallengesFilterInput = {
   limit?: number;
@@ -31,18 +30,13 @@ export type ListChallengesQueryKey = ReturnType<typeof listChallengesQueryKey>;
 
 export type ListChallengeProgressFilterInput = {
   limit?: number;
-  sortDirection?: ModelSortDirection;
-  endTime?: ModelStringInput;
 };
 
 export function listChallengeProgressVariables({
-  limit,
-  ...rest
+  limit
 }: ListChallengeProgressFilterInput) {
   return {
-    sortDirection: ModelSortDirection.DESC,
-    ...rest,
-    limit: limit || 48
+    limit: limit || 1000
   };
 }
 

@@ -1,7 +1,7 @@
 import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { challengeUtils } from '@/app/[lang]/(shell)/learn/utils/challenge-utils';
-import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
+import { calculateChallengeStartTime } from '@/app/[lang]/(shell)/learn/utils/challenge-utils';
+import { ChallengeProgress } from '@/api/challenges/types';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Duration } from 'dayjs/plugin/duration';
@@ -36,7 +36,7 @@ export function useRestrictionState(
       dayIndex: number,
       taskIndex: number
     ): RestrictionState => {
-      const { secondsToStart } = challengeUtils(challenge as ListChallengeItem);
+      const { secondsToStart } = calculateChallengeStartTime(challenge);
       const startTime = dayjs.tz().add(secondsToStart, 'second');
       const currentTime = dayjs.tz();
       const validUntil = dayjs.utc(challenge.validUntil).tz();

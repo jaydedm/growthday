@@ -43,7 +43,7 @@ export default async function LearnPage() {
         />
         <EntityCarousel
           data-testid="challenges-carousel"
-          path="/learn/challenges"
+          path="/learn/challenges/active"
           title={<Trans id="learn.challenges">Challenges</Trans>}
           items={challenges}
           Component={ChallengeCard}

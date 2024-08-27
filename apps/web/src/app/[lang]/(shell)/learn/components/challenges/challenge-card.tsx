@@ -38,7 +38,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
     isInFuture,
     secondsToStart,
     isComplete,
-    completeOrEndTime
+    completionTime
   } = challengeUtils(entity, progress);
 
   return (
@@ -125,10 +125,10 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                       {progress.coinsEarned} coins
                     </Trans>
                   </Typography>
-                  {completeOrEndTime && (
+                  {completionTime && (
                     // Display the date when the challenge was completed
                     <ChallengeCompletedOn
-                      completeOrEndTime={completeOrEndTime}
+                      completionTime={completionTime}
                       variant="caption"
                       color="grey.300"
                     />

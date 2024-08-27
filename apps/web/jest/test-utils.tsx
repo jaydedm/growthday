@@ -17,6 +17,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { Amplify } from 'aws-amplify';
 import outputs from '@/__generated__/amplify_outputs.json';
 import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
+import { InitializeDayjs } from '@/utils/initialize-dayjs';
 
 Amplify.configure(outputs, { ssr: true });
 
@@ -53,6 +54,7 @@ function render(
   function wrapper({ children }: { children: ReactNode }) {
     return (
       <SessionProvider>
+        <InitializeDayjs lang={locale} />
         <I18nProvider {...setupI18nProps}>
           <QueryClientProvider client={testQueryClient}>
             <CssVarsProvider theme={theme}>

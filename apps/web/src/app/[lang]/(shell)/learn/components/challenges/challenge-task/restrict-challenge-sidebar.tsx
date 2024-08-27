@@ -7,7 +7,10 @@ import { useGetChallengeProgress } from '@/api/challenges/get';
 
 export type RestrictChallengeSidebarProps = {
   challenge: ParentEntityItem;
+  // Current progress id based on ref in url
   progressId?: string;
+  // Any active progress id other than the one being browsed
+  activeProgressId?: string;
 };
 
 export function RestrictChallengeSidebar({

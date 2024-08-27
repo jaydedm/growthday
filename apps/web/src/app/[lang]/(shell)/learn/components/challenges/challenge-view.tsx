@@ -21,10 +21,17 @@ import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/us
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
+  // Current progress id based on ref in url
   progressId?: string;
+  // Any active progress id other than the one being browsed
+  activeProgressId?: string;
 };
 
-export function ChallengeView({ entity, progressId }: ChallengeViewProps) {
+export function ChallengeView({
+  entity,
+  progressId,
+  activeProgressId
+}: ChallengeViewProps) {
   const { handleJoin, currentProgressId, isJoining } = useJoinChallenge({
     entity,
     progressId
@@ -40,7 +47,7 @@ export function ChallengeView({ entity, progressId }: ChallengeViewProps) {
     isInFuture,
     secondsToStart,
     isComplete,
-    completeOrEndTime
+    completionTime
   } = challengeUtils(entity, progress);
 
   return (
@@ -52,7 +59,7 @@ export function ChallengeView({ entity, progressId }: ChallengeViewProps) {
         direction={{ xs: 'column', md: 'row' }}
       >
         <PageTitle title={entity.title} />
-        {!isLoading && (!progress || isComplete) && (
+        {!isLoading && (!progress || (isComplete && !activeProgressId)) && (
           <LoadingButton
             variant={isComplete ? 'outlined' : 'contained'}
             loading={isJoining}
@@ -68,10 +75,10 @@ export function ChallengeView({ entity, progressId }: ChallengeViewProps) {
         )}
       </Stack>
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1, md: 2 }}>
-        {isComplete && completeOrEndTime ? (
+        {isComplete && completionTime ? (
           // Display the date when the challenge was completed
           <ChallengeCompletedOn
-            completeOrEndTime={completeOrEndTime}
+            completionTime={completionTime}
             color="inherit"
           />
         ) : (

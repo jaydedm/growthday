@@ -1,4 +1,7 @@
-import { listChallenges } from '@/api/challenges/list-server';
+import {
+  listChallengeProgress,
+  listChallenges
+} from '@/api/challenges/list-server';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { LayoutProps } from '@/types';
 import { getServerQueryClient } from '@/utils/react-query-server';
@@ -7,6 +10,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 
 export default async function ChallengesTabLayout({ children }: LayoutProps) {
   await listChallenges();
+  await listChallengeProgress();
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout

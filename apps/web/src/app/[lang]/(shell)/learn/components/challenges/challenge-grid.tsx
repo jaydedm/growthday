@@ -1,20 +1,22 @@
 'use client';
 
-import { ModelSortDirection } from '@/__generated__/API';
 import {
   useListChallengeProgress,
   useListChallenges
 } from '@/api/challenges/list';
+import { isChallengeComplete } from '../../utils/challenge-utils';
 import { EmptyState, EmptyStateProps } from '@/components/empty-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Stack from '@mui/material/Stack';
 import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
 import dayjs from 'dayjs';
+import orderBy from 'lodash-es/orderBy';
 import keyBy from 'lodash-es/keyBy';
 import { useMemo } from 'react';
 import { ChallengeCard } from './challenge-card';
 import sortBy from 'lodash-es/sortBy';
+import partition from 'lodash-es/partition';
 
 export type ChallengeGridProps = {
   variant: 'active' | 'completed';
@@ -27,22 +29,8 @@ export function ChallengeGrid({
   EmptyStateProps,
   GridProps
 }: ChallengeGridProps) {
-  const currentTime = useMemo(() => dayjs().toISOString(), []);
   const challengeResult = useListChallenges();
-  const challengeProgressResult = useListChallengeProgress({
-    // Sort the challenge progress data:
-    // - If the variant is 'completed', sort in descending order to show the most recently completed challenges first.
-    // - If the variant is 'active', sort in ascending order to show ongoing or upcoming challenges first.
-    sortDirection:
-      variant === 'completed'
-        ? ModelSortDirection.DESC
-        : ModelSortDirection.ASC,
-
-    // Filter the challenges based on their end time:
-    // - If the variant is 'completed', only fetch challenges that have ended before the current time.
-    // - For 'active', fetch challenges that are still ongoing or will end in the future.
-    endTime: variant === 'completed' ? { lt: currentTime } : { ge: currentTime }
-  });
+  const challengeProgressResult = useListChallengeProgress();
 
   // Combine the loading states from both queries
   const isLoading =
@@ -70,6 +58,11 @@ export function ChallengeGrid({
   const challengeWithProgress = useMemo(() => {
     if (isLoading) return [];
 
+    const [completedProgress, activeProgress] = partition(
+      challengeProgressResult.data,
+      (progress) => isChallengeComplete(progress)?.isComplete
+    );
+
     if (variant === 'completed') {
       // If the variant is 'completed', we need to handle cases where a user might have completed
       // the same challenge multiple times. Therefore, we loop over the user's progress data
@@ -83,8 +76,12 @@ export function ChallengeGrid({
       // - For each progress entry, find the corresponding challenge using the entityId.
       // - Pair the progress entry with the associated challenge.
       return (
-        challengeProgressResult.data
-          ?.map((progress) => ({
+        orderBy(
+          completedProgress,
+          (progress) => progress.completeTime || progress.endTime,
+          'desc'
+        )
+          .map((progress) => ({
             // Combine each progress entry with the corresponding challenge using the entityId.
             progress,
             challenge: challengeMap[progress.entityId]
@@ -99,10 +96,7 @@ export function ChallengeGrid({
     // - A user can only have one active challenge progress at a time.
 
     // Create a map of the user's progress using the entityId as the key.
-    const challengeProgressMap = keyBy(
-      challengeProgressResult.data,
-      'entityId'
-    );
+    const challengeProgressMap = keyBy(activeProgress, 'entityId');
 
     // Combine the challenge data with the user's progress:
     // - For each challenge, pair it with the corresponding progress entry (if any) sorted by the `endTime` of the progress.

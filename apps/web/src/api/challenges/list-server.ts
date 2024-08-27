@@ -82,15 +82,8 @@ export async function listChallengeProgress(
         errors,
         nextToken
       } = await graphqlClient.models.ChallengeProgress.listChallengeProgressByOwnerAndEndTime(
-        {
-          endTime: variables.endTime as any,
-          owner: user.id
-        },
-        {
-          limit: variables.limit,
-          nextToken: pageParam,
-          sortDirection: variables.sortDirection
-        }
+        { owner: user.id },
+        { limit: variables.limit, nextToken: pageParam, sortDirection: 'DESC' }
       );
 
       if (errors?.length) {

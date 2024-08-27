@@ -1,8 +1,6 @@
-import { ModelSortDirection } from '@/__generated__/API';
-import { getChallengeProgress } from '@/api/challenges/get-server';
 import { listChallengeProgress } from '@/api/challenges/list-server';
 import { getParentEntity } from '@/api/entities/get-server';
-import dayjs from 'dayjs';
+import { isChallengeComplete } from '@/app/[lang]/(shell)/learn/utils/challenge-utils';
 import { ChallengeView } from '../../components/challenges/challenge-view';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
@@ -11,9 +9,10 @@ import { getServerQueryClient } from '@/utils/react-query-server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { EntitySidebar } from '../../components/entities/entity-sidebar';
 import dynamic from 'next/dynamic';
+
 const RestrictChallengeSidebar = dynamic(
   () =>
     import(
@@ -44,28 +43,21 @@ export default async function ChallengePage({
     return notFound();
   }
 
-  let progressId = searchParams['ref'];
+  const challengeProgressList = await listChallengeProgress();
 
-  if (!progressId) {
-    const progress = await listChallengeProgress({
-      sortDirection: ModelSortDirection.ASC,
-      endTime: { ge: dayjs().toISOString() }
-    });
+  const activeProgressId = challengeProgressList.find(
+    (item) =>
+      item.entityId === challenge.slugId &&
+      !isChallengeComplete(item).isComplete
+  )?.id;
 
-    const currentChallengeProgress = progress.find(
-      (item) => item.entityId === challenge.slugId
-    );
-
-    if (currentChallengeProgress) {
-      progressId = currentChallengeProgress.id;
-    }
-  }
-
-  if (progressId) {
-    await getChallengeProgress(progressId);
-  }
+  const progressId = searchParams['ref'] || activeProgressId;
 
   const { title, description } = generateEntityMetadata(challenge);
+
+  const isComplete = Boolean(
+    progressId && activeProgressId && progressId !== activeProgressId
+  );
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
@@ -78,7 +70,7 @@ export default async function ChallengePage({
             },
             {
               label: <Trans id="learn.challenges">Challenges</Trans>,
-              href: '/learn/challenges'
+              href: `/learn/challenges/${isComplete ? 'completed' : 'active'}`
             }
           ]
         }}
@@ -87,12 +79,17 @@ export default async function ChallengePage({
           <RestrictChallengeSidebar
             challenge={challenge}
             progressId={progressId}
+            activeProgressId={activeProgressId}
           >
             <EntitySidebar entity={challenge} />
           </RestrictChallengeSidebar>
         }
       >
-        <ChallengeView entity={challenge} progressId={progressId} />
+        <ChallengeView
+          entity={challenge}
+          progressId={progressId}
+          activeProgressId={activeProgressId}
+        />
       </DrawerLayout>
     </HydrationBoundary>
   );
