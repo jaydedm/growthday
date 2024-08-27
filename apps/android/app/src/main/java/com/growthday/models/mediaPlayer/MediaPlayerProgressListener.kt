@@ -198,16 +198,24 @@ abstract class MediaPlayerProgressListener : Player.Listener {
                     val updatedLessons = updateRecentlyPlayedCourseLessons(children).toMutableList()
                     val isTextLesson = currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson()
                     if (isTextLesson == true) {
-                        updatedLessons.find { it.entityId == currentMediaItem?.mediaId }
-                            ?.let { lesson ->
-                                updatedLessons.remove(lesson)
-                                updatedLessons.add(
-                                    lesson.copyOfBuilder()
-                                        .playbackPercentage(100.00)
-                                        .lastPlayedAt(lastPlayedAt)
-                                        .build()
-                                )
-                            }
+                        val lesson = updatedLessons.find { it.entityId == currentMediaItem?.mediaId }
+                        if (lesson != null) {
+                            updatedLessons.remove(lesson)
+                            updatedLessons.add(
+                                lesson.copyOfBuilder()
+                                    .playbackPercentage(100.00)
+                                    .lastPlayedAt(lastPlayedAt)
+                                    .build()
+                            )
+                        } else {
+                            updatedLessons.add(
+                                RecentlyPlayedChild.builder()
+                                    .lastPlayedAt(lastPlayedAt)
+                                    .playbackPercentage(100.00)
+                                    .entityId(currentMediaItem?.mediaId)
+                                    .build()
+                            )
+                        }
                     } else if (children.none { lesson -> lesson.entityId == currentMediaItem?.mediaId }) {
                         updatedLessons.add(
                             RecentlyPlayedChild.builder()
