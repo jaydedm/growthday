@@ -40,7 +40,7 @@ struct YouStack: View {
                         SearchNotesView()
                     }
                     MenuItem(iconName: "checklist", title: "Checklist") {
-                        PlaceHolderView(text: "Checklist")
+                        ChecklistScreen()
                     }
                     MenuItem(iconName: "lifescore", title: "Life Scores") {
                         LifeScoresScreen()
