@@ -357,6 +357,10 @@
 		7C96E39B2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E39A2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift */; };
 		7C96E39D2C6B5E77002241F1 /* FeedbackSubmitButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E39C2C6B5E77002241F1 /* FeedbackSubmitButton.swift */; };
 		7C96E39F2C6B65EC002241F1 /* FeedbackViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E39E2C6B65EC002241F1 /* FeedbackViewModel.swift */; };
+		7C9BC30A2C786D3C00B7670B /* ChangeTimezoneScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC3082C786D3C00B7670B /* ChangeTimezoneScreen.swift */; };
+		7C9BC30B2C786D3C00B7670B /* ChangeZipcodeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC3092C786D3C00B7670B /* ChangeZipcodeScreen.swift */; };
+		7C9BC30D2C787A3E00B7670B /* ChangePhoneScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */; };
+		7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */ = {isa = PBXBuildFile; productRef = 7C9BC30F2C787C4600B7670B /* iPhoneNumberField */; };
 		7C9E66702C6372A30064541C /* GrowthCoinRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */; };
 		7C9E66722C6373340064541C /* GrowthCoinModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66712C6373340064541C /* GrowthCoinModel.swift */; };
 		7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */; };
@@ -379,6 +383,7 @@
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
 		7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */; };
 		7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */; };
+		7CECFABD2C78928000E96725 /* TimezonePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CECFABC2C78928000E96725 /* TimezonePicker.swift */; };
 		7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */; };
 		7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */ = {isa = PBXBuildFile; productRef = 7CF0F93B2C4E4E6C0054AFB1 /* Aztec */; };
 		7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */ = {isa = PBXBuildFile; productRef = 7CF0F93D2C4E4E6C0054AFB1 /* WordPressEditor */; };
@@ -783,6 +788,9 @@
 		7C96E39A2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackCategoryPicker.swift; sourceTree = "<group>"; };
 		7C96E39C2C6B5E77002241F1 /* FeedbackSubmitButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackSubmitButton.swift; sourceTree = "<group>"; };
 		7C96E39E2C6B65EC002241F1 /* FeedbackViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackViewModel.swift; sourceTree = "<group>"; };
+		7C9BC3082C786D3C00B7670B /* ChangeTimezoneScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChangeTimezoneScreen.swift; sourceTree = "<group>"; };
+		7C9BC3092C786D3C00B7670B /* ChangeZipcodeScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChangeZipcodeScreen.swift; sourceTree = "<group>"; };
+		7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePhoneScreen.swift; sourceTree = "<group>"; };
 		7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinRequests.swift; sourceTree = "<group>"; };
 		7C9E66712C6373340064541C /* GrowthCoinModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinModel.swift; sourceTree = "<group>"; };
 		7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinSnackbar.swift; sourceTree = "<group>"; };
@@ -803,6 +811,7 @@
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
 		7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaNoteView.swift; sourceTree = "<group>"; };
 		7CEAC62A2C2D8BC8002BACCC /* SocialProofModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofModel.swift; sourceTree = "<group>"; };
+		7CECFABC2C78928000E96725 /* TimezonePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimezonePicker.swift; sourceTree = "<group>"; };
 		7CF0F9342C4E372B0054AFB1 /* JournalCreate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreate.swift; sourceTree = "<group>"; };
 		7CF0F93F2C4E4EB20054AFB1 /* RichTextEditorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RichTextEditorView.swift; sourceTree = "<group>"; };
 		7CF0F9402C4E4EB20054AFB1 /* RTEController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTEController.swift; sourceTree = "<group>"; };
@@ -869,6 +878,7 @@
 				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
 				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
+				7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
 				7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */,
@@ -1255,9 +1265,12 @@
 		52855F822C6FEF9B00492EF3 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				7C9BC3082C786D3C00B7670B /* ChangeTimezoneScreen.swift */,
+				7C9BC3092C786D3C00B7670B /* ChangeZipcodeScreen.swift */,
 				7C1732F12C7732640045AA09 /* Settings.swift */,
 				52855F832C6FEFB200492EF3 /* ChangePasswordScreen.swift */,
 				5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */,
+				7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -1357,6 +1370,7 @@
 				7CFCC79E2C5C9194005ACDCF /* ShareButton.swift */,
 				7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */,
 				52855F8B2C73CDC900492EF3 /* AlertPopupView.swift */,
+				7CECFABC2C78928000E96725 /* TimezonePicker.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1629,6 +1643,7 @@
 				C0782B1D2C5C65E800930C26 /* RevenueCat */,
 				C0782B1F2C5C65E800930C26 /* RevenueCatUI */,
 				7C9E667C2C63AA4A0064541C /* PopupView */,
+				7C9BC30F2C787C4600B7670B /* iPhoneNumberField */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -1734,6 +1749,7 @@
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
+				7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -1905,6 +1921,7 @@
 				5249C2EF2C7781EF00CCE436 /* EventRSVP+Schema.swift in Sources */,
 				5249C3372C7781EF00CCE436 /* recommendedItem+Schema.swift in Sources */,
 				7CF0F94F2C4E4EB20054AFB1 /* RTELinkDialog.swift in Sources */,
+				7C9BC30D2C787A3E00B7670B /* ChangePhoneScreen.swift in Sources */,
 				5249C2D22C7781EF00CCE436 /* EntityViews.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
@@ -1995,6 +2012,7 @@
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				5249C2F42C7781EF00CCE436 /* EntityType.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
+				7C9BC30B2C786D3C00B7670B /* ChangeZipcodeScreen.swift in Sources */,
 				52F899AB2BD6FB3900A96BD3 /* CourseChapter.swift in Sources */,
 				7C96E39B2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift in Sources */,
 				7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */,
@@ -2019,6 +2037,7 @@
 				5249C2BE2C7781EF00CCE436 /* JournalType.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
+				7CECFABD2C78928000E96725 /* TimezonePicker.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */,
 				5249C2CA2C7781EF00CCE436 /* EntityLike+Schema.swift in Sources */,
@@ -2076,6 +2095,7 @@
 				7C2A767E2C72EF5100A9786C /* ReferralRequests.swift in Sources */,
 				7CFCC79F2C5C9194005ACDCF /* ShareButton.swift in Sources */,
 				52855F8C2C73CDC900492EF3 /* AlertPopupView.swift in Sources */,
+				7C9BC30A2C786D3C00B7670B /* ChangeTimezoneScreen.swift in Sources */,
 				52144F862C405C1500B2F364 /* TabBar.swift in Sources */,
 				521536862C32F19600B4FE0C /* CommentList.swift in Sources */,
 				7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */,
@@ -2817,6 +2837,14 @@
 				kind = branch;
 			};
 		};
+		7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/MojtabaHs/iPhoneNumberField";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.10.4;
+			};
+		};
 		7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/exyte/PopupView";
@@ -2921,6 +2949,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */;
 			productName = SwiftUIMasonry;
+		};
+		7C9BC30F2C787C4600B7670B /* iPhoneNumberField */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */;
+			productName = iPhoneNumberField;
 		};
 		7C9E667C2C63AA4A0064541C /* PopupView */ = {
 			isa = XCSwiftPackageProductDependency;

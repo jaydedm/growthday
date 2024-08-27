@@ -12,15 +12,16 @@ import AWSCognitoAuthPlugin
 
     init() {
         self.user = User()
-        
+
         Task {
             let session = try await authService.fetchAuthSession(options: nil)
             if (session.isSignedIn) {
                 let user = try await authService.getCurrentUser()
                 authStatus = .signedIn
-                self.user?.userId = await fetchUUID()
-                self.user?.email = await fetchEmail()
-            } else { authStatus = .signedOut }
+                await fetchAndPopulateUserAttributes()
+            } else {
+                authStatus = .signedOut
+            }
         }
     }
 
@@ -34,45 +35,54 @@ import AWSCognitoAuthPlugin
         )
 
         if signInResult.isSignedIn {
-            let userId = await fetchUUID()
-            let email = await fetchEmail()
-            
-            if let email, let userId {
-                authStatus = .signedIn
-                self.user?.userId = userId
-                self.user?.email = email
-            }
+            authStatus = .signedIn
+            await fetchAndPopulateUserAttributes()
         }
     }
-    
-    func fetchUUID() async -> String? {
-        do {
-            // Fetch user attributes
-            let attributesResult = try await fetchAttributes()
-            
-            // Extract the uuid attribute
-            if let uuidAttribute = attributesResult.first(where: { $0.key == .custom("uuid") }) {
-                return uuidAttribute.value
-            }
-        } catch {
-            print("Error fetching attributes: \(error)")
-        }
-        
-        return nil
-    }
-    
-    func fetchEmail() async -> String? {
-        do {
-            let attributesResult = try await fetchAttributes()
 
-            if let uuidAttribute = attributesResult.first(where: { $0.key == .email }) {
-                return uuidAttribute.value
-            }
+    private func fetchAndPopulateUserAttributes() async {
+        do {
+            let attributes = try await fetchAttributes()
+
+            // Populate User object with fetched attributes
+            self.user?.userId = await fetchUUID(from: attributes)
+            self.user?.email = await fetchEmail(from: attributes)
+            self.user?.phoneNumber = await fetchPhoneNumber(from: attributes)
+            self.user?.zipcode = await fetchZipcode(from: attributes)
+            self.user?.timezone = await fetchTimezone(from: attributes)
         } catch {
-            print("Error fetching attributes: \(error)")
+            print("Error fetching and populating user attributes: \(error)")
         }
-        
+    }
+
+    func fetchUUID(from attributes: [AuthUserAttribute]? = nil) async -> String? {
+        let attributes = attributes
+        return attributes?.first(where: { $0.key == .custom("uuid") })?.value
+    }
+
+    func fetchEmail(from attributes: [AuthUserAttribute]? = nil) async -> String? {
+        let attributes = attributes
+        return attributes?.first(where: { $0.key == .email })?.value
+    }
+
+    func fetchPhoneNumber(from attributes: [AuthUserAttribute]? = nil) async -> String? {
+        let attributes = attributes
+        return attributes?.first(where: { $0.key == .phoneNumber })?.value
+    }
+
+    func fetchZipcode(from attributes: [AuthUserAttribute]? = nil) async -> String? {
+        let attributes = attributes
+        if let addressString = attributes?.first(where: { $0.key == .address })?.value,
+           let data = addressString.data(using: .utf8),
+           let addressDict = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            return addressDict["zipcode"] as? String
+        }
         return nil
+    }
+
+    func fetchTimezone(from attributes: [AuthUserAttribute]? = nil) async -> String? {
+        let attributes = attributes
+        return attributes?.first(where: { $0.key == .zoneInfo })?.value
     }
 
     func fetchAttributes() async throws -> [AuthUserAttribute] {
@@ -86,19 +96,33 @@ import AWSCognitoAuthPlugin
             throw error
         }
     }
-    
+
     func updateAttribute(attributeName: AuthUserAttributeKey, value: String) async {
         do {
             let updateResult = try await Amplify.Auth.update(
                 userAttribute: AuthUserAttribute(attributeName, value: value)
             )
-            
+
             switch updateResult.nextStep {
             case .confirmAttributeWithCode(let deliveryDetails, let info):
                 print("Confirm the attribute with details sent to - \(deliveryDetails) \(String(describing: info))")
             case .done:
-                if attributeName == .email {
+                // Update the corresponding property of the user object based on the attribute name
+                switch attributeName {
+                case .email:
                     user?.email = value
+                case .phoneNumber:
+                    user?.phoneNumber = value
+                case .zoneInfo:
+                    user?.timezone = value
+                case .address:
+                    if let data = value.data(using: .utf8),
+                       let addressDict = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                       let zipcode = addressDict["zipcode"] as? String {
+                        user?.zipcode = zipcode
+                    }
+                default:
+                    print("Unhandled attribute key: \(attributeName)")
                 }
                 print("Update completed")
             }
@@ -108,14 +132,12 @@ import AWSCognitoAuthPlugin
             print("Unexpected error: \(error)")
         }
     }
-    
+
     func socialSignIn(authProvider: AuthProvider, presentationAnchor: AuthUIPresentationAnchor? = nil) async throws -> () {
         let signInResult = try await Amplify.Auth.signInWithWebUI(for: authProvider, presentationAnchor: presentationAnchor, options: .preferPrivateSession())
         if signInResult.isSignedIn {
-            if let userId = await fetchUUID() {
-                authStatus = .signedIn
-                self.user?.userId = userId
-            }
+            authStatus = .signedIn
+            await fetchAndPopulateUserAttributes()
         }
     }
 
@@ -187,4 +209,7 @@ enum authStatusEnum {
 class User {
     var userId: String? = nil
     var email: String? = nil
+    var phoneNumber: String? = nil
+    var zipcode: String? = nil
+    var timezone: String? = nil
 }

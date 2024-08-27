@@ -41,6 +41,16 @@
         }
       }
     },
+    "(%@) %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "(%1$@) %2$@ (%3$@)"
+          }
+        }
+      }
+    },
     "[How we protect your information?](%@)" : {
 
     },
@@ -166,6 +176,9 @@
           }
         }
       }
+    },
+    "•" : {
+
     },
     "+%lld" : {
 
@@ -710,6 +723,9 @@
           }
         }
       }
+    },
+    "Add Phone Number" : {
+
     },
     "Additional Info" : {
 
@@ -1274,9 +1290,6 @@
         }
       }
     },
-    "Current Password" : {
-
-    },
     "Copied!" : {
 
     },
@@ -1284,6 +1297,9 @@
 
     },
     "Copy your custom referral link" : {
+
+    },
+    "Current Password" : {
 
     },
     "Customize your referral link" : {
@@ -4172,6 +4188,9 @@
     "Your Daily 🔥" : {
 
     },
+    "Your number can be used to deliver important notifications, help you sign in, and more" : {
+
+    },
     "Your Password Has Been Changed" : {
       "localizations" : {
         "en-GB" : {
@@ -4211,6 +4230,9 @@
           }
         }
       }
+    },
+    "Zipcode" : {
+
     }
   },
   "version" : "1.0"

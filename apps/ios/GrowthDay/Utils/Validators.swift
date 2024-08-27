@@ -7,11 +7,29 @@ struct Validators {
         let emailPred = NSPredicate(format:"SELF MATCHES %@", emailRegEx)
         return emailPred.evaluate(with: email)
     }
-    
+
     static func validatePassword(_ password: String) -> Bool {
         let passwordRegex = #"^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$"#
 
         let passwordPred = NSPredicate(format:"SELF MATCHES %@", passwordRegex)
         return passwordPred.evaluate(with: password)
+    }
+
+    static func validateZipcode(_ zipcode: String) -> Bool {
+        let zipcodeRegex = #"(^$)|(^\d+$)"#
+
+        let zipcodePred = NSPredicate(format:"SELF MATCHES %@", zipcodeRegex)
+        return zipcodePred.evaluate(with: zipcode)
+    }
+
+    static func validatePhoneNumber(_ phoneNumber: String) -> Bool {
+        let phoneRegex = #"^\+?[1-9]\d{1,14}$"#
+
+        let phonePred = NSPredicate(format:"SELF MATCHES %@", phoneRegex)
+        return phonePred.evaluate(with: phoneNumber)
+    }
+
+    static func validateTimezone(_ timezone: String) -> Bool {
+        return !timezone.isEmpty
     }
 }
