@@ -1,6 +1,6 @@
 import { getReferralProfile } from './api/get-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import Stack from '@mui/material/Stack';
 
 import { ReferralHeader } from './components/header';

@@ -3,9 +3,12 @@
 import compact from 'lodash-es/compact';
 import { authStore } from '@/stores/auth-store';
 import { noteStore } from '@/stores/note-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { searchNotesQueryKey, searchNotesQueryVariables } from './query-options';
+import {
+  searchNotesQueryKey,
+  searchNotesQueryVariables
+} from './query-options';
 
 export function useSearchNotesQueryKey() {
   const queryKey = searchNotesQueryKey();

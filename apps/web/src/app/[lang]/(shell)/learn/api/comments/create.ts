@@ -1,7 +1,7 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { CommentType, CreateCommentInput, Entity } from '@/__generated__/API';

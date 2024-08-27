@@ -9,7 +9,7 @@ import {
 } from './query-options';
 import { RecentlyPlayedItem } from './types';
 import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { keyBy } from 'lodash-es';
 import round from 'lodash-es/round';

@@ -1,6 +1,6 @@
 import { Comment, CommentType, ModelSortDirection } from '@/__generated__/API';
 import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import compact from 'lodash-es/compact';
 import { SelectionSet } from 'aws-amplify/data';
 import { authStore } from '@/stores/auth-store';

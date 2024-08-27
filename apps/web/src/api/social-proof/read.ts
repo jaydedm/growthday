@@ -1,6 +1,6 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery } from '@tanstack/react-query';
 import { SocialProof } from '@/__generated__/API';
 import { SelectionSet } from 'aws-amplify/data';

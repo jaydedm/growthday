@@ -7,7 +7,7 @@ import { getUrl, remove } from '@aws-amplify/storage';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import userEvent from '@testing-library/user-event';
 import { UploadResizeImageProps } from '@/components/image-resize/upload-resize-image';
 import { ImageUploadProps } from '@/components/image-upload-list/image-upload-item';
@@ -69,7 +69,7 @@ jest.mock('@/components/image-upload-list/image-upload-item', () => ({
   }
 }));
 
-jest.mock('@/utils/amplify-utils-client', () => {
+jest.mock('@/libs/amplify/client', () => {
   const mockUpdate = jest.fn().mockResolvedValue({ data: {}, errors: null });
   const mockGet = jest.fn().mockResolvedValue({ data: {}, errors: null });
   return {

@@ -4,7 +4,7 @@ import {
 } from '@/api/challenges/list-server';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { LayoutProps } from '@/types';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 

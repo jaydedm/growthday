@@ -4,7 +4,7 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { JournalsInfiniteData } from '../types';
 import { produce } from 'immer';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { listJournalsQueryKey } from './query-options';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 

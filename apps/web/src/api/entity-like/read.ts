@@ -1,6 +1,6 @@
 import { Entity, EntityLike } from '@/__generated__/API';
 import { useQuery } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import type { Schema } from '@/schema';
 import { SelectionSet } from 'aws-amplify/data';

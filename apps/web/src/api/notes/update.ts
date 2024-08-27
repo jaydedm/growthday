@@ -7,7 +7,7 @@ import {
   UpdateNoteInput,
   UpdateNoteMutationVariables
 } from '@/__generated__/API';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { NoteItem } from './types';
 import { NotesInfiniteData } from './types';
 import {

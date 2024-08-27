@@ -1,7 +1,7 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
 import { ListJournalsPageParam } from '../types';

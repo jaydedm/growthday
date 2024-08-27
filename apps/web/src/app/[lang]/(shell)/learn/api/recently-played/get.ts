@@ -7,7 +7,7 @@ import {
   getRecentlyPlayedVariables
 } from './query-options';
 import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery } from '@tanstack/react-query';
 
 export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {

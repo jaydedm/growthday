@@ -2,7 +2,7 @@
 
 import { authStore } from '@/stores/auth-store';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery } from '@tanstack/react-query';
 import { getChallengeProgressQueryKey } from './query-options';
 import { ChallengeProgress } from './types';

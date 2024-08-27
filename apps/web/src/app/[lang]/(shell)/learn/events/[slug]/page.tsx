@@ -2,7 +2,7 @@ import { getEntity } from '@/api/entities/get-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';

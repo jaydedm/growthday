@@ -13,7 +13,7 @@ const mockUpdateUserProfile = jest
   .fn()
   .mockResolvedValue({ data: {}, errors: null });
 
-jest.mock('@/utils/amplify-utils-client', () => ({
+jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: () => ({
     mutations: {
       updateCognitoUser: mockUpdateCognitoUser

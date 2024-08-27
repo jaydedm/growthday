@@ -4,7 +4,7 @@ import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { User } from '@/types';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';

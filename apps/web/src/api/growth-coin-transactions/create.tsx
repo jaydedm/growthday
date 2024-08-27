@@ -1,6 +1,6 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation } from '@tanstack/react-query';
 import { getMostRecentGrowthCoinTransactions } from './read';
 import {
@@ -36,13 +36,12 @@ export const useCreateGrowthCoinTransactionMutation = () => {
       const {
         mostRecentTransaction,
         mostRecentTransactionBySource,
-        mostRecentTransactionBySourceEvent,
-      } =
-        await getMostRecentGrowthCoinTransactions({
-          graphqlClient,
-          source,
-          sourceEvent
-        });
+        mostRecentTransactionBySourceEvent
+      } = await getMostRecentGrowthCoinTransactions({
+        graphqlClient,
+        source,
+        sourceEvent
+      });
 
       const shouldNotAddCoins = shouldNotAddCoinsCallback?.({
         mostRecentTransaction,

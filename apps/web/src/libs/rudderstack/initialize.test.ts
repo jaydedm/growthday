@@ -1,4 +1,4 @@
-import { initializeRudderStack } from './initialize-rudderstack';
+import { initializeRudderStack } from './index';
 
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({

@@ -1,6 +1,6 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { Checklist, CreateChecklistInput } from './types';

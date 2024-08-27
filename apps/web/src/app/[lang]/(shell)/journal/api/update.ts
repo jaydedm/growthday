@@ -3,7 +3,7 @@
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { JournalItem, JournalsInfiniteData } from '../types';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { ListJournalQueryKey, listJournalsQueryKey } from './query-options';

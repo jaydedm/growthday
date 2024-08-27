@@ -4,8 +4,8 @@ import {
   UserProfileSelectionSetResponse,
   userProfileSelectionSet
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { auth } from '@/auth';
 
 /**

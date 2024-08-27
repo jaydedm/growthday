@@ -3,7 +3,7 @@ import { listEntities } from '@/api/entities/list-server';
 import { ListEntitiesFilterInput } from '@/api/entities/query-options';
 import { EntityGrid } from '../components/entities/entity-grid';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 

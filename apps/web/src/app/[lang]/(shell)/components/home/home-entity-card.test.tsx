@@ -4,7 +4,7 @@ import { act, render, screen, waitFor } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
 import userEvent from '@testing-library/user-event';
 import { QueryClient } from '@tanstack/react-query';
-import { getQueryClient } from '@/utils/react-query-client';
+import { getQueryClient } from '@/libs/react-query/client';
 import { authStore } from '@/stores/auth-store';
 import { Editor } from '@tiptap/core';
 import Chance from 'chance';
@@ -30,7 +30,7 @@ jest.mock('@rudderstack/analytics-js', () => ({
   }))
 }));
 
-jest.mock('@/utils/amplify-utils-client', () => {
+jest.mock('@/libs/amplify/client', () => {
   const mockLikeCreate = jest.fn();
   const mockLikeDelete = jest.fn();
   const mockGetProof = jest.fn();
@@ -165,11 +165,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle like and unlike correctly', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
       const mockCreateEntityLike = useGraphqlClient().models.EntityLike
         .create as jest.Mock;
       const mockDeleteEntityLike = useGraphqlClient().models.EntityLike
@@ -232,11 +229,8 @@ describe('Home Media Card', () => {
     });
 
     it('should rollback update for like error', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
       const mockCreateEntityLike = useGraphqlClient().models.EntityLike
         .create as jest.Mock;
       const mockSocialProof = useGraphqlClient().models.SocialProof
@@ -277,11 +271,8 @@ describe('Home Media Card', () => {
     });
 
     it('should rollback update for unlike error', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
       const mockDeleteLike = useGraphqlClient().models.EntityLike
         .delete as jest.Mock;
       const mockSocialProof = useGraphqlClient().models.SocialProof
@@ -354,11 +345,8 @@ describe('Home Media Card', () => {
 
       const mockImageUrl = 'https://example.com/test-image.jpg';
 
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockListComments = useGraphqlClient().models.Comment
         .listCommentByType as jest.Mock;
@@ -399,11 +387,8 @@ describe('Home Media Card', () => {
     });
 
     it('should create comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
       const mockComment = {
@@ -463,11 +448,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle create comment subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
       const mockComment = {
@@ -517,11 +499,8 @@ describe('Home Media Card', () => {
     });
 
     it('should delete comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -597,11 +576,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle delete comment subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -673,11 +649,8 @@ describe('Home Media Card', () => {
     });
 
     it('should update comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -745,11 +718,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle update comment subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -803,11 +773,8 @@ describe('Home Media Card', () => {
     });
 
     it('should rollback update for update comment error', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -875,11 +842,8 @@ describe('Home Media Card', () => {
     });
 
     it('should create reply comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -963,11 +927,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle create reply subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const entityId = 'test-entity-id';
 
@@ -1035,11 +996,8 @@ describe('Home Media Card', () => {
     });
 
     it('should delete reply comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';
@@ -1123,11 +1081,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle delete reply subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';
@@ -1202,11 +1157,8 @@ describe('Home Media Card', () => {
     });
 
     it('should rollback update for delete error on reply comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';
@@ -1287,11 +1239,8 @@ describe('Home Media Card', () => {
     });
 
     it('should update reply comment', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';
@@ -1381,11 +1330,8 @@ describe('Home Media Card', () => {
     });
 
     it('should handle update reply subscription', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';
@@ -1458,11 +1404,8 @@ describe('Home Media Card', () => {
     });
 
     it('should rollback for update reply comment error', async () => {
-      const {
-        useGraphqlClient
-      }: typeof import('@/utils/amplify-utils-client') = jest.requireMock(
-        '@/utils/amplify-utils-client'
-      );
+      const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
+        jest.requireMock('@/libs/amplify/client');
 
       const mockParentCommentId = 'parent-comment-id';
       const entityId = 'test-entity-id';

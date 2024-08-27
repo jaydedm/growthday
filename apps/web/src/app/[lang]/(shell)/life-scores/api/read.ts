@@ -2,7 +2,7 @@
 import type { Client } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
 import { useQuery } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { LifescoreType, Lifescores } from '../assessments/constants/labels';
 import dayjs from 'dayjs';

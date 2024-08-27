@@ -1,7 +1,7 @@
 'use server';
 
-import { getServerQueryClient } from '@/utils/react-query-server';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
 import {
   GetEntityFilterInput,
   getEntityQueryKey,

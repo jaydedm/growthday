@@ -1,6 +1,6 @@
 import { CommentLike } from '@/__generated__/API';
 import { useQuery } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { SelectionSet } from 'aws-amplify/data';
 

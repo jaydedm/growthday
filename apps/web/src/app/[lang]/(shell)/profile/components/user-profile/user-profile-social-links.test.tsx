@@ -5,10 +5,10 @@ import english from '~/locales/en.json';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import userEvent from '@testing-library/user-event';
 import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { User } from '@/types';
 
-jest.mock('@/utils/amplify-utils-client', () => ({
+jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: jest.fn()
 }));
 

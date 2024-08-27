@@ -18,7 +18,7 @@ import {
   getChallengeProgressQueryKey
 } from './query-options';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useListChallenges(filterInput: ListChallengesFilterInput = {}) {

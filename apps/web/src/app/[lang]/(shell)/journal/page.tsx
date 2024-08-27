@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { listJournals } from './api/list-server';
 import { JournalPrivacy } from './components/journal-privacy';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { JournalHistory } from './components/journal-history';
 import { CreateJournal } from './components/create-journal';
 import { PageLayout } from '@/components/layouts/page-layout';

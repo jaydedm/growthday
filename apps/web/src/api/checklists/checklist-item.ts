@@ -1,6 +1,6 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistItem, CreateChecklistItemInput } from './types';
@@ -30,17 +30,20 @@ export const createChecklistItemAPI = (
     const queryVariables = {
       limit: 1000
     };
-    const firstResponse = await graphqlClient.models.ChecklistItem.list(queryVariables);
+    const firstResponse =
+      await graphqlClient.models.ChecklistItem.list(queryVariables);
     if (firstResponse.errors) {
       throw firstResponse.errors;
     }
 
     // while a next token exists in the response, continue to fetch results
-    let results: ChecklistItem[] = firstResponse.data as unknown as ChecklistItem[];
+    let results: ChecklistItem[] =
+      firstResponse.data as unknown as ChecklistItem[];
     let nextToken: string | null | undefined = firstResponse.nextToken;
 
     while (nextToken) {
-      const nextResponse = await graphqlClient.models.ChecklistItem.list(queryVariables);
+      const nextResponse =
+        await graphqlClient.models.ChecklistItem.list(queryVariables);
       if (nextResponse.errors) throw nextResponse.errors;
       // merge results
       if (nextResponse.data) {
@@ -62,27 +65,39 @@ export const createChecklistItemAPI = (
     const firstResponse = (await graphqlClient.graphql({
       query: listChecklistItemsByOwnerAndDateQuery(),
       variables: queryVariables
-    })) as GraphQLResult<{ listChecklistItemByOwnerAndDate: { items: ChecklistItem[], nextToken: string | null }}>;
+    })) as GraphQLResult<{
+      listChecklistItemByOwnerAndDate: {
+        items: ChecklistItem[];
+        nextToken: string | null;
+      };
+    }>;
     if (firstResponse.errors) {
       throw firstResponse.errors;
     }
 
     // while a next token exists in the response, continue to fetch results
-    let results: ChecklistItem[] =
-      firstResponse.data.listChecklistItemByOwnerAndDate.items as unknown as ChecklistItem[];
-    let nextToken: string | null | undefined = firstResponse.data.listChecklistItemByOwnerAndDate.nextToken;
+    let results: ChecklistItem[] = firstResponse.data
+      .listChecklistItemByOwnerAndDate.items as unknown as ChecklistItem[];
+    let nextToken: string | null | undefined =
+      firstResponse.data.listChecklistItemByOwnerAndDate.nextToken;
 
     while (nextToken) {
       const nextResponse = (await graphqlClient.graphql({
         query: listChecklistItemsByOwnerAndDateQuery(nextToken),
-        variables: {...queryVariables, nextToken}
-      })) as GraphQLResult<{ listChecklistItemByOwnerAndDate: { items: ChecklistItem[], nextToken: string | null }}>;
+        variables: { ...queryVariables, nextToken }
+      })) as GraphQLResult<{
+        listChecklistItemByOwnerAndDate: {
+          items: ChecklistItem[];
+          nextToken: string | null;
+        };
+      }>;
       if (nextResponse.errors) throw nextResponse.errors;
       // merge results
       if (nextResponse.data) {
         results = [
           ...results,
-          ...(nextResponse.data.listChecklistItemByOwnerAndDate.items as unknown as ChecklistItem[])
+          ...(nextResponse.data.listChecklistItemByOwnerAndDate
+            .items as unknown as ChecklistItem[])
         ];
       }
       if (!nextResponse.data.listChecklistItemByOwnerAndDate.nextToken) break;
@@ -98,25 +113,45 @@ export const createChecklistItemAPI = (
     const firstResponse = (await graphqlClient.graphql({
       query: listRecurringChecklistItemsQuery(),
       variables: queryVariables
-    })) as GraphQLResult<{ listChecklistItemByOwnerAndFrequencyAndWeekday: { items: ChecklistItem[], nextToken: string | null }}>;
+    })) as GraphQLResult<{
+      listChecklistItemByOwnerAndFrequencyAndWeekday: {
+        items: ChecklistItem[];
+        nextToken: string | null;
+      };
+    }>;
     if (firstResponse.errors) throw firstResponse.errors;
 
     // while a next token exists in the response, continue to fetch results
-    let results: ChecklistItem[] =
-      firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items as unknown as ChecklistItem[];
-    let nextToken: string | null | undefined = firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
+    let results: ChecklistItem[] = firstResponse.data
+      .listChecklistItemByOwnerAndFrequencyAndWeekday
+      .items as unknown as ChecklistItem[];
+    let nextToken: string | null | undefined =
+      firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+        .nextToken;
 
     while (nextToken) {
       const nextResponse = (await graphqlClient.graphql({
         query: listRecurringChecklistItemsQuery(),
         variables: queryVariables
-      })) as GraphQLResult<{ listChecklistItemByOwnerAndFrequencyAndWeekday: { items: ChecklistItem[], nextToken: string | null }}>;
+      })) as GraphQLResult<{
+        listChecklistItemByOwnerAndFrequencyAndWeekday: {
+          items: ChecklistItem[];
+          nextToken: string | null;
+        };
+      }>;
       if (nextResponse.errors) {
         throw nextResponse.errors;
       }
       // merge results
-      if (nextResponse.data) results = [...results, ...(nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items as unknown as ChecklistItem[])];
-      nextToken = nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
+      if (nextResponse.data)
+        results = [
+          ...results,
+          ...(nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+            .items as unknown as ChecklistItem[])
+        ];
+      nextToken =
+        nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+          .nextToken;
     }
     // return all results
     return results;
@@ -128,24 +163,44 @@ export const createChecklistItemAPI = (
     const firstResponse = (await graphqlClient.graphql({
       query: listRecurringChecklistItemsQuery(queryVariables.weekday),
       variables: queryVariables
-    })) as GraphQLResult<{ listChecklistItemByOwnerAndFrequencyAndWeekday: { items: ChecklistItem[], nextToken: string | null }}>;
+    })) as GraphQLResult<{
+      listChecklistItemByOwnerAndFrequencyAndWeekday: {
+        items: ChecklistItem[];
+        nextToken: string | null;
+      };
+    }>;
 
     // while a next token exists in the response, continue to fetch results
-    let results: ChecklistItem[] =
-      firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items as unknown as ChecklistItem[];
-    let nextToken: string | null | undefined = firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
+    let results: ChecklistItem[] = firstResponse.data
+      .listChecklistItemByOwnerAndFrequencyAndWeekday
+      .items as unknown as ChecklistItem[];
+    let nextToken: string | null | undefined =
+      firstResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+        .nextToken;
 
     while (nextToken) {
       const nextResponse = (await graphqlClient.graphql({
         query: listRecurringChecklistItemsQuery(queryVariables.weekday),
         variables: queryVariables
-      })) as GraphQLResult<{ listChecklistItemByOwnerAndFrequencyAndWeekday: { items: ChecklistItem[], nextToken: string | null }}>;
+      })) as GraphQLResult<{
+        listChecklistItemByOwnerAndFrequencyAndWeekday: {
+          items: ChecklistItem[];
+          nextToken: string | null;
+        };
+      }>;
       if (nextResponse.errors) {
         throw nextResponse.errors;
       }
       // merge results
-      if (nextResponse.data) results = [...results, ...(nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.items as unknown as ChecklistItem[])];
-      nextToken = nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday.nextToken;
+      if (nextResponse.data)
+        results = [
+          ...results,
+          ...(nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+            .items as unknown as ChecklistItem[])
+        ];
+      nextToken =
+        nextResponse.data.listChecklistItemByOwnerAndFrequencyAndWeekday
+          .nextToken;
     }
     // return all results
     return results;
@@ -170,7 +225,6 @@ export const createChecklistItemAPI = (
     return data as ChecklistItem;
   }
 });
-
 
 /**
  * Returns the query for the list checklist items by owner and date query.
@@ -232,7 +286,7 @@ export function listChecklistItemsByOwnerAndDateQueryKey(
  */
 export function listRecurringChecklistItemsQuery(
   weekday?: string,
-  nextToken?: string,
+  nextToken?: string
 ) {
   const queryString = `
     query listRecurringChecklistItemsQuery(
@@ -269,7 +323,6 @@ export function listRecurringChecklistItemsQuery(
   return queryString;
 }
 
-
 /**
  * Returns the query variables for the list daily recurring checklist items query.
  */
@@ -277,7 +330,7 @@ export function listDailyRecurringChecklistItemsQueryVariables() {
   const queryVariables = {
     owner: authStore.get.userId()!,
     frequency: ItemFrequency.DAILY
-  }
+  };
   return queryVariables;
 }
 
@@ -306,7 +359,7 @@ export function listWeeklyRecurringChecklistItemsQueryVariables() {
       DayOfWeek.FRIDAY,
       DayOfWeek.SATURDAY
     ][calendarStore.get.selectedDate().day()]
-  }
+  };
   return queryVariables;
 }
 

@@ -8,7 +8,7 @@ import {
   listCommentsSelectionSet
 } from './read';
 import { CommentType, UpdateCommentInput } from '@/__generated__/API';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { produce } from 'immer';
 import { authStore } from '@/stores/auth-store';
 import { useCallback, useEffect } from 'react';

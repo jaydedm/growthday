@@ -2,7 +2,7 @@ import { EntityType } from '@/__generated__/API';
 import { listChallenges } from '@/api/challenges/list-server';
 import { listEntities } from '@/api/entities/list-server';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { listRecentlyPlayeds } from './api/recently-played/list-server';

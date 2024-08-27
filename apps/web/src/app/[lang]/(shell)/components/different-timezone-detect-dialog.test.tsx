@@ -4,7 +4,7 @@ import { DifferentTimezoneDetectDialog } from './different-timezone-detect-dialo
 import { screen } from '@testing-library/react';
 import { authStore } from '@/stores/auth-store';
 import dayjs from 'dayjs';
-import '@/utils/initialize-dayjs';
+import '@/libs/dayjs';
 import { User } from '@/types';
 import { render, testQueryClient } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';

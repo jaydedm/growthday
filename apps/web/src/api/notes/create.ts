@@ -4,13 +4,16 @@ import { useLingui } from '@lingui/react';
 import set from 'lodash-es/set';
 import { v4 } from 'uuid';
 import { produce } from 'immer';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
-import { CreateNoteMutationVariables, CreateNoteInput } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import {
+  CreateNoteMutationVariables,
+  CreateNoteInput
+} from '@/__generated__/API';
 import { NoteItem } from './types';
 import { snackbarStore } from '@/stores/snackbar-store';
 import {
   listNotesByEntityIdQueryKey,
-  searchNotesQueryKey,
+  searchNotesQueryKey
 } from './query-options';
 import { NotesInfiniteData } from './types';
 
@@ -23,9 +26,7 @@ export function useCreateNote() {
   const { i18n } = useLingui();
 
   return useMutation({
-    mutationFn: async (
-      variables: CreateNoteMutationVariables
-    ) => {
+    mutationFn: async (variables: CreateNoteMutationVariables) => {
       const { input } = variables;
       const newNote: CreateNoteInput = {
         ...input,
@@ -38,11 +39,9 @@ export function useCreateNote() {
       }
       return response.data;
     },
-    onMutate: (
-      variables: CreateNoteMutationVariables
-    ) => {
+    onMutate: (variables: CreateNoteMutationVariables) => {
       const { input } = variables;
-      
+
       const newNote: CreateNoteInput = {
         ...input,
         id: input.id || v4(),
@@ -50,10 +49,14 @@ export function useCreateNote() {
       };
 
       // update list all notes by entity id cache
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(input.entityId);
-      const previousListByEntityIdData = queryClient.getQueriesData<NoteItem[]>({
-        queryKey: listByEntityIdQueryKey
-      });
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(
+        input.entityId
+      );
+      const previousListByEntityIdData = queryClient.getQueriesData<NoteItem[]>(
+        {
+          queryKey: listByEntityIdQueryKey
+        }
+      );
       previousListByEntityIdData.forEach(([queryKey, previousNoteData]) => {
         if (previousNoteData) {
           queryClient.setQueryData(queryKey, () => {
@@ -66,7 +69,9 @@ export function useCreateNote() {
 
       // update search notes cache
       const searchQueryKey = searchNotesQueryKey();
-      const previousSearchData = queryClient.getQueriesData<NotesInfiniteData>({ queryKey: searchQueryKey });
+      const previousSearchData = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey: searchQueryKey
+      });
       previousSearchData.forEach(([queryKey, previousNotesData]) => {
         if (previousNotesData) {
           queryClient.setQueryData<NotesInfiniteData>(queryKey, () => {
@@ -84,7 +89,7 @@ export function useCreateNote() {
       return {
         previousListByEntityIdData,
         previousSearchData
-      }
+      };
     },
     onError: (error, variables, context) => {
       console.error('Error creating note: ', error, variables);
@@ -107,7 +112,9 @@ export function useCreateNote() {
       });
     },
     onSettled: (data, error, variables, context) => {
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(variables.input.entityId);
+      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(
+        variables.input.entityId
+      );
       queryClient.invalidateQueries({
         queryKey: listByEntityIdQueryKey
       });

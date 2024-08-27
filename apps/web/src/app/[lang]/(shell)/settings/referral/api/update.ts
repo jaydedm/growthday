@@ -1,5 +1,5 @@
 import { GetReferralQueryKey } from './get';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ReferralProfile } from '../types';
 

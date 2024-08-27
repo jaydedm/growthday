@@ -7,13 +7,13 @@ import { FireIcon } from '@/assets/icons/menu/fire-icon';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import Timeline from '@mui/lab/Timeline';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import '@/utils/initialize-dayjs';
+import '@/libs/dayjs';
 
 import dayjs from 'dayjs';
 import compact from 'lodash-es/compact';

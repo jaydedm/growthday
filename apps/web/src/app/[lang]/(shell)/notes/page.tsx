@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getI18nServer } from '@/i18n/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { NoteList } from './components/note-list';
 

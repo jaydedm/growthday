@@ -7,7 +7,7 @@ import {
   SocialProofQueryResponse,
   socialProofSelectionSet
 } from '@/api/social-proof/read';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import UpdateSocialProof from '../social-proof/update-social-proof.graphql';
 import CreateSocialProof from '../social-proof/create-social-proof.graphql';

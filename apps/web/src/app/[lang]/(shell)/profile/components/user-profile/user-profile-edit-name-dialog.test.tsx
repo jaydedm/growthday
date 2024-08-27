@@ -2,12 +2,12 @@ import React from 'react';
 import { render, screen, waitFor } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { UserProfileEditNameDialog } from './user-profile-edit-name-dialog';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import english from '~/locales/en.json';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import { authStore } from '@/stores/auth-store';
 
-jest.mock('@/utils/amplify-utils-client', () => ({
+jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: jest.fn()
 }));
 jest.mock('@/stores/auth-store');

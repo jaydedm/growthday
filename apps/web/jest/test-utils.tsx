@@ -12,12 +12,12 @@ import {
   RenderResult
 } from '@testing-library/react';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
-import { getQueryClient } from '@/utils/react-query-client';
+import { getQueryClient } from '@/libs/react-query/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Amplify } from 'aws-amplify';
 import outputs from '@/__generated__/amplify_outputs.json';
 import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
-import { InitializeDayjs } from '@/utils/initialize-dayjs';
+import { InitializeDayjs } from '@/libs/dayjs';
 
 Amplify.configure(outputs, { ssr: true });
 

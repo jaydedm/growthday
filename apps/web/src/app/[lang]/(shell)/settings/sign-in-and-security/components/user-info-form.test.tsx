@@ -7,7 +7,7 @@ import { render, testQueryClient } from '@/jest/test-utils';
 import { authStore } from '@/stores/auth-store';
 import { useSession } from 'next-auth/react';
 import english from '~/locales/en.json';
-import '@/utils/initialize-dayjs';
+import '@/libs/dayjs';
 import { User } from '@/types';
 import userEvent from '@testing-library/user-event';
 import { safeJsonParse } from '@/utils/safe-json';

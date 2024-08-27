@@ -3,7 +3,7 @@
 import { AssetType } from '@/__generated__/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { playerStore } from '@/stores/player-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import compact from 'lodash-es/compact';
 import { useQuery } from '@tanstack/react-query';
 import { MediaPlayEvent, TrackProps } from '@vidstack/react';

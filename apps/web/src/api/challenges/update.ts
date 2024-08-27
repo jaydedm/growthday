@@ -1,7 +1,7 @@
 'use client';
 
 import { getChallengeProgressQueryKey } from '@/api/challenges/query-options';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChallengeProgress } from './types';
 

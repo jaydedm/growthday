@@ -1,6 +1,6 @@
 import { CreateEntityLikeInput } from '@/__generated__/API';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import {
   EntityLikeSelectionSetResponse,

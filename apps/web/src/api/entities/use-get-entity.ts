@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { GetEntityQueryVariables } from '@/__generated__/API';
 import { getEntityQueryKey } from './query-options';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { entitySelectionSet } from './types';
 import { EntityItem } from './types';
 

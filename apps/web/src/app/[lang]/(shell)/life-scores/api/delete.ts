@@ -1,6 +1,6 @@
 'use client';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { LifescoreType } from '../assessments/constants/labels';
 import { lifescoresStore } from '@/stores/lifescore-store';

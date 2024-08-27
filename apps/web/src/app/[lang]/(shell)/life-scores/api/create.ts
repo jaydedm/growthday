@@ -6,7 +6,7 @@ import {
   DailyScoreName,
   MonthlyScoreName
 } from '../assessments/constants/score-names';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useRouter } from 'next/navigation';
 import { lifescoreHistoryQueryKeyPrefix } from './read';
 import { useLingui } from '@lingui/react';
@@ -22,7 +22,7 @@ import {
 } from '@/__generated__/API';
 
 const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
-  mostRecentTransactionBySource,
+  mostRecentTransactionBySource
 }) => {
   if (!mostRecentTransactionBySource) return false;
 
@@ -52,7 +52,7 @@ export const useCreateDailyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.DailyLifescore.create({
@@ -110,7 +110,7 @@ export const useCreateMonthlyLifescoreMutation = () => {
       const averageScorePercentage = Math.ceil(
         (Object.values(scores).reduce((acc, score) => acc + score, 0) /
           MAX_SCORE) *
-        100
+          100
       );
 
       await graphqlClient.models.MonthlyLifescore.create({

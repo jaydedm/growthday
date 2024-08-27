@@ -8,7 +8,7 @@ import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
-import { configureAmplifyClient } from '@/utils/amplify-utils-client';
+import { configureAmplifyClient } from '@/libs/amplify/client';
 import CssBaseline from '@mui/material/CssBaseline';
 import InitColorSchemeScript from '@mui/system/InitColorSchemeScript';
 import { Session } from 'next-auth';
@@ -18,22 +18,20 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { createLocalizedTheme } from '@/utils/theme';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { getQueryClient } from '@/utils/react-query-client';
+import { getQueryClient } from '@/libs/react-query/client';
 import { WebVitals } from '@/components/web-vitals';
-import '@/utils/initialize-dayjs';
+import '@/libs/dayjs';
 import { DayjsUpdater } from '@/components/dayjs-updater';
-import { InitializeDayjs } from '@/utils/initialize-dayjs';
+import { InitializeDayjs } from '@/libs/dayjs';
 
 const FeedbackProvider = dynamic(() =>
   import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider)
 );
 const InitializeDataDog = dynamic(() =>
-  import('@/utils/initialize-datadog').then((mod) => mod.InitializeDataDog)
+  import('@/libs/datadog').then((mod) => mod.InitializeDataDog)
 );
 const InitializeRudderstack = dynamic(() =>
-  import('@/utils/initialize-rudderstack').then(
-    (mod) => mod.InitializeRudderstack
-  )
+  import('@/libs/rudderstack').then((mod) => mod.InitializeRudderstack)
 );
 
 configureAmplifyClient();

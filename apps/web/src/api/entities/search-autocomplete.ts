@@ -8,7 +8,7 @@ import {
   searchAutocompleteQueryKey
 } from './query-options';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 export function useSearchAutocomplete(

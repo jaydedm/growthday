@@ -9,7 +9,7 @@ import {
   useCreateGrowthCoinTransactionMutation
 } from '@/api/growth-coin-transactions/create';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { useLingui } from '@lingui/react';
 import {
   QueryClient,

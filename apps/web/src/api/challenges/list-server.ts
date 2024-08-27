@@ -6,8 +6,8 @@ import {
   ListChallengeItem,
   listChallengeSelectionSet
 } from './types';
-import { getServerGraphqlClient } from '@/utils/amplify-utils-server';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import compact from 'lodash-es/compact';
 import {
   listChallengesQueryKey,

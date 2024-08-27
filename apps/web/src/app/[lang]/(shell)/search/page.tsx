@@ -1,6 +1,6 @@
 import { SearchEntitiesFilterInput } from '@/api/entities/query-options';
 import { searchEntities } from '@/api/entities/search-server';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PageProps } from '@/types';
 import { SearchListLayout } from './components/search-list-layout';

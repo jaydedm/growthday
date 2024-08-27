@@ -1,3 +1,5 @@
+'use client';
+
 const {
   FIRSTPROMOTER_PUBLIC_KEY = '4lrh8cqc',
   FIRSTPROMOTER_PUBLIC_DOMAIN = '.growthday.com'

@@ -3,7 +3,7 @@ import {
   getUserProfileById
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/utils/react-query-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { ProfilePageContentWithQuery } from '@/app/[lang]/(shell)/profile/components/profile-page-content';
 import { PageLayout } from '@/components/layouts/page-layout';
 

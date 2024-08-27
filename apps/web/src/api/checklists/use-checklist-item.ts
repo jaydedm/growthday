@@ -3,12 +3,8 @@
 import { useLingui } from '@lingui/react';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
-import {
-  useQuery,
-  useQueryClient,
-  useMutation
-} from '@tanstack/react-query';
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklistItemAPI } from './checklist-item';
@@ -20,10 +16,7 @@ import {
   useUpdateChecklist,
   useDeleteChecklist
 } from './use-checklist';
-import {
-  ChecklistItem,
-  CreateChecklistItemInput
-} from './types';
+import { ChecklistItem, CreateChecklistItemInput } from './types';
 import {
   listChecklistItemsByOwnerAndDateQueryKey,
   listDailyRecurringChecklistItemsQueryKey,
@@ -67,7 +60,7 @@ export function useCreateChecklistItem() {
           message: 'Error creating Checklist Item. Please try again later!'
         })
       );
-    },
+    }
     /* The creation of a new checklist item was a success */
     // onSuccess: async (checklistItem) => {
     //   // look for an existing checklist in the cache
@@ -241,8 +234,10 @@ export function useUpdateChecklistItem() {
       return response;
     },
     onMutate: async (input) => {
-      // update checklist items by selected date cache      
-      const previousSelectedDateData = queryClient.getQueriesData<ChecklistItem[]>({
+      // update checklist items by selected date cache
+      const previousSelectedDateData = queryClient.getQueriesData<
+        ChecklistItem[]
+      >({
         queryKey: listChecklistItemsByOwnerAndDateQueryKey()
       });
       previousSelectedDateData.forEach(([queryKey, previousData]) => {
@@ -273,7 +268,9 @@ export function useUpdateChecklistItem() {
           // upsert to daily recurring checklist item cache
           previousDailyData.forEach(([queryKey, previousData]) => {
             if (previousData) {
-              const checklistItemExists = previousData.some(checklistItem => checklistItem.id === input.id);
+              const checklistItemExists = previousData.some(
+                (checklistItem) => checklistItem.id === input.id
+              );
               if (checklistItemExists) {
                 queryClient.setQueryData<ChecklistItem[]>(queryKey, () => {
                   return produce(previousData ?? {}, (draft) => {
@@ -310,7 +307,9 @@ export function useUpdateChecklistItem() {
           // upsert to weekly recurring checklist item cache
           previousWeeklyData.forEach(([queryKey, previousData]) => {
             if (previousData) {
-              const checklistItemExists = previousData.some(checklistItem => checklistItem.id === input.id);
+              const checklistItemExists = previousData.some(
+                (checklistItem) => checklistItem.id === input.id
+              );
               if (checklistItemExists) {
                 queryClient.setQueryData<ChecklistItem[]>(queryKey, () => {
                   return produce(previousData ?? {}, (draft) => {
@@ -376,11 +375,13 @@ export function useUpdateChecklistItem() {
       };
     },
     onError: (error, input, context) => {
-      context?.previousSelectedDateData.forEach(([queryKey, checklistItemData]) => {
-        if (checklistItemData) {
-          queryClient.setQueryData(queryKey, checklistItemData);
+      context?.previousSelectedDateData.forEach(
+        ([queryKey, checklistItemData]) => {
+          if (checklistItemData) {
+            queryClient.setQueryData(queryKey, checklistItemData);
+          }
         }
-      });
+      );
       context?.previousDailyData.forEach(([queryKey, checklistItemData]) => {
         if (checklistItemData) {
           queryClient.setQueryData(queryKey, checklistItemData);
@@ -442,7 +443,7 @@ export function useDeleteChecklistItem() {
           message: 'Error deleting Checklist Item. Please try again later!'
         })
       );
-    },
+    }
     /* The deletion of an existing checklist item was a success */
     // onSuccess: async (checklistItem) => {
     //   // look for an existing checklist in the cache

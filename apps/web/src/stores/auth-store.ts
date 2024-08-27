@@ -2,7 +2,7 @@
  * @file Defines the authentication store and related functionality for the application.
  */
 
-import { trackSignup } from '@/libs/firstpromoter/initialize';
+import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';

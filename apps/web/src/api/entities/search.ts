@@ -8,7 +8,7 @@ import {
   searchEntitiesQueryKey
 } from './query-options';
 
-import { useGraphqlClient } from '@/utils/amplify-utils-client';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import {
   InfiniteData,
   useInfiniteQuery,
