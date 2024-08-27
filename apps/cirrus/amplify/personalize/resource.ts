@@ -4,8 +4,9 @@ import * as cdk from 'aws-cdk-lib';
 import * as constructs from 'constructs';
 import { CfnDatasetGroup, CfnDataset } from 'aws-cdk-lib/aws-personalize';
 import { getLowercaseResourceName, getResourceName } from '../utils/resource';
-import { EventTracker } from './types';
+import { EventTracker, Filter } from './types';
 import { createEventTracker } from './event-tracker';
+import { createFilter } from './filter';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -22,6 +23,7 @@ export class PersonalizeApi extends constructs.Construct {
   readonly datasetUserLifescores: CfnDataset | null;
 
   readonly eventTracker: EventTracker;
+  readonly filter: Filter;
 
   constructor(
     scope: constructs.Construct,
@@ -48,18 +50,20 @@ export class PersonalizeApi extends constructs.Construct {
       getResourceName('EntityEventTracker'),
       this.datasetGroup
     );
+
+    // Create a recommender filter for unpublished entities
+    this.filter = createFilter(this.stack, this.datasetGroup, [
+      this.datasetItems,
+      this.datasetItemInteractions
+    ]);
   }
 
   // Initialize dataset group
   createDatasetGroup() {
-    return new personalize.CfnDatasetGroup(
-      this.stack,
-      'PersonalizeDatasetGroup',
-      {
-        name: getResourceName('EntityDatasetGroup'),
-        domain: 'VIDEO_ON_DEMAND'
-      }
-    );
+    return new personalize.CfnDatasetGroup(this.stack, 'EntityDatasetGroup', {
+      name: getResourceName('EntityDatasetGroup'),
+      domain: 'VIDEO_ON_DEMAND'
+    });
   }
 
   // Define an IAM role for Personalize to access the dataset
@@ -76,26 +80,30 @@ export class PersonalizeApi extends constructs.Construct {
 
   createEntityInteractionsDataSet(): CfnDataset {
     // Create the Interactions Schema
-    const schema = new personalize.CfnSchema(this.stack, 'PersonalizeSchema', {
-      name: getResourceName('EntityInteractionsSchema'),
-      domain: 'VIDEO_ON_DEMAND',
-      schema: JSON.stringify({
-        type: 'record',
-        name: 'Interactions',
-        namespace: 'com.amazonaws.personalize.schema',
-        fields: [
-          { name: 'USER_ID', type: 'string' },
-          { name: 'ITEM_ID', type: 'string' },
-          { name: 'CHANNEL', type: 'string', categorical: true },
-          { name: 'ENTITY_TYPE', type: 'string', categorical: true },
-          { name: 'PLAN_LEVEL', type: 'string', categorical: true },
-          { name: 'EVENT_SOURCE', type: 'string', categorical: true },
-          { name: 'EVENT_TYPE', type: 'string' },
-          { name: 'TIMESTAMP', type: 'long' }
-        ],
-        version: '1.0'
-      })
-    });
+    const schema = new personalize.CfnSchema(
+      this.stack,
+      'EntityInteractionsSchema',
+      {
+        name: getResourceName('EntityInteractionsSchema'),
+        domain: 'VIDEO_ON_DEMAND',
+        schema: JSON.stringify({
+          type: 'record',
+          name: 'Interactions',
+          namespace: 'com.amazonaws.personalize.schema',
+          fields: [
+            { name: 'USER_ID', type: 'string' },
+            { name: 'ITEM_ID', type: 'string' },
+            { name: 'CHANNEL', type: 'string', categorical: true },
+            { name: 'ENTITY_TYPE', type: 'string', categorical: true },
+            { name: 'PLAN_LEVEL', type: 'string', categorical: true },
+            { name: 'EVENT_SOURCE', type: 'string', categorical: true },
+            { name: 'EVENT_TYPE', type: 'string' },
+            { name: 'TIMESTAMP', type: 'long' }
+          ],
+          version: '1.0'
+        })
+      }
+    );
 
     // Create the Interactions Dataset
     const dataset = new personalize.CfnDataset(
@@ -125,8 +133,8 @@ export class PersonalizeApi extends constructs.Construct {
 
   createEntityItemsDataSet(): CfnDataset {
     // Create the Items Schema
-    const schema = new personalize.CfnSchema(this.stack, 'ItemsSchema', {
-      name: getResourceName('EntitySchema'),
+    const schema = new personalize.CfnSchema(this.stack, 'EntityItemsSchema', {
+      name: getResourceName('EntityItemsSchema'),
       domain: 'VIDEO_ON_DEMAND',
       schema: JSON.stringify({
         type: 'record',
@@ -134,8 +142,10 @@ export class PersonalizeApi extends constructs.Construct {
         namespace: 'com.amazonaws.personalize.schema',
         fields: [
           { name: 'ITEM_ID', type: 'string' },
+          // GENRES represent entity type, name GENRES is mandatory, cannot be changed
           { name: 'GENRES', type: ['string'], categorical: true },
-          { name: 'TITLE', type: 'string' },
+          { name: 'TITLE', type: ['string', 'null'] },
+          { name: 'PUBLISHED', type: 'string', categorical: true },
           { name: 'CREATION_TIMESTAMP', type: 'long' }
         ],
         version: '1.0'
@@ -143,19 +153,23 @@ export class PersonalizeApi extends constructs.Construct {
     });
 
     // Create the Interactions Dataset
-    const dataset = new personalize.CfnDataset(this.stack, 'EntityDataset', {
-      datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
-      datasetImportJob: {
-        dataSource: {
-          DataLocation: `s3://${this.bucket}/entity-items/`
+    const dataset = new personalize.CfnDataset(
+      this.stack,
+      'EntityItemsDataset',
+      {
+        datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
+        datasetImportJob: {
+          dataSource: {
+            DataLocation: `s3://${this.bucket}/entity-items/`
+          },
+          jobName: getLowercaseResourceName('entity-import-job'),
+          roleArn: this.datasetRole.roleArn
         },
-        jobName: getLowercaseResourceName('entity-import-job'),
-        roleArn: this.datasetRole.roleArn
-      },
-      datasetType: 'Items',
-      name: getResourceName('EntityDataset'),
-      schemaArn: schema.attrSchemaArn
-    });
+        datasetType: 'Items',
+        name: getResourceName('EntityItemsDataset'),
+        schemaArn: schema.attrSchemaArn
+      }
+    );
 
     // Ensure the dataset is created only after the dataset group and schema
     dataset.node.addDependency(this.datasetGroup);
@@ -178,9 +192,9 @@ export class PersonalizeApi extends constructs.Construct {
     // Create the Users Schema
     const schema = new personalize.CfnSchema(
       this.stack,
-      'UserLifescoreSchema',
+      'UsersLifescoreSchema',
       {
-        name: getResourceName('UserLifescoreSchema'),
+        name: getResourceName('UsersLifescoreSchema'),
         domain: 'VIDEO_ON_DEMAND',
         schema: JSON.stringify({
           type: 'record',
@@ -228,7 +242,7 @@ export class PersonalizeApi extends constructs.Construct {
     // Create the User Dataset
     const dataset = new personalize.CfnDataset(
       this.stack,
-      'UserLifescoreDataset',
+      'UsersLifescoreDataset',
       {
         datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
         datasetImportJob: {
@@ -239,7 +253,7 @@ export class PersonalizeApi extends constructs.Construct {
           roleArn: this.datasetRole.roleArn
         },
         datasetType: 'Users',
-        name: getResourceName('UserLifescoreDataset'),
+        name: getResourceName('UsersLifescoreDataset'),
         schemaArn: schema.attrSchemaArn
       }
     );

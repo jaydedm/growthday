@@ -21,6 +21,11 @@ const recommenderMap = {
 const recommendersThatRequireItemId = ['BECAUSE_YOU_WATCHED_X', 'MORE_LIKE_X'];
 
 /**
+ * A filter that excludes unpublished entities.
+ */
+const publishedFilterName = 'PublishedFilter-main';
+
+/**
  * AWS Personalize doesn't support pagination. The only parameter is the number
  * of results. For now, we provide 24 recommendations on response.
  *
@@ -46,10 +51,12 @@ function getRecommendedQuery(ctx) {
     };
   }
 
+  const filterArn = `arn:aws:personalize:${ctx.env.REGION}:${ctx.env.ACCOUNT}:filter/${publishedFilterName}`;
   const recommenderArn = `arn:aws:personalize:${ctx.env.REGION}:${ctx.env.ACCOUNT}:recommender/${recommender}`;
 
   return {
     numResults,
+    filterArn,
     recommenderArn,
     userId: ctx.identity.sub
   };
