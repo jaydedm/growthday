@@ -1,3 +1,4 @@
+import { AspectRatio } from '@/components/aspect-ratio';
 import React, { useMemo } from 'react';
 import { Card, CardContent, Typography } from '@mui/material';
 import { RenderHTML } from '@/libs/editor/html';
@@ -36,11 +37,10 @@ export function ChallengeTask({
   taskProgress,
   day
 }: ChallengeTaskProps) {
-  const image = useMemo(() => {
-    const image = findEntityImages(task, EntityImageType.BANNER)[0];
-
-    return image?.url;
-  }, [task]);
+  const image = useMemo(
+    () => findEntityImages(task, EntityImageType.BANNER)[0],
+    [task]
+  );
 
   const taskNumber = taskIndex + 1;
   const isCompleted = !!taskProgress?.completeTime;
@@ -90,7 +90,11 @@ export function ChallengeTask({
               <RenderHTML>{task.description}</RenderHTML>
             </Box>
           )}
-          {image && <Image fill src={image} alt={task.title} />}
+          {image && (
+            <AspectRatio ratio={[image.width ?? 0, image.height ?? 0]}>
+              <Image src={image.url} fill alt={task.title} />
+            </AspectRatio>
+          )}
           <EntityPlayback entity={task as EntityItem} />
           {!!challengeProgress && (
             <Box mt={2}>
