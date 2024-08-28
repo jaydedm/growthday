@@ -133,15 +133,13 @@ test.describe('Checklists', () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
       await page.waitForLoadState('domcontentloaded');
-      await expect(page.getByPlaceholder('Task Item #1')).toBeVisible();
-      await expect(page.getByPlaceholder('Task Item #2')).toBeVisible();
-      await expect(page.getByPlaceholder('Task Item #3')).toBeVisible();
+      await expect(page.getByPlaceholder('Task Item').nth(2)).toBeVisible();
     });
 
     await test.step('should save new checklist item with mouse click', async () => {
-      await page.getByPlaceholder('Task Item #1').fill('Task A');
+      await page.getByPlaceholder('Task Item').nth(0).fill('Task A');
       await page.getByRole('button', { name: 'Save' }).click();
-      await expect(page.getByPlaceholder('Task Item #3')).not.toBeVisible();
+      await expect(page.getByPlaceholder('Task Item').nth(2)).not.toBeVisible();
       await wait(2000);
     });
 
@@ -152,21 +150,15 @@ test.describe('Checklists', () => {
     });
 
     await test.step('should change item recurrence to daily', async () => {
-      await page.locator('#checklist-item-recurrence-menu-button').click();
+      await page.locator('#checklist-item-menu-button').click();
       await page.locator('#checklist-item-daily-recurrence-button').click();
       await page.waitForEvent('response');
     });
 
-    await test.step('should change item recurrence to weekly', async () => {
-      await page.locator('#checklist-item-recurrence-menu-button').click();
-      await page.locator('#checklist-item-weekly-recurrence-button').click();
-      await page.waitForEvent('response');
-    });
-
     await test.step('should delete item', async () => {
-      await page.locator('#checklist-item-delete-menu-button').click();
+      await page.locator('#checklist-item-menu-button').click();
       await page.locator('#checklist-item-delete-button').click();
-      await expect(page.getByPlaceholder('Task Item #1')).toBeVisible();
+      await expect(page.getByPlaceholder('Task Item').nth(0)).toBeVisible();
     });
   });
 });

@@ -34,6 +34,11 @@
     "user-not-confirmed-error": "Usuario no confirmado. Comprueba tu correo electrónico para confirmar tu cuenta.",
     "user-not-found-error": "No se encontró el usuario. Comprueba tus credenciales e inténtalo de nuevo."
   },
+  "auth": {
+    "carousel": {
+      "item": "Imagen del carrusel de autenticación {número}"
+    }
+  },
   "challenge": {
     "activeEmptyStateSubtitle": "Estamos trabajando en una nueva ronda de desafíos. ¡Vuelve pronto!",
     "activeEmptyStateTitle": "Sin desafíos activos",
@@ -78,7 +83,9 @@
     }
   },
   "checklist-item": {
+    "checklist-options": "Opciones de la lista de verificación",
     "completed": "Elemento de la lista de verificación completado",
+    "daily": "Diariamente",
     "delete": "Borrar",
     "errors": {
       "create": "Error al crear el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
@@ -92,7 +99,9 @@
       "daily": "Repite todos los días",
       "none": "No se repite",
       "weekly": "Repite semanalmente"
-    }
+    },
+    "task-item": "Elemento de tarea",
+    "task-saved": "Tarea guardada"
   },
   "checklist-new-item": {
     "save": "Guardar"
@@ -634,6 +643,7 @@
         "productivity": "Trabajé en las cosas que más importaban hoy.",
         "sleep": "Anoche dormí bien y durante 7 a 8 horas seguidas."
       },
+      "score-activity": "Puntuación de actividades",
       "scores": {
         "clarity": "Claridad",
         "courage": "Coraje",
@@ -656,7 +666,6 @@
         "sleep": "Dormir",
         "spirit": "Espíritu"
       },
-      "score-activity": "Puntuación de actividades",
       "trendline": "Líneas de tendencia"
     },
     "card": {

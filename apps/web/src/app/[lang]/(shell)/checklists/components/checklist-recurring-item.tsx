@@ -6,6 +6,7 @@ import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -13,11 +14,10 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/DeleteOutline';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import RepeatIcon from '@mui/icons-material/Repeat';
 import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
-import {
-  useCreateChecklistItem,
-  useUpdateChecklistItem
-} from '@/api/checklists/use-checklist-item';
+import { useCreateChecklistItem } from '@/api/checklists/use-checklist-item';
 import {
   useCreateChecklist,
   useGetChecklist,
@@ -31,33 +31,39 @@ import {
 import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
 
+/**
+ * Input properties for the ChecklistRecurringItem component.
+ */
 export type ChecklistRecurringItemProps = {
   list?: Checklist;
   listItem?: ChecklistChildItem;
   item: ChecklistItem;
 };
 
+/**
+ * A recurring checklist item.
+ */
 export function ChecklistRecurringItem({
-  // list,
   listItem,
   item,
 }: ChecklistRecurringItemProps) {
   const selectedDate = calendarStore.use.selectedDate();
   const [hidden, setHidden] = useState<boolean>(false);
+  const [isFocused, setIsFocused] = useState<boolean>(false);
   const [textInputDisabled, setTextInputDisabled] = useState<boolean>(false);
   const [title, setTitle] = useState<string>(item.title);
-  const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
-    useState<null | HTMLElement>(null);
   const [deleteAnchorEl, setDeleteAnchorEl] = useState<null | HTMLElement>(
     null
   );
   const { i18n } = useLingui();
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
-  const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
   const { data: checklistData, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
 
+  /**
+   * Handle the checkbox checked/unchecked event.
+   */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     const userId = authStore.get.userId();
     const selectedDate = calendarStore.get.selectedDate();
@@ -79,13 +85,23 @@ export function ChecklistRecurringItem({
       }
       if (checklistData) {
         // update existing checklist with reference to checklist item
-        const updatedListItems = checklistData.items.map(childItem => {
-          return childItem.itemId === item.id ? {
-            itemId: item.id,
-            completed: event.target.checked,
-            deleted: false
-          } : childItem;
-        });
+        const listItemExists = checklistData.items.some(childItem => childItem.itemId === item.id);
+        const updatedListItems = listItemExists
+          ? checklistData.items.map(childItem => {
+            return childItem.itemId === item.id ? {
+              itemId: item.id,
+              completed: event.target.checked,
+              deleted: false
+            } : childItem;
+          })
+          : [
+            ...checklistData.items,
+            {
+              itemId: item.id,
+              completed: event.target.checked,
+              deleted: false
+            }
+          ]
         await updateChecklist({
           ...checklistData,
           items: updatedListItems
@@ -94,6 +110,10 @@ export function ChecklistRecurringItem({
     }
   };
 
+  /**
+   * Creates a new checklist item, and shifts focus to the created ChecklistListItem component text input,
+   * then moves the cursor to the end of the input text.
+   */
   const createAndFocusOnNewChecklistItem = async (title: string) => {
     const userId = authStore.get.userId();
     if (userId) {
@@ -119,6 +139,11 @@ export function ChecklistRecurringItem({
     }
   }
 
+  /**
+   * Handle change of input text.
+   * Expected behavior is that a new checklist item will be created, 
+   * and the current recurring instance will be soft deleted.
+   */
   const handleTitleChange =
     async (event: ChangeEvent<HTMLInputElement>) => {
       setHidden(true);
@@ -170,6 +195,9 @@ export function ChecklistRecurringItem({
       }
     };
 
+  /**
+   * Handle soft deletion of a checklist item.
+   */
   const handleDelete = async () => {
     const userId = authStore.get.userId();
     const selectedDate = calendarStore.get.selectedDate();
@@ -189,13 +217,24 @@ export function ChecklistRecurringItem({
         });
       }
       if (checklistData) {
-        const updatedListItems = checklistData.items.map(childItem => {
-          return childItem.itemId === item.id ? {
-            itemId: item.id,
-            completed: childItem.completed,
-            deleted: true
-          } : childItem;
-        });
+        const listItemExists = checklistData.items.some(childItem => childItem.itemId === item.id);
+
+        const updatedListItems = listItemExists
+          ? checklistData.items.map(childItem => {
+            return childItem.itemId === item.id ? {
+              itemId: item.id,
+              completed: childItem.completed,
+              deleted: true
+            } : childItem;
+          })
+          : [
+            ...checklistData.items,
+            {
+              itemId: item.id,
+              completed: false,
+              deleted: true
+            }
+          ];
         await updateChecklist({
           ...checklistData,
           items: updatedListItems
@@ -204,23 +243,41 @@ export function ChecklistRecurringItem({
     }
   };
 
+  /**
+   * Handle the text input focus event.
+   */
+  const handleFocus = () => {
+    setIsFocused(true);
+  };
+
+  /**
+   * Handle the text input blur event.
+   */
+  const handleBlur = () => {
+    setIsFocused(false);
+  };
+
   if (hidden) return null;
 
   return (
     <>
       <Stack>
-        <Checkbox
-          id="checklist-item-completed-checkbox"
-          data-testid="checklist-item-completed-checkbox"
-          checked={listItem?.completed ?? false}
-          onChange={handleCheck}
-          inputProps={{
-            'aria-label': i18n.t({
-              id: 'checklist-item.completed',
-              message: 'Checklist item completed'
-            })
-          }}
-        />
+
+        <Box display="flex" flexDirection="column" justifyContent="center">
+          <Checkbox
+            id="checklist-item-completed-checkbox"
+            data-testid="checklist-item-completed-checkbox"
+            checked={listItem?.completed ?? false}
+            onChange={handleCheck}
+            inputProps={{
+              'aria-label': i18n.t({
+                id: 'checklist-item.completed',
+                message: 'Checklist item completed'
+              })
+            }}
+          />
+        </Box>
+
         <TextField
           placeholder={i18n.t({
             id: 'checklist-item.placeholder',
@@ -231,51 +288,72 @@ export function ChecklistRecurringItem({
             setTitle(event.target.value);
             handleTitleChange(event);
           }}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           variant="standard"
-          sx={{ pt: '4px', display: 'flex' }}
           fullWidth
           multiline
           disabled={isLoading || textInputDisabled}
           InputProps={{
             disableUnderline: true,
-            sx: { paddingTop: '5px' },
-            endAdornment: (
-              <Box
-                display="flex"
-                flexDirection="row"
-                width={25}
-                justifyContent="space-between"
-                alignItems="center"
-              >
-                <Tooltip
-                  title={
-                    i18n.t({
-                      id: 'checklist-item.delete',
-                      message: 'Delete'
-                    })
-                  }
-                >
-                  <IconButton
-                    id="checklist-item-delete-menu-button"
-                    sx={{ height: 25, width: 25 }}
-                    onClick={(event: MouseEvent<HTMLElement>) => {
-                      analytics.track('Click', {
-                        element_id: 'checklist-item-delete-menu-button',
-                        type: 'BUTTON'
-                      });
-                      setDeleteAnchorEl(event.currentTarget);
-                    }}
-                  >
-                    <DeleteIcon />
-                  </IconButton>
-                </Tooltip>
-              </Box>
-            )
+            sx: {
+              mt: '5px',
+              ...(isFocused && {
+                px: 1.5,
+                border: '1px solid',
+                borderColor: 'rgba(255, 119, 14, 0.5)',
+                borderRadius: '4px'
+              })
+            },
           }}
         />
+
+        <Box
+          display="flex"
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          {item.frequency === ItemFrequency.DAILY && (
+            <Chip
+              size="small"
+              icon={<RepeatIcon />}
+              label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
+              sx={{
+                mr: 1,
+                borderRadius: '4px',
+                padding: '4px 8px 4px 6px'
+              }}
+            />
+          )}
+          <Tooltip
+            title={
+              i18n.t({
+                id: 'checklist-item.checklist-options',
+                message: 'Checklist Options'
+              })
+            }
+          >
+            <IconButton
+              id="checklist-item-menu-button"
+              sx={{ height: 25, width: 25 }}
+              onClick={(event: MouseEvent<HTMLElement>) => {
+                analytics.track('Click', {
+                  element_id: 'checklist-item-menu-button',
+                  type: 'BUTTON'
+                });
+                setDeleteAnchorEl(event.currentTarget);
+              }}
+            >
+              <MoreHorizIcon />
+            </IconButton>
+          </Tooltip>
+        </Box>
+
       </Stack>
+
       <Menu
-        id="checklist-item-delete-menu"
+        id="checklist-item-options-menu"
         anchorEl={deleteAnchorEl}
         open={Boolean(deleteAnchorEl)}
         onClose={() => setDeleteAnchorEl(null)}
@@ -299,7 +377,11 @@ export function ChecklistRecurringItem({
             setDeleteAnchorEl(null);
             await handleDelete();
           }}
+          sx={{
+            color: (theme) => theme.palette.error.main
+          }}
         >
+          <DeleteIcon sx={{ mr: 1 }} />
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>

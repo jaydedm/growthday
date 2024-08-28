@@ -34,6 +34,11 @@
     "user-not-confirmed-error": "Utilisateur non confirmé. Veuillez vérifier vos e-mails pour confirmer votre compte.",
     "user-not-found-error": "Utilisateur introuvable. Vérifiez vos informations d'identification et réessayez."
   },
+  "auth": {
+    "carousel": {
+      "item": "Image du carrousel d'authentification {number}"
+    }
+  },
   "challenge": {
     "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
     "activeEmptyStateTitle": "Aucun défi actif",
@@ -78,7 +83,9 @@
     }
   },
   "checklist-item": {
+    "checklist-options": "Options de liste de contrôle",
     "completed": "Élément de la check-list terminé",
+    "daily": "Tous les jours",
     "delete": "Supprimer",
     "errors": {
       "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard!",
@@ -92,7 +99,9 @@
       "daily": "Répétez tous les jours",
       "none": "Ne se répète pas",
       "weekly": "Répéter chaque semaine"
-    }
+    },
+    "task-item": "Élément de tâche",
+    "task-saved": "Tâche enregistrée"
   },
   "checklist-new-item": {
     "save": "Enregistrer"
@@ -634,6 +643,7 @@
         "productivity": "J'ai travaillé sur les choses qui comptaient le plus aujourd'hui.",
         "sleep": "J'ai bien dormi la nuit dernière et pendant 7 à 8 heures."
       },
+      "score-activity": "Activité de score",
       "scores": {
         "clarity": "Clarté",
         "courage": "Courage",
@@ -656,7 +666,6 @@
         "sleep": "Dormir",
         "spirit": "Esprit"
       },
-      "score-activity": "Activité de score",
       "trendline": "Lignes de tendance"
     },
     "card": {

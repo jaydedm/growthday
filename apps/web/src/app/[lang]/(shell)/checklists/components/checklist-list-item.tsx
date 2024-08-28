@@ -7,14 +7,16 @@ import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
-import LoopIcon from '@mui/icons-material/Loop';
 import DeleteIcon from '@mui/icons-material/DeleteOutline';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import RepeatIcon from '@mui/icons-material/Repeat';
 import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
 import {
   useUpdateChecklistItem,
@@ -26,30 +28,37 @@ import {
   ChecklistItem,
   ChecklistChildItem
 } from '@/api/checklists/types';
-import { calendarStore } from '@/stores/calendar-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 
+/**
+ * Input properties for the ChecklistListItemProps component.
+ */
 export type ChecklistListItemProps = {
   list?: Checklist;
   listItem?: ChecklistChildItem;
   item: ChecklistItem;
 };
 
+/**
+ * A checklist item.
+ */
 export function ChecklistListItem({
   item,
   list,
   listItem
 }: ChecklistListItemProps) {
   const [title, setTitle] = useState<string>(item.title);
+  const [isFocused, setIsFocused] = useState<boolean>(false);
   const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
     useState<null | HTMLElement>(null);
-  const [deleteAnchorEl, setDeleteAnchorEl] = useState<null | HTMLElement>(
-    null
-  );
   const { i18n } = useLingui();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
   const { mutateAsync: deleteChecklistItem } = useDeleteChecklistItem();
 
+  /**
+   * Handle the checkbox checked/unchecked event.
+   */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     if (list && listItem) {
       const updatedListItem: ChecklistChildItem = {
@@ -64,6 +73,9 @@ export function ChecklistListItem({
     }
   };
 
+  /**
+   * Handle change of input text.
+   */
   const handleTitleChange = useDebounceCallback(
     async (event: ChangeEvent<HTMLInputElement>) => {
       if (item) {
@@ -73,6 +85,9 @@ export function ChecklistListItem({
     1000
   );
 
+  /**
+   * Handle change of checklist item recurrence between daily recurrence and no recurrence.
+   */
   const handleChangeRecurrence = async (frequency: ItemFrequency) => {
     setRecurrenceAnchorEl(null);
     if (item) {
@@ -80,27 +95,23 @@ export function ChecklistListItem({
         await updateChecklistItem({
           ...item,
           frequency: frequency,
-          weekday: DayOfWeek.NONE
+          weekday: DayOfWeek.NONE,
+          endDate: frequency === ItemFrequency.NONE ? dayjs().format('YYYY-MM-DD') : undefined
         });
-      }
-      if (frequency === ItemFrequency.WEEKLY) {
-        await updateChecklistItem({
-          ...item,
-          frequency: frequency,
-          weekday: [
-            DayOfWeek.SUNDAY,
-            DayOfWeek.MONDAY,
-            DayOfWeek.TUESDAY,
-            DayOfWeek.WEDNESDAY,
-            DayOfWeek.THURSDAY,
-            DayOfWeek.FRIDAY,
-            DayOfWeek.SATURDAY
-          ][calendarStore.get.selectedDate().day()]
-        });
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'checklist-item.errors.create',
+            message: 'Error creating Checklist Item. Please try again later!'
+          })
+        );
       }
     }
   };
 
+  /**
+   * Handle soft deletion of a checklist item.
+   */
   const handleDelete = async () => {
     if (list && listItem) {
       const updatedListItems = list.items.map(childItem => {
@@ -123,25 +134,39 @@ export function ChecklistListItem({
     }
   };
 
-  const hasRecurrence = [ItemFrequency.WEEKLY, ItemFrequency.DAILY].includes(
-    (item.frequency || '') as ItemFrequency
-  );
+  /**
+   * Handle the text input focus event.
+   */
+  const handleFocus = () => {
+    setIsFocused(true);
+  };
+
+  /**
+   * Handle the text input blur event.
+   */
+  const handleBlur = () => {
+    setIsFocused(false);
+  };
 
   return (
     <>
       <Stack>
-        <Checkbox
-          id="checklist-item-completed-checkbox"
-          data-testid="checklist-item-completed-checkbox"
-          checked={listItem?.completed ?? false}
-          onChange={handleCheck}
-          inputProps={{
-            'aria-label': i18n.t({
-              id: 'checklist-item.completed',
-              message: 'Checklist item completed'
-            })
-          }}
-        />
+
+        <Box display="flex" flexDirection="column" justifyContent="center">
+          <Checkbox
+            id="checklist-item-completed-checkbox"
+            data-testid="checklist-item-completed-checkbox"
+            checked={listItem?.completed ?? false}
+            onChange={handleCheck}
+            inputProps={{
+              'aria-label': i18n.t({
+                id: 'checklist-item.completed',
+                message: 'Checklist item completed'
+              })
+            }}
+          />
+        </Box>
+
         <TextField
           id={`checklist-item-${item.id}`}
           placeholder={i18n.t({
@@ -153,77 +178,70 @@ export function ChecklistListItem({
             setTitle(event.target.value);
             handleTitleChange(event);
           }}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           variant="standard"
-          sx={{ pt: '4px', display: 'flex' }}
           fullWidth
           multiline
           InputProps={{
             disableUnderline: true,
-            sx: { paddingTop: '5px' },
-            endAdornment: (
-              <Box
-                display="flex"
-                flexDirection="row"
-                width={60}
-                justifyContent="space-between"
-                alignItems="center"
-              >
-                <Tooltip
-                  title={
-                    i18n.t({
-                      id: 'checklist-item.recurrence-label',
-                      message: 'Recurrence'
-                    })
-                  }
-                >
-                  <IconButton
-                    id="checklist-item-recurrence-menu-button"
-                    sx={{ height: 25, width: 25 }}
-                    onClick={(event: MouseEvent<HTMLElement>) => {
-                      analytics.track('Click', {
-                        element_id: 'checklist-item-recurrence-menu-button',
-                        type: 'BUTTON'
-                      });
-                      setRecurrenceAnchorEl(event.currentTarget);
-                    }}
-                  >
-                    <LoopIcon
-                      sx={{
-                        color: (theme) =>
-                          hasRecurrence ? theme.palette.secondary.main : 'inherit'
-                      }}
-                    />
-                  </IconButton>
-                </Tooltip>
-                <Tooltip
-                  title={
-                    i18n.t({
-                      id: 'checklist-item.delete',
-                      message: 'Delete'
-                    })
-                  }
-                >
-                  <IconButton
-                    id="checklist-item-delete-menu-button"
-                    sx={{ height: 25, width: 25 }}
-                    onClick={(event: MouseEvent<HTMLElement>) => {
-                      analytics.track('Click', {
-                        element_id: 'checklist-item-delete-menu-button',
-                        type: 'BUTTON'
-                      });
-                      setDeleteAnchorEl(event.currentTarget);
-                    }}
-                  >
-                    <DeleteIcon />
-                  </IconButton>
-                </Tooltip>
-              </Box>
-            )
+            sx: {
+              mt: '5px',
+              ...(isFocused && {
+                px: 1.5,
+                border: '1px solid',
+                borderColor: 'rgba(255, 119, 14, 0.5)',
+                borderRadius: '4px'
+              })
+            },
           }}
         />
+
+        <Box
+          display="flex"
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          {item.frequency === ItemFrequency.DAILY && (
+            <Chip
+              size="small"
+              icon={<RepeatIcon />}
+              label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
+              sx={{
+                mr: 1,
+                borderRadius: '4px',
+                padding: '4px 8px 4px 6px'
+              }}
+            />
+          )}
+          <Tooltip
+            title={
+              i18n.t({
+                id: 'checklist-item.checklist-options',
+                message: 'Checklist Options'
+              })
+            }
+          >
+            <IconButton
+              id="checklist-item-menu-button"
+              sx={{ height: 25, width: 25 }}
+              onClick={(event: MouseEvent<HTMLElement>) => {
+                analytics.track('Click', {
+                  element_id: 'checklist-item-menu-button',
+                  type: 'BUTTON'
+                });
+                setRecurrenceAnchorEl(event.currentTarget);
+              }}
+            >
+              <MoreHorizIcon />
+            </IconButton>
+          </Tooltip>
+        </Box>
       </Stack>
+      
       <Menu
-        id="checklist-item-recurrence-menu"
+        id="checklist-item-options-menu"
         anchorEl={recurrenceAnchorEl}
         open={Boolean(recurrenceAnchorEl)}
         onClose={() => setRecurrenceAnchorEl(null)}
@@ -238,60 +256,21 @@ export function ChecklistListItem({
         elevation={2}
       >
         <MenuItem
-          id="checklist-item-no-recurrence-button"
-          onClick={async () => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-no-recurrence-button',
-              type: 'BUTTON'
-            });
-            await handleChangeRecurrence(ItemFrequency.NONE);
-          }}
-          selected={item?.frequency === ItemFrequency.NONE}
-        >
-          <Trans id="checklist-item.recurrence.none">Does not repeat</Trans>
-        </MenuItem>
-        <MenuItem
           id="checklist-item-daily-recurrence-button"
           onClick={async () => {
             analytics.track('Click', {
               element_id: 'checklist-item-daily-recurrence-button',
               type: 'BUTTON'
             });
-            await handleChangeRecurrence(ItemFrequency.DAILY);
+            await handleChangeRecurrence(
+              item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY
+            );
           }}
           selected={item?.frequency === ItemFrequency.DAILY}
         >
+          <RepeatIcon sx={{ mr: 1 }} />
           <Trans id="checklist-item.recurrence.daily">Repeat Daily</Trans>
         </MenuItem>
-        <MenuItem
-          id="checklist-item-weekly-recurrence-button"
-          onClick={async () => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-weekly-recurrence-button',
-              type: 'BUTTON'
-            });
-            await handleChangeRecurrence(ItemFrequency.WEEKLY);
-          }}
-          selected={item?.frequency === ItemFrequency.WEEKLY}
-        >
-          <Trans id="checklist-item.recurrence.weekly">Repeat Weekly</Trans>
-        </MenuItem>
-      </Menu>
-      <Menu
-        id="checklist-item-delete-menu"
-        anchorEl={deleteAnchorEl}
-        open={Boolean(deleteAnchorEl)}
-        onClose={() => setDeleteAnchorEl(null)}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'left'
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left'
-        }}
-        elevation={2}
-      >
         <MenuItem
           id="checklist-item-delete-button"
           onClick={async () => {
@@ -299,10 +278,13 @@ export function ChecklistListItem({
               element_id: 'checklist-item-delete-button',
               type: 'BUTTON'
             });
-            setDeleteAnchorEl(null);
             await handleDelete();
           }}
+          sx={{
+            color: (theme) => theme.palette.error.main
+          }}
         >
+          <DeleteIcon sx={{ mr: 1 }} />
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>

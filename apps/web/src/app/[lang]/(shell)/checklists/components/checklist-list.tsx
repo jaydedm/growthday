@@ -12,8 +12,7 @@ import {
 } from '@/api/checklists/use-checklist';
 import {
   useListAllChecklistItemsForSelectedDate,
-  useListAllDailyRecurringChecklistItems,
-  useListAllWeeklyRecurringChecklistItems
+  useListAllDailyRecurringChecklistItems
 } from '@/api/checklists/use-checklist-item';
 import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
@@ -40,16 +39,10 @@ export function ChecklistList() {
     isLoading: dailyChecklistItemsLoading
   } = useListAllDailyRecurringChecklistItems();
 
-  const {
-    data: weeklyChecklistItemsData,
-    isLoading: weeklyChecklistItemsLoading
-  } = useListAllWeeklyRecurringChecklistItems();
-
   const isLoading =
     checklistLoading
     || checklistItemsLoading
-    || dailyChecklistItemsLoading
-    || weeklyChecklistItemsLoading;
+    || dailyChecklistItemsLoading;
 
   const checklistItems = (checklistItemsData || []).map((checklistItem) => {
     const listItem = (checklistData?.items || []).find(
@@ -86,25 +79,6 @@ export function ChecklistList() {
       ) : null;
     });
 
-  const weeklyChecklistItems = (weeklyChecklistItemsData || [])
-    .map((checklistItem) => {
-      const listItem = (checklistData?.items || []).find(
-        (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
-      );
-      const isSameOrBeforeCreatedWeek = selectedDate.isSameOrBefore(dayjs(checklistItem.date), 'week');
-      const isSoftDeleted = listItem && listItem.deleted === true;
-      const isAfterEndDate = !listItem && checklistItem.endDate ?
-        dayjs(checklistItem.date).isBefore(dayjs(checklistItem.endDate)) : false;
-      return !isSameOrBeforeCreatedWeek && !isSoftDeleted && !isAfterEndDate ? (
-        <ChecklistRecurringItem
-          key={checklistItem.id}
-          list={checklistData}
-          listItem={listItem}
-          item={checklistItem}
-        />
-      ) : null;
-    });
-
   const newItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
     <ChecklistNewItem key={`checklist-new-item-${i}`} order={i + 1} />
   ));
@@ -127,8 +101,7 @@ export function ChecklistList() {
     if (!isLoading) {
       let newItemsNeeded = minNumberOfNewItems
         - checklistItems.filter(item => item !== null).length
-        - dailyChecklistItems.filter(item => item !== null).length
-        - weeklyChecklistItems.filter(item => item !== null).length;
+        - dailyChecklistItems.filter(item => item !== null).length;
       const newItemsToShow = newItemsNeeded < 0 ? 0 : newItemsNeeded;
       setNewChecklistItemCount(newItemsToShow);
     }
@@ -149,7 +122,6 @@ export function ChecklistList() {
       {!isLoading && (
         <Box>
           {dailyChecklistItems}
-          {weeklyChecklistItems}
           {checklistItems}
           {newItems}
           <Button

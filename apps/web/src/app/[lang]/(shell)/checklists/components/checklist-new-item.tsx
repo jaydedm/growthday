@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, ChangeEvent, KeyboardEvent } from 'react';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { v4 } from 'uuid';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Stack from '@mui/material/Stack';
@@ -16,24 +18,51 @@ import {
   useGetChecklist
 } from '@/api/checklists/use-checklist';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
+import { snackbarStore } from '@/stores/snackbar-store';
 
+/**
+ * Extending the text field input properties to accept an additional maxlength property.
+ */
 type InputPropsType = TextFieldProps['InputProps'] & {
-  endAdornment?: React.ReactNode;
   maxLength?: number;
 };
 
+/**
+ * Input properties for the ChecklistNewItem component.
+ */
 type ChecklistNewItemProps = {
   order: number;
 };
 
+/**
+ * A placeholder new checklist item.
+ */
 export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   const selectedDate = calendarStore.use.selectedDate();
   const [title, setTitle] = useState<string>('');
   const [checked, setChecked] = useState<boolean>(false);
+  const [isFocused, setIsFocused] = useState<boolean>(false);
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
   const { data: checklist, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
+  const { i18n } = useLingui();
+
+  /**
+   * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
+   */
+  const inputProps: InputPropsType = {
+    disableUnderline: true,
+    maxLength: 300,
+    sx: {
+      mt: '5px',
+      ...(isFocused && {
+        px: 1.5,
+        border: '1px solid',
+        borderColor: 'rgba(255, 119, 14, 0.5)'
+      })
+    },
+  } as const;
 
   const handleCreate = async () => {
     try {
@@ -65,12 +94,12 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
                 deleted: false
               }
             ];
-            const updatedChecklist = await updateChecklist({
+            await updateChecklist({
               ...checklist,
               items: updatedItems
             });
           } else {
-            const newChecklist = await createChecklist({
+            await createChecklist({
               owner: userId,
               date: selectedDate.format('YYYY-MM-DD'),
               items: [
@@ -82,6 +111,13 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
               ]
             });
           }
+          snackbarStore.set.create(
+            'success',
+            i18n.t({
+              id: 'checklist-item.task-saved',
+              message: 'Task saved'
+            })
+          );
         }
       }
     } catch (e) {
@@ -89,27 +125,9 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
     }
   };
 
-  const inputProps: InputPropsType = {
-    disableUnderline: true,
-    maxLength: 300,
-    sx: { paddingTop: title.length > 0 ? '5px' : '9px' },
-  } as const;
-
-  // Add a save button as the end adornment if the title length is greater than 0
-  if (title.length > 0) {
-    inputProps.endAdornment = (
-      <Button
-        id="checklist-new-item-save-button"
-        variant="contained"
-        size="small"
-        onClick={handleCreate}
-        disabled={isLoading}
-      >
-        <Trans id="checklist-new-item.save">Save</Trans>
-      </Button>
-    );
-  }
-
+  /**
+   * Handle the text input keydown event.
+   */
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' && title.trim()) {
       event.preventDefault();
@@ -118,9 +136,10 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   };
 
   /**
-  * Limit characters to 300.
-  * onPaste event is been overwritten by onChange event
-  */
+   * Handle text input value change event.
+   * Limit characters to 300.
+   * onPaste event is been overwritten by onChange event
+   */
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     // clearing white spaces prevents the use of space, handle change is use on every keystroke
     let newTitle = event.target.value;
@@ -131,34 +150,69 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
     setTitle(newTitle);
   };
 
+  /**
+   * Handle the text input focus event.
+   */
+  const handleFocus = () => {
+    setIsFocused(true);
+  };
+
+  /**
+   * Handle the text input blur event.
+   */
+  const handleBlur = () => {
+    setIsFocused(false);
+  };
+
   return (
     <Stack>
-      <Checkbox
-        id="checklist-new-item-completed-checkbox"
-        checked={checked}
-        onChange={(event: ChangeEvent<HTMLInputElement>) => {
-          analytics.track('Click', {
-            element_id: 'checklist-new-item-completed-checkbox',
-            type: 'CHECKBOX',
-            checked: event.target.checked
-          });
-          setChecked(event.target.checked);
-        }}
-        disabled
-      />
+      
+      <Box display="flex" flexDirection="column" justifyContent="center">
+        <Checkbox
+          id="checklist-new-item-completed-checkbox"
+          checked={checked}
+          onChange={(event: ChangeEvent<HTMLInputElement>) => {
+            analytics.track('Click', {
+              element_id: 'checklist-new-item-completed-checkbox',
+              type: 'CHECKBOX',
+              checked: event.target.checked
+            });
+            setChecked(event.target.checked);
+          }}
+          disabled
+        />
+      </Box>
+
       <TextField
         id={`new-checklist-item-input-${order}`}
-        placeholder={`Task Item #${order}`}
+        placeholder={i18n.t({ id: 'checklist-item.task-item', message: 'Task Item' })}
         value={title}
         autoComplete="off"
         fullWidth
         onKeyDown={handleKeyDown}
         onChange={handleChange}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
         variant="standard"
-        sx={{ pt: '1px', display: 'flex' }}
         InputProps={inputProps}
         disabled={!authStore.useTracked.isSignedIn()}
       />
+
+      {/* If the text input has any characters added, show the save button */}
+      {title.length > 0 && (
+        <Box display="flex" flexDirection="column" justifyContent="center">
+          <Button
+            id="checklist-new-item-save-button"
+            variant="contained"
+            size="small"
+            onClick={handleCreate}
+            disabled={isLoading}
+          >
+            <Trans id="checklist-new-item.save">Save</Trans>
+          </Button>
+        </Box>
+      )}
+
     </Stack>
   );
 }
