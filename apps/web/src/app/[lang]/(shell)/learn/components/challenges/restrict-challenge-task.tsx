@@ -19,13 +19,18 @@ import { ChallengeUnlocksIn } from '@/app/[lang]/(shell)/learn/components/challe
 export type RestrictChallengeTaskProps = {
   onJoin(): void | Promise<void>;
   challenge: ParentEntityItem;
-} & Pick<ChallengeTaskProps, 'dayIndex' | 'taskIndex' | 'challengeProgress'>;
+} & Pick<
+  ChallengeTaskProps,
+  'dayIndex' | 'taskIndex' | 'challengeProgress' | 'dayProgress'
+>;
+
 export function RestrictChallengeTask({
   onJoin,
   challenge,
-  taskIndex,
-  dayIndex,
   challengeProgress,
+  dayProgress,
+  dayIndex,
+  taskIndex,
   children
 }: PropsWithChildren<RestrictChallengeTaskProps>) {
   const [loading, setLoading] = useState(false);
@@ -33,6 +38,7 @@ export function RestrictChallengeTask({
     challenge,
     challengeProgress,
     dayIndex,
+    dayProgress,
     taskIndex
   );
 

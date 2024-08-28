@@ -24,17 +24,18 @@ export type ChallengeTaskProps = {
   taskProgress: ChallengeTaskProgress | null | undefined;
 } & Pick<
   ChallengeDayProps,
-  'handleJoin' | 'challenge' | 'challengeProgress' | 'day'
+  'handleJoin' | 'challenge' | 'challengeProgress' | 'day' | 'dayProgress'
 >;
 
 export function ChallengeTask({
-  task,
-  taskIndex,
-  dayIndex,
-  handleJoin,
   challenge,
   challengeProgress,
+  task,
+  taskIndex,
   taskProgress,
+  handleJoin,
+  dayIndex,
+  dayProgress,
   day
 }: ChallengeTaskProps) {
   const image = useMemo(
@@ -52,10 +53,11 @@ export function ChallengeTask({
     <Card sx={{ mb: 3, position: 'relative' }}>
       <RestrictChallengeTask
         challenge={challenge}
-        onJoin={handleJoin}
-        dayIndex={dayIndex}
-        taskIndex={taskIndex}
         challengeProgress={challengeProgress}
+        dayIndex={dayIndex}
+        dayProgress={dayProgress}
+        taskIndex={taskIndex}
+        onJoin={handleJoin}
       >
         <CardContent>
           <Typography

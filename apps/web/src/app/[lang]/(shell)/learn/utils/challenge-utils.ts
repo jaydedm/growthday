@@ -1,9 +1,10 @@
 import { EntityImageType } from '@/__generated__/API';
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
-import { ParentEntityItem } from '@/api/entities/types';
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { findEntityImages } from '@/utils/find-entity';
 import { getEntityPath } from '@/utils/get-entity-path';
 import dayjs from 'dayjs';
+import { sortBy } from 'lodash-es';
 import compact from 'lodash-es/compact';
 import sumBy from 'lodash-es/sumBy';
 
@@ -12,7 +13,9 @@ import sumBy from 'lodash-es/sumBy';
  * @param challengeProgress - The progress of the challenge.
  * @returns An object indicating whether the challenge is complete and the completion time or end time.
  */
-export function isChallengeComplete(challengeProgress?: ChallengeProgress | null | undefined) {
+export function isChallengeComplete(
+  challengeProgress?: ChallengeProgress | null | undefined
+) {
   if (!challengeProgress) {
     return { isComplete: false, completionTime: null };
   }
@@ -26,6 +29,33 @@ export function isChallengeComplete(challengeProgress?: ChallengeProgress | null
   return {
     isComplete: Boolean(completionTime),
     completionTime
+  };
+}
+
+/**
+ * Determines if the challenge is live based on the `startTime` and `validUntil`.
+ * @param challenge - The challenge entity.
+ * @returns An object indicating whether the challenge is live
+ */
+export function isChallengeLive(challenge: ParentEntityItem) {
+  const currentTime = dayjs.tz();
+  const startTime = dayjs.utc(challenge.startTime).tz();
+  const validUntil = dayjs.utc(challenge.validUntil).tz();
+  return {
+    isLive: currentTime.isAfter(startTime) && currentTime.isBefore(validUntil)
+  };
+}
+
+/**
+ * Determines if the challenge is evergreen based on `validUntil`.
+ * @param challenge - The challenge entity.
+ * @returns An object indicating whether the challenge is ended
+ */
+export function isChallengeEvergreen(challenge: ParentEntityItem) {
+  const currentTime = dayjs.tz();
+  const validUntil = dayjs.utc(challenge.validUntil).tz();
+  return {
+    isEvergreen: currentTime.isAfter(validUntil)
   };
 }
 
@@ -53,16 +83,14 @@ export function getChallengePath(
 /**
  * Calculates the time in seconds until the challenge starts.
  * @param entity - The challenge entity.
- * @returns An object with the time to start in seconds and whether the challenge is in the future.
+ * @returns An object with the start time, time to start in seconds and whether the challenge is in the future.
  */
 export function calculateChallengeStartTime(
   entity: ListChallengeItem | ParentEntityItem
 ) {
-  const secondsToStart = dayjs.tz(entity.startTime).diff(dayjs(), 'seconds');
-  return {
-    secondsToStart,
-    isInFuture: secondsToStart > 0
-  };
+  const startTime = dayjs.utc(entity.startTime).tz();
+  const secondsToStart = startTime.diff(dayjs(), 'seconds');
+  return { startTime, secondsToStart, isInFuture: secondsToStart > 0 };
 }
 
 /**
@@ -133,4 +161,26 @@ export function challengeUtils(
     ...getChallengePath(entity, challengeProgress),
     ...isChallengeComplete(challengeProgress)
   };
+}
+
+/**
+ * Sorts the challenge days based on their order.
+ *
+ * @param challenge - The parent challenge entity containing child days.
+ * @returns - An array of sorted challenge days.
+ */
+export function getSortedChallengeDays(challenge: ParentEntityItem) {
+  return sortBy(challenge.children.entities, (challenge) => challenge.order);
+}
+
+/**
+ * Sorts the challenge tasks for a given day based on their order.
+ *
+ * @param day - A challenge day entity containing child tasks.
+ * @returns - An array of sorted challenge tasks for the given day.
+ */
+export function getSortedChallengeTasks(
+  day: ParentEntityItem['children']['entities'][number]
+) {
+  return sortBy(day.children.entities, (day) => day.order);
 }

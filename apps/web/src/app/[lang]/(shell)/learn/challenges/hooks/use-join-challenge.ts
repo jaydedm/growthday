@@ -7,6 +7,11 @@ import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { challengesStore } from '@/stores/challenges-store';
+import {
+  calculateChallengeStartTime,
+  getSortedChallengeDays,
+  isChallengeEvergreen
+} from '../../utils/challenge-utils';
 
 export type UseJoinChallengeOptions = {
   entity: ParentEntityItem;
@@ -17,7 +22,7 @@ export function useJoinChallenge({
   entity,
   progressId: progressIdProp
 }: UseJoinChallengeOptions) {
-  const challengeStartTime = dayjs.tz(entity.startTime);
+  const { startTime: challengeStartTime } = calculateChallengeStartTime(entity);
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
   const pathname = usePathname();
@@ -38,18 +43,22 @@ export function useJoinChallenge({
       router.push('/sign-in');
       return;
     }
-    let startTime = dayjs.tz();
 
-    if (challengeStartTime.isAfter(startTime)) {
-      startTime = challengeStartTime;
-    }
+    // When the challenge is evergreen, progress should start at beginning of the current day
+    // And each day is unlocked subsequently in 24h increments. For future/live challenges,
+    // progress starts when the challenge starts and then days unlock on 24h increments. If someone joins in the middle when
+    // challenge is live, past days so far are unlocked
+    const startTime = isChallengeEvergreen(entity).isEvergreen
+      ? dayjs.tz().startOf('day')
+      : challengeStartTime;
 
+    const sortedDays = getSortedChallengeDays(entity);
     const endTime = dayjs
       .tz(startTime)
-      .add(entity.children.entities.length, 'days')
+      .add(sortedDays.length, 'days')
       .subtract(1, 'milliseconds');
 
-    const children = entity.children.entities.map((day, index) => ({
+    const children = sortedDays.map((day, index) => ({
       id: uuidV4(),
       startTime: startTime.add(index, 'days').toISOString(),
       completeTime: null,

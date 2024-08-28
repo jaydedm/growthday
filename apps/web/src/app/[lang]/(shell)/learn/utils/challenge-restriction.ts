@@ -5,6 +5,7 @@ import { ChallengeProgress } from '@/api/challenges/types';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Duration } from 'dayjs/plugin/duration';
+import { ChallengeDayProgress } from '@/__generated__/API';
 
 export enum ChallengeRestrictionType {
   NOT_STARTED = 'NOT_STARTED',
@@ -25,24 +26,24 @@ type RestrictionState =
 
 export function useRestrictionState(
   challenge: ParentEntityItem,
-  progress: ChallengeProgress | null | undefined,
+  challengeProgress: ChallengeProgress | null | undefined,
   dayIndex: number,
+  dayProgress: ChallengeDayProgress | null | undefined,
   taskIndex: number
 ) {
   const calculateRestrictionState = useStableCallback(
     (
       challenge: ParentEntityItem,
-      progress: ChallengeProgress | null | undefined,
+      challengeProgress: ChallengeProgress | null | undefined,
       dayIndex: number,
+      dayProgress: ChallengeDayProgress | null | undefined,
       taskIndex: number
     ): RestrictionState => {
-      const { secondsToStart } = calculateChallengeStartTime(challenge);
-      const startTime = dayjs.tz().add(secondsToStart, 'second');
+      const { startTime, isInFuture } = calculateChallengeStartTime(challenge);
       const currentTime = dayjs.tz();
-      const validUntil = dayjs.utc(challenge.validUntil).tz();
 
       // Challenge premier
-      if (currentTime.isBefore(startTime)) {
+      if (isInFuture) {
         return {
           type: ChallengeRestrictionType.NOT_STARTED,
           timeToUnlock: dayjs.duration(
@@ -58,52 +59,40 @@ export function useRestrictionState(
       }
 
       // Not joined
-      if (!progress) {
+      if (!challengeProgress || !dayProgress) {
         return { type: ChallengeRestrictionType.NOT_JOINED };
       }
 
-      // Check if the challenge is currently live
-      if (currentTime.isAfter(startTime) && currentTime.isBefore(validUntil)) {
-        const daysSinceStart = currentTime.diff(startTime, 'day');
-
-        // Unlock days till the current challenge day
-        if (dayIndex <= daysSinceStart) {
-          return { type: ChallengeRestrictionType.NONE };
-        } else {
-          const dayUnlockTime = startTime.add(dayIndex, 'day');
-          return {
-            type: ChallengeRestrictionType.LOCKED_DAY,
-            timeToUnlock: dayjs.duration(dayUnlockTime.diff(currentTime))
-          };
-        }
-      } else {
-        // Challenge is ended (evergreen) now, can be joined anytime
-        const userJoinTime = dayjs.utc(progress.startTime).tz();
-        const daysSinceJoined = currentTime.diff(userJoinTime, 'day');
-        // Unlock days one by one, relative to when user started the challenge
-        if (dayIndex <= daysSinceJoined) {
-          return { type: ChallengeRestrictionType.NONE };
-        } else {
-          const dayUnlockTime = userJoinTime.add(dayIndex, 'day');
-          return {
-            type: ChallengeRestrictionType.LOCKED_DAY,
-            timeToUnlock: dayjs.duration(dayUnlockTime.diff(currentTime))
-          };
-        }
+      const dayStartTime = dayjs.utc(dayProgress.startTime).tz();
+      if (dayStartTime.isAfter(currentTime)) {
+        return {
+          type: ChallengeRestrictionType.LOCKED_DAY,
+          timeToUnlock: dayjs.duration(dayStartTime.diff(currentTime))
+        };
       }
+
+      return { type: ChallengeRestrictionType.NONE };
     }
   );
 
   const [restrictionState, setRestrictionState] = useState<RestrictionState>(
-    () => calculateRestrictionState(challenge, progress, dayIndex, taskIndex)
+    () =>
+      calculateRestrictionState(
+        challenge,
+        challengeProgress,
+        dayIndex,
+        dayProgress,
+        taskIndex
+      )
   );
 
   useEffect(() => {
     const updateState = () => {
       const newState = calculateRestrictionState(
         challenge,
-        progress,
+        challengeProgress,
         dayIndex,
+        dayProgress,
         taskIndex
       );
       setRestrictionState(newState);
@@ -123,7 +112,14 @@ export function useRestrictionState(
     return () => {
       timer && clearTimeout(timer);
     };
-  }, [calculateRestrictionState, challenge, dayIndex, progress, taskIndex]);
+  }, [
+    calculateRestrictionState,
+    challenge,
+    challengeProgress,
+    dayIndex,
+    dayProgress,
+    taskIndex
+  ]);
 
   return restrictionState;
 }

@@ -2,10 +2,11 @@ import React, { useMemo } from 'react';
 import { Box } from '@mui/material';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { ChallengeTask } from './challenge-task';
-import { keyBy, sortBy } from 'lodash-es';
+import { keyBy } from 'lodash-es';
 import { ChallengeDaysProps } from './challenge-days';
 import { ChallengeProgress } from '@/api/challenges/types';
 import { ChallengeDayProgress } from '@/__generated__/API';
+import { getSortedChallengeTasks } from '../../utils/challenge-utils';
 
 export type ChallengeDayProps = {
   day: ParentEntityItem['children']['entities'][number];
@@ -23,10 +24,7 @@ export function ChallengeDay({
   challengeProgress,
   dayProgress
 }: ChallengeDayProps) {
-  const sortedTasks = useMemo(
-    () => sortBy(day.children.entities, (child) => child.order),
-    [day.children.entities]
-  );
+  const sortedTasks = useMemo(() => getSortedChallengeTasks(day), [day]);
 
   const taskProgressMap = useMemo(
     () => keyBy(dayProgress?.children, 'entityId'),
@@ -38,14 +36,15 @@ export function ChallengeDay({
       {sortedTasks.map((task, taskIndex) => (
         <ChallengeTask
           key={task.slugId}
-          day={day}
-          task={task as EntityItem}
-          taskIndex={taskIndex}
-          dayIndex={dayIndex}
-          handleJoin={handleJoin}
           challenge={challenge}
           challengeProgress={challengeProgress}
+          task={task as EntityItem}
+          taskIndex={taskIndex}
           taskProgress={taskProgressMap[task.slugId]}
+          day={day}
+          dayIndex={dayIndex}
+          dayProgress={dayProgress}
+          handleJoin={handleJoin}
         />
       ))}
     </Box>

@@ -1,10 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChallengeProgress } from '@/api/challenges/types';
 import { ParentEntityItem } from '@/api/entities/types';
 import { keyBy, sortBy } from 'lodash-es';
 import { ChallengeDayTabs } from './challenge-day-tabs';
 import { ChallengeDay } from './challenge-day';
 import { ChallengeDayProgress } from '@/__generated__/API';
+import dayjs from 'dayjs';
+import {
+  getSortedChallengeDays,
+  isChallengeComplete
+} from '../../utils/challenge-utils';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 export type ChallengeDaysProps = {
   entity: ParentEntityItem;
@@ -17,29 +23,36 @@ export function ChallengeDays({
   progress,
   handleJoin
 }: ChallengeDaysProps) {
-  const days = useMemo(
-    () => sortBy(entity.children.entities, (child) => child.order),
-    [entity.children.entities]
-  );
+  const days = useMemo(() => getSortedChallengeDays(entity), [entity]);
 
   const progressMap = useMemo(
     () => keyBy(progress?.children, 'entityId'),
     [progress?.children]
   ) as Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
 
-  const lastCompletedIndex = useMemo(() => {
-    const lastCompletedDay = days.findIndex(
-      (day) => !!progressMap[day.slugId]?.completeTime
-    );
-
-    if (lastCompletedDay !== -1 && lastCompletedDay + 1 < days.length) {
-      return lastCompletedDay + 1;
+  // Calculate the day that should be shown to the striver based on progress
+  // Shows the latest unlocked day, falls back to first day. If challenge is over, first day
+  // is the active day
+  const calculateActiveDay = useStableCallback(() => {
+    if (isChallengeComplete(progress)) {
+      return 0;
     }
 
-    return 0;
-  }, [progressMap, days]);
+    const lastDay = days.findLastIndex((day) => {
+      const startTime = progressMap[day.slugId]?.startTime;
+      return !!startTime && dayjs.utc(startTime).tz().isBefore(dayjs.tz());
+    });
 
-  const [activeTab, setActiveTab] = useState(lastCompletedIndex);
+    return lastDay === -1 ? 0 : lastDay;
+  });
+
+  const [activeTab, setActiveTab] = useState(0);
+  const hasProgress = !!progress;
+  useEffect(() => {
+    if (hasProgress) {
+      setActiveTab(calculateActiveDay());
+    }
+  }, [hasProgress]);
 
   const activeDay = days.at(activeTab) ?? null;
   const activeDayProgress = activeDay
