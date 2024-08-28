@@ -39,7 +39,7 @@ export const chatSchema = {
       messages: a.hasMany('Message', 'roomId'),
       bannedUsers: a.id().array(),
       moderators: a.id().array(),
-      createdAt: a.datetime().required()
+      createdAt: a.datetime()
     })
     .secondaryIndexes((index) => [
       index('entityId')

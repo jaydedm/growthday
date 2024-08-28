@@ -82,3 +82,5 @@ export type EntityShareContentInput = NonNullable<
 export type CreateEntityRelationsInput =
   Schema['EntityRelations']['createType'];
 export type CreateTagInput = Schema['Tag']['createType'];
+
+export type CreateChatRoomInput = Schema['ChatRoom']['createType'];

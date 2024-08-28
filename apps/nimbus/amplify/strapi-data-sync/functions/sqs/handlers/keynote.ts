@@ -8,6 +8,7 @@ import { EnumKeynoteState, EnumKeynoteType, IKeynote } from '../strapi/keynote';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import { ChatRoomHandler } from './chat-room';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -29,6 +30,12 @@ export class KeynoteHandler extends SyncHandler {
         assets: {
           modelKey: 'entityId',
           handler: new AssetHandler()
+        }
+      },
+      hasOne: {
+        chatroom: {
+          modelKey: 'entityId',
+          handler: new ChatRoomHandler()
         }
       }
     });
@@ -139,12 +146,21 @@ export class KeynoteHandler extends SyncHandler {
    */
   transformRawEntry(entry: IKeynote): any {
     super.transformRawEntry(entry);
-    const assets: any[] = [];
     const slugId = this.getSlugId(entry);
 
-    this.getMediaAssets(entry, assets, slugId);
+    // Collect Assets
+    const assets: any[] = [];
+    if (entry.liveMedia) {
+      this.getMediaAssets(entry, assets, slugId);
+    }
+    // TODO: handle the Replay Assets
 
-    const transformedEntry = { ...entry, assets };
+    // Add a chatroom entry to trigger creation of a new one.
+    const chatroom = {
+      entityId: slugId
+    };
+
+    const transformedEntry = { ...entry, assets, chatroom };
     this.logger.info('Transformed entry', { transformedEntry });
     return transformedEntry;
   }

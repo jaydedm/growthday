@@ -171,7 +171,8 @@ describe('KeynoteHandler', () => {
 
     expect(transformedEntry.assets).toBeDefined();
     expect(transformedEntry.assets.length).toBeGreaterThan(0);
-  });
 
-  // Additional tests for create, update, delete, etc.
+    expect(transformedEntry.chatroom).toBeDefined();
+    expect(transformedEntry.chatroom.entityId).toBe('how-to-use-growth-day-w2');
+  });
 });
