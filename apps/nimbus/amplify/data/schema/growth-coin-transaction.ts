@@ -1,7 +1,12 @@
 import { a } from '@aws-amplify/backend';
 
 export const growthCoinTransactionSchema = {
-  GrowthCoinTransactionSource: a.enum(['LIFESCORE', 'JOURNAL', 'FEEDBACK','CHALLENGE']),
+  GrowthCoinTransactionSource: a.enum([
+    'LIFESCORE',
+    'JOURNAL',
+    'FEEDBACK',
+    'CHALLENGE'
+  ]),
   GrowthCoinTransactionSourceEvent: a.enum([
     'DAILY_LIFESCORE_ASSESSMENT_COMPLETED',
     'WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED',
@@ -26,7 +31,9 @@ export const growthCoinTransactionSchema = {
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['createdAt']),
       index('source').sortKeys(['createdAt']),
-      index('sourceEvent').sortKeys(['createdAt'])
+      index('sourceEvent').sortKeys(['createdAt']),
+      index('owner').sortKeys(['source', 'createdAt']),
+      index('owner').sortKeys(['sourceEvent', 'createdAt'])
     ])
     .authorization((allow) => [allow.owner()])
 };
