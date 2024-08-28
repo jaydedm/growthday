@@ -55,9 +55,7 @@ export default async function ChallengePage({
 
   const { title, description } = generateEntityMetadata(challenge);
 
-  const isComplete = Boolean(
-    progressId && activeProgressId && progressId !== activeProgressId
-  );
+  const isComplete = Boolean(progressId && progressId !== activeProgressId);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
