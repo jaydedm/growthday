@@ -71,6 +71,7 @@ export const auth = defineAuth({
   multifactor: {
     mode: 'OFF'
   },
+  accountRecovery: 'NONE',
   userAttributes: {
     address: {
       mutable: true,
