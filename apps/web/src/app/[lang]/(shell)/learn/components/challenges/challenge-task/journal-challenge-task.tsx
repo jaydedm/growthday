@@ -40,12 +40,14 @@ function ListJournalTaskEntries({ parentId }: ListJournalTaskEntriesProps) {
 export type JournalChallengeTaskProps = {
   parentId: string;
   onCreate?(): void | Promise<void>;
-}
+  isReadonly?: boolean;
+};
 
 export function JournalChallengeTask({
-  parentId, onCreate
+  parentId,
+  onCreate,
+  isReadonly
 }: JournalChallengeTaskProps) {
-
   return (
     <>
       <CreateJournal
@@ -54,6 +56,7 @@ export function JournalChallengeTask({
         paperContainerStyles={{ boxShadow: 'none', pb: 0, px: 0 }}
         disableAutofocus
         hideJournalPrompts
+        readOnly={isReadonly}
       />
       <ListJournalTaskEntries parentId={parentId} />
     </>

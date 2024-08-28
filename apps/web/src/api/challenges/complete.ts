@@ -66,11 +66,6 @@ const markAsUncompleted = (
       }
     }
   }
-
-  // If the challenge was completed, mark it as uncompleted
-  if (draft.completeTime) {
-    draft.completeTime = null;
-  }
 };
 
 export function useCompleteChallengeTask() {

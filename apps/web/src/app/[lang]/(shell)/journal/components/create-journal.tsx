@@ -4,7 +4,7 @@ import { Journal, JournalType } from '@/__generated__/API';
 import { JournalEditor } from './journal-editor';
 import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
 import { EditorRef } from '@/libs/editor/types';
-import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
+import { setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
 import { journalStore } from '@/stores/journal-store';
 import { StyledTab, StyledTabs } from '@/components/styled-tab';
@@ -31,6 +31,7 @@ type CreateJournalProps = {
   disableAutofocus?: boolean;
   parentId?: NonNullable<Journal['parentId']>;
   onCreate?(): void;
+  readOnly?: boolean;
 };
 
 export function CreateJournal({
@@ -38,7 +39,9 @@ export function CreateJournal({
   disableAutofocus,
   paperContainerStyles = {},
   parentId,
-  onCreate
+  onCreate,
+  // Make editor readonly and disable submit
+  readOnly
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
@@ -59,8 +62,8 @@ export function CreateJournal({
   );
 
   const disabledState = useMemo(
-    () => isEmptyResponse && !images.length,
-    [images.length, isEmptyResponse]
+    () => !!readOnly || (isEmptyResponse && !images.length),
+    [readOnly, images.length, isEmptyResponse]
   );
 
   const questions = useMemo(
@@ -220,7 +223,7 @@ export function CreateJournal({
                   editorRef={(ref) => {
                     editorRefMap.current[index] = ref;
                   }}
-                  editable={!isPending}
+                  editable={!isPending && !readOnly}
                   content={responses?.[index]}
                   onChange={(response) => handleChange(index, response)}
                   onSubmit={handleSave}

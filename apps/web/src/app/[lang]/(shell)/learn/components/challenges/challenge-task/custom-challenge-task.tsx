@@ -2,7 +2,6 @@ import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challe
 import { EntityType } from '@/__generated__/API';
 import { JournalChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/journal-challenge-task';
 import { ShareChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/share-challenge-task';
-import { ChallengeProgress } from '@/api/challenges/types';
 import { useCompleteChallengeTask } from '@/api/challenges/complete';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -11,8 +10,8 @@ import { useEffect } from 'react';
 
 export type CustomChallengeTaskProps = Pick<
   ChallengeTaskProps,
-  'task' | 'taskProgress' | 'day' | 'challenge'
-> & { challengeProgress: ChallengeProgress; isChallengeReadOnly?: boolean };
+  'task' | 'taskProgress' | 'day' | 'challenge' | 'challengeProgress'
+> & { isChallengeReadOnly?: boolean };
 
 export function isCustomChallengeTask(task: CustomChallengeTaskProps['task']) {
   return task.entityType !== EntityType.CHALLENGE_TASK_ITEM;
@@ -35,7 +34,12 @@ export function CustomChallengeTask({
   } = useCompleteChallengeTask();
 
   const onComplete = useStableCallback(() => {
-    if (isCompleting || isCompleted || isChallengeReadOnly) {
+    if (
+      isCompleting ||
+      isCompleted ||
+      isChallengeReadOnly ||
+      !challengeProgress
+    ) {
       return;
     }
     complete({
@@ -55,11 +59,17 @@ export function CustomChallengeTask({
     }
   }, [completeError, lingui]);
 
-  const parentId = `${challenge.slugId}#${day.slugId}#${task.slugId}`;
+  const parentId = `${challenge.slugId}#${day.slugId}#${task.slugId}#${challengeProgress?.id ?? ''}`;
 
   switch (task.entityType) {
     case EntityType.CHALLENGE_TASK_JOURNAL:
-      return <JournalChallengeTask parentId={parentId} onCreate={onComplete} />;
+      return (
+        <JournalChallengeTask
+          isReadonly={isChallengeReadOnly}
+          parentId={parentId}
+          onCreate={onComplete}
+        />
+      );
     case EntityType.CHALLENGE_TASK_SHARE:
       return <ShareChallengeTask onShare={onComplete} />;
     default:

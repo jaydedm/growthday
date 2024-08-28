@@ -98,7 +98,6 @@ export function ChallengeTask({
             </AspectRatio>
           )}
           <EntityPlayback entity={task as EntityItem} />
-          {!!challengeProgress && (
             <Box mt={2}>
               <CustomChallengeTask
                 day={day}
@@ -109,7 +108,6 @@ export function ChallengeTask({
                 isChallengeReadOnly={isChallengeReadOnly}
               />
             </Box>
-          )}
         </CardContent>
       </RestrictChallengeTask>
     </Card>
