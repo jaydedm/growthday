@@ -31,20 +31,17 @@ export type JournalStore = {
 };
 
 export const DefaultJournalParent = 'DEFAULT';
-const DefaultCreateItem: JournalStoreCreateItem = {
+const getDefaultCreateItem = (): JournalStoreCreateItem => ({
   type: JournalType.CUSTOM,
   images: [],
   responses: [],
   customPrompts: []
-};
+});
 /** The initial value for the journal store. */
 const initialValue: JournalStore = {
   // Create state is kept separate for different parent IDs
   create: {
-    [DefaultJournalParent]: assign(
-      {},
-      DefaultCreateItem
-    ) as JournalStoreCreateItem
+    [DefaultJournalParent]: getDefaultCreateItem()
   },
   update: {}
 };
@@ -61,13 +58,10 @@ export const journalStore = createStore('journal')<JournalStore>(initialValue, {
 })
   .extendSelectors((state, get) => ({
     getCreateByParentId(parentId = DefaultJournalParent) {
-      return (
-        get.create()[parentId] ||
-        (assign({}, DefaultCreateItem) as JournalStoreCreateItem)
-      );
+      return get.create()[parentId] || getDefaultCreateItem();
     }
   }))
-  .extendActions((set, get, api) => ({
+  .extendActions((set) => ({
     /**
      * Sets a response in the create object at the specified index.
      * @param index - The index of the response to set.
@@ -79,13 +73,9 @@ export const journalStore = createStore('journal')<JournalStore>(initialValue, {
       response: string,
       parentId = DefaultJournalParent
     ) {
-      console.log('Creating indexed entry for parent', parentId);
       set.state((draft) => {
         if (!draft.create[parentId]) {
-          draft.create[parentId] = assign(
-            {},
-            DefaultCreateItem
-          ) as JournalStoreCreateItem;
+          draft.create[parentId] = getDefaultCreateItem();
         }
         draft.create[parentId].responses[index] = response;
       });
@@ -102,10 +92,7 @@ export const journalStore = createStore('journal')<JournalStore>(initialValue, {
     ) {
       set.state((draft) => {
         if (!draft.create[parentId]) {
-          draft.create[parentId] = assign(
-            {},
-            DefaultCreateItem
-          ) as JournalStoreCreateItem;
+          draft.create[parentId] = getDefaultCreateItem();
         }
         assign(draft.create[parentId], input);
       });
