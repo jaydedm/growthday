@@ -23,6 +23,7 @@ android {
     targetSdk = 34
     versionCode = 5
     versionName = "3.0.0"
+    multiDexEnabled = true
     ndk {
       debugSymbolLevel = "FULL"
     }
@@ -50,6 +51,7 @@ android {
     }
   }
   compileOptions {
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
   }
@@ -82,7 +84,7 @@ datadog {
 dependencies {
 
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
-  val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+  val composeBom = platform("androidx.compose:compose-bom:2024.08.00")
   val navVersion = "2.7.7"
 
   // Compose deps
@@ -97,19 +99,20 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
   implementation("io.coil-kt:coil-compose:2.7.0")
   implementation("com.github.jeziellago:compose-markdown:0.5.3")
-  implementation("com.google.accompanist:accompanist-swiperefresh:0.35.1-alpha")
+  implementation("com.google.accompanist:accompanist-swiperefresh:0.35.2-beta")
   implementation("androidx.datastore:datastore-preferences:1.1.1")
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.1")
 
 
   // Amplify deps
-  implementation("com.amplifyframework:aws-api:2.21.0")
-  implementation("com.amplifyframework:aws-auth-cognito:2.21.0")
-  implementation("com.amplifyframework:aws-datastore:2.21.0")
-  implementation("com.amplifyframework:aws-storage-s3:2.21.0")
-  implementation("com.amplifyframework:core-kotlin:2.21.0")
+  implementation("com.amplifyframework:aws-api:2.21.1")
+  implementation("com.amplifyframework:aws-auth-cognito:2.21.1")
+  implementation("com.amplifyframework:aws-datastore:2.21.1")
+  implementation("com.amplifyframework:aws-storage-s3:2.21.1")
+  implementation("com.amplifyframework:core-kotlin:2.21.1")
 
   // Core deps
-  implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
+  implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
   implementation("com.google.code.gson:gson:2.11.0")
   implementation("androidx.core:core-ktx:1.13.1")
   implementation("androidx.appcompat:appcompat:1.7.0")
@@ -125,7 +128,7 @@ dependencies {
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
   implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
   implementation("com.rudderstack.android.sdk:core:1.24.0")
-  implementation("com.github.statsig-io:android-sdk:4.34.2")
+  implementation("com.github.statsig-io:android-sdk:4.35.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.12.1")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.12.1")
   implementation("com.datadoghq:dd-sdk-android-logs:2.12.1")
