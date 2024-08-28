@@ -24,6 +24,7 @@ import { recommendationSchema } from './schema/recommendation';
 import { Backend } from '../backend';
 import { getParamStoreName } from '../utils/parameter-store';
 import { chatSchema } from './schema/chat';
+import { addMessageHandler } from '../functions/mutations/add-message/resource';
 
 const schema = a
   .schema({
@@ -49,7 +50,8 @@ const schema = a
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
-    allow.resource(postSignupConfirmation)
+    allow.resource(postSignupConfirmation),
+    allow.resource(addMessageHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

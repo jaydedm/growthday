@@ -27,6 +27,7 @@ import { purchaseOfferHandler } from './functions/payment/mutations/purchase-off
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
 import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
+import { addMessageHandler } from './functions/mutations/add-message/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more

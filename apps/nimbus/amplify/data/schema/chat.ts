@@ -1,4 +1,5 @@
 import { a } from '@aws-amplify/backend';
+import { addMessageHandler } from '../../functions/mutations/add-message/resource';
 
 export const chatSchema = {
   MessageType: a.enum(['TEXT', 'REACTION', 'SYSTEM']),
@@ -18,7 +19,7 @@ export const chatSchema = {
           allow.authenticated().to(['read'])
         ]),
       authorId: a.belongsTo('UserProfile', 'owner'),
-      createdAt: a.datetime().required()
+      createdAt: a.datetime()
     })
     .secondaryIndexes((index) => [
       index('roomId')
@@ -29,7 +30,7 @@ export const chatSchema = {
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.group('content'),
-      allow.owner()
+      allow.owner().to(['delete', 'update'])
     ]),
   ChatRoom: a
     .model({
@@ -49,5 +50,16 @@ export const chatSchema = {
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.group('content')
-    ])
+    ]),
+  addMessage: a
+    .mutation()
+    .arguments({
+      roomId: a.id().required(),
+      type: a.string().required(),
+      content: a.string().required(),
+      metadata: a.string()
+    })
+    .returns(a.ref('Message'))
+    .handler(a.handler.function(addMessageHandler))
+    .authorization((allow) => [allow.authenticated()])
 };
