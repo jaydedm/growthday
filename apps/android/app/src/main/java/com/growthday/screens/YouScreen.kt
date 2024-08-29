@@ -6,6 +6,7 @@ import YouStackScreens
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,15 +18,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,24 +39,58 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.compose.rememberNavController
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.BuildConfig
-import com.growthday.LocalAuthSession
-import com.growthday.models.mediaPlayer.rememberPlayerViewModel
-import com.growthday.navigation.LocalAuthNavController
+import com.growthday.models.ImageInput
+import com.growthday.models.YouStackViewModel
+import com.growthday.models.state.YouStackState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.EnvOptions
 import com.growthday.utils.Identifiers
 import com.growthday.views.Avatar
+import com.growthday.views.ImageViewer
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
 
 @Composable
-fun YouScreen() {
+fun YouScreen(
+    viewModel: YouStackViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.fetchUserProfile()
+    }
+    when (state) {
+        is YouStackState.Data -> {
+            val data = state as YouStackState.Data
+            YouScreenContent(
+                avatar = data.avatar,
+                username = data.username
+            )
+        }
+
+        YouStackState.Initial.Error -> {
+            // todo: show error state
+        }
+
+        YouStackState.Initial.Loading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+    }
+}
+
+@Composable
+private fun YouScreenContent(avatar: String?, username: String?) {
     val appVersion = BuildConfig.VERSION_NAME
-    val name = "John Doe"
+    val name = username ?: "John Doe"
 
     Column(
         modifier = Modifier
@@ -68,7 +105,10 @@ fun YouScreen() {
                 .fillMaxWidth()
                 .padding(vertical = 12.dp)
         ) {
-            Avatar(name = name, size = 71.dp)
+            AvatarComponent(
+                name = name,
+                avatar = avatar
+            )
             Text(
                 text = name,
                 fontSize = 20.sp,
@@ -187,7 +227,7 @@ fun EnvironmentPicker() {
                 .fillMaxWidth()
                 .padding(horizontal = 4.dp)
         ) {
-            EnvOptions.values().forEach { env ->
+            EnvOptions.entries.forEach { env ->
                 val isSelected = env == selectedEnvironment
                 Button(
                     modifier = Modifier
@@ -208,5 +248,26 @@ fun EnvironmentPicker() {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AvatarComponent(avatar: String?, name: String) {
+    val size = 71
+    val imageSize = size.dp
+    if (!avatar.isNullOrEmpty()) {
+        ImageViewer(
+            imageInput = ImageInput(
+                height = size,
+                width = size,
+                url = avatar
+            ),
+            height = imageSize,
+            width = imageSize,
+            enableFullScreen = false,
+            cornerRadius = 100.dp
+        )
+    } else {
+        Avatar(name = name, size = imageSize)
     }
 }

@@ -98,4 +98,14 @@ sealed class Screen(
         "View All",
         R.string.view_all
     )
+
+    data object MyProfile : Screen(
+        "My Profile",
+        R.string.my_profile_label,
+    )
+
+    data object PublicProfile : Screen(
+        "Public Profile",
+        R.string.public_profile_label,
+    )
 }

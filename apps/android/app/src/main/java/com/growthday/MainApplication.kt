@@ -5,12 +5,13 @@ import com.growthday.services.DataDogService
 import com.growthday.services.StatsigService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.AmplifyConfig
+import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
+@HiltAndroidApp
 class MainApplication : Application() {
 
     override fun onCreate() {

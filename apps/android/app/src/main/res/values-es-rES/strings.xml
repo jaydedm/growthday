@@ -171,4 +171,20 @@
   <string name="lifescore_first_whole_life_lifescore_tip_part_2">"Como ocurre con cualquier autoevaluación, el objetivo no es una instantánea completa de todos los matices de tu vida, sino más bien una buena oportunidad para la autorreflexión general. Por lo tanto, no se preocupe por la redacción exacta de estas descripciones. En su lugar, simplemente dé su impresión general de cómo califica en cada categoría en función de los últimos 30 días de su vida. Cuando termines, tómate un tiempo para escribir en un diario tu calificación y cada área de tu vida. "</string>
   <string name="lifescore_first_whole_life_lifescore_tip_part_3">Si no te gustan tus puntajes, es solo una indicación para que te concentres un poco más en esa área este mes. Las mejoras llevan tiempo. Establezca algunas metas, adopte nuevos hábitos y sea paciente y persistente en su camino hacia el siguiente nivel de rendimiento. Eres más fuerte de lo que piensas y el futuro te depara cosas buenas.</string>
   <string name="lifescore_daily_whole_life_score_submitted">Puntuación diaria/de toda la vida enviada</string>
+  <string name="profile_screen_linkedin_placeholder">Añadir Linkedin</string>
+  <string name="profile_screen_website_placeholder">Añadir Sitio Web</string>
+  <string name="profile_screen_instagram_placeholder">Añadir Instagram</string>
+  <string name="profile_screen_bio_placeholder">Escribe una introducción pública sobre ti</string>
+  <string name="profile_screen_bio_title">Biografía</string>
+  <string name="profile_screen_posts_title">Publicaciones</string>
+  <string name="profile_screen_posts_empty_message">No se han registrado actividades aún</string>
+  <string name="profile_name_message">Esto aparece en tu perfil y en las facturas</string>
+  <string name="profile_title">Nombre completo</string>
+  <string name="edit_name_title">Editar nombre</string>
+  <string name="upload_cover_image">Subir imagen de portada</string>
+  <string name="upload_profile_image">Subir imagen de perfil</string>
+  <string name="edit_cover">Editar portada</string>
+  <string name="edit_profile_photo">Editar foto de perfil</string>
+  <string name="edit_name">Editar nombre</string>
+  <string name="remove">Eliminar</string>
 </resources>

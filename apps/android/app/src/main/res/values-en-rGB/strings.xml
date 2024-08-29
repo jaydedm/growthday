@@ -171,4 +171,21 @@
   <string name="lifescore_first_whole_life_lifescore_tip_part_2">"As with any self-assessment, the goal isn’t a complete snapshot of every nuance of your life, but rather a good opportunity for overall self-reflection. So, don’t stress about the exact wording od these descriptions. Instead, just give your overall impression of how you rate in each category based on the past 30 days of your life. After you finish, take time to journal about your rating and each area of your life. "</string>
   <string name="lifescore_first_whole_life_lifescore_tip_part_3">If you don’t like your scores, it’s just an indication to focus on that area a little more this month. Improvements take time. Set some goals, start some new habits, and be patient and persistent in your journey to the next level of performance.  You’re stronger than you think, and the future holds good things for you.</string>
   <string name="lifescore_daily_whole_life_score_submitted">Daily/Whole Life Score Submitted</string>
+  <string name="profile_screen_linkedin_placeholder">Add Linkedin</string>
+  <string name="profile_screen_website_placeholder">Add Website</string>
+  <string name="profile_screen_instagram_placeholder">Add Instagram</string>
+  <string name="profile_screen_bio_placeholder">Write a public intro about yourself</string>
+  <string name="profile_screen_bio_title">Bio</string>
+  <string name="profile_screen_posts_title">Posts</string>
+  <string name="profile_screen_posts_empty_message">No activities recorded yet</string>
+  <string name="profile_name_message">This appears on your profile and invoices</string>
+  <string name="profile_title">Full name</string>
+  <string name="edit_name_title">Edit Name</string>
+  <string name="upload_cover_image">Upload cover image</string>
+  <string name="upload_profile_image">Upload profile image</string>
+  <string name="edit_cover">Edit Cover</string>
+  <string name="edit_profile_photo">Edit Profile Photo</string>
+  <string name="edit_name">Edit Name</string>
+  <string name="remove">Remove</string>
+
 </resources>

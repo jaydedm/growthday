@@ -52,4 +52,9 @@ object Formatters {
 
         return isoString
     }
+
+    fun Temporal.DateTime.extractYear(): String {
+        val dateString = this.format()
+        return dateString.substring(0, 4)
+    }
 }

@@ -1,6 +1,7 @@
 package com.growthday.views
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -42,7 +43,8 @@ fun ImageViewer(
     enableFullScreen: Boolean = false,
     showDeleteIcon: Boolean = false,
     onDelete: ((ImageInput) -> Unit)? = null,
-    cornerRadius: Dp = 8.dp
+    cornerRadius: Dp = 8.dp,
+    showBorder: Boolean = false,
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -50,8 +52,9 @@ fun ImageViewer(
 
     var isFullScreen by remember { mutableStateOf(false) }
     var imageUrl by remember { mutableStateOf<String?>(null) }
+    var isLoading by remember { mutableStateOf(true) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(imageInput.url) {
         coroutineScope.launch {
             imageUrl = imageService.download(imageInput.url)
         }
@@ -71,17 +74,44 @@ fun ImageViewer(
 
             if (isFullScreen) {
                 Dialog(onDismissRequest = { isFullScreen = false }) {
-                    FullScreenImageViewer(imageInput, imageUrl, onDismiss = { isFullScreen = false }, onDelete = onDelete)
+                    FullScreenImageViewer(
+                        imageInput,
+                        imageUrl,
+                        onDismiss = { isFullScreen = false },
+                        onDelete = onDelete
+                    )
                 }
             }
         } else {
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
-                modifier = Modifier.size(width, height)
-                    .clip(RoundedCornerShape(cornerRadius)),
-                contentScale = ContentScale.Crop
+                modifier = Modifier
+                    .size(width, height)
+                    .clip(RoundedCornerShape(cornerRadius))
+                    .then(
+                        if (showBorder) Modifier.border(
+                            2.dp,
+                            Color.White,
+                            RoundedCornerShape(cornerRadius)
+                        ) else Modifier
+                    ),
+                contentScale = ContentScale.Crop,
+                onLoading = {
+                    isLoading = true
+                },
+                onSuccess = {
+                    isLoading = false
+                },
+                onError = {
+                    isLoading = false
+                }
             )
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
         }
 
         if (showDeleteIcon) {

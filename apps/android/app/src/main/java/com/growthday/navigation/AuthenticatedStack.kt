@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -15,6 +16,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -25,6 +27,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -64,6 +67,8 @@ import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
 import com.growthday.screens.NotificationsScreen
+import com.growthday.screens.ProfileScreen
+import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllScreen
 import com.growthday.services.analytics.AnalyticsService
@@ -91,21 +96,31 @@ fun AuthenticatedStack() {
     val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
-    val routesWithoutTopBar =
-        listOf(
-            Screen.You.route, 
-            Screen.Journal.route, 
-            Screen.LifeScores.route,
-            Screen.ForgotPassword.route
-            )
-    val routesWithoutBottomBar = listOf(Screen.LifeScores.route)
+    val routesWithoutTopBar = listOf(
+        Screen.You.route,
+        Screen.Journal.route,
+        Screen.LifeScores.route,
+        Screen.MyProfile.route,
+        Screen.ForgotPassword.route,
+        "${Screen.PublicProfile.route}/{owner}",
+    )
+    val routesWithoutBottomBar = listOf(
+        Screen.LifeScores.route,
+        Screen.MyProfile.route
+    )
+    val routesWithoutStatusBar = listOf(
+        Screen.MyProfile.route,
+        "${Screen.PublicProfile.route}/{owner}"
+    )
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
 
-    navController.addOnDestinationChangedListener { _: NavController,
-                                                    navDestination: NavDestination,
-                                                    _: Bundle? ->
+    navController.addOnDestinationChangedListener {
+            _: NavController,
+            navDestination: NavDestination,
+            _: Bundle?,
+        ->
         navDestination.route?.let {
             currentRoute.value = it
             AnalyticsService.screen(it)
@@ -136,6 +151,8 @@ fun AuthenticatedStack() {
         LocalRecentlyPlayedModel provides recentlyPlayedModel
     ) {
         Scaffold(
+            // Needed to make some screens behind the status bar
+            contentWindowInsets = getWindowInset(currentRoute, routesWithoutStatusBar),
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
@@ -167,6 +184,17 @@ fun AuthenticatedStack() {
                 composable(Screen.LifeScores.route) { LifescoreStack() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 composable(Screen.ForgotPassword.route) { ForgotPasswordScreen() }
+                composable(Screen.MyProfile.route) { ProfileScreen() }
+                composable(
+                    route = "${Screen.PublicProfile.route}/{owner}",
+                    arguments = listOf(navArgument("owner") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("owner")?.let { owner ->
+                            PublicProfileScreen(owner)
+                        }
+                    }
+                }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",
                     dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
@@ -200,14 +228,22 @@ fun AuthenticatedStack() {
     }
 }
 
+@Composable
+private fun getWindowInset(
+    currentRoute: MutableState<String?>,
+    routesWithoutStatusBar: List<String>,
+) = if (currentRoute.value in routesWithoutStatusBar) {
+    WindowInsets(0, 0, 0, 0)
+} else {
+    ScaffoldDefaults.contentWindowInsets
+}
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(navController: NavHostController) {
     TopAppBar(
-        modifier =
-        Modifier
-            .testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
+        modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.topAppBar),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
             titleContentColor = MaterialTheme.colorScheme.background,

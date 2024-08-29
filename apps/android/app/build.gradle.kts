@@ -6,6 +6,8 @@ plugins {
   id("org.jetbrains.kotlin.android")
   id("org.jetbrains.kotlin.plugin.compose")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
+  id("com.google.dagger.hilt.android") version "2.49"
+  id("com.google.devtools.ksp") version "2.0.10-1.0.24"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -86,6 +88,15 @@ dependencies {
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
   val composeBom = platform("androidx.compose:compose-bom:2024.08.00")
   val navVersion = "2.7.7"
+  val hiltVersion = "2.49"
+  val androidxHiltVersion = "1.2.0"
+
+  // Hilt deps
+  implementation("com.google.dagger:hilt-android:$hiltVersion")
+  ksp("com.google.dagger:hilt-android-compiler:$hiltVersion")
+  ksp("com.google.dagger:dagger-compiler:$hiltVersion")
+  implementation("androidx.hilt:hilt-navigation-compose:$androidxHiltVersion")
+  ksp("androidx.hilt:hilt-compiler:$androidxHiltVersion")
 
   // Compose deps
   implementation(composeBom)

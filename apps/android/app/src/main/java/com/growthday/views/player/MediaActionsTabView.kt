@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.views.player.CourseOutlineView
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
@@ -33,7 +32,7 @@ import com.growthday.views.MediaNote
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MediaActionsTabView() {
+fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
     val playerModel = rememberPlayerViewModel()
     val socialProofViewModel: SocialProofViewModel = viewModel()
     val entityLikesViewModel: EntityLikesViewModel = viewModel()
@@ -65,7 +64,8 @@ fun MediaActionsTabView() {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
                     CommentListView(
                         parentId = currentMediaItem!!.mediaId,
-                        parentType = CommentParentType.ENTITY
+                        parentType = CommentParentType.ENTITY,
+                        navigateToPublicProfile = navigateToPublicProfile
                     )
                 }
             }

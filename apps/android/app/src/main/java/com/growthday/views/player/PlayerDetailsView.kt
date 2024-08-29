@@ -32,7 +32,7 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 import keyboardAsState
 
 @Composable
-fun PlayerDetailsView() {
+fun PlayerDetailsView(navigateToPublicProfile: (String) -> Unit) {
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val descriptionExpanded = remember { mutableStateOf(false) }
@@ -53,7 +53,7 @@ fun PlayerDetailsView() {
         }
         Spacer(Modifier.padding(2.dp))
         HorizontalDivider()
-        MediaActionsTabView()
+        MediaActionsTabView(navigateToPublicProfile)
     }
 }
 

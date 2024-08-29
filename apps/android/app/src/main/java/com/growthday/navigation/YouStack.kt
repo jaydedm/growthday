@@ -38,7 +38,6 @@ import com.growthday.screens.CheckListScreen
 import com.growthday.screens.FeedbackScreen
 import com.growthday.screens.GiftScreen
 import com.growthday.screens.NotesScreen
-import com.growthday.screens.ProfileScreen
 import com.growthday.screens.ReferralScreen
 import com.growthday.screens.YouScreen
 import com.growthday.screens.settings.ChangeEmailScreen
@@ -138,13 +137,11 @@ fun ToolBar(
                 )
             }
 
-            actions?.let {
-                Row(
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    it()
-                }
+            Row(
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                actions()
             }
         }
     }
@@ -172,9 +169,13 @@ sealed class YouStackScreens() {
                 MenuItemData(
                     title = stringResource(R.string.my_profile),
                     icon = R.drawable.my_profile,
-                    route = "detail_screen/MyProfile",
-                    screen = { ProfileScreen() },
-                    testTag = Identifiers.Screens.You.myProfileButton
+                    route = Screen.MyProfile.route,
+                    screen = { },
+                    showTopBar = false,
+                    testTag = Identifiers.Screens.You.myProfileButton,
+                    onClick = {
+                        authNavController.navigate(Screen.MyProfile.route)
+                    }
                 ),
                 MenuItemData(
                     title = stringResource(R.string.notes),

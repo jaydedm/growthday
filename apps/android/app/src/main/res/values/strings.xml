@@ -25,6 +25,8 @@
   <string name="clear_prompt">Clear Prompt</string>
   <string name="close">Close</string>
   <string name="community_label">Community</string>
+  <string name="my_profile_label">My Profile</string>
+  <string name="public_profile_label">Public Profile</string>
   <string name="confirm_password">Confirm Password</string>
   <string name="confirmation_code_label">6-digit code</string>
   <string name="continue_to_app">Continue to App</string>
@@ -61,10 +63,10 @@
   <string name="forgot_password">Forgot your password?</string>
   <string name="forgot_password_screen" translatable="false">Forgot Password</string>
   <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
-  <string name="get_support">"Get Support</string>
+  <string name="get_support">Get Support</string>
   <string name="general_question">General question</string>
   <string name="give_a_gift">Give a Gift</string>
-  <string name="give_feedback_a_title">"Give your feedback a title.</string>
+  <string name="give_feedback_a_title">Give your feedback a title.</string>
   <string name="give_issue_a_title">Give your issue a title</string>
   <string name="growthday_support_email" translatable="false">support@growthday.com</string>
   <string name="hello_striver">Hello, Striver!</string>
@@ -98,15 +100,15 @@
   <string name="lifescore_first_daily_assessment_title">Let\'s do your first Daily Habits Assessment</string>
   <string name="lifescore_first_daily_lifescore_info">About Daily Habit Assessment</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Daily Life Score Info</string>
-  <string name="lifescore_first_daily_lifescore_tip">Give yourself a score of 1 to 5 on the following statements related to the habits in the . book High Performance Habits. A “1” is low, and a “5” is high. The goal isn’t to be perfect it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
+  <string name="lifescore_first_daily_lifescore_tip">Give yourself a score of 1 to 5 on the following statements related to the habits in the book High Performance Habits. A “1” is low, and a “5” is high. The goal isn’t to be perfect it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
   <string name="lifescore_first_lifescore_assessment_description">The goal isn’t to be perfect; it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
   <string name="lifescore_first_lifescore_cta">Read more...</string>
   <string name="lifescore_first_whole_life_assessment_title">Let\'s do your first Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info">About Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info_icon">Whole Life Life Score Info</string>
   <string name="lifescore_first_whole_life_lifescore_tip_part_1">The goal of this assessment is to help you identify areas for improvement in the major areas of your life.</string>
-  <string name="lifescore_first_whole_life_lifescore_tip_part_2">"As with any self-assessment, the goal isn’t a complete snapshot of every nuance of your life, but rather a good opportunity for overall self-reflection. So, don’t stress about the exact wording od these descriptions. Instead, just give your overall impression of how you rate in each category based on the past 30 days of your life. After you finish, take time to journal about your rating and each area of your life. "</string>
-  <string name="lifescore_first_whole_life_lifescore_tip_part_3">If you don’t like your scores, it’s just an indication to focus on that area a little more this month. Improvements take time. Set some goals, start some new habits, and be patient and persistent in your journey to the next level of performance.  You’re stronger than you think, and the future holds good things for you.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_2">As with any self-assessment, the goal isn’t a complete snapshot of every nuance of your life, but rather a good opportunity for overall self-reflection. So, don’t stress about the exact wording of these descriptions. Instead, just give your overall impression of how you rate in each category based on the past 30 days of your life. After you finish, take time to journal about your rating and each area of your life.</string>
+  <string name="lifescore_first_whole_life_lifescore_tip_part_3">If you don’t like your scores, it’s just an indication to focus on that area a little more this month. Improvements take time. Set some goals, start some new habits, and be patient and persistent in your journey to the next level of performance. You’re stronger than you think, and the future holds good things for you.</string>
   <string name="summary">Summary</string>
   <string name="earn_rewards">Earned Rewards</string>
   <string name="referral_program_title">REFERRAL PROGRAM</string>
@@ -185,7 +187,7 @@
   <string name="membership_question">Membership/billing question</string>
   <string name="more">More</string>
   <string name="my_profile">My Profile</string>
-  <string name="new_to_growthday">"New to GrowthDay? "</string>
+  <string name="new_to_growthday">New to GrowthDay?</string>
   <string name="next">Next</string>
   <string name="no_journals_written_yet">Ready to reflect?</string>
   <string name="no_notes_written_yet">No notes written yet</string>
@@ -217,7 +219,7 @@
   <string name="resend_code">Resend Code</string>
   <string name="reset">Reset</string>
   <string name="reset_password" translatable="false">resetPassword</string>
-  <string name="reset_password_footer_text">"It\'s also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to "</string>
+  <string name="reset_password_footer_text">It\'s also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to</string>
   <string name="replays">Replays</string>
   <string name="save">Save</string>
   <string name="search_label">Search</string>
@@ -229,7 +231,7 @@
   <string name="settings_email_label">Email</string>
   <string name="settings_email_title">Change Email</string>
   <string name="settings_email_confirmation_code_label">Confirmation Code</string>
-  <string name="settings_email_confirmation_code_supporting_text">"Check your email for a verification code from us. We\'ll use this code to transfer the account to your new email."</string>
+  <string name="settings_email_confirmation_code_supporting_text">Check your email for a verification code from us. We\'ll use this code to transfer the account to your new email.</string>
   <string name="settings_label">Settings</string>
   <string name="settings_password_label">Security</string>
   <string name="settings_password_content">Change Password</string>
@@ -242,7 +244,7 @@
   <string name="show_only_pinned">Show only pinned</string>
   <string name="show_password">Show password</string>
   <string name="shake_to_feedback">Shake for Feedback</string>
-  <string name="shake_to_feedback_description">"Shake to leave feedback about your GrowthDay experience</string>
+  <string name="shake_to_feedback_description">Shake to leave feedback about your GrowthDay experience</string>
   <string name="sign_in">Sign In</string>
   <string name="sign_in_title">Log in</string>
   <string name="sign_out">Sign Out</string>
@@ -269,5 +271,20 @@
   <string name="welcome_card_3_title">LIVE Classes Every Week</string>
   <string name="welcome_card_3_url" translatable="false">https://cdn.growthday.com/images/280d44ab1e9f79b5cce2dd4f58f5fe91f0fbacdac9f7447dffc318ceb79f2d02/3045b95b-c522-4b24-b6ae-f932955a96f5.png</string>
   <string name="you_label">You</string>
+  <string name="profile_screen_linkedin_placeholder">Add Linkedin</string>
+  <string name="profile_screen_website_placeholder">Add Website</string>
+  <string name="profile_screen_instagram_placeholder">Add Instagram</string>
+  <string name="profile_screen_bio_placeholder">Write a public intro about yourself</string>
+  <string name="profile_screen_bio_title">Bio</string>
+  <string name="profile_screen_posts_title">Posts</string>
+  <string name="profile_screen_posts_empty_message">No activities recorded yet</string>
+  <string name="profile_name_message">This appears on your profile and invoices</string>
+  <string name="profile_title">Full name</string>
+  <string name="edit_name_title">Edit Name</string>
+  <string name="upload_cover_image">Upload cover image</string>
+  <string name="upload_profile_image">Upload profile image</string>
+  <string name="edit_cover">Edit Cover</string>
+  <string name="edit_profile_photo">Edit Profile Photo</string>
+  <string name="edit_name">Edit Name</string>
+  <string name="remove">Remove</string>
 </resources>
-

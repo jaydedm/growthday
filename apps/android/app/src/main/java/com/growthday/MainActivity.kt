@@ -26,8 +26,10 @@ import com.growthday.navigation.AppNavigator
 import com.growthday.services.MediaPlayerService
 import com.growthday.styles.GrowthDayTheme
 import com.growthday.utils.CustomOrientationListener
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private val authSession: AuthSessionModel = AuthSessionModel()
     private lateinit var orientationListener: CustomOrientationListener

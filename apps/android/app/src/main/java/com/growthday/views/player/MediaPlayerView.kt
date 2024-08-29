@@ -58,6 +58,8 @@ import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.services.MediaPlayerService
 import com.growthday.utils.isTextLesson
 import com.growthday.views.ShimmerLoadingIndicator
@@ -113,6 +115,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     val currentPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(
         maxHeight
     )
+    val authNavController = LocalAuthNavController.current
 
     LaunchedEffect(playerState) {
         if (playerState == PlayerState.ERROR) {
@@ -299,7 +302,10 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                             }
                         }
                         Spacer(modifier = Modifier.padding(6.dp))
-                        PlayerDetailsView()
+                        PlayerDetailsView {
+                            MediaPlayerUIState.mode.postValue(PlayerMode.PortraitMini)
+                            authNavController.navigate("${Screen.PublicProfile.route}/$it")
+                        }
                     }
                 }
             }

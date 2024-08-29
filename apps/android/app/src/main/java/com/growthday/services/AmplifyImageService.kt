@@ -10,6 +10,8 @@ import com.amplifyframework.storage.StoragePath
 import com.amplifyframework.storage.result.StorageGetUrlResult
 import com.amplifyframework.storage.result.StorageUploadFileResult
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
@@ -43,6 +45,7 @@ class AmplifyImageService(private val context: Context) {
         }
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     private suspend fun uploadFile(path: StoragePath, file: File): String? {
         return withContext(Dispatchers.IO) {
             try {

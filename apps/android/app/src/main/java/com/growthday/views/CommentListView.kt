@@ -44,19 +44,20 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.Comment
 import com.amplifyframework.datastore.generated.model.CommentParentType
-import com.growthday.models.ImageInput
-import dev.jeziellago.compose.markdowntext.MarkdownText
 import com.growthday.models.CommentViewModel
+import com.growthday.models.ImageInput
 import com.growthday.utils.Formatters
 import com.growthday.views.modifiers.TextField
 import com.growthday.views.modifiers.TextFieldType
+import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
 fun CommentListView(
     parentId: String,
-    parentType: CommentParentType
+    parentType: CommentParentType,
+    navigateToPublicProfile: (String) -> Unit,
 ) {
     val commentViewModel: CommentViewModel = viewModel()
     val comments by commentViewModel.comments.collectAsState()
@@ -91,14 +92,19 @@ fun CommentListView(
     }
 
     fun createComment() {
-        commentViewModel.create(content = textState.text, parentId = parentId, parentType = CommentParentType.ENTITY)
+        commentViewModel.create(
+            content = textState.text,
+            parentId = parentId,
+            parentType = CommentParentType.ENTITY
+        )
         focusManager.clearFocus()
         textState = TextFieldValue("")
     }
 
-    Box(modifier = Modifier
-        .imePadding()
-        .navigationBarsPadding()
+    Box(
+        modifier = Modifier
+            .imePadding()
+            .navigationBarsPadding()
     ) {
         LazyColumn(
             modifier = Modifier
@@ -108,7 +114,10 @@ fun CommentListView(
         ) {
             comments?.forEach { comment ->
                 item {
-                    CommentView(comment)
+                    CommentView(
+                        comment = comment,
+                        navigateToPublicProfile = navigateToPublicProfile
+                    )
                 }
             }
         }
@@ -160,12 +169,15 @@ fun CommentListView(
 }
 
 @Composable
-fun CommentView(comment: Comment) {
+fun CommentView(
+    comment: Comment,
+    navigateToPublicProfile: (String) -> Unit,
+) {
     val name = remember { mutableStateOf("GrowthDay Striver") }
     val imageKey: MutableState<String?> = remember { mutableStateOf(null) }
+    val author = (comment.author as? LoadedModelReference)?.value
 
     LaunchedEffect(comment) {
-        val author = (comment.author as? LoadedModelReference)?.value
         author?.displayName?.let {
             name.value = it
         }
@@ -175,10 +187,17 @@ fun CommentView(comment: Comment) {
         }
     }
 
-    Row(horizontalArrangement = Arrangement.Start, modifier = Modifier
-        .padding(vertical = 12.dp)
-        .padding(horizontal = 16.dp)
-        .fillMaxWidth()
+    Row(
+        horizontalArrangement = Arrangement.Start,
+        modifier = Modifier
+            .padding(vertical = 12.dp)
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .clickable {
+                author?.owner?.let {
+                    navigateToPublicProfile(it)
+                }
+            }
     ) {
         Column(modifier = Modifier.padding(end = 12.dp)) {
             if (imageKey.value != null) {

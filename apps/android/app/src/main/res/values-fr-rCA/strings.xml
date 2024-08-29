@@ -170,4 +170,20 @@
   <string name="lifescore_first_whole_life_lifescore_tip_part_2">"Comme pour toute auto-évaluation, l'objectif n'est pas de brosser un tableau complet de toutes les nuances de votre vie, mais plutôt d'offrir une bonne occasion d'autoréflexion globale. Donc, ne vous attardez pas sur le libellé exact de ces descriptions. Donnez plutôt votre impression générale de la façon dont vous vous évaluez dans chaque catégorie en fonction des 30 derniers jours de votre vie. Une fois que vous avez terminé, prenez le temps de noter votre évaluation et chaque domaine de votre vie. "</string>
   <string name="lifescore_first_whole_life_lifescore_tip_part_3">Si vous n\'aimez pas vos scores, c\'est juste une indication pour vous concentrer un peu plus sur ce domaine ce mois-ci. Les améliorations prennent du temps. Fixez-vous des objectifs, adoptez de nouvelles habitudes et soyez patient et persévérant dans votre cheminement vers le prochain niveau de performance. Tu es plus fort que tu ne le penses, et l\'avenir te réserve de bonnes choses.</string>
   <string name="lifescore_daily_whole_life_score_submitted">Score journalier ou complet soumis</string>
+  <string name="profile_screen_linkedin_placeholder">Ajouter Linkedin</string>
+  <string name="profile_screen_website_placeholder">Ajouter un site Web</string>
+  <string name="profile_screen_instagram_placeholder">Ajouter Instagram</string>
+  <string name="profile_screen_bio_placeholder">Écris une introduction publique sur toi</string>
+  <string name="profile_screen_bio_title">Biographie</string>
+  <string name="profile_screen_posts_title">Publications</string>
+  <string name="profile_screen_posts_empty_message">Aucune activité enregistrée pour l\'instant</string>
+  <string name="profile_name_message">Cela apparaît sur votre profil et vos factures</string>
+  <string name="profile_title">Nom complet</string>
+  <string name="edit_name_title">Modifier le nom</string>
+  <string name="upload_cover_image">Télécharger l\'image de couverture</string>
+  <string name="upload_profile_image">Télécharger l\'image de profil</string>
+  <string name="edit_cover">Modifier la couverture</string>
+  <string name="edit_profile_photo">Modifier la photo de profil</string>
+  <string name="edit_name">Modifier le nom</string>
+  <string name="remove">Supprimer</string>
 </resources>
