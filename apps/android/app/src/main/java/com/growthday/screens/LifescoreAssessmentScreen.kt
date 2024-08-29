@@ -70,14 +70,17 @@ import kotlin.math.roundToInt
 @Composable
 fun LifescoreAssessmentScreen() {
 
-    val viewModel = LocalLifescoreViewModel.current
     val coroutineScope = rememberCoroutineScope()
+    val viewModel = LocalLifescoreViewModel.current
     val navController = LocalLifescoreNavController.current
+    val density = LocalDensity.current
+    val configuration = LocalConfiguration.current
 
     val questions by viewModel.currentPrompts.collectAsState()
     val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
     val currentScores by viewModel.assessmentScores.collectAsState()
     val lifescoreType by viewModel.lifescoreType.collectAsState()
+    val assessmentScores by viewModel.assessmentScores.collectAsState()
 
     val currentQuestion = remember(questions, currentQuestionIndex) {
         questions[currentQuestionIndex]
@@ -85,8 +88,8 @@ fun LifescoreAssessmentScreen() {
 
     val lifescoreCreating by remember { mutableStateOf(false) }
 
-    val density = LocalDensity.current
-    val configuration = LocalConfiguration.current
+    val currentScore = currentScores[currentQuestion]
+
     val screenWidthDp = configuration.screenWidthDp.dp
     val screenWidthPx = with(density) { screenWidthDp.toPx() }
 
@@ -117,8 +120,7 @@ fun LifescoreAssessmentScreen() {
             viewModel.setAssessmentQuestionIndex(currentQuestionIndex - 1)
         }
 
-        val currentQuestionScore = currentScores[currentQuestion]
-        if (currentQuestionScore != null && state.currentValue == DragPosition.START && currentQuestionIndex < (questions.size) - 1) {
+        if (currentScore != null && state.currentValue == DragPosition.START && currentQuestionIndex < (questions.size) - 1) {
             viewModel.setAssessmentQuestionIndex(currentQuestionIndex + 1)
         }
 
@@ -153,10 +155,13 @@ fun LifescoreAssessmentScreen() {
                 .anchoredDraggable(
                     state = state,
                     Orientation.Horizontal,
-                    enabled = currentScores[currentQuestion] != null
+                    enabled = currentScore != null
                 )
         ) {
             StepTracker(
+                currentQuestionIndex = currentQuestionIndex,
+                assessmentScores = assessmentScores,
+                lifescoreType = lifescoreType,
                 modifier = Modifier
                     .padding(vertical = 16.dp)
                     .weight(0.2f)
@@ -191,17 +196,18 @@ fun LifescoreAssessmentScreen() {
                 if (!lifescoreCreating) {
                     ButtonGroup(
                         lifescoreType = lifescoreType,
-                        currentScore = currentScores[currentQuestion],
+                        currentScore = currentScore,
                         enabled = !lifescoreCreating,
                         onClick = { score ->
                             onScoringLifescore(
-                                score,
-                                viewModel,
-                                currentQuestion,
-                                lifescoreType,
-                                navController,
-                                coroutineScope,
-                                state
+                                score = score,
+                                currentScore = currentScore,
+                                viewModel = viewModel,
+                                currentQuestion = currentQuestion,
+                                lifescoreType = lifescoreType,
+                                navController = navController,
+                                coroutineScope = coroutineScope,
+                                state = state
                             )
                         },
                         modifier = Modifier.weight(0.2f)
@@ -251,6 +257,7 @@ fun LifescoreAssessmentScreen() {
 
 private fun onScoringLifescore(
     score: Int,
+    currentScore: Int?,
     viewModel: LifescoresViewModel,
     currentQuestion: AssessmentPrompt,
     lifescoreType: LifescoreType,
@@ -259,33 +266,34 @@ private fun onScoringLifescore(
     state: AnchoredDraggableState<DragPosition>,
 ) {
     coroutineScope.launch {
-        val currentScore = viewModel.assessmentScores.value[currentQuestion]
         if (currentScore == null) {
-            state.animateTo(DragPosition.START)
-        }
+            viewModel.updateAssessmentScores(currentQuestion, score)
 
-        viewModel.updateAssessmentScores(currentQuestion, score)
-
-        if (viewModel.currentAssessmentQuestionIndex.value == viewModel.currentPrompts.value.size - 1) {
-            val onSuccessfulCreate = {
-                navController.navigate("lifescores_landing")
-            }
-
-            if (lifescoreType == LifescoreType.DAILY) {
-                viewModel.createDailyLifescore(onSuccessfulCreate)
+            if (viewModel.currentAssessmentQuestionIndex.value < viewModel.currentPrompts.value.size - 1) {
+                viewModel.setAssessmentQuestionIndex(viewModel.currentAssessmentQuestionIndex.value + 1)
+                state.animateTo(DragPosition.START)
             } else {
-                viewModel.createWholeLifeLifescore(onSuccessfulCreate)
+                val onSuccessfulCreate = {
+                    navController.navigate("lifescores_landing")
+                }
+
+                if (lifescoreType == LifescoreType.DAILY) {
+                    viewModel.createDailyLifescore(onSuccessfulCreate)
+                } else {
+                    viewModel.createWholeLifeLifescore(onSuccessfulCreate)
+                }
             }
         }
     }
 }
 
 @Composable
-fun StepTracker(modifier: Modifier, ) {
-    val viewModel = LocalLifescoreViewModel.current
-    val lifescoreType by viewModel.lifescoreType.collectAsState()
-    val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
-    val assessmentScores by viewModel.assessmentScores.collectAsState()
+fun StepTracker(
+    currentQuestionIndex: Int,
+    assessmentScores: Map<AssessmentPrompt, Int>,
+    lifescoreType: LifescoreType,
+    modifier: Modifier,
+) {
     val prompts = if (lifescoreType == LifescoreType.DAILY) {
         AssessmentPrompt.dailyPrompts
     } else {
