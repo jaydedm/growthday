@@ -2,6 +2,8 @@ on:
   pull_request:
     branches:
       - main
+  merge_group:
+    types: [checks_requested]
 jobs:
   # This is the best way to ensure no work is done on PR that doesn't need to be
   # Github Actions doesn't support "sometimes" required checks in monorepos
