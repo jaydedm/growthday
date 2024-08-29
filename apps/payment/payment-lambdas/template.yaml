@@ -69,6 +69,21 @@ Resources:
         - Arn: !GetAtt ApplePaymentApiEventsQueue.Arn
           Id: AppleEventsTarget
 
+  StripeInvoicePaidRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref EventBusArn
+      EventPattern:
+        source:
+          - "rudderstack"
+        detail:
+          properties:
+            type:
+              - "invoice.paid"
+      Targets:
+        - Arn: !GetAtt StripeInvoicePaidQueue.Arn
+          Id: StripeInvoicePaidTarget
+
   # SQS Queues
   ApplePaymentApiEventsQueue:
     Type: AWS::SQS::Queue
@@ -154,6 +169,34 @@ Resources:
         - Key: repo
           Value: https://github.com/GrowthDay/client
 
+  StripeInvoicePaidQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: stripe-invoice-paid-events
+      VisibilityTimeout: 1800
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt StripeInvoicePaidDLQ.Arn
+        maxReceiveCount: 5
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
+  StripeInvoicePaidDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: stripe-invoice-paid-events-dlq
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
   # Lambda Functions
   ApplePaymentApiEventsFunction:
     Type: AWS::Serverless::Function
@@ -211,6 +254,28 @@ Resources:
             Queue: !GetAtt StripePaymentRevenueCatEventsQueue.Arn
             BatchSize: 10
 
+  StripeInvoicePaidFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stripe-one-time-payment-revenue-cat-events/
+      FunctionName: stripe-invoice-paid-events
+      Policies:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - SQSPollerPolicy:
+            QueueName: !GetAtt StripeInvoicePaidQueue.QueueName
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/revenuecat.stripe.key
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/revenuecat.external.key
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/user.profile.api.key
+      Events:
+        SQSEvent:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt StripeInvoicePaidQueue.Arn
+            BatchSize: 10
+
   # Log Groups
   ApplePaymentApiEventsLogGroup:
     Type: AWS::Logs::LogGroup
@@ -245,6 +310,17 @@ Resources:
         - Key: repo
           Value: https://github.com/GrowthDay/client
 
+  StripeInvoicePaidLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${StripeInvoicePaidFunction}
+      RetentionInDays: 30
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
 Outputs:
   ApplePaymentApiEventsFunction:
     Description: "ApplePaymentApiEventsFunction ARN"
@@ -255,3 +331,6 @@ Outputs:
   StripePaymentRevenueCatEventsFunction:
     Description: "StripePaymentRevenueCatEventsFunction ARN"
     Value: !GetAtt StripePaymentRevenueCatEventsFunction.Arn
+  StripeInvoicePaidFunction:
+    Description: "StripeInvoicePaidFunction ARN"
+    Value: !GetAtt StripeInvoicePaidFunction.Arn
