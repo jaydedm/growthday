@@ -1,4 +1,5 @@
 import type { AuthCfnResources } from '@aws-amplify/plugin-types/lib/auth_resources';
+import { Tags } from 'aws-cdk-lib';
 
 export function overrideAuthResources({
   cfnUserPool,
@@ -10,6 +11,8 @@ export function overrideAuthResources({
     'ALLOW_USER_SRP_AUTH',
     'ALLOW_USER_PASSWORD_AUTH'
   ];
+  Tags.of(cfnUserPoolClient).add('billing', 'GrowthDay 3.0');
+  Tags.of(cfnUserPool).add('billing', 'GrowthDay 3.0');
   cfnUserPool.addPropertyOverride('Schema', [
     {
       Name: 'uuid',

@@ -20,7 +20,7 @@ export function createSocialProofStreamingResources(backend: Backend) {
   const { graphqlUrl } = backend.data;
 
   const stack = backend.createStack('UpdateSocialProof');
-
+  stack.tags.setTag('billing', 'GrowthDay 3.0');
   const entityLikeHandler = createSocialProofHandler(
     stack,
     'EntityLikesCountUpdateHandler',

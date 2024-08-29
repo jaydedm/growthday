@@ -27,6 +27,9 @@ import { purchaseOfferHandler } from './functions/payment/mutations/purchase-off
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
 import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
+import { Stack } from 'aws-cdk-lib';
+import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
+import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from './functions/mutations/add-message/resource';
 
 /**
@@ -40,6 +43,7 @@ const backend = defineBackend({
   // auth triggers
   preSignUp,
   userMigration,
+  postSignupConfirmation,
 
   // strapi data sync handler
   dataSyncSqsHandler,
@@ -58,7 +62,10 @@ const backend = defineBackend({
   cancelSubscriptionHandler,
   getEntitlementsHandler,
   getStripeTransactionsHandler,
-  renewOfferHandler
+  renewOfferHandler,
+
+  // add message
+  addMessageHandler,
 });
 
 export type Backend = typeof backend;
@@ -105,4 +112,29 @@ overrideParameterStorePermissions(
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
   socialProofLambdas.viewSessionWatchdogHandler.handler
+);
+
+Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');
+Stack.of(strapiDataSync).tags.setTag('billing', 'GrowthDay 3.0');
+// Amplify doesn't seem to provide a way to access the Function
+// nested stack that creates all these lambdas
+// so the tags have to be added similar to the auth and storage resources
+addBaselineTagsToFunctions(
+  backend.preSignUp.resources.lambda,
+  backend.userMigration.resources.lambda,
+  backend.dataSyncSqsHandler.resources.lambda,
+  backend.joinReferralProgramHandler.resources.lambda,
+  backend.updateReferralProfileHandler.resources.lambda,
+  backend.getReferralEarningsSummaryHandler.resources.lambda,
+  backend.getReferralProfileHandler.resources.lambda,
+  backend.getPaymentMethodHandler.resources.lambda,
+  backend.addPaymentMethodHandler.resources.lambda,
+  backend.updatePaymentMethodHandler.resources.lambda,
+  backend.purchaseOfferHandler.resources.lambda,
+  backend.cancelSubscriptionHandler.resources.lambda,
+  backend.getEntitlementsHandler.resources.lambda,
+  backend.getStripeTransactionsHandler.resources.lambda,
+  backend.renewOfferHandler.resources.lambda,
+  backend.postSignupConfirmation.resources.lambda,
+  backend.addMessageHandler.resources.lambda,
 );
