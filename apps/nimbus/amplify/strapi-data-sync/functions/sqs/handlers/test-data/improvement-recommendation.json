@@ -1,0 +1,111 @@
+{
+  "id": 285,
+  "improvementTypeOrder": 21,
+  "improvementType": "Video",
+  "improvementTypeLink": null,
+  "improvementDescription": "You don’t just have happiness; you generate happiness! In this clip from High Performance Academy LIVE, Brendon teaches you how to take responsibility for the energy you bring into the world and to actually generate happiness.",
+  "improvementTitle": "Secrets to Happiness",
+  "wistiaLink": "tb3okmo461",
+  "createdAt": "2023-10-12T15:39:58.226Z",
+  "updatedAt": "2024-02-23T20:54:03.007Z",
+  "course_lesson": null,
+  "wistiaThumbnail": null,
+  "assessment_categories": [
+    {
+      "id": 18,
+      "name": "Energy",
+      "type": "Daily",
+      "dashboardDaily": null,
+      "dashboardWeekly": null,
+      "dashboardMonthly": null,
+      "body": "I managed my mental and physical energy well.",
+      "name_id": "energy",
+      "firstTimeViewTitle": null,
+      "firstTimeViewDescription": null,
+      "q1": null,
+      "q2": null,
+      "q3": null,
+      "q4": null,
+      "q5": null,
+      "order": 2,
+      "isTrial": null,
+      "subType": null,
+      "qualificativeLow": null,
+      "qualificativeHigh": null,
+      "createdAt": "2020-10-24T19:06:47.576Z",
+      "updatedAt": "2021-03-20T03:58:15.272Z",
+      "assessmentQuestions": []
+    },
+    {
+      "id": 31,
+      "name": "Wellbeing/Mood",
+      "type": "TeamAssessment",
+      "dashboardDaily": null,
+      "dashboardWeekly": null,
+      "dashboardMonthly": null,
+      "body": null,
+      "name_id": "wellbeing_and_mood",
+      "firstTimeViewTitle": null,
+      "firstTimeViewDescription": null,
+      "q1": null,
+      "q2": null,
+      "q3": null,
+      "q4": null,
+      "q5": null,
+      "order": 4,
+      "isTrial": null,
+      "subType": null,
+      "qualificativeLow": "strongly disagree",
+      "qualificativeHigh": "strongly agree",
+      "createdAt": "2022-11-17T13:28:38.100Z",
+      "updatedAt": "2023-02-23T16:18:45.456Z",
+      "assessmentQuestions": [
+        {
+          "id": 7,
+          "key": "areas-of-my-life",
+          "question": "Most areas of my life are just as I would like them to be"
+        },
+        {
+          "id": 15,
+          "key": "i-have-a-great-life",
+          "question": "All things considered, I have a great life"
+        },
+        {
+          "id": 19,
+          "key": "experience-positive-emotions",
+          "question": "As a whole, how often do you experience positive emotions like happiness, enthusiasm, determination, gratitude, and confidence?"
+        },
+        {
+          "id": 25,
+          "key": "experience-negative-emotions",
+          "question": "As a whole, how often do you experience negative emotions such as sadness, guilt, shame, worry, or anger?"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Mood",
+      "type": "Daily",
+      "dashboardDaily": null,
+      "dashboardWeekly": null,
+      "dashboardMonthly": null,
+      "body": " I felt positive and in a good mood most of today.",
+      "name_id": "mood",
+      "firstTimeViewTitle": null,
+      "firstTimeViewDescription": null,
+      "q1": null,
+      "q2": null,
+      "q3": null,
+      "q4": null,
+      "q5": null,
+      "order": 8,
+      "isTrial": null,
+      "subType": null,
+      "qualificativeLow": null,
+      "qualificativeHigh": null,
+      "createdAt": "2020-10-24T19:07:22.712Z",
+      "updatedAt": "2021-03-20T03:59:06.050Z",
+      "assessmentQuestions": []
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { ChallengeHandler } from './challenge';
 import { CourseHandler } from './course';
 import { DailyFireHandler } from './daily-fire';
 import { FeaturedVideoHandler } from './featured-video';
+import { ImprovementRecommendationHandler } from './improvement-recommendation';
 import { KeynoteHandler } from './keynote';
 import { ReplayHandler } from './replay';
 
@@ -13,5 +14,6 @@ export const handlers: Record<string, SyncHandler> = {
   'daily-fire': new DailyFireHandler(),
   event: new ReplayHandler(),
   'featured-video': new FeaturedVideoHandler(),
-  keynote: new KeynoteHandler()
+  keynote: new KeynoteHandler(),
+  'improvement-recommendation': new ImprovementRecommendationHandler()
 };

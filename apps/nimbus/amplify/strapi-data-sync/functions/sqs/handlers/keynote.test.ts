@@ -1,8 +1,8 @@
-import { KeynoteHandler } from './keynote';
-import { CreateEntityInput } from '../types';
 import fs from 'fs';
 import path from 'path';
 import { EnumKeynoteState, EnumKeynoteType, IKeynote } from '../strapi/keynote';
+import { CreateEntityInput } from '../types';
+import { KeynoteHandler } from './keynote';
 
 export function loadKeynoteFromJSON(filename: string): IKeynote {
   const filePath = path.join(__dirname, 'test-data', filename);

@@ -1,5 +1,4 @@
 import { a } from '@aws-amplify/backend';
-import { Visibility } from 'aws-cdk-lib/aws-appsync';
 
 export const entitySchema = {
   EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
@@ -15,7 +14,8 @@ export const entitySchema = {
     'CHALLENGE_DAY',
     'CHALLENGE_TASK_ITEM',
     'CHALLENGE_TASK_JOURNAL',
-    'CHALLENGE_TASK_SHARE'
+    'CHALLENGE_TASK_SHARE',
+    'GROWTH_REC'
   ]),
   EntityImageType: a.enum([
     'BACKGROUND',

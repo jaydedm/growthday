@@ -80,7 +80,7 @@ function getSearchParams(ctx) {
   const getCommonFilters = () => [
     {
       terms: {
-        entityType: ['CHALLENGE', 'EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY']
+        entityType: ['CHALLENGE', 'EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY', 'GROWTH_REC']
       }
     },
     {
