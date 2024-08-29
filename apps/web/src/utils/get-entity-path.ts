@@ -1,9 +1,9 @@
 import { EntityType } from '@/__generated__/API';
 import {
-  SearchEntityItem,
-  ParentEntityItem,
   EntityItem,
-  ListEntityItem
+  ListEntityItem,
+  ParentEntityItem,
+  SearchEntityItem
 } from '@/api/entities/types';
 import urlJoin, { Options } from 'proper-url-join';
 
@@ -24,7 +24,10 @@ const routeMap: Partial<Record<EntityType, string[]>> = {
   [EntityType.REPLAY]: ['learn', 'replays'],
 
   // keynotes
-  [EntityType.EVENT]: ['learn', 'events']
+  [EntityType.EVENT]: ['learn', 'events'],
+
+  // featured videos / improvement recommendations
+  [EntityType.GROWTH_REC]: ['learn', 'featured']
 };
 
 export function getEntityPath(
