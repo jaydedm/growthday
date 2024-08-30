@@ -52,7 +52,7 @@ export function ChallengeDays({
     if (hasProgress) {
       setActiveTab(calculateActiveDay());
     }
-  }, [hasProgress]);
+  }, [calculateActiveDay, hasProgress]);
 
   const activeDay = days.at(activeTab) ?? null;
   const activeDayProgress = activeDay

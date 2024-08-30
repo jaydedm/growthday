@@ -10,6 +10,7 @@ import {
 import { snackbarStore } from '@/stores/snackbar-store';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { Plural } from '@lingui/macro';
+import { authStore } from '@/stores/auth-store';
 
 export type ShouldNotAddCoinsCallback = (
   mostRecentGrowthCoinTransaction: Awaited<
@@ -55,6 +56,7 @@ export const useCreateGrowthCoinTransactionMutation = () => {
       const endBalance = startBalance + coinsAdded;
 
       const res = await graphqlClient.models.GrowthCoinTransaction.create({
+        owner: authStore.get.userId(),
         startBalance,
         endBalance,
         coinsAdded,
