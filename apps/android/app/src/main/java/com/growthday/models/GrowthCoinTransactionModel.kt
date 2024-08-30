@@ -9,7 +9,7 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.growthday.growthday.services.api.queries.listGrowthCoinTransactionBySourceAndCreatedAt
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listGrowthCoinTransactionByOwnerAndCreatedAt
-import com.growthday.services.api.queries.listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt
+import com.growthday.services.api.queries.listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -32,13 +32,14 @@ class GrowthCoinTransactionModel : ViewModel() {
             val userId = AuthSessionModel.getUser().userId
             val createdAt = LocalDateTime.now().toLocalDate().atStartOfDay().atOffset(ZoneOffset.UTC).format(
                 DateTimeFormatter.ISO_INSTANT)
-            val mostRecentTransaction = listGrowthCoinTransactionByOwnerAndCreatedAt("$userId::$userId", 1).firstOrNull()
+            val mostRecentTransaction = listGrowthCoinTransactionByOwnerAndCreatedAt(userId, 1).firstOrNull()
             val mostRecentTransactionBySource = listGrowthCoinTransactionBySourceAndCreatedAt(
                 source.name,
                 createdAt,
                 1
             ).firstOrNull()
-            val mostRecentTransactionBySourceEvent = listGrowthCoinTransactionBySourceAndSourceEventAndCreatedAt(
+            val mostRecentTransactionBySourceEvent = listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt(
+                userId,
                 sourceEvent.name,
                 createdAt,
                 1).firstOrNull()
