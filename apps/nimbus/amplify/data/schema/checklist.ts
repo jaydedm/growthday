@@ -15,7 +15,8 @@ export const checklistSchema = {
   ItemCompletion: a.customType({
     itemId: a.id(),
     completed: a.boolean(),
-    deleted: a.boolean()
+    deleted: a.boolean(),
+    order: a.integer()
   }),
   Checklist: a
     .model({
@@ -26,7 +27,9 @@ export const checklistSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ]),
       date: a.date().required(),
-      items: a.ref('ItemCompletion').array()
+      items: a.ref('ItemCompletion').array(),
+      started: a.boolean().default(false),
+      completed: a.boolean().default(false)
     })
     .identifier(['owner', 'date'])
     .authorization((allow) => [allow.owner()]),
