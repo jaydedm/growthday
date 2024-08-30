@@ -3,31 +3,40 @@
 import { SearchEntityItem } from '@/api/entities/types';
 import compact from 'lodash-es/compact';
 import {
-  searchAutocompleteVariables,
   SearchAutocompleteFilterInput,
-  searchAutocompleteQueryKey
+  searchAutocompleteQueryKey,
+  searchAutocompleteVariables
 } from './query-options';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, QueryKey, useQuery } from '@tanstack/react-query';
 
+/**
+ * Custom hook to fetch and cache search autocomplete results.
+ *
+ * This hook takes a filter input and performs a GraphQL query to retrieve
+ * search autocomplete results.
+ *
+ * @param filterInput - The input object containing search parameters used for filtering autocomplete results.
+ * @returns An array of `SearchEntityItem` objects.
+ */
 export function useSearchAutocomplete(
   filterInput: SearchAutocompleteFilterInput
 ) {
-  const queryKey = searchAutocompleteQueryKey(filterInput);
+  const queryKey: QueryKey = searchAutocompleteQueryKey(filterInput);
   const autocompleteOptions = searchAutocompleteVariables(filterInput);
   const graphqlClient = useGraphqlClient();
 
-  return useQuery({
+  return useQuery<SearchEntityItem[]>({
     queryKey,
     queryFn: async () => {
-      let { data, errors } = await graphqlClient.queries.searchEntities({
+      const { data, errors } = await graphqlClient.queries.searchEntities({
         ...autocompleteOptions,
         enableAutocomplete: true
       });
 
       if (errors?.length) {
-        throw errors;
+        throw new Error(errors.map((err) => err.message).join(', '));
       }
 
       return compact(
@@ -35,6 +44,7 @@ export function useSearchAutocomplete(
       ) as SearchEntityItem[];
     },
     enabled: (filterInput.query?.length ?? 0) >= 3,
-    placeholderData: keepPreviousData
+    placeholderData: keepPreviousData,
+    refetchOnWindowFocus: false
   });
 }
