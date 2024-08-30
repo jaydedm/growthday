@@ -23,6 +23,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -48,6 +49,7 @@ import com.growthday.views.ShareButton
 import com.growthday.models.LifescoreTimeRange
 import com.growthday.models.LifescoreType
 import com.growthday.screens.LifescoreHistoryScreen
+import com.growthday.views.player.MediaPlayerUIState
 
 val LocalLifescoreNavController =
     compositionLocalOf<NavHostController> { error("No LifescoreNavController provided to Authenticated Stack") }
@@ -58,6 +60,7 @@ val LocalLifescoreViewModel =
 fun LifescoreStack() {
     val navController = rememberNavController()
     val authNavController = LocalAuthNavController.current
+    val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
 
     val viewModel: LifescoresViewModel = viewModel() {
         LifescoresViewModel()
@@ -116,7 +119,10 @@ fun LifescoreStack() {
             NavHost(
                 navController = navController,
                 startDestination = "lifescores_landing",
-                modifier = Modifier.padding(top = paddingValues.calculateTopPadding())
+                modifier = Modifier.padding(
+                    top = paddingValues.calculateTopPadding(),
+                    bottom = mediaPlayerContainerHeight
+                )
             ) {
                 composable("lifescores_landing") {
                     LifeScoreScreen()
