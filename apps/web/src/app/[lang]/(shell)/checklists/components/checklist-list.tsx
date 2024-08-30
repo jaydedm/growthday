@@ -112,7 +112,7 @@ export function ChecklistList() {
   ]);
 
   return (
-    <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px', minHeight: '210px' }}>
+    <>
       {
         isLoading &&
         <Typography sx={{ mt: 1, ml: 1 }}>
@@ -135,6 +135,6 @@ export function ChecklistList() {
           </Button>
         </Box>
       )}
-    </Paper>
+    </>
   );
 }
