@@ -88,8 +88,7 @@ describe('ProfileForm', () => {
 
       expect(mockUpdateSession).toHaveBeenCalledWith({
         phone_number: '+12345678900',
-        name: 'John Doe',
-        phone_number_verified: true
+        name: 'John Doe'
       });
     });
 

@@ -85,8 +85,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
       }
       await updateSession({
         phone_number: data.phoneNumber,
-        name: data.name,
-        phone_number_verified: true
+        name: data.name
       });
       try {
         await updateUserProfile({

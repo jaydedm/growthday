@@ -43,10 +43,6 @@ export const handler: Schema['updateCognitoUser']['functionHandler'] = async (
           {
             Name: 'phone_number',
             Value: phoneNumber
-          },
-          {
-            Name: 'phone_number_verified',
-            Value: 'true'
           }
         ]
       };

@@ -1,5 +1,4 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
-import { postAuthentication } from '../functions/auth/post-authentication/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
@@ -113,7 +112,6 @@ export const auth = defineAuth({
   groups: ['admin', 'content'],
   triggers: {
     preSignUp,
-    postAuthentication,
     userMigration,
     postConfirmation: postSignupConfirmation
   },
@@ -124,7 +122,6 @@ export const auth = defineAuth({
     allow
       .resource(preSignUp)
       .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
-    allow.resource(postAuthentication).to(['updateUserAttributes']),
 
     allow.resource(joinReferralProgramHandler).to(['manageUsers']),
     allow.resource(updateReferralProfileHandler).to(['manageUsers']),
