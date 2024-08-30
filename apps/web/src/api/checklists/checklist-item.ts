@@ -32,6 +32,7 @@ export const createChecklistItemAPI = (
     };
     const firstResponse =
       await graphqlClient.models.ChecklistItem.list(queryVariables);
+    
     if (firstResponse.errors) {
       throw firstResponse.errors;
     }
@@ -43,7 +44,7 @@ export const createChecklistItemAPI = (
 
     while (nextToken) {
       const nextResponse =
-        await graphqlClient.models.ChecklistItem.list(queryVariables);
+        await graphqlClient.models.ChecklistItem.list({...queryVariables, nextToken});
       if (nextResponse.errors) throw nextResponse.errors;
       // merge results
       if (nextResponse.data) {
@@ -239,7 +240,7 @@ export function listChecklistItemsByOwnerAndDateQuery(nextToken?: string) {
       listChecklistItemByOwnerAndDate(
         owner: $owner,
         date: {
-          eq: $date
+          beginsWith: $date
         }
         ${nextToken ? ', nextToken: $nextToken' : ''}
       ) {
