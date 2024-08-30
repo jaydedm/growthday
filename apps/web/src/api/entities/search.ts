@@ -1,12 +1,12 @@
 'use client';
 
-import { SearchEntityItem } from './types';
 import compact from 'lodash-es/compact';
 import {
-  searchEntitiesVariables,
   SearchEntitiesFilterInput,
-  searchEntitiesQueryKey
+  searchEntitiesQueryKey,
+  searchEntitiesVariables
 } from './query-options';
+import { SearchEntityItem } from './types';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
