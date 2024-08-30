@@ -1,3 +1,4 @@
+// @ts-ignore
 import { env } from '$amplify/env/renew-offer';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';

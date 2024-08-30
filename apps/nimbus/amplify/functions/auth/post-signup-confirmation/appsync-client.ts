@@ -1,6 +1,7 @@
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/api';
 import type { Schema } from '../../../data/resource';
+// @ts-ignore
 import { env } from '$amplify/env/post-signup-confirmation';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 

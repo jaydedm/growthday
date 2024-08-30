@@ -1,3 +1,4 @@
+// @ts-ignore
 import { env } from '$amplify/env/pre-sign-up';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
