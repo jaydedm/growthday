@@ -6,6 +6,7 @@ import { assetSchema } from './schema/asset';
 import { challengeProgressSchema } from './schema/challenge-progress';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
+import { dashboardSchema } from './schema/dashboard';
 import { entitySchema } from './schema/entity';
 import { referralSchema } from './schema/referral';
 import { journalSchema } from './schema/journal';
@@ -33,6 +34,7 @@ const schema = a
     ...challengeProgressSchema,
     ...cognitoUserSchema,
     ...commentSchema,
+    ...dashboardSchema,
     ...entitySchema,
     ...chatSchema,
     ...journalSchema,
