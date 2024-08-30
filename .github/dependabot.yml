@@ -6,131 +6,147 @@ updates:
     schedule:
       interval: 'weekly'
     reviewers:
-      - "@GrowthDay/devops-team"
+      - '@GrowthDay/devops-team'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
-        
+        dependency-type: 'development'
+
   # Maintain dependencies for npm for nimbus
   - package-ecosystem: 'npm'
     directory: '/apps/nimbus'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     reviewers:
-      - "@GrowthDay/team-elrond"
+      - '@GrowthDay/team-elrond'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
 
-# Maintain dependencies for npm for web
+  # Maintain dependencies for npm for cirrus
+  - package-ecosystem: 'npm'
+    directory: '/apps/cirrus'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: 'all'
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - '@GrowthDay/team-elrond'
+    groups:
+      production-dependencies:
+        dependency-type: 'production'
+      development-dependencies:
+        dependency-type: 'development'
+
+  # Maintain dependencies for npm for web
   - package-ecosystem: 'npm'
     directory: '/apps/web'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     reviewers:
-      - "@GrowthDay/team-elrond"
+      - '@GrowthDay/team-elrond'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
-
-  # Maintain dependencies for npm for data-sync
-  - package-ecosystem: 'npm'
-    directory: '/apps/data-sync'
-    allow:
-      # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
-    schedule:
-      interval: 'weekly'
-    reviewers:
-      - "@GrowthDay/team-elrond"
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-      development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
 
   # Maintain dependencies for npm for android
   - package-ecosystem: 'gradle'
     directory: '/apps/android'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     reviewers:
-      - "mikemeyer30"
+      - 'mikemeyer30'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
+
+  # Maintain dependencies for npm for ios
+  - package-ecosystem: 'npm'
+    directory: '/apps/android'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: 'all'
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - 'mikemeyer30'
+    groups:
+      production-dependencies:
+        dependency-type: 'production'
+      development-dependencies:
+        dependency-type: 'development'
+
+  - package-ecosystem: 'bundler'
+    directory: '/apps/android/fastlane'
+    allow:
+      # Allow both direct and indirect updates for all packages
+      - dependency-type: 'all'
+    schedule:
+      interval: 'weekly'
+    groups:
+      production-dependencies:
+        dependency-type: 'production'
+      development-dependencies:
+        dependency-type: 'development'
 
   # Maintain dependencies for npm for ios
   - package-ecosystem: 'swift'
     directory: '/apps/ios'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     reviewers:
-      - "chriswindings"
+      - 'chriswindings'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
-  
+        dependency-type: 'development'
+
   # Maintain dependencies for npm for ios
   - package-ecosystem: 'npm'
     directory: '/apps/ios'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     reviewers:
-      - "chriswindings"
+      - 'chriswindings'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
 
   - package-ecosystem: 'bundler'
     directory: '/apps/ios/fastlane'
     allow:
       # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
+      - dependency-type: 'all'
     schedule:
       interval: 'weekly'
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
       development-dependencies:
-        dependency-type: "development"
-
-  - package-ecosystem: 'bundler'
-    directory: '/apps/android/fastlane'
-    allow:
-      # Allow both direct and indirect updates for all packages
-      - dependency-type: "all"
-    schedule:
-      interval: 'weekly'
-    groups:
-      production-dependencies:
-        dependency-type: "production"
-      development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'

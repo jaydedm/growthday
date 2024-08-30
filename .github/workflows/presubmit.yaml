@@ -1,14 +1,13 @@
+name: Shared PR Checks
+
 on:
   pull_request:
     branches:
       - main
   merge_group:
     types: [checks_requested]
+
 jobs:
-  # This is the best way to ensure no work is done on PR that doesn't need to be
-  # GitHub Actions doesn't support "sometimes" required checks in monorepos
-  # so the workaround is to get a list of changes files and then run subsequent
-  # jobs based on what changed in the PR
   changes:
     runs-on: ubuntu-latest
     name: Get Changed Files
@@ -26,28 +25,28 @@ jobs:
       - uses: dorny/paths-filter@v3
         id: filter
         with:
-          # required to get the action to not use Github's API
           token: ''
           filters: |
             android:
-            - './apps/android/**'
+              - './apps/android/**'
             ios:
-            - './apps/ios/**'
+              - './apps/ios/**'
             nimbus:
-            - './apps/nimbus/**'
+              - './apps/nimbus/**'
             cirrus:
-            - './apps/cirrus/**'
+              - './apps/cirrus/**'
             pipeline-infrastructure:
-            - './pipeline-infrastructure/**'
+              - './pipeline-infrastructure/**'
             shared:
-            - './apps/shared/**'
+              - './apps/shared/**'
+
   validate-pipeline-cloudformation:
-    name: Validate Pipeline Cloudformation
+    name: Validate Pipeline CloudFormation
     runs-on: ubuntu-latest
     needs: [changes]
     permissions:
       contents: read
-    if: ${{ (needs.changes.outputs.pipeline-infrastructure == 'true') }}
+    if: ${{ needs.changes.outputs.pipeline-infrastructure == 'true' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -61,13 +60,14 @@ jobs:
           do
               sam validate --lint --template-file $i
           done
+
   validate-shared-cloudformation:
-    name: Validate Shared Cloudformation
+    name: Validate Shared CloudFormation
     runs-on: ubuntu-latest
     needs: [changes]
     permissions:
       contents: read
-    if: ${{ (needs.changes.outputs.shared == 'true') }}
+    if: ${{ needs.changes.outputs.shared == 'true' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -81,54 +81,3 @@ jobs:
           do
               sam validate --lint --template-file $i
           done
-  nimbus-tests:
-    name: Nimbus Unit Tests
-    runs-on: ubuntu-latest
-    needs: [changes]
-    environment: dev
-    permissions:
-      contents: read
-      id-token: write
-    defaults:
-      run:
-        working-directory: apps/nimbus
-    if: ${{needs.changes.outputs.nimbus == 'true'}}
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: apps/nimbus/package-lock.json
-      - name: Install dependencies
-        run: npm ci
-      - name: Run Unit tests
-        run: npm run test
-  # Cirrus, there are no tests, try to compile
-  cirrus-tests:
-    name: Cirrus Unit Tests
-    runs-on: ubuntu-latest
-    needs: [changes]
-    environment: dev
-    permissions:
-      contents: read
-      id-token: write
-    defaults:
-      run:
-        working-directory: apps/cirrus
-    if: ${{needs.changes.outputs.cirrus == 'true'}}
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: apps/cirrus/package-lock.json
-      - name: Install dependencies
-        run: npm ci
-      - name: Compile
-        run: npm run build
