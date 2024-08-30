@@ -5,6 +5,7 @@ struct LearnShelf: View {
     var items: [any Searchable]
     var title: String
     var showAll: Bool = true
+    var height: Double = 161
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -24,11 +25,15 @@ struct LearnShelf: View {
                 LazyHStack(spacing: .none) {
                     Spacer().frame(width: 12)
                     ForEach(items.indices, id: \.self) { index in
-                        LearnCard(item: items[index])
+                        if items[index].entityType == .challenge{
+                            ChallengeCard(item: items[index] as! Challenge)
+                        } else {
+                            LearnCard(item: items[index])
+                        }
                     }
                     Spacer().frame(width: 12)
                 }
-            }.frame(height: 161)
+            }.frame(height: height)
         }.padding(.bottom, 36)
     }
 }

@@ -97,6 +97,9 @@
     "%@" : {
 
     },
+    "%@ joined" : {
+
+    },
     "%lld" : {
       "localizations" : {
         "en-GB" : {
@@ -133,6 +136,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ""
+          }
+        }
+      }
+    },
+    "%lld day%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld day%2$@"
           }
         }
       }
@@ -987,6 +1000,9 @@
           }
         }
       }
+    },
+    "Challenge Details " : {
+
     },
     "Change Journal Type" : {
 
@@ -3278,7 +3294,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -4054,7 +4069,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

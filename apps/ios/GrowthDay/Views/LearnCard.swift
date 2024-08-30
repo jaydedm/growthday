@@ -1,10 +1,11 @@
 import SwiftUI
 import AVKit
+import Kingfisher
 
 struct LearnCard: View {
     var item: any Searchable
     @Environment(MediaPlayerModel.self) private var player
-    
+
     func handlePress() async {
         await item.action(context: SearchContext(player: player))
     }
@@ -14,21 +15,14 @@ struct LearnCard: View {
             if let url = item.imageUrl {
                 ZStack {
                     Button(action: { Task { await handlePress() } }) {
-                        AsyncImage(url: url) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image.resizable()
-                                    .aspectRatio(contentMode: .fill)
-                            case .empty:
+                        KFImage(url)
+                            .resizable()
+                            .placeholder {
                                 ProgressView()
-                            case .failure(_):
-                                EmptyView()
-                            @unknown default:
-                                EmptyView()
                             }
-                        }
-                        .frame(width: 286, height: 161)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 286, height: 161)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }

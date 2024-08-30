@@ -13,19 +13,27 @@ protocol Searchable: Codable {
     var entityType: EntityType { get }
     var images: [EntityImage?]? { get }
     var imageUrl: URL? { get }
-    
+    var imagePortraitUrl: URL? { get }
+
     /// Used by any `Searchable` to perform actions when item is shown in the UI as a card.
     func action(context: SearchContext) async
 }
 
 extension Searchable {
-    /// Utilify function used by any `Searchable` to render an image in the UI on a card.
+    /// Utility function used by any `Searchable` to render an image in the UI on a card.
     var imageUrl: URL? {
         if let url = images?.first?.unsafelyUnwrapped.url {
             return URL(string: url)
         } else {
             return nil
         }
+    }
+    /// Utility function used by any `Searchable` to render the portrait image in the UI on a card.
+    var imagePortraitUrl: URL? {
+        if let portraitImage = images?.compactMap({ $0 }).first(where: { $0.imageType == .portrait }) {
+            return URL(string: portraitImage.url)
+        }
+        return nil
     }
 }
 

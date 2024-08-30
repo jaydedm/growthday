@@ -34,6 +34,8 @@ class SearchModel: ObservableObject {
                         return Course(from: $0!._source)
                     case .courseLesson:
                         return CourseLesson(from: $0!._source)
+                    case .challenge:
+                        return Challenge(from: $0!._source)
                     default:
                         return nil
                     }
@@ -54,7 +56,7 @@ class SearchModel: ObservableObject {
     func nextPage(query: String, limit: Int? = 15) async {
         if (self.total == self.searchResults.count) { return }
         let response = await GrowthDayAPI.query(request: .searchEntities(query: query, pageStart: resultCount, pageSize: limit))
-
+        
         if let searchResponse = response {
             DispatchQueue.main.async { [weak self] in
                 searchResponse.hits?.forEach {

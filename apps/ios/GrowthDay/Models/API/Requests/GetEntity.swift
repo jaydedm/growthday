@@ -24,6 +24,8 @@ extension GraphQLRequest {
                   url
                   imageType
                 }
+                startTime
+                validUntil
               }
             }
         """
@@ -48,5 +50,7 @@ struct EntityWithoutChildren: Codable {
     var images: [EntityImage?]?
     var visibility: EntityVisibility
     var assets: Items<Asset>?
+    var startTime: Temporal.DateTime?
+    var validUntil: Temporal.DateTime?
 }
 

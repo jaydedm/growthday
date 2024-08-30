@@ -5,6 +5,7 @@ import Amplify
     var courses: [Course] = []
     var replays: [Replay] = []
     var recentlyPlayed: [RecentlyPlayed] = []
+    var challenges: [Challenge] = []
     
     init() {
         Task {
@@ -13,13 +14,13 @@ import Amplify
         
         Task {
             await (
-                fetchCoursesAndReplays()
+                fetchLearnScreenEntities()
             )
         }
     }
     
-    func fetchCoursesAndReplays() async {
-        let response = await GrowthDayAPI.query(request: .getCoursesAndReplays())
+    func fetchLearnScreenEntities() async {
+        let response = await GrowthDayAPI.query(request: .getLearnScreenEntities())
         
         if let courseResults = response?.courses.items {
             courses = courseResults
@@ -27,6 +28,10 @@ import Amplify
         
         if let replayResults = response?.replays.items {
             replays = replayResults
+        }
+        
+        if let challengeResults = response?.challenges.items {
+            challenges = challengeResults
         }
     }
     
