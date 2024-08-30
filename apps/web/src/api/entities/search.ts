@@ -38,14 +38,13 @@ export function useSearchEntities(filterInput: SearchEntitiesFilterInput) {
       >(queryKey);
 
       let suggest = existingData?.pages?.[0]?.suggest;
-
       let { data, errors } = await graphqlClient.queries.searchEntities({
         ...listOptions,
         query: suggest || listOptions.query,
         pageStart: pageParam
       });
 
-      if (data?.suggest) {
+      if (data?.suggest && data?.hits?.length === 0) {
         suggest = data?.suggest;
         const updatedResults = await graphqlClient.queries.searchEntities({
           ...listOptions,
