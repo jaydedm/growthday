@@ -32,7 +32,7 @@ extension GraphQLRequest {
         }
         """
 
-        var variables: [String: Any] = [
+        let variables: [String: Any] = [
             "owner": owner,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any
@@ -50,41 +50,52 @@ extension GraphQLRequest {
     static func listGrowthCoinTransactionBySourceEventAndCreatedAt(
         sourceEvent: String,
         createdAt: String,
-        sortDirection: String? = "DESC",
+        sortDirection: String? = "ASC",
         limit: Int? = 1
-    ) -> GraphQLRequest<Items<GrowthCoinTransaction>> {
-        
-        let operationName = "listGrowthCoinTransactionBySourceEventAndCreatedAt"
+    ) async -> GraphQLRequest<Items<GrowthCoinTransaction>> {
+        let user = await AuthSessionModel.getCurrentUser()
+        let owner = "\(user?.userId ?? "")"
+        let operationName = "listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt"
         let document = """
-        query ($sourceEvent: GrowthCoinTransactionSourceEvent!, $createdAt: ModelStringKeyConditionInput, $sortDirection: ModelSortDirection, $limit: Int) {
-          \(operationName)(
-            sourceEvent: $sourceEvent
-            createdAt: $createdAt
-            sortDirection: $sortDirection
-            limit: $limit
-          ) {
-            items {
-              id
-              coinsAdded
-              startBalance
-              endBalance
-              createdAt
-              source
-              sourceEvent
-              owner
-              updatedAt
+        query ListGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt(
+            $owner: String!,
+            $sourceEventCreatedAt: ModelGrowthCoinTransactionGrowthCoinTransactionsByOwnerAndSourceEventAndCreatedAtCompositeKeyConditionInput,
+            $sortDirection: ModelSortDirection,
+            $limit: Int,
+            $filter: ModelGrowthCoinTransactionFilterInput,
+            $nextToken: String
+        ) {
+            \(operationName)(
+                owner: $owner,
+                sourceEventCreatedAt: $sourceEventCreatedAt,
+                sortDirection: $sortDirection,
+                limit: $limit,
+                filter: $filter,
+                nextToken: $nextToken
+            ) {
+                items {
+                    id
+                    coinsAdded
+                    startBalance
+                    endBalance
+                    createdAt
+                    source
+                    sourceEvent
+                    owner
+                    updatedAt
+                }
+                nextToken
             }
-          }
         }
         """
         
-        var variables: [String: Any] = [
-            "sourceEvent": sourceEvent,
+        let variables: [String: Any] = [
+            "owner": owner,
+            "sourceEventCreatedAt": ["ge": ["sourceEvent": sourceEvent, "createdAt": createdAt]],
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,
-            "createdAt": ["ge": createdAt]
+            "filter": ["sourceEvent": ["eq": sourceEvent]]
         ]
-        
         
         return GraphQLRequest<Items<GrowthCoinTransaction>>(
             document: document,

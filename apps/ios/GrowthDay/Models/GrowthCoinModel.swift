@@ -9,7 +9,7 @@ struct GrowthCoinModel {
         sourceEvent: GrowthCoinTransactionSourceEvent,
         validator: GrowthCoinTransactionValidator? = .oncePerDay
     ) async -> GrowthCoinTransaction? {
-        
+        let owner = await AuthSessionModel.getCurrentUser()?.userId
         let createdAt = ISO8601DateFormatter().string(from: Date().startOfDayUTC())
         
         // Fetch the most recent transaction by owner
@@ -45,7 +45,8 @@ struct GrowthCoinModel {
                 endBalance: endBalance,
                 createdAt: Temporal.DateTime(Date()),
                 source: source,
-                sourceEvent: sourceEvent
+                sourceEvent: sourceEvent,
+                owner: owner
             )
             
             // Create the transaction via GraphQL API
