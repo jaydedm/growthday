@@ -9,7 +9,7 @@ export const dashboardSchema = {
   DashboardCard: a
     .model({
       date: a.date().required(),
-      children: a.ref('DashboardCardItem').required().array()
+      children: a.hasMany('DashboardCardItem', 'date')
     })
     .identifier(['date'])
     .authorization((allow) => [
@@ -24,6 +24,8 @@ export const dashboardSchema = {
       type: a.enum(['ENTITY', 'CHECKLIST', 'JOURNAL', 'LIFESCORE']),
       streakType: a.enum(['DAILY', 'EVENING']),
       image: a.ref('DashboardCardImage'),
+      date: a.date().required(),
+      parent: a.belongsTo('DashboardCard', 'date'),
 
       entityId: a.id(),
       customPrompt: a.string(),
