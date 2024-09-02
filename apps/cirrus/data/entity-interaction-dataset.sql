@@ -1,6 +1,12 @@
 -- noinspection SqlNoDataSourceInspectionForFile
 
 -------
+-- Items interactions dataset CSV export
+-- header:
+-- USER_ID,ITEM_ID,ENTITY_TYPE,CHANNEL,PLAN_LEVEL,EVENT_SOURCE,TIMESTAMP
+-------
+
+-------
 -- Union of Strapi tables: courses, course-lessons, events
 -------
 
@@ -173,7 +179,9 @@ WHERE events_count > 2
 UNLOAD ('SELECT * FROM view_interactions')
   TO 's3://cirrus-personalize-dataset-exports/entity-interactions/'
   IAM_ROLE 'arn:aws:iam::339712879782:role/AmazonRedshift-CommandsAccessRole'
-  DELIMITER ','
   ADDQUOTES
   ALLOWOVERWRITE
-  PARALLEL OFF;
+  DELIMITER ','
+  EXTENSION 'csv'
+  HEADER
+  PARALLEL ON;
