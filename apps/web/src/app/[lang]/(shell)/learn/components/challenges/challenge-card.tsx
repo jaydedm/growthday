@@ -13,7 +13,6 @@ import { Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { AspectRatio } from '@/components/aspect-ratio';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
@@ -78,17 +77,6 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
               padding: 2
             }}
           >
-            <TypographyEllipsis
-              variant="h5"
-              lineHeight="1.2"
-              letterSpacing="-0.5px"
-              fontWeight={900}
-              rows={3}
-              textTransform="uppercase"
-              color="common.white"
-            >
-              {entity.title}
-            </TypographyEllipsis>
             {!progress && (
               // This block renders when there is no progress on the challenge
               <ChallengeSocialProof
