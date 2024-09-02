@@ -50,6 +50,7 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.2.0",
     "@aws-amplify/backend-cli": "^1.2.3",
+    "@aws-amplify/plugin-types": "^1.2.1",
     "@aws-sdk/credential-provider-node": "^3.632.0",
     "@parcel/watcher": "^2.4.1",
     "@types/aws-lambda": "^8.10.145",
