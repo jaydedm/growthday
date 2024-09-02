@@ -20,9 +20,9 @@ const SSM_KEY_EVENT_BUS = '/shared/event-bus/custom-main';
  * - event bus rules
  * - queues, etc.
  *
- * @class EventResources
+ * @class EventStack
  */
-export class EventResources extends constructs.Construct {
+export class EventStack extends constructs.Construct {
   readonly id: string;
   readonly stack: cdk.Stack;
 

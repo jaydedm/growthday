@@ -12,7 +12,7 @@ import { createFilter } from './filter';
  * Represents a stack with AWS Personalize resources including:
  * data-group, datasets and a solution.
  */
-export class PersonalizeApi extends constructs.Construct {
+export class PersonalizeStack extends constructs.Construct {
   readonly id: string;
   readonly bucket: string;
   readonly stack: cdk.Stack;

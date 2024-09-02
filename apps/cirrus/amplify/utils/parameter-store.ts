@@ -1,6 +1,6 @@
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Stack } from 'aws-cdk-lib';
-import { Backend } from '../backend';
+import * as constructs from 'constructs';
 
 /**
  * A class that resolves AWS SSM parameters.
@@ -14,10 +14,10 @@ import { Backend } from '../backend';
 export class SsmParameterResolver {
   private readonly stack: Stack;
 
-  constructor(backend: Backend) {
-    // Any already defined stack on `backend` at the time of instantiation
-    const bucketStack = backend.storage.resources.bucket.stack;
-    this.stack = new Stack(bucketStack, 'SsmResolverStack', {
+  constructor(scope: constructs.Construct) {
+    // This creates a new root level stack
+    // `NestedStack` doesn't hold `env` and cannot be used for SSM param resolution
+    this.stack = new Stack(scope, 'SsmResolver', {
       env: {
         account: process.env.CDK_DEFAULT_ACCOUNT,
         region: process.env.CDK_DEFAULT_REGION
