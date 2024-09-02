@@ -45,10 +45,9 @@ export const dashboardSchema = {
 
       owner: a
         .string()
-        .authorization((allow) => [
-          allow.owner().to(['create', 'read', 'delete'])
-        ])
+        .required()
     })
+    .identifier(['owner', 'date'])
     .authorization((allow) => [allow.owner()]),
   DashboardProgressItem: a.customType({
     completeTime: a.datetime(),

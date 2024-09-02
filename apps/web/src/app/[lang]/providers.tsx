@@ -18,6 +18,7 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { createLocalizedTheme } from '@/utils/theme';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experimental';
 import { getQueryClient } from '@/libs/react-query/client';
 import { WebVitals } from '@/components/web-vitals';
 import '@/libs/dayjs';
@@ -83,14 +84,16 @@ export function Providers({
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>
-            <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
-              <CssBaseline />
-              <WebVitals />
-              {children}
-              <PlayerProvider />
-              <AppSnackbarProvider />
-              <FeedbackProvider />
-            </CssVarsProvider>
+            <ReactQueryStreamedHydration>
+              <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
+                <CssBaseline />
+                <WebVitals />
+                {children}
+                <PlayerProvider />
+                <AppSnackbarProvider />
+                <FeedbackProvider />
+              </CssVarsProvider>
+            </ReactQueryStreamedHydration>
           </QueryClientProvider>
         </AppRouterCacheProvider>
       </I18nProvider>

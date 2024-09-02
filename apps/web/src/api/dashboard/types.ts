@@ -1,0 +1,30 @@
+import type { Schema } from '@/schema';
+import { SelectionSet } from 'aws-amplify/data';
+
+export const dashboardCardSelectionSet = [
+  'date',
+  'children.id',
+  'children.order',
+  'children.type',
+  'children.streakType',
+  'children.image.s3Key',
+  'children.image.width',
+  'children.image.height',
+  'children.date',
+  'children.entityId',
+  'children.customPrompt',
+  'children.assessmentType'
+] as const;
+
+export type DashboardCard = SelectionSet<
+  Schema['DashboardCard']['type'],
+  typeof dashboardCardSelectionSet
+>;
+
+export type DashboardCardItem = DashboardCard['children'][number];
+
+export type DashboardProgress = Schema['DashboardProgress']['type'];
+
+export type DashboardProgressItem = NonNullable<
+  DashboardProgress['children']
+>[number];
