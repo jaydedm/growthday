@@ -1,4 +1,3 @@
-// @ts-ignore
 import { env } from '$amplify/env/data-sync-sqs';
 import { generateClient } from 'aws-amplify/api';
 import type { Schema } from '../../../../data/resource';

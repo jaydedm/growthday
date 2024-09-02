@@ -1,4 +1,3 @@
-// @ts-ignore
 import { env } from '$amplify/env/add-payment-method';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';

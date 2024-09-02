@@ -1,5 +1,4 @@
-// @ts-ignore
-import { env } from '$amplify/env/join-referral-program';
+import { env } from '$amplify/env/get-referral-earnings-summary';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import dayjs from 'dayjs';

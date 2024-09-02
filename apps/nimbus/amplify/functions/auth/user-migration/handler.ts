@@ -1,7 +1,6 @@
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { UserMigrationTriggerHandler } from 'aws-lambda';
-// @ts-ignore
 import { env } from '$amplify/env/user-migration';
 import { Logger } from '@aws-lambda-powertools/logger';
 import axios from 'axios';

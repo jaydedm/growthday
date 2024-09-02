@@ -1,6 +1,5 @@
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
-// @ts-ignore
 import { env } from '$amplify/env/update-cognito-user';
 
 import {
