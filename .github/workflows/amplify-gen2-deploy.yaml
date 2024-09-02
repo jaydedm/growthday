@@ -74,7 +74,7 @@ jobs:
         env:
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}} --debug
       - name: Deploy Cirrus Backend Resources
         if: ${{ inputs.build-backend == 'true' && inputs.amplify-app-name == 'cirrus' }}
         env:
