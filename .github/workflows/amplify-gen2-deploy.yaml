@@ -80,7 +80,7 @@ jobs:
         env:
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.CIRRUS_APP_ID}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.CIRRUS_APP_ID}} --debug
       - name: Deploy Frontend Resources
         if: ${{inputs.webhook-url != ''}}
         run: |
