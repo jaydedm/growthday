@@ -1,16 +1,14 @@
 import type { Schema } from '@/schema';
 import { useGetDashboardCard } from './get';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { DashboardProgress, DashboardProgressItem } from './types';
 import { produce } from 'immer';
 import { getDashboardProgressQueryKey } from './query-options';
 import { markAsCompleted } from './utils';
 
-export function useCreateDashboardProgress(date: string) {
+export function useCreateDashboardProgress(owner: string, date: string) {
   const { data: dashboardCard } = useGetDashboardCard(date);
-  const userId = authStore.useTracked.userId();
   const queryKey = getDashboardProgressQueryKey(date);
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
@@ -25,7 +23,7 @@ export function useCreateDashboardProgress(date: string) {
 
       const createProgress: Schema['DashboardProgress']['createType'] = {
         date,
-        owner: userId ?? '',
+        owner,
         completeTime: null,
         children
       };

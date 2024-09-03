@@ -94,11 +94,8 @@
       "update": "Erro ao atualizar o item da lista de verificação. Por favor, tente novamente mais tarde!"
     },
     "placeholder": "Item da lista de verificação",
-    "recurrence-label": "Recorrência",
     "recurrence": {
-      "daily": "Repita diariamente",
-      "none": "Não se repete",
-      "weekly": "Repita semanalmente"
+      "daily": "Repita diariamente"
     },
     "task-item": "Item de tarefa",
     "task-saved": "Tarefa salva"
@@ -149,6 +146,10 @@
   "courses": {
     "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados cursos"
+  },
+  "dashboard": {
+    "daily-streak-title": "<0/>Sua sequência diária de crescimento",
+    "evening-streak-title": "<0/>Sua sequência de crescimento noturno"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",
@@ -336,7 +337,6 @@
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
     "dailyFire": "Fogo Diário",
     "likeCount": "{LIKES_COUNT, plural, one {# Gosto} other {# Gostos}}",
-    "message": "O seu dia de crescimento",
     "shareCount": "{SHARES_COUNT, plural, one {# Partilhar} other {# Ações}}",
     "tabComments": "Comentários",
     "tabLike": "Gosto",
@@ -896,8 +896,6 @@
     "noQueryTitle": "Tem de digitar um termo de pesquisa",
     "notResultsSubtitle": "Pesquise novamente ou navegue em nossos tópicos e cursos populares",
     "notResultsTitle": "Não foi possível encontrar resultados para \"{searchTerm}\"",
-    "originalResult": "Você pesquisou originalmente em <0>{actualQuery}</0>",
-    "showingResults": "Você está vendo resultados para <0>{query}</0>",
     "title": "Resultados da Pesquisa"
   },
   "settings": {

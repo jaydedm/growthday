@@ -94,11 +94,8 @@
       "update": "Error updating Checklist Item. Please try again later!"
     },
     "placeholder": "Checklist item",
-    "recurrence-label": "Recurrence",
     "recurrence": {
-      "daily": "Repeat Daily",
-      "none": "Does not repeat",
-      "weekly": "Repeat Weekly"
+      "daily": "Repeat Daily"
     },
     "task-item": "Task Item",
     "task-saved": "Task saved"
@@ -149,6 +146,10 @@
   "courses": {
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No courses found"
+  },
+  "dashboard": {
+    "daily-streak-title": "<0/> Your daily growth streak",
+    "evening-streak-title": "<0/> Your evening growth streak"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
@@ -336,7 +337,6 @@
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "dailyFire": "Daily Fire",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
-    "message": "Your day of growth",
     "shareCount": "{SHARES_COUNT, plural, one {# Share} other {# Shares}}",
     "tabComments": "Comments",
     "tabLike": "Like",
@@ -896,8 +896,6 @@
     "noQueryTitle": "You have to type a search term",
     "notResultsSubtitle": "Search again or browse from our popular topics and courses",
     "notResultsTitle": "We couldn't find results for \"{searchTerm}\"",
-    "originalResult": "You originally searched <0>{actualQuery}</0>",
-    "showingResults": "You're seeing results for <0>{query}</0>",
     "title": "Search Results"
   },
   "settings": {

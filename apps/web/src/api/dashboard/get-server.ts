@@ -34,10 +34,8 @@ export async function getDashboardCard(date: string) {
   });
 }
 
-export async function getDashboardProgress(date: string) {
-  const user = await getCurrentUserServer();
-
-  if (!user?.id) return null;
+export async function getDashboardProgress(owner: string, date: string) {
+  if (!owner) return;
 
   const queryKey = getDashboardProgressQueryKey(date);
   const graphqlClient = await getServerGraphqlClient();
@@ -47,7 +45,7 @@ export async function getDashboardProgress(date: string) {
     queryKey,
     queryFn: async () => {
       const { data, errors } = await graphqlClient.models.DashboardProgress.get(
-        { date, owner: user.id }
+        { date, owner }
       );
       if (errors?.length) {
         throw errors;

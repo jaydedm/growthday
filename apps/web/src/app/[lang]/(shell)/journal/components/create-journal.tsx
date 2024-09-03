@@ -24,6 +24,9 @@ import {
   journalPrompts
 } from '../constants/journal-prompts';
 import { ImageUploadList } from '@/components/image-upload-list';
+import { S3Image } from '@/components/s3-image';
+import Box from '@mui/material/Box';
+import { absoluteFill } from '@/utils/styles';
 
 type CreateJournalProps = {
   hideJournalPrompts?: boolean;
@@ -32,6 +35,8 @@ type CreateJournalProps = {
   parentId?: NonNullable<Journal['parentId']>;
   onCreate?(): void;
   readOnly?: boolean;
+  customPrompt?: string | null;
+  customPromptImage?: UploadedImage | null;
 };
 
 export function CreateJournal({
@@ -41,7 +46,9 @@ export function CreateJournal({
   parentId,
   onCreate,
   // Make editor readonly and disable submit
-  readOnly
+  readOnly,
+  customPrompt,
+  customPromptImage
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
@@ -130,7 +137,9 @@ export function CreateJournal({
       datetime: dayjs().tz().toISOString(),
       journalType,
       responses,
-      customPrompts: customPrompts.map((prompt) => i18n.t(prompt)),
+      customPrompts: customPrompt
+        ? [customPrompt]
+        : customPrompts.map((prompt) => i18n.t(prompt)),
       images,
       parentId
     });
@@ -143,6 +152,7 @@ export function CreateJournal({
     );
     resetResponses(JournalType.CUSTOM);
   }, [
+    customPrompt,
     disabledState,
     isValid,
     mutateAsync,
@@ -193,7 +203,7 @@ export function CreateJournal({
         </StyledTabs>
       )}
       <Paper sx={{ p: 3, position: 'relative', ...paperContainerStyles }}>
-        {journalType !== JournalType.CUSTOM && (
+        {!hideJournalPrompts && journalType !== JournalType.CUSTOM && (
           <Button
             sx={{ position: 'absolute', top: 16, right: 16 }}
             variant="text"
@@ -203,6 +213,40 @@ export function CreateJournal({
           </Button>
         )}
         <Stack direction="column" spacing={3}>
+          {customPrompt && (
+            <Box
+              sx={{
+                borderRadius: 1,
+                overflow: 'hidden',
+                backgroundColor: 'grey.900',
+                position: 'relative',
+                p: 3
+              }}
+            >
+              {customPromptImage?.s3Key && (
+                <>
+                  <S3Image
+                    s3Key={customPromptImage.s3Key}
+                    fill
+                    style={{ objectFit: 'cover', zIndex: 0 }}
+                  />
+                  <Box
+                    sx={[absoluteFill, { backgroundColor: 'rgba(0,0,0,0.5)' }]}
+                  />
+                </>
+              )}
+              {/* background is always going to be dark or image, thereby white text */}
+              <Typography
+                position="relative"
+                zIndex={2}
+                textAlign="center"
+                color="white"
+                fontWeight={600}
+              >
+                {customPrompt}
+              </Typography>
+            </Box>
+          )}
           {questions.map((question, index, array) => {
             const prompt = i18n.t(question).trim();
             return (

@@ -94,11 +94,8 @@
       "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard!"
     },
     "placeholder": "Élément de la liste",
-    "recurrence-label": "Récurrence",
     "recurrence": {
-      "daily": "Répétez tous les jours",
-      "none": "Ne se répète pas",
-      "weekly": "Répéter chaque semaine"
+      "daily": "Répétez tous les jours"
     },
     "task-item": "Élément de tâche",
     "task-saved": "Tâche enregistrée"
@@ -149,6 +146,10 @@
   "courses": {
     "emptyStateSubtitle": "Parcourez nos sujets et cours les plus populaires ci-dessous",
     "emptyStateTitle": "Aucun cours n'a été trouvé"
+  },
+  "dashboard": {
+    "daily-streak-title": "<0/>Votre cycle de croissance quotidien",
+    "evening-streak-title": "<0/>Votre série de croissance du soir"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
@@ -336,7 +337,6 @@
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
     "dailyFire": "Incendie quotidien",
     "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "message": "Votre journée de croissance",
     "shareCount": "{SHARES_COUNT, plural, one {# Partager} other {# Actions}}",
     "tabComments": "Commentaires",
     "tabLike": "Comme",
@@ -896,8 +896,6 @@
     "noQueryTitle": "Vous devez saisir un terme de recherche",
     "notResultsSubtitle": "Effectuez une nouvelle recherche ou parcourez nos sujets et cours les plus populaires",
     "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
-    "originalResult": "Vous avez initialement recherché <0>{actualQuery}</0>",
-    "showingResults": "Vous voyez des résultats pour <0>{query}</0>",
     "title": "Résultats de recherche"
   },
   "settings": {

@@ -4,6 +4,7 @@ import { AssetType, EntityImageType, EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
 import { playerStore } from '@/stores/player-store';
+import { clsx } from 'clsx';
 import round from 'lodash-es/round';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
@@ -15,6 +16,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useMemo } from 'react';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
+import classes from './entity-playback.module.scss';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -131,6 +133,10 @@ function EntityPlaybackChild({
           storage="gd-vidstack-player"
           onPlay={handlePlay}
           onPause={handlePause}
+          className={clsx(
+            playerProps.className,
+            entityType === EntityType.DAILYFIRE && classes.dailyfirePlayer
+          )}
         />
       </RestrictAuthenticated>
     </AspectRatio>

@@ -1,0 +1,43 @@
+.dailyfirePlayer {
+  &[data-media-player][data-layout='audio'],
+  &[data-media-player][data-layout='audio']:not([data-fullscreen]) {
+    background-color: var(--mui-palette-secondary-main);
+    background-image: url(../../../../../../assets/images/daily-fire-bg.webp);
+    background-size: cover;
+    background-position: center;
+
+    :global {
+      .vds-audio-layout {
+        &.dark,
+        &.light {
+          --default-bg: transparent;
+          --default-brand: rgb(255 255 255);
+          --default-color: var(--default-brand);
+          --media-controls-color: var(--default-color);
+          --media-slider-track-bg: rgba(255, 255, 255, 0.3);
+          --media-slider-track-progress-bg: rgba(255, 255, 255, 0.5);
+          --media-brand: var(--default-brand);
+          --audio-play-button-bg: rgba(10, 10, 10, 0.3);
+          border-radius: inherit;
+
+          .vds-volume-slider.vds-slider {
+            --media-slider-track-fill-bg: var(--mui-palette-secondary-main);
+          }
+        }
+
+        &.light {
+          .vds-volume-slider.vds-slider {
+            --media-slider-track-bg: rgba(10, 10, 10, 0.3);
+          }
+        }
+
+        .dark {
+          --audio-play-button-bg: rgba(255, 255, 255, 0.3);
+          .vds-volume-slider.vds-slider {
+            --media-slider-track-bg: var(--mui-palette-secondary-main);
+          }
+        }
+      }
+    }
+  }
+}
