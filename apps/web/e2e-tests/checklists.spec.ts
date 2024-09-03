@@ -19,11 +19,12 @@ test.describe('Checklists', () => {
       );
     });
 
-    await test.step('should have full checklist calendar button', async () => {
-      await expect(
-        page.locator('#checklist-full-calendar-menu-button')
-      ).toBeVisible();
-    });
+    // TODO: Enable with checklist monthly calendar
+    // await test.step('should have full checklist calendar button', async () => {
+    //   await expect(
+    //     page.locator('#checklist-full-calendar-menu-button')
+    //   ).toBeVisible();
+    // });
 
     await test.step('should have checklist calendar', async () => {
       await expect(page.locator('#checklist-calendar')).toBeVisible();
@@ -95,7 +96,8 @@ test.describe('Checklists', () => {
     });
   });
 
-  test('checklist full calendar', async ({ page }) => {
+  // TODO: Enable with checklist monthly calendar
+  test.skip('checklist full calendar', async ({ page }) => {
     await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
