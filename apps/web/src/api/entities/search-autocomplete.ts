@@ -26,24 +26,28 @@ export function useSearchAutocomplete(
   const queryKey: QueryKey = searchAutocompleteQueryKey(filterInput);
   const autocompleteOptions = searchAutocompleteVariables(filterInput);
   const graphqlClient = useGraphqlClient();
+  const enabled = (filterInput.query?.length ?? 0) >= 3;
 
   return useQuery<SearchEntityItem[]>({
     queryKey,
     queryFn: async () => {
-      const { data, errors } = await graphqlClient.queries.searchEntities({
-        ...autocompleteOptions,
-        enableAutocomplete: true
-      });
+      if (enabled) {
+        const { data, errors } = await graphqlClient.queries.searchEntities({
+          ...autocompleteOptions,
+          enableAutocomplete: true
+        });
 
-      if (errors?.length) {
-        throw new Error(errors.map((err) => err.message).join(', '));
+        if (errors?.length) {
+          throw new Error(errors.map((err) => err.message).join(', '));
+        }
+
+        return compact(
+          data?.hits?.map((hit) => hit?._source)
+        ) as SearchEntityItem[];
+      } else {
+        return [];
       }
-
-      return compact(
-        data?.hits?.map((hit) => hit?._source)
-      ) as SearchEntityItem[];
     },
-    enabled: (filterInput.query?.length ?? 0) >= 3,
     placeholderData: keepPreviousData,
     refetchOnWindowFocus: false
   });
