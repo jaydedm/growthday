@@ -6,7 +6,9 @@ test.describe('Dashboard', () => {
     // Verify that the dashboard page loads successfully
     await page.goto('/');
     await page.waitForURL('/');
-    await expect(page.getByTestId('home-message')).toBeVisible();
+    await expect(
+      page.getByTestId('dashboard-morning-streak-title')
+    ).toBeVisible();
 
     // await expect(page.getByLabel('Audio Player')).toBeVisible();
     // await expect(page.locator('[aria-label="Video Player"]')).toBeVisible();

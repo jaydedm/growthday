@@ -1,7 +1,7 @@
 'use client';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import {
   getDashboardProgressQueryKey,
   getDashboardCardQueryKey
@@ -16,7 +16,7 @@ export function useGetDashboardCard(date: string) {
   const queryKey = getDashboardCardQueryKey(date);
   const graphqlClient = useGraphqlClient();
 
-  return useSuspenseQuery({
+  return useQuery({
     queryKey,
     queryFn: async () => {
       const { data, errors } = await graphqlClient.models.DashboardCard.get(
@@ -35,16 +35,9 @@ export function useGetDashboardProgress(owner: string, date: string) {
   const queryKey = getDashboardProgressQueryKey(date);
   const graphqlClient = useGraphqlClient();
 
-  return useSuspenseQuery({
+  return useQuery({
     queryKey,
     queryFn: async () => {
-      // `enabled` is not available in suspense query.
-      // Reference: https://github.com/TanStack/query/discussions/6206#discussioncomment-7342889
-      if (!owner) {
-        // Return null for non-logged in users
-        return null;
-      }
-
       const { data, errors } = await graphqlClient.models.DashboardProgress.get(
         { date, owner }
       );
@@ -52,6 +45,7 @@ export function useGetDashboardProgress(owner: string, date: string) {
         throw errors;
       }
       return data as DashboardProgress;
-    }
+    },
+    enabled: !!owner
   });
 }

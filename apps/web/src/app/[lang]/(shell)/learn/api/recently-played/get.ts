@@ -33,7 +33,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
 
       return (data[0] || null) as unknown as RecentlyPlayedItem | null;
     },
-    enabled: isSignedIn
+    enabled: isSignedIn && !!filterInput.entityId
   });
 
   const recentPlayed = filterInput.parentEntityId

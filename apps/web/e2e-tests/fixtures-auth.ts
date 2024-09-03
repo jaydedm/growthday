@@ -47,7 +47,9 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       await page.getByTestId('sign-in-button').click();
       await page.waitForURL(`${baseURL}/`);
       await page.waitForLoadState('domcontentloaded');
-      await expect(page.getByTestId('home-message')).toBeVisible();
+      await expect(
+        page.getByTestId('dashboard-morning-streak-title')
+      ).toBeVisible();
       // end of authentication steps
 
       // save storage state

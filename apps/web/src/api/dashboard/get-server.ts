@@ -19,7 +19,7 @@ export async function getDashboardCard(date: string) {
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  await queryClient.prefetchQuery({
+  return queryClient.fetchQuery({
     queryKey,
     queryFn: async () => {
       const { data, errors } = await graphqlClient.models.DashboardCard.get(
@@ -41,7 +41,7 @@ export async function getDashboardProgress(owner: string, date: string) {
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  await queryClient.prefetchQuery({
+  return queryClient.fetchQuery({
     queryKey,
     queryFn: async () => {
       const { data, errors } = await graphqlClient.models.DashboardProgress.get(

@@ -51,7 +51,7 @@ export function DashboardCards({ date, cards }: DashboardCardsProps) {
 
   const sortedCards = useMemo(
     () => sortBy(cards, 'order').filter((card) => card.type),
-    []
+    [cards]
   );
 
   const progressMap = useMemo(

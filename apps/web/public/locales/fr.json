@@ -230,6 +230,9 @@
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
     "reply": "Réponse"
   },
+  "entity": {
+    "dailyFire": "Incendie quotidien"
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
   },

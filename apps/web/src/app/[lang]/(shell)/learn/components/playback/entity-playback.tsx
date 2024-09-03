@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 import classes from './entity-playback.module.scss';
+import { useLingui } from '@lingui/react';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -147,7 +148,7 @@ export type EntityPlaybackProps = Pick<
   PlayerProps,
   'title' | 'subtitle' | 'className'
 > & {
-  parentEntity?: ParentEntityItem;
+  parentEntity?: ParentEntityItem | EntityItem;
   entity: EntityItem;
 };
 
@@ -156,6 +157,8 @@ export function EntityPlayback({
   entity,
   ...playerProps
 }: EntityPlaybackProps) {
+  const { i18n } = useLingui();
+
   const thumbnailImage = useMemo(() => {
     const image =
       findEntityImages(
@@ -195,9 +198,18 @@ export function EntityPlayback({
     return null;
   }
 
+  const defaultTitle =
+    entity.entityType === EntityType.DAILYFIRE
+      ? i18n.t({ id: 'entity.dailyFire', message: 'Daily Fire' })
+      : entity.title;
+
+  const defaultSubtitle =
+    entity.entityType === EntityType.DAILYFIRE ? entity.title : '';
+
   return (
     <EntityPlaybackChild
-      title={entity.title}
+      title={defaultTitle}
+      subtitle={defaultSubtitle}
       {...playerProps}
       images={parentEntity?.images || entity.images}
       entityType={
