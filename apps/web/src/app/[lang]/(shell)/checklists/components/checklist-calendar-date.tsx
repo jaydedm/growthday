@@ -22,10 +22,9 @@ export function ChecklistCalendarDate({
   date
 }: ChecklistCalendarDateProps): JSX.Element {
   const selectedDate = calendarStore.use.selectedDate();
-  
+  const isCurrentDay = date.isSame(dayjs(), 'day');
   // Future days are disabled from selection
   const isDisabled = date.isAfter(dayjs(), 'day');
-
 
   // Add a11y keyboard equivalent to the calendar date onClick event.
   const handleKeyDown = (
@@ -84,6 +83,13 @@ export function ChecklistCalendarDate({
         }
         onClick={handleClick}
         sx={{
+          p: {
+            xs: isCurrentDay ? 0.5 : 0,
+            md: isCurrentDay ? 2 : 0,
+          },
+          background: theme => isCurrentDay ? theme.palette.background.paper : undefined,
+          boxShadow: theme => isCurrentDay ? theme.shadows[3] : undefined,
+          borderRadius: isCurrentDay ? '4px' : undefined,
           '&:hover': {
             cursor: isDisabled ? 'default' : 'pointer'
           }
