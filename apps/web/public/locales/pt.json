@@ -104,7 +104,7 @@
     "save": "Salvar"
   },
   "checklist": {
-    "add": "Adicionar novo",
+    "add": "Adicionar uma tarefa",
     "errors": {
       "create": "Erro ao criar a lista de verificação. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao excluir a Lista de Verificação. Por favor, tente novamente mais tarde!",

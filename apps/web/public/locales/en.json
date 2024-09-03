@@ -104,7 +104,7 @@
     "save": "Save"
   },
   "checklist": {
-    "add": "Add New",
+    "add": "Add a task",
     "errors": {
       "create": "Error creating Checklist. Please try again later!",
       "delete": "Error deleting Checklist. Please try again later!",

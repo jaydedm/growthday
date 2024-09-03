@@ -104,7 +104,7 @@
     "save": "Enregistrer"
   },
   "checklist": {
-    "add": "Ajouter un nouveau",
+    "add": "Ajouter une tâche",
     "errors": {
       "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard!",
