@@ -149,7 +149,8 @@
   },
   "dashboard": {
     "daily-streak-title": "<0/> Your daily growth streak",
-    "evening-streak-title": "<0/> Your evening growth streak"
+    "evening-streak-title": "<0/> Your evening growth streak",
+    "journalTitle": "Fill out today's mindset prompt"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",

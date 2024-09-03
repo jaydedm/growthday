@@ -149,7 +149,8 @@
   },
   "dashboard": {
     "daily-streak-title": "<0/>Votre cycle de croissance quotidien",
-    "evening-streak-title": "<0/>Votre série de croissance du soir"
+    "evening-streak-title": "<0/>Votre série de croissance du soir",
+    "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
