@@ -151,52 +151,59 @@ export function ChecklistListItem({
   return (
     <>
       <Stack>
+        <Stack
+          flexGrow={1}
+          sx={{
+            '&:hover': {
+              backgroundColor: theme => theme.palette.action.hover
+            }
+          }}
+        >
+          <Box display="flex" flexDirection="column" justifyContent="center">
+            <Checkbox
+              id="checklist-item-completed-checkbox"
+              data-testid="checklist-item-completed-checkbox"
+              checked={listItem?.completed ?? false}
+              onChange={handleCheck}
+              inputProps={{
+                'aria-label': i18n.t({
+                  id: 'checklist-item.completed',
+                  message: 'Checklist item completed'
+                })
+              }}
+            />
+          </Box>
 
-        <Box display="flex" flexDirection="column" justifyContent="center">
-          <Checkbox
-            id="checklist-item-completed-checkbox"
-            data-testid="checklist-item-completed-checkbox"
-            checked={listItem?.completed ?? false}
-            onChange={handleCheck}
-            inputProps={{
-              'aria-label': i18n.t({
-                id: 'checklist-item.completed',
-                message: 'Checklist item completed'
-              })
+          <TextField
+            id={`checklist-item-${item.id}`}
+            placeholder={i18n.t({
+              id: 'checklist-item.placeholder',
+              message: 'Checklist item'
+            })}
+            value={title}
+            onChange={(event: ChangeEvent<HTMLInputElement>) => {
+              setTitle(event.target.value);
+              handleTitleChange(event);
+            }}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            variant="standard"
+            fullWidth
+            multiline
+            InputProps={{
+              disableUnderline: true,
+              sx: {
+                mt: '5px',
+                ...(isFocused && {
+                  px: 1.5,
+                  border: '1px solid',
+                  borderColor: 'rgba(255, 119, 14, 0.5)',
+                  borderRadius: '4px'
+                })
+              },
             }}
           />
-        </Box>
-
-        <TextField
-          id={`checklist-item-${item.id}`}
-          placeholder={i18n.t({
-            id: 'checklist-item.placeholder',
-            message: 'Checklist item'
-          })}
-          value={title}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => {
-            setTitle(event.target.value);
-            handleTitleChange(event);
-          }}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          variant="standard"
-          fullWidth
-          multiline
-          InputProps={{
-            disableUnderline: true,
-            sx: {
-              mt: '5px',
-              ...(isFocused && {
-                px: 1.5,
-                border: '1px solid',
-                borderColor: 'rgba(255, 119, 14, 0.5)',
-                borderRadius: '4px'
-              })
-            },
-          }}
-        />
-
+        </Stack>
         <Box
           display="flex"
           flexDirection="row"
@@ -239,7 +246,7 @@ export function ChecklistListItem({
           </Tooltip>
         </Box>
       </Stack>
-      
+
       <Menu
         id="checklist-item-options-menu"
         anchorEl={recurrenceAnchorEl}
