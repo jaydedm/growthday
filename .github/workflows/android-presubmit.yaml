@@ -5,6 +5,7 @@ on:
       - main
   merge_group:
     types: [checks_requested]
+  workflow_dispatch:
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -30,7 +31,7 @@ jobs:
   android-build:
     name: Android PR Build Check
     runs-on: ubuntu-latest
-    if: ${{needs.changes.outputs.android == 'true' && (github.event.action == 'enqueued' || github.event_name != 'pull_request')}}
+    if: ${{(needs.changes.outputs.android == 'true' && (github.event.action == 'enqueued' || github.event_name != 'pull_request')) || github.event_name == 'workflow_dispatch'}}
     needs: [changes]
     environment: prod
     permissions:
