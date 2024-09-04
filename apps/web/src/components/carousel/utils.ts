@@ -1,7 +1,7 @@
 import { theme } from '@/utils/theme';
 import { Breakpoint } from '@mui/material/styles';
 import { CSSProperties } from 'react';
-import { Navigation } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 import { SwiperProps } from 'swiper/react';
 import { SwiperOptions } from 'swiper/types';
 
@@ -21,6 +21,7 @@ const breakpointSlidesPerView: Record<Breakpoint, number> = {
  * per view based on the specified breakpoints.
  *
  * @param breakpointMap - A record mapping each MUI breakpoint to Swiper options.
+ * @param slidesPerViewPerBreakpoint - Slides per view for all breakpoints.
  * @returns A Swiper `breakpoints` configuration object where each breakpoint key
  * is mapped to its corresponding Swiper options, including `slidesPerView`.
  *
@@ -32,13 +33,15 @@ const breakpointSlidesPerView: Record<Breakpoint, number> = {
  * // Returns an object suitable for Swiper's breakpoints prop.
  */
 export function createCarouselBreakpoints(
-  breakpointMap: Partial<Record<Breakpoint, SwiperOptions | undefined>>
+  breakpointMap: Partial<Record<Breakpoint, SwiperOptions | undefined>>,
+  slidesPerViewPerBreakpoint?: number
 ): SwiperProps['breakpoints'] {
   return theme.breakpoints.keys.reduce<SwiperProps['breakpoints']>(
     (all, key) => ({
       ...all,
       [theme.breakpoints.values[key]]: {
-        slidesPerView: breakpointSlidesPerView[key],
+        slidesPerView:
+          slidesPerViewPerBreakpoint || breakpointSlidesPerView[key],
         ...breakpointMap[key]
       }
     }),
@@ -86,7 +89,7 @@ export function createCarouselStyles({
  * Includes commonly used modules and basic configuration.
  */
 export const defaultSwiperProps: SwiperProps = {
-  modules: [Navigation],
+  modules: [Navigation, Pagination],
   freeMode: true,
   spaceBetween: 16,
   grabCursor: true

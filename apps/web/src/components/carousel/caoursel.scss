@@ -59,3 +59,12 @@
     }
   }
 }
+
+.swiper {
+  --swiper-theme-color: var(--mui-palette-secondary-main);
+  --swiper-pagination-bullet-inactive-color: var(--mui-palette-action-active);
+
+  .swiper-pagination {
+    position: relative;
+  }
+}

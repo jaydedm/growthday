@@ -13,5 +13,5 @@ export const lifescoresPaperContainerStyles = {
   backgroundColor: 'background.paper',
   borderRadius: '16px',
   marginTop: '1rem',
-  padding: '0.5rem'
+  padding: '1rem'
 };

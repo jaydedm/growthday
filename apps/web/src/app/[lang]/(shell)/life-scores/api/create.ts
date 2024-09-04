@@ -7,7 +7,6 @@ import {
   MonthlyScoreName
 } from '../assessments/constants/score-names';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useRouter } from 'next/navigation';
 import { lifescoreHistoryQueryKeyPrefix } from './read';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -34,7 +33,6 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
 };
 
 export const useCreateDailyLifescoreMutation = () => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
@@ -84,15 +82,11 @@ export const useCreateDailyLifescoreMutation = () => {
           GrowthCoinTransactionSourceEvent.DAILY_LIFESCORE_ASSESSMENT_COMPLETED,
         analyticsElementId: 'lifescore-button-group'
       });
-    },
-    onSettled: () => {
-      router.replace('/life-scores');
     }
   });
 };
 
 export const useCreateMonthlyLifescoreMutation = () => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
@@ -142,9 +136,6 @@ export const useCreateMonthlyLifescoreMutation = () => {
           GrowthCoinTransactionSourceEvent.WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED,
         analyticsElementId: 'lifescore-button-group'
       });
-    },
-    onSettled: () => {
-      router.replace('/life-scores');
     }
   });
 };

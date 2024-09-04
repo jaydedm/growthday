@@ -20,12 +20,12 @@ export function DailyAssessmentBottomSection({
     <Box
       sx={(theme) => ({
         display: 'flex',
-        padding: '2rem 4rem',
+        padding: '2rem',
         gap: '4rem',
         [theme.breakpoints.down('md')]: {
           flexDirection: 'column',
           gap: '1rem',
-          padding: '1rem 2rem'
+          padding: '1rem'
         }
       })}
     >

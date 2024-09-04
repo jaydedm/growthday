@@ -1,0 +1,25 @@
+.carousel:global.swiper {
+  overflow: visible;
+
+  .swiper-pagination {
+    position: absolute;
+    top: -44px;
+    right: 16px;
+    left: auto;
+    bottom: auto;
+    width: auto;
+
+    .swiper-pagination-bullet:has(
+        ~ .swiper-pagination-bullet.swiper-pagination-bullet-active
+      ) {
+      background: var(--swiper-theme-color);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .swiper-pagination {
+      display: none;
+    }
+  }
+}

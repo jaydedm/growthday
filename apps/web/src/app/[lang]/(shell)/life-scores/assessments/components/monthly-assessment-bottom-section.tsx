@@ -20,11 +20,11 @@ export function MonthlyAssessmentBottomSection({
     <Box
       sx={(theme) => ({
         display: 'flex',
-        padding: '2rem 4rem',
+        padding: '2rem',
         gap: '4rem',
         [theme.breakpoints.down('md')]: {
           flexDirection: 'column',
-          padding: '2rem',
+          padding: '1rem',
           gap: '1rem'
         }
       })}

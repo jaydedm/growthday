@@ -2,6 +2,7 @@
 
 import {
   Children,
+  MutableRefObject,
   useCallback,
   useEffect,
   useMemo,
@@ -32,6 +33,7 @@ import {
 
 import 'swiper/css';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import './caoursel.scss';
 
 export type CarouselProps = SwiperProps &
@@ -39,6 +41,8 @@ export type CarouselProps = SwiperProps &
     ContainerProps?: BoxProps;
     ButtonContainerProps?: StackProps;
     ButtonProps?: IconButtonProps;
+    slidesPerViewPerBreakpoint?: number;
+    swiperRef?: MutableRefObject<SwiperRef>;
   };
 
 type NavigationState = {
@@ -67,6 +71,8 @@ export function Carousel({
   ContainerProps,
   ButtonContainerProps,
   ButtonProps,
+  slidesPerViewPerBreakpoint,
+  swiperRef,
   ...props
 }: CarouselProps) {
   const { i18n } = useLingui();
@@ -75,23 +81,27 @@ export function Carousel({
     prev: props.loop ? 'active' : 'disabled',
     next: props.loop ? 'active' : 'disabled'
   });
-  const swiperRef = useRef<SwiperRef>(null);
+  const ref = useRef<SwiperRef>(null);
 
   const { direction } = useTheme();
   const breakpoints = useMemo(
-    () => createCarouselBreakpoints({ xs, sm, md, lg, xl }),
-    [xs, sm, md, lg, xl]
+    () =>
+      createCarouselBreakpoints(
+        { xs, sm, md, lg, xl },
+        slidesPerViewPerBreakpoint
+      ),
+    [xs, sm, md, lg, xl, slidesPerViewPerBreakpoint]
   );
 
   const prev = () => {
     if (navigationState.prev === 'active') {
-      swiperRef.current?.swiper.slidePrev();
+      ref.current?.swiper.slidePrev();
     }
   };
 
   const next = () => {
     if (navigationState.next === 'active') {
-      swiperRef.current?.swiper.slideNext();
+      ref.current?.swiper.slideNext();
     }
   };
 
@@ -113,12 +123,20 @@ export function Carousel({
     props.onSlideChange?.(swiper);
   };
 
+  const init = (swiper: SwiperClass) => {
+    updateState(swiper);
+    props.onInit?.(swiper);
+    if (swiperRef && ref.current) {
+      swiperRef.current = ref.current;
+    }
+  };
+
   useEffect(() => {
-    const swiper = swiperRef.current?.swiper;
+    const swiper = ref.current?.swiper;
     if (swiper) {
       updateState(swiper);
     }
-  }, [updateState]);
+  }, [updateState, props.allowSlideNext, , props.allowSlidePrev]);
 
   const swiperProps: SwiperProps = {
     dir: direction,
@@ -187,7 +205,7 @@ export function Carousel({
           <ChevronRightOutlined />
         </IconButton>
       </Stack>
-      <Swiper {...swiperProps} ref={swiperRef} onSlideChange={change}>
+      <Swiper {...swiperProps} onInit={init} ref={ref} onSlideChange={change}>
         {Children.toArray(children).map((child, index) => (
           <SwiperSlide key={index}>{child}</SwiperSlide>
         ))}
