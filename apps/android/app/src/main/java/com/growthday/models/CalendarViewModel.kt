@@ -4,18 +4,8 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.datetime.Clock
-import kotlinx.datetime.DatePeriod
-import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.daysUntil
-import kotlinx.datetime.isoDayNumber
-import kotlinx.datetime.minus
-import kotlinx.datetime.plus
-import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.*
 
-// TODO: Handle calendars from other locales? ie, lunar calender, etc?
 class CalendarViewModel : ViewModel() {
     companion object {
         val currentDate: LocalDate
@@ -26,34 +16,41 @@ class CalendarViewModel : ViewModel() {
     }
 
     private val _selectedDate = MutableStateFlow(currentDate)
-    private val _currentWeek = MutableStateFlow(WeekData(currentDate))
+    private val _selectedWeek = MutableStateFlow(WeekData(currentDate))
     private val startOfYear = LocalDate(currentDate.year, 1, 1)
-    private val endOfYear = LocalDate(currentDate.year, 12, 31)
+    private val _weeks: List<WeekData> = generateWeeks()
 
     val selectedDate: StateFlow<LocalDate> = _selectedDate
-    val currentWeek: StateFlow<WeekData> = _currentWeek
-    val totalWeeks = ((startOfYear.daysUntil(endOfYear) + 1) / 7)
-    val initialWeek = getIsoWeekOfYear(currentDate)
+    val selectedWeek: StateFlow<WeekData> = _selectedWeek
+    val totalWeeks = _weeks.size
+    val initialWeek = _weeks.indexOfFirst { it.sundayStart <= currentDate && currentDate <= it.sundayStart.plus(6, DateTimeUnit.DAY) }
 
-    fun updateCurrentWeek(weekIndex: Int) {
-        val newDate = startOfYear.plus(weekIndex * 7, DateTimeUnit.DAY)
-        _currentWeek.value = WeekData(newDate)
+    fun updateSelectedWeek(weekIndex: Int) {
+        if (weekIndex in _weeks.indices) {
+            _selectedWeek.value = _weeks[weekIndex]
+        }
     }
 
     fun selectDate(date: LocalDate) {
         _selectedDate.value = date
     }
 
-    data class WeekData(val baseDate: LocalDate = currentDate) {
+    data class WeekData(val baseDate: LocalDate) {
         val sundayStart: LocalDate = baseDate.minus((baseDate.dayOfWeek.ordinal + 1) % 7, DateTimeUnit.DAY)
     }
 
-    private fun getIsoWeekOfYear(date: LocalDate): Int {
-        val dayOfWeek = date.dayOfWeek.isoDayNumber
-        val nearestThursday = date.plus(DatePeriod(days = 4 - dayOfWeek))
-        val dayOfYear = nearestThursday.dayOfYear
-
-        return (dayOfYear - 1) / 7
+    /**
+     * Generates a list of [WeekData], from the current year's start to the current week (inclusive).
+     * TODO: Support viewing dates from previous years
+     * */
+    private fun generateWeeks(): List<WeekData> {
+        val weeks = mutableListOf<WeekData>()
+        var currentWeekStart = startOfYear
+        while (currentWeekStart <= currentDate) {
+            weeks.add(WeekData(currentWeekStart))
+            currentWeekStart = currentWeekStart.plus(7, DateTimeUnit.DAY)
+        }
+        return weeks
     }
 }
 

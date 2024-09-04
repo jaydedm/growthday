@@ -1,6 +1,5 @@
 package com.growthday.views
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +27,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.growthday.models.CalendarViewModel
 import com.growthday.models.LocalCalendarViewModelProvider
-import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import kotlinx.datetime.DateTimeUnit
@@ -37,12 +36,11 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WeeklyCalendarView() {
     val calendarViewModel = LocalCalendarViewModelProvider.current
-    val weekData by calendarViewModel.currentWeek.collectAsState()
-    val dates: List<LocalDate> = (0..6).map { weekData.sundayStart.plus(it, DateTimeUnit.DAY) }
+    val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
+    val dates: List<LocalDate> = (0..6).map { selectedWeek.sundayStart.plus(it, DateTimeUnit.DAY) }
 
     val pagerState = rememberPagerState(
         initialPage = calendarViewModel.initialWeek,
@@ -50,7 +48,7 @@ fun WeeklyCalendarView() {
     )
 
     LaunchedEffect(pagerState.currentPage) {
-        calendarViewModel.updateCurrentWeek(pagerState.currentPage)
+        calendarViewModel.updateSelectedWeek(pagerState.currentPage)
     }
 
     Spacer(modifier = Modifier.padding(4.dp))
@@ -85,21 +83,31 @@ fun WeekView(dates: List<LocalDate>) {
 fun DayView(date: LocalDate) {
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
-    val dayNameColor = if (date == selectedDate)
-        MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
+    
+    val dayNameColor = when {
+        date == selectedDate -> MaterialTheme.colorScheme.secondary
+        date <= CalendarViewModel.currentDate && date != selectedDate -> MaterialTheme.colorScheme.onSurface
+        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+    }
 
-    val dayNumberColor = if (date == selectedDate)
-        MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface
+    val dayNumberColor = when {
+        date == selectedDate -> MaterialTheme.colorScheme.background
+        date <= CalendarViewModel.currentDate && date != selectedDate -> MaterialTheme.colorScheme.onSurface
+        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+    }
+
+    val clickable = if (date <= CalendarViewModel.currentDate) {
+        Modifier.clickable { calendarViewModel.selectDate(date) }
+    } else {
+        Modifier
+    }
 
     val bubbleColor = if (date == selectedDate)
         MaterialTheme.colorScheme.secondary else Color.Transparent
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .clickable {
-                calendarViewModel.selectDate(date)
-            }
+        modifier = clickable
             .padding(4.dp)
             .width(40.dp)
     ) {
