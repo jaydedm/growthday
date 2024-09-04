@@ -42,7 +42,7 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
     if (swiper && activeIndex !== newIndex) {
       swiper.slideTo(newIndex);
     }
-  }, [currentStep, activeIndex]);
+  }, [currentStep, activeIndex, swiper]);
 
   const onSlideChange = (swiperClass: SwiperClass) => {
     const newIndex = swiperClass.activeIndex;

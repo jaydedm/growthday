@@ -27,7 +27,7 @@ export function DailyAndMonthlyAssessmentPage({
     if (isSuccess) {
       router.replace('/life-scores');
     }
-  }, [isSuccess]);
+  }, [isSuccess, router]);
 
   return (
     <PageLayout>
