@@ -1,6 +1,6 @@
 import { AssetHandler } from './asset';
 
-jest.mock('../utils/client', () => ({
+jest.mock('../../../../functions/utils/appsync-client', () => ({
   runGraphqlQuery: jest.fn().mockResolvedValue({ data: {} }),
   appsyncClient: {
     graphql: jest.fn().mockResolvedValue({

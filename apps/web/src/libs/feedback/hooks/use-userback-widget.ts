@@ -1,10 +1,16 @@
+'use client';
+
 import { useCurrentLocale } from '@/i18n';
 import { useQuery } from '@tanstack/react-query';
 import Userback, { UserbackOptions } from '@userback/widget';
 
-const {
-  USERBACK_WIDGET_ACCESS_TOKEN = 'P-IvITLbkxEjqilrw9mFDt7v7aC' /* Development Environment */
-} = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const USERBACK_WIDGET_ACCESS_TOKEN =
+  process.env.NEXT_PUBLIC_USERBACK_WIDGET_ACCESS_TOKEN ||
+  'P-IvITLbkxEjqilrw9mFDt7v7aC';
 
 /**
  * Custom hook to initialize and use the Userback widget with optional configuration.
@@ -24,7 +30,7 @@ export function useUserbackWidget(ubOptions?: UserbackOptions) {
   return useQuery({
     queryKey: ['userback'],
     queryFn: () =>
-      Userback(USERBACK_WIDGET_ACCESS_TOKEN, {
+      Userback(USERBACK_WIDGET_ACCESS_TOKEN ?? '', {
         ...ubOptions,
         widget_settings: {
           // @ts-ignore
@@ -32,6 +38,7 @@ export function useUserbackWidget(ubOptions?: UserbackOptions) {
           ...ubOptions?.widget_settings
         }
       }),
-    staleTime: Infinity
+    staleTime: Infinity,
+    enabled: !!USERBACK_WIDGET_ACCESS_TOKEN
   });
 }

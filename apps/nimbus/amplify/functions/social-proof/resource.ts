@@ -105,7 +105,7 @@ export class SocialProofHandler extends constructs.Construct {
       functionName: this.createName(this.id),
       environment: {
         ...environmentVars,
-        GRAPHQL_URL: graphqlUrl
+        DATA_GRAPHQL_ENDPOINT: graphqlUrl
       }
     });
   }

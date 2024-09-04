@@ -65,7 +65,7 @@ const backend = defineBackend({
   renewOfferHandler,
 
   // add message
-  addMessageHandler,
+  addMessageHandler
 });
 
 export type Backend = typeof backend;
@@ -96,6 +96,7 @@ createPersonalizeDataSource(backend);
 addTablesToParameterStore(backend);
 
 overrideParameterStorePermissions(
+  backend.postSignupConfirmation.resources.lambda,
   backend.preSignUp.resources.lambda,
   backend.userMigration.resources.lambda,
   backend.dataSyncSqsHandler.resources.lambda,
@@ -136,5 +137,5 @@ addBaselineTagsToFunctions(
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
   backend.postSignupConfirmation.resources.lambda,
-  backend.addMessageHandler.resources.lambda,
+  backend.addMessageHandler.resources.lambda
 );

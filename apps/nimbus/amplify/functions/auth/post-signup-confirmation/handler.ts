@@ -1,9 +1,11 @@
-import type { PostConfirmationTriggerHandler } from 'aws-lambda';
-import { createUserProfile } from './graphql';
-import { appsyncClient } from './appsync-client';
-import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { v4 } from 'uuid';
+import type { PostConfirmationTriggerHandler } from 'aws-lambda';
+import { appsyncClient } from '../../utils/appsync-client';
+import {
+  createUserProfile,
+  setBrazeUserAttributes,
+  setCustomUUID
+} from '../utils';
 
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
@@ -16,28 +18,23 @@ const logger = new Logger({
  * @param event - Triggerred post sign up confirmation event. Contains user attributes
  */
 export const handler: PostConfirmationTriggerHandler = async (event) => {
-  logger.info(`Processing event: ${JSON.stringify(event)}`);
-  logger.info(`Creating user profile : ${JSON.stringify(event)}`);
-  try {
-    // Create user profile
-    const response = (await appsyncClient.graphql({
-      query: createUserProfile,
-      variables: {
-        input: {
-          owner: event.request.userAttributes.sub,
-          publicProfileId: v4()
-        }
-      }
-    })) as GraphQLResult;
+  logger.info('Handling post-confirmation event', {
+    userName: event.userName,
+    source: event.triggerSource
+  });
+  logger.debug('Received event', { event });
 
-    logger.info(`Graphql mutation response : ${JSON.stringify(response)}`);
-    if (response.errors?.length) {
-      throw response.errors;
+  const {
+    userPoolId,
+    request: {
+      userAttributes: { sub, email }
     }
-  } catch (e) {
-    logger.error(`Error ${JSON.stringify(e)}`);
-    throw e;
-  }
+  } = event;
 
+  await Promise.all([
+    setCustomUUID(userPoolId, sub, logger),
+    setBrazeUserAttributes(sub, { email }, logger),
+    createUserProfile(sub, '', appsyncClient, logger)
+  ]);
   return event;
 };

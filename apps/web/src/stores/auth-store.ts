@@ -61,7 +61,7 @@ export const authStore = createStore('auth')<AuthStore>({
   session: null,
   credentials: null
 })
-  .extendSelectors((state, get) => ({
+  .extendSelectors((_state, get) => ({
     /**
      * Retrieves the current user from the session.
      * @returns The current user or undefined if not signed in.
@@ -78,7 +78,7 @@ export const authStore = createStore('auth')<AuthStore>({
       return !!get.session();
     }
   }))
-  .extendSelectors((state, get) => ({
+  .extendSelectors((_state, get) => ({
     /**
      * Retrieves the current user ID.
      * @returns The user ID or undefined if not signed in.
@@ -99,9 +99,10 @@ export const authStore = createStore('auth')<AuthStore>({
     /**
      * Authenticates a user with the provided sign-in options.
      * @param input - The sign-in options.
+     * @param skipRedirect - Skip redirection props.
      * @throws Will throw an error if login fails.
      */
-    async signIn(input: SignInOptions) {
+    async signIn(input: SignInOptions, skipRedirect?: boolean) {
       const response = await signIn('credentials', {
         ...input,
         redirect: false
@@ -109,39 +110,10 @@ export const authStore = createStore('auth')<AuthStore>({
       if (response?.error) {
         throw new Error('login failed');
       }
-      window.location.href = jsCookie.get('redirect-url') || '/';
-    }
-  }))
-  .extendActions((set) => ({
-    /**
-     * Resets the authentication state.
-     * Sets the session and credentials to null.
-     */
-    reset() {
-      set.session(null);
-      set.credentials(null);
-    },
-
-    /**
-     * Authenticates a user with the provided sign-in options.
-     *
-     * Steps:
-     * 1. Calls the `signIn` function from `next-auth/react` with credentials and prevents redirect.
-     * 2. If there's an error in the response, it throws an error indicating login failed.
-     * 3. If sign-in is successful, redirects the user to the URL stored in the `redirect-url` cookie or to the root path.
-     *
-     * @param input - The sign-in options.
-     * @throws Will throw an error if login fails.
-     */
-    async signIn(input: SignInOptions) {
-      const response = await signIn('credentials', {
-        ...input,
-        redirect: false
-      });
-      if (response?.error) {
-        throw new Error('login failed');
+      if (!skipRedirect) {
+        window.location.pathname = jsCookie.get('redirect-url') || '/';
       }
-      window.location.href = jsCookie.get('redirect-url') || '/';
+      return response;
     }
   }))
   .extendActions((set) => ({
@@ -168,7 +140,7 @@ export const authStore = createStore('auth')<AuthStore>({
       set.reset();
       journalStore.set.reset();
       playerStore.set.reset();
-      window.location.href = '/sign-in';
+      window.location.pathname = '/sign-in';
     },
 
     /**
@@ -196,12 +168,12 @@ export const authStore = createStore('auth')<AuthStore>({
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {
-          await set.signIn(omit(input, 'options'));
+          await set.signIn(omit(input, 'options'), true);
           redirectUrl = '/plan';
         } catch {
           redirectUrl = '/sign-in';
         }
-        window.location.href = redirectUrl;
+        window.location.pathname = redirectUrl;
       } else {
         throw new Error('signup failed');
       }

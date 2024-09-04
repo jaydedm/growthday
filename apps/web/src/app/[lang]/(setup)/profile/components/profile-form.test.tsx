@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, waitFor, within } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
@@ -76,7 +75,6 @@ describe('ProfileForm', () => {
     await waitFor(() => {
       expect(mockUpdateCognitoUser).toHaveBeenCalledWith({
         phoneNumber: '+12345678900',
-        name: 'John Doe',
         password: 'Password123!'
       });
 
@@ -87,8 +85,8 @@ describe('ProfileForm', () => {
       );
 
       expect(mockUpdateSession).toHaveBeenCalledWith({
-        phone_number: '+12345678900',
-        name: 'John Doe'
+        phone_number_verified: true,
+        phone_number: '+12345678900'
       });
     });
 

@@ -1,6 +1,7 @@
+import { brazeAxios } from '../../utils/braze';
+import { createUserProfileQuery } from '../utils';
 import { handler } from './handler';
 import { Context, PostConfirmationTriggerEvent } from 'aws-lambda';
-import { createUserProfile } from './graphql';
 import { v4 as uuidv4 } from 'uuid';
 
 // Mock the UUID generation
@@ -8,17 +9,31 @@ jest.mock('uuid', () => ({
   v4: jest.fn()
 }));
 
+jest.mock('../../utils/braze');
+
 // Mock the AppSync client
-jest.mock('./appsync-client', () => ({
+jest.mock('../../utils/appsync-client', () => ({
   appsyncClient: {
     graphql: jest.fn()
   }
 }));
 
+// Mock the Cognito Identity Provider
+jest.mock('@aws-sdk/client-cognito-identity-provider', () => {
+  const mCognitoClient = {
+    send: jest.fn().mockResolvedValue('mocked response')
+  };
+  return {
+    CognitoIdentityProviderClient: jest.fn(() => mCognitoClient),
+    AdminUpdateUserAttributesCommand: jest.fn()
+  };
+});
+
 // Mock the Logger
 jest.mock('@aws-lambda-powertools/logger', () => ({
   Logger: jest.fn().mockImplementation(() => ({
     info: jest.fn(),
+    debug: jest.fn(),
     error: jest.fn()
   }))
 }));
@@ -28,9 +43,10 @@ describe('Post Confirmation Lambda Handler', () => {
   const mockUuid = 'mocked-uuid';
 
   beforeEach(() => {
-    const mockAppSyncClient = jest.requireMock('./appsync-client');
+    const mockAppSyncClient = jest.requireMock('../../utils/appsync-client');
     mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
     mockGraphql.mockReset();
+    (brazeAxios.post as jest.Mock).mockResolvedValue({ data: 'success' });
     (uuidv4 as jest.Mock).mockReturnValue(mockUuid);
   });
 
@@ -61,11 +77,12 @@ describe('Post Confirmation Lambda Handler', () => {
     const result = await handler(event, {} as Context, jest.fn());
 
     expect(mockGraphql).toHaveBeenCalledWith({
-      query: createUserProfile,
+      query: createUserProfileQuery,
       variables: {
         input: {
           owner: 'user-sub-123',
-          publicProfileId: mockUuid
+          publicProfileId: mockUuid,
+          displayName: ''
         }
       }
     });
@@ -96,9 +113,7 @@ describe('Post Confirmation Lambda Handler', () => {
     const mockError = [{ message: 'GraphQL error' }];
     mockGraphql.mockResolvedValue({ errors: mockError });
 
-    await expect(handler(event, {} as Context, jest.fn())).rejects.toEqual(
-      mockError
-    );
+    await expect(handler(event, {} as Context, jest.fn())).rejects.toThrow();
   });
 
   it('should throw an error if an exception occurs', async () => {

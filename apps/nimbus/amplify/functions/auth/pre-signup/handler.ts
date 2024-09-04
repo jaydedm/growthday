@@ -1,16 +1,19 @@
 import { env } from '$amplify/env/pre-sign-up';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 import { PreSignUpTriggerHandler } from 'aws-lambda';
+import { PreSignUpTriggerEvent } from 'aws-lambda/trigger/cognito-user-pool-trigger/pre-signup';
+import { appsyncClient } from '../../utils/appsync-client';
+import { createUser, findUserByEmail } from '../../utils/cognito';
 import {
-  createUser,
-  findUserByEmail,
-  linkSocialAccount,
-  setUserPassword
-} from '../../utils/cognito';
-import { generatePassword } from '../../utils/generate-password';
-import { checkKeycloakUserExists } from '../../utils/keycloak';
+  checkUserExistenceInKeycloak,
+  createUserProfile,
+  linkUserSocialAccount,
+  parseProviderInfo,
+  setBrazeUserAttributes,
+  setCustomUUID,
+  setPassword
+} from '../utils';
 
 const logger = new Logger({
   serviceName: 'PreSignUpTrigger',
@@ -18,240 +21,159 @@ const logger = new Logger({
 });
 
 /**
- * Retrieves the profile picture URL from the given input.
+ * Handles sign-up for users from external providers (e.g., Google, Facebook).
  *
- * The input can be either:
- * - A URL string (Google).
- * - A JSON string containing an object with a `data` property that has a `url` field (Facebook).
+ * This function manages finding an existing user, linking social accounts, or creating
+ * a new user in Cognito and Keycloak as needed.
  *
- * If the input is empty or cannot be parsed, an empty string is returned.
- *
- * @param input - The input string which can be a URL or a JSON string containing the URL.
- * @returns The profile picture URL if the input is valid; otherwise, an empty string.
+ * @param event - The Cognito PreSignUp trigger event.
+ * @throws Will throw an error if any operation (user lookup, creation, linking) fails.
  */
-function getProfilePictureUrl(input: string) {
-  if (!input) return '';
-
-  // First, try to parse the input as a URL.
-  try {
-    const url = new URL(input);
-    return url.href;
-  } catch (error) {
-    logger.debug('Input is not a valid URL, trying as JSON', { input });
-  }
-
-  // Second, try to parse the input as JSON.
-  try {
-    const json = JSON.parse(input);
-    if (json.data && json.data.url) {
-      return json.data.url;
+async function handleExternalProvider(event: PreSignUpTriggerEvent) {
+  const {
+    userPoolId,
+    userName,
+    request: {
+      /* TODO: Parse profile picture and setup in user profile */
+      userAttributes: { email, given_name, family_name /* picture */ }
     }
-  } catch (error) {
-    logger.debug('Failed to parse input as JSON', { input });
+  } = event;
+  logger.debug('Handling external provider sign-up', {
+    userPoolId,
+    userName,
+    email
+  });
+
+  let user;
+
+  try {
+    user = await findUserByEmail({ email, userPoolId });
+    logger.debug('User lookup result', { email, found: !!user });
+  } catch (error: any) {
+    logger.error('Error finding user by email', { error: error.message });
+    throw error;
   }
 
-  logger.warn('Input could not be parsed as URL or JSON', { input });
-  return '';
+  const [providerName, providerUserId] = parseProviderInfo(userName, logger);
+
+  if (user) {
+    logger.debug('User found, proceeding to link social account', {
+      user,
+      providerName,
+      providerUserId
+    });
+    await linkUserSocialAccount(
+      userPoolId,
+      user,
+      providerName,
+      providerUserId,
+      logger
+    );
+  } else {
+    logger.info('User not found in Cognito, checking Keycloak', { email });
+
+    const userExists = await checkUserExistenceInKeycloak(email, logger);
+    if (userExists) {
+      logger.error('User exists in Keycloak, aborting');
+      throw new Error('ACCOUNT_EXISTS_ERROR');
+    }
+
+    logger.info('User does not exist in Keycloak, creating new user');
+    try {
+      const newUser = await createUser(
+        { userPoolId, email },
+        {
+          email,
+          email_verified: 'true'
+        }
+      );
+
+      if (!newUser?.Username) {
+        throw new Error('Failed to create user');
+      }
+      logger.info('New user account created', { newUser });
+
+      const displayName = `${given_name ?? ''} ${family_name ?? ''}`.trim();
+
+      await Promise.all([
+        setPassword(userPoolId, newUser.Username, logger),
+        linkUserSocialAccount(
+          userPoolId,
+          newUser,
+          providerName,
+          providerUserId,
+          logger
+        ),
+        setCustomUUID(userPoolId, newUser.Username, logger),
+        setBrazeUserAttributes(
+          newUser.Username,
+          {
+            ...(given_name ? { first_name: given_name } : {}),
+            ...(family_name ? { last_name: family_name } : {}),
+            email
+          },
+          logger
+        ),
+        createUserProfile(newUser.Username, displayName, appsyncClient, logger)
+      ]);
+    } catch (error: any) {
+      logger.error('Error processing new user', { error: error.message });
+      throw error;
+    }
+  }
 }
 
 /**
- * Transforms user name to capitalize the provider part (Google, Facebook, etc.)
+ * Handles sign-up for users who sign up directly (not via an external provider).
  *
- * We need to transform the provider to have the first letters capitalized when used to call
- * `adminLinkProviderForUser`.
+ * This function checks if a user with the given email exists in Keycloak.
  *
- * Example providerName: "Facebook_12324325436" or "Google_1237823478"
- * @param userName The userName from Cognito event
- * @returns Array with provider name and provider user ID
+ * @param event - The Cognito PreSignUp trigger event.
+ * @throws Will throw an error if the user exists in Keycloak.
  */
-function parseProviderInfo(userName: string): [string, string] {
-  let [providerName, providerUserId] = userName.split('_');
-  providerName = providerName.charAt(0).toUpperCase() + providerName.slice(1);
-  return [providerName, providerUserId];
+async function handleSignUp(event: PreSignUpTriggerEvent) {
+  const { email } = event.request.userAttributes;
+  logger.debug('Handling normal sign-up', { email });
+  const userExists = await checkUserExistenceInKeycloak(email, logger);
+  if (userExists) {
+    logger.error('User exists in Keycloak, aborting');
+    throw new Error('ACCOUNT_EXISTS_ERROR');
+  }
 }
 
+/**
+ * AWS Lambda handler for the Cognito PreSignUp trigger event.
+ *
+ * This handler processes both normal sign-ups and external provider sign-ups.
+ * It performs checks, links social accounts, and manages user attributes as needed.
+ *
+ * @param event - The Cognito PreSignUp trigger event.
+ * @returns The modified event with autoConfirmUser set to true.
+ * @throws Will throw an error if any step of the sign-up process fails.
+ */
 export const handler: PreSignUpTriggerHandler = async (event) => {
   logger.info('Handling pre-sign-up event', {
     userName: event.userName,
     source: event.triggerSource
   });
-  logger.debug('Event', { event });
+  logger.debug('Received event', { event });
 
-  const { triggerSource, userPoolId, userName, request } = event;
-
-  const {
-    userAttributes: { email, given_name, family_name, picture, name }
-  } = request;
-
-  switch (triggerSource) {
-    case 'PreSignUp_ExternalProvider': {
-      let user: UserType | undefined;
-
-      try {
-        user = await findUserByEmail({ email, userPoolId });
-      } catch (error: any) {
-        logger.error('Error finding user', {
-          errorMessage: error.message,
-          errorStack: error.stack,
-          user
-        });
-        throw error;
-      }
-
-      const [providerName, providerUserId] = parseProviderInfo(userName);
-
-      if (user) {
-        logger.info('User found, linking social account', {
-          user,
-          providerName,
-          providerUserId
-        });
-
-        try {
-          const linkSocialAccountResponse = await linkSocialAccount({
-            userPoolId,
-            cognitoUsername: user.Username,
-            providerName: providerName,
-            providerUserId: providerUserId
-          });
-
-          logger.info('Social account linked', {
-            response: linkSocialAccountResponse
-          });
-        } catch (error: any) {
-          logger.error('Error linking social account', {
-            errorMessage: error.message,
-            errorStack: error.stack,
-            user,
-            providerName,
-            providerUserId
-          });
-          throw error;
-        }
-      } else {
-        logger.info('User not found, checking in keycloak');
-
-        let userExistsInKeycloak = false;
-        try {
-          userExistsInKeycloak = (await checkKeycloakUserExists(email))
-            .userExists;
-        } catch (error: any) {
-          logger.error('Error checking Keycloak user existence', {
-            errorMessage: error.message,
-            errorStack: error.stack,
-            username: event.userName
-          });
-          throw error;
-        }
-
-        if (userExistsInKeycloak) {
-          logger.error('User exists in keycloak, return account exists error');
-          throw new Error('ACCOUNT_EXISTS_ERROR');
-        }
-
-        logger.error(
-          'User does not exist in keycloak as well, creating new user'
-        );
-
-        let newUser: UserType | undefined;
-
-        try {
-          newUser = await createUser(
-            {
-              userPoolId,
-              email
-            },
-            {
-              given_name,
-              family_name,
-              name,
-              email,
-              picture: getProfilePictureUrl(picture),
-              email_verified: 'true'
-            }
-          );
-
-          if (!newUser) {
-            throw new Error('Failed to create user');
-          }
-
-          logger.info('New user account created', { newUser });
-        } catch (error: any) {
-          logger.error('Error creating new user', {
-            errorMessage: error.message,
-            errorStack: error.stack,
-            email
-          });
-          throw error;
-        }
-
-        try {
-          const setUserPasswordResponse = await setUserPassword({
-            userPoolId,
-            username: newUser.Username,
-            password: generatePassword()
-          });
-
-          logger.info('New password set for the account', {
-            response: setUserPasswordResponse
-          });
-        } catch (error: any) {
-          logger.error('Error setting password for new user', {
-            errorMessage: error.message,
-            errorStack: error.stack,
-            newUser
-          });
-          throw error;
-        }
-
-        try {
-          const linkSocialAccountResponse = await linkSocialAccount({
-            userPoolId,
-            cognitoUsername: newUser.Username,
-            providerName,
-            providerUserId
-          });
-
-          logger.info('Social account linked', {
-            response: linkSocialAccountResponse
-          });
-        } catch (error: any) {
-          logger.error('Error linking social account for new user', {
-            errorMessage: error.message,
-            errorStack: error.stack,
-            newUser,
-            providerName,
-            providerUserId
-          });
-          throw error;
-        }
-      }
-
-      break;
+  try {
+    switch (event.triggerSource) {
+      case 'PreSignUp_ExternalProvider':
+        await handleExternalProvider(event);
+        break;
+      case 'PreSignUp_SignUp':
+        await handleSignUp(event);
+        break;
     }
 
-    case 'PreSignUp_SignUp': {
-      let userExists = false;
-      try {
-        userExists = (await checkKeycloakUserExists(email)).userExists;
-      } catch (error: any) {
-        logger.error('Error checking Keycloak user existence', {
-          errorMessage: error.message,
-          errorStack: error.stack,
-          username: event.userName
-        });
-        throw error;
-      }
-
-      if (userExists) {
-        throw new Error('ACCOUNT_EXISTS_ERROR');
-      }
-      break;
-    }
+    // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
+    event.response.autoConfirmUser = true;
+    logger.debug('User auto-confirmed');
+    return event;
+  } catch (error: any) {
+    logger.error('Handler failed', { error: error.message });
+    throw error;
   }
-
-  // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
-  event.response.autoConfirmUser = true;
-
-  return event;
 };

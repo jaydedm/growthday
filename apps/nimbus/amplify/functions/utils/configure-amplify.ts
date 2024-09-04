@@ -1,4 +1,5 @@
 import { Amplify } from 'aws-amplify';
+import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 
 const {
   AWS_REGION = '',
@@ -7,8 +8,9 @@ const {
   AWS_SESSION_TOKEN = ''
 } = process.env;
 
-export function configureAmplify(endpoint: string) {
-  // Set up amplify client inside lambda
+const endpoint = getEnvVarBySuffix(process.env, 'DATA_GRAPHQL_ENDPOINT');
+
+export function configureAmplify() {
   Amplify.configure(
     {
       API: {

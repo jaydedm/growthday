@@ -4,10 +4,8 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { authStore } from '@/stores/auth-store';
 import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
-import jsCookie from 'js-cookie';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
-import { v4 as uuidV4 } from 'uuid';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -82,8 +80,7 @@ export function SignUpForm() {
           userAttributes: {
             email: data.email,
             zoneinfo,
-            locale,
-            'custom:uuid': uuidV4()
+            locale
           },
           validationData: {
             captcha

@@ -1,6 +1,6 @@
 import { ChatRoomHandler } from './chat-room';
 
-jest.mock('../utils/client', () => {
+jest.mock('../../../../functions/utils/appsync-client', () => {
   return {
     runGraphqlQuery: jest.fn().mockResolvedValue({ data: {} }),
     appsyncClient: {

@@ -28,6 +28,7 @@
     "@aws-amplify/datastore": "^5.0.44",
     "@aws-sdk/client-cognito-identity": "^3.624.0",
     "@axe-core/playwright": "^4.9.1",
+    "@braze/web-sdk": "^5.4.0",
     "@datadog/browser-rum": "^5.23.3",
     "@emotion/cache": "^11.13.1",
     "@emotion/react": "^11.13.0",

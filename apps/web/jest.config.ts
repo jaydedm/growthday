@@ -16,7 +16,8 @@ const esModules = [
   'preact',
   'preact-render-to-string',
   'oauth4webapi',
-  'swiper'
+  'swiper',
+  '@braze/web-sdk'
 ].join('|');
 
 const createJestConfig = nextJest({

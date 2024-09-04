@@ -1,3 +1,4 @@
+import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { UpdateUserProfileInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -59,12 +60,20 @@ export function useUpdateUserProfile() {
 
       return { previousUserProfile };
     },
-    onError(_, __, context) {
+    onError(_error, _variables, context) {
       if (context?.previousUserProfile) {
         queryClient.setQueryData<UserProfileSelectionSetResponse | undefined>(
           UserProfileQueryKey({ owner: userId }),
           context.previousUserProfile
         );
+      }
+    },
+    onSuccess(data, _variables, context) {
+      if (
+        data?.displayName &&
+        context?.previousUserProfile?.displayName !== data.displayName
+      ) {
+        setBrazeUserAttributes({ name: data.displayName });
       }
     }
   });

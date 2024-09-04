@@ -19,8 +19,8 @@ describe('initializeRudderStack', () => {
     await initializeRudderStack();
     expect(window.analytics).toBeDefined();
     expect(window.analytics.load).toHaveBeenCalledWith(
-      process.env.RUDDERSTACK_WRITE_KEY,
-      process.env.RUDDERSTACK_DATA_PLANE_URL,
+      process.env.NEXT_PUBLIC_RUDDERSTACK_WRITE_KEY,
+      process.env.NEXT_PUBLIC_RUDDERSTACK_DATA_PLANE_URL,
       {
         storage: {
           migrate: true,

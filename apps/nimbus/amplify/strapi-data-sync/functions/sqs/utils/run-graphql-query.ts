@@ -1,5 +1,5 @@
 import type { GraphQLResult } from '@aws-amplify/api-graphql';
-import { appsyncClient } from './client';
+import { appsyncClient } from '../../../../functions/utils/appsync-client';
 import { Logger } from '@aws-lambda-powertools/logger';
 
 export async function runGraphqlQuery(

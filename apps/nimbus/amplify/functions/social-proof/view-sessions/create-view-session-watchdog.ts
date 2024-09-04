@@ -63,7 +63,7 @@ export class ViewSessionWatchdogHandler extends constructs.Construct {
       functionName: getResourceName(id),
       environment: {
         SCHEDULER_PARAM_NAME: paramStoreName,
-        GRAPHQL_URL: graphqlUrl
+        DATA_GRAPHQL_ENDPOINT: graphqlUrl
       }
     });
 
@@ -76,7 +76,7 @@ export class ViewSessionWatchdogHandler extends constructs.Construct {
       principal: new iam.ServicePrincipal('events.amazonaws.com'),
       action: 'lambda:InvokeFunction',
       sourceArn: this.rule.ruleArn
-    })
+    });
     // Define table ARN as SSM Parameter
     this.paramStore = new ssm.StringParameter(
       this,

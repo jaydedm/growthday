@@ -22,24 +22,19 @@ export const handler: Schema['updateCognitoUser']['functionHandler'] = async (
     throw new Error('UNAUTHENTICATED');
   }
 
-  const { name, phoneNumber, password } = event.arguments ?? {};
+  const { phoneNumber, password } = event.arguments ?? {};
   const { username, claims } = event.identity as AppSyncIdentityCognito;
 
-  if (claims?.name !== name || claims?.phone_number !== phoneNumber) {
+  if (phoneNumber && claims?.phone_number !== phoneNumber) {
     try {
-      console.log('Updating user name and phone number', {
+      console.log('Updating phone number', {
         username,
-        name,
         phoneNumber
       });
       const params: AdminUpdateUserAttributesCommandInput = {
         Username: username,
         UserPoolId: userPoolId,
         UserAttributes: [
-          {
-            Name: 'name',
-            Value: name
-          },
           {
             Name: 'phone_number',
             Value: phoneNumber
@@ -53,14 +48,10 @@ export const handler: Schema['updateCognitoUser']['functionHandler'] = async (
       return false;
     }
   } else {
-    console.log(
-      'Skipping name and phone number update since they are unchanged',
-      {
-        username,
-        name,
-        phoneNumber
-      }
-    );
+    console.log('Skipping phone number update since they are unchanged', {
+      username,
+      phoneNumber
+    });
   }
 
   try {

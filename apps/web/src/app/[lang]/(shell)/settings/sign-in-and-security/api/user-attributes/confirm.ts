@@ -1,3 +1,4 @@
+import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
 import { useMutation } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { confirmUserAttribute } from '@aws-amplify/auth';
@@ -25,6 +26,7 @@ export function useConfirmUserEmailChange() {
     },
 
     async onSuccess(_, { newEmail }) {
+      setBrazeUserAttributes({ email: newEmail });
       await updateSession({ email: newEmail });
     }
   });

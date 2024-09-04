@@ -5,8 +5,7 @@ export const cognitoUserSchema = {
   updateCognitoUser: a
     .mutation()
     .arguments({
-      name: a.string().required(),
-      phoneNumber: a.phone().required(),
+      phoneNumber: a.phone(),
       password: a.string().required()
     })
     .returns(a.boolean())

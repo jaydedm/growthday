@@ -1,5 +1,6 @@
 'use client';
 
+import { useUpdateCognitoUser } from '@/api/cognito-user/update';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -11,7 +12,6 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import {
   FormContainer,
@@ -63,8 +63,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
     },
     resolver: validationSchemaResolver(i18n)
   });
-  const { update: updateSession } = useSession();
-
+  const { mutateAsync: updateCognitoUser } = useUpdateCognitoUser();
   const { mutateAsync: updateUserProfile } = useUpdateUserProfile();
 
   const handleSubmit = async (data: ProfileFormInput) => {
@@ -74,18 +73,9 @@ export function ProfileForm({ user }: ProfileFormProps) {
         type: 'BUTTON'
       });
       snackbarStore.set.close();
-      const { data: response } =
-        await graphqlClient.mutations.updateCognitoUser({
-          phoneNumber: data.phoneNumber,
-          name: data.name,
-          password: data.password
-        });
-      if (!response) {
-        throw new Error(i18n.t('auth-errors.profile-complete-error'));
-      }
-      await updateSession({
-        phone_number: data.phoneNumber,
-        name: data.name
+      await updateCognitoUser({
+        phoneNumber: data.phoneNumber,
+        password: data.password
       });
       try {
         await updateUserProfile({

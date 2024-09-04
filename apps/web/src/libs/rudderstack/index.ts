@@ -11,13 +11,24 @@ declare global {
   }
 }
 
-const {
-  RUDDERSTACK_WRITE_KEY = '2dsVLY77bnONMPzoU36kfS0rtxM',
-  RUDDERSTACK_DATA_PLANE_URL = 'https://growthdayypnkm.dataplane.rudderstack.com'
-} = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const RUDDERSTACK_WRITE_KEY =
+  process.env.NEXT_PUBLIC_RUDDERSTACK_WRITE_KEY ||
+  '2dsVLY77bnONMPzoU36kfS0rtxM';
+
+const RUDDERSTACK_DATA_PLANE_URL =
+  process.env.NEXT_PUBLIC_RUDDERSTACK_DATA_PLANE_URL ||
+  'https://growthdayypnkm.dataplane.rudderstack.com';
 
 export async function initializeRudderStack() {
-  if (typeof window !== 'undefined') {
+  if (
+    typeof window !== 'undefined' &&
+    RUDDERSTACK_WRITE_KEY &&
+    RUDDERSTACK_DATA_PLANE_URL
+  ) {
     const { RudderAnalytics } = await import('@rudderstack/analytics-js');
     const analyticsInstance = new RudderAnalytics();
     analyticsInstance.load(RUDDERSTACK_WRITE_KEY, RUDDERSTACK_DATA_PLANE_URL, {

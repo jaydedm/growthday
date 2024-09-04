@@ -133,6 +133,7 @@ export const auth = defineAuth({
     allow
       .resource(updatePaymentMethodHandler)
       .to(['updateUserAttributes', 'getUser']),
+    allow.resource(postSignupConfirmation).to(['updateUserAttributes']),
     allow.resource(getPaymentMethodHandler).to(['getUser']),
     allow.resource(cancelSubscriptionHandler).to(['getUser']),
     allow.resource(purchaseOfferHandler).to(['getUser']),

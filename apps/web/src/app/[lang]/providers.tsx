@@ -20,18 +20,25 @@ import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/s
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getQueryClient } from '@/libs/react-query/client';
 import { WebVitals } from '@/components/web-vitals';
-import '@/libs/dayjs';
 import { DayjsUpdater } from '@/components/dayjs-updater';
 import { InitializeDayjs } from '@/libs/dayjs';
+import '@/libs/dayjs';
 
-const FeedbackProvider = dynamic(() =>
-  import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider)
+const FeedbackProvider = dynamic(
+  () => import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider),
+  { ssr: false }
 );
-const InitializeDataDog = dynamic(() =>
-  import('@/libs/datadog').then((mod) => mod.InitializeDataDog)
+const InitializeDataDog = dynamic(
+  () => import('@/libs/datadog').then((mod) => mod.InitializeDataDog),
+  { ssr: false }
 );
-const InitializeRudderstack = dynamic(() =>
-  import('@/libs/rudderstack').then((mod) => mod.InitializeRudderstack)
+const InitializeRudderstack = dynamic(
+  () => import('@/libs/rudderstack').then((mod) => mod.InitializeRudderstack),
+  { ssr: false }
+);
+const InitializeBraze = dynamic(
+  () => import('@/libs/braze').then((mod) => mod.InitializeBraze),
+  { ssr: false }
 );
 
 configureAmplifyClient();
@@ -79,6 +86,7 @@ export function Providers({
       <InitializeDataDog />
       <InitializeRudderstack />
       <InitializeDayjs lang={lang} />
+      <InitializeBraze />
       <DayjsUpdater />
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>

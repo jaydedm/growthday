@@ -5,9 +5,9 @@ import { generateClient, GraphQLResult } from 'aws-amplify/api';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { configureAmplify } from '../../utils/configure-amplify';
 import { assertAuthValidation } from '../../utils/validations';
 import { createMessage, getChatRoom } from './graphql';
+import { appsyncClient } from '../../utils/appsync-client';
 
 const logger = new Logger({
   serviceName: 'AddMessageHandler',
@@ -18,12 +18,6 @@ const endpoint: string | undefined = getEnvVarBySuffix(
   env,
   'DATA_GRAPHQL_ENDPOINT'
 );
-
-configureAmplify(endpoint ?? '');
-
-const appsyncClient = generateClient<Schema>({
-  authMode: 'iam'
-});
 
 type Message = Schema['Message']['type'];
 type ChatRoom = Schema['ChatRoom']['type'];

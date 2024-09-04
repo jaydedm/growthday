@@ -1,9 +1,8 @@
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { UserMigrationTriggerHandler } from 'aws-lambda';
 import { env } from '$amplify/env/user-migration';
 import { Logger } from '@aws-lambda-powertools/logger';
-import axios from 'axios';
+import { firstPromoterAxios } from '../../utils/first-promoter';
 import {
   authenticateKeycloakUser,
   checkKeycloakUserExists
@@ -14,19 +13,18 @@ const logger = new Logger({
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
-const parameterStoreKey = '/amplify/nimbus/function/prod/firstpromoter-api-key';
-
 export const handler: UserMigrationTriggerHandler = async (event) => {
   logger.info('Processing new user migration event', {
     username: event.userName,
     source: event.triggerSource
   });
   logger.debug('Event details:', { event });
-  const firstPromoterApiKey = await getParameter(parameterStoreKey);
 
   const { userName } = event;
 
   let shouldMigrateFirstpromoter = false;
+
+  event.response.userAttributes = event.response.userAttributes || {};
 
   switch (event.triggerSource) {
     case 'UserMigration_Authentication': {
@@ -48,9 +46,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           logger.info('User ID found, setting custom:uuid attribute', {
             userId
           });
-          event.response.userAttributes = {
-            'custom:uuid': userId
-          };
+          event.response.userAttributes['custom:uuid'] = userId;
         }
 
         if (userExists) {
@@ -58,10 +54,9 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
             'User exists in Keycloak, setting user attributes for confirmed user',
             { userName }
           );
-          event.response.userAttributes = {
-            email: userName,
-            email_verified: 'true'
-          };
+
+          event.response.userAttributes['email'] = userName;
+          event.response.userAttributes['email_verified'] = 'true';
           event.response.finalUserStatus = 'CONFIRMED';
           event.response.messageAction = 'SUPPRESS';
         }
@@ -91,19 +86,15 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           logger.info('User ID found, setting custom:uuid attribute', {
             userId
           });
-          event.response.userAttributes = {
-            'custom:uuid': userId
-          };
+          event.response.userAttributes['custom:uuid'] = userId;
         }
 
         if (userExists) {
           logger.info('User exists in Keycloak, setting user attributes', {
             userName
           });
-          event.response.userAttributes = {
-            email: userName,
-            email_verified: 'true'
-          };
+          event.response.userAttributes['email'] = userName;
+          event.response.userAttributes['email_verified'] = 'true';
           event.response.messageAction = 'SUPPRESS';
         }
       } catch (error: any) {
@@ -122,17 +113,11 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
     logger.info('Check existing user in firstpromoter');
 
     try {
-      const { data } = await axios.get(
-        'https://firstpromoter.com/api/v1/promoters/show',
-        {
-          params: {
-            promoter_email: userName
-          },
-          headers: {
-            'x-api-key': firstPromoterApiKey
-          }
+      const { data } = await firstPromoterAxios.get('/promoters/show', {
+        params: {
+          promoter_email: userName
         }
-      );
+      });
 
       logger.info('User found in firstpromoter ', data);
       event.response.userAttributes['custom:first_promoter_id'] =

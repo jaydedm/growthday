@@ -25,7 +25,7 @@ jest.mock('@aws-lambda-powertools/logger', () => {
   };
 });
 
-jest.mock('../utils/client', () => {
+jest.mock('../../../../functions/utils/appsync-client', () => {
   return {
     runGraphqlQuery: jest.fn().mockResolvedValue({ data: {} }),
     appsyncClient: {

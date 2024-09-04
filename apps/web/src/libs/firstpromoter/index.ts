@@ -1,9 +1,14 @@
 'use client';
 
-const {
-  FIRSTPROMOTER_PUBLIC_KEY = '4lrh8cqc',
-  FIRSTPROMOTER_PUBLIC_DOMAIN = '.growthday.com'
-} = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const FIRSTPROMOTER_PUBLIC_KEY =
+  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY || '4lrh8cqc';
+
+const FIRSTPROMOTER_PUBLIC_DOMAIN =
+  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN || '.growthday.com';
 
 type FirstPromoterData = {
   cid: string;
