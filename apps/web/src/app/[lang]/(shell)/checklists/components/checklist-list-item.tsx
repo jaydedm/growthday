@@ -136,13 +136,15 @@ export function ChecklistListItem({
           weekday: DayOfWeek.NONE,
           endDate: frequency === ItemFrequency.NONE ? dayjs().format('YYYY-MM-DD') : undefined
         });
-        snackbarStore.set.create(
-          'error',
-          i18n.t({
-            id: 'checklist-item.errors.create',
-            message: 'Error creating Checklist Item. Please try again later!'
-          })
-        );
+        if (frequency === ItemFrequency.DAILY) {
+          snackbarStore.set.create(
+            'success',
+            i18n.t({
+              id: 'checklist-item.recurring-saved',
+              message: 'Recurring task saved'
+            })
+          );
+        }
       }
     }
   };

@@ -97,6 +97,7 @@
     "recurrence": {
       "daily": "Repeat Daily"
     },
+    "recurring-saved": "Recurring task saved",
     "task-completed": "Awesome effort! Task completed!",
     "task-item": "Task Item",
     "task-saved": "Task saved"

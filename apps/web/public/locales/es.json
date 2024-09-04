@@ -97,6 +97,7 @@
     "recurrence": {
       "daily": "Repite todos los días"
     },
+    "recurring-saved": "Tarea recurrente guardada",
     "task-completed": "¡Un esfuerzo impresionante! ¡Tarea completada!",
     "task-item": "Elemento de tarea",
     "task-saved": "Tarea guardada"
