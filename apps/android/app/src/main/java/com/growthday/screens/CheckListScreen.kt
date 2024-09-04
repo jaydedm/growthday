@@ -22,15 +22,18 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,8 +52,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -58,25 +65,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.ChecklistItem
 import com.amplifyframework.datastore.generated.model.ItemFrequency
+import com.growthday.R
 import com.growthday.models.CalendarViewModel
+import com.growthday.models.ChecklistViewModel
 import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
-import com.growthday.styles.Neutral100
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.WeeklyCalendarView
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlin.math.roundToInt
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.ListItemColors
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import com.growthday.R
-import com.growthday.models.ChecklistViewModel
 
 @Composable
 fun CheckListScreen() {
@@ -101,15 +100,14 @@ fun CheckListScreen() {
                 onBackClick = { navController.popBackStack() }
             )
             WeeklyCalendarView()
-            CheckListContent(checklistItems.values.toList(), selectedDate)
+            CheckListContent(checklistItems.values.toList())
         }
     }
 }
 
 @Composable
 private fun CheckListContent(
-    checklistItems: List<CompletableChecklistItem>,
-    selectedDate: LocalDate
+    checklistItems: List<CompletableChecklistItem>
 ) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val placeholderItemCount by checklistViewModel.placeholderItemCount.collectAsState()
@@ -135,15 +133,11 @@ private fun CheckListContent(
                 items(checklistItems, key = { it.checklistItem.id }) { item ->
                     CheckListItem(item)
                 }
-                if (selectedDate >= CalendarViewModel.currentDate) {
-                    items(placeholderItemCount) {
-                        PlaceholderCheckListItem()
-                    }
+                items(placeholderItemCount) {
+                    PlaceholderCheckListItem()
                 }
             }
-            if (selectedDate >= CalendarViewModel.currentDate) {
-                AddChecklistItemButton()
-            }
+            AddChecklistItemButton()
         }
     }
 }
@@ -152,12 +146,17 @@ private fun CheckListContent(
 @Composable
 private fun CheckListItem(item: CompletableChecklistItem) {
     if (item.itemCompletion.deleted) return
+    var isEditing by remember { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val currentDate = CalendarViewModel.currentDate
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
+    val focusRequester = remember { FocusRequester() }
+    var taskName by remember { mutableStateOf(item.checklistItem.title) }
+    var editedTaskName by remember { mutableStateOf(item.checklistItem.title) }
     var completed by remember { mutableStateOf(item.itemCompletion.completed) }
     val buttonsContainerWidth = 320.dp
     val buttonsContainerWidthPx = with(density) { buttonsContainerWidth.toPx() }
@@ -191,7 +190,6 @@ private fun CheckListItem(item: CompletableChecklistItem) {
             leadingContent = {
                 Checkbox(
                     checked = completed,
-                    enabled = selectedDate == currentDate,
                     onCheckedChange = { newValue ->
                         completed = newValue
                         scope.launch {
@@ -204,14 +202,37 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                 )
             },
             trailingContent = {
-                if (item.checklistItem.frequency != ItemFrequency.NONE && item.checklistItem.endDate == null) {
+                if (
+                    item.checklistItem.frequency != ItemFrequency.NONE &&
+                    item.checklistItem.endDate == null &&
+                    selectedDate == currentDate
+                ) {
                     Icon(painterResource(R.drawable.repeat), stringResource(R.string.repeat_item))
+                }
+                if (isEditing) {
+                    SaveTaskButton(enabled = editedTaskName.isNotEmpty()) {
+                        scope.launch {
+                            checklistViewModel.setTaskTitle(
+                                editedTaskName,
+                                item.checklistItem.id
+                            )
+                            taskName = editedTaskName
+                            focusManager.clearFocus()
+                        }
+                    }
                 }
             },
             headlineContent = {
-                Text(
-                    text = item.checklistItem.title,
-                    style = typography(textVariant = TextVariant.Body),
+                EditableTaskTitle(
+                    value = editedTaskName,
+                    onValueChange = { editedTaskName = it },
+                    onFocusChanged = { isFocused ->
+                        isEditing = isFocused
+                        if (!isFocused) {
+                            editedTaskName = taskName
+                        }
+                    },
+                    focusRequester = focusRequester
                 )
             },
             modifier = Modifier
@@ -225,6 +246,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
 @Composable
 private fun PlaceholderCheckListItem() {
     val checklistViewModel = LocalCheckListViewModelProvider.current
+    var editedTaskName by remember { mutableStateOf("") }
     var isEditing by remember { mutableStateOf(false) }
     var taskName by remember { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
@@ -234,9 +256,7 @@ private fun PlaceholderCheckListItem() {
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.background,
         ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { isEditing = true },
+        modifier = Modifier.fillMaxWidth(),
         leadingContent = {
             Checkbox(
                 checked = false,
@@ -246,46 +266,72 @@ private fun PlaceholderCheckListItem() {
         },
         trailingContent = {
             if (isEditing) {
-                TextButton(
-                    onClick = {
-                        scope.launch {
-                            if (taskName.isNotEmpty()) {
-                                checklistViewModel.add(taskName = taskName)
-                                isEditing = false
-                            } else {
-                                // If the user didn't enter a task name, remove the placeholder
-                                checklistViewModel.decrementNewItemCount()
-                                isEditing = false
-                            }
-                        }
+                SaveTaskButton(enabled = taskName.isNotEmpty()) {
+                    scope.launch {
+                        checklistViewModel.add(taskName = taskName)
+                        isEditing = false
                     }
-                ) {
-                    Text(stringResource(R.string.save))
                 }
             }
         },
         headlineContent = {
-            if (isEditing) {
-                LaunchedEffect(Unit) {
-                    focusRequester.requestFocus()
-                }
-                BasicTextField(
-                    value = taskName,
-                    onValueChange = { taskName = it },
-                    singleLine = true,
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    textStyle = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface),
-                    modifier = Modifier
-                        .focusRequester(focusRequester)
-                )
-            } else {
-                Text(
-                    text = stringResource(R.string.checklist_item_placeholder),
-                    style = typography(textVariant = TextVariant.Body)
-                )
-            }
+            val placeholderString = "New Task"
+            EditableTaskTitle(
+                value = editedTaskName,
+                onValueChange = { editedTaskName = it },
+                onFocusChanged = { isFocused ->
+                    isEditing = isFocused
+                    if (!isFocused) {
+                        editedTaskName = taskName
+                    }
+                },
+                focusRequester = focusRequester,
+                placeholder = placeholderString
+            )
         }
     )
+}
+
+@Composable
+private fun SaveTaskButton(
+    enabled: Boolean,
+    handleSave: () -> Unit
+) {
+    TextButton(
+        enabled = enabled,
+        onClick = { handleSave() }
+    ) {
+        Text(stringResource(R.string.save))
+    }
+}
+
+@Composable
+private fun EditableTaskTitle(
+    value: String,
+    onValueChange: (String) -> Unit,
+    onFocusChanged: (Boolean) -> Unit,
+    focusRequester: FocusRequester,
+    placeholder: String? = null
+) {
+    var shouldShowPlaceholder by remember { mutableStateOf(true) }
+    Box {
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+            textStyle = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface),
+            modifier = Modifier
+                .focusRequester(focusRequester)
+                .onFocusChanged {
+                    shouldShowPlaceholder = !it.isFocused
+                    onFocusChanged(it.isFocused)
+                }
+        )
+        if (placeholder != null && shouldShowPlaceholder) {
+            Text(text = placeholder)
+        }
+    }
 }
 
 @Composable

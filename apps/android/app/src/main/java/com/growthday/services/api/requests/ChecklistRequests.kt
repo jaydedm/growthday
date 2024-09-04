@@ -95,9 +95,10 @@ object CheckListRequests {
     }
 
     suspend fun update(checkList: Checklist): Checklist? {
+        val owner = AuthSessionModel.getUser().userId
         val input = ChecklistInput(
             date = checkList.date,
-            owner = "${checkList.owner}::${checkList.owner}",
+            owner = owner,
             items = checkList.items,
         )
         val req = (ModelMutation.update(checkList) as AppSyncGraphQLRequest).newBuilder()

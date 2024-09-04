@@ -184,7 +184,8 @@ class ChecklistViewModel : ViewModel() {
             CheckListRequests.listRecurringItemsBy(
                 frequency = ItemFrequency.DAILY
             )?.let { dailyItems ->
-                this@ChecklistViewModel._dailyChecklistItems.value = dailyItems.associateBy { it.id }
+                this@ChecklistViewModel._dailyChecklistItems.value =
+                    dailyItems.associateBy { it.id }
             }
         }
     }
@@ -194,7 +195,8 @@ class ChecklistViewModel : ViewModel() {
             CheckListRequests.listRecurringItemsBy(
                 frequency = ItemFrequency.WEEKLY
             )?.let { weeklyItems ->
-                this@ChecklistViewModel._weeklyChecklistItems.value = weeklyItems.associateBy { it.id }
+                this@ChecklistViewModel._weeklyChecklistItems.value =
+                    weeklyItems.associateBy { it.id }
             }
         }
     }
@@ -290,6 +292,33 @@ class ChecklistViewModel : ViewModel() {
 
             _checklist.value = newChecklist
             CheckListRequests.create(newChecklist)
+        }
+    }
+
+    fun setTaskTitle(newTitle: String, itemId: String, includeAllFutureInstances: Boolean = false) {
+        val completableItem = completableChecklistItems.value[itemId] ?: return
+        val updatedChecklistItem = completableItem.checklistItem.copyOfBuilder()
+            .title(newTitle)
+            .build()
+        when {
+            updatedChecklistItem.frequency != ItemFrequency.NONE && includeAllFutureInstances -> {
+                /* TODO */
+            }
+
+            updatedChecklistItem.frequency != ItemFrequency.NONE && !includeAllFutureInstances -> {
+                /* TODO */
+            }
+
+            else -> {
+                _checklistItems.update { currentMap ->
+                    currentMap.toMutableMap().apply {
+                        this[itemId] = updatedChecklistItem
+                    }
+                }
+                viewModelScope.launch {
+                    CheckListRequests.update(updatedChecklistItem)
+                }
+            }
         }
     }
 
