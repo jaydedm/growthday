@@ -10,6 +10,8 @@ struct ImagePicker: View {
     var maxSelectionCount = 10
     @State private var selectedItems: [PhotosPickerItem] = []
     @State private var isLoading = false
+    var label: AnyView? = nil
+
 
     var body: some View {
         VStack {
@@ -19,17 +21,20 @@ struct ImagePicker: View {
                 maxSelectionCount: maxSelectionCount,
                 matching: .images,
                 photoLibrary: .shared()
-                
+
             ) {
                 if isLoading {
                     // Show a progress view while images are being uploaded
                     ProgressView()
                 } else {
-                    // Show an icon to indicate image selection
-                    Image(systemName: "photo.badge.plus")
-                        .resizable()
-                        .frame(width: 24, height: 20)
-                        .foregroundColor(.gray)
+                    if label != nil {
+                        label
+                    } else {
+                        Image(systemName: "photo.badge.plus")
+                            .resizable()
+                            .frame(width: 24, height: 20)
+                            .foregroundColor(.gray)
+                    }
                 }
             }
             .onChange(of: selectedItems) { newItems in
@@ -37,15 +42,15 @@ struct ImagePicker: View {
             }
         }
     }
-    
+
     // Handle image selection and upload
     private func handleImageSelection(newItems: [PhotosPickerItem]) {
         Task {
             isLoading = true
             onProcessingStateChange?(true)
-            
+
             var imageInputs: [ImageInput] = []
-            
+
             for item in newItems {
                 if let data = try? await item.loadTransferable(type: Data.self),
                    let uiImage = UIImage(data: data) {

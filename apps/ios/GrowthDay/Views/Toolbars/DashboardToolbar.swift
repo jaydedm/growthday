@@ -5,7 +5,7 @@ extension Toolbars {
     static func dashboardToolbar(isShowingSearch: Binding<Bool>, isShowingBrendonAI: Binding<Bool>) -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
             NavigationLink {
-                ProfileScreen()
+                UserProfileView()
             } label: {
                 HStack {
                     Image(systemName: "person.crop.circle")

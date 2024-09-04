@@ -8,6 +8,7 @@ struct AvatarView: View {
     var background: Color = .gray
     var showBorder: Bool = true
     var borderColor: Color = .accent
+    var borderWidth: Double = 2
 
     var body: some View {
         ZStack {
@@ -20,8 +21,8 @@ struct AvatarView: View {
                 ).frame(width: size, height: size)
                     .clipShape(Circle())
                     .padding(showBorder ? 4 : 0)
-                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? 2 : 0))
-                
+                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? borderWidth : 0))
+
             } else {
                 Text(initials)
                     .font(.system(size: size / 2))
@@ -30,12 +31,12 @@ struct AvatarView: View {
                     .background(background)
                     .clipShape(Circle())
                     .padding(showBorder ? 4 : 0)
-                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? 2 : 0))
+                    .background(Circle().stroke(borderColor, lineWidth: showBorder ? borderWidth : 0))
             }
         }
         .frame(width: size + (showBorder ? 8 : 0), height: size + (showBorder ? 6 : 0))
     }
-    
+
     private var initials: String {
         let components = name.split(separator: " ")
         let firstInitial = components.first?.prefix(1) ?? ""

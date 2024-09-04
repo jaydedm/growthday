@@ -9,6 +9,7 @@ struct AuthenticatedStack: View {
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
     @State private var userProfileViewModel = UserProfileViewModel()
+    @State var publicProfileId: String = ""
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -53,6 +54,15 @@ struct AuthenticatedStack: View {
         .sheet(isPresented: $isFeedbackModalPresented) {
             FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
         }
+        .sheet(isPresented:  Binding(
+            get: { publicProfileId != "" },
+            set: { _ in
+                publicProfileId = ""
+            }
+        )) {
+            UserPublicProfileView(userId: $publicProfileId)
+                .presentationDragIndicator(.visible)
+        }
         .onShake {
             if isShakeToFeedbackEnabled {
                 isFeedbackModalPresented = true
@@ -73,6 +83,12 @@ struct AuthenticatedStack: View {
             $0.autohideIn(5)
                 .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
                 .position(.top)
+        }
+        .onOpenURL { incomingURL in
+            // Adding temporary code to check other user's public profile using deeplink growthday-elrond://profile/{user_id}
+            if let userID = incomingURL.host == "profile" ? incomingURL.pathComponents.dropFirst().first : nil {
+                publicProfileId = userID
+            }
         }
     }
 }

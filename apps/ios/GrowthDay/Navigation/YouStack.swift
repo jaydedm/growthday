@@ -7,34 +7,36 @@ struct YouStack: View {
     @State var selectedEnvironment: EnvOptions = .dev
     let defaults = UserDefaults.standard
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     var body: some View {
         NavigationStack {
             List {
                 VStack {
-                    if let name = userProfileViewModel.userProfile?.displayName, let profileImage = userProfileViewModel.userProfile?.profileImage {
+                    if let userProfile = userProfileViewModel.userProfile {
                         VStack {
                             AvatarView(
-                                name: name,
-                                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.s3Key),
+                                name: userProfile.displayName ?? "",
+                                imageInput: userProfile.profileImage.map {
+                                    ImageInput(height: $0.height, width: $0.width, URL: $0.s3Key)
+                                },
                                 size: 71
                             )
-                            Text(name)
+                            Text(userProfile.displayName ?? "")
                                 .font(.title2)
                                 .fontWeight(.medium)
                         }
                     }
-                    
+
                 }
                 .frame(maxWidth: .infinity, minHeight: 120)
                 .padding(.top, 20)
                 .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
                 .padding(.bottom, 20)
                 .background(Color(.systemGray6))
-                
+
                 Section {
                     MenuItem(iconName: "my_profile", title: "My Profile") {
-                        PlaceHolderView(text: "My Profile")
+                        UserProfileView()
                     }
                     MenuItem(iconName: "notes", title: "Notes") {
                         SearchNotesView()
@@ -52,7 +54,7 @@ struct YouStack: View {
                         ReferralScreen()
                     }
                 }
-                
+
                 Section(header: Text("Account").typography(.overline).padding(.horizontal, 12)) {
                     MenuItem(iconName: "billing_membership", title: "Billing & Membership") {
                         PlaceHolderView(text: "Billing & Membership")
@@ -68,9 +70,9 @@ struct YouStack: View {
                             await authSession.signOut()
                         }
                     }){}
-                    
+
                 }
-                
+
                 Section(header: Text("Developers").typography(.overline).padding(.horizontal, 12)) {
                     Picker("Choose Environment, then restart", selection: $selectedEnvironment) {
                         ForEach(EnvOptions.allCases, id: \.self) {env in
@@ -82,7 +84,7 @@ struct YouStack: View {
                     .onAppear { selectedEnvironment = EnvOptions(rawValue: defaults.string(forKey: "amplifyEnvironment") ?? "amplify_outputs_dev") ?? .dev }
                     .onChange(of: selectedEnvironment, { defaults.set(selectedEnvironment.rawValue, forKey: "amplifyEnvironment")})
                 }
-                
+
                 if let appVersion = appVersion{
                     VStack {
                         Text("Growthday version \(appVersion)")
@@ -99,23 +101,24 @@ struct YouStack: View {
             .padding(EdgeInsets(top: 0, leading: -20, bottom: 0, trailing: -20))
             .listStyle(PlainListStyle())
             .background(Color(.systemGray6))
+            .environment(userProfileViewModel)
         }
     }
-    
+
 }
 struct MenuItem<Destination: View>: View {
     let iconName: String
     let title: String
     let action: (() -> Void)?
     let destination: Destination?
-    
+
     init(iconName: String, title: String, action: (() -> Void)? = nil, @ViewBuilder destination: () -> Destination?) {
         self.iconName = iconName
         self.title = title
         self.action = action
         self.destination = destination()
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             if let action = action {
@@ -136,7 +139,7 @@ struct MenuItem<Destination: View>: View {
                 }
                 .buttonStyle(PlainButtonStyle()).padding(.vertical,2)
             } else {
-                
+
                 HStack {
                     HStack {
                         Image(iconName)
@@ -156,7 +159,7 @@ struct MenuItem<Destination: View>: View {
                             .opacity(0)
                     )
                 }.padding(.vertical,2)
-                
+
             }
         }
     }
@@ -165,10 +168,10 @@ struct MenuItem<Destination: View>: View {
 struct PlaceHolderView: View {
     let text: String
     @Environment(\.dismiss) private var dismiss
-    
+
     var body: some View {
         HStack {
-            
+
         }
         .toolbar {
             Toolbars.basic(text, dismiss: dismiss)

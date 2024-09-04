@@ -908,6 +908,9 @@
         }
       }
     },
+    "Bio" : {
+
+    },
     "Bold" : {
       "comment" : "Button to toggle bold formatting."
     },
@@ -1460,6 +1463,9 @@
     "Discard Changes" : {
 
     },
+    "Display Name" : {
+
+    },
     "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it." : {
       "localizations" : {
         "en-GB" : {
@@ -1547,6 +1553,15 @@
       }
     },
     "Edit" : {
+
+    },
+    "Edit cover image" : {
+
+    },
+    "Edit Name" : {
+
+    },
+    "Edit profile image" : {
 
     },
     "Email" : {
@@ -1668,6 +1683,9 @@
           }
         }
       }
+    },
+    "Enter your name" : {
+
     },
     "Enter your PayPal email" : {
 
@@ -3476,6 +3494,9 @@
     "Referral Rewards" : {
 
     },
+    "Remove" : {
+
+    },
     "Remove Link" : {
       "comment" : "Label action for removing a link from the editor"
     },
@@ -3910,6 +3931,9 @@
     "Step 3" : {
 
     },
+    "Striving since %@" : {
+
+    },
     "Subject" : {
 
     },
@@ -3958,6 +3982,9 @@
           }
         }
       }
+    },
+    "This appears on your profile and invoices" : {
+
     },
     "This link allows us to track and credit you with people you have referred" : {
 

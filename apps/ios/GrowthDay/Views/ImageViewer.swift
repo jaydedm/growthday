@@ -8,7 +8,7 @@ struct ImageViewer: View {
     var enableFullScreen: Bool? = false
     var showDeleteIcon: Bool? = false
     var onDelete: ((ImageInput) -> Void)? = nil
-
+    var cornerRadius: Double? = nil
     @State private var isFullScreen = false
     @State private var isProcessing = false
     @State private var image: UIImage? = nil
@@ -61,7 +61,7 @@ struct ImageViewer: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: width, height: height)
-                .cornerRadius(8)
+                .cornerRadius(cornerRadius ?? 8)
                 .clipped()
         } else {
             ProgressView()
