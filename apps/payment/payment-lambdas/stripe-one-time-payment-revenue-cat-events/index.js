@@ -13,7 +13,7 @@ exports.handler = async (event) => {
   console.log('Received event:', JSON.stringify(event, null, 2));
 
   try {
-    const stripeEvent = JSON.parse(event.Records[0].body);
+    const stripeEvent = JSON.parse(event.Records[0].body).detail.properties;
     const invoice = stripeEvent.data.object;
 
     if (invoice.billing_reason !== 'manual' || invoice.status !== 'paid') {
