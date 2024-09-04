@@ -3,17 +3,26 @@ package com.growthday.models
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.services.api.FetchStatus
+import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.queries.listChallenges
 import com.growthday.services.api.queries.listEntitiesByType
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 class LearnScreenModel : ViewModel() {
     val courses = MutableLiveData(emptyList<Entity>())
     val replays = MutableLiveData(emptyList<Entity>())
+    val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
     val courseFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val replayFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val challengesFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
 
     init {
         viewModelScope.launch {
@@ -45,5 +54,38 @@ class LearnScreenModel : ViewModel() {
                 }
             } ?: replayFetchStatus.postValue(FetchStatus.ERROR)
         }
+
+        viewModelScope.launch {
+            val combinedChallenges = mutableListOf<ChallengeWithProof>()
+
+            listChallenges(limit = 20)?.let { result ->
+                if (result.isNotEmpty()) {
+                    coroutineScope {
+                        result.map { challenge ->
+                            async {
+                                val days = challenge.children?.entities?.size ?: 0
+                                val socialProof = async { getSocialProof(challenge.slugId) }
+
+                                ChallengeWithProof(
+                                    challenge = challenge,
+                                    socialProof = socialProof.await(),
+                                    days = days
+                                )
+                            }
+                        }.awaitAll().forEach { challengeWithProof ->
+                            combinedChallenges.add(challengeWithProof)
+                        }
+                    }
+                    challenges.postValue(combinedChallenges)
+                    challengesFetchStatus.postValue(FetchStatus.SUCCESS)
+                } else {
+                    challengesFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                }
+            } ?: challengesFetchStatus.postValue(FetchStatus.ERROR)
+        }
     }
+
+
+    private suspend fun getSocialProof(parentId: String): SocialProof? =
+        GrowthDayAPI.query(ModelQuery[SocialProof::class.java, parentId])
 }

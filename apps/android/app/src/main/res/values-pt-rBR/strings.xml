@@ -202,4 +202,11 @@
   <string name="name_phone">Telefone</string>
   <string name="error_invalid_zip_code">Deve ser um CEP válido</string>
   <string name="error_invalid_full_name">Deve ser um nome completo válido</string>
+  <string name="challenge_label">Desafio</string>
+  <string name="challenge_message">Impulsione seu crescimento com nossos desafios!</string>
+  <string name="challenge_sub_message">Os desafios são uma ótima maneira de criar hábitos saudáveis. Participe com a comunidade e ganhe recompensas ao se manter no caminho certo!</string>
+  <string name="no_completed_challenges_title">Nenhum Desafio Concluído</string>
+  <string name="no_completed_challenges_message">Conclua um desafio para ver suas conquistas aqui!</string>
+  <string name="active_label">Ativo</string>
+  <string name="completed_label">Concluído</string>
 </resources>

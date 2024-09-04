@@ -203,4 +203,11 @@
   <string name="name_phone">Teléfono</string>
   <string name="error_invalid_zip_code">Debe ser un código postal válido</string>
   <string name="error_invalid_full_name">Debe ser un nombre completo válido</string>
+  <string name="challenge_label">Desafío</string>
+  <string name="challenge_message">¡Impulsa tu crecimiento con nuestros desafíos!</string>
+  <string name="challenge_sub_message">Los desafíos son una excelente manera de adquirir hábitos saludables. ¡Participa con la comunidad y gana recompensas al mantenerte en el camino!</string>
+  <string name="no_completed_challenges_title">No hay desafíos completados</string>
+  <string name="no_completed_challenges_message">¡Completa un desafío para ver tus logros aquí!</string>
+  <string name="active_label">Activo</string>
+  <string name="completed_label">Completado</string>
 </resources>

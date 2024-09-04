@@ -17,9 +17,11 @@ import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.EntityImageType
 import com.amplifyframework.datastore.generated.model.EntityRelations
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.models.Challenge
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.services.api.queries.getEntity
@@ -151,9 +153,12 @@ suspend fun Entity.act(context: ActionContext) {
     }
 }
 
-fun Entity.getImageUrl(): String? {
-    return images?.firstOrNull()?.url
-}
+fun Entity.getImageUrl(): String? = images?.firstOrNull()?.url
+
+fun Challenge.getPortraitImageUrl(): String? =
+    images?.map { it }?.firstOrNull { it.imageType == EntityImageType.PORTRAIT }?.url
+
+fun Challenge.getImageUrl(): String? = images?.firstOrNull()?.url
 
 fun Entity.getShareUrl(): String {
     return when (entityType) {
@@ -352,7 +357,7 @@ suspend fun Entity.getChildList(): List<Entity> {
 data class ActionContext(
     val playerModel: MediaPlayerViewModel? = null,
     val navController: NavHostController? = null,
-    val appContext: Context
+    val appContext: Context,
 )
 
 /**

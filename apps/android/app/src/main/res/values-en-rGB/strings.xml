@@ -203,4 +203,11 @@
   <string name="name_phone">Phone</string>
   <string name="error_invalid_zip_code">Should be a valid postcode</string>
   <string name="error_invalid_full_name">Should be a valid full name</string>
+  <string name="challenge_label">Challenge</string>
+  <string name="challenge_message">Supercharge your growth with our challenges!</string>
+  <string name="challenge_sub_message">Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!</string>
+  <string name="no_completed_challenges_title">No Completed Challenges</string>
+  <string name="no_completed_challenges_message">Finish a challenge to see your accomplishments here!</string>
+  <string name="active_label">Active</string>
+  <string name="completed_label">Completed</string>
 </resources>

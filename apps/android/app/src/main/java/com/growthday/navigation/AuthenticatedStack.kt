@@ -70,6 +70,7 @@ import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.SearchScreen
+import com.growthday.screens.ViewAllChallenges
 import com.growthday.screens.ViewAllScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.ui.screens.JournalScreen
@@ -202,9 +203,13 @@ fun AuthenticatedStack() {
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("entityType")?.let { typeString ->
-                            ViewAllScreen(
-                                EntityType.valueOf(typeString)
-                            )
+                            if (typeString == EntityType.CHALLENGE.name) {
+                                ViewAllChallenges()
+                            } else {
+                                ViewAllScreen(
+                                    EntityType.valueOf(typeString)
+                                )
+                            }
                         }
                     }
                 }

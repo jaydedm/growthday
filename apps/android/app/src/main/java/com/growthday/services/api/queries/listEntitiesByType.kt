@@ -28,6 +28,8 @@ suspend fun listEntitiesByType(type: EntityType, limit: Int, sortDirection: Mode
                             SelectionSet("description"),
                             SelectionSet("visibility"),
                             SelectionSet("slugId"),
+                            SelectionSet("startTime"),
+                            SelectionSet("validUntil"),
                             SelectionSet(
                                 "assets",
                                 hashSetOf(
