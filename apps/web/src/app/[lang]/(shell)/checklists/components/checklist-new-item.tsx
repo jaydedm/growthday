@@ -154,8 +154,9 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   /**
    * Handle the text input blur event.
    */
-  const handleBlur = () => {
+  const handleBlur = async () => {
     setIsFocused(false);
+    await handleCreate();
   };
 
   return (
