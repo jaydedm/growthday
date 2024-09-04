@@ -39,7 +39,7 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
       throw new Error('PAYPAL_EMAIL_REQUIRED');
     }
 
-    const { username, sub } = event.identity as AppSyncIdentityCognito;
+    const { username } = event.identity as AppSyncIdentityCognito;
 
     logger.debug('Fetching user attributes', { username, userPoolId });
 
@@ -52,6 +52,7 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
 
     let {
       'custom:first_promoter_id': firstPromoterId,
+      'custom:uuid': customUuid,
       email,
       given_name = '',
       family_name = ''
@@ -88,7 +89,7 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
           paypal_email: paypalEmail,
           first_name: given_name,
           last_name: family_name,
-          ...(firstPromoterUser.cust_id !== sub ? { new_cust_id: sub } : {})
+          ...(!firstPromoterUser.cust_id ? { new_cust_id: customUuid } : {})
         }
       );
 
@@ -99,7 +100,7 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
       const { data: newUser } = await firstPromoterAxios.post(
         '/promoters/create',
         {
-          cust_id: sub,
+          cust_id: customUuid,
           email,
           paypal_email: paypalEmail,
           first_name: given_name,
