@@ -10,12 +10,6 @@ on:
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
-    inputs:
-      branch:
-        type: string
-        description: Branch to run the tests against
-        required: true
-
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -58,7 +52,7 @@ jobs:
         if: ${{github.event_name == 'workflow_dispatch'}}
         uses: actions/checkout@v4
         with:
-          ref: ${{inputs.branch}}
+          ref: ${{github.event.ref}}
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
