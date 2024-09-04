@@ -146,6 +146,7 @@ dependencies {
   implementation("androidx.compose.material:material-icons-extended:1.6.8")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
+  implementation("com.hbb20:ccp:2.7.1")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

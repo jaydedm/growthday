@@ -186,4 +186,20 @@
   <string name="edit_profile_photo">Modifier la photo de profil</string>
   <string name="edit_name">Modifier le nom</string>
   <string name="remove">Supprimer</string>
+  <string name="phone_number_updated_successfully">Numéro de téléphone mis à jour avec succès</string>
+  <string name="invalid_phone_number">Numéro de téléphone invalide</string>
+  <string name="change_phone_message">Votre numéro peut être utilisé pour envoyer des notifications importantes, vous aider à vous connecter, et plus encore</string>
+  <string name="phone_label">Téléphone</string>
+  <string name="zip_code_changed_successfully">Code postal mis à jour avec succès</string>
+  <string name="please_enter_a_valid_zip_code">Veuillez entrer un code postal valide</string>
+  <string name="please_select_a_timezone">Veuillez sélectionner un fuseau horaire</string>
+  <string name="timezone_changed_successfully">Fuseau horaire mis à jour avec succès</string>
+  <string name="select_timezone">Sélectionnez la ville actuelle</string>
+  <string name="change_name_message">Votre nom est affiché sur votre profil, dans vos commentaires de communauté, et dans les communications que nous vous envoyons.</string>
+  <string name="zip_code_label">Code Postal</string>
+  <string name="full_name_label">Nom Complet</string>
+  <string name="name_label">Nom</string>
+  <string name="name_phone">Téléphone</string>
+  <string name="error_invalid_zip_code">Devrait être un code postal valide</string>
+  <string name="error_invalid_full_name">Devrait être un nom complet valide</string>
 </resources>

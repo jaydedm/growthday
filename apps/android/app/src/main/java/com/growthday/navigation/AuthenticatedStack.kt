@@ -67,7 +67,7 @@ import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
 import com.growthday.screens.NotificationsScreen
-import com.growthday.screens.ProfileScreen
+import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllScreen
@@ -184,7 +184,7 @@ fun AuthenticatedStack() {
                 composable(Screen.LifeScores.route) { LifescoreStack() }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 composable(Screen.ForgotPassword.route) { ForgotPasswordScreen() }
-                composable(Screen.MyProfile.route) { ProfileScreen() }
+                composable(Screen.MyProfile.route) { MyProfileScreen() }
                 composable(
                     route = "${Screen.PublicProfile.route}/{owner}",
                     arguments = listOf(navArgument("owner") { type = NavType.StringType })

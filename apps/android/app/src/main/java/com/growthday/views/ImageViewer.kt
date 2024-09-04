@@ -44,7 +44,7 @@ fun ImageViewer(
     showDeleteIcon: Boolean = false,
     onDelete: ((ImageInput) -> Unit)? = null,
     cornerRadius: Dp = 8.dp,
-    showBorder: Boolean = false,
+    withBorder: Color? = null,
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -90,11 +90,15 @@ fun ImageViewer(
                     .size(width, height)
                     .clip(RoundedCornerShape(cornerRadius))
                     .then(
-                        if (showBorder) Modifier.border(
-                            2.dp,
-                            Color.White,
-                            RoundedCornerShape(cornerRadius)
-                        ) else Modifier
+                        withBorder?.let {
+                            Modifier.border(
+                                width = 2.dp,
+                                color = it,
+                                shape = RoundedCornerShape(cornerRadius)
+                            )
+                        } ?: run {
+                            Modifier
+                        }
                     ),
                 contentScale = ContentScale.Crop,
                 onLoading = {

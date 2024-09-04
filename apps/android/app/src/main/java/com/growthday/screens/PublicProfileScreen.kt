@@ -377,7 +377,7 @@ private fun ProfileImageComponent(profilePath: String?) {
             width = imageSize,
             enableFullScreen = false,
             cornerRadius = 100.dp,
-            showBorder = true
+            withBorder = Color.White
         )
     } else {
         Image(

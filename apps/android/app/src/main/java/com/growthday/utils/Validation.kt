@@ -15,4 +15,16 @@ fun isValidPassword(password: String): Boolean {
     return password.matches(passwordRegex.toRegex())
 }
 
+@NonNls
+fun isValidZipCode(zipCode: String): Boolean {
+    val zipCodeRegex = "^\\d{5}(?:-\\d{4})?$"
+    return zipCode.matches(zipCodeRegex.toRegex())
+}
+
+@NonNls
+fun isValidFullName(fullName: String): Boolean {
+    val fullNameRegex = "^[A-Za-z]+(?:\\s[A-Za-z]+){1,3}$"
+    return fullName.matches(fullNameRegex.toRegex())
+}
+
 fun Int.isTextLesson() = this == MediaMetadata.MEDIA_TYPE_MIXED

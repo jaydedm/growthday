@@ -4,13 +4,14 @@ import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.auth.AuthException
-import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthProvider
+import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.cognito.options.AuthFlowType
+import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.auth.KotlinAuthFacade
 import com.amplifyframework.kotlin.core.Amplify
 
@@ -27,6 +28,9 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     val authStatus = MutableLiveData(AuthStatus.INITIALIZING)
     val userId = MutableLiveData<String?>(null)
     val email = MutableLiveData<String?>(null)
+    val zipCode = MutableLiveData<String?>(null)
+    val timezone = MutableLiveData<String?>(null)
+    val phone = MutableLiveData<String?>(null)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -39,7 +43,10 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val session = auth.fetchAuthSession()
             if (session.isSignedIn) {
                 val user = auth.getCurrentUser()
-                val email = getEmail()
+                getEmail()
+                getZipCode()
+                getTimeZone()
+                getPhone()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
                 userId.postValue(user.userId)
             } else {
@@ -60,7 +67,10 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val signInResult = auth.signIn(email, password, options)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
-                val email = getEmail()
+                getEmail()
+                getZipCode()
+                getTimeZone()
+                getPhone()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
                 userId.postValue(user.userId)
             }
@@ -71,10 +81,13 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
         return error
     }
 
-    suspend fun socialSignIn(authProvider: AuthProvider, callingActivity: Activity): AuthException? {
+    suspend fun socialSignIn(
+        authProvider: AuthProvider,
+        callingActivity: Activity,
+    ): AuthException? {
         var error: AuthException? = null
         try {
-            val signInResult = auth.signInWithSocialWebUI(authProvider,callingActivity)
+            val signInResult = auth.signInWithSocialWebUI(authProvider, callingActivity)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
@@ -114,8 +127,45 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
         try {
             val attributesResult = auth.fetchUserAttributes()
 
-            val emailAttribute = attributesResult.firstOrNull { it.key == AuthUserAttributeKey.email() }
+            val emailAttribute =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.email() }
             email.postValue(emailAttribute?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun getZipCode() {
+        try {
+            val attributesResult = auth.fetchUserAttributes()
+
+            val zipCodeAttribute =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.locale() }
+            zipCode.postValue(zipCodeAttribute?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun getTimeZone() {
+        try {
+            val attributesResult = auth.fetchUserAttributes()
+
+            val timeZoneAttribute =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.zoneInfo() }
+            timezone.postValue(timeZoneAttribute?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun getPhone() {
+        try {
+            val attributesResult = auth.fetchUserAttributes()
+
+            val phoneAttribute =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.phoneNumber() }
+            phone.postValue(phoneAttribute?.value)
         } catch (e: Exception) {
             println("Error fetching attributes: ${e.message}")
         }
@@ -135,7 +185,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     suspend fun confirmResetPassword(
         email: String,
         password: String,
-        confirmationCode: String
+        confirmationCode: String,
     ): AuthException? {
         var error: AuthException? = null
         try {
@@ -156,6 +206,31 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
         authStatus.postValue(AuthStatus.SIGNED_OUT)
         userId.postValue(null)
     }
+
+    suspend fun updateTimezone(timezone: String): AuthUpdateAttributeResult {
+        val timezoneAttribute = AuthUserAttribute(
+            AuthUserAttributeKey.zoneInfo(),
+            timezone
+        )
+        return Amplify.Auth.updateUserAttribute(timezoneAttribute)
+    }
+
+    suspend fun updatePhoneNumber(phoneNumber: String): AuthUpdateAttributeResult {
+        val phoneAttribute = AuthUserAttribute(
+            AuthUserAttributeKey.phoneNumber(),
+            phoneNumber
+        )
+        return Amplify.Auth.updateUserAttribute(phoneAttribute)
+    }
+
+    suspend fun updateZipCode(zipcode: String): AuthUpdateAttributeResult {
+        val zipCodeAttribute = AuthUserAttribute(
+            AuthUserAttributeKey.locale(),
+            zipcode
+        )
+        return Amplify.Auth.updateUserAttribute(zipCodeAttribute)
+    }
+
 }
 
 enum class AuthStatus {

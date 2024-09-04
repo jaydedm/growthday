@@ -230,6 +230,8 @@
   <string name="settings_billing_label">Membership and Billing</string>
   <string name="settings_email_label">Email</string>
   <string name="settings_email_title">Change Email</string>
+  <string name="settings_zip_code_title">Change Zip Code</string>
+  <string name="settings_time_zone_title">Change Time Zone</string>
   <string name="settings_email_confirmation_code_label">Confirmation Code</string>
   <string name="settings_email_confirmation_code_supporting_text">Check your email for a verification code from us. We\'ll use this code to transfer the account to your new email.</string>
   <string name="settings_label">Settings</string>
@@ -287,4 +289,20 @@
   <string name="edit_profile_photo">Edit Profile Photo</string>
   <string name="edit_name">Edit Name</string>
   <string name="remove">Remove</string>
+  <string name="phone_number_updated_successfully">Phone number updated successfully</string>
+  <string name="invalid_phone_number">Invalid phone number</string>
+  <string name="change_phone_message">Your number can be used to deliver important notifications, help you sign in, and more</string>
+  <string name="phone_label">Phone</string>
+  <string name="zip_code_changed_successfully">Zip code changed successfully</string>
+  <string name="please_enter_a_valid_zip_code">Please enter a valid zip code</string>
+  <string name="please_select_a_timezone">Please select a timezone</string>
+  <string name="timezone_changed_successfully">Timezone changed successfully</string>
+  <string name="select_timezone">Select current city</string>
+  <string name="change_name_message">Your name is displayed on your profile, your community comments, and on communications we send to you.</string>
+  <string name="zip_code_label">Zip Code</string>
+  <string name="full_name_label">Full Name</string>
+  <string name="name_label">Name</string>
+  <string name="name_phone">Phone</string>
+  <string name="error_invalid_zip_code">Should be a valid zip code</string>
+  <string name="error_invalid_full_name">Should be a valid full name</string>
 </resources>

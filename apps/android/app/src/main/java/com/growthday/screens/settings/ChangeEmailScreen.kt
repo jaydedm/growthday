@@ -155,7 +155,7 @@ fun ChangeEmailScreen() {
 }
 
 @Composable
-fun ChangeEmailActions(buttonTitle: String, onClick: () -> Unit) {
+private fun ChangeEmailActions(buttonTitle: String, onClick: () -> Unit) {
     Button(
         onClick = {
             onClick()

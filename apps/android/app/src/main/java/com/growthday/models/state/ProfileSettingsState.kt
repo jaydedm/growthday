@@ -1,7 +1,7 @@
 package com.growthday.models.state
 
-sealed interface YouStackState {
-    sealed interface Initial : YouStackState {
+sealed interface ProfileSettingsState {
+    sealed interface Initial : ProfileSettingsState {
         data object Loading : Initial
         data object Error : Initial
     }
@@ -9,5 +9,6 @@ sealed interface YouStackState {
     data class Data(
         val username: String?,
         val avatar: String?,
-    ) : YouStackState
+        val hasUpdateName: Boolean,
+    ) : ProfileSettingsState
 }

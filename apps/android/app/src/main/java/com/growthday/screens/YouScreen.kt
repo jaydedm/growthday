@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.BuildConfig
 import com.growthday.models.ImageInput
-import com.growthday.models.YouStackViewModel
-import com.growthday.models.state.YouStackState
+import com.growthday.models.ProfileSettingsViewModel
+import com.growthday.models.state.ProfileSettingsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.EnvOptions
@@ -56,7 +56,7 @@ import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun YouScreen(
-    viewModel: YouStackViewModel = hiltViewModel(),
+    viewModel: ProfileSettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -64,19 +64,19 @@ fun YouScreen(
         viewModel.fetchUserProfile()
     }
     when (state) {
-        is YouStackState.Data -> {
-            val data = state as YouStackState.Data
+        is ProfileSettingsState.Data -> {
+            val data = state as ProfileSettingsState.Data
             YouScreenContent(
                 avatar = data.avatar,
                 username = data.username
             )
         }
 
-        YouStackState.Initial.Error -> {
+        ProfileSettingsState.Initial.Error -> {
             // todo: show error state
         }
 
-        YouStackState.Initial.Loading -> {
+        ProfileSettingsState.Initial.Loading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center

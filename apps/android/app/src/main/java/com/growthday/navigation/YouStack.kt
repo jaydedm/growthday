@@ -41,7 +41,11 @@ import com.growthday.screens.NotesScreen
 import com.growthday.screens.ReferralScreen
 import com.growthday.screens.YouScreen
 import com.growthday.screens.settings.ChangeEmailScreen
+import com.growthday.screens.settings.ChangeNameScreen
 import com.growthday.screens.settings.ChangePasswordScreen
+import com.growthday.screens.settings.ChangePhoneScreen
+import com.growthday.screens.settings.ChangeTimezoneScreen
+import com.growthday.screens.settings.ChangeZipCodeScreen
 import com.growthday.screens.settings.SettingsScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -280,10 +284,42 @@ sealed class YouStackScreens() {
         @Composable
         override fun getItems(): List<MenuItemData> = listOf(
             MenuItemData(
+                title = stringResource(R.string.name_label),
+                icon = R.drawable.settings,
+                route = "account_info/name",
+                screen = { ChangeNameScreen() },
+                testTag = Identifiers.Screens.You.feedbackButton,
+                showTopBar = false
+            ),
+            MenuItemData(
+                title = stringResource(R.string.name_phone),
+                icon = R.drawable.settings,
+                route = "account_info/phone",
+                screen = { ChangePhoneScreen() },
+                testTag = Identifiers.Screens.You.feedbackButton,
+                showTopBar = false
+            ),
+            MenuItemData(
                 title = stringResource(R.string.settings_email_title),
                 icon = R.drawable.settings,
                 route = "account_info/email",
                 screen = { ChangeEmailScreen() },
+                testTag = Identifiers.Screens.You.feedbackButton,
+                showTopBar = false
+            ),
+            MenuItemData(
+                title = stringResource(R.string.settings_zip_code_title),
+                icon = R.drawable.settings,
+                route = "account_info/zip_code",
+                screen = { ChangeZipCodeScreen() },
+                testTag = Identifiers.Screens.You.feedbackButton,
+                showTopBar = false
+            ),
+            MenuItemData(
+                title = stringResource(R.string.settings_time_zone_title),
+                icon = R.drawable.settings,
+                route = "account_info/timezone",
+                screen = { ChangeTimezoneScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false
             ),

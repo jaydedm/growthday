@@ -56,7 +56,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.UserProfileImage
 import com.growthday.R
 import com.growthday.models.ImageInput
-import com.growthday.models.ProfileViewModel
+import com.growthday.models.MyProfileViewModel
 import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialMediaBottomSheetType
 import com.growthday.models.state.ProfileState
@@ -73,8 +73,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
 @Composable
-fun ProfileScreen(
-    viewModel: ProfileViewModel = hiltViewModel(),
+fun MyProfileScreen(
+    viewModel: MyProfileViewModel = hiltViewModel(),
 ) {
     val authNavController = LocalAuthNavController.current
     val state by viewModel.state.collectAsState()
@@ -544,7 +544,7 @@ private fun ProfileImageComponent(profilePath: String?) {
             width = imageSize,
             enableFullScreen = false,
             cornerRadius = 100.dp,
-            showBorder = true
+            withBorder = Color.White
         )
     } else {
         Image(
