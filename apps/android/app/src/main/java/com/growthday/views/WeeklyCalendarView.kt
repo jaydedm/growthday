@@ -7,7 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,7 +60,7 @@ fun WeeklyCalendarView() {
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(top = 6.dp, bottom = 4.dp),
+            .height(75.dp),
         state = pagerState,
     ) {
         WeekView(dates)
@@ -68,7 +71,9 @@ fun WeeklyCalendarView() {
 @Composable
 fun WeekView(dates: List<LocalDate>) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(0.dp, 75.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
@@ -83,7 +88,7 @@ fun WeekView(dates: List<LocalDate>) {
 fun DayView(date: LocalDate) {
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
-    
+
     val dayNameColor = when {
         date == selectedDate -> MaterialTheme.colorScheme.secondary
         date <= CalendarViewModel.currentDate && date != selectedDate -> MaterialTheme.colorScheme.onSurface
@@ -107,9 +112,15 @@ fun DayView(date: LocalDate) {
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
         modifier = clickable
             .padding(4.dp)
-            .width(40.dp)
+            .width(50.dp)
+            .fillMaxHeight()
+            .background(
+                color = if (date == CalendarViewModel.currentDate)
+                    MaterialTheme.colorScheme.background else Color.Transparent,
+            )
     ) {
         // Day of week abbreviation
         Text(
