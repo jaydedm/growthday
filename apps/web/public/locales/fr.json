@@ -97,6 +97,7 @@
     "recurrence": {
       "daily": "Répétez tous les jours"
     },
+    "task-completed": "Effort impressionnant! Tâche terminée !",
     "task-item": "Élément de tâche",
     "task-saved": "Tâche enregistrée"
   },

@@ -24,6 +24,8 @@ export type ChecklistChildItem = {
  */
 export interface Checklist extends ChecklistRecord {
   items: ChecklistChildItem[];
+  started: boolean;
+  completed: boolean;
 }
 
 /**
@@ -44,6 +46,8 @@ export type CreateChecklistInput = {
   owner: string;
   date: string;
   items: ChecklistChildItem[];
+  started: boolean;
+  completed: boolean;
 };
 
 /**

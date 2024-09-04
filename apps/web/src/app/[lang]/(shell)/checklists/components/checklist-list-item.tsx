@@ -61,14 +61,52 @@ export function ChecklistListItem({
    */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     if (list && listItem) {
+      // create an updated checklist items array element
       const updatedListItem: ChecklistChildItem = {
         ...listItem,
         completed: event.target.checked
       };
+
+      // create an updated checklist items array
       const updatedListItems: ChecklistChildItem[] = list.items.map((el) =>
         el.itemId === updatedListItem.itemId ? updatedListItem : el
       );
-      const updatedList: Checklist = { ...list, items: updatedListItems };
+
+      // create an updated checklist
+      let updatedList: Checklist = { ...list, items: updatedListItems };
+
+      // get count of how many checklist items are completed
+      let checklistItemsCompleted = list.items.filter(item => item.completed).length;
+      event.target.checked ? checklistItemsCompleted++ : checklistItemsCompleted--;
+
+      // if zero checklist items are completed, checklist.started is set to false
+      if (checklistItemsCompleted === 0) {
+        updatedList.started = false;
+      }
+
+      // if one checklist item is completed, checklist.started is set to true
+      if (checklistItemsCompleted === 1) {
+        updatedList.started = true;
+      }
+
+      // if one or two checklists are complete, show snackbar
+      
+      if (event.target.checked && (checklistItemsCompleted === 1 || checklistItemsCompleted === 2)) {
+        snackbarStore.set.create(
+          'success',
+          i18n.t({
+            id: 'checklist-item.task-completed',
+            message: 'Awesome effort! Task completed!'
+          })
+        );
+      }
+
+      // if three checklist items are complete, and the checklist is not completed, 
+      // checklist.completed is set to true
+      if (checklistItemsCompleted === 3 && updatedList.completed === false) {
+        updatedList.completed = true;
+        // TODO: Open Celebration Modal
+      }
       await updateChecklist(updatedList);
     }
   };

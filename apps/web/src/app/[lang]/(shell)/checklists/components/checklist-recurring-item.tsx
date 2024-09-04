@@ -80,7 +80,9 @@ export function ChecklistRecurringItem({
               completed: event.target.checked,
               deleted: false
             }
-          ]
+          ],
+          started: false,
+          completed: false
         });
       }
       if (checklistData) {
@@ -189,7 +191,9 @@ export function ChecklistRecurringItem({
           await createChecklist({
             owner: userId,
             date: selectedDate.format('YYYY-MM-DD'),
-            items: childItems
+            items: childItems,
+            started: false,
+            completed: false
           })
         }
       }
@@ -213,7 +217,9 @@ export function ChecklistRecurringItem({
               completed: false,
               deleted: true
             }
-          ]
+          ],
+          started: false,
+          completed: false
         });
       }
       if (checklistData) {

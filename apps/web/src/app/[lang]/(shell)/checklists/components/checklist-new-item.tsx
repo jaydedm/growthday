@@ -18,7 +18,6 @@ import {
   useGetChecklist
 } from '@/api/checklists/use-checklist';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
-import { snackbarStore } from '@/stores/snackbar-store';
 
 /**
  * Extending the text field input properties to accept an additional maxlength property.
@@ -107,17 +106,12 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
                   itemId: newChecklistItem.id,
                   completed: false,
                   deleted: false
-                }
-              ]
+                },
+              ],
+              started: false,
+              completed: false,
             });
           }
-          snackbarStore.set.create(
-            'success',
-            i18n.t({
-              id: 'checklist-item.task-saved',
-              message: 'Task saved'
-            })
-          );
         }
       }
     } catch (e) {
