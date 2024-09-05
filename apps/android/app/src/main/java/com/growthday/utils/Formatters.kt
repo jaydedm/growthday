@@ -57,4 +57,12 @@ object Formatters {
         val dateString = this.format()
         return dateString.substring(0, 4)
     }
+
+    fun Temporal.DateTime?.toFormatCompleteTime(): String {
+        return this?.let {
+            val localDateTime = LocalDateTime.parse(it.format())
+            val formatter = DateTimeFormatter.ofPattern("d MMM yyyy")
+            localDateTime.format(formatter)
+        }.orEmpty()
+    }
 }

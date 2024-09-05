@@ -51,6 +51,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Formatters.toFormatCompleteTime
 
 @Composable
 fun ViewAllChallenges(viewModel: ViewAllChallengesViewModel = viewModel()) {
@@ -232,8 +233,13 @@ private fun CompletedChallengesList(challenges: List<ChallengeUiModel>) {
         }
     } else {
         LazyColumn {
-            items(challenges) { challenge ->
-                CompletedChallengeItem(challenge)
+            items(challenges) { challengeUiModel ->
+                CompletedChallengeCard(
+                    handleClick = { /* handle the click event */ },
+                    imageUrl = challengeUiModel.imageUrl,
+                    contentDescription = challengeUiModel.challenge?.description.orEmpty(),
+                    challengeUiModel = challengeUiModel
+                )
             }
         }
     }
@@ -264,17 +270,6 @@ private fun StartedChallengeItem(challengeUiModel: ChallengeUiModel) {
         contentDescription = challengeUiModel.challenge?.description.orEmpty(),
         progress = progress,
         challengeUiModel = challengeUiModel
-    )
-}
-
-@Composable
-fun CompletedChallengeItem(challengeUiModel: ChallengeUiModel) {
-    NotStartedChallengeCard(
-        handleClick = { /* handle click event */ },
-        imageUrl = challengeUiModel.challenge?.getImageUrl().orEmpty(),
-        contentDescription = challengeUiModel.challenge?.description.orEmpty(),
-        days = challengeUiModel.days,
-        joinCount = challengeUiModel.joinCount
     )
 }
 
@@ -324,11 +319,13 @@ private fun NotStartedChallengeCard(
                         Icon(
                             imageVector = Icons.Default.AccessTime,
                             tint = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentDescription = null
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
                         )
                         Text(
                             text = "$it day${if (it > 1) "s" else ""}",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            style = typography(textVariant = TextVariant.BodySmall)
                         )
                     }
                 }
@@ -344,11 +341,13 @@ private fun NotStartedChallengeCard(
                         Icon(
                             imageVector = Icons.Default.Person,
                             tint = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentDescription = null
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
                         )
                         Text(
                             text = "$it joined",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            style = typography(textVariant = TextVariant.BodySmall)
                         )
                     }
                 }
@@ -407,7 +406,8 @@ private fun StartedChallengeCard(
                         )
                         Text(
                             text = "${challengeUiModel.completedTasksCount}/${challengeUiModel.totalTasks} tasks",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            style = typography(textVariant = TextVariant.BodySmall)
                         )
                     }
 
@@ -425,7 +425,9 @@ private fun StartedChallengeCard(
                         )
                         Text(
                             text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0} coins",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            style = typography(textVariant = TextVariant.BodySmall),
+                            modifier = Modifier.padding(start = 2.dp)
                         )
                     }
                 }
@@ -433,11 +435,106 @@ private fun StartedChallengeCard(
                     progress = { progress },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
+                        .padding(top = 6.dp)
                         .height(4.dp)
                         .clip(RoundedCornerShape(2.dp)),
                     color = Color(0xFFFF9800),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompletedChallengeCard(
+    handleClick: () -> Unit,
+    imageUrl: String,
+    contentDescription: String,
+    challengeUiModel: ChallengeUiModel,
+) {
+    Box(
+        contentAlignment = Alignment.BottomStart,
+        modifier = Modifier
+            .clickable {
+                handleClick()
+            }
+    ) {
+        SubcomposeAsyncImage(
+            model = imageUrl,
+            contentDescription = contentDescription,
+            modifier = Modifier
+                .height(180.dp)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp)),
+            contentScale = ContentScale.Crop
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                    shape = RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
+                )
+                .padding(vertical = 8.dp, horizontal = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_coin),
+                        contentDescription = null,
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0}/${challengeUiModel.days} coins",
+                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        style = typography(textVariant = TextVariant.BodySmall),
+                        modifier = Modifier.padding(start = 2.dp)
+                    )
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AccessTime,
+                            contentDescription = null,
+                            tint = Color(0xFFFF9800),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = "Completed ${challengeUiModel.inProgressChallenge?.completeTime.toFormatCompleteTime()}",
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            style = typography(textVariant = TextVariant.BodySmall)
+                        )
+                    }
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    LinearProgressIndicator(
+                        progress = { 100f },
+                        modifier = Modifier
+                            .padding(top = 6.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp)),
+                        color = Color(0xFF91E72D),
+                    )
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Text(
+                        text = "${challengeUiModel.completedTasksCount}/${challengeUiModel.totalTasks}",
+                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        style = typography(textVariant = TextVariant.BodySmall)
+                    )
+                }
             }
         }
     }
