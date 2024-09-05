@@ -41,7 +41,7 @@ export function PageLayout({
       ]}
     >
       <Stack spacing={2} direction="column" {...StackProps}>
-        {(PageBreadcrumbsProps || BackLinkProps || SocialShareButtonProps) && (
+        {(PageBreadcrumbsProps || BackLinkProps) && (
           <Stack alignItems="center" justifyContent="space-between">
             {PageBreadcrumbsProps && (
               <PageBreadcrumbs {...PageBreadcrumbsProps} />
@@ -54,7 +54,16 @@ export function PageLayout({
             )}
           </Stack>
         )}
-        {PageTitleProps && <PageTitle {...PageTitleProps} />}
+        {PageTitleProps && (
+          <Stack alignItems="center" justifyContent="space-between">
+            <PageTitle {...PageTitleProps} />
+            {!PageBreadcrumbsProps &&
+              !BackLinkProps &&
+              SocialShareButtonProps && (
+                <SocialShareButton {...SocialShareButtonProps} />
+              )}
+          </Stack>
+        )}
         {children}
       </Stack>
     </Container>

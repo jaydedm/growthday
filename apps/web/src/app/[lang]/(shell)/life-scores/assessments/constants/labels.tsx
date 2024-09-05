@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import { ReactNode } from 'react';
 import { Trans } from '@lingui/macro';
 import { DailyScoreName, MonthlyScoreName } from './score-names';
 import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
@@ -84,12 +84,19 @@ export const monthlyLifescoreLabels = {
   )
 };
 
-export const lifescoreTypeLabels: Record<LifescoreType, React.ReactNode> = {
+export const lifescoreTypeLabels: Record<LifescoreType, ReactNode> = {
   daily: <Trans id="life-scores.daily.title">Daily Habits</Trans>,
   monthly: (
     <Trans id="life-scores.monthly.title">Monthly Whole Life Habits</Trans>
   )
 };
 
-export const getLifescoreTypeLabel = (lifescoreType: LifescoreType) =>
-  lifescoreTypeLabels[lifescoreType];
+export const lifescoreDayRanges: Record<LifescoreType, number> = {
+  daily: 30,
+  monthly: 6 * 30
+};
+
+export const lifescorePastHistoryLabels: Record<LifescoreType, ReactNode> = {
+  daily: <Trans id="life-scores.daily.time">PAST 30 DAYS</Trans>,
+  monthly: <Trans id="life-scores.monthly.time">PAST 6 MONTHS</Trans>
+};

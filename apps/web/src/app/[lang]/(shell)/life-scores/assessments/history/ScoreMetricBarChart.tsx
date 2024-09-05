@@ -1,5 +1,6 @@
 'use client';
 
+import { alpha } from '@mui/material/styles';
 import React, { useCallback, useMemo } from 'react';
 import { Box, Divider, Popper, Typography, useTheme } from '@mui/material';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
@@ -266,13 +267,13 @@ export function LifescoreMetricBarChart({
           <stop
             offset="0%"
             style={{
-              stopColor: muiTheme.palette.primary.light
+              stopColor: alpha(muiTheme.palette.primary.main, 0.3)
             }}
           />
           <stop
             offset="100%"
             style={{
-              stopColor: muiTheme.palette.primary.contrastText
+              stopColor: alpha(muiTheme.palette.background.paper, 0)
             }}
           />
         </linearGradient>

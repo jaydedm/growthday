@@ -25,7 +25,14 @@ const habitMap: Record<LifescoreType, Record<string, DailyOrMonthlyHabit>> = {
   monthly: monthlyHabits
 };
 
-export function useLifescoreState(lifescoreType: LifescoreType) {
+export type UseLifescoreStateOptions = {
+  parentId?: string | null;
+};
+
+export function useLifescoreState(
+  lifescoreType: LifescoreType,
+  { parentId }: UseLifescoreStateOptions = {}
+) {
   const currentStep = lifescoresStore.useTracked.assessmentStep();
   const scores = lifescoresStore.useTracked.scores();
 
@@ -33,13 +40,13 @@ export function useLifescoreState(lifescoreType: LifescoreType) {
     mutateAsync: createDailyLifescore,
     isPending: isDailyPending,
     isSuccess: isDailySuccess
-  } = useCreateDailyLifescoreMutation();
+  } = useCreateDailyLifescoreMutation(parentId);
 
   const {
     mutateAsync: createMonthlyLifescore,
     isPending: isMonthlyPending,
     isSuccess: isMonthlySuccess
-  } = useCreateMonthlyLifescoreMutation();
+  } = useCreateMonthlyLifescoreMutation(parentId);
 
   useEffect(() => {
     return () => {

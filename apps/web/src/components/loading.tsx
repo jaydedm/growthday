@@ -36,7 +36,7 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
           value={100}
           sx={{
             color: (theme) =>
-              theme.palette.grey[theme.palette.mode === 'light' ? 400 : 800],
+              theme.palette.grey[theme.palette.mode === 'light' ? 200 : 900],
             ...props.sx
           }}
         />

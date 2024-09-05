@@ -85,7 +85,7 @@ test.describe('Life Score', () => {
     await expect(page).toHaveURL('/life-scores');
 
     // Verify the life scores title is visible
-    await expect(page.getByTestId('life-scores-title')).toBeVisible();
+    await expect(page.getByTestId('page-title')).toBeVisible();
 
     // Verify "Daily Habits" section is visible and its contents
     const dailyHabitsSection = await page.locator(
@@ -109,10 +109,10 @@ test.describe('Life Score', () => {
 
     // Verify and interact with the "Take Assessment" buttons if needed
     await expect(
-      dailyHabitsSection.locator('button#begin-assessment-button')
+      dailyHabitsSection.locator('a#begin-assessment-button')
     ).toBeVisible();
     await expect(
-      wholeLifeSection.locator('button#begin-assessment-button')
+      wholeLifeSection.locator('a#begin-assessment-button')
     ).toBeVisible();
   });
 
@@ -124,7 +124,7 @@ test.describe('Life Score', () => {
 
       // Click on the "Take Assessment" button in the Daily Habits section
       const dailyHabitsButton = await page.locator(
-        'text=Daily Habits >> .. >> .. >> button#begin-assessment-button'
+        'text=Daily Habits >> .. >> .. >> a#begin-assessment-button'
       );
       await dailyHabitsButton.click();
       await expect(page).toHaveURL('/life-scores/assessments/daily');
@@ -160,7 +160,7 @@ test.describe('Life Score', () => {
 
       // Click on the "Take Assessment" button in the Whole Life section
       const wholeLifeButton = await page.locator(
-        'text=Whole Life >> .. >> .. >> button#begin-assessment-button'
+        'text=Whole Life >> .. >> .. >> a#begin-assessment-button'
       );
       await wholeLifeButton.click();
       await expect(page).toHaveURL('/life-scores/assessments/monthly');

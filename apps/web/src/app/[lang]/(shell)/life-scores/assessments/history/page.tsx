@@ -29,11 +29,10 @@ import { useLifescoreType } from './useLifescoreType';
 import { ScoreActivityCard } from './ScoreActivityCard';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { CircularProgressWithLabel } from '../../components/lifescore-card';
-import { pageContainerStyles } from '../../styles';
 import { Virtuoso } from 'react-virtuoso';
 import { getLifescoresAverage } from '../../get-lifescores-average';
 import { PageLayout } from '@/components/layouts/page-layout';
+import { LifescoreGauge } from '../../components/lifescore-gauge';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
@@ -109,9 +108,7 @@ export default function LifescoreHistoryPage() {
         lifescores={lifescores}
         lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
         lifescoresFailedToLoad={isError}
-        chartStyles={() => ({
-          top: '1rem',
-        })}
+        chartStyles={() => ({ top: '1rem' })}
         HistoryGraphHeader={
           <HistoryGraphHeader lifescoreMetrics={lifescoreMetrics} />
         }
@@ -126,13 +123,15 @@ export default function LifescoreHistoryPage() {
       />
 
       <Typography variant="h6" component="h3">
-        <Trans id="life-scores.assessments.score-activity">Score Activity</Trans>
+        <Trans id="life-scores.assessments.score-activity">
+          Score Activity
+        </Trans>
       </Typography>
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.8rem',
+          gap: '0.8rem'
         }}
       >
         {lifescores && (
@@ -140,7 +139,7 @@ export default function LifescoreHistoryPage() {
             useWindowScroll
             data={lifescores.toReversed()}
             itemContent={(index, lifescore) => (
-              <Box pt="0.8rem" >
+              <Box pt="0.8rem">
                 <ScoreActivityCard
                   key={lifescore.id}
                   lifescore={lifescore}
@@ -249,7 +248,7 @@ function HistoryGraphFooter({
   lifescoresIsLoading,
   mostRecentLifescore,
   lifescoreHistoryAverage,
-  isOnlyLifescore,
+  isOnlyLifescore
 }: HistoryGraphFooterProps) {
   const theme = useTheme();
 
@@ -320,7 +319,7 @@ function HistoryGraphFooter({
       {lifescoresIsLoading && <Skeleton variant="rounded" height={100} />}
       {mostRecentLifescore && (
         <>
-          <CircularProgressWithLabel value={lifescoreHistoryAverage} />
+          <LifescoreGauge value={lifescoreHistoryAverage} />
           <Box>
             <Typography
               variant="body1"
@@ -335,7 +334,10 @@ function HistoryGraphFooter({
               </Trans>
             </Typography>
             {!isOnlyLifescore && (
-              <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: 500 }}>
+              <Typography
+                variant="h4"
+                sx={{ fontSize: '1rem', fontWeight: 500 }}
+              >
                 {Number(mostRecentLifescorePercentDifference) > 0 && (
                   <Trans id="life-scores.assessments.average-improvement">
                     Your scores have improved{' '}

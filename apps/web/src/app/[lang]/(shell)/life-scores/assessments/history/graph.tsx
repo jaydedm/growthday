@@ -5,7 +5,7 @@ import { LineChart } from '@mui/x-charts/LineChart';
 import { Lifescore, Lifescores } from '../constants/labels';
 import dayjs from 'dayjs';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { Theme } from '@mui/material/styles';
+import { alpha, Theme } from '@mui/material/styles';
 import { useLifescoreType } from './useLifescoreType';
 import { useLingui } from '@lingui/react';
 
@@ -133,14 +133,14 @@ export default function LifescoreHistoryGraph({
             position: 'absolute',
             top: '2rem',
             '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
-            {
-              stroke: 'none'
-            },
+              {
+                stroke: 'none'
+              },
             '.MuiChartsAxis-directionX line': {
-              stroke: theme.palette.text.disabled
+              stroke: theme.palette.text.secondary
             },
             tspan: {
-              fill: theme.palette.text.disabled
+              fill: theme.palette.text.secondary
             },
             '.MuiAreaElement-root': {
               fill: 'url(#lifescore-history-graph-gradient)'
@@ -159,13 +159,13 @@ export default function LifescoreHistoryGraph({
               <stop
                 offset="0%"
                 style={{
-                  stopColor: theme.palette.primary.light
+                  stopColor: alpha(theme.palette.primary.main, 0.3)
                 }}
               />
               <stop
                 offset="100%"
                 style={{
-                  stopColor: theme.palette.primary.contrastText
+                  stopColor: alpha(theme.palette.primary.main, 0)
                 }}
               />
             </linearGradient>
@@ -173,6 +173,6 @@ export default function LifescoreHistoryGraph({
         </LineChart>
       </Box>
       {!!HistoryGraphFooter && <>{HistoryGraphFooter}</>}
-    </Box >
+    </Box>
   );
 }

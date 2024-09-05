@@ -20,12 +20,12 @@ import { useEffect } from 'react';
 
 export type SocialShareButtonProps = SocialShareBarProps & {
   sx?: SxProps<Theme>;
-  isIconButton?: boolean;
+  isTextButton?: boolean;
 };
 
 export function SocialShareButton({
   sx,
-  isIconButton = true,
+  isTextButton,
   ...socialShareBarProps
 }: SocialShareButtonProps) {
   const dialogState = usePopupState({
@@ -43,28 +43,22 @@ export function SocialShareButton({
 
   return (
     <>
-      {isIconButton && (
-        <IconButton size="small" sx={sx} {...bindTrigger(dialogState)}>
-          <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
-        </IconButton>
-      )}
-
-      {!isIconButton && (
+      {isTextButton ? (
         <Button
           {...bindTrigger(dialogState)}
+          variant="text"
+          color="inherit"
+          sx={{ color: 'text.secondary' }}
           startIcon={
             <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
           }
-          sx={(theme) => ({
-            background: theme.palette.background.paper,
-            color: theme.palette.text.secondary,
-            '&:hover': {
-              backgroundColor: theme.palette.background.default
-            }
-          })}
         >
           <Trans id="common.share">Share</Trans>
         </Button>
+      ) : (
+        <IconButton size="small" sx={sx} {...bindTrigger(dialogState)}>
+          <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
+        </IconButton>
       )}
 
       <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>

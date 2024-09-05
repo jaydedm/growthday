@@ -1,6 +1,6 @@
 'use client';
-import type { Client } from 'aws-amplify/data';
-import type { Schema } from '@/schema';
+
+import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
@@ -14,7 +14,7 @@ export const lifescoreHistoryQueryKeyPrefix = 'lifescore-history';
 export const getLifescoreHistoryQueryKey = (
   lifescoreType: LifescoreType,
   dayRangeFilter: number
-) => [lifescoreHistoryQueryKeyPrefix, lifescoreType, dayRangeFilter];
+) => [lifescoreHistoryQueryKeyPrefix, { lifescoreType, dayRangeFilter }];
 
 export const useLifescoreHistory = (
   lifescoreType: LifescoreType,
@@ -81,3 +81,45 @@ export const useLifescoreHistory = (
     }
   });
 };
+
+export const getLifescoreByParentIdQueryKey = <
+  T extends LifescoreType = LifescoreType
+>(
+  lifescoreType: T,
+  parentId: string
+) => [lifescoreHistoryQueryKeyPrefix, { lifescoreType, parentId }];
+
+export function useGetLifescoreByParentId<
+  T extends LifescoreType = LifescoreType
+>(lifescoreType: T, parentId: string) {
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.get.user()?.sub;
+
+  return useQuery({
+    queryKey: getLifescoreByParentIdQueryKey(lifescoreType, parentId),
+    queryFn: async () => {
+      const filter = { parentId, owner: { eq: `${userId}::${userId}` } };
+      const options = { limit: 1 };
+
+      const { data, errors } =
+        lifescoreType === 'daily'
+          ? await graphqlClient.models.DailyLifescore.listDailyLifescoreByParentIdAndOwner(
+              filter,
+              options
+            )
+          : await graphqlClient.models.MonthlyLifescore.listMonthlyLifescoreByParentIdAndOwner(
+              filter,
+              options
+            );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return (
+        (data?.[0] as T extends 'daily' ? DailyLifescore : MonthlyLifescore) ||
+        null
+      );
+    }
+  });
+}

@@ -15,12 +15,10 @@ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { Lifescore, lifescoreTypeLabels } from '../constants/labels';
 import { Trans } from '@lingui/macro';
 import { useLifescoreType } from './useLifescoreType';
-import { CircularProgressWithLabel } from '../../components/lifescore-card';
 import dayjs from 'dayjs';
 import { MouseEvent, useCallback, useRef, useState } from 'react';
 import { CreateJournal } from '../../../journal/components/create-journal';
 import { useDeleteLifescore } from '../../api/delete';
-import { useLingui } from '@lingui/react';
 import { Loading } from '@/components/loading';
 import {
   LifescoreMetricBarChart,
@@ -29,6 +27,7 @@ import {
 import { useResizeObserver } from 'usehooks-ts';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { DeleteLifescoreDialog } from '../components/delete-lifescore-dialog';
+import { LifescoreGauge } from '../../components/lifescore-gauge';
 
 type ScoreActivityCardProps = {
   lifescore: Lifescore;
@@ -125,7 +124,7 @@ export function ScoreActivityCard({
           '&::before': {
             backgroundColor: 'none !important',
             opacity: '0 !important'
-          },
+          }
         }}
       >
         <AccordionSummary
@@ -134,9 +133,7 @@ export function ScoreActivityCard({
           id="panel1-header"
         >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <CircularProgressWithLabel
-              value={lifescore.averageScorePercentage}
-            />
+            <LifescoreGauge value={lifescore.averageScorePercentage} />
             <Box>
               <Typography variant="body1" sx={{ color: 'text.disabled' }}>
                 {formatDate(lifescore.createdAt)}

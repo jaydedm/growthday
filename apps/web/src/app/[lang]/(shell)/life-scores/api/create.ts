@@ -32,7 +32,7 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
   return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
 };
 
-export const useCreateDailyLifescoreMutation = () => {
+export const useCreateDailyLifescoreMutation = (parentId?: string | null) => {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
@@ -54,6 +54,7 @@ export const useCreateDailyLifescoreMutation = () => {
       );
 
       await graphqlClient.models.DailyLifescore.create({
+        parentId,
         clarityScore: scores[DailyScoreName.clarity],
         energyScore: scores[DailyScoreName.energy],
         necessityScore: scores[DailyScoreName.necessity],
@@ -65,15 +66,15 @@ export const useCreateDailyLifescoreMutation = () => {
         sleepScore: scores[DailyScoreName.sleep],
         nutritionScore: scores[DailyScoreName.nutrition],
         averageScorePercentage,
-        createdAt: new Date().toISOString()
-      });
-
-      await queryClient.removeQueries({
-        queryKey: [lifescoreHistoryQueryKeyPrefix]
+        createdAt: new Date().toISOString(),
+        ...(parentId ? { parentId } : {})
       });
     },
     onError,
     onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [lifescoreHistoryQueryKeyPrefix]
+      });
       createGrowthCoinTransaction({
         shouldNotAddCoinsCallback,
         coinsAdded: 1,
@@ -86,7 +87,7 @@ export const useCreateDailyLifescoreMutation = () => {
   });
 };
 
-export const useCreateMonthlyLifescoreMutation = () => {
+export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
@@ -108,8 +109,6 @@ export const useCreateMonthlyLifescoreMutation = () => {
       );
 
       await graphqlClient.models.MonthlyLifescore.create({
-        averageScorePercentage,
-        createdAt: new Date().toISOString(),
         healthScore: scores[MonthlyScoreName.health],
         mentalAndEmotionalScore: scores[MonthlyScoreName.mentalAndEmotional],
         partnerAndLoveScore: scores[MonthlyScoreName.partnerAndLove],
@@ -119,15 +118,17 @@ export const useCreateMonthlyLifescoreMutation = () => {
         experienceScore: scores[MonthlyScoreName.experiences],
         spiritScore: scores[MonthlyScoreName.spirit],
         financeScore: scores[MonthlyScoreName.finances],
-        learningScore: scores[MonthlyScoreName.learning]
-      });
-
-      await queryClient.removeQueries({
-        queryKey: [lifescoreHistoryQueryKeyPrefix]
+        learningScore: scores[MonthlyScoreName.learning],
+        averageScorePercentage,
+        createdAt: new Date().toISOString(),
+        ...(parentId ? { parentId } : {})
       });
     },
     onError,
     onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [lifescoreHistoryQueryKeyPrefix]
+      });
       createGrowthCoinTransaction({
         shouldNotAddCoinsCallback,
         coinsAdded: 1,

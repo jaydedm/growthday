@@ -1,5 +1,8 @@
 'use client';
 
+import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
+import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
+import { Loading } from '@/components/loading';
 import { Box, Card, CardHeader, Typography } from '@mui/material';
 import { DashboardCardProps } from './types';
 import { Trans } from '@lingui/macro';
@@ -11,12 +14,22 @@ import { lifescoresStore } from '@/stores/lifescore-store';
 import { AssessmentTopScoreSectionContainer } from '../../../life-scores/assessments/components/daily-assessment-top-section-container';
 import classes from './lifescore-card.module.scss';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { LifescoreHistoryCard } from '../../../life-scores/components/lifescore-history-card';
 
-export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
-  const onStableComplete = useStableCallback(onComplete);
+type LifescoreCreateCardProps = {
+  lifescoreType: LifescoreType;
+  parentId: string;
+  onComplete: () => void;
+};
+
+function LifescoreCreateCard({
+  lifescoreType,
+  parentId,
+  onComplete
+}: LifescoreCreateCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
-  const lifescoreType = card.assessmentType === 'MONTHLY' ? 'monthly' : 'daily';
+
   const {
     scores,
     currentStep,
@@ -25,17 +38,17 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
     habits,
     isPending,
     isSuccess
-  } = useLifescoreState(lifescoreType);
+  } = useLifescoreState(lifescoreType, { parentId });
+
+  useEffect(() => {
+    if (isSuccess) {
+      onComplete();
+    }
+  }, [isSuccess, onComplete]);
 
   const creatingLifescore = isPending || isSuccess;
 
   const swiper = swiperRef.current?.swiper;
-
-  useEffect(() => {
-    if (isSuccess) {
-      onStableComplete();
-    }
-  }, [isSuccess, onStableComplete]);
 
   useEffect(() => {
     const newIndex = currentStep - 1;
@@ -54,6 +67,63 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
   };
 
   const sliderScore = scores[scoresNames[activeIndex]];
+  return (
+    <Carousel
+      allowSlideNext={!!sliderScore}
+      swiperRef={swiperRef}
+      onSlideChange={onSlideChange}
+      slidesPerViewPerBreakpoint={1}
+      pagination
+      className={classes.carousel}
+      ButtonContainerProps={{
+        justifyContent: 'space-between',
+        sx: {
+          px: {
+            xs: 0,
+            md: 1
+          },
+          pointerEvents: 'none',
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: '100%',
+          left: 0,
+          right: 0,
+          '> *': {
+            pointerEvents: 'all'
+          }
+        }
+      }}
+    >
+      {scoresNames.map((scoreName) => {
+        const habit = habits[scoreName];
+        return (
+          <Box key={scoreName} p={{ xs: 0, sm: 2, md: 4 }}>
+            <AssessmentTopScoreSectionContainer
+              hideIcon
+              creatingLifescore={creatingLifescore}
+              habit={habit}
+              lifescoreType={lifescoreType}
+              onScoreClick={onScoreClick}
+              scoreName={scoreName}
+              StackProps={{ sx: { backgroundColor: 'transparent' } }}
+            />
+          </Box>
+        );
+      })}
+    </Carousel>
+  );
+}
+
+export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
+  const parentId = `dashboard#${card.date}#${card.id}`;
+  const onStableComplete = useStableCallback(onComplete);
+  const lifescoreType: LifescoreType =
+    card.assessmentType === 'MONTHLY' ? 'monthly' : 'daily';
+
+  const { data, isLoading } = useGetLifescoreByParentId(
+    lifescoreType,
+    parentId
+  );
 
   return (
     <Card>
@@ -67,49 +137,19 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
         }
         sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
       />
-      <Carousel
-        allowSlideNext={!!sliderScore}
-        swiperRef={swiperRef}
-        onSlideChange={onSlideChange}
-        slidesPerViewPerBreakpoint={1}
-        pagination
-        className={classes.carousel}
-        ButtonContainerProps={{
-          justifyContent: 'space-between',
-          sx: {
-            px: {
-              xs: 0,
-              md: 1
-            },
-            pointerEvents: 'none',
-            top: '50%',
-            transform: 'translateY(-50%)',
-            width: '100%',
-            left: 0,
-            right: 0,
-            '> *': {
-              pointerEvents: 'all'
-            }
-          }
-        }}
-      >
-        {scoresNames.map((scoreName) => {
-          const habit = habits[scoreName];
-          return (
-            <Box key={scoreName} p={{ xs: 0, sm: 2, md: 4 }}>
-              <AssessmentTopScoreSectionContainer
-                hideIcon
-                creatingLifescore={creatingLifescore}
-                habit={habit}
-                lifescoreType={lifescoreType}
-                onScoreClick={onScoreClick}
-                scoreName={scoreName}
-                StackProps={{ sx: { backgroundColor: 'transparent' } }}
-              />
-            </Box>
-          );
-        })}
-      </Carousel>
+      {isLoading ? (
+        <Box py={8} position="relative">
+          <Loading />
+        </Box>
+      ) : data ? (
+        <LifescoreHistoryCard lifescoreType={lifescoreType} />
+      ) : (
+        <LifescoreCreateCard
+          lifescoreType={lifescoreType}
+          parentId={parentId}
+          onComplete={onStableComplete}
+        />
+      )}
     </Card>
   );
 }
