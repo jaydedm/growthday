@@ -99,7 +99,7 @@ export function useGetLifescoreByParentId<
     queryKey: getLifescoreByParentIdQueryKey(lifescoreType, parentId),
     queryFn: async () => {
       const filter = { parentId, owner: { eq: `${userId}::${userId}` } };
-      const options = { limit: 1 };
+      const options = { limit: 1000 };
 
       const { data, errors } =
         lifescoreType === 'daily'

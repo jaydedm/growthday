@@ -8,6 +8,7 @@ import {
   ShouldNotAddCoinsCallback,
   useCreateGrowthCoinTransactionMutation
 } from '@/api/growth-coin-transactions/create';
+import type { Schema } from '@/schema';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useLingui } from '@lingui/react';
@@ -66,7 +67,9 @@ const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
   return dayjs().isSame(mostRecentTransactionCreatedAt, 'day');
 };
 
-type CreateJournalOptions = {
+export type CreateJournalInput = Schema['Journal']['createType'];
+
+export type CreateJournalOptions = {
   onSuccess?(): void;
 };
 
@@ -79,9 +82,7 @@ export function useCreateJournal(options: CreateJournalOptions = {}) {
     useCreateGrowthCoinTransactionMutation();
 
   return useMutation({
-    async mutationFn(
-      input: Parameters<typeof graphqlClient.models.Journal.create>[0]
-    ) {
+    async mutationFn(input: CreateJournalInput) {
       const response = await graphqlClient.models.Journal.create(input);
       if (response.errors?.length) {
         throw response.errors;

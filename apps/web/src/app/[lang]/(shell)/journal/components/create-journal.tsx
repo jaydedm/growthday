@@ -18,7 +18,7 @@ import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-import { useCreateJournal } from '../api/create';
+import { CreateJournalInput, useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
   journalPrompts
@@ -29,17 +29,20 @@ import Box from '@mui/material/Box';
 import { absoluteFill } from '@/utils/styles';
 
 type CreateJournalProps = {
+  isLoading?: boolean;
   hideJournalPrompts?: boolean;
   paperContainerStyles?: Record<string, string | number>;
   disableAutofocus?: boolean;
   parentId?: NonNullable<Journal['parentId']>;
   onCreate?(): void;
+  onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
   readOnly?: boolean;
   customPrompt?: string | null;
   customPromptImage?: UploadedImage | null;
 };
 
 export function CreateJournal({
+  isLoading,
   hideJournalPrompts,
   disableAutofocus,
   paperContainerStyles = {},
@@ -48,7 +51,8 @@ export function CreateJournal({
   // Make editor readonly and disable submit
   readOnly,
   customPrompt,
-  customPromptImage
+  customPromptImage,
+  onBeforeCreate
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
@@ -61,7 +65,11 @@ export function CreateJournal({
     type: journalType
   } = journalStore.useTracked.getCreateByParentId(parentId);
   const setCreateData = journalStore.set.setCreateData;
-  const { isPending, mutateAsync } = useCreateJournal({ onSuccess: onCreate });
+  const { isPending: isPendingMutation, mutateAsync } = useCreateJournal({
+    onSuccess: onCreate
+  });
+
+  const isPending = isLoading || isPendingMutation;
 
   const isEmptyResponse = useMemo(
     () => !responses?.some?.(Boolean),
@@ -132,6 +140,13 @@ export function CreateJournal({
 
   const handleSave = useCallback(async () => {
     if (disabledState || !isValid) return;
+
+    const beforeCreateInput = await onBeforeCreate?.();
+
+    if (beforeCreateInput === false) {
+      return;
+    }
+
     await mutateAsync({
       owner: userId,
       datetime: dayjs().tz().toISOString(),
@@ -141,7 +156,8 @@ export function CreateJournal({
         ? [customPrompt]
         : customPrompts.map((prompt) => i18n.t(prompt)),
       images,
-      parentId
+      parentId,
+      ...beforeCreateInput
     });
     setCreateData(
       {
@@ -152,6 +168,7 @@ export function CreateJournal({
     );
     resetResponses(JournalType.CUSTOM);
   }, [
+    onBeforeCreate,
     customPrompt,
     disabledState,
     isValid,

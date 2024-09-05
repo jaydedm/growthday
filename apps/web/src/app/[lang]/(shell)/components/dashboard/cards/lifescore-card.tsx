@@ -1,5 +1,8 @@
 'use client';
 
+import { DashboardCardItem } from '@/api/dashboard/types';
+import { ListJournalTaskEntries } from '@/app/[lang]/(shell)/components/dashboard/cards/journal-card';
+import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
 import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
 import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
 import { Loading } from '@/components/loading';
@@ -20,12 +23,14 @@ type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
   parentId: string;
   onComplete: () => void;
+  card: DashboardCardItem;
 };
 
 function LifescoreCreateCard({
   lifescoreType,
   parentId,
-  onComplete
+  onComplete,
+  card
 }: LifescoreCreateCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
@@ -37,16 +42,14 @@ function LifescoreCreateCard({
     scoresNames,
     habits,
     isPending,
-    isSuccess
-  } = useLifescoreState(lifescoreType, { parentId });
+    isSuccess,
+    handleSubmit
+  } = useLifescoreState(lifescoreType, {
+    parentId,
+    onStepsComplete: (nextStep) => lifescoresStore.set.assessmentStep(nextStep)
+  });
 
-  useEffect(() => {
-    if (isSuccess) {
-      onComplete();
-    }
-  }, [isSuccess, onComplete]);
-
-  const creatingLifescore = isPending || isSuccess;
+  const isLoading = isPending || isSuccess;
 
   const swiper = swiperRef.current?.swiper;
 
@@ -67,8 +70,22 @@ function LifescoreCreateCard({
   };
 
   const sliderScore = scores[scoresNames[activeIndex]];
+
+  const onJournalCreate = () => {
+    onComplete?.();
+  };
+
+  const onBeforeJournalCreate = async () => {
+    const createdLifescore = await handleSubmit();
+    if (!createdLifescore) {
+      return false;
+    }
+    return { parentId: createdLifescore.id };
+  };
+
   return (
     <Carousel
+      autoHeight
       allowSlideNext={!!sliderScore}
       swiperRef={swiperRef}
       onSlideChange={onSlideChange}
@@ -100,7 +117,7 @@ function LifescoreCreateCard({
           <Box key={scoreName} p={{ xs: 0, sm: 2, md: 4 }}>
             <AssessmentTopScoreSectionContainer
               hideIcon
-              creatingLifescore={creatingLifescore}
+              creatingLifescore={isLoading}
               habit={habit}
               lifescoreType={lifescoreType}
               onScoreClick={onScoreClick}
@@ -110,6 +127,21 @@ function LifescoreCreateCard({
           </Box>
         );
       })}
+      {card.customPrompt && (
+        <Box p={{ xs: 0, sm: 2, md: 4 }}>
+          <CreateJournal
+            isLoading={isLoading}
+            customPrompt={card.customPrompt}
+            customPromptImage={card.image}
+            parentId={parentId}
+            onBeforeCreate={onBeforeJournalCreate}
+            onCreate={onJournalCreate}
+            paperContainerStyles={{ boxShadow: 'none', p: 2, pt: 0 }}
+            disableAutofocus
+            hideJournalPrompts
+          />
+        </Box>
+      )}
     </Carousel>
   );
 }
@@ -142,12 +174,16 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
           <Loading />
         </Box>
       ) : data ? (
-        <LifescoreHistoryCard lifescoreType={lifescoreType} />
+        <>
+          <LifescoreHistoryCard lifescoreType={lifescoreType} />
+          <ListJournalTaskEntries parentId={data.id} />
+        </>
       ) : (
         <LifescoreCreateCard
           lifescoreType={lifescoreType}
           parentId={parentId}
           onComplete={onStableComplete}
+          card={card}
         />
       )}
     </Card>

@@ -11,7 +11,9 @@ type ListJournalTaskEntriesProps = {
   parentId: string;
 };
 
-function ListJournalTaskEntries({ parentId }: ListJournalTaskEntriesProps) {
+export function ListJournalTaskEntries({
+  parentId
+}: ListJournalTaskEntriesProps) {
   const { data: list } = useListJournalsByParentId({
     parentId
   });

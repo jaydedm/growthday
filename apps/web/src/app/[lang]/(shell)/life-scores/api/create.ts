@@ -53,22 +53,30 @@ export const useCreateDailyLifescoreMutation = (parentId?: string | null) => {
           100
       );
 
-      await graphqlClient.models.DailyLifescore.create({
-        parentId,
-        clarityScore: scores[DailyScoreName.clarity],
-        energyScore: scores[DailyScoreName.energy],
-        necessityScore: scores[DailyScoreName.necessity],
-        productivityScore: scores[DailyScoreName.productivity],
-        influenceScore: scores[DailyScoreName.influence],
-        courageScore: scores[DailyScoreName.courage],
-        movementScore: scores[DailyScoreName.movement],
-        moodScore: scores[DailyScoreName.mood],
-        sleepScore: scores[DailyScoreName.sleep],
-        nutritionScore: scores[DailyScoreName.nutrition],
-        averageScorePercentage,
-        createdAt: new Date().toISOString(),
-        ...(parentId ? { parentId } : {})
-      });
+      const { data, errors } = await graphqlClient.models.DailyLifescore.create(
+        {
+          parentId,
+          clarityScore: scores[DailyScoreName.clarity],
+          energyScore: scores[DailyScoreName.energy],
+          necessityScore: scores[DailyScoreName.necessity],
+          productivityScore: scores[DailyScoreName.productivity],
+          influenceScore: scores[DailyScoreName.influence],
+          courageScore: scores[DailyScoreName.courage],
+          movementScore: scores[DailyScoreName.movement],
+          moodScore: scores[DailyScoreName.mood],
+          sleepScore: scores[DailyScoreName.sleep],
+          nutritionScore: scores[DailyScoreName.nutrition],
+          averageScorePercentage,
+          createdAt: new Date().toISOString(),
+          ...(parentId ? { parentId } : {})
+        }
+      );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return data;
     },
     onError,
     onSuccess: () => {
@@ -108,21 +116,28 @@ export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
           100
       );
 
-      await graphqlClient.models.MonthlyLifescore.create({
-        healthScore: scores[MonthlyScoreName.health],
-        mentalAndEmotionalScore: scores[MonthlyScoreName.mentalAndEmotional],
-        partnerAndLoveScore: scores[MonthlyScoreName.partnerAndLove],
-        familyScore: scores[MonthlyScoreName.family],
-        friendScore: scores[MonthlyScoreName.friends],
-        missionScore: scores[MonthlyScoreName.mission],
-        experienceScore: scores[MonthlyScoreName.experiences],
-        spiritScore: scores[MonthlyScoreName.spirit],
-        financeScore: scores[MonthlyScoreName.finances],
-        learningScore: scores[MonthlyScoreName.learning],
-        averageScorePercentage,
-        createdAt: new Date().toISOString(),
-        ...(parentId ? { parentId } : {})
-      });
+      const { data, errors } =
+        await graphqlClient.models.MonthlyLifescore.create({
+          healthScore: scores[MonthlyScoreName.health],
+          mentalAndEmotionalScore: scores[MonthlyScoreName.mentalAndEmotional],
+          partnerAndLoveScore: scores[MonthlyScoreName.partnerAndLove],
+          familyScore: scores[MonthlyScoreName.family],
+          friendScore: scores[MonthlyScoreName.friends],
+          missionScore: scores[MonthlyScoreName.mission],
+          experienceScore: scores[MonthlyScoreName.experiences],
+          spiritScore: scores[MonthlyScoreName.spirit],
+          financeScore: scores[MonthlyScoreName.finances],
+          learningScore: scores[MonthlyScoreName.learning],
+          averageScorePercentage,
+          createdAt: new Date().toISOString(),
+          ...(parentId ? { parentId } : {})
+        });
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return data;
     },
     onError,
     onSuccess: () => {

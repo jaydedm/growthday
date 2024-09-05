@@ -11,6 +11,7 @@ import { LifescoreType } from '../constants/labels';
 import upperFirst from 'lodash-es/upperFirst';
 import { dailyHabits, DailyOrMonthlyHabit } from '../constants/daily-habits';
 import { monthlyHabits } from '../constants/monthly-habits';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 const scoreNameMap: Record<
   LifescoreType,
@@ -27,14 +28,16 @@ const habitMap: Record<LifescoreType, Record<string, DailyOrMonthlyHabit>> = {
 
 export type UseLifescoreStateOptions = {
   parentId?: string | null;
+  onStepsComplete?: (nextStep: number) => void;
 };
 
 export function useLifescoreState(
   lifescoreType: LifescoreType,
-  { parentId }: UseLifescoreStateOptions = {}
+  { parentId, onStepsComplete }: UseLifescoreStateOptions = {}
 ) {
   const currentStep = lifescoresStore.useTracked.assessmentStep();
   const scores = lifescoresStore.useTracked.scores();
+  const onStableStepsComplete = useStableCallback(onStepsComplete);
 
   const {
     mutateAsync: createDailyLifescore,
@@ -71,44 +74,44 @@ export function useLifescoreState(
   const currentHabit = habits[currentScoreName];
   const currentScore = scores[currentScoreName];
 
+  const handleSubmit = useCallback(async () => {
+    if (isPending) return;
+    // If final step, submit the score
+    if (window.analytics) {
+      window.analytics.track('Click', {
+        element_id: 'lifescore-button-group',
+        type: 'BUTTON',
+        lifescoreType,
+        description: `${upperFirst(lifescoreType)} Assessment Completed`
+      });
+    }
+
+    if (lifescoreType === 'daily') {
+      return await createDailyLifescore();
+    } else {
+      return await createMonthlyLifescore();
+    }
+  }, [createDailyLifescore, createMonthlyLifescore, isPending, lifescoreType]);
+
   const onScoreClick = useCallback(
     (scoreName: DailyScoreName | MonthlyScoreName, scoreValue: number) => {
-      if (isPending) return;
-
       lifescoresStore.set.updateScore(scoreName, scoreValue);
+      const nextStep = currentStep + 1;
 
       if (currentStep < scoresNames.length) {
         // If next step is available, set next step
-        lifescoresStore.set.assessmentStep(currentStep + 1);
+        lifescoresStore.set.assessmentStep(nextStep);
+      } else if (onStableStepsComplete) {
+        onStableStepsComplete(nextStep);
       } else {
-        // If final step, submit the score
-        if (window.analytics) {
-          window.analytics.track('Click', {
-            element_id: 'lifescore-button-group',
-            type: 'BUTTON',
-            lifescoreType,
-            description: `${upperFirst(lifescoreType)} Assessment Completed`
-          });
-        }
-
-        if (lifescoreType === 'daily') {
-          createDailyLifescore();
-        } else {
-          createMonthlyLifescore();
-        }
+        handleSubmit();
       }
     },
-    [
-      currentStep,
-      isPending,
-      createDailyLifescore,
-      createMonthlyLifescore,
-      lifescoreType,
-      scoresNames.length
-    ]
+    [onStableStepsComplete, currentStep, scoresNames.length, handleSubmit]
   );
 
   return {
+    handleSubmit,
     currentScoreName,
     currentHabit,
     currentStep,
