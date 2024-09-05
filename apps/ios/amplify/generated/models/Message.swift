@@ -20,7 +20,7 @@ public struct Message: Model {
         try await _authorId.get()
       } 
     }
-  public var createdAt: Temporal.DateTime
+  public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
@@ -30,7 +30,7 @@ public struct Message: Model {
       type: MessageType,
       isPinned: Bool? = nil,
       authorId: UserProfile? = nil,
-      createdAt: Temporal.DateTime) {
+      createdAt: Temporal.DateTime? = nil) {
     self.init(id: id,
       content: content,
       metadata: metadata,
@@ -48,7 +48,7 @@ public struct Message: Model {
       type: MessageType,
       isPinned: Bool? = nil,
       authorId: UserProfile? = nil,
-      createdAt: Temporal.DateTime,
+      createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
@@ -75,7 +75,7 @@ public struct Message: Model {
       type = try values.decode(MessageType.self, forKey: .type)
       isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
       _authorId = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .authorId) ?? LazyReference(identifiers: nil)
-      createdAt = try values.decode(Temporal.DateTime.self, forKey: .createdAt)
+      createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
   public func encode(to encoder: Encoder) throws {

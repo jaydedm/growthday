@@ -6,6 +6,7 @@ class CalendarViewModel {
     private let calendar = Calendar.current
     private(set) var selectedDate = Date()
     var currentWeek: WeekData?
+    var selectedWeek: WeekData?
     
     func initialize() {
         let currentDate = Date()
@@ -17,6 +18,7 @@ class CalendarViewModel {
             calendar.date(byAdding: .day, value: dayOffset, to: weekStart)
         }
         self.selectedDate = currentDate
+        self.selectedWeek = WeekData(weekStart: weekStart, days: days)
         self.currentWeek = WeekData(weekStart: weekStart, days: days)
     }
     
@@ -37,20 +39,20 @@ class CalendarViewModel {
     }
     
     func showPreviousWeek() {
-        guard let currentWeek = self.currentWeek else {
+        guard let selectedWeek = self.selectedWeek else {
             return
         }
-        if let newWeekStart = calendar.date(byAdding: .weekOfYear, value: -1, to: currentWeek.weekStart) {
-            self.currentWeek = WeekData(weekStart: newWeekStart, days: getWeekDays(startDate: newWeekStart))
+        if let newWeekStart = calendar.date(byAdding: .weekOfYear, value: -1, to: selectedWeek.weekStart) {
+            self.selectedWeek = WeekData(weekStart: newWeekStart, days: getWeekDays(startDate: newWeekStart))
         }
     }
     
     func showNextWeek() {
-        guard let currentWeek = self.currentWeek else {
+        guard let selectedWeek = self.selectedWeek else {
             return
         }
-        if let newWeekStart = calendar.date(byAdding: .weekOfYear, value: 1, to: currentWeek.weekStart) {
-            self.currentWeek = WeekData(weekStart: newWeekStart, days: getWeekDays(startDate: newWeekStart))
+        if let newWeekStart = calendar.date(byAdding: .weekOfYear, value: 1, to: selectedWeek.weekStart) {
+            self.selectedWeek = WeekData(weekStart: newWeekStart, days: getWeekDays(startDate: newWeekStart))
         }
     }
 }

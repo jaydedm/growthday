@@ -8,6 +8,8 @@ extension Checklist {
     case owner
     case date
     case items
+    case started
+    case completed
     case createdAt
     case updatedAt
   }
@@ -34,6 +36,8 @@ extension Checklist {
       .field(checklist.owner, is: .required, ofType: .string),
       .field(checklist.date, is: .required, ofType: .date),
       .field(checklist.items, is: .optional, ofType: .embeddedCollection(of: ItemCompletion.self)),
+      .field(checklist.started, is: .optional, ofType: .bool),
+      .field(checklist.completed, is: .optional, ofType: .bool),
       .field(checklist.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(checklist.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -60,6 +64,12 @@ extension ModelPath where ModelType == Checklist {
     }
   public var date: FieldPath<Temporal.Date>   {
       date("date") 
+    }
+  public var started: FieldPath<Bool>   {
+      bool("started") 
+    }
+  public var completed: FieldPath<Bool>   {
+      bool("completed") 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

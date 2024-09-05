@@ -5,21 +5,27 @@ struct DayView: View {
     let date: Date
     let selectedDate: Date
     let handleTap: (Date) -> Void
+    let currentDate = Date()
     
     var body: some View {
-        VStack(spacing: 4) {
-            Text(date.formatted(Date.FormatStyle().weekday(.short)))
-                .typography(.body)
-                .foregroundColor(dayTextColor)
-
-            ZStack {
-                Circle()
-                    .fill(bubbleColor)
-                    .frame(width: 32, height: 32)
-
-                Text(String(Calendar.current.component(.day, from: date)))
+        ZStack {
+            Rectangle()
+                .fill(isCurrentDate ? .neutral50 : .clear)
+                .frame(maxHeight: .infinity)
+            VStack(spacing: 4) {
+                Text(date.formatted(Date.FormatStyle().weekday(.short)))
                     .typography(.body)
-                    .foregroundColor(numberColor)
+                    .foregroundColor(dayTextColor)
+
+                ZStack {
+                    Circle()
+                        .fill(bubbleColor)
+                        .frame(width: 32, height: 32)
+
+                    Text(String(Calendar.current.component(.day, from: date)))
+                        .typography(.body)
+                        .foregroundColor(numberColor)
+                }
             }
         }
         .frame(maxHeight: .infinity)
@@ -29,6 +35,10 @@ struct DayView: View {
                 handleTap(date)
             }
         }
+    }
+    
+    private var isCurrentDate: Bool {
+        Calendar.current.isDate(currentDate, inSameDayAs: date)
     }
     
     private var isSelected: Bool {
@@ -43,7 +53,7 @@ struct DayView: View {
         if isSelected {
             return .accentColor
         } else if isFutureDate {
-            return .neutral600
+            return .textSecondary.opacity(0.5)
         } else {
             return .textPrimary
         }
@@ -57,7 +67,7 @@ struct DayView: View {
         if isSelected {
             return .backgroundSecondary
         } else if isFutureDate {
-            return .neutral600
+            return .textSecondary.opacity(0.5)
         } else {
             return .textPrimary
         }

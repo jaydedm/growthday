@@ -40,7 +40,7 @@ extension ChatRoom {
       .hasMany(chatRoom.messages, is: .optional, ofType: Message.self, associatedFields: [Message.keys.room]),
       .field(chatRoom.bannedUsers, is: .optional, ofType: .embeddedCollection(of: String.self)),
       .field(chatRoom.moderators, is: .optional, ofType: .embeddedCollection(of: String.self)),
-      .field(chatRoom.createdAt, is: .required, ofType: .dateTime),
+      .field(chatRoom.createdAt, is: .optional, ofType: .dateTime),
       .field(chatRoom.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }

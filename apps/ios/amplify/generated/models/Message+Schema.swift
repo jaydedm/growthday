@@ -25,7 +25,7 @@ extension Message {
     model.authRules = [
       rule(allow: .private, operations: [.read]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
-      rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
+      rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.delete, .update])
     ]
     
     model.listPluralName = "Messages"
@@ -44,7 +44,7 @@ extension Message {
       .field(message.type, is: .required, ofType: .enum(type: MessageType.self)),
       .field(message.isPinned, is: .optional, ofType: .bool),
       .belongsTo(message.authorId, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
-      .field(message.createdAt, is: .required, ofType: .dateTime),
+      .field(message.createdAt, is: .optional, ofType: .dateTime),
       .field(message.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }

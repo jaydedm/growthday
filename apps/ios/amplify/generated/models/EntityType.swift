@@ -15,4 +15,5 @@ public enum EntityType: String, EnumPersistable {
   case challengeTaskItem = "CHALLENGE_TASK_ITEM"
   case challengeTaskJournal = "CHALLENGE_TASK_JOURNAL"
   case challengeTaskShare = "CHALLENGE_TASK_SHARE"
+  case growthRec = "GROWTH_REC"
 }

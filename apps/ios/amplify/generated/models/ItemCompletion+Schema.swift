@@ -8,6 +8,7 @@ extension ItemCompletion {
     case itemId
     case completed
     case deleted
+    case order
   }
   
   public static let keys = CodingKeys.self
@@ -22,7 +23,8 @@ extension ItemCompletion {
     model.fields(
       .field(itemCompletion.itemId, is: .optional, ofType: .string),
       .field(itemCompletion.completed, is: .optional, ofType: .bool),
-      .field(itemCompletion.deleted, is: .optional, ofType: .bool)
+      .field(itemCompletion.deleted, is: .optional, ofType: .bool),
+      .field(itemCompletion.order, is: .optional, ofType: .int)
     )
     }
 }

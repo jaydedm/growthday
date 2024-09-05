@@ -18,6 +18,8 @@
 		42CB881B35BACFEFD60FBD6D /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4A1576EBC3809B45AABF57D6 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		4C0742742C864489000A792E /* ChecklistSnackbarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */; };
+		4C0742762C8644A9000A792E /* ChecklistSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */; };
 		4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */; };
 		4C1109412C7D6887007C9D75 /* DayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C1109402C7D6887007C9D75 /* DayView.swift */; };
 		4C1109432C7D68D3007C9D75 /* WeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C1109422C7D68D3007C9D75 /* WeekView.swift */; };
@@ -29,6 +31,9 @@
 		4C2F3B422B6AB00300B34956 /* MockCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */; };
 		4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4B5EAC2C3CBFE700902164 /* FeaturedVideo.swift */; };
 		4C4B5EB32C3CC6A300902164 /* FeaturedVideoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4B5EB22C3CC6A300902164 /* FeaturedVideoCard.swift */; };
+		4C67D2B92C7F768A00AFC520 /* ChecklistContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C67D2B82C7F768A00AFC520 /* ChecklistContent.swift */; };
+		4C67D2BB2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */; };
+		4C67D2BD2C7F771A00AFC520 /* ChecklistItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */; };
 		4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */; };
 		4C82D1C72C7CD62300B089AA /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C82D1C62C7CD62300B089AA /* Entity+Schema.swift */; };
 		4C82D1C92C7CEA9100B089AA /* ChecklistToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C82D1C82C7CEA9100B089AA /* ChecklistToolbar.swift */; };
@@ -491,6 +496,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistSnackbarModel.swift; sourceTree = "<group>"; };
+		4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistSnackbar.swift; sourceTree = "<group>"; };
 		4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetKeyWindow.swift; sourceTree = "<group>"; };
 		4C1109402C7D6887007C9D75 /* DayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayView.swift; sourceTree = "<group>"; };
 		4C1109422C7D68D3007C9D75 /* WeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekView.swift; sourceTree = "<group>"; };
@@ -500,6 +507,9 @@
 		4C2F3B3F2B6AB00300B34956 /* MockCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockCredentials.swift; sourceTree = "<group>"; };
 		4C4B5EAC2C3CBFE700902164 /* FeaturedVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedVideo.swift; sourceTree = "<group>"; };
 		4C4B5EB22C3CC6A300902164 /* FeaturedVideoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedVideoCard.swift; sourceTree = "<group>"; };
+		4C67D2B82C7F768A00AFC520 /* ChecklistContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistContent.swift; sourceTree = "<group>"; };
+		4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderChecklistItem.swift; sourceTree = "<group>"; };
+		4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistItemView.swift; sourceTree = "<group>"; };
 		4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		4C82D1C62C7CD62300B089AA /* Entity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
 		4C82D1C82C7CEA9100B089AA /* ChecklistToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistToolbar.swift; sourceTree = "<group>"; };
@@ -1152,6 +1162,10 @@
 		4CB269792C7CC0C900638041 /* Checklist */ = {
 			isa = PBXGroup;
 			children = (
+				4C67D2B82C7F768A00AFC520 /* ChecklistContent.swift */,
+				4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */,
+				4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */,
+				4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */,
 			);
 			path = Checklist;
 			sourceTree = "<group>";
@@ -1490,6 +1504,7 @@
 				7C9E66712C6373340064541C /* GrowthCoinModel.swift */,
 				52855F852C73818800492EF3 /* ForgotPasswordForm.swift */,
 				52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */,
+				4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */,
 				7CA2899B2C883C5B00579BAF /* SocialMediaType.swift */,
 			);
 			path = Models;
@@ -2023,6 +2038,7 @@
 				5249C2FC2C7781EF00CCE436 /* SearchHitEntity_source+Schema.swift in Sources */,
 				52FBD4D12BB4A13A002EECCB /* StatsigService.swift in Sources */,
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
+				4C0742742C864489000A792E /* ChecklistSnackbarModel.swift in Sources */,
 				52F7A7812C401B44003ED3F8 /* LifeScoresHistoryScreen.swift in Sources */,
 				52855F8E2C73D41900492EF3 /* AlertPopupModel.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
@@ -2084,6 +2100,7 @@
 				7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */,
 				7C1732F22C7732640045AA09 /* Settings.swift in Sources */,
 				7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */,
+				4C67D2BB2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift in Sources */,
 				7C0CE1C42C81C876001682DD /* Challenge.swift in Sources */,
 				4C9439352C77920E00EF7FF4 /* ChecklistRequests.swift in Sources */,
 				5249C3112C7781EF00CCE436 /* MonthlyLifescore+Schema.swift in Sources */,
@@ -2117,6 +2134,7 @@
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				5249C2BA2C7781EF00CCE436 /* CommentVisibility.swift in Sources */,
+				4C67D2BD2C7F771A00AFC520 /* ChecklistItemView.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
 				5249C2DA2C7781EF00CCE436 /* EntityTag.swift in Sources */,
 				52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */,
@@ -2177,6 +2195,7 @@
 				7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */,
 				5249C2CA2C7781EF00CCE436 /* EntityLike+Schema.swift in Sources */,
 				7C96E3992C6B5E36002241F1 /* FeedbackDescriptionEditor.swift in Sources */,
+				4C67D2B92C7F768A00AFC520 /* ChecklistContent.swift in Sources */,
 				7C96E39F2C6B65EC002241F1 /* FeedbackViewModel.swift in Sources */,
 				4C1109412C7D6887007C9D75 /* DayView.swift in Sources */,
 				5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */,
@@ -2410,6 +2429,7 @@
 				52855F882C73894D00492EF3 /* AccountInfoView.swift in Sources */,
 				5287CB2E2C74FD6500DC74B2 /* Validators.swift in Sources */,
 				5249C3072C7781EF00CCE436 /* Note.swift in Sources */,
+				4C0742762C8644A9000A792E /* ChecklistSnackbar.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				5249C3012C7781EF00CCE436 /* Comment+Schema.swift in Sources */,

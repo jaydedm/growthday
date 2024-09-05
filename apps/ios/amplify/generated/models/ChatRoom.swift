@@ -8,7 +8,7 @@ public struct ChatRoom: Model {
   public var messages: List<Message>?
   public var bannedUsers: [String?]?
   public var moderators: [String?]?
-  public var createdAt: Temporal.DateTime
+  public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
@@ -16,7 +16,7 @@ public struct ChatRoom: Model {
       messages: List<Message>? = [],
       bannedUsers: [String?]? = nil,
       moderators: [String?]? = nil,
-      createdAt: Temporal.DateTime) {
+      createdAt: Temporal.DateTime? = nil) {
     self.init(id: id,
       entityId: entityId,
       messages: messages,
@@ -30,7 +30,7 @@ public struct ChatRoom: Model {
       messages: List<Message>? = [],
       bannedUsers: [String?]? = nil,
       moderators: [String?]? = nil,
-      createdAt: Temporal.DateTime,
+      createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.entityId = entityId
