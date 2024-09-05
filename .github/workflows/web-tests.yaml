@@ -19,7 +19,11 @@ jobs:
     outputs:
       web: ${{ steps.filter.outputs.web }}
     steps:
+      # the workflow dispatch event doesn't have
+      # a field this needs, so always fetch everything
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dorny/paths-filter@v3
         id: filter
         with:
