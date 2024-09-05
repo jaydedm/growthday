@@ -18,7 +18,6 @@ export const lifescoreSchema = {
       parentId: a.string(),
       owner: a
         .string()
-        .required()
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete'])
         ])
@@ -46,7 +45,6 @@ export const lifescoreSchema = {
       parentId: a.string(),
       owner: a
         .string()
-        .required()
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete'])
         ])
