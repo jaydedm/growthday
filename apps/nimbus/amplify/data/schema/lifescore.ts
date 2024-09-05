@@ -15,13 +15,18 @@ export const lifescoreSchema = {
       nutritionScore: a.integer().required(),
       averageScorePercentage: a.integer().required(),
       createdAt: a.datetime().required(),
+      parentId: a.string(),
       owner: a
         .string()
+        .required()
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
-    .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])])
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['createdAt']),
+      index('parentId').sortKeys(['owner'])
+    ])
     .authorization((allow) => [allow.owner()]),
 
   MonthlyLifescore: a
@@ -38,12 +43,17 @@ export const lifescoreSchema = {
       learningScore: a.integer().required(),
       averageScorePercentage: a.integer().required(),
       createdAt: a.datetime().required(),
+      parentId: a.string(),
       owner: a
         .string()
+        .required()
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
-    .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])])
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['createdAt']),
+      index('parentId').sortKeys(['owner'])
+    ])
     .authorization((allow) => [allow.owner()])
 };
