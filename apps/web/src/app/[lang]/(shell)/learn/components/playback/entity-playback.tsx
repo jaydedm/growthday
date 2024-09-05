@@ -18,10 +18,17 @@ import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 import classes from './entity-playback.module.scss';
 import { useLingui } from '@lingui/react';
+import { Box } from '@mui/material';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'poster' | 'locator' | 'assetType'
+  | 'title'
+  | 'subtitle'
+  | 'footer'
+  | 'className'
+  | 'poster'
+  | 'locator'
+  | 'assetType'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -134,10 +141,6 @@ function EntityPlaybackChild({
           storage="gd-vidstack-player"
           onPlay={handlePlay}
           onPause={handlePause}
-          className={clsx(
-            playerProps.className,
-            entityType === EntityType.DAILYFIRE && classes.dailyfirePlayer
-          )}
         />
       </RestrictAuthenticated>
     </AspectRatio>
@@ -198,23 +201,32 @@ export function EntityPlayback({
     return null;
   }
 
+  const entityType = (parentEntity?.entityType ||
+    entity.entityType) as unknown as EntityType;
+
   const defaultTitle =
-    entity.entityType === EntityType.DAILYFIRE
+    entityType === EntityType.DAILYFIRE
       ? i18n.t({ id: 'entity.dailyFire', message: 'Daily Fire' })
       : entity.title;
 
   const defaultSubtitle =
-    entity.entityType === EntityType.DAILYFIRE ? entity.title : '';
+    entityType === EntityType.DAILYFIRE ? entity.title : '';
+
+  const defaultFooter =
+    entityType === EntityType.DAILYFIRE ? entity.description : '';
 
   return (
     <EntityPlaybackChild
       title={defaultTitle}
       subtitle={defaultSubtitle}
+      footer={defaultFooter}
       {...playerProps}
+      className={clsx(
+        playerProps.className,
+        entityType === EntityType.DAILYFIRE && classes.dailyfirePlayer
+      )}
       images={parentEntity?.images || entity.images}
-      entityType={
-        (parentEntity?.entityType || entity.entityType) as unknown as EntityType
-      }
+      entityType={entityType}
       entityId={entity.slugId}
       childrenEntityIds={childrenEntityIds}
       parentEntityId={parentEntity?.slugId}

@@ -222,6 +222,10 @@
       display: none;
     }
   }
+
+  .vds-footer {
+    display: none;
+  }
 }
 
 [data-media-player][data-layout='audio'],
@@ -230,6 +234,7 @@
   --media-slider-height: 48px;
   position: relative;
   padding: 8px;
+  flex-direction: column;
 
   .mini-buttons {
     display: flex;
@@ -410,6 +415,17 @@
           display: none;
         }
       }
+    }
+  }
+
+  .vds-footer {
+    &,
+    * {
+      color: var(--mui-palette-common-white);
+    }
+
+    a {
+      text-decoration: underline;
     }
   }
 }

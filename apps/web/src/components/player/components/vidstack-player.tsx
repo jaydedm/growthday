@@ -1,6 +1,7 @@
 'use client';
 
 import './vidstack-player.scss';
+import { RenderHTML } from '@/libs/editor/html';
 import { playerLocalMediaStorage } from '@/stores/player-store';
 import { useTheme } from '@mui/material';
 import { useCallback } from 'react';
@@ -40,6 +41,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   smallLayoutWhen?: boolean | MediaPlayerQuery;
   playerRef?: MediaPlayerProps['ref'];
   pathname?: string;
+  footer?: string | null;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -79,6 +81,7 @@ export function VidstackPlayer({
   title,
   subtitle,
   pathname,
+  footer,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -180,6 +183,7 @@ export function VidstackPlayer({
           seekForwardButton: null
         }}
       />
+      {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
     </MediaPlayer>
   );
 }

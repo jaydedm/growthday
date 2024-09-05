@@ -31,12 +31,20 @@
           }
         }
 
-        .dark {
+        &.dark {
           --audio-play-button-bg: rgba(255, 255, 255, 0.3);
           .vds-volume-slider.vds-slider {
             --media-slider-track-bg: var(--mui-palette-secondary-main);
           }
         }
+      }
+
+      .vds-footer {
+        background-color: var(--mui-palette-action-hover);
+        width: calc(100% + 16px);
+        text-align: center;
+        margin: 0 -8px -8px;
+        padding: 8px;
       }
     }
   }
