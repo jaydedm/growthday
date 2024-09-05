@@ -24,6 +24,7 @@ struct SignUpScreen: View {
                     type: .button,
                     name: "Sign Up"
                 ))
+                
                 Task {
                     try await authSession.signUp(email: email, password: password)
                 }

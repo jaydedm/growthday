@@ -2,7 +2,8 @@ import Foundation
 import Amplify
 import AWSCognitoAuthPlugin
 
-@Observable class AuthSessionModel {
+@Observable 
+class AuthSessionModel {
     private var authService: AuthCategoryBehavior {
         return TestingHelper.isTesting ? MockAuthService() : Amplify.Auth
     }
@@ -206,6 +207,7 @@ enum authStatusEnum {
     case signedIn
 }
 
+@Observable
 class User {
     var userId: String? = nil
     var email: String? = nil

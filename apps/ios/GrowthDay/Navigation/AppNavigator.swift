@@ -4,26 +4,30 @@ import Rudder
 struct AppNavigator: View {
     @Environment(AuthSessionModel.self) private var authSession
     @State var alertPopup = AlertPopupModel()
+    
+    private func handleUserChange() {
+        Task {
+            if let userId = authSession.user?.userId, authSession.authStatus == .signedIn {
+                await RevenueCatService.signIn(userId)
+                Analytics.identify(userId: userId)
+            } else if authSession.authStatus == .signedOut {
+                RevenueCatService.signOut()
+            }
+        }
+    }
 
     var body: some View {
         Group {
             switch authSession.authStatus {
             case .initializing:
-                Text("loading")
+                ProgressView()
             case .signedOut:
                 UnauthenticatedStack()
             case .signedIn:
-                AuthenticatedStack().onAppear {
-                    Task {
-                        try await RevenueCatService.handleUserChange(authSession: authSession)
-                        
-                        if let userId = authSession.user?.userId {
-                            Analytics.identify(userId: userId)
-                        }
-                    }
-                }
+                AuthenticatedStack()
             }
         }
+        .onChange(of: authSession.user?.userId, handleUserChange)
         .environment(alertPopup)
         .popup(isPresented:  Binding(
             get: { alertPopup.message != nil },

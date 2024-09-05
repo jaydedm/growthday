@@ -1,6 +1,8 @@
 import Foundation
 import SwiftUI
 import PopupView
+import RevenueCat
+import RevenueCatUI
 
 struct AuthenticatedStack: View {
     @State var selectedTab = 0
@@ -51,6 +53,10 @@ struct AuthenticatedStack: View {
             }
             .accentColor(.accent)
         }
+        .environment(player)
+        .environment(growthCoinSnackbar)
+        .environment(userProfileViewModel)
+        .paywall()
         .sheet(isPresented: $isFeedbackModalPresented) {
             FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
         }
@@ -68,9 +74,6 @@ struct AuthenticatedStack: View {
                 isFeedbackModalPresented = true
             }
         }
-        .environment(player)
-        .environment(growthCoinSnackbar)
-        .environment(userProfileViewModel)
         .popup(isPresented:  Binding(
             get: { growthCoinSnackbar.transaction != nil },
             set: { _ in
