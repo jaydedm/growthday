@@ -11,6 +11,7 @@ import androidx.compose.foundation.gestures.AnchoredDraggableState
 import androidx.compose.foundation.gestures.DraggableAnchors
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.anchoredDraggable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -35,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -60,6 +63,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -84,6 +88,7 @@ fun CheckListScreen() {
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val navController = LocalYouScreenNavController.current
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
+    val focusManager = LocalFocusManager.current
 
     LaunchedEffect(selectedDate) {
         checkListViewModel.setDate(selectedDate)
@@ -93,14 +98,30 @@ fun CheckListScreen() {
         LocalCalendarViewModelProvider provides calendarViewModel,
         LocalCheckListViewModelProvider provides checkListViewModel
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            ToolBar(
-                title = stringResource(R.string.checklists),
-                isVisible = true,
-                onBackClick = { navController.popBackStack() }
-            )
-            WeeklyCalendarView()
-            CheckListContent(checklistItems.values.toList())
+        Scaffold(
+            topBar = {
+                ToolBar(
+                    title = stringResource(R.string.checklists),
+                    isVisible = true,
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .padding(top = innerPadding.calculateTopPadding())
+                    .imePadding()
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { focusManager.clearFocus() }
+            ) {
+                WeeklyCalendarView()
+                CheckListContent(
+                    checklistItems.values.toList()
+                )
+            }
         }
     }
 }
@@ -158,26 +179,35 @@ private fun CheckListItem(item: CompletableChecklistItem) {
     var taskName by remember { mutableStateOf(item.checklistItem.title) }
     var editedTaskName by remember { mutableStateOf(item.checklistItem.title) }
     var completed by remember { mutableStateOf(item.itemCompletion.completed) }
-    val buttonsContainerWidth = 320.dp
-    val buttonsContainerWidthPx = with(density) { buttonsContainerWidth.toPx() }
-    val draggableState = rememberChecklistItemDraggableState(buttonsContainerWidthPx)
+
+    // Calculate the number of visible swipe action buttons
+    val swipeActionCount = when {
+        selectedDate < currentDate -> 1 // Only delete button
+        selectedDate == currentDate -> 2 // Delete and recurrence buttons
+        else -> 0 // Can't access future dates
+    }
+
+    // Calculate the width based on the number of visible swipe action buttons
+    val swipeActionContainerWidth = 75.dp * swipeActionCount
+    val swipeActionContainerWidthPx = with(density) { swipeActionContainerWidth.toPx() }
+    val draggableState = rememberChecklistItemDraggableState(swipeActionContainerWidthPx)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RectangleShape)
     ) {
-        ActionButtons(
+        SwipeActionButtons(
             item = item.checklistItem,
             selectedDate = selectedDate,
             currentDate = currentDate,
             modifier = Modifier
                 .align(Alignment.CenterEnd)
-                .width(buttonsContainerWidth)
+                .width(swipeActionContainerWidth)
                 .fillMaxHeight()
                 .offset {
                     IntOffset(
-                        x = (buttonsContainerWidthPx + draggableState.offset).roundToInt(),
+                        x = (swipeActionContainerWidthPx + draggableState.offset).roundToInt(),
                         y = 0
                     )
                 }
@@ -335,7 +365,7 @@ private fun EditableTaskTitle(
 }
 
 @Composable
-private fun ActionButtons(
+private fun SwipeActionButtons(
     item: ChecklistItem,
     selectedDate: LocalDate,
     currentDate: LocalDate,
@@ -343,36 +373,24 @@ private fun ActionButtons(
 ) {
     Row(modifier = modifier) {
         val buttonModifier = Modifier
-            .weight(1f)
             .fillMaxHeight()
+            .width(75.dp)
         val isRecurring = item.endDate == null && item.frequency != ItemFrequency.NONE
-        val isWeekly = item.frequency == ItemFrequency.WEEKLY
 
-        if (isRecurring) {
-            RemoveRecurrenceButton(item, buttonModifier)
+        if (selectedDate == currentDate) {
+            if (!isRecurring) {
+                RepeatTaskButton(item, buttonModifier, ItemFrequency.DAILY)
+            } else {
+                RemoveRecurrenceButton(item, buttonModifier)
+            }
         }
-        if (!isRecurring || !isWeekly) {
-            RepeatTaskButton(item, buttonModifier, ItemFrequency.WEEKLY)
-        }
-        if (!isRecurring || isWeekly) {
-            RepeatTaskButton(item, buttonModifier, ItemFrequency.DAILY)
-        }
-        if (selectedDate >= currentDate) {
-            DeleteTaskButton(
-                item.id,
-                Modifier
-                    .fillMaxHeight()
-                    .weight(0.8f)
-            )
-        }
+        DeleteTaskButton(item.id, buttonModifier)
     }
 }
 
 @Composable
 private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency: ItemFrequency) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    val repeatString =
-        if (frequency == ItemFrequency.WEEKLY) stringResource(R.string.repeat_weekly) else "Repeat Daily"
     ActionButton(
         onClick = { checklistViewModel.setItemRecurrence(item.id, frequency) },
         icon = {
@@ -381,7 +399,7 @@ private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency:
                 stringResource(id = R.string.repeat_item)
             )
         },
-        text = repeatString,
+        text = "Repeat",
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
     )
 }
@@ -389,10 +407,6 @@ private fun RepeatTaskButton(item: ChecklistItem, modifier: Modifier, frequency:
 @Composable
 private fun RemoveRecurrenceButton(item: ChecklistItem, modifier: Modifier) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    val removeRecurrenceString =
-        if (item.frequency == ItemFrequency.WEEKLY) stringResource(R.string.remove_weekly) else stringResource(
-            R.string.remove_daily
-        )
 
     ActionButton(
         onClick = { checklistViewModel.removeItemRecurrence(item.id) },
@@ -403,7 +417,7 @@ private fun RemoveRecurrenceButton(item: ChecklistItem, modifier: Modifier) {
                 tint = MaterialTheme.colorScheme.onSurface
             )
         },
-        text = removeRecurrenceString,
+        text = "Stop",
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
     )
 }
@@ -422,7 +436,7 @@ private fun DeleteTaskButton(itemId: String, modifier: Modifier) {
         },
         text = stringResource(R.string.delete),
         modifier = modifier.background(MaterialTheme.colorScheme.error),
-        textColor = MaterialTheme.colorScheme.background
+        textColor = Color.White
     )
 }
 
@@ -435,18 +449,26 @@ private fun ActionButton(
     textColor: Color? = null
 ) {
     Box(
-        modifier = modifier.clickable(onClick = onClick)
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .heightIn(max = 75.dp)
+            .width(75.dp)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.align(Alignment.Center)
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(horizontal = 4.dp)
         ) {
             IconButton(onClick = onClick) { icon() }
             Text(
                 text = text,
                 style = typography(textVariant = TextVariant.BodySmall),
                 color = textColor ?: MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier.padding(bottom = 4.dp)
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(bottom = 4.dp)
+                    .fillMaxWidth()
             )
         }
     }

@@ -50,11 +50,10 @@ class ChecklistViewModel : ViewModel() {
     private fun deriveCompletableChecklistItems(): StateFlow<Map<String, CompletableChecklistItem>> {
         return combine(
             _checklistItems,
-            _weeklyChecklistItems,
             _dailyChecklistItems,
             _checklist,
             _selectedDate
-        ) { items, weeklyItems, dailyItems, checklist, date ->
+        ) { items, dailyItems, checklist, date ->
 
             // Create a map of the ItemCompletions for the current checklist
             val itemCompletionMap = checklist?.items?.associateBy { it.itemId } ?: emptyMap()
@@ -66,21 +65,13 @@ class ChecklistViewModel : ViewModel() {
                     (it.endDate == null ||
                         it.endDate >= Temporal.Date(date.format(LocalDate.Formats.ISO)))
 
-            }
+            }.sortedByDescending { it.createdAt }
 
-            // Get weekly checklist items that were created on or before the selected date,
-            // have no endDate or an endDate that occurs on or after the selected date, and are
-            // set to occur on the dayOfWeek of the selected date.
-            val filteredWeeklyItems = weeklyItems.values.filter {
-                it.date <= Temporal.Date(date.format(LocalDate.Formats.ISO)) &&
-                    (it.endDate == null ||
-                        it.endDate >= Temporal.Date(date.format(LocalDate.Formats.ISO))) &&
-                    it.weekday == DayOfWeek.valueOf(date.dayOfWeek.name)
-            }
+            val sortedNonRecurringItems = items.values.sortedByDescending { it.createdAt }
 
             // Create a map of CompletableChecklistItems with all ChecklistItems and their associated ItemCompletion
             // If an ItemCompletion isn't present for a ChecklistItem, build one for it.
-            (filteredDailyItems + filteredWeeklyItems + items.values).map { checklistItem ->
+            (filteredDailyItems + sortedNonRecurringItems).map { checklistItem ->
                 val itemCompletion = itemCompletionMap[checklistItem.id] ?: ItemCompletion.builder()
                     .itemId(checklistItem.id)
                     .completed(false)
