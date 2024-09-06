@@ -29,7 +29,9 @@ import {
   ChecklistChildItem
 } from '@/api/checklists/types';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import { calendarStore } from '@/stores/calendar-store';
+import { checklistCelebrationModalStore } from '@/stores/checklist-celebration-modal-store';
 
 /**
  * Input properties for the ChecklistRecurringItem component.
@@ -81,7 +83,7 @@ export function ChecklistRecurringItem({
               deleted: false
             }
           ],
-          started: false,
+          started: event.target.checked === true,
           completed: false
         });
       }
@@ -103,11 +105,42 @@ export function ChecklistRecurringItem({
               completed: event.target.checked,
               deleted: false
             }
-          ]
-        await updateChecklist({
-          ...checklistData,
-          items: updatedListItems
-        })
+          ];
+
+        const updatedChecklist = { ...checklistData, items: updatedListItems };
+
+        // get count of how many checklist items are completed
+        let checklistItemsCompleted = checklistData.items.filter(item => item.completed).length;
+        event.target.checked ? checklistItemsCompleted++ : checklistItemsCompleted--;
+
+        // if zero checklist items are completed, checklist.started is set to false
+        if (checklistItemsCompleted === 0) {
+          updatedChecklist.started = false;
+        }
+
+        // if one checklist item is completed, checklist.started is set to true
+        if (checklistItemsCompleted === 1) {
+          updatedChecklist.started = true;
+        }
+
+        // if one or two checklists are complete, show snackbar
+        if (event.target.checked && (checklistItemsCompleted === 1 || checklistItemsCompleted === 2)) {
+          snackbarStore.set.create(
+            'success',
+            i18n.t({
+              id: 'checklist-item.task-completed',
+              message: 'Awesome effort! Task completed!'
+            })
+          );
+        }
+
+        // if three checklist items are complete, and the checklist is not completed, 
+        // checklist.completed is set to true
+        if (checklistItemsCompleted === 3 && updatedChecklist.completed === false) {
+          updatedChecklist.completed = true;
+          checklistCelebrationModalStore.set.isOpen(true);
+        }
+        await updateChecklist(updatedChecklist);
       }
     }
   };

@@ -7,11 +7,8 @@ import utc from 'dayjs/plugin/utc';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
 import AddIcon from '@mui/icons-material/Add';
-import {
-  useGetChecklist
-} from '@/api/checklists/use-checklist';
+import { useGetChecklist } from '@/api/checklists/use-checklist';
 import {
   useListAllChecklistItemsForSelectedDate,
   useListAllDailyRecurringChecklistItems
@@ -21,6 +18,7 @@ import { ChecklistNewItem } from './checklist-new-item';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
+import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -139,6 +137,7 @@ export function ChecklistList() {
           </Button>
         </Box>
       )}
+      <ChecklistCelebrationModal />
     </>
   );
 }

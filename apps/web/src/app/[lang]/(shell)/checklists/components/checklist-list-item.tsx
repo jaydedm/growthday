@@ -30,7 +30,9 @@ import {
   ChecklistItem,
   ChecklistChildItem
 } from '@/api/checklists/types';
+import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { checklistCelebrationModalStore } from '@/stores/checklist-celebration-modal-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -94,7 +96,6 @@ export function ChecklistListItem({
       }
 
       // if one or two checklists are complete, show snackbar
-      
       if (event.target.checked && (checklistItemsCompleted === 1 || checklistItemsCompleted === 2)) {
         snackbarStore.set.create(
           'success',
@@ -109,7 +110,7 @@ export function ChecklistListItem({
       // checklist.completed is set to true
       if (checklistItemsCompleted === 3 && updatedList.completed === false) {
         updatedList.completed = true;
-        // TODO: Open Celebration Modal
+        checklistCelebrationModalStore.set.isOpen(true);
       }
       await updateChecklist(updatedList);
     }
