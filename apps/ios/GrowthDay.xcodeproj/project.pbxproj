@@ -76,6 +76,7 @@
 		522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */; };
 		522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1C2BB6309300AA87B4 /* WebView.swift */; };
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
+		5231291C2C8B3FC600C95D57 /* BillingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5231291B2C8B3FC600C95D57 /* BillingScreen.swift */; };
 		523431582C359650007672AE /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523431572C359650007672AE /* Formatters.swift */; };
 		524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524218132C21E2D000B50942 /* MediaPlayerExtension.swift */; };
 		52450B522C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52450B512C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift */; };
@@ -575,6 +576,7 @@
 		522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
 		522B6C1C2BB6309300AA87B4 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
+		5231291B2C8B3FC600C95D57 /* BillingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingScreen.swift; sourceTree = "<group>"; };
 		523431572C359650007672AE /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		524218132C21E2D000B50942 /* MediaPlayerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerExtension.swift; sourceTree = "<group>"; };
 		52450B512C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinSnackbarModel.swift; sourceTree = "<group>"; };
@@ -1411,6 +1413,7 @@
 				7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */,
 				520723A12C8F752E00073C84 /* PrivacyScreen.swift */,
 				520723A32C8F805300073C84 /* ChangeUserProfileNameScreen.swift */,
+				5231291B2C8B3FC600C95D57 /* BillingScreen.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -2290,6 +2293,7 @@
 				7CA846AA2C35831B0071FA9E /* NoteDetailView.swift in Sources */,
 				5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */,
 				52CFE2012B7D4CFC00E9E81A /* ButtonModifier.swift in Sources */,
+				5231291C2C8B3FC600C95D57 /* BillingScreen.swift in Sources */,
 				7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */,
 				7C2FA0562C80525E009DE413 /* UserProfileImageUpdate.swift in Sources */,
 				5284437C2C5C03A400484671 /* DashboardToolbar.swift in Sources */,

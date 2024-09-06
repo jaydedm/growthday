@@ -49,13 +49,31 @@ class RevenueCatService {
         
         return nil
     }
+    
+    static var customerInfo: CustomerInfo? {
+        Purchases.shared.cachedCustomerInfo
+    }
+    
+    static func customerInfo() async -> CustomerInfo? {
+        do {
+            return try await Purchases.shared.customerInfo()
+        } catch let error {
+            print("Error fetching customer info: \(error.localizedDescription)")
+        }
+        
+        return nil
+    }
+    
+    static func product(by id: String) async -> StoreProduct? {
+        await Purchases.shared.products([id]).first
+    }
 }
 
 enum OfferPlacement: String {
     case onboarding = "onboarding"
 }
 
-enum Entitlement: String {
+enum Entitlement: String, CaseIterable {
     case starter = "subscription.starter"
     case pro = "subscription.pro"
     case mastery = "subscription.mastery"

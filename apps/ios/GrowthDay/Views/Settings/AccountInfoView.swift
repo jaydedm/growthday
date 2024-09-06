@@ -3,10 +3,7 @@ import iPhoneNumberField
 
 struct AccountInfoView: View {
     @Environment(AuthSessionModel.self) private var authSession
-    @State private var localEmail = ""
-    @State private var localZipcode = ""
-    @State private var localPhoneNumber = ""
-    @State private var localTimezone = ""
+    @Environment(SubscriptionPlan.self) private var subscriptionPlan
     
     var body: some View {
         Section {
@@ -19,7 +16,7 @@ struct AccountInfoView: View {
                             .padding(.bottom, 20)
                         
                         NavigationLink(destination: item.handleNavigation) {
-                            accountInfoItem(label: item.label, content: localEmail)
+                            accountInfoItem(label: item.label, content: authSession.user?.email ?? "")
                         }
                     }
                 case .password:
@@ -28,56 +25,42 @@ struct AccountInfoView: View {
                     }
                 case .zipcode:
                     NavigationLink(destination: item.handleNavigation) {
-                        accountInfoItem(label: item.label, content: localZipcode.isEmpty ? "Add Zipcode" : localZipcode)
+                        accountInfoItem(label: item.label, content: authSession.user?.zipcode ?? "Add Zipcode")
                     }
                 case .phone:
                     NavigationLink(destination: item.handleNavigation) {
-                        phoneNumberItem(label: item.label, phoneNumber: localPhoneNumber)
+                        phoneNumberItem(label: item.label, phoneNumber: authSession.user?.phoneNumber ?? "")
+                    }
+                case .billing:
+                    NavigationLink(destination: item.handleNavigation) {
+                        accountInfoItem(label: item.label, content: subscriptionPlan.name)
                     }
                 case .timezone:
                     NavigationLink(destination: item.handleNavigation) {
-                        accountInfoItem(label: item.label, content: localTimezone.isEmpty ? "Add Timezone" : TimezoneList[localTimezone]?.name ?? localTimezone
-                        )
-                    }
-                default:
-                    NavigationLink(destination: item.handleNavigation) {
-                        accountInfoItem(label: item.label, content: "Not implemented yet")
+                        if let timezone = authSession.user?.timezone {
+                            accountInfoItem(label: item.label, content: TimezoneList[timezone]?.name ?? timezone)
+                        } else {
+                            accountInfoItem(label: item.label, content: "Add Timezone")
+                        }
                     }
                 }
             }
         }
-        .onAppear {
-            localEmail = authSession.user?.email ?? ""
-            localZipcode = authSession.user?.zipcode ?? ""
-            localPhoneNumber = authSession.user?.phoneNumber ?? ""
-            localTimezone = authSession.user?.timezone ?? ""
-        }
-        .onChange(of: authSession.user?.email) { newValue in
-            localEmail = newValue ?? ""
-        }
-        .onChange(of: authSession.user?.zipcode) { newValue in
-            localZipcode = newValue ?? ""
-        }
-        .onChange(of: authSession.user?.phoneNumber) { newValue in
-            localPhoneNumber = newValue ?? ""
-        }
-        .onChange(of: authSession.user?.timezone) { newValue in
-            localTimezone = newValue ?? ""
-        }
     }
     
     @ViewBuilder
-    private func accountInfoItem(label: String, content: String?) -> some View {
+    private func accountInfoItem(label: String, content: String) -> some View {
         HStack {
             VStack(alignment: .leading) {
                 Text(label)
                     .typography(.caption)
                     .foregroundStyle(.textSecondary)
                     .padding(.bottom, 1)
-                Text(content ?? "")
+                Text(content)
                     .typography(.body)
                     .foregroundStyle(.textPrimary)
             }
+            
             Spacer()
         }
         .padding(.bottom, 16)
@@ -150,8 +133,8 @@ enum AccountInfoItems: CaseIterable {
             ChangePhoneScreen()
         case .timezone:
             ChangeTimezoneScreen()
-        default:
-            ChangePasswordScreen()
+        case .billing:
+            BillingScreen()
         }
     }
 }

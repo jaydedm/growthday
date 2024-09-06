@@ -3,10 +3,10 @@ import Amplify
 
 struct YouStack: View {
     @Environment(AuthSessionModel.self) private var authSession
-    let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-    @State var selectedEnvironment: EnvOptions = .dev
-    let defaults = UserDefaults.standard
     @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @State var selectedEnvironment: EnvOptions = .dev
+    let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    let defaults = UserDefaults.standard
 
     var body: some View {
         NavigationStack {
@@ -57,7 +57,7 @@ struct YouStack: View {
 
                 Section(header: Text("Account").typography(.overline).padding(.horizontal, 12)) {
                     MenuItem(iconName: "billing_membership", title: "Billing & Membership") {
-                        PlaceHolderView(text: "Billing & Membership")
+                        BillingScreen()
                     }
                     MenuItem(iconName: "settings", title: "Settings") {
                         Settings()
@@ -90,7 +90,9 @@ struct YouStack: View {
 
                 }
 
-                Section(header: Text("Developers").typography(.overline).padding(.horizontal, 12)) {
+                Section(
+                    header: Text("Developers").typography(.overline).padding(.horizontal, 12)
+                ) {
                     Picker("Choose Environment, then restart", selection: $selectedEnvironment) {
                         ForEach(EnvOptions.allCases, id: \.self) {env in
                             Text(env.displayName)

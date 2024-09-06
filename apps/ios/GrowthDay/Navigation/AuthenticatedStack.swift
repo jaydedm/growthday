@@ -11,6 +11,7 @@ struct AuthenticatedStack: View {
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
     @State private var userProfileViewModel = UserProfileViewModel()
+    @State var subscriptionPlan = SubscriptionPlan()
     @State var publicProfileId: String = ""
     @Environment(AlertPopupModel.self) private var alertPopup
 
@@ -58,6 +59,8 @@ struct AuthenticatedStack: View {
         .environment(player)
         .environment(growthCoinSnackbar)
         .environment(userProfileViewModel)
+        .environment(subscriptionPlan)
+        .task { await subscriptionPlan.get() }
         .paywall()
         .onChange(of: player.errorMessage){
             if !player.errorMessage.isEmpty{
