@@ -1,7 +1,7 @@
 import {
   EntityType,
-  ModelStringInput,
-  ModelSortDirection
+  ModelSortDirection,
+  ModelStringInput
 } from '@/__generated__/API';
 import { QueryKey } from '@tanstack/react-query';
 
@@ -22,7 +22,8 @@ export function searchEntitiesVariables({
     query,
     pageSize: pageSize || 48,
     pageStart: pageStart || 0,
-    enableSuggestions: enableSuggestions || true
+    enableSuggestions:
+      enableSuggestions !== undefined ? enableSuggestions : true
   };
 }
 

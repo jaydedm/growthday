@@ -1,11 +1,10 @@
 'use client';
 
 import { useSearchEntities } from '@/api/entities/search';
-import { PageLayout } from '@/components/layouts/page-layout';
-import { Trans } from '@lingui/macro';
 import { Paper, Stack } from '@mui/material';
 import { useEffect } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
+import { RESULTS_PER_PAGE } from '../constants';
 import { DidYouMean } from './did-you-mean';
 import { NoResultsCard } from './no-results-card';
 import { SearchCard } from './search-card';
@@ -13,13 +12,14 @@ import { SkeletonCard } from './skeleton-card';
 
 interface SearchResultsProps {
   searchTerm: string;
+  suggest: boolean;
 }
 
-const SearchResults = ({ searchTerm }: SearchResultsProps) => {
+const SearchResults = ({ searchTerm, suggest }: SearchResultsProps) => {
   const variables = {
     query: searchTerm,
-    pageSize: 10,
-    enableSuggestions: true
+    pageSize: RESULTS_PER_PAGE,
+    enableSuggestions: suggest
   };
   const { data, fetchNextPage, hasNextPage, isLoading } =
     useSearchEntities(variables);
@@ -34,12 +34,12 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
   const noResults = !isLoading && data?.total === 0;
 
   return (
-    <PageLayout
-      PageTitleProps={{
-        title: <Trans id="search.title">Search Results</Trans>
-      }}
-    >
-      <DidYouMean query={searchTerm} data={data} isLoading={isLoading} />
+    <Stack direction={'column'}>
+      <DidYouMean
+        query={searchTerm}
+        suggest={data?.suggest}
+        isLoading={isLoading}
+      />
 
       <Paper sx={{ p: 3 }}>
         {noResults ? (
@@ -47,7 +47,7 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
         ) : (
           <Stack py={1} spacing={3} direction="column">
             {isLoading
-              ? Array.from({ length: 10 }).map((_, index) => (
+              ? Array.from({ length: RESULTS_PER_PAGE }).map((_, index) => (
                   <SkeletonCard key={index} />
                 ))
               : data?.entities?.map((entity) => (
@@ -57,7 +57,7 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
           </Stack>
         )}
       </Paper>
-    </PageLayout>
+    </Stack>
   );
 };
 

@@ -100,3 +100,5 @@ export type SearchEntityItem = NonNullable<
     >[number]
   >['_source']
 >;
+
+export type SearchEntitiesResponseType = Schema['searchEntities']['returnType'];
