@@ -35,9 +35,40 @@ WITH strapi_tables AS (
     entity_title,
     'events' AS item_type
   FROM production.public.strapi_events),
+-------
+-- New search click events used as `click` for training (events from August 2024)
+-------
+
+clicks AS (
+    SELECT
+    a.user_id,
+    CASE
+      WHEN context_page_path LIKE '%/event/%' THEN
+        SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
+      WHEN context_collection = 'course' THEN
+        SUBSTRING(context_page_path, CHARINDEX('/course/', context_page_path) + LEN('/course/'))
+      WHEN context_collection = 'course-lesson' THEN
+        REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
+      END AS item_id,
+    CASE context_collection
+      WHEN 'event' THEN 'REPLAY'
+      WHEN 'course-lesson' THEN 'COURSE_LESSON'
+      WHEN 'course' THEN 'COURSE'
+      END AS entity_type,
+    a.channel,
+    a.context_traits_plan_level AS plan_level,
+    a.parent_id AS event_source,
+    EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    'click' AS event_type
+  FROM "production"."influencer_pro_webhook"."click" a
+  WHERE parent_id IN ('Search Results')
+    AND user_id IS NOT NULL
+    AND context_collection IN ('event', 'course-lesson', 'course')
+    AND context_page_path IS NOT NULL
+),
 
 -------
--- WEB search click events used as `click` for training
+-- WEB search click events used as `click` for training (events until July 2024)
 -------
 
      web_clicks AS (
@@ -67,7 +98,7 @@ WITH strapi_tables AS (
     AND context_collection IN ('event', 'course-lesson', 'course')),
 
 -------
--- MOBILE search click events used as `click` for training
+-- MOBILE search click events used as `click` for training (events until July 2024)
 -------
 
      mobile_clicks AS (
@@ -88,7 +119,33 @@ WITH strapi_tables AS (
     AND CONCAT(b.id, b.item_type) IS NOT NULL),
 
 -------
--- WEB course content start as `watch` for training
+-- New course content start as `watch` for training (events from August 2024)
+-------
+
+course_content_start AS (
+  SELECT
+    a.user_id,
+    CASE
+      WHEN context_page_path LIKE '%/event/%' THEN
+        SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
+      WHEN context_page_path LIKE '%/course/%' THEN
+        REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
+      END AS item_id,
+    b.entity_type,
+    a.channel,
+    a.context_traits_plan_level AS plan_level,
+    a.event_text AS event_source,
+    EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    'watch' AS event_type
+  FROM "production"."influencer_pro_webhook"."course_content_start" a
+       LEFT JOIN strapi_tables b ON item_id = b.item_id
+  WHERE user_id IS NOT NULL
+    AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')
+    AND context_page_path IS NOT NULL
+    ),
+
+-------
+-- WEB course content start as `watch` for training (events until July 2024)
 -------
 
      web_course_content_start AS (
@@ -112,7 +169,7 @@ WITH strapi_tables AS (
     AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')),
 
 -------
--- MOBILE course content start as `watch` for training
+-- MOBILE course content start as `watch` for training (events until July 2024)
 -------
 
      mobile_course_content_start AS (
@@ -142,10 +199,16 @@ WITH strapi_tables AS (
      interaction_events AS
        (
   SELECT *
+  FROM clicks
+  UNION ALL
+  SELECT *
   FROM web_clicks
   UNION ALL
   SELECT *
   FROM mobile_clicks
+  UNION ALL
+  SELECT *
+  FROM course_content_start
   UNION ALL
   SELECT *
   FROM web_course_content_start
