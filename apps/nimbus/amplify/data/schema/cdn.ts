@@ -4,7 +4,6 @@ export const cdnSchema = {
   CdnAssetUploadResponse: a.customType({
     id: a.string().required(),
     cdnUrl: a.string().required(),
-    checksum: a.string(),
     uploadUrl: a.string(),
     uploadUrlExpiration: a.integer(),
     uploadUrlRequestMethod: a.enum(['PUT'])
@@ -21,22 +20,6 @@ export const cdnSchema = {
       a.handler.custom({
         dataSource: 'CdnHttpDataSource',
         entry: '../resolvers/create-cdn-image.js'
-      })
-    ),
-  updateCdnImage: a
-    .mutation()
-    .arguments({
-      id: a.string().required(),
-      filename: a.string().required(),
-      entityId: a.string().required(),
-      checksum: a.string().required()
-    })
-    .returns(a.ref('CdnAssetUploadResponse'))
-    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
-    .handler(
-      a.handler.custom({
-        dataSource: 'CdnHttpDataSource',
-        entry: '../resolvers/update-cdn-image.js'
       })
     )
 };
