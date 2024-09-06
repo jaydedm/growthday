@@ -96,8 +96,8 @@ Resources:
               - 's3:GetObject'
               - 's3:ListBucket'
             Resource:
-              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}'
-              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
+              - !Sub 'arn:aws:s3:::personalize-datasets-${AWS::AccountId}-${AWS::Region}'
+              - !Sub 'arn:aws:s3:::personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
           # Access for Redshift in data account to export the query results
           - Effect: Allow
             Principal:
@@ -105,7 +105,7 @@ Resources:
             Action:
               - 's3:PutObject'
             Resource:
-              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
+              - !Sub 'arn:aws:s3:::personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
 
 Outputs:
   EventBusArn:
