@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -116,6 +117,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
         maxHeight
     )
     val authNavController = LocalAuthNavController.current
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     LaunchedEffect(playerState) {
         if (playerState == PlayerState.ERROR) {
@@ -148,6 +150,9 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     }
 
     LaunchedEffect(currentMode) {
+        if (currentMode == PlayerMode.PortraitMini || currentMode == PlayerMode.LandscapeMini){
+            keyboardController?.hide()
+        }
         when (currentMode) {
 
             PlayerMode.PortraitFull -> {
