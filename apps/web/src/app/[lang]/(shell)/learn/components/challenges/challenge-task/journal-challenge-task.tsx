@@ -1,15 +1,7 @@
 import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
-import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/challenge-task';
-import { ChallengeProgress } from '@/api/challenges/types';
-import { useCompleteChallengeTask } from '@/api/challenges/complete';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { useLingui } from '@lingui/react';
-import { useEffect } from 'react';
-import { snackbarStore } from '@/stores/snackbar-store';
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalEntry } from '@/app/[lang]/(shell)/journal/components/journal-entry';
 import Box from '@mui/material/Box';
-import { CustomChallengeTaskProps } from './custom-challenge-task';
 
 type ListJournalTaskEntriesProps = {
   parentId: string;
@@ -17,7 +9,8 @@ type ListJournalTaskEntriesProps = {
 
 function ListJournalTaskEntries({ parentId }: ListJournalTaskEntriesProps) {
   const { data: list } = useListJournalsByParentId({
-    parentId
+    parentId,
+    size: 1000
   });
 
   if (list?.length) {
