@@ -9,6 +9,9 @@ Parameters:
   BillingTag:
     Type: String
     Default: GrowthDay 3.0
+  DataAccountId:
+    Type: String
+    Default: '339712879782'
   RepoUrl:
     Type: String
     Default: https://github.com/GrowthDay/client
@@ -70,6 +73,39 @@ Resources:
         billing: !Ref BillingTag
         stack: !Ref AWS::StackName
         repo: !Ref RepoUrl
+
+  # Personalize datasets S3 bucket for `cirrus`
+  # The S3 bucket is a shared resource, separate from the `cirrus` stack, because it is a prerequisite.
+  PersonalizeDatasetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}'
+
+  PersonalizeDatasetsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PersonalizeDatasetsBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          # Access for AWS Personalize to read dataset files
+          - Effect: Allow
+            Principal:
+              Service: personalize.amazonaws.com
+            Action:
+              - 's3:GetObject'
+              - 's3:ListBucket'
+            Resource:
+              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}'
+              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
+          # Access for Redshift in data account to export the query results
+          - Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${DataAccountId}:role/AmazonRedshift-CommandsAccessRole'
+            Action:
+              - 's3:PutObject'
+            Resource:
+              - !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}/*'
 
 Outputs:
   EventBusArn:
