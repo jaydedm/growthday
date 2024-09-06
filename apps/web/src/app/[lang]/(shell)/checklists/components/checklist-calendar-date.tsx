@@ -89,7 +89,7 @@ export function ChecklistCalendarDate({
           },
           background: theme => isCurrentDay ? theme.palette.background.paper : undefined,
           boxShadow: theme => isCurrentDay ? theme.shadows[3] : undefined,
-          borderRadius: isCurrentDay ? '4px' : undefined,
+          borderRadius: isCurrentDay ? '12px' : undefined,
           '&:hover': {
             cursor: isDisabled ? 'default' : 'pointer'
           }
