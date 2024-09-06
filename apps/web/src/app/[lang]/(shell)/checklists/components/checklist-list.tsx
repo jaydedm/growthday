@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -19,6 +21,8 @@ import { ChecklistNewItem } from './checklist-new-item';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export function ChecklistList() {
   const minNumberOfNewItems = 3;

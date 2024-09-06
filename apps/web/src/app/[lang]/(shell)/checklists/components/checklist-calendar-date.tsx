@@ -1,12 +1,16 @@
 'use client';
 
 import dayjs, { Dayjs } from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import { CircleContainer } from './circle-container';
 import { DayOfWeek } from './day-of-week';
 import { DayOfMonth } from './day-of-month';
 import { calendarStore } from '@/stores/calendar-store';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Props for the ChecklistCalendarDate component.

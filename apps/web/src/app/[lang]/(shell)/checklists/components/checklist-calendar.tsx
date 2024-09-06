@@ -1,6 +1,8 @@
 'use client';
 
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Tooltip from '@mui/material/Tooltip';
@@ -9,6 +11,8 @@ import NextIcon from '@mui/icons-material/NavigateNext';
 import { ChecklistCalendarDate } from './checklist-calendar-date';
 import { calendarStore } from '@/stores/calendar-store';
 import { PaperIconButton } from './paper-icon-button';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * A weekly checklist calendar component.

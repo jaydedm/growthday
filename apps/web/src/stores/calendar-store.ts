@@ -1,5 +1,9 @@
 import { createStore } from 'zustand-x';
 import dayjs, { Dayjs } from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 type CalendarStore = {
   selectedDate: Dayjs;
@@ -10,12 +14,12 @@ type CalendarStore = {
  * A local state store for calendar dates, used by checklist calendar.
  */
 export const calendarStore = createStore('calendar')<CalendarStore>({
-  selectedDate: dayjs.tz().startOf('day'),
-  startDate: dayjs.tz().startOf('week')
+  selectedDate: dayjs().startOf('day'),
+  startDate: dayjs().startOf('week')
 }).extendActions((set, get) => ({
   resetState: () => {
-    set.selectedDate(dayjs.tz().startOf('day'));
-    set.startDate(dayjs.tz().startOf('week'));
+    set.selectedDate(dayjs().startOf('day'));
+    set.startDate(dayjs().startOf('week'));
   },
   previousPage: () => {
     set.startDate(get.startDate().subtract(1, 'week'));

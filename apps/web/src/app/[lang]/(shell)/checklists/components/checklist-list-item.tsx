@@ -2,6 +2,8 @@
 
 import { ChangeEvent, MouseEvent, useState } from 'react';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -29,6 +31,8 @@ import {
   ChecklistChildItem
 } from '@/api/checklists/types';
 import { snackbarStore } from '@/stores/snackbar-store';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Input properties for the ChecklistListItemProps component.

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import { styled } from '@mui/system';
@@ -17,6 +19,8 @@ import Modal from '@mui/material/Modal';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Styled custom day picker component for the calendar.
