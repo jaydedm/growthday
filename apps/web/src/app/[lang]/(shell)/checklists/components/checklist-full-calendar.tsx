@@ -23,7 +23,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
  */
 const CustomPickersDay = styled((props: PickersDayProps<Dayjs>) => {
   const { day, outsideCurrentMonth, ...other } = props;
-  const isFutureDate = day.isAfter(dayjs(), 'day'); // Disable future dates
+  const isFutureDate = day.isAfter(dayjs.tz(), 'day'); // Disable future dates
 
   return (
     <PickersDay

@@ -22,7 +22,7 @@ export function ChecklistCalendar() {
     return <ChecklistCalendarDate key={`calendar-date-${i}`} date={date} />;
   });
 
-  const isCurrentWeek = startDate.isSame(dayjs(), 'week');
+  const isCurrentWeek = startDate.isSame(dayjs.tz(), 'week');
 
   return (
     <Box

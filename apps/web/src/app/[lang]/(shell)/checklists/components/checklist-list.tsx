@@ -64,10 +64,10 @@ export function ChecklistList() {
       const listItem = (checklistData?.items || []).find(
         (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
       );
-      const isSameOrBeforeCreatedDate = selectedDate.isSameOrBefore(dayjs(checklistItem.date), 'day');
+      const isSameOrBeforeCreatedDate = selectedDate.isSameOrBefore(dayjs.tz(checklistItem.date), 'day');
       const isSoftDeleted = listItem && listItem.deleted === true;
       const isAfterEndDate = !listItem && checklistItem.endDate ?
-        dayjs(checklistItem.date).isBefore(dayjs(checklistItem.endDate)) : false;
+        dayjs.tz(checklistItem.date).isBefore(dayjs.tz(checklistItem.endDate)) : false;
 
       return !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate ? (
         <ChecklistRecurringItem

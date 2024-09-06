@@ -134,7 +134,7 @@ export function ChecklistListItem({
           ...item,
           frequency: frequency,
           weekday: DayOfWeek.NONE,
-          endDate: frequency === ItemFrequency.NONE ? dayjs().format('YYYY-MM-DD') : undefined
+          endDate: frequency === ItemFrequency.NONE ? dayjs.tz().format('YYYY-MM-DD') : undefined
         });
         if (frequency === ItemFrequency.DAILY) {
           snackbarStore.set.create(
@@ -167,7 +167,7 @@ export function ChecklistListItem({
       });
       await updateChecklistItem({
         ...item,
-        endDate: dayjs().format('YYYY-MM-DD')
+        endDate: dayjs.tz().format('YYYY-MM-DD')
       });
     } else {
       await deleteChecklistItem(item.id)

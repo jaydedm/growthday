@@ -22,9 +22,9 @@ export function ChecklistCalendarDate({
   date
 }: ChecklistCalendarDateProps): JSX.Element {
   const selectedDate = calendarStore.use.selectedDate();
-  const isCurrentDay = date.isSame(dayjs(), 'day');
+  const isCurrentDay = date.isSame(dayjs.tz(), 'day');
   // Future days are disabled from selection
-  const isDisabled = date.isAfter(dayjs(), 'day');
+  const isDisabled = date.isAfter(dayjs.tz(), 'day');
 
   // Add a11y keyboard equivalent to the calendar date onClick event.
   const handleKeyDown = (
@@ -70,7 +70,7 @@ export function ChecklistCalendarDate({
   };
 
   return (
-    <Tooltip title={dayjs(date.toString()).format('dddd | LL')}>
+    <Tooltip title={dayjs.tz(date.toString()).format('dddd | LL')}>
       <Stack
         id="checklist-calendar-date"
         data-date={date.toISOString()}
@@ -96,7 +96,7 @@ export function ChecklistCalendarDate({
         }}
       >
         <DayOfWeek align="center" selected={isSelectedDate} disabled={isDisabled}>
-          {dayjs(date.toString()).format('dd')}
+          {dayjs.tz(date.toString()).format('dd')}
         </DayOfWeek>
         <CircleContainer selected={isSelectedDate}>
           <DayOfMonth align="center" component="span" selected={isSelectedDate} disabled={isDisabled}>
