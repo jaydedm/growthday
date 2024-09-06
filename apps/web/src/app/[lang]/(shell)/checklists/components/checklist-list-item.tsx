@@ -30,9 +30,12 @@ import {
   ChecklistItem,
   ChecklistChildItem
 } from '@/api/checklists/types';
-import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { checklistCelebrationModalStore } from '@/stores/checklist-celebration-modal-store';
+import {
+  CHECKLIST_ITEM_ACTIVE_MIN,
+  CHECKLIST_ITEM_CELEBRATION_MIN
+} from '../constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -91,27 +94,31 @@ export function ChecklistListItem({
       }
 
       // if one checklist item is completed, checklist.started is set to true
-      if (checklistItemsCompleted === 1) {
+      if (checklistItemsCompleted === CHECKLIST_ITEM_ACTIVE_MIN) {
         updatedList.started = true;
       }
 
-      // if one or two checklists are complete, show snackbar
-      if (event.target.checked && (checklistItemsCompleted === 1 || checklistItemsCompleted === 2)) {
-        snackbarStore.set.create(
-          'success',
-          i18n.t({
-            id: 'checklist-item.task-completed',
-            message: 'Awesome effort! Task completed!'
-          })
-        );
+      // if checked as completed
+      if (event.target.checked) {
+        // if three checklist items are complete, and the checklist is not completed, 
+        // checklist.completed is set to true
+        if (
+          checklistItemsCompleted === CHECKLIST_ITEM_CELEBRATION_MIN
+          && updatedList.completed === false
+        ) {
+          updatedList.completed = true;
+          checklistCelebrationModalStore.set.isOpen(true);
+        } else {
+          snackbarStore.set.create(
+            'success',
+            i18n.t({
+              id: 'checklist-item.task-completed',
+              message: 'Awesome effort! Task completed!'
+            })
+          );
+        }
       }
 
-      // if three checklist items are complete, and the checklist is not completed, 
-      // checklist.completed is set to true
-      if (checklistItemsCompleted === 3 && updatedList.completed === false) {
-        updatedList.completed = true;
-        checklistCelebrationModalStore.set.isOpen(true);
-      }
       await updateChecklist(updatedList);
     }
   };
