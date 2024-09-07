@@ -3,7 +3,6 @@ import { absoluteFill, centeredContent } from '@/utils/styles';
 import Box from '@mui/material/Box';
 import { CircularProgressProps } from '@mui/material/CircularProgress';
 import Typography from '@mui/material/Typography';
-import React from 'react';
 
 export function LifescoreGauge(props: CircularProgressProps) {
   return (

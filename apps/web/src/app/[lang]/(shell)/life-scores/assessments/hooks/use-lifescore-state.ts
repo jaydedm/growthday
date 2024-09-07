@@ -37,7 +37,6 @@ export function useLifescoreState(
 ) {
   const currentStep = lifescoresStore.useTracked.assessmentStep();
   const scores = lifescoresStore.useTracked.scores();
-  const onStableStepsComplete = useStableCallback(onStepsComplete);
 
   const {
     mutateAsync: createDailyLifescore,
@@ -97,17 +96,16 @@ export function useLifescoreState(
     (scoreName: DailyScoreName | MonthlyScoreName, scoreValue: number) => {
       lifescoresStore.set.updateScore(scoreName, scoreValue);
       const nextStep = currentStep + 1;
-
       if (currentStep < scoresNames.length) {
         // If next step is available, set next step
         lifescoresStore.set.assessmentStep(nextStep);
-      } else if (onStableStepsComplete) {
-        onStableStepsComplete(nextStep);
+      } else if (onStepsComplete) {
+        onStepsComplete(nextStep);
       } else {
         handleSubmit();
       }
     },
-    [onStableStepsComplete, currentStep, scoresNames.length, handleSubmit]
+    [onStepsComplete, currentStep, scoresNames.length, handleSubmit]
   );
 
   return {

@@ -5,17 +5,16 @@ import {
 } from './assessments/constants/labels';
 
 /**
-*  A function that calculates the average {metricName} for a set of Lifescores.
-*  @param lifescores - A set of Lifescores
-*  @param metricName - The metric/category to calculate the average for. For example, "clarity", "health", ...etc. (This includes the "all" metric which maps to "averageScorePercentage" in the Lifescore models)
-*  @param lifescoreType - The type of Lifescores in the set, can be "daily" or "monthly" ("montly" is for whole life)
-*/
+ *  A function that calculates the average {metricName} for a set of Lifescores.
+ *  @param lifescores - A set of Lifescores
+ *  @param metricName - The metric/category to calculate the average for. For example, "clarity", "health", ...etc. (This includes the "all" metric which maps to "averageScorePercentage" in the Lifescore models)
+ *  @param lifescoreType - The type of Lifescores in the set, can be "daily" or "monthly" ("montly" is for whole life)
+ */
 export function getLifescoresAverage(
   lifescores: Lifescores,
   metricName: string,
   lifescoreType: LifescoreType
 ): number {
-
   if (!lifescores.length) return 0;
 
   const metricKey =

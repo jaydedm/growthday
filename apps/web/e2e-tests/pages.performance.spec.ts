@@ -1,4 +1,4 @@
-import { test, expect, Page } from './fixtures-auth';
+import { expect, Page, test } from './fixtures-auth';
 import { analyzeAccessibility } from './utils/analyzeAccessibility';
 import * as Performance from './utils/evaluatePerformance';
 import { openUserMenu } from './utils/userMenu';
@@ -227,9 +227,10 @@ const pages: PageTestParams[] = [
     accessibilityViolations: 2
   },
   {
-    description: 'Life Score',
-    url: '/life-score',
-    accessibilityViolations: 3
+    description: 'Life Scores',
+    url: '/life-scores',
+    accessibilityViolations: 3,
+    loadTime: 1000
   },
   {
     description: 'Journal',

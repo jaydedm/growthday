@@ -1,24 +1,24 @@
 'use client';
 
-import { lifescoresStore } from '@/stores/lifescore-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  DailyScoreName,
-  MonthlyScoreName
-} from '../assessments/constants/score-names';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { lifescoreHistoryQueryKeyPrefix } from './read';
-import { useLingui } from '@lingui/react';
-import { snackbarStore } from '@/stores/snackbar-store';
-import {
-  ShouldNotAddCoinsCallback,
-  useCreateGrowthCoinTransactionMutation
-} from '@/api/growth-coin-transactions/create';
-import dayjs from 'dayjs';
 import {
   GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
+import {
+  ShouldNotAddCoinsCallback,
+  useCreateGrowthCoinTransactionMutation
+} from '@/api/growth-coin-transactions/create';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { lifescoresStore } from '@/stores/lifescore-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import {
+  DailyScoreName,
+  MonthlyScoreName
+} from '../assessments/constants/score-names';
+import { lifescoreHistoryQueryKeyPrefix } from './constants';
 
 const shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = ({
   mostRecentTransactionBySource

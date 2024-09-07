@@ -1,19 +1,17 @@
-'use client';
-
-import { LifescoreHistoryCard } from './lifescore-history-card';
-import Button from '@mui/material/Button';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import dayjs from 'dayjs';
+import { useMemo } from 'react';
 import {
   LifescoreType,
   lifescoreTypeLabels
 } from '../assessments/constants/labels';
-import dayjs from 'dayjs';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
+import { BeginAssessmentButton } from './begin-assessment-button';
+import { LifescoreHistoryCard } from './lifescore-history-card';
 
 export type LifescoreSummaryProps = {
   lifescoreType: LifescoreType;
@@ -22,23 +20,12 @@ export type LifescoreSummaryProps = {
 export function LifescoreHistorySummary({
   lifescoreType
 }: LifescoreSummaryProps) {
-  const trackBeginAssessmentVisit = () => {
-    if (window.analytics) {
-      window.analytics.track('Click', {
-        lifescoreType,
-        element_id: 'begin-assessment-button',
-        type: 'BUTTON'
-      });
-    }
-  };
-
-  const getCurrentDate = () => {
+  const getCurrentDate = useMemo(() => {
     if (lifescoreType === 'daily') {
-      return dayjs().format('MMMM D, YYYY');
+      return dayjs().format('LL'); // Localized long date format (e.g., "September 9, 2024")
     }
-
-    return dayjs().format('MMMM YYYY');
-  };
+    return dayjs().format('MMMM YYYY'); // Month and year format for monthly lifescore
+  }, [lifescoreType]);
 
   return (
     <Card>
@@ -51,7 +38,7 @@ export function LifescoreHistorySummary({
             justifyContent="space-between"
           >
             <Typography variant="h6" component="h3">
-              {lifescoreTypeLabels[lifescoreType]}
+              {lifescoreTypeLabels[lifescoreType] || 'Lifescore Summary'}{' '}
             </Typography>
 
             <Stack
@@ -60,20 +47,14 @@ export function LifescoreHistorySummary({
               spacing={2}
               width={{ xs: '100%', md: 'auto' }}
             >
-              <Typography variant="body2" color="text.disabled">
+              <Typography variant="body2" color="text.secondary">
                 <CalendarTodayIcon
                   sx={{ fontSize: '1rem', verticalAlign: 'sub' }}
                   color="inherit"
                 />{' '}
-                {getCurrentDate()}
+                {getCurrentDate}
               </Typography>
-              <Button
-                id="begin-assessment-button"
-                href={`/life-scores/assessments/${lifescoreType}`}
-                onClick={trackBeginAssessmentVisit}
-              >
-                <Trans id="life-scores.card.cta.button">Take Assessment</Trans>
-              </Button>
+              <BeginAssessmentButton lifescoreType={lifescoreType} />
             </Stack>
           </Stack>
 

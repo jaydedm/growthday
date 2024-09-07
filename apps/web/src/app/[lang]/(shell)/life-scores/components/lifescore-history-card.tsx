@@ -1,25 +1,23 @@
 'use client';
 
-import { useLifescoreHistory } from '../api/read';
-import { LifescoreGauge } from './lifescore-gauge';
-import Link from '@mui/material/Link';
 import { Plural } from '@lingui/macro';
-import { ChevronRight } from '@mui/icons-material';
-import { Trans } from '@lingui/macro';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import React, { useMemo } from 'react';
 import Skeleton from '@mui/material/Skeleton';
+import Stack, { StackProps } from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { useMemo } from 'react';
+import { useLifescoreHistory } from '../api/read';
 import {
   LifescoreType,
   lifescoreDayRanges,
   lifescorePastHistoryLabels
 } from '../assessments/constants/labels';
 import LifescoreHistoryGraph from '../assessments/history/graph';
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { getLifescoresAverage } from '../get-lifescores-average';
-import Stack, { StackProps } from '@mui/material/Stack';
+import { LifescoreGauge } from './lifescore-gauge';
+import { ViewHistoryLink } from './view-history-link';
 
 export type LifescoreHistoryCardProps = StackProps & {
   lifescoreType: LifescoreType;
@@ -33,31 +31,21 @@ export function LifescoreHistoryCard({
     lifescoreType,
     lifescoreDayRanges[lifescoreType]
   );
+
   const scoreAmount = lifescores?.length || 0;
 
-  const trackHistoryVisit = () => {
-    if (window.analytics) {
-      window.analytics.track('Click', {
-        lifescoreType,
-        element_id: 'lifescore-history-link',
-        type: 'LINK'
-      });
-    }
-  };
-
   const lifescoresAverage = useMemo(() => {
-    if (!lifescores) return 0;
-
+    if (!lifescores || lifescores.length === 0) return 0;
     return getLifescoresAverage(lifescores, 'all', lifescoreType);
   }, [lifescores, lifescoreType]);
 
   const mostRecentLifescorePercentChange = useMemo(() => {
-    if (!lifescores) return;
+    if (!lifescores || lifescores.length < 2) return null;
 
     const mostRecentLifescore = lifescores[lifescores.length - 1];
-    const previousLifescore = mostRecentLifescore?.previousLifescore;
+    const previousLifescore = mostRecentLifescore.previousLifescore;
 
-    if (!previousLifescore) return;
+    if (!previousLifescore) return null;
 
     const percentDifference = Math.round(
       ((mostRecentLifescore.averageScorePercentage -
@@ -74,10 +62,9 @@ export function LifescoreHistoryCard({
         pl={1}
       >
         {percentDifference}%
-        {percentDifference >= 0 && (
+        {percentDifference >= 0 ? (
           <ArrowDropUpIcon sx={{ ml: -0.5 }} color="inherit" />
-        )}
-        {percentDifference < 0 && (
+        ) : (
           <ArrowDropDownIcon sx={{ ml: -0.5 }} color="inherit" />
         )}
       </Typography>
@@ -128,19 +115,7 @@ export function LifescoreHistoryCard({
               />
             )}
           </Typography>
-          <Link
-            mt={1}
-            id="lifescore-history-link"
-            data-testid="lifescore-history-link"
-            href={`/life-scores/assessments/history?initialLifescoreType=${lifescoreType}`}
-            color="text.primary"
-            onClick={trackHistoryVisit}
-            fontWeight="normal"
-            sx={{ textWrap: 'nowrap' }}
-          >
-            <Trans id="life-scores.card.history.link">View History</Trans>
-            <ChevronRight />
-          </Link>
+          <ViewHistoryLink lifescoreType={lifescoreType} />
         </Stack>
       </Stack>
       <Box flex={1} width={{ xs: '100%', md: 'auto' }}>

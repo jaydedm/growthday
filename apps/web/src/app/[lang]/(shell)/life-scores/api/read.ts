@@ -1,20 +1,17 @@
 'use client';
 
 import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
-import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { LifescoreType, Lifescores } from '../assessments/constants/labels';
-import dayjs from 'dayjs';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-
-export const lifescoreHistoryQueryKeyPrefix = 'lifescore-history';
-
-export const getLifescoreHistoryQueryKey = (
-  lifescoreType: LifescoreType,
-  dayRangeFilter: number
-) => [lifescoreHistoryQueryKeyPrefix, { lifescoreType, dayRangeFilter }];
+import { useQuery } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import { LifescoreType, Lifescores } from '../assessments/constants/labels';
+import {
+  getLifescoreHistoryQueryKey,
+  lifescoreHistoryQueryKeyPrefix
+} from './constants';
 
 export const useLifescoreHistory = (
   lifescoreType: LifescoreType,
@@ -23,6 +20,8 @@ export const useLifescoreHistory = (
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
   const { i18n } = useLingui();
+
+  const owner = userId ? `${userId}::${userId}` : '';
 
   return useQuery({
     queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
@@ -33,7 +32,7 @@ export const useLifescoreHistory = (
         .toISOString();
 
       const args = {
-        owner: `${userId}::${userId}`,
+        owner,
         createdAt: { ge: fromDate }
       };
       const opts = {
@@ -78,7 +77,8 @@ export const useLifescoreHistory = (
       });
 
       return data;
-    }
+    },
+    enabled: !!owner
   });
 };
 

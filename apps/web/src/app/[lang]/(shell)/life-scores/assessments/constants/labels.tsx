@@ -1,9 +1,7 @@
-'use client';
-
-import { ReactNode } from 'react';
-import { Trans } from '@lingui/macro';
-import { DailyScoreName, MonthlyScoreName } from './score-names';
 import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
+import { Trans } from '@lingui/macro';
+import { ReactNode } from 'react';
+import { DailyScoreName, MonthlyScoreName } from './score-names';
 
 export type LifescoreType = 'daily' | 'monthly';
 export type Lifescore = (DailyLifescore | MonthlyLifescore) & {

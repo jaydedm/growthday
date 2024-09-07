@@ -1,12 +1,12 @@
 'use client';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { lifescoresStore } from '@/stores/lifescore-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { LifescoreType } from '../assessments/constants/labels';
-import { lifescoresStore } from '@/stores/lifescore-store';
-import { lifescoreHistoryQueryKeyPrefix } from './read';
-import { useLingui } from '@lingui/react';
-import { snackbarStore } from '@/stores/snackbar-store';
+import { lifescoreHistoryQueryKeyPrefix } from './constants';
 
 export const useDeleteLifescore = (lifescoreType: LifescoreType) => {
   const queryClient = useQueryClient();

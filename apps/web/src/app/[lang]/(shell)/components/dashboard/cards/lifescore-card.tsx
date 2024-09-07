@@ -11,7 +11,13 @@ import { DashboardCardProps } from './types';
 import { Trans } from '@lingui/macro';
 import { useLifescoreState } from '../../../life-scores/assessments/hooks/use-lifescore-state';
 import { Carousel } from '@/components/carousel';
-import { MutableRefObject, useEffect, useRef, useState } from 'react';
+import {
+  MutableRefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { AssessmentTopScoreSectionContainer } from '../../../life-scores/assessments/components/daily-assessment-top-section-container';
@@ -35,6 +41,11 @@ function LifescoreCreateCard({
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
 
+  const onStepsComplete = useCallback(
+    (nextStep: number) => lifescoresStore.set.assessmentStep(nextStep),
+    []
+  );
+
   const {
     scores,
     currentStep,
@@ -46,7 +57,7 @@ function LifescoreCreateCard({
     handleSubmit
   } = useLifescoreState(lifescoreType, {
     parentId,
-    onStepsComplete: (nextStep) => lifescoresStore.set.assessmentStep(nextStep)
+    onStepsComplete
   });
 
   const isLoading = isPending || isSuccess;

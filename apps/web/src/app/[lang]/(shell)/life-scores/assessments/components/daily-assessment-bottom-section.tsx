@@ -1,13 +1,12 @@
 'use client';
 
+import { lifescoresStore } from '@/stores/lifescore-store';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
-import React from 'react';
 import { dailyScoreIcons } from '../../icons';
-import { DailyScoreName } from '../constants/score-names';
-import { lifescoresStore } from '@/stores/lifescore-store';
-import { ScoreProgress } from './score-progress';
 import { LifescoreType } from '../constants/labels';
+import { DailyScoreName } from '../constants/score-names';
+import { ScoreProgress } from './score-progress';
 
 export function DailyAssessmentBottomSection({
   lifescoreType
