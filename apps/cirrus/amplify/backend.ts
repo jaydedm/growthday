@@ -21,6 +21,10 @@ import {
   configureDynamoStreamUserLifescoreSync,
   dynamoStreamUserLifescoreSync
 } from './functions/dynamodb/user-life-score-sync/resource';
+import {
+  configureEventTrackerEntityInteractions,
+  eventTrackerEntityInteractions
+} from './functions/event-tracker/entity-interaction/resource';
 
 /**
  * Creates the root stack for `cirrus` app
@@ -38,6 +42,7 @@ const backend = defineBackend({
   copyDatasetsFromBucket,
   dynamoStreamEntityPutItem,
   dynamoStreamUserLifescoreSync,
+  eventTrackerEntityInteractions,
   recommenderCreator
 });
 
@@ -52,8 +57,8 @@ addPersonalizePolicy(backend);
 // Configure dataset lambda
 configureCopyDatasetsFromBucket(backend);
 
-// Event bus and interactions SQS
-new EventStack(
+// Event bus rule and interactions SQS
+const eventStack = new EventStack(
   backend.createStack('event'),
   ssmParamResolver,
   'EventResources'
@@ -82,4 +87,9 @@ configureDynamoStreamUserLifescoreSync(
   backend,
   ssmParamResolver,
   personalizeApi.datasetItems.attrDatasetArn
+);
+configureEventTrackerEntityInteractions(
+  backend,
+  personalizeApi.eventTracker,
+  eventStack.interactionsQueue
 );

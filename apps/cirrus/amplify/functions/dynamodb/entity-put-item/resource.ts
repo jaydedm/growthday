@@ -2,7 +2,7 @@ import { defineFunction } from '@aws-amplify/backend';
 import { Backend } from '../../../backend';
 import { SsmParameterResolver } from '../../../utils/parameter-store';
 import { configureDynamoStreamDatasetSyncLambda } from '../common';
-import { DatasetType } from '../types';
+import { DatasetType } from '../../types';
 
 export const dynamoStreamEntityPutItem = defineFunction({
   name: 'dynamo-stream-entity-put-item',

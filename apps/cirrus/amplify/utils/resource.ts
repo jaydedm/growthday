@@ -28,6 +28,15 @@ export function getLowercaseResourceName(
 }
 
 /**
+ * Gets the IAM role name in the form:
+ * amplify-cirrus-{branch}-{RoleName}
+ */
+export function getRoleName(roleName: string) {
+  const context = getCdkContext();
+  return ['amplify', 'cirrus', context.name, roleName].join('-');
+}
+
+/**
  * Retrieves the resource name from the given ARN.
  *
  * @param {string} resourceArn - The ARN of the resource.

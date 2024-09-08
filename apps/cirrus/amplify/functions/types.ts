@@ -7,6 +7,14 @@ export enum DatasetType {
 }
 
 /**
+ * Channel with a string representation in lowercase, used primarily for events.
+ */
+export enum Channel {
+  MOBILE = 'mobile',
+  WEB = 'web'
+}
+
+/**
  * A subset of `EntityType` enum defined in `nimbus`.
  */
 export enum EntityType {
@@ -28,6 +36,17 @@ export type Entity = {
   publishAt?: string | null;
   [key: string]: any;
 };
+
+/**
+ * A set of event types supported by `Video on Demand` AWS Personalize use case.
+ *
+ * AWS Personalize does use `watch` events for all recommenders, but do not
+ * include `click` events for “Because you watched X” and “Most popular”.
+ */
+export enum EventType {
+  CLICK = 'click',
+  WATCH = 'watch'
+}
 
 /**
  * A generic object for AWS Personalize `Users` dataset.

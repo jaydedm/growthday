@@ -1,7 +1,7 @@
 import { getDynamoStreamArnForTable } from '../../utils/dynamo-resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { StartingPosition } from 'aws-cdk-lib/aws-lambda';
-import { DatasetType } from './types';
+import { DatasetType } from '../types';
 
 /**
  * Configures a lambda function that consumes events from Dynamo stream and syncs

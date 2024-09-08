@@ -8,7 +8,7 @@ import { PutItemsCommandInput } from '@aws-sdk/client-personalize-events/dist-ty
 import { toTimestamp } from '../../../utils/time';
 
 import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
-import { Entity, EntityType } from '../types';
+import { Entity, EntityType } from '../../types';
 
 import type {
   DynamoDBBatchResponse,

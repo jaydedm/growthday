@@ -5,7 +5,7 @@ import {
 } from '@aws-sdk/client-personalize-events';
 import { PutUsersCommandInput } from '@aws-sdk/client-personalize-events/dist-types/commands/PutUsersCommand';
 import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
-import { DailyLifescoreProps, User } from '../types';
+import { DailyLifescoreProps, User } from '../../types';
 
 import type {
   DynamoDBBatchResponse,

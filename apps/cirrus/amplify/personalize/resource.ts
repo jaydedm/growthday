@@ -94,9 +94,17 @@ export class PersonalizeStack extends constructs.Construct {
             { name: 'USER_ID', type: 'string' },
             { name: 'ITEM_ID', type: 'string' },
             { name: 'CHANNEL', type: 'string', categorical: true },
-            { name: 'ENTITY_TYPE', type: 'string', categorical: true },
-            { name: 'PLAN_LEVEL', type: 'string', categorical: true },
-            { name: 'EVENT_SOURCE', type: 'string', categorical: true },
+            {
+              name: 'ENTITY_TYPE',
+              type: ['string', 'null'],
+              categorical: true
+            },
+            { name: 'PLAN_LEVEL', type: ['string', 'null'], categorical: true },
+            {
+              name: 'EVENT_SOURCE',
+              type: ['string', 'null'],
+              categorical: true
+            },
             { name: 'EVENT_TYPE', type: 'string' },
             { name: 'TIMESTAMP', type: 'long' }
           ],
