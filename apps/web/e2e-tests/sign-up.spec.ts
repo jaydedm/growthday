@@ -14,10 +14,10 @@ function checkIfSignupRequestMade(
 }
 
 test.describe('User Signup Flow', () => {
-  test('user can sign up successfully', async ({ page, userData }) => {
+  test('user can sign up successfully', async ({ page, userAccount }) => {
     await page.goto('/sign-up');
-    await page.getByPlaceholder('Email Address').fill(userData.email);
-    await page.getByPlaceholder('Password').fill(userData.password);
+    await page.getByPlaceholder('Email Address').fill(userAccount.email);
+    await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();
     await page.waitForURL('/plan');
   });
@@ -55,13 +55,13 @@ test.describe('User Signup Flow', () => {
 
   test('sign-up with invalid password shows error', async ({
     page,
-    userData
+    userAccount
   }) => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
 
     await page.goto('/sign-up');
-    await page.getByPlaceholder('Email Address').fill(userData.email);
+    await page.getByPlaceholder('Email Address').fill(userAccount.email);
     await page.getByPlaceholder('Password').fill('invalid-password');
     await page.getByTestId('sign-up-button').click();
 
@@ -76,14 +76,13 @@ test.describe('User Signup Flow', () => {
 
   test('sign-up with an existing email shows error', async ({
     page,
-    userData
+    userAccount
   }) => {
-    await signUp(userData.email, userData.password);
-    userData.isSignedIn = true;
+    await signUp(userAccount.email, userAccount.password);
 
     await page.goto('/sign-up');
-    await page.getByPlaceholder('Email Address').fill(userData.email);
-    await page.getByPlaceholder('Password').fill(userData.password);
+    await page.getByPlaceholder('Email Address').fill(userAccount.email);
+    await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();
     const errorMessage = page.getByText(
       'An account with this email already exists.'

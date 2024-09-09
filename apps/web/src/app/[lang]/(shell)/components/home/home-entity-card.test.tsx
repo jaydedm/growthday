@@ -7,7 +7,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { getQueryClient } from '@/libs/react-query/client';
 import { authStore } from '@/stores/auth-store';
 import { Editor } from '@tiptap/core';
-import Chance from 'chance';
+import { v4 as uuidV4 } from 'uuid';
 import { GraphQLError } from 'graphql';
 import { User } from '@/types';
 import { Session } from 'next-auth';
@@ -122,10 +122,8 @@ const entity = {
   // other entity properties
 } as unknown as EntityItem;
 
-const chance = new Chance();
-
 const user = {
-  sub: chance.guid()
+  sub: uuidV4()
 } as User;
 
 type RenderUIProps = {

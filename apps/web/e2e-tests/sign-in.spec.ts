@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
-import { getCurrentUser } from './utils/auth';
-import { Page, Response } from '@playwright/test';
+import { UserAccount } from './utils/auth';
+import { Page } from '@playwright/test';
 import { openUserMenu } from './utils/userMenu';
 
 // Constants
@@ -31,27 +31,23 @@ async function getTrackedEvents(page: Page): Promise<string[]> {
 }
 
 test.describe('Sign In Page Tests', () => {
-  let striver: any;
+  let account: UserAccount;
 
-  test.beforeEach(async ({ page }) => {
-    const currentUser = await getCurrentUser();
-    striver = {
-      email: currentUser?.signInDetails?.loginId,
-      password: 'Te$t1234'
-    };
+  test.beforeEach(async ({ userAccount }) => {
+    account = userAccount;
   });
 
   // Functional Tests
   test('can sign in successfully', async ({ page }) => {
     test.setTimeout(60000);
-    await signIn(page, striver.email, striver.password);
+    await signIn(page, account.email, account.password);
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).toBeVisible();
     await openUserMenu(page);
     // await expect(page.getByTestId(NAV_SIGN_OUT_TEST_ID)).toBeVisible();
   });
 
   test('can see error message when email is missing', async ({ page }) => {
-    await signIn(page, '', striver.password);
+    await signIn(page, '', account.password);
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).not.toBeVisible();
     await expect(
       page.getByTestId(EMAIL_INPUT_TEST_ID).getByText('Required')
@@ -59,7 +55,7 @@ test.describe('Sign In Page Tests', () => {
   });
 
   test('can see error message when password is missing', async ({ page }) => {
-    await signIn(page, striver.email, '');
+    await signIn(page, account.email, '');
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).not.toBeVisible();
     await expect(
       page.getByTestId(PASSWORD_INPUT_TEST_ID).getByText('Required')
@@ -67,13 +63,13 @@ test.describe('Sign In Page Tests', () => {
   });
 
   test('can see error message when email is incorrect', async ({ page }) => {
-    await signIn(page, 'bademail', striver.password);
+    await signIn(page, 'bademail', account.password);
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).not.toBeVisible();
     await expect(page.getByText('Should be a valid email')).toBeVisible();
   });
 
   test('can see error message when password is incorrect', async ({ page }) => {
-    await signIn(page, striver.email, 'incorrect');
+    await signIn(page, account.email, 'incorrect');
     await page.waitForSelector(`[role="${ALERT_ROLE}"]`, { timeout: 5000 });
     await expect(page.getByRole(ALERT_ROLE).first()).toBeVisible();
     await expect(page.getByTestId(HOME_MESSAGE_TEST_ID)).not.toBeVisible();
@@ -92,8 +88,8 @@ test.describe('Sign In Page Tests', () => {
     page
   }) => {
     await page.goto(SIGN_IN_URL);
-    await page.getByPlaceholder(EMAIL_PLACEHOLDER).fill(striver.email);
-    await page.getByPlaceholder(PASSWORD_PLACEHOLDER).fill(striver.password);
+    await page.getByPlaceholder(EMAIL_PLACEHOLDER).fill(account.email);
+    await page.getByPlaceholder(PASSWORD_PLACEHOLDER).fill(account.password);
     await expect(page.getByTestId(SIGN_IN_BUTTON_TEST_ID)).toBeEnabled();
   });
 
@@ -105,7 +101,7 @@ test.describe('Sign In Page Tests', () => {
     );
     await expect(passwordInput).toBeVisible();
     await expect(toggleButton).toBeVisible();
-    await passwordInput.fill(striver.password);
+    await passwordInput.fill(account.password);
     await toggleButton.click(); // Show the password
     await expect(passwordInput).toHaveAttribute('type', 'text');
     await toggleButton.click(); // Hide the password
@@ -174,7 +170,7 @@ test.describe('Sign In Page Tests', () => {
   }) => {
     await page.goto(SIGN_IN_URL);
     // Assume there's a function to capture and verify tracked events
-    await signIn(page, striver.email, striver.password);
+    await signIn(page, account.email, account.password);
     const events = await getTrackedEvents(page);
     expect(events).toContain('sign_in_attempt');
   });

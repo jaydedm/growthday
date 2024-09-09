@@ -1,10 +1,10 @@
 import { test, expect } from './fixtures-unauth';
 
 test.describe('Profile Flow', () => {
-  test.beforeEach(async ({ page, userData }) => {
+  test.beforeEach(async ({ page, userAccount }) => {
     await page.goto('/sign-up');
-    await page.getByPlaceholder('Email Address').fill(userData.email);
-    await page.getByPlaceholder('Password').fill(userData.password);
+    await page.getByPlaceholder('Email Address').fill(userAccount.email);
+    await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();
     await page.waitForURL('/plan');
   });
@@ -41,11 +41,11 @@ test.describe('Profile Flow', () => {
 
   test.skip('should complete profile and redirect on valid input', async ({
     page,
-    userData
+    userAccount
   }) => {
     await page.goto('/profile');
     await page.getByPlaceholder('Full Name').fill('Test User');
-    await page.getByPlaceholder('Create Password').fill(userData.password);
+    await page.getByPlaceholder('Create Password').fill(userAccount.password);
     await page.getByPlaceholder('Phone Number').fill('+12345678900');
     await page.getByTestId('complete-profile-button').click();
     await expect(page).toHaveURL('/');

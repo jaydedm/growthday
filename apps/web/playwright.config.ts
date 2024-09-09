@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
+import path from 'path';
 import { sync as whichSync } from 'which';
 
 // Log the PATH for debugging purposes
@@ -42,6 +43,13 @@ if (!chromePath) {
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  globalSetup: path.join(__dirname, 'e2e-tests', 'setup', 'global-setup.ts'),
+  globalTeardown: path.join(
+    __dirname,
+    'e2e-tests',
+    'setup',
+    'global-teardown.ts'
+  ),
   expect: {
     timeout: 30000
   },
@@ -70,7 +78,7 @@ export default defineConfig({
     /* Set browser headers for i18n */
     extraHTTPHeaders: {
       'Accept-Language': 'en-US,en;q=0.9'
-    },
+    }
   },
 
   /* Configure projects for major browsers */
@@ -80,8 +88,8 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          executablePath: chromePath, // Use the dynamically found Chrome path
-        },
+          executablePath: chromePath // Use the dynamically found Chrome path
+        }
       },
       testMatch: '*/*.spec.ts',
       testIgnore: ['*/*.mobile.spec.ts', '*/*.performance.spec.ts'],
@@ -92,8 +100,8 @@ export default defineConfig({
       use: {
         ...devices['Pixel 5'],
         launchOptions: {
-          executablePath: chromePath, // Use the dynamically found Chrome path
-        },
+          executablePath: chromePath // Use the dynamically found Chrome path
+        }
       },
       testMatch: '**/*.mobile.spec.ts',
       fullyParallel: true
@@ -103,8 +111,8 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          executablePath: chromePath, // Use the dynamically found Chrome path
-        },
+          executablePath: chromePath // Use the dynamically found Chrome path
+        }
       },
       testMatch: '*/*.performance.spec.ts',
       fullyParallel: false
@@ -143,3 +151,4 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI
   }
 });
+

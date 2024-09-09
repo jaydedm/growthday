@@ -1,41 +1,41 @@
+import { config } from 'dotenv';
+config({ path: ['.env', '.env.local', '.env.test'] });
+
 import { test as baseTest } from '@playwright/test';
-import path from 'path';
-import { signUp, deleteUser } from './utils/auth';
+import { getGlobalAccountTracker } from './setup/global-account-tracker';
+import { signUp, deleteUser, UserAccount } from './utils/auth';
 
 export * from '@playwright/test';
 
-export const test = baseTest.extend<{}, { workerStorageState: string }>({
-  // Use the same storage state for all tests in this worker.
-  storageState: ({ workerStorageState }, use) => use(workerStorageState),
+/**
+ * Extended Playwright test object that includes a `userAccount` fixture.
+ *
+ * This `userAccount` fixture automatically creates a new user account for each worker,
+ * adds it to the global account tracker for cleanup, and deletes the account after the test.
+ */
+export const test = baseTest.extend<{ userAccount: UserAccount }>({
+  /**
+   * Fixture that provides a unique `UserAccount` for each test.
+   *
+   * - Creates a new user account using the `signUp` function.
+   * - Adds the account to the global account tracker for later cleanup.
+   * - Makes the account available to tests via the `userAccount` fixture.
+   * - Deletes the user account after the test completes.
+   *
+   * @param use - A callback to use the created `UserAccount` in tests.
+   */
+  userAccount: async ({}, use) => {
+    // Create a unique new account for each worker
+    const account = await signUp();
 
-  // Authenticate once per worker with a worker-scoped fixture.
-  workerStorageState: [
-    async ({ browser }, use) => {
-      // Use parallelIndex as a unique identifier for each worker.
-      const id = test.info().parallelIndex;
+    // Ensure the tracker is initialized with the correct output directory
+    const tracker = getGlobalAccountTracker(test.info().project.outputDir);
+    tracker.addAccount(account);
 
-      const fileName = path.resolve(
-        test.info().project.outputDir,
-        `.auth/${id}.json`
-      );
+    // Use the account for tests
+    await use(account);
 
-      // Important: make sure we authenticate in a clean environment by unsetting storage state.
-      const page = await browser.newPage({ storageState: undefined });
-
-      // Create a unique new account, so that multiple team members
-      // can run tests at the same time without interference.
-      const account = await signUp();
-
-      // save storage state
-      await page.context().storageState({ path: fileName });
-      await page.close();
-
-      // run tests
-      await use(fileName);
-
-      // delete the user
-      await deleteUser();
-    },
-    { scope: 'worker' }
-  ]
+    // We'll keep this local cleanup, but the global cleanup will serve as a backup
+    await deleteUser(account.email);
+  }
 });
