@@ -22,7 +22,11 @@ import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-export function ChecklistList() {
+type ChecklistListProps = {
+  onComplete?(): void;
+};
+
+export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) {
   const minNumberOfNewItems = 3;
   const selectedDate = calendarStore.use.selectedDate();
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(minNumberOfNewItems);
@@ -113,6 +117,15 @@ export function ChecklistList() {
     checklistItemsData
   ]);
 
+  useEffect(() => {
+    const isActive = checklistData?.items.some(item => item.completed);
+    if (isActive) {
+      onComplete();
+    }
+  }, [
+    checklistData,
+    onComplete
+  ]);
   return (
     <>
       {

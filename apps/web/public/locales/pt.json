@@ -152,7 +152,8 @@
   "dashboard": {
     "daily-streak-title": "<0/>Sua sequência diária de crescimento",
     "evening-streak-title": "<0/>Sua sequência de crescimento noturno",
-    "journalTitle": "Preencha o aviso de mentalidade de hoje"
+    "journalTitle": "Preencha o aviso de mentalidade de hoje",
+    "checklistlTitle": "Lista de verificação de hoje"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",

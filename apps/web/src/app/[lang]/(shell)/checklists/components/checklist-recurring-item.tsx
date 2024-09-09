@@ -184,7 +184,7 @@ export function ChecklistRecurringItem({
 
   /**
    * Handle change of input text.
-   * Expected behavior is that a new checklist item will be created, 
+   * Expected behavior is that a new checklist item will be created,
    * and the current recurring instance will be soft deleted.
    */
   const handleTitleChange =
