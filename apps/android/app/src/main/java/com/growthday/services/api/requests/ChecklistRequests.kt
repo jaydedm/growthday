@@ -96,10 +96,12 @@ object CheckListRequests {
 
     suspend fun update(checkList: Checklist): Checklist? {
         val owner = AuthSessionModel.getUser().userId
-        val input = ChecklistInput(
+        val input = UpdateChecklistInput(
+            completed = checkList.completed,
             date = checkList.date,
-            owner = owner,
             items = checkList.items,
+            owner = owner,
+            started = checkList.started
         )
         val req = (ModelMutation.update(checkList) as AppSyncGraphQLRequest).newBuilder()
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
@@ -127,10 +129,14 @@ object CheckListRequests {
         return GrowthDayAPI.mutate(req)
     }
 
+    // TODO: Remove - not using
     suspend fun delete(checkList: Checklist): Checklist? {
-        val input = ChecklistInput(
-            checkList.date,
-            "${checkList.owner}::${checkList.owner}"
+        val input = UpdateChecklistInput(
+            completed = checkList.completed,
+            date = checkList.date,
+            items = checkList.items,
+            owner = checkList.owner,
+            started = checkList.started
         )
         val req = (ModelMutation.delete(checkList) as AppSyncGraphQLRequest).newBuilder()
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
@@ -152,8 +158,10 @@ data class UpdateChecklistItemInput(
     val weekday: DayOfWeek?
 )
 
-data class ChecklistInput(
+data class UpdateChecklistInput(
+    val completed: Boolean? = false,
     val date: Date,
-    val owner: String,
     val items: List<ItemCompletion>? = null,
+    val owner: String,
+    val started: Boolean? = false
 )
