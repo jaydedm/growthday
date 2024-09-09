@@ -8,7 +8,8 @@ jest.mock('next/navigation', () => ({
     push: jest.fn()
   }),
   usePathname: jest.fn().mockReturnValue('/'),
-  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams())
+  useSearchParams: jest.fn().mockReturnValue(new URLSearchParams()),
+  useServerInsertedHTML() {}
 }));
 
 describe('App Header', () => {

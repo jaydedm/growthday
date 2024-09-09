@@ -5,7 +5,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { LifescoreType, Lifescores } from '../assessments/constants/labels';
 import {
@@ -23,9 +23,12 @@ export const useLifescoreHistory = (
 
   const owner = userId ? `${userId}::${userId}` : '';
 
-  return useQuery({
+  return useSuspenseQuery({
     queryKey: getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter),
     queryFn: async () => {
+      if (!owner) {
+        return [];
+      }
       const fromDate = dayjs()
         .startOf('day')
         .subtract(dayRangeFilter, 'day')
@@ -77,8 +80,7 @@ export const useLifescoreHistory = (
       });
 
       return data;
-    },
-    enabled: !!owner
+    }
   });
 };
 

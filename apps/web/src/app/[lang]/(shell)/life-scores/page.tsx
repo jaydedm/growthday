@@ -49,10 +49,8 @@ export default async function LifescoresPage(
   const { i18n } = useLingui();
 
   // Fetch the lifescores for daily and monthly
-  await Promise.all([
-    prefetchLifescoreHistory('daily', lifescoreDayRanges['daily']),
-    prefetchLifescoreHistory('monthly', lifescoreDayRanges['monthly'])
-  ]);
+  prefetchLifescoreHistory('daily', lifescoreDayRanges['daily']);
+  prefetchLifescoreHistory('monthly', lifescoreDayRanges['monthly']);
 
   return (
     <PageLayout

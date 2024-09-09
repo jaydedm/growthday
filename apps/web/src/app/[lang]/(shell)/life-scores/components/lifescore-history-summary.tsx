@@ -12,6 +12,8 @@ import {
 } from '../assessments/constants/labels';
 import { BeginAssessmentButton } from './begin-assessment-button';
 import { LifescoreHistoryCard } from './lifescore-history-card';
+import { Suspense } from 'react';
+import Skeleton from '@mui/material/Skeleton';
 
 export type LifescoreSummaryProps = {
   lifescoreType: LifescoreType;
@@ -59,7 +61,17 @@ export function LifescoreHistorySummary({
           </Stack>
 
           <Box borderRadius={1} sx={{ backgroundColor: 'background.default' }}>
-            <LifescoreHistoryCard lifescoreType={lifescoreType} />
+            <Suspense
+              fallback={
+                <Skeleton
+                  variant="rectangular"
+                  height="12rem"
+                  sx={{ borderRadius: 1 }}
+                />
+              }
+            >
+              <LifescoreHistoryCard lifescoreType={lifescoreType} />
+            </Suspense>
           </Box>
         </Stack>
       </CardContent>

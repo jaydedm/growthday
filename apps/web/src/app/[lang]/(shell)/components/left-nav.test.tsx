@@ -9,7 +9,8 @@ jest.mock('next/navigation', () => ({
   },
   usePathname() {
     return '/';
-  }
+  },
+  useServerInsertedHTML() {}
 }));
 
 describe('Left Navigation', () => {
