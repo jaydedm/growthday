@@ -28,7 +28,9 @@ struct AuthenticatedStack: View {
                         .tabItem {
                             Label("Home", systemImage: "house.fill")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
-                        }.tag(0)
+                                
+                        }
+                        .tag(0)
                     LearnStack()
                         .tabItem {
                             Label("Learn", systemImage: "play.circle")

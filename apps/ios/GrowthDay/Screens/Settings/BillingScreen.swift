@@ -7,6 +7,10 @@ struct BillingScreen: View {
     
     var body: some View {
         VStack {
+            Text("Plan Info")
+                .typography(.heading4)
+                .padding(.bottom, 20)
+            
             Text(subscriptionPlan.name)
             
             if let paymentAmount = subscriptionPlan.localizedPrice {
@@ -16,6 +20,8 @@ struct BillingScreen: View {
             if let nextPaymentDate = subscriptionPlan.nextPayment {
                 Text(nextPaymentDate)
             }
+            
+            Spacer()
         }
         .toolbar {
             Toolbars.basic("Membership and Billing", dismiss: dismiss)
