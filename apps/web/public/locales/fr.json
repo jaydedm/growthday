@@ -57,6 +57,9 @@
     "locked": "Déverrouille <0/>",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "retakeChallenge": "Relever le défi",
+    "sidebar": {
+      "join-to-unlock": "Participez au défi pour débloquer"
+    },
     "subtitle": "Les défis sont un excellent moyen de développer de saines habitudes. Participez à la communauté et gagnez des récompenses lorsque vous restez sur la bonne voie!",
     "tabAllChallenges": "Tous les défis",
     "tabCompleted": "Terminé",
@@ -83,6 +86,8 @@
     }
   },
   "checklist-item": {
+    "celebration-dialog-description": "Tu as fait de grands progrès aujourd'hui!",
+    "celebration-dialog-title": "Excellent travail!",
     "checklist-options": "Options de liste de contrôle",
     "completed": "Élément de la check-list terminé",
     "daily": "Tous les jours",
@@ -99,8 +104,7 @@
     },
     "recurring-saved": "Tâche récurrente enregistrée",
     "task-completed": "Effort impressionnant! Tâche terminée !",
-    "task-item": "Élément de tâche",
-    "task-saved": "Tâche enregistrée"
+    "task-item": "Élément de tâche"
   },
   "checklist-new-item": {
     "save": "Enregistrer"
@@ -127,6 +131,7 @@
     "backLink": "Retour",
     "breadcrumbs": "Chapelure",
     "brendonAI": "Brendon AI",
+    "continue": "Continuer",
     "emptyState": "État vide",
     "next": "Suivant",
     "previous": "Précédent",
@@ -150,10 +155,11 @@
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
   "dashboard": {
+    "checklistTitle": "Liste de contrôle du jour",
     "daily-streak-title": "<0/>Votre cycle de croissance quotidien",
     "evening-streak-title": "<0/>Votre série de croissance du soir",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
-    "checklistlTitle": "Liste de contrôle du jour"
+    "lifescoreTitle": "Marquez votre journée et capturez votre gratitude"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",

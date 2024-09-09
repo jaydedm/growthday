@@ -57,6 +57,9 @@
     "locked": "Unlocks in <0/>",
     "progressAriaLabel": "{completedTasksCount} out of {totalTasksCount} tasks completed",
     "retakeChallenge": "Retake Challenge",
+    "sidebar": {
+      "join-to-unlock": "Join Challenge to Unlock"
+    },
     "subtitle": "Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!",
     "tabAllChallenges": "All Challenges",
     "tabCompleted": "Completed",
@@ -83,6 +86,8 @@
     }
   },
   "checklist-item": {
+    "celebration-dialog-description": "You made great progress today!",
+    "celebration-dialog-title": "Great Job!",
     "checklist-options": "Checklist Options",
     "completed": "Checklist item completed",
     "daily": "Daily",
@@ -99,8 +104,7 @@
     },
     "recurring-saved": "Recurring task saved",
     "task-completed": "Awesome effort! Task completed!",
-    "task-item": "Task Item",
-    "task-saved": "Task saved"
+    "task-item": "Task Item"
   },
   "checklist-new-item": {
     "save": "Save"
@@ -127,6 +131,7 @@
     "backLink": "Back",
     "breadcrumbs": "Breadcrumbs",
     "brendonAI": "Brendon AI",
+    "continue": "Continue",
     "emptyState": "Empty State",
     "next": "Next",
     "previous": "Previous",
@@ -150,10 +155,11 @@
     "emptyStateTitle": "No courses found"
   },
   "dashboard": {
+    "checklistTitle": "Today's Checklist",
     "daily-streak-title": "<0/> Your daily growth streak",
     "evening-streak-title": "<0/> Your evening growth streak",
     "journalTitle": "Fill out today's mindset prompt",
-    "checklistlTitle": "Today's Checklist"
+    "lifescoreTitle": "Score your day & capture gratitude"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
