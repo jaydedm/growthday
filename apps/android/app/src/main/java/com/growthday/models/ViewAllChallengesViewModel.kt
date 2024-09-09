@@ -42,8 +42,8 @@ class ViewAllChallengesViewModel : ViewModel() {
 
             if (combinedChallenges.isNotEmpty()) {
                 _uiState.value = _uiState.value.copy(
-                    activeChallenges = combinedChallenges.filter { !it.isComplete },
-                    completedChallenges = combinedChallenges.filter { it.isComplete },
+                    activeChallenges = sortChallenges(combinedChallenges.filter { !it.isComplete }),
+                    completedChallenges = sortChallenges(combinedChallenges.filter { it.isComplete }),
                     status = FetchStatus.SUCCESS
                 )
             } else {
@@ -51,6 +51,10 @@ class ViewAllChallengesViewModel : ViewModel() {
             }
         }
     }
+
+    private fun sortChallenges(combinedChallenges: List<ChallengeUiModel>) =
+        combinedChallenges.sortedWith(compareByDescending<ChallengeUiModel> { it.isStarted }
+            .thenBy { it.challenge?.startTime })
 
     private suspend fun fetchChallengesDetails(): List<ChallengeDetails> =
         coroutineScope {

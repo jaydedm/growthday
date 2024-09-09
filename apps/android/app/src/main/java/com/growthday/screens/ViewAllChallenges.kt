@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.SubcomposeAsyncImage
 import com.growthday.R
-import com.growthday.extensions.getImageUrl
+import com.growthday.models.ChallengeStatsIndicator
 import com.growthday.models.ChallengeTab
 import com.growthday.models.ChallengeUiModel
 import com.growthday.models.ViewAllChallengesViewModel
@@ -51,7 +51,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Formatters.toFormatCompleteTime
+import com.growthday.utils.Formatters.toDayMonthYear
 
 @Composable
 fun ViewAllChallenges(viewModel: ViewAllChallengesViewModel = viewModel()) {
@@ -195,11 +195,11 @@ private fun CustomTab(
 @Composable
 private fun ActiveChallengesList(challenges: List<ChallengeUiModel>) {
     LazyColumn {
-        items(challenges) { mergedChallenge ->
-            if (mergedChallenge.isStarted) {
-                StartedChallengeItem(mergedChallenge)
+        items(challenges) { challengeUiModel ->
+            if (challengeUiModel.isStarted) {
+                StartedChallengeCard(challengeUiModel) { /* handle click event */ }
             } else {
-                NotStartedChallengeItem(mergedChallenge)
+                NotStartedChallengeCard(challengeUiModel) { /* handle click event */ }
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -245,41 +245,11 @@ private fun CompletedChallengesList(challenges: List<ChallengeUiModel>) {
     }
 }
 
-@Composable
-private fun NotStartedChallengeItem(challengeUiModel: ChallengeUiModel) {
-    NotStartedChallengeCard(
-        handleClick = { /* handle click event */ },
-        imageUrl = challengeUiModel.challenge?.getImageUrl().orEmpty(),
-        contentDescription = challengeUiModel.challenge?.description.orEmpty(),
-        days = challengeUiModel.days,
-        joinCount = challengeUiModel.joinCount
-    )
-}
-
-@Composable
-private fun StartedChallengeItem(challengeUiModel: ChallengeUiModel) {
-    val progress = if (challengeUiModel.totalTasks > 0) {
-        challengeUiModel.completedTasksCount / challengeUiModel.totalTasks.toFloat()
-    } else {
-        0f
-    }
-
-    StartedChallengeCard(
-        handleClick = { /* handle the click event */ },
-        imageUrl = challengeUiModel.imageUrl,
-        contentDescription = challengeUiModel.challenge?.description.orEmpty(),
-        progress = progress,
-        challengeUiModel = challengeUiModel
-    )
-}
 
 @Composable
 private fun NotStartedChallengeCard(
+    challengeUiModel: ChallengeUiModel,
     handleClick: () -> Unit,
-    imageUrl: String,
-    contentDescription: String,
-    days: Int?,
-    joinCount: Int?,
 ) {
     Box(
         contentAlignment = Alignment.BottomStart,
@@ -289,8 +259,8 @@ private fun NotStartedChallengeCard(
             }
     ) {
         SubcomposeAsyncImage(
-            model = imageUrl,
-            contentDescription = contentDescription,
+            model = challengeUiModel.imageUrl,
+            contentDescription = challengeUiModel.challenge?.description,
             modifier = Modifier
                 .height(180.dp)
                 .fillMaxWidth()
@@ -309,48 +279,17 @@ private fun NotStartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            days?.let {
-                if (it > 0) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 4.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AccessTime,
-                            tint = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = "$it day${if (it > 1) "s" else ""}",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            style = typography(textVariant = TextVariant.BodySmall)
-                        )
-                    }
-                }
-            }
-
-            joinCount?.let {
-                if (it > 0) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 4.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            tint = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = "$it joined",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            style = typography(textVariant = TextVariant.BodySmall)
-                        )
-                    }
-                }
+            challengeUiModel.challenge?.hasUnlockedMessage()?.let {
+                LockedComponent(
+                    message = it,
+                    days = challengeUiModel.days,
+                    joinCount = challengeUiModel.joinCount
+                )
+            } ?: run {
+                ChallengeStatsIndicator(
+                    days = challengeUiModel.days,
+                    joinCount = challengeUiModel.joinCount
+                )
             }
         }
     }
@@ -358,12 +297,15 @@ private fun NotStartedChallengeCard(
 
 @Composable
 private fun StartedChallengeCard(
-    handleClick: () -> Unit,
-    imageUrl: String,
-    contentDescription: String,
-    progress: Float,
     challengeUiModel: ChallengeUiModel,
+    handleClick: () -> Unit,
 ) {
+    val progress = if (challengeUiModel.totalTasks > 0) {
+        challengeUiModel.completedTasksCount / challengeUiModel.totalTasks.toFloat()
+    } else {
+        0f
+    }
+
     Box(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
@@ -372,8 +314,8 @@ private fun StartedChallengeCard(
             }
     ) {
         SubcomposeAsyncImage(
-            model = imageUrl,
-            contentDescription = contentDescription,
+            model = challengeUiModel.imageUrl,
+            contentDescription = challengeUiModel.challenge?.description,
             modifier = Modifier
                 .height(180.dp)
                 .fillMaxWidth()
@@ -392,55 +334,99 @@ private fun StartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
-                Row {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = "${challengeUiModel.completedTasksCount}/${challengeUiModel.totalTasks} tasks",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            style = typography(textVariant = TextVariant.BodySmall)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.width(12.dp))
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_coin),
-                            contentDescription = null,
-                            tint = Color.Unspecified,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0} coins",
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                            style = typography(textVariant = TextVariant.BodySmall),
-                            modifier = Modifier.padding(start = 2.dp)
-                        )
-                    }
-                }
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp)),
-                    color = Color(0xFFFF9800),
+            challengeUiModel.challenge?.hasUnlockedMessage()?.let {
+                LockedComponent(
+                    message = it,
+                    days = challengeUiModel.days,
+                    joinCount = challengeUiModel.joinCount
                 )
+            } ?: run {
+                Column {
+                    Row {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = "${challengeUiModel.completedTasksCount}/${challengeUiModel.totalTasks} tasks",
+                                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                style = typography(textVariant = TextVariant.BodySmall)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(12.dp))
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_coin),
+                                contentDescription = null,
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0} coins",
+                                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                style = typography(textVariant = TextVariant.BodySmall),
+                                modifier = Modifier.padding(start = 2.dp)
+                            )
+                        }
+                    }
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 6.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp)),
+                        color = Color(0xFFFF9800),
+                    )
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun LockedComponent(message: String, days: Int, joinCount: Int?) {
+    Column {
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            ChallengeStatsIndicator(
+                days = days,
+                joinCount = joinCount
+            )
+        }
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Lock,
+                tint = Color(0xFFFF9800),
+                contentDescription = null,
+                modifier = Modifier.size(12.dp)
+            )
+            Text(
+                text = message,
+                color = Color(0xFFFF9800),
+                modifier = Modifier.padding(start = 4.dp),
+                style = typography(textVariant = TextVariant.BodySmall)
+            )
         }
     }
 }
@@ -509,7 +495,7 @@ private fun CompletedChallengeCard(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "Completed ${challengeUiModel.inProgressChallenge?.completeTime.toFormatCompleteTime()}",
+                            text = "Completed ${challengeUiModel.inProgressChallenge?.completeTime.toDayMonthYear()}",
                             color = MaterialTheme.colorScheme.surfaceContainerLowest,
                             style = typography(textVariant = TextVariant.BodySmall)
                         )
