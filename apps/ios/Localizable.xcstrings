@@ -150,6 +150,36 @@
         }
       }
     },
+    "%lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld coins" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld coins"
+          }
+        }
+      }
+    },
+    "%lld/%lld tasks" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld tasks"
+          }
+        }
+      }
+    },
     "%lld%%" : {
       "localizations" : {
         "en-GB" : {
@@ -1102,7 +1132,13 @@
         }
       }
     },
-    "Challenge Details " : {
+    "Challenege Tasks" : {
+
+    },
+    "Challenges" : {
+
+    },
+    "Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!" : {
 
     },
     "Change Journal Type" : {
@@ -1201,6 +1237,9 @@
     "Clicks:" : {
 
     },
+    "Comments" : {
+
+    },
     "Community" : {
       "localizations" : {
         "en-GB" : {
@@ -1240,6 +1279,9 @@
           }
         }
       }
+    },
+    "Completed %@" : {
+
     },
     "Confirm New Password" : {
 
@@ -2079,6 +2121,9 @@
         }
       }
     },
+    "Finish a challenge to see your accomplishments here!" : {
+
+    },
     "Forgot Password?" : {
       "localizations" : {
         "en-GB" : {
@@ -2524,6 +2569,9 @@
     },
     "Italic" : {
       "comment" : "Button to toggle italic formatting."
+    },
+    "Join Challenge" : {
+
     },
     "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing" : {
       "localizations" : {
@@ -3222,6 +3270,12 @@
           }
         }
       }
+    },
+    "No challenges found" : {
+
+    },
+    "No Completed Challenges" : {
+
     },
     "No notes written yet" : {
       "localizations" : {
@@ -4471,6 +4525,9 @@
     "Submit" : {
 
     },
+    "Supercharge your growth with our challenges!" : {
+
+    },
     "support@growthday.com" : {
 
     },
@@ -4566,6 +4623,9 @@
     },
     "Underline" : {
       "comment" : "Button to toggle underline formatting."
+    },
+    "Unlocks in %@" : {
+
     },
     "Unordered List" : {
       "comment" : "Button to toggle unordered list formatting."

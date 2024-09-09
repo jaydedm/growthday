@@ -17,6 +17,7 @@ extension GraphQLRequest {
                         entityType
                         entityPosition
                         pinned
+                        createdAt
                     }
                 }
               }

@@ -38,4 +38,30 @@ struct Formatters {
         
         return String(format: "%02d:%02d", Int(minutes), Int(_seconds))
     }
+    
+    static func howLongUntil(_ remainingTime: TimeInterval) -> String {
+        var timeLeftString = ""
+        
+        if remainingTime > 86400 * 30 {
+            let months = Int(ceil(remainingTime / 86400 / 30))
+            timeLeftString = "\(months) month" + (months > 1 ? "s" : "")
+        } else if remainingTime > 86400 * 7 {
+            let weeks = Int(ceil(remainingTime / 86400 / 7))
+            timeLeftString = "\(weeks) week" + (weeks > 1 ? "s" : "")
+        } else if remainingTime > 86400 {
+            let days = Int(ceil(remainingTime / 86400))
+            timeLeftString = "\(days) day" + (days > 1 ? "s" : "")
+        } else {
+            let hours = Int(remainingTime) / 3600
+            let minutes = (Int(remainingTime) % 3600) / 60
+            let seconds = Int(remainingTime) % 60
+            if remainingTime <= 3600 {
+                // Show seconds if less than 30 minutes left
+                timeLeftString = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
+            } else {
+                timeLeftString = String(format: "%02d:%02d", hours, minutes)
+            }
+        }
+        return timeLeftString
+    }
 }

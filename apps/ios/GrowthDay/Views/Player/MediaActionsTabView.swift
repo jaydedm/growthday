@@ -7,7 +7,7 @@ struct MediaActionsTabView: View {
     @FocusState private var focusedField: MediaActionsTextInputs?
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
-    
+
     func handleFocusChange(_ value: MediaActionsTextInputs?) {
         switch value {
         case .comments:
@@ -18,15 +18,15 @@ struct MediaActionsTabView: View {
             viewState.isShowingDetails = true
         }
     }
-    
+
     func handleTabChange(_ value: MediaActions) {
         focusedField = .none
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             TabBar()
-            
+
             TabView(selection: viewState.activeTabBinding) {
                 NotesView()
                     .tag(MediaActions.notes)
@@ -34,7 +34,7 @@ struct MediaActionsTabView: View {
                     CourseOutlineView()
                         .tag(MediaActions.outline)
                 }
-                CommentListView(focusedField: $focusedField)
+                MediaCommentView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -45,27 +45,27 @@ struct MediaActionsTabView: View {
             .onChange(of: focusedField, perform: { handleFocusChange($0) })
         }
     }
-    
+
     @ViewBuilder
     func NotesView() -> some View {
         VStack {
             if let currentItem = player.currentItem,
                let entityId = currentItem.entityId,
                let entityType = currentItem.entityType {
-                MediaNoteView(entityId: entityId, entityType: entityType) { isFocused in
+                MediaNoteView(entityId: entityId, entityType: entityType, detailsViewHeight : viewState.detailsViewHeight, interactiveDismissDisabled: true) { isFocused in
                     if isFocused {
                         focusedField = .notes
                         handleFocusChange(.notes)
                     } else {
                         focusedField = nil
                         handleFocusChange(nil)
-                        
+
                     }
                 }
             }
         }
     }
-    
+
     @ViewBuilder
     func TabBar() -> some View {
         ZStack {
@@ -73,7 +73,7 @@ struct MediaActionsTabView: View {
                 let width = $0.size.width
                 let borderWidth = width / CGFloat(MediaActions.allCases.count)
                 let selectedTabIndex = CGFloat(MediaActions.allCases.firstIndex(of: viewState.activeTab) ?? 1)
-                
+
                 /// Tab items
                 VStack {
                     Spacer()
@@ -82,9 +82,9 @@ struct MediaActionsTabView: View {
                             let isSelected = viewState.activeTab == tab
                             let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
                             let shouldShowLikeButton = tab == .outline && player.currentItem?.entityType != .courseLesson
-                            
+
                             Spacer()
-                            
+
                             if shouldShowLikeButton {
                                 EntityLikesView(
                                     socialProofModel: socialProofModel,
@@ -113,13 +113,13 @@ struct MediaActionsTabView: View {
                                         }
                                     }
                             }
-                            
+
                             Spacer()
                         }
                     }
                     Spacer()
                 }
-                
+
                 /// Divider aligned to top of View
                 VStack {
                     Rectangle()
@@ -129,7 +129,7 @@ struct MediaActionsTabView: View {
                         .edgesIgnoringSafeArea(.horizontal)
                     Spacer()
                 }
-                
+
                 /// Thick Divider that changes with currently selected tab
                 VStack {
                     Spacer()
@@ -139,7 +139,7 @@ struct MediaActionsTabView: View {
                         .offset(x: borderWidth * selectedTabIndex, y: 0.5)
                         .edgesIgnoringSafeArea(.horizontal)
                 }
-                
+
                 /// Divider aligned to bottom of View
                 VStack {
                     Spacer()

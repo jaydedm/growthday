@@ -19,12 +19,21 @@ struct ChallengeCard: View {
                             .frame(width: 286, height: 381)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                         
-                        ChallengeDayAndJoinCount(item: item)
-                            .typography(.body)
-                            .foregroundColor(.white)
-                            .padding(.vertical, 12)
-                            .frame(maxWidth: .infinity)
-                            .background(Color.black.opacity(0.4))
+                        VStack{
+                            ChallengeDayAndJoinCount(item: item)
+                                .typography(.body)
+                                .padding(.bottom, 4)
+                            
+                            if item.isInFuture {
+                                ChallengeUnlocksIn(secondsToStart: item.secondsToStart, color: .accentColor)
+                                
+                            }
+                        }
+                        .foregroundColor(.white)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.black.opacity(0.4))
+                        
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     

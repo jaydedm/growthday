@@ -41,7 +41,7 @@ extension GraphQLRequest {
               }
             }
         """
-        
+
         return GraphQLRequest<Items<Challenge>>(
             document: document,
             variables: ["entityType": EntityType.challenge.rawValue, "nextToken": nextToken as Any],
@@ -49,9 +49,9 @@ extension GraphQLRequest {
             decodePath: "listEntityByEntityTypeAndPublishAt"
         )
     }
-    
-    static func listChallengeProgressByOwnerAndEndTime(limit: Int? = 1000, nextToken: String?) async -> GraphQLRequest<Items<ChallengeProgress>> {
-         let user = await AuthSessionModel.getCurrentUser() 
+
+    static func listChallengeProgressByOwnerAndEndTime(limit: Int? = 1000, nextToken: String? = nil) async -> GraphQLRequest<Items<ChallengeProgress>> {
+         let user = await AuthSessionModel.getCurrentUser()
 
         let document = """
                query ListChallengeProgressByOwnerAndEndTime($owner: String!, $limit: Int, $nextToken: String) {
@@ -93,13 +93,100 @@ extension GraphQLRequest {
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]
-        
+
         return GraphQLRequest<Items<ChallengeProgress>>(
             document: document,
             variables: variables,
             responseType: Items<ChallengeProgress>.self,
             decodePath: "listChallengeProgressByOwnerAndEndTime",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+
+    static func getChallenge(id: String) -> GraphQLRequest<Challenge> {
+        let document = """
+            query GetChallenge($slugId: ID!) {
+              getEntity(slugId: $slugId) {
+                slugId
+                entityType
+                title
+                description
+                order
+                rootSlugId
+                startTime
+                validUntil
+                visibility
+                images {
+                  height
+                  width
+                  imageType
+                  url
+                }
+                children {
+                  entities {
+                    items {
+                      slugId
+                      entityType
+                      title
+                      description
+                      order
+                      rootSlugId
+                      visibility
+                      images {
+                        height
+                        width
+                        imageType
+                        url
+                      }
+                      assets {
+                        items {
+                          id
+                          locator
+                          title
+                          description
+                          assetType
+                        }
+                      }
+                      children {
+                        entities {
+                          items {
+                            slugId
+                            entityType
+                            title
+                            description
+                            order
+                            rootSlugId
+                            visibility
+                            images {
+                              height
+                              width
+                              imageType
+                              url
+                            }
+                            assets {
+                              items {
+                                id
+                                locator
+                                title
+                                description
+                                assetType
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+        """
+
+        return GraphQLRequest<Challenge>(
+            document: document,
+            variables: ["slugId": id],
+            responseType: Challenge.self,
+            decodePath: "getEntity"
         )
     }
 }

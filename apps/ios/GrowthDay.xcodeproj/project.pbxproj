@@ -340,6 +340,19 @@
 		7C12B7C52C4FBA41005316EC /* JournalInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C42C4FBA41005316EC /* JournalInput.swift */; };
 		7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C12B7C62C4FBA50005316EC /* JournalCreateAction.swift */; };
 		7C1732F22C7732640045AA09 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1732F12C7732640045AA09 /* Settings.swift */; };
+		7C1C20E92C89D6C000F55C44 /* ChallengeUnlocksIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20E62C89D6C000F55C44 /* ChallengeUnlocksIn.swift */; };
+		7C1C20EA2C89D6C000F55C44 /* ChallengeCardWithProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20E72C89D6C000F55C44 /* ChallengeCardWithProgress.swift */; };
+		7C1C20EB2C89D6C000F55C44 /* ChallengeProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20E82C89D6C000F55C44 /* ChallengeProgressBar.swift */; };
+		7C1C20F12C89D71300F55C44 /* ChallengeListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20F02C89D71300F55C44 /* ChallengeListViewModel.swift */; };
+		7C1C20F32C89D72000F55C44 /* ChallengeTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20F22C89D72000F55C44 /* ChallengeTask.swift */; };
+		7C1C20F52C89D75000F55C44 /* ChallengeViewAllScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20F42C89D75000F55C44 /* ChallengeViewAllScreen.swift */; };
+		7C1C20F72C89D7CF00F55C44 /* ChallengeCompletedOn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20F62C89D7CF00F55C44 /* ChallengeCompletedOn.swift */; };
+		7C1C20F92C89D90500F55C44 /* ChallengeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20F82C89D90500F55C44 /* ChallengeRequests.swift */; };
+		7C1C20FB2C89FC5A00F55C44 /* ChallengeToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20FA2C89FC5A00F55C44 /* ChallengeToolbar.swift */; };
+		7C1C20FD2C89FD4C00F55C44 /* ChallengeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20FC2C89FD4C00F55C44 /* ChallengeViewModel.swift */; };
+		7C1C21002C89FEBC00F55C44 /* ChallengeBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C20FF2C89FEBC00F55C44 /* ChallengeBottomBar.swift */; };
+		7C1C21022C89FF3D00F55C44 /* MediaCommentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C21012C89FF3D00F55C44 /* MediaCommentView.swift */; };
+		7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */; };
 		7C1ED32F2C5A825A00F210F1 /* TapGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */; };
 		7C218B732C25700D00869501 /* DebounceText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C218B722C25700D00869501 /* DebounceText.swift */; };
 		7C2A767E2C72EF5100A9786C /* ReferralRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A767D2C72EF5100A9786C /* ReferralRequests.swift */; };
@@ -806,6 +819,19 @@
 		7C12B7C42C4FBA41005316EC /* JournalInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalInput.swift; sourceTree = "<group>"; };
 		7C12B7C62C4FBA50005316EC /* JournalCreateAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreateAction.swift; sourceTree = "<group>"; };
 		7C1732F12C7732640045AA09 /* Settings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		7C1C20E62C89D6C000F55C44 /* ChallengeUnlocksIn.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeUnlocksIn.swift; sourceTree = "<group>"; };
+		7C1C20E72C89D6C000F55C44 /* ChallengeCardWithProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeCardWithProgress.swift; sourceTree = "<group>"; };
+		7C1C20E82C89D6C000F55C44 /* ChallengeProgressBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeProgressBar.swift; sourceTree = "<group>"; };
+		7C1C20F02C89D71300F55C44 /* ChallengeListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeListViewModel.swift; sourceTree = "<group>"; };
+		7C1C20F22C89D72000F55C44 /* ChallengeTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTask.swift; sourceTree = "<group>"; };
+		7C1C20F42C89D75000F55C44 /* ChallengeViewAllScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeViewAllScreen.swift; sourceTree = "<group>"; };
+		7C1C20F62C89D7CF00F55C44 /* ChallengeCompletedOn.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeCompletedOn.swift; sourceTree = "<group>"; };
+		7C1C20F82C89D90500F55C44 /* ChallengeRequests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeRequests.swift; sourceTree = "<group>"; };
+		7C1C20FA2C89FC5A00F55C44 /* ChallengeToolbar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeToolbar.swift; sourceTree = "<group>"; };
+		7C1C20FC2C89FD4C00F55C44 /* ChallengeViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeViewModel.swift; sourceTree = "<group>"; };
+		7C1C20FF2C89FEBC00F55C44 /* ChallengeBottomBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeBottomBar.swift; sourceTree = "<group>"; };
+		7C1C21012C89FF3D00F55C44 /* MediaCommentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MediaCommentView.swift; sourceTree = "<group>"; };
+		7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeIntroductionView.swift; sourceTree = "<group>"; };
 		7C1ED32E2C5A825A00F210F1 /* TapGestureModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapGestureModifier.swift; sourceTree = "<group>"; };
 		7C218B722C25700D00869501 /* DebounceText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebounceText.swift; sourceTree = "<group>"; };
 		7C2A767D2C72EF5100A9786C /* ReferralRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralRequests.swift; sourceTree = "<group>"; };
@@ -1272,6 +1298,7 @@
 		5236E0F12C53BC9500041A2D /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20EF2C89D6F700F55C44 /* Challenge */,
 				52F9A3352C53BDB800CB9D74 /* LifeScores */,
 				7C96E39E2C6B65EC002241F1 /* FeedbackViewModel.swift */,
 				4CB269732C7CAF5F00638041 /* CalendarViewModel.swift */,
@@ -1340,6 +1367,7 @@
 		528443762C5C024C00484671 /* Toolbars */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20FA2C89FC5A00F55C44 /* ChallengeToolbar.swift */,
 				7C2FA03B2C804E18009DE413 /* UserProfileToolBar.swift */,
 				525C679A2C45A40100C06569 /* ToolBars.swift */,
 				528443772C5C02BA00484671 /* LifeScoresLandingToolbar.swift */,
@@ -1388,6 +1416,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20F82C89D90500F55C44 /* ChallengeRequests.swift */,
 				7CA846982C3515C80071FA9E /* NoteQueries.swift */,
 				529745962BE95731005E7730 /* GetDailyFire.swift */,
 				529745972BE95731005E7730 /* SearchEntities.swift */,
@@ -1417,6 +1446,7 @@
 		52A585832BE41FC500E33CE9 /* API */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20F22C89D72000F55C44 /* ChallengeTask.swift */,
 				7C0CE1C52C81C8C0001682DD /* CourseChapter.swift */,
 				7C0CE1C32C81C876001682DD /* Challenge.swift */,
 				529745982BE95731005E7730 /* Requests */,
@@ -1435,6 +1465,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C21012C89FF3D00F55C44 /* MediaCommentView.swift */,
 				7C2FA04C2C8051F7009DE413 /* UserProfile */,
 				7C0CE1B82C81C625001682DD /* Challenge */,
 				4C11093F2C7D686B007C9D75 /* Calendar */,
@@ -1513,6 +1544,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20F42C89D75000F55C44 /* ChallengeViewAllScreen.swift */,
 				7C0CE1B92C81C6F5001682DD /* ChallengeScreen.swift */,
 				52855F822C6FEF9B00492EF3 /* Settings */,
 				7CA846962C35158C0071FA9E /* NotesScreen.swift */,
@@ -1583,10 +1615,33 @@
 		7C0CE1B82C81C625001682DD /* Challenge */ = {
 			isa = PBXGroup;
 			children = (
+				7C1C20FE2C89FEA700F55C44 /* ChallengeDetails */,
+				7C1C20F62C89D7CF00F55C44 /* ChallengeCompletedOn.swift */,
+				7C1C20E72C89D6C000F55C44 /* ChallengeCardWithProgress.swift */,
+				7C1C20E82C89D6C000F55C44 /* ChallengeProgressBar.swift */,
+				7C1C20E62C89D6C000F55C44 /* ChallengeUnlocksIn.swift */,
 				7C0CE1BB2C81C71C001682DD /* ChallengeCard.swift */,
 				7C0CE1BC2C81C71C001682DD /* ChallengeDayAndJoinCount.swift */,
 			);
 			path = Challenge;
+			sourceTree = "<group>";
+		};
+		7C1C20EF2C89D6F700F55C44 /* Challenge */ = {
+			isa = PBXGroup;
+			children = (
+				7C1C20FC2C89FD4C00F55C44 /* ChallengeViewModel.swift */,
+				7C1C20F02C89D71300F55C44 /* ChallengeListViewModel.swift */,
+			);
+			path = Challenge;
+			sourceTree = "<group>";
+		};
+		7C1C20FE2C89FEA700F55C44 /* ChallengeDetails */ = {
+			isa = PBXGroup;
+			children = (
+				7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */,
+				7C1C20FF2C89FEBC00F55C44 /* ChallengeBottomBar.swift */,
+			);
+			path = ChallengeDetails;
 			sourceTree = "<group>";
 		};
 		7C218B712C256FF600869501 /* Utils */ = {
@@ -1956,6 +2011,7 @@
 				52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */,
 				5249C2E32C7781EF00CCE436 /* CancelSubscriptionResult+Schema.swift in Sources */,
 				52855F862C73818800492EF3 /* ForgotPasswordForm.swift in Sources */,
+				7C1C20F72C89D7CF00F55C44 /* ChallengeCompletedOn.swift in Sources */,
 				5249C3022C7781EF00CCE436 /* GetRecommendationsRecommenderType.swift in Sources */,
 				5249C2F32C7781EF00CCE436 /* MonthlyLifescore.swift in Sources */,
 				5249C3262C7781EF00CCE436 /* Journal.swift in Sources */,
@@ -2010,6 +2066,7 @@
 				5249C2C82C7781EF00CCE436 /* EntityVisibility.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				7C1C20F32C89D72000F55C44 /* ChallengeTask.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				5249C2C22C7781EF00CCE436 /* RevenueCatEntitlementResponse+Schema.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
@@ -2022,6 +2079,7 @@
 				5249C31F2C7781EF00CCE436 /* ChallengeDayProgress+Schema.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
+				7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				5249C2D72C7781EF00CCE436 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */,
@@ -2052,6 +2110,7 @@
 				5249C30C2C7781EF00CCE436 /* DayOfWeek.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				525C67992C45A1C500C06569 /* AssessmentPromptsEnum.swift in Sources */,
+				7C1C20EB2C89D6C000F55C44 /* ChallengeProgressBar.swift in Sources */,
 				7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
@@ -2079,6 +2138,7 @@
 				5249C2D02C7781EF00CCE436 /* SearchHitEntity_source.swift in Sources */,
 				4CAC10C82B646742002403B2 /* MockAuthService.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				7C1C20F52C89D75000F55C44 /* ChallengeViewAllScreen.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				4CB269782C7CBEAB00638041 /* CalendarExtensions.swift in Sources */,
 				7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */,
@@ -2157,6 +2217,7 @@
 				5249C2E22C7781EF00CCE436 /* ViewSession+Schema.swift in Sources */,
 				7C71CC022C4112B500C1A8D9 /* JournalList.swift in Sources */,
 				52CC8B8C2B5F01A500530B76 /* HomeStack.swift in Sources */,
+				7C1C20F12C89D71300F55C44 /* ChallengeListViewModel.swift in Sources */,
 				7CEAC62B2C2D8BC8002BACCC /* SocialProofModel.swift in Sources */,
 				5249C2E52C7781EF00CCE436 /* Track+Schema.swift in Sources */,
 				5249C2BD2C7781EF00CCE436 /* Asset.swift in Sources */,
@@ -2186,6 +2247,7 @@
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				7C2FA0572C80525E009DE413 /* UserProfileOptionsSheet.swift in Sources */,
 				526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */,
+				7C1C20E92C89D6C000F55C44 /* ChallengeUnlocksIn.swift in Sources */,
 				5249C30D2C7781EF00CCE436 /* PurchaseResult.swift in Sources */,
 				5249C2BE2C7781EF00CCE436 /* JournalType.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
@@ -2309,6 +2371,8 @@
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				5249C3132C7781EF00CCE436 /* EntityImage+Schema.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
+				7C1C20F92C89D90500F55C44 /* ChallengeRequests.swift in Sources */,
+				7C1C20EA2C89D6C000F55C44 /* ChallengeCardWithProgress.swift in Sources */,
 				7C12B7C32C4FB720005316EC /* CreateJournalModel.swift in Sources */,
 				5249C3172C7781EF00CCE436 /* UserProfile+Schema.swift in Sources */,
 				7CF9B43B2C5143CA00848C1A /* JournalCreatePlaceholder.swift in Sources */,
@@ -2346,6 +2410,7 @@
 				52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				5249C3052C7781EF00CCE436 /* RecentlyPlayed+Schema.swift in Sources */,
+				7C1C20FB2C89FC5A00F55C44 /* ChallengeToolbar.swift in Sources */,
 				4CB269742C7CAF5F00638041 /* CalendarViewModel.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
@@ -2390,6 +2455,7 @@
 				5249C2D52C7781EF00CCE436 /* Tag+Schema.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				525C679B2C45A40100C06569 /* ToolBars.swift in Sources */,
+				7C1C21022C89FF3D00F55C44 /* MediaCommentView.swift in Sources */,
 				5211502B2C3D5C1800B91CC3 /* EntityLikeRequests.swift in Sources */,
 				5249C30B2C7781EF00CCE436 /* CancelSubscriptionResult.swift in Sources */,
 				7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */,
@@ -2397,6 +2463,7 @@
 				7CE593392C7DB01E0068EEEE /* UserProfileViewModel.swift in Sources */,
 				7C2A76912C731B8100A9786C /* ReferralSummary.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
+				7C1C20FD2C89FD4C00F55C44 /* ChallengeViewModel.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
 				5249C2BB2C7781EF00CCE436 /* EntityLiveState.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
@@ -2417,6 +2484,7 @@
 				7C96E3972C6B5239002241F1 /* FeedbackImage.swift in Sources */,
 				7C2FA0372C804DD1009DE413 /* UserProfileBioSection.swift in Sources */,
 				5249C2FE2C7781EF00CCE436 /* ChatRoom+Schema.swift in Sources */,
+				7C1C21002C89FEBC00F55C44 /* ChallengeBottomBar.swift in Sources */,
 				5249C3122C7781EF00CCE436 /* searchResults.swift in Sources */,
 				5249C3002C7781EF00CCE436 /* ChallengeProgress+Schema.swift in Sources */,
 				7C12B7BB2C4F8DE7005316EC /* JournalDetail.swift in Sources */,

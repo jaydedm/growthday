@@ -39,3 +39,12 @@ extension Temporal.DateTime {
         return formatter.string(from: self.foundationDate)
     }
 }
+
+extension DateFormatter {
+    static let shortDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        return formatter
+    }()
+}
+

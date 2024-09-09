@@ -2,17 +2,19 @@ import SwiftUI
 
 struct MediaNoteView: View {
     @State private var noteViewModel: NoteModel
-    @Environment(MediaPlayerViewState.self) private var viewState
+    var detailsViewHeight: Double?
+    var interactiveDismissDisabled: Bool
     @State private var isFocused = false
     var onFocusChange: (Bool) -> Void
-
     let entityId: String
     let entityType: EntityType
 
-    init(entityId: String, entityType: EntityType, onFocusChange: @escaping (Bool) -> Void) {
+    init(entityId: String, entityType: EntityType, detailsViewHeight: Double? = nil,  interactiveDismissDisabled: Bool? = false ,  onFocusChange: @escaping (Bool) -> Void) {
         _noteViewModel = State(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
         self.entityId = entityId
         self.entityType = entityType
+        self.detailsViewHeight = detailsViewHeight
+        self.interactiveDismissDisabled = interactiveDismissDisabled ?? false
         self.onFocusChange = onFocusChange
     }
 
@@ -47,9 +49,17 @@ struct MediaNoteView: View {
             }
         }
         .scrollDismissesKeyboard(.immediately)
-        .presentationDetents([.height(isFocused ? 200 : viewState.detailsViewHeight)])
-        .interactiveDismissDisabled()
-        .presentationBackgroundInteraction(.enabled(upThrough: .height(isFocused ? 200 : viewState.detailsViewHeight)))
+        .presentationDetents(
+            detailsViewHeight != nil
+            ? [.height(isFocused ? 200 : detailsViewHeight!)]
+            : [.large]
+        )
+        .interactiveDismissDisabled(interactiveDismissDisabled)
+        .presentationBackgroundInteraction(.enabled(upThrough:
+            detailsViewHeight != nil
+            ? .height(isFocused ? 200 : detailsViewHeight!)
+            : .large
+        ))
         .padding(.horizontal, 4)
         .onAppear {
             noteViewModel.updateEntityId(entityId)

@@ -6,7 +6,6 @@ struct LearnShelf: View {
     var title: String
     var showAll: Bool = true
     var height: Double = 161
-    
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
@@ -16,7 +15,11 @@ struct LearnShelf: View {
                 
                 if showAll, let entityType = items.first?.entityType {
                     NavigationLink("View All") {
-                        ViewAllScreen(entityType: entityType)
+                        if entityType == .challenge{
+                            ChallengeViewAllScreen()
+                        }else{
+                            ViewAllScreen(entityType: entityType)
+                        }
                     }.buttonStyle(.inline)
                 }
             }.padding([.leading, .trailing])

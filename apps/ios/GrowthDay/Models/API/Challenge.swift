@@ -1,8 +1,9 @@
 import Foundation
+import AVFoundation
 import Amplify
 
 struct Challenge: Searchable {
-    
+
     var id: String { slugId }
     var title: String
     var description: String?
@@ -17,9 +18,9 @@ struct Challenge: Searchable {
         "https://app.growthday.com/learn/challenges/\(slugId)"
     }
     var rootSlugId: String?
-    var children: ChallengeChildrenRelationship?
+    var children: ChallengeDaysRelationship?
     var progress: ChallengeProgress?
-  
+
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
@@ -33,13 +34,37 @@ struct Challenge: Searchable {
         self.visibility = entity.visibility
         self.entityType = entity.entityType
         self.images = entity.images
-       
+
     }
 
     func action(context: SearchContext) async {
-       
+
     }
 }
+
+
+struct ChallengeDaysRelationship: Codable {
+    var entities: Items<ChallengeDay>
+}
+
+
+struct ChallengeDay: Codable, Identifiable {
+    var children: ChallengeTasksRelationship?
+    var entityType: EntityType?
+    var description: String?
+    var order: Int?
+    var rootSlugId: String?
+    var id: String? { slugId ?? nil}
+    var slugId: String?
+    var title: String?
+    var images: [EntityImage?]?
+    var visibility: EntityVisibility?
+    var assets: Items<Asset>?
+    var tasks: [ChallengeTask] {
+        return children?.entities.items.sorted(by: { ($0.order ?? 0) < ($1.order ?? 0) }) ?? []
+    }
+}
+
 
 extension Challenge {
     var isChallengeLive: Bool {
@@ -58,16 +83,23 @@ extension Challenge {
         return currentTime > validUntil
     }
 
-    func calculateChallengeStartTime() -> (startTime: Date?, secondsToStart: Int, isInFuture: Bool) {
-        
+    var days: [ChallengeDay] {
+        return children?.entities.items.sorted(by: { ($0.order ?? 0) < ($1.order ?? 0) }) ?? []
+    }
+
+    var secondsToStart: Int {
         guard let startTime = startTime?.foundationDate else {
-            return (nil, 0, false)
+            return 0
         }
         let currentTime = Date()
-        let secondsToStart = Int(startTime.timeIntervalSince(currentTime))
-        return (startTime, secondsToStart, secondsToStart > 0)
+        return Int(startTime.timeIntervalSince(currentTime))
+    }
+
+    var isInFuture: Bool {
+        return secondsToStart > 0
     }
 }
+
 
 extension ChallengeProgress {
     var completionTime: Temporal.DateTime? {
@@ -83,24 +115,16 @@ extension ChallengeProgress {
     var isComplete: Bool {
         return completionTime != nil
     }
+    
+    var days: [ChallengeDayProgress] {
+        return children?.compactMap { $0 } ?? []
+    }
+
+    var tasks: [ChallengeTaskProgress?] {
+        return days.flatMap { $0.children ?? [] }
+    }
+
+    var completedTasksCount: Int {
+        return tasks.filter { $0?.completeTime != nil }.count
+    }
 }
-
-struct ChallengeChildrenRelationship: Codable {
-    var entities: Items<ChallengeEntity>
-}
-
-
-struct ChallengeEntity: Codable, Identifiable {
-    var children: CourseChildrenRelationship?
-    var entityType: EntityType?
-    var description: String?
-    var order: Int?
-    var rootSlugId: String?
-    var id: String? { slugId ?? nil}
-    var slugId: String?
-    var title: String?
-    var images: [EntityImage?]?
-    var visibility: EntityVisibility?
-    var assets: Items<Asset>?
-}
-
