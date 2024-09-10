@@ -58,10 +58,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
-import com.growthday.screens.ChallengeScreen
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
+import com.growthday.screens.ChallengeScreen
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
@@ -104,11 +104,13 @@ fun AuthenticatedStack() {
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
         "${Screen.PublicProfile.route}/{owner}",
+        Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}"
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
         Screen.MyProfile.route,
+        Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}"
     )
     val routesWithoutStatusBar = listOf(
@@ -215,16 +217,11 @@ fun AuthenticatedStack() {
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("entityType")?.let { typeString ->
-                            if (typeString == EntityType.CHALLENGE.name) {
-                                ViewAllChallenges()
-                            } else {
-                                ViewAllScreen(
-                                    EntityType.valueOf(typeString)
-                                )
-                            }
+                            ViewAllScreen(EntityType.valueOf(typeString))
                         }
                     }
                 }
+                composable(Screen.ViewAllChallenges.route) { ViewAllChallenges() }
                 dialog(
                     route = Screen.Search.route,
                     dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
@@ -319,7 +316,7 @@ fun TopBar(navController: NavHostController) {
 
 @Composable
 fun BottomBar(
-    navController: NavHostController
+    navController: NavHostController,
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination

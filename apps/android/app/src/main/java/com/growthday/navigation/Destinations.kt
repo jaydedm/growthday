@@ -94,6 +94,11 @@ sealed class Screen(
         R.string.view_all
     )
 
+    data object ViewAllChallenges : Screen(
+        "View All Challenges",
+        R.string.view_all_challenges
+    )
+
     data object MyProfile : Screen(
         "My Profile",
         R.string.my_profile_label,

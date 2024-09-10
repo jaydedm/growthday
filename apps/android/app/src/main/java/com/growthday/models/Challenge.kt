@@ -41,7 +41,7 @@ data class Challenge(
         }
     }
 
-    val isChallengeEvergreen: Boolean
+    val isEvergreen: Boolean
         get() = validUntil?.let {
             val validUntilDateTime =
                 OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)

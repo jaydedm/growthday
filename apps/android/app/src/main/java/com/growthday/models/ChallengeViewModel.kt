@@ -50,7 +50,7 @@ class ChallengeViewModel : ViewModel() {
         viewModelScope.launch {
             val challenge = _uiState.value.challenge ?: return@launch
 
-            val startTime = if (challenge.isChallengeEvergreen) {
+            val startTime = if (challenge.isEvergreen) {
                 OffsetDateTime.now().truncatedTo(ChronoUnit.DAYS)
             } else {
                 challenge.startTime?.let {

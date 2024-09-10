@@ -326,9 +326,7 @@ private fun ChallengeShelfHeader(challenges: List<Challenge>, title: String, sta
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/${EntityType.CHALLENGE}"
-                        )
+                        navController.navigate(Screen.ViewAllChallenges.route)
                     }
                 }
             ) {

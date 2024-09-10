@@ -259,6 +259,7 @@
   <string name="unsaved_change">Unsaved Changes</string>
   <string name="update">Update</string>
   <string name="view_all">View All</string>
+  <string name="view_all_challenges">View All Challenges</string>
   <string name="welcome" translatable="false">Welcome Page</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>
   <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
