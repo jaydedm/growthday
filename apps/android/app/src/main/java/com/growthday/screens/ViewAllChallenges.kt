@@ -48,6 +48,7 @@ import com.growthday.models.ChallengeTab
 import com.growthday.models.ChallengeUiModel
 import com.growthday.models.ViewAllChallengesViewModel
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -143,8 +144,12 @@ fun ViewAllChallenges(viewModel: ViewAllChallengesViewModel = viewModel()) {
 
                     FetchStatus.SUCCESS -> {
                         when (uiState.selectedTab) {
-                            ChallengeTab.ACTIVE -> ActiveChallengesList(uiState.activeChallenges)
-                            ChallengeTab.COMPLETED -> CompletedChallengesList(uiState.completedChallenges)
+                            ChallengeTab.ACTIVE -> ActiveChallengesList(uiState.activeChallenges) {
+                                authNavController.navigate("${Screen.Challenge.route}/$it")
+                            }
+                            ChallengeTab.COMPLETED -> CompletedChallengesList(uiState.completedChallenges) {
+                                authNavController.navigate("${Screen.Challenge.route}/$it")
+                            }
                         }
                     }
 
@@ -193,13 +198,16 @@ private fun CustomTab(
 }
 
 @Composable
-private fun ActiveChallengesList(challenges: List<ChallengeUiModel>) {
+private fun ActiveChallengesList(
+    challenges: List<ChallengeUiModel>,
+    navigateToChallenge: (String) -> Unit,
+) {
     LazyColumn {
         items(challenges) { challengeUiModel ->
             if (challengeUiModel.isStarted) {
-                StartedChallengeCard(challengeUiModel) { /* handle click event */ }
+                StartedChallengeCard(challengeUiModel, navigateToChallenge)
             } else {
-                NotStartedChallengeCard(challengeUiModel) { /* handle click event */ }
+                NotStartedChallengeCard(challengeUiModel, navigateToChallenge)
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -207,7 +215,10 @@ private fun ActiveChallengesList(challenges: List<ChallengeUiModel>) {
 }
 
 @Composable
-private fun CompletedChallengesList(challenges: List<ChallengeUiModel>) {
+private fun CompletedChallengesList(
+    challenges: List<ChallengeUiModel>,
+    navigateToChallenge: (String) -> Unit,
+) {
     if (challenges.isEmpty()) {
         Box(
             modifier = Modifier
@@ -235,7 +246,7 @@ private fun CompletedChallengesList(challenges: List<ChallengeUiModel>) {
         LazyColumn {
             items(challenges) { challengeUiModel ->
                 CompletedChallengeCard(
-                    handleClick = { /* handle the click event */ },
+                    handleClick = navigateToChallenge,
                     imageUrl = challengeUiModel.imageUrl,
                     contentDescription = challengeUiModel.challenge?.description.orEmpty(),
                     challengeUiModel = challengeUiModel
@@ -249,13 +260,13 @@ private fun CompletedChallengesList(challenges: List<ChallengeUiModel>) {
 @Composable
 private fun NotStartedChallengeCard(
     challengeUiModel: ChallengeUiModel,
-    handleClick: () -> Unit,
+    handleClick: (String) -> Unit,
 ) {
     Box(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick()
+                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(
@@ -298,7 +309,7 @@ private fun NotStartedChallengeCard(
 @Composable
 private fun StartedChallengeCard(
     challengeUiModel: ChallengeUiModel,
-    handleClick: () -> Unit,
+    handleClick: (String) -> Unit,
 ) {
     val progress = if (challengeUiModel.totalTasks > 0) {
         challengeUiModel.completedTasksCount / challengeUiModel.totalTasks.toFloat()
@@ -310,7 +321,7 @@ private fun StartedChallengeCard(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick()
+                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(
@@ -433,7 +444,7 @@ private fun LockedComponent(message: String, days: Int, joinCount: Int?) {
 
 @Composable
 private fun CompletedChallengeCard(
-    handleClick: () -> Unit,
+    handleClick: (String) -> Unit,
     imageUrl: String,
     contentDescription: String,
     challengeUiModel: ChallengeUiModel,
@@ -442,7 +453,7 @@ private fun CompletedChallengeCard(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick()
+                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(

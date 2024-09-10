@@ -24,11 +24,13 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import kotlinx.coroutines.launch
 
 @Composable
@@ -59,6 +61,8 @@ fun EntityInfiniteScrollView(
 @Composable
 fun EntityInfiniteScrollCard(entity: Entity) {
     val navController = LocalAuthNavController.current
+    val authNavController = LocalAuthNavController.current
+
     val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -67,14 +71,18 @@ fun EntityInfiniteScrollCard(entity: Entity) {
         modifier = Modifier
             .height(125.dp)
             .clickable {
-                scope.launch {
-                    entity.act(
-                        ActionContext(
-                            playerModel = playerModel,
-                            appContext = context
+                if (entity.entityType == EntityType.CHALLENGE) {
+                    authNavController.navigate("${Screen.Challenge.route}/${entity.slugId}")
+                } else {
+                    scope.launch {
+                        entity.act(
+                            ActionContext(
+                                playerModel = playerModel,
+                                appContext = context
+                            )
                         )
-                    )
-                    navController.popBackStack()
+                        navController.popBackStack()
+                    }
                 }
             }
     ) {

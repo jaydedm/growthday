@@ -78,6 +78,7 @@ fun LearnScreen() {
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val challengesFetchStatus by learnModel.challengesFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val authNavController = LocalAuthNavController.current
 
     CompositionLocalProvider(
         LocalLearnModel provides learnModel,
@@ -151,7 +152,9 @@ fun LearnScreen() {
                                     LoadingIndicator()
 
                                 FetchStatus.SUCCESS ->
-                                    ChallengeShelf(challengesWithProof = it)
+                                    ChallengeShelf(challengesWithProof = it) { challengeId ->
+                                        authNavController.navigate("${Screen.Challenge.route}/$challengeId")
+                                    }
 
                                 else ->
                                     NoContentView()
@@ -165,19 +168,21 @@ fun LearnScreen() {
 }
 
 @Composable
-private fun ChallengeShelf(challengesWithProof: List<ChallengeWithProof>) {
+private fun ChallengeShelf(
+    challengesWithProof: List<ChallengeWithProof>,
+    navigateToChallenge: (String) -> Unit,
+) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         items(count = challengesWithProof.size) { item ->
             val challengeWithProof = challengesWithProof[item]
             challengeWithProof.challenge.getPortraitImageUrl()?.let { imageUrl ->
                 NotStartedChallengeCard(
-                    handleClick = {
-                        // TODO - Open challenge details
-                    },
+                    handleClick = navigateToChallenge,
                     imageUrl = imageUrl,
                     contentDescription = challengeWithProof.challenge.description.orEmpty(),
                     days = challengeWithProof.days,
-                    joinCount = challengeWithProof.socialProof?.joinCount
+                    joinCount = challengeWithProof.socialProof?.joinCount,
+                    challengeId = challengeWithProof.challenge.slugId
                 )
             }
         }
@@ -335,19 +340,18 @@ private fun ChallengeShelfHeader(challenges: List<Challenge>, title: String, sta
 
 @Composable
 private fun NotStartedChallengeCard(
-    handleClick: () -> Unit,
+    handleClick: (String) -> Unit,
     imageUrl: String,
     contentDescription: String,
     days: Int?,
     joinCount: Int?,
+    challengeId: String,
 ) {
     Box(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .width(240.dp)
-            .clickable {
-                handleClick()
-            }
+            .clickable { handleClick(challengeId) }
     ) {
         SubcomposeAsyncImage(
             model = imageUrl,

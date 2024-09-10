@@ -64,11 +64,6 @@ sealed class Screen(
         R.string.learn_label,
     )
 
-    data object Challenges : Screen(
-        "Challenges",
-        R.string.challenges_label,
-    )
-
     data object Community : Screen(
         "Community",
         R.string.community_label
@@ -107,5 +102,10 @@ sealed class Screen(
     data object PublicProfile : Screen(
         "Public Profile",
         R.string.public_profile_label,
+    )
+
+    data object Challenge : Screen(
+        "Challenge",
+        R.string.challenge_label
     )
 }

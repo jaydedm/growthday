@@ -58,6 +58,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.models.ChallengeScreen
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
@@ -104,10 +105,12 @@ fun AuthenticatedStack() {
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
         "${Screen.PublicProfile.route}/{owner}",
+        "${Screen.Challenge.route}/{challengeId}"
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
-        Screen.MyProfile.route
+        Screen.MyProfile.route,
+        "${Screen.Challenge.route}/{challengeId}"
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
@@ -193,6 +196,16 @@ fun AuthenticatedStack() {
                     backStackEntry.arguments?.let {
                         it.getString("owner")?.let { owner ->
                             PublicProfileScreen(owner)
+                        }
+                    }
+                }
+                composable(
+                    route = "${Screen.Challenge.route}/{challengeId}",
+                    arguments = listOf(navArgument("challengeId") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("challengeId")?.let { challengeId ->
+                            ChallengeScreen(challengeId)
                         }
                     }
                 }

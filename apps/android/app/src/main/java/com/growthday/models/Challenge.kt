@@ -7,7 +7,7 @@ import java.time.OffsetDateTime
 import java.time.temporal.ChronoUnit
 
 data class Challenge(
-    val title: String,
+    val title: String?,
     val description: String?,
     val slugId: String,
     val startTime: Temporal.DateTime?,
@@ -16,6 +16,8 @@ data class Challenge(
     val images: List<EntityImage>?,
     val children: ChallengeChildrenRelationship? = null,
 ) {
+    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
+
     fun hasUnlockedMessage(): String? {
         return startTime?.let {
             val currentDateTime = OffsetDateTime.now()
