@@ -1,28 +1,23 @@
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
 
 /**
- * An extendable interface for a Checklist record in GraphQL.
- */
-export interface ChecklistRecord {
-  date: string;
-  createdAt: string;
-  updatedAt: string;
-  owner: string;
-}
-
-/**
  * A type for the child association link between Checklist.items and ChecklistItem.
  */
 export type ChecklistChildItem = {
   itemId: string;
   completed: boolean;
   deleted: boolean;
+  order: number;
 };
 
 /**
  * An interface describing a Checklist.
  */
-export interface Checklist extends ChecklistRecord {
+export interface Checklist {
+  date: string;
+  createdAt: string;
+  updatedAt: string;
+  owner: string;
   items: ChecklistChildItem[];
   started: boolean;
   completed: boolean;
@@ -31,8 +26,12 @@ export interface Checklist extends ChecklistRecord {
 /**
  * An interface describing a ChecklistItem.
  */
-export interface ChecklistItem extends ChecklistRecord {
+export interface ChecklistItem {
   id: string;
+  date: string;
+  createdAt: string;
+  updatedAt: string;
+  owner: string;
   title: string;
   frequency?: ItemFrequency;
   endDate?: string;

@@ -24,7 +24,10 @@ import {
   useUpdateChecklistItem,
   useDeleteChecklistItem
 } from '@/api/checklists/use-checklist-item';
-import { useUpdateChecklist } from '@/api/checklists/use-checklist';
+import {
+  useUpdateChecklist,
+  useGetChecklist
+} from '@/api/checklists/use-checklist';
 import {
   Checklist,
   ChecklistItem,
@@ -36,6 +39,7 @@ import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
 } from '../constants';
+import { calendarStore } from '@/stores/calendar-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -43,8 +47,6 @@ dayjs.extend(timezone);
  * Input properties for the ChecklistListItemProps component.
  */
 export type ChecklistListItemProps = {
-  list?: Checklist;
-  listItem?: ChecklistChildItem;
   item: ChecklistItem;
 };
 
@@ -53,9 +55,8 @@ export type ChecklistListItemProps = {
  */
 export function ChecklistListItem({
   item,
-  list,
-  listItem
 }: ChecklistListItemProps) {
+  const selectedDate = calendarStore.use.selectedDate();
   const [title, setTitle] = useState<string>(item.title);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
@@ -64,28 +65,34 @@ export function ChecklistListItem({
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
   const { mutateAsync: deleteChecklistItem } = useDeleteChecklistItem();
-
+  const {
+    data: checklistData,
+    isLoading: checklistLoading
+  } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const checklist = checklistData ? checklistData[0] : undefined;
+  const checklistChildItem = checklist ? checklist.items.find(childItem => childItem.itemId === item.id) : undefined;
+  
   /**
    * Handle the checkbox checked/unchecked event.
    */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
-    if (list && listItem) {
+    if (checklist && checklistChildItem) {
       // create an updated checklist items array element
       const updatedListItem: ChecklistChildItem = {
-        ...listItem,
+        ...checklistChildItem,
         completed: event.target.checked
       };
 
       // create an updated checklist items array
-      const updatedListItems: ChecklistChildItem[] = list.items.map((el) =>
+      const updatedListItems: ChecklistChildItem[] = checklist.items.map((el) =>
         el.itemId === updatedListItem.itemId ? updatedListItem : el
       );
 
       // create an updated checklist
-      let updatedList: Checklist = { ...list, items: updatedListItems };
+      let updatedList: Checklist = { ...checklist, items: updatedListItems };
 
       // get count of how many checklist items are completed
-      let checklistItemsCompleted = list.items.filter(item => item.completed).length;
+      let checklistItemsCompleted = checklist.items.filter(item => item.completed).length;
       event.target.checked ? checklistItemsCompleted++ : checklistItemsCompleted--;
 
       // if zero checklist items are completed, checklist.started is set to false
@@ -165,16 +172,17 @@ export function ChecklistListItem({
    * Handle soft deletion of a checklist item.
    */
   const handleDelete = async () => {
-    if (list && listItem) {
-      const updatedListItems = list.items.map(childItem => {
-        return childItem.itemId === listItem.itemId ? {
-          itemId: listItem.itemId,
-          completed: listItem.completed,
-          deleted: true
+    if (checklist && checklistChildItem) {
+      const updatedListItems = checklist.items.map(childItem => {
+        return childItem.itemId === checklistChildItem.itemId ? {
+          itemId: checklistChildItem.itemId,
+          completed: checklistChildItem.completed,
+          deleted: true,
+          order: 1
         } : childItem;
       })
       await updateChecklist({
-        ...list,
+        ...checklist,
         items: updatedListItems
       });
       await updateChecklistItem({
@@ -215,7 +223,7 @@ export function ChecklistListItem({
             <Checkbox
               id="checklist-item-completed-checkbox"
               data-testid="checklist-item-completed-checkbox"
-              checked={listItem?.completed ?? false}
+              checked={checklistChildItem?.completed ?? false}
               onChange={handleCheck}
               inputProps={{
                 'aria-label': i18n.t({

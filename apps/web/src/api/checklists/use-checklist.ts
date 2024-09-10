@@ -7,12 +7,13 @@ import {
   useMutation,
   QueryKey
 } from '@tanstack/react-query';
+import { produce } from 'immer';
+import assign from 'lodash-es/assign';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklistAPI } from './checklist';
-import { createChecklistCache } from './checklist-cache';
 import { Checklist, CreateChecklistInput } from './types';
 
 /**
@@ -36,12 +37,11 @@ export function useListAllChecklistsQueryKey() {
  * A hook that returns a react query mutation function for creating a new checklist.
  */
 export function useCreateChecklist() {
-  const queryKey = useListAllChecklistsQueryKey();
+  const listQueryKey = useListAllChecklistsQueryKey();
   const getQueryKey = getChecklistQueryKey();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
-  const checklistCache = createChecklistCache(queryKey, queryClient);
   const { i18n } = useLingui();
 
   return useMutation({
@@ -51,11 +51,51 @@ export function useCreateChecklist() {
     },
     onMutate: (input: CreateChecklistInput) => {
       const newChecklist = { ...input, createdAt: '', updatedAt: '' };
-      const previousData = checklistCache.add(newChecklist);
-      return previousData;
+      // update list cache
+      const previousListData = queryClient.getQueriesData<Checklist[]>(
+        {
+          queryKey: listQueryKey
+        }
+      );
+      previousListData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return produce(previousData ?? [], (draft) => {
+              draft.push(newChecklist);
+            });
+          });
+        }
+      });
+      // update get cache
+      const previousGetData = queryClient.getQueriesData<Checklist[]>({ queryKey: getQueryKey });
+      previousGetData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return produce(previousData ?? [], (draft) => {
+              draft.push(newChecklist);
+            });
+          });
+        }
+      });
+      return {
+        previousListData,
+        previousGetData
+      };
     },
-    onError: (error, input) => {
+    onError: (error, input, context) => {
       console.error('Error creating Checklist: ', error, input);
+      // rollback list cache
+      context?.previousListData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
+      // rollback get cache
+      context?.previousGetData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
       snackbarStore.set.create(
         'error',
         i18n.t({
@@ -63,10 +103,6 @@ export function useCreateChecklist() {
           message: 'Error creating Checklist. Please try again later!'
         })
       );
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey });
-      queryClient.invalidateQueries({ queryKey: getQueryKey });
     }
   });
 }
@@ -113,8 +149,8 @@ export function useGetChecklist(date: string) {
     queryKey,
     queryFn: async () => {
       try {
-        const result = await checklistAPI.get(date);
-        return (result as Checklist) || null;
+        const result = await checklistAPI.get(`${date}`);
+        return (result as unknown as Checklist[]) || undefined;
       } catch (e) {
         console.log('Error fetching Checklist: ', e);
         snackbarStore.set.create(
@@ -134,11 +170,10 @@ export function useGetChecklist(date: string) {
  * A hook that returns a react query mutation function for updating an existing checklist.
  */
 export function useUpdateChecklist() {
-  const queryKey = useListAllChecklistsQueryKey();
+  const listQueryKey = useListAllChecklistsQueryKey();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
-  const checklistCache = createChecklistCache(queryKey, queryClient);
   const { i18n } = useLingui();
 
   return useMutation({
@@ -146,12 +181,78 @@ export function useUpdateChecklist() {
       const response = await checklistAPI.update(input);
       return response;
     },
-    onMutate: (input: Checklist) => {
-      const previousData = checklistCache.update(input);
-      return previousData;
+    onMutate: async (input: Checklist) => {
+      const getQueryKey = getChecklistQueryKey(input.date);
+
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey: listQueryKey });
+      await queryClient.cancelQueries({ queryKey: getQueryKey });
+
+      // update list cache
+      const previousListData = queryClient.getQueriesData<Checklist[]>({
+        queryKey: listQueryKey
+      });
+      previousListData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return previousData.map(checklist => checklist.date === input.date ? input : checklist);
+          });
+        }
+      });
+      previousListData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData<Checklist[]>(queryKey, () => {
+            return produce(previousData ?? {}, (draft) => {
+              draft.forEach((writable) => {
+                if (writable.date === input.date) {
+                  assign(writable, input);
+                }
+              });
+            });
+          });
+        }
+      });
+
+      // update get cache
+      const previousGetData = queryClient.getQueriesData<Checklist[]>({
+        queryKey: getQueryKey
+      });
+      previousGetData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData<Checklist[]>(queryKey, () => {
+            return produce(
+              previousData ?? [],
+              (draft) => {
+                draft.forEach((writable) => {
+                  if (writable.date.includes(input.date)) {
+                    assign(writable, input);
+                  }
+                });
+              });
+          });
+        }
+      });
+
+      return {
+        previousListData,
+        previousGetData
+      };
     },
-    onError: (error, input) => {
+    onError: (error, input, context) => {
       console.error('Error updating Checklist: ', error, input);
+      // rollback list cache
+      context?.previousListData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
+      // rollback get cache
+      context?.previousGetData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
       snackbarStore.set.create(
         'error',
         i18n.t({
@@ -167,11 +268,10 @@ export function useUpdateChecklist() {
  * A hook that returns a react query mutation function for deleting an existing checklist.
  */
 export function useDeleteChecklist() {
-  const queryKey = useListAllChecklistsQueryKey();
+  const listQueryKey = useListAllChecklistsQueryKey();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistAPI = createChecklistAPI(graphqlClient);
-  const checklistCache = createChecklistCache(queryKey, queryClient);
   const { i18n } = useLingui();
 
   return useMutation({
@@ -179,12 +279,55 @@ export function useDeleteChecklist() {
       const response = await checklistAPI.delete(date);
       return response;
     },
-    onMutate: (date: string) => {
-      const previousData = checklistCache.remove(date);
-      return previousData;
+    onMutate: async (date: string) => {
+      const getQueryKey = getChecklistQueryKey(date);
+
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey: listQueryKey });
+      await queryClient.cancelQueries({ queryKey: getQueryKey });
+
+      // update list cache
+      const previousListData = queryClient.getQueriesData<Checklist[]>({
+        queryKey: listQueryKey
+      });
+      previousListData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return previousData.filter(checklist => checklist.date !== date);
+          });
+        }
+      });
+
+      // update get cache
+      const previousGetData = queryClient.getQueriesData<Checklist>({
+        queryKey: listQueryKey
+      });
+      previousGetData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => undefined);
+        }
+      });
+
+      return {
+        previousListData,
+        previousGetData
+      };
     },
-    onError: (error, input) => {
+    onError: (error, input, context) => {
       console.error('Error deleting Checklist: ', error, input);
+      // rollback list cache
+      context?.previousListData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
+      // rollback get cache
+      context?.previousGetData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
       snackbarStore.set.create(
         'error',
         i18n.t({

@@ -50,16 +50,16 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
     || checklistItemsLoading
     || dailyChecklistItemsLoading;
 
+  const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
+
   const checklistItems = (checklistItemsData || []).map((checklistItem) => {
-    const listItem = (checklistData?.items || []).find(
+    const listItem = (checklist?.items || []).find(
       (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
     );
     const isSoftDeleted = listItem && listItem.deleted === true;
     return !isSoftDeleted ? (
       <ChecklistListItem
         key={checklistItem.id}
-        list={checklistData}
-        listItem={listItem}
         item={checklistItem}
       />
     ) : null;
@@ -67,7 +67,7 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
 
   const dailyChecklistItems = (dailyChecklistItemsData || [])
     .map((checklistItem) => {
-      const listItem = (checklistData?.items || []).find(
+      const listItem = (checklist?.items || []).find(
         (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
       );
       const isSameOrBeforeCreatedDate = selectedDate.isSameOrBefore(dayjs.tz(checklistItem.date), 'day');
@@ -78,8 +78,6 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
       return !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate ? (
         <ChecklistRecurringItem
           key={checklistItem.id}
-          list={checklistData}
-          listItem={listItem}
           item={checklistItem}
         />
       ) : null;
@@ -118,7 +116,7 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
   ]);
 
   useEffect(() => {
-    const isActive = checklistData?.items.some(item => item.completed);
+    const isActive = checklist?.items.some(item => item.completed);
     if (isActive) {
       onComplete();
     }

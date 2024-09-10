@@ -41,8 +41,6 @@ import {
  * Input properties for the ChecklistRecurringItem component.
  */
 export type ChecklistRecurringItemProps = {
-  list?: Checklist;
-  listItem?: ChecklistChildItem;
   item: ChecklistItem;
 };
 
@@ -50,7 +48,6 @@ export type ChecklistRecurringItemProps = {
  * A recurring checklist item.
  */
 export function ChecklistRecurringItem({
-  listItem,
   item,
 }: ChecklistRecurringItemProps) {
   const selectedDate = calendarStore.use.selectedDate();
@@ -65,7 +62,12 @@ export function ChecklistRecurringItem({
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
-  const { data: checklistData, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const {
+    data: checklistData,
+    isLoading
+  } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
+  const checklistChildItem = checklist ? checklist.items.find(childItem => childItem.itemId === item.id) : undefined;
 
   /**
    * Handle the checkbox checked/unchecked event.
@@ -75,7 +77,7 @@ export function ChecklistRecurringItem({
     const selectedDate = calendarStore.get.selectedDate();
     if (userId) {
 
-      if (!checklistData) {
+      if (!checklist) {
         // create checklist with reference to origin checklist item
         await createChecklist({
           owner: userId,
@@ -84,37 +86,40 @@ export function ChecklistRecurringItem({
             {
               itemId: item.id,
               completed: event.target.checked,
-              deleted: false
+              deleted: false,
+              order: 1
             }
           ],
           started: event.target.checked === true,
           completed: false
         });
       }
-      if (checklistData) {
+      if (checklist) {
         // update existing checklist with reference to checklist item
-        const listItemExists = checklistData.items.some(childItem => childItem.itemId === item.id);
+        const listItemExists = checklist.items.some(childItem => childItem.itemId === item.id);
         const updatedListItems = listItemExists
-          ? checklistData.items.map(childItem => {
+          ? checklist.items.map(childItem => {
             return childItem.itemId === item.id ? {
               itemId: item.id,
               completed: event.target.checked,
-              deleted: false
+              deleted: false,
+              order: 1
             } : childItem;
           })
           : [
-            ...checklistData.items,
+            ...checklist.items,
             {
               itemId: item.id,
               completed: event.target.checked,
-              deleted: false
+              deleted: false,
+              order: 1
             }
           ];
 
-        const updatedChecklist = { ...checklistData, items: updatedListItems };
+        const updatedChecklist = { ...checklist, items: updatedListItems };
 
         // get count of how many checklist items are completed
-        let checklistItemsCompleted = checklistData.items.filter(item => item.completed).length;
+        let checklistItemsCompleted = checklist.items.filter(item => item.completed).length;
         event.target.checked ? checklistItemsCompleted++ : checklistItemsCompleted--;
 
         // if zero checklist items are completed, checklist.started is set to false
@@ -196,37 +201,41 @@ export function ChecklistRecurringItem({
       const userId = authStore.get.userId();
       if (userId) {
         const newChecklistItem = await createAndFocusOnNewChecklistItem(event.target.value);
-        if (checklistData) {
+        if (checklist) {
           // update checklist
-          const updatedListItems = checklistData.items.map(childItem => {
+          const updatedListItems = checklist.items.map(childItem => {
             return childItem.itemId === item.id ? {
               itemId: item.id,
               completed: false,
-              deleted: true
+              deleted: true,
+              order: 1
             } : childItem
           });
           if (newChecklistItem) {
             updatedListItems.push({
               itemId: newChecklistItem.id,
               completed: false,
-              deleted: false
+              deleted: false,
+              order: 1
             });
           }
-          await updateChecklist({ ...checklistData, items: updatedListItems });
+          await updateChecklist({ ...checklist, items: updatedListItems });
         } else {
           // create checklist
           const childItems = [
             {
               itemId: item.id,
               completed: false,
-              deleted: true
+              deleted: true,
+              order: 1
             }
           ]
           if (newChecklistItem) {
             childItems.push({
               itemId: newChecklistItem.id,
               completed: false,
-              deleted: false
+              deleted: false,
+              order: 1
             })
           }
           await createChecklist({
@@ -247,7 +256,7 @@ export function ChecklistRecurringItem({
     const userId = authStore.get.userId();
     const selectedDate = calendarStore.get.selectedDate();
     if (userId) {
-      if (!checklistData) {
+      if (!checklist) {
         // create checklist with reference to soft deleted origin checklist item
         await createChecklist({
           owner: userId,
@@ -256,34 +265,37 @@ export function ChecklistRecurringItem({
             {
               itemId: item.id,
               completed: false,
-              deleted: true
+              deleted: true,
+              order: 1
             }
           ],
           started: false,
           completed: false
         });
       }
-      if (checklistData) {
-        const listItemExists = checklistData.items.some(childItem => childItem.itemId === item.id);
+      if (checklist) {
+        const listItemExists = checklist.items.some(childItem => childItem.itemId === item.id);
 
         const updatedListItems = listItemExists
-          ? checklistData.items.map(childItem => {
+          ? checklist.items.map(childItem => {
             return childItem.itemId === item.id ? {
               itemId: item.id,
               completed: childItem.completed,
-              deleted: true
+              deleted: true,
+              order: 1
             } : childItem;
           })
           : [
-            ...checklistData.items,
+            ...checklist.items,
             {
               itemId: item.id,
               completed: false,
-              deleted: true
+              deleted: true,
+              order: 1
             }
           ];
         await updateChecklist({
-          ...checklistData,
+          ...checklist,
           items: updatedListItems
         });
       }
@@ -314,7 +326,7 @@ export function ChecklistRecurringItem({
           <Checkbox
             id="checklist-item-completed-checkbox"
             data-testid="checklist-item-completed-checkbox"
-            checked={listItem?.completed ?? false}
+            checked={checklistChildItem?.completed ?? false}
             onChange={handleCheck}
             inputProps={{
               'aria-label': i18n.t({

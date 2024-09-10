@@ -2,7 +2,6 @@
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { calendarStore } from '@/stores/calendar-store';
 import { Checklist, CreateChecklistInput } from './types';
 
 /**
@@ -58,9 +57,12 @@ export const createChecklistAPI = (
 
   /* Get a checklist by date */
   get: async (date: string) => {
-    const response = await graphqlClient.models.Checklist.get({
+    // Note: beginsWith is necessary currently to deal with iOS amplify SDK bug adding Z to end of checklist.date
+    const response = await graphqlClient.models.Checklist.list({
       owner: authStore.get.userId()!,
-      date
+      date: {
+        beginsWith: date
+      }
     });
     if (response.errors) throw response.errors;
     return response.data;

@@ -42,10 +42,11 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   const [checked, setChecked] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
-  const { data: checklist, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const { data: checklistData, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { i18n } = useLingui();
+  const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
 
   /**
    * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
@@ -90,7 +91,8 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
               {
                 itemId: newChecklistItem.id,
                 completed: false,
-                deleted: false
+                deleted: false,
+                order: 1
               }
             ];
             await updateChecklist({
@@ -105,7 +107,8 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
                 {
                   itemId: newChecklistItem.id,
                   completed: false,
-                  deleted: false
+                  deleted: false,
+                  order: 1
                 },
               ],
               started: false,
