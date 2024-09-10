@@ -6,7 +6,8 @@
   "scripts": {
     "codegen": "npx ampx generate graphql-client-code --out ./amplify/generated/models --format modelgen --model-target swift --app-id d9hho3eated2o --branch",
     "configure": "mkdir -p ./dev && npx ampx generate outputs --out-dir ./dev --app-id d9hho3eated2o --branch",
-    "sandbox": "npx ampx sandbox"
+    "sandbox": "npx ampx sandbox",
+    "translate": "npx tsx translate.ts"
   },
   "repository": {
     "type": "git",
@@ -21,6 +22,7 @@
   "devDependencies": {
     "@aws-amplify/backend": "^1.2.1",
     "@aws-amplify/backend-cli": "^1.2.5",
+    "@aws-sdk/client-translate": "^3.624.0",
     "typescript": "^5.5.4"
   }
 }
