@@ -3,9 +3,6 @@ on:
   pull_request:
     branches:
       - main
-  merge_group:
-    types: [checks_requested]
-  workflow_dispatch:
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -29,13 +26,10 @@ jobs:
             android:
             - './apps/android/**'
             - './.github/workflows/android-presubmit.yaml'
-  # merge_groups only block merge if the checks are required
-  # so they have to try to run on PR but they should be skipped
-  # on PR and only run in the merge group
   android-build:
     name: Android PR Build Check
     runs-on: ubuntu-latest
-    if: ${{(needs.changes.outputs.android == 'true' && (github.event.action == 'enqueued' || github.event_name != 'pull_request')) || github.event_name == 'workflow_dispatch'}}
+    if: ${{needs.changes.outputs.android == 'true'}}
     needs: [changes]
     environment: prod
     permissions:
