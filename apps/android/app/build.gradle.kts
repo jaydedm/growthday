@@ -6,8 +6,8 @@ plugins {
   id("org.jetbrains.kotlin.android")
   id("org.jetbrains.kotlin.plugin.compose")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
-  id("com.google.dagger.hilt.android") version "2.49"
-  id("com.google.devtools.ksp") version "2.0.10-1.0.24"
+  id("com.google.dagger.hilt.android") version "2.52"
+  id("com.google.devtools.ksp") version "2.0.20-1.0.25"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -86,9 +86,9 @@ datadog {
 dependencies {
 
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
-  val composeBom = platform("androidx.compose:compose-bom:2024.08.00")
-  val navVersion = "2.7.7"
-  val hiltVersion = "2.49"
+  val composeBom = platform("androidx.compose:compose-bom:2024.09.00")
+  val navVersion = "2.8.0"
+  val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
 
   // Hilt deps
@@ -104,15 +104,15 @@ dependencies {
   implementation("androidx.compose.ui:ui-tooling-preview")
   implementation("androidx.compose.ui:ui-text-google-fonts")
   implementation("androidx.compose.runtime:runtime-livedata")
-  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4")
+  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.5")
   implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
   implementation("io.coil-kt:coil-compose:2.7.0")
-  implementation("com.github.jeziellago:compose-markdown:0.5.3")
-  implementation("com.google.accompanist:accompanist-swiperefresh:0.35.2-beta")
+  implementation("com.github.jeziellago:compose-markdown:0.5.4")
+  implementation("com.google.accompanist:accompanist-swiperefresh:0.36.0")
   implementation("androidx.datastore:datastore-preferences:1.1.1")
-  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.1")
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.2")
 
   // Amplify deps
   implementation("com.amplifyframework:aws-api:2.21.1")
@@ -127,27 +127,27 @@ dependencies {
   implementation("androidx.core:core-ktx:1.13.1")
   implementation("androidx.appcompat:appcompat:1.7.0")
   implementation("androidx.navigation:navigation-compose:$navVersion")
-  implementation("androidx.media3:media3-exoplayer:1.4.0")
-  implementation("androidx.media3:media3-exoplayer-hls:1.4.0")
-  implementation("androidx.media3:media3-session:1.4.0")
-  implementation("androidx.media3:media3-ui:1.4.0")
-  implementation("androidx.media3:media3-cast:1.4.0")
+  implementation("androidx.media3:media3-exoplayer:1.4.1")
+  implementation("androidx.media3:media3-exoplayer-hls:1.4.1")
+  implementation("androidx.media3:media3-session:1.4.1")
+  implementation("androidx.media3:media3-ui:1.4.1")
+  implementation("androidx.media3:media3-cast:1.4.1")
   implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
-  implementation("androidx.activity:activity-compose:1.9.1")
+  implementation("androidx.activity:activity-compose:1.9.2")
   implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
-  implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-  implementation("com.rudderstack.android.sdk:core:1.24.0")
+  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.5")
+  implementation("androidx.navigation:navigation-ui-ktx:2.8.0")
+  implementation("com.rudderstack.android.sdk:core:1.25.0")
   implementation("com.revenuecat.purchases:purchases:8.7.1")
   implementation("com.revenuecat.purchases:purchases-ui:8.7.1")
   implementation("com.github.statsig-io:android-sdk:4.35.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.12.1")
-  implementation("com.datadoghq:dd-sdk-android-ndk:2.12.1")
-  implementation("com.datadoghq:dd-sdk-android-logs:2.12.1")
-  implementation("androidx.compose.material:material-icons-extended:1.6.8")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.13.1-debug")
+  implementation("com.datadoghq:dd-sdk-android-ndk:2.13.1-debug")
+  implementation("com.datadoghq:dd-sdk-android-logs:2.13.1-debug")
+  implementation("androidx.compose.material:material-icons-extended:1.7.0")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
-  implementation("com.hbb20:ccp:2.7.1")
+  implementation("com.hbb20:ccp:2.7.3")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
