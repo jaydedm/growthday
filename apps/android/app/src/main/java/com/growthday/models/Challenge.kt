@@ -1,9 +1,13 @@
 package com.growthday.models
 
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.EntityImage
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.amplifyframework.datastore.generated.model.SocialProof
 import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 data class Challenge(
@@ -15,13 +19,15 @@ data class Challenge(
     val rootSlugId: String?,
     val images: List<EntityImage>?,
     val children: ChallengeChildrenRelationship? = null,
+    val progress: ChallengeProgressModel? = null,
 ) {
     fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
 
     fun hasUnlockedMessage(): String? {
         return startTime?.let {
             val currentDateTime = OffsetDateTime.now()
-            val challengeStartDateTime = OffsetDateTime.parse(it.format())
+            val challengeStartDateTime =
+                OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
             val duration = ChronoUnit.MINUTES.between(currentDateTime, challengeStartDateTime)
 
@@ -34,21 +40,79 @@ data class Challenge(
             }
         }
     }
+
+    val isChallengeEvergreen: Boolean
+        get() = validUntil?.let {
+            val validUntilDateTime =
+                OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            OffsetDateTime.now().isAfter(validUntilDateTime)
+        } ?: false
+
+    val days: List<ChallengeDayModel>
+        get() = children?.entities?.sortedBy { it.order ?: 0 } ?: emptyList()
+
 }
 
 data class ChallengeChildrenRelationship(
-    val entities: List<ChallengeEntity>,
+    val entities: List<ChallengeDayModel>
 )
 
-data class ChallengeEntity(
+data class ChallengeDayModel(
     val title: String?,
     val slugId: String,
     val description: String?,
-    val children: ChallengeChildrenRelationship?,
+    val children: ChallengeTasksRelationship?,
+    val order: Int? = null,
+    val entityType: EntityType? = null,
+    val rootSlugId: String? = null,
+    val images: List<EntityImage>? = null,
+    val visibility: EntityVisibility? = null,
+    val assets: List<Asset>? = null,
+) {
+    val tasks: List<ChallengeTaskModel>
+        get() = children?.entities?.sortedBy { it.order ?: 0 } ?: emptyList()
+}
+
+data class ChallengeTasksRelationship(
+    val entities: List<ChallengeTaskModel>,
+)
+
+data class ChallengeTaskModel(
+    val title: String?,
+    val slugId: String,
+    val description: String?,
+    val order: Int? = null,
+    val completeTime: Temporal.DateTime? = null,
 )
 
 data class ChallengeWithProof(
     val challenge: Challenge,
     val socialProof: SocialProof?,
     val days: Int,
+)
+
+data class ChallengeProgressModel(
+    val id: String,
+    val entityId: String,
+    val startTime: Temporal.DateTime,
+    val endTime: Temporal.DateTime,
+    val coinsEarned: Int,
+    val children: List<ChallengeDayProgressModel>,
+    val owner: String,
+)
+
+data class ChallengeDayProgressModel(
+    val id: String,
+    val startTime: Temporal.DateTime,
+    val completeTime: Temporal.DateTime?,
+    val entityId: String,
+    val coinsEarned: Int,
+    val children: List<ChallengeTaskProgressModel>,
+)
+
+data class ChallengeTaskProgressModel(
+    val id: String,
+    val entityId: String,
+    val completeTime: Temporal.DateTime?,
+    val coinsEarned: Int,
 )

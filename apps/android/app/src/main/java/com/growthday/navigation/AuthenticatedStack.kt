@@ -58,7 +58,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
-import com.growthday.models.ChallengeScreen
+import com.growthday.screens.ChallengeScreen
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
@@ -79,7 +79,6 @@ import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
-import com.revenuecat.purchases.ui.revenuecatui.ExperimentalPreviewRevenueCatUIPurchasesAPI
 import kotlinx.coroutines.launch
 
 /**

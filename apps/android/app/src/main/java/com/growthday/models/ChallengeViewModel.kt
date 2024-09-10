@@ -2,12 +2,22 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.ChallengeDayProgress
+import com.amplifyframework.datastore.generated.model.ChallengeProgress
+import com.amplifyframework.datastore.generated.model.ChallengeTaskProgress
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.FetchStatus
-import com.growthday.services.api.queries.getChallenge
+import com.growthday.services.api.queries.listChallengeProgressByOwnerAndEndTime
+import com.growthday.services.api.requests.createChallengeProgress
+import com.growthday.services.api.requests.getChallenge
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.UUID
 
 class ChallengeViewModel : ViewModel() {
 
@@ -18,14 +28,75 @@ class ChallengeViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(status = FetchStatus.LOADING_DATA)
 
-            getChallenge(challengeId)?.let {
+            getChallenge(challengeId)?.let { challenge ->
+                val challengeProgress = loadChallengeProgress(challengeId)
                 _uiState.value = _uiState.value.copy(
-                    challenge = it,
+                    challenge = challenge,
+                    challengeProgress = challengeProgress,
                     status = FetchStatus.SUCCESS
                 )
             } ?: run {
                 _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
             }
+        }
+    }
+
+    private suspend fun loadChallengeProgress(challengeId: String): ChallengeProgress? {
+        val progressList = listChallengeProgressByOwnerAndEndTime()
+        return progressList?.items?.firstOrNull { it.entityId == challengeId }
+    }
+
+    fun joinChallenge() {
+        viewModelScope.launch {
+            val challenge = _uiState.value.challenge ?: return@launch
+
+            val startTime = if (challenge.isChallengeEvergreen) {
+                OffsetDateTime.now().truncatedTo(ChronoUnit.DAYS)
+            } else {
+                challenge.startTime?.let {
+                    OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                }
+            } ?: return@launch
+
+            val endTime = startTime.plusDays(challenge.days.size.toLong())
+
+            val children = challenge.days.mapIndexed { index, day ->
+                val tasks = day.children?.entities?.map { task ->
+                    ChallengeTaskProgress.builder()
+                        .id(UUID.randomUUID().toString())
+                        .entityId(task.slugId)
+                        .build()
+                }
+
+                ChallengeDayProgress.builder()
+                    .id(UUID.randomUUID().toString())
+                    .startTime(Temporal.DateTime(startTime.plusDays(index.toLong()).toString()))
+                    .entityId(day.slugId)
+                    .coinsEarned(0)
+                    .children(tasks)
+                    .build()
+            }
+
+            val user = AuthSessionModel.getUser()
+            val newProgress = ChallengeProgress.builder()
+                .entityId(challenge.slugId)
+                .startTime(Temporal.DateTime(startTime.toString()))
+                .endTime(Temporal.DateTime(endTime.toString()))
+                .coinsEarned(0)
+                .children(children)
+                .owner(user.userId)
+                .build()
+
+            val status = createChallengeProgress(newProgress)?.let {
+                FetchStatus.SUCCESS
+            } ?: run {
+                FetchStatus.ERROR
+            }
+
+            _uiState.value = _uiState.value.copy(
+                challengeProgress = newProgress,
+                status = status
+            )
         }
     }
 }

@@ -1,4 +1,4 @@
-package com.growthday.services.api.queries
+package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
