@@ -66,8 +66,8 @@ import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
-import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.MyProfileScreen
+import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllChallenges
@@ -78,6 +78,7 @@ import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
+import com.revenuecat.purchases.ui.revenuecatui.ExperimentalPreviewRevenueCatUIPurchasesAPI
 import kotlinx.coroutines.launch
 
 /**
@@ -89,7 +90,6 @@ val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
 val LocalRecentlyPlayedModel =
     compositionLocalOf<RecentlyPlayedModel> { error("No RecentlyPlayedModel provided to AppNavigator") }
-
 
 @Composable
 fun AuthenticatedStack() {

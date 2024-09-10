@@ -114,7 +114,6 @@ dependencies {
   implementation("androidx.datastore:datastore-preferences:1.1.1")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.1")
 
-
   // Amplify deps
   implementation("com.amplifyframework:aws-api:2.21.1")
   implementation("com.amplifyframework:aws-auth-cognito:2.21.1")
@@ -139,6 +138,8 @@ dependencies {
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
   implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
   implementation("com.rudderstack.android.sdk:core:1.24.0")
+  implementation("com.revenuecat.purchases:purchases:8.7.1")
+  implementation("com.revenuecat.purchases:purchases-ui:8.7.1")
   implementation("com.github.statsig-io:android-sdk:4.35.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.12.1")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.12.1")
@@ -165,5 +166,15 @@ dependencies {
   androidTestImplementation("androidx.test:core-ktx:1.6.1")
   debugImplementation("androidx.compose.ui:ui-test-manifest")
   debugImplementation("androidx.compose.ui:ui-tooling")
+
+  modules {
+    module("org.commonmark:commonmark") {
+      replacedBy("com.atlassian.commonmark:commonmark", "i said so")
+    }
+
+    module("org.commonmark:commonmark-ext-gfm-strikethrough") {
+      replacedBy("com.atlassian.commonmark:commonmark-ext-gfm-strikethrough", "i said so")
+    }
+  }
 }
 
