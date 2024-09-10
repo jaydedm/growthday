@@ -156,10 +156,12 @@
   },
   "dashboard": {
     "checklistTitle": "Lista de verificación de hoy",
+    "continueWatchingTab": "Seguir viendo",
     "daily-streak-title": "<0/>Tu racha de crecimiento diaria",
     "evening-streak-title": "<0/>Tu racha de crecimiento vespertina",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
-    "lifescoreTitle": "Puntúa tu día y captura la gratitud"
+    "lifescoreTitle": "Puntúa tu día y captura la gratitud",
+    "recommendedTab": "Recomendado para ti"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{0}</0>",
