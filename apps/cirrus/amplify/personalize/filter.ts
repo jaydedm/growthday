@@ -17,7 +17,7 @@ import { getResourceName } from '../utils/resource';
  * we can parametrize `createFilter` method.
  */
 const FILTER_INCLUDE_PUBLISHED =
-  'INCLUDE ItemID WHERE Items.PUBLISHED IN ("True")';
+  'INCLUDE ItemID WHERE Items.PUBLISHED IN ("True") AND Items.GENRES IN ($entityType)';
 
 /**
  * Creates a filter in Personalize by calling the AWS SDK.

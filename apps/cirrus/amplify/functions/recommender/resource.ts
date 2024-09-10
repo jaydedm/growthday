@@ -1,6 +1,7 @@
 import { defineFunction } from '@aws-amplify/backend';
 import { Backend } from '../../backend';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import { getCdkContext } from '../../utils/context';
 
 /**
  * A lambda that creates a recommender by provided recommender type:
@@ -34,6 +35,7 @@ export const configureRecommenderCreator = (
 ) => {
   const lambda = backend.recommenderCreator;
 
+  lambda.addEnvironment('CONTEXT_NAME', getCdkContext().name);
   lambda.addEnvironment('DATASET_GROUP_ARN', datasetGroup);
 
   lambda.resources.lambda.addToRolePolicy(

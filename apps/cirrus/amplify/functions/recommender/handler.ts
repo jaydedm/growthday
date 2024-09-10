@@ -4,14 +4,17 @@ import {
   PersonalizeClient
 } from '@aws-sdk/client-personalize';
 import { Handler } from 'aws-cdk-lib/aws-lambda';
-import { getResourceName } from '../../utils/resource';
 
 const logger = new Logger({
   serviceName: 'RecommenderCreator',
   logLevel: 'INFO'
 });
 
-const { AWS_REGION = 'us-east-1', DATASET_GROUP_ARN } = process.env;
+const {
+  AWS_REGION = 'us-east-1',
+  CONTEXT_NAME = 'main',
+  DATASET_GROUP_ARN
+} = process.env;
 
 const personalize = new PersonalizeClient({
   region: AWS_REGION
@@ -63,7 +66,7 @@ export const handler: Handler = async (event: CreateRecommenderEvent) => {
   try {
     const response = await personalize.send(
       new CreateRecommenderCommand({
-        name: getResourceName(recommenderConfig.recommenderName),
+        name: `${recommenderConfig.recommenderName}-${CONTEXT_NAME}`,
         recipeArn: recommenderConfig.recipeArn,
         datasetGroupArn: DATASET_GROUP_ARN
       })
