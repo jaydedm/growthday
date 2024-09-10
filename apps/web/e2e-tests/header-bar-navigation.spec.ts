@@ -1,6 +1,6 @@
+import { test, expect, Page } from './fixtures-auth';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import upperFirst from 'lodash/upperFirst';
-import { expect, test } from './fixtures-auth';
 import { clickBackdrop } from './utils/clickBackdrop';
 import { openUserMenu } from './utils/userMenu';
 
@@ -224,7 +224,6 @@ test.describe('Header Bar Navigation', () => {
     page
   }) => {
     // Click on the Sign-in button and verify that it navigates to the sign-in page
-
     await openUserMenu(page);
 
     // Signout first to ensure the Sign-in button is visible
@@ -243,6 +242,7 @@ test.describe('Header Bar Navigation', () => {
     // Assert that the link leads to the correct url
     await expect(signIn).toHaveAttribute('href', '/sign-in');
   });
+  
 
   // Test for managing profile and settings
   test.skip('should display Profile icon', async ({ page }) => {
