@@ -21,7 +21,7 @@ export function generateEntityMetadata(entity: EntityItem | ParentEntityItem) {
     )?.[0]?.url ?? '';
 
   if (!image) {
-    image = staticImages.socialShare[entity.entityType];
+    image = (staticImages.socialShare as any)[entity.entityType];
   }
 
   const APP_URL = process.env.APP_URL ?? '';

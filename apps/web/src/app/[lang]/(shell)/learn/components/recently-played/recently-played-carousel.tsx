@@ -16,7 +16,7 @@ import { EntityCard } from '../entities/entity-card';
 import { useLingui } from '@lingui/react';
 
 export type RecentlyPlayedCarouselProps = {
-  title: ReactElement;
+  title?: ReactElement;
   path?: string;
   items?: RecentlyPlayedItem[];
   CarouselProps?: CarouselProps;
@@ -102,7 +102,7 @@ export function RecentlyPlayedCarousel({
   }
   return (
     <Stack position="relative" spacing={2} direction="column">
-      <Typography variant="h5">{title}</Typography>
+      {title && <Typography variant="h5">{title}</Typography>}
       {path && (
         <Link
           sx={{

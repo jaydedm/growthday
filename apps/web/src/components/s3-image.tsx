@@ -1,4 +1,5 @@
 import { useS3Images } from '@/hooks/use-s3-images';
+import { staticImages } from '@/utils/static-images';
 import { styled } from '@mui/material/styles';
 import Image, { ImageProps } from 'next/image';
 import { ForwardedRef, forwardRef } from 'react';
@@ -24,7 +25,7 @@ function S3ImageInternal(
       alt=""
       ref={ref}
       {...props}
-      src={data?.url?.href || src || ''}
+      src={data?.url?.href || src || staticImages.blurhash}
     />
   );
 }

@@ -11,6 +11,7 @@ import Typography from '@mui/material/Typography';
 import { useMemo } from 'react';
 import { DashboardStreak } from './dashboard-streak';
 import { DashboardCards } from './dashboard-cards';
+import { DashboardTabs } from './dashboard-tabs';
 
 export function DashboardLayout({ date }: { date: string }) {
   const { data } = useGetDashboardCard(date);
@@ -33,6 +34,7 @@ export function DashboardLayout({ date }: { date: string }) {
 
   return (
     <PageLayout>
+      <DashboardTabs />
       <Stack direction="column" spacing={0.5}>
         <Stack spacing={2} justifyContent="space-between">
           <Typography
