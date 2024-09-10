@@ -16,8 +16,8 @@ import { getResourceName } from '../utils/resource';
  * Note: Currently this is the only filter we use. When more filter are added,
  * we can parametrize `createFilter` method.
  */
-const FILTER_EXCLUDE_UNPUBLISHED =
-  'EXCLUDE ItemID WHERE Items.PUBLISHED IN ("false")';
+const FILTER_INCLUDE_PUBLISHED =
+  'INCLUDE ItemID WHERE Items.PUBLISHED IN ("True")';
 
 /**
  * Creates a filter in Personalize by calling the AWS SDK.
@@ -40,7 +40,7 @@ export function createFilter(
     service: 'Personalize',
     parameters: {
       datasetGroupArn: datasetGroupArn,
-      filterExpression: FILTER_EXCLUDE_UNPUBLISHED,
+      filterExpression: FILTER_INCLUDE_PUBLISHED,
       name: filterName
     },
     physicalResourceId: PhysicalResourceId.of(`${datasetGroupArn}-CreateFilter`)

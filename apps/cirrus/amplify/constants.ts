@@ -4,4 +4,4 @@
  * AWS managed role AmazonPersonalizeFullAccess grants access to all S3 buckets
  * that contain `personalize` in their name.
  */
-export const PERSONALIZE_DATASETS_BUCKET = 'cirrus-personalize-datasets';
+export const PERSONALIZE_DATASETS_BUCKET_PREFIX = 'personalize-datasets';

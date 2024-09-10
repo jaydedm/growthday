@@ -6,7 +6,7 @@ import {
   configureCopyDatasetsFromBucket
 } from './functions/datasets/copy-from-bucket/resource';
 import { PersonalizeStack } from './personalize/resource';
-import { PERSONALIZE_DATASETS_BUCKET } from './constants';
+import { PERSONALIZE_DATASETS_BUCKET_PREFIX } from './constants';
 import {
   configureRecommenderCreator,
   recommenderCreator
@@ -61,35 +61,35 @@ configureCopyDatasetsFromBucket(backend);
 const eventStack = new EventStack(
   backend.createStack('event'),
   ssmParamResolver,
-  'EventResources'
+  'EventStack'
 );
 
 // Personalize API
-const personalizeApi = new PersonalizeStack(
+const personalizeStack = new PersonalizeStack(
   backend.createStack('personalize'),
-  'PersonalizeApi',
-  PERSONALIZE_DATASETS_BUCKET
+  'PersonalizeStack',
+  PERSONALIZE_DATASETS_BUCKET_PREFIX
 );
 
 // Configure recommender lambda
 configureRecommenderCreator(
   backend,
-  personalizeApi.datasetGroup.attrDatasetGroupArn
+  personalizeStack.datasetGroup.attrDatasetGroupArn
 );
 
 // Configure personalise lambdas
 configureDynamoStreamEntityPutItem(
   backend,
   ssmParamResolver,
-  personalizeApi.datasetItems.attrDatasetArn
+  personalizeStack.datasetItems.attrDatasetArn
 );
 configureDynamoStreamUserLifescoreSync(
   backend,
   ssmParamResolver,
-  personalizeApi.datasetItems.attrDatasetArn
+  personalizeStack.datasetItems.attrDatasetArn
 );
 configureEventTrackerEntityInteractions(
   backend,
-  personalizeApi.eventTracker,
+  personalizeStack.eventTracker,
   eventStack.interactionsQueue
 );

@@ -3,7 +3,11 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 import * as cdk from 'aws-cdk-lib';
 import * as constructs from 'constructs';
 import { CfnDatasetGroup, CfnDataset } from 'aws-cdk-lib/aws-personalize';
-import { getLowercaseResourceName, getResourceName } from '../utils/resource';
+import {
+  getLowercaseResourceName,
+  getResourceName,
+  getResourceNameWithAccountSuffix
+} from '../utils/resource';
 import { EventTracker, Filter } from './types';
 import { createEventTracker } from './event-tracker';
 import { createFilter } from './filter';
@@ -32,8 +36,11 @@ export class PersonalizeStack extends constructs.Construct {
   ) {
     super(scope, id);
     this.id = id;
-    this.bucket = bucketWithDatasets;
     this.stack = cdk.Stack.of(this);
+    this.bucket = getResourceNameWithAccountSuffix(
+      bucketWithDatasets,
+      this.stack
+    );
 
     // Initialize dataset group
     this.datasetGroup = this.createDatasetGroup();

@@ -1,17 +1,12 @@
 import { defineFunction } from '@aws-amplify/backend';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import { Backend } from '../../../backend';
-import { PERSONALIZE_DATASETS_BUCKET } from '../../../constants';
+import { PERSONALIZE_DATASETS_BUCKET_PREFIX } from '../../../constants';
+import { getResourceNameWithAccountSuffix } from '../../../utils/resource';
 
 export const copyDatasetsFromBucket = defineFunction({
   name: 'copy-datasets-from-bucket',
-  entry: './handler.ts',
-  environment: {
-    BUCKET_SOURCE: PERSONALIZE_DATASETS_BUCKET,
-    // Storage bucket
-    BUCKET_DESTINATION: '',
-    LOG_LEVEL: 'INFO'
-  }
+  entry: './handler.ts'
 });
 
 export const configureCopyDatasetsFromBucket = (backend: Backend) => {
@@ -20,11 +15,19 @@ export const configureCopyDatasetsFromBucket = (backend: Backend) => {
   const datasetsBucket = s3.Bucket.fromBucketName(
     storageBucket,
     'PersonalizeDatasetsBucket',
-    PERSONALIZE_DATASETS_BUCKET
+    PERSONALIZE_DATASETS_BUCKET_PREFIX
   );
 
   storageBucket.grantReadWrite(lambda, '*');
   datasetsBucket.grantRead(lambda, '*');
+
+  backend.copyDatasetsFromBucket.addEnvironment(
+    'BUCKET_SOURCE',
+    getResourceNameWithAccountSuffix(
+      PERSONALIZE_DATASETS_BUCKET_PREFIX,
+      lambda.stack
+    )
+  );
 
   backend.copyDatasetsFromBucket.addEnvironment(
     'BUCKET_DESTINATION',

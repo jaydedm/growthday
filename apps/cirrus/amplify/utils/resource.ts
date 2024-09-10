@@ -1,6 +1,7 @@
 import { getCdkContext } from './context';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { Construct } from 'constructs';
+import { Stack } from 'aws-cdk-lib';
 
 /**
  * Gets the resource name in the form:
@@ -11,9 +12,24 @@ export function getResourceName(resource: string, length = 64) {
   return [resource, context.name].join('-').slice(0, length);
 }
 
+/**
+ * Gets the resource name in the form:
+ * {contextName}{ResourceName}
+ */
 export function getResourceNameWithContextPrefix(resource: string) {
   const context = getCdkContext();
   return `${context.name}${resource}`;
+}
+
+/**
+ * Gets the resource name in the form:
+ * {ResourceName}-{AccountId}-{Region}
+ */
+export function getResourceNameWithAccountSuffix(
+  resource: string,
+  stack: Stack
+) {
+  return [resource, stack.account, stack.region].join('-');
 }
 
 /**
