@@ -1,12 +1,17 @@
 'use client';
 
+import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
+import { HomeIcon } from '@/assets/icons/menu/home-icon';
+import { JournalIcon } from '@/assets/icons/menu/journal-icon';
 import { LearnIcon } from '@/assets/icons/menu/learn-icon';
+import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
 import { NoteIcon } from '@/assets/icons/menu/note-icon';
+import { PlanIcon } from '@/assets/icons/menu/plan-icon';
+import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
 import { appStore } from '@/stores/app-store';
-import { listItemButtonClasses, SvgIconProps } from '@mui/material';
-import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { listItemButtonClasses, SvgIconProps } from '@mui/material';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import List, { ListProps } from '@mui/material/List';
@@ -14,22 +19,13 @@ import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import { HomeIcon } from '@/assets/icons/menu/home-icon';
-import { JournalIcon } from '@/assets/icons/menu/journal-icon';
-import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
-import { PlanIcon } from '@/assets/icons/menu/plan-icon';
-import { CommunityIcon } from '@/assets/icons/menu/community-icon';
-import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
-import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
-import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
-import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
-import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
+import { usePathname } from 'next/navigation';
 import {
   ComponentType,
   Fragment,
+  MouseEvent,
   ReactElement,
-  useCallback,
-  MouseEvent
+  useCallback
 } from 'react';
 
 type MenuItem = {
@@ -84,7 +80,6 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.life-scores">Life Scores</Trans>,
       ariaLabel: i18n.t('left-nav.life-scores')
     },
-    /*
     {
       id: 'nav-checklists',
       href: '/checklists',
@@ -92,7 +87,6 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.checklists">Checklists</Trans>,
       ariaLabel: i18n.t('left-nav.checklists')
     },
-    */
     {
       id: 'nav-notes',
       href: '/notes',
