@@ -7,6 +7,5 @@ data class ChallengeDetails(
     val challenge: Challenge,
     val socialProof: SocialProof?,
     val days: Int,
-    val totalTasks: Int,
     val imageUrl: String,
 )

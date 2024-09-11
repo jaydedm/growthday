@@ -16,6 +16,7 @@ suspend fun getChallenge(slugId: String): Challenge? {
                 description
                 rootSlugId
                 startTime
+                order
                 validUntil
                 visibility
                 images {
@@ -25,14 +26,61 @@ suspend fun getChallenge(slugId: String): Challenge? {
                     url
                 }
                 children {
+                  entities {
+                    items {
+                      slugId
+                      entityType
+                      title
+                      description
+                      order
+                      rootSlugId
+                      visibility
+                      images {
+                        height
+                        width
+                        imageType
+                        url
+                      }
+                      assets {
+                        items {
+                          id
+                          locator
+                          title
+                          description
+                          assetType
+                        }
+                      }
+                      children {
                         entities {
-                            items {
-                                slugId
+                          items {
+                            slugId
+                            entityType
+                            title
+                            description
+                            order
+                            rootSlugId
+                            visibility
+                            images {
+                              height
+                              width
+                              imageType
+                              url
+                            }
+                            assets {
+                              items {
+                                id
+                                locator
                                 title
                                 description
+                                assetType
+                              }
                             }
+                          }
                         }
+                      }
                     }
+                  }
+                }
             }
         }
     """.trimIndent()

@@ -9,8 +9,8 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listChallenges
 import com.growthday.services.api.queries.listEntitiesByType
+import com.growthday.services.api.requests.listChallenges
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope

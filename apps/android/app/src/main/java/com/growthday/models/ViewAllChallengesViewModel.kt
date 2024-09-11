@@ -10,8 +10,8 @@ import com.growthday.models.state.ChallengeDetails
 import com.growthday.models.state.ViewAllChallengeUiState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listChallengeProgressByOwnerAndEndTime
-import com.growthday.services.api.queries.listChallenges
+import com.growthday.services.api.requests.listChallengeProgressByOwnerAndEndTime
+import com.growthday.services.api.requests.listChallenges
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -64,16 +64,14 @@ class ViewAllChallengesViewModel : ViewModel() {
                         challenge = challenge,
                         socialProof = getSocialProof(challenge.slugId),
                         days = calculateDays(challenge),
-                        totalTasks = calculateChallengeTotalTasks(challenge),
                         imageUrl = challenge.images?.firstOrNull()?.url.orEmpty()
                     )
                 }
             }?.awaitAll() ?: emptyList()
         }
 
-    private suspend fun fetchInProgressChallenges(): List<ChallengeProgress> {
-        return listChallengeProgressByOwnerAndEndTime()?.items?.toList() ?: emptyList()
-    }
+    private suspend fun fetchInProgressChallenges(): List<ChallengeProgress> =
+        listChallengeProgressByOwnerAndEndTime()?.items?.toList() ?: emptyList()
 
     private fun mergeChallenges(
         challengeDetails: List<ChallengeDetails>,
@@ -85,7 +83,7 @@ class ViewAllChallengesViewModel : ViewModel() {
             val challengeWithDetails = challengeMap.remove(inProgressChallenge.entityId)
 
             val completedTasks = calculateCompletedTasks(inProgressChallenge.children)
-            val totalTasks = calculateDailyTotalTasks(inProgressChallenge.children)
+            val totalTasks = challengeWithDetails?.challenge?.days?.sumOf { day -> day.tasks.size } ?: 0
 
             ChallengeUiModel(
                 challenge = challengeWithDetails?.challenge,
@@ -109,7 +107,7 @@ class ViewAllChallengesViewModel : ViewModel() {
                     isComplete = false,
                     joinCount = it.socialProof?.joinCount,
                     days = it.days,
-                    totalTasks = it.totalTasks,
+                    totalTasks = 0,
                     completedTasksCount = 0,
                     imageUrl = it.imageUrl
                 )
@@ -123,21 +121,6 @@ class ViewAllChallengesViewModel : ViewModel() {
 
     private fun calculateDays(challenge: Challenge): Int {
         return challenge.children?.entities?.size ?: 0
-    }
-
-    private fun calculateChallengeTotalTasks(challenge: Challenge): Int {
-        var totalTasks = challenge.children?.entities?.size ?: 0
-
-        challenge.children?.entities?.forEach { childEntity ->
-            val childTasks = childEntity.children?.entities?.size ?: 0
-            totalTasks += childTasks
-        }
-
-        return totalTasks
-    }
-
-    private fun calculateDailyTotalTasks(dayProgressList: List<ChallengeDayProgress>?): Int {
-        return dayProgressList?.sumOf { it.children?.size ?: 0 } ?: 0
     }
 
     private fun calculateCompletedTasks(dayProgressList: List<ChallengeDayProgress>?): Int {

@@ -2,15 +2,18 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.ChallengeDayProgress
 import com.amplifyframework.datastore.generated.model.ChallengeProgress
 import com.amplifyframework.datastore.generated.model.ChallengeTaskProgress
+import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.FetchStatus
-import com.growthday.services.api.queries.listChallengeProgressByOwnerAndEndTime
+import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createChallengeProgress
 import com.growthday.services.api.requests.getChallenge
+import com.growthday.services.api.requests.listChallengeProgressByOwnerAndEndTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -30,15 +33,22 @@ class ChallengeViewModel : ViewModel() {
 
             getChallenge(challengeId)?.let { challenge ->
                 val challengeProgress = loadChallengeProgress(challengeId)
+                val socialProof = getSocialProof(challengeId)
+
                 _uiState.value = _uiState.value.copy(
                     challenge = challenge,
                     challengeProgress = challengeProgress,
-                    status = FetchStatus.SUCCESS
+                    status = FetchStatus.SUCCESS,
+                    joinCount = socialProof?.joinCount
                 )
             } ?: run {
                 _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
             }
         }
+    }
+
+    private suspend fun getSocialProof(challengeId: String): SocialProof? {
+        return GrowthDayAPI.query(ModelQuery.get(SocialProof::class.java, challengeId))
     }
 
     private suspend fun loadChallengeProgress(challengeId: String): ChallengeProgress? {
@@ -98,5 +108,14 @@ class ChallengeViewModel : ViewModel() {
                 status = status
             )
         }
+    }
+
+    fun selectTab(tab: ChallengeTab) {
+        _uiState.value = _uiState.value.copy(selectedTab = tab)
+    }
+
+    enum class ChallengeTab {
+        INTRODUCTION,
+        TASKS
     }
 }
