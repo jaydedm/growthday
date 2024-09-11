@@ -44,6 +44,8 @@ object Identifiers {
             const val title = "You"
             const val signOutButton = "sign-out-button"
             const val feedbackButton = "feedback-button"
+            const val privacyButton = "privacy-button"
+            const val protectPrivacyButton = "protect-privacy-button"
             const val settingsButton = "settings-button"
             const val billingButton = "billing-button"
             const val referralButton = "referral-button"

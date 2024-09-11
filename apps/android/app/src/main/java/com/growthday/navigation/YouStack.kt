@@ -46,6 +46,9 @@ import com.growthday.screens.settings.ChangePasswordScreen
 import com.growthday.screens.settings.ChangePhoneScreen
 import com.growthday.screens.settings.ChangeTimezoneScreen
 import com.growthday.screens.settings.ChangeZipCodeScreen
+import com.growthday.screens.settings.PrivacyEditNameScreen
+import com.growthday.screens.settings.PrivacyProtectScreen
+import com.growthday.screens.settings.PrivacyScreen
 import com.growthday.screens.settings.SettingsScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -161,7 +164,8 @@ sealed class YouStackScreens() {
         override fun getItems(): List<MenuItemData> =
             TopSection.getItems() +
             AccountSection.getItems() +
-            SettingsSection.getItems()
+            SettingsSection.getItems() +
+            PrivacySection.getItems()
     }
 
     data object TopSection : YouStackScreens() {
@@ -255,6 +259,13 @@ sealed class YouStackScreens() {
                     testTag = Identifiers.Screens.You.feedbackButton
                 ),
                 MenuItemData(
+                    title = stringResource(R.string.privacy),
+                    icon = R.drawable.feedback,
+                    route = "detail_screen/Privacy",
+                    screen = { PrivacyScreen() },
+                    testTag = Identifiers.Screens.You.privacyButton
+                ),
+                MenuItemData(
                     title = stringResource(R.string.log_out),
                     icon = R.drawable.logout,
                     route = "detail_screen/LogOut",
@@ -275,6 +286,29 @@ sealed class YouStackScreens() {
                             authSession.signOut()
                         }
                     }
+                )
+            )
+        }
+    }
+
+    data object PrivacySection : YouStackScreens() {
+        @Composable
+        override fun getItems(): List<MenuItemData> {
+            return listOf(
+                MenuItemData(
+                    title = stringResource(R.string.privacy_how_we_protect),
+                    icon = R.drawable.settings,
+                    route = "privacy/protect-privacy",
+                    screen = { PrivacyProtectScreen() },
+                    testTag = Identifiers.Screens.You.protectPrivacyButton
+                ),
+                MenuItemData(
+                    title = stringResource(R.string.privacy),
+                    icon = R.drawable.settings,
+                    route = "privacy/edit-name/{initialName}",
+                    screen = { PrivacyEditNameScreen() },
+                    testTag = Identifiers.Screens.You.protectPrivacyButton,
+                    showTopBar = false,
                 )
             )
         }

@@ -206,6 +206,12 @@
   <string name="please_try_searching_again">Please try searching again.</string>
   <string name="privacy">Privacy</string>
   <string name="privacy_description">We take your privacy seriously. That’s why we’ve built GrowthDay with rock-solid security to ensure that your personal information is yours alone.</string>
+  <string name="privacy_how_we_protect">How we protect you</string>
+  <string name="privacy_link">Privacy Policy</string>
+  <string name="privacy_more_info">For more information, read our </string>
+  <string name="privacy_message_one">GrowthDay employees can’t read your Journal entries, your notes, or your personal scores. This information is protected with the highest levels of encryption, and we have stringent security processes in place for our personnel.</string>
+  <string name="privacy_message_two">No-one in the GrowthDay community, including our coaches, can see any of your activity apart from public comments you make.</string>
+  <string name="privacy_message_three">You can post comments to coaches and the GrowthDay community under any name.</string>
   <string name="privacy_title">How we protect your information?</string>
   <string name="profile_label">Profile</string>
   <string name="proceed">Proceed</string>
