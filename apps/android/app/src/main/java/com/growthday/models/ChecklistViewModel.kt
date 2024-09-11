@@ -25,12 +25,11 @@ class ChecklistViewModel : ViewModel() {
     private val _selectedDate = MutableStateFlow(CalendarViewModel.currentDate)
     private val _checklistItems = MutableStateFlow<Map<String, ChecklistItem>>(emptyMap())
     private val _dailyChecklistItems = MutableStateFlow<Map<String, ChecklistItem>>(emptyMap())
-    private val _weeklyChecklistItems = MutableStateFlow<Map<String, ChecklistItem>>(emptyMap())
     private val _checklist = MutableStateFlow<Checklist?>(null)
-    val isLoading = MutableStateFlow(true)
-    val newItemCount = MutableStateFlow(0)
-    val isCelebrationModalPresented = MutableStateFlow(false)
+    private val _newItemCount = MutableStateFlow(0)
 
+    val isLoading = MutableStateFlow(true)
+    val isCelebrationModalPresented = MutableStateFlow(false)
     val completableChecklistItems: StateFlow<Map<String, CompletableChecklistItem>> by lazy {
         deriveCompletableChecklistItems()
     }
@@ -42,7 +41,6 @@ class ChecklistViewModel : ViewModel() {
     init {
         observeSelectedDate()
         getDailyChecklistItems()
-        getWeeklyChecklistItems()
     }
 
     /**
@@ -92,12 +90,12 @@ class ChecklistViewModel : ViewModel() {
     /**
      * The number of placeholder items to display in the checklist.
      * Default is 3 - the number of [ItemCompletion]s in the Checklist with deleted == false,
-     * plus [newItemCount]. [newItemCount] is incremented each time the user taps Add New Item
+     * plus [_newItemCount]. [_newItemCount] is incremented each time the user taps Add New Item
      * */
     private fun derivePlaceholderItemCount(): StateFlow<Int> {
         return combine(
             completableChecklistItems,
-            newItemCount
+            _newItemCount
         ) { items, newItemCount ->
             val nonDeletedItems = items.values.filter { !it.itemCompletion.deleted }
             maxOf(0, 3 - nonDeletedItems.count()) + newItemCount
@@ -110,7 +108,7 @@ class ChecklistViewModel : ViewModel() {
 
     /**
      * Observes [_selectedDate] for changes.
-     * When it changes, we reset [newItemCount] and fetch the [Checklist] and [ChecklistItem]s
+     * When it changes, we reset [_newItemCount] and fetch the [Checklist] and [ChecklistItem]s
      * for the new date.
      * */
     private fun observeSelectedDate() {
@@ -126,15 +124,15 @@ class ChecklistViewModel : ViewModel() {
     }
 
     private fun resetNewItemCount() {
-        newItemCount.value = 0
+        _newItemCount.value = 0
     }
 
     fun incrementNewItemCount() {
-        newItemCount.value += 1
+        _newItemCount.value += 1
     }
 
     fun decrementNewItemCount() {
-        newItemCount.value = maxOf(0, newItemCount.value - 1)
+        _newItemCount.value = maxOf(0, _newItemCount.value - 1)
     }
 
     fun setDate(date: LocalDate) {
@@ -181,18 +179,6 @@ class ChecklistViewModel : ViewModel() {
             }
         }
     }
-
-    private fun getWeeklyChecklistItems() {
-        viewModelScope.launch {
-            CheckListRequests.listRecurringItemsBy(
-                frequency = ItemFrequency.WEEKLY
-            )?.let { weeklyItems ->
-                this@ChecklistViewModel._weeklyChecklistItems.value =
-                    weeklyItems.associateBy { it.id }
-            }
-        }
-    }
-
 
     fun add(taskName: String) {
         viewModelScope.launch {
@@ -425,29 +411,19 @@ class ChecklistViewModel : ViewModel() {
         itemId: String,
         frequency: ItemFrequency
     ) {
-        // TODO: Remove end date?
-        val selectedDate = _selectedDate.value
         val checklistItem = completableChecklistItems.value[itemId]?.checklistItem ?: return
 
         val updatedChecklistItem = checklistItem.copyOfBuilder().apply {
-            endDate(null)
             frequency(frequency)
-            weekday(
-                when (frequency) {
-                    ItemFrequency.WEEKLY -> DayOfWeek.valueOf(selectedDate.dayOfWeek.name)
-                    else -> DayOfWeek.NONE
-                }
-            )
         }.build()
 
         // Remove the local ChecklistItem from whichever map it was in originally
-        listOf(_dailyChecklistItems, _weeklyChecklistItems, _checklistItems).forEach { items ->
+        listOf(_dailyChecklistItems, _checklistItems).forEach { items ->
             items.update { it - itemId }
         }
 
         // Add the updated ChecklistItem to the correct map
         when (frequency) {
-            ItemFrequency.WEEKLY -> _weeklyChecklistItems
             ItemFrequency.DAILY -> _dailyChecklistItems
             else -> null
         }?.update { it + (itemId to updatedChecklistItem) }

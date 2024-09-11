@@ -128,25 +128,6 @@ object CheckListRequests {
             .build<ChecklistItem>()
         return GrowthDayAPI.mutate(req)
     }
-
-    // TODO: Remove - not using
-    suspend fun delete(checkList: Checklist): Checklist? {
-        val input = UpdateChecklistInput(
-            completed = checkList.completed,
-            date = checkList.date,
-            items = checkList.items,
-            owner = checkList.owner,
-            started = checkList.started
-        )
-        val req = (ModelMutation.delete(checkList) as AppSyncGraphQLRequest).newBuilder()
-            .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable(
-                "input", "DeleteChecklistInput!",
-                input
-            )
-            .build<Checklist>()
-        return GrowthDayAPI.mutate(req)
-    }
 }
 
 data class UpdateChecklistItemInput(
