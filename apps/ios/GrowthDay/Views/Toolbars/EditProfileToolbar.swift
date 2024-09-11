@@ -2,7 +2,8 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func editProfileToolbar(_ title: String? = nil, onSave: @escaping () -> (), isDiabled: Bool = false) -> some ToolbarContent {
+    static func editProfileToolbar(_ title: String? = nil, onSave: @escaping () -> (), isDisabled: Bool = false, dismiss: DismissAction) -> some ToolbarContent {
+        self.backButton(dismiss: dismiss)
         
         self.title(content: title)
         
@@ -10,7 +11,7 @@ extension Toolbars {
             Button(action: onSave) {
                Text("Save").bold()
            }
-            .disabled(isDiabled)
+            .disabled(isDisabled)
         }
     }
 }

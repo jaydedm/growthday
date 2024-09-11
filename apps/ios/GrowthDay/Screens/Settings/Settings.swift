@@ -7,9 +7,11 @@ struct Settings: View {
         List {
             Group {
                 UserProfileInfoView()
+                
                 Rectangle()
                     .fill(.neutral200)
                     .frame(width: UIScreen.main.bounds.width, height: 10)
+                
                 AccountInfoView()
 
                 Rectangle()
@@ -17,6 +19,27 @@ struct Settings: View {
                     .frame(width: UIScreen.main.bounds.width, height: 10)
 
                 FeedbackView()
+                
+                Rectangle()
+                    .fill(.neutral200)
+                    .frame(width: UIScreen.main.bounds.width, height: 10)
+                
+                Section {
+                    VStack(alignment: .leading) {
+                        Text("Privacy")
+                            .typography(.heading4)
+                            .padding(.bottom, 20)
+                        
+                        NavigationLink(destination: { PrivacyScreen() }) {
+                            VStack(alignment: .leading) {
+                                Text("Data Privacy")
+                                    .typography(.body)
+                                    .foregroundStyle(.textPrimary)
+                            }
+                        }
+                        .padding(.bottom, 16)
+                    }
+                }
             }
             .listSectionSeparator(.hidden)
         }

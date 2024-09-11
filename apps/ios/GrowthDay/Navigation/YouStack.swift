@@ -65,6 +65,23 @@ struct YouStack: View {
                     MenuItem(iconName: "feedback", title: "Feedback") {
                         FeedbackScreen()
                     }
+                    
+                    NavigationLink(destination: { PrivacyScreen() }) {
+                        HStack {
+                            Image(systemName: "lock")
+                                .font(.system(size: 24))
+                                .fontWeight(.light)
+                            
+                            Text("Privacy")
+                                .font(.system(size: 14))
+                                .fontWeight(.medium)
+                            
+                            Spacer()
+                        }
+                        .padding(.horizontal, 20)
+                    }
+                    .buttonStyle(PlainButtonStyle()).padding(.vertical, 2)
+
                     MenuItem(iconName: "logout", title: "Log out", action: {
                         Task {
                             await authSession.signOut()

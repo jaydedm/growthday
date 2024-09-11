@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct Toolbars {
-    
     @ToolbarContentBuilder
     static func basic(_ title: String = "", dismiss: DismissAction) -> some ToolbarContent {
         self.backButton(dismiss: dismiss)

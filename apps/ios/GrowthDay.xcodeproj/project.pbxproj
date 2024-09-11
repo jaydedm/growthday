@@ -54,6 +54,8 @@
 		5203D72E2B98E50C009101A6 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5203D7252B98E50C009101A6 /* Inter-Light.ttf */; };
 		5203D72F2B98E50C009101A6 /* Inter-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5203D7262B98E50C009101A6 /* Inter-Black.ttf */; };
 		5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5203D7312B98E643009101A6 /* GrowthDayLogo.swift */; };
+		520723A22C8F752E00073C84 /* PrivacyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520723A12C8F752E00073C84 /* PrivacyScreen.swift */; };
+		520723A42C8F805300073C84 /* ChangeUserProfileNameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520723A32C8F805300073C84 /* ChangeUserProfileNameScreen.swift */; };
 		5207769B2C81FE6E005AD34E /* LearnScreenRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5207769A2C81FE6E005AD34E /* LearnScreenRequests.swift */; };
 		520776A02C8745EF005AD34E /* PaywallModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5207769F2C8745EF005AD34E /* PaywallModifier.swift */; };
 		520ADEB82C5D1853009E13E3 /* WelcomeToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520ADEB72C5D1853009E13E3 /* WelcomeToolbar.swift */; };
@@ -542,6 +544,8 @@
 		5203D7252B98E50C009101A6 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
 		5203D7262B98E50C009101A6 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
 		5203D7312B98E643009101A6 /* GrowthDayLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthDayLogo.swift; sourceTree = "<group>"; };
+		520723A12C8F752E00073C84 /* PrivacyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyScreen.swift; sourceTree = "<group>"; };
+		520723A32C8F805300073C84 /* ChangeUserProfileNameScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeUserProfileNameScreen.swift; sourceTree = "<group>"; };
 		5207769A2C81FE6E005AD34E /* LearnScreenRequests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LearnScreenRequests.swift; sourceTree = "<group>"; };
 		5207769F2C8745EF005AD34E /* PaywallModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallModifier.swift; sourceTree = "<group>"; };
 		520ADEB72C5D1853009E13E3 /* WelcomeToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeToolbar.swift; sourceTree = "<group>"; };
@@ -1395,6 +1399,8 @@
 				52855F832C6FEFB200492EF3 /* ChangePasswordScreen.swift */,
 				5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */,
 				7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */,
+				520723A12C8F752E00073C84 /* PrivacyScreen.swift */,
+				520723A32C8F805300073C84 /* ChangeUserProfileNameScreen.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -2062,6 +2068,7 @@
 				52F899A22BD6D86000A96BD3 /* DailyFire.swift in Sources */,
 				528443802C5C0DC300484671 /* JournalEditToolbar.swift in Sources */,
 				5249C2EB2C7781EF00CCE436 /* CommentLike+Schema.swift in Sources */,
+				520723A42C8F805300073C84 /* ChangeUserProfileNameScreen.swift in Sources */,
 				7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */,
 				5249C2C82C7781EF00CCE436 /* EntityVisibility.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
@@ -2536,6 +2543,7 @@
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
 				522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */,
 				5249C2EE2C7781EF00CCE436 /* Address.swift in Sources */,
+				520723A22C8F752E00073C84 /* PrivacyScreen.swift in Sources */,
 				7CA846A82C3582E10071FA9E /* NoteEntityCard.swift in Sources */,
 				5297459A2BE95731005E7730 /* GetDailyFire.swift in Sources */,
 				7C96E3862C6A3142002241F1 /* ReportIssueTabView.swift in Sources */,

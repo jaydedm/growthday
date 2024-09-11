@@ -2,6 +2,7 @@ import SwiftUI
 
 struct EditSocialMediaLinkView: View {
     @Binding var socialMediaLink: String
+    @Environment(\.dismiss) private var dismiss
     var type: SocialMediaType
     var onSave: () -> Void
 
@@ -19,7 +20,7 @@ struct EditSocialMediaLinkView: View {
             }
             .padding()
             .toolbar {
-                Toolbars.editProfileToolbar(type.title, onSave: onSave)
+                Toolbars.editProfileToolbar(type.title, onSave: onSave, dismiss: dismiss)
             }
         }
         .presentationDetents([.fraction(0.5)])

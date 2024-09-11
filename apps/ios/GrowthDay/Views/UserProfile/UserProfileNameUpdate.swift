@@ -24,6 +24,7 @@ struct UserProfileNameUpdate: View {
 struct UserProfileNameInput: View {
     @State var displayName: String
     @Environment(UserProfileViewModel.self) var viewModel
+    @Environment(\.dismiss) private var dismiss
 
     private var isSaveButtonEnabled: Bool {
         displayName != viewModel.userProfile?.displayName
@@ -48,7 +49,7 @@ struct UserProfileNameInput: View {
             }
             .padding()
             .toolbar {
-                Toolbars.editProfileToolbar("Edit Name", onSave: saveDisplayName, isDiabled: !isSaveButtonEnabled)
+                Toolbars.editProfileToolbar("Edit Name", onSave: saveDisplayName, isDisabled: !isSaveButtonEnabled, dismiss: dismiss)
             }
         }
         .presentationDetents([.fraction(0.5)])
