@@ -44,8 +44,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-#      - name: Intentional Failure
-#        run: /usr/bin/false
+      - name: Intentional Failure
+        run: /usr/bin/false
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
