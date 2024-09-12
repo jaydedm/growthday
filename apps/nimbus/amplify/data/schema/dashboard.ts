@@ -43,14 +43,23 @@ export const dashboardSchema = {
       completeTime: a.datetime(),
       children: a.ref('DashboardProgressItem').required().array(),
 
-      owner: a
-        .string()
-        .required()
+      owner: a.string().required()
     })
     .identifier(['owner', 'date'])
     .authorization((allow) => [allow.owner()]),
   DashboardProgressItem: a.customType({
     completeTime: a.datetime(),
     parentId: a.id().required()
-  })
+  }),
+
+  DashboardStreak: a
+    .model({
+      startDate: a.date().required(),
+      lastActiveDate: a.date().required(),
+      count: a.integer().required(),
+      owner: a.string().required(),
+      leaderboards: a.hasMany('LeaderboardDashboardStreak', 'dashboardStreakId')
+    })
+    .secondaryIndexes((index) => [index('owner').sortKeys(['lastActiveDate'])])
+    .authorization((allow) => [allow.owner().to(['read'])])
 };

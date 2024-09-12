@@ -8,6 +8,7 @@ import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
 import { dashboardSchema } from './schema/dashboard';
 import { entitySchema } from './schema/entity';
+import { leaderboardSchema } from './schema/leaderboard';
 import { referralSchema } from './schema/referral';
 import { journalSchema } from './schema/journal';
 import { lifescoreSchema } from './schema/lifescore';
@@ -48,7 +49,8 @@ const schema = a
     ...growthCoinTransactionSchema,
     ...recommendationSchema,
     ...referralSchema,
-    ...paymentSchema
+    ...paymentSchema,
+    ...leaderboardSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

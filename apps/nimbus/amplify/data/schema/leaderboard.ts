@@ -1,0 +1,39 @@
+import { a } from '@aws-amplify/backend';
+
+export const leaderboardSchema = {
+  Leaderboard: a
+    .model({
+      totalStreaksCount: a.integer().required(),
+      highestStreakCount: a.integer().required(),
+      totalCoinsCount: a.integer().required(),
+      month: a.string().required(),
+      ranking: a.integer(),
+      owner: a.string().required(),
+      profile: a.belongsTo('UserProfile', 'owner'),
+      dashboardStreaks: a.hasMany('LeaderboardDashboardStreak', [
+        'owner',
+        'month'
+      ])
+    })
+    .identifier(['owner', 'month'])
+    .secondaryIndexes((index) => [
+      index('month').sortKeys(['highestStreakCount', 'totalCoinsCount']),
+      index('month').sortKeys(['totalCoinsCount'])
+    ])
+    .authorization((allow) => [
+      allow.authenticated().to(['read']),
+      allow.owner().to(['read'])
+    ]),
+  LeaderboardDashboardStreak: a
+    .model({
+      owner: a.string().required(),
+      month: a.string().required(),
+      dashboardStreakId: a.string().required(),
+      leaderboard: a.belongsTo('Leaderboard', ['owner', 'month']),
+      dashboardStreak: a.belongsTo('DashboardStreak', 'dashboardStreakId')
+    })
+    .authorization((allow) => [
+      allow.authenticated().to(['read']),
+      allow.owner().to(['read'])
+    ])
+};

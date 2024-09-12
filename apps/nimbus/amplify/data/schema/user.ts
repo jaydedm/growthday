@@ -95,7 +95,7 @@ export const userSchema = {
           allow.group('content'),
           allow.owner()
         ]),
-        /* Has the same value as owner, must be separate since fields 
+      /* Has the same value as owner, must be separate since fields
            used in belongsTo relationships can't be used in identifiers */
       userProfileId: a
         .id()
@@ -108,7 +108,7 @@ export const userSchema = {
           allow.owner()
         ]),
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
-      /* Has the same value as owner, must be separate since fields 
+      /* Has the same value as owner, must be separate since fields
          used in belongsTo relationships can't be used in identifiers */
       socialProofId: a
         .id()
@@ -161,7 +161,8 @@ export const userSchema = {
       comments: a.hasMany('Comment', 'owner'),
       messages: a.hasMany('Message', 'owner'),
       activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
-      rsvps: a.hasMany('EventRSVP', 'userProfileId')
+      rsvps: a.hasMany('EventRSVP', 'userProfileId'),
+      leaderboards: a.hasMany('Leaderboard', 'owner')
     })
     .identifier(['owner'])
     .authorization((allow) => [
