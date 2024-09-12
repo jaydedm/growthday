@@ -2303,6 +2303,9 @@
         }
       }
     },
+    "Cancel Subscription" : {
+
+    },
     "Cancelled daily recurrence" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2488,6 +2491,9 @@
           }
         }
       }
+    },
+    "Change" : {
+
     },
     "Change Journal Type" : {
       "localizations" : {
@@ -6094,6 +6100,9 @@
         }
       }
     },
+    "implement this later" : {
+
+    },
     "Insert Horizontal Ruler" : {
       "comment" : "Button to insert a horizontal ruler.",
       "localizations" : {
@@ -7398,6 +7407,9 @@
         }
       }
     },
+    "Next Payment Date" : {
+
+    },
     "No challenges found" : {
       "localizations" : {
         "de" : {
@@ -8279,6 +8291,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8323,6 +8336,9 @@
           }
         }
       }
+    },
+    "Price" : {
+
     },
     "Privacy" : {
 
@@ -10128,6 +10144,9 @@
         }
       }
     },
+    "Subscription Plan" : {
+
+    },
     "Supercharge your growth with our challenges!" : {
       "localizations" : {
         "de" : {
@@ -10965,6 +10984,7 @@
       }
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

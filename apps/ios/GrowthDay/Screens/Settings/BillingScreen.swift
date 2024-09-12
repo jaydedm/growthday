@@ -6,26 +6,62 @@ struct BillingScreen: View {
     @Environment(SubscriptionPlan.self) private var subscriptionPlan
     
     var body: some View {
-        VStack {
-            Text("Plan Info")
-                .typography(.heading4)
-                .padding(.bottom, 20)
-            
-            Text(subscriptionPlan.name)
-            
-            if let paymentAmount = subscriptionPlan.localizedPrice {
-                Text(paymentAmount)
+        ScrollView {
+            HStack {
+                VStack(alignment: .leading) {
+                    Text("Plan Info")
+                        .typography(.heading4)
+                        .padding(.vertical, 16)
+                    HStack(alignment: .top) {
+                        VStack(alignment: .leading) {
+                            Text("Subscription Plan")
+                                .typography(.subHeading1)
+                            Text(subscriptionPlan.name)
+                        }
+                        .padding(.bottom, 16)
+                        
+                        Spacer()
+                        
+                        NavigationLink("Change") {
+                            Text("implement this later")
+                        }
+                        .buttonStyle(.inline)
+                    }
+                    
+                    if let paymentAmount = subscriptionPlan.localizedPrice {
+                        Text("Price")
+                            .typography(.subHeading1)
+                        Text(paymentAmount)
+                            .padding(.bottom, 16)
+                    }
+                    
+                    if let nextPaymentDate = subscriptionPlan.nextPayment {
+                        Text("Next Payment Date")
+                            .typography(.subHeading1)
+                        Text(nextPaymentDate)
+                            .padding(.bottom, 16)
+                    }
+                }
+                .padding(.horizontal, 16)
+                
+                Spacer()
             }
-            
-            if let nextPaymentDate = subscriptionPlan.nextPayment {
-                Text(nextPaymentDate)
+            .toolbar {
+                Toolbars.basic("Membership and Billing", dismiss: dismiss)
             }
-            
-            Spacer()
         }
-        .toolbar {
-            Toolbars.basic("Membership and Billing", dismiss: dismiss)
+        NavigationLink("Cancel Subscription") {
+            Text("implement this later")
         }
+        .padding(.bottom, 16)
+        .foregroundStyle(.red)
+    }
+}
+
+#Preview {
+    NavigationStack {
+        BillingScreen()
+            .environment(SubscriptionPlan())
     }
 }
 
