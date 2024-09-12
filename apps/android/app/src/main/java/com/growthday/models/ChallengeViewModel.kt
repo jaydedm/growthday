@@ -27,14 +27,18 @@ class ChallengeViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(ChallengeUiState(status = FetchStatus.LOADING_DATA))
     val uiState: StateFlow<ChallengeUiState> = _uiState
 
+    private val _selectedDayState = MutableStateFlow(0)
+    val selectedDayState: StateFlow<Int> = _selectedDayState
+
     fun loadChallenge(challengeId: String) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(status = FetchStatus.LOADING_DATA)
 
-            getChallenge(challengeId)?.let { challenge ->
-                val challengeProgress = loadChallengeProgress(challengeId)
-                val socialProof = getSocialProof(challengeId)
+            val challenge = getChallenge(challengeId)
+            val challengeProgress = loadChallengeProgress(challengeId)
+            val socialProof = getSocialProof(challengeId)
 
+            if (challenge != null) {
                 _uiState.value = _uiState.value.copy(
                     challenge = challenge,
                     challengeProgress = challengeProgress,
@@ -42,7 +46,7 @@ class ChallengeViewModel : ViewModel() {
                     joinCount = socialProof?.joinCount,
                     dayStatus = calculateDayStatus(challenge, challengeProgress)
                 )
-            } ?: run {
+            } else {
                 _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
             }
         }
@@ -112,7 +116,10 @@ class ChallengeViewModel : ViewModel() {
         }
     }
 
-    private fun calculateDayStatus(challenge: Challenge?, challengeProgress: ChallengeProgress?): List<DayStatus> {
+    private fun calculateDayStatus(
+        challenge: Challenge?,
+        challengeProgress: ChallengeProgress?,
+    ): List<DayStatus> {
         if (challenge == null) return emptyList()
         val dayStatusList = mutableListOf<DayStatus>()
 
@@ -131,13 +138,19 @@ class ChallengeViewModel : ViewModel() {
 
         challenge.days.forEachIndexed { index, day ->
             val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.slugId }
-            val completedTasks = dayProgress?.children?.count { it.completeTime != null } ?: 0
-            val totalTasks = day.tasks.size
+
+            val updatedTasks = day.tasks.map { task ->
+                val taskProgress = dayProgress?.children?.firstOrNull { it.entityId == task.slugId }
+                task.copy(completeTime = taskProgress?.completeTime)
+            }
+
+            val completedTasks = updatedTasks.count { it.completeTime != null }
+            val totalTasks = updatedTasks.size
             val isEnabled = isUserInChallenge && (index == 0 || index <= lastCompletedDayIndex + 1)
 
             dayStatusList.add(
                 DayStatus(
-                    day = day,
+                    day = day.copy(children = ChallengeTasksRelationship(entities = updatedTasks)),
                     isEnabled = isEnabled,
                     totalTasks = totalTasks,
                     completedTasks = completedTasks
@@ -150,6 +163,20 @@ class ChallengeViewModel : ViewModel() {
 
     fun selectTab(tab: ChallengeTab) {
         _uiState.value = _uiState.value.copy(selectedTab = tab)
+    }
+
+    fun selectDayAndTasksTab(dayIndex: Int) {
+        _selectedDayState.value = dayIndex
+        selectTab(ChallengeTab.TASKS)
+    }
+
+    fun selectPreviousDay() {
+        _selectedDayState.value = (_selectedDayState.value - 1).coerceAtLeast(0)
+    }
+
+    fun selectNextDay() {
+        _selectedDayState.value = (_selectedDayState.value + 1)
+            .coerceAtMost(uiState.value.dayStatus?.size?.minus(1) ?: 0)
     }
 
     enum class ChallengeTab {

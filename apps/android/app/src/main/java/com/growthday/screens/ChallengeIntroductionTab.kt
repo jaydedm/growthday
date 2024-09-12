@@ -1,0 +1,185 @@
+package com.growthday.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.ChallengeProgress
+import com.growthday.R
+import com.growthday.models.ChallengeStatsIndicator
+import com.growthday.models.DayStatus
+import com.growthday.models.state.ChallengeUiState
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
+import com.growthday.utils.HtmlTextComponent
+
+@Composable
+fun ChallengeIntroductionTab(
+    uiState: ChallengeUiState,
+    joinChallenge: () -> Unit,
+    openDayTask: (Int) -> Unit,
+) {
+    val challenge = uiState.challenge
+    val challengeProgress = uiState.challengeProgress
+
+    LazyColumn(
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxSize()
+    ) {
+        item {
+            if (challengeProgress == null) {
+                Button(
+                    onClick = { joinChallenge() },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(text = "Join Challenge")
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            HtmlTextComponent(html = challenge?.description.orEmpty())
+
+            challenge?.let {
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ChallengeStatsIndicator(
+                        days = it.days.size,
+                        joinCount = uiState.joinCount,
+                        lightColors = false
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            challengeProgress?.let {
+                uiState.challenge?.days?.let { days ->
+                    ProgressWithCoins(it, days.size)
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            }
+        }
+
+        item {
+            ChallengeDaysList(uiState.dayStatus, openDayTask)
+        }
+
+        item {
+            // Action button space
+            Spacer(modifier = Modifier.height(120.dp))
+        }
+    }
+}
+
+@Composable
+private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
+    val progress = challengeProgress.coinsEarned / days.toFloat()
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        LinearProgressIndicator(
+            progress = { progress },
+            modifier = Modifier
+                .weight(1f)
+                .height(8.dp)
+                .clip(RoundedCornerShape(2.dp)),
+            color = Color(0xFFFF9800),
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        Icon(
+            painter = painterResource(R.drawable.ic_coin),
+            contentDescription = null,
+            tint = Color.Unspecified,
+            modifier = Modifier.size(14.dp)
+        )
+
+        Spacer(modifier = Modifier.width(4.dp))
+
+        Text(
+            text = "${challengeProgress.coinsEarned}/$days coins",
+            style = typography(textVariant = TextVariant.SubHeading2)
+        )
+    }
+}
+
+@Composable
+private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int) -> Unit) {
+    dayStatusList?.forEachIndexed { index, dayStatus ->
+        val day = dayStatus.day
+        val isDayEnabled = dayStatus.isEnabled
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .let {
+                    if (isDayEnabled) it.clickable { openDayTask(index) } else it
+                },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = day.title.orEmpty(),
+                style = typography(textVariant = TextVariant.ButtonSmall),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "${dayStatus.completedTasks} of ${dayStatus.totalTasks}",
+                    style = typography(textVariant = TextVariant.SubHeading2),
+                )
+
+                if (isDayEnabled) {
+                    Spacer(modifier = Modifier.width(8.dp))
+
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = "Go to day details",
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    )
+                }
+            }
+        }
+
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant
+        )
+    }
+}
