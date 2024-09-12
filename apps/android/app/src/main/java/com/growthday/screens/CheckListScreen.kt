@@ -337,11 +337,9 @@ private fun CheckListItem(item: CompletableChecklistItem) {
 @Composable
 private fun PlaceholderCheckListItem() {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    var editedTaskName by remember { mutableStateOf("") }
-    var isEditing by remember { mutableStateOf(false) }
     var taskName by remember { mutableStateOf("") }
+    var isEditing by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
-    val scope = rememberCoroutineScope()
 
     ListItem(
         colors = ListItemDefaults.colors(
@@ -355,25 +353,17 @@ private fun PlaceholderCheckListItem() {
                 enabled = false
             )
         },
-        trailingContent = {
-            if (isEditing) {
-                SaveTaskButton(enabled = editedTaskName.isNotEmpty()) {
-                    scope.launch {
-                        checklistViewModel.add(taskName = editedTaskName)
-                        isEditing = false
-                    }
-                }
-            }
-        },
         headlineContent = {
             val placeholderString = "New Task"
             EditableTaskTitle(
-                value = editedTaskName,
-                onValueChange = { editedTaskName = it },
+                value = taskName,
+                onValueChange = { taskName = it },
                 onFocusChanged = { isFocused ->
                     isEditing = isFocused
                     if (!isFocused) {
-                        editedTaskName = taskName
+                        if (taskName.isNotEmpty()) {
+                            checklistViewModel.add(taskName = taskName)
+                        }
                     }
                 },
                 focusRequester = focusRequester,
@@ -420,7 +410,7 @@ private fun EditableTaskTitle(
             modifier = Modifier
                 .focusRequester(focusRequester)
                 .onFocusChanged {
-                    shouldShowPlaceholder = !it.isFocused
+                    shouldShowPlaceholder = !it.isFocused && value.isEmpty()
                     onFocusChanged(it.isFocused)
                 }
         )
