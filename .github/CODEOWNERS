@@ -4,3 +4,4 @@
 pipeline-infrastructure/ @GrowthDay/devops-team
 cdn/ @GrowthDay/devops-team
 apps/nimbus @ngmeyer
+.github/labeler.yml @GrowthDay/devops-team
