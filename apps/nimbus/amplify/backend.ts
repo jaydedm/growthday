@@ -86,7 +86,7 @@ overrideSqsHandlerResource(
 );
 
 // added for debugging trace of appsyc latency
-dataResources.cfnResources.cfnGraphqlApi.xrayEnabled = true;
+backend.data.resources.cfnResources.cfnGraphqlApi.xrayEnabled = true;
 
 // Create lambdas that rely on dynamodb as event source
 // Lambda needs the dynamodb resource to exist before creation
