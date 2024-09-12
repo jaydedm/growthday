@@ -1,4 +1,5 @@
 import { a } from '@aws-amplify/backend';
+import { getRecommendationsHandler } from '../../functions/queries/get-recommendations/resource';
 
 export const entitySchema = {
   EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
@@ -173,5 +174,46 @@ export const entitySchema = {
         dataSource: 'EntityHttpDataSource',
         entry: '../resolvers/search-entities.js'
       })
-    )
+    ),
+
+  recommendedItem: a.customType({
+    createdAt: a.datetime(),
+    images: a.ref('EntityImage').array(),
+    slugId: a.string(),
+    visibility: a.string(),
+    entityType: a.string(),
+    rootSlugId: a.string(),
+    description: a.string(),
+    liveState: a.ref('EntityLiveState'),
+    startTime: a.datetime(),
+    duration: a.integer(),
+    title: a.string(),
+    parentId: a.string(),
+    order: a.integer(),
+    updatedAt: a.datetime(),
+    publishAt: a.date(),
+    validUntil: a.datetime(),
+    redirectId: a.string()
+  }),
+  recommendedResult: a.customType({
+    items: a.ref('recommendedItem').array(),
+    recommendationId: a.string()
+  }),
+  getRecommendations: a
+    .query()
+    .arguments({
+      recommenderType: a.enum([
+        'BECAUSE_YOU_WATCHED_X',
+        'MORE_LIKE_X',
+        'MOST_POPULAR',
+        'TRENDING_NOW',
+        'TOP_PICKS'
+      ]),
+      entityTypes: a.string().array(),
+      itemId: a.string(),
+      numResults: a.integer()
+    })
+    .returns(a.ref('recommendedResult').required())
+    .authorization((allow) => [allow.authenticated()])
+    .handler(a.handler.function(getRecommendationsHandler))
 };

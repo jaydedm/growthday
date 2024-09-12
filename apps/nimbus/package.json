@@ -27,6 +27,7 @@
     "@aws-sdk/client-eventbridge": "^3.645.0",
     "@aws-sdk/client-lambda": "^3.645.0",
     "@aws-sdk/client-opensearch": "^3.645.0",
+    "@aws-sdk/client-personalize-runtime": "^3.649.0",
     "@aws-sdk/client-sns": "^3.645.0",
     "@aws-sdk/client-ssm": "^3.645.0",
     "@opensearch-project/opensearch": "^2.12.0",

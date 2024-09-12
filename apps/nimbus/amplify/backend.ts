@@ -1,36 +1,39 @@
 import { defineBackend } from '@aws-amplify/backend';
+import { Stack } from 'aws-cdk-lib';
+import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
 import { overrideAuthResources } from './auth/overrides';
 import { auth } from './auth/resource';
+import { createCdnApiDataSource } from './createCdnApiDataSource';
+import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
+import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
+import { addMessageHandler } from './functions/mutations/add-message/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
 import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
+import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
+import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
+import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
+import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
+import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
+import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
+import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
+import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
+import {
+  getRecommendationsHandler,
+  overrideGetRecommendationsHandler
+} from './functions/queries/get-recommendations/resource';
 import { getReferralEarningsSummaryHandler } from './functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from './functions/queries/get-referral-profile/resource';
+import { createSocialProofStreamingResources } from './functions/social-proof/create-social-proof-streaming-resources';
 import { overrideStorageResources } from './storage/overrides';
+import { storage } from './storage/resource';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
-import { createOpenSearchResources } from './createOpenSearchResources';
-import { createPersonalizeDataSource } from './createPersonalizeDataSource';
-import { createSocialProofStreamingResources } from './functions/social-proof/create-social-proof-streaming-resources';
-import { storage } from './storage/resource';
-import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
-import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
-import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
-import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
-import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
-import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
-import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
-import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
-import { Stack } from 'aws-cdk-lib';
-import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
-import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
-import { addMessageHandler } from './functions/mutations/add-message/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -65,7 +68,10 @@ const backend = defineBackend({
   renewOfferHandler,
 
   // add message
-  addMessageHandler
+  addMessageHandler,
+
+  // recommendation handler
+  getRecommendationsHandler
 });
 
 export type Backend = typeof backend;
@@ -74,6 +80,7 @@ createCdnApiDataSource(backend);
 overrideAuthResources(backend.auth.resources.cfnResources);
 overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
+overrideGetRecommendationsHandler(backend);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack('StrapiDataSyncStack'),
@@ -93,7 +100,6 @@ backend.data.resources.cfnResources.cfnGraphqlApi.xrayEnabled = true;
 // and hence is created later via CDK
 const socialProofLambdas = createSocialProofStreamingResources(backend);
 createOpenSearchResources(backend);
-createPersonalizeDataSource(backend);
 
 // Share resources via Parameter Store
 addTablesToParameterStore(backend);
@@ -115,7 +121,8 @@ overrideParameterStorePermissions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
-  socialProofLambdas.viewSessionWatchdogHandler.handler
+  socialProofLambdas.viewSessionWatchdogHandler.handler,
+  backend.getRecommendationsHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');
@@ -140,5 +147,6 @@ addBaselineTagsToFunctions(
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
   backend.postSignupConfirmation.resources.lambda,
-  backend.addMessageHandler.resources.lambda
+  backend.addMessageHandler.resources.lambda,
+  backend.getRecommendationsHandler.resources.lambda
 );

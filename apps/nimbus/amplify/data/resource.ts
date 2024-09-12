@@ -1,32 +1,32 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import { Backend } from '../backend';
+import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
+import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
+import { getParamStoreName } from '../utils/parameter-store';
 import { assetSchema } from './schema/asset';
+import { cdnSchema } from './schema/cdn';
 import { challengeProgressSchema } from './schema/challenge-progress';
+import { chatSchema } from './schema/chat';
+import { checklistSchema } from './schema/checklist';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
 import { dashboardSchema } from './schema/dashboard';
 import { entitySchema } from './schema/entity';
-import { leaderboardSchema } from './schema/leaderboard';
-import { referralSchema } from './schema/referral';
+import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 import { journalSchema } from './schema/journal';
+import { leaderboardSchema } from './schema/leaderboard';
 import { lifescoreSchema } from './schema/lifescore';
 import { noteSchema } from './schema/note';
+import { paymentSchema } from './schema/payment';
 import { playbackMediaSchema } from './schema/playback-media';
 import { recentlyPlayedSchema } from './schema/recently-played';
-import { userSchema } from './schema/user';
+import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
-import { checklistSchema } from './schema/checklist';
-import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
-import { cdnSchema } from './schema/cdn';
-import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
-import { paymentSchema } from './schema/payment';
-import { recommendationSchema } from './schema/recommendation';
-import { Backend } from '../backend';
-import { getParamStoreName } from '../utils/parameter-store';
-import { chatSchema } from './schema/chat';
-import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import { userSchema } from './schema/user';
 
 const schema = a
   .schema({
@@ -47,7 +47,6 @@ const schema = a
     ...userSchema,
     ...socialProofSchema,
     ...growthCoinTransactionSchema,
-    ...recommendationSchema,
     ...referralSchema,
     ...paymentSchema,
     ...leaderboardSchema
@@ -55,7 +54,8 @@ const schema = a
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
     allow.resource(postSignupConfirmation),
-    allow.resource(addMessageHandler)
+    allow.resource(addMessageHandler),
+    allow.resource(getRecommendationsHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;
