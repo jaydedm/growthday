@@ -266,7 +266,8 @@ struct PlayerBottomControls: View {
                                get: { description },
                                set: { _ in }
                            ),
-                           foregroundStyle: .white
+                           foregroundColor: .white,
+                           linkColor: .white
                        )
                        .frame(maxHeight: 18)
                        Spacer()
@@ -536,7 +537,7 @@ struct MediaDetails: View {
                             .typography(.heading3)
                     }
                     
-                    RichTextReaderView($richTextDescription, foregroundStyle: .textSecondary)
+                    RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                         .frame(height: 20)
                         .truncationMode(.tail)
                         .typography(.caption)
@@ -563,7 +564,7 @@ struct MediaDetails: View {
                         .padding([.top], 16)
                     
                     ScrollView {
-                        RichTextReaderView($richTextDescription, foregroundStyle: .textSecondary)
+                        RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                             .typography(.caption)
                             .padding([.leading, .trailing], 16)
                     }

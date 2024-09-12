@@ -3,12 +3,14 @@ import SwiftUI
 struct RichTextReaderView: View {
     @Binding var htmlString: String
     @State private var richText: AttributedString = ""
-    @State private var foregroundStyle: UIColor
+    @State private var foregroundColor: UIColor
+    @State private var linkColor: UIColor
     
-    init(_ htmlString: Binding<String>, foregroundStyle: UIColor? = nil) {
+    init(_ htmlString: Binding<String>, foregroundColor: UIColor? = nil, linkColor: UIColor? = nil) {
         self._htmlString = htmlString
         self.richText = ""
-        self.foregroundStyle = foregroundStyle ?? .textPrimary
+        self.foregroundColor = foregroundColor ?? .textPrimary
+        self.linkColor = linkColor ?? UIColor.link
     }
 
     var body: some View {
@@ -19,7 +21,7 @@ struct RichTextReaderView: View {
     
     private func updateRichText() {
         Task {
-            richText = await AttributedString.decode(from: htmlString, foregroundStyle: foregroundStyle)
+            richText = await AttributedString.decode(from: htmlString, foregroundColor: foregroundColor, linkColor: linkColor)
         }
     }
 }

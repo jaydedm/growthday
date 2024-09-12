@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension AttributedString {
-    static func decode(from html: String, foregroundStyle: UIColor) async -> AttributedString {
+    static func decode(from html: String, foregroundColor: UIColor, linkColor: UIColor) async -> AttributedString {
         await Task.detached(priority: .userInitiated) {
             guard let nsAttributedString = try? NSAttributedString(
                 data: """
@@ -37,9 +37,9 @@ extension AttributedString {
             
             mutableAttributedString.enumerateAttributes(in: NSRange(location: 0, length: mutableAttributedString.length), options: []) { attributes, range, _ in
                 if attributes[.link] != nil {
-                    mutableAttributedString.addAttribute(.foregroundColor, value: UIColor.link, range: range)
+                    mutableAttributedString.addAttribute(.foregroundColor, value: linkColor, range: range)
                 } else {
-                    mutableAttributedString.addAttribute(.foregroundColor, value: foregroundStyle, range: range)
+                    mutableAttributedString.addAttribute(.foregroundColor, value: foregroundColor, range: range)
                 }
             }
             
