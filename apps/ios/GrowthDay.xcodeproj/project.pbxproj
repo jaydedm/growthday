@@ -249,6 +249,7 @@
 		52855F8E2C73D41900492EF3 /* AlertPopupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */; };
 		5287CB2C2C74DD2000DC74B2 /* ChangeEmailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */; };
 		5287CB2E2C74FD6500DC74B2 /* Validators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5287CB2D2C74FD6500DC74B2 /* Validators.swift */; };
+		528D1BD72C939DBF00FC44B4 /* SubscriptionPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528D1BD62C939DBF00FC44B4 /* SubscriptionPlan.swift */; };
 		528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528E43472BAB651F00A9207D /* AnalyticsService.swift */; };
 		529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529694662BD9424700228F3B /* DailyFirePlayerView.swift */; };
 		529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745932BE954D3005E7730 /* GrowthDayAPI.swift */; };
@@ -749,6 +750,7 @@
 		52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPopupModel.swift; sourceTree = "<group>"; };
 		5287CB2B2C74DD2000DC74B2 /* ChangeEmailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailScreen.swift; sourceTree = "<group>"; };
 		5287CB2D2C74FD6500DC74B2 /* Validators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validators.swift; sourceTree = "<group>"; };
+		528D1BD62C939DBF00FC44B4 /* SubscriptionPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionPlan.swift; sourceTree = "<group>"; };
 		528E43472BAB651F00A9207D /* AnalyticsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		529694662BD9424700228F3B /* DailyFirePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyFirePlayerView.swift; sourceTree = "<group>"; };
 		529745932BE954D3005E7730 /* GrowthDayAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GrowthDayAPI.swift; sourceTree = "<group>"; };
@@ -1556,6 +1558,7 @@
 				52855F8D2C73D41900492EF3 /* AlertPopupModel.swift */,
 				4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */,
 				7CA2899B2C883C5B00579BAF /* SocialMediaType.swift */,
+				528D1BD62C939DBF00FC44B4 /* SubscriptionPlan.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -2458,6 +2461,7 @@
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				528D1BD72C939DBF00FC44B4 /* SubscriptionPlan.swift in Sources */,
 				52A2E3DB2C56F16C00DD8537 /* LifeScoreChart.swift in Sources */,
 				5249C31E2C7781EF00CCE436 /* MessageType.swift in Sources */,
 				52A94F6B2C20736400ADDB13 /* ListRecentlyPlayed.swift in Sources */,
