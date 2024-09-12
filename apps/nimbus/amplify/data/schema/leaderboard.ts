@@ -9,7 +9,8 @@ export const leaderboardSchema = {
       month: a.string().required(),
       ranking: a.integer(),
       owner: a.string().required(),
-      profile: a.belongsTo('UserProfile', 'owner'),
+      userProfileId: a.id().required(),
+      profile: a.belongsTo('UserProfile', 'userProfileId'),
       dashboardStreaks: a.hasMany('LeaderboardDashboardStreak', [
         'owner',
         'month'

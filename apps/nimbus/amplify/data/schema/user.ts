@@ -162,7 +162,7 @@ export const userSchema = {
       messages: a.hasMany('Message', 'owner'),
       activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
       rsvps: a.hasMany('EventRSVP', 'userProfileId'),
-      leaderboards: a.hasMany('Leaderboard', 'owner')
+      leaderboards: a.hasMany('Leaderboard', 'userProfileId')
     })
     .identifier(['owner'])
     .authorization((allow) => [
