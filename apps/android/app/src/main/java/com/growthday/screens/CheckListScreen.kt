@@ -404,12 +404,17 @@ private fun EditableTaskTitle(
     focusRequester: FocusRequester,
     placeholder: String? = null
 ) {
+    val maxChars = 300
     var shouldShowPlaceholder by remember { mutableStateOf(true) }
     Box {
         BasicTextField(
             value = value,
-            onValueChange = onValueChange,
-            singleLine = true,
+            onValueChange = { newVal ->
+                if (newVal.length <= maxChars) {
+                    onValueChange(newVal)
+                }
+            },
+            singleLine = false,
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             textStyle = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface),
             modifier = Modifier
