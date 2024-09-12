@@ -38,8 +38,6 @@ struct ChecklistItemView: View {
                 }
             }
         }
-        .frame(minHeight: 30)
-        .padding(.vertical, 2)
         .onAppear {
             self.complete = self.item.itemCompletion.completed ?? false
             self.title = self.item.checklistItem.title
@@ -147,11 +145,14 @@ struct ChecklistItemView: View {
     
     @ViewBuilder
     private var TaskTitle: some View {
-        TextField(item.checklistItem.title, text: $title)
+        TextField(item.checklistItem.title, text: $title, axis: .vertical)
         .onTapGesture {
             setFocus()
         }
         .foregroundColor(.textPrimary)
+        .onChange(of: title) {
+            title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))
+        }
     }
     
     @ViewBuilder

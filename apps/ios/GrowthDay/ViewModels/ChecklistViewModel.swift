@@ -3,6 +3,7 @@ import Amplify
 
 @Observable
 class ChecklistViewModel {
+    let checklistItemTitleCharLimit = 300
     @ObservationIgnored
     var selectedDate: Date = Date()
     @ObservationIgnored
