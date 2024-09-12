@@ -43,6 +43,7 @@ struct AuthenticatedStack: View {
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
                         }.tag(3)
                     YouStack()
+                        .padding(.bottom, player.mode == .minimized ? 72 : 0)
                         .tabItem {
                             Label("You", systemImage: "person.circle")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
