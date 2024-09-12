@@ -426,6 +426,11 @@
 		7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846AB2C35B28D0071FA9E /* GetNoteEntity.swift */; };
 		7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 7CA846AE2C35B8EB0071FA9E /* Kingfisher */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */; };
+		7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */; };
+		7CCDCBF52C8F316000B93AA0 /* ChallengeTasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */; };
+		7CCDCBF62C8F316000B93AA0 /* ChallengeJournalTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */; };
+		7CCDCBF72C8F316000B93AA0 /* ChallengeTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */; };
 		7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDFFE942C665AD90062063C /* UnsavedJournal.swift */; };
 		7CE0546C2C22C88F007B7A1F /* GetNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0546B2C22C88F007B7A1F /* GetNote.swift */; };
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
@@ -904,6 +909,11 @@
 		7CA846A92C35831B0071FA9E /* NoteDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDetailView.swift; sourceTree = "<group>"; };
 		7CA846AB2C35B28D0071FA9E /* GetNoteEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNoteEntity.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
+		7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RestrictChallengeTask.swift; sourceTree = "<group>"; };
+		7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeDayView.swift; sourceTree = "<group>"; };
+		7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTasksView.swift; sourceTree = "<group>"; };
+		7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeJournalTask.swift; sourceTree = "<group>"; };
+		7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTaskView.swift; sourceTree = "<group>"; };
 		7CDFFE942C665AD90062063C /* UnsavedJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsavedJournal.swift; sourceTree = "<group>"; };
 		7CE0546B2C22C88F007B7A1F /* GetNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNote.swift; sourceTree = "<group>"; };
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
@@ -1644,6 +1654,11 @@
 		7C1C20FE2C89FEA700F55C44 /* ChallengeDetails */ = {
 			isa = PBXGroup;
 			children = (
+				7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */,
+				7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */,
+				7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */,
+				7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */,
+				7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */,
 				7C1C21032C8A009500F55C44 /* ChallengeIntroductionView.swift */,
 				7C1C20FF2C89FEBC00F55C44 /* ChallengeBottomBar.swift */,
 			);
@@ -2200,6 +2215,7 @@
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
+				7CCDCBF62C8F316000B93AA0 /* ChallengeJournalTask.swift in Sources */,
 				5249C2BA2C7781EF00CCE436 /* CommentVisibility.swift in Sources */,
 				4C67D2BD2C7F771A00AFC520 /* ChecklistItemView.swift in Sources */,
 				52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */,
@@ -2245,6 +2261,7 @@
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
 				52E1F5752BDAA7490054493C /* ShareIcon.swift in Sources */,
 				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
+				7CCDCBF52C8F316000B93AA0 /* ChallengeTasksView.swift in Sources */,
 				7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
@@ -2263,6 +2280,7 @@
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				7C0C340C2C524F7E00AAD8B4 /* ImageViewer.swift in Sources */,
 				5249C2CA2C7781EF00CCE436 /* EntityLike+Schema.swift in Sources */,
+				7CCDCBF72C8F316000B93AA0 /* ChallengeTaskView.swift in Sources */,
 				7C96E3992C6B5E36002241F1 /* FeedbackDescriptionEditor.swift in Sources */,
 				4C67D2B92C7F768A00AFC520 /* ChecklistContent.swift in Sources */,
 				7C96E39F2C6B65EC002241F1 /* FeedbackViewModel.swift in Sources */,
@@ -2363,6 +2381,7 @@
 				5249C3192C7781EF00CCE436 /* ItemFrequency.swift in Sources */,
 				7CA8469D2C3516750071FA9E /* SkeletonCard.swift in Sources */,
 				5249C30F2C7781EF00CCE436 /* RenewOfferResponsePaymentIntent.swift in Sources */,
+				7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */,
 				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
 				52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCard.swift in Sources */,
@@ -2472,6 +2491,7 @@
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				7C1C20FD2C89FD4C00F55C44 /* ChallengeViewModel.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
+				7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */,
 				5249C2BB2C7781EF00CCE436 /* EntityLiveState.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				5249C3292C7781EF00CCE436 /* StripeIntentResponse.swift in Sources */,

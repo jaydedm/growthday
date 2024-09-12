@@ -2,7 +2,7 @@ import SwiftUI
 import Amplify
 
 @Observable
-class SearchJournalModel {
+class ListJournalModel {
     var journals: [Journal] = []
     var isLoading: Bool = false
 
@@ -10,6 +10,7 @@ class SearchJournalModel {
     var selectedJournalType: JournalType? = nil
     var isLoadingMore: Bool = false
     var growthCoin: GrowthCoinTransaction?
+    var parentId: String?
 
     @ObservationIgnored
     private var currentFrom: Int = 0
@@ -22,7 +23,9 @@ class SearchJournalModel {
     @ObservationIgnored
     private var nextToken: String? = nil
 
-    init(){
+    init(parentId: String? = nil, pageSize: Int  = 10){
+        self.parentId = parentId
+        self.pageSize = pageSize
         self.search()
     }
 
@@ -45,7 +48,20 @@ class SearchJournalModel {
         isLoadingMore = true
 
         Task {
-            if !query.trimmingCharacters(in: .whitespaces).isEmpty || selectedJournalType != nil {
+            if let parentId {
+                let response = await GrowthDayAPI.query(request: .listJournalByParentId(parentId: parentId, sortDirection: "DESC", limit: pageSize, nextToken: self.nextToken))
+
+                await MainActor.run {
+                    if let response {
+                        self.journals.append(contentsOf: response.items)
+                        self.nextToken = response.nextToken
+                        self.hasMoreData = response.nextToken != nil
+                        self.currentFrom += response.items.count
+                    } else {
+                        self.hasMoreData = false
+                    }
+                }
+            } else if !query.trimmingCharacters(in: .whitespaces).isEmpty || selectedJournalType != nil {
                 // Use searchJournals query when query is not empty
                 let journalTypes = selectedJournalType.map { [$0.rawValue] }
                 let response = await GrowthDayAPI.query(request: .searchJournals(query: query, journalType: journalTypes, from: currentFrom, size: pageSize))
@@ -141,7 +157,12 @@ class SearchJournalModel {
 
     func create(journal: Journal) {
         Task {
-            let response = await GrowthDayAPI.mutate(request: .create(journal, authMode: .amazonCognitoUserPools))
+            var journalEntry = journal
+            if let parentId {
+                journalEntry.parentId = parentId
+            }
+
+            let response = await GrowthDayAPI.mutate(request: .create(journalEntry, authMode: .amazonCognitoUserPools))
 
             if selectedJournalType == nil || selectedJournalType == response?.journalType,
                let newJournal = response {

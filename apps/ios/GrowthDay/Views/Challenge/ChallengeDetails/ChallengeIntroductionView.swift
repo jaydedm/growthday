@@ -3,7 +3,8 @@ import Amplify
 
 struct ChallengeIntroductionView: View {
     @Environment(ChallengeViewModel.self) var viewModel
-    
+
+    @State var isJoining = false
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 16) {
@@ -14,6 +15,7 @@ struct ChallengeIntroductionView: View {
                         .typography(.body)
                     progressUnlockSection(challenge: challenge)
                     progressSection(challenge: challenge)
+                    challengeTaskListSection(challenge: challenge)
                 } else {
                     ProgressView()
                 }
@@ -22,17 +24,22 @@ struct ChallengeIntroductionView: View {
             .padding()
         }
     }
-    
+
     @ViewBuilder
     private var joinButtonSection: some View {
         if viewModel.challengeProgress == nil {
-            Button(action: { Task { await viewModel.joinChallenge() } }) {
+            Button(action: { 
+                isJoining = true
+                Task { await viewModel.joinChallenge() }
+                isJoining = false
+            }) {
                 Text("Join Challenge")
             }
-            .buttonStyle(.primary)
+            .buttonStyle(.primary, isDisabled: isJoining)
+            .disabled(isJoining)
         }
     }
-    
+
     @ViewBuilder
     private func challengeDescription(_ challenge: Challenge) -> some View {
         if let description = challenge.description {
@@ -42,7 +49,7 @@ struct ChallengeIntroductionView: View {
             ))
         }
     }
-    
+
     @ViewBuilder
     private func progressUnlockSection(challenge: Challenge) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -59,7 +66,7 @@ struct ChallengeIntroductionView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func progressSection(challenge: Challenge) -> some View {
         if let progress = viewModel.challengeProgress {
@@ -76,7 +83,7 @@ struct ChallengeIntroductionView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func ChallengeCoinDisplay(progress: ChallengeProgress, challenge: Challenge) -> some View {
         HStack {
@@ -87,6 +94,37 @@ struct ChallengeIntroductionView: View {
                 .typography(.bodySmall)
         }
     }
-    
 
+    @ViewBuilder
+    private func challengeTaskListSection(challenge: Challenge) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ForEach(challenge.days.indices, id: \.self) { index in
+                let day = challenge.days[index]
+                let completedTasks = viewModel.challengeProgressMap[day.slugId!]?.children?.filter { $0?.completeTime != nil }.count ?? 0
+                let totalTasks = day.tasks.count
+                let isActiveDay = (viewModel.activeDayIndex ?? 0) == index
+
+                HStack {
+                    Text(day.title ?? "")
+                        .typography(.body)
+                    Spacer()
+                    Text("\(completedTasks) of \(totalTasks)")
+                        .typography(.body)
+
+                    if isActiveDay {
+                        Image(systemName: "chevron.right")
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.selectedDayIndex = index
+                    viewModel.updateActiveDay()
+                    withAnimation {
+                        viewModel.selectedTab = TabBarItem(text: "Tasks")
+                    }
+                }
+                Divider()
+            }
+        }
+    }
 }

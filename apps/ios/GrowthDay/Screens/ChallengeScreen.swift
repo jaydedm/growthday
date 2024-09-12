@@ -30,14 +30,19 @@ struct ChallengeScreen: View {
                     TabView(selection: $viewModel.selectedTab) {
                         ChallengeIntroductionView()
                             .tag(tabBarItems[0])
-                        Text("Challenege Tasks")
-                            .typography(.subHeading1)
+                        ChallengeTasksView()
                             .tag(tabBarItems[1])
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .padding(.bottom, 60)
 
                     ChallengeBottomBar()
+                }
+                .onChange(of: viewModel.growthCoin?.coinsAdded) { coinsAdded in
+                    if let coinsAdded {
+                        growthCoinSnackBar.title = "Tasks Completed!"
+                        growthCoinSnackBar.transaction = viewModel.growthCoin
+                    }
                 }
             }
             Spacer()

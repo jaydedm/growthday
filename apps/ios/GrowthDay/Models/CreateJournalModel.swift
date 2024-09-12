@@ -64,7 +64,7 @@ class CreateJournalModel {
     }
 
 
-    func saveJournal(viewModel: SearchJournalModel) {
+    func saveJournal(viewModel: ListJournalModel) {
         Task {
             let owner = await AuthSessionModel.getCurrentUser()?.userId
             var customPrompts: [String] = []

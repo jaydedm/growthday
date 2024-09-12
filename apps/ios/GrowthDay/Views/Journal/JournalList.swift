@@ -2,7 +2,7 @@ import SwiftUI
 import PopupView
 
 struct JournalList: View {
-    @Environment(SearchJournalModel.self) var viewModel
+    @Environment(ListJournalModel.self) var viewModel
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
 
     var body: some View {
@@ -151,7 +151,7 @@ extension View {
 }
 
 struct JournalEmptyState: View {
-    @Environment(SearchJournalModel.self) var viewModel
+    @Environment(ListJournalModel.self) var viewModel
 
     private var isInitialEmptyState: Bool {
         return viewModel.query == "" && viewModel.selectedJournalType == nil

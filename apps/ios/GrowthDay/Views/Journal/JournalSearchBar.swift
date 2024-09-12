@@ -1,16 +1,16 @@
 import SwiftUI
 
 struct JournalSearchBar: View {
-    @Environment(SearchJournalModel.self) var viewModel
+    @Environment(ListJournalModel.self) var viewModel
     @FocusState private var fieldIsFocused: Bool
-    
+
     var body: some View {
         @Bindable var viewModel = viewModel
 
         HStack {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(.gray)
-            
+
             TextField("Search", text: $viewModel.query, onCommit: {
                 viewModel.search()
             })
@@ -18,7 +18,7 @@ struct JournalSearchBar: View {
             .keyboardType(.default)
             .submitLabel(.search)
             .textFieldStyle(PlainTextFieldStyle())
-            
+
             if !viewModel.query.isEmpty {
                 Button(action: {
                     viewModel.query = ""
@@ -33,11 +33,11 @@ struct JournalSearchBar: View {
                     .strokeBorder()
                     .foregroundColor(fieldIsFocused ? .accentColor : .backgroundSecondary)
                     .background(Color(UIColor.systemBackground))
-                
+
             )
             .cornerRadius(8)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
-        
+
     }
 }

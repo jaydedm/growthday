@@ -10,7 +10,7 @@ protocol Playable {
     var assets: Items<Asset>? { get }
     var playbackPercentage: Double? { get }
     var shareUrl: String? { get }
-
+    
     func asAVPlayerItem() -> AVPlayerItem?
 }
 
@@ -29,7 +29,10 @@ extension Playable {
     
     /// Creates AVMetadataItems for Playable Models
     func externalMetadata() -> [AVMetadataItem] {
-        
+        return defaultMetadata()
+    }
+    /// Base implementation of defaultMetadata
+    func defaultMetadata() -> [AVMetadataItem] {
         /// Title Metadata
         let titleMetadataItem = AVMutableMetadataItem()
         titleMetadataItem.identifier = .commonIdentifierTitle
@@ -64,7 +67,7 @@ extension Playable {
         }
         descriptionMetadataItem.extendedLanguageTag = "und"
         
-
+        
         /// Playback Percentage Metadata
         let playbackPercentageMetadataItem = AVMutableMetadataItem()
         playbackPercentageMetadataItem.key = "playbackPercentage" as (NSCopying & NSObjectProtocol)?

@@ -3,20 +3,22 @@ import SwiftUIMasonry
 
 struct JournalCard: View {
     @Binding var journal: Journal
-    @Environment(SearchJournalModel.self) var viewModel
-    
+    @Environment(ListJournalModel.self) var viewModel
+    var showTypeChip = true
     private var questions: [String] {
         if let customPrompts = journal.customPrompts, !customPrompts.isEmpty {
             return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
         }
         return journalPromptQuestions[journal.journalType] ?? []
     }
-    
+
     var body: some View {
         ZStack {
             VStack(alignment: .leading, spacing: 10) {
                 headerView
-                JournalTypeChip(journalType: journal.journalType)
+                if showTypeChip {
+                    JournalTypeChip(journalType: journal.journalType)
+                }
                 JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
             }
@@ -33,8 +35,8 @@ struct JournalCard: View {
             .opacity(0)
         }
     }
-    
-    
+
+
     private var headerView: some View {
         HStack {
             Text(journal.formattedDate)
@@ -51,8 +53,8 @@ struct JournalImageGalleryView: View {
     @Binding var journal: Journal
     var enableFullScreen: Bool
     var showAddImage: Bool
-    var viewModel: SearchJournalModel?
-    
+    var viewModel: ListJournalModel?
+
     var body: some View {
         VMasonry(columns: 2) {
             if let images = journal.images {
@@ -105,7 +107,7 @@ struct JournalResponseListView: View {
     var responses: [String]
     var lineLimit: Int? = nil
     var hideEmpty: Bool = false
-    
+
     var body: some View {
         ForEach(questions.indices, id: \.self) { index in
             if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {
@@ -116,7 +118,7 @@ struct JournalResponseListView: View {
                             .padding(.bottom, 2)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    
+
                     RichTextReaderView(Binding(
                         get: { responses[safe: index] ?? "" },
                         set: { _ in }

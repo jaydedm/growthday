@@ -5,12 +5,14 @@ struct JournalInput: View {
     @Binding var responses: [String]
     @Binding var currentQuestionIndex: Int
     var saveToLocalStorage: (() -> Void)?
+    var label: String? = nil
 
-    init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil) {
+    init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil, label: String? = nil) {
         self.questions = questions
         self._responses = responses
         self._currentQuestionIndex = currentQuestionIndex
         self.saveToLocalStorage = saveToLocalStorage
+        self.label = label
     }
 
     var body: some View {
@@ -18,8 +20,15 @@ struct JournalInput: View {
             TabView(selection: $currentQuestionIndex) {
                 ForEach(Array(questions.enumerated()), id: \.offset) { index, question in
                     VStack(alignment: .leading) {
-                        Text(questions[safe: index] ?? "")
-                            .typography(.subHeading2)
+                        if let label {
+                            RichTextReaderView(Binding(get: { label }, set: { _ in }))
+                                .lineLimit(10)
+                                .truncationMode(.tail)
+                        } else {
+                            Text(question)
+                                .typography(.subHeading2)
+                        }
+                      
 
                         ZStack(alignment: .topLeading) {
                                 RichTextEditorView(

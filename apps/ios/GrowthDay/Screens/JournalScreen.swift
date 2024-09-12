@@ -2,9 +2,9 @@ import SwiftUI
 import Amplify
 
 struct JournalScreen: View {
-    @State private var viewModel = SearchJournalModel()
+    @State private var viewModel = ListJournalModel()
     @State private var isPrivacyModalPresented = false
-    
+
     var body: some View {
         JournalList()
             .environment(viewModel)

@@ -17,11 +17,12 @@ extension GraphQLRequest {
                   kind
                   isDefault
                   lang
+                  label
                 }
               }
             }
         """
-            
+
         return GraphQLRequest<PlaybackMedia>(
             document: document,
             variables: ["locator": locator, "assetType": assetType.rawValue],

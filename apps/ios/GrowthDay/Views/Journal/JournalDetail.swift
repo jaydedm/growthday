@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct JournalDetail: View {
-    var viewModel: SearchJournalModel
+    var viewModel: ListJournalModel
     @Binding var journal: Journal
 
     @State private var isActionSheetPresented = false
@@ -13,7 +13,7 @@ struct JournalDetail: View {
 
     private let localStorageKey: String
 
-    init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
+    init(journal: Binding<Journal>, viewModel: ListJournalModel) {
         self._journal = journal
         self.viewModel = viewModel
         self.localStorageKey = "journal-\(journal.wrappedValue.id)"

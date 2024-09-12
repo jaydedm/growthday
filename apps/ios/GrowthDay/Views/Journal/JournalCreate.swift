@@ -7,17 +7,22 @@ struct JournalCreate: View {
     @State private var isPrivacyModalPresented = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    var viewModel: SearchJournalModel
+    var viewModel: ListJournalModel
     let localStorageKey = "journal-create"
+
+    var isPromptSelectable = true
+    var label: String? = nil
+    var onCreate: (() -> Void)? = nil
 
     var body: some View {
 
         VStack(alignment: .leading) {
-            FilterBar(selectedItem: Binding<any Filterable>(
-                get: { model.selectedJournalType as any Filterable },
-                set: { model.handleJournalTypeChange($0 as! JournalType) }
-            ), filterItems: $model.journalTypes)
-
+            if isPromptSelectable {
+                FilterBar(selectedItem: Binding<any Filterable>(
+                    get: { model.selectedJournalType as any Filterable },
+                    set: { model.handleJournalTypeChange($0 as! JournalType) }
+                ), filterItems: $model.journalTypes)
+            }
             if model.selectedJournalType != .custom{
                 HStack{
                     Spacer()
@@ -46,9 +51,10 @@ struct JournalCreate: View {
                         questions: model.questions,
                         responses: $model.responses,
                         currentQuestionIndex: $model.currentQuestionIndex ,
-                        saveToLocalStorage: saveToLocalStorage
+                        saveToLocalStorage: saveToLocalStorage,
+                        label: label
                     )
-                    JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage)
+                    JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage, onCreate: onCreate)
                 }
             }
             Spacer()
@@ -86,6 +92,9 @@ struct JournalCreate: View {
     }
 
     private func saveToLocalStorage() {
+        if isPromptSelectable == false{
+            return
+        }
         let encodedImages = try? JSONEncoder().encode(model.imageInputs)
         let imagesString = encodedImages.flatMap { String(data: $0, encoding: .utf8) }
         let unsavedJournal = UnsavedJournal(
@@ -100,6 +109,12 @@ struct JournalCreate: View {
     }
 
     private func loadFromLocalStorage() {
+
+        if isPromptSelectable == false{
+            model.selectedJournalType = .custom
+            model.initializeQuestionsAndResponses()
+            return
+        }
 
         do {
             if let savedJournal = try modelContext.fetch(FetchDescriptor<UnsavedJournal>(predicate: #Predicate { $0.id == localStorageKey })).first {

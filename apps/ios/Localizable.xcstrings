@@ -381,6 +381,16 @@
         }
       }
     },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "%lld/%lld" : {
       "localizations" : {
         "de" : {
@@ -2341,6 +2351,7 @@
       }
     },
     "Challenege Tasks" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6316,6 +6327,9 @@
         }
       }
     },
+    "Join Challenge to Unlock" : {
+
+    },
     "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing" : {
       "localizations" : {
         "de" : {
@@ -6964,6 +6978,9 @@
           }
         }
       }
+    },
+    "Loading challenge..." : {
+
     },
     "Log In" : {
       "localizations" : {
@@ -10245,6 +10262,9 @@
           }
         }
       }
+    },
+    "Task %lld" : {
+
     },
     "Task set to recur daily" : {
       "extractionState" : "manual",

@@ -2,14 +2,15 @@ import SwiftUI
 
 struct JournalCreateAction: View {
     @Binding var model: CreateJournalModel
-    var viewModel: SearchJournalModel
+    var viewModel: ListJournalModel
     var saveToLocalStorage: () -> Void
     @Environment(\.dismiss) var dismiss
+    var onCreate: (() -> Void)? = nil
 
     private var isDisabled: Bool {
       return  model.isImageProcessing || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled)
     }
-    
+
     var body: some View {
         VStack {
             Spacer()
@@ -34,6 +35,7 @@ struct JournalCreateAction: View {
                         model.currentQuestionIndex += 1
                     } else {
                         model.saveJournal(viewModel: viewModel)
+                        onCreate?()
                         dismiss()
                     }
                 }) {

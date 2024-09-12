@@ -3,7 +3,7 @@ import AWSPluginsCore
 import Amplify
 
 extension GraphQLRequest {
-    
+
     static func searchJournals(query: String, journalType: [String]? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["datetime"]) -> GraphQLRequest<[Journal]> {
         let operationName = "searchJournals"
         let document = """
@@ -29,7 +29,7 @@ extension GraphQLRequest {
           }
         }
         """
-        
+
         var variables: [String: Any] = [
             "query": query,
             "from": from as Any,
@@ -37,11 +37,11 @@ extension GraphQLRequest {
             "sortDirections": sortDirections as Any,
             "sortFields": sortFields as Any,
         ]
-        
+
         if let journalType = journalType {
             variables["journalType"] = journalType
         }
-        
+
         return GraphQLRequest<[Journal]>(
             document: document,
             variables: variables,
@@ -50,7 +50,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listJournalByOwner(
         sortDirection: String? = "DESC",
         limit: Int? = 10,
@@ -85,14 +85,14 @@ extension GraphQLRequest {
           }
         }
         """
-        
+
         let variables: [String: Any] = [
             "owner":  "\(user?.userId ?? "")" as Any,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]
-        
+
         return GraphQLRequest<Items<Journal>>(
             document: document,
             variables: variables,
@@ -101,5 +101,58 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
+
+    static func listJournalByParentId(
+           parentId: String,
+           sortDirection: String? = "DESC",
+           limit: Int? = 1000,
+           nextToken: String?
+       ) async -> GraphQLRequest<Items<Journal>> {
+           let user = await AuthSessionModel.getCurrentUser()
+
+           let operationName = "listJournalByParentId"
+           let document = """
+           query \(operationName)($parentId: String!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String) {
+             \(operationName)(
+               parentId: $parentId
+               sortDirection: $sortDirection
+               limit: $limit
+               nextToken: $nextToken
+             ) {
+               items {
+                   id
+                   owner
+                   images {
+                     height
+                     width
+                     s3Key
+                   }
+                   datetime
+                   journalType
+                   customPrompts
+                   responses
+                   createdAt
+               }
+               nextToken
+             }
+           }
+           """
+
+           let variables: [String: Any] = [
+               "parentId": parentId,
+               "sortDirection": sortDirection as Any,
+               "limit": limit as Any,
+               "nextToken": nextToken as Any
+           ]
+
+           return GraphQLRequest<Items<Journal>>(
+               document: document,
+               variables: variables,
+               responseType: Items<Journal>.self,
+               decodePath: operationName,
+               authMode: AWSAuthorizationType.amazonCognitoUserPools
+           )
+       }
+
 }

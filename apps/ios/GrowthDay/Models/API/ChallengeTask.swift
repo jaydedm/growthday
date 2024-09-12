@@ -1,7 +1,6 @@
 import Foundation
 import AVFoundation
 
-
 struct ChallengeTask: Codable, Identifiable, Playable {
 
     var entityType: EntityType
@@ -14,15 +13,45 @@ struct ChallengeTask: Codable, Identifiable, Playable {
     var images: [EntityImage?]?
     var visibility: EntityVisibility?
     var assets: Items<Asset>?
-
     var playbackPercentage: Double?
     var imageUrl: URL?
     var shareUrl: String?
 
-    func action(context: SearchContext, playbackContents: PlaybackMedia, challengeId: String ) async {
-        //todo will implement later
+    func externalMetadata(challengeId: String?) -> [AVMetadataItem] {
+        var metadataItems = defaultMetadata()
+
+        if let challengeId {
+            if let idMetadataItem = metadataItems.first(where: { $0.identifier == .commonIdentifierAssetIdentifier }) as? AVMutableMetadataItem {
+                idMetadataItem.value = challengeId as NSString
+            }
+            if let entityTypeMetadataItem = metadataItems.first(where: { $0.identifier == .commonIdentifierType }) as? AVMutableMetadataItem {
+                entityTypeMetadataItem.value = entityType.rawValue as NSString
+            }
+        }
+
+        return metadataItems
     }
 
+    func action(context: SearchContext, challengeId: String?, mediaUrl: String?) async {
+        guard let player = context.player else { return }
+
+        player.mode = .portrait
+
+        guard let mediaUrl else {
+            if let playerItem = asAVPlayerItem(){
+                player.add([playerItem])
+            }
+            return
+        }
+
+        if let url = URL(string: mediaUrl) {
+            let playerItem = AVPlayerItem(url: url)
+            let metadataItems = externalMetadata(challengeId: challengeId)
+            playerItem.externalMetadata = metadataItems
+            player.add([playerItem])
+        }
+
+    }
 }
 
 struct ChallengeTasksRelationship: Codable {

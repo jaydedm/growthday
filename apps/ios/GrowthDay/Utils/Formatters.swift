@@ -57,9 +57,9 @@ struct Formatters {
             let seconds = Int(remainingTime) % 60
             if remainingTime <= 3600 {
                 // Show seconds if less than 30 minutes left
-                timeLeftString = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
+                timeLeftString = String(format: "%02d:%02d:%02d s", hours, minutes, seconds)
             } else {
-                timeLeftString = String(format: "%02d:%02d", hours, minutes)
+                timeLeftString = String(format: "%02dh : %02dm", hours, minutes)
             }
         }
         return timeLeftString

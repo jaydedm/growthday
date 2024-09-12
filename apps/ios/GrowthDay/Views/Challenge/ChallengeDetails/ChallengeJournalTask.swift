@@ -1,0 +1,48 @@
+import SwiftUI
+import Kingfisher
+
+struct ChallengeJournalTask: View {
+    var parentId: String
+    var question: String?
+    var isReadOnly: Bool
+    var onCreate: () -> Void
+    @State private var viewModel: ListJournalModel
+    
+    init(parentId: String, question: String?, isReadOnly: Bool, onCreate: @escaping () -> Void) {
+        self.parentId = parentId
+        self.question = question
+        self.isReadOnly = isReadOnly
+        self.onCreate = onCreate
+        _viewModel = State(initialValue: ListJournalModel(parentId: parentId))
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if viewModel.isLoading {
+                ProgressView()
+            }
+            
+            if !viewModel.journals.isEmpty {
+                ForEach($viewModel.journals) { $journal in
+                    NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                        JournalCard(journal: $journal, showTypeChip: false)
+                            .applyListRowStyling()
+                            .onAppear {
+                                if journal == viewModel.journals.last {
+                                    viewModel.loadMore()
+                                }
+                            }
+                    }
+                }
+            }
+            
+            if !isReadOnly {
+                NavigationLink(destination: JournalCreate(viewModel: viewModel, isPromptSelectable: false, label: question, onCreate: onCreate)) {
+                    Text("Write Journal Entry")
+                }
+                .buttonStyle(.primary)
+            }
+        }
+        .environment(viewModel)
+    }
+}

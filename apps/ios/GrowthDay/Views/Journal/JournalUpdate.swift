@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct JournalUpdate: View {
-    var viewModel: SearchJournalModel
+    var viewModel: ListJournalModel
     @Binding var journal: Journal
     @Environment(\.modelContext) private var modelContext
 
@@ -16,7 +16,7 @@ struct JournalUpdate: View {
 
     private let localStorageKey: String
 
-    init(journal: Binding<Journal>, viewModel: SearchJournalModel) {
+    init(journal: Binding<Journal>, viewModel: ListJournalModel) {
         self._journal = journal
         self.viewModel = viewModel
 
