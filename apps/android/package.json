@@ -8,7 +8,8 @@
     "makeconfig": "npx ampx generate outputs --branch main --out-dir ./app/src/main/res/raw",
     "modelgen": "npx ampx generate graphql-client-code --branch main --format modelgen --model-target java --out ./app/src/main/java",
     "sandbox": "cd ../nimbus && npx ampx sandbox --outputs-out-dir ../android/app/src/main/res/raw  && cd ../android",
-    "sandbox-modelgen": "npx ampx generate graphql-client-code --format modelgen --model-target java --out ./app/src/main/java"
+    "sandbox-modelgen": "npx ampx generate graphql-client-code --format modelgen --model-target java --out ./app/src/main/java",
+    "translate": "npx tsx translate.ts"
   },
   "author": "",
   "license": "ISC",
@@ -20,5 +21,9 @@
     "aws-amplify": "^6.6.0",
     "axios": "^1.7.7",
     "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-translate": "^3.645.0",
+    "xml2js": "^0.6.2"
   }
 }
