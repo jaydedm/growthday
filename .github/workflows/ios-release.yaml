@@ -74,11 +74,17 @@ jobs:
           role-to-assume: ${{steps.get-dev-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
       - name: Generate DEV Amplify outputs
-        run: |
-          OUT_DIR="$RUNNER_TEMP/dev"
-          mkdir -p $OUT_DIR
-          npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
-          echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
+        uses: nick-fields/retry@v3.0.0
+        with:
+          timeout_minutes: 15
+          retry_wait_seconds: 60
+          max_attempts: 15
+          command: |
+            OUT_DIR="$RUNNER_TEMP/dev"
+            mkdir -p $OUT_DIR
+            cd apps/ios
+            npx ampx generate outputs --app-id ${{vars.DEV_AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
+            echo "DEV_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Assume PROD Bootstrap Role
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -101,11 +107,17 @@ jobs:
           role-to-assume: ${{steps.get-prod-amplify-pipeline-role.outputs.match-pipeline-role}}
           aws-region: us-east-1
       - name: Generate PROD Amplify outputs
-        run: |
-          OUT_DIR="$RUNNER_TEMP/prod"
-          mkdir -p $OUT_DIR
-          npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
-          echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
+        uses: nick-fields/retry@v3.0.0
+        with:
+          timeout_minutes: 15
+          retry_wait_seconds: 60
+          max_attempts: 15
+          command: |
+            OUT_DIR="$RUNNER_TEMP/prod"
+            mkdir -p $OUT_DIR
+            cd apps/ios
+            npx ampx generate outputs --app-id ${{vars.AMPLIFY_APP_ID}} --branch main --out-dir $OUT_DIR
+            echo "PROD_AMPLIFY_OUTPUTS_PATH=$OUT_DIR" >> $GITHUB_ENV
       - name: Put Amplify Outputs Files in Correct Place
         run: |
           mv -v $DEV_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json GrowthDay/amplify_outputs_dev.json
