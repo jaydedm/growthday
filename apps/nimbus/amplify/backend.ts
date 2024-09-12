@@ -85,6 +85,9 @@ overrideSqsHandlerResource(
   strapiDataSync.sqsQueue
 );
 
+// added for debugging trace of appsyc latency
+dataResources.cfnResources.cfnGraphqlApi.xrayEnabled = true;
+
 // Create lambdas that rely on dynamodb as event source
 // Lambda needs the dynamodb resource to exist before creation
 // and hence is created later via CDK
