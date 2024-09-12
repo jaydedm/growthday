@@ -45,10 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.ChallengeProgress
 import com.growthday.R
-import com.growthday.models.Challenge
 import com.growthday.models.ChallengeStatsIndicator
 import com.growthday.models.ChallengeViewModel
 import com.growthday.models.ChallengeViewModel.ChallengeTab
+import com.growthday.models.DayStatus
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.analytics.AnalyticsService
@@ -212,7 +212,7 @@ private fun IntroductionTabContent(uiState: ChallengeUiState, viewModel: Challen
             }
 
             item {
-                ChallengeDaysList(challenge, challengeProgress)
+                ChallengeDaysList(uiState.dayStatus)
             }
 
             item {
@@ -285,40 +285,38 @@ private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
 }
 
 @Composable
-private fun ChallengeDaysList(challenge: Challenge?, challengeProgress: ChallengeProgress?) {
-    challenge?.days
-        ?.sortedBy { it.order }
-        ?.forEach { day ->
-            val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.slugId }
-            val totalTasks = day.tasks.size
-            val completedTasks = dayProgress?.children?.count { it.completeTime != null } ?: 0
+private fun ChallengeDaysList(dayStatusList: List<DayStatus>?) {
+    dayStatusList?.forEach { dayStatus ->
+        val day = dayStatus.day
+        val isDayEnabled = dayStatus.isEnabled
 
-            Row(
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .let {
+                    if (isDayEnabled) it.clickable { /* TODO - Open day */ } else it
+                },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = day.title.orEmpty(),
+                style = typography(textVariant = TextVariant.ButtonSmall),
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp)
-                    .clickable {
-                        // TODO - Open day
-                    },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = day.title.orEmpty(),
-                    style = typography(textVariant = TextVariant.ButtonSmall),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    text = "${dayStatus.completedTasks} of ${dayStatus.totalTasks}",
+                    style = typography(textVariant = TextVariant.SubHeading2),
                 )
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "$completedTasks of $totalTasks",
-                        style = typography(textVariant = TextVariant.SubHeading2),
-                    )
-
+                if (isDayEnabled) {
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Icon(
@@ -329,12 +327,13 @@ private fun ChallengeDaysList(challenge: Challenge?, challengeProgress: Challeng
                     )
                 }
             }
-
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = MaterialTheme.colorScheme.surfaceVariant
-            )
         }
+
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant
+        )
+    }
 }
 
 @Composable

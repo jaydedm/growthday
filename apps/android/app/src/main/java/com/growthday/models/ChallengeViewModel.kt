@@ -39,7 +39,8 @@ class ChallengeViewModel : ViewModel() {
                     challenge = challenge,
                     challengeProgress = challengeProgress,
                     status = FetchStatus.SUCCESS,
-                    joinCount = socialProof?.joinCount
+                    joinCount = socialProof?.joinCount,
+                    dayStatus = calculateDayStatus(challenge, challengeProgress)
                 )
             } ?: run {
                 _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
@@ -105,9 +106,46 @@ class ChallengeViewModel : ViewModel() {
 
             _uiState.value = _uiState.value.copy(
                 challengeProgress = newProgress,
+                dayStatus = calculateDayStatus(challenge, newProgress),
                 status = status
             )
         }
+    }
+
+    private fun calculateDayStatus(challenge: Challenge?, challengeProgress: ChallengeProgress?): List<DayStatus> {
+        if (challenge == null) return emptyList()
+        val dayStatusList = mutableListOf<DayStatus>()
+
+        val isUserInChallenge = challengeProgress != null
+        var lastCompletedDayIndex = -1
+
+        if (isUserInChallenge) {
+            challengeProgress?.children?.forEachIndexed { index, dayProgress ->
+                val allTasksCompleted = dayProgress.children?.isNotEmpty() == true &&
+                    dayProgress.children.all { it.completeTime != null }
+                if (allTasksCompleted) {
+                    lastCompletedDayIndex = index
+                }
+            }
+        }
+
+        challenge.days.forEachIndexed { index, day ->
+            val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.slugId }
+            val completedTasks = dayProgress?.children?.count { it.completeTime != null } ?: 0
+            val totalTasks = day.tasks.size
+            val isEnabled = isUserInChallenge && (index == 0 || index <= lastCompletedDayIndex + 1)
+
+            dayStatusList.add(
+                DayStatus(
+                    day = day,
+                    isEnabled = isEnabled,
+                    totalTasks = totalTasks,
+                    completedTasks = completedTasks
+                )
+            )
+        }
+
+        return dayStatusList
     }
 
     fun selectTab(tab: ChallengeTab) {

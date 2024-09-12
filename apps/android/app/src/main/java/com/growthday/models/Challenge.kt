@@ -116,3 +116,10 @@ data class ChallengeTaskProgressModel(
     val completeTime: Temporal.DateTime?,
     val coinsEarned: Int,
 )
+
+data class DayStatus(
+    val day: ChallengeDayModel,
+    val isEnabled: Boolean,
+    val totalTasks: Int,
+    val completedTasks: Int
+)
