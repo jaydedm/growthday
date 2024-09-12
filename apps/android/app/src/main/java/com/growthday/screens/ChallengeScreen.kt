@@ -96,6 +96,33 @@ fun ChallengeScreen(
                 },
                 isVisible = true
             )
+        },
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    ActionButton(
+                        icon = painterResource(id = R.drawable.ic_comments),
+                        text = "Comments"
+                    ) {
+                        // TODO: Action when comments button is clicked
+                    }
+                    ActionButton(
+                        icon = painterResource(id = R.drawable.ic_edit_alpha),
+                        text = "Notes"
+                    ) {
+                        // TODO: Action when notes button is clicked
+                    }
+                }
+            }
         }
     ) { paddingValues ->
         Box(
@@ -170,81 +197,53 @@ private fun IntroductionTabContent(uiState: ChallengeUiState, viewModel: Challen
     val challenge = uiState.challenge
     val challengeProgress = uiState.challengeProgress
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier
-                .padding(16.dp)
-                .fillMaxSize()
-        ) {
-            item {
-                if (challengeProgress == null) {
-                    Button(
-                        onClick = { viewModel.joinChallenge() },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = "Join Challenge")
-                    }
+    LazyColumn(
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxSize()
+    ) {
+        item {
+            if (challengeProgress == null) {
+                Button(
+                    onClick = { viewModel.joinChallenge() },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(text = "Join Challenge")
                 }
+            }
 
+            Spacer(modifier = Modifier.height(16.dp))
+
+            HtmlTextComponent(html = challenge?.description.orEmpty())
+
+            challenge?.let {
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ChallengeStatsIndicator(
+                        days = it.days.size,
+                        joinCount = uiState.joinCount,
+                        lightColors = false
+                    )
+                }
                 Spacer(modifier = Modifier.height(16.dp))
+            }
 
-                HtmlTextComponent(html = challenge?.description.orEmpty())
-
-                challenge?.let {
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        ChallengeStatsIndicator(
-                            days = it.days.size,
-                            joinCount = uiState.joinCount,
-                            lightColors = false
-                        )
-                    }
+            challengeProgress?.let {
+                uiState.challenge?.days?.let { days ->
+                    ProgressWithCoins(it, days.size)
                     Spacer(modifier = Modifier.height(16.dp))
                 }
-
-                challengeProgress?.let {
-                    uiState.challenge?.days?.let { days ->
-                        ProgressWithCoins(it, days.size)
-                        Spacer(modifier = Modifier.height(16.dp))
-                    }
-                }
-            }
-
-            item {
-                ChallengeDaysList(uiState.dayStatus)
-            }
-
-            item {
-                Spacer(modifier = Modifier.height(120.dp))
             }
         }
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                ActionButton(
-                    icon = painterResource(id = R.drawable.ic_comments),
-                    text = "Comments"
-                ) {
-                    // TODO: Action when comments button is clicked
-                }
-                ActionButton(
-                    icon = painterResource(id = R.drawable.ic_edit_alpha),
-                    text = "Notes"
-                ) {
-                    // TODO: Action when notes button is clicked
-                }
-            }
+        item {
+            ChallengeDaysList(uiState.dayStatus)
+        }
+
+        item {
+            // Action button space
+            Spacer(modifier = Modifier.height(120.dp))
         }
     }
 }
