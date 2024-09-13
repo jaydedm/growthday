@@ -126,7 +126,7 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    fun onUpdateSocialLink(value: String, type: EditSocialMediaBottomSheetType) =
+    fun onUpdateSocialLink(value: String, type: EditSocialMediaBottomSheetType) {
         when (type) {
             EditSocialMediaBottomSheetType.INSTAGRAM -> onUpdateInstagram(value)
             EditSocialMediaBottomSheetType.LINKEDIN -> onUpdateLinkedin(value)
@@ -134,6 +134,9 @@ class MyProfileViewModel @Inject constructor(
             EditSocialMediaBottomSheetType.NAME -> onUpdateName(value)
             else -> {}
         }
+        onCloseEditSocialMediaBottomSheet()
+    }
+
 
     private fun onUpdateName(value: String) {
         viewModelScope.launch {
@@ -152,19 +155,24 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onUpdateWebsite(value: String) {
         viewModelScope.launch {
-            val profile = userProfile.value
-            val updatedProfile = profile?.copyOfBuilder()
-                ?.socialMediaLinks(
-                    SocialMediaLinks.builder()
-                        .website(value)
-                        .instagram(profile.socialMediaLinks.instagram)
-                        .linkedin(profile.socialMediaLinks.linkedin)
-                        .build()
-                )
-                ?.build()
+            val profile = userProfile.value ?: return@launch
 
-            updatedProfile?.let {
-                updateUserProfileUseCase.invoke(it).collect { state ->
+            profile.socialMediaLinks.let {
+                val socialMediaLinks = if (it == null) {
+                    SocialMediaLinks.builder()
+                        .website(getValidSocialUrlString(value))
+                        .build()
+                } else {
+                    it.copyOfBuilder()
+                        .website(getValidSocialUrlString(value))
+                        .build()
+                }
+
+                val updatedProfile = profile.copyOfBuilder()
+                    .socialMediaLinks(socialMediaLinks)
+                    .build()
+
+                updateUserProfileUseCase.invoke(updatedProfile).collect { state ->
                     userResponse.value = state
                 }
             }
@@ -173,19 +181,24 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onUpdateLinkedin(value: String) {
         viewModelScope.launch {
-            val profile = userProfile.value
-            val updatedProfile = profile?.copyOfBuilder()
-                ?.socialMediaLinks(
-                    SocialMediaLinks.builder()
-                        .linkedin(value)
-                        .instagram(profile.socialMediaLinks.instagram)
-                        .website(profile.socialMediaLinks.website)
-                        .build()
-                )
-                ?.build()
+            val profile = userProfile.value ?: return@launch
 
-            updatedProfile?.let {
-                updateUserProfileUseCase.invoke(it).collect { state ->
+            profile.socialMediaLinks.let {
+                val socialMediaLinks = if (it == null) {
+                    SocialMediaLinks.builder()
+                        .linkedin(getValidSocialUrlString(value))
+                        .build()
+                } else {
+                    it.copyOfBuilder()
+                        .linkedin(getValidSocialUrlString(value))
+                        .build()
+                }
+
+                val updatedProfile = profile.copyOfBuilder()
+                    .socialMediaLinks(socialMediaLinks)
+                    .build()
+
+                updateUserProfileUseCase.invoke(updatedProfile).collect { state ->
                     userResponse.value = state
                 }
             }
@@ -194,19 +207,24 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onUpdateInstagram(value: String) {
         viewModelScope.launch {
-            val profile = userProfile.value
-            val updatedProfile = profile?.copyOfBuilder()
-                ?.socialMediaLinks(
-                    SocialMediaLinks.builder()
-                        .instagram(value)
-                        .linkedin(profile.socialMediaLinks.linkedin)
-                        .website(profile.socialMediaLinks.website)
-                        .build()
-                )
-                ?.build()
+            val profile = userProfile.value ?: return@launch
 
-            updatedProfile?.let {
-                updateUserProfileUseCase.invoke(it).collect { state ->
+            profile.socialMediaLinks.let {
+                val socialMediaLinks = if (it == null) {
+                    SocialMediaLinks.builder()
+                        .instagram(getValidSocialUrlString(value))
+                        .build()
+                } else {
+                    it.copyOfBuilder()
+                        .instagram(getValidSocialUrlString(value))
+                        .build()
+                }
+
+                val updatedProfile = profile.copyOfBuilder()
+                    .socialMediaLinks(socialMediaLinks)
+                    .build()
+
+                updateUserProfileUseCase.invoke(updatedProfile).collect { state ->
                     userResponse.value = state
                 }
             }
@@ -305,6 +323,14 @@ class MyProfileViewModel @Inject constructor(
                     userResponse.value = state
                 }
             }
+        }
+    }
+
+    private fun getValidSocialUrlString(input: String): String {
+        return if (!input.startsWith("https://")) {
+            "https://$input"
+        } else {
+            input
         }
     }
 }
