@@ -33,6 +33,7 @@ import com.growthday.R
 import com.growthday.models.ChallengeStatsIndicator
 import com.growthday.models.DayStatus
 import com.growthday.models.state.ChallengeUiState
+import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.HtmlTextComponent
@@ -99,7 +100,10 @@ fun ChallengeIntroductionTab(
 
 @Composable
 private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
-    val progress = challengeProgress.coinsEarned / days.toFloat()
+    val totalCoinsEarned = challengeProgress.children?.sumOf { dayProgress ->
+        dayProgress?.coinsEarned ?: 0
+    } ?: 0
+    val progress = totalCoinsEarned / days.toFloat()
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -111,7 +115,7 @@ private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
                 .weight(1f)
                 .height(8.dp)
                 .clip(RoundedCornerShape(2.dp)),
-            color = Color(0xFFFF9800),
+            color = DayBreak,
         )
 
         Spacer(modifier = Modifier.width(8.dp))
@@ -126,7 +130,7 @@ private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
         Spacer(modifier = Modifier.width(4.dp))
 
         Text(
-            text = "${challengeProgress.coinsEarned}/$days coins",
+            text = "$totalCoinsEarned/$days coins",
             style = typography(textVariant = TextVariant.SubHeading2)
         )
     }
@@ -153,7 +157,7 @@ private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int
                 style = typography(textVariant = TextVariant.ButtonSmall),
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 8.dp),
+                    .padding(end = 4.dp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -165,8 +169,6 @@ private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int
                 )
 
                 if (isDayEnabled) {
-                    Spacer(modifier = Modifier.width(8.dp))
-
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
                         contentDescription = "Go to day details",

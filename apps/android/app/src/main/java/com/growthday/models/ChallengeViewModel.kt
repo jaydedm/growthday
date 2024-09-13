@@ -14,6 +14,7 @@ import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createChallengeProgress
 import com.growthday.services.api.requests.getChallenge
 import com.growthday.services.api.requests.listChallengeProgressByOwnerAndEndTime
+import com.growthday.services.api.requests.updateChallengeProgress
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -159,6 +160,68 @@ class ChallengeViewModel : ViewModel() {
         }
 
         return dayStatusList
+    }
+
+    fun completeChallengeTask(dayId: String, taskId: String) {
+        viewModelScope.launch {
+            val challenge = _uiState.value.challenge ?: return@launch
+            val currentProgress = _uiState.value.challengeProgress ?: return@launch
+            val currentTime = Temporal.DateTime(OffsetDateTime.now().toString())
+
+            val dayIndex =
+                currentProgress.children?.indexOfFirst { it?.entityId == dayId } ?: return@launch
+            var day = currentProgress.children?.getOrNull(dayIndex) ?: return@launch
+            val taskIndex = day.children?.indexOfFirst { it?.entityId == taskId } ?: return@launch
+            var task = day.children?.getOrNull(taskIndex) ?: return@launch
+
+            task = task.copyOfBuilder()
+                .completeTime(currentTime)
+                .build()
+
+            val updatedTasks = day.children?.mapIndexed { index, currentTask ->
+                if (index == taskIndex) task else currentTask
+            }
+
+            val allTasksCompleted = updatedTasks?.all { it.completeTime != null } == true
+            day = day.copyOfBuilder()
+                .children(updatedTasks)
+                .completeTime(if (allTasksCompleted) currentTime else day.completeTime)
+                .coinsEarned(if (allTasksCompleted && day.coinsEarned == 0) 1 else day.coinsEarned)
+                .build()
+
+            val updatedProgressCoins = if (allTasksCompleted && day.coinsEarned == 0) {
+                currentProgress.coinsEarned?.plus(1) ?: 1
+            } else {
+                currentProgress.coinsEarned ?: 0
+            }
+
+            val updatedDays = currentProgress.children?.mapIndexed { index, currentDay ->
+                if (index == dayIndex) day else currentDay
+            }
+
+            val allDaysCompleted = updatedDays?.all { it?.completeTime != null } == true
+
+            val updatedProgress = currentProgress.copyOfBuilder()
+                .children(updatedDays)
+                .completeTime(if (allDaysCompleted) currentTime else currentProgress.completeTime)
+                .coinsEarned(updatedProgressCoins)
+                .owner(null)
+                .build()
+
+            updateChallengeProgress(updatedProgress)?.let { newProgress ->
+                _uiState.value = _uiState.value.copy(
+                    challengeProgress = newProgress,
+                    dayStatus = calculateDayStatus(challenge, newProgress),
+                    status = FetchStatus.SUCCESS
+                )
+            } ?: run {
+                _uiState.value = _uiState.value.copy(
+                    challengeProgress = currentProgress,
+                    dayStatus = calculateDayStatus(challenge, currentProgress),
+                    status = FetchStatus.ERROR
+                )
+            }
+        }
     }
 
     fun selectTab(tab: ChallengeTab) {

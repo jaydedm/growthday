@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -21,33 +22,57 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import coil.compose.SubcomposeAsyncImage
+import coil.compose.SubcomposeAsyncImageContent
+import com.amplifyframework.datastore.generated.model.Asset
+import com.amplifyframework.datastore.generated.model.AssetType
+import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.extensions.ActionContext
+import com.growthday.models.ChallengeTaskModel
+import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.models.state.ChallengeUiState
+import com.growthday.services.api.requests.getPlaybackMedia
+import com.growthday.styles.DayBreak
 import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.HtmlTextComponent
+import com.growthday.views.ShareContent
+import com.growthday.views.player.TaskDailyFirePlayer
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 fun ChallengeTasksTab(
     uiState: ChallengeUiState,
+    playerModel: MediaPlayerViewModel,
     selectedDayState: StateFlow<Int>,
     onPreviousClick: () -> Unit,
     onNextClick: () -> Unit,
-    onMarkCompleteClick: (Int) -> Unit,
+    onMarkCompleteClick: (String, String) -> Unit,
 ) {
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
@@ -86,11 +111,18 @@ fun ChallengeTasksTab(
                 selectedDayStatus?.day?.tasks?.forEachIndexed { index, task ->
                     item {
                         TaskItem(
+                            task = task,
+                            playerModel,
                             taskIndex = index + 1,
-                            taskTitle = task.title.orEmpty(),
-                            taskDescription = task.description.orEmpty(),
-                            isCompleted = task.completeTime != null,
-                            onMarkCompleteClick = { onMarkCompleteClick(index) }
+                            asset = task.assets?.firstOrNull(),
+                            imageUrl = task.images?.firstOrNull()?.url,
+                            onMarkCompleteClick = {
+                                onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
+                            },
+                            onShareClick = {
+                                onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
+                            },
+                            onJournalClick = {}
                         )
                     }
                 }
@@ -121,12 +153,36 @@ fun ChallengeTasksTab(
 
 @Composable
 fun TaskItem(
+    task: ChallengeTaskModel,
+    playerModel: MediaPlayerViewModel,
     taskIndex: Int,
-    taskTitle: String,
-    taskDescription: String,
-    isCompleted: Boolean,
+    asset: Asset? = null,
+    imageUrl: String? = null,
     onMarkCompleteClick: () -> Unit,
+    onJournalClick: () -> Unit,
+    onShareClick: () -> Unit,
 ) {
+    val context = LocalContext.current
+    var playbackImage by remember { mutableStateOf<String?>(null) }
+    var isMediaLoading by remember { mutableStateOf(false) }
+    var isCompleteLoading by remember { mutableStateOf(false) }
+
+    val handleCompleteClick = {
+        isCompleteLoading = true
+        onMarkCompleteClick()
+        isCompleteLoading = false
+    }
+
+    LaunchedEffect(asset) {
+        if (asset != null && imageUrl == null && (asset.assetType == AssetType.WISTIA_ID || asset.assetType == AssetType.VIDEO_URL)) {
+            isMediaLoading = true
+            val playbackContent = async { getPlaybackMedia(asset.locator, asset.assetType) }
+            val content = playbackContent.await()
+            playbackImage = content?.poster
+            isMediaLoading = false
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -146,7 +202,10 @@ fun TaskItem(
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable(enabled = !isCompleted, onClick = onMarkCompleteClick)
+                modifier = Modifier.clickable(
+                    enabled = task.completeTime == null && !isCompleteLoading && task.entityType != EntityType.CHALLENGE_TASK_SHARE,
+                    onClick = handleCompleteClick
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
@@ -155,7 +214,7 @@ fun TaskItem(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = if (isCompleted) "Completed" else "Mark Complete",
+                    text = if (task.completeTime != null) "Completed" else "Mark Complete",
                     color = DeepBlue,
                     style = typography(textVariant = TextVariant.ButtonSmall),
                     modifier = Modifier.padding(start = 4.dp)
@@ -170,12 +229,12 @@ fun TaskItem(
             Icon(
                 imageVector = Icons.Default.CheckCircle,
                 contentDescription = "Check icon",
-                tint = if (isCompleted) Color(0xFF4DBD51) else MaterialTheme.colorScheme.tertiary,
+                tint = if (task.completeTime != null) Color(0xFF4DBD51) else MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(20.dp)
             )
 
             Text(
-                text = taskTitle,
+                text = task.title.orEmpty(),
                 style = typography(textVariant = TextVariant.Heading6),
                 modifier = Modifier.padding(start = 8.dp)
             )
@@ -195,7 +254,80 @@ fun TaskItem(
                 )
                 .padding(16.dp)
         ) {
-            HtmlTextComponent(taskDescription)
+            HtmlTextComponent(task.description.orEmpty())
+
+            when (task.entityType) {
+                EntityType.CHALLENGE_TASK_ITEM -> {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .wrapContentHeight()
+                            .clickable {
+                                if (asset != null && asset.assetType == AssetType.WISTIA_ID || asset?.assetType == AssetType.VIDEO_URL) {
+                                    task.act(
+                                        ActionContext(
+                                            playerModel = playerModel,
+                                            appContext = context
+                                        )
+                                    )
+                                }
+                            }
+                    ) {
+                        if (asset?.assetType == AssetType.AUDIO_URL) {
+                            TaskDailyFirePlayer(
+                                task = task,
+                                playerModel = playerModel
+                            )
+                        } else {
+                            if (isMediaLoading) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    CircularProgressIndicator()
+                                }
+                            } else {
+                                SubcomposeAsyncImage(
+                                    model = imageUrl ?: playbackImage,
+                                    success = {
+                                        SubcomposeAsyncImageContent(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .fillMaxWidth(),
+                                            contentScale = ContentScale.Fit,
+                                        )
+                                    },
+                                    contentDescription = task.description
+                                )
+                            }
+                        }
+                    }
+                }
+
+                EntityType.CHALLENGE_TASK_JOURNAL -> {
+                    Button(
+                        onClick = onJournalClick,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = "Write Journal Entry")
+                    }
+                }
+
+                EntityType.CHALLENGE_TASK_SHARE -> {
+                    Button(
+                        onClick = {
+                            ShareContent(context, task.getShareUrl(), task.title, null)
+                            onShareClick()
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = "Share")
+                    }
+                }
+
+                else -> {}
+            }
         }
     }
 }
@@ -210,51 +342,62 @@ fun TaskHeader(
     isLastDay: Boolean,
     dayTitle: String,
 ) {
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.onPrimary)
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Default.ChevronLeft,
-            contentDescription = "Previous Day",
-            modifier = Modifier
-                .size(32.dp)
-                .clickable(enabled = !isFirstDay, onClick = onPreviousClick),
-            tint = if (!isFirstDay) Color(0xFFFF9800) else MaterialTheme.colorScheme.tertiary
-        )
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ChevronLeft,
+                    contentDescription = "Previous Day",
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clickable(enabled = !isFirstDay, onClick = onPreviousClick),
+                    tint = if (!isFirstDay) DayBreak else MaterialTheme.colorScheme.tertiary
+                )
 
-        Column(
-            modifier = Modifier.weight(1f),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = dayTitle,
-                style = typography(textVariant = TextVariant.Heading5),
-                textAlign = TextAlign.Center
-            )
-            Text(
-                text = "${currentDayIndex + 1} of $totalDays",
-                style = typography(textVariant = TextVariant.Caption),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                modifier = Modifier.padding(top = 6.dp)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = dayTitle,
+                        style = typography(textVariant = TextVariant.Heading5),
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = "${currentDayIndex + 1} of $totalDays",
+                        style = typography(textVariant = TextVariant.Caption),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        modifier = Modifier.padding(top = 6.dp)
+                    )
+                }
+
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = "Next Day",
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clickable(enabled = !isLastDay, onClick = onNextClick),
+                    tint = if (!isLastDay) {
+                        DayBreak
+                    } else {
+                        MaterialTheme.colorScheme.tertiary
+                    }
+                )
+            }
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = MaterialTheme.colorScheme.surface
             )
         }
-
-        Icon(
-            imageVector = Icons.Default.ChevronRight,
-            contentDescription = "Next Day",
-            modifier = Modifier
-                .size(32.dp)
-                .clickable(enabled = !isLastDay, onClick = onNextClick),
-            tint = if (!isLastDay) {
-                Color(0xFFFF9800)
-            } else {
-                MaterialTheme.colorScheme.tertiary
-            }
-        )
     }
 }

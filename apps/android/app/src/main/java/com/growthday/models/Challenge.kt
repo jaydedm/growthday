@@ -1,11 +1,18 @@
 package com.growthday.models
 
+import android.net.Uri
+import android.os.Bundle
+import androidx.media3.common.MediaItem
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.amplifyframework.datastore.generated.model.SocialProof
+import com.growthday.extensions.ActionContext
+import com.growthday.extensions.asMediaItem
+import com.growthday.views.player.MediaPlayerUIState
+import com.growthday.views.player.PlayerMode
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -54,7 +61,7 @@ data class Challenge(
 }
 
 data class ChallengeChildrenRelationship(
-    val entities: List<ChallengeDayModel>
+    val entities: List<ChallengeDayModel>,
 )
 
 data class ChallengeDayModel(
@@ -78,12 +85,57 @@ data class ChallengeTasksRelationship(
 )
 
 data class ChallengeTaskModel(
-    val title: String?,
-    val slugId: String,
+    val entityType: EntityType? = null,
     val description: String?,
     val order: Int? = null,
+    val rootSlugId: String?,
+    val slugId: String,
+    val title: String?,
+    val images: List<EntityImage>? = null,
+    val visibility: EntityVisibility? = null,
+    val assets: List<Asset>? = null,
     val completeTime: Temporal.DateTime? = null,
-)
+) {
+    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
+
+    fun act(context: ActionContext) {
+        context.playerModel?.stop()
+        MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+        MediaPlayerUIState.isVisible.postValue(true)
+        getMediaItem()?.let {
+            context.playerModel?.initialize()
+            context.playerModel?.add(listOf(it))
+        } ?: run {
+            context.playerModel?.setError()
+        }
+    }
+
+    fun getMediaItem(): MediaItem? {
+        assets?.firstOrNull().let {
+            val customMetadata = Bundle().apply {
+                putString("parentId", rootSlugId)
+                putString("entityType", entityType?.name)
+                putString("assetType", it?.assetType?.name)
+                putString("shareUrl", getShareUrl())
+            }
+
+            val metadata = androidx.media3.common.MediaMetadata.Builder()
+                .setTitle(title)
+                .setArtist(" ")
+                .setTrackNumber(order ?: 0)
+                .setExtras(customMetadata)
+                .setArtworkUri(Uri.parse(images?.firstOrNull()?.url ?: ""))
+                .setDescription(description)
+                .build()
+
+            val mediaItem = it?.asMediaItem()?.buildUpon()
+                ?.setMediaId(slugId)
+                ?.setMediaMetadata(metadata)
+                ?.build()
+            return mediaItem
+        }
+    }
+}
 
 data class ChallengeWithProof(
     val challenge: Challenge,
@@ -121,5 +173,5 @@ data class DayStatus(
     val day: ChallengeDayModel,
     val isEnabled: Boolean,
     val totalTasks: Int,
-    val completedTasks: Int
+    val completedTasks: Int,
 )

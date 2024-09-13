@@ -1,6 +1,7 @@
 package com.growthday.screens
 
 import ToolBar
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +38,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.R
 import com.growthday.models.ChallengeViewModel
 import com.growthday.models.ChallengeViewModel.ChallengeTab
+import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -55,16 +57,25 @@ fun ChallengeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val authNavController = LocalAuthNavController.current
+    val playerModel = rememberPlayerViewModel()
 
     LaunchedEffect(Unit) {
         viewModel.loadChallenge(challengeId)
+    }
+
+    BackHandler(true) {
+        playerModel.stop()
+        authNavController.navigateUp()
     }
 
     Scaffold(
         topBar = {
             ToolBar(
                 title = uiState.challenge?.title ?: stringResource(R.string.challenge_label),
-                onBackClick = { authNavController.navigateUp() },
+                onBackClick = {
+                    playerModel.stop()
+                    authNavController.navigateUp()
+                },
                 actions = {
                     ShareButton(
                         url = uiState.challenge?.getShareUrl() ?: ShareUrls.CHALLENGE,
@@ -159,10 +170,11 @@ fun ChallengeScreen(
 
                             ChallengeTab.TASKS -> ChallengeTasksTab(
                                 uiState = uiState,
+                                playerModel = playerModel,
                                 selectedDayState = viewModel.selectedDayState,
                                 onPreviousClick = viewModel::selectPreviousDay,
                                 onNextClick = viewModel::selectNextDay,
-                                onMarkCompleteClick = {}
+                                onMarkCompleteClick = viewModel::completeChallengeTask
                             )
                         }
                     }

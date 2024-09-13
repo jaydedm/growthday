@@ -50,6 +50,7 @@ import com.growthday.models.ViewAllChallengesViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
+import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.toDayMonthYear
@@ -317,6 +318,10 @@ private fun StartedChallengeCard(
         0f
     }
 
+    val totalCoinsEarned = challengeUiModel.inProgressChallenge?.children?.sumOf { dayProgress ->
+        dayProgress?.coinsEarned ?: 0
+    } ?: 0
+
     Box(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
@@ -384,7 +389,7 @@ private fun StartedChallengeCard(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0} coins",
+                                text = "$totalCoinsEarned coins",
                                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                                 style = typography(textVariant = TextVariant.BodySmall),
                                 modifier = Modifier.padding(start = 2.dp)
@@ -398,7 +403,7 @@ private fun StartedChallengeCard(
                             .padding(top = 6.dp)
                             .height(4.dp)
                             .clip(RoundedCornerShape(2.dp)),
-                        color = Color(0xFFFF9800),
+                        color = DayBreak,
                     )
                 }
             }
@@ -428,13 +433,13 @@ private fun LockedComponent(message: String, days: Int, joinCount: Int?) {
         ) {
             Icon(
                 imageVector = Icons.Outlined.Lock,
-                tint = Color(0xFFFF9800),
+                tint = DayBreak,
                 contentDescription = null,
                 modifier = Modifier.size(12.dp)
             )
             Text(
                 text = message,
-                color = Color(0xFFFF9800),
+                color = DayBreak,
                 modifier = Modifier.padding(start = 4.dp),
                 style = typography(textVariant = TextVariant.BodySmall)
             )
@@ -502,7 +507,7 @@ private fun CompletedChallengeCard(
                         Icon(
                             imageVector = Icons.Default.AccessTime,
                             contentDescription = null,
-                            tint = Color(0xFFFF9800),
+                            tint = DayBreak,
                             modifier = Modifier.size(18.dp)
                         )
                         Text(

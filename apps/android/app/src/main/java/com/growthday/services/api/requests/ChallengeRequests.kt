@@ -24,6 +24,14 @@ suspend fun createChallengeProgress(challengeProgress: ChallengeProgress): Chall
     return GrowthDayAPI.mutate(request)
 }
 
+suspend fun updateChallengeProgress(challengeProgress: ChallengeProgress): ChallengeProgress? {
+    val request = (ModelMutation.update(challengeProgress) as AppSyncGraphQLRequest).newBuilder()
+        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+        .build<ChallengeProgress>()
+
+    return GrowthDayAPI.mutate(request)
+}
+
 suspend fun listChallenges(nextToken: String? = null, limit: Int = 20): List<Challenge>? {
     val operationName = "listEntityByEntityTypeAndPublishAt"
     val document = """

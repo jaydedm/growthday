@@ -83,7 +83,8 @@ class ViewAllChallengesViewModel : ViewModel() {
             val challengeWithDetails = challengeMap.remove(inProgressChallenge.entityId)
 
             val completedTasks = calculateCompletedTasks(inProgressChallenge.children)
-            val totalTasks = challengeWithDetails?.challenge?.days?.sumOf { day -> day.tasks.size } ?: 0
+            val totalTasks =
+                challengeWithDetails?.challenge?.days?.sumOf { day -> day.tasks.size } ?: 0
 
             ChallengeUiModel(
                 challenge = challengeWithDetails?.challenge,
@@ -114,9 +115,15 @@ class ViewAllChallengesViewModel : ViewModel() {
             }
         )
 
-        return challengeUiModels.sortedWith(
-            compareByDescending<ChallengeUiModel> { it.isStarted }.thenBy { it.isComplete }
-        )
+        return challengeUiModels
+            .filter { it.challenge != null }
+            .sortedWith(
+                compareByDescending<ChallengeUiModel> {
+                    it.isStarted
+                }.thenBy {
+                    it.isComplete
+                }
+            )
     }
 
     private fun calculateDays(challenge: Challenge): Int {
