@@ -119,7 +119,6 @@ fun TopControls() {
     val currentMediaItem by playerModel.currentMediaItem.observeAsState()
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val socialProofViewModel: SocialProofViewModel = viewModel()
-    val context = LocalContext.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -150,6 +149,7 @@ fun TopControls() {
                             image = mediaItem.mediaMetadata.artworkUri.toString(),
                             color = rememberButtonTint(),
                             onClick = {
+                                MediaPlayerUIState.resetLastControlInteractionTime()
                                 AnalyticsService.track(
                                     Click(
                                         elementId = mediaId,
@@ -179,7 +179,10 @@ fun CenterControls() {
             .fillMaxWidth()
             .height(100.dp)
     ) {
-        IconButton(onClick = { playerModel.seekBack() }) {
+        IconButton(onClick = {
+            MediaPlayerUIState.resetLastControlInteractionTime()
+            playerModel.seekBack()
+        }) {
             Icon(
                 painterResource(R.drawable.rewind),
                 contentDescription = "Rewind",
@@ -192,7 +195,10 @@ fun CenterControls() {
         } else {
             PlayButton()
         }
-        IconButton(onClick = { playerModel.seekForward() }) {
+        IconButton(onClick = {
+            MediaPlayerUIState.resetLastControlInteractionTime()
+            playerModel.seekForward()
+        }) {
             Icon(
                 painterResource(R.drawable.fast_forward),
                 contentDescription = "Fast Forward",
@@ -263,6 +269,7 @@ fun ToggleFullScreenButton(modifier: Modifier? = Modifier) {
     val activity = LocalContext.current.getActivity() ?: return
     IconButton(
         onClick = {
+            MediaPlayerUIState.resetLastControlInteractionTime()
             if (currentOrientation == Configuration.ORIENTATION_PORTRAIT) {
                 activity.requestedOrientation =
                     ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
@@ -331,6 +338,7 @@ private fun PauseButton() {
     }
     IconButton(
         onClick = {
+            MediaPlayerUIState.resetLastControlInteractionTime()
             scope.launch {
                 playerModel.pause()
             }
@@ -354,7 +362,10 @@ private fun PlayButton() {
     if (isMinimized) {
         size = 35.dp
     }
-    IconButton(onClick = { playerModel.play() }) {
+    IconButton(onClick = {
+        playerModel.play()
+        MediaPlayerUIState.resetLastControlInteractionTime()
+    }) {
         Icon(
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
@@ -390,7 +401,7 @@ fun CloseButton() {
 
 @Composable
 fun ProgressSlider() {
-    val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
+    val isShowingControlOverlay = MediaPlayerUIState.controlsOverlayVisible
     if (!isShowingControlOverlay) return
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
@@ -417,6 +428,7 @@ fun ProgressSlider() {
         valueRange = 0F..duration.toFloat(),
         onValueChange = { newVal ->
             playerModel.seekTo(newVal.toLong())
+            MediaPlayerUIState.resetLastControlInteractionTime()
         },
         colors = colors,
         modifier = Modifier

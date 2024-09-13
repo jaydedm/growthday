@@ -36,7 +36,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -65,10 +68,13 @@ import com.growthday.services.MediaPlayerService
 import com.growthday.utils.KeepScreenOn
 import com.growthday.utils.isTextLesson
 import com.growthday.views.ShimmerLoadingIndicator
+import kotlinx.coroutines.delay
 
 object MediaPlayerUIState {
+    const val CONTROLS_HIDE_DELAY = 5000L
     val isVisible = MutableLiveData(false)
-    val controlsOverlayVisible = MutableLiveData(true)
+    var controlsOverlayVisible by mutableStateOf(true)
+    var lastControlInteractionTime by mutableLongStateOf(System.currentTimeMillis())
     val controlsOverlayHeight = MutableLiveData(1F)
     val playerContainerWidth = MutableLiveData(0.dp)
     val playerContainerHeight = MutableLiveData(0.dp)
@@ -80,7 +86,7 @@ object MediaPlayerUIState {
 
     fun reset() {
         isVisible.value = false
-        controlsOverlayVisible.value = true
+        controlsOverlayVisible = true
         controlsOverlayHeight.value = 1F
         playerContainerWidth.value = 0.dp
         playerContainerHeight.value = 0.dp
@@ -89,6 +95,10 @@ object MediaPlayerUIState {
         shouldApplyWindowInsets.value = true
         progressSliderVerticalOffset.value = 0.dp
         settingsDialogueVisible.value = false
+    }
+
+    fun resetLastControlInteractionTime() {
+        lastControlInteractionTime = System.currentTimeMillis()
     }
 }
 
@@ -412,12 +422,31 @@ fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
 @Composable
 private fun Player() {
     val playerModel = rememberPlayerViewModel()
-    val controlsOverlayVisible by MediaPlayerUIState.controlsOverlayVisible.observeAsState(false)
+    val controlsOverlayVisible = MediaPlayerUIState.controlsOverlayVisible
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(0.dp)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val isCasting by MediaPlayerService.isCasting.observeAsState(false)
     val isMinimized = isPlayerMinimized(currentMode)
+
+    // When the Player view opens, reset the last control interaction time
+    // so the controls don't hide immediately after opening
+    // TODO: When refactoring, UI state would be better managed via a viewmodel most likely
+    LaunchedEffect(Unit) {
+        MediaPlayerUIState.resetLastControlInteractionTime()
+    }
+
+    // When the time of the last media player controls interaction changes,
+    // start observe time since last tap - if it's been longer than CONTROLS_HIDE_DELAY,
+    // hide the control overlay.
+    LaunchedEffect(MediaPlayerUIState.lastControlInteractionTime) {
+        while (true) {
+            delay(100) // Check every 100ms
+            if (System.currentTimeMillis() - MediaPlayerUIState.lastControlInteractionTime >= MediaPlayerUIState.CONTROLS_HIDE_DELAY) {
+                MediaPlayerUIState.controlsOverlayVisible = false
+            }
+        }
+    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -431,7 +460,8 @@ private fun Player() {
             .clickable(
                 enabled = !isMinimized
             ) {
-                MediaPlayerUIState.controlsOverlayVisible.postValue(!controlsOverlayVisible)
+                MediaPlayerUIState.controlsOverlayVisible = !controlsOverlayVisible
+                MediaPlayerUIState.resetLastControlInteractionTime()
             },
     ) {
         Box(Modifier.aspectRatio(16F / 9F)) {
