@@ -1,3 +1,4 @@
+-- noinspection SqlResolve
 -- noinspection SqlNoDataSourceInspectionForFile
 
 -------
@@ -35,41 +36,13 @@ WITH strapi_tables AS (
     entity_title,
     'events' AS item_type
   FROM production.public.strapi_events),
+
 -------
--- New search click events used as `click` for training (events from August 2024)
+-- New search click events used as `click` for training, both WEB and MOBILE
+-- (events from August 2024)
 -------
 
-clicks AS (
-    SELECT
-    a.user_id,
-    CASE
-      WHEN context_page_path LIKE '%/event/%' THEN
-        SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
-      WHEN context_collection = 'course' THEN
-        SUBSTRING(context_page_path, CHARINDEX('/course/', context_page_path) + LEN('/course/'))
-      WHEN context_collection = 'course-lesson' THEN
-        REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
-      END AS item_id,
-    CASE context_collection
-      WHEN 'event' THEN 'REPLAY'
-      WHEN 'course-lesson' THEN 'COURSE_LESSON'
-      WHEN 'course' THEN 'COURSE'
-      END AS entity_type,
-    a.channel,
-    a.context_traits_plan_level AS plan_level,
-    a.parent_id AS event_source,
-    EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
-    'click' AS event_type
-  FROM "production"."influencer_pro_webhook"."click" a
-  WHERE parent_id IN ('Search Results')
-    AND user_id IS NOT NULL
-    AND context_collection IN ('event', 'course-lesson', 'course')
-    AND context_page_path IS NOT NULL
-),
-
-
--- New click events (events from August 2024)
-clicks AS (
+     clicks AS (
   SELECT
     a.user_id,
     CASE
@@ -93,16 +66,16 @@ clicks AS (
   FROM "production"."influencer_pro_webhook"."click" a
   WHERE parent_id IN ('Search Results')
     AND user_id IS NOT NULL
-    AND substring(received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
+    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND context_collection IN ('event', 'course-lesson', 'course')
-    AND context_page_path IS NOT NULL
-),  
+    AND context_page_path IS NOT NULL),
 
 -------
--- WEB search click events used as `click` for training (events until July 2024)
+-- WEB search click events used as `click` for training
+-- (events until July 2024)
 -------
 
-     web_clicks AS (
+     web_clicks_legacy AS (
   SELECT
     a.user_id,
     CASE
@@ -125,15 +98,16 @@ clicks AS (
     'click' AS event_type
   FROM "production"."rudderstack_web"."click" a
   WHERE parent_id IN ('Search Results')
-    AND substring(received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
+    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND user_id IS NOT NULL
     AND context_collection IN ('event', 'course-lesson', 'course')),
 
 -------
--- MOBILE search click events used as `click` for training (events until July 2024)
+-- MOBILE search click events used as `watch` for training
+-- (events until July 2024)
 -------
 
-     mobile_clicks AS (
+     mobile_clicks_legacy AS (
   SELECT
     a.user_id,
     b.item_id,
@@ -142,45 +116,21 @@ clicks AS (
     a.context_traits_plan_level AS plan_level,
     a.parent_id AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
-    'click' AS event_type
+    'watch' AS event_type
   FROM "production"."growth_day_mobile_prod"."click" a
        LEFT JOIN strapi_tables b ON CONCAT(a.element_id, a.context_collection) = CONCAT(b.id, b.item_type)
   WHERE a.parent_id IN ('Search Results')
     AND a.user_id IS NOT NULL
-    AND substring(a.received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
+    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND a.context_collection IN ('events', 'course-lesson', 'courses')
     AND CONCAT(b.id, b.item_type) IS NOT NULL),
 
-
--- New course content start as watch for training (events from August 2024)
-course_content_start AS (
-  SELECT
-    a.user_id,
-    CASE
-      WHEN context_page_path LIKE '%/event/%' THEN
-        SUBSTRING(context_page_path, CHARINDEX('/event/', context_page_path) + LEN('/event/'))
-      WHEN context_page_path LIKE '%/course/%' THEN
-        REVERSE(SUBSTRING(REVERSE(context_page_path), 1, CHARINDEX('/', REVERSE(context_page_path)) - 1))
-      END AS item_id,
-    b.entity_type,
-    a.channel,
-    a.context_traits_plan_level AS plan_level,
-    a.event_text AS event_source,
-    EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
-    'watch' AS event_type
-  FROM "production"."influencer_pro_webhook"."course_content_start" a
-  LEFT JOIN strapi_tables b ON item_id = b.item_id
-  WHERE user_id IS NOT NULL
-    AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')
-    AND substring(received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
-    AND context_page_path IS NOT NULL),
-
-
 -------
--- New course content start as `watch` for training (events from August 2024)
+-- MOBILE search click events used as `watch` for training, both WEB and MOBILE
+-- (events from August 2024)
 -------
 
-course_content_start AS (
+     course_content_start AS (
   SELECT
     a.user_id,
     CASE
@@ -199,14 +149,15 @@ course_content_start AS (
        LEFT JOIN strapi_tables b ON item_id = b.item_id
   WHERE user_id IS NOT NULL
     AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')
-    AND context_page_path IS NOT NULL
-    ),
+    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
+    AND context_page_path IS NOT NULL),
 
 -------
--- WEB course content start as `watch` for training (events until July 2024)
+-- WEB course content start as `watch` for training
+-- (events until July 2024)
 -------
 
-     web_course_content_start AS (
+     web_course_content_start_legacy AS (
   SELECT
     a.user_id,
     CASE
@@ -224,14 +175,15 @@ course_content_start AS (
   FROM "production"."rudderstack_web"."course_content_start" a
        LEFT JOIN strapi_tables b ON item_id = b.item_id
   WHERE user_id IS NOT NULL
-    AND substring(a.received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
+    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')),
 
 -------
--- MOBILE course content start as `watch` for training (events until July 2024)
+-- MOBILE course content start as `watch` for training
+-- (events until July 2024)
 -------
 
-     mobile_course_content_start AS (
+     mobile_course_content_start_legacy AS (
   SELECT
     a.user_id,
     b.item_id,
@@ -249,7 +201,7 @@ course_content_start AS (
                      ELSE a.course_name = b.entity_title
                      END
   WHERE a.user_id IS NOT NULL
-    AND substring(a.received_at,1,10) > CAST(DATEADD(month, -6, CURRENT_DATE) AS VARCHAR)
+    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND b.item_id IS NOT NULL),
 
 -------
@@ -258,27 +210,24 @@ course_content_start AS (
 
      interaction_events_without_count AS
        (
-  
+
   SELECT *
   FROM clicks
   UNION ALL
   SELECT *
-  FROM clicks
+  FROM web_clicks_legacy
   UNION ALL
   SELECT *
-  FROM web_clicks
-  UNION ALL
-  SELECT *
-  FROM mobile_clicks
+  FROM mobile_clicks_legacy
   UNION ALL
   SELECT *
   FROM course_content_start
   UNION ALL
   SELECT *
-  FROM web_course_content_start
+  FROM web_course_content_start_legacy
   UNION ALL
   SELECT *
-  FROM mobile_course_content_start),
+  FROM mobile_course_content_start_legacy),
 
 -------
 -- Union of all interaction events
@@ -299,15 +248,23 @@ course_content_start AS (
 -- https://docs.aws.amazon.com/personalize/latest/dg/interactions-datasets.html
 -------
 
-SELECT *
+SELECT
+  user_id,
+  item_id,
+  entity_type,
+  channel,
+  plan_level,
+  event_source,
+  "timestamp",
+  event_type
 FROM interaction_events
 WHERE events_count > 2
   AND row_num <= 100
   AND item_id IS NOT NULL;
 
 UNLOAD ('SELECT * FROM view_interactions')
-  TO 's3://cirrus-personalize-dataset-exports/entity-interactions/'
-  IAM_ROLE 'arn:aws:iam::339712879782:role/AmazonRedshift-CommandsAccessRole'
+  TO 's3://personalize-datasets-{{AWS_ACCOUNT_ID}}-us-east-1/entity-interactions/interactions-'
+  IAM_ROLE 'arn:aws:iam::{{AWS_DATA_ACCOUNT_ID}}:role/AmazonRedshift-CommandsAccessRole'
   ADDQUOTES
   ALLOWOVERWRITE
   DELIMITER ','
