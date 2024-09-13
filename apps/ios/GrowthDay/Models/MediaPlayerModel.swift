@@ -13,7 +13,8 @@ import AVKit
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
     var progress = Progress()
-
+    var errorMessage: String = ""
+    
     init() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()

@@ -12,6 +12,7 @@ struct AuthenticatedStack: View {
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
     @State private var userProfileViewModel = UserProfileViewModel()
     @State var publicProfileId: String = ""
+    @Environment(AlertPopupModel.self) private var alertPopup
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -58,6 +59,13 @@ struct AuthenticatedStack: View {
         .environment(growthCoinSnackbar)
         .environment(userProfileViewModel)
         .paywall()
+        .onChange(of: player.errorMessage){
+            if !player.errorMessage.isEmpty{
+                alertPopup.message = player.errorMessage
+                alertPopup.isError = true
+                player.errorMessage = ""
+            }
+        }
         .sheet(isPresented: $isFeedbackModalPresented) {
             FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
         }

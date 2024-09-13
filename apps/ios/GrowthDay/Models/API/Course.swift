@@ -109,7 +109,10 @@ struct Course: Searchable, Playable {
     func action(context: SearchContext) async {
         if let player = context.player {
             player.mode = .portrait
-            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId)) else { return }
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId)) else {
+                player.errorMessage = "Course not found"
+                return
+            }
             let instance = Course(from: entity)
             player.add(instance.AVPlayerItems)
         }
