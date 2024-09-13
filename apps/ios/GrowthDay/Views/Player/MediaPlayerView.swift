@@ -3,10 +3,10 @@ import SwiftUI
 struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
     @State private var viewState = MediaPlayerViewState()
-    
+
     var body: some View {
         GeometryReader { geometry in
-            
+
             // Background for Focused Modes
             ZStack {
                 Rectangle()
@@ -18,7 +18,7 @@ struct MediaPlayerView: View {
                     )
                     .offset(y: 10)
                     .zIndex(2)
-                
+
                 PlayerContainer {
                     Group {
                         Rectangle()
@@ -29,17 +29,17 @@ struct MediaPlayerView: View {
                             )
                             .offset(x: viewState.playerViewOffset.width)
                             .zIndex(4)
-                        
+
                         PlayerTopControls()
                             .zIndex(5)
-                        
+
                         PlayerControls()
                             .zIndex(5)
-                        
+
                         PlayerBottomControls()
                             .zIndex(5)
                     }.opacity(viewState.isShowingControls ? 1 : 0)
-                    
+
                     if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
                         HStack {
                             Text("🔥")
@@ -47,18 +47,18 @@ struct MediaPlayerView: View {
                         }
                             .padding(.leading, 24)
                     }
-                    
+
                     if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
                         DailyFireBackground()
                             .ignoresSafeArea(edges: .top)
                             .zIndex(3)
                     }
-                    
+
                     if player.currentItem?.entityType != .dailyfire {
                         VideoPlayerView()
                             .zIndex(2)
                     }
-                    
+
                     MiniplayerControls()
                         .zIndex(1)
                 }
@@ -67,6 +67,7 @@ struct MediaPlayerView: View {
             .statusBarHidden(false)
             .ignoresSafeArea(edges: .top)
             .sheet(isPresented: $viewState.isPlayerDetailPresented) {
+                PlayerSettings()
                 MediaDetails()
                 MediaActionsTabView()
             }
@@ -85,7 +86,7 @@ struct MediaPlayerView: View {
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 }
-                
+
                 if newOrientation.isPortrait {
                     player.mode = .portraitFocused
                 }
@@ -103,7 +104,7 @@ struct PlayerTopControls: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(MediaPlayerViewState.self) private var viewState
     private var socialProofModel = SocialProofModel()
-    
+
     var body: some View {
         if (player.mode == .minimized) { EmptyView() } else {
             VStack {
@@ -115,9 +116,9 @@ struct PlayerTopControls: View {
                     }) {
                         SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
                     }.zIndex(10)
-                    
+
                     Spacer()
-                    
+
                     if player.currentItem?.entityType == .dailyfire {
                         VStack {
                             Text("Your Daily 🔥")
@@ -128,9 +129,9 @@ struct PlayerTopControls: View {
                             }
                         }
                     }
-                    
+
                     Spacer()
-                    
+
                     if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
                     {
                         ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
@@ -150,9 +151,9 @@ struct PlayerTopControls: View {
                 Spacer()
             }
         }
-        
+
     }
-    
+
     func handleShareIconTapped(entityId: String) {
         Analytics.track(event: Click(
             id: entityId,
@@ -164,10 +165,10 @@ struct PlayerTopControls: View {
             self.checkForShareSheetDismissal()
         }
     }
-    
+
     func checkForShareSheetDismissal() {
         guard !viewState.isPlayerDetailPresented else { return }
-        
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             if getKeyWindow()?.rootViewController?.presentedViewController == nil {
                 viewState.isPlayerDetailPresented = true
@@ -181,8 +182,7 @@ struct PlayerTopControls: View {
 struct PlayerBottomControls: View {
     @Environment(MediaPlayerModel.self) var player
     @Environment(MediaPlayerViewState.self) var viewState
-    @State var isShowingSettings = false
-    
+
     func toggleFullscreen() {
         if player.mode == .portrait {
             withAnimation {
@@ -194,7 +194,7 @@ struct PlayerBottomControls: View {
             }
         }
     }
-    
+
     var body: some View {
         if player.mode == .minimized { EmptyView() } else {
             VStack {
@@ -205,14 +205,14 @@ struct PlayerBottomControls: View {
                     )
                     Text("/")
                         .foregroundStyle(.white.opacity(0.5))
-                    
+
                     if let duration = player.currentItem?.duration {
                         Text(Formatters.toPlaybackTime(seconds: duration))
                             .foregroundStyle(.white.opacity(0.5))
                     }
                     Spacer()
-                    
-                    Button(action: { isShowingSettings.toggle() }) {
+
+                    Button(action: { viewState.isShowingSettings.toggle() }) {
                         SwiftUI.Image(systemName: "gearshape")
                             .resizable()
                             .scaledToFit()
@@ -220,23 +220,7 @@ struct PlayerBottomControls: View {
                             .fontWeight(.thin)
                             .padding(.trailing, 20)
                             .tint(.iconPrimary)
-                    }.sheet(isPresented: $isShowingSettings) {
-                        List {
-                            Picker("Playback Speed", selection: player.playbackSpeed) {
-                                Text("0.5").tag(0.5 as Float)
-                                Text("Normal").tag(1.0 as Float)
-                                Text("1.25").tag(1.25 as Float)
-                                Text("1.5").tag(1.5 as Float)
-                                Text("2.0").tag(2.0 as Float)
-                            }
-                            .typography(.bodySmall)
-                            .foregroundStyle(.textSecondary)
-                            .presentationDetents([.height(100), .medium])
-                            .presentationBackgroundInteraction(.enabled)
-                            .presentationDragIndicator(.visible)
-                        }
                     }
-                    
                     Button(action: toggleFullscreen) {
                         SwiftUI.Image(systemName: "viewfinder")
                             .resizable()
@@ -248,7 +232,7 @@ struct PlayerBottomControls: View {
                 }
                 .padding(.horizontal, 16)
                 .typography(.caption)
-                
+
                 if let duration = player.currentItem?.duration {
                     Slider(value: player.sliderPosition, in: 0...(duration))
                         .frame(height: 8)
@@ -257,7 +241,7 @@ struct PlayerBottomControls: View {
                         .padding(.horizontal, 16)
                         .padding(.bottom, player.mode == .landscapeFocused ? 32 : 12)
                 }
-                
+
                 if player.currentItem?.entityType == .dailyfire, let description = player.currentItem?.description {
                    VStack {
                        Spacer()
@@ -299,18 +283,20 @@ struct PlayerBottomControls: View {
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-    
+    var isShowingSettings = false
+
+
     let dailyFireCTAHeight = CGFloat(44)
     var initialDragOffset: CGFloat? = nil
     var lastVideoPlayerTap: Date?
-    
+
     var playerContainerOffset = CGSize.zero
     var playerContainerRotation = Double(0)
     var playerContainerDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-    
+
     var isShareSheetPresented: Bool = false
     var isPlayerDetailPresented: Bool = false
     var playerViewOffset = CGSize.zero
@@ -318,12 +304,12 @@ struct PlayerBottomControls: View {
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.width * (9/16)
     )
-    
+
     var isShowingDetails = false
     var detailsViewHeight = CGFloat(
         UIScreen.main.bounds.height - UIScreen.main.bounds.width * (9/16) - 8
     )
-    
+
     func updateMode(playerMode: PlayerMode, currentItem: CurrentItem? = nil) {
         switch playerMode {
         case .portrait:
@@ -337,7 +323,7 @@ struct PlayerBottomControls: View {
                     width: 0,
                     height: 0
                 )
-                
+
                 if currentItem?.entityType == .dailyfire {
                     playerContainerDimensions = CGSize(
                         width: safeAreaDimensions.width,
@@ -365,7 +351,7 @@ struct PlayerBottomControls: View {
                     )
                     isShowingDetails = true
                 }
-                
+
                 isPlayerDetailPresented = true
             }
         case .portraitFocused:
@@ -448,31 +434,31 @@ struct PlayerContainer<Content: View>: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @Environment(MediaPlayerModel.self) private var player
     let content: Content
-    
+
     init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-    
+
     func handlePlayerTap() {
         if player.mode == .minimized {
             withAnimation {
                 player.mode = .portrait
             }
         }
-        
-        
+
+
         let now = Date()
         viewState.lastVideoPlayerTap = now
-        
+
         withAnimation {
             viewState.isShowingControls.toggle()
         }
-        
+
         guard player.currentItem?.entityType != EntityType.dailyfire else { return }
-        
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)
-            
+
             withAnimation {
                 if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
                     viewState.isShowingControls = false
@@ -480,20 +466,20 @@ struct PlayerContainer<Content: View>: View {
             }
         }
     }
-    
+
     func onAppear() {
         guard player.currentItem?.entityType != .dailyfire else { return }
         withAnimation {
             viewState.isShowingControls = true
         }
-        
-        
+
+
         let now = Date()
         viewState.lastVideoPlayerTap = now
-        
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)
-            
+
             withAnimation {
                 if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
                     viewState.isShowingControls = false
@@ -501,7 +487,7 @@ struct PlayerContainer<Content: View>: View {
             }
         }
     }
-    
+
     var body: some View {
         ZStack(alignment: .center) {
             content
@@ -521,13 +507,41 @@ struct PlayerContainer<Content: View>: View {
         .foregroundStyle(.white)
     }
 }
+struct PlayerSettings: View {
+    @Environment(MediaPlayerModel.self) private var player
+    @Environment(MediaPlayerViewState.self) private var viewState
+
+    var body: some View {
+            HStack {}
+            .sheet(isPresented: Binding(
+                get: { viewState.isShowingSettings },
+                set: { val in  viewState.isShowingSettings  = val}
+            )) {
+                List {
+                    Picker("Playback Speed", selection: player.playbackSpeed) {
+                        Text("0.5").tag(0.5 as Float)
+                        Text("Normal").tag(1.0 as Float)
+                        Text("1.25").tag(1.25 as Float)
+                        Text("1.5").tag(1.5 as Float)
+                        Text("2.0").tag(2.0 as Float)
+                    }
+                    .typography(.bodySmall)
+                    .foregroundStyle(.textSecondary)
+                    .presentationDetents([.height(viewState.detailsViewHeight)])
+                    .presentationBackgroundInteraction(.enabled)
+                    .presentationDragIndicator(.visible)
+                }
+            }
+    }
+
+}
 
 struct MediaDetails: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(MediaPlayerViewState.self) private var viewState
     @State var isShowingDescription = false
     @State var richTextDescription: String = ""
-    
+
     var body: some View {
         if (viewState.isShowingDetails) {
             HStack {
@@ -536,19 +550,19 @@ struct MediaDetails: View {
                         Text(title)
                             .typography(.heading3)
                     }
-                    
+
                     RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                         .frame(height: 20)
                         .truncationMode(.tail)
                         .typography(.caption)
-                    
+
                     Button("Read More") {
                         isShowingDescription.toggle()
                     }
                     .typography(.caption)
                     .foregroundStyle(.textPrimary)
                 }
-                
+
                 Spacer()
             }
             .onAppear { updateRichTextDescription() }
@@ -562,7 +576,7 @@ struct MediaDetails: View {
                         .typography(.heading3)
                         .padding([.leading, .trailing], 16)
                         .padding([.top], 16)
-                    
+
                     ScrollView {
                         RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                             .typography(.caption)
@@ -575,7 +589,7 @@ struct MediaDetails: View {
             }
         }
     }
-    
+
     private func updateRichTextDescription() {
         if let description = player.currentItem?.description {
             richTextDescription = description
@@ -585,7 +599,7 @@ struct MediaDetails: View {
 
 struct MiniplayerControls: View {
     @Environment(MediaPlayerModel.self) private var player
-    
+
     var body: some View {
         HStack {
             /// Adjust for whether the DF icon or video player is showing in miniplayer
@@ -594,7 +608,7 @@ struct MiniplayerControls: View {
             } else {
                 Spacer(minLength: 128)
             }
-            
+
             VStack(alignment: .leading) {
                 if player.currentItem?.entityType == .dailyfire {
                     Text("Daily Fire")
@@ -609,9 +623,9 @@ struct MiniplayerControls: View {
             }
             .padding([.leading, .trailing], 8)
             .padding([.top, .bottom], 20)
-            
+
             Spacer()
-            
+
             Button(action: player.togglePlayPause) {
                 SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                     .frame(width: 16, height: 16)
@@ -619,7 +633,7 @@ struct MiniplayerControls: View {
                     .tint(.iconPrimary)
             }
             .padding([.trailing, .leading], 12)
-            
+
             Button(action: {
                 player.reset()
             }) {

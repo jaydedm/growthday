@@ -12,9 +12,9 @@ import AVKit
     var currentItemObservation: NSKeyValueObservation?
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
-    var progress = Progress()
+    var progress = Progress()    
+    private var speed: Float = 1.0
     var errorMessage: String = ""
-    
     init() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
@@ -29,9 +29,12 @@ import AVKit
 
     var playbackSpeed: Binding<Float> {
         Binding(
-            get: { self.AVPlayerInstance.rate },
+            get: {
+               return self.speed
+            },
             set: { newRate in
                 self.AVPlayerInstance.rate = newRate
+                self.speed = newRate
             })
     }
 
@@ -95,6 +98,7 @@ import AVKit
             AVPlayerInstance.removeAllItems()
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.mode = playerMode
+            speed = 1.0
             if autoPlay { self.play() }
         }
     }
