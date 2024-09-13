@@ -86,11 +86,11 @@ export function Providers({
       <InitializeDataDog />
       <InitializeRudderstack />
       <InitializeDayjs lang={lang} />
-      <InitializeBraze />
       <DayjsUpdater />
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>
+            <InitializeBraze />
             <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
               <CssBaseline />
               <WebVitals />

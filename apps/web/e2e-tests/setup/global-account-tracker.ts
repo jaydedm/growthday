@@ -53,17 +53,25 @@ export class GlobalAccountTracker {
    * Asynchronously deletes all tracked accounts by calling the `deleteUser` function for each account.
    * After deletion, it clears the internal account list and persists the empty list to the file.
    *
+   * @param batchSize - Number of accounts to delete concurrently in each batch.
    * @returns A promise that resolves when all accounts have been cleaned up.
    */
-  async cleanupAccounts() {
-    for (const account of this.accounts) {
-      try {
-        await deleteUser(account.email);
-        console.log(`Deleted user: ${account.email}`);
-      } catch (error) {
-        console.error(`Failed to delete user ${account.email}:`, error);
-      }
+  async cleanupAccounts(batchSize: number = 25) {
+    for (let i = 0; i < this.accounts.length; i += batchSize) {
+      const batch = this.accounts.slice(i, i + batchSize);
+
+      await Promise.all(
+        batch.map(async (account) => {
+          try {
+            await deleteUser(account.email);
+            console.log(`Deleted user: ${account.email}`);
+          } catch (error) {
+            console.error(`Failed to delete user ${account.email}:`, error);
+          }
+        })
+      );
     }
+
     this.accounts = [];
     this.saveAccounts();
   }

@@ -1,11 +1,11 @@
 import { useListRecentlyPlayeds } from '@/app/[lang]/(shell)/learn/api/recently-played/list';
 import { RecentlyPlayedCarousel } from '@/app/[lang]/(shell)/learn/components/recently-played/recently-played-carousel';
 import { StyledTab, StyledTabList } from '@/components/styled-tab';
+import { BrazeCardsCarousel } from '@/libs/braze/braze-cards-carousel';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
 import { useState } from 'react';
-import { BrazeCarouselTab } from './tabs/braze-carousel-tab';
 
 export function DashboardTabs() {
   const [tab, setTab] = useState('recommended');
@@ -34,7 +34,7 @@ export function DashboardTabs() {
         )}
       </StyledTabList>
       <TabPanel value="recommended" sx={{ px: 0, pt: 1 }}>
-        <BrazeCarouselTab />
+        <BrazeCardsCarousel cardType="recommended" />
       </TabPanel>
       <TabPanel value="continue" sx={{ px: 0, pt: 1 }}>
         <RecentlyPlayedCarousel items={recentlyPlayeds} />
