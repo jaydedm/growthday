@@ -62,6 +62,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.MediaPlayerService
+import com.growthday.utils.KeepScreenOn
 import com.growthday.utils.isTextLesson
 import com.growthday.views.ShimmerLoadingIndicator
 
@@ -98,6 +99,7 @@ enum class PlayerMode {
 @Composable
 fun MediaPlayerView(paddingValues: PaddingValues) {
     val playerModel = rememberPlayerViewModel()
+    val isPlaying by playerModel.isPlaying.observeAsState(false)
     val playerState by playerModel.playerState.collectAsState(PlayerState.LOADING)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val screenDensity = LocalDensity.current
@@ -150,7 +152,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     }
 
     LaunchedEffect(currentMode) {
-        if (currentMode == PlayerMode.PortraitMini || currentMode == PlayerMode.LandscapeMini){
+        if (currentMode == PlayerMode.PortraitMini || currentMode == PlayerMode.LandscapeMini) {
             keyboardController?.hide()
         }
         when (currentMode) {
@@ -194,6 +196,10 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
 
             else -> {}
         }
+    }
+
+    if (isPlaying) {
+        KeepScreenOn()
     }
 
     BackHandler(enabled = !isPlayerMinimized(currentMode)) {
