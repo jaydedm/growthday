@@ -4,10 +4,9 @@ import Foundation
 struct ChecklistContent: View {
     @Environment(ChecklistViewModel.self) private var checklistModel
     @Environment(CalendarViewModel.self) private var calendarModel
-    @FocusState private var focusedPlaceholderItem: Int?
     @FocusState private var focusedChecklistItem: String?
     @State private var newItemIndex: Int?
-    @State private var scrollTarget: Int?
+    @State private var scrollTarget: ChecklistItem?
     
     var body: some View {
         VStack(spacing: 0) {
@@ -34,12 +33,10 @@ struct ChecklistContent: View {
         }
         .padding()
         .onChange(of: calendarModel.selectedDate) {
-            checklistModel.selectedDate = calendarModel.selectedDate
-            Task {
-                checklistModel.isLoading = true
-                await checklistModel.buildChecklistForDate()
-                checklistModel.isLoading = false
-            }
+            checklistModel.onSelectedDateChange(newDate: calendarModel.selectedDate)
+        }
+        .onChange(of: checklistModel.sortedCompletableItems.count) {
+            checklistModel.preparePlaceholderItems()
         }
     }
     
@@ -48,37 +45,38 @@ struct ChecklistContent: View {
         ForEach(checklistModel.sortedCompletableItems, id: \.checklistItem.id) { item in
             ChecklistItemView(
                 item: item,
-                removeFocus: { focusedChecklistItem = nil },
-                setFocus: { focusedChecklistItem = item.checklistItem.id },
+                removeFocus: removeFocus,
+                setFocus: {
+                    newItemIndex = nil
+                    focusedChecklistItem = item.checklistItem.id
+                },
                 isEditing: .constant(focusedChecklistItem == item.checklistItem.id)
             )
                 .focused($focusedChecklistItem, equals: item.checklistItem.id)
                 .id(item.checklistItem.id)
         }
     }
-    
+
     @ViewBuilder
     private var PlaceholderItems: some View {
-        ForEach(0..<checklistModel.placeholderItemCount, id: \.self) { index in
+        ForEach(checklistModel.placeholderItems, id: \.self) { item in
             PlaceholderCheckListItem(
-                isEditing: .constant(newItemIndex == index),
-                removeFocus: {
-                    newItemIndex = nil;
-                    focusedPlaceholderItem = nil;
-                },
+                placeholderItem: item,
+                isEditing: .constant(focusedChecklistItem == item.id),
+                removeFocus: removeFocus,
                 setFocus: {
-                    newItemIndex = index;
-                    focusedPlaceholderItem = index;
+                    focusedChecklistItem = item.id;
                 }
             )
-            .focused($focusedPlaceholderItem, equals: index)
-            .id(index + (checklistModel.sortedCompletableItems.count))
+            .focused($focusedChecklistItem, equals: item.id)
         }
     }
     
     @ViewBuilder
     private var AddNewItemButton: some View {
-        Button(action: { addPlaceholderItem() }) {
+        Button(action: {
+            addPlaceholderItem()
+        }) {
             Label("Add New", systemImage: "plus").foregroundColor(.blue)
         }
         .buttonStyle(.inline)
@@ -87,10 +85,14 @@ struct ChecklistContent: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     
+    private func removeFocus() {
+        focusedChecklistItem = nil
+        newItemIndex = nil
+    }
+    
     private func addPlaceholderItem() {
-        checklistModel.newItemCount += 1
-        newItemIndex = checklistModel.placeholderItemCount - 1
-        focusedPlaceholderItem = newItemIndex
-        scrollTarget = newItemIndex! + checklistModel.sortedCompletableItems.count
+        let newPlaceholder = checklistModel.addPlaceholderItem()
+        focusedChecklistItem = newPlaceholder.id
+        scrollTarget = newPlaceholder
     }
 }

@@ -2,6 +2,7 @@ import SwiftUI
 import Foundation
 
 struct PlaceholderCheckListItem: View {
+    var placeholderItem: ChecklistItem
     @Binding var isEditing: Bool
     @State private var title = ""
     @Environment(ChecklistViewModel.self) var checklistModel
@@ -12,11 +13,14 @@ struct PlaceholderCheckListItem: View {
         HStack(spacing: 16) {
             Checkbox
             PlacholderTitle
-            Spacer()
-            SaveButton
         }
         .padding(.vertical, 2)
         .frame(minHeight: 30)
+        .onChange(of: $isEditing.wrappedValue) {
+            if (!isEditing && !title.isEmpty) {
+                saveTask()
+            }
+        }
     }
 
     @ViewBuilder
@@ -27,34 +31,19 @@ struct PlaceholderCheckListItem: View {
             .frame(width: 25, height: 25)
     }
 
-    @ViewBuilder
     private var PlacholderTitle: some View {
-        Group {
-            TextField("New Task", text: $title, axis: .vertical)
-                .foregroundColor(.primary)
-                .onChange(of: title) {
-                    title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))
-                }
-        }
+        TextField("New Task", text: $title, axis: .vertical)
+            .foregroundColor(.primary)
+            .onChange(of: title) {
+                title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))
+            }
         .onTapGesture(perform: { setFocus() })
     }
 
-    @ViewBuilder
-    private var SaveButton: some View {
-        Group {
-            if isEditing {
-                Button("Save", action: saveTask)
-                    .foregroundColor(.blue)
-                    .disabled(title.isEmpty)
-            }
-        }
-    }
-
     private func saveTask() {
-        guard !title.isEmpty else { return }
-        removeFocus()
-        let newTaskName = title
+        var checklistItem = placeholderItem
+        checklistItem.title = title
         title = ""
-        checklistModel.add(taskName: newTaskName)
+        checklistModel.add(placeholder: checklistItem)
     }
 }

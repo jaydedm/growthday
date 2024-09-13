@@ -7,28 +7,21 @@ class ChecklistViewModel {
     @ObservationIgnored
     var selectedDate: Date = Date()
     @ObservationIgnored
-    var newItemCount = 0
-    @ObservationIgnored
     var checklist: Checklist?
     @ObservationIgnored
     var checklistItems: [String: ChecklistItem] = [:]
     @ObservationIgnored
     var dailyChecklistItems: [String: ChecklistItem] = [:]
     
+    var placeholderItems: [ChecklistItem] = []
+    var sortedCompletableItems: [CompletableChecklistItem] = []
     var isLoading = true
     var isCelebrationPresented = false
-    
     var completableChecklistItems: [String: CompletableChecklistItem] = [:] {
         didSet {
             sortCompletableItems()
         }
     }
-    
-    var placeholderItemCount: Int {
-        return max(0, 3 - completableChecklistItems.values.count) + newItemCount
-    }
-    
-    var sortedCompletableItems: [CompletableChecklistItem] = []
     
     private func sortCompletableItems() {
         sortedCompletableItems = completableChecklistItems.values
@@ -58,10 +51,6 @@ class ChecklistViewModel {
             }
     }
 
-    func decrementNewItemCount() {
-        newItemCount = max(0, newItemCount - 1)
-    }
-
     func getDailyChecklistItems() async {
         if let dailyItemsResponse = await GrowthDayAPI.query(request: .listRecurringItemsBy(frequency: .daily)) {
             dailyChecklistItems = Dictionary(uniqueKeysWithValues: dailyItemsResponse.items.map { ($0.id, $0) })
@@ -69,7 +58,6 @@ class ChecklistViewModel {
     }
 
     func buildChecklistForDate() async {
-        newItemCount = 0
         await getChecklistItemsByDate()
         await getChecklistByDate()
         deriveCompletableChecklistItems()
@@ -97,23 +85,37 @@ class ChecklistViewModel {
             isCelebrationPresented = true
         }
     }
-
-    func add(taskName: String) {
+    
+    func addPlaceholderItem() -> ChecklistItem {
+        let placeholder = ChecklistItem(
+            owner: "",
+            title: "New Item",
+            frequency: .none,
+            date: Temporal.Date(Date(), timeZone: .utc),
+            weekday: .none
+        )
+        placeholderItems.append(placeholder)
+        return placeholder
+    }
+    
+    func add(placeholder: ChecklistItem) {
         Task {
             guard let owner = await AuthSessionModel.getCurrentUser()?.userId else { return }
-
-            let checkListItem = buildChecklistItem(taskName: taskName, owner: owner)
-            let itemCompletion = buildItemCompletion(for: checkListItem.id)
-
-            checklistItems[checkListItem.id] = checkListItem
-            decrementNewItemCount()
-            completableChecklistItems[checkListItem.id] = CompletableChecklistItem(
-                checklistItem: checkListItem,
+            var checklistItem = placeholder
+            let itemCompletion = buildItemCompletion(for: checklistItem.id)
+            
+            checklistItem.owner = owner
+            if let index = placeholderItems.firstIndex(where: { $0.id == placeholder.id }) {
+                placeholderItems.remove(at: index)
+            }
+            checklistItems[checklistItem.id] = checklistItem
+            completableChecklistItems[checklistItem.id] = CompletableChecklistItem(
+                checklistItem: checklistItem,
                 itemCompletion: itemCompletion
             )
-
+            
             await upsertChecklist(newItemCompletions: [itemCompletion])
-            _ = await GrowthDayAPI.mutate(request: .create(checkListItem, authMode: .amazonCognitoUserPools))
+            _ = await GrowthDayAPI.mutate(request: .create(checklistItem, authMode: .amazonCognitoUserPools))
         }
     }
 
@@ -189,6 +191,7 @@ class ChecklistViewModel {
         let newItemCompletion = ItemCompletion(
             itemId: newChecklistItem.id,
             completed: completableItem.itemCompletion.completed,
+            deleted: completableItem.itemCompletion.deleted, 
             order: completableItem.itemCompletion.order
         )
             
@@ -205,21 +208,40 @@ class ChecklistViewModel {
         }
     }
   
-    /// Initializes the model with all recurring ChecklistItems and ChecklistItems for the current date
+    /// Initializes the model with all recurring ChecklistItems and ChecklistItems for the current date, prepares placeholder items
     func initialize() {
         Task {
             isLoading = true
             await getDailyChecklistItems()
             await buildChecklistForDate()
+            preparePlaceholderItems()
             isLoading = false
+        }
+    }
+    
+    /// Gets placeholder ChecklistItems ready for use in ChecklistContent.swift.
+    ///
+    /// Per business requirements, there should always be a minimum of 3 items on a checklist for a given date. (Placeholder or otherwise)
+    ///
+    /// If the user hasn't added items to their checklist yet, there should be 3 placeholder items
+    ///
+    /// If the number of checklist items is >= 3, no placeholder items will be present on the checklist.
+    func preparePlaceholderItems() {
+        let desiredPlaceholderCount = max(0, 3 - sortedCompletableItems.count)
+        
+        // Add placeholder items if needed
+        while placeholderItems.count < desiredPlaceholderCount {
+            _ = addPlaceholderItem()
         }
     }
     
     func onSelectedDateChange(newDate: Date) {
         Task {
-            selectedDate = newDate
             isLoading = true
+            placeholderItems.removeAll()
+            selectedDate = newDate
             await buildChecklistForDate()
+            preparePlaceholderItems()
             isLoading = false
         }
     }
@@ -395,7 +417,7 @@ class ChecklistViewModel {
         let updatedItemCompletion = ItemCompletion(
             itemId: completableItem.itemCompletion.itemId,
             completed: isComplete,
-            deleted: completableItem.itemCompletion.deleted ?? false
+            deleted: completableItem.itemCompletion.deleted
         )
 
         completableChecklistItems[itemId] = CompletableChecklistItem(
@@ -439,4 +461,18 @@ class ChecklistViewModel {
 struct CompletableChecklistItem {
     let checklistItem: ChecklistItem
     let itemCompletion: ItemCompletion
+}
+
+extension ChecklistItem: Identifiable, Hashable {
+    public static func == (lhs: ChecklistItem, rhs: ChecklistItem) -> Bool {
+        return lhs.id == rhs.id &&
+        lhs.title == rhs.title &&
+        lhs.owner == rhs.owner
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+        hasher.combine(title)
+        hasher.combine(owner)
+    }
 }
