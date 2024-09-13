@@ -19,12 +19,16 @@ struct SearchForm: View {
                 TextField("Search Topics or Teachers", text: $formModel.query)
                     .focused($fieldIsFocused)
                     .textFieldStyle(PlainTextFieldStyle())
+                    .submitLabel(.search)
                 
                 if showClearTextFieldButton {
                     Button(action: formModel.reset) {
                         SwiftUI.Image(systemName: "xmark.circle.fill").tint(.accent)
                     }
                 }
+            }
+            .onAppear{
+                fieldIsFocused = true
             }
             .onReceive(formModel.$query, perform: handleInput)
             .onReceive(formModel.$debouncedQuery) {value in
