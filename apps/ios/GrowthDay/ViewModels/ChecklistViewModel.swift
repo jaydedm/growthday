@@ -280,7 +280,7 @@ class ChecklistViewModel {
                     let capturedNewChecklistItem = newChecklistItem
                     Task {
                         await upsertChecklist(newItemCompletions: [newItemCompletion])
-                        _ = await GrowthDayAPI.mutate(request: .create(capturedNewChecklistItem))
+                        _ = await GrowthDayAPI.mutate(request: .create(capturedNewChecklistItem, authMode: .amazonCognitoUserPools))
                         _ = await GrowthDayAPI.mutate(request: request)
                     }
                 }
@@ -358,7 +358,10 @@ class ChecklistViewModel {
             existingChecklist.items = Array(updatedItemCompletionMap.values)
             checklist = existingChecklist
             deriveCompletableChecklistItems()
-            _ = await GrowthDayAPI.mutate(request: .update(existingChecklist, authMode: .amazonCognitoUserPools))
+            guard let request = GraphQLRequest<Checklist>.update(checklist: existingChecklist) else {
+                return
+            }
+            _ = await GrowthDayAPI.mutate(request: request)
         } else {
             guard let owner = await AuthSessionModel.getCurrentUser()?.userId else { return }
             let newChecklist = Checklist(owner: owner, date: Temporal.Date(selectedDate, timeZone: .utc), items: Array(updatedItemCompletionMap.values))

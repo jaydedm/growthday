@@ -121,15 +121,8 @@ extension GraphQLRequest {
         do {
             let data = try JSONEncoder().encode(UpdateChecklistItemInput(from: checklistItem))
             jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
-        } catch let encodingError as EncodingError {
-            print("Encoding error in ChecklistRequests.update: \(encodingError.localizedDescription)")
-            return nil
-            // You can add more specific handling for different EncodingError cases here
-        } catch let serializationError as NSError {
-            print("JSON Serialization error in ChecklistRequests.update: \(serializationError.localizedDescription)")
-            return nil
         } catch {
-            print("Unexpected error in ChecklistRequests.update: \(error.localizedDescription)")
+            print("Unexpected error in ChecklistRequests.update ChecklistItem: \(error.localizedDescription)")
             return nil
         }
         
@@ -137,6 +130,46 @@ extension GraphQLRequest {
             document: document,
             variables: ["input": jsonObject as Any],
             responseType: ChecklistItem.self,
+            decodePath: operationName,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
+    static func update(checklist: Checklist) -> GraphQLRequest<Checklist>? {
+        let operationName = "updateChecklist"
+        var document: String {
+            """
+            mutation UpdateChecklist($input: UpdateChecklistInput!) {
+                \(operationName)(input: $input) {
+                    completed
+                    started
+                    date
+                    items {
+                        completed
+                        deleted
+                        itemId
+                        order
+                    }
+                    owner
+                }
+            }
+            """
+        }
+        
+        var jsonObject: Any? = nil
+        
+        do {
+            let data = try JSONEncoder().encode(UpdateChecklistInput(from: checklist))
+            jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
+        } catch {
+            print("Unexpected error in ChecklistRequests.update Checklist: \(error.localizedDescription)")
+            return nil
+        }
+        
+        return GraphQLRequest<Checklist>(
+            document: document,
+            variables: ["input" : jsonObject as Any],
+            responseType: Checklist.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
@@ -158,5 +191,21 @@ struct UpdateChecklistItemInput: Encodable {
         self.id = checkListItem.id
         self.title = checkListItem.title
         self.weekday = checkListItem.weekday
+    }
+}
+
+struct UpdateChecklistInput: Encodable {
+    var completed: Bool? = false
+    var started: Bool? = false
+    let date: Temporal.Date
+    var items: [ItemCompletion?]?
+    let owner: String
+    
+    init(from checklist: Checklist) {
+        self.completed = checklist.completed
+        self.started = checklist.started
+        self.date = checklist.date
+        self.items = checklist.items
+        self.owner = checklist.owner
     }
 }
