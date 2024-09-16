@@ -7,8 +7,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import com.growthday.extensions.getCurrentMediaItems
+import com.growthday.extensions.isTextLesson
 import com.growthday.services.MediaPlayerService
-import com.growthday.utils.isTextLesson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -61,7 +61,7 @@ abstract class MediaPlayerStatusListener : Player.Listener {
             _currentMediaItem.postValue(player.currentMediaItem)
             _currentMediaItems.postValue(player.getCurrentMediaItems())
             player.currentMediaItem?.let {
-                if (it.mediaMetadata.mediaType?.isTextLesson() == true) {
+                if (it.isTextLesson()) {
                     player.playWhenReady = false
                     _isTextLesson.postValue(true)
                 } else {

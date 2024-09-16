@@ -1,6 +1,5 @@
 package com.growthday.utils
 
-import androidx.media3.common.MediaMetadata
 import org.jetbrains.annotations.NonNls
 
 @NonNls
@@ -26,5 +25,3 @@ fun isValidFullName(fullName: String): Boolean {
     val fullNameRegex = "^[A-Za-z]+(?:\\s[A-Za-z]+){1,3}$"
     return fullName.matches(fullNameRegex.toRegex())
 }
-
-fun Int.isTextLesson() = this == MediaMetadata.MEDIA_TYPE_MIXED

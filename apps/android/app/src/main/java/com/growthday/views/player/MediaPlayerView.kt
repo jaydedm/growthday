@@ -10,7 +10,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
@@ -59,6 +58,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isTextLesson
 import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
@@ -66,7 +66,6 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.MediaPlayerService
 import com.growthday.utils.KeepScreenOn
-import com.growthday.utils.isTextLesson
 import com.growthday.views.ShimmerLoadingIndicator
 import kotlinx.coroutines.delay
 
@@ -342,7 +341,6 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
 /**
  * Container holding MiniPlayer controls and Mini player details
  * */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MiniPlayerContentView(maxWidth: Dp, maxLandscapeMiniPlayerWidth: Dp, minHeight: Dp) {
     val playerModel = rememberPlayerViewModel()
@@ -351,35 +349,41 @@ private fun MiniPlayerContentView(maxWidth: Dp, maxLandscapeMiniPlayerWidth: Dp,
     val currentPlayerWidth by MediaPlayerUIState.playerWidth.observeAsState(maxWidth)
     val configuration = LocalConfiguration.current
 
+    // Don't reserve space for the Video thumbnail when playing audio/text only content. No video playback to display
+    val shouldReserveSpaceForVideo =
+        currentMediaItem?.getCustomMetadata()?.assetType != AssetType.AUDIO_URL &&
+            currentMediaItem?.isTextLesson() == false
+
     AnimatedVisibility(
         visible = (currentMode == PlayerMode.PortraitMini || currentMode == PlayerMode.LandscapeMini),
         enter = fadeIn(animationSpec = tween(durationMillis = 300)),
         exit = fadeOut(animationSpec = tween(durationMillis = 50))
     ) {
-        Box(Modifier
-            .animateContentSize()
-            .height(
-                animateDpAsState(
-                    targetValue = minHeight, animationSpec = tween()
-                ).value
-            )
-            .let { baseModifier ->
-                var mod = baseModifier
-                // Don't reserve space for the Player when playing Daily Fire - no video content to display
-                if (currentMediaItem?.getCustomMetadata()?.assetType != AssetType.AUDIO_URL && currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson() == false) {
-                    mod = mod.then(
-                        Modifier.width(
-                            animateDpAsState(
-                                targetValue = if (currentMode == PlayerMode.PortraitMini) (configuration.screenWidthDp.dp - currentPlayerWidth)
-                                else (maxLandscapeMiniPlayerWidth - currentPlayerWidth),
-                                animationSpec = tween()
-                            ).value
+        Box(
+            Modifier
+                .animateContentSize()
+                .height(
+                    animateDpAsState(
+                        targetValue = minHeight, animationSpec = tween()
+                    ).value
+                )
+                .let { baseModifier ->
+                    var mod = baseModifier
+                    if (shouldReserveSpaceForVideo) {
+                        mod = mod.then(
+                            Modifier.width(
+                                animateDpAsState(
+                                    targetValue = if (currentMode == PlayerMode.PortraitMini) (configuration.screenWidthDp.dp - currentPlayerWidth)
+                                    else (maxLandscapeMiniPlayerWidth - currentPlayerWidth),
+                                    animationSpec = tween()
+                                ).value
+                            )
                         )
-                    )
+                    }
+                    mod
                 }
-                mod
-            }
-            .padding(start = 16.dp), contentAlignment = Alignment.Center) {
+                .padding(start = 16.dp), contentAlignment = Alignment.Center
+        ) {
             Row(
                 Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,

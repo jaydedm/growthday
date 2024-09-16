@@ -13,10 +13,10 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isTextLesson
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.services.api.mutations.updateRecentlyPlayed
-import com.growthday.utils.isTextLesson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -73,7 +73,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
         if (isPlaying) {
             updateProgress(isTextLesson = false)
         } else {
-            if (currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson() == true) {
+            if (currentMediaItem?.isTextLesson() == true) {
                 updateProgress(isTextLesson = true)
             } else {
                 _updateProgressJob?.cancel()
@@ -196,9 +196,10 @@ abstract class MediaPlayerProgressListener : Player.Listener {
             _currentRecentlyPlayed?.let { recentlyPlayed ->
                 recentlyPlayed.children?.let { children ->
                     val updatedLessons = updateRecentlyPlayedCourseLessons(children).toMutableList()
-                    val isTextLesson = currentMediaItem?.mediaMetadata?.mediaType?.isTextLesson()
+                    val isTextLesson = currentMediaItem?.isTextLesson()
                     if (isTextLesson == true) {
-                        val lesson = updatedLessons.find { it.entityId == currentMediaItem?.mediaId }
+                        val lesson =
+                            updatedLessons.find { it.entityId == currentMediaItem?.mediaId }
                         if (lesson != null) {
                             updatedLessons.remove(lesson)
                             updatedLessons.add(
