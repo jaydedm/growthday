@@ -14,13 +14,18 @@ const DifferentTimezoneDetectDialog = dynamic(
 
 export default async function ShellLayout({ children }: LayoutProps) {
   return (
-    <>
+    <Box display={'flex'} flexDirection={'column'} minHeight={'100%'}>
       <AppHeader />
       <LeftNav />
       <DifferentTimezoneDetectDialog />
-      <Box component={'main'} sx={{ pl: { xs: '0px', sm: '200px' } }}>
+      <Box
+        component={'main'}
+        sx={{ ml: { xs: '0px', sm: '200px' } }}
+        flexGrow={1}
+        position={'relative'}
+      >
         {children}
       </Box>
-    </>
+    </Box>
   );
 }

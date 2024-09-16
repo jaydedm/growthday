@@ -72,7 +72,10 @@ export async function getUserProfileById(
         throw response.errors;
       }
 
-      return response.data[0] as UserProfileSelectionSetResponse;
+      return response.data?.at(0) as
+        | UserProfileSelectionSetResponse
+        | null
+        | undefined;
     }
   });
 }

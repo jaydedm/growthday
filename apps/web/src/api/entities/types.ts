@@ -71,7 +71,10 @@ export const entitySelectionSet = [
   'assets.id',
   'assets.locator',
   'assets.title',
-  'assets.assetType'
+  'assets.assetType',
+  'authorPublicProfileId',
+  'startTime',
+  'liveState'
 ] as const;
 
 export type EntityItem = OverridePathToArray<

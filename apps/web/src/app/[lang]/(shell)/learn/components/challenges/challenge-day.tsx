@@ -38,7 +38,8 @@ export function ChallengeDay({
           key={task.slugId}
           challenge={challenge}
           challengeProgress={challengeProgress}
-          task={task as EntityItem}
+          // Cast required due to missing unrrelated fields in entity
+          task={task as unknown as EntityItem}
           taskIndex={taskIndex}
           taskProgress={taskProgressMap[task.slugId]}
           day={day}

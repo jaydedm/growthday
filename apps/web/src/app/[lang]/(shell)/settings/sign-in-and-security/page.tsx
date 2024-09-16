@@ -54,7 +54,7 @@ export default async function SignInAndSecurityPage({ params }: PageProps) {
         </Trans>
       </Typography>
       <Divider sx={{ my: 3 }} />
-      <Box maxWidth={400}>
+      <Box maxWidth={'sm'}>
         <UserInfoForm />
         <Box mt={7}>
           <Typography

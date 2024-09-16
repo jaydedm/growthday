@@ -27,6 +27,7 @@
   "dependencies": {
     "@aws-sdk/client-cognito-identity": "^3.624.0",
     "@braze/web-sdk": "^5.4.0",
+    "@daily-co/daily-js": "^0.70.0",
     "@datadog/browser-rum": "^5.23.3",
     "@emotion/cache": "^11.13.1",
     "@emotion/react": "^11.13.0",

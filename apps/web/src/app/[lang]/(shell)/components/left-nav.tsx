@@ -17,6 +17,7 @@ export function LeftNav() {
         overflowY: 'auto',
         height: 'calc(100vh - 64px)',
         borderRadius: 0,
+        mt: '64px',
         px: 0,
         py: 2,
         position: 'fixed',
