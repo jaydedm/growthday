@@ -4,6 +4,8 @@ import RevenueCat
 struct BillingScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(SubscriptionPlan.self) private var subscriptionPlan
+    @Environment(\.openURL) private var openUrl
+    @State var isShowingCancellationModal = false
     
     var body: some View {
         ScrollView {
@@ -50,8 +52,27 @@ struct BillingScreen: View {
                 Toolbars.basic("Membership and Billing", dismiss: dismiss)
             }
         }
-        NavigationLink("Cancel Subscription") {
-            Text("implement this later")
+        Button("Cancel Subscription") {
+            isShowingCancellationModal = true
+        }
+        .sheet(isPresented: $isShowingCancellationModal) {
+            VStack {
+                Text("Sorry to see you go...")
+                
+                Text("placeholder offer to get someone to stay")
+                
+                Spacer()
+                
+                Button("Continue to Cancel") {
+                    Task {
+                        if let customerInfo = await RevenueCatService.customerInfo(),
+                           let url = URL(string: customerInfo.managementURL?.absoluteString ?? "")
+                        {
+                            openUrl(url)
+                        }
+                    }
+                }
+            }
         }
         .padding(.bottom, 16)
         .foregroundStyle(.red)

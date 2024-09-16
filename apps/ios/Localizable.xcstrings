@@ -3186,6 +3186,9 @@
         }
       }
     },
+    "Continue to Cancel" : {
+
+    },
     "Continue With Facebook" : {
       "localizations" : {
         "de" : {
@@ -8241,6 +8244,9 @@
         }
       }
     },
+    "placeholder offer to get someone to stay" : {
+
+    },
     "Plan Info" : {
 
     },
@@ -8291,7 +8297,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9730,6 +9735,9 @@
         }
       }
     },
+    "Sorry to see you go..." : {
+
+    },
     "Start taking notes" : {
       "localizations" : {
         "de" : {
@@ -10984,7 +10992,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
