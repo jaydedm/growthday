@@ -482,6 +482,11 @@ private fun CompletedChallengeCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+
+            val totalCoinsEarned = challengeUiModel.inProgressChallenge?.children?.sumOf { dayProgress ->
+                dayProgress?.coinsEarned ?: 0
+            } ?: 0
+
             Column {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -494,7 +499,7 @@ private fun CompletedChallengeCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = "${challengeUiModel.inProgressChallenge?.coinsEarned ?: 0}/${challengeUiModel.days} coins",
+                        text = "$totalCoinsEarned/${challengeUiModel.days} coins",
                         color = MaterialTheme.colorScheme.surfaceContainerLowest,
                         style = typography(textVariant = TextVariant.BodySmall),
                         modifier = Modifier.padding(start = 2.dp)

@@ -56,7 +56,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun CommentListView(
     parentId: String,
-    parentType: CommentParentType,
     navigateToPublicProfile: (String) -> Unit,
 ) {
     val commentViewModel: CommentViewModel = viewModel()
@@ -143,7 +142,7 @@ fun CommentListView(
                     },
                     modifier = Modifier
                         .weight(.1f)
-                        .padding(end = 12.dp)
+                        .padding(horizontal = 12.dp)
                         .onFocusChanged { handleFocusChange() },
                     label = { Text("Add a comment...") },
                     type = TextFieldType.Search

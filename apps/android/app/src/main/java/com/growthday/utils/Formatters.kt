@@ -3,6 +3,7 @@ package com.growthday.utils
 import com.amplifyframework.core.model.temporal.Temporal
 import java.time.Instant
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -60,9 +61,9 @@ object Formatters {
 
     fun Temporal.DateTime?.toDayMonthYear(): String {
         return this?.let {
-            val localDateTime = LocalDateTime.parse(it.format())
+            val offsetDateTime = OffsetDateTime.parse(it.format())
             val formatter = DateTimeFormatter.ofPattern("d MMM yyyy")
-            localDateTime.format(formatter)
+            offsetDateTime.format(formatter)
         }.orEmpty()
     }
 }

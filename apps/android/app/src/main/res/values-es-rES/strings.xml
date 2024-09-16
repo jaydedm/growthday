@@ -307,4 +307,13 @@
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
   <string name="zip_code_changed_successfully">Código postal actualizado con éxito</string>
   <string name="zip_code_label">Código Postal</string>
+  <string name="notes_label">Notas</string>
+  <string name="comments_label">Comentarios</string>
+  <string name="introduction_label">Introducción</string>
+  <string name="tasks_label">Tareas</string>
+  <string name="join_challenge_label">Unirse al Desafío</string>
+  <string name="join_challenge_to_unlock">Únete al desafío para desbloquear</string>
+  <string name="unlock_after_finishing_the_previous_day">Desbloquea después de terminar el día anterior</string>
+  <string name="mark_complete">Marcar como Completado</string>
+  <string name="share_label">Compartir</string>
 </resources>

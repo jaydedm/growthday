@@ -306,4 +306,13 @@
   <string name="you_label">Você</string>
   <string name="zip_code_changed_successfully">Código postal atualizado com sucesso</string>
   <string name="zip_code_label">Código Postal</string>
+  <string name="notes_label">Notas</string>
+  <string name="comments_label">Comentários</string>
+  <string name="introduction_label">Introdução</string>
+  <string name="tasks_label">Tarefas</string>
+  <string name="join_challenge_label">Juntar-se ao Desafio</string>
+  <string name="join_challenge_to_unlock">Junte-se ao desafio para desbloquear</string>
+  <string name="unlock_after_finishing_the_previous_day">Desbloquear após terminar o dia anterior</string>
+  <string name="mark_complete">Marcar como Concluído</string>
+  <string name="share_label">Partilhar</string>
 </resources>

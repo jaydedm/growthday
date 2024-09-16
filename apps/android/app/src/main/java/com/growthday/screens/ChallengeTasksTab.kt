@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -50,6 +51,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.models.ChallengeTaskModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
@@ -68,6 +70,7 @@ import kotlinx.coroutines.flow.StateFlow
 @Composable
 fun ChallengeTasksTab(
     uiState: ChallengeUiState,
+    isUserInChallenge: Boolean,
     playerModel: MediaPlayerViewModel,
     selectedDayState: StateFlow<Int>,
     onPreviousClick: () -> Unit,
@@ -80,9 +83,9 @@ fun ChallengeTasksTab(
     val selectedDayStatus = dayStatusList?.getOrNull(selectedDayIndex)
     val isDayEnabled = selectedDayStatus?.isEnabled ?: true
     val unlockMessage = when {
-        uiState.challengeProgress == null -> "Join challenge to unlock"
+        !isUserInChallenge -> stringResource(R.string.join_challenge_to_unlock)
         !isDayEnabled && uiState.challenge?.hasUnlockedMessage() != null -> uiState.challenge.hasUnlockedMessage()
-        !isDayEnabled -> "Unlock after finishing the previous day"
+        !isDayEnabled -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null
     }
 
@@ -109,7 +112,7 @@ fun ChallengeTasksTab(
                 modifier = Modifier
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .fillMaxWidth()
-                    .then(if (!isDayEnabled) Modifier.blur(16.dp) else Modifier)
+                    .then(if (!isDayEnabled || !isUserInChallenge) Modifier.blur(16.dp) else Modifier)
             ) {
                 selectedDayStatus?.day?.tasks?.forEachIndexed { index, task ->
                     item {
@@ -138,7 +141,7 @@ fun ChallengeTasksTab(
             }
         }
 
-        if (!isDayEnabled) {
+        if (!isDayEnabled || !isUserInChallenge) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -221,7 +224,11 @@ fun TaskItem(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = if (task.completeTime != null) "Completed" else "Mark Complete",
+                    text = if (task.completeTime != null) {
+                        stringResource(R.string.completed_label)
+                    } else {
+                        stringResource(R.string.mark_complete)
+                    },
                     color = DeepBlue,
                     style = typography(textVariant = TextVariant.ButtonSmall),
                     modifier = Modifier.padding(start = 4.dp)
@@ -331,7 +338,7 @@ fun TaskItem(
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(text = "Share")
+                        Text(text = stringResource(R.string.share_label))
                     }
                 }
 

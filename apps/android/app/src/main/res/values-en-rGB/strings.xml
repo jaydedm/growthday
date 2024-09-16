@@ -307,4 +307,13 @@
   <string name="you_label">You</string>
   <string name="zip_code_changed_successfully">Zip code changed successfully</string>
   <string name="zip_code_label">Postcode</string>
+  <string name="notes_label">Notes</string>
+  <string name="comments_label">Comments</string>
+  <string name="introduction_label">Introduction</string>
+  <string name="tasks_label">Tasks</string>
+  <string name="join_challenge_label">Join Challenge</string>
+  <string name="join_challenge_to_unlock">Join challenge to unlock</string>
+  <string name="unlock_after_finishing_the_previous_day">Unlock after finishing the previous day</string>
+  <string name="mark_complete">Mark Complete</string>
+  <string name="share_label">Share</string>
 </resources>

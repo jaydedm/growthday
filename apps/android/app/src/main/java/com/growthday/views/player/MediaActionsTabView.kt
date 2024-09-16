@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.EntityLikesViewModel
@@ -64,7 +63,6 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
                     CommentListView(
                         parentId = currentMediaItem!!.mediaId,
-                        parentType = CommentParentType.ENTITY,
                         navigateToPublicProfile = navigateToPublicProfile
                     )
                 }

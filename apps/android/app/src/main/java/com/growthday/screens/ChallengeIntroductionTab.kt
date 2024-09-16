@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.ChallengeProgress
@@ -41,6 +42,7 @@ import com.growthday.utils.HtmlTextComponent
 @Composable
 fun ChallengeIntroductionTab(
     uiState: ChallengeUiState,
+    isUserInChallenge: Boolean,
     joinChallenge: () -> Unit,
     openDayTask: (Int) -> Unit,
 ) {
@@ -58,7 +60,7 @@ fun ChallengeIntroductionTab(
                     onClick = { joinChallenge() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(text = "Join Challenge")
+                    Text(text = stringResource(R.string.join_challenge_label))
                 }
             }
 
@@ -88,7 +90,11 @@ fun ChallengeIntroductionTab(
         }
 
         item {
-            ChallengeDaysList(uiState.dayStatus, openDayTask)
+            ChallengeDaysList(
+                dayStatusList = uiState.dayStatus,
+                isUserInChallenge = isUserInChallenge,
+                openDayTask = openDayTask
+            )
         }
 
         item {
@@ -137,7 +143,11 @@ private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
 }
 
 @Composable
-private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int) -> Unit) {
+private fun ChallengeDaysList(
+    dayStatusList: List<DayStatus>?,
+    isUserInChallenge: Boolean,
+    openDayTask: (Int) -> Unit,
+) {
     dayStatusList?.forEachIndexed { index, dayStatus ->
         val day = dayStatus.day
         val isDayEnabled = dayStatus.isEnabled
@@ -147,7 +157,7 @@ private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int
                 .fillMaxWidth()
                 .padding(vertical = 8.dp)
                 .let {
-                    if (isDayEnabled) it.clickable { openDayTask(index) } else it
+                    if (isDayEnabled && isUserInChallenge) it.clickable { openDayTask(index) } else it
                 },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -168,7 +178,7 @@ private fun ChallengeDaysList(dayStatusList: List<DayStatus>?, openDayTask: (Int
                     style = typography(textVariant = TextVariant.SubHeading2),
                 )
 
-                if (isDayEnabled) {
+                if (isDayEnabled && isUserInChallenge) {
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
                         contentDescription = "Go to day details",

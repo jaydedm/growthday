@@ -83,7 +83,7 @@ fun MediaNote(
                     Text(
                         text = stringResource(R.string.notes_placeholder),
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(top = 8.dp)
+                        modifier = Modifier.padding(12.dp)
                     )
                 }
 
@@ -92,7 +92,7 @@ fun MediaNote(
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight()
-                        .padding(bottom = 0.dp)
+                        .padding(bottom = 0.dp, start = 12.dp)
                         .imePadding()
                         .navigationBarsPadding(),
                     onTextChanged = {
