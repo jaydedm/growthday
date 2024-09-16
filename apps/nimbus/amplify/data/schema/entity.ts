@@ -185,7 +185,37 @@ export const entitySchema = {
         entry: '../resolvers/search-entities.js'
       })
     ),
-
+  /**
+   * BrowseEntities provides access to all entities by using OpenSearch under the hood
+   * to power various list queries. This supports paginated requests for usage on Learn.
+   *
+   * @param [entityType] - The type of entity to search for (e.g., 'course', 'replay'). Optional.
+   * @param [liveState] - The state of the entity to filter by, such as 'LIVE' or 'RECORDED'. Optional.
+   * @param [pageSize=1] - The number of results to return per page for pagination. Optional, defaults to 1.
+   * @param [pageStart=0] - The starting point (offset) for paginated results. Optional, defaults to 0.
+   * @param [sortField] - The field by which the results should be sorted (e.g., 'startTime'). Optional.
+   * @param [sortDirection] - The direction to sort the results, either 'asc' (ascending) or 'desc' (descending). Optional.
+   *
+   * @returns A paginated list of entities with the applied filters and sorting criteria.
+   */
+  browseEntities: a
+    .query()
+    .arguments({
+      entityType: a.string(),
+      liveState: a.string(),
+      pageSize: a.integer(),
+      pageStart: a.integer(),
+      sortField: a.string(),
+      sortDirection: a.string()
+    })
+    .returns(a.ref('searchResults'))
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: 'EntityHttpDataSource',
+        entry: '../resolvers/browse-entities.js'
+      })
+    ),
   recommendedItem: a.customType({
     createdAt: a.datetime(),
     images: a.ref('EntityImage').array(),
