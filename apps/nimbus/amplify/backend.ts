@@ -28,6 +28,7 @@ import {
 import { getReferralEarningsSummaryHandler } from './functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from './functions/queries/get-referral-profile/resource';
 import { createSocialProofStreamingResources } from './functions/social-proof/create-social-proof-streaming-resources';
+import { createStreaksResources } from './functions/streaks/create-streaks-resources';
 import { overrideStorageResources } from './storage/overrides';
 import { storage } from './storage/resource';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
@@ -107,6 +108,8 @@ backend.data.resources.cfnResources.cfnGraphqlApi.xrayEnabled = true;
 // Lambda needs the dynamodb resource to exist before creation
 // and hence is created later via CDK
 const socialProofLambdas = createSocialProofStreamingResources(backend);
+createStreaksResources(backend);
+
 createOpenSearchResources(backend);
 
 // Share resources via Parameter Store
