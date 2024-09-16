@@ -1,5 +1,6 @@
 'use client';
 
+import { useCurrentLocale } from '@/i18n';
 import { useSession } from 'next-auth/react';
 import { useEffect } from 'react';
 import { useBrazeSdk } from './use-braze-sdk';
@@ -15,6 +16,7 @@ import { useBrazeSdk } from './use-braze-sdk';
  * @returns - This component renders nothing, thereby returns null.
  */
 export function InitializeBraze() {
+  const currentLocale = useCurrentLocale();
   const { data: braze } = useBrazeSdk();
   const { data: session } = useSession();
 
@@ -30,6 +32,15 @@ export function InitializeBraze() {
       }
     }
   }, [braze, userId]);
+
+  useEffect(() => {
+    if (braze?.isInitialized() && currentLocale) {
+      const brazeUser = braze.getUser();
+      if (brazeUser) {
+        brazeUser.setLanguage(currentLocale);
+      }
+    }
+  }, [braze, currentLocale]);
 
   return null;
 }

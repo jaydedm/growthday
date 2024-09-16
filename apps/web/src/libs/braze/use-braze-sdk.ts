@@ -1,5 +1,6 @@
 'use client';
 
+import { useCurrentLocale } from '@/i18n';
 import type BrazeType from '@braze/web-sdk';
 import { useQuery } from '@tanstack/react-query';
 
@@ -42,11 +43,13 @@ declare global {
  * ```
  */
 export function useBrazeSdk() {
+  const currentLocale = useCurrentLocale();
   return useQuery({
     queryKey: ['braze'],
     queryFn: async () => {
       window.braze = await import('@braze/web-sdk');
       window.braze.initialize(BRAZE_API_KEY!, {
+        localization: currentLocale,
         baseUrl: BRAZE_SDK_ENDPOINT!,
         enableLogging: NODE_ENV === 'development' || APP_ENV === 'dev'
       });
