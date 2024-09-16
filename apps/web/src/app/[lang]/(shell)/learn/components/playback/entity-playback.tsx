@@ -16,9 +16,8 @@ import Image from 'next/image';
 import { useCallback, useEffect, useMemo } from 'react';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
-import classes from './entity-playback.module.scss';
+import './entity-playback.scss';
 import { useLingui } from '@lingui/react';
-import { Box } from '@mui/material';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -223,7 +222,7 @@ export function EntityPlayback({
       {...playerProps}
       className={clsx(
         playerProps.className,
-        entityType === EntityType.DAILYFIRE && classes.dailyfirePlayer
+        entityType === EntityType.DAILYFIRE && 'daily-fire-player'
       )}
       images={parentEntity?.images || entity.images}
       entityType={entityType}
