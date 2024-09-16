@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { ImageResizeDialog } from './image-resize-dialog';
 import { compressImage, ImageFile } from '@/utils/compress-image';
 import getResizedImageCanvas from '@/utils/resize-image';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 
 // Mock dependencies
 jest.mock('@/utils/compress-image');

@@ -9,7 +9,7 @@ import { User } from '@/types';
 import { render, testQueryClient } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { useSession } from 'next-auth/react';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import {
   updateUserAttributes,
   UpdateUserAttributesInput

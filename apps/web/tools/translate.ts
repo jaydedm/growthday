@@ -14,7 +14,7 @@ const translate = new Translate({
 });
 
 const sourceLanguageCode = i18nConfig.defaultLocale;
-const translationsDir = './public/locales';
+const translationsDir = './src/locales';
 
 interface Item {
   key: string;

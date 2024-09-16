@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
 
 jest.mock('@aws-amplify/auth', () => ({

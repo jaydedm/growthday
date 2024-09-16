@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, testQueryClient, waitFor } from '@/jest/test-utils';
 import { UserProfileAvatar } from './user-profile-avatar';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { UserProfileAvatarProps } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-avatar';
 import { getUrl, remove } from '@aws-amplify/storage';
 import { UploadResizeImageProps } from '@/components/image-resize/upload-resize-image';

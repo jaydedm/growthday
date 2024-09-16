@@ -575,14 +575,14 @@
     "aria": {
       "left-navigation": "Navegación izquierda"
     },
+    "checklists": "Listas de verificación",
     "feedback": "Retroalimentación",
     "home": "Inicio",
     "journal": "Diario",
     "learn": "Aprenda",
     "life-scores": "Puntuaciones de vida",
     "notes": "Notas",
-    "settings": "Ajustes",
-    "checklists": "Listas de verificación"
+    "settings": "Ajustes"
   },
   "life-scores": {
     "assessements": {

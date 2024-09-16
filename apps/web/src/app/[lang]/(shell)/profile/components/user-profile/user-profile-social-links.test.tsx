@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, testQueryClient, waitFor } from '@/jest/test-utils';
 import { UserProfileSocialLinks } from './user-profile-social-links';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import userEvent from '@testing-library/user-event';
 import { authStore } from '@/stores/auth-store';

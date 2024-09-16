@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 

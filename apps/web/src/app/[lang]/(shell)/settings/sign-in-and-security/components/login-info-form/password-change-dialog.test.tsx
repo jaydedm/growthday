@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import { PasswordChangeDialog } from './password-change-dialog';
 import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { updatePassword, UpdatePasswordInput } from '@aws-amplify/auth';
 
 jest.mock('@aws-amplify/auth', () => ({

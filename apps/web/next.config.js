@@ -30,19 +30,6 @@ const nextConfig = {
       }
     ]
   },
-  experimental: {
-    swcPlugins: [['@lingui/swc-plugin', {}]],
-    turbo: {
-      rules: {
-        '*/locales/*.json': {
-          loaders: ['@lingui/loader']
-        },
-        '*.graphql': {
-          loaders: ['graphql-tag/loader']
-        }
-      }
-    }
-  },
   async redirects() {
     return [
       {
@@ -185,11 +172,37 @@ const nextConfig = {
     ];
   },
 
+  experimental: {
+    swcPlugins: [['@lingui/swc-plugin', {}]],
+    turbo: {
+      resolveAlias: {
+        'next/server.js': 'next/server',
+        'next/navigation.js': 'next/navigation',
+        'next/headers.js': 'next/headers'
+      },
+      rules: {
+        '**/locales/*.json': {
+          loaders: ['@lingui/loader']
+        },
+        '*.graphql': {
+          loaders: ['graphql-tag/loader']
+        },
+        '*.gql': {
+          loaders: ['graphql-tag/loader']
+        }
+      }
+    }
+  },
   webpack: (config) => {
     config.module.rules.push({
       test: /\.(graphql|gql)/,
       exclude: /node_modules/,
       loader: 'graphql-tag/loader'
+    });
+    config.module.rules.push({
+      test: /locales\/.*\.json$/,
+      exclude: /node_modules/,
+      loader: '@lingui/loader'
     });
     return config;
   }

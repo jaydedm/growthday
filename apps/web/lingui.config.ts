@@ -9,7 +9,7 @@ const linguiConfig: LinguiConfig = {
   orderBy: 'messageId',
   catalogs: [
     {
-      path: '<rootDir>/public/locales/{locale}',
+      path: '<rootDir>/src/locales/{locale}',
       include: ['<rootDir>/src/'],
       exclude: ['**/node_modules/**']
     }

@@ -5,7 +5,7 @@ import { UserProfileBio } from './user-profile-bio';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 
 // Mock the GraphQL client and auth store
 jest.mock('@/libs/amplify/client');

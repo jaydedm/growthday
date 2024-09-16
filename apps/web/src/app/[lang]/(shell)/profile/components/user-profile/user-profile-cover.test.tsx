@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { render, screen, waitFor, testQueryClient } from '@/jest/test-utils';
 import { UserProfileCover, UserProfileCoverRef } from './user-profile-cover';
-import english from '~/locales/en.json';
+import english from '@/locales/en.json';
 import { UserProfileCoverProps } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-cover';
 import { getUrl, remove } from '@aws-amplify/storage';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
