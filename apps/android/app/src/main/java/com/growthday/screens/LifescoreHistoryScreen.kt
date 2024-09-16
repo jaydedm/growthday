@@ -528,7 +528,7 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
         if (expandJournalEditor) {
             CreateJournal(
                 viewModel = viewModel,
-                editorContainerModifier = Modifier.height(400.dp)
+                modifier = Modifier.height(400.dp)
             )
         }
     }

@@ -23,14 +23,20 @@ import com.growthday.models.SearchJournalModel
 fun CreateJournal(
     viewModel: SearchJournalModel,
     navController: NavController? = null,
-    editorContainerModifier: Modifier? = Modifier
-  ) {
+    isPromptSelected: Boolean = true,
+    onJournalCreated: (() -> Unit)? = null,
+    modifier: Modifier? = Modifier,
+) {
     val context = LocalContext.current
 
     val createJournalViewModel: CreateJournalViewModel = viewModel()
 
     LaunchedEffect(Unit) {
         createJournalViewModel.loadInitialData(context)
+        if (!isPromptSelected) {
+            createJournalViewModel.localSelectedJournalType.value = JournalType.CUSTOM
+            createJournalViewModel.initializeQuestionsAndResponses(context, JournalType.CUSTOM)
+        }
     }
 
     val localSelectedJournalType = createJournalViewModel.localSelectedJournalType.value
@@ -58,10 +64,14 @@ fun CreateJournal(
             )
         }
 
-        JournalTypeSelector(
-            localSelectedJournalType = localSelectedJournalType,
-            onJournalTypeChange = { createJournalViewModel.handleJournalTypeChange(context, it) }
-        )
+        if (isPromptSelected) {
+            JournalTypeSelector(
+                localSelectedJournalType = localSelectedJournalType,
+                onJournalTypeChange = {
+                    createJournalViewModel.handleJournalTypeChange(context, it)
+                }
+            )
+        }
 
         if (localSelectedJournalType != JournalType.CUSTOM) {
             ClearPromptText { createJournalViewModel.handleJournalTypeChange(context, it) }
@@ -80,10 +90,20 @@ fun CreateJournal(
                     createJournalViewModel.updateResponse(context, index, newValue)
                 },
                 onSubmit = {
-                    createJournalViewModel.saveJournal(context, localSelectedJournalType, responses, imageInputs, viewModel)
-                    createJournalViewModel.initializeQuestionsAndResponses(context, localSelectedJournalType)
+                    createJournalViewModel.saveJournal(
+                        context,
+                        localSelectedJournalType,
+                        responses,
+                        imageInputs,
+                        viewModel
+                    )
+                    createJournalViewModel.initializeQuestionsAndResponses(
+                        context,
+                        localSelectedJournalType
+                    )
                     navController?.popBackStack()
                     keyboardController?.hide()
+                    onJournalCreated?.let { it() }
                 },
                 isSaveDisabled = isSaveDisabled,
                 buttonLabel = stringResource(R.string.submit),
@@ -91,13 +111,15 @@ fun CreateJournal(
                 currentQuestionIndex = currentQuestionIndex,
                 setCurrentQuestionIndex = { createJournalViewModel.setCurrentQuestionIndex(it) },
                 maxImageCount = 10 - createJournalViewModel.imageInputs.value.size,
-                containerModifier = editorContainerModifier
+                containerModifier = modifier
             )
         }
 
         if (isTypeChangeAlertPresented) {
             JournalTypeChangeAlertDialog(
-                onDismissRequest = { createJournalViewModel.isTypeChangeAlertPresented.value = false },
+                onDismissRequest = {
+                    createJournalViewModel.isTypeChangeAlertPresented.value = false
+                },
                 onConfirm = {
                     pendingJournalTypeChange?.let { newType ->
                         createJournalViewModel.initializeQuestionsAndResponses(context, newType)

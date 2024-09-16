@@ -174,7 +174,7 @@ fun ChallengeScreen(
                                 selectedDayState = viewModel.selectedDayState,
                                 onPreviousClick = viewModel::selectPreviousDay,
                                 onNextClick = viewModel::selectNextDay,
-                                onMarkCompleteClick = viewModel::completeChallengeTask
+                                onMarkCompleteClick = viewModel::completeChallengeTask,
                             )
                         }
                     }

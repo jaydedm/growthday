@@ -25,21 +25,39 @@ import com.growthday.views.journal.JournalTypeChip
 import dev.jeziellago.compose.markdowntext.MarkdownText
 
 @Composable
-fun JournalCard(journal: Journal) {
-    val navController = LocalJournalNavController.current
+fun JournalCard(
+    journal: Journal,
+    isFromChallenge: Boolean = false,
+    onJournalClick: ((String) -> Unit)? = null,
+) {
+    val controller = if (!isFromChallenge) {
+        LocalJournalNavController.current
+    } else {
+        null
+    }
 
-
+    val padding = if (isFromChallenge) {
+        Modifier.padding(end = 16.dp, bottom = 8.dp)
+    } else {
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+    }
 
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .clickable { navController.navigate("journal_detail/${journal.id}") }
+            .then(padding)
+            .clickable {
+                controller?.let {
+                    it.navigate("journal_detail/${journal.id}")
+                } ?: run {
+                    onJournalClick?.invoke(journal.id)
+                }
+            }
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background( MaterialTheme.colorScheme.background)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             // Display the formatted date
@@ -49,7 +67,9 @@ fun JournalCard(journal: Journal) {
             )
 
             // Display the journal type chip
-            JournalTypeChip(journalType = journal.journalType)
+            if (!isFromChallenge) {
+                JournalTypeChip(journalType = journal.journalType)
+            }
 
             // Display the journal responses
             journal.responses?.let { responses ->
@@ -59,15 +79,23 @@ fun JournalCard(journal: Journal) {
                             question = journal.questions[index],
                             response = response,
                             hideEmpty = true,
-                            onClick = { navController.navigate("journal_detail/${journal.id}") }
+                            onClick = {
+                                controller?.let {
+                                    it.navigate("journal_detail/${journal.id}")
+                                } ?: run {
+                                    onJournalClick?.invoke(journal.id)
+                                }
+                            }
                         )
                     }
                 }
             }
 
             // Display the journal images
-            journal.images?.let { images ->
-                JournalImageGrid(images)
+            if (!isFromChallenge) {
+                journal.images?.let { images ->
+                    JournalImageGrid(images)
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -76,7 +104,12 @@ fun JournalCard(journal: Journal) {
 }
 
 @Composable
-fun JournalResponseItem(question: String, response: String, hideEmpty: Boolean = false, onClick: (() -> Unit)? = null) {
+fun JournalResponseItem(
+    question: String,
+    response: String,
+    hideEmpty: Boolean = false,
+    onClick: (() -> Unit)? = null,
+) {
     Column(
         modifier = Modifier.padding(vertical = 2.dp)
     ) {

@@ -86,6 +86,9 @@ fun ChallengeTasksTab(
         else -> null
     }
 
+    val challengeId = uiState.challenge?.slugId
+    val progressId = uiState.challengeProgress?.id
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -112,17 +115,19 @@ fun ChallengeTasksTab(
                     item {
                         TaskItem(
                             task = task,
-                            playerModel,
+                            playerModel = playerModel,
                             taskIndex = index + 1,
                             asset = task.assets?.firstOrNull(),
                             imageUrl = task.images?.firstOrNull()?.url,
+                            challengeId = challengeId,
+                            progressId = progressId,
+                            dayId = selectedDayStatus.day.slugId,
                             onMarkCompleteClick = {
                                 onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
                             },
                             onShareClick = {
                                 onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
-                            },
-                            onJournalClick = {}
+                            }
                         )
                     }
                 }
@@ -156,10 +161,12 @@ fun TaskItem(
     task: ChallengeTaskModel,
     playerModel: MediaPlayerViewModel,
     taskIndex: Int,
+    challengeId: String?,
+    progressId: String?,
+    dayId: String?,
     asset: Asset? = null,
     imageUrl: String? = null,
     onMarkCompleteClick: () -> Unit,
-    onJournalClick: () -> Unit,
     onShareClick: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -203,7 +210,7 @@ fun TaskItem(
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.clickable(
-                    enabled = task.completeTime == null && !isCompleteLoading && task.entityType != EntityType.CHALLENGE_TASK_SHARE,
+                    enabled = task.completeTime == null && !isCompleteLoading && task.entityType == EntityType.CHALLENGE_TASK_ITEM,
                     onClick = handleCompleteClick
                 )
             ) {
@@ -306,12 +313,14 @@ fun TaskItem(
                 }
 
                 EntityType.CHALLENGE_TASK_JOURNAL -> {
-                    Button(
-                        onClick = onJournalClick,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = "Write Journal Entry")
-                    }
+                    val parentId = "$challengeId#$dayId#${task.slugId}#$progressId"
+                    val question = task.description
+
+                    JournalTask(
+                        parentId = parentId,
+                        question = question,
+                        onJournalCreated = onMarkCompleteClick
+                    )
                 }
 
                 EntityType.CHALLENGE_TASK_SHARE -> {

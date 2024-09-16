@@ -20,8 +20,9 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listJournalByOwner
-import com.growthday.services.api.queries.searchJournal
+import com.growthday.services.api.requests.listJournalByOwner
+import com.growthday.services.api.requests.listJournalByParentId
+import com.growthday.services.api.requests.searchJournal
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -45,6 +46,7 @@ class SearchJournalModel : ViewModel() {
     private val pageSize: Int = 10
     private var isFetching: Boolean = false
     private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
+    private var parentId: String? = null
 
     private var nextRequest: GraphQLRequest<PaginatedResult<Journal>>? = null
 
@@ -85,12 +87,31 @@ class SearchJournalModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                if (query.value.isNotEmpty() || selectedJournalType.value != null) {
+                if (parentId != null) {
+                    val response = listJournalByParentId(
+                        parentId = parentId.orEmpty(),
+                        limit = pageSize,
+                        sortDirection = "DESC",
+                        nextRequest = nextRequest
+                    )
+
+                    response.let { result ->
+                        journals.value += result.items
+                        if (result.hasNextResult()) {
+                            nextRequest = result.requestForNextResult
+                            hasMoreData.value = true
+                        } else {
+                            hasMoreData.value = false
+                            nextRequest = null
+                        }
+                    }
+                } else if (query.value.isNotEmpty() || selectedJournalType.value != null) {
                     val journalTypeStrings = selectedJournalType.value?.let { listOf(it.name) }
-                    val response = searchJournal(query.value, journalTypeStrings, currentFrom, pageSize)
+                    val response =
+                        searchJournal(query.value, journalTypeStrings, currentFrom, pageSize)
 
                     response?.let { newJournals ->
-                        journals.value = journals.value + newJournals
+                        journals.value += newJournals
                         hasMoreData.value = newJournals.size == pageSize
                         if (hasMoreData.value) {
                             currentFrom += pageSize
@@ -100,13 +121,13 @@ class SearchJournalModel : ViewModel() {
                     }
                 } else {
                     val owner = AuthSessionModel.getUser().userId
-                    val response = listJournalByOwner(owner ,pageSize, "DESC", null)
+                    val response = listJournalByOwner(owner, pageSize, "DESC", null)
                     response.let { result ->
                         journals.value += result.items
-                        if(result.hasNextResult()) {
+                        if (result.hasNextResult()) {
                             nextRequest = result.requestForNextResult
-                            hasMoreData.value =  true
-                        }else{
+                            hasMoreData.value = true
+                        } else {
                             hasMoreData.value = false
                             nextRequest = null
                         }
@@ -168,7 +189,11 @@ class SearchJournalModel : ViewModel() {
             updatedJournals[index] = journal
             journals.value = updatedJournals
 
-            val response = GrowthDayAPI.mutate(ModelMutation.update(journal.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+            val response = GrowthDayAPI.mutate(
+                ModelMutation.update(
+                    journal.copyOfBuilder().owner(null).build()
+                ) as AppSyncGraphQLRequest
+            )
 
             if (response == null) {
                 // Undo the optimistic update if the update fails
@@ -183,20 +208,32 @@ class SearchJournalModel : ViewModel() {
     }
 
     private suspend fun performUpdateRequest(journal: Journal) {
-        GrowthDayAPI.mutate(ModelMutation.update(journal.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+        GrowthDayAPI.mutate(
+            ModelMutation.update(
+                journal.copyOfBuilder().owner(null).build()
+            ) as AppSyncGraphQLRequest
+        )
     }
 
     fun createJournal(journal: Journal) {
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
-            val updatedJournal = journal.copyOfBuilder().owner(owner).build()
-            val response = GrowthDayAPI.mutate(ModelMutation.create(updatedJournal) as AppSyncGraphQLRequest)
+            val updatedJournal = journal.copyOfBuilder()
+                .owner(owner)
+                .let { builder ->
+                    parentId?.let {
+                        builder.parentId(it)
+                    }
+                    builder.build()
+                }
+            val response =
+                GrowthDayAPI.mutate(ModelMutation.create(updatedJournal) as AppSyncGraphQLRequest)
             response?.let {
-                if (selectedJournalType.value == null ||  response.journalType == selectedJournalType.value) {
+                if (selectedJournalType.value == null || response.journalType == selectedJournalType.value) {
                     journals.value = listOf(it) + journals.value
                 }
 
-                val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                val coinTransaction = _growthCoinTransactionModel.createGrowthCoinTransaction(
                     coinsAdded = 1,
                     source = GrowthCoinTransactionSource.JOURNAL,
                     sourceEvent = GrowthCoinTransactionSourceEvent.JOURNAL_CREATED,
@@ -210,15 +247,23 @@ class SearchJournalModel : ViewModel() {
         }
     }
 
-    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, mostRecentTransactionBySourceEvent, _ ->
-        if (mostRecentTransactionBySourceEvent != null) {
-            val formatter = DateTimeFormatter.ISO_DATE_TIME
-            val mostRecentTransactionCreatedAt = LocalDateTime.parse(mostRecentTransactionBySourceEvent.createdAt.toString(), formatter)
-            LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
-        } else {
-            false
-        }
+    fun setParentId(parentId: String) {
+        this.parentId = parentId
     }
+
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback =
+        { _, mostRecentTransactionBySourceEvent, _ ->
+            if (mostRecentTransactionBySourceEvent != null) {
+                val formatter = DateTimeFormatter.ISO_DATE_TIME
+                val mostRecentTransactionCreatedAt = LocalDateTime.parse(
+                    mostRecentTransactionBySourceEvent.createdAt.toString(),
+                    formatter
+                )
+                LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
+            } else {
+                false
+            }
+        }
 }
 
 // Extension property to get the display name of a JournalType
