@@ -5,40 +5,12 @@ import { assertAuthValidation } from '../../utils/validations';
 import { env } from '$amplify/env/create-meetup';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Slugify } from '../../../utils/slugify';
-import {kebabCase} from 'lodash'
+import { getMeetup } from './graphql/graphql-queries';
 
 const logger = new Logger({
   serviceName: 'CreateMeetupHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-// Todo: Replace with Slugify after adjust for non english characters and collisons
-
-// Random slug suffix
-const generateRandomSuffix = (length: number) => {
-  let result = '';
-  for (let i = 0; i < length; i++) {
-    result += Math.floor(Math.random() * 10); // Generates a random digit (0-9)
-  }
-  return result;
-};
-
-// Utility to generate slug from meetup title
-export function createSlug(
-  str: string | null | undefined,
-  randomSuffix?: boolean
-) {
-  if (!str) {
-    return '';
-  }
-  // First, apply kebabCase
-  let slug = kebabCase(str);
-
-  // Replace any non-alphanumeric characters
-  slug = slug.replace(/[^\p{L}\p{N}-]+/gu, '');
-
-  return slug + (randomSuffix ? `-${generateRandomSuffix(4)}` : '');
-}
 
 /**
  * Handler to create a meetup. Meetup is an entity, therefore we don't allow users to directly create them
@@ -60,7 +32,25 @@ export const handler: Schema['createMeetup']['functionHandler'] = async (
     logger.debug(`Creating meetup for event: ${JSON.stringify(event)}`);
     assertAuthValidation(event);
 
-    const slugId = createSlug(event.arguments.title, true);
+    // Create a unique slug
+    // Start by slugifying the title and increment the counter till no collision found
+    let hasSlugConlict = false;
+    let slugId = Slugify.toSlug(event.arguments.title);
+
+    do{
+      logger.debug(`Checking for collisions on the slug: ${slugId}`);
+      const exisitngMeetup = await getMeetup(slugId);
+      if(Boolean(exisitngMeetup)){
+      logger.debug(`Collision found, incrementing counter`);
+        hasSlugConlict = true;
+        slugId = Slugify.incrementCollisionSuffix(slugId);
+      }else{
+        hasSlugConlict = false;
+      }
+
+    }while(hasSlugConlict);
+
+    logger.debug(`Unique slug for the meetup: ${slugId}`);
 
     const response = await createMeetup({
       ...event.arguments,
