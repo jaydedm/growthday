@@ -27,6 +27,13 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
+import {
+  createMeetupHandler,
+  endMeetupHandler,
+  joinMeetupHandler,
+  startMeetupHandler
+} from '../functions/mutations/meetups/resource';
+
 
 const schema = a
   .schema({
@@ -54,8 +61,13 @@ const schema = a
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
     allow.resource(postSignupConfirmation),
+    allow.resource(getRecommendationsHandler),
     allow.resource(addMessageHandler),
-    allow.resource(getRecommendationsHandler)
+    // Meetup mutations which need appsync access
+    allow.resource(createMeetupHandler),
+    allow.resource(startMeetupHandler),
+    allow.resource(joinMeetupHandler),
+    allow.resource(endMeetupHandler),
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

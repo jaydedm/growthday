@@ -6,6 +6,7 @@ export const assetSchema = {
     'AUDIO_URL',
     'PDF_URL',
     'VIDEO_URL',
+    'LIVE_ROOM_URL',
     'VIMEO_ID',
     'WISTIA_ID',
     'YOUTUBE_ID'

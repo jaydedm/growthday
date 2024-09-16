@@ -34,6 +34,10 @@ import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/ove
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
+import {
+  joinMeetupHandler,
+  startMeetupHandler
+} from './functions/mutations/meetups/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -71,7 +75,11 @@ const backend = defineBackend({
   addMessageHandler,
 
   // recommendation handler
-  getRecommendationsHandler
+  getRecommendationsHandler,
+
+  // Meetups handlers
+  startMeetupHandler,
+  joinMeetupHandler
 });
 
 export type Backend = typeof backend;
@@ -121,6 +129,8 @@ overrideParameterStorePermissions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
+  backend.startMeetupHandler.resources.lambda,
+  backend.joinMeetupHandler.resources.lambda,
   socialProofLambdas.viewSessionWatchdogHandler.handler,
   backend.getRecommendationsHandler.resources.lambda
 );

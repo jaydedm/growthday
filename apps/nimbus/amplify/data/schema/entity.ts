@@ -1,5 +1,11 @@
 import { a } from '@aws-amplify/backend';
 import { getRecommendationsHandler } from '../../functions/queries/get-recommendations/resource';
+import {
+  createMeetupHandler,
+  endMeetupHandler,
+  joinMeetupHandler,
+  startMeetupHandler
+} from '../../functions/mutations/meetups/resource';
 
 export const entitySchema = {
   EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
@@ -16,7 +22,8 @@ export const entitySchema = {
     'CHALLENGE_TASK_ITEM',
     'CHALLENGE_TASK_JOURNAL',
     'CHALLENGE_TASK_SHARE',
-    'GROWTH_REC'
+    'GROWTH_REC',
+    'MEETUP'
   ]),
   EntityImageType: a.enum([
     'BACKGROUND',
@@ -29,7 +36,7 @@ export const entitySchema = {
     'REPLAY_BANNER'
   ]),
   EntityLiveState: a.enum([
-    'UPCOMING', // Upcoming Event or Challenge
+    'UPCOMING', // Upcoming Event, meetup or Challenge
     'LIVE', // Live Status - may reflect on the card of the entity
     'ENDED', // Event that was once live, but has ended
     'ON_DEMAND', // DEFAULT - for all on-demand content
@@ -68,7 +75,10 @@ export const entitySchema = {
       rootSlugId: a.id(),
       children: a.hasOne('EntityRelations', 'childId'),
       parentId: a.id(),
-      parent: a.belongsTo('EntityRelations', 'parentId')
+      parent: a.belongsTo('EntityRelations', 'parentId'),
+      // Creator of the entity. Can be used to find the host for meetups
+      // No relationship since entities can be cached
+      authorPublicProfileId: a.string()
     })
     .identifier(['slugId'])
     .authorization((allow) => [
@@ -215,5 +225,57 @@ export const entitySchema = {
     })
     .returns(a.ref('recommendedResult').required())
     .authorization((allow) => [allow.authenticated()])
-    .handler(a.handler.function(getRecommendationsHandler))
+    .handler(a.handler.function(getRecommendationsHandler)),
+
+  CreateMeetupResponse: a.customType({
+    slugId: a.string()
+  }),
+  createMeetup: a
+    .mutation()
+    .arguments({
+      title: a.string().required(),
+      description: a.string(),
+      startTime: a.datetime().required(),
+      duration: a.integer().required(),
+      authorPublicProfileId: a.string().required(),
+      visibility: a.enum(['PUBLIC', 'PRIVATE'])
+    })
+    .returns(a.ref('CreateMeetupResponse'))
+    .handler(a.handler.function(createMeetupHandler))
+    .authorization((allow) => [allow.authenticated()]),
+  StartMeetupResponse: a.customType({
+    token: a.string(),
+    url: a.string()
+  }),
+  startMeetup: a
+    .mutation()
+    .arguments({
+      slugId: a.string().required()
+    })
+    .returns(a.ref('StartMeetupResponse'))
+    .handler(a.handler.function(startMeetupHandler))
+    .authorization((allow) => allow.authenticated()),
+  JoinMeetupResponse: a.customType({
+    token: a.string()
+  }),
+
+  joinMeetup: a
+    .mutation()
+    .arguments({
+      slugId: a.string().required()
+    })
+    .returns(a.ref('JoinMeetupResponse'))
+    .handler(a.handler.function(joinMeetupHandler))
+    .authorization((allow) => allow.authenticated()),
+  EndMeetupResponse: a.customType({
+    liveState: a.ref('EntityLiveState')
+  }),
+  endMeetup: a
+    .mutation()
+    .arguments({
+      slugId: a.string().required()
+    })
+    .returns(a.ref('EndMeetupResponse'))
+    .handler(a.handler.function(endMeetupHandler))
+    .authorization((allow) => allow.authenticated())
 };
