@@ -7,6 +7,10 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import compact from 'lodash-es/compact';
 import { HTMLAttributes } from 'react';
+import Avatar from '@mui/material/Avatar';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { useS3Images } from '@/hooks/use-s3-images';
+import { useLingui } from '@lingui/react';
 import { useOnCreateCommentSubscription } from '../../api/comments/create';
 import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import {
@@ -17,17 +21,26 @@ import { useOnUpdateCommentSubscription } from '../../api/comments/update';
 import { EntityComment } from './entity-comment';
 import { EntityCommentsEditor } from './entity-comment-editor';
 import { EntityCommentSkeleton } from './entity-comment-skeleton';
+import { Button } from '@mui/material';
 
 export type EntityCommentsProps = {
   parentId: CommentSelectionSetResponse['parentId'];
   parentType: CommentSelectionSetResponse['parentType'];
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
+  openBackDrop?: () => void;
+  showMoreComments?: Boolean;
+  displayFirstComment?: Boolean;
+  hideEditor?: Boolean;
 };
 
 export function EntityComments({
   parentId,
   commentContainerStyles = {},
-  parentType
+  parentType,
+  openBackDrop,
+  showMoreComments = true,
+  displayFirstComment = false,
+  hideEditor = false,
 }: EntityCommentsProps) {
   // List the direct children comments under given entity
   const {
@@ -36,35 +49,67 @@ export function EntityComments({
     fetchNextPage,
     isLoading,
     isFetchingNextPage
-  } = useListComments({ parentId: parentId, type: CommentType.COMMENT });
+  } = useListComments({ parentId: parentId, type: CommentType.COMMENT }, displayFirstComment);
 
   // Listen to create, delete and update for comments
   useOnUpdateCommentSubscription(parentId);
   useOnCreateCommentSubscription(parentId);
   useOnDeleteCommentSubscription(parentId);
 
+  const { i18n } = useLingui();
+  const { data: profile } = useGetCurrentUserProfile();
+  const [{ data: image }] = useS3Images(profile?.profileImage?.s3Key);
+  const src = image?.url.href;
+
+const EditorComponent = (
+  <Box sx={{ display: 'flex', width: "100%" }}>
+    <Avatar
+      alt={
+        profile?.displayName ??
+        i18n.t({
+          id: 'app-header.profile-picture',
+          message: 'Profile picture'
+        })
+      }
+      src={src}
+      sx={{
+        width: 36,
+        height: 36,
+        mr: '0.5rem',
+      }}
+    />
+    <EntityCommentsEditor
+      commentParentType={parentType}
+      parentId={parentId}
+      mode="CREATE"
+    />
+  </Box>
+  );
+
   return (
     <Box sx={{ position: 'relative' }}>
-      <EntityCommentsEditor
-        commentParentType={parentType}
-        parentId={parentId}
-        mode="CREATE"
-      />
-
+      {showMoreComments && !hideEditor && (EditorComponent)}
       <Stack
         direction="column"
         sx={{ marginTop: '8px', ...commentContainerStyles }}
       >
         {isLoading && <EntityCommentSkeleton />}
 
-        {!!comments?.length && (
+        {displayFirstComment && ! showMoreComments && !!comments?.length && (
+              <EntityComment key={comments[0].id} comment={comments[0]} />
+         )}
+
+
+        {!!comments?.length && showMoreComments && (
           <>
             {compact(comments).map((comment) => (
               <EntityComment key={comment.id} comment={comment} />
             ))}
+          <>
 
+          </>
             <InfiniteLoader
-              py={8}
+              my={8}
               hasMore={hasNextPage}
               loadMore={fetchNextPage}
               isLoading={isLoading || isFetchingNextPage}
@@ -74,6 +119,13 @@ export function EntityComments({
           </>
         )}
       </Stack>
+
+      {displayFirstComment && !showMoreComments && !hideEditor && (EditorComponent)}
+      {displayFirstComment && !showMoreComments && (
+        <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center' }}>
+          <Button  sx={{borderColor: 'transparent', color: 'text.primary'}} onClick={openBackDrop} variant="text">Show More Comments</Button>
+        </Box>
+      )}
     </Box>
   );
 }

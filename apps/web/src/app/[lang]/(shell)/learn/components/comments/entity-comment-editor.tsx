@@ -14,6 +14,7 @@ import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
 import { authStore } from '@/stores/auth-store';
 import { CommentParentType, CommentType } from '@/__generated__/API';
+import { styled } from '@mui/material/styles';
 
 export function EntityCommentsEditor({
   parentId,
@@ -74,6 +75,28 @@ export function EntityCommentsEditor({
     cursor: 'pointer'
   };
 
+  const StyledEditor = styled(Editor, {
+    shouldForwardProp: (propName) => propName !== 'autohideToolbar'
+  })<{ autohideToolbar?: boolean }>(({ theme, autohideToolbar }) => ({
+    ...(autohideToolbar
+      ? {
+        '.MuiTiptap-MenuBar-root': {
+          opacity: 0,
+          transition: theme.transitions.create('opacity'),
+          visibility: 'hidden',
+          // height: '1rem',
+        },
+        '&.MuiTiptap-FieldContainer-focused, &.Mui-popupOpen, &:focus-within': {
+          '.MuiTiptap-MenuBar-root': {
+            opacity: 1,
+            visibility: 'visible',
+            // height: '3rem',
+          }
+        }
+      }
+      : {})
+  }));
+
   return (
     <Box
       sx={{
@@ -81,10 +104,12 @@ export function EntityCommentsEditor({
         display: 'block',
         color: muiTheme.palette.text.primary,
         backgroundColor: muiTheme.palette.background.default,
-        borderRadius: '10px'
+        borderRadius: '10px',
+        width: '100%'
       }}
     >
       <Editor
+        // autohideToolbar
         maxRows={4}
         RichTextFieldProps={{ variant: 'standard' }}
         ref={editorRef}

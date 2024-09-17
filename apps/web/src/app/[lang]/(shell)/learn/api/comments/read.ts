@@ -58,7 +58,7 @@ export const ListCommentsQueryKey = (input: ListCommentsInput) => [
  *
  * @param input - type of comment - reply/comment and parent ID for the comment
  */
-export function useListComments(input: ListCommentsInput) {
+export function useListComments(input: ListCommentsInput, loadFirstItem: Boolean = false) {
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 
@@ -69,6 +69,14 @@ export function useListComments(input: ListCommentsInput) {
     queryFn: async ({ pageParam }) => {
       const { type, parentId } = input;
       // Fetch comments from the GraphQL API using the provided parameters
+      let paginationLimit = type === CommentType.COMMENT
+      ? MAX_COMMENTS_PAGE_SIZE
+      : MAX_COMMENT_REPLIES_PAGE_SIZE;
+
+      if (loadFirstItem && pageParam === '') {
+        paginationLimit = 1;
+      }
+
       const response = await graphqlClient.models.Comment.listCommentByType(
         {
           type,
@@ -78,10 +86,7 @@ export function useListComments(input: ListCommentsInput) {
         },
         {
           nextToken: pageParam,
-          limit:
-            type === CommentType.COMMENT
-              ? MAX_COMMENTS_PAGE_SIZE
-              : MAX_COMMENT_REPLIES_PAGE_SIZE,
+          limit: paginationLimit,
           selectionSet: listCommentsSelectionSet,
           sortDirection: ModelSortDirection.DESC
         }

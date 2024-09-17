@@ -40,7 +40,7 @@ export const EntityCommentCreatedAtTime = ({
   };
 
   return (
-    <Typography variant="body1" sx={{ fontSize: '0.65rem' }}>
+    <Typography variant="body1" sx={{ fontSize: '0.75rem' }}>
       {createdAtInfo.timeUnit === 'seconds' && (
         <Plural
           id="entity-comment.created-at-seconds-ago"

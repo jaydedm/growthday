@@ -6,7 +6,7 @@ import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-
 import { RenderHTML } from '@/libs/editor/html';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
-import { ThumbUp, ThumbUpOutlined } from '@mui/icons-material';
+import { FavoriteBorderOutlined, FavoriteOutlined } from '@mui/icons-material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
@@ -22,10 +22,11 @@ import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
 import { EntityCommentCreatedAtTime } from './entity-comment-created-at-time';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
-
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
 };
+
+import { Plural } from '@lingui/macro';
 
 export function EntityComment({ comment }: EntityCommentProps) {
   const userProfileId = authStore.useTracked.userId();
@@ -94,13 +95,15 @@ export function EntityComment({ comment }: EntityCommentProps) {
 
     setEditMode(true);
   };
+  // Likes count
+  const LIKES_COUNT = commentSocialProof?.likesCount ?? 0;
 
   return (
     <>
       <Box
         key={comment.id}
         sx={{
-          padding: '8px',
+          padding: '0 4px',
           borderRadius: '10px',
           display: 'flex'
         }}
@@ -108,27 +111,26 @@ export function EntityComment({ comment }: EntityCommentProps) {
         <Box>
           <EntityCommentAuthorAvatar comment={comment} />
         </Box>
-        <Box>
-          <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
-            {comment.author?.displayName}
-          </Typography>
-
-          <EntityCommentCreatedAtTime commentCreatedAt={comment.createdAt} />
-
+        <Box sx={{ width: '100%' }}>
           {!editMode && (
             <>
               <Box
                 sx={{
+                  backgroundColor: 'grey.100',
+                  width: '100%',
+                  padding: '0.5rem',
+                  borderRadius: '0.25rem',
                   fontSize: '0.9rem',
-                  margin: '0.5rem 0',
                   '& p': {
                     margin: 0
                   }
                 }}
               >
+                <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
+                  {comment.author?.displayName}
+                </Typography>
                 <RenderHTML>{comment.content}</RenderHTML>
               </Box>
-
               <Box sx={{ display: 'flex', alignItems: 'center' }}>
                 <IconButton
                   aria-label={!commentLike ? 'Like comment' : 'Unlike comment'}
@@ -139,18 +141,20 @@ export function EntityComment({ comment }: EntityCommentProps) {
                   }
                 >
                   {commentLike ? (
-                    <ThumbUp
+                    <FavoriteOutlined
                       sx={{
                         width: '1rem',
                         height: '1rem'
                       }}
+                      color="secondary" fontSize="small"
                     />
                   ) : (
-                    <ThumbUpOutlined
+                    <FavoriteBorderOutlined
                       sx={{
                         width: '1rem',
                         height: '1rem'
                       }}
+                      color="secondary" fontSize="small"
                     />
                   )}
                 </IconButton>
@@ -159,19 +163,27 @@ export function EntityComment({ comment }: EntityCommentProps) {
                   variant="body1"
                   sx={{
                     fontSize: '0.75rem',
-                    paddingTop: '1px',
-                    marginRight: '8px'
+                    marginRight: '4px'
                   }}
                 >
-                  {commentSocialProof?.likesCount ?? 0}
+                  {LIKES_COUNT ? (<Plural
+                    id="home.likeCount"
+                    value={LIKES_COUNT}
+                    one="# Like"
+                    other="# Likes"
+                  />) :
+                    0
+                  }
+
                 </Typography>
                 {/*Do not allow comment nesting past maximum specified depth*/}
                 {comment.type !== CommentType.REPLY && (
                   <Link
-                    color="text.secondary"
+                    color="text.primary"
                     sx={{
                       fontSize: '0.75rem',
-                      marginRight: '8px'
+                      margin: '0 4px',
+                      fontWeight: '400'
                     }}
                     href="#"
                     onClick={(e) => {
@@ -187,13 +199,15 @@ export function EntityComment({ comment }: EntityCommentProps) {
                     <Trans id="entity-comment.reply">Reply</Trans>
                   </Link>
                 )}
+
                 {isOwner && (
                   <>
                     <Link
-                      color="text.secondary"
+                      color="text.primary"
                       sx={{
                         fontSize: '0.75rem',
-                        marginRight: '8px'
+                        margin: '0 4px',
+                        fontWeight: '400'
                       }}
                       onClick={(e) => {
                         e.preventDefault();
@@ -209,8 +223,11 @@ export function EntityComment({ comment }: EntityCommentProps) {
                       <Trans id="entity-comment.edit">Edit</Trans>
                     </Link>
                     <Link
-                      color="text.secondary"
-                      sx={{ fontSize: '0.75rem', cursor: 'pointer' }}
+                      color="text.primary"
+                      sx={{
+                        fontSize: '0.75rem', cursor: 'pointer', margin: '0 4px',
+                        fontWeight: '400'
+                      }}
                       href="#"
                       onClick={(e) => {
                         e.preventDefault();
@@ -226,6 +243,10 @@ export function EntityComment({ comment }: EntityCommentProps) {
                     </Link>
                   </>
                 )}
+                &middot;
+                <Box sx={{ paddingLeft: '4px' }}>
+                  <EntityCommentCreatedAtTime commentCreatedAt={comment.createdAt} />
+                </Box>
               </Box>
             </>
           )}

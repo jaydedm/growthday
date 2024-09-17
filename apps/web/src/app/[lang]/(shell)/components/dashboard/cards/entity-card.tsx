@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Skeleton } from '@mui/material';
+import { Skeleton } from '@mui/material';
 import { DashboardCardProps } from './types';
 import {
   useGetEntity,
@@ -11,6 +11,7 @@ import { useGetRecentlyPlayed } from '../../../learn/api/recently-played/get';
 import { useEffect } from 'react';
 import { isMediaComplete } from '../../../learn/utils/is-media-complete';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { DashboardEntityWrapper } from './entity-wrapper';
 
 export function EntityCard({ card, onComplete }: DashboardCardProps) {
   const onStableComplete = useStableCallback(onComplete);
@@ -41,12 +42,16 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
   }, [recentPlayed, onStableComplete]);
 
   return (
-    <Card sx={{ overflow: 'visible' }}>
+    <>
       {isLoading ? (
         <Skeleton sx={{ height: 160 }} animation="wave" variant="rectangular" />
       ) : (
-        entity && <EntityPlayback entity={entity} parentEntity={parentEntity} />
+        entity && (
+          <DashboardEntityWrapper entity={entity} >
+            <EntityPlayback entity={entity} parentEntity={parentEntity} />
+          </DashboardEntityWrapper>
+        )
       )}
-    </Card>
+    </>
   );
 }
