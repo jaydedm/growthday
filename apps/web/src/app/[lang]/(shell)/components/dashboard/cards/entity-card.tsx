@@ -41,7 +41,7 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
   }, [recentPlayed, onStableComplete]);
 
   return (
-    <Card>
+    <Card sx={{ overflow: 'visible' }}>
       {isLoading ? (
         <Skeleton sx={{ height: 160 }} animation="wave" variant="rectangular" />
       ) : (

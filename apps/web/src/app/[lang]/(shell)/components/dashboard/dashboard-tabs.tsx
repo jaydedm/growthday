@@ -1,3 +1,5 @@
+'use client';
+
 import { useListRecentlyPlayeds } from '@/app/[lang]/(shell)/learn/api/recently-played/list';
 import { RecentlyPlayedCarousel } from '@/app/[lang]/(shell)/learn/components/recently-played/recently-played-carousel';
 import { StyledTab, StyledTabList } from '@/components/styled-tab';

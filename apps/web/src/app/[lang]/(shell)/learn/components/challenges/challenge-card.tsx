@@ -2,10 +2,10 @@
 
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 import { ChallengeSocialProof } from './challenge-social-proof';
 import { ChallengeProgressBar } from './challenge-progress-bar';
-import { ChallengeCoin } from './challenge-coin';
 import { ChallengeCompletedOn } from './challenge-completed-on';
 import { challengeUtils } from '../../utils/challenge-utils';
 import { absoluteFill } from '@/utils/styles';
@@ -108,7 +108,9 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                     variant="caption"
                     color="grey.300"
                   >
-                    <ChallengeCoin />{' '}
+                    <GrowthCoinIcon
+                      sx={{ fontSize: 14, verticalAlign: 'sub' }}
+                    />{' '}
                     <Trans id="challenge.coinsCountOnly">
                       {progress.coinsEarned} coins
                     </Trans>
@@ -150,7 +152,9 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                     variant="caption"
                     color="grey.300"
                   >
-                    <ChallengeCoin />{' '}
+                    <GrowthCoinIcon
+                      sx={{ fontSize: 14, verticalAlign: 'sub' }}
+                    />{' '}
                     <Trans id="challenge.coinsCount">
                       {progress.coinsEarned}/{totalDaysCount} coins
                     </Trans>

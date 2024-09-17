@@ -212,6 +212,20 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          minHeight: 44
+        }
+      }
+    },
+    MuiTabs: {
+      styleOverrides: {
+        root: {
+          minHeight: 44
+        }
+      }
+    },
     MuiTreeItem: {
       styleOverrides: {
         label: {

@@ -6,7 +6,6 @@ export const dashboardCardSelectionSet = [
   'children.id',
   'children.order',
   'children.type',
-  'children.streakType',
   'children.image.s3Key',
   'children.image.width',
   'children.image.height',
@@ -28,3 +27,15 @@ export type DashboardProgress = Schema['DashboardProgress']['type'];
 export type DashboardProgressItem = NonNullable<
   DashboardProgress['children']
 >[number];
+
+export const dashboardStreakSelectionSet = [
+  'id',
+  'startDate',
+  'lastActiveDate',
+  'count'
+] as const;
+
+export type DashboardStreak = SelectionSet<
+  Schema['DashboardStreak']['type'],
+  typeof dashboardStreakSelectionSet
+>;

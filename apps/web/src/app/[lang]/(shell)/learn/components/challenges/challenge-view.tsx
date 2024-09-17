@@ -3,8 +3,8 @@
 import { useGetChallengeProgress } from '@/api/challenges/get';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { ChallengeCompletedOn } from './challenge-completed-on';
-import { ChallengeCoin } from './challenge-coin';
 import { ChallengeProgressBar } from './challenge-progress-bar';
 import { ChallengeSocialProof } from './challenge-social-proof';
 import { challengeUtils } from '../../utils/challenge-utils';
@@ -111,7 +111,8 @@ export function ChallengeView({
           {/* Display the number of coins earned out of the total */}
           <Paper sx={{ py: '2px', px: '6px', borderRadius: 8 }}>
             <Typography whiteSpace="nowrap" variant="body2" fontWeight={600}>
-              <ChallengeCoin /> {progress.coinsEarned}
+              <GrowthCoinIcon sx={{ fontSize: 18, verticalAlign: 'sub' }} />{' '}
+              {progress.coinsEarned}
             </Typography>
           </Paper>
         </Stack>

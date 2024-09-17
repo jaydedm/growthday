@@ -1,4 +1,6 @@
 {
+  "End Meeting": "",
+  "End the meeting for all participants": "",
   "app-header": {
     "aria": {
       "home": "Início",
@@ -157,11 +159,14 @@
   "dashboard": {
     "checklistTitle": "Lista de verificação de hoje",
     "continueWatchingTab": "Continue assistindo",
-    "daily-streak-title": "<0/>Sua sequência diária de crescimento",
-    "evening-streak-title": "<0/>Sua sequência de crescimento noturno",
+    "dashboard-streak-title": "Sua sequência diária de crescimento",
     "journalTitle": "Preencha o aviso de mentalidade de hoje",
     "lifescoreTitle": "Marque seu dia e capture gratidão",
-    "recommendedTab": "Recomendado para você"
+    "recommendedTab": "Recomendado para você",
+    "streak-celebration-continue": "Continuar",
+    "streak-celebration-subtitle": "Continue criando o ímpeto",
+    "streak-celebration-title": "Você atingiu uma sequência de dias de {currentStreakCount}!",
+    "streak-celebration-visit-leaderboard": "Exibir tabela de classificação"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",
@@ -725,6 +730,31 @@
     "scores-button-group": "Grupo de botões de pontuações",
     "title": "Pontuações de vida",
     "write-journal": "Escrever entrada no diário"
+  },
+  "meetups": {
+    "create": {
+      "agenda-label": "Agenda",
+      "agenda-placeholder": "Agenda",
+      "duration-label": "Duração",
+      "duration": {
+        "sixty-minutes": "60 minutos",
+        "thirty-minutes": "30 minutos"
+      },
+      "start-time-label": "Hora de início",
+      "title": "Agende um Meetup",
+      "title-label": "Título",
+      "title-placeholder": "Dê um nome ao seu Meetup",
+      "visibility-label": "Visibilidade",
+      "visibility": {
+        "private": "Privado",
+        "public": "Público"
+      }
+    },
+    "details": {
+      "host-label": "Hospedado por {0}",
+      "join-button": "Participe do Meetup",
+      "start-button": "Comece o Meetup"
+    }
   },
   "note-editor": {
     "delete": "Eliminar"

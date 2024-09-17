@@ -1,4 +1,6 @@
 {
+  "End Meeting": "",
+  "End the meeting for all participants": "",
   "app-header": {
     "aria": {
       "home": "Home",
@@ -157,11 +159,14 @@
   "dashboard": {
     "checklistTitle": "Today's Checklist",
     "continueWatchingTab": "Continue Watching",
-    "daily-streak-title": "<0/> Your daily growth streak",
-    "evening-streak-title": "<0/> Your evening growth streak",
+    "dashboard-streak-title": "Your daily growth streak",
     "journalTitle": "Fill out today's mindset prompt",
     "lifescoreTitle": "Score your day & capture gratitude",
-    "recommendedTab": "Recommended for you"
+    "recommendedTab": "Recommended for you",
+    "streak-celebration-continue": "Continue",
+    "streak-celebration-subtitle": "Keep building the momentum",
+    "streak-celebration-title": "You hit a {currentStreakCount} Day Streak!",
+    "streak-celebration-visit-leaderboard": "View Leaderboard"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
@@ -725,6 +730,31 @@
     "scores-button-group": "Scores button group",
     "title": "Life Scores",
     "write-journal": "Write Journal Entry"
+  },
+  "meetups": {
+    "create": {
+      "agenda-label": "Agenda",
+      "agenda-placeholder": "Agenda",
+      "duration-label": "Duration",
+      "duration": {
+        "sixty-minutes": "60 minutes",
+        "thirty-minutes": "30 minutes"
+      },
+      "start-time-label": "Start Time",
+      "title": "Schedule a Meetup",
+      "title-label": "Title",
+      "title-placeholder": "Name your Meetup",
+      "visibility-label": "Visibility",
+      "visibility": {
+        "private": "Private",
+        "public": "Public"
+      }
+    },
+    "details": {
+      "host-label": "Hosted by {0}",
+      "join-button": "Join Meetup",
+      "start-button": "Start Meetup"
+    }
   },
   "note-editor": {
     "delete": "Delete"

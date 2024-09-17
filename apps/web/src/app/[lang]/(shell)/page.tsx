@@ -1,10 +1,13 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import {
-  getDashboardCard,
-  getDashboardProgress
-} from '@/api/dashboard/get-server';
+import { getDashboardCard } from '@/api/dashboard/get-server';
+import { DashboardCards } from './components/dashboard/dashboard-cards';
+import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
+import { DashboardTabs } from './components/dashboard/dashboard-tabs';
+import { PageLayout } from '@/components/layouts/page-layout';
+import { Trans } from '@lingui/macro';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import compact from 'lodash-es/compact';
-import { DashboardLayout } from './components/dashboard/dashboard-layout';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 
@@ -39,7 +42,30 @@ export default async function Dashboard() {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DashboardLayout date={date} />
+      <PageLayout>
+        <DashboardTabs />
+        <Stack direction="column" spacing={0.5}>
+          <Stack
+            alignItems={{ xs: 'flex-start', md: 'flex-end' }}
+            direction={{ xs: 'column', md: 'row' }}
+            spacing={2}
+            justifyContent="space-between"
+          >
+            <Typography
+              gutterBottom
+              variant="h6"
+              component="h2"
+              data-testid="dashboard-streak-title"
+            >
+              <Trans id="dashboard.dashboard-streak-title">
+                Your daily growth streak
+              </Trans>
+            </Typography>
+            <DashboardStreak date={date} />
+          </Stack>
+          <DashboardCards date={date} />
+        </Stack>
+      </PageLayout>
     </HydrationBoundary>
   );
 }

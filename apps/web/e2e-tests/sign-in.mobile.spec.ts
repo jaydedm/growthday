@@ -15,9 +15,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(account.email);
     await page.getByPlaceholder('Password').fill(account.password);
     await page.getByTestId('sign-in-button').click();
-    await expect(
-      page.getByTestId('dashboard-morning-streak-title')
-    ).toBeVisible();
+    await expect(page.getByTestId('dashboard-streak-title')).toBeVisible();
   });
 
   test('can see error message when email is missing', async ({ page }) => {
@@ -25,9 +23,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill('');
     await page.getByPlaceholder('Password').fill(account.password);
     await page.getByTestId('sign-in-button').click();
-    await expect(
-      page.getByTestId('dashboard-morning-streak-title')
-    ).not.toBeVisible();
+    await expect(page.getByTestId('dashboard-streak-title')).not.toBeVisible();
   });
 
   test('can see error message when password is missing', async ({ page }) => {
@@ -35,9 +31,7 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(account.email);
     await page.getByPlaceholder('Password').fill('');
     await page.getByTestId('sign-in-button').click();
-    await expect(
-      page.getByTestId('dashboard-morning-streak-title')
-    ).not.toBeVisible();
+    await expect(page.getByTestId('dashboard-streak-title')).not.toBeVisible();
   });
 
   test('can see error message when password is incorrect', async ({ page }) => {
@@ -45,8 +39,6 @@ test.describe('sign in page', () => {
     await page.getByPlaceholder('Email Address').fill(account.email);
     await page.getByPlaceholder('Password').fill('incorrect');
     await page.getByTestId('sign-in-button').click();
-    await expect(
-      page.getByTestId('dashboard-morning-streak-title')
-    ).not.toBeVisible();
+    await expect(page.getByTestId('dashboard-streak-title')).not.toBeVisible();
   });
 });

@@ -1,6 +1,5 @@
 'use server';
 
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import {

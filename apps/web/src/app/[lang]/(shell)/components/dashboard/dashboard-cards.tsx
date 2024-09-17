@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  DashboardCardItemStreakType,
-  DashboardCardItemType
-} from '@/__generated__/API';
-import { DashboardCardItem } from '@/api/dashboard/types';
+import { DashboardCardItemType } from '@/__generated__/API';
 import sortBy from 'lodash-es/sortBy';
 import { ComponentType, useCallback, useMemo } from 'react';
 import { DashboardTimelineItem } from './dashboard-timeline-item';
@@ -16,7 +12,10 @@ import { LifescoreCard } from './cards/lifescore-card';
 import { DashboardCardProps } from './cards/types';
 import { useCreateDashboardProgress } from '@/api/dashboard/create-progress';
 import { useUpdateDashboardProgress } from '@/api/dashboard/update-progress';
-import { useGetDashboardProgress } from '@/api/dashboard/get';
+import {
+  useGetDashboardCard,
+  useGetDashboardProgress
+} from '@/api/dashboard/get';
 import { authStore } from '@/stores/auth-store';
 import { keyBy } from 'lodash-es';
 
@@ -32,11 +31,10 @@ const cardComponentMap: Record<
 
 export type DashboardCardsProps = {
   date: string;
-  cards: DashboardCardItem[];
-  streakType: DashboardCardItemStreakType;
 };
 
-export function DashboardCards({ date, cards }: DashboardCardsProps) {
+export function DashboardCards({ date }: DashboardCardsProps) {
+  const { data: dashboardCard } = useGetDashboardCard(date);
   const userId = authStore.useTracked.userId() ?? '';
 
   const { data: progress } = useGetDashboardProgress(userId, date);
@@ -50,8 +48,8 @@ export function DashboardCards({ date, cards }: DashboardCardsProps) {
   const isPending = createPending || updatePending;
 
   const sortedCards = useMemo(
-    () => sortBy(cards, 'order').filter((card) => card.type),
-    [cards]
+    () => sortBy(dashboardCard?.children, 'order').filter((card) => card.type),
+    [dashboardCard?.children]
   );
 
   const progressMap = useMemo(

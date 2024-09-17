@@ -1,11 +1,17 @@
-export function GrowthCoinIcon() {
+import { SvgIconProps } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
+
+export function GrowthCoinIcon(props: SvgIconProps) {
   return (
-    <svg
+    <SvgIcon
       width="20"
       height="20"
+      {...props}
+      sx={[
+        { fill: 'none' },
+        ...(Array.isArray(props.sx) ? props.sx : [props.sx])
+      ]}
       viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <g clipPath="url(#clip0_4065_2458)">
         <g filter="url(#filter0_i_4065_2458)">
@@ -101,6 +107,6 @@ export function GrowthCoinIcon() {
           />
         </clipPath>
       </defs>
-    </svg>
+    </SvgIcon>
   );
 }

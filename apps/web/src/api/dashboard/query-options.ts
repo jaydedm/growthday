@@ -13,3 +13,11 @@ export function getDashboardProgressQueryKey(date: string) {
 export type GetDashboardProgressQueryKey = ReturnType<
   typeof getDashboardProgressQueryKey
 >;
+
+export function getDashboardStreakQueryKey(lastActiveDate: string) {
+  return ['GetDashboardStreak', { lastActiveDate }] as const;
+}
+
+export type GetDashboardStreakQueryKey = ReturnType<
+  typeof getDashboardStreakQueryKey
+>;

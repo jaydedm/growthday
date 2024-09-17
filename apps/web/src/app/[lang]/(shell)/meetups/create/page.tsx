@@ -172,7 +172,7 @@ const CreateMeetupRoom = () => {
                 {
                   id: 60,
                   label: lingui.i18n.t({
-                    id: `meetups.create.duration.thirty-minutes`,
+                    id: `meetups.create.duration.sixty-minutes`,
                     message: '60 minutes'
                   })
                 }
