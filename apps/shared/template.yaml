@@ -29,6 +29,8 @@ Parameters:
 Resources:
   EventBus:
     Type: AWS::Events::EventBus
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       Name: custom-main
       Tags:
@@ -41,6 +43,8 @@ Resources:
 
   RudderstackIntegrationRole:
     Type: AWS::IAM::Role
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
@@ -64,6 +68,8 @@ Resources:
 
   EventBusArnParameter:
     Type: AWS::SSM::Parameter
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       Name: /shared/event-bus/custom-main
       Type: String
@@ -78,11 +84,15 @@ Resources:
   # The S3 bucket is a shared resource, separate from the `cirrus` stack, because it is a prerequisite.
   PersonalizeDatasetsBucket:
     Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       BucketName: !Sub 'personalize-datasets-${AWS::AccountId}-${AWS::Region}'
 
   PersonalizeDatasetsBucketPolicy:
     Type: AWS::S3::BucketPolicy
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       Bucket: !Ref PersonalizeDatasetsBucket
       PolicyDocument:
