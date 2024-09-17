@@ -22,7 +22,6 @@ export const dashboardSchema = {
     .model({
       order: a.integer().required(),
       type: a.enum(['ENTITY', 'CHECKLIST', 'JOURNAL', 'LIFESCORE']),
-      streakType: a.enum(['DAILY', 'EVENING']),
       image: a.ref('DashboardCardImage'),
       date: a.date().required(),
       parent: a.belongsTo('DashboardCard', 'date'),
