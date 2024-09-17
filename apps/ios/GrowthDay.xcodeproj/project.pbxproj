@@ -3092,7 +3092,7 @@
 			repositoryURL = "https://github.com/Datadog/dd-sdk-ios.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.8.1;
+				minimumVersion = 2.17.0;
 			};
 		};
 		52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */ = {
