@@ -5,6 +5,7 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistItem, CreateChecklistItemInput } from './types';
 import {
+  ListChecklistItemByOwnerAndDateQueryVariables,
   ListChecklistItemByOwnerAndFrequencyAndWeekdayQueryVariables,
   ItemFrequency,
   DayOfWeek
@@ -268,7 +269,7 @@ export function listChecklistItemsByOwnerAndDateQuery(nextToken?: string) {
 export function listChecklistItemsByOwnerAndDateQueryVariables() {
   const queryVariables = {
     owner: authStore.get.userId() || '',
-    date: calendarStore.get.selectedDate().format('YYYY-MM-DD')
+    date: calendarStore.get.selectedDate().format('YYYY-MM-DD'),
   };
   return queryVariables;
 }

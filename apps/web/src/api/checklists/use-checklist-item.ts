@@ -1,6 +1,7 @@
 'use client';
 
 import { useLingui } from '@lingui/react';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
@@ -14,7 +15,8 @@ import {
   listDailyRecurringChecklistItemsQueryKey,
   listWeeklyRecurringChecklistItemsQueryKey
 } from './checklist-item';
-import { ItemFrequency } from '@/__generated__/API';
+import { ItemFrequency, ModelSortDirection } from '@/__generated__/API';
+import { sortByDate } from '@/utils/sort-by-date';
 
 /**
  * A hook that returns a react query mutation function for creating a new checklist item.
@@ -32,7 +34,8 @@ export function useCreateChecklistItem() {
       return response as ChecklistItem;
     },
     onMutate: (input) => {
-      const newChecklistItem = { ...input, createdAt: '', updatedAt: '' };
+      const now = dayjs.tz().toISOString();
+      const newChecklistItem = { ...input, createdAt: now, updatedAt: now };
       // update list by date cache
       const previousListByDateData = queryClient.getQueriesData<ChecklistItem[]>({
         queryKey: listByDateQueryKey
@@ -40,9 +43,10 @@ export function useCreateChecklistItem() {
       previousListByDateData.forEach(([queryKey, previousData]) => {
         if (previousData) {
           queryClient.setQueryData(queryKey, () => {
-            return produce(previousData ?? {}, (draft) => {
+            const updatedCache = produce(previousData ?? {}, (draft) => {
               draft.push(newChecklistItem);
             });
+            return sortByDate(updatedCache, 'createdAt', ModelSortDirection.ASC);
           });
         }
       });
@@ -66,7 +70,7 @@ export function useCreateChecklistItem() {
           message: 'Error creating Checklist Item. Please try again later!'
         })
       );
-    }
+    },
   });
 }
 
@@ -114,7 +118,7 @@ export function useListAllChecklistItemsForSelectedDate() {
     queryFn: async () => {
       try {
         const results = await checklistItemAPI.listAllForSelectedDate();
-        return results as ChecklistItem[];
+        return sortByDate(results, 'createdAt', ModelSortDirection.ASC);
       } catch (e) {
         console.log('Error listing ChecklistItem: ', e);
         snackbarStore.set.create(
@@ -144,7 +148,7 @@ export function useListAllDailyRecurringChecklistItems() {
     queryFn: async () => {
       try {
         const results = await checklistItemAPI.listAllDailyRecurring();
-        return results as ChecklistItem[];
+        return sortByDate<ChecklistItem>(results, 'createdAt', ModelSortDirection.ASC);
       } catch (e) {
         console.log('Error listing ChecklistItem: ', e);
         snackbarStore.set.create(
