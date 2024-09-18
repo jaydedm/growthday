@@ -42,3 +42,4 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
+# trigger build
