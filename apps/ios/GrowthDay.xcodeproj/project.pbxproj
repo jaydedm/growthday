@@ -369,6 +369,7 @@
 		7C2A768D2C7319B600A9786C /* ReferralScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A768C2C7319B600A9786C /* ReferralScreen.swift */; };
 		7C2A768F2C7319ED00A9786C /* ReferralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A768E2C7319ED00A9786C /* ReferralView.swift */; };
 		7C2A76912C731B8100A9786C /* ReferralSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A76902C731B8100A9786C /* ReferralSummary.swift */; };
+		7C2B308E2C934C54006A2134 /* ViewFirstAppearModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */; };
 		7C2FA0372C804DD1009DE413 /* UserProfileBioSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2FA0352C804DD1009DE413 /* UserProfileBioSection.swift */; };
 		7C2FA0382C804DD1009DE413 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2FA0362C804DD1009DE413 /* UserProfileView.swift */; };
 		7C2FA03A2C804E0A009DE413 /* UserProfileInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2FA0392C804E0A009DE413 /* UserProfileInfoView.swift */; };
@@ -857,6 +858,7 @@
 		7C2A768C2C7319B600A9786C /* ReferralScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralScreen.swift; sourceTree = "<group>"; };
 		7C2A768E2C7319ED00A9786C /* ReferralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralView.swift; sourceTree = "<group>"; };
 		7C2A76902C731B8100A9786C /* ReferralSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralSummary.swift; sourceTree = "<group>"; };
+		7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewFirstAppearModifier.swift; sourceTree = "<group>"; };
 		7C2FA0352C804DD1009DE413 /* UserProfileBioSection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfileBioSection.swift; sourceTree = "<group>"; };
 		7C2FA0362C804DD1009DE413 /* UserProfileView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
 		7C2FA0392C804E0A009DE413 /* UserProfileInfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserProfileInfoView.swift; sourceTree = "<group>"; };
@@ -1684,6 +1686,7 @@
 				7C96E3892C6A38D4002241F1 /* DeviceShakeViewModifier.swift */,
 				5287CB2D2C74FD6500DC74B2 /* Validators.swift */,
 				4CB269772C7CBEAB00638041 /* CalendarExtensions.swift */,
+				7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -2426,6 +2429,7 @@
 				7C96E39D2C6B5E77002241F1 /* FeedbackSubmitButton.swift in Sources */,
 				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
+				7C2B308E2C934C54006A2134 /* ViewFirstAppearModifier.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,

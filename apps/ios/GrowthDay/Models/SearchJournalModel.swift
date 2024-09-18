@@ -26,7 +26,6 @@ class ListJournalModel {
     init(parentId: String? = nil, pageSize: Int  = 10){
         self.parentId = parentId
         self.pageSize = pageSize
-        self.search()
     }
 
     private func resetState() {

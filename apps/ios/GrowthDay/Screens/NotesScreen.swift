@@ -81,6 +81,9 @@ struct SearchNotesView: View {
                 UserDefaults.standard.removeObject(forKey: "refetch-note")
             }
         }
+        .onFirstAppear {
+            viewModel.searchNotes()
+        }
     }
 }
 

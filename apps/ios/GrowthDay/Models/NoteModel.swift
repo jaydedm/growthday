@@ -26,7 +26,6 @@ class NoteModel {
     init(entityId: String, entityType: EntityType) {
         self.entityId = entityId
         self.entityType = entityType
-        fetchNote(entityId: entityId)
 
         // Observe debounced text changes to trigger saveNote
         noteContent.$debouncedText

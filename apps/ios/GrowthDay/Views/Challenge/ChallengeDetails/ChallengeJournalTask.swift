@@ -43,6 +43,9 @@ struct ChallengeJournalTask: View {
                 .buttonStyle(.primary)
             }
         }
+        .onFirstAppear{
+            viewModel.search()
+        }
         .environment(viewModel)
     }
 }

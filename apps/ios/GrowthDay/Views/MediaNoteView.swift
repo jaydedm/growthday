@@ -67,6 +67,9 @@ struct MediaNoteView: View {
                 noteViewModel.fetchLatestNote()
             }
         }
+        .onFirstAppear{
+            noteViewModel.fetchLatestNote()
+        }
         .onChange(of: noteViewModel.entityId) { newEntityId in
             noteViewModel.updateEntityId(newEntityId)
         }

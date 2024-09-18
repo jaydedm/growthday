@@ -65,17 +65,17 @@ struct YouStack: View {
                     MenuItem(iconName: "feedback", title: "Feedback") {
                         FeedbackScreen()
                     }
-                    
+
                     NavigationLink(destination: { PrivacyScreen() }) {
                         HStack {
                             Image(systemName: "lock")
                                 .font(.system(size: 24))
                                 .fontWeight(.light)
-                            
+
                             Text("Privacy")
                                 .font(.system(size: 14))
                                 .fontWeight(.medium)
-                            
+
                             Spacer()
                         }
                         .padding(.horizontal, 20)

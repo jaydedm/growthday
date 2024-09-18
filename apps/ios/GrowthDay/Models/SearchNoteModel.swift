@@ -16,7 +16,6 @@ class SearchNoteModel: ObservableObject {
     private var isFetching: Bool = false
     
     init() {
-        searchNotes()
     }
     
     func searchNotes() {

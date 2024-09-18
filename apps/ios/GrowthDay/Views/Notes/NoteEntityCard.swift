@@ -88,7 +88,7 @@ struct NoteEntityCard: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .onAppear {
+        .onFirstAppear {
             fetchEntity()
         }
     }
