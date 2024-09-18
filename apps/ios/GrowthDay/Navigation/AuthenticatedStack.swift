@@ -14,6 +14,8 @@ struct AuthenticatedStack: View {
     @State var subscriptionPlan = SubscriptionPlan()
     @State var publicProfileId: String = ""
     @Environment(AlertPopupModel.self) private var alertPopup
+    @State var navigationPath = NavigationPath()
+
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -22,16 +24,16 @@ struct AuthenticatedStack: View {
                     .zIndex(100)
             }
 
-            TabView(selection: $selectedTab) {
+            TabView(selection: tabSelection()) {
                 Group {
-                    HomeStack()
+                    HomeStack(navigationPath: $navigationPath)
                         .tabItem {
                             Label("Home", systemImage: "house.fill")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
-                                
+
                         }
                         .tag(0)
-                    LearnStack()
+                    LearnStack(navigationPath: $navigationPath)
                         .tabItem {
                             Label("Learn", systemImage: "play.circle")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.learn)
@@ -46,7 +48,7 @@ struct AuthenticatedStack: View {
                             Label("Community", systemImage: "person.3")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
                         }.tag(3)
-                    YouStack()
+                    YouStack(navigationPath: $navigationPath)
                         .padding(.bottom, player.mode == .minimized ? 72 : 0)
                         .tabItem {
                             Label("You", systemImage: "person.circle")
@@ -108,6 +110,20 @@ struct AuthenticatedStack: View {
             }
         }
     }
+
+    private func tabSelection() -> Binding<Int> {
+        Binding {
+            self.selectedTab
+        } set: { tappedTab in
+            // User tapped on the currently active tab icon, clear the navigation paths if needed
+            if tappedTab == self.selectedTab {
+                navigationPath.removeLast(navigationPath.count)
+            }
+            // Set the current tab to the user selected tab
+            self.selectedTab = tappedTab
+        }
+    }
+
 }
 
 #Preview {

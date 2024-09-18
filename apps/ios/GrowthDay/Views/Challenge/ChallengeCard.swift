@@ -8,7 +8,8 @@ struct ChallengeCard: View {
     var body: some View {
         VStack {
             if let url = item.imagePortraitUrl {
-                NavigationLink(destination: ChallengeScreen(challengeId: item.slugId)) {
+                
+                NavigationLink(value: LearnStackNavigationPath.challengeDetail(challengeId: item.slugId)) {
                     ZStack(alignment: .bottom) {
                         KFImage(url)
                             .resizable()

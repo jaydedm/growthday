@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct LearnShelf: View {
-    @Environment(LearnNavigation.self) private var navigation
     var items: [any Searchable]
     var title: String
     var showAll: Bool = true
@@ -14,12 +13,8 @@ struct LearnShelf: View {
                 Spacer()
                 
                 if showAll, let entityType = items.first?.entityType {
-                    NavigationLink("View All") {
-                        if entityType == .challenge{
-                            ChallengeViewAllScreen()
-                        }else{
-                            ViewAllScreen(entityType: entityType)
-                        }
+                    NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType)) {
+                        Text("View All")
                     }.buttonStyle(.inline)
                 }
             }.padding([.leading, .trailing])

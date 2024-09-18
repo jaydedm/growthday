@@ -4,48 +4,48 @@ import Amplify
 
 struct LearnStack: View {
     @Environment(MediaPlayerModel.self) private var player
-    @State var learnNavigation = LearnNavigation()
+    @Binding var navigationPath: NavigationPath
 
     var body: some View {
-        NavigationStack(path: $learnNavigation.screens) {
+        NavigationStack(path: $navigationPath) {
             LearnScreen()
-        }.environment(learnNavigation)
-            .modelContainer(for: [UnsavedJournal.self])
+                .navigationDestination(for: LearnStackNavigationPath.self) { destination in
+                    switch destination {
+                    case .viewAll(let entityType):
+                        if entityType == .challenge {
+                            ChallengeViewAllScreen()
+                        } else {
+                            ViewAllScreen(entityType: entityType)
+                        }
+                    case .challengeDetail(let challengeId):
+                        ChallengeScreen(challengeId: challengeId)
+
+                    }
+                }
+        }
+        .modelContainer(for: [UnsavedJournal.self])
     }
 }
 
-@Observable class LearnNavigation {
-    var screens: [LearnScreens] = []
-
-    func goBack() -> () {
-        if !screens.isEmpty {
-            screens.removeLast()
-        }
-    }
-
-    func navigate(to screen: LearnScreens) {
-        Analytics.screen(screen.rawValue)
-        switch screen {
-        default:
-            screens.append(screen)
-        }
-    }
-}
-
-enum LearnScreens: Hashable {
-    case courses
+enum LearnStackNavigationPath: Hashable {
     case viewAll(entityType: EntityType)
+    case challengeDetail(challengeId: String)
 
     var rawValue: String {
         switch self {
-        case .courses:
-            return "courses"
         case .viewAll:
             return "viewAll"
+        case .challengeDetail:
+            return "challengeDetail"
         }
     }
 }
 
-#Preview {
-    LearnStack().environment(MediaPlayerModel())
+struct LearnStack_Previews: PreviewProvider {
+    static var navigationPath = NavigationPath()
+
+    static var previews: some View {
+        LearnStack(navigationPath: .constant(navigationPath))
+            .environment(MediaPlayerModel())
+    }
 }

@@ -24,7 +24,8 @@ struct DashboardScreen: View {
             
             Spacer(minLength: 24)
             
-            NavigationLink(destination: LifeScoresScreen()) {
+            
+            NavigationLink(value: HomeStackNavigationPath.lifeScores) {
                 DashboardCard {
                     HStack() {
                         VStack() {
