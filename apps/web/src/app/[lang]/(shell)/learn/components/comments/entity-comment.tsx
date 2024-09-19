@@ -111,7 +111,7 @@ export function EntityComment({ comment }: EntityCommentProps) {
         <Box>
           <EntityCommentAuthorAvatar comment={comment} />
         </Box>
-        <Box sx={{ width: '100%' }}>
+        <Box sx={{ backgroundColor: 'grey.100', width: '100%', padding: '0.5rem', borderRadius: '0.5rem' }}>
           {!editMode && (
             <>
               <Box

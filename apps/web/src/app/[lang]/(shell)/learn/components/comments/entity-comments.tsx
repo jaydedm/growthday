@@ -61,29 +61,29 @@ export function EntityComments({
   const [{ data: image }] = useS3Images(profile?.profileImage?.s3Key);
   const src = image?.url.href;
 
-const EditorComponent = (
-  <Box sx={{ display: 'flex', width: "100%" }}>
-    <Avatar
-      alt={
-        profile?.displayName ??
-        i18n.t({
-          id: 'app-header.profile-picture',
-          message: 'Profile picture'
-        })
-      }
-      src={src}
-      sx={{
-        width: 36,
-        height: 36,
-        mr: '0.5rem',
-      }}
-    />
-    <EntityCommentsEditor
-      commentParentType={parentType}
-      parentId={parentId}
-      mode="CREATE"
-    />
-  </Box>
+  const EditorComponent = (
+    <Box sx={{ display: 'flex', width: "100%" }}>
+      <Avatar
+        alt={
+          profile?.displayName ??
+          i18n.t({
+            id: 'app-header.profile-picture',
+            message: 'Profile picture'
+          })
+        }
+        src={src}
+        sx={{
+          width: 36,
+          height: 36,
+          mr: '0.5rem',
+        }}
+      />
+      <EntityCommentsEditor
+        commentParentType={parentType}
+        parentId={parentId}
+        mode="CREATE"
+      />
+    </Box>
   );
 
   return (
@@ -95,9 +95,9 @@ const EditorComponent = (
       >
         {isLoading && <EntityCommentSkeleton />}
 
-        {displayFirstComment && ! showMoreComments && !!comments?.length && (
-              <EntityComment key={comments[0].id} comment={comments[0]} />
-         )}
+        {displayFirstComment && !showMoreComments && !!comments?.length && (
+          <EntityComment key={comments[0].id} comment={comments[0]} />
+        )}
 
 
         {!!comments?.length && showMoreComments && (
@@ -105,9 +105,9 @@ const EditorComponent = (
             {compact(comments).map((comment) => (
               <EntityComment key={comment.id} comment={comment} />
             ))}
-          <>
+            <>
 
-          </>
+            </>
             <InfiniteLoader
               my={8}
               hasMore={hasNextPage}
@@ -121,11 +121,13 @@ const EditorComponent = (
       </Stack>
 
       {displayFirstComment && !showMoreComments && !hideEditor && (EditorComponent)}
-      {displayFirstComment && !showMoreComments && (
-        <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center' }}>
-          <Button  sx={{borderColor: 'transparent', color: 'text.primary'}} onClick={openBackDrop} variant="text">Show More Comments</Button>
-        </Box>
-      )}
-    </Box>
+      {
+        displayFirstComment && !showMoreComments && (
+          <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center' }}>
+            <Button sx={{ borderColor: 'transparent', color: 'text.primary' }} onClick={openBackDrop} variant="text">Show More Comments</Button>
+          </Box>
+        )
+      }
+    </Box >
   );
 }

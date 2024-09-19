@@ -9,7 +9,6 @@ import { Loading } from '@/components/loading';
 import { Box, Card, CardHeader, Typography } from '@mui/material';
 import { DashboardCardProps } from './types';
 import { Trans } from '@lingui/macro';
-import { useLifescoreState } from '../../../life-scores/assessments/hooks/use-lifescore-state';
 import { Carousel } from '@/components/carousel';
 import {
   MutableRefObject,
@@ -20,9 +19,11 @@ import {
 } from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { AssessmentTopScoreSectionContainer } from '../../../life-scores/assessments/components/daily-assessment-top-section-container';
 import classes from './lifescore-card.module.scss';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { DashboardCardWrapper } from './card-wrapper';
+import { useLifescoreState } from '../../../life-scores/assessments/hooks/use-lifescore-state';
+import { AssessmentTopScoreSectionContainer } from '../../../life-scores/assessments/components/daily-assessment-top-section-container';
 import { LifescoreHistoryCard } from '../../../life-scores/components/lifescore-history-card';
 
 type LifescoreCreateCardProps = {
@@ -169,7 +170,17 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
   );
 
   return (
-    <Card>
+    <DashboardCardWrapper
+      parentId={parentId}
+      commentsTitle={<CardHeader
+        title={
+          <Typography variant="h6" fontWeight={600}>
+            <Trans id="dashboard.lifescoreTitle">
+              Score your day & capture gratitude
+            </Trans>
+          </Typography>
+        } />
+      }>
       <CardHeader
         title={
           <Typography variant="h6" fontWeight={600}>
@@ -197,6 +208,6 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
           card={card}
         />
       )}
-    </Card>
+    </DashboardCardWrapper>
   );
 }

@@ -120,56 +120,62 @@ export function EntityCommentsEditor({
 
       <Divider sx={{ opacity: 0.5, marginBottom: 1 }} />
 
-      {mode === 'CREATE' && (
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            paddingBottom: '8px'
-          }}
-        >
-          <OrangeButton
-            loading={commentIsCreating}
-            onClick={submitComment}
-            disabled={!userProfileId || isEmpty}
-          >
-            <Trans id="entity-comment.comment">Comment</Trans>
-          </OrangeButton>
-        </Box>
-      )}
-
-      {mode === 'REPLY' && (
-        <Box sx={{ display: 'flex', padding: '8px 16px' }}>
-          <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="entity-comment.cancel">Cancel</Trans>
-          </Typography>
-          <OrangeButton
-            loading={onSubmitLoading}
-            disabled={!userProfileId || isEmpty}
-            onClick={() => {
-              onSubmitHandler?.(value);
+      {
+        mode === 'CREATE' && (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              paddingBottom: '8px'
             }}
           >
-            <Trans id="entity-comment.reply">Reply</Trans>
-          </OrangeButton>
-        </Box>
-      )}
+            <OrangeButton
+              loading={commentIsCreating}
+              onClick={submitComment}
+              disabled={!userProfileId || isEmpty}
+            >
+              <Trans id="entity-comment.comment">Comment</Trans>
+            </OrangeButton>
+          </Box>
+        )
+      }
 
-      {mode === 'EDIT' && (
-        <Box sx={{ display: 'flex', padding: '8px 16px' }}>
-          <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="entity-comment.cancel">Cancel</Trans>
-          </Typography>
-          <OrangeButton
-            disabled={!userProfileId || isEmpty}
-            loading={onSubmitLoading}
-            onClick={() => onSubmitHandler?.(value)}
-          >
-            <Trans id="entity-comment.edit">Edit</Trans>
-          </OrangeButton>
-        </Box>
-      )}
-    </Box>
+      {
+        mode === 'REPLY' && (
+          <Box sx={{ display: 'flex', padding: '8px 16px' }}>
+            <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
+              <Trans id="entity-comment.cancel">Cancel</Trans>
+            </Typography>
+            <OrangeButton
+              loading={onSubmitLoading}
+              disabled={!userProfileId || isEmpty}
+              onClick={() => {
+                onSubmitHandler?.(value);
+              }}
+            >
+              <Trans id="entity-comment.reply">Reply</Trans>
+            </OrangeButton>
+          </Box>
+        )
+      }
+
+      {
+        mode === 'EDIT' && (
+          <Box sx={{ display: 'flex', padding: '8px 16px' }}>
+            <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
+              <Trans id="entity-comment.cancel">Cancel</Trans>
+            </Typography>
+            <OrangeButton
+              disabled={!userProfileId || isEmpty}
+              loading={onSubmitLoading}
+              onClick={() => onSubmitHandler?.(value)}
+            >
+              <Trans id="entity-comment.edit">Edit</Trans>
+            </OrangeButton>
+          </Box>
+        )
+      }
+    </Box >
   );
 }
 

@@ -59,7 +59,7 @@ export const BackdropContainer = ({ children, onClose, show = false }: BackdropC
       <StyledBackdrop show={show} />
       <ClickAwayListener onClickAway={handleClick}  >
         <StyledBackdropItem show={show}>
-          <Box sx={{ height: (show ? '94vh' : 'unset'), overflow: 'auto' }}>
+          <Box sx={show ? { height: '94vh', overflow: 'auto' } : {}}>
             {children}
           </Box>
         </StyledBackdropItem>

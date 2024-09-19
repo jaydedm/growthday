@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -18,22 +18,31 @@ import { ChecklistNewItem } from './checklist-new-item';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
+import { ShareButton } from '@/components/social-share/share-button';
 import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 type ChecklistListProps = {
   onComplete?(): void;
+  showShareButton?: boolean;
+  onShare?: () => void;
+  todayDate?: string;
 };
 
-export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) {
+export function ChecklistList({
+  onComplete = (() => { }),
+  onShare = (() => { }),
+  showShareButton = false,
+  todayDate = '' }: ChecklistListProps) {
+
   const minNumberOfNewItems = 3;
   const selectedDate = calendarStore.use.selectedDate();
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(minNumberOfNewItems);
   const {
     data: checklistData,
     isLoading: checklistLoading
-  } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  } = useGetChecklist(todayDate || selectedDate.format('YYYY-MM-DD'));
 
   const {
     data: checklistItemsData,
@@ -101,6 +110,11 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
     }, 200);
   }
 
+  const handleShare = (event: MouseEvent<HTMLElement>) => {
+    event.preventDefault();
+    onShare?.();
+  }
+
   useEffect(() => {
     if (!isLoading) {
       let newItemsNeeded = minNumberOfNewItems
@@ -120,10 +134,8 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
     if (isActive) {
       onComplete();
     }
-  }, [
-    checklistData,
-    onComplete
-  ]);
+  }, [checklist?.items, checklistData, onComplete]);
+
   return (
     <>
       {
@@ -137,15 +149,21 @@ export function ChecklistList({ onComplete = (() => { }) }: ChecklistListProps) 
           {dailyChecklistItems}
           {checklistItems}
           {newItems}
-          <Button
-            id="checklist-add-new-button"
-            variant="text"
-            startIcon={<AddIcon />}
-            onClick={handleAddNew}
-            sx={{ mt: 1 }}
-          >
-            <Trans id="checklist.add">Add a task</Trans>
-          </Button>
+          <Box sx={{
+            display: 'flex', justifyContent: 'space-between'
+          }}>
+            <Button
+              id="checklist-add-new-button"
+              variant="text"
+              startIcon={<AddIcon />}
+              onClick={handleAddNew}
+              sx={{ mt: 1 }}
+            >
+              <Trans id="checklist.add">Add a task</Trans>
+            </Button>
+
+            {showShareButton && <ShareButton isTextButton onClick={handleShare} />}
+          </Box>
         </Box>
       )}
       <ChecklistCelebrationModal />

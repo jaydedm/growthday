@@ -64,8 +64,9 @@ test.describe('Daily Fire', () => {
 
     //Check for presence of Daily Fire and it's elements
     await expect(
-      page.locator('.MuiTypography-root > .MuiPaper-root > div').first()
+      page.locator('.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiPaper-root > div').first()
     ).toBeVisible();
+
     await expect(page.getByLabel('Audio Player')).toBeVisible();
     await expect(page.getByLabel('Audio Player')).toContainText('Daily Fire');
     await expect(

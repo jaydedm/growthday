@@ -17,6 +17,7 @@ import {
   usePopupState
 } from 'material-ui-popup-state/hooks';
 import { useEffect } from 'react';
+import { ShareButton } from './share-button';
 
 export type SocialShareButtonProps = SocialShareBarProps & {
   sx?: SxProps<Theme>;
@@ -43,23 +44,11 @@ export function SocialShareButton({
 
   return (
     <>
-      {isTextButton ? (
-        <Button
-          {...bindTrigger(dialogState)}
-          variant="text"
-          color="inherit"
-          sx={{ color: 'text.secondary' }}
-          startIcon={
-            <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
-          }
-        >
-          <Trans id="common.share">Share</Trans>
-        </Button>
-      ) : (
-        <IconButton size="small" sx={sx} {...bindTrigger(dialogState)}>
-          <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
-        </IconButton>
-      )}
+      <ShareButton
+        isTextButton={isTextButton}
+        sx={sx}
+        {...bindTrigger(dialogState)}
+      />
 
       <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>
         <DialogContent>
