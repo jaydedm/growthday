@@ -41,9 +41,7 @@ export const handler: DynamoDBStreamHandler = async (
 
   // Iterate over each record in the event
   for (const record of event.Records) {
-    logger.info(
-      `Processing record: ${record.eventID} type: ${record.eventName}`
-    );
+    logger.info(`Processing ${record.eventName} record: ${record.eventID}`);
 
     let entity: Entity | null = null;
     switch (record.eventName) {
@@ -66,9 +64,11 @@ export const handler: DynamoDBStreamHandler = async (
     }
 
     // Only a subset of entities is used for training
-    entity &&
-      entity.entityType in EntityType &&
-      (await putItemToDataset(entity, DATASET_ARN));
+    if (entity && entity.entityType in EntityType) {
+      await putItemToDataset(entity, DATASET_ARN);
+    } else {
+      logger.info(`${entity?.entityType} is not of supported entity types`);
+    }
   }
 
   logger.info(`Processed ${event.Records.length} records.`);
@@ -78,7 +78,7 @@ export const handler: DynamoDBStreamHandler = async (
 
 function logEvent(eventName: string, entity: Entity | null) {
   logger.info(
-    `${eventName} entity ${entity?.entityType} slugId ${entity?.slugId}`
+    `${eventName} entity ${entity?.entityType} slugId: ${entity?.slugId}`
   );
 }
 

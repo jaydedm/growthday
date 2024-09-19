@@ -20,6 +20,7 @@ export enum Channel {
 export enum EntityType {
   COURSE = 'COURSE',
   COURSE_LESSON = 'COURSE_LESSON',
+  GROWTH_REC = 'GROWTH_REC',
   EVENT = 'EVENT',
   REPLAY = 'REPLAY'
 }
