@@ -122,6 +122,22 @@
     },
     "loading": "Loading Checklist..."
   },
+  "checklistDeleteDialog": {
+    "description": "Select how you would like to delete this",
+    "options": {
+      "currentAndFuture": "This and all future days",
+      "single": "This instance"
+    },
+    "title": "Delete Recurring Task"
+  },
+  "checklistEditDialog": {
+    "description": "Select how you would like to save this",
+    "options": {
+      "currentAndFuture": "This and all future days",
+      "single": "This instance"
+    },
+    "title": "Save Recurring Task"
+  },
   "checklists": {
     "meta": {
       "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
@@ -133,10 +149,12 @@
     "backLink": "Back",
     "breadcrumbs": "Breadcrumbs",
     "brendonAI": "Brendon AI",
+    "cancel": "Cancel",
     "continue": "Continue",
     "emptyState": "Empty State",
     "next": "Next",
     "previous": "Previous",
+    "save": "Save",
     "search": "Search",
     "share": "Share",
     "shareOn": "Share On:"
@@ -558,6 +576,14 @@
       "language-switcher": "Language Switcher",
       "select-language": "Select Language"
     }
+  },
+  "leaderboard": {
+    "tabs": {
+      "ambassador": "Ambassador",
+      "coins": "Coins",
+      "streaks": "Streaks"
+    },
+    "title": "Monthly Leaderboard"
   },
   "learn": {
     "challenges": "Challenges",

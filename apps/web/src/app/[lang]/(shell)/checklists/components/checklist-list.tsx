@@ -126,6 +126,7 @@ export function ChecklistList({
   }, [
     selectedDate,
     isLoading,
+    checklistData,
     checklistItemsData
   ]);
 

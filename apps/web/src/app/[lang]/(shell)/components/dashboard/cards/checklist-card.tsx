@@ -26,7 +26,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   // since the calendar store always get
   const currentDate = dayjs().format('YYYY-MM-DD');
 
-  const onShareCliked = useCallback(
+  const onShareClicked = useCallback(
     (checklist: [] = []) => {
       createComment({
         content: checklist.join(','),
@@ -75,7 +75,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
       <CardContent>
         <ChecklistList
           onComplete={onComplete}
-          onShare={onShareCliked}
+          onShare={onShareClicked}
           todayDate={currentDate}
         />
       </CardContent>

@@ -122,6 +122,22 @@
     },
     "loading": "Cargando lista de verificación..."
   },
+  "checklistDeleteDialog": {
+    "description": "Selecciona cómo quieres eliminar esto",
+    "options": {
+      "currentAndFuture": "Este y todos los días futuros",
+      "single": "Esta instancia"
+    },
+    "title": "Eliminar tarea recurrente"
+  },
+  "checklistEditDialog": {
+    "description": "Selecciona cómo quieres guardar esto",
+    "options": {
+      "currentAndFuture": "Este y todos los días futuros",
+      "single": "Esta instancia"
+    },
+    "title": "Guardar tarea recurrente"
+  },
   "checklists": {
     "meta": {
       "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
@@ -133,10 +149,12 @@
     "backLink": "Atrás",
     "breadcrumbs": "Pan rallado",
     "brendonAI": "Brendon AI",
+    "cancel": "Cancelar",
     "continue": "Continuar",
     "emptyState": "Estado vacío",
     "next": "Próxima",
     "previous": "Anterior",
+    "save": "Guardar",
     "search": "Búsqueda",
     "share": "Compartir",
     "shareOn": "Compartir en:"
@@ -558,6 +576,14 @@
       "language-switcher": "Conmutador de idiomas",
       "select-language": "Seleccione idioma"
     }
+  },
+  "leaderboard": {
+    "tabs": {
+      "ambassador": "Embajador",
+      "coins": "Monedas",
+      "streaks": "Rayas"
+    },
+    "title": "Tabla de clasificación mensual"
   },
   "learn": {
     "challenges": "Desafíos",

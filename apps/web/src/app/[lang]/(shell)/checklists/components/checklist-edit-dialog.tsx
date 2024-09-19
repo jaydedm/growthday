@@ -6,7 +6,6 @@ import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -14,10 +13,10 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
-import { EditChecklistDialogOption } from '../types';
+import { ChecklistDialogOption } from '../types';
 
 export type ChecklistEditDialogProps = {
-  onSave: (option: EditChecklistDialogOption) => void;
+  onSave: (option: ChecklistDialogOption) => void;
 }
 
 export function ChecklistEditDialog({ onSave }: ChecklistEditDialogProps) {
@@ -26,7 +25,7 @@ export function ChecklistEditDialog({ onSave }: ChecklistEditDialogProps) {
   const { i18n } = useLingui();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    checklistEditDialogStore.set.option(event.target.value as EditChecklistDialogOption);
+    checklistEditDialogStore.set.option(event.target.value as ChecklistDialogOption);
   };
 
   const handleClose = () => {
@@ -60,13 +59,13 @@ export function ChecklistEditDialog({ onSave }: ChecklistEditDialogProps) {
           </FormLabel>
           <RadioGroup
             aria-labelledby="checklist-edit-dialog-description"
-            defaultValue={EditChecklistDialogOption.SINGLE_INSTANCE}
+            defaultValue={ChecklistDialogOption.SINGLE_INSTANCE}
             name="checklist-edit-dialog-options"
             value={option}
             onChange={handleChange}
           >
             <FormControlLabel
-              value={EditChecklistDialogOption.SINGLE_INSTANCE}
+              value={ChecklistDialogOption.SINGLE_INSTANCE}
               control={<Radio />}
               label={
                 i18n.t({
@@ -76,7 +75,7 @@ export function ChecklistEditDialog({ onSave }: ChecklistEditDialogProps) {
               }
             />
             <FormControlLabel
-              value={EditChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES}
+              value={ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES}
               control={<Radio />}
               label={
                 i18n.t({

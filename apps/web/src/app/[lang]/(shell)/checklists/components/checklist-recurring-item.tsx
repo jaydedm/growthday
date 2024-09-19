@@ -41,12 +41,14 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
 import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
+import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
 import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
 } from '../constants';
 import { ChecklistEditDialog } from './checklist-edit-dialog';
-import { EditChecklistDialogOption } from '../types';
+import { ChecklistDeleteDialog } from './checklist-delete-dialog';
+import { ChecklistDialogOption } from '../types';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -295,15 +297,15 @@ export function ChecklistRecurringItem({
   };
 
   /**
-   * Handle the dialog save event.
+   * Handle the edit dialog save event.
    */
-  const handleDialogSave = async (option: EditChecklistDialogOption) => {
+  const handleEditDialogSave = async (option: ChecklistDialogOption) => {
     switch (option) {
-      case EditChecklistDialogOption.SINGLE_INSTANCE:
+      case ChecklistDialogOption.SINGLE_INSTANCE:
         await softDeleteRecurrence();
         await createAndFocusOnNewChecklistItem();
         break;
-      case EditChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
+      case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
         await softDeleteRecurrence();
         // set endDate on current checklist item
         await updateChecklistItem({ ...item, endDate: dayjs.tz().format('YYYY-MM-DD') });
@@ -314,6 +316,35 @@ export function ChecklistRecurringItem({
 
     if (inputRef.current) {
       inputRef.current.blur();
+    }
+  }
+
+  const handleDeleteDialogSave = async (option: ChecklistDialogOption) => {
+    switch (option) {
+      case ChecklistDialogOption.SINGLE_INSTANCE:
+        await softDeleteRecurrence();
+        break;
+      case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
+        await softDeleteRecurrence();
+        // set endDate on current checklist item
+        await updateChecklistItem({ ...item, endDate: dayjs.tz().format('YYYY-MM-DD') });
+        break;
+    }
+  }
+
+  const handleDelete = async () => {
+    analytics.track('Click', {
+      element_id: 'checklist-item-delete-button',
+      type: 'BUTTON'
+    });
+    setDeleteAnchorEl(null);
+    if (isCurrentDay) {
+      // if on the current day, show delete options dialog
+      checklistDeleteDialogStore.set.isOpen(true);
+    } else {
+      // if not on the current day, soft delete and create new instance
+      // await handleTitleChange();
+      await softDeleteRecurrence();
     }
   }
 
@@ -430,14 +461,7 @@ export function ChecklistRecurringItem({
       >
         <MenuItem
           id="checklist-item-delete-button"
-          onClick={async () => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-delete-button',
-              type: 'BUTTON'
-            });
-            setDeleteAnchorEl(null);
-            await softDeleteRecurrence();
-          }}
+          onClick={handleDelete}
           sx={{
             color: (theme) => theme.palette.error.main
           }}
@@ -446,7 +470,8 @@ export function ChecklistRecurringItem({
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>
-      <ChecklistEditDialog onSave={handleDialogSave} />
+      <ChecklistEditDialog onSave={handleEditDialogSave} />
+      <ChecklistDeleteDialog onSave={handleDeleteDialogSave} />
     </>
   );
 }
