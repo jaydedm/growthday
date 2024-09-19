@@ -3087,8 +3087,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/aws-amplify/amplify-swift";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.27.1;
+				kind = exactVersion;
+				version = 2.40.0;
 			};
 		};
 		52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */ = {
