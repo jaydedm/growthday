@@ -101,6 +101,7 @@ fun CheckListScreen() {
     val sheetState = rememberModalBottomSheetState()
     val focusManager = LocalFocusManager.current
     val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
+
     LaunchedEffect(selectedDate) {
         checkListViewModel.setDate(selectedDate)
     }
@@ -279,7 +280,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                         SaveTaskButton(enabled = editedTaskName.isNotEmpty()) {
                             if (item.checklistItem.frequency == ItemFrequency.NONE || selectedDate < currentDate) {
                                 scope.launch {
-                                    checklistViewModel.setTaskTitle(
+                                    checklistViewModel.changeTaskTitle(
                                         editedTaskName,
                                         item.checklistItem.id
                                     )
@@ -291,7 +292,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                                 confirmationDialog.value =
                                     ChecklistDialogVariant.EditTaskConfirmation(
                                         handleSingleInstanceSave = {
-                                            checklistViewModel.setTaskTitle(
+                                            checklistViewModel.changeTaskTitle(
                                                 editedTaskName,
                                                 item.checklistItem.id
                                             )
@@ -299,7 +300,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                                             SnackbarManager.show("Task saved")
                                         },
                                         handleAllInstancesSave = {
-                                            checklistViewModel.setTaskTitle(
+                                            checklistViewModel.changeTaskTitle(
                                                 editedTaskName,
                                                 item.checklistItem.id,
                                                 includeAllFutureInstances = true

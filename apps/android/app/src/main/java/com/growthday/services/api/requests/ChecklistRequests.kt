@@ -1,12 +1,11 @@
 package com.growthday.services.api.requests
 
-
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
+import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.PaginatedResult
+import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.api.graphql.model.ModelMutation
-import com.amplifyframework.api.graphql.model.ModelQuery
-import com.amplifyframework.core.model.temporal.Temporal.Date
 import com.amplifyframework.datastore.generated.model.Checklist
 import com.amplifyframework.datastore.generated.model.ChecklistItem
 import com.amplifyframework.datastore.generated.model.DayOfWeek
@@ -15,22 +14,45 @@ import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.models.AuthSessionModel
 import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.format
 
 object CheckListRequests {
+    suspend fun getChecklistBy(date: LocalDate): Checklist? {
+        val dateString = date.format(LocalDate.Formats.ISO)
+        val document = """
+            query GetChecklist(
+                ${'$'}owner: String!,
+                ${'$'}date: String!
+            ) {
+                checklist: getChecklist(owner: ${'$'}owner, date: ${'$'}date) {
+                    started
+                    completed
+                    owner
+                    date
+                    items {
+                      completed
+                      deleted
+                      itemId
+                      order
+                    }
+                }
+            }
+        """.trimIndent()
 
-    suspend fun getChecklistBy(date: Date): Checklist? {
-        val owner = AuthSessionModel.getUser().userId
-        val req = (ModelQuery.list(Checklist::class.java) as AppSyncGraphQLRequest).newBuilder()
-            .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable(
-                "date", "ModelStringKeyConditionInput", mapOf(
-                    "beginsWith" to date.format()
-                )
-            )
-            .variable("owner", "String!", owner)
-            .build<PaginatedResult<Checklist>>()
+        val variables = mapOf(
+            "owner" to AuthSessionModel.getUser().userId,
+            "date" to dateString
+        )
 
-        return GrowthDayAPI.query(req)?.items?.firstOrNull()
+        val req = SimpleGraphQLRequest<ChecklistResponse>(
+            document,
+            variables,
+            ChecklistResponse::class.java,
+            GsonVariablesSerializer()
+        )
+
+        return GrowthDayAPI.query(req)?.checklist
     }
 
     suspend fun listRecurringItemsBy(
@@ -57,7 +79,7 @@ object CheckListRequests {
         return GrowthDayAPI.query(req)?.items?.toList()
     }
 
-    suspend fun listNonRecurringItemsBy(date: Date): List<ChecklistItem>? {
+    suspend fun listNonRecurringItemsBy(date: LocalDate): List<ChecklistItem>? {
         val owner = AuthSessionModel.getUser().userId
         val req = GrowthDayAPI.buildBaseCustomListRequest<ChecklistItem>().newBuilder()
             .operation(CustomQueryOperation.LIST_CHECKLIST_ITEM_BY_OWNER_AND_DATE)
@@ -65,7 +87,7 @@ object CheckListRequests {
             .variable("owner", "String!", owner)
             .variable(
                 "date", "ModelStringKeyConditionInput", mapOf(
-                    "beginsWith" to date.format()
+                    "eq" to date.format(LocalDate.Formats.ISO)
                 )
             )
             .variable(
@@ -131,8 +153,8 @@ object CheckListRequests {
 }
 
 data class UpdateChecklistItemInput(
-    val date: Date?,
-    val endDate: Date?,
+    val date: String,
+    val endDate: String?,
     val frequency: ItemFrequency?,
     val id: String,
     val title: String?,
@@ -141,8 +163,12 @@ data class UpdateChecklistItemInput(
 
 data class UpdateChecklistInput(
     val completed: Boolean? = false,
-    val date: Date,
+    val date: String,
     val items: List<ItemCompletion>? = null,
     val owner: String,
     val started: Boolean? = false
+)
+
+data class ChecklistResponse(
+    val checklist: Checklist?
 )

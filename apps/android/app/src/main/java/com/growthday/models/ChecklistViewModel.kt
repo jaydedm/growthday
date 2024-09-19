@@ -2,12 +2,13 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Checklist
 import com.amplifyframework.datastore.generated.model.ChecklistItem
 import com.amplifyframework.datastore.generated.model.DayOfWeek
 import com.amplifyframework.datastore.generated.model.ItemCompletion
 import com.amplifyframework.datastore.generated.model.ItemFrequency
+import com.growthday.extensions.getLocalDate
+import com.growthday.extensions.getLocalEndDate
 import com.growthday.services.api.requests.CheckListRequests
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
@@ -41,6 +42,7 @@ class ChecklistViewModel : ViewModel() {
     init {
         observeSelectedDate()
         getDailyChecklistItems()
+
     }
 
     /**
@@ -60,9 +62,9 @@ class ChecklistViewModel : ViewModel() {
             // Get daily checklist items that were created on or before the selected date and
             // have no endDate, or an endDate that occurs after the selected date.
             val filteredDailyItems = dailyItems.values.filter {
-                it.date <= Temporal.Date(date.format(LocalDate.Formats.ISO)) &&
-                    (it.endDate == null ||
-                        it.endDate > Temporal.Date(date.format(LocalDate.Formats.ISO)))
+                it.getLocalDate() <= date &&
+                    (it.getLocalEndDate() == null ||
+                        it.getLocalEndDate()?.let { endDate -> endDate > date } == true)
 
             }.sortedByDescending { it.createdAt }
 
@@ -141,24 +143,14 @@ class ChecklistViewModel : ViewModel() {
 
     private fun getChecklistBy(selectedDate: LocalDate): Deferred<Unit> {
         return viewModelScope.async {
-            _checklist.value = CheckListRequests.getChecklistBy(
-                Temporal.Date(
-                    selectedDate.format(
-                        LocalDate.Formats.ISO
-                    )
-                )
-            )
+            _checklist.value = CheckListRequests.getChecklistBy(selectedDate)
         }
     }
 
     // Fetch and store non-recurring items for the selected date
     private fun getChecklistItemsBy(selectedDate: LocalDate): Deferred<Unit> {
         return viewModelScope.async {
-            CheckListRequests.listNonRecurringItemsBy(
-                Temporal.Date(
-                    selectedDate.format(LocalDate.Formats.ISO)
-                )
-            )?.let { nonRecurringItems ->
+            CheckListRequests.listNonRecurringItemsBy(selectedDate)?.let { nonRecurringItems ->
                 if (nonRecurringItems.isNotEmpty()) {
                     this@ChecklistViewModel._checklistItems.value =
                         nonRecurringItems.associateBy { it.id }
@@ -183,14 +175,14 @@ class ChecklistViewModel : ViewModel() {
     fun add(taskName: String) {
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
-            val date = Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO))
+            val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
 
             // Build the new ChecklistItem
             val checkListItem = ChecklistItem.builder()
                 .owner(owner)
                 .title(taskName)
                 .frequency(ItemFrequency.NONE)
-                .date(date)
+                .date(dateString)
                 .weekday(DayOfWeek.NONE)
                 .build()
 
@@ -233,7 +225,7 @@ class ChecklistViewModel : ViewModel() {
 
         if (includeAllFutureInstances) {
             val deletedChecklistItem = checklistItem.copyOfBuilder()
-                .endDate(Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO)))
+                .endDate(_selectedDate.value.format(LocalDate.Formats.ISO))
                 .build()
 
             _dailyChecklistItems.update { currentMap ->
@@ -262,12 +254,12 @@ class ChecklistViewModel : ViewModel() {
     }
 
     private fun createChecklist(itemCompletion: ItemCompletion) {
-        val date = Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO))
+        val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
             val newChecklist = Checklist.builder()
                 .owner(owner)
-                .date(date)
+                .date(dateString)
                 .items(listOf(itemCompletion))
 
             if (itemCompletion.completed) {
@@ -281,7 +273,11 @@ class ChecklistViewModel : ViewModel() {
         }
     }
 
-    fun setTaskTitle(newTitle: String, itemId: String, includeAllFutureInstances: Boolean = false) {
+    fun changeTaskTitle(
+        newTitle: String,
+        itemId: String,
+        includeAllFutureInstances: Boolean = false
+    ) {
         val completableItem = completableChecklistItems.value[itemId] ?: return
         val checklistItem = completableItem.checklistItem
 
@@ -304,9 +300,10 @@ class ChecklistViewModel : ViewModel() {
     private fun renameFutureInstances(completableItem: CompletableChecklistItem, newTitle: String) {
         val checklistItem = completableItem.checklistItem
         val oldItemCompletion = completableItem.itemCompletion
+        val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
 
         val oldRecurringItem = checklistItem.copyOfBuilder()
-            .endDate(Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO)))
+            .endDate(_selectedDate.value.format(LocalDate.Formats.ISO))
             .build()
 
         // Create a new recurring ChecklistItem with the newTitle and the same frequency as
@@ -315,7 +312,7 @@ class ChecklistViewModel : ViewModel() {
             .owner(oldRecurringItem.owner)
             .title(newTitle)
             .frequency(oldRecurringItem.frequency)
-            .date(Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO)))
+            .date(dateString)
             .weekday(oldRecurringItem.weekday)
             .build()
 
@@ -349,6 +346,7 @@ class ChecklistViewModel : ViewModel() {
         newTitle: String
     ) {
         val oldChecklistItem = completableItem.checklistItem
+        val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
 
         // Set the ItemCompletion for the recurring item to deleted = true; this removes the ChecklistItem from
         // today's checklist, but allows it to appear on the checklist for future dates.
@@ -362,7 +360,7 @@ class ChecklistViewModel : ViewModel() {
             .owner(oldChecklistItem.owner)
             .title(newTitle)
             .frequency(ItemFrequency.NONE)
-            .date(Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO)))
+            .date(dateString)
             .weekday(DayOfWeek.NONE)
             .build()
 
@@ -436,18 +434,16 @@ class ChecklistViewModel : ViewModel() {
 
     fun removeItemRecurrence(itemId: String) {
         val completableItem = completableChecklistItems.value[itemId] ?: return
-
-        val endDate = Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO))
-
+        val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
         val recurringItem = completableItem.checklistItem.copyOfBuilder().apply {
-            endDate(endDate)
+            endDate(_selectedDate.value.format(LocalDate.Formats.ISO))
         }.build()
 
         val nonRecurringCopy = ChecklistItem.builder()
             .owner(recurringItem.owner)
             .title(recurringItem.title)
             .frequency(ItemFrequency.NONE)
-            .date(Temporal.Date(_selectedDate.value.format(LocalDate.Formats.ISO)))
+            .date(dateString)
             .weekday(DayOfWeek.NONE)
             .build()
 
@@ -481,6 +477,9 @@ class ChecklistViewModel : ViewModel() {
         checklist: Checklist,
         itemCompletion: ItemCompletion
     ) {
+        val checklistStarted = checklist.started ?: false
+        val checklistCompleted = checklist.completed ?: false
+
         val updatedItemCompletions = checklist.items.toMutableList().apply {
             val index = indexOfFirst { it.itemId == itemCompletion.itemId }
             if (index != -1) {
@@ -494,11 +493,18 @@ class ChecklistViewModel : ViewModel() {
             .items(updatedItemCompletions)
             .build()
 
+        // If the Checklist.started is currently false, and the user has completed an item, set started to true
+        if (!checklistStarted && itemCompletion.completed) {
+            updatedChecklist = updatedChecklist.copyOfBuilder().apply {
+                started(true)
+            }.build()
+        }
+
         // The first time a user completes 3 items on their checklist, the checklist for that date is updated with
         // Checklist.complete = true, and we present the celebration modal.
         // The celebration modal should not be shown again for checklists that have previously been "completed"
         val completedItemCount = updatedChecklist.items.count { it.completed && !it.deleted }
-        if ((updatedChecklist.completed == null || updatedChecklist.completed == false) && completedItemCount == 3) {
+        if (!checklistCompleted && completedItemCount == 3) {
             updatedChecklist = updatedChecklist.copyOfBuilder().apply {
                 completed(true)
             }.build()
