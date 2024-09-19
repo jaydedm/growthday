@@ -64,7 +64,10 @@ struct AuthenticatedStack: View {
         .environment(growthCoinSnackbar)
         .environment(userProfileViewModel)
         .environment(subscriptionPlan)
-        .task { await subscriptionPlan.get() }
+        .task {
+            await subscriptionPlan.get()
+            await subscriptionPlan.listen()
+        }
         .paywall()
         .onChange(of: player.errorMessage){
             if !player.errorMessage.isEmpty{

@@ -6,6 +6,7 @@ class SubscriptionPlan {
     var name: String = "No Subscription"
     var localizedPrice: String? = nil
     var nextPayment: String? = nil
+    var customerInfo: CustomerInfo? = nil
     
     func get() async {
         let currentSubscription = currentSubscription()
@@ -16,10 +17,11 @@ class SubscriptionPlan {
             self.localizedPrice = "\(product.localizedPriceString) \(product.currencyCode ?? "")"
             self.nextPayment = currentSubscription?.value.expirationDate?.toYearMonthDay()
         }
+      
+        RevenueCatService.setAttributes(["active_sub_plan": name])
     }
     
-    func currentSubscription() -> Dictionary<String, EntitlementInfo>.Element? {
-        let customerInfo = RevenueCatService.customerInfo
+    private func currentSubscription() -> Dictionary<String, EntitlementInfo>.Element? {
         let baseSubscriptionsLength = Entitlement.baseSubscription.count - 1
         var currentSubscription: Dictionary<String, EntitlementInfo>.Element? = nil
         
@@ -32,5 +34,12 @@ class SubscriptionPlan {
         }
         
         return currentSubscription
+    }
+  
+    func listen() async {
+        for try await _customerInfo in Purchases.shared.customerInfoStream {
+            customerInfo = _customerInfo
+            await self.get()
+        }
     }
 }

@@ -6,6 +6,7 @@ struct BillingScreen: View {
     @Environment(SubscriptionPlan.self) private var subscriptionPlan
     @Environment(\.openURL) private var openUrl
     @State var isShowingCancellationModal = false
+    @State var isShowingPaywall = false
     
     var body: some View {
         ScrollView {
@@ -24,10 +25,11 @@ struct BillingScreen: View {
                         
                         Spacer()
                         
-                        NavigationLink("Change") {
-                            Text("implement this later")
+                        Button("Change") {
+                            isShowingPaywall = true
                         }
                         .buttonStyle(.inline)
+                        .paywall([.none], for: .changeSubscription, isPresenting: $isShowingPaywall)
                     }
                     
                     if let paymentAmount = subscriptionPlan.localizedPrice {

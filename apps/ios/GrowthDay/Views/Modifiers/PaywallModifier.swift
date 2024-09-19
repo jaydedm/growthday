@@ -4,28 +4,32 @@ import RevenueCatUI
 
 struct PaywallModifier: ViewModifier {
     let entitlements: [Entitlement]
-    
+    let placement: OfferPlacement
+    @Binding var isPresenting: Bool
     @State var offering: Offering? = nil
     
     func body(content: Content) -> some View {
         content
-        .onAppear(perform: getOfferings)
-        .sheet(item: $offering) { currentOffering in
-            PaywallView(offering: currentOffering)
-        }
+            .onAppear(perform: { getOfferings(for: placement) })
+            .onChange(of: isPresenting) { getOfferings(for: placement) }
+            .sheet(item: $offering, onDismiss: { isPresenting = false }) { currentOffering in
+                PaywallView(offering: currentOffering)
+            }
     }
     
-    private func getOfferings() {
+    private func getOfferings(for placement: OfferPlacement) {
+        guard isPresenting else { return }
+        
         Task {
             if await !RevenueCatService.hasValidEntitlement(entitlements) {
-                offering = await RevenueCatService.currentOffering(for: .onboarding)
+                offering = await RevenueCatService.currentOffering(for: placement)
             }
         }
     }
 }
 
 extension View {
-    func paywall(_ entitlements: [Entitlement] = Entitlement.baseSubscription) -> some View {
-        self.modifier(PaywallModifier(entitlements: entitlements))
+    func paywall(_ entitlements: [Entitlement] = Entitlement.baseSubscription, for placement: OfferPlacement = .none, isPresenting: Binding<Bool> = .constant(true)) -> some View {
+        self.modifier(PaywallModifier(entitlements: entitlements, placement: placement, isPresenting: isPresenting))
     }
 }

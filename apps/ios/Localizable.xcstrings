@@ -6103,9 +6103,6 @@
         }
       }
     },
-    "implement this later" : {
-
-    },
     "Insert Horizontal Ruler" : {
       "comment" : "Button to insert a horizontal ruler.",
       "localizations" : {

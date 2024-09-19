@@ -63,6 +63,13 @@ class RevenueCatService {
         
         return nil
     }
+  
+    static func setAttributes(_ attributes: [String:String]) {
+      Task {
+        Purchases.shared.attribution.setAttributes(attributes)
+        let _ = try? await Purchases.shared.syncAttributesAndOfferingsIfNeeded()        
+      }
+    }
     
     static func product(by id: String) async -> StoreProduct? {
         await Purchases.shared.products([id]).first
@@ -70,13 +77,16 @@ class RevenueCatService {
 }
 
 enum OfferPlacement: String {
+    case changeSubscription = "change-subscription"
     case onboarding = "onboarding"
+    case none = "default"
 }
 
 enum Entitlement: String, CaseIterable {
     case starter = "subscription.starter"
     case pro = "subscription.pro"
     case mastery = "subscription.mastery"
+    case none
     
     static var baseSubscription: [Entitlement] {
         [.starter, .pro, .mastery]
