@@ -105,6 +105,7 @@ fun AuthenticatedStack() {
         Screen.ForgotPassword.route,
         "${Screen.PublicProfile.route}/{owner}",
         Screen.ViewAllChallenges.route,
+        Screen.Community.route,
         "${Screen.Challenge.route}/{challengeId}"
     )
     val routesWithoutBottomBar = listOf(
