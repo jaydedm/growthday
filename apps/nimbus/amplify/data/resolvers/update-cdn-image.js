@@ -11,7 +11,7 @@ export function request(ctx) {
       body: {
         checksum: ctx.arguments.checksum,
         filename: ctx.arguments.filename,
-        entityId: ctx.arguments.entityId,
+        partitionId: ctx.arguments.partitionId,
       }
     }
   };

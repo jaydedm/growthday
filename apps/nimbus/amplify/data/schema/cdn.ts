@@ -12,7 +12,7 @@ export const cdnSchema = {
   createCdnImage: a
     .mutation()
     .arguments({
-      entityId: a.string().required(),
+      partitionId: a.string().required(),
       filename: a.string().required()
     })
     .returns(a.ref('CdnAssetUploadResponse'))
@@ -28,7 +28,7 @@ export const cdnSchema = {
     .arguments({
       id: a.string().required(),
       filename: a.string().required(),
-      entityId: a.string().required(),
+      partitionId: a.string().required(),
       checksum: a.string().required()
     })
     .returns(a.ref('CdnAssetUploadResponse'))

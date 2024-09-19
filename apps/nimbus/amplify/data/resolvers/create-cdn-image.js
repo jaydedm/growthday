@@ -9,7 +9,7 @@ export function request(ctx) {
         'Content-Type': 'application/json'
       },
       body: {
-        entityId: ctx.arguments.entityId,
+        partitionId: ctx.arguments.partitionId,
         filename: ctx.arguments.filename
       }
     }
