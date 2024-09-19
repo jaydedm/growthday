@@ -88,9 +88,6 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
 
       // Run tests with the saved storage state.
       await use(fileName);
-
-      // Perform local cleanup by deleting the user account.
-      await deleteUser(account.email);
     },
     { scope: 'worker' }
   ]
