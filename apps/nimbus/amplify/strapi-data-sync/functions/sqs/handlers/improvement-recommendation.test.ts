@@ -3,8 +3,9 @@ import path from 'path';
 import {
   EnumImprovementRecommendationsImprovementType,
   IImprovementRecommendations
-} from '../strapi/improvement-recommendations';
+} from '../strapi';
 import { ImprovementRecommendationHandler } from './improvement-recommendation';
+import dayjs from 'dayjs';
 
 export function loadRecommendationFromJSON(
   filename: string
@@ -62,6 +63,7 @@ describe('ImprovementRecommendationHandler', () => {
     expect(entityInput.entityType).toBe('GROWTH_REC');
     expect(entityInput.visibility).toBe('PUBLIC');
     expect(entityInput.title).toBe('Secrets to Happiness');
+    expect(entityInput.publishAt).toBe(dayjs().format('YYYY-MM-DD'));
   });
 });
 

@@ -5,11 +5,12 @@ import { EntityModel } from '../appsync-models/entity';
 import {
   EnumImprovementRecommendationsImprovementType,
   IImprovementRecommendations
-} from '../strapi/improvement-recommendations';
+} from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
+import dayjs from 'dayjs';
 
 export class ImprovementRecommendationHandler extends SyncHandler {
   constructor() {
@@ -154,8 +155,14 @@ TODO: Get the images from Wistia.
       entityType: 'GROWTH_REC',
       title: title,
       description: toHTML(entry.improvementDescription),
+      shareContent: null,
       visibility: 'PUBLIC',
-      shareContent: null
+      publishAt:
+        entry.publishedAt === null
+          ? null
+          : entry.publishedAt
+            ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
+            : dayjs().format('YYYY-MM-DD')
     };
 
     this.logger.info('Final transformed entry', { transformedEntry });
