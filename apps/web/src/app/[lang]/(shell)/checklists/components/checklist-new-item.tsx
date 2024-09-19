@@ -66,54 +66,56 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
 
   const handleCreate = async () => {
     try {
-      analytics.track('Click', {
-        element_id: 'checklist-new-item-save-button',
-        type: 'BUTTON'
-      });
-      setTitle('');
-      setChecked(false);
-
-      const userId = authStore.get.userId();
-
-      if (userId) {
-        const newChecklistItem = await createChecklistItem({
-          id: v4(),
-          owner: userId,
-          title,
-          date: selectedDate.format('YYYY-MM-DD'),
-          frequency: ItemFrequency.NONE,
-          weekday: DayOfWeek.NONE
+      if (title.length > 0) {
+        analytics.track('Click', {
+          element_id: 'checklist-new-item-save-button',
+          type: 'BUTTON'
         });
-        if (newChecklistItem && !isLoading) {
-          if (checklist) {
-            const updatedItems = [
-              ...checklist.items,
-              {
-                itemId: newChecklistItem.id,
-                completed: false,
-                deleted: false,
-                order: 1
-              }
-            ];
-            await updateChecklist({
-              ...checklist,
-              items: updatedItems
-            });
-          } else {
-            await createChecklist({
-              owner: userId,
-              date: selectedDate.format('YYYY-MM-DD'),
-              items: [
+        setTitle('');
+        setChecked(false);
+
+        const userId = authStore.get.userId();
+
+        if (userId) {
+          const newChecklistItem = await createChecklistItem({
+            id: v4(),
+            owner: userId,
+            title,
+            date: selectedDate.format('YYYY-MM-DD'),
+            frequency: ItemFrequency.NONE,
+            weekday: DayOfWeek.NONE
+          });
+          if (newChecklistItem && !isLoading) {
+            if (checklist) {
+              const updatedItems = [
+                ...checklist.items,
                 {
                   itemId: newChecklistItem.id,
                   completed: false,
                   deleted: false,
                   order: 1
-                },
-              ],
-              started: false,
-              completed: false,
-            });
+                }
+              ];
+              await updateChecklist({
+                ...checklist,
+                items: updatedItems
+              });
+            } else {
+              await createChecklist({
+                owner: userId,
+                date: selectedDate.format('YYYY-MM-DD'),
+                items: [
+                  {
+                    itemId: newChecklistItem.id,
+                    completed: false,
+                    deleted: false,
+                    order: 1
+                  },
+                ],
+                started: false,
+                completed: false,
+              });
+            }
           }
         }
       }
@@ -164,7 +166,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
 
   return (
     <Stack>
-      
+
       <Box display="flex" flexDirection="column" justifyContent="center">
         <Checkbox
           id="checklist-new-item-completed-checkbox"

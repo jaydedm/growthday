@@ -1,6 +1,9 @@
 'use client';
 
 import { ChangeEvent, MouseEvent, useState } from 'react';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { v4 } from 'uuid';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
@@ -36,6 +39,8 @@ import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
 } from '../constants';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Input properties for the ChecklistRecurringItem component.
@@ -51,6 +56,7 @@ export function ChecklistRecurringItem({
   item,
 }: ChecklistRecurringItemProps) {
   const selectedDate = calendarStore.use.selectedDate();
+  const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
   const [hidden, setHidden] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [textInputDisabled, setTextInputDisabled] = useState<boolean>(false);
@@ -373,7 +379,7 @@ export function ChecklistRecurringItem({
           justifyContent="space-between"
           alignItems="center"
         >
-          {item.frequency === ItemFrequency.DAILY && (
+          {isCurrentDay && item.frequency === ItemFrequency.DAILY && (
             <Chip
               size="small"
               icon={<RepeatIcon />}

@@ -9,7 +9,6 @@ import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
-import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -57,6 +56,7 @@ export function ChecklistListItem({
   item,
 }: ChecklistListItemProps) {
   const selectedDate = calendarStore.use.selectedDate();
+  const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
   const [title, setTitle] = useState<string>(item.title);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
@@ -71,7 +71,7 @@ export function ChecklistListItem({
   } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
   const checklist = checklistData ? checklistData[0] : undefined;
   const checklistChildItem = checklist ? checklist.items.find(childItem => childItem.itemId === item.id) : undefined;
-  
+
   /**
    * Handle the checkbox checked/unchecked event.
    */
@@ -105,7 +105,7 @@ export function ChecklistListItem({
         updatedList.started = true;
       }
 
-      // if checked as completed
+      // if checked is marked as completed
       if (event.target.checked) {
         // if three checklist items are complete, and the checklist is not completed, 
         // checklist.completed is set to true
@@ -270,18 +270,6 @@ export function ChecklistListItem({
           justifyContent="space-between"
           alignItems="center"
         >
-          {item.frequency === ItemFrequency.DAILY && (
-            <Chip
-              size="small"
-              icon={<RepeatIcon />}
-              label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
-              sx={{
-                mr: 1,
-                borderRadius: '4px',
-                padding: '4px 8px 4px 6px'
-              }}
-            />
-          )}
           <Tooltip
             title={
               i18n.t({
@@ -322,22 +310,24 @@ export function ChecklistListItem({
         }}
         elevation={2}
       >
-        <MenuItem
-          id="checklist-item-daily-recurrence-button"
-          onClick={async () => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-daily-recurrence-button',
-              type: 'BUTTON'
-            });
-            await handleChangeRecurrence(
-              item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY
-            );
-          }}
-          selected={item?.frequency === ItemFrequency.DAILY}
-        >
-          <RepeatIcon sx={{ mr: 1 }} />
-          <Trans id="checklist-item.recurrence.daily">Repeat Daily</Trans>
-        </MenuItem>
+        {isCurrentDay && (
+          <MenuItem
+            id="checklist-item-daily-recurrence-button"
+            onClick={async () => {
+              analytics.track('Click', {
+                element_id: 'checklist-item-daily-recurrence-button',
+                type: 'BUTTON'
+              });
+              await handleChangeRecurrence(
+                item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY
+              );
+            }}
+            selected={item?.frequency === ItemFrequency.DAILY}
+          >
+            <RepeatIcon sx={{ mr: 1 }} />
+            <Trans id="checklist-item.recurrence.daily">Repeat Daily</Trans>
+          </MenuItem>
+        )}
         <MenuItem
           id="checklist-item-delete-button"
           onClick={async () => {
