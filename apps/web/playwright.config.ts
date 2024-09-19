@@ -66,13 +66,17 @@ export default defineConfig({
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    /* Disable trace */
+    trace: 'off',
+    /* Disable collection of video */
+    video: 'off',
+    /* Disable screenshots */
+    screenshot: 'off',
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL:
       process.env.NODE_ENV === 'test'
         ? 'https://main.d1okir3iopxxtu.amplifyapp.com/'
         : process.env.APP_URL || 'http://127.0.0.1:3000',
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
     /* Set locale for browser */
     locale: 'en',
     /* Set browser headers for i18n */
