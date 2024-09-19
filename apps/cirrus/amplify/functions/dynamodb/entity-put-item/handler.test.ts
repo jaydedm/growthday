@@ -51,8 +51,10 @@ describe('handler', () => {
 
     personalizeClientMock.resetHistory();
 
+    const now = new Date();
+
     await handler(
-      mockSqsEvent(eventName as DynamoEventName, entityType, recordsCount),
+      mockSqsEvent(eventName as DynamoEventName, entityType, recordsCount, now),
       {} as Context,
       jest.fn()
     );
@@ -61,22 +63,38 @@ describe('handler', () => {
       PutItemsCommand,
       recordsCount
     );
+
+    expect(personalizeClientMock).toHaveReceivedCommandWith(PutItemsCommand, {
+      datasetArn: '',
+      items: [
+        {
+          itemId: 'entity-slug',
+          properties: JSON.stringify({
+            genres: entityType,
+            title: 'Entity Title',
+            published: eventName !== 'REMOVE' ? 'True' : 'False',
+            creationTimestamp: now.getTime()
+          })
+        }
+      ]
+    });
   });
 });
 
 function mockSqsEvent(
   eventName: DynamoEventName,
   entityType: string,
-  count: number
+  count: number,
+  now: Date
 ): DynamoDBStreamEvent {
-  const now = new Date().toISOString();
+  const nowISO = now.toISOString();
   const record = {
     slugId: { S: 'entity-slug' },
     entityType: { S: entityType },
     title: { S: 'Entity Title' },
-    createdAt: { S: now },
-    updatedAt: { S: now },
-    publishAt: { S: now }
+    createdAt: { S: nowISO },
+    updatedAt: { S: nowISO },
+    publishAt: { S: nowISO }
   };
 
   return {

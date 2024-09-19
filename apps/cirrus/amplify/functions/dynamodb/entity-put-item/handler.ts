@@ -123,6 +123,7 @@ async function putItemToDataset(
           properties: JSON.stringify({
             genres: entity.entityType,
             title: entity.title,
+            published: entity.publishAt ? 'True' : 'False',
             creationTimestamp: toTimestamp(entity.createdAt)
           })
         }
