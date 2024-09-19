@@ -6,6 +6,7 @@ import { env } from '$amplify/env/create-meetup';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Slugify } from '../../../utils/slugify';
 import { getMeetup } from './graphql/graphql-queries';
+import dayjs from 'dayjs';
 
 const logger = new Logger({
   serviceName: 'CreateMeetupHandler',
@@ -58,7 +59,8 @@ export const handler: Schema['createMeetup']['functionHandler'] = async (
       visibility: event.arguments
         .visibility as Schema['EntityVisibility']['type'],
       entityType: 'MEETUP',
-      liveState: 'UPCOMING'
+      liveState: 'UPCOMING',
+      publishAt: dayjs().format('YYYY-MM-DD')
     });
 
     const createdSlugId = response.slugId ?? '';
