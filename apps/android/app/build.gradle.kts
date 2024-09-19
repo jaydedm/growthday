@@ -7,7 +7,7 @@ plugins {
   id("org.jetbrains.kotlin.plugin.compose")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
   id("com.google.dagger.hilt.android") version "2.52"
-  id("com.google.devtools.ksp") version "2.0.20-1.0.25"
+  id("com.google.devtools.ksp") version "2.1.0-Beta1-1.0.25"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -86,7 +86,7 @@ datadog {
 dependencies {
 
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
-  val composeBom = platform("androidx.compose:compose-bom:2024.09.00")
+  val composeBom = platform("androidx.compose:compose-bom:2024.09.01")
   val navVersion = "2.8.0"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
@@ -106,8 +106,8 @@ dependencies {
   implementation("androidx.compose.runtime:runtime-livedata")
   implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.5")
   implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
   implementation("io.coil-kt:coil-compose:2.7.0")
   implementation("com.github.jeziellago:compose-markdown:0.5.4")
   implementation("com.google.accompanist:accompanist-swiperefresh:0.36.0")
@@ -138,13 +138,13 @@ dependencies {
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.5")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.0")
   implementation("com.rudderstack.android.sdk:core:1.25.0")
-  implementation("com.revenuecat.purchases:purchases:8.7.1")
-  implementation("com.revenuecat.purchases:purchases-ui:8.7.1")
+  implementation("com.revenuecat.purchases:purchases:8.7.2")
+  implementation("com.revenuecat.purchases:purchases-ui:8.7.2")
   implementation("com.github.statsig-io:android-sdk:4.35.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.13.1-debug")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.13.1-debug")
   implementation("com.datadoghq:dd-sdk-android-logs:2.13.1-debug")
-  implementation("androidx.compose.material:material-icons-extended:1.7.0")
+  implementation("androidx.compose.material:material-icons-extended:1.7.1")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")
@@ -152,7 +152,7 @@ dependencies {
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.13")
-  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
   testImplementation("io.mockk:mockk:1.13.12")
   testImplementation("androidx.arch.core:core-testing:2.2.0")
 
