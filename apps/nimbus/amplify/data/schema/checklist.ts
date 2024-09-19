@@ -26,7 +26,7 @@ export const checklistSchema = {
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete'])
         ]),
-      date: a.date().required(),
+      date: a.string().required(),
       items: a.ref('ItemCompletion').array(),
       started: a.boolean().default(false),
       completed: a.boolean().default(false)
@@ -43,8 +43,8 @@ export const checklistSchema = {
         ]),
       title: a.string().required(),
       frequency: a.ref('ItemFrequency').required(),
-      date: a.date().required(),
-      endDate: a.date(),
+      date: a.string().required(),
+      endDate: a.string(),
       weekday: a.ref('DayOfWeek').required()
     })
     .secondaryIndexes((index) => [
