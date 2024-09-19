@@ -127,10 +127,12 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   /**
    * Handle the text input keydown event.
    */
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = async (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Enter' && title.trim()) {
+      // shift + enter creates new line
+      if (event.shiftKey) return;
       event.preventDefault();
-      handleCreate();
+      (event.target as HTMLElement).blur();
     }
   };
 
@@ -161,7 +163,9 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
    */
   const handleBlur = async () => {
     setIsFocused(false);
-    await handleCreate();
+    if (title.length > 0) {
+      await handleCreate();
+    }
   };
 
   return (
@@ -189,6 +193,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
         value={title}
         autoComplete="off"
         fullWidth
+        multiline
         onKeyDown={handleKeyDown}
         onChange={handleChange}
         onFocus={handleFocus}

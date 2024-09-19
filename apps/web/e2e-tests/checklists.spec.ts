@@ -1,5 +1,9 @@
 import { test, expect, wait } from './fixtures-auth';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 test.describe('Checklists', () => {
   test('has correct page elements', async ({ page }) => {
@@ -46,8 +50,8 @@ test.describe('Checklists', () => {
     });
 
     await test.step('should show month and year for dates displayed', async () => {
-      await expect(page.getByText(dayjs().format('MMM'))).toBeVisible();
-      await expect(page.getByText(dayjs().format('YYYY'))).toBeVisible();
+      await expect(page.getByText(dayjs.tz().format('MMM'))).toBeVisible();
+      await expect(page.getByText(dayjs.tz().format('YYYY'))).toBeVisible();
     });
 
     await test.step('should have previous button', async () => {
@@ -67,7 +71,7 @@ test.describe('Checklists', () => {
       for (const [i, _] of Array.from({ length: 7 }).entries()) {
         await expect(
           page.locator(
-            `[data-date="${dayjs().startOf('week').add(i, 'days').toISOString()}"]`
+            `[data-date="${dayjs.tz().startOf('week').add(i, 'days').toISOString()}"]`
           )
         ).toBeDefined();
       }
@@ -78,7 +82,7 @@ test.describe('Checklists', () => {
       for (const [i, _] of Array.from({ length: 7 }).entries()) {
         await expect(
           page.locator(
-            `[data-date="${dayjs().startOf('week').subtract(1, 'week').add(i, 'days').toISOString()}"]`
+            `[data-date="${dayjs.tz().startOf('week').subtract(1, 'week').add(i, 'days').toISOString()}"]`
           )
         ).toBeDefined();
       }
@@ -89,7 +93,7 @@ test.describe('Checklists', () => {
       for (const [i, _] of Array.from({ length: 7 }).entries()) {
         await expect(
           page.locator(
-            `[data-date="${dayjs().startOf('week').add(i, 'days').toISOString()}"]`
+            `[data-date="${dayjs.tz().startOf('week').add(i, 'days').toISOString()}"]`
           )
         ).toBeDefined();
       }
@@ -116,14 +120,14 @@ test.describe('Checklists', () => {
 
     await test.step('should set selected date in both calendars', async () => {
       const firstOfMonth = await page.locator(
-        `[data-timestamp="${dayjs().startOf('month').unix() * 1000}"]`
+        `[data-timestamp="${dayjs.tz().startOf('month').unix() * 1000}"]`
       );
       await firstOfMonth.click();
       await page.locator('#checklist-full-calendar-confirm-button').click();
       for (const [i, _] of Array.from({ length: 7 }).entries()) {
         await expect(
           page.locator(
-            `[data-date="${dayjs().startOf('month').startOf('week').add(i, 'days').toISOString()}"]`
+            `[data-date="${dayjs.tz().startOf('month').startOf('week').add(i, 'days').toISOString()}"]`
           )
         ).toBeVisible();
       }
@@ -158,7 +162,7 @@ test.describe('Checklists', () => {
     });
 
     await test.step('should delete item', async () => {
-      await page.locator('#checklist-item-menu-button').click();
+      await page.locator('#checklist-item-menu-button').nth(0).click();
       await page.locator('#checklist-item-delete-button').click();
       await expect(page.getByPlaceholder('Task Item').nth(0)).toBeVisible();
     });

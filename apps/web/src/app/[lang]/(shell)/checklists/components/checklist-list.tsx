@@ -18,8 +18,8 @@ import { ChecklistNewItem } from './checklist-new-item';
 import { calendarStore } from '@/stores/calendar-store';
 import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
+import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
 import { ShareButton } from '@/components/social-share/share-button';
-import { ChecklistCelebrationModal } from './checklist-celebration-modal';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -166,7 +166,7 @@ export function ChecklistList({
           </Box>
         </Box>
       )}
-      <ChecklistCelebrationModal />
+      <ChecklistCelebrationDialog />
     </>
   );
 }

@@ -1,12 +1,11 @@
 'use client';
 
-import { ChangeEvent, MouseEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, MouseEvent, useState } from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import { useDebounceCallback } from 'usehooks-ts';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
@@ -33,7 +32,7 @@ import {
   ChecklistChildItem
 } from '@/api/checklists/types';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { checklistCelebrationModalStore } from '@/stores/checklist-celebration-modal-store';
+import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
 import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
@@ -114,7 +113,7 @@ export function ChecklistListItem({
           && updatedList.completed === false
         ) {
           updatedList.completed = true;
-          checklistCelebrationModalStore.set.isOpen(true);
+          checklistCelebrationDialogStore.set.isOpen(true);
         } else {
           snackbarStore.set.create(
             'success',
@@ -131,16 +130,13 @@ export function ChecklistListItem({
   };
 
   /**
-   * Handle change of input text.
+   * Save changes to title.
    */
-  const handleTitleChange = useDebounceCallback(
-    async (event: ChangeEvent<HTMLInputElement>) => {
-      if (item) {
-        await updateChecklistItem({ ...item, title: event.target.value });
-      }
-    },
-    1000
-  );
+  const saveTitle = async () => {
+    if (item) {
+      await updateChecklistItem({ ...item, title });
+    }
+  };
 
   /**
    * Handle change of checklist item recurrence between daily recurrence and no recurrence.
@@ -195,6 +191,18 @@ export function ChecklistListItem({
   };
 
   /**
+   * Handle the text input keydown event.
+   */
+  const handleKeyDown = async (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' && title.trim()) {
+      // shift + enter creates new line
+      if (event.shiftKey) return;
+      event.preventDefault();
+      (event.target as HTMLElement).blur();
+    }
+  };
+
+  /**
    * Handle the text input focus event.
    */
   const handleFocus = () => {
@@ -204,8 +212,11 @@ export function ChecklistListItem({
   /**
    * Handle the text input blur event.
    */
-  const handleBlur = () => {
+  const handleBlur = async () => {
     setIsFocused(false);
+    if (title.length > 0) {
+      await saveTitle();
+    }
   };
 
   return (
@@ -243,8 +254,8 @@ export function ChecklistListItem({
             value={title}
             onChange={(event: ChangeEvent<HTMLInputElement>) => {
               setTitle(event.target.value);
-              handleTitleChange(event);
             }}
+            onKeyDown={handleKeyDown}
             onFocus={handleFocus}
             onBlur={handleBlur}
             variant="standard"
