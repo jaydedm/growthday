@@ -61,35 +61,54 @@ export function ChecklistList({
 
   const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
 
-  const checklistItems = (checklistItemsData || []).map((checklistItem) => {
-    const listItem = (checklist?.items || []).find(
-      (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
-    );
-    const isSoftDeleted = listItem && listItem.deleted === true;
-    return !isSoftDeleted ? (
-      <ChecklistListItem
-        key={checklistItem.id}
-        item={checklistItem}
-      />
-    ) : null;
-  });
+  const filteredChecklistItems = (checklistItemsData || [])
+    .map((checklistItem) => {
+      const listItem = (checklist?.items || []).find(
+        (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
+      );
+      const isSoftDeleted = listItem && listItem.deleted === true;
+      const isValid = !isSoftDeleted;
+      return isValid
+        ? { item: checklistItem }
+        : null;
+    })
+    .filter(checklistItem => checklistItem !== null);
 
-  const dailyChecklistItems = (dailyChecklistItemsData || [])
+  const checklistItems = filteredChecklistItems
+    .map(({ item }) => {
+      return (
+        <ChecklistListItem
+          key={item.id}
+          item={item}
+        />
+      );
+    });
+
+  const filteredDailyTasks = (dailyChecklistItemsData || [])
     .map((checklistItem) => {
       const listItem = (checklist?.items || []).find(
         (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
       );
       const isSameOrBeforeCreatedDate = selectedDate.isSameOrBefore(dayjs.tz(checklistItem.date), 'day');
       const isSoftDeleted = listItem && listItem.deleted === true;
-      const isAfterEndDate = !listItem && checklistItem.endDate ?
-        dayjs.tz(checklistItem.date).isBefore(dayjs.tz(checklistItem.endDate)) : false;
+      const isAfterEndDate = !listItem && checklistItem.endDate
+        ? dayjs.tz(checklistItem.date).isBefore(dayjs.tz(checklistItem.endDate))
+        : false;
+      const isValid = !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate;
+      return isValid
+        ? { item: checklistItem }
+        : null;
+    })
+    .filter(checklistItem => checklistItem !== null);
 
-      return !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate ? (
+  const dailyChecklistItems = filteredDailyTasks
+    .map(({ item }) => {
+      return (
         <ChecklistRecurringItem
-          key={checklistItem.id}
-          item={checklistItem}
+          key={item.id}
+          item={item}
         />
-      ) : null;
+      );
     });
 
   const newItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
@@ -118,8 +137,8 @@ export function ChecklistList({
   useEffect(() => {
     if (!isLoading) {
       let newItemsNeeded = minNumberOfNewItems
-        - checklistItems.filter(item => item !== null).length
-        - dailyChecklistItems.filter(item => item !== null).length;
+        - checklistItems.length
+        - dailyChecklistItems.length;
       const newItemsToShow = newItemsNeeded < 0 ? 0 : newItemsNeeded;
       setNewChecklistItemCount(newItemsToShow);
     }
@@ -136,6 +155,15 @@ export function ChecklistList({
       onComplete();
     }
   }, [checklist?.items, checklistData, onComplete]);
+
+  // add task titles for selected date to state store for reuse in dashboard
+  useEffect(() => {
+    const titles = [
+      ...filteredChecklistItems,
+      ...filteredDailyTasks
+    ].map(({ item }) => item.title);
+    calendarStore.set.taskTitles(titles);
+  }, [filteredChecklistItems, filteredDailyTasks])
 
   return (
     <>

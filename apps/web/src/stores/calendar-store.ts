@@ -8,6 +8,7 @@ dayjs.extend(timezone);
 type CalendarStore = {
   selectedDate: Dayjs;
   startDate: Dayjs;
+  taskTitles: string[];
 };
 
 /**
@@ -15,11 +16,13 @@ type CalendarStore = {
  */
 export const calendarStore = createStore('calendar')<CalendarStore>({
   selectedDate: dayjs().startOf('day'),
-  startDate: dayjs().startOf('week')
+  startDate: dayjs().startOf('week'),
+  taskTitles: []
 }).extendActions((set, get) => ({
   resetState: () => {
     set.selectedDate(dayjs().startOf('day'));
     set.startDate(dayjs().startOf('week'));
+    set.taskTitles([]);
   },
   previousPage: () => {
     set.startDate(get.startDate().subtract(1, 'week'));
