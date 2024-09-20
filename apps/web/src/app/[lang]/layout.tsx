@@ -1,19 +1,19 @@
 import { getColorModeServer } from '@/actions/get-color-mode-server';
 import { auth } from '@/auth';
+import { AppLoadingBar } from '@/components/app-loading-bar';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
-import { FirstPromoterScript } from '@/libs/firstpromoter';
-import { LayoutProps } from '@/types';
 import { configureAmplifyServer } from '@/libs/amplify/server';
 import { setupDayjsLocale } from '@/libs/dayjs';
+import { FirstPromoterScript } from '@/libs/firstpromoter';
 import { RudderStackScript } from '@/libs/rudderstack';
+import { LayoutProps } from '@/types';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
-import { Providers } from './providers';
 import './global.scss';
-import { AppLoadingBar } from '@/components/app-loading-bar';
+import { Providers } from './providers';
 
 const { APP_URL } = process.env;
 

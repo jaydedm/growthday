@@ -30,6 +30,8 @@ export function useUpdateSocialProofInStore() {
             joinCount: old?.joinCount ?? 0,
             commentsCount: old?.commentsCount ?? 0,
             sharesCount: old?.sharesCount ?? 0,
+            viewerCount: old?.viewerCount ?? 0,
+            rsvpCount: old?.rsvpCount ?? 0,
             version: (old?.version ?? 0) + 1,
             ...updater(old)
           };

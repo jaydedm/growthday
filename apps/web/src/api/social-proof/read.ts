@@ -1,10 +1,10 @@
 'use client';
 
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { useQuery } from '@tanstack/react-query';
 import { SocialProof } from '@/__generated__/API';
-import { SelectionSet } from 'aws-amplify/data';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
+import { useQuery } from '@tanstack/react-query';
+import { SelectionSet } from 'aws-amplify/data';
 
 export const getSocialProofQueryKey = (parentId: SocialProof['parentId']) => [
   'socialProof',
@@ -16,6 +16,8 @@ export const socialProofSelectionSet = [
   'likesCount',
   'commentsCount',
   'sharesCount',
+  'viewerCount',
+  'rsvpCount',
   'parentId',
   'version'
 ] as const;
@@ -44,6 +46,7 @@ export const useGetSocialProof = (parentId: SocialProof['parentId']) => {
       }
 
       return data;
-    }
+    },
+    enabled: !!parentId
   });
 };

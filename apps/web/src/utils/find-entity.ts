@@ -1,12 +1,12 @@
-import { AssetType, EntityImageType } from '@/__generated__/API';
+import { Asset, AssetType, EntityImageType } from '@/__generated__/API';
 import {
   EntityItem,
   ListEntityItem,
   ParentEntityItem,
   SearchEntityItem
 } from '@/api/entities/types';
-import sortBy from 'lodash-es/sortBy';
 import compact from 'lodash-es/compact';
+import sortBy from 'lodash-es/sortBy';
 
 export function findEntityImages(
   entity:
@@ -32,9 +32,13 @@ export function findEntityAssets(
   entity: EntityItem | undefined,
   ...assetTypes: AssetType[]
 ) {
-  if (entity?.assets && Array.isArray(entity.assets)) {
+  return findAssetTypes(entity?.assets as unknown as Asset[], ...assetTypes);
+}
+
+export function findAssetTypes(assets: Asset[], ...assetTypes: AssetType[]) {
+  if (Array.isArray(assets)) {
     return sortBy(
-      compact(entity.assets).filter((asset) =>
+      compact(assets).filter((asset) =>
         assetTypes.includes(asset.assetType as unknown as AssetType)
       ),
       (item) => assetTypes.indexOf(item.assetType as unknown as AssetType)

@@ -1,28 +1,29 @@
 'use client';
 
+import { DayjsUpdater } from '@/components/dayjs-updater';
 import { PlayerProvider } from '@/components/player/components/player-provider';
+import { WebVitals } from '@/components/web-vitals';
 import { useRenderCount } from '@/hooks/use-render-count';
 import { I18nProvider } from '@/i18n';
 import { I18nSetupData } from '@/i18n/types';
+import { configureAmplifyClient } from '@/libs/amplify/client';
+import '@/libs/dayjs';
+import { InitializeDayjs } from '@/libs/dayjs';
+import { getQueryClient } from '@/libs/react-query/client';
 import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 import { AuthProvider } from '@/providers/auth-provider';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
-import { configureAmplifyClient } from '@/libs/amplify/client';
+import { createLocalizedTheme } from '@/utils/theme';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import CssBaseline from '@mui/material/CssBaseline';
+import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import InitColorSchemeScript from '@mui/system/InitColorSchemeScript';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experimental';
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
-import { createLocalizedTheme } from '@/utils/theme';
-import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { getQueryClient } from '@/libs/react-query/client';
-import { WebVitals } from '@/components/web-vitals';
-import { DayjsUpdater } from '@/components/dayjs-updater';
-import { InitializeDayjs } from '@/libs/dayjs';
-import '@/libs/dayjs';
 
 const FeedbackProvider = dynamic(
   () => import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider),
@@ -90,15 +91,17 @@ export function Providers({
       <I18nProvider {...i18nSetupData}>
         <AppRouterCacheProvider>
           <QueryClientProvider client={queryClient}>
-            <InitializeBraze />
-            <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
-              <CssBaseline />
-              <WebVitals />
-              {children}
-              <PlayerProvider />
-              <AppSnackbarProvider />
-              <FeedbackProvider />
-            </CssVarsProvider>
+            <ReactQueryStreamedHydration>
+              <InitializeBraze />
+              <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
+                <CssBaseline />
+                <WebVitals />
+                {children}
+                <PlayerProvider />
+                <AppSnackbarProvider />
+                <FeedbackProvider />
+              </CssVarsProvider>
+            </ReactQueryStreamedHydration>
           </QueryClientProvider>
         </AppRouterCacheProvider>
       </I18nProvider>

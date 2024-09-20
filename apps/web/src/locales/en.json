@@ -600,7 +600,9 @@
     "tabNotes": "Notes",
     "tabOutline": "Outline",
     "title": "Learn",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "live": "Live",
+    "join-event": "Join Event"
   },
   "left-nav": {
     "aria": {
