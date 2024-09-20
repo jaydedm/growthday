@@ -151,7 +151,6 @@
     "brendonAI": "Brendon AI",
     "cancel": "Annuler",
     "continue": "Continuer",
-    "emptyState": "État vide",
     "next": "Suivant",
     "previous": "Précédent",
     "save": "Enregistrer",
@@ -578,8 +577,19 @@
     }
   },
   "leaderboard": {
+    "streaks": {
+      "highest": "Série la plus élevée du <0/> mois",
+      "incentiveDescription": "Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Le classement redémarre tous les mois. Les 10 meilleurs recevront des cadeaux GrowthDay. En cas d'égalité, nous tiendrons compte du nombre de pièces pour déterminer les 10 meilleurs gagnants du concours.",
+      "incentiveTitle": "L'incentive de ce mois-ci.",
+      "table": {
+        "currentMonth": "Mois en cours",
+        "emptyStateAction": "Accomplissez les tâches du jour",
+        "emptyStateSubtitleCurrent": "Le nouveau mois vient de commencer! Soyez le premier à terminer vos séries de croissance quotidiennes et à montrer la voie !",
+        "name": "Nom"
+      }
+    },
     "tabs": {
-      "ambassador": "Ambassadeur",
+      "ambassadors": "Ambassadeurs",
       "coins": "Monnaies",
       "streaks": "Stries"
     },
@@ -592,7 +602,9 @@
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
     "eventsTitle": "Événement à venir",
+    "join-event": "Participer à l'événement",
     "latestClasses": "Les derniers cours",
+    "live": "En direct",
     "play": "Jouez",
     "recentlyPlayedProgress": "{playbackPercentage}% terminé",
     "resourcesTitle": "Ressources",

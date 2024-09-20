@@ -3,19 +3,20 @@
 import { useBrazeSdk } from '@/libs/braze/use-braze-sdk';
 import type BrazeType from '@braze/web-sdk';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
+import Card, { CardProps } from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
+import { clsx } from 'clsx';
 import { useMemo, useCallback, useEffect } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
 
-export interface BrazeCardProps {
+export type BrazeCardProps = CardProps & {
   card: BrazeType.Card;
-}
+};
 
-export function BrazeCard({ card }: BrazeCardProps) {
+export function BrazeCard({ card, ...props }: BrazeCardProps) {
   const { data: braze } = useBrazeSdk();
   const cardUrl = 'url' in card ? (card.url as string) : '';
   const { ref: cardRef, isIntersecting } = useIntersectionObserver({
@@ -89,10 +90,11 @@ export function BrazeCard({ card }: BrazeCardProps) {
 
   return (
     <Card
+      {...props}
       ref={cardRef}
-      className={`ab-card ${card.extras?.customClassName || ''}`}
       data-ab-card-id={card.id}
       id={card.id}
+      className={clsx('ab-card', card.extras?.customClassName)}
     >
       <CardActionArea
         disabled={!cardUrl}

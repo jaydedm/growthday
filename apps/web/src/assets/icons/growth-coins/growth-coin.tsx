@@ -1,7 +1,23 @@
+'use client';
+
 import { SvgIconProps } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { amber } from '@mui/material/colors';
 import SvgIcon from '@mui/material/SvgIcon';
 
-export function GrowthCoinIcon(props: SvgIconProps) {
+export function GrowthCoinIcon({
+  faded,
+  ...props
+}: SvgIconProps & { faded?: boolean }) {
+  const { palette } = useTheme();
+  const mainColor = faded ? palette.grey[400] : amber[500];
+  const secondaryColor = faded ? palette.grey[300] : amber[400];
+  const starColor = palette.common.white;
+
+  const filterId1 = `filter0_i_${faded ? 'faded' : 'secondary'}`;
+  const filterId2 = `filter1_d_${faded ? 'faded' : 'secondary'}`;
+  const clipPathId = `clip0_${faded ? 'faded' : 'secondary'}`;
+
   return (
     <SvgIcon
       width="20"
@@ -13,21 +29,9 @@ export function GrowthCoinIcon(props: SvgIconProps) {
       ]}
       viewBox="0 0 20 20"
     >
-      <g clipPath="url(#clip0_4065_2458)">
-        <g filter="url(#filter0_i_4065_2458)">
-          <circle cx="10" cy="10" r="10" fill="#FFC700" />
-        </g>
-        <circle cx="10" cy="10" r="8.75" stroke="#FFD43A" strokeWidth="2.5" />
-        <g clipPath="url(#clip1_4065_2458)" filter="url(#filter1_d_4065_2458)">
-          <path
-            d="M9.30019 4.60532L7.92669 7.39017L4.85368 7.83819C4.30259 7.91812 4.08174 8.59751 4.48138 8.98663L6.70464 11.1531L6.1788 14.2135C6.08414 14.7667 6.66678 15.181 7.15476 14.9223L9.90386 13.4773L12.653 14.9223C13.1409 15.1789 13.7236 14.7667 13.6289 14.2135L13.1031 11.1531L15.3263 8.98663C15.726 8.59751 15.5051 7.91812 14.954 7.83819L11.881 7.39017L10.5075 4.60532C10.2614 4.10892 9.54839 4.10261 9.30019 4.60532Z"
-            fill="white"
-          />
-        </g>
-      </g>
       <defs>
         <filter
-          id="filter0_i_4065_2458"
+          id={filterId1}
           x="0"
           y="0"
           width="20"
@@ -49,24 +53,20 @@ export function GrowthCoinIcon(props: SvgIconProps) {
             result="hardAlpha"
           />
           <feOffset />
-          <feGaussianBlur stdDeviation="3.75" />
+          <feGaussianBlur stdDeviation="2.14286" />
           <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
           <feColorMatrix
             type="matrix"
             values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.28 0"
           />
-          <feBlend
-            mode="normal"
-            in2="shape"
-            result="effect1_innerShadow_4065_2458"
-          />
+          <feBlend mode="normal" in2="shape" result="effect1_innerShadow" />
         </filter>
         <filter
-          id="filter1_d_4065_2458"
-          x="2.59521"
-          y="2.98096"
-          width="14.6155"
-          height="13.2692"
+          id={filterId2}
+          x="3.13121"
+          y="3.51531"
+          width="13.5444"
+          height="12.1979"
           filterUnits="userSpaceOnUse"
           colorInterpolationFilters="sRGB"
         >
@@ -78,7 +78,7 @@ export function GrowthCoinIcon(props: SvgIconProps) {
             result="hardAlpha"
           />
           <feOffset />
-          <feGaussianBlur stdDeviation="0.625" />
+          <feGaussianBlur stdDeviation="0.357143" />
           <feColorMatrix
             type="matrix"
             values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"
@@ -86,27 +86,47 @@ export function GrowthCoinIcon(props: SvgIconProps) {
           <feBlend
             mode="normal"
             in2="BackgroundImageFix"
-            result="effect1_dropShadow_4065_2458"
+            result="effect1_dropShadow"
           />
           <feBlend
             mode="normal"
             in="SourceGraphic"
-            in2="effect1_dropShadow_4065_2458"
+            in2="effect1_dropShadow"
             result="shape"
           />
         </filter>
-        <clipPath id="clip0_4065_2458">
-          <rect width="20" height="20" fill="white" />
-        </clipPath>
-        <clipPath id="clip1_4065_2458">
+        <clipPath id={clipPathId}>
           <rect
             width="12.1154"
             height="10.7692"
             fill="white"
-            transform="translate(3.84521 4.23096)"
+            transform="translate(3.84549 4.22949)"
           />
         </clipPath>
       </defs>
+      <g filter={`url(#${filterId1})`}>
+        <circle cx="10" cy="10" r="10" fill={mainColor} />
+      </g>
+      <circle
+        cx="10"
+        cy="10"
+        r="9.28571"
+        stroke={starColor}
+        strokeWidth="1.42857"
+      />
+      <circle
+        cx="10"
+        cy="10"
+        r="9.28571"
+        stroke={secondaryColor}
+        strokeWidth="1.42857"
+      />
+      <g clipPath={`url(#${clipPathId})`} filter={`url(#${filterId2})`}>
+        <path
+          d="M9.29802 4.60427L7.92452 7.38912L4.85151 7.83713C4.29931 7.91707 4.07957 8.59646 4.47921 8.98558L6.70247 11.1520L6.17662 14.2124C6.08198 14.7657 6.66461 15.1800 7.15259 14.9212L9.90169 13.4762L12.6508 14.9212C13.1388 15.1779 13.7215 14.7657 13.6268 14.2124L13.1009 11.1520L15.3241 8.98558C15.7238 8.59646 15.5041 7.91707 14.9519 7.83713L11.8789 7.38912L10.5054 4.60427C10.2593 4.10787 9.54626 4.10157 9.29802 4.60427Z"
+          fill={starColor}
+        />
+      </g>
     </SvgIcon>
   );
 }

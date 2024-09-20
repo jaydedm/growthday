@@ -151,7 +151,6 @@
     "brendonAI": "Brendon AI",
     "cancel": "Cancel",
     "continue": "Continue",
-    "emptyState": "Empty State",
     "next": "Next",
     "previous": "Previous",
     "save": "Save",
@@ -578,8 +577,19 @@
     }
   },
   "leaderboard": {
+    "streaks": {
+      "highest": "Highest Streak<0/>This Month",
+      "incentiveDescription": "Earn streaks by completing all the tasks on your dashboard. Leaderboard restarts every month. The top 10 will receive GrowthDay gifts. If there are ties, we will factor in Coin counts to determine the top 10 incentive winners.",
+      "incentiveTitle": "This month's incentive.",
+      "table": {
+        "currentMonth": "Current Month",
+        "emptyStateAction": "Complete Today's Tasks",
+        "emptyStateSubtitleCurrent": "The new month has just begun! Be the first to complete your daily growth streaks and lead the way!",
+        "name": "Name"
+      }
+    },
     "tabs": {
-      "ambassador": "Ambassador",
+      "ambassadors": "Ambassadors",
       "coins": "Coins",
       "streaks": "Streaks"
     },
@@ -592,7 +602,9 @@
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
     "eventsTitle": "Upcoming Event",
+    "join-event": "Join Event",
     "latestClasses": "Latest Classes",
+    "live": "Live",
     "play": "Play",
     "recentlyPlayedProgress": "{playbackPercentage}% completed",
     "resourcesTitle": "Resources",
@@ -600,9 +612,7 @@
     "tabNotes": "Notes",
     "tabOutline": "Outline",
     "title": "Learn",
-    "viewAll": "View All",
-    "live": "Live",
-    "join-event": "Join Event"
+    "viewAll": "View All"
   },
   "left-nav": {
     "aria": {

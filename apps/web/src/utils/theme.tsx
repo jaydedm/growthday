@@ -212,17 +212,11 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
-    MuiTab: {
+    MuiTableCell: {
       styleOverrides: {
         root: {
-          minHeight: 44
-        }
-      }
-    },
-    MuiTabs: {
-      styleOverrides: {
-        root: {
-          minHeight: 44
+          fontFamily: 'inherit',
+          fontSize: '1rem'
         }
       }
     },

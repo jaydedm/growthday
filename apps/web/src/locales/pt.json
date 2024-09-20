@@ -151,7 +151,6 @@
     "brendonAI": "Brendon AI",
     "cancel": "Cancelar",
     "continue": "Continuar",
-    "emptyState": "Estado vazio",
     "next": "Próximo",
     "previous": "Anterior",
     "save": "Salvar",
@@ -578,8 +577,19 @@
     }
   },
   "leaderboard": {
+    "streaks": {
+      "highest": "Maior sequência <0/> deste mês",
+      "incentiveDescription": "Ganhe sequências concluindo todas as tarefas em seu painel. A tabela de classificação reinicia todos os meses. Os 10 melhores receberão presentes do GrowthDay. Se houver empates, levaremos em consideração a contagem de moedas para determinar os 10 principais vencedores do incentivo.",
+      "incentiveTitle": "O incentivo deste mês.",
+      "table": {
+        "currentMonth": "Mês atual",
+        "emptyStateAction": "Conclua as tarefas de hoje",
+        "emptyStateSubtitleCurrent": "O novo mês acabou de começar! Seja o primeiro a completar suas sequências diárias de crescimento e liderar o caminho!",
+        "name": "Nome"
+      }
+    },
     "tabs": {
-      "ambassador": "Embaixador",
+      "ambassadors": "Embaixadores",
       "coins": "Moedas",
       "streaks": "Sequências"
     },
@@ -592,7 +602,9 @@
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "eventsTitle": "Próximo evento",
+    "join-event": "Participe do evento",
     "latestClasses": "Últimas Aulas",
+    "live": "Ao vivo",
     "play": "Jogar",
     "recentlyPlayedProgress": "{playbackPercentage}% concluído",
     "resourcesTitle": "Recursos",

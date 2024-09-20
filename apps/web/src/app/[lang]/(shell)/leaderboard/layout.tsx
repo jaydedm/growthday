@@ -1,9 +1,12 @@
+import { LeaderboardTabs } from './components/leaderboard-tabs';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getI18nServer } from '@/i18n/server';
 import { LayoutProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import ChevronLeftOutlined from '@mui/icons-material/ChevronLeftOutlined';
 import IconButton from '@mui/material/IconButton';
+import Paper from '@mui/material/Paper';
+import { ReactNode } from 'react';
 
 export default async function LeaderboardLayout({
   params,
@@ -27,7 +30,10 @@ export default async function LeaderboardLayout({
         )
       }}
     >
-      {children}
+      <Paper>
+        <LeaderboardTabs />
+        {children}
+      </Paper>
     </PageLayout>
   );
 }

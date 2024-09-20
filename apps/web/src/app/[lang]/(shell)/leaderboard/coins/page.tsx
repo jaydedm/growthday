@@ -1,5 +1,60 @@
-import { LeaderboardTabLayout } from '../components/leaderboard-tab-layout';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { getLeaderboardQuery } from '@/api/dashboard/get-leaderboard';
+import { listLeaderboardCoinsQuery } from '@/api/dashboard/list-leaderboard';
+import { getUserProfileQuery } from '@/api/user-profile/get';
+import Stack from '@mui/material/Stack';
+import { LeaderboardTotalCoinsCard } from './components/leaderboard-total-coins-card';
+import { LeaderboardCoinSummary } from './components/leaderboard-coin-summary';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
+import { LeaderboardMonthCoinsCard } from './components/leaderboard-month-coins-card';
+import { LeaderboardCoinMessageCard } from './components/leaderboard-coin-message-card';
+
+import timezone from 'dayjs/plugin/timezone';
+import dayjs from 'dayjs';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import Box from '@mui/material/Box';
+
+dayjs.extend(timezone);
 
 export default async function CoinsPage() {
-  return <LeaderboardTabLayout value="coins"></LeaderboardTabLayout>;
+  const user = await getCurrentUserServer();
+  const timezone = user?.zoneinfo || 'UTC';
+  const month = dayjs().tz(timezone).startOf('M').format('YYYY-MM');
+
+  const graphqlClient = await getServerGraphqlClient();
+  const queryClient = getServerQueryClient();
+
+  queryClient.prefetchInfiniteQuery(
+    listLeaderboardCoinsQuery(graphqlClient, month)
+  );
+
+  if (user) {
+    queryClient.prefetchQuery(
+      getLeaderboardQuery(graphqlClient, user.id, month)
+    );
+    queryClient.prefetchQuery(getUserProfileQuery(graphqlClient, user.id));
+  }
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        sx={{ backgroundColor: 'background.default' }}
+        padding={{ xs: '16px 0', lg: 4 }}
+        spacing={{ xs: 2, lg: 4 }}
+      >
+        <Box flex={1}>
+          <LeaderboardMonthCoinsCard month={month} />
+        </Box>
+        <Box flex={1}>
+          <LeaderboardTotalCoinsCard />
+        </Box>
+        <Box flex={3}>
+          <LeaderboardCoinMessageCard month={month} />
+        </Box>
+      </Stack>
+      <LeaderboardCoinSummary month={month} />
+    </HydrationBoundary>
+  );
 }

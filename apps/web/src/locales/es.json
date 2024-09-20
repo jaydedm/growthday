@@ -151,7 +151,6 @@
     "brendonAI": "Brendon AI",
     "cancel": "Cancelar",
     "continue": "Continuar",
-    "emptyState": "Estado vacío",
     "next": "Próxima",
     "previous": "Anterior",
     "save": "Guardar",
@@ -578,8 +577,19 @@
     }
   },
   "leaderboard": {
+    "streaks": {
+      "highest": "La racha más alta de <0/> este mes",
+      "incentiveDescription": "Gana rachas completando todas las tareas de tu panel de control. La clasificación se reinicia todos los meses. Los 10 mejores recibirán regalos para el Día del Crecimiento. Si hay empates, tendremos en cuenta el recuento de monedas para determinar cuáles son los 10 ganadores del premio con más incentivos.",
+      "incentiveTitle": "El incentivo de este mes.",
+      "table": {
+        "currentMonth": "Mes actual",
+        "emptyStateAction": "Completa las tareas de hoy",
+        "emptyStateSubtitleCurrent": "¡El nuevo mes acaba de empezar! ¡Sé el primero en completar tus rachas de crecimiento diarias y liderar el camino!",
+        "name": "Nombre"
+      }
+    },
     "tabs": {
-      "ambassador": "Embajador",
+      "ambassadors": "Embajadores",
       "coins": "Monedas",
       "streaks": "Rayas"
     },
@@ -592,7 +602,9 @@
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
     "eventsTitle": "Próximo evento",
+    "join-event": "Unirse al evento",
     "latestClasses": "Últimas clases",
+    "live": "En vivo",
     "play": "Juega",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",

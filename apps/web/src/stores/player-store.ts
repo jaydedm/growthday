@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * @file This module defines a player store and related utilities for managing media player instances.
  */
