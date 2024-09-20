@@ -3,6 +3,7 @@ import { Backend } from '../../../backend';
 import { SsmParameterResolver } from '../../../utils/parameter-store';
 import { configureDynamoStreamDatasetSyncLambda } from '../common';
 import { DatasetType } from '../../types';
+import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
 
 export const dynamoStreamEntityPutItem = defineFunction({
   name: 'dynamo-stream-entity-put-item',
@@ -21,6 +22,7 @@ export const configureDynamoStreamEntityPutItem = (
     DatasetType.ITEMS,
     'Entity',
     ssmParamResolver.valueFromLookup(SSM_KEY_ENTITY_TABLE),
-    datasetArn
+    datasetArn,
+    LIMIT_DATASET_PUT_ITEMS
   );
 };

@@ -7,10 +7,10 @@ import {
   PutItemsCommand
 } from '@aws-sdk/client-personalize-events';
 import { faker } from '@faker-js/faker';
+import { DynamoDBRecord } from 'aws-lambda/trigger/dynamodb-stream';
 
 type DynamoEventName = 'INSERT' | 'MODIFY' | 'REMOVE';
 
-// Mock the PersonalizeEventsClient
 const personalizeClientMock = mockClient(PersonalizeEventsClient);
 
 describe('handler', () => {
@@ -54,15 +54,43 @@ describe('handler', () => {
     const now = new Date();
 
     await handler(
-      mockSqsEvent(eventName as DynamoEventName, entityType, recordsCount, now),
+      mockDynamoStreamEvent(
+        eventName as DynamoEventName,
+        entityType,
+        recordsCount,
+        now
+      ),
       {} as Context,
       jest.fn()
     );
 
-    expect(personalizeClientMock).toHaveReceivedCommandTimes(
-      PutItemsCommand,
-      recordsCount
-    );
+    expect(personalizeClientMock).toHaveReceivedCommandWith(PutItemsCommand, {
+      datasetArn: '',
+      items: new Array(recordsCount).fill({
+        itemId: 'entity-slug',
+        properties: JSON.stringify({
+          genres: entityType,
+          title: 'Entity Title',
+          published: eventName !== 'REMOVE' ? 'True' : 'False',
+          creationTimestamp: now.getTime()
+        })
+      })
+    });
+  });
+
+  it('handles only supported entity types', async () => {
+    const now = new Date();
+
+    const event: DynamoDBStreamEvent = {
+      Records: [
+        mockDynamoStreamRecord('INSERT', 'DAILY_FIRE', now),
+        mockDynamoStreamRecord('INSERT', 'KEYNOTE', now),
+        mockDynamoStreamRecord('MODIFY', 'REPLAY', now),
+        mockDynamoStreamRecord('INSERT', 'UNKNOWN', now)
+      ]
+    };
+
+    await handler(event, {} as Context, jest.fn());
 
     expect(personalizeClientMock).toHaveReceivedCommandWith(PutItemsCommand, {
       datasetArn: '',
@@ -70,23 +98,51 @@ describe('handler', () => {
         {
           itemId: 'entity-slug',
           properties: JSON.stringify({
-            genres: entityType,
+            genres: 'REPLAY',
             title: 'Entity Title',
-            published: eventName !== 'REMOVE' ? 'True' : 'False',
+            published: 'True',
             creationTimestamp: now.getTime()
           })
         }
       ]
     });
   });
+
+  it('handles input records in batches', async () => {
+    const now = new Date();
+    const record = mockDynamoStreamRecord('INSERT', 'GROWTH_REC', now);
+
+    const event: DynamoDBStreamEvent = {
+      Records: new Array(23).fill(record)
+    };
+
+    await handler(event, {} as Context, jest.fn());
+
+    expect(personalizeClientMock).toHaveReceivedCommandTimes(
+      PutItemsCommand,
+      3
+    );
+  });
 });
 
-function mockSqsEvent(
+function mockDynamoStreamEvent(
   eventName: DynamoEventName,
   entityType: string,
   count: number,
   now: Date
 ): DynamoDBStreamEvent {
+  const record = mockDynamoStreamRecord(eventName, entityType, now);
+
+  return {
+    Records: new Array(count).fill(record)
+  };
+}
+
+function mockDynamoStreamRecord(
+  eventName: DynamoEventName,
+  entityType: string,
+  now: Date
+): DynamoDBRecord {
   const nowISO = now.toISOString();
   const record = {
     slugId: { S: 'entity-slug' },
@@ -98,13 +154,11 @@ function mockSqsEvent(
   };
 
   return {
-    Records: new Array(count).fill({
-      eventName,
-      eventID: '1',
-      dynamodb: {
-        NewImage: ['INSERT', 'MODIFY'].includes(eventName) ? record : {},
-        OldImage: ['REMOVE'].includes(eventName) ? record : {}
-      }
-    })
+    eventName,
+    eventID: '1',
+    dynamodb: {
+      NewImage: ['INSERT', 'MODIFY'].includes(eventName) ? record : {},
+      OldImage: ['REMOVE'].includes(eventName) ? record : {}
+    }
   };
 }

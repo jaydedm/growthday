@@ -3,6 +3,8 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 import { StartingPosition } from 'aws-cdk-lib/aws-lambda';
 import { DatasetType } from '../types';
 
+const DEFAULT_BATCH_SIZE = 5;
+
 /**
  * Configures a lambda function that consumes events from Dynamo stream and syncs
  * data to AWS Personalize dataset.
@@ -12,13 +14,15 @@ import { DatasetType } from '../types';
  * @param {string} datasetName - The name of the DynamoDB table.
  * @param {string} tableArn - The ARN of the DynamoDB table.
  * @param {string} datasetArn - The ARN of the dataset.
+ * @param {number} batchSize - The batch size, 10 by default
  */
 export function configureDynamoStreamDatasetSyncLambda(
   lambda: any,
   datasetType: DatasetType,
   datasetName: string,
   tableArn: string,
-  datasetArn: string
+  datasetArn: string,
+  batchSize: number = DEFAULT_BATCH_SIZE
 ) {
   const stack = lambda.resources.lambda.stack;
   const tableStreamArn = getDynamoStreamArnForTable(stack, tableArn);
@@ -61,7 +65,7 @@ export function configureDynamoStreamDatasetSyncLambda(
     {
       eventSourceArn: tableStreamArn,
       startingPosition: StartingPosition.LATEST,
-      batchSize: 5,
+      batchSize,
       bisectBatchOnError: true,
       retryAttempts: 10
     }

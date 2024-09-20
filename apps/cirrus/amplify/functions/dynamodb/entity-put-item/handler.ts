@@ -7,7 +7,10 @@ import { PutItemsCommandInput } from '@aws-sdk/client-personalize-events/dist-ty
 
 import { toTimestamp } from '../../../utils/time';
 
-import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
+import {
+  AttributeValue,
+  DynamoDBRecord
+} from 'aws-lambda/trigger/dynamodb-stream';
 import { Entity, EntityType } from '../../types';
 
 import type {
@@ -15,6 +18,8 @@ import type {
   DynamoDBStreamEvent,
   DynamoDBStreamHandler
 } from 'aws-lambda';
+import { chunks } from '../../../utils/common';
+import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
 
 const logger = new Logger({
   logLevel: 'INFO',
@@ -28,7 +33,7 @@ const personalizeEvents = new PersonalizeEventsClient({
 });
 
 /**
- * Handles DynamoDB stream events on `entity` table updates.
+ * Handles DynamoDB stream events on `Entity` table updates.
  *
  * @param event - The DynamoDB stream event.
  * @returns - An object representing any errors encountered during processing.
@@ -36,38 +41,21 @@ const personalizeEvents = new PersonalizeEventsClient({
 export const handler: DynamoDBStreamHandler = async (
   event: DynamoDBStreamEvent
 ) => {
-  logger.info(`Processing event: ${JSON.stringify(event)}`);
+  logger.info(`Received ${event.Records.length} records`, { event });
+
   const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
+  const recordChunks = [...chunks(event.Records, LIMIT_DATASET_PUT_ITEMS)];
 
-  // Iterate over each record in the event
-  for (const record of event.Records) {
-    logger.info(`Processing ${record.eventName} record: ${record.eventID}`);
+  for (const records of recordChunks) {
+    logger.info(`Processing chunk of ${records.length} records`);
 
-    let entity: Entity | null = null;
-    switch (record.eventName) {
-      case 'INSERT':
-        entity = toEntity(record.dynamodb?.NewImage);
-        logEvent(record.eventName, entity);
-        break;
-      case 'MODIFY':
-        entity = toEntity(record.dynamodb?.NewImage);
-        logEvent(record.eventName, entity);
-        break;
-      case 'REMOVE':
-        // AWS Personalise doesn't support item deletion
-        // Therefore, we handle deleted items as unpublished
-        entity = toEntity(record.dynamodb?.OldImage, true);
-        logEvent(record.eventName, entity);
-        break;
-      default:
-        logger.info(`Unknown event type ${record.eventName}`);
-    }
+    const entities = event.Records.map(toEntity).filter((it) => !!it);
 
-    // Only a subset of entities is used for training
-    if (entity && entity.entityType in EntityType) {
-      await putItemToDataset(entity, DATASET_ARN);
-    } else {
-      logger.info(`${entity?.entityType} is not of supported entity types`);
+    if (entities?.length) {
+      await putItemsToDataset(
+        event.Records.map(toEntity).filter((it) => !!it),
+        DATASET_ARN
+      );
     }
   }
 
@@ -76,13 +64,37 @@ export const handler: DynamoDBStreamHandler = async (
   return errors;
 };
 
-function logEvent(eventName: string, entity: Entity | null) {
-  logger.info(
-    `${eventName} entity ${entity?.entityType} slugId: ${entity?.slugId}`
-  );
+function toEntity(record: DynamoDBRecord) {
+  let entity: Entity | null = null;
+  switch (record.eventName) {
+    case 'INSERT':
+      entity = toEntityFromImage(record.dynamodb?.NewImage);
+      logEvent(record.eventName, entity);
+      break;
+    case 'MODIFY':
+      entity = toEntityFromImage(record.dynamodb?.NewImage);
+      logEvent(record.eventName, entity);
+      break;
+    case 'REMOVE':
+      // AWS Personalise doesn't support item deletion
+      // Therefore, we handle deleted items as unpublished
+      entity = toEntityFromImage(record.dynamodb?.OldImage, true);
+      logEvent(record.eventName, entity);
+      break;
+    default:
+      logger.info(`Unknown event type ${record.eventName}`);
+  }
+
+  // Only a subset of entities is used for training
+  if (!entity || !(entity.entityType in EntityType)) {
+    logger.info(`${entity?.entityType} is not of supported entity types`);
+    return null;
+  }
+
+  return entity;
 }
 
-function toEntity(
+function toEntityFromImage(
   dbImage: { [key: string]: AttributeValue } | undefined,
   unpublish: boolean = false
 ): Entity | null {
@@ -108,17 +120,23 @@ function toEntity(
   };
 }
 
-async function putItemToDataset(
-  entity: Entity,
+function logEvent(eventName: string, entity: Entity | null) {
+  logger.info(
+    `${eventName} entity ${entity?.entityType} slugId: ${entity?.slugId}`
+  );
+}
+
+async function putItemsToDataset(
+  entities: Entity[],
   datasetArn: string
 ): Promise<any> {
   try {
-    logger.info(`Put item ${entity.slugId} to dataset`);
+    logger.info(`Put ${entities.length} items to dataset`);
 
     const params: PutItemsCommandInput = {
       datasetArn,
-      items: [
-        {
+      items: entities.map((entity) => {
+        return {
           itemId: entity.slugId,
           properties: JSON.stringify({
             genres: entity.entityType,
@@ -126,19 +144,23 @@ async function putItemToDataset(
             published: entity.publishAt ? 'True' : 'False',
             creationTimestamp: toTimestamp(entity.createdAt)
           })
-        }
-      ]
+        };
+      })
     };
 
     const response = await personalizeEvents.send(new PutItemsCommand(params));
 
-    logger.info(`Successfully imported item ${entity.slugId}`);
+    logger.info(
+      `Successfully imported ${entities.length} items`,
+      JSON.stringify(entities.map((it) => it.slugId))
+    );
 
     return response;
   } catch (err: any) {
-    logger.error(`Error while importing to dataset ${datasetArn}`, {
-      errorMessage: err.message,
-      errorStack: err.stack
-    });
+    logger.error(
+      `Error while importing items ${entities.map((it) => it.slugId)}`,
+      err
+    );
+    throw err;
   }
 }
