@@ -329,4 +329,10 @@
   <string name="unlock_after_finishing_the_previous_day">Unlock after finishing the previous day</string>
   <string name="mark_complete">Mark Complete</string>
   <string name="share_label">Share</string>
+  <string name="developer_options" translatable="false">Developer Options</string>
+  <string name="enable_completing_future_challenge_days" translatable="false">Enable completing future challenge days</string>
+  <string name="enable_access_to_future_checklists" translatable="false">Enable access to future checklists</string>
+  <string name="dev" translatable="false">dev</string>
+  <string name="developers">DEVELOPERS</string>
+  <string name="account">ACCOUNT</string>
 </resources>

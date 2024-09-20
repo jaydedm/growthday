@@ -35,6 +35,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.screens.BillingScreen
 import com.growthday.screens.CheckListScreen
+import com.growthday.screens.DeveloperOptionsScreen
 import com.growthday.screens.FeedbackScreen
 import com.growthday.screens.GiftScreen
 import com.growthday.screens.NotesScreen
@@ -163,9 +164,10 @@ sealed class YouStackScreens() {
         @Composable
         override fun getItems(): List<MenuItemData> =
             TopSection.getItems() +
-            AccountSection.getItems() +
-            SettingsSection.getItems() +
-            PrivacySection.getItems()
+                AccountSection.getItems() +
+                SettingsSection.getItems() +
+                PrivacySection.getItems() +
+                DeveloperSection.getItems()
     }
 
     data object TopSection : YouStackScreens() {
@@ -367,6 +369,22 @@ sealed class YouStackScreens() {
             )
         )
     }
+
+    data object DeveloperSection : YouStackScreens() {
+        @Composable
+        override fun getItems(): List<MenuItemData> {
+            return listOf(
+                MenuItemData(
+                    title = stringResource(R.string.developer_options),
+                    icon = R.drawable.settings,
+                    route = Screen.DeveloperOptions.route,
+                    testTag = Identifiers.Screens.You.developerOptionsButton,
+                    screen = { DeveloperOptionsScreen() },
+                    showTopBar = false
+                )
+            )
+        }
+    }
 }
 
 data class MenuItemData(
@@ -382,4 +400,3 @@ data class MenuItemData(
 val LocalYouScreenNavController = compositionLocalOf<NavHostController> {
     error("NavController not provided")
 }
-

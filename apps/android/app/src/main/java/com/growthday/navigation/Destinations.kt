@@ -114,6 +114,11 @@ sealed class Screen(
         R.string.challenge_label
     )
 
+    data object DeveloperOptions : Screen(
+        route = "Developer Options",
+        labelResId = R.string.developer_options
+    )
+    
     data object MeetupDetail : Screen(
         "Meetup Detail",
         R.string.meetup_detail_label

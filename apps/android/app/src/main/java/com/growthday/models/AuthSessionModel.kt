@@ -3,11 +3,13 @@ package com.growthday.models
 import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import com.amplifyframework.api.aws.auth.CognitoJWTParser
 import com.amplifyframework.auth.AuthException
 import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.AuthUser
 import com.amplifyframework.auth.AuthUserAttribute
 import com.amplifyframework.auth.AuthUserAttributeKey
+import com.amplifyframework.auth.cognito.AWSCognitoAuthSession
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.cognito.options.AuthFlowType
@@ -31,6 +33,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     val zipCode = MutableLiveData<String?>(null)
     val timezone = MutableLiveData<String?>(null)
     val phone = MutableLiveData<String?>(null)
+    val groups = MutableLiveData<List<String?>>(emptyList())
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -43,12 +46,13 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val session = auth.fetchAuthSession()
             if (session.isSignedIn) {
                 val user = auth.getCurrentUser()
-                getEmail()
+                getGroups()
                 getZipCode()
                 getTimeZone()
                 getPhone()
                 authStatus.postValue(AuthStatus.SIGNED_IN)
                 userId.postValue(user.userId)
+                println(groups.value)
             } else {
                 authStatus.postValue(AuthStatus.SIGNED_OUT)
             }
@@ -67,6 +71,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             val signInResult = auth.signIn(email, password, options)
             if (signInResult.isSignedIn) {
                 val user = auth.getCurrentUser()
+                getGroups()
                 getEmail()
                 getZipCode()
                 getTimeZone()
@@ -126,7 +131,6 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
     private suspend fun getEmail() {
         try {
             val attributesResult = auth.fetchUserAttributes()
-
             val emailAttribute =
                 attributesResult.firstOrNull { it.key == AuthUserAttributeKey.email() }
             email.postValue(emailAttribute?.value)
@@ -168,6 +172,25 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) {
             phone.postValue(phoneAttribute?.value)
         } catch (e: Exception) {
             println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun getGroups() {
+        try {
+            val session = auth.fetchAuthSession() as AWSCognitoAuthSession
+            session.accessToken?.let { token ->
+                val payload = CognitoJWTParser.getPayload(token)
+                val groups = payload.optJSONArray("cognito:groups")
+                val userGroups = mutableListOf<String>()
+                groups?.let { groupList ->
+                    (0 until groupList.length()).map { i ->
+                        userGroups.add(groupList.getString(i))
+                    }
+                }
+                this.groups.postValue(userGroups)
+            }
+        } catch (e: Exception) {
+            println("Error fetching user groups: ${e.message}")
         }
     }
 

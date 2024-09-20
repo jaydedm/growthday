@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <resources>
+  <string name="account">CUENTA</string>
   <string name="account_already_exists"> La cuenta ya existe</string>
   <string name="account_have_account">¿Ya tienes una cuenta?</string>
   <string name="active_label">Activo</string>
@@ -30,6 +31,7 @@
   <string name="clicks">Clics</string>
   <string name="clicks_label">Clics: %%1$d</string>
   <string name="close">Cerrar</string>
+  <string name="comments_label">Comentarios</string>
   <string name="community_label">Comunidad</string>
   <string name="completed_label">Completado</string>
   <string name="confirm_password">confirmar Contraseña</string>
@@ -50,6 +52,7 @@
   <string name="delete_item">Eliminar artículo</string>
   <string name="delete_note">¿Eliminar nota?</string>
   <string name="describe_your_issue">Describe tu problema</string>
+  <string name="developers">DESARROLLADORES</string>
   <string name="discard_changes">Descartar cambios</string>
   <string name="discard_changes_title">¿Está seguro de que desea descartar los cambios?</string>
   <string name="draft">Borrador</string>
@@ -104,7 +107,10 @@
   <string name="image_added">¡Las imágenes se agregaron correctamente!</string>
   <string name="image_deleted">¡Las imágenes se eliminaron correctamente!</string>
   <string name="inappropriate_content">Contenido inapropiado</string>
+  <string name="introduction_label">Introducción</string>
   <string name="invalid_phone_number">Número de teléfono no válido</string>
+  <string name="join_challenge_label">Unirse al Desafío</string>
+  <string name="join_challenge_to_unlock">Únete al desafío para desbloquear</string>
   <string name="journal">Diario</string>
   <string name="journal_label">Diario</string>
   <string name="journal_submitted">Revista enviada</string>
@@ -172,6 +178,7 @@
   <string name="location_of_issue">Ubicación de la emisión</string>
   <string name="log_out">Cerrar sesión</string>
   <string name="logo_content_description">Logotipo de la empresa</string>
+  <string name="mark_complete">Marcar como Completado</string>
   <string name="membership_question">Pregunta sobre membresía/facturación</string>
   <string name="menu_label">Menú</string>
   <string name="more">Más</string>
@@ -189,6 +196,7 @@
   <string name="no_results">No hay resultados</string>
   <string name="no_results_found">No pudimos encontrar resultados para: %1$s</string>
   <string name="notes">Notas</string>
+  <string name="notes_label">Notas</string>
   <string name="notes_placeholder">¡Empieza a tomar notas</string>
   <string name="notifications_label">Notificaciones</string>
   <string name="or">O</string>
@@ -268,6 +276,7 @@
   <string name="shake_to_feedback_description">Agita para dejar comentarios sobre tu experiencia con el GrowthDay</string>
   <string name="share">Compartir</string>
   <string name="share_growthday_with_friend">Comparte GrowthDay con un amigo</string>
+  <string name="share_label">Compartir</string>
   <string name="share_story">Comparta su historia sobre por qué le ENCANTA el Día del Crecimiento y por qué otros deberían unirse. Recibirás puntos por cada persona que haga clic en tu enlace de recomendación, se registre y pase a una suscripción de pago de GrowthDay, siempre y cuando esa persona no haya hecho clic o se haya registrado a través del enlace de otro remitente por última vez. Acreditamos la venta en función del «último clic», por lo que cuanto más frecuentemente puedas promocionarte, ¡mejor!</string>
   <string name="show_only_pinned">Mostrar solo fijadas</string>
   <string name="show_password">Mostrar contraseña</string>
@@ -283,6 +292,7 @@
   <string name="subject">Sujeto</string>
   <string name="submit">Enviar</string>
   <string name="summary">Resumen</string>
+  <string name="tasks_label">Tareas</string>
   <string name="this_month_rewards">Las recompensas de este mes</string>
   <string name="timezone_changed_successfully">Zona horaria actualizada con éxito</string>
   <string name="total_leads">Total de clientes potenciales</string>
@@ -290,6 +300,7 @@
   <string name="track_and_credit_info">Este enlace nos permite rastrear y acreditarlo con las personas que nos ha recomendado</string>
   <string name="track_signups_and_paid">¡Haz un seguimiento del número de personas que se inscribieron en GrowthDay con tu enlace y recibirás un pago!</string>
   <string name="type">Tipo</string>
+  <string name="unlock_after_finishing_the_previous_day">Desbloquea después de terminar el día anterior</string>
   <string name="unsaved_change">Cambios no guardados</string>
   <string name="update">Actualizar</string>
   <string name="upload_cover_image">Subir imagen de portada</string>
@@ -307,13 +318,4 @@
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
   <string name="zip_code_changed_successfully">Código postal actualizado con éxito</string>
   <string name="zip_code_label">Código Postal</string>
-  <string name="notes_label">Notas</string>
-  <string name="comments_label">Comentarios</string>
-  <string name="introduction_label">Introducción</string>
-  <string name="tasks_label">Tareas</string>
-  <string name="join_challenge_label">Unirse al Desafío</string>
-  <string name="join_challenge_to_unlock">Únete al desafío para desbloquear</string>
-  <string name="unlock_after_finishing_the_previous_day">Desbloquea después de terminar el día anterior</string>
-  <string name="mark_complete">Marcar como Completado</string>
-  <string name="share_label">Compartir</string>
 </resources>

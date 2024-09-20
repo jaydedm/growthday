@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -36,11 +37,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.BuildConfig
+import com.growthday.LocalAuthSession
+import com.growthday.R
 import com.growthday.models.ImageInput
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.state.ProfileSettingsState
@@ -89,6 +93,8 @@ fun YouScreen(
 
 @Composable
 private fun YouScreenContent(avatar: String?, username: String?) {
+    val authSession = LocalAuthSession.current
+    val userGroups by authSession.groups.observeAsState()
     val appVersion = BuildConfig.VERSION_NAME
     val name = username ?: "John Doe"
 
@@ -120,7 +126,7 @@ private fun YouScreenContent(avatar: String?, username: String?) {
         MenuSection(items = YouStackScreens.TopSection.getItems())
 
         Text(
-            text = "ACCOUNT",
+            text = stringResource(R.string.account),
             fontSize = 10.sp,
             modifier = Modifier
                 .padding(horizontal = 20.dp, vertical = 8.dp)
@@ -128,11 +134,18 @@ private fun YouScreenContent(avatar: String?, username: String?) {
         MenuSection(items = YouStackScreens.AccountSection.getItems())
 
         Text(
-            text = "DEVELOPERS",
+            text = stringResource(R.string.developers),
             fontSize = 10.sp,
             modifier = Modifier
                 .padding(horizontal = 20.dp, vertical = 8.dp)
         )
+
+        userGroups?.let {
+            if (it.contains(stringResource(R.string.dev))) {
+                MenuSection(items = YouStackScreens.DeveloperSection.getItems())
+                Spacer(modifier = Modifier.padding(vertical = 6.dp))
+            }
+        }
 
         EnvironmentPicker()
 

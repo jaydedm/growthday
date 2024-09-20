@@ -54,6 +54,7 @@ object Identifiers {
             const val checklistsButton = "checklists-button"
             const val notesButton = "notes-button"
             const val myProfileButton = "my-profile-button"
+            const val developerOptionsButton = "developer-options-button"
         }
 
         object Search {

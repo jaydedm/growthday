@@ -58,6 +58,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.models.DeveloperOptionsModel
+import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.screens.BrendonAIWebView
@@ -96,6 +98,7 @@ val LocalRecentlyPlayedModel =
 fun AuthenticatedStack() {
     val navController = rememberNavController()
     val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
+    val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val routesWithoutTopBar = listOf(
@@ -157,7 +160,8 @@ fun AuthenticatedStack() {
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
         LocalUnauthNavController provides navController,
-        LocalRecentlyPlayedModel provides recentlyPlayedModel
+        LocalRecentlyPlayedModel provides recentlyPlayedModel,
+        LocalDeveloperOptionsProvider provides developerOptionsModel
     ) {
         Scaffold(
             // Needed to make some screens behind the status bar
