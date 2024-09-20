@@ -462,7 +462,7 @@ export async function updateUserProfile(
   }
 
   logger.debug('Updated user profile successfully', {
-    userProfile: updateResult.data?.userProfile?.owner,
+    userProfile: updateResult.data?.updateUserProfile?.owner,
     input
   });
 }
