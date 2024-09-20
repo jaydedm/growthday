@@ -10,6 +10,7 @@ import {
 } from './graphql';
 
 import utc from 'dayjs/plugin/utc';
+import { LeaderboardSelectedSet } from './types';
 
 dayjs.extend(utc);
 
@@ -112,10 +113,12 @@ export const handler: DynamoDBStreamHandler = async (event) => {
         });
 
         // Find if the current dashboard streak is a part of the monthly leaderboard or not
-        const existingActiveStreak =
-          currentMonthLeaderboard.dashboardStreaks.find(
-            (streak) => streak.dashboardStreak?.id === dashboardStreakId
-          );
+        const existingActiveStreak = (
+          currentMonthLeaderboard.dashboardStreaks as any
+        ).items.find(
+          (streak: LeaderboardSelectedSet['dashboardStreaks'][number]) =>
+            streak.dashboardStreak?.id === dashboardStreakId
+        );
 
         // Calculating the highest streak count and total streaks count
         let highestStreakCount = currentMonthLeaderboard.highestStreakCount;
@@ -123,16 +126,18 @@ export const handler: DynamoDBStreamHandler = async (event) => {
 
         // Loop through existing dashboard streaks for the monthly leaderboard to find the highest streak count
         // and also keep adding to total streaks count
-        currentMonthLeaderboard.dashboardStreaks.forEach((streak) => {
-          const streakCount = calculateMonthStreakCount(
-            streak.dashboardStreak.lastActiveDate
-          );
-          totalStreaksCount += streakCount;
+        (currentMonthLeaderboard.dashboardStreaks as any).items.forEach(
+          (streak: LeaderboardSelectedSet['dashboardStreaks'][number]) => {
+            const streakCount = calculateMonthStreakCount(
+              streak.dashboardStreak.lastActiveDate
+            );
+            totalStreaksCount += streakCount;
 
-          if (streakCount > highestStreakCount) {
-            highestStreakCount = streakCount;
+            if (streakCount > highestStreakCount) {
+              highestStreakCount = streakCount;
+            }
           }
-        });
+        );
 
         logger.debug(`Calculated total streak counts`, {
           totalStreaksCount,
@@ -166,7 +171,8 @@ export const handler: DynamoDBStreamHandler = async (event) => {
             owner,
             month,
             totalStreaksCount,
-            highestStreakCount
+            highestStreakCount,
+            totalCoinsCount: currentMonthLeaderboard.totalCoinsCount
           },
           logger
         );

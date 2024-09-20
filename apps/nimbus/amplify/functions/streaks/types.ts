@@ -25,3 +25,8 @@ export type LeaderboardSelectedSet = SelectionSet<
     'dashboardStreaks.dashboardStreak.owner'
   ]
 >;
+
+export type UserProfileSelectedSet = SelectionSet<
+  Schema['UserProfile']['type'],
+  ['owner', 'totalCoinsCount']
+>;

@@ -5,7 +5,9 @@ import dayjs from 'dayjs';
 import {
   createLeaderboard,
   getCurrentMonthLeaderboard,
-  updateLeaderboard
+  updateLeaderboard,
+  getUserProfile,
+  updateUserProfile
 } from './graphql';
 
 import utc from 'dayjs/plugin/utc';
@@ -16,6 +18,76 @@ const logger = new Logger({
   serviceName: 'LeaderboardCoinsHandler',
   logLevel: process.env.LOG_LEVEL as LogLevel
 });
+
+async function updateMonthlyLeaderboardCoins(
+  owner: string,
+  month: string,
+  coinsAdded: number
+) {
+  const currentMonthLeaderboard = await getCurrentMonthLeaderboard(
+    owner,
+    month,
+    logger
+  );
+
+  if (currentMonthLeaderboard) {
+    logger.info(`Updating existing leaderboard`, {
+      month: currentMonthLeaderboard.month,
+      owner: currentMonthLeaderboard.owner
+    });
+
+    await updateLeaderboard(
+      {
+        owner,
+        month,
+        totalCoinsCount:
+          (currentMonthLeaderboard.totalCoinsCount ?? 0) + coinsAdded,
+        highestStreakCount: currentMonthLeaderboard.highestStreakCount
+      },
+      logger
+    );
+
+    logger.info(`Leaderboard updated successfully`, { owner, month });
+  } else {
+    logger.info(`Creating new leaderboard for user`, { owner, month });
+
+    // Creating new leaderboard
+    await createLeaderboard(
+      {
+        owner,
+        month,
+        userProfileId: owner,
+        totalStreaksCount: 0,
+        highestStreakCount: 0,
+        totalCoinsCount: coinsAdded
+      },
+      logger
+    );
+
+    logger.info(`New leaderboard created successfully`, { owner, month });
+  }
+}
+
+async function updateUserProfileTotalCoins(owner: string, endBalance: number) {
+  const userProfile = await getUserProfile(owner, logger);
+
+  if (!userProfile) {
+    throw new Error('User profile does not exists for this user');
+  }
+  logger.info(`Updating existing user profile`, {
+    owner: userProfile.owner
+  });
+
+  await updateUserProfile(
+    {
+      owner,
+      totalCoinsCount: endBalance
+    },
+    logger
+  );
+
+  logger.info(`User profile updated successfully`, { owner, endBalance });
+}
 
 export const handler: DynamoDBStreamHandler = async (event) => {
   logger.debug(`Received DynamoDB stream event`, { event });
@@ -41,6 +113,9 @@ export const handler: DynamoDBStreamHandler = async (event) => {
     const date = newImage?.createdAt?.S;
     const coinsAdded = newImage?.coinsAdded?.N
       ? parseInt(newImage.coinsAdded.N)
+      : 0;
+    const endBalance = newImage?.endBalance?.N
+      ? parseInt(newImage.endBalance.N)
       : 0;
     const owner = newImage?.owner?.S;
 
@@ -71,51 +146,22 @@ export const handler: DynamoDBStreamHandler = async (event) => {
       continue;
     }
 
+    if (endBalance <= 0) {
+      logger.warn(`Skipping record: invalid 'endBalance'`, {
+        eventID: record.eventID,
+        endBalance
+      });
+      continue;
+    }
+
     const month = dayjs.utc(date).format('YYYY-MM');
     logger.debug(`Calculated month for leaderboard`, { month, date });
 
     try {
-      const currentMonthLeaderboard = await getCurrentMonthLeaderboard(
-        owner,
-        month,
-        logger
-      );
-
-      if (currentMonthLeaderboard) {
-        logger.info(`Updating existing leaderboard`, {
-          month: currentMonthLeaderboard.month,
-          owner: currentMonthLeaderboard.owner
-        });
-
-        await updateLeaderboard(
-          {
-            owner,
-            month,
-            totalCoinsCount:
-              (currentMonthLeaderboard.totalCoinsCount ?? 0) + coinsAdded
-          },
-          logger
-        );
-
-        logger.info(`Leaderboard updated successfully`, { owner, month });
-      } else {
-        logger.info(`Creating new leaderboard for user`, { owner, month });
-
-        // Creating new leaderboard
-        await createLeaderboard(
-          {
-            owner,
-            month,
-            userProfileId: owner,
-            totalStreaksCount: 0,
-            highestStreakCount: 0,
-            totalCoinsCount: coinsAdded
-          },
-          logger
-        );
-
-        logger.info(`New leaderboard created successfully`, { owner, month });
-      }
+      await Promise.all([
+        updateMonthlyLeaderboardCoins(owner, month, coinsAdded),
+        updateUserProfileTotalCoins(owner, endBalance)
+      ]);
     } catch (error: any) {
       logger.error(`Error processing record`, {
         eventID: record.eventID,

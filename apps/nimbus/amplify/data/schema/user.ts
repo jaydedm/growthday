@@ -152,6 +152,7 @@ export const userSchema = {
         ]),
       displayName: a.string(),
       bio: a.string(),
+      totalCoinsCount: a.integer().default(0),
       profileImage: a.ref('UserProfileImage'),
       cover: a.ref('UserProfileImage'),
       publicProfileId: a.string().required(),

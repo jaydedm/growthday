@@ -3,11 +3,25 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { GraphQLResult } from 'aws-amplify/api';
 import { Schema } from '../../data/resource';
 import { appsyncClient } from '../utils/appsync-client';
-import { DashboardStreakSelectedSet, LeaderboardSelectedSet } from './types';
+import {
+  DashboardStreakSelectedSet,
+  LeaderboardSelectedSet,
+  UserProfileSelectedSet
+} from './types';
 
-export const listDashboardStreakQuery = `
-  query ListDashboardStreak($owner: String!, $lastActiveDate: ModelStringKeyConditionInput, $sortDirection: ModelSortDirection, $limit: Int) {
-    listDashboardStreak: listDashboardStreakByOwnerAndLastActiveDate(owner: $owner, lastActiveDate: $lastActiveDate, sortDirection: $sortDirection, limit: $limit) {
+export const listDashboardStreakQuery = /* GraphQL */ `
+  query ListDashboardStreak(
+    $owner: String!
+    $lastActiveDate: ModelStringKeyConditionInput
+    $sortDirection: ModelSortDirection
+    $limit: Int
+  ) {
+    listDashboardStreak: listDashboardStreakByOwnerAndLastActiveDate(
+      owner: $owner
+      lastActiveDate: $lastActiveDate
+      sortDirection: $sortDirection
+      limit: $limit
+    ) {
       items {
         id
         count
@@ -21,7 +35,7 @@ export const listDashboardStreakQuery = `
 
 // Query to create dashboard streak
 // Added all fields in mutation return for subscription to work properly
-export const createDashboardStreakMutation = `
+export const createDashboardStreakMutation = /* GraphQL */ `
   mutation CreateDashboardStreak($input: CreateDashboardStreakInput!) {
     createDashboardStreak(input: $input) {
       id
@@ -35,7 +49,7 @@ export const createDashboardStreakMutation = `
 
 // Query to update dashboard streak
 // Added all fields in mutation return for subscription to work properly
-export const updateDashboardStreakMutation = `
+export const updateDashboardStreakMutation = /* GraphQL */ `
   mutation UpdateDashboardStreak($input: UpdateDashboardStreakInput!) {
     updateDashboardStreak(input: $input) {
       id
@@ -48,7 +62,7 @@ export const updateDashboardStreakMutation = `
 `;
 
 // Query to get leaderboard by month
-export const getLeaderboardQuery = `
+export const getLeaderboardQuery = /* GraphQL */ `
   query GetLeaderboard($owner: String!, $month: String!) {
     getLeaderboard(owner: $owner, month: $month) {
       owner
@@ -59,12 +73,14 @@ export const getLeaderboardQuery = `
       ranking
       userProfileId
       dashboardStreaks {
-        dashboardStreak {
-          id
-          startDate
-          lastActiveDate
-          count
-          owner
+        items {
+          dashboardStreak {
+            id
+            startDate
+            lastActiveDate
+            count
+            owner
+          }
         }
       }
     }
@@ -73,7 +89,7 @@ export const getLeaderboardQuery = `
 
 // Query to create leaderboard
 // Added all fields in mutation return for subscription to work properly
-export const createLeaderboardMutation = `
+export const createLeaderboardMutation = /* GraphQL */ `
   mutation CreateLeaderboard($input: CreateLeaderboardInput!) {
     createLeaderboard(input: $input) {
       owner
@@ -88,8 +104,10 @@ export const createLeaderboardMutation = `
 `;
 
 // Query to create leaderboard dashboard streak relationship
-export const createLeaderboardDashboardStreakMutation = `
-  mutation CreateLeaderboardDashboardStreak($input: LeaderboardDashboardStreakInput!) {
+export const createLeaderboardDashboardStreakMutation = /* GraphQL */ `
+  mutation CreateLeaderboardDashboardStreak(
+    $input: CreateLeaderboardDashboardStreakInput!
+  ) {
     createLeaderboardDashboardStreak(input: $input) {
       id
     }
@@ -98,7 +116,7 @@ export const createLeaderboardDashboardStreakMutation = `
 
 // Query to update leaderboard
 // Added all fields in mutation return for subscription to work properly
-export const updateLeaderboardMutation = `
+export const updateLeaderboardMutation = /* GraphQL */ `
   mutation UpdateLeaderboard($input: UpdateLeaderboardInput!) {
     updateLeaderboard(input: $input) {
       owner
@@ -108,6 +126,46 @@ export const updateLeaderboardMutation = `
       totalCoinsCount
       ranking
       userProfileId
+    }
+  }
+`;
+
+// Query to get user profile
+export const getUserProfileQuery = /* GraphQL */ `
+  query getUserProfile($owner: String!) {
+    getUserProfile(owner: $owner) {
+      totalCoinsCount
+    }
+  }
+`;
+
+// Query to update user profile
+// Added all fields in mutation return for subscription to work properly
+export const updateUserProfileMutation = /* GraphQL */ `
+  mutation updateUserProfile($input: UpdateUserProfileInput!) {
+    updateUserProfile(input: $input) {
+      owner
+      displayName
+      bio
+      totalCoinsCount
+      profileImage {
+        height
+        s3Key
+        width
+      }
+      cover {
+        height
+        s3Key
+        width
+      }
+      publicProfileId
+      socialMediaLinks {
+        x
+        linkedin
+        facebook
+        instagram
+        website
+      }
     }
   }
 `;
@@ -168,7 +226,7 @@ export async function createDashboardStreak(
     query: createDashboardStreakMutation,
     variables: { input }
   })) as GraphQLResult<{
-    createDashboardStreak?: { id: string };
+    createDashboardStreak?: DashboardStreakSelectedSet;
   }>;
 
   if (createResult?.errors?.length) {
@@ -199,7 +257,7 @@ export async function updateDashboardStreak(
     query: updateDashboardStreakMutation,
     variables: { input }
   })) as GraphQLResult<{
-    updateDashboardStreak?: { id: string };
+    updateDashboardStreak?: DashboardStreakSelectedSet;
   }>;
 
   if (updateResult?.errors?.length) {
@@ -269,7 +327,7 @@ export async function createLeaderboard(
     query: createLeaderboardMutation,
     variables: { input }
   })) as GraphQLResult<{
-    createLeaderboard?: { id: string };
+    createLeaderboard?: LeaderboardSelectedSet;
   }>;
 
   if (createResult?.errors?.length) {
@@ -279,7 +337,7 @@ export async function createLeaderboard(
   }
 
   logger.debug('Created leaderboard successfully', {
-    leaderboardID: createResult.data?.createLeaderboard?.id,
+    leaderboard: createResult.data?.createLeaderboard,
     input
   });
 }
@@ -331,7 +389,7 @@ export async function updateLeaderboard(
     query: updateLeaderboardMutation,
     variables: { input }
   })) as GraphQLResult<{
-    updateLeaderboard?: { id: string };
+    updateLeaderboard?: LeaderboardSelectedSet;
   }>;
 
   if (updateResult?.errors?.length) {
@@ -341,7 +399,70 @@ export async function updateLeaderboard(
   }
 
   logger.debug('Updated leaderboard successfully', {
-    leaderboardID: updateResult.data?.updateLeaderboard?.id,
+    leaderboard: updateResult.data?.updateLeaderboard,
+    input
+  });
+}
+
+/**
+ * Retrieves the user profile with current total coins.
+ *
+ * @param owner - The ID of the user.
+ * @param logger - An instance of Logger used to log debug information.
+ * @returns The latest active leaderboard, or undefined if none is found.
+ * @throws Error if the GraphQL query fails.
+ */
+export async function getUserProfile(owner: string, logger: Logger) {
+  const getResult = (await appsyncClient.graphql({
+    query: getUserProfileQuery,
+    variables: {
+      owner
+    }
+  })) as GraphQLResult<{
+    getUserProfile?: UserProfileSelectedSet;
+  }>;
+
+  if (getResult?.errors?.length) {
+    throw new Error(
+      `Failed to fetch current user profile: ${JSON.stringify(
+        getResult.errors
+      )}`
+    );
+  }
+
+  logger.debug('Fetched user profile', {
+    leaderboard: getResult.data?.getUserProfile
+  });
+
+  return getResult.data?.getUserProfile;
+}
+
+/**
+ * Updates an user profile.
+ *
+ * @param input - The data needed to update the user profile.
+ * @param logger - An instance of Logger used to log debug information.
+ * @throws Error if the GraphQL mutation fails.
+ */
+export async function updateUserProfile(
+  input: Schema['UserProfile']['updateType'],
+  logger: Logger
+) {
+  const updateResult = (await appsyncClient.graphql({
+    query: updateUserProfileMutation,
+    variables: { input }
+  })) as GraphQLResult<{
+    updateUserProfile?: { owner: string };
+  }>;
+
+  if (updateResult?.errors?.length) {
+    throw new Error(
+      `Failed to update user profile: ${JSON.stringify(updateResult.errors)}`
+    );
+  }
+
+  logger.debug('Updated user profile successfully', {
+    userProfile: updateResult.data?.userProfile?.owner,
     input
   });
 }

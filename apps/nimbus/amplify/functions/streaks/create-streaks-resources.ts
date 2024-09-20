@@ -57,8 +57,12 @@ export function createStreaksResources(backend: Backend) {
       sourceTable: tables['GrowthCoinTransaction'],
       graphqlUrl,
       graphqlApi,
-      allowedQueries: ['getLeaderboard'],
-      allowedMutations: ['createLeaderboard', 'updateLeaderboard']
+      allowedQueries: ['getLeaderboard', 'getUserProfile'],
+      allowedMutations: [
+        'createLeaderboard',
+        'updateLeaderboard',
+        'updateUserProfile'
+      ]
     }
   );
 
