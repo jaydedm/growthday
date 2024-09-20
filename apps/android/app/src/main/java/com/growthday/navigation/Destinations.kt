@@ -113,4 +113,9 @@ sealed class Screen(
         "Challenge",
         R.string.challenge_label
     )
+
+    data object MeetupDetail : Screen(
+        "Meetup Detail",
+        R.string.meetup_detail_label
+    )
 }

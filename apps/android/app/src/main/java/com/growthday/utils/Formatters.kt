@@ -6,8 +6,10 @@ import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -23,14 +25,17 @@ object Formatters {
                 val minutes = floor(timeInterval / 60.0).toInt()
                 "$minutes minute${if (minutes > 1) "s" else ""} ago"
             }
+
             timeInterval < 86400 -> {
                 val hours = floor(timeInterval / 3600.0).toInt()
                 "$hours hour${if (hours > 1) "s" else ""} ago"
             }
+
             timeInterval < 604800 -> {
                 val days = floor(timeInterval / 86400.0).toInt()
                 "$days day${if (days > 1) "s" else ""} ago"
             }
+
             else -> {
                 val weeks = floor(timeInterval / 604800.0).toInt()
                 "$weeks week${if (weeks > 1) "s" else ""} ago"
@@ -65,5 +70,21 @@ object Formatters {
             val formatter = DateTimeFormatter.ofPattern("d MMM yyyy")
             offsetDateTime.format(formatter)
         }.orEmpty()
+    }
+
+    fun formatMeetupTime(startTime: Temporal.DateTime, durationMinutes: Int): String {
+        val startDateTime = ZonedDateTime.parse(startTime.format())
+        val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
+
+        val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
+        val endFormatted = endDateTime.format(DateTimeFormatter.ofPattern("h:mm a", Locale.US))
+        val startText = startDateTime.format(dateFormatter)
+            .replace("AM", "am")
+            .replace("PM", "pm")
+        val endText = endFormatted
+            .replace("AM", "am")
+            .replace("PM", "pm")
+
+        return "$startText - $endText PST"
     }
 }
