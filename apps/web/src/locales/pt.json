@@ -577,6 +577,17 @@
     }
   },
   "leaderboard": {
+    "coins": {
+      "message": "<0>Para receber moedas no GrowthDay, basta preencher entradas de diário, desafios e cursos. Você também recebe uma moeda por participar de nossos workshops oficiais.</0> Essas moedas são importantes porque podem desempatar recompensas e presentes do Streak.",
+      "since": "Desde <0/>",
+      "table": {
+        "emptyStateSubtitleCurrent": "Comece o mês com força! Conclua as atividades no GrowthDay para começar a ganhar moedas e conseguir seu lugar na tabela de classificação.",
+        "name": "Nome",
+        "thisMonth": "Este mês"
+      },
+      "thisMonth": "Este mês",
+      "totalCoins": "Total de moedas"
+    },
     "streaks": {
       "highest": "Maior sequência <0/> deste mês",
       "incentiveDescription": "Ganhe sequências concluindo todas as tarefas em seu painel. A tabela de classificação reinicia todos os meses. Os 10 melhores receberão presentes do GrowthDay. Se houver empates, levaremos em consideração a contagem de moedas para determinar os 10 principais vencedores do incentivo.",

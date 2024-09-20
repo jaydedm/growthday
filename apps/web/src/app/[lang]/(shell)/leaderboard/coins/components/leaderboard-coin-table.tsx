@@ -76,6 +76,7 @@ export function LeaderboardCoinTable({
             >
               <TableCell padding="none" colSpan={3}>
                 <EmptyState
+                  elevation={0}
                   sx={{ py: 8, maxWidth: 'sm', margin: 'auto' }}
                   icon={<GrowthCoinIcon faded sx={{ fontSize: 56 }} />}
                   subtitle={

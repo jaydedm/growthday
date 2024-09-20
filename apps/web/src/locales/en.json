@@ -577,6 +577,17 @@
     }
   },
   "leaderboard": {
+    "coins": {
+      "message": "<0>To receive Coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops.</0> These coins are important because they can become tie-breakers for Streak rewards and gifts.",
+      "since": "Since <0/>",
+      "table": {
+        "emptyStateSubtitleCurrent": "Kick off the month strong! Complete activities in GrowthDay to start earning coins and get your spot on the leaderboard.",
+        "name": "Name",
+        "thisMonth": "This Month"
+      },
+      "thisMonth": "This Month",
+      "totalCoins": "Total Coins"
+    },
     "streaks": {
       "highest": "Highest Streak<0/>This Month",
       "incentiveDescription": "Earn streaks by completing all the tasks on your dashboard. Leaderboard restarts every month. The top 10 will receive GrowthDay gifts. If there are ties, we will factor in Coin counts to determine the top 10 incentive winners.",

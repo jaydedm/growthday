@@ -577,6 +577,17 @@
     }
   },
   "leaderboard": {
+    "coins": {
+      "message": "<0>Pour recevoir des pièces dans GrowthDay, il vous suffit de remplir des entrées de journal, de relever des défis et de suivre des cours. Vous recevez également une pièce si vous participez à nos ateliers officiels.</0> Ces pièces sont importantes car elles peuvent vous permettre de remporter des récompenses et des cadeaux Streak.",
+      "since": "Depuis <0/>",
+      "table": {
+        "emptyStateSubtitleCurrent": "Démarrez le mois en force! Complétez les activités de GrowthDay pour commencer à gagner des pièces et obtenir votre place dans le classement.",
+        "name": "Nom",
+        "thisMonth": "Ce mois-ci"
+      },
+      "thisMonth": "Ce mois-ci",
+      "totalCoins": "Total des pièces"
+    },
     "streaks": {
       "highest": "Série la plus élevée du <0/> mois",
       "incentiveDescription": "Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Le classement redémarre tous les mois. Les 10 meilleurs recevront des cadeaux GrowthDay. En cas d'égalité, nous tiendrons compte du nombre de pièces pour déterminer les 10 meilleurs gagnants du concours.",

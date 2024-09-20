@@ -37,7 +37,7 @@ export function LeaderboardTabs() {
       />
       <Tab
         href="/leaderboard/ambassadors"
-        value="ambassador"
+        value="ambassadors"
         label={<Trans id="leaderboard.tabs.ambassadors">Ambassadors</Trans>}
         icon={<AttachMoneyOutlinedIcon sx={{ fontSize: 16 }} color="success" />}
         iconPosition="end"
