@@ -6,6 +6,7 @@ export const userProfileSelectionSet = [
   'bio',
   'createdAt',
   'displayName',
+  'totalCoinsCount',
   'profileImage.*',
   'cover.*',
   'publicProfileId',

@@ -11,7 +11,5 @@ export function TotalCoinsCount() {
   const { data: userProfile } = useSuspenseQuery(
     getUserProfileQuery(graphqlClient, owner)
   );
-  // TODO: Total coins for the user
-  // return userProfile?.totalCoinsCount ?? 0;
-  return 0;
+  return userProfile?.totalCoinsCount ?? 0;
 }
