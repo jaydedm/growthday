@@ -39,8 +39,8 @@ extension ChecklistItem {
       .field(checklistItem.owner, is: .required, ofType: .string),
       .field(checklistItem.title, is: .required, ofType: .string),
       .field(checklistItem.frequency, is: .required, ofType: .enum(type: ItemFrequency.self)),
-      .field(checklistItem.date, is: .required, ofType: .date),
-      .field(checklistItem.endDate, is: .optional, ofType: .date),
+      .field(checklistItem.date, is: .required, ofType: .string),
+      .field(checklistItem.endDate, is: .optional, ofType: .string),
       .field(checklistItem.weekday, is: .required, ofType: .enum(type: DayOfWeek.self)),
       .field(checklistItem.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(checklistItem.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -65,11 +65,11 @@ extension ModelPath where ModelType == ChecklistItem {
   public var title: FieldPath<String>   {
       string("title") 
     }
-  public var date: FieldPath<Temporal.Date>   {
-      date("date") 
+  public var date: FieldPath<String>   {
+      string("date") 
     }
-  public var endDate: FieldPath<Temporal.Date>   {
-      date("endDate") 
+  public var endDate: FieldPath<String>   {
+      string("endDate") 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

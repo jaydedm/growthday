@@ -34,7 +34,7 @@ extension Checklist {
     
     model.fields(
       .field(checklist.owner, is: .required, ofType: .string),
-      .field(checklist.date, is: .required, ofType: .date),
+      .field(checklist.date, is: .required, ofType: .string),
       .field(checklist.items, is: .optional, ofType: .embeddedCollection(of: ItemCompletion.self)),
       .field(checklist.started, is: .optional, ofType: .bool),
       .field(checklist.completed, is: .optional, ofType: .bool),
@@ -54,7 +54,7 @@ extension Checklist: ModelIdentifiable {
 
 extension Checklist.IdentifierProtocol {
   public static func identifier(owner: String,
-      date: Temporal.Date) -> Self {
+      date: String) -> Self {
     .make(fields:[(name: "owner", value: owner), (name: "date", value: date)])
   }
 }
@@ -62,8 +62,8 @@ extension ModelPath where ModelType == Checklist {
   public var owner: FieldPath<String>   {
       string("owner") 
     }
-  public var date: FieldPath<Temporal.Date>   {
-      date("date") 
+  public var date: FieldPath<String>   {
+      string("date") 
     }
   public var started: FieldPath<Bool>   {
       bool("started") 

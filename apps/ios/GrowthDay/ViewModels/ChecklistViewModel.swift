@@ -91,7 +91,7 @@ class ChecklistViewModel {
             owner: "",
             title: "New Item",
             frequency: .none,
-            date: Temporal.Date(Date(), timeZone: .utc),
+            date: selectedDate.toYearMonthDay(),
             weekday: .none
         )
         placeholderItems.append(placeholder)
@@ -130,7 +130,7 @@ class ChecklistViewModel {
             
             // Set the end date so that this recurring task will not appear on Checklists for future dates
             var updatedChecklistItem = completableItem.checklistItem
-            updatedChecklistItem.endDate = determineEndDateFor(checklistItem: completableItem.checklistItem)
+            updatedChecklistItem.endDate = Date().toYearMonthDay()
             
             // Update local state with the updated recurring checklist item
             dailyChecklistItems[itemId] = updatedChecklistItem
@@ -191,11 +191,11 @@ class ChecklistViewModel {
         let newItemCompletion = ItemCompletion(
             itemId: newChecklistItem.id,
             completed: completableItem.itemCompletion.completed,
-            deleted: completableItem.itemCompletion.deleted, 
+            deleted: completableItem.itemCompletion.deleted,
             order: completableItem.itemCompletion.order
         )
             
-        updatedChecklistItem.endDate = determineEndDateFor(checklistItem: completableItem.checklistItem)
+        updatedChecklistItem.endDate = Date().toYearMonthDay()
         dailyChecklistItems[itemId] = updatedChecklistItem
         checklistItems[newChecklistItem.id] = newChecklistItem
         
@@ -272,7 +272,7 @@ class ChecklistViewModel {
                 owner: completableItem.checklistItem.owner,
                 title: newTitle,
                 frequency: .daily,
-                date: Temporal.Date(selectedDate, timeZone: .utc),
+                date: selectedDate.toYearMonthDay(),
                 weekday: .none
             )
             
@@ -289,7 +289,7 @@ class ChecklistViewModel {
             // set the endDate for the current recurring task, and create a new recurring task with the new title.
             if includeAllFutureInstances {
         
-                originalChecklistItem.endDate = determineEndDateFor(checklistItem: completableItem.checklistItem)
+                originalChecklistItem.endDate = Date().toYearMonthDay()
                 completableChecklistItems.removeValue(forKey: itemId)
                 dailyChecklistItems[itemId] = originalChecklistItem
                 dailyChecklistItems[newChecklistItem.id] = newChecklistItem
@@ -345,17 +345,17 @@ class ChecklistViewModel {
 
     private func getChecklistByDate() async {
         if let response = await GrowthDayAPI.query(request: .getChecklistBy(date: selectedDate)) {
-            checklist = response.items.first
+            checklist = response
         }
     }
     
     private func deriveCompletableChecklistItems() {
         let itemCompletionMap = checklist?.items?.reduce(into: [:]) { $0[$1?.itemId] = $1 } ?? [:]
-        let selectedTemporalDate = Temporal.Date(selectedDate, timeZone: .utc)
+        let dateString = selectedDate.toYearMonthDay()
 
         let filteredDailyItems = dailyChecklistItems.values.filter { item in
-            item.date <= selectedTemporalDate &&
-            (item.endDate == nil || item.endDate! >= selectedTemporalDate)
+            item.date <= dateString &&
+          (item.endDate == nil || (item.endDate.map { endDate in endDate > dateString }) == true)
         }
 
         let allItems = filteredDailyItems + checklistItems.values
@@ -386,7 +386,7 @@ class ChecklistViewModel {
             _ = await GrowthDayAPI.mutate(request: request)
         } else {
             guard let owner = await AuthSessionModel.getCurrentUser()?.userId else { return }
-            let newChecklist = Checklist(owner: owner, date: Temporal.Date(selectedDate, timeZone: .utc), items: Array(updatedItemCompletionMap.values))
+          let newChecklist = Checklist(owner: owner, date: selectedDate.toYearMonthDay(), items: Array(updatedItemCompletionMap.values))
             checklist = newChecklist
             deriveCompletableChecklistItems()
             _ = await GrowthDayAPI.mutate(request: .create(newChecklist, authMode: .amazonCognitoUserPools))
@@ -398,7 +398,7 @@ class ChecklistViewModel {
             owner: owner,
             title: taskName,
             frequency: .none,
-            date: Temporal.Date(selectedDate, timeZone: .utc),
+            date: selectedDate.toYearMonthDay(),
             weekday: .none
         )
     }
@@ -431,15 +431,6 @@ class ChecklistViewModel {
         
         Task {
             await upsertChecklist(newItemCompletions: [updatedItemCompletion])
-        }
-    }
-    
-    private func determineEndDateFor(checklistItem: ChecklistItem) -> Temporal.Date {
-        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
-        if checklistItem.date.foundationDate < Date() {
-            return Temporal.Date(yesterday, timeZone: .utc)
-        } else {
-            return Temporal.Date(Date(), timeZone: .utc)
         }
     }
 

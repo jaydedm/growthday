@@ -4,29 +4,34 @@ import AWSPluginsCore
 
 extension GraphQLRequest {
     
-    static func getChecklistBy(date: Date) async -> GraphQLRequest<Items<Checklist>> {
+    static func getChecklistBy(date: Date) async -> GraphQLRequest<Checklist?> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let dateString = date.toYearMonthDay()
-        let operationName = "listChecklists"
+        let operationName = "getChecklist"
         let document = """
-            query GetChecklistsBy {
-              \(operationName)(date: {beginsWith: "\(dateString)"}, owner: "\(owner)") {
-                items {
-                  date
-                  owner
-                  items {
+            query GetChecklist(
+                $owner: String!,
+                $date: String!
+            ) {
+                \(operationName)(owner: $owner, date: $date) {
+                    started
                     completed
-                    deleted
-                    itemId
-                  }
+                    owner
+                    date
+                    items {
+                      completed
+                      deleted
+                      itemId
+                      order
+                    }
                 }
-              }
             }
             """
         
-        return GraphQLRequest<Items<Checklist>>(
+        return GraphQLRequest<Checklist?>(
             document: document,
-            responseType: Items<Checklist>.self,
+            variables: ["owner": owner, "date": dateString],
+            responseType: Checklist?.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
@@ -72,7 +77,7 @@ extension GraphQLRequest {
             query ListNonRecurringChecklistItems {
               \(operationName)(
                 owner: "\(owner)",
-                date: {beginsWith: "\(dateString)"},
+                date: {eq: "\(dateString)"},
                 filter: {frequency: {eq: NONE}}
             )
                 {
@@ -177,8 +182,8 @@ extension GraphQLRequest {
 }
 
 struct UpdateChecklistItemInput: Encodable {
-    let date: Temporal.Date
-    var endDate: Temporal.Date?
+    let date: String
+    var endDate: String?
     var frequency: ItemFrequency
     let id: String
     var title: String
@@ -197,7 +202,7 @@ struct UpdateChecklistItemInput: Encodable {
 struct UpdateChecklistInput: Encodable {
     var completed: Bool? = false
     var started: Bool? = false
-    let date: Temporal.Date
+    let date: String
     var items: [ItemCompletion?]?
     let owner: String
     

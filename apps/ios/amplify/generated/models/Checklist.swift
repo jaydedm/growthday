@@ -4,7 +4,7 @@ import Foundation
 
 public struct Checklist: Model {
   public let owner: String
-  public let date: Temporal.Date
+  public let date: String
   public var items: [ItemCompletion?]?
   public var started: Bool?
   public var completed: Bool?
@@ -12,7 +12,7 @@ public struct Checklist: Model {
   public var updatedAt: Temporal.DateTime?
   
   public init(owner: String,
-      date: Temporal.Date,
+      date: String,
       items: [ItemCompletion?]? = nil,
       started: Bool? = nil,
       completed: Bool? = nil) {
@@ -25,7 +25,7 @@ public struct Checklist: Model {
       updatedAt: nil)
   }
   internal init(owner: String,
-      date: Temporal.Date,
+      date: String,
       items: [ItemCompletion?]? = nil,
       started: Bool? = nil,
       completed: Bool? = nil,

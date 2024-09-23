@@ -7,8 +7,8 @@ public struct ChecklistItem: Model {
   public var owner: String
   public var title: String
   public var frequency: ItemFrequency
-  public var date: Temporal.Date
-  public var endDate: Temporal.Date?
+  public var date: String
+  public var endDate: String?
   public var weekday: DayOfWeek
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
@@ -17,8 +17,8 @@ public struct ChecklistItem: Model {
       owner: String,
       title: String,
       frequency: ItemFrequency,
-      date: Temporal.Date,
-      endDate: Temporal.Date? = nil,
+      date: String,
+      endDate: String? = nil,
       weekday: DayOfWeek) {
     self.init(id: id,
       owner: owner,
@@ -34,8 +34,8 @@ public struct ChecklistItem: Model {
       owner: String,
       title: String,
       frequency: ItemFrequency,
-      date: Temporal.Date,
-      endDate: Temporal.Date? = nil,
+      date: String,
+      endDate: String? = nil,
       weekday: DayOfWeek,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
