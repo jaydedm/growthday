@@ -9,7 +9,7 @@ struct DailyFirePlayer: View {
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
     @State private var duration: Double? = nil
-
+    
     var body: some View {
         ZStack {
             GeometryReader { geometry in
@@ -39,11 +39,11 @@ struct DailyFirePlayer: View {
                             .offset(x: geometry.size.width / 2, y: geometry.size.height * 0.65)
                     }
             }
-
+            
             VStack(alignment: .leading) {
                 VStack(alignment: .leading) {
                     Spacer(minLength: 12)
-
+                    
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
                             Text("Your Daily 🔥")
@@ -51,13 +51,14 @@ struct DailyFirePlayer: View {
                             Text(dailyFire.title)
                                 .typography(.body)
                         }
-
+                        
                         Spacer()
+                        
                     }
                     .padding([.leading, .trailing], 12)
-
+                    
                     Spacer(minLength: 8)
-
+                    
                     HStack {
                         Button(action: handlePlayPause) {
                             SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
@@ -65,31 +66,32 @@ struct DailyFirePlayer: View {
                                 .frame(width: 16, height: 16)
                                 .tint(.iconPrimary)
                         }
-
+                        
                         Spacer()
-
+                        
                         if let duration {
                             let time = Formatters.toPlaybackTime(seconds: duration)
                             Text(time).font(.caption)
                         }
                     }.padding([.leading, .trailing], 12)
-
+                    
                     Spacer(minLength: 16)
-
+                    
                     ProgressView(value: 0, total: 1)
                         .progressViewStyle(DailyFireProgressViewStyle())
                         .padding([.leading, .trailing], 12)
-
+                    
                     Spacer(minLength: 14)
-
+                    
                 }
-                .highPriorityGesture(TapGesture().onEnded {
+                .contentShape(Rectangle())
+                .onTapGesture {
                     handlePlayPause()
-                })
-
+                }
+                
                 actionView()
                 Spacer(minLength: 12)
-
+                
                 if let description = dailyFire.description {
                     descriptionView(description)
                 }
@@ -99,19 +101,24 @@ struct DailyFirePlayer: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .clipped()
+        .onDisappear {
+            if player.currentItem?.entityType == .dailyfire && player.isPlaying && player.mode == .hidden {
+                player.mode =  .minimized
+            }
+        }
         .task {
             await socialProofModel.getOrCreate(dailyFire.slugId)
             if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
                 let asset = AVAsset(url: url)
                 let _duration = try? await asset.load(.duration).seconds
-
+                
                 withAnimation {
                     duration = _duration
                 }
             }
         }
     }
-
+    
     @ViewBuilder
     private func actionView() -> some View {
         HStack {
@@ -122,23 +129,29 @@ struct DailyFirePlayer: View {
                 themeVariant: .white
             )
             Spacer(minLength: 66)
-
-
-            ChatIcon()
-                .stroke(.white, lineWidth: 1)
-                .fill(.white.opacity(0))
-                .frame(width: 20, height: 20)
-
-            if let commentsCount = socialProofModel.socialProof?.commentsCount, commentsCount > 0 {
-                Text("\(commentsCount)")
-                    .typography(.captionSemibold)
-            } else {
-                Text("0")
-                    .typography(.captionSemibold)
+            
+            
+            HStack{
+                ChatIcon()
+                    .stroke(.white, lineWidth: 1)
+                    .fill(.white.opacity(0))
+                    .frame(width: 20, height: 20)
+                
+                if let commentsCount = socialProofModel.socialProof?.commentsCount, commentsCount > 0 {
+                    Text("\(commentsCount)")
+                        .typography(.captionSemibold)
+                } else {
+                    Text("0")
+                        .typography(.captionSemibold)
+                }
             }
-
+            .contentShape(Rectangle())
+            .onTapGesture {
+                handleExpandPlayer()
+            }
+            
             Spacer(minLength: 66)
-
+            
             if(dailyFire.slugId != "" ){
                 ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
                     ShareIcon()
@@ -158,7 +171,7 @@ struct DailyFirePlayer: View {
             Spacer()
         }.padding([.leading, .trailing], 12)
     }
-
+    
     @ViewBuilder
     private func descriptionView(_ description: String) -> some View {
         ZStack(alignment: .center) {
@@ -166,7 +179,7 @@ struct DailyFirePlayer: View {
                 .fill(.white.opacity(0.4))
                 .frame(height: 1)
                 .offset(y: -22)
-
+            
             VStack {
                 Spacer()
                 RichTextReaderView(
@@ -178,33 +191,44 @@ struct DailyFirePlayer: View {
                     linkColor: .white
                 )
                 .allowsHitTesting(true)
-
+                
                 Spacer()
             }
         }
         .background(.ultraThinMaterial.opacity(0.8))
         .frame(height: 44)
         .clipped()
-
+        
     }
-
-
+    
+    
     func handlePlayPause() {
         if player.currentItem?.entityType == .dailyfire {
             player.togglePlayPause()
             return
         }
-
+        
         dailyFire.action(context: SearchContext(player: player))
     }
-
+    
+    func handleExpandPlayer() {
+        if player.currentItem?.entityType == .dailyfire{
+            withAnimation {
+                player.mode = .portrait
+            }
+            return
+        }
+        
+        player.add(dailyFire.AVPlayerItems, playerMode: .portrait, autoPlay: false)
+        
+    }
     func handleShareIconTapped(entityId: String) {
         Analytics.track(event: Click(
             id: entityId,
             type: .button,
             name: "Share"
         ))
-
+        
         socialProofModel.incrementShareCount()
     }
 }
@@ -223,7 +247,7 @@ struct DailyFireBackground: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var heightMultiplier = 0.6
     @State var widthMultiplier = 1.5
-
+    
     var body: some View {
         GeometryReader { geometry in
             Rectangle()

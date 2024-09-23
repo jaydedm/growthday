@@ -9,13 +9,13 @@ struct SearchCard: View {
         let context = SearchContext(
             player: player
         )
-        
+
         await item.action(context: context)
     }
-    
+
     var body: some View {
         if item.imageUrl == nil { EmptyView() }
-        
+
         HStack {
             if let url = item.imageUrl {
                 Button(action: { Task { await handlePress() } }) {

@@ -38,7 +38,7 @@ struct MediaPlayerView: View {
 
                         PlayerBottomControls()
                             .zIndex(5)
-                    }.opacity(viewState.isShowingControls ? 1 : 0)
+                    }.opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
                     if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
                         HStack {

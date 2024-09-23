@@ -99,7 +99,11 @@ import AVKit
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.mode = playerMode
             speed = 1.0
-            if autoPlay { self.play() }
+          if autoPlay {
+            self.play()
+          } else {
+            self.pause()
+          }
         }
     }
     
