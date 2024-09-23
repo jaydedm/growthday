@@ -69,6 +69,23 @@ Resources:
         - Arn: !GetAtt ApplePaymentApiEventsQueue.Arn
           Id: AppleEventsTarget
 
+  RevenueCatBrazeEventsDevRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref EventBusArn
+      EventPattern:
+        source:
+          - "rudderstack"
+        detailType:
+          - "revenue-cat-event"
+        detail:
+          properties:
+            environment:
+              - "SANDBOX"
+      Targets:
+        - Arn: !GetAtt RevenueCatBrazeEventsDevQueue.Arn
+          Id: RevenueCatBrazeEventsTarget
+
   StripeInvoicePaidRule:
     Type: AWS::Events::Rule
     Properties:
@@ -133,6 +150,34 @@ Resources:
     Type: AWS::SQS::Queue
     Properties:
       QueueName: apple-payment-revenue-cat-events-dlq
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
+  RevenueCatBrazeEventsDevQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: revenue-cat-braze-events-dev
+      VisibilityTimeout: 1800
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt RevenueCatBrazeEventsDevDLQ.Arn
+        maxReceiveCount: 10
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: stack
+          Value: !Ref AWS::StackName
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
+  RevenueCatBrazeEventsDevDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: revenue-cat-braze-events-dev-dlq
       Tags:
         - Key: billing
           Value: GrowthDay 3.0
@@ -234,6 +279,33 @@ Resources:
             Queue: !GetAtt ApplePaymentRevenueCatEventsQueue.Arn
             BatchSize: 10
 
+  RevenueCatBrazeEventsDevFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: revenue-cat-braze-events/
+      Environment:
+        Variables:
+          ENV: 'DEV'
+      FunctionName: revenue-cat-braze-events-dev
+      Policies:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - SQSPollerPolicy:
+            QueueName: !GetAtt RevenueCatBrazeEventsDevQueue.QueueName
+      Events:
+        SQSEvent:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt RevenueCatBrazeEventsDevQueue.Arn
+            BatchSize: 10
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2020
+        Sourcemap: true
+        EntryPoints:
+          - src/app.ts
+
   StripePaymentRevenueCatEventsFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -299,6 +371,17 @@ Resources:
         - Key: repo
           Value: https://github.com/GrowthDay/client
 
+  RevenueCatBrazeEventsDevLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${RevenueCatBrazeEventsDevFunction}
+      RetentionInDays: 30
+      Tags:
+        - Key: billing
+          Value: GrowthDay 3.0
+        - Key: repo
+          Value: https://github.com/GrowthDay/client
+
   StripePaymentRevenueCatEventsLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -328,6 +411,9 @@ Outputs:
   ApplePaymentRevenueCatEventsFunction:
     Description: "ApplePaymentRevenueCatEventsFunction ARN"
     Value: !GetAtt ApplePaymentRevenueCatEventsFunction.Arn
+  RevenueCatBrazeEventsDevFunction:
+    Description: "DEV RevenueCatBrazeEventsFunction ARN"
+    Value: !GetAtt RevenueCatBrazeEventsDevFunction.Arn
   StripePaymentRevenueCatEventsFunction:
     Description: "StripePaymentRevenueCatEventsFunction ARN"
     Value: !GetAtt StripePaymentRevenueCatEventsFunction.Arn
