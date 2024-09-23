@@ -106,13 +106,13 @@
     },
     "recurring-saved": "Tarea recurrente guardada",
     "task-completed": "¡Un esfuerzo impresionante! ¡Tarea completada!",
-    "task-item": "Elemento de tarea"
+    "task-item": "Añadir una tarea"
   },
   "checklist-new-item": {
     "save": "Guardar"
   },
   "checklist": {
-    "add": "Añadir una tarea",
+    "add": "Agregar nuevo",
     "errors": {
       "create": "Error al crear la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar la lista de verificación. ¡Vuelve a intentarlo más tarde!",
@@ -623,9 +623,7 @@
     "tabNotes": "Notas",
     "tabOutline": "Esquema",
     "title": "Aprenda",
-    "viewAll": "Ver todos",
-    "live": "En vivo",
-    "join-event": "Unirse al evento"
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "aria": {
@@ -777,11 +775,14 @@
     "page-description": "Realiza un seguimiento y puntúa tu mentalidad, hábitos y estado de ánimo. ¡Los puntajes de vida diarios y semanales te brindan recomendaciones que cambiarán tu vida!",
     "page-title": "Herramientas poderosas para medir sus hábitos, estado de ánimo y productividad",
     "progress-bar": "Barra de progreso para Lifescore",
+    "recommendations": "Recomendado para ti",
     "score-button": "Botón de puntuación",
     "scores-button-group": "Grupo de botones Puntuaciones",
     "title": "Puntuaciones de vida",
-    "write-journal": "Escribir entrada en el diario",
-    "recommendations": "Recomendado para ti"
+    "write-journal": "Escribir entrada en el diario"
+  },
+  "lifescore": {
+    "recommedations": "Recomendado para ti"
   },
   "meetups": {
     "create": {

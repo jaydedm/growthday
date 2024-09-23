@@ -188,7 +188,7 @@ export function ChecklistList({
               onClick={handleAddNew}
               sx={{ mt: 1 }}
             >
-              <Trans id="checklist.add">Add a task</Trans>
+              <Trans id="checklist.add">Add New</Trans>
             </Button>
 
             {showShareButton && <ShareButton isTextButton onClick={handleShare} />}

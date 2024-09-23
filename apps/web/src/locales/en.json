@@ -106,13 +106,13 @@
     },
     "recurring-saved": "Recurring task saved",
     "task-completed": "Awesome effort! Task completed!",
-    "task-item": "Task Item"
+    "task-item": "Add a task"
   },
   "checklist-new-item": {
     "save": "Save"
   },
   "checklist": {
-    "add": "Add a task",
+    "add": "Add New",
     "errors": {
       "create": "Error creating Checklist. Please try again later!",
       "delete": "Error deleting Checklist. Please try again later!",
@@ -780,6 +780,9 @@
     "scores-button-group": "Scores button group",
     "title": "Life Scores",
     "write-journal": "Write Journal Entry"
+  },
+  "lifescore": {
+    "recommedations": "Recommended For You"
   },
   "meetups": {
     "create": {

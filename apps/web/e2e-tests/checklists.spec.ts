@@ -139,13 +139,13 @@ test.describe('Checklists', () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
       await page.waitForLoadState('domcontentloaded');
-      await expect(page.getByPlaceholder('Task Item').nth(2)).toBeVisible();
+      await expect(page.getByPlaceholder('Add a task').nth(2)).toBeVisible();
     });
 
     await test.step('should save new checklist item with mouse click', async () => {
-      await page.getByPlaceholder('Task Item').nth(0).fill('Task A');
+      await page.getByPlaceholder('Add a task').nth(0).fill('Task A');
       await page.getByRole('button', { name: 'Save' }).click();
-      await expect(page.getByPlaceholder('Task Item').nth(2)).not.toBeVisible();
+      await expect(page.getByPlaceholder('Add a task').nth(2)).not.toBeVisible();
       await wait(2000);
     });
 
@@ -164,7 +164,7 @@ test.describe('Checklists', () => {
     await test.step('should delete item', async () => {
       await page.locator('#checklist-item-menu-button').nth(0).click();
       await page.locator('#checklist-item-delete-button').click();
-      await expect(page.getByPlaceholder('Task Item').nth(0)).toBeVisible();
+      await expect(page.getByPlaceholder('Add a task').nth(0)).toBeVisible();
     });
   });
 });

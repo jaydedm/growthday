@@ -106,13 +106,13 @@
     },
     "recurring-saved": "Tâche récurrente enregistrée",
     "task-completed": "Effort impressionnant! Tâche terminée !",
-    "task-item": "Élément de tâche"
+    "task-item": "Ajouter une tâche"
   },
   "checklist-new-item": {
     "save": "Enregistrer"
   },
   "checklist": {
-    "add": "Ajouter une tâche",
+    "add": "Ajouter un nouveau",
     "errors": {
       "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard!",
@@ -623,9 +623,7 @@
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",
     "title": "Apprenez",
-    "viewAll": "Afficher tout",
-    "live": "En direct",
-    "join-event": "Participer à l'événement"
+    "viewAll": "Afficher tout"
   },
   "left-nav": {
     "aria": {
@@ -777,11 +775,14 @@
     "page-description": "Suivez et notez votre état d'esprit, vos habitudes et votre humeur. Les scores de vie quotidiens et hebdomadaires vous donnent des recommandations qui changeront votre vie!",
     "page-title": "Des outils puissants pour mesurer vos habitudes, votre humeur et votre productivité",
     "progress-bar": "Barre de progression pour Lifescore",
+    "recommendations": "Recommandé pour vous",
     "score-button": "Bouton Score",
     "scores-button-group": "Groupe de boutons Scores",
     "title": "Scores de vie",
-    "write-journal": "Écrire une entrée de journal",
-    "recommendations": "Recommandé pour vous"
+    "write-journal": "Écrire une entrée de journal"
+  },
+  "lifescore": {
+    "recommedations": "Recommandé pour vous"
   },
   "meetups": {
     "create": {
