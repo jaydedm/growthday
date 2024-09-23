@@ -6,7 +6,6 @@ public struct DashboardCardItem: Model {
   public let id: String
   public var order: Int
   public var type: DashboardCardItemType?
-  public var streakType: DashboardCardItemStreakType?
   public var image: DashboardCardImage?
   internal var _parent: LazyReference<DashboardCard>
   public var parent: DashboardCard?   {
@@ -23,7 +22,6 @@ public struct DashboardCardItem: Model {
   public init(id: String = UUID().uuidString,
       order: Int,
       type: DashboardCardItemType? = nil,
-      streakType: DashboardCardItemStreakType? = nil,
       image: DashboardCardImage? = nil,
       parent: DashboardCard? = nil,
       entityId: String? = nil,
@@ -32,7 +30,6 @@ public struct DashboardCardItem: Model {
     self.init(id: id,
       order: order,
       type: type,
-      streakType: streakType,
       image: image,
       parent: parent,
       entityId: entityId,
@@ -44,7 +41,6 @@ public struct DashboardCardItem: Model {
   internal init(id: String = UUID().uuidString,
       order: Int,
       type: DashboardCardItemType? = nil,
-      streakType: DashboardCardItemStreakType? = nil,
       image: DashboardCardImage? = nil,
       parent: DashboardCard? = nil,
       entityId: String? = nil,
@@ -55,7 +51,6 @@ public struct DashboardCardItem: Model {
       self.id = id
       self.order = order
       self.type = type
-      self.streakType = streakType
       self.image = image
       self._parent = LazyReference(parent)
       self.entityId = entityId
@@ -72,7 +67,6 @@ public struct DashboardCardItem: Model {
       id = try values.decode(String.self, forKey: .id)
       order = try values.decode(Int.self, forKey: .order)
       type = try? values.decode(DashboardCardItemType?.self, forKey: .type)
-      streakType = try? values.decode(DashboardCardItemStreakType?.self, forKey: .streakType)
       image = try? values.decode(DashboardCardImage?.self, forKey: .image)
       _parent = try values.decodeIfPresent(LazyReference<DashboardCard>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       entityId = try? values.decode(String?.self, forKey: .entityId)
@@ -86,7 +80,6 @@ public struct DashboardCardItem: Model {
       try container.encode(id, forKey: .id)
       try container.encode(order, forKey: .order)
       try container.encode(type, forKey: .type)
-      try container.encode(streakType, forKey: .streakType)
       try container.encode(image, forKey: .image)
       try container.encode(_parent, forKey: .parent)
       try container.encode(entityId, forKey: .entityId)

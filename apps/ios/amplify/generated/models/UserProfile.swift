@@ -16,6 +16,7 @@ public struct UserProfile: Model {
   public var messages: List<Message>?
   public var activeViewSessions: List<ActiveViewSession>?
   public var rsvps: List<EventRSVP>?
+  public var leaderboards: List<Leaderboard>?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -31,7 +32,8 @@ public struct UserProfile: Model {
       comments: List<Comment>? = [],
       messages: List<Message>? = [],
       activeViewSessions: List<ActiveViewSession>? = [],
-      rsvps: List<EventRSVP>? = []) {
+      rsvps: List<EventRSVP>? = [],
+      leaderboards: List<Leaderboard>? = []) {
     self.init(owner: owner,
       displayName: displayName,
       bio: bio,
@@ -45,6 +47,7 @@ public struct UserProfile: Model {
       messages: messages,
       activeViewSessions: activeViewSessions,
       rsvps: rsvps,
+      leaderboards: leaderboards,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -61,6 +64,7 @@ public struct UserProfile: Model {
       messages: List<Message>? = [],
       activeViewSessions: List<ActiveViewSession>? = [],
       rsvps: List<EventRSVP>? = [],
+      leaderboards: List<Leaderboard>? = [],
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.owner = owner
@@ -76,6 +80,7 @@ public struct UserProfile: Model {
       self.messages = messages
       self.activeViewSessions = activeViewSessions
       self.rsvps = rsvps
+      self.leaderboards = leaderboards
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }

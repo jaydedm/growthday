@@ -16,6 +16,7 @@ public struct MonthlyLifescore: Model {
   public var learningScore: Int
   public var averageScorePercentage: Int
   public var createdAt: Temporal.DateTime
+  public var parentId: String?
   public var owner: String?
   public var updatedAt: Temporal.DateTime?
   
@@ -32,6 +33,7 @@ public struct MonthlyLifescore: Model {
       learningScore: Int,
       averageScorePercentage: Int,
       createdAt: Temporal.DateTime,
+      parentId: String? = nil,
       owner: String? = nil) {
     self.init(id: id,
       healthScore: healthScore,
@@ -46,6 +48,7 @@ public struct MonthlyLifescore: Model {
       learningScore: learningScore,
       averageScorePercentage: averageScorePercentage,
       createdAt: createdAt,
+      parentId: parentId,
       owner: owner,
       updatedAt: nil)
   }
@@ -62,6 +65,7 @@ public struct MonthlyLifescore: Model {
       learningScore: Int,
       averageScorePercentage: Int,
       createdAt: Temporal.DateTime,
+      parentId: String? = nil,
       owner: String? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
@@ -77,6 +81,7 @@ public struct MonthlyLifescore: Model {
       self.learningScore = learningScore
       self.averageScorePercentage = averageScorePercentage
       self.createdAt = createdAt
+      self.parentId = parentId
       self.owner = owner
       self.updatedAt = updatedAt
   }

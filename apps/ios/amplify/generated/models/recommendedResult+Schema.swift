@@ -5,7 +5,8 @@ import Foundation
 extension recommendedResult {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
-    case itemList
+    case items
+    case recommendationId
   }
   
   public static let keys = CodingKeys.self
@@ -18,7 +19,8 @@ extension recommendedResult {
     model.syncPluralName = "recommendedResults"
     
     model.fields(
-      .field(recommendedResult.itemList, is: .optional, ofType: .embeddedCollection(of: recommendedItem.self))
+      .field(recommendedResult.items, is: .optional, ofType: .embeddedCollection(of: recommendedItem.self)),
+      .field(recommendedResult.recommendationId, is: .optional, ofType: .string)
     )
     }
 }

@@ -16,6 +16,7 @@ public struct DailyLifescore: Model {
   public var nutritionScore: Int
   public var averageScorePercentage: Int
   public var createdAt: Temporal.DateTime
+  public var parentId: String?
   public var owner: String?
   public var updatedAt: Temporal.DateTime?
   
@@ -32,6 +33,7 @@ public struct DailyLifescore: Model {
       nutritionScore: Int,
       averageScorePercentage: Int,
       createdAt: Temporal.DateTime,
+      parentId: String? = nil,
       owner: String? = nil) {
     self.init(id: id,
       clarityScore: clarityScore,
@@ -46,6 +48,7 @@ public struct DailyLifescore: Model {
       nutritionScore: nutritionScore,
       averageScorePercentage: averageScorePercentage,
       createdAt: createdAt,
+      parentId: parentId,
       owner: owner,
       updatedAt: nil)
   }
@@ -62,6 +65,7 @@ public struct DailyLifescore: Model {
       nutritionScore: Int,
       averageScorePercentage: Int,
       createdAt: Temporal.DateTime,
+      parentId: String? = nil,
       owner: String? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
@@ -77,6 +81,7 @@ public struct DailyLifescore: Model {
       self.nutritionScore = nutritionScore
       self.averageScorePercentage = averageScorePercentage
       self.createdAt = createdAt
+      self.parentId = parentId
       self.owner = owner
       self.updatedAt = updatedAt
   }

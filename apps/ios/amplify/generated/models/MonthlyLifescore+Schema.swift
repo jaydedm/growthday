@@ -18,6 +18,7 @@ extension MonthlyLifescore {
     case learningScore
     case averageScorePercentage
     case createdAt
+    case parentId
     case owner
     case updatedAt
   }
@@ -36,6 +37,7 @@ extension MonthlyLifescore {
     model.syncPluralName = "MonthlyLifescores"
     
     model.attributes(
+      .index(fields: ["parentId", "owner"], name: "monthlyLifescoresByParentIdAndOwner"),
       .index(fields: ["owner", "createdAt"], name: "monthlyLifescoresByOwnerAndCreatedAt"),
       .primaryKey(fields: [monthlyLifescore.id])
     )
@@ -54,6 +56,7 @@ extension MonthlyLifescore {
       .field(monthlyLifescore.learningScore, is: .required, ofType: .int),
       .field(monthlyLifescore.averageScorePercentage, is: .required, ofType: .int),
       .field(monthlyLifescore.createdAt, is: .required, ofType: .dateTime),
+      .field(monthlyLifescore.parentId, is: .optional, ofType: .string),
       .field(monthlyLifescore.owner, is: .optional, ofType: .string),
       .field(monthlyLifescore.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -106,6 +109,9 @@ extension ModelPath where ModelType == MonthlyLifescore {
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 
+    }
+  public var parentId: FieldPath<String>   {
+      string("parentId") 
     }
   public var owner: FieldPath<String>   {
       string("owner") 

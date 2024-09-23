@@ -32,6 +32,7 @@ public struct Entity: Model {
         try await _parent.get()
       } 
     }
+  public var authorPublicProfileId: String?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -53,7 +54,8 @@ public struct Entity: Model {
       order: Int? = nil,
       rootSlugId: String? = nil,
       children: EntityRelations? = nil,
-      parent: EntityRelations? = nil) {
+      parent: EntityRelations? = nil,
+      authorPublicProfileId: String? = nil) {
     self.init(slugId: slugId,
       entityType: entityType,
       title: title,
@@ -73,6 +75,7 @@ public struct Entity: Model {
       rootSlugId: rootSlugId,
       children: children,
       parent: parent,
+      authorPublicProfileId: authorPublicProfileId,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -95,6 +98,7 @@ public struct Entity: Model {
       rootSlugId: String? = nil,
       children: EntityRelations? = nil,
       parent: EntityRelations? = nil,
+      authorPublicProfileId: String? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.slugId = slugId
@@ -116,6 +120,7 @@ public struct Entity: Model {
       self.rootSlugId = rootSlugId
       self._children = LazyReference(children)
       self._parent = LazyReference(parent)
+      self.authorPublicProfileId = authorPublicProfileId
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }
@@ -146,6 +151,7 @@ public struct Entity: Model {
       rootSlugId = try? values.decode(String?.self, forKey: .rootSlugId)
       _children = try values.decodeIfPresent(LazyReference<EntityRelations>.self, forKey: .children) ?? LazyReference(identifiers: nil)
       _parent = try values.decodeIfPresent(LazyReference<EntityRelations>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
+      authorPublicProfileId = try? values.decode(String?.self, forKey: .authorPublicProfileId)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
@@ -170,6 +176,7 @@ public struct Entity: Model {
       try container.encode(rootSlugId, forKey: .rootSlugId)
       try container.encode(_children, forKey: .children)
       try container.encode(_parent, forKey: .parent)
+      try container.encode(authorPublicProfileId, forKey: .authorPublicProfileId)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)
   }

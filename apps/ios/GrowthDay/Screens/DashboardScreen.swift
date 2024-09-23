@@ -17,7 +17,7 @@ struct DashboardScreen: View {
             Spacer(minLength: 24)
             
             if let featuredVideo = dashboardScreenModel.featuredVideo {
-                DashboardCard {
+                DashboardCardView {
                     FeaturedVideoCard(featuredVideo: featuredVideo)
                 }
             }
@@ -26,7 +26,7 @@ struct DashboardScreen: View {
             
             
             NavigationLink(value: HomeStackNavigationPath.lifeScores) {
-                DashboardCard {
+                DashboardCardView {
                     HStack() {
                         VStack() {
                             Text("Score your day & capture gratitude")

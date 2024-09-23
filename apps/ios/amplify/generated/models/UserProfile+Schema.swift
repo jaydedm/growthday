@@ -18,6 +18,7 @@ extension UserProfile {
     case messages
     case activeViewSessions
     case rsvps
+    case leaderboards
     case createdAt
     case updatedAt
   }
@@ -57,6 +58,7 @@ extension UserProfile {
       .hasMany(userProfile.messages, is: .optional, ofType: Message.self, associatedFields: [Message.keys.authorId]),
       .hasMany(userProfile.activeViewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.userProfile]),
       .hasMany(userProfile.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.userProfile]),
+      .hasMany(userProfile.leaderboards, is: .optional, ofType: Leaderboard.self, associatedFields: [Leaderboard.keys.profile]),
       .field(userProfile.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(userProfile.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -106,6 +108,9 @@ extension ModelPath where ModelType == UserProfile {
     }
   public var rsvps: ModelPath<EventRSVP>   {
       EventRSVP.Path(name: "rsvps", isCollection: true, parent: self) 
+    }
+  public var leaderboards: ModelPath<Leaderboard>   {
+      Leaderboard.Path(name: "leaderboards", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

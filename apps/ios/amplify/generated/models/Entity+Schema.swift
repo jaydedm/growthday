@@ -24,6 +24,7 @@ extension Entity {
     case rootSlugId
     case children
     case parent
+    case authorPublicProfileId
     case createdAt
     case updatedAt
   }
@@ -70,6 +71,7 @@ extension Entity {
       .field(entity.rootSlugId, is: .optional, ofType: .string),
       .hasOne(entity.children, is: .optional, ofType: EntityRelations.self, associatedFields: [EntityRelations.keys.entity]),
       .belongsTo(entity.parent, is: .optional, ofType: EntityRelations.self, targetNames: ["parentId"]),
+      .field(entity.authorPublicProfileId, is: .optional, ofType: .string),
       .field(entity.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(entity.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -131,6 +133,9 @@ extension ModelPath where ModelType == Entity {
     }
   public var parent: ModelPath<EntityRelations>   {
       EntityRelations.Path(name: "parent", parent: self) 
+    }
+  public var authorPublicProfileId: FieldPath<String>   {
+      string("authorPublicProfileId") 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

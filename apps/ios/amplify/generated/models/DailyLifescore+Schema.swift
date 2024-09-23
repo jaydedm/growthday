@@ -18,6 +18,7 @@ extension DailyLifescore {
     case nutritionScore
     case averageScorePercentage
     case createdAt
+    case parentId
     case owner
     case updatedAt
   }
@@ -36,6 +37,7 @@ extension DailyLifescore {
     model.syncPluralName = "DailyLifescores"
     
     model.attributes(
+      .index(fields: ["parentId", "owner"], name: "dailyLifescoresByParentIdAndOwner"),
       .index(fields: ["owner", "createdAt"], name: "dailyLifescoresByOwnerAndCreatedAt"),
       .primaryKey(fields: [dailyLifescore.id])
     )
@@ -54,6 +56,7 @@ extension DailyLifescore {
       .field(dailyLifescore.nutritionScore, is: .required, ofType: .int),
       .field(dailyLifescore.averageScorePercentage, is: .required, ofType: .int),
       .field(dailyLifescore.createdAt, is: .required, ofType: .dateTime),
+      .field(dailyLifescore.parentId, is: .optional, ofType: .string),
       .field(dailyLifescore.owner, is: .optional, ofType: .string),
       .field(dailyLifescore.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -106,6 +109,9 @@ extension ModelPath where ModelType == DailyLifescore {
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 
+    }
+  public var parentId: FieldPath<String>   {
+      string("parentId") 
     }
   public var owner: FieldPath<String>   {
       string("owner") 

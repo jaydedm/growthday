@@ -3,5 +3,6 @@ import Amplify
 import Foundation
 
 public struct recommendedResult: Embeddable {
-  var itemList: [recommendedItem?]?
+  var items: [recommendedItem?]?
+  var recommendationId: String?
 }

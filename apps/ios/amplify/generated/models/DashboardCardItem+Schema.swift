@@ -8,7 +8,6 @@ extension DashboardCardItem {
     case id
     case order
     case type
-    case streakType
     case image
     case parent
     case entityId
@@ -42,7 +41,6 @@ extension DashboardCardItem {
       .field(dashboardCardItem.id, is: .required, ofType: .string),
       .field(dashboardCardItem.order, is: .required, ofType: .int),
       .field(dashboardCardItem.type, is: .optional, ofType: .enum(type: DashboardCardItemType.self)),
-      .field(dashboardCardItem.streakType, is: .optional, ofType: .enum(type: DashboardCardItemStreakType.self)),
       .field(dashboardCardItem.image, is: .optional, ofType: .embedded(type: DashboardCardImage.self)),
       .belongsTo(dashboardCardItem.parent, is: .optional, ofType: DashboardCard.self, targetNames: ["date"]),
       .field(dashboardCardItem.entityId, is: .optional, ofType: .string),

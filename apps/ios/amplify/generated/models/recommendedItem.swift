@@ -3,5 +3,21 @@ import Amplify
 import Foundation
 
 public struct recommendedItem: Embeddable {
-  var itemId: String?
+  var createdAt: Temporal.DateTime?
+  var images: [EntityImage?]?
+  var slugId: String?
+  var visibility: String?
+  var entityType: String?
+  var rootSlugId: String?
+  var description: String?
+  var liveState: EntityLiveState?
+  var startTime: Temporal.DateTime?
+  var duration: Int?
+  var title: String?
+  var parentId: String?
+  var order: Int?
+  var updatedAt: Temporal.DateTime?
+  var publishAt: Temporal.Date?
+  var validUntil: Temporal.DateTime?
+  var redirectId: String?
 }
