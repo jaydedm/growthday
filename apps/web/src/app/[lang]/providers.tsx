@@ -20,6 +20,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
 import InitColorSchemeScript from '@mui/system/InitColorSchemeScript';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experimental';
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
@@ -101,6 +102,7 @@ export function Providers({
                 <AppSnackbarProvider />
                 <FeedbackProvider />
               </CssVarsProvider>
+              <ReactQueryDevtools initialIsOpen={false} />
             </ReactQueryStreamedHydration>
           </QueryClientProvider>
         </AppRouterCacheProvider>

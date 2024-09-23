@@ -1,21 +1,22 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
+import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
+import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
+import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
+import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
+import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
+import { renewOfferHandler } from '../functions/payment/mutations/renew-offer/resource';
+import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
+import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
+import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
+import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
+import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import { getResourceName } from '../utils/get-resource-name';
-import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
-import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
-import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
-import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
-import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
-import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
-import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
-import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
-import { renewOfferHandler } from '../functions/payment/mutations/renew-offer/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -139,6 +140,7 @@ export const auth = defineAuth({
     allow.resource(purchaseOfferHandler).to(['getUser']),
     allow.resource(getEntitlementsHandler).to(['getUser']),
     allow.resource(getStripeTransactionsHandler).to(['getUser']),
-    allow.resource(renewOfferHandler).to(['getUser'])
+    allow.resource(renewOfferHandler).to(['getUser']),
+    allow.resource(getRecommendationsHandler).to(['getUser'])
   ]
 });

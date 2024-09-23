@@ -3,23 +3,23 @@
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
-import { ChallengeUnlocksIn } from './challenge-unlocks-in';
-import { ChallengeSocialProof } from './challenge-social-proof';
-import { ChallengeProgressBar } from './challenge-progress-bar';
-import { ChallengeCompletedOn } from './challenge-completed-on';
-import { challengeUtils } from '../../utils/challenge-utils';
+import { AspectRatio } from '@/components/aspect-ratio';
 import { absoluteFill } from '@/utils/styles';
 import { Trans } from '@lingui/macro';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import { Box } from '@mui/material';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { AspectRatio } from '@/components/aspect-ratio';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import Image from 'next/image';
 import { CHALLENGE_BLUR_HASH } from '../../constants/blur-hash';
-import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { challengeUtils } from '../../utils/challenge-utils';
+import { ChallengeCompletedOn } from './challenge-completed-on';
+import { ChallengeProgressBar } from './challenge-progress-bar';
+import { ChallengeSocialProof } from './challenge-social-proof';
+import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 
 export type ChallengeCardProps = {
   entity: ListChallengeItem;
@@ -51,7 +51,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
               loading="lazy"
               fill
               style={{ objectFit: 'cover' }}
-              src={image.url}
+              src={image?.url}
               alt={entity.title}
             />
           )}

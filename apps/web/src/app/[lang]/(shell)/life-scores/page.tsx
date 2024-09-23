@@ -1,13 +1,19 @@
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import lifescoresImage from '@/assets/images/lifescores.webp';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getI18nServer } from '@/i18n/server';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
-import { prefetchLifescoreHistory } from './api/prefetch-lifescore-history';
+import { Suspense } from 'react';
+import { getRecommendations } from '../learn/api/recommendations/get-recommendations';
+import { RecommendationsEntityCarousel } from '../learn/components/entities/recommendations-entity-carousel';
+import { SkeletonEntityCarousel } from '../learn/components/entities/shadow-entity-carousel';
+import { getLifescoreHistory } from './api/get-lifescore-history';
 import { lifescoreDayRanges } from './assessments/constants/labels';
 import { LifescoreHistorySummary } from './components/lifescore-history-summary';
 
@@ -47,10 +53,44 @@ export default async function LifescoresPage(
   const lang = props.params?.lang || 'en';
   await getI18nServer(lang);
   const { i18n } = useLingui();
+  const user = await getCurrentUserServer();
+  const graphqlClient = await getServerGraphqlClient();
+  const queryClient = getServerQueryClient();
 
-  // Fetch the lifescores for daily and monthly
-  prefetchLifescoreHistory('daily', lifescoreDayRanges['daily']);
-  prefetchLifescoreHistory('monthly', lifescoreDayRanges['monthly']);
+  // The type of recommender to show at the bottom of the page.
+  const recommenderType = 'TOP_PICKS';
+  const entityTypes = ['GROWTH_REC'];
+  const numRecommendations = 12;
+
+  // Only prefetch lifescores if we know the user
+  if (user) {
+    queryClient.prefetchQuery(
+      getLifescoreHistory(
+        graphqlClient,
+        user.id,
+        'daily',
+        lifescoreDayRanges['daily']
+      )
+    );
+
+    queryClient.prefetchQuery(
+      getLifescoreHistory(
+        graphqlClient,
+        user.id,
+        'monthly',
+        lifescoreDayRanges['monthly']
+      )
+    );
+
+    queryClient.prefetchQuery(
+      getRecommendations(
+        graphqlClient,
+        recommenderType,
+        entityTypes,
+        numRecommendations
+      )
+    );
+  }
 
   return (
     <PageLayout
@@ -66,6 +106,27 @@ export default async function LifescoresPage(
       <HydrationBoundary state={dehydrate(getServerQueryClient())}>
         <LifescoreHistorySummary lifescoreType="daily" />
         <LifescoreHistorySummary lifescoreType="monthly" />
+
+        <Suspense
+          fallback={
+            <SkeletonEntityCarousel
+              title={
+                <Trans id="lifescore.recommedations">Recommended For You</Trans>
+              }
+              rows={1}
+            />
+          }
+        >
+          <RecommendationsEntityCarousel
+            data-testid="lifescore-recs"
+            recommenderType={recommenderType}
+            entityTypes={entityTypes}
+            numItems={numRecommendations}
+            title={
+              <Trans id="lifescore.recommedations">Recommended For You</Trans>
+            }
+          />
+        </Suspense>
       </HydrationBoundary>
     </PageLayout>
   );

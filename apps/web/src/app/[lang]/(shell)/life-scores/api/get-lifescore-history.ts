@@ -1,33 +1,29 @@
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { getServerQueryClient } from '@/libs/react-query/server';
+import { GraphqlClient } from '@/libs/amplify/types';
+import {
+  DefaultError,
+  QueryKey,
+  UseSuspenseQueryOptions
+} from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { Lifescores, LifescoreType } from '../assessments/constants/labels';
 import { getLifescoreHistoryQueryKey } from './constants';
 
-/**
- * Prefetches and caches the history of lifescores (daily or monthly) for a specified time range.
- *
- * @param {LifescoreType} lifescoreType - The type of lifescore to fetch (`daily` or `monthly`).
- * @param {number} dayRangeFilter - The number of days (for daily) or months (for monthly) to go back for fetching data.
- * @returns {Promise<void>} - A promise that resolves once the data has been fetched and cached.
- */
-export async function prefetchLifescoreHistory(
+export function getLifescoreHistory(
+  graphqlClient: GraphqlClient,
+  owner: string,
   lifescoreType: LifescoreType,
   dayRangeFilter: number
-): Promise<void> {
-  const user = await getCurrentUserServer();
+): UseSuspenseQueryOptions<
+  Lifescores | null,
+  DefaultError,
+  Lifescores | null,
+  QueryKey
+> {
   const queryKey = getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter);
-  const queryClient = getServerQueryClient();
-  const graphqlClient = await getServerGraphqlClient();
-  const owner = user ? `${user.id}::${user.id}` : '';
 
-  if (!owner) return;
-
-  // Prefetch lifescore data and store it in the react-query cache
-  await queryClient.prefetchQuery({
+  return {
     queryKey,
-    async queryFn(): Promise<Lifescores> {
+    queryFn: async () => {
       // Calculate the start date based on the dayRangeFilter
       const fromDate = dayjs()
         .startOf('day') // Start from the beginning of the day
@@ -89,5 +85,5 @@ export async function prefetchLifescoreHistory(
 
       return data;
     }
-  });
+  };
 }

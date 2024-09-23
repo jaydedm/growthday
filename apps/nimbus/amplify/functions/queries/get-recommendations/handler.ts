@@ -9,8 +9,12 @@ import {
   PredictedItem
 } from '@aws-sdk/client-personalize-runtime';
 import { GraphQLResult } from 'aws-amplify/api';
+import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import { compact } from 'lodash';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 import { appsyncClient } from '../../utils/appsync-client';
+import { getUserAttributes } from '../../utils/cognito';
+import { assertAuthValidation } from '../../utils/validations';
 import {
   Entity,
   RecommendationResponse,
@@ -24,6 +28,7 @@ const logger = new Logger({
 });
 
 const { AWS_ACCOUNT = '', AWS_REGION = 'us-east-1' } = process.env;
+const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 const personalizeClient = new PersonalizeRuntimeClient({ region: AWS_REGION });
 const DEFAULT_NUM_RESULTS = 24;
 
@@ -58,14 +63,34 @@ export const handler = async (
   event: any
 ): Promise<RecommendedResult | null | undefined> => {
   try {
+    logger.debug('Processing event: ', JSON.stringify(event));
+
     const {
       itemId,
       numResults = DEFAULT_NUM_RESULTS,
       recommenderType = RecommenderType.TOP_PICKS,
       entityTypes = []
     } = event.arguments;
-    const uuid = event.identity.claims['custom:uuid'];
+    let uuid = event.identity.claims['custom:uuid'];
 
+    if (!uuid) {
+      // We don't have a UUID in the identity block so need to go look it up.
+      assertAuthValidation(event);
+      const { username } = event.identity as AppSyncIdentityCognito;
+
+      logger.debug('Fetching user attributes from Cognito', {
+        username,
+        userPoolId
+      });
+
+      const userAttributes = await getUserAttributes({
+        userPoolId,
+        username
+      });
+      logger.debug('userAttributes: ', JSON.stringify(userAttributes));
+
+      uuid = userAttributes['custom:uuid'];
+    }
     logger.debug(`Lambda execution started. User UUID: ${uuid}`);
 
     // Get recommendations

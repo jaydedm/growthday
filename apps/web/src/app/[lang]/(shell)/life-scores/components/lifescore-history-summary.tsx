@@ -2,18 +2,17 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import {
   LifescoreType,
   lifescoreTypeLabels
 } from '../assessments/constants/labels';
 import { BeginAssessmentButton } from './begin-assessment-button';
 import { LifescoreHistoryCard } from './lifescore-history-card';
-import { Suspense } from 'react';
-import Skeleton from '@mui/material/Skeleton';
 
 export type LifescoreSummaryProps = {
   lifescoreType: LifescoreType;

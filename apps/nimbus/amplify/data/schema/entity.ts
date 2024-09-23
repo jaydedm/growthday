@@ -1,11 +1,11 @@
 import { a } from '@aws-amplify/backend';
-import { getRecommendationsHandler } from '../../functions/queries/get-recommendations/resource';
 import {
   createMeetupHandler,
   endMeetupHandler,
   joinMeetupHandler,
   startMeetupHandler
 } from '../../functions/mutations/meetups/resource';
+import { getRecommendationsHandler } from '../../functions/queries/get-recommendations/resource';
 
 export const entitySchema = {
   EntityVisibility: a.enum(['PUBLIC', 'PRIVATE', 'UNLISTED']),
@@ -216,7 +216,7 @@ export const entitySchema = {
         entry: '../resolvers/browse-entities.js'
       })
     ),
-  recommendedItem: a.customType({
+  RecommendedItem: a.customType({
     createdAt: a.datetime(),
     images: a.ref('EntityImage').array(),
     slugId: a.string(),
@@ -235,8 +235,8 @@ export const entitySchema = {
     validUntil: a.datetime(),
     redirectId: a.string()
   }),
-  recommendedResult: a.customType({
-    items: a.ref('recommendedItem').array(),
+  RecommendedResult: a.customType({
+    items: a.ref('RecommendedItem').array(),
     recommendationId: a.string()
   }),
   getRecommendations: a
@@ -253,9 +253,9 @@ export const entitySchema = {
       itemId: a.string(),
       numResults: a.integer()
     })
-    .returns(a.ref('recommendedResult').required())
-    .authorization((allow) => [allow.authenticated()])
-    .handler(a.handler.function(getRecommendationsHandler)),
+    .returns(a.ref('RecommendedResult').required())
+    .handler(a.handler.function(getRecommendationsHandler))
+    .authorization((allow) => [allow.authenticated()]),
 
   CreateMeetupResponse: a.customType({
     slugId: a.string()

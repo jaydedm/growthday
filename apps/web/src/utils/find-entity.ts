@@ -1,4 +1,9 @@
-import { Asset, AssetType, EntityImageType } from '@/__generated__/API';
+import {
+  Asset,
+  AssetType,
+  EntityImageType,
+  RecommendedItem
+} from '@/__generated__/API';
 import {
   EntityItem,
   ListEntityItem,
@@ -14,6 +19,7 @@ export function findEntityImages(
     | ParentEntityItem
     | EntityItem
     | SearchEntityItem
+    | RecommendedItem
     | undefined,
   ...imageTypes: EntityImageType[]
 ) {

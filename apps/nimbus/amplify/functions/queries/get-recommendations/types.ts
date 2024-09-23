@@ -18,6 +18,6 @@ export type RecommendationResponse = {
   recommendationId: string | undefined;
 };
 
-export type RecommendedResult = Schema['recommendedResult']['type'];
-export type RecommendedItem = Schema['recommendedItem']['type'];
+export type RecommendedResult = Schema['RecommendedResult']['type'];
+export type RecommendedItem = Schema['RecommendedItem']['type'];
 export type Entity = Schema['Entity']['type'];
