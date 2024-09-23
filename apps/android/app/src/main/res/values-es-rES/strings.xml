@@ -318,4 +318,6 @@
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
   <string name="zip_code_changed_successfully">Código postal actualizado con éxito</string>
   <string name="zip_code_label">Código Postal</string>
+  <string name="invalid_username">Nombre de usuario no válido</string>
+  <string name="invalid_link">Enlace no válido</string>
 </resources>

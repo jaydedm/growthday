@@ -1,5 +1,7 @@
 package com.growthday.utils
 
+import android.util.Patterns
+import com.growthday.models.state.EditSocialMediaBottomSheetType
 import org.jetbrains.annotations.NonNls
 
 @NonNls
@@ -24,4 +26,15 @@ fun isValidZipCode(zipCode: String): Boolean {
 fun isValidFullName(fullName: String): Boolean {
     val fullNameRegex = "^[A-Za-z]+(?:\\s[A-Za-z]+){1,3}$"
     return fullName.matches(fullNameRegex.toRegex())
+}
+
+
+fun isValidSocialInput(type: EditSocialMediaBottomSheetType, input: String): Boolean {
+    return when (type) {
+        EditSocialMediaBottomSheetType.INSTAGRAM -> input.startsWith("@") && input.length > 1
+        EditSocialMediaBottomSheetType.LINKEDIN, EditSocialMediaBottomSheetType.WEBSITE -> {
+            Patterns.WEB_URL.matcher(input).matches()
+        }
+        else -> true
+    }
 }

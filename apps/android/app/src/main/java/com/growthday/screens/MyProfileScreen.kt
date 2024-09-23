@@ -284,7 +284,7 @@ private fun SocialLinksComponent(
 ) {
     EditImageItem(
         iconRes = R.drawable.ic_instagram,
-        text = instagram ?: stringResource(R.string.profile_screen_instagram_placeholder),
+        text = instagram?.replace("https://", "") ?: stringResource(R.string.profile_screen_instagram_placeholder),
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.INSTAGRAM)
         }

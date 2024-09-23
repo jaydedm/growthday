@@ -40,9 +40,14 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.growthday.R
 import com.growthday.models.state.EditSocialMediaBottomSheetType
+import com.growthday.models.state.EditSocialMediaBottomSheetType.INSTAGRAM
+import com.growthday.models.state.EditSocialMediaBottomSheetType.LINKEDIN
+import com.growthday.models.state.EditSocialMediaBottomSheetType.NAME
+import com.growthday.models.state.EditSocialMediaBottomSheetType.WEBSITE
 import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.isValidSocialInput
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,6 +83,9 @@ private fun EditProfileContent(
 ) {
     val textState = remember { mutableStateOf(TextFieldValue(text = initialValue)) }
     val isSaveEnabled = remember { mutableStateOf(false) }
+    val invalidUsername = stringResource(R.string.invalid_username)
+    val invalidLink = stringResource(R.string.invalid_link)
+    val errorMessage = remember { mutableStateOf<String?>(null) }
 
     isSaveEnabled.value = textState.value.text.isNotEmpty() && textState.value.text != initialValue
 
@@ -119,7 +127,7 @@ private fun EditProfileContent(
             )
 
             Text(
-                text = if (type == EditSocialMediaBottomSheetType.NAME) {
+                text = if (type == NAME) {
                     stringResource(R.string.edit_name_title)
                 } else {
                     type.title
@@ -131,7 +139,17 @@ private fun EditProfileContent(
             )
 
             TextButton(
-                onClick = { onSave(textState.value.text, type) },
+                onClick = {
+                    if (isValidSocialInput(type, textState.value.text)) {
+                        onSave(textState.value.text, type)
+                    } else {
+                        errorMessage.value = when (type) {
+                            INSTAGRAM -> invalidUsername
+                            LINKEDIN, WEBSITE -> invalidLink
+                            else -> null
+                        }
+                    }
+                },
                 enabled = isSaveEnabled.value,
                 modifier = Modifier.constrainAs(saveButton) {
                     end.linkTo(parent.end)
@@ -155,7 +173,7 @@ private fun EditProfileContent(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        if (type == EditSocialMediaBottomSheetType.NAME) {
+        if (type == NAME) {
             Text(
                 text = buildAnnotatedString {
                     append(stringResource(R.string.profile_title))
@@ -172,7 +190,10 @@ private fun EditProfileContent(
 
         OutlinedTextField(
             value = textState.value,
-            onValueChange = { textState.value = it },
+            onValueChange = {
+                textState.value = it
+                errorMessage.value = null
+            },
             placeholder = {
                 Text(
                     text = type.hint,
@@ -192,7 +213,16 @@ private fun EditProfileContent(
             )
         )
 
-        if (type == EditSocialMediaBottomSheetType.NAME) {
+        errorMessage.value?.let {
+            Text(
+                text = it,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 8.dp).fillMaxWidth()
+            )
+        }
+
+        if (type == NAME) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.profile_name_message),

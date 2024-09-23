@@ -318,4 +318,6 @@
   <string name="you_label">Vous</string>
   <string name="zip_code_changed_successfully">Code postal mis à jour avec succès</string>
   <string name="zip_code_label">Code Postal</string>
+  <string name="invalid_username">Nom d\'utilisateur invalide</string>
+  <string name="invalid_link">Lien invalide</string>
 </resources>
