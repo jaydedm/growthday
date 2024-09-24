@@ -23,6 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -45,6 +46,7 @@ fun ChangePhoneScreen() {
     val scope = rememberCoroutineScope()
     val successMessage = stringResource(id = R.string.phone_number_updated_successfully)
     val invalidMessage = stringResource(id = R.string.invalid_phone_number)
+    val countryPickerColor = MaterialTheme.colorScheme.onSurface.toArgb()
 
     suspend fun savePhoneNumber() {
         val phone = "$countryCode$phoneNumber"
@@ -110,13 +112,15 @@ fun ChangePhoneScreen() {
                                     showFullName(false)
                                     showCloseIcon(true)
                                     setCountryForNameCode("US")
+                                    setContentColor(countryPickerColor)
+                                    setArrowColor(countryPickerColor)
                                     setOnCountryChangeListener {
                                         countryCode = selectedCountryCodeWithPlus
                                     }
                                 }
                             },
                         )
-                        Text(text = "Phone number")
+                        Text(text = stringResource(R.string.phone_number))
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),

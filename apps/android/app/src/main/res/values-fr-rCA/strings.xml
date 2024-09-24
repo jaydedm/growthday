@@ -320,4 +320,5 @@
   <string name="zip_code_label">Code Postal</string>
   <string name="invalid_username">Nom d\'utilisateur invalide</string>
   <string name="invalid_link">Lien invalide</string>
+  <string name="phone_number">Numéro de téléphone</string>
 </resources>
