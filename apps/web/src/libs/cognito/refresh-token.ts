@@ -6,11 +6,6 @@ import {
 } from 'amazon-cognito-identity-js';
 import { getCognitoUser } from './get-cognito-user';
 
-/**
- * An instance of the ServerCache for caching refresh tokens.
- */
-export const refreshTokenCache = new ServerCache();
-
 type RefreshTokenInput = {
   /**
    * The email of the user.
@@ -43,7 +38,8 @@ export async function refreshToken(
   input: RefreshTokenInput
 ): Promise<CognitoUserSession> {
   const cacheKey = input.email;
-  return refreshTokenCache.get(
+  const cache = ServerCache.getInstance();
+  return cache.get(
     cacheKey,
     async () => {
       console.log(`[RefreshToken] Refreshing token for user: ${input.email}`);

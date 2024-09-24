@@ -20,6 +20,18 @@ export class ServerCache {
    * The internal cache storage.
    */
   private cache: Map<string, ServerCacheEntry<any>> = new Map();
+  private static instance: ServerCache;
+
+  /**
+   * Retrieves a singleton instance of the ServerCache class.
+   * @returns A ServerCache instance
+   */
+  public static getInstance(): ServerCache {
+    if (!ServerCache.instance) {
+      ServerCache.instance = new ServerCache();
+    }
+    return ServerCache.instance;
+  }
 
   /**
    * Retrieves a value from the cache or fetches it using the provided promise function.

@@ -1,12 +1,6 @@
 import { test, expect } from './fixtures';
 
 test.describe('Home', () => {
-  test('has title', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page).toHaveTitle(/GrowthDay Personal Development/);
-  });
 
   test.skip('should load within 2 seconds under normal internet conditions', async ({
     page

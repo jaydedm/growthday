@@ -77,51 +77,49 @@ const expectFunctionalProgressBar = async (
 };
 
 test.describe('Life Score', () => {
-  test('should load life score page', async ({ page }) => {
-    // Navigate to the life scores page
-    await page.goto('/life-scores');
 
-    // Verify the URL
-    await expect(page).toHaveURL('/life-scores');
+  test('Daily Lifescore Assessment', async ({ page }) => {
 
-    // Verify the life scores title is visible
-    await expect(page.getByTestId('page-title')).toBeVisible();
-
-    // Verify "Daily Habits" section is visible and its contents
-    const dailyHabitsSection = await page.locator(
-      'text=Daily Habits >> .. >> ..'
-    );
-    await expect(dailyHabitsSection).toBeVisible();
-    await expect(dailyHabitsSection.locator('text=Daily Habits')).toBeVisible();
-    await expect(dailyHabitsSection.locator('text=PAST 30 DAYS')).toBeVisible();
-    await expect(
-      dailyHabitsSection.locator('a#lifescore-history-link')
-    ).toBeVisible();
-
-    // Verify "Whole Life" section is visible and its contents
-    const wholeLifeSection = await page.locator('text=Whole Life >> .. >> ..');
-    await expect(wholeLifeSection).toBeVisible();
-    await expect(wholeLifeSection.locator('text=Whole Life')).toBeVisible();
-    await expect(wholeLifeSection.locator('text=PAST 6 MONTHS')).toBeVisible();
-    await expect(
-      wholeLifeSection.locator('a#lifescore-history-link')
-    ).toBeVisible();
-
-    // Verify and interact with the "Take Assessment" buttons if needed
-    await expect(
-      dailyHabitsSection.locator('a#begin-assessment-button')
-    ).toBeVisible();
-    await expect(
-      wholeLifeSection.locator('a#begin-assessment-button')
-    ).toBeVisible();
-  });
-
-  test.describe('Daily Lifescore Assessment', () => {
-    test.beforeEach(async ({ page }) => {
-      // Navigate to the life scores page
+    await test.step('navigate to life scores page', async () => {
       await page.goto('/life-scores');
-      await expect(page).toHaveURL('/life-scores');
+      await page.waitForURL('/life-scores');
+      await page.waitForLoadState('domcontentloaded');
+    });
 
+    await test.step('verify elements are visible', async () => {
+      // Verify the life scores title is visible
+      await expect(page.getByTestId('page-title')).toBeVisible();
+
+      // Verify "Daily Habits" section is visible and its contents
+      const dailyHabitsSection = await page.locator(
+        'text=Daily Habits >> .. >> ..'
+      );
+      await expect(dailyHabitsSection).toBeVisible();
+      await expect(dailyHabitsSection.locator('text=Daily Habits')).toBeVisible();
+      await expect(dailyHabitsSection.locator('text=PAST 30 DAYS')).toBeVisible();
+      await expect(
+        dailyHabitsSection.locator('a#lifescore-history-link')
+      ).toBeVisible();
+
+      // Verify "Whole Life" section is visible and its contents
+      const wholeLifeSection = await page.locator('text=Whole Life >> .. >> ..');
+      await expect(wholeLifeSection).toBeVisible();
+      await expect(wholeLifeSection.locator('text=Whole Life')).toBeVisible();
+      await expect(wholeLifeSection.locator('text=PAST 6 MONTHS')).toBeVisible();
+      await expect(
+        wholeLifeSection.locator('a#lifescore-history-link')
+      ).toBeVisible();
+
+      // Verify and interact with the "Take Assessment" buttons if needed
+      await expect(
+        dailyHabitsSection.locator('a#begin-assessment-button')
+      ).toBeVisible();
+      await expect(
+        wholeLifeSection.locator('a#begin-assessment-button')
+      ).toBeVisible();
+    });
+
+    await test.step('start daily habits assessment', async () => {
       // Click on the "Take Assessment" button in the Daily Habits section
       const dailyHabitsButton = await page.locator(
         'text=Daily Habits >> .. >> .. >> a#begin-assessment-button'
@@ -130,9 +128,7 @@ test.describe('Life Score', () => {
       await expect(page).toHaveURL('/life-scores/assessments/daily');
     });
 
-    test('should allow rating for the 10 categories with a clear rating scale (1-5)', async ({
-      page
-    }) => {
+    await test.step('should allow rating for the 10 categories with a clear rating scale (1-5)', async () => {
       await expectTenCategoriesWithClearRatings(
         page,
         dailyLifescoreMetrics,
@@ -141,23 +137,26 @@ test.describe('Life Score', () => {
     });
 
     // skipping this test due to broken redirect
-    test.skip('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
-      page
-    }) => {
-      await expectFunctionalProgressBar(page, dailyLifescoreMetrics);
-      await page.pause();
-      await expect(page).toHaveURL(
-        '/life-scores/assessments/history?initialLifescoreType=daily'
-      );
-    });
+    // await test.step('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async () => {
+    //   await expectFunctionalProgressBar(page, dailyLifescoreMetrics);
+    //   await page.pause();
+    //   await expect(page).toHaveURL(
+    //     '/life-scores/assessments/history?initialLifescoreType=daily'
+    //   );
+    // });
+
   });
 
-  test.describe('Monthly Lifescore Assessment', () => {
-    test.beforeEach(async ({ page }) => {
-      // Navigate to the life scores page
-      await page.goto('/life-scores');
-      await expect(page).toHaveURL('/life-scores');
 
+  test('Monthly Lifescore Assessment', async ({ page }) => {
+    
+    await test.step('navigate to life scores page', async () => {
+      await page.goto('/life-scores');
+      await page.waitForURL('/life-scores');
+      await page.waitForLoadState('domcontentloaded');
+    });
+
+    await test.step('start monthly habits assessment', async () => {
       // Click on the "Take Assessment" button in the Whole Life section
       const wholeLifeButton = await page.locator(
         'text=Whole Life >> .. >> .. >> a#begin-assessment-button'
@@ -166,9 +165,7 @@ test.describe('Life Score', () => {
       await expect(page).toHaveURL('/life-scores/assessments/monthly');
     });
 
-    test('should allow rating for the 10 categories with a clear rating scale (1-10)', async ({
-      page
-    }) => {
+    await test.step('should allow rating for the 10 categories with a clear rating scale (1-10)', async () => {
       await expectTenCategoriesWithClearRatings(
         page,
         monthlyLifescoreMetrics,
@@ -177,14 +174,13 @@ test.describe('Life Score', () => {
     });
 
     // skipping this test due to broken redirect
-    test.skip('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async ({
-      page
-    }) => {
-      await expectFunctionalProgressBar(page, monthlyLifescoreMetrics);
-      await expect(page).toHaveURL(
-        '/life-scores/assessments/history?initialLifescoreType=monthly'
-      );
-    });
+    // await test.step('should display a functional progress bar (steps 1-10) and redirect to the history page after submission', async () => {
+    //   await expectFunctionalProgressBar(page, monthlyLifescoreMetrics);
+    //   await expect(page).toHaveURL(
+    //     '/life-scores/assessments/history?initialLifescoreType=monthly'
+    //   );
+    // });
+
   });
 
   test.describe('Lifescore History', () => {

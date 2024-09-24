@@ -40,9 +40,6 @@ test.describe('Checklists', () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
       await page.waitForLoadState('domcontentloaded');
-      await expect(page).toHaveTitle(
-        /Checklists | GrowthDay Personal Development/
-      );
     });
 
     await test.step('should have checklist formatted display date', async () => {

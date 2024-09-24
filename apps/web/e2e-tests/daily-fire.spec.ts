@@ -1,6 +1,65 @@
 import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Daily Fire', () => {
+
+  test('should display Daily Fire prominently on the dashboard', async ({
+    page
+  }) => {
+
+    await test.step('navigation', async () => {
+      await page.goto('/');
+      await page.waitForURL('/');
+      await page.waitForLoadState('domcontentloaded');
+    });
+
+    await test.step('check for presence of Daily Fire and it\'s elements', async () => {
+      // flaking
+      await expect(
+        page.locator('.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiPaper-root > div').first()
+      ).toBeVisible();
+
+      await expect(page.getByLabel('Audio Player')).toBeVisible();
+      await expect(page.getByLabel('Audio Player')).toContainText('Daily Fire');
+      await expect(
+        page.getByLabel('Audio Player').getByLabel('Play')
+      ).toBeVisible();
+      await expect(
+        page.getByLabel('Audio Player').getByLabel('Seek backward -15 seconds')
+      ).toBeVisible();
+      await expect(
+        page.getByLabel('Audio Player').getByLabel('Seek forward 15 seconds')
+      ).toBeVisible();
+      await expect(
+        page.getByLabel('Audio Player').getByRole('group')
+      ).toContainText('0:00');
+      await expect(
+        page.getByLabel('Audio Player').getByLabel('Mute')
+      ).toBeVisible();
+      await expect(page.getByLabel('Speed')).toBeVisible();
+    });
+
+    await test.step('should display progress bar with current and total time of audio', async () => {
+      await expect(page.getByLabel('Audio Player')).toBeVisible();
+      await expect(page.locator('.vds-slider-chapter').first()).toBeVisible();
+      await expect(page.locator('.vds-time-group')).toBeVisible();
+      await expect(
+        page.locator('.vds-time[data-type="current"]:first-child')
+      ).toContainText('0:00');
+    });
+
+    await test.step('should display the title and subtitle of the Daily Fire', async () => {
+      const headingElement = page.locator(
+        '.MuiStack-root [data-media-type="audio"] .vds-heading'
+      );
+      await expect(headingElement.locator('.vds-heading-title')).toBeVisible();
+      await expect(headingElement.locator('.vds-heading-title')).toContainText(
+        'Daily Fire'
+      );
+      await expect(headingElement.locator('.vds-heading-subtitle')).toBeVisible();
+    });
+
+  });
+
   // Test for elements on the Daily Fire and interaction
   // Temporary test to play with the player
   // TODO: Remove before PR
@@ -51,40 +110,6 @@ test.describe('Daily Fire', () => {
     await expect(page.getByRole('strong')).toContainText('1x');
     await page.getByLabel('Speed').click();
     await page.getByLabel('Audio Player').getByLabel('Play').click();
-  });
-
-  // Test for listening to the Daily Fire
-  test('should display Daily Fire prominently on the dashboard', async ({
-    page
-  }) => {
-    // Verify that the Daily Fire feature is prominently displayed on the user's dashboard
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-
-    //Check for presence of Daily Fire and it's elements
-    await expect(
-      page.locator('.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiPaper-root > div').first()
-    ).toBeVisible();
-
-    await expect(page.getByLabel('Audio Player')).toBeVisible();
-    await expect(page.getByLabel('Audio Player')).toContainText('Daily Fire');
-    await expect(
-      page.getByLabel('Audio Player').getByLabel('Play')
-    ).toBeVisible();
-    await expect(
-      page.getByLabel('Audio Player').getByLabel('Seek backward -15 seconds')
-    ).toBeVisible();
-    await expect(
-      page.getByLabel('Audio Player').getByLabel('Seek forward 15 seconds')
-    ).toBeVisible();
-    await expect(
-      page.getByLabel('Audio Player').getByRole('group')
-    ).toContainText('0:00');
-    await expect(
-      page.getByLabel('Audio Player').getByLabel('Mute')
-    ).toBeVisible();
-    await expect(page.getByLabel('Speed')).toBeVisible();
   });
 
   test.skip('should provide a new motivational audio file every day based on timezone', async ({
@@ -188,40 +213,6 @@ test.describe('Daily Fire', () => {
   }) => {
     // Test volume control and mute functionality
     //TODO: Volume control and mute functionality seem to be inconsistent in automation
-  });
-
-  test('should display progress bar with current and total time of audio', async ({
-    page
-  }) => {
-    // Confirm that the progress bar correctly displays the current and total time of the audio
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-
-    await expect(page.getByLabel('Audio Player')).toBeVisible();
-    await expect(page.locator('.vds-slider-chapter').first()).toBeVisible();
-    await expect(page.locator('.vds-time-group')).toBeVisible();
-    await expect(
-      page.locator('.vds-time[data-type="current"]:first-child')
-    ).toContainText('0:00');
-  });
-
-  test('should display the title and subtitle of the Daily Fire', async ({
-    page
-  }) => {
-    // Verify that the title "Your Daily Fire" and the subtitle with the name of the day's audio are clearly visible
-    await page.goto('/');
-    await page.waitForURL('/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const headingElement = page.locator(
-      '.MuiStack-root [data-media-type="audio"] .vds-heading'
-    );
-    await expect(headingElement.locator('.vds-heading-title')).toBeVisible();
-    await expect(headingElement.locator('.vds-heading-title')).toContainText(
-      'Daily Fire'
-    );
-    await expect(headingElement.locator('.vds-heading-subtitle')).toBeVisible();
   });
 
   // Test for sharing the Daily Fire

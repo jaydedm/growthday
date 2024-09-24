@@ -148,7 +148,6 @@ export const { handlers, auth } = NextAuth({
 
       if (minutesUntilExpiry >= 5) {
         // Subsequent logins, if the `accessToken` is still valid, return the JWT
-        console.log('[JWT] Token is still valid. Returning existing token.');
         return token;
       } else {
         // Subsequent logins, if the `access_token` has expired, try to refresh it
