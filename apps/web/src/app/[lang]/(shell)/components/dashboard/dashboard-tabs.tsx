@@ -39,7 +39,7 @@ export function DashboardTabs() {
         <BrazeCardsCarousel cardType="recommended" />
       </TabPanel>
       <TabPanel value="continue" sx={{ px: 0, pt: 1 }}>
-        <RecentlyPlayedCarousel items={recentlyPlayeds} />
+        <RecentlyPlayedCarousel />
       </TabPanel>
     </TabContext>
   );

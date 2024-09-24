@@ -623,7 +623,9 @@
     "tabNotes": "Notas",
     "tabOutline": "Esboço",
     "title": "Aprenda",
-    "viewAll": "Ver Todos"
+    "viewAll": "Ver Todos",
+    "live": "Ao vivo",
+    "join-event": "Participe do evento"
   },
   "left-nav": {
     "aria": {
@@ -779,7 +781,8 @@
     "score-button": "Botão de pontuação",
     "scores-button-group": "Grupo de botões de pontuações",
     "title": "Pontuações de vida",
-    "write-journal": "Escrever entrada no diário"
+    "write-journal": "Escrever entrada no diário",
+    "recommendations": "Recomendado para você"
   },
   "lifescore": {
     "recommedations": "Recomendado para você"

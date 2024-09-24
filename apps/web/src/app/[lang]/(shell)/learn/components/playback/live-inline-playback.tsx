@@ -56,13 +56,13 @@ export default function LiveInlinePlayback({
       });
 
       if (errors?.length) {
-        throw new Error(errors.join(', '));
+        return null;
       }
 
       if (data?.hits?.length === 1) {
         return data.hits[0]?._source as SearchEntityItem;
       } else {
-        throw new Error('No Live Events');
+        return null;
       }
     }
   });
