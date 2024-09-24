@@ -4,12 +4,14 @@ struct SearchScreen: View {
     @State var searchModel = SearchModel()
     
     var body: some View {
-        SearchForm(formModel: searchModel)
-            .padding([.leading, .trailing], 12)
-            .padding(.bottom, 8)
-        SearchResults(formModel: searchModel)
-            .padding([.leading, .trailing], 16)
-        Spacer()
+        NavigationStack {
+            SearchForm(formModel: searchModel)
+                .padding([.leading, .trailing], 12)
+                .padding(.bottom, 8)
+            SearchResults(formModel: searchModel)
+                .padding([.leading, .trailing], 16)
+            Spacer()
+        }       
     }
 }
 

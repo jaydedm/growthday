@@ -1,10 +1,11 @@
 import SwiftUI
 import AVKit
+import Kingfisher
 
 struct SearchCard: View {
     var item: any Searchable
     @Environment(MediaPlayerModel.self) private var player
-
+    
     func handlePress() async {
         let context = SearchContext(
             player: player
@@ -18,27 +19,35 @@ struct SearchCard: View {
 
         HStack {
             if let url = item.imageUrl {
-                Button(action: { Task { await handlePress() } }) {
-                ZStack {
-                    AsyncImage(url: url) { phase in
-                           switch phase {
-                           case .success(let image):
-                               image.resizable()
-                                   .aspectRatio(contentMode: .fill)
-                           case .empty:
-                               ProgressView()
-                           default:
-                               EmptyView()
-                           }
-                       }
-                       .frame(width: 160, height: 90)
-                       .clipShape(RoundedRectangle(cornerRadius: 8))
+                if item.entityType == .challenge {
+                    NavigationLink(destination: ChallengeScreen(challengeId: item.slugId)) {
+                        cardContent(url: url, title: item.title)
+                            .foregroundColor(.textPrimary)
                     }
-
-                    Text(item.title)
-                        .typography(.heading6)
-            }.buttonStyle(PlainButtonStyle())
+                } else {
+                    Button(action: { Task { await handlePress() } }) {
+                        cardContent(url: url, title: item.title)
+                    }
+                    .buttonStyle(PlainButtonStyle())
                 }
             }
+        }
+    }
+    
+    @ViewBuilder
+    private func cardContent(url: URL, title: String) -> some View {
+        ZStack {
+            KFImage(url)
+                .resizable()
+                .placeholder {
+                    ProgressView()
+                }
+                .aspectRatio(contentMode: .fill)
+                .frame(width: 160, height: 90)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+        }
+        
+        Text(title)
+            .typography(.heading6)
     }
 }
