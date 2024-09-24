@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.auth.AuthException
@@ -37,7 +36,6 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.utils.isValidPassword
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 import com.growthday.views.modifiers.TextField
@@ -93,7 +91,7 @@ fun ChangePasswordScreen() {
                     SnackbarManager.show("Password changed successfully")
                 }
             } catch (error: AuthException) {
-                errorMessage = error.localizedMessage
+                errorMessage = "Current password do not match"
             } catch (error: Exception) {
                 errorMessage = "Something went wrong. Try again in a few seconds."
             }

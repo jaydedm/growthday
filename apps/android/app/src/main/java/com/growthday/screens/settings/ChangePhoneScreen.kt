@@ -62,7 +62,7 @@ fun ChangePhoneScreen() {
         errorMessage = null
 
         if (phoneNumber.isEmpty() || countryCode.isEmpty()) {
-            SnackbarManager.show(invalidMessage)
+            errorMessage = invalidMessage
             return
         }
 
