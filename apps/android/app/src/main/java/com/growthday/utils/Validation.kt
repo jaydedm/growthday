@@ -18,7 +18,7 @@ fun isValidPassword(password: String): Boolean {
 
 @NonNls
 fun isValidZipCode(zipCode: String): Boolean {
-    val zipCodeRegex = "^\\d{5}(?:-\\d{4})?$"
+    val zipCodeRegex = "^[a-zA-Z0-9\\s-]+$"
     return zipCode.matches(zipCodeRegex.toRegex())
 }
 
