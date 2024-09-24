@@ -69,7 +69,7 @@ import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
-import com.growthday.screens.MeetupDetailScreen
+import com.growthday.screens.MeetupDetailsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.PublicProfileScreen
@@ -111,18 +111,19 @@ fun AuthenticatedStack() {
         Screen.ViewAllChallenges.route,
         Screen.Community.route,
         "${Screen.Challenge.route}/{challengeId}",
-        "${Screen.MeetupDetail.route}/{slugId}",
+        "${Screen.MeetupDetails.route}/{slugId}",
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}",
-        "${Screen.MeetupDetail.route}/{slugId}",
+        "${Screen.MeetupDetails.route}/{slugId}",
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
-        "${Screen.PublicProfile.route}/{owner}"
+        "${Screen.PublicProfile.route}/{owner}",
+        "${Screen.MeetupDetails.route}/{slugId}"
     )
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
@@ -219,12 +220,12 @@ fun AuthenticatedStack() {
                     }
                 }
                 composable(
-                    route = "${Screen.MeetupDetail.route}/{slugId}",
+                    route = "${Screen.MeetupDetails.route}/{slugId}",
                     arguments = listOf(navArgument("slugId") { type = NavType.StringType })
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("slugId")?.let { slugId ->
-                            MeetupDetailScreen(slugId)
+                            MeetupDetailsScreen(slugId)
                         }
                     }
                 }

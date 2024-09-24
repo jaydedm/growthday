@@ -1,7 +1,6 @@
 package com.growthday.views
 
 import LocalYouScreenNavController
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,16 +19,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.growthday.LocalAuthSession
 import com.growthday.R
-import com.growthday.models.ImageInput
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
-import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -127,7 +123,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
 private fun UserItem(
     name: String?,
     avatarUrl: String?,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val username = name ?: "John Doe"
     Row(
@@ -141,7 +137,7 @@ private fun UserItem(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ProfileImageComponent(avatarUrl)
+            ProfileImageComponent(avatarUrl, 44)
 
             Spacer(modifier = Modifier.width(8.dp))
 
@@ -155,33 +151,6 @@ private fun UserItem(
             painter = painterResource(id = R.drawable.ic_chevron_forward),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-        )
-    }
-}
-
-@Composable
-private fun ProfileImageComponent(profilePath: String?) {
-    val size = 44
-    val imageSize = size.dp
-    if (!profilePath.isNullOrEmpty()) {
-        ImageViewer(
-            imageInput = ImageInput(
-                height = size,
-                width = size,
-                url = profilePath
-            ),
-            height = imageSize,
-            width = imageSize,
-            enableFullScreen = false,
-            cornerRadius = 100.dp,
-            withBorder = DeepBlue
-        )
-    } else {
-        Image(
-            painter = painterResource(id = R.drawable.avatar_placeholder),
-            contentDescription = "avatar placeholder",
-            modifier = Modifier.size(imageSize),
-            contentScale = ContentScale.Crop
         )
     }
 }

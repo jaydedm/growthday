@@ -72,19 +72,23 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatMeetupTime(startTime: Temporal.DateTime, durationMinutes: Int): String {
-        val startDateTime = ZonedDateTime.parse(startTime.format())
-        val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
+    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Int?): String {
+        if (startTime != null && durationMinutes != null) {
+            val startDateTime = ZonedDateTime.parse(startTime.format())
+            val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
 
-        val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
-        val endFormatted = endDateTime.format(DateTimeFormatter.ofPattern("h:mm a", Locale.US))
-        val startText = startDateTime.format(dateFormatter)
-            .replace("AM", "am")
-            .replace("PM", "pm")
-        val endText = endFormatted
-            .replace("AM", "am")
-            .replace("PM", "pm")
+            val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
+            val endFormatted = endDateTime.format(DateTimeFormatter.ofPattern("h:mm a", Locale.US))
+            val startText = startDateTime.format(dateFormatter)
+                .replace("AM", "am")
+                .replace("PM", "pm")
+            val endText = endFormatted
+                .replace("AM", "am")
+                .replace("PM", "pm")
 
-        return "$startText - $endText PST"
+            return "$startText - $endText PST"
+        } else {
+            return ""
+        }
     }
 }

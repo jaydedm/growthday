@@ -17,13 +17,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.growthday.models.ImageInput
 import com.growthday.services.AmplifyImageService
 import kotlinx.coroutines.launch
 
 
 @Composable
-fun CoverViewer(imageInput: ImageInput) {
+fun CoverViewer(url: String?) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val imageService = remember { AmplifyImageService(context) }
@@ -33,7 +32,7 @@ fun CoverViewer(imageInput: ImageInput) {
 
     LaunchedEffect(Unit) {
         coroutineScope.launch {
-            imageUrl = imageService.download(imageInput.url)
+            imageUrl = imageService.download(url.orEmpty())
         }
     }
 

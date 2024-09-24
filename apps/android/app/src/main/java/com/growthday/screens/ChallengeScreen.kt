@@ -266,7 +266,7 @@ fun ChallengeScreen(
 }
 
 @Composable
-fun NotesBottomSheet(challengeId: String) {
+private fun NotesBottomSheet(challengeId: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()

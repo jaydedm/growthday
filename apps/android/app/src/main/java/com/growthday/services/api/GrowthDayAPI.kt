@@ -101,7 +101,8 @@ enum class CustomQueryOperation : Operation {
     LIST_GROWTH_COIN_TRANSACTION_BY_OWNER_AND_CREATED_AT,
     LIST_JOURNAL_BY_OWNER,
     LIST_JOURNAL_BY_PARENT_ID,
-    LIST_NOTES_BY_OWNER;
+    LIST_NOTES_BY_OWNER,
+    LIST_USER_PROFILE_BY_PUBLIC_PROFILE_ID;
 
     override fun getOperationType(): OperationType {
         return OperationType.QUERY

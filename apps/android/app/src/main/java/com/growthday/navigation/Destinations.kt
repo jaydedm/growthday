@@ -118,9 +118,9 @@ sealed class Screen(
         route = "Developer Options",
         labelResId = R.string.developer_options
     )
-    
-    data object MeetupDetail : Screen(
-        "Meetup Detail",
+
+    data object MeetupDetails : Screen(
+        "Meetup Details",
         R.string.meetup_detail_label
     )
 }

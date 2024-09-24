@@ -41,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -55,7 +54,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.UserProfileImage
 import com.growthday.R
-import com.growthday.models.ImageInput
 import com.growthday.models.MyProfileViewModel
 import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialMediaBottomSheetType
@@ -67,8 +65,8 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.extractYear
 import com.growthday.utils.ProfileImageUpload
-import com.growthday.views.CoverViewer
-import com.growthday.views.ImageViewer
+import com.growthday.views.CoverComponent
+import com.growthday.views.ProfileImageComponent
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
@@ -445,7 +443,7 @@ private fun ProfileTopBar(
             .fillMaxWidth()
             .size(270.dp)
     ) {
-        CoverComponent(cover)
+        CoverComponent(cover?.s3Key)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(
@@ -526,54 +524,5 @@ private fun ProfileTopBar(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ProfileImageComponent(profilePath: String?) {
-    val size = 100
-    val imageSize = size.dp
-    if (!profilePath.isNullOrEmpty()) {
-        ImageViewer(
-            imageInput = ImageInput(
-                height = size,
-                width = size,
-                url = profilePath
-            ),
-            height = imageSize,
-            width = imageSize,
-            enableFullScreen = false,
-            cornerRadius = 100.dp,
-            withBorder = Color.White
-        )
-    } else {
-        Image(
-            painter = painterResource(id = R.drawable.avatar_placeholder),
-            contentDescription = "avatar placeholder",
-            modifier = Modifier.size(imageSize),
-            contentScale = ContentScale.Crop
-        )
-    }
-}
-
-@Composable
-private fun CoverComponent(cover: UserProfileImage?) {
-    if (!cover?.s3Key.isNullOrEmpty()) {
-        CoverViewer(
-            imageInput = ImageInput(
-                height = cover?.height,
-                width = cover?.width,
-                url = cover?.s3Key.orEmpty()
-            )
-        )
-    } else {
-        Image(
-            modifier = Modifier
-                .fillMaxWidth()
-                .size(200.dp),
-            contentScale = ContentScale.Crop,
-            painter = painterResource(id = R.drawable.cover_placeholder),
-            contentDescription = "cover image"
-        )
     }
 }
