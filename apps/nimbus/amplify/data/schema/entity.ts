@@ -78,7 +78,7 @@ export const entitySchema = {
       parent: a.belongsTo('EntityRelations', 'parentId'),
       // Creator of the entity. Can be used to find the host for meetups
       // No relationship since entities can be cached
-      authorPublicProfileId: a.string()
+      authorPublicProfileId: a.string(),
     })
     .identifier(['slugId'])
     .authorization((allow) => [
@@ -268,7 +268,11 @@ export const entitySchema = {
       startTime: a.datetime().required(),
       duration: a.integer().required(),
       authorPublicProfileId: a.string().required(),
-      visibility: a.enum(['PUBLIC', 'PRIVATE'])
+      visibility: a.enum(['PUBLIC', 'PRIVATE']),
+      // Cannot have custom types in mutation arguments
+      thumbnailUrl: a.string(),
+      thumbnailHeight: a.integer(),
+      thumbnailWidth: a.integer(),
     })
     .returns(a.ref('CreateMeetupResponse'))
     .handler(a.handler.function(createMeetupHandler))

@@ -2,7 +2,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import type { Schema } from '../../../data/resource';
 import { getMeetup, getUserProfile } from './graphql/graphql-queries';
 import type { AppSyncIdentityCognito } from 'aws-lambda';
-import { createHostToken } from './utils/daily';
+import { createHostToken, createParticipantToken } from './utils/daily';
 import { assertAuthValidation } from '../../utils/validations';
 import { env } from '$amplify/env/join-meetup';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
@@ -29,9 +29,7 @@ export const handler: Schema['joinMeetup']['functionHandler'] = async (
   event
 ) => {
   try {
-    logger.debug(
-      `Join meetup handler with event: ${JSON.stringify(event)}`
-    );
+    logger.debug(`Join meetup handler with event: ${JSON.stringify(event)}`);
     assertAuthValidation(event);
 
     const slugId = event.arguments.slugId;
@@ -52,11 +50,10 @@ export const handler: Schema['joinMeetup']['functionHandler'] = async (
     }
 
     if (meetup.authorPublicProfileId !== userProfile.publicProfileId) {
-      // If joined without a token, waiting room is shown
-      logger.info(
-        `Current user is participant. No token required - waiting room flow will be used`
-      );
-      return { token: null };
+      logger.info(`Generating participant token`);
+      return {
+        token: (await createParticipantToken({ slugId }, logger)).token
+      };
     }
 
     logger.debug(`Current user is the owner of meetup`);

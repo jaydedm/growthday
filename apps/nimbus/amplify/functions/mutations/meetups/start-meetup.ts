@@ -63,17 +63,31 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
       throw new Error(`Current user is not the owner of meetup`);
     }
 
-    logger.debug(`Creating Daily room for meetup`);
-    const { roomUrl } = await createDailyRoom(
-      {
-        slugId,
-        startTimestamp: dayjs.utc(meetup.startTime).valueOf(),
-        durationMs: dayjs
-          .duration({ minutes: meetup.duration || 0 })
-          .asMilliseconds()
-      },
-      logger
+    const existingRoom = meetup.assets.items.find(
+      (asset) => asset.assetType === 'LIVE_ROOM_URL'
     );
+
+    // Handle existing room - if start was called before but failed after creating Daily room
+    let roomUrl = '';
+    if (!!existingRoom) {
+      logger.debug(`Found an existing Daily room for the meetup`);
+
+      roomUrl = existingRoom.locator;
+    } else {
+      logger.debug(`Creating Daily room for meetup`);
+      const room = await createDailyRoom(
+        {
+          slugId,
+          startTimestamp: dayjs.utc(meetup.startTime).valueOf(),
+          durationMs: dayjs
+            .duration({ minutes: meetup.duration || 0 })
+            .asMilliseconds()
+        },
+        logger
+      );
+
+      roomUrl = room.roomUrl;
+    }
 
     logger.debug(`Creating host token for meetup`);
     const hostTokenData = await createHostToken({ slugId }, logger);

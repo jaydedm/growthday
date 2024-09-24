@@ -1,6 +1,6 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { Schema } from '../../../data/resource';
-import { createMeetup } from './graphql/graphql-mutations';
+import { createMeetup, CreateMeetupInput } from './graphql/graphql-mutations';
 import { assertAuthValidation } from '../../utils/validations';
 import { env } from '$amplify/env/create-meetup';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
@@ -38,29 +38,55 @@ export const handler: Schema['createMeetup']['functionHandler'] = async (
     let hasSlugConlict = false;
     let slugId = Slugify.toSlug(event.arguments.title);
 
-    do{
+    do {
       logger.debug(`Checking for collisions on the slug: ${slugId}`);
       const exisitngMeetup = await getMeetup(slugId);
-      if(Boolean(exisitngMeetup)){
-      logger.debug(`Collision found, incrementing counter`);
+      if (Boolean(exisitngMeetup)) {
+        logger.debug(`Collision found, incrementing counter`);
         hasSlugConlict = true;
         slugId = Slugify.incrementCollisionSuffix(slugId);
-      }else{
+      } else {
         hasSlugConlict = false;
       }
-
-    }while(hasSlugConlict);
+    } while (hasSlugConlict);
 
     logger.debug(`Unique slug for the meetup: ${slugId}`);
 
+    const {
+      title,
+      description,
+      startTime,
+      duration,
+      authorPublicProfileId,
+      visibility,
+      thumbnailUrl,
+      thumbnailHeight,
+      thumbnailWidth
+    } = event.arguments;
+
+    const images: CreateMeetupInput['input']['images'] = [];
+
+    if (thumbnailUrl) {
+      images.push({
+        url: thumbnailUrl,
+        height: thumbnailHeight ?? 0,
+        width: thumbnailWidth ?? 0,
+        imageType: 'THUMBNAIL'
+      });
+    }
+
     const response = await createMeetup({
-      ...event.arguments,
+      title,
+      description,
+      startTime,
+      duration,
+      authorPublicProfileId,
       slugId,
-      visibility: event.arguments
-        .visibility as Schema['EntityVisibility']['type'],
+      visibility: visibility as Schema['EntityVisibility']['type'],
       entityType: 'MEETUP',
       liveState: 'UPCOMING',
-      publishAt: dayjs().format('YYYY-MM-DD')
+      publishAt: dayjs().format('YYYY-MM-DD'),
+      images
     });
 
     const createdSlugId = response.slugId ?? '';

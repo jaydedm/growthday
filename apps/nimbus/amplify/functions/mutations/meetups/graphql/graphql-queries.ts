@@ -15,16 +15,28 @@ const entitySelectionSet = [
   'startTime',
   'duration'
 ] as const;
+const entityAssetSelectionSet = ['assetType', 'locator'] as const;
 
 type MeetupSelectedSet = SelectionSet<
   Schema['Entity']['type'],
   typeof entitySelectionSet
->;
+> & {
+  assets: {
+    items: Array<
+      SelectionSet<Schema['Asset']['type'], typeof entityAssetSelectionSet>
+    >;
+  };
+};
 
 export const getMeetupQuery = /* GraphQL */ `
   query GetMeetup($slugId: ID!) {
     getEntity(slugId: $slugId) {
       ${entitySelectionSet.join('\n')}
+      assets{
+        items{
+          ${entityAssetSelectionSet.join('\n')}
+        }
+      }
     }
   }
 ` as AppsyncQuery<
