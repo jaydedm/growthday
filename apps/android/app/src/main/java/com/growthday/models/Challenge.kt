@@ -39,10 +39,10 @@ data class Challenge(
             val duration = ChronoUnit.MINUTES.between(currentDateTime, challengeStartDateTime)
 
             when {
-                duration >= 60 * 24 * 7 -> "Unlocks in ${duration / (60 * 24 * 7)} weeks"
-                duration >= 60 * 24 -> "Unlocks in ${duration / (60 * 24)} days"
-                duration >= 60 -> "Unlocks in ${duration / 60} hours"
-                duration > 0 -> "Unlocks in $duration minutes"
+                duration >= 60 * 24 * 7 -> "Unlock in ${duration / (60 * 24 * 7)} weeks"
+                duration >= 60 * 24 -> "Unlock in ${duration / (60 * 24)} days"
+                duration >= 60 -> "Unlock in ${duration / 60} hours"
+                duration > 0 -> "Unlock in $duration minutes"
                 else -> null
             }
         }

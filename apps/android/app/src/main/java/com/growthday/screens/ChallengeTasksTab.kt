@@ -92,6 +92,8 @@ fun ChallengeTasksTab(
     val challengeId = uiState.challenge?.slugId
     val progressId = uiState.challengeProgress?.id
 
+    val isEnabled = isDayEnabled && isUserInChallenge
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -112,7 +114,7 @@ fun ChallengeTasksTab(
                 modifier = Modifier
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .fillMaxWidth()
-                    .then(if (!isDayEnabled || !isUserInChallenge) Modifier.blur(16.dp) else Modifier)
+                    .then(if (!isEnabled) Modifier.blur(16.dp) else Modifier)
             ) {
                 selectedDayStatus?.day?.tasks?.forEachIndexed { index, task ->
                     item {
@@ -130,7 +132,8 @@ fun ChallengeTasksTab(
                             },
                             onShareClick = {
                                 onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
-                            }
+                            },
+                            isEnabled = isEnabled
                         )
                     }
                 }
@@ -141,7 +144,7 @@ fun ChallengeTasksTab(
             }
         }
 
-        if (!isDayEnabled || !isUserInChallenge) {
+        if (!isEnabled) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -171,6 +174,7 @@ fun TaskItem(
     imageUrl: String? = null,
     onMarkCompleteClick: () -> Unit,
     onShareClick: () -> Unit,
+    isEnabled: Boolean,
 ) {
     val context = LocalContext.current
     var playbackImage by remember { mutableStateOf<String?>(null) }
@@ -278,7 +282,7 @@ fun TaskItem(
                         modifier = Modifier
                             .wrapContentHeight()
                             .clickable {
-                                if (asset != null && asset.assetType == AssetType.WISTIA_ID || asset?.assetType == AssetType.VIDEO_URL) {
+                                if ((asset != null && asset.assetType == AssetType.WISTIA_ID || asset?.assetType == AssetType.VIDEO_URL) && isEnabled) {
                                     task.act(
                                         ActionContext(
                                             playerModel = playerModel,
@@ -291,7 +295,8 @@ fun TaskItem(
                         if (asset?.assetType == AssetType.AUDIO_URL) {
                             TaskDailyFirePlayer(
                                 task = task,
-                                playerModel = playerModel
+                                playerModel = playerModel,
+                                isEnabled = isEnabled
                             )
                         } else {
                             if (isMediaLoading) {
@@ -326,6 +331,7 @@ fun TaskItem(
                     JournalTask(
                         parentId = parentId,
                         question = question,
+                        isEnabled = isEnabled,
                         onJournalCreated = onMarkCompleteClick
                     )
                 }
@@ -333,8 +339,10 @@ fun TaskItem(
                 EntityType.CHALLENGE_TASK_SHARE -> {
                     Button(
                         onClick = {
-                            ShareContent(context, task.getShareUrl(), task.title, null)
-                            onShareClick()
+                            if (isEnabled) {
+                                ShareContent(context, task.getShareUrl(), task.title, null)
+                                onShareClick()
+                            }
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {

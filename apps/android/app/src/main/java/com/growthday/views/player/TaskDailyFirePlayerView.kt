@@ -36,8 +36,11 @@ import com.growthday.styles.typography
 import kotlinx.coroutines.launch
 
 @Composable
-fun TaskDailyFirePlayer(task: ChallengeTaskModel, playerModel: MediaPlayerViewModel) {
-
+fun TaskDailyFirePlayer(
+    task: ChallengeTaskModel,
+    playerModel: MediaPlayerViewModel,
+    isEnabled: Boolean,
+) {
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
@@ -48,7 +51,7 @@ fun TaskDailyFirePlayer(task: ChallengeTaskModel, playerModel: MediaPlayerViewMo
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
-            PlayPauseButton(isPlaying, task, mediaItemDuration)
+            PlayPauseButton(isPlaying, task, mediaItemDuration, isEnabled)
             DurationIndicator(mediaItemDuration, currentPosition)
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -59,24 +62,31 @@ fun TaskDailyFirePlayer(task: ChallengeTaskModel, playerModel: MediaPlayerViewMo
 }
 
 @Composable
-private fun PlayPauseButton(isPlaying: Boolean, task: ChallengeTaskModel, mediaItemDuration: Long) {
+private fun PlayPauseButton(
+    isPlaying: Boolean,
+    task: ChallengeTaskModel,
+    mediaItemDuration: Long,
+    isEnabled: Boolean,
+) {
     val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
 
     fun handlePlayPause() {
-        if (!isPlaying) {
-            if (mediaItemDuration > 0) {
-                playerModel.play()
-            } else {
-                task.apply {
-                    getMediaItem().let {
-                        playerModel.initialize()
-                        playerModel.add(listOf(it))
+        if (isEnabled) {
+            if (!isPlaying) {
+                if (mediaItemDuration > 0) {
+                    playerModel.play()
+                } else {
+                    task.apply {
+                        getMediaItem().let {
+                            playerModel.initialize()
+                            playerModel.add(listOf(it))
+                        }
                     }
                 }
+            } else {
+                playerModel.pause()
             }
-        } else {
-            playerModel.pause()
         }
     }
 

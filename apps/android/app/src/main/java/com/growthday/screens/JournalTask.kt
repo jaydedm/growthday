@@ -46,6 +46,7 @@ import kotlinx.coroutines.launch
 fun JournalTask(
     parentId: String,
     question: String?,
+    isEnabled: Boolean,
     onJournalCreated: () -> Unit,
     viewModel: SearchJournalModel = viewModel(),
 ) {
@@ -87,10 +88,12 @@ fun JournalTask(
         } else {
             Button(
                 onClick = {
-                    scope.launch {
-                        selectedJournal = null
-                        showJournalSheet = true
-                        bottomSheetState.show()
+                    if (isEnabled) {
+                        scope.launch {
+                            selectedJournal = null
+                            showJournalSheet = true
+                            bottomSheetState.show()
+                        }
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
