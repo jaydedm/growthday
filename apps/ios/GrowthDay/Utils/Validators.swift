@@ -16,7 +16,7 @@ struct Validators {
     }
 
     static func validateZipcode(_ zipcode: String) -> Bool {
-        let zipcodeRegex = #"(^$)|(^\d+$)"#
+        let zipcodeRegex = "^[a-zA-Z0-9\\s-]+$"
 
         let zipcodePred = NSPredicate(format:"SELF MATCHES %@", zipcodeRegex)
         return zipcodePred.evaluate(with: zipcode)
