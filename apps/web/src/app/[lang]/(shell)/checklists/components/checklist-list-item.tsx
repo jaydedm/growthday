@@ -1,9 +1,10 @@
 'use client';
 
-import { ChangeEvent, KeyboardEvent, MouseEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, MouseEvent, useState, useRef } from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { v4 } from 'uuid';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -20,8 +21,8 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
 import {
+  useCreateChecklistItem,
   useUpdateChecklistItem,
-  useDeleteChecklistItem
 } from '@/api/checklists/use-checklist-item';
 import {
   useCreateChecklist,
@@ -38,6 +39,7 @@ import { calendarStore } from '@/stores/calendar-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
 import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
+import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
 import { ChecklistEditDialog } from './checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
@@ -61,6 +63,7 @@ export type ChecklistListItemProps = {
 export function ChecklistListItem({
   item,
 }: ChecklistListItemProps) {
+  const inputRef = useRef<HTMLInputElement>();
   const selectedDate = calendarStore.use.selectedDate();
   const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
   const [title, setTitle] = useState<string>(item.title);
@@ -70,8 +73,8 @@ export function ChecklistListItem({
   const { i18n } = useLingui();
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
+  const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
-  const { mutateAsync: deleteChecklistItem } = useDeleteChecklistItem();
   const {
     data: checklistData,
     isLoading: checklistLoading
@@ -180,21 +183,21 @@ export function ChecklistListItem({
       element_id: 'checklist-item-delete-button',
       type: 'BUTTON'
     });
-    if (checklist && checklistChildItem) {
-      if (item.frequency === ItemFrequency.DAILY) {
-        // open delete modal
-        checklistDeleteDialogStore.set.isOpen(true);
-      }
-      if (item.frequency === ItemFrequency.NONE) {
-        // soft delete checklist item
-        // update checklist item with end date
-        await softDeleteRecurrence();
-        await updateChecklistItem({
-          ...item,
-          endDate: dayjs.tz().format('YYYY-MM-DD')
-        });
-      }
+
+    if (item.frequency === ItemFrequency.DAILY) {
+      // open delete modal
+      checklistDeleteDialogStore.set.isOpen(true);
     }
+    if (item.frequency === ItemFrequency.NONE) {
+      // soft delete checklist item
+      // update checklist item with end date
+      await softDeleteRecurrence();
+      await updateChecklistItem({
+        ...item,
+        endDate: dayjs.tz().format('YYYY-MM-DD')
+      });
+    }
+
   };
 
   /**
@@ -235,7 +238,17 @@ export function ChecklistListItem({
       // shift + enter creates new line
       if (event.shiftKey) return;
       event.preventDefault();
-      (event.target as HTMLElement).blur();
+      if (item.frequency === ItemFrequency.NONE) {
+        // update checklist item
+        await updateChecklistItem({
+          ...item,
+          title
+        });
+        (event.target as HTMLElement).blur();
+      }
+      if (item.frequency === ItemFrequency.DAILY) {
+        checklistEditDialogStore.set.isOpen(true);
+      }
     }
   };
 
@@ -254,6 +267,47 @@ export function ChecklistListItem({
         break;
     }
   }
+
+  /**
+   * Handle the edit dialog save event.
+   */
+  const handleEditDialogSave = async (option: ChecklistDialogOption) => {
+    const userId = authStore.get.userId();
+    if (userId) {
+      switch (option) {
+        case ChecklistDialogOption.SINGLE_INSTANCE:
+          await softDeleteRecurrence();
+          const newChecklistItem = await createChecklistItem({
+            owner: userId,
+            id: v4(),
+            title,
+            date: selectedDate.format('YYYY-MM-DD'),
+            frequency: ItemFrequency.NONE,
+            weekday: DayOfWeek.NONE
+          });
+          if (checklist) {
+            const updatedListItems = [
+              ...checklist.items,
+              {
+                itemId: newChecklistItem.id,
+                completed: false,
+                deleted: false,
+                order: 1
+              }
+            ];
+            await updateChecklist({ ...checklist, items: updatedListItems });
+          }
+          break;
+        case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
+          await updateChecklistItem({ ...item, title });
+          break;
+      }
+    }
+    if (inputRef.current) {
+      inputRef.current.blur();
+    }
+  }
+
 
   /**
    * Handle the text input focus event.
@@ -326,6 +380,7 @@ export function ChecklistListItem({
                 })
               },
             }}
+            inputRef={inputRef}
           />
         </Stack>
         <Box
@@ -417,6 +472,7 @@ export function ChecklistListItem({
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>
+      <ChecklistEditDialog onSave={handleEditDialogSave} />
       <ChecklistDeleteDialog onSave={handleDeleteDialogSave} />
     </>
   );
