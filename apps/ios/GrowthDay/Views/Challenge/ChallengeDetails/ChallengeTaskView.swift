@@ -110,10 +110,18 @@ struct ChallengeTaskView: View {
                     .frame(width: width, height: width * 0.5625)
                     .cornerRadius(8)
                     .padding(.vertical, 8)
+            } else if playbackContent != nil {
+                Button(action: {
+                    Task {
+                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.slugId, mediaUrl: playbackContent?.src )
+                    }
+                }){
+                    HStack {
+                        Image(systemName: "waveform")
+                        Text("Play")
+                    }
+                }
             }
-            
-           
-        
     }
 
     @ViewBuilder
@@ -168,12 +176,16 @@ struct ChallengeTaskView: View {
     }
 
     private func loadPlaybackContent() async {
-        guard let asset = task.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) else { return }
-        isPlaybackImageLoading = true
-        if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)) {
-            playbackContent = playbackContents
+        if let asset = task.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }){
+            isPlaybackImageLoading = true
+            if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)) {
+                playbackContent = playbackContents
+            }
+            isPlaybackImageLoading = false
+            
+        } else if let asset = task.assets?.items.first(where: { $0.assetType == .audioUrl  }){
+            playbackContent = PlaybackMedia(src: asset.locator)
         }
-        isPlaybackImageLoading = false
     }
 
     private func shareChallengeLink() {
