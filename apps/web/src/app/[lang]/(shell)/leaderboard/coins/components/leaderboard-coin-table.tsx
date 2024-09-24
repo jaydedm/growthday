@@ -59,7 +59,7 @@ export function LeaderboardCoinTable({
                 <TableCell width={60} align="right">
                   {index + 1}
                 </TableCell>
-                <TableCell>{item.profile.displayName ?? ''}</TableCell>
+                <TableCell>{item.profile?.displayName ?? ''}</TableCell>
                 <TableCell width={120} align="right">
                   {item.totalCoinsCount}
                 </TableCell>
