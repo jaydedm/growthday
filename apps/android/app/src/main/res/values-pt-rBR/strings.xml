@@ -253,7 +253,7 @@
   <string name="search_label">Pesquisar</string>
   <string name="search_topics_or_teachers">Procurem em Tópicos ou Professores</string>
   <string name="select">Selecione</string>
-  <string name="select_timezone">Selecione a cidade atual</string>
+  <string name="select_timezone">Selecione o fuso horário</string>
   <string name="select_topic">Selecione o tópico</string>
   <string name="settings">Configurações</string>
   <string name="settings_billing_label">Associação e cobrança</string>

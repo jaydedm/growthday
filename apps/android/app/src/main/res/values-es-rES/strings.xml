@@ -254,7 +254,7 @@
   <string name="search_label">Buscar</string>
   <string name="search_topics_or_teachers">Buscar temas o profesores</string>
   <string name="select">Seleccione</string>
-  <string name="select_timezone">Seleccionar ciudad actual</string>
+  <string name="select_timezone">Seleccionar zona horaria</string>
   <string name="select_topic">Seleccione un tema</string>
   <string name="settings">Configuraciones</string>
   <string name="settings_billing_label">Membresía y facturación</string>

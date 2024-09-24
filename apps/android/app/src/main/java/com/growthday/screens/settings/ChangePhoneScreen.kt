@@ -114,6 +114,7 @@ fun ChangePhoneScreen() {
                                     setCountryForNameCode("US")
                                     setContentColor(countryPickerColor)
                                     setArrowColor(countryPickerColor)
+                                    countryCode = selectedCountryCodeWithPlus
                                     setOnCountryChangeListener {
                                         countryCode = selectedCountryCodeWithPlus
                                     }

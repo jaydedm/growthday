@@ -304,7 +304,7 @@
   <string name="please_enter_a_valid_zip_code">Please enter a valid zip code</string>
   <string name="please_select_a_timezone">Please select a timezone</string>
   <string name="timezone_changed_successfully">Timezone changed successfully</string>
-  <string name="select_timezone">Select current city</string>
+  <string name="select_timezone">Select time zone</string>
   <string name="change_name_message">Your name is displayed on your profile, your community comments, and on communications we send to you.</string>
   <string name="zip_code_label">Zip Code</string>
   <string name="full_name_label">Full Name</string>

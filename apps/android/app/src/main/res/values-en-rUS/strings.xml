@@ -255,7 +255,7 @@
   <string name="search_label">Search</string>
   <string name="search_topics_or_teachers">Search Topics or Teachers</string>
   <string name="select">Select</string>
-  <string name="select_timezone">Select current city</string>
+  <string name="select_timezone">Select time zone</string>
   <string name="select_topic">Select Topic</string>
   <string name="settings">Settings</string>
   <string name="settings_billing_label">Membership and Billing</string>
