@@ -786,19 +786,117 @@
   },
   "meetups": {
     "create": {
-      "agenda-label": "Agenda",
-      "agenda-placeholder": "Agenda",
-      "duration-label": "Duration",
+      "agenda-template": {
+        "becoming-better-communicators": {
+          "1": "When you think of a great communicator, who comes to your mind? What made them a great communicator?",
+          "2": "What does a great communicator do to connect with others?",
+          "3": "Has there been a recent situation where you've struggled to communicate with someone else? What was happening there and how was it resolved? What could have gone better?",
+          "4": "What's 3 things you could work on to become a better communicator?",
+          "title": "Becoming Better Communicators"
+        },
+        "cancel": "Cancel",
+        "confidence-conversation": {
+          "1": "Are you as confident as you want to be in your life right now? Why or why not?",
+          "2": "Describe a time when you were most confident. What were you focused on?",
+          "3": "What do you feel helps make someone feel more confident?",
+          "4": "What is a routine you'd like to try to summon more daily confidence in your life?",
+          "title": "Confidence Conversation"
+        },
+        "confirm": "Use Agenda",
+        "goal-setting": {
+          "1": "What are your top 3 goals for the future?",
+          "2": "What personal strengths or skills will be required to achieve those goals?",
+          "3": "Who can help you or support you in achieving those goals?",
+          "4": "What's the most important things you need to do to stay on track?",
+          "title": "Goal Setting"
+        },
+        "gratitude-conversation": {
+          "1": "What are you most grateful for at this stage of your life?",
+          "2": "How do you reflect on what you are grateful for - what's your gratitude practice?",
+          "3": "Who has made the greatest difference in your life and what did you learn from them?",
+          "4": "Who could you surprise with a note of gratitude and what would you say?",
+          "5": "What are you looking forward to in the next few months?",
+          "title": "Gratitude Conversation"
+        },
+        "improving-family-life": {
+          "1": "What do we do well as a family that makes us special?",
+          "2": "Who in this family are you grateful for right now?",
+          "3": "What's one thing we could work on?",
+          "4": "How do you think you could make your family closer and more loving?",
+          "title": "Improving Family Life"
+        },
+        "leadership-development": {
+          "1": "When you think of great leadership, who do you think of?",
+          "2": "What does a great leader do to motivate others?",
+          "3": "What is your personal vision for leading others right now?",
+          "4": "What's 3 things you could work on to become a better leader?",
+          "title": "Leadership Development"
+        },
+        "motivation-conversation": {
+          "1": "Are you as motivated as you want to be in your life right now? Why or why not?",
+          "2": "Describe a time when you were most motivated. What were you focused on?",
+          "3": "What do you feel helps make someone feel more motivated?",
+          "4": "What is a routine you'd like to try to summon more daily motivation in your life?",
+          "title": "Motivation Conversation"
+        },
+        "resilience-conversation": {
+          "1": "What does resilience mean to you?",
+          "2": "What was a difficult situation you feel you persevered through well?",
+          "3": "What keeps you strong and optimistic when times are tough?",
+          "4": "What's a situation that is challenging you right now and how would your best self deal with it?",
+          "title": "Resilience Conversation"
+        },
+        "status-meeting": {
+          "1": "What WINS happened last week or this week that you'd like to share?",
+          "2": "What are your WORK priorities this week?",
+          "3": "What decisions or support do you need to move ahead?",
+          "4": "Anything else you'd like to share?",
+          "title": "Status Meeting"
+        },
+        "title": "Templates",
+        "view-all": "View all",
+        "wellness-habits": {
+          "1": "What habits help you stay healthy mentally, emotionally and physically?",
+          "2": "What situations, thoughts or habits cause you to feel unwell?",
+          "3": "What are you struggling with right now?",
+          "4": "What are 3 things you can do to improve your overall wellness and energy in life?",
+          "title": "Wellness Habits"
+        }
+      },
+      "agenda": {
+        "helperText": {
+          "content": "Research shows that having an agenda can make the meeting more efficient and participants will get the most of it.",
+          "link": "Learn more"
+        },
+        "label": "Agenda"
+      },
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "date": {
+        "label": "Start Time"
+      },
       "duration": {
+        "label": "Duration",
         "sixty-minutes": "60 minutes",
         "thirty-minutes": "30 minutes"
       },
-      "start-time-label": "Start Time",
+      "schedule": {
+        "label": "Schedule Meetup"
+      },
+      "thumbnail": {
+        "cdn-create-error": "Could not upload image. Please try again",
+        "helperText": "Add a thumbnail photo to your Meetup",
+        "label": "Image"
+      },
       "title": "Schedule a Meetup",
-      "title-label": "Title",
-      "title-placeholder": "Name your Meetup",
-      "visibility-label": "Visibility",
+      "unsaved-changes": "You have some unsaved changes. Are you sure you want to leave?",
       "visibility": {
+        "helperText": {
+          "private": "Private Meetups can only be seen and accessed with an invitation link.",
+          "public": "Public Meetups are visible and accessible to anyone"
+        },
+        "label": "Visibility",
         "private": "Private",
         "public": "Public"
       }

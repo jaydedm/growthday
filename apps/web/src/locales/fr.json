@@ -789,19 +789,117 @@
   },
   "meetups": {
     "create": {
-      "agenda-label": "Ordre du jour",
-      "agenda-placeholder": "Ordre du jour",
-      "duration-label": "Durée",
+      "agenda-template": {
+        "becoming-better-communicators": {
+          "1": "Quand vous pensez à un excellent communicateur, à qui pensez-vous? Qu'est-ce qui a fait d'eux un excellent communicateur ?",
+          "2": "Que fait un bon communicateur pour communiquer avec les autres?",
+          "3": "Y a-t-il eu une situation récente où vous avez eu du mal à communiquer avec quelqu'un d'autre? Que s'y passait-il et comment cela a-t-il été résolu ? Qu'est-ce qui aurait pu mieux se passer ?",
+          "4": "Quelles sont les 3 choses sur lesquelles vous pourriez travailler pour devenir un meilleur communicateur?",
+          "title": "Devenir de meilleurs communicateurs"
+        },
+        "cancel": "Annuler",
+        "confidence-conversation": {
+          "1": "Es-tu aussi confiante que tu le souhaites dans ta vie en ce moment? Pourquoi ou pourquoi pas ?",
+          "2": "Décrivez un moment où vous étiez le plus confiant. Sur quoi étiez-vous concentré?",
+          "3": "Selon vous, qu'est-ce qui aide quelqu'un à se sentir plus en confiance?",
+          "4": "Quelle routine aimerais-tu essayer pour avoir plus de confiance dans ta vie au quotidien?",
+          "title": "Conversation de confiance"
+        },
+        "confirm": "Utiliser l'agenda",
+        "goal-setting": {
+          "1": "Quels sont tes 3 principaux objectifs pour l'avenir?",
+          "2": "Quelles forces ou compétences personnelles seront nécessaires pour atteindre ces objectifs?",
+          "3": "Qui peut vous aider ou vous aider à atteindre ces objectifs?",
+          "4": "Quelles sont les choses les plus importantes que vous devez faire pour rester sur la bonne voie?",
+          "title": "Établissement d'objectifs"
+        },
+        "gratitude-conversation": {
+          "1": "De quoi êtes-vous le plus reconnaissant à ce stade de votre vie?",
+          "2": "Comment réfléchissez-vous à ce pour quoi vous êtes reconnaissant? Quelles sont vos pratiques de gratitude ?",
+          "3": "Qui a fait la plus grande différence dans votre vie et qu'en avez-vous appris?",
+          "4": "Qui pourrais-tu surprendre avec une note de gratitude et que diriez-vous?",
+          "5": "Qu'attendez-vous avec impatience au cours des prochains mois?",
+          "title": "Conversation de gratitude"
+        },
+        "improving-family-life": {
+          "1": "Qu'est-ce que nous faisons de mieux en tant que famille qui nous rend spéciaux?",
+          "2": "À qui dans cette famille êtes-vous reconnaissante en ce moment?",
+          "3": "Sur quoi pourrions-nous travailler?",
+          "4": "Comment pensez-vous pouvoir rendre votre famille plus proche et plus aimante?",
+          "title": "Améliorer la vie de famille"
+        },
+        "leadership-development": {
+          "1": "Quand vous pensez à un excellent leadership, à qui pensez-vous?",
+          "2": "Que fait un bon leader pour motiver les autres?",
+          "3": "Quelle est votre vision personnelle pour diriger les autres en ce moment?",
+          "4": "Quelles sont les 3 choses sur lesquelles vous pourriez travailler pour devenir un meilleur leader?",
+          "title": "Développement du leadership"
+        },
+        "motivation-conversation": {
+          "1": "Êtes-vous aussi motivé que vous le souhaiteriez dans votre vie en ce moment? Pourquoi ou pourquoi pas ?",
+          "2": "Décrivez un moment où vous étiez le plus motivé. Sur quoi étiez-vous concentré?",
+          "3": "Selon vous, qu'est-ce qui peut aider quelqu'un à se sentir plus motivé?",
+          "4": "Quelle routine aimerais-tu essayer pour te motiver davantage au quotidien?",
+          "title": "Conversation de motivation"
+        },
+        "resilience-conversation": {
+          "1": "Qu'est-ce que la résilience signifie pour toi?",
+          "2": "Quelle situation difficile avez-vous eu le sentiment d'avoir bien résisté?",
+          "3": "Qu'est-ce qui vous permet de rester fort et optimiste lorsque les temps sont durs?",
+          "4": "Quelle est la situation qui vous pose un défi en ce moment et comment feriez-vous de votre mieux pour y faire face?",
+          "title": "Discussion sur la résilience"
+        },
+        "status-meeting": {
+          "1": "Quels sont les événements WINS qui se sont produits la semaine dernière ou cette semaine et que vous aimeriez partager?",
+          "2": "Quelles sont tes priorités de travail cette semaine?",
+          "3": "De quelles décisions ou de quel soutien avez-vous besoin pour aller de l'avant?",
+          "4": "Y a-t-il autre chose que vous aimeriez partager?",
+          "title": "Réunion de suivi"
+        },
+        "title": "Modèles",
+        "view-all": "Afficher tout",
+        "wellness-habits": {
+          "1": "Quelles habitudes vous aident à rester en bonne santé mentale, émotionnelle et physique?",
+          "2": "Quelles sont les situations, les pensées ou les habitudes qui vous font vous sentir mal?",
+          "3": "Qu'est-ce qui vous pose problème en ce moment?",
+          "4": "Quelles sont les 3 choses que vous pouvez faire pour améliorer votre bien-être général et votre énergie dans la vie?",
+          "title": "Habitudes de bien-être"
+        }
+      },
+      "agenda": {
+        "helperText": {
+          "content": "Les recherches montrent que le fait d'avoir un ordre du jour peut rendre la réunion plus efficace et permettre aux participants d'en tirer le meilleur parti.",
+          "link": "En savoir plus"
+        },
+        "label": "Ordre du jour"
+      },
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "date": {
+        "label": "Heure de début"
+      },
       "duration": {
+        "label": "Durée",
         "sixty-minutes": "60 minutes",
         "thirty-minutes": "30 minutes"
       },
-      "start-time-label": "Heure de début",
+      "schedule": {
+        "label": "Planifier un Meetup"
+      },
+      "thumbnail": {
+        "cdn-create-error": "Impossible de télécharger l'image. Veuillez réessayer",
+        "helperText": "Ajoutez une photo miniature à votre Meetup",
+        "label": "Image"
+      },
       "title": "Planifier un Meetup",
-      "title-label": "Titre",
-      "title-placeholder": "Donnez un nom à votre Meetup",
-      "visibility-label": "Visibilité",
+      "unsaved-changes": "Certaines modifications n'ont pas été enregistrées. Tu es sûre de vouloir partir?",
       "visibility": {
+        "helperText": {
+          "private": "Les Meetups privés ne sont visibles et accessibles qu'à l'aide d'un lien d'invitation.",
+          "public": "Les Meetups publics sont visibles et accessibles à tous"
+        },
+        "label": "Visibilité",
         "private": "Privé",
         "public": "Publique"
       }

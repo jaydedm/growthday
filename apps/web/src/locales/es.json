@@ -789,19 +789,117 @@
   },
   "meetups": {
     "create": {
-      "agenda-label": "Orden del día",
-      "agenda-placeholder": "Orden del día",
-      "duration-label": "Duración",
+      "agenda-template": {
+        "becoming-better-communicators": {
+          "1": "Cuando piensas en un gran comunicador, ¿quién te viene a la mente? ¿Qué lo convirtió en un gran comunicador?",
+          "2": "¿Qué hace un gran comunicador para conectarse con los demás?",
+          "3": "¿Ha habido una situación reciente en la que ha tenido dificultades para comunicarse con otra persona? ¿Qué estaba pasando allí y cómo se resolvió? ¿Qué podría haber ido mejor?",
+          "4": "¿Cuáles son las tres cosas en las que podrías trabajar para convertirte en un mejor comunicador?",
+          "title": "Convertirse en mejores comunicadores"
+        },
+        "cancel": "Cancelar",
+        "confidence-conversation": {
+          "1": "¿Tienes la confianza que quieres tener en tu vida ahora mismo? ¿Por qué o por qué no?",
+          "2": "Describa un momento en el que tuvo más confianza. ¿En qué te concentraste?",
+          "3": "¿Qué crees que ayuda a que alguien se sienta más seguro?",
+          "4": "¿Cuál es una rutina que te gustaría intentar para generar más confianza en tu vida diaria?",
+          "title": "Conversación de confianza"
+        },
+        "confirm": "Usa la agenda",
+        "goal-setting": {
+          "1": "¿Cuáles son tus 3 objetivos principales para el futuro?",
+          "2": "¿Qué fortalezas o habilidades personales se requerirán para lograr esos objetivos?",
+          "3": "¿Quién puede ayudarlo o apoyarlo para lograr esos objetivos?",
+          "4": "¿Cuáles son las cosas más importantes que debe hacer para mantenerse en el buen camino?",
+          "title": "Fijación de objetivos"
+        },
+        "gratitude-conversation": {
+          "1": "¿Qué es lo que más agradeces en esta etapa de tu vida?",
+          "2": "¿Cómo reflexionas sobre aquello por lo que estás agradecido? ¿Cuál es tu práctica de gratitud?",
+          "3": "¿Quién ha marcado la mayor diferencia en tu vida y qué has aprendido de ellos?",
+          "4": "¿A quién sorprenderías con una nota de agradecimiento y qué le dirías?",
+          "5": "¿Qué esperas para los próximos meses?",
+          "title": "Conversación de gratitud"
+        },
+        "improving-family-life": {
+          "1": "¿Qué es lo que hacemos bien como familia que nos hace especiales?",
+          "2": "¿Por quién de esta familia estás agradecido ahora mismo?",
+          "3": "¿En qué podríamos trabajar?",
+          "4": "¿Cómo crees que podrías hacer que tu familia sea más cercana y amorosa?",
+          "title": "Mejorar la vida familiar"
+        },
+        "leadership-development": {
+          "1": "Cuando piensas en un gran liderazgo, ¿en quién piensas?",
+          "2": "¿Qué hace un gran líder para motivar a los demás?",
+          "3": "¿Cuál es su visión personal para liderar a otros en este momento?",
+          "4": "¿Cuáles son las tres cosas en las que podrías trabajar para convertirte en un mejor líder?",
+          "title": "Desarrollo de liderazgo"
+        },
+        "motivation-conversation": {
+          "1": "¿Estás tan motivado como quieres estar en tu vida ahora mismo? ¿Por qué o por qué no?",
+          "2": "Describa un momento en el que estuvo más motivado. ¿En qué te concentraste?",
+          "3": "¿Qué crees que ayuda a que alguien se sienta más motivado?",
+          "4": "¿Qué rutina te gustaría intentar para generar más motivación diaria en tu vida?",
+          "title": "Conversación de motivación"
+        },
+        "resilience-conversation": {
+          "1": "¿Qué significa la resiliencia para ti?",
+          "2": "¿Cuál fue una situación difícil en la que crees que perseveraste bien?",
+          "3": "¿Qué te mantiene fuerte y optimista en tiempos difíciles?",
+          "4": "¿Cuál es la situación que te desafía en este momento y cómo la afrontaría de la mejor manera?",
+          "title": "Conversación sobre resiliencia"
+        },
+        "status-meeting": {
+          "1": "¿Qué WINS ocurrió la semana pasada o esta semana y que te gustaría compartir?",
+          "2": "¿Cuáles son sus prioridades de TRABAJO esta semana?",
+          "3": "¿Qué decisiones o apoyo necesita para seguir adelante?",
+          "4": "¿Hay algo más que quieras compartir?",
+          "title": "Reunión de estado"
+        },
+        "title": "Plantillas",
+        "view-all": "Ver todos",
+        "wellness-habits": {
+          "1": "¿Qué hábitos le ayudan a mantenerse sano mental, emocional y físicamente?",
+          "2": "¿Qué situaciones, pensamientos o hábitos hacen que se sienta mal?",
+          "3": "¿Con qué estás luchando ahora mismo?",
+          "4": "¿Cuáles son las 3 cosas que puede hacer para mejorar su bienestar general y su energía en la vida?",
+          "title": "Hábitos de bienestar"
+        }
+      },
+      "agenda": {
+        "helperText": {
+          "content": "Las investigaciones muestran que tener una agenda puede hacer que la reunión sea más eficiente y que los participantes la aprovechen al máximo.",
+          "link": "Obtenga más información"
+        },
+        "label": "Orden del día"
+      },
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "date": {
+        "label": "Hora de inicio"
+      },
       "duration": {
+        "label": "Duración",
         "sixty-minutes": "60 minutos",
         "thirty-minutes": "30 minutos"
       },
-      "start-time-label": "Hora de inicio",
+      "schedule": {
+        "label": "Programar Meetup"
+      },
+      "thumbnail": {
+        "cdn-create-error": "No se ha podido cargar la imagen. Inténtelo de nuevo",
+        "helperText": "Añade una foto en miniatura a tu Meetup",
+        "label": "Imagen"
+      },
       "title": "Programar un Meetup",
-      "title-label": "Título",
-      "title-placeholder": "Ponle un nombre a tu Meetup",
-      "visibility-label": "Visibilidad",
+      "unsaved-changes": "Tienes algunos cambios sin guardar. ¿Estás seguro de que quieres irte?",
       "visibility": {
+        "helperText": {
+          "private": "Los Meetups privados solo se pueden ver y acceder a ellos con un enlace de invitación.",
+          "public": "Los Meetups públicos son visibles y accesibles para todos"
+        },
+        "label": "Visibilidad",
         "private": "Privada",
         "public": "Público"
       }

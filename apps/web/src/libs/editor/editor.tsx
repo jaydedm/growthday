@@ -187,12 +187,12 @@ export function InitializeEditor({
         }}
         {...props}
         className={clsx(props.className, { 'Mui-popupOpen': isPopupOpen })}
-        error={isValidState === false}
+        error={!!error || isValidState === false}
         onUpdate={handleUpdate}
       >
         {renderBubbleMenu}
       </RichTextEditorStyled>
-      {maxLength && isValidState === false && (
+      {((maxLength && isValidState === false) || error) && (
         <FormHelperText sx={{ ml: 2, mt: 0.5 }} error>
           {error || (
             <Trans id="validations.max-length">
