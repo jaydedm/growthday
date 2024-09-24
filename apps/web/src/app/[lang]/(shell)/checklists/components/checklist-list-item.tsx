@@ -24,6 +24,7 @@ import {
   useDeleteChecklistItem
 } from '@/api/checklists/use-checklist-item';
 import {
+  useCreateChecklist,
   useUpdateChecklist,
   useGetChecklist
 } from '@/api/checklists/use-checklist';
@@ -32,13 +33,18 @@ import {
   ChecklistItem,
   ChecklistChildItem
 } from '@/api/checklists/types';
+import { authStore } from '@/stores/auth-store';
+import { calendarStore } from '@/stores/calendar-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
+import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
+import { ChecklistEditDialog } from './checklist-edit-dialog';
+import { ChecklistDeleteDialog } from './checklist-delete-dialog';
+import { ChecklistDialogOption } from '../types';
 import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
 } from '../constants';
-import { calendarStore } from '@/stores/calendar-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -62,6 +68,7 @@ export function ChecklistListItem({
   const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
     useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
+  const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
   const { mutateAsync: deleteChecklistItem } = useDeleteChecklistItem();
@@ -166,28 +173,57 @@ export function ChecklistListItem({
   };
 
   /**
-   * Handle soft deletion of a checklist item.
+   * Handle click of the delete button.
    */
   const handleDelete = async () => {
+    analytics.track('Click', {
+      element_id: 'checklist-item-delete-button',
+      type: 'BUTTON'
+    });
     if (checklist && checklistChildItem) {
-      const updatedListItems = checklist.items.map(childItem => {
-        return childItem.itemId === checklistChildItem.itemId ? {
-          itemId: checklistChildItem.itemId,
-          completed: checklistChildItem.completed,
-          deleted: true,
-          order: 1
-        } : childItem;
-      })
-      await updateChecklist({
-        ...checklist,
-        items: updatedListItems
-      });
-      await updateChecklistItem({
-        ...item,
-        endDate: dayjs.tz().format('YYYY-MM-DD')
-      });
-    } else {
-      await deleteChecklistItem(item.id)
+      if (item.frequency === ItemFrequency.DAILY) {
+        // open delete modal
+        checklistDeleteDialogStore.set.isOpen(true);
+      }
+      if (item.frequency === ItemFrequency.NONE) {
+        // soft delete checklist item
+        // update checklist item with end date
+        await softDeleteRecurrence();
+        await updateChecklistItem({
+          ...item,
+          endDate: dayjs.tz().format('YYYY-MM-DD')
+        });
+      }
+    }
+  };
+
+  /**
+   * Handle soft deletion of a checklist item.
+   */
+  const softDeleteRecurrence = async () => {
+    const userId = authStore.get.userId();
+    if (userId) {
+      // define soft delete checklist.items array element
+      const softDelete: ChecklistChildItem = {
+        itemId: item.id,
+        completed: false,
+        deleted: true,
+        order: 1
+      }
+      // if checklist exists, add soft delete reference
+      let updatedListItems: ChecklistChildItem[] = [];
+      if (checklist) {
+        if (checklistChildItem) {
+          updatedListItems = checklist.items.map(childItem => {
+            return childItem.itemId === checklistChildItem.itemId
+              ? { ...checklistChildItem, deleted: true }
+              : childItem
+          });
+        } else {
+          updatedListItems = [...checklist.items, softDelete];
+        }
+        return await updateChecklist({ ...checklist, items: updatedListItems });
+      }
     }
   };
 
@@ -202,6 +238,22 @@ export function ChecklistListItem({
       (event.target as HTMLElement).blur();
     }
   };
+
+  /**
+   * Handle click of the save button from within the delete dialog.
+   */
+  const handleDeleteDialogSave = async (option: ChecklistDialogOption) => {
+    switch (option) {
+      case ChecklistDialogOption.SINGLE_INSTANCE:
+        await softDeleteRecurrence();
+        break;
+      case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
+        await softDeleteRecurrence();
+        // set endDate on current checklist item
+        await updateChecklistItem({ ...item, endDate: dayjs.tz().format('YYYY-MM-DD') });
+        break;
+    }
+  }
 
   /**
    * Handle the text input focus event.
@@ -356,13 +408,7 @@ export function ChecklistListItem({
         )}
         <MenuItem
           id="checklist-item-delete-button"
-          onClick={async () => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-delete-button',
-              type: 'BUTTON'
-            });
-            await handleDelete();
-          }}
+          onClick={handleDelete}
           sx={{
             color: (theme) => theme.palette.error.main
           }}
@@ -371,6 +417,7 @@ export function ChecklistListItem({
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>
+      <ChecklistDeleteDialog onSave={handleDeleteDialogSave} />
     </>
   );
 }
