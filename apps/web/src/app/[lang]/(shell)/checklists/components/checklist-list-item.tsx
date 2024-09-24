@@ -8,6 +8,7 @@ import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -281,6 +282,20 @@ export function ChecklistListItem({
           justifyContent="space-between"
           alignItems="center"
         >
+          {isCurrentDay && item.frequency === ItemFrequency.DAILY && (
+            <Box className="daily-recurrence-chip">
+              <Chip
+                size="small"
+                icon={<RepeatIcon />}
+                label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
+                sx={{
+                  mr: 1,
+                  borderRadius: '4px',
+                  padding: '4px 8px 4px 6px'
+                }}
+              />
+            </Box>
+          )}
           <Tooltip
             title={
               i18n.t({

@@ -20,6 +20,7 @@ import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
 import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
 import { ShareButton } from '@/components/social-share/share-button';
+import { CHECKLIST_ITEM_MIN } from '../constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -36,9 +37,8 @@ export function ChecklistList({
   showShareButton = false,
   todayDate = '' }: ChecklistListProps) {
 
-  const minNumberOfNewItems = 3;
   const selectedDate = calendarStore.use.selectedDate();
-  const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(minNumberOfNewItems);
+  const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(CHECKLIST_ITEM_MIN);
   const {
     data: checklistData,
     isLoading: checklistLoading
@@ -136,7 +136,7 @@ export function ChecklistList({
 
   useEffect(() => {
     if (!isLoading) {
-      let newItemsNeeded = minNumberOfNewItems
+      let newItemsNeeded = CHECKLIST_ITEM_MIN
         - checklistItems.length
         - dailyChecklistItems.length;
       const newItemsToShow = newItemsNeeded < 0 ? 0 : newItemsNeeded;
@@ -167,14 +167,13 @@ export function ChecklistList({
 
   return (
     <>
-      {
-        isLoading &&
+      {isLoading && (
         <Typography sx={{ mt: 1, ml: 1 }}>
           <Trans id="checklist.loading">Loading Checklist...</Trans>
         </Typography>
-      }
+      )}
       {!isLoading && (
-        <Box>
+        <Box id="checklist-list">
           {dailyChecklistItems}
           {checklistItems}
           {newItems}

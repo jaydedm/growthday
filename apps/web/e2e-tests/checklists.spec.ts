@@ -2,10 +2,12 @@ import { test, expect, wait } from './fixtures-auth';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { CHECKLIST_ITEM_MIN } from '@/app/[lang]/(shell)/checklists/constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 test.describe('Checklists', () => {
+
   test('has correct page elements', async ({ page }) => {
     await test.step('should have title', async () => {
       await page.goto('/checklists');
@@ -32,6 +34,16 @@ test.describe('Checklists', () => {
 
     await test.step('should have checklist calendar', async () => {
       await expect(page.locator('#checklist-calendar')).toBeVisible();
+    });
+
+    await test.step('should have checklist list', async () => {
+      await expect(page.locator('#checklist-list')).toBeVisible();
+    });
+
+    await test.step(`should have minimum of ${CHECKLIST_ITEM_MIN} placeholder checklist items`, async () => {
+      await expect(page.locator('#new-checklist-item-input-1')).toBeVisible();
+      await expect(page.locator('#new-checklist-item-input-2')).toBeVisible();
+      await expect(page.locator('#new-checklist-item-input-3')).toBeVisible();
     });
   });
 
@@ -132,10 +144,13 @@ test.describe('Checklists', () => {
   });
 
   test('checklist', async ({ page }) => {
-    await test.step('should have three checklist item placeholders', async () => {
+    await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
       await page.waitForLoadState('domcontentloaded');
+      await expect(page).toHaveTitle(
+        /Checklists | GrowthDay Personal Development/
+      );
       await expect(page.getByPlaceholder('Add a task').nth(2)).toBeVisible();
     });
 
@@ -152,11 +167,20 @@ test.describe('Checklists', () => {
       await page.waitForEvent('response');
     });
 
-    await test.step('should change item recurrence to daily', async () => {
+    await test.step('should change task recurrence from none to daily', async () => {
       await page.locator('#checklist-item-menu-button').click();
       await page.locator('#checklist-item-daily-recurrence-button').click();
       await page.waitForEvent('response');
+      await expect(page.locator('.daily-recurrence-chip').nth(0)).toBeVisible();
     });
+
+    // flaky
+    // await test.step('should change task recurrence from daily to none', async () => {
+    //   await page.locator('#checklist-item-menu-button').nth(1).click();
+    //   await page.locator('#checklist-item-daily-recurrence-button').click();
+    //   await page.waitForEvent('response');
+    //   await expect(page.locator('.daily-recurrence-chip').nth(0)).not.toBeVisible();
+    // });
 
     await test.step('should delete item', async () => {
       await page.locator('#checklist-item-menu-button').nth(0).click();

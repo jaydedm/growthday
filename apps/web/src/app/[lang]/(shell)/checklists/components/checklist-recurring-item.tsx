@@ -407,16 +407,18 @@ export function ChecklistRecurringItem({
           alignItems="center"
         >
           {isCurrentDay && item.frequency === ItemFrequency.DAILY && (
-            <Chip
-              size="small"
-              icon={<RepeatIcon />}
-              label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
-              sx={{
-                mr: 1,
-                borderRadius: '4px',
-                padding: '4px 8px 4px 6px'
-              }}
-            />
+            <Box className="daily-recurrence-chip">
+              <Chip
+                size="small"
+                icon={<RepeatIcon />}
+                label={i18n.t({ id: 'checklist-item.daily', message: 'Daily' })}
+                sx={{
+                  mr: 1,
+                  borderRadius: '4px',
+                  padding: '4px 8px 4px 6px'
+                }}
+              />
+            </Box>
           )}
           <Tooltip
             title={
