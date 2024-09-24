@@ -110,7 +110,7 @@ export const auth = defineAuth({
       required: false
     }
   },
-  groups: ['admin', 'content'],
+  groups: ['admin', 'content', 'dev'],
   triggers: {
     preSignUp,
     userMigration,
