@@ -1,14 +1,21 @@
 package com.growthday.services
 
 import android.app.Application
+import android.provider.Settings.Global
+import com.revenuecat.purchases.CacheFetchPolicy
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.LogLevel
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.PurchasesConfiguration
 import com.revenuecat.purchases.awaitCustomerInfo
+import com.revenuecat.purchases.awaitGetProducts
 import com.revenuecat.purchases.awaitLogIn
 import com.revenuecat.purchases.awaitOfferings
+import com.revenuecat.purchases.models.StoreProduct
+import com.revenuecat.purchases.syncAttributesAndOfferingsIfNeededWith
 import com.statsig.androidsdk.Statsig
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 object RevenueCatService {
     fun configure(application: Application) {
@@ -41,6 +48,19 @@ object RevenueCatService {
         return false
     }
 
+    suspend fun productBy(id: String): StoreProduct {
+        return Purchases.sharedInstance.awaitGetProducts(listOf(id)).first()
+    }
+
+    fun setAttributes(attributes: Map<String, String>) {
+        GlobalScope.launch {
+            Purchases.sharedInstance.setAttributes(attributes)
+            Purchases.sharedInstance.syncAttributesAndOfferingsIfNeededWith({
+                print("Error syncing customer attributes: $it")
+            }) {}
+        }
+    }
+
     suspend fun currentOffering(placement: OfferPlacement = OfferPlacement.ONBOARDING) {
         try {
         val offering = Purchases.sharedInstance.awaitOfferings()
@@ -52,13 +72,16 @@ object RevenueCatService {
 }
 
 enum class OfferPlacement(val value: String) {
-    ONBOARDING("onboarding")
+    ONBOARDING("onboarding"),
+    CHANGE_SUSCRIPTION("change-subscription"),
+    NONE("default")
 }
 
 enum class Entitlement(val value: String) {
     STARTER("subscription.starter"),
     PRO("subscription.pro"),
-    MASTERY("subscription.mastery");
+    MASTERY("subscription.mastery"),
+    NONE("default");
 
     companion object {
         val baseSubscription: List<Entitlement>

@@ -1,24 +1,99 @@
 package com.growthday.screens
 
-import androidx.compose.foundation.layout.Box
+import LocalYouScreenNavController
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.growthday.navigation.LocalSubscriptionPlan
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
+import com.growthday.views.modifiers.Button
+import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun BillingScreen() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = "Billing & Membership Screen", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+    val navController = LocalYouScreenNavController.current
+    val subscriptionPlan = LocalSubscriptionPlan.current
+    val uriHandler = LocalUriHandler.current
+
+    var name = subscriptionPlan.name.collectAsState()
+
+    Scaffold { innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(top = innerPadding.calculateTopPadding() + 24.dp)
+                .padding(horizontal = 16.dp)
+                .fillMaxSize()
+        ) {
+            Row(
+                Modifier
+                    .padding(bottom = 12.dp)
+                    .fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(0.7f)
+                        .fillMaxWidth()
+                ) {
+                    Text("Plan Name", style = typography(textVariant = TextVariant.Heading5))
+                    Text(name.value, modifier = Modifier.fillMaxWidth()
+                        .wrapContentHeight())
+                }
+
+                Spacer(Modifier)
+
+                Button(
+                    modifier = Modifier
+                        .weight(0.3f),
+                    type = ButtonType.Ghost,
+                    onClick = {
+                        navController.navigate("paywall")
+                    }
+                ) {
+                    Text("Change", style = typography(textVariant = TextVariant.Button))
+                }
+            }
+
+            Button(
+                modifier = Modifier
+                    .weight(0.3f),
+                type = ButtonType.Ghost,
+                onClick = {
+                    uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+                }
+            ) {
+                Text("View details on Google Play", style = typography(textVariant = TextVariant.Button))
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            Row(
+                Modifier.padding(bottom = 12.dp)
+            ) {
+                Spacer(Modifier.weight(1f))
+                Button(
+                    modifier = Modifier,
+                    type = ButtonType.Ghost,
+                    onClick = {
+                        uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+                    }
+                ) {
+                    Text("Cancel Subscription", color = Color.Red, style = typography(textVariant = TextVariant.Button))
+                }
+                Spacer(Modifier.weight(1f))
+            }
+        }
     }
 }

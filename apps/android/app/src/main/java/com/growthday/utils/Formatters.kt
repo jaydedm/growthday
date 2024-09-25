@@ -10,6 +10,7 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import java.util.Date
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -90,5 +91,13 @@ object Formatters {
         } else {
             return ""
         }
+    }
+    
+    fun Date?.toYearMonthDay(): String {
+        return this?.let {
+            val offsetDateTime = it.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
+            val formatter = DateTimeFormatter.ofPattern("d MMM yyyy")
+            offsetDateTime.format(formatter)
+        }.orEmpty()
     }
 }
