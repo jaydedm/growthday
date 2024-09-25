@@ -51,7 +51,7 @@ class PrivacyEditNameViewModel @Inject constructor(
                 )
             }
 
-            Response.Loading, Response.Submitting -> PrivacyProfileState.Initial.Loading
+            Response.Loading -> PrivacyProfileState.Initial.Loading
             is Response.Error -> PrivacyProfileState.Initial.Error
         }
     }.stateIn(

@@ -33,7 +33,6 @@ class UserRepositoryImpl @Inject constructor() : UserRepository {
     override suspend fun updateUserProfile(userProfile: UserProfile): Flow<Response<UserProfile>> =
         flow {
             try {
-                emit(Response.Submitting)
                 val req = (ModelMutation.update(userProfile) as AppSyncGraphQLRequest<UserProfile>)
                     .newBuilder()
                     .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)

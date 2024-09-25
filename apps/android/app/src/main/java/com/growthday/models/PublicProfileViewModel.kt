@@ -30,7 +30,7 @@ class PublicProfileViewModel @Inject constructor(
                 )
             }
 
-            Response.Loading, Response.Submitting -> PublicProfileState.Initial.Loading
+            Response.Loading -> PublicProfileState.Initial.Loading
             is Response.Error -> PublicProfileState.Initial.Error
         }
     }.stateIn(

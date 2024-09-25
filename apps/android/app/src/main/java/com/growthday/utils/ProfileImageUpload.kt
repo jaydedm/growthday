@@ -28,6 +28,7 @@ import java.util.UUID
 fun ProfileImageUpload(
     sheetType: EditSettingsBottomSheetType,
     onUpload: (ImageInput) -> Unit,
+    onLoading: () -> Unit,
     onCancel: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -84,6 +85,7 @@ fun ProfileImageUpload(
 
     LaunchedEffect(selectedUri) {
         if (selectedUri != null) {
+            onLoading()
             coroutineScope.launch(Dispatchers.IO) {
                 val file = imageService.getFileFromUri(selectedUri!!)
                 file?.let {

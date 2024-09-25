@@ -40,7 +40,7 @@ class ProfileSettingsViewModel @Inject constructor(
                     )
                 }
 
-                Response.Loading, Response.Submitting -> ProfileSettingsState.Initial.Loading
+                Response.Loading -> ProfileSettingsState.Initial.Loading
                 is Response.Error -> ProfileSettingsState.Initial.Error
             }
         }.stateIn(

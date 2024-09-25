@@ -37,6 +37,7 @@ class MyProfileViewModel @Inject constructor(
     private val editSocialBottomSheetState = MutableStateFlow(EditSocialBottomSheetState())
     private val editSettingsBottomSheetState = MutableStateFlow(EditSettingsBottomSheetState())
     private val onUploadImageState = MutableStateFlow<EditSettingsBottomSheetType?>(null)
+    val loadingState = MutableStateFlow(false)
 
     init {
         fetchUserProfile()
@@ -58,6 +59,7 @@ class MyProfileViewModel @Inject constructor(
     ) { response, editSocialSheetState, editSettingsSheetState, uploadImageState ->
         when (response) {
             is Response.Success -> {
+                loadingState.value = false
                 userProfile.value = response.data
                 ProfileState.Data(
                     profile = response.data,
@@ -69,12 +71,6 @@ class MyProfileViewModel @Inject constructor(
 
             Response.Loading -> ProfileState.Initial.Loading
             is Response.Error -> ProfileState.Initial.Error
-            Response.Submitting -> ProfileState.Data(
-                profile = userProfile.value,
-                isSubmitting = true,
-                editSocialBottomSheetState = editSocialSheetState,
-                editSettingsBottomSheetState = editSettingsSheetState
-            )
         }
     }.stateIn(
         viewModelScope,
@@ -84,6 +80,7 @@ class MyProfileViewModel @Inject constructor(
 
     fun onUpdateBio(bio: String) {
         viewModelScope.launch {
+            setLoadingState()
             val updatedProfile = userProfile.value?.copyOfBuilder()
                 ?.bio(bio)
                 ?.build()
@@ -143,6 +140,7 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onUpdateName(value: String) {
         viewModelScope.launch {
+            setLoadingState()
             val profile = userProfile.value
             val updatedProfile = profile?.copyOfBuilder()
                 ?.displayName(value)
@@ -159,6 +157,7 @@ class MyProfileViewModel @Inject constructor(
     private fun onUpdateWebsite(value: String) {
         viewModelScope.launch {
             val profile = userProfile.value ?: return@launch
+            setLoadingState()
 
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
@@ -185,6 +184,7 @@ class MyProfileViewModel @Inject constructor(
     private fun onUpdateLinkedin(value: String) {
         viewModelScope.launch {
             val profile = userProfile.value ?: return@launch
+            setLoadingState()
 
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
@@ -212,6 +212,7 @@ class MyProfileViewModel @Inject constructor(
         viewModelScope.launch {
             val profile = userProfile.value ?: return@launch
             val valueReplaced = value.replace("@", "")
+            setLoadingState()
 
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
@@ -340,5 +341,9 @@ class MyProfileViewModel @Inject constructor(
         } else {
             input
         }
+    }
+
+    fun setLoadingState() {
+        loadingState.value = true
     }
 }

@@ -76,6 +76,8 @@ fun MyProfileScreen(
 ) {
     val authNavController = LocalAuthNavController.current
     val state by viewModel.state.collectAsState()
+    val loadingState by viewModel.loadingState.collectAsState()
+
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val imageService = remember { AmplifyImageService(context) }
@@ -137,6 +139,9 @@ fun MyProfileScreen(
             onUpload = { image ->
                 viewModel.onUploadImage(type, image)
             },
+            onLoading = {
+                viewModel.setLoadingState()
+            },
             onCancel = viewModel::onCloseImageUpload
         )
     }
@@ -171,6 +176,7 @@ fun MyProfileScreen(
             navigateUp = viewModel::onCloseEditSettingsBottomSheet,
             onSelect = viewModel::onOpenEditSettingsBottomSheet,
             onRemove = {
+                viewModel.setLoadingState()
                 val url = when (type) {
                     EditSettingsBottomSheetType.AVATAR -> avatar?.s3Key
                     EditSettingsBottomSheetType.COVER -> cover?.s3Key
@@ -188,6 +194,15 @@ fun MyProfileScreen(
                 viewModel.onImageCreated(type)
             }
         )
+    }
+
+    if (loadingState) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
     }
 }
 
