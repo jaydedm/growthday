@@ -16,12 +16,12 @@ struct DayView: View {
                 Text(date.formatted(Date.FormatStyle().weekday(.short)))
                     .typography(.body)
                     .foregroundColor(dayTextColor)
-
+                
                 ZStack {
                     Circle()
                         .fill(bubbleColor)
                         .frame(width: 32, height: 32)
-
+                    
                     Text(String(Calendar.current.component(.day, from: date)))
                         .typography(.body)
                         .foregroundColor(numberColor)
@@ -29,12 +29,16 @@ struct DayView: View {
             }
         }
         .frame(maxHeight: .infinity)
-        .disabled(isFutureDate)
+        .disabled(!isActive)
         .onTapGesture {
-            if (!isFutureDate) {
+            if (isActive) {
                 handleTap(date)
             }
         }
+    }
+    
+    private var isActive: Bool {
+        return DeveloperFeatureFlag.isEnabled(.futureChecklists) || !isFutureDate
     }
     
     private var isCurrentDate: Bool {
@@ -52,10 +56,10 @@ struct DayView: View {
     private var dayTextColor: Color {
         if isSelected {
             return .accentColor
-        } else if isFutureDate {
-            return .textSecondary.opacity(0.5)
-        } else {
+        } else if isActive {
             return .textPrimary
+        } else {
+            return .textSecondary.opacity(0.5)
         }
     }
     
@@ -66,10 +70,10 @@ struct DayView: View {
     private var numberColor: Color {
         if isSelected {
             return .backgroundSecondary
-        } else if isFutureDate {
-            return .textSecondary.opacity(0.5)
-        } else {
+        } else if isActive {
             return .textPrimary
+        } else {
+            return .textSecondary.opacity(0.5)
         }
     }
 }

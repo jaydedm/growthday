@@ -12,7 +12,16 @@ struct RestrictChallengeTask: View {
     var content: AnyView
     
     var body: some View {
-        let isLocked = restrictionState?.type != ChallengeRestrictionType.none
+      let isLocked = restrictionState.map { state in
+          switch state.type {
+          case .none:
+              return false
+          case .lockedDay:
+              return !DeveloperFeatureFlag.isEnabled(.futureChallenges)
+          default:
+              return true
+          }
+      } ?? false
         
         ZStack(alignment: .center) {
             if isLocked {

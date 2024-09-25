@@ -35,6 +35,7 @@
 		4C67D2BB2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */; };
 		4C67D2BD2C7F771A00AFC520 /* ChecklistItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */; };
 		4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */; };
+		4C76D0B62CA1FDC700BF7122 /* DeveloperOptionsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C76D0B52CA1FDC100BF7122 /* DeveloperOptionsScreen.swift */; };
 		4C82D1C72C7CD62300B089AA /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C82D1C62C7CD62300B089AA /* Entity+Schema.swift */; };
 		4C82D1C92C7CEA9100B089AA /* ChecklistToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C82D1C82C7CEA9100B089AA /* ChecklistToolbar.swift */; };
 		4C9439352C77920E00EF7FF4 /* ChecklistRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9439342C77920E00EF7FF4 /* ChecklistRequests.swift */; };
@@ -64,6 +65,7 @@
 		52144F862C405C1500B2F364 /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52144F852C405C1500B2F364 /* TabBar.swift */; };
 		521536862C32F19600B4FE0C /* CommentList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536852C32F19600B4FE0C /* CommentList.swift */; };
 		521536882C33040200B4FE0C /* CommentRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536872C33040200B4FE0C /* CommentRequests.swift */; };
+		5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */ = {isa = PBXBuildFile; productRef = 5219E8CE2CA2F8D700FF579B /* JWTDecode */; };
 		5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */; };
 		5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */; };
 		5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5229A68C2B3B35DE005FE8B4 /* GrowthDayApp.swift */; };
@@ -563,6 +565,7 @@
 		4C67D2BA2C7F76BC00AFC520 /* PlaceholderChecklistItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderChecklistItem.swift; sourceTree = "<group>"; };
 		4C67D2BC2C7F771A00AFC520 /* ChecklistItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistItemView.swift; sourceTree = "<group>"; };
 		4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		4C76D0B52CA1FDC100BF7122 /* DeveloperOptionsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperOptionsScreen.swift; sourceTree = "<group>"; };
 		4C82D1C62C7CD62300B089AA /* Entity+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
 		4C82D1C82C7CEA9100B089AA /* ChecklistToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistToolbar.swift; sourceTree = "<group>"; };
 		4C9439342C77920E00EF7FF4 /* ChecklistRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistRequests.swift; sourceTree = "<group>"; };
@@ -1039,6 +1042,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */,
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
 				52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */,
 				C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */,
@@ -1655,6 +1659,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				4C76D0B52CA1FDC100BF7122 /* DeveloperOptionsScreen.swift */,
 				7C1C20F42C89D75000F55C44 /* ChallengeViewAllScreen.swift */,
 				7C0CE1B92C81C6F5001682DD /* ChallengeScreen.swift */,
 				52855F822C6FEF9B00492EF3 /* Settings */,
@@ -1953,6 +1958,7 @@
 				C0782B1F2C5C65E800930C26 /* RevenueCatUI */,
 				7C9E667C2C63AA4A0064541C /* PopupView */,
 				7C9BC30F2C787C4600B7670B /* iPhoneNumberField */,
+				5219E8CE2CA2F8D700FF579B /* JWTDecode */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -2059,6 +2065,7 @@
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
 				7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */,
+				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -2460,6 +2467,7 @@
 				7C2A768F2C7319ED00A9786C /* ReferralView.swift in Sources */,
 				5249C2E62C7781EF00CCE436 /* Message.swift in Sources */,
 				7C0CE1BA2C81C6F5001682DD /* ChallengeScreen.swift in Sources */,
+				4C76D0B62CA1FDC700BF7122 /* DeveloperOptionsScreen.swift in Sources */,
 				5249C2F02C7781EF00CCE436 /* EntityLike.swift in Sources */,
 				5249C2DE2C7781EF00CCE436 /* SocialMediaLinks.swift in Sources */,
 				5249C3082C7781EF00CCE436 /* ViewSession.swift in Sources */,
@@ -3191,6 +3199,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/auth0/JWTDecode.swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.2.0;
+			};
+		};
 		527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rudderlabs/rudder-sdk-ios";
@@ -3274,6 +3290,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5219E8CE2CA2F8D700FF579B /* JWTDecode */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */;
+			productName = JWTDecode;
+		};
 		527405952BB371EB00E1AEE9 /* Rudder */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;

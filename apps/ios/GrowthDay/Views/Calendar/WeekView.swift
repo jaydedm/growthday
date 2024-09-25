@@ -23,8 +23,7 @@ struct WeekView: View {
         .gesture(
             DragGesture()
                 .onChanged { value in
-                    if (value.translation.width < 0 && canViewNextWeek) || 
-                        value.translation.width > 0 {
+                    if canViewNextWeek(value) {
                         isDragging = true
                         offset = value.translation.width
                     }
@@ -48,13 +47,23 @@ struct WeekView: View {
         .background(Color(.systemGray5))
     }
     
-    private var canViewNextWeek: Bool {
+    private func canViewNextWeek(_ value: DragGesture.Value) -> Bool {
+        if value.translation.width > 0 {
+            return true
+        }
+        
+        if DeveloperFeatureFlag.isEnabled(.futureChecklists) {
+            return true
+        }
+        
         guard let currentWeekStart = calendarModel.currentWeek?.weekStart else {
             return false
         }
+        
         guard let selectedWeekStart = calendarModel.selectedWeek?.weekStart else {
             return false
         }
+        
         return !Calendar.current.isDate(currentWeekStart, inSameDayAs: selectedWeekStart)
     }
 }

@@ -1,6 +1,7 @@
 import Foundation
 import Amplify
 import AWSCognitoAuthPlugin
+import JWTDecode
 
 @Observable 
 class AuthSessionModel {
@@ -51,28 +52,40 @@ class AuthSessionModel {
             self.user?.phoneNumber = await fetchPhoneNumber(from: attributes)
             self.user?.zipcode = await fetchZipcode(from: attributes)
             self.user?.timezone = await fetchTimezone(from: attributes)
+            self.user?.groups = await fetchGroups()
         } catch {
             print("Error fetching and populating user attributes: \(error)")
         }
     }
+  
+    func fetchGroups() async -> [UserGroup] {
+      var groups = [UserGroup?]()
+      do {
+        let session = try await authService.fetchAuthSession(options: nil) as! AWSAuthCognitoSession
+        let accessToken = try session.getCognitoTokens().get().accessToken
+          let decodedAccessToken = try decode(jwt: accessToken)
+          if let groupsArray = decodedAccessToken["cognito:groups"].array {
+              groups = groupsArray.map { UserGroup(rawValue: $0) }
+        }
+      } catch {
+        print("Error fetching user groups: \(error.localizedDescription)")
+      }
+        return groups.compactMap { $0 }
+    }
 
     func fetchUUID(from attributes: [AuthUserAttribute]? = nil) async -> String? {
-        let attributes = attributes
         return attributes?.first(where: { $0.key == .custom("uuid") })?.value
     }
 
     func fetchEmail(from attributes: [AuthUserAttribute]? = nil) async -> String? {
-        let attributes = attributes
         return attributes?.first(where: { $0.key == .email })?.value
     }
 
     func fetchPhoneNumber(from attributes: [AuthUserAttribute]? = nil) async -> String? {
-        let attributes = attributes
         return attributes?.first(where: { $0.key == .phoneNumber })?.value
     }
 
     func fetchZipcode(from attributes: [AuthUserAttribute]? = nil) async -> String? {
-        let attributes = attributes
         if let addressString = attributes?.first(where: { $0.key == .address })?.value,
            let data = addressString.data(using: .utf8),
            let addressDict = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
@@ -82,7 +95,6 @@ class AuthSessionModel {
     }
 
     func fetchTimezone(from attributes: [AuthUserAttribute]? = nil) async -> String? {
-        let attributes = attributes
         return attributes?.first(where: { $0.key == .zoneInfo })?.value
     }
 
@@ -214,4 +226,15 @@ class User {
     var phoneNumber: String? = nil
     var zipcode: String? = nil
     var timezone: String? = nil
+    var groups: [UserGroup] = []
+    
+    func isInGroup(_ group: UserGroup) -> Bool {
+        return groups.contains(group)
+    }
+}
+
+enum UserGroup: String {
+    case admin
+    case content
+    case dev
 }

@@ -55,4 +55,17 @@ enum EnvOptions: String, CaseIterable {
             return "Production"
         }
     }
+    
+    static var storageKey: String {
+        "amplifyEnvironment"
+    }
+    
+    static func load() -> EnvOptions {
+        let storedResult = UserDefaults.standard.string(forKey: self.storageKey) ?? ""
+        return EnvOptions(rawValue: storedResult) ?? .dev
+    }
+    
+    static func save(_ environment: EnvOptions) {
+        UserDefaults.standard.set(environment.rawValue, forKey: self.storageKey)
+    }
 }

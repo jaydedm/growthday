@@ -4,8 +4,6 @@ import Amplify
 struct YouStack: View {
     @Environment(AuthSessionModel.self) private var authSession
     let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-    @State var selectedEnvironment: EnvOptions = .dev
-    let defaults = UserDefaults.standard
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     @Binding var navigationPath: NavigationPath
@@ -32,6 +30,7 @@ struct YouStack: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 120)
                 .padding(.top, 20)
+                .listRowSeparator(.hidden)
                 .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
                 .padding(.bottom, 20)
                 .background(Color(.systemGray6))
@@ -44,9 +43,11 @@ struct YouStack: View {
                     MenuItem(iconName: "give_gift", title: "Give a Gift", destination: .giveAGift)
                     MenuItem(iconName: "referral_program", title: "Referral Program", destination: .referral)
                 }
+                .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 24))
 
-                Section(header: Text("Account").typography(.overline).padding(.horizontal, 12)) {
+                Section(header: SectionHeader(title: "Account")) {
                     MenuItem(iconName: "billing_membership", title: "Billing & Membership", destination: .billingAndMembership)
+                        .listRowSeparator(.hidden, edges: .top)
                     MenuItem(iconName: "settings", title: "Settings", destination: .settings)
                     MenuItem(iconName: "feedback", title: "Feedback", destination: .feedback)
                     MenuItem(iconName: "lock", title: "Privacy", destination: .privacy, isSystemIcon: true)
@@ -56,37 +57,28 @@ struct YouStack: View {
                         }
                     })
                 }
+                .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 24))
 
-                Section(header: Text("Developers").typography(.overline).padding(.horizontal, 12)) {
-                    Picker("Choose Environment, then restart", selection: $selectedEnvironment) {
-                        ForEach(EnvOptions.allCases, id: \.self) { env in
-                            Text(env.displayName)
-                        }
+                if let user = authSession.user, user.isInGroup(.dev) {
+                    Section(header: SectionHeader(title: "Developers")) {
+                        MenuItem(iconName: "settings", title: "Developer Options", destination: .developerOptions)
+                            .listRowSeparator(.hidden, edges: .top)
                     }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal, 12)
-                    .onAppear {
-                        selectedEnvironment = EnvOptions(rawValue: defaults.string(forKey: "amplifyEnvironment") ?? "amplify_outputs_dev") ?? .dev
-                    }
-                    .onChange(of: selectedEnvironment) {
-                        defaults.set(selectedEnvironment.rawValue, forKey: "amplifyEnvironment")
-                    }
+                    .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 24))
                 }
-
+                
                 if let appVersion = appVersion {
                     VStack {
                         Text("Growthday version \(appVersion)")
-                            .font(.caption)
-                            .foregroundColor(Color(.systemGray))
+                            .typography(.bodySmall)
+                            .foregroundStyle(.textSecondary)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 20)
+                    .frame(width: UIScreen.main.bounds.width, height: 72)
                     .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
-                    .padding(.bottom, 20)
                     .background(Color(.systemGray6))
+                    .listRowSeparator(.hidden)
                 }
             }
-            .padding(EdgeInsets(top: 0, leading: -20, bottom: 0, trailing: -20))
             .listStyle(PlainListStyle())
             .background(Color(.systemGray6))
             .environment(userProfileViewModel)
@@ -106,6 +98,8 @@ struct YouStack: View {
                     ReferralScreen()
                 case .billingAndMembership:
                     BillingScreen()
+                case .developerOptions:
+                    DeveloperOptionsScreen()
                 case .settings:
                     Settings()
                 case .feedback:
@@ -115,6 +109,17 @@ struct YouStack: View {
                 }
             }
         }
+    }
+}
+
+struct SectionHeader: View {
+    let title: String
+    
+    var body: some View {
+        Text(title)
+            .typography(.overline)
+            .padding(.horizontal, 20)
+            .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
     }
 }
 
@@ -134,55 +139,50 @@ struct MenuItem: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
+        HStack {
             if let action {
                 Button(action: {
                     action()
                 }) {
-                    HStack {
-                      if isSystemIcon {
-                        Image(systemName: iconName)
-                          .font(.system(size: 24))
-                          .fontWeight(.light)
-                      } else {
-                        Image(iconName)
-                            .renderingMode(.template)
-                            .resizable()
-                            .frame(width: 24, height: 24)
-                      }
-                        Text(title)
-                            .font(.system(size: 14))
-                            .fontWeight(.medium)
-                        Spacer()
-                    }
-                    .padding(.horizontal, 20)
+                  if isSystemIcon {
+                    Image(systemName: iconName)
+                      .font(.system(size: 24))
+                      .fontWeight(.light)
+                  } else {
+                    Image(iconName)
+                        .renderingMode(.template)
+                        .resizable()
+                        .frame(width: 24, height: 24)
+                  }
+                    Text(title)
+                        .typography(.body)
+                    Spacer()
                 }
-                .buttonStyle(PlainButtonStyle())
-                .padding(.vertical, 2)
+                .buttonStyle(.plain)
             } else if let destination {
-
-                NavigationLink(value: destination){
-                    HStack {
-                        if isSystemIcon {
-                          Image(systemName: iconName)
-                            .font(.system(size: 24))
-                            .fontWeight(.light)
-                        } else {
-                          Image(iconName)
-                              .renderingMode(.template)
-                              .resizable()
-                              .frame(width: 24, height: 24)
-                        }
-                        Text(title)
-                            .font(.system(size: 14))
-                            .fontWeight(.medium)
-                        Spacer()
+                NavigationLink(value: destination) {
+                    if isSystemIcon {
+                      Image(systemName: iconName)
+                        .font(.system(size: 24))
+                        .fontWeight(.light)
+                    } else {
+                      Image(iconName)
+                          .renderingMode(.template)
+                          .resizable()
+                          .frame(width: 24, height: 24)
                     }
-                    .padding(.horizontal, 20)
+                    
+                    Text(title)
+                        .typography(.body)
+                    
+                    Spacer()
                 }
-                .padding(.vertical, 2)
+                .buttonStyle(.plain)
             }
         }
+        .padding(.leading, 24)
+        .padding(.vertical, 16)
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
     }
 }
 
@@ -212,6 +212,7 @@ enum YouStackNavigationPath: Hashable {
     case settings
     case feedback
     case privacy
+    case developerOptions
 }
 
 
