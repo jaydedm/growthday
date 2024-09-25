@@ -8,7 +8,9 @@ import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
-import { SyntheticEvent, useState } from 'react';
+import { SyntheticEvent, useEffect, useState } from 'react';
+import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
+import { useGetEntity } from '@/api/entities/use-get-entity';
 
 const EntityNote = dynamic(
   () => import('../notes/entity-note').then((mod) => mod.EntityNote),
@@ -18,24 +20,36 @@ const EntityNote = dynamic(
 );
 
 export type KeynoteSidebarProps = {
-  parentEntity?: ParentEntityItem;
   entity: EntityItem | ParentEntityItem;
 };
 
 enum KeynoteTabsEnum {
-  Notes = 'notes',
+  NOTES = 'notes',
+  CHAT = 'chat'
 }
 
 /**
  * The right sidebar for keynote events.
  */
-export function KeynoteSidebar({ entity, parentEntity }: KeynoteSidebarProps) {
-
-  const [value, setValue] = useState<KeynoteTabsEnum>(KeynoteTabsEnum.Notes);
+export function KeynoteSidebar({ entity }: KeynoteSidebarProps) {
+  const { data: event } = useGetEntity({ slugId: entity?.slugId });
+  const [value, setValue] = useState<KeynoteTabsEnum>(
+    event && event.liveState === 'LIVE'
+      ? KeynoteTabsEnum.CHAT
+      : KeynoteTabsEnum.NOTES
+  );
 
   const handleChange = (event: SyntheticEvent, newValue: KeynoteTabsEnum) => {
     setValue(newValue);
   };
+
+  useOnUpdateEntity({
+    slugId: entity?.slugId
+  });
+
+  useEffect(() => {
+    setValue(event && event.liveState === 'LIVE' ? KeynoteTabsEnum.CHAT : KeynoteTabsEnum.NOTES)
+  }, [event]);
 
   return (
     <TabContext value={value}>
@@ -50,17 +64,22 @@ export function KeynoteSidebar({ entity, parentEntity }: KeynoteSidebarProps) {
         }}
       >
         <TabList onChange={handleChange}>
+          {event && event.liveState === 'LIVE' && (
+            <Tab
+              label={<Trans id="learn.tabChat">Chat</Trans>}
+              value={KeynoteTabsEnum.CHAT}
+            />
+          )}
           <Tab
             label={<Trans id="learn.tabNotes">Notes</Trans>}
-            value={KeynoteTabsEnum.Notes}
+            value={KeynoteTabsEnum.NOTES}
           />
         </TabList>
       </Box>
 
-      <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.Notes}>
+      <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.NOTES}>
         <EntityNote fill entity={entity} />
       </TabPanel>
-
     </TabContext>
   );
 }

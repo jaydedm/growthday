@@ -25,6 +25,7 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
   const slugId = props.params.slug;
   const event = await getEntity({ slugId });
 
+
   if (!event) {
     return notFound();
   }
