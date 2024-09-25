@@ -175,6 +175,7 @@
   },
   "dashboard": {
     "checklistTitle": "Lista de verificación de hoy",
+    "checklistCommentsTitle": "Comentarios de Lista de verificación",
     "continueWatchingTab": "Seguir viendo",
     "dashboard-streak-title": "Tu racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",

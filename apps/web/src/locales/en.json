@@ -175,6 +175,7 @@
   },
   "dashboard": {
     "checklistTitle": "Today's Checklist",
+    "checklistCommentsTitle": "Today's Checklist Comments",
     "continueWatchingTab": "Continue Watching",
     "dashboard-streak-title": "Your daily growth streak",
     "journalTitle": "Fill out today's mindset prompt",

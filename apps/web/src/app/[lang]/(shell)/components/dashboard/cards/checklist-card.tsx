@@ -1,21 +1,18 @@
 'use client';
-import { CardHeader, CardContent, Typography, Box } from '@mui/material';
-import Tooltip from '@mui/material/Tooltip';
-import { InfoOutlined, } from '@mui/icons-material';
-import IconButton from '@mui/material/IconButton';
+
+import { useCallback } from 'react';
+import { CardHeader, Typography, Box } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import dayjs from 'dayjs';
-import { useLingui } from '@lingui/react';
+import { calendarStore } from '@/stores/calendar-store';
+import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
+import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
+import { CommentParentType, CommentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
-import { ChecklistList } from '../../../checklists/components/checklist-list';
-import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
-import { useCallback } from 'react';
-import { CommentParentType, CommentType } from '@/__generated__/API';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
 
-  const { i18n } = useLingui();
   const onCancel = () => { };
 
   const { mutate: createComment } = useCreateCommentMutation({
@@ -26,13 +23,24 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   // since the calendar store always get
   const currentDate = dayjs().format('YYYY-MM-DD');
 
+  const createChecklistComment = (checklistTitles: Array<string> = []) => {
+    let list = `<ul>`;
+    checklistTitles.forEach((taskTitle) => {
+      list = `${list}<li>${taskTitle}</li>`;
+    });
+    return (list = `${list}</ul>`);
+  }
+
   const onShareClicked = useCallback(
-    (checklist: [] = []) => {
+    () => {
+      const taskTitles = calendarStore.get.taskTitles();
+      const commentContent = createChecklistComment(taskTitles);
+
       createComment({
-        content: checklist.join(','),
+        content: commentContent,
         parentId: parentId,
         type: CommentType.COMMENT,
-        parentType: CommentParentType.COMMENT
+        parentType: CommentParentType.CHECKLIST
       });
     },
     [createComment, parentId],
@@ -40,45 +48,42 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
 
   return (
 
-    <DashboardCardWrapper
-      parentId={parentId}
-      commentsTitle={<CardHeader
-        title={
-          <Typography variant="h6" fontWeight={600}>
-            <Trans id="dashboard.checklistTitle">
-              Today&apos;s Checklist
-            </Trans>
-          </Typography>
-        } />
-      }>
-      <CardHeader
-        title={
-          <Box sx={{ width: '100%', justifyContent: 'space-between', display: 'flex' }}>
+    <>
+      <DashboardCardWrapper
+        parentId={parentId}
+        parentType={CommentParentType.CHECKLIST}
+        commentsTitle={
+          <CardHeader
+            sx={{ paddingBottom: 0 }}
+            title={
+              <Typography variant="h6" fontWeight={600}>
+                <Trans id="dashboard.checklistCommentsTitle">
+                  Today&apos;s Checklist Comments
+                </Trans>
+              </Typography>
+            }
+          />
+        }
+      >
+        <CardHeader
+          sx={{ paddingBottom: 0 }}
+          title={
             <Typography variant="h6" fontWeight={600}>
               <Trans id="dashboard.checklistTitle">
                 Today&apos;s Checklist
               </Trans>
             </Typography>
-            <Tooltip title={
-              i18n.t({
-                id: 'checklist-item.checklist-options',
-                message: 'Checklist Options'
-              })
-            } placement="top-start">
-              <IconButton aria-label="fingerprint" color="secondary">
-                <InfoOutlined fontSize="medium" />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        }
-      />
-      <CardContent>
-        <ChecklistList
-          onComplete={onComplete}
-          onShare={onShareClicked}
-          todayDate={currentDate}
+          }
         />
-      </CardContent>
-    </DashboardCardWrapper>
+        <Box sx={{ width: '100%', px: '1rem', display: 'flex', flexDirection: 'column' }}>
+          <ChecklistList
+            onComplete={onComplete}
+            onShare={onShareClicked}
+            todayDate={currentDate}
+            showShareButton
+          />
+        </Box>
+      </DashboardCardWrapper >
+    </>
   );
 }

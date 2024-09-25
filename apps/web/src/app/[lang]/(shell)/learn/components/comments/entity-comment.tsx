@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback, useState } from 'react';
 import { CommentType } from '@/__generated__/API';
 import { useGetSocialProof } from '@/api/social-proof/read';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
@@ -11,7 +12,8 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { useCallback, useState } from 'react';
+import { styled, Theme } from '@mui/material/styles';
+import { Plural } from '@lingui/macro';
 import { useCreateCommentLike } from '../../api/comment-likes/create';
 import { useDeleteCommentLike } from '../../api/comment-likes/delete';
 import { useGetUserCommentLike } from '../../api/comment-likes/read';
@@ -22,11 +24,22 @@ import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
 import { EntityCommentCreatedAtTime } from './entity-comment-created-at-time';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
+
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
 };
 
-import { Plural } from '@lingui/macro';
+const CommentContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
+  width: '100%',
+  backgroundColor: theme.palette.background.default,
+  padding: '0.6rem',
+  borderRadius: '0.5rem',
+  fontSize: '0.9rem',
+  backgroundImage: theme.overlays[1],
+  '& p': {
+    margin: 0
+  }
+}));
 
 export function EntityComment({ comment }: EntityCommentProps) {
   const userProfileId = authStore.useTracked.userId();
@@ -111,26 +124,15 @@ export function EntityComment({ comment }: EntityCommentProps) {
         <Box>
           <EntityCommentAuthorAvatar comment={comment} />
         </Box>
-        <Box sx={{ backgroundColor: 'grey.100', width: '100%', padding: '0.5rem', borderRadius: '0.5rem' }}>
+        <Box sx={{ width: '100%', padding: '0.2rem', }}>
           {!editMode && (
             <>
-              <Box
-                sx={{
-                  backgroundColor: 'grey.100',
-                  width: '100%',
-                  padding: '0.5rem',
-                  borderRadius: '0.25rem',
-                  fontSize: '0.9rem',
-                  '& p': {
-                    margin: 0
-                  }
-                }}
-              >
+              <CommentContainer  >
                 <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
                   {comment.author?.displayName}
                 </Typography>
                 <RenderHTML>{comment.content}</RenderHTML>
-              </Box>
+              </CommentContainer>
               <Box sx={{ display: 'flex', alignItems: 'center' }}>
                 <IconButton
                   aria-label={!commentLike ? 'Like comment' : 'Unlike comment'}
@@ -250,23 +252,23 @@ export function EntityComment({ comment }: EntityCommentProps) {
               </Box>
             </>
           )}
+          {replyMode && (
+            <Box sx={{ paddingLeft: '40px' }}>
+              <EntityCommentAddReply comment={comment} onCancel={closeReplyMode} />
+            </Box>
+          )}
+          {editMode && (
+            <Box sx={{ paddingLeft: '40px' }}>
+              <EntityCommentUpdate comment={comment} onCancel={closeEditMode} />
+            </Box>
+          )}
+          {/*Recursively render comment replies*/}
+          <EntityCommentReplies
+            replyCount={commentSocialProof?.commentsCount ?? 0}
+            comment={comment}
+          />
         </Box>
       </Box>
-      {replyMode && (
-        <Box sx={{ paddingLeft: '40px' }}>
-          <EntityCommentAddReply comment={comment} onCancel={closeReplyMode} />
-        </Box>
-      )}
-      {editMode && (
-        <Box sx={{ paddingLeft: '40px' }}>
-          <EntityCommentUpdate comment={comment} onCancel={closeEditMode} />
-        </Box>
-      )}
-      {/*Recursively render comment replies*/}
-      <EntityCommentReplies
-        replyCount={commentSocialProof?.commentsCount ?? 0}
-        comment={comment}
-      />
     </>
   );
 }

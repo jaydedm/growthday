@@ -29,7 +29,7 @@ export const Editor = forwardRef<
   <Box
     component="div"
     position="relative"
-    minHeight={TOOLBAR_HEIGHT + EXTRA_PADDING + minRows * LINE_HEIGHT}
+    minHeight={minRows ? TOOLBAR_HEIGHT + EXTRA_PADDING + minRows * LINE_HEIGHT : undefined }
     maxHeight={maxRows ? TOOLBAR_HEIGHT + EXTRA_PADDING + maxRows * LINE_HEIGHT : undefined}
     {...ContainerProps}
   >

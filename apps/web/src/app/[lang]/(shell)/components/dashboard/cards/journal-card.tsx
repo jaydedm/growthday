@@ -1,11 +1,12 @@
 'use client';
 
-import { Card, CardHeader, Stack, Typography } from '@mui/material';
+import { CardHeader, Stack, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { DashboardCardProps } from './types';
 import { useListJournalsByParentId } from '../../../journal/api/list';
-import { CreateJournal } from '../../../journal/components/create-journal';
-import { JournalEntry } from '../../../journal/components/journal-entry';
+import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
+import { JournalEntry } from '@/app/[lang]/(shell)/journal/components/journal-entry';
+import { CommentParentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
 
 type ListJournalTaskEntriesProps = {
@@ -41,6 +42,7 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
   return (
     <DashboardCardWrapper
       parentId={parentId}
+      parentType={CommentParentType.JOURNAL}
       commentsTitle={<CardHeader
         title={
           <Typography variant="h6" fontWeight={600}>

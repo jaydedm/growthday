@@ -1,21 +1,23 @@
 import { test, expect, wait } from './fixtures-auth';
 
 test.describe('Daily Fire', () => {
-
   test('should display Daily Fire prominently on the dashboard', async ({
     page
   }) => {
-
     await test.step('navigation', async () => {
       await page.goto('/');
       await page.waitForURL('/');
       await page.waitForLoadState('domcontentloaded');
     });
 
-    await test.step('check for presence of Daily Fire and it\'s elements', async () => {
+    await test.step("check for presence of Daily Fire and it's elements", async () => {
       // flaking
       await expect(
-        page.locator('.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiPaper-root > div').first()
+        page
+          .locator(
+            '.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiStack-root > .MuiBox-root > div'
+          )
+          .first()
       ).toBeVisible();
 
       await expect(page.getByLabel('Audio Player')).toBeVisible();
@@ -55,9 +57,10 @@ test.describe('Daily Fire', () => {
       await expect(headingElement.locator('.vds-heading-title')).toContainText(
         'Daily Fire'
       );
-      await expect(headingElement.locator('.vds-heading-subtitle')).toBeVisible();
+      await expect(
+        headingElement.locator('.vds-heading-subtitle')
+      ).toBeVisible();
     });
-
   });
 
   // Test for elements on the Daily Fire and interaction

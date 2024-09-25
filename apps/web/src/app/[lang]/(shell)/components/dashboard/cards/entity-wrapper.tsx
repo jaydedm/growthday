@@ -11,7 +11,6 @@ import {
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
@@ -23,8 +22,7 @@ import { useGetUserEntityLike } from '@/api/entity-like/read';
 import { useCreateEntityLike } from '@/api/entity-like/create';
 import { useDeleteEntityLike } from '@/api/entity-like/delete';
 import { CommentParentType } from '@/__generated__/API';
-import { Card } from '@mui/material';
-import { BackdropContainer } from './backdrop-container'
+import CardToModalWrapper from './card-to-modal-wrapper';
 
 const EntityComments = dynamic(
   () =>
@@ -77,7 +75,7 @@ export function DashboardEntityWrapper({
   children,
 }: DashboardEntityWrapperProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
-  const [showMoreComments, setShowMoreComments] = useState<Boolean>(false);
+  const [showMoreComments, setShowMoreComments] = useState<boolean>(false);
 
   const handleChange = (_: SyntheticEvent, newValue: TabsEnum) => {
     if (newValue) {
@@ -123,73 +121,69 @@ export function DashboardEntityWrapper({
   const closeBackDrop = () => setShowMoreComments(false);
 
   return (
-    <BackdropContainer show={showMoreComments} onClose={closeBackDrop}>
-      <Card sx={{ width: '100%' }}>
-        <Paper sx={{ width: '100%' }}>
-          <Stack borderRadius="inherit" direction="column">
-            {children}
-            <TabContext value={value}>
-              <StyledTabList
-                textColor="inherit"
-                variant="fullWidth"
-                onChange={handleChange}
-                indicatorColor="secondary"
-              >
-                <StyledTab
-                  disableRipple
-                  disabled={creatingEntityLike || deletingEntityLike}
-                  onClick={handleLikeToggle}
-                  icon={
-                    entityLike ? (
-                      <FavoriteOutlined color="secondary" fontSize="small" />
-                    ) : (
-                      <FavoriteBorderOutlined fontSize="small" />
-                    )
-                  }
-                  iconPosition="start"
-                  label={<Plural
-                    id="home.likeCount"
-                    value={LIKES_COUNT}
-                    one="# Like"
-                    other="# Likes"
-                  />}
-                />
-                <StyledTab
-                  disableRipple
-                  icon={<ChatBubbleOutlineOutlined fontSize="small" />}
-                  iconPosition="start"
-                  label={<Plural
-                    id="home.commentCount"
-                    value={COMMENTS_COUNT}
-                    one="# Comment"
-                    other="# Comments"
-                  />}
-                  value={TabsEnum.Comments}
-                />
-                <StyledTab
-                  disableRipple
-                  icon={<EditNoteOutlined fontSize="small" />}
-                  iconPosition="start"
-                  label={<Trans id="home.tabNotes">Notes</Trans>}
-                  value={TabsEnum.Notes}
-                />
-              </StyledTabList>
-              <TabPanel sx={{ p: 2, maxHeight: '40vh' }} value={TabsEnum.Notes}>
-                <EntityNote entity={entity} fill />
-              </TabPanel>
-              <TabPanel sx={{ p: 2, }} value={TabsEnum.Comments}>
-                <EntityComments
-                  parentType={CommentParentType.ENTITY}
-                  parentId={entity.slugId}
-                  openBackDrop={openBackDrop}
-                  showMoreComments={showMoreComments}
-                  displayFirstComment
-                />
-              </TabPanel>
-            </TabContext>
-          </Stack>
-        </Paper>
-      </Card>
-    </BackdropContainer>
+    <CardToModalWrapper isExpanded={showMoreComments} onClose={closeBackDrop}>
+      <Stack borderRadius="inherit" direction="column">
+        {children}
+        <TabContext value={value}>
+          <StyledTabList
+            textColor="inherit"
+            variant="fullWidth"
+            onChange={handleChange}
+            indicatorColor="secondary"
+          >
+            <StyledTab
+              disableRipple
+              disabled={creatingEntityLike || deletingEntityLike}
+              onClick={handleLikeToggle}
+              icon={
+                entityLike ? (
+                  <FavoriteOutlined color="secondary" fontSize="small" />
+                ) : (
+                  <FavoriteBorderOutlined fontSize="small" />
+                )
+              }
+              iconPosition="start"
+              label={<Plural
+                id="home.likeCount"
+                value={LIKES_COUNT}
+                one="# Like"
+                other="# Likes"
+              />}
+            />
+            <StyledTab
+              disableRipple
+              icon={<ChatBubbleOutlineOutlined fontSize="small" />}
+              iconPosition="start"
+              label={<Plural
+                id="home.commentCount"
+                value={COMMENTS_COUNT}
+                one="# Comment"
+                other="# Comments"
+              />}
+              value={TabsEnum.Comments}
+            />
+            <StyledTab
+              disableRipple
+              icon={<EditNoteOutlined fontSize="small" />}
+              iconPosition="start"
+              label={<Trans id="home.tabNotes">Notes</Trans>}
+              value={TabsEnum.Notes}
+            />
+          </StyledTabList>
+          <TabPanel sx={{ p: 2, maxHeight: '40vh' }} value={TabsEnum.Notes}>
+            <EntityNote entity={entity} fill />
+          </TabPanel>
+          <TabPanel sx={{ p: 2, }} value={TabsEnum.Comments}>
+            <EntityComments
+              parentType={CommentParentType.ENTITY}
+              parentId={entity.slugId}
+              openBackDrop={openBackDrop}
+              showMoreComments={showMoreComments}
+              displayFirstComment
+            />
+          </TabPanel>
+        </TabContext>
+      </Stack>
+    </CardToModalWrapper>
   );
 }

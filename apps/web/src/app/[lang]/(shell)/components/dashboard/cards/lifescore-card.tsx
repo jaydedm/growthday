@@ -1,15 +1,5 @@
 'use client';
 
-import { DashboardCardItem } from '@/api/dashboard/types';
-import { ListJournalTaskEntries } from '@/app/[lang]/(shell)/components/dashboard/cards/journal-card';
-import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
-import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
-import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
-import { Loading } from '@/components/loading';
-import { Box, Card, CardHeader, Typography } from '@mui/material';
-import { DashboardCardProps } from './types';
-import { Trans } from '@lingui/macro';
-import { Carousel } from '@/components/carousel';
 import {
   MutableRefObject,
   useCallback,
@@ -18,13 +8,25 @@ import {
   useState
 } from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
+import { Trans } from '@lingui/macro';
+import { Box, CardContent, CardHeader, Typography } from '@mui/material';
+import { DashboardCardItem } from '@/api/dashboard/types';
+import { ListJournalTaskEntries } from '@/app/[lang]/(shell)/components/dashboard/cards/journal-card';
+import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
+import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
+import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
+import { Loading } from '@/components/loading';
+import { Carousel } from '@/components/carousel';
+import { CommentParentType } from '@/__generated__/API';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import classes from './lifescore-card.module.scss';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { useLifescoreState } from '@/app/[lang]/(shell)/life-scores/assessments/hooks/use-lifescore-state';
+import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-scores/assessments/components/daily-assessment-top-section-container';
+import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
 import { DashboardCardWrapper } from './card-wrapper';
-import { useLifescoreState } from '../../../life-scores/assessments/hooks/use-lifescore-state';
-import { AssessmentTopScoreSectionContainer } from '../../../life-scores/assessments/components/daily-assessment-top-section-container';
-import { LifescoreHistoryCard } from '../../../life-scores/components/lifescore-history-card';
+import classes from './lifescore-card.module.scss';
+import { DashboardCardProps } from './types';
+
 
 type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
@@ -172,6 +174,7 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
   return (
     <DashboardCardWrapper
       parentId={parentId}
+      parentType={CommentParentType.ENTITY}
       commentsTitle={<CardHeader
         title={
           <Typography variant="h6" fontWeight={600}>
@@ -191,23 +194,25 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
         }
         sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
       />
-      {isLoading ? (
-        <Box py={8} position="relative">
-          <Loading />
-        </Box>
-      ) : data ? (
-        <>
-          <LifescoreHistoryCard lifescoreType={lifescoreType} />
-          <ListJournalTaskEntries parentId={data.id} />
-        </>
-      ) : (
-        <LifescoreCreateCard
-          lifescoreType={lifescoreType}
-          parentId={parentId}
-          onComplete={onStableComplete}
-          card={card}
-        />
-      )}
+      <CardContent >
+        {isLoading ? (
+          <Box py={8} position="relative">
+            <Loading />
+          </Box>
+        ) : data ? (
+          <>
+            <LifescoreHistoryCard lifescoreType={lifescoreType} />
+            <ListJournalTaskEntries parentId={data.id} />
+          </>
+        ) : (
+          <LifescoreCreateCard
+            lifescoreType={lifescoreType}
+            parentId={parentId}
+            onComplete={onStableComplete}
+            card={card}
+          />
+        )}
+      </CardContent>
     </DashboardCardWrapper>
   );
 }

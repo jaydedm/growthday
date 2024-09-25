@@ -175,6 +175,7 @@
   },
   "dashboard": {
     "checklistTitle": "Liste de contrôle du jour",
+    "checklistCommentsTitle": "Commentaires sur la liste de contrôle",
     "continueWatchingTab": "Continuer à regarder",
     "dashboard-streak-title": "Votre cycle de croissance quotidien",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",

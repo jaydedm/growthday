@@ -1,12 +1,10 @@
 'use client';
 
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import { ReactNode, useState } from 'react';
-import { CommentParentType } from '@/__generated__/API';
-import { Card } from '@mui/material';
 import dynamic from 'next/dynamic';
-import { BackdropContainer } from './backdrop-container'
+import CardToModalWrapper from './card-to-modal-wrapper';
+import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 
 const EntityComments = dynamic(
   () =>
@@ -21,6 +19,7 @@ export type DashboardCardWrapperProps = {
   children?: ReactNode;
   commentsTitle?: ReactNode;
   disableShowMore?: boolean
+  parentType: CommentSelectionSetResponse['parentType'];
 };
 
 
@@ -29,32 +28,28 @@ export function DashboardCardWrapper({
   children,
   commentsTitle,
   disableShowMore = true,
+  parentType,
 }: DashboardCardWrapperProps) {
-  const [showMoreComments, setShowMoreComments] = useState<Boolean>(false);
+  const [showMoreComments, setShowMoreComments] = useState<boolean>(false);
 
   const openBackDrop = () => setShowMoreComments(true);
   const closeBackDrop = () => setShowMoreComments(false);
 
   return (
-    <BackdropContainer show={showMoreComments} onClose={closeBackDrop}>
-      <Card >
-        <Paper>
-          <Stack borderRadius="inherit" direction="column">
-            {(showMoreComments) ? (commentsTitle) : (children)}
-            {!disableShowMore && (
-              <EntityComments
-                parentType={CommentParentType.ENTITY}
-                parentId={parentId}
-                commentContainerStyles={{ maxHeight: '500px', overflowY: 'auto' }}
-                openBackDrop={openBackDrop}
-                showMoreComments={showMoreComments}
-                displayFirstComment
-                hideEditor
-              />
-            )}
-          </Stack>
-        </Paper>
-      </Card>
-    </BackdropContainer>
+    <CardToModalWrapper isExpanded={showMoreComments} onClose={closeBackDrop} >
+      <Stack borderRadius="inherit" direction="column" px={0.5}>
+        {(showMoreComments) ? (commentsTitle) : (children)}
+        {!disableShowMore && (
+          <EntityComments
+            parentType={parentType}
+            parentId={parentId}
+            openBackDrop={openBackDrop}
+            showMoreComments={showMoreComments}
+            displayFirstComment
+            hideEditor
+          />
+        )}
+      </Stack>
+    </CardToModalWrapper>
   );
 }

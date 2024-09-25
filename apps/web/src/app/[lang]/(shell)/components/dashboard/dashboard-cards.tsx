@@ -80,6 +80,7 @@ export function DashboardCards({ date }: DashboardCardsProps) {
             <DashboardTimelineItem checked={isComplete} key={card.id}>
               <Component
                 card={card}
+                isComplete={isComplete}
                 onComplete={() => !isComplete && onComplete(card.id)}
               />
             </DashboardTimelineItem>

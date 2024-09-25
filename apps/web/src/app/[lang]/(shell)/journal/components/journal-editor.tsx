@@ -8,26 +8,6 @@ export type JournalEditorProps = ComponentProps<typeof Editor> & {
   promptCount: number;
 };
 
-const StyledEditor = styled(Editor, {
-  shouldForwardProp: (propName) => propName !== 'autohideToolbar'
-})<{ autohideToolbar?: boolean }>(({ theme, autohideToolbar }) => ({
-  ...(autohideToolbar
-    ? {
-        '.MuiTiptap-MenuBar-root': {
-          opacity: 0,
-          transition: theme.transitions.create('opacity'),
-          visibility: 'hidden'
-        },
-        '&.MuiTiptap-FieldContainer-focused, &.Mui-popupOpen, &:focus-within': {
-          '.MuiTiptap-MenuBar-root': {
-            opacity: 1,
-            visibility: 'visible'
-          }
-        }
-      }
-    : {})
-}));
-
 export function JournalEditor({
   promptCount,
   ...editorProps
@@ -35,7 +15,7 @@ export function JournalEditor({
   const { i18n } = useLingui();
   const hasMultiplePrompts = promptCount > 1;
   return (
-    <StyledEditor
+    <Editor
       autohideToolbar={hasMultiplePrompts}
       maxLength={Math.floor(EDITOR_MAX_LENGTH / promptCount)}
       minRows={hasMultiplePrompts ? 2 : 4}

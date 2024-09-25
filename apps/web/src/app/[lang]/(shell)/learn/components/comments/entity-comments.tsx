@@ -28,9 +28,9 @@ export type EntityCommentsProps = {
   parentType: CommentSelectionSetResponse['parentType'];
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
   openBackDrop?: () => void;
-  showMoreComments?: Boolean;
-  displayFirstComment?: Boolean;
-  hideEditor?: Boolean;
+  showMoreComments?: boolean;
+  displayFirstComment?: boolean;
+  hideEditor?: boolean;
 };
 
 export function EntityComments({
@@ -63,21 +63,24 @@ export function EntityComments({
 
   const EditorComponent = (
     <Box sx={{ display: 'flex', width: "100%" }}>
-      <Avatar
-        alt={
-          profile?.displayName ??
-          i18n.t({
-            id: 'app-header.profile-picture',
-            message: 'Profile picture'
-          })
-        }
-        src={src}
-        sx={{
-          width: 36,
-          height: 36,
-          mr: '0.5rem',
-        }}
-      />
+      {displayFirstComment && (
+        <Avatar
+          alt={
+            profile?.displayName ??
+            i18n.t({
+              id: 'app-header.profile-picture',
+              message: 'Profile picture'
+            })
+          }
+          src={src}
+          sx={{
+            width: 36,
+            height: 36,
+            mr: '0.5rem',
+            display: { xs: 'none', md: 'flex' },
+          }}
+        />
+      )}
       <EntityCommentsEditor
         commentParentType={parentType}
         parentId={parentId}
@@ -96,7 +99,12 @@ export function EntityComments({
         {isLoading && <EntityCommentSkeleton />}
 
         {displayFirstComment && !showMoreComments && !!comments?.length && (
-          <EntityComment key={comments[0].id} comment={comments[0]} />
+          <>
+            <EntityComment key={comments[0].id} comment={comments[0]} />
+            <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center', }}>
+              <Button sx={{ borderColor: 'transparent', color: 'text.primary', mb: '4px' }} onClick={openBackDrop} variant="text">Show More Comments</Button>
+            </Box>
+          </>
         )}
 
 
@@ -119,15 +127,7 @@ export function EntityComments({
           </>
         )}
       </Stack>
-
       {displayFirstComment && !showMoreComments && !hideEditor && (EditorComponent)}
-      {
-        displayFirstComment && !showMoreComments && (
-          <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center' }}>
-            <Button sx={{ borderColor: 'transparent', color: 'text.primary' }} onClick={openBackDrop} variant="text">Show More Comments</Button>
-          </Box>
-        )
-      }
     </Box >
   );
 }
