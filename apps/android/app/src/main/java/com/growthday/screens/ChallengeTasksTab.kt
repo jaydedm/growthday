@@ -84,7 +84,7 @@ fun ChallengeTasksTab(
     val isDayEnabled = selectedDayStatus?.isEnabled ?: true
     val unlockMessage = when {
         !isUserInChallenge -> stringResource(R.string.join_challenge_to_unlock)
-        !isDayEnabled && uiState.challenge?.hasUnlockedMessage() != null -> uiState.challenge.hasUnlockedMessage()
+        uiState.challenge?.hasUnlockedMessage() != null -> uiState.challenge.hasUnlockedMessage()
         !isDayEnabled -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null
     }
@@ -92,7 +92,7 @@ fun ChallengeTasksTab(
     val challengeId = uiState.challenge?.slugId
     val progressId = uiState.challengeProgress?.id
 
-    val isEnabled = isDayEnabled && isUserInChallenge
+    val isEnabled = isDayEnabled && isUserInChallenge && unlockMessage == null
 
     Box(
         modifier = Modifier.fillMaxSize()

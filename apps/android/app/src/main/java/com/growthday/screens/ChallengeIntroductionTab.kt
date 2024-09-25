@@ -48,6 +48,7 @@ fun ChallengeIntroductionTab(
 ) {
     val challenge = uiState.challenge
     val challengeProgress = uiState.challengeProgress
+    val isChallengeLocked = challenge?.hasUnlockedMessage() != null
 
     LazyColumn(
         modifier = Modifier
@@ -93,6 +94,7 @@ fun ChallengeIntroductionTab(
             ChallengeDaysList(
                 dayStatusList = uiState.dayStatus,
                 isUserInChallenge = isUserInChallenge,
+                isChallengeLocked = isChallengeLocked,
                 openDayTask = openDayTask
             )
         }
@@ -146,18 +148,20 @@ private fun ProgressWithCoins(challengeProgress: ChallengeProgress, days: Int) {
 private fun ChallengeDaysList(
     dayStatusList: List<DayStatus>?,
     isUserInChallenge: Boolean,
+    isChallengeLocked: Boolean,
     openDayTask: (Int) -> Unit,
 ) {
     dayStatusList?.forEachIndexed { index, dayStatus ->
         val day = dayStatus.day
         val isDayEnabled = dayStatus.isEnabled
+        val canOpenTask = isDayEnabled && isUserInChallenge && !isChallengeLocked
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 8.dp)
                 .let {
-                    if (isDayEnabled && isUserInChallenge) it.clickable { openDayTask(index) } else it
+                    if (canOpenTask) it.clickable { openDayTask(index) } else it
                 },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -178,7 +182,7 @@ private fun ChallengeDaysList(
                     style = typography(textVariant = TextVariant.SubHeading2),
                 )
 
-                if (isDayEnabled && isUserInChallenge) {
+                if (canOpenTask) {
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
                         contentDescription = "Go to day details",
