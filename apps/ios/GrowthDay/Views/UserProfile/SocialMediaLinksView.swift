@@ -2,8 +2,7 @@ import SwiftUI
 
 struct SocialMediaLinksView: View {
     
-    @State private var showEditSocialMediaSheet: Bool = false
-    @State private var selectedSocialMediaType: SocialMediaType = .instagram
+    @State private var selectedSocialMediaType: SocialMediaType? = nil
     @State private var socialMediaLink: String = ""
     
     @Environment(UserProfileViewModel.self) var viewModel
@@ -19,12 +18,14 @@ struct SocialMediaLinksView: View {
                 }
             }
         }
-        .sheet(isPresented: $showEditSocialMediaSheet) {
-            EditSocialMediaLinkView(
-                socialMediaLink: $socialMediaLink,
-                type: selectedSocialMediaType
-            ) {
-                saveSocialMediaLink()
+        .sheet(isPresented: Binding(get: {selectedSocialMediaType != nil}, set: {_ in selectedSocialMediaType = nil})) {
+            if let selectedSocialMediaType{
+                EditSocialMediaLinkView(
+                    socialMediaLink: $socialMediaLink,
+                    type: selectedSocialMediaType
+                ) {
+                    saveSocialMediaLink()
+                }
             }
         }
     }
@@ -47,7 +48,6 @@ struct SocialMediaLinksView: View {
     }
     
     private func showSocialMediaSheet(for socialMedia: SocialMediaType) {
-        selectedSocialMediaType = socialMedia
         
         if let socialMediaLinks = viewModel.userProfile?.socialMediaLinks {
             switch socialMedia {
@@ -65,8 +65,7 @@ struct SocialMediaLinksView: View {
         } else {
             socialMediaLink = ""
         }
-        
-        showEditSocialMediaSheet = true
+        selectedSocialMediaType = socialMedia
     }
     
     private func saveSocialMediaLink() {
@@ -88,8 +87,10 @@ struct SocialMediaLinksView: View {
                     updatedProfile.socialMediaLinks?.facebook = socialMediaLink
                 case .website:
                     updatedProfile.socialMediaLinks?.website = socialMediaLink
+               case .none:
+                    return
             }
-            showEditSocialMediaSheet = false
+            selectedSocialMediaType = nil
 
             await viewModel.save(updatedProfile)
             

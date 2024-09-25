@@ -10,7 +10,7 @@ extension Toolbars {
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: onSave) {
                Text("Save").bold()
-           }
+            }.buttonStyle(.inline, isDisabled: isDisabled)
             .disabled(isDisabled)
         }
     }
