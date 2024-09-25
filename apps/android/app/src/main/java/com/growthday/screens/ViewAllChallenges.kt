@@ -291,7 +291,7 @@ private fun NotStartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            challengeUiModel.challenge?.hasUnlockedMessage()?.let {
+            challengeUiModel.challenge?.hasLockedMessage()?.let {
                 LockedComponent(
                     message = it,
                     days = challengeUiModel.days,
@@ -350,7 +350,7 @@ private fun StartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            challengeUiModel.challenge?.hasUnlockedMessage()?.let {
+            challengeUiModel.challenge?.hasLockedMessage()?.let {
                 LockedComponent(
                     message = it,
                     days = challengeUiModel.days,

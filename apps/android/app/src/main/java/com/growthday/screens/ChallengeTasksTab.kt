@@ -62,6 +62,7 @@ import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.HtmlTextComponent
+import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.ShareContent
 import com.growthday.views.player.TaskDailyFirePlayer
 import kotlinx.coroutines.async
@@ -76,23 +77,26 @@ fun ChallengeTasksTab(
     onPreviousClick: () -> Unit,
     onNextClick: () -> Unit,
     onMarkCompleteClick: (String, String) -> Unit,
+    coinSnackState: Boolean,
+    onClearCoinSnackbar: () -> Unit
 ) {
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
 
     val selectedDayStatus = dayStatusList?.getOrNull(selectedDayIndex)
-    val isDayEnabled = selectedDayStatus?.isEnabled ?: true
-    val unlockMessage = when {
+    val hasCompletedPreviousDay = selectedDayStatus?.isEnabled ?: true
+    val restrictionMessage = when {
         !isUserInChallenge -> stringResource(R.string.join_challenge_to_unlock)
-        uiState.challenge?.hasUnlockedMessage() != null -> uiState.challenge.hasUnlockedMessage()
-        !isDayEnabled -> stringResource(R.string.unlock_after_finishing_the_previous_day)
+        uiState.challenge?.hasLockedMessage() != null -> uiState.challenge.hasLockedMessage()
+        selectedDayStatus?.nextDayRestrictionMessage != null -> selectedDayStatus.nextDayRestrictionMessage
+        !hasCompletedPreviousDay -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null
     }
 
     val challengeId = uiState.challenge?.slugId
     val progressId = uiState.challengeProgress?.id
 
-    val isEnabled = isDayEnabled && isUserInChallenge && unlockMessage == null
+    val isEnabled = restrictionMessage == null
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -144,6 +148,13 @@ fun ChallengeTasksTab(
             }
         }
 
+        GrowthCoinSnackbar(
+            title = stringResource(R.string.tasks_completed),
+            coinCount = 1,
+            visible = coinSnackState,
+            onDismiss = { onClearCoinSnackbar() }
+        )
+
         if (!isEnabled) {
             Box(
                 modifier = Modifier
@@ -152,7 +163,7 @@ fun ChallengeTasksTab(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = unlockMessage.orEmpty(),
+                    text = restrictionMessage.orEmpty(),
                     style = typography(textVariant = TextVariant.Heading4),
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(16.dp)

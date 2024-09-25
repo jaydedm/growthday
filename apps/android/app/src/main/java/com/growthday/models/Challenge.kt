@@ -30,7 +30,7 @@ data class Challenge(
 ) {
     fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
 
-    fun hasUnlockedMessage(): String? {
+    fun hasLockedMessage(): String? {
         return startTime?.let {
             val currentDateTime = OffsetDateTime.now()
             val challengeStartDateTime =
@@ -174,4 +174,5 @@ data class DayStatus(
     val isEnabled: Boolean,
     val totalTasks: Int,
     val completedTasks: Int,
+    val nextDayRestrictionMessage: String? = null,
 )

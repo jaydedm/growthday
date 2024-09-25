@@ -17,6 +17,7 @@ import com.growthday.services.api.requests.listChallengeProgressByOwnerAndEndTim
 import com.growthday.services.api.requests.updateChallengeProgress
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -30,6 +31,9 @@ class ChallengeViewModel : ViewModel() {
 
     private val _selectedDayState = MutableStateFlow(0)
     val selectedDayState: StateFlow<Int> = _selectedDayState
+
+    private val _showCoinsSnackbarState = MutableStateFlow(false)
+    val showCoinsSnackbarState: StateFlow<Boolean> = _showCoinsSnackbarState
 
     fun loadChallenge(challengeId: String) {
         viewModelScope.launch {
@@ -126,16 +130,21 @@ class ChallengeViewModel : ViewModel() {
 
         val isUserInChallenge = challengeProgress != null
         var lastCompletedDayIndex = -1
+        var lastCompletedDayTime: OffsetDateTime? = null
 
         if (isUserInChallenge) {
             challengeProgress?.children?.forEachIndexed { index, dayProgress ->
                 val allTasksCompleted = dayProgress.children?.isNotEmpty() == true &&
                     dayProgress.children.all { it.completeTime != null }
+
                 if (allTasksCompleted) {
                     lastCompletedDayIndex = index
+                    lastCompletedDayTime = OffsetDateTime.parse(dayProgress.completeTime?.format())
                 }
             }
         }
+
+        val now = OffsetDateTime.now()
 
         challenge.days.forEachIndexed { index, day ->
             val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.slugId }
@@ -147,14 +156,42 @@ class ChallengeViewModel : ViewModel() {
 
             val completedTasks = updatedTasks.count { it.completeTime != null }
             val totalTasks = updatedTasks.size
-            val isEnabled = isUserInChallenge && (index == 0 || index <= lastCompletedDayIndex + 1)
+
+            val unlockTime = lastCompletedDayTime?.plusDays(1)?.truncatedTo(ChronoUnit.DAYS)
+            val remainingHours = unlockTime?.let { now.until(it, ChronoUnit.HOURS) } ?: 0
+            val remainingMinutes = unlockTime?.let { now.until(it, ChronoUnit.MINUTES) % 60 } ?: 0
+
+            val hourText = if (remainingHours == 1L) "hour" else "hours"
+            val minuteText = if (remainingMinutes == 1L) "minute" else "minutes"
+
+            val unlockMessage =
+                if (index == lastCompletedDayIndex + 1 && (remainingHours > 0 || remainingMinutes > 0)) {
+                    "Unlock in $remainingHours $hourText $remainingMinutes $minuteText"
+                } else {
+                    null
+                }
+
+            val isDayEnabled = when {
+                index == lastCompletedDayIndex + 1 || index <= lastCompletedDayIndex -> {
+                    true
+                }
+
+                remainingHours <= 0L && remainingMinutes <= 0L -> {
+                    true
+                }
+
+                else -> {
+                    false
+                }
+            }
 
             dayStatusList.add(
                 DayStatus(
                     day = day.copy(children = ChallengeTasksRelationship(entities = updatedTasks)),
-                    isEnabled = isEnabled,
+                    isEnabled = isDayEnabled,
                     totalTasks = totalTasks,
-                    completedTasks = completedTasks
+                    completedTasks = completedTasks,
+                    nextDayRestrictionMessage = unlockMessage
                 )
             )
         }
@@ -214,6 +251,10 @@ class ChallengeViewModel : ViewModel() {
                     dayStatus = calculateDayStatus(challenge, newProgress),
                     status = FetchStatus.SUCCESS
                 )
+
+                if (allTasksCompleted) {
+                    showCoinSnackbar()
+                }
             } ?: run {
                 _uiState.value = _uiState.value.copy(
                     challengeProgress = currentProgress,
@@ -222,6 +263,14 @@ class ChallengeViewModel : ViewModel() {
                 )
             }
         }
+    }
+
+    private fun showCoinSnackbar() {
+        _showCoinsSnackbarState.update { true }
+    }
+
+    fun onClearCoinSnackbar() {
+        _showCoinsSnackbarState.update { false }
     }
 
     fun selectTab(tab: ChallengeTab) {

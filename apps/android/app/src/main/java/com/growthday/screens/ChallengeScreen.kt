@@ -70,6 +70,7 @@ fun ChallengeScreen(
     viewModel: ChallengeViewModel = viewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val coinSnackState by viewModel.showCoinsSnackbarState.collectAsState()
     val authNavController = LocalAuthNavController.current
     val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
@@ -207,6 +208,8 @@ fun ChallengeScreen(
                                 onPreviousClick = viewModel::selectPreviousDay,
                                 onNextClick = viewModel::selectNextDay,
                                 onMarkCompleteClick = viewModel::completeChallengeTask,
+                                coinSnackState = coinSnackState,
+                                onClearCoinSnackbar = viewModel::onClearCoinSnackbar
                             )
                         }
                     }

@@ -48,7 +48,7 @@ fun ChallengeIntroductionTab(
 ) {
     val challenge = uiState.challenge
     val challengeProgress = uiState.challengeProgress
-    val isChallengeLocked = challenge?.hasUnlockedMessage() != null
+    val isChallengeLocked = challenge?.hasLockedMessage() != null
 
     LazyColumn(
         modifier = Modifier
