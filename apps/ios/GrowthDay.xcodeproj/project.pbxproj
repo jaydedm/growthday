@@ -456,6 +456,7 @@
 		7CA923952C9DC85400042F10 /* StartMeetupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA9237A2C9DC85400042F10 /* StartMeetupResponse.swift */; };
 		7CA923962C9DC85400042F10 /* LeaderboardDashboardStreak+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA923792C9DC85400042F10 /* LeaderboardDashboardStreak+Schema.swift */; };
 		7CA923972C9DC85400042F10 /* StartMeetupResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA9237B2C9DC85400042F10 /* StartMeetupResponse+Schema.swift */; };
+		7CA924212CA2A00700042F10 /* CommentItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA924202CA2A00700042F10 /* CommentItemView.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
 		7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */; };
 		7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */; };
@@ -970,6 +971,7 @@
 		7CA923792C9DC85400042F10 /* LeaderboardDashboardStreak+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeaderboardDashboardStreak+Schema.swift"; path = "amplify/generated/models/LeaderboardDashboardStreak+Schema.swift"; sourceTree = "<group>"; };
 		7CA9237A2C9DC85400042F10 /* StartMeetupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StartMeetupResponse.swift; path = amplify/generated/models/StartMeetupResponse.swift; sourceTree = "<group>"; };
 		7CA9237B2C9DC85400042F10 /* StartMeetupResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartMeetupResponse+Schema.swift"; path = "amplify/generated/models/StartMeetupResponse+Schema.swift"; sourceTree = "<group>"; };
+		7CA924202CA2A00700042F10 /* CommentItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentItemView.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
 		7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RestrictChallengeTask.swift; sourceTree = "<group>"; };
 		7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeDayView.swift; sourceTree = "<group>"; };
@@ -1603,6 +1605,7 @@
 				7CE054732C22DAF1007B7A1F /* MediaNoteView.swift */,
 				52491E782C25F3CE00300158 /* CourseOutlineView.swift */,
 				5271D81C2C2DA0540051348E /* CommentListView.swift */,
+				7CA924202CA2A00700042F10 /* CommentItemView.swift */,
 				7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */,
 				4C4B5EB22C3CC6A300902164 /* FeaturedVideoCard.swift */,
 				7CA8469C2C3516750071FA9E /* SkeletonCard.swift */,
@@ -2192,6 +2195,7 @@
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				5249C32C2C7781EF00CCE436 /* PaymentMethod.swift in Sources */,
 				5249C31F2C7781EF00CCE436 /* ChallengeDayProgress+Schema.swift in Sources */,
+				7CA924212CA2A00700042F10 /* CommentItemView.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
 				7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */,

@@ -7,5 +7,7 @@ struct ShareUrls{
     static let challenge = "\(webAppUrl)/challenges"
 
     static let privacy = "https://www.growthday.com/privacy"
+    
+    static let app_scheme_url = "growthday-elrond://"
 
 }

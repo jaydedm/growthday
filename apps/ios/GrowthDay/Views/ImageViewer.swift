@@ -48,7 +48,7 @@ struct ImageViewer: View {
             }
         }
         .frame(width: width, height: height)
-        .onAppear {
+        .onFirstAppear {
             loadImage()
         }
     }
