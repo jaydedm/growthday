@@ -81,6 +81,9 @@ struct ChangePasswordScreen: View {
             do {
                 try await Amplify.Auth.update(oldPassword: form.oldPassword, to: form.newPassword)
                 alertPopup.message = "Successfully changed password"
+                form.oldPassword = ""
+                form.newPassword = ""
+                form.confirmNewPassword = ""
                 dismiss()
             } catch let error as AuthError {
                 form.errorMessage = error.errorDescription
