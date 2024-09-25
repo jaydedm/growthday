@@ -12,7 +12,7 @@ class Progress {
     
     /// Check if the item exists as recently played. If not, create the recently played.
     /// For replay, the item will be recentlyPlayed. For courses, item will be recentlyPlayed.children
-    func create(_ item: AVPlayerItem) async {
+    func create(_ item: AVPlayerItem, playbackPercentage: Double = 0) async {
         let existingRecentlyPlayed = await getRecentlyPlayed(for: item)
         
         /// Handle `RecentlyPlayed` creation for newly started courses and replays.
@@ -27,7 +27,7 @@ class Progress {
                 recentlyPlayed = RecentlyPlayed(from: currentEntity)
                 recentlyPlayed?.images = parentEntity.images
                 recentlyPlayed?.children = [
-                    RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: 0, entityId: currentEntity.slugId)
+                    RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: playbackPercentage, entityId: currentEntity.slugId)
                 ]
                 
             default:

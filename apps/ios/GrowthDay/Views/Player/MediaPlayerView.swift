@@ -10,12 +10,10 @@ struct MediaPlayerView: View {
             // Background for Focused Modes
             ZStack {
                 Rectangle()
-                    .fill(.black)
+                    .fill(Color.black)
                     .ignoresSafeArea(.all)
                     .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-                    .opacity(
-                        player.mode == .minimized ? 0 : 1
-                    )
+                    .opacity(player.mode == .minimized ? 0 : 1)
                     .offset(y: 10)
                     .zIndex(2)
 
@@ -33,19 +31,24 @@ struct MediaPlayerView: View {
                         PlayerTopControls()
                             .zIndex(5)
 
-                        PlayerControls()
-                            .zIndex(5)
-
-                        PlayerBottomControls()
-                            .zIndex(5)
-                    }.opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
+                        if player.currentItem?.mediaType != .text {
+                            PlayerControls()
+                                .zIndex(5)
+                            
+                       
+                            PlayerBottomControls()
+                                .zIndex(5)
+                        }
+                      
+                    }
+                    .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
                     if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
                         HStack {
                             Text("🔥")
                             Spacer()
                         }
-                            .padding(.leading, 24)
+                        .padding(.leading, 24)
                     }
 
                     if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
@@ -54,9 +57,22 @@ struct MediaPlayerView: View {
                             .zIndex(3)
                     }
 
-                    if player.currentItem?.entityType != .dailyfire {
+                    if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire {
                         VideoPlayerView()
                             .zIndex(2)
+                    }
+
+                    if player.currentItem?.mediaType == .text && player.mode != .minimized {
+                        ScrollView {
+                            RichTextReaderView(Binding(
+                                get: { player.currentItem?.description ?? "" },
+                                set: { _ in }
+                            ), foregroundColor: .white)
+                            .padding(.horizontal, 4)
+                            .truncationMode(.tail)
+                            .typography(.caption)
+                        }
+                        .zIndex(2)
                     }
 
                     MiniplayerControls()
@@ -82,18 +98,20 @@ struct MediaPlayerView: View {
             })
             .onRotate { newOrientation in
                 guard newOrientation.rawValue != 2 else { return }
-
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
-                }
-
-                if newOrientation.isPortrait {
+                } else if newOrientation.isPortrait {
                     player.mode = .portraitFocused
                 }
             }
-            .onChange(of: player.mode) {
+            .onChange(of: player.mode) { _ in
                 viewState.safeAreaDimensions = geometry.size
                 viewState.updateMode(playerMode: player.mode, currentItem: player.currentItem)
+            }
+            .onChange(of: player.currentItem?.mediaType) { _ in
+                if player.currentItem?.mediaType == .text {
+                    viewState.activeTab = .outline
+                }
             }
             .transition(.move(edge: .bottom))
         }
@@ -243,22 +261,22 @@ struct PlayerBottomControls: View {
                 }
 
                 if player.currentItem?.entityType == .dailyfire, let description = player.currentItem?.description {
-                   VStack {
-                       Spacer()
-                       RichTextReaderView(
-                           Binding(
-                               get: { description },
-                               set: { _ in }
-                           ),
-                           foregroundColor: .white,
-                           linkColor: .white
-                       )
-                       .frame(maxHeight: 18)
-                       Spacer()
-                   }
-                   .frame(width: UIScreen.main.bounds.width, height: viewState.dailyFireCTAHeight)
-                   .background(.ultraThinMaterial.opacity(0.6))
-               }
+                    VStack {
+                        Spacer()
+                        RichTextReaderView(
+                            Binding(
+                                get: { description },
+                                set: { _ in }
+                            ),
+                            foregroundColor: .white,
+                            linkColor: .white
+                        )
+                        .frame(maxHeight: 18)
+                        Spacer()
+                    }
+                    .frame(width: UIScreen.main.bounds.width, height: viewState.dailyFireCTAHeight)
+                    .background(.ultraThinMaterial.opacity(0.6))
+                }
             }
             .zIndex(10)
             .onAppear(perform: {
@@ -551,16 +569,18 @@ struct MediaDetails: View {
                             .typography(.heading3)
                     }
 
-                    RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
-                        .frame(height: 20)
-                        .truncationMode(.tail)
-                        .typography(.caption)
+                    if player.currentItem?.mediaType != .text {
+                        RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
+                            .frame(height: 20)
+                            .truncationMode(.tail)
+                            .typography(.caption)
 
-                    Button("Read More") {
-                        isShowingDescription.toggle()
+                        Button("Read More") {
+                            isShowingDescription.toggle()
+                        }
+                        .typography(.caption)
+                        .foregroundStyle(.textPrimary)
                     }
-                    .typography(.caption)
-                    .foregroundStyle(.textPrimary)
                 }
 
                 Spacer()
@@ -603,7 +623,7 @@ struct MiniplayerControls: View {
     var body: some View {
         HStack {
             /// Adjust for whether the DF icon or video player is showing in miniplayer
-            if player.currentItem?.entityType == .dailyfire {
+            if player.currentItem?.mediaType == .text || player.currentItem?.entityType == .dailyfire {
                 Spacer(minLength: 16)
             } else {
                 Spacer(minLength: 128)
@@ -626,13 +646,16 @@ struct MiniplayerControls: View {
 
             Spacer()
 
-            Button(action: player.togglePlayPause) {
-                SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .frame(width: 16, height: 16)
-                    .foregroundStyle(.iconPrimary)
-                    .tint(.iconPrimary)
+            if player.currentItem?.mediaType != .text {
+                Button(action: player.togglePlayPause) {
+                    SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                        .frame(width: 16, height: 16)
+                        .foregroundStyle(.iconPrimary)
+                        .tint(.iconPrimary)
+                }
+                .padding([.trailing, .leading], 12)
+
             }
-            .padding([.trailing, .leading], 12)
 
             Button(action: {
                 player.reset()

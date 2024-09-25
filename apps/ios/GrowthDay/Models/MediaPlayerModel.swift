@@ -12,7 +12,7 @@ import AVKit
     var currentItemObservation: NSKeyValueObservation?
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
-    var progress = Progress()    
+    var progress = Progress()
     private var speed: Float = 1.0
     var errorMessage: String = ""
     init() {
@@ -26,6 +26,7 @@ import AVKit
         currentItemObservation?.invalidate()
         currentItemStatusObservation?.invalidate()
     }
+
 
     var playbackSpeed: Binding<Float> {
         Binding(
@@ -106,7 +107,7 @@ import AVKit
           }
         }
     }
-    
+
     func reset() {
         AVPlayerInstance.removeAllItems()
         mode = .hidden
@@ -126,8 +127,8 @@ import AVKit
     private func addCurrentItemStatusObserver() {
         self.currentItemStatusObservation = AVPlayerInstance.observe(\.currentItem?.status, options: [.new]) {player, status in
             if player.currentItem?.status == .readyToPlay,
-                let currentItem = player.currentItem,
-                let duration = player.currentItem?.duration {
+               let currentItem = player.currentItem,
+               let duration = player.currentItem?.duration {
                 guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
                 self.createNowPlayingInfo()
 
@@ -145,7 +146,19 @@ import AVKit
             guard let newItem = change.newValue as? AVPlayerItem else { return }
             self.currentItem = CurrentItem(playerItem: newItem)
             self.createNowPlayingInfo()
-            Task { await self.progress.create(newItem) }
+            Task {
+                await self.progress.create(newItem)
+                switch self.currentItem?.mediaType {
+                case .text:
+                    if let entityId = self.currentItem?.entityId{
+                        if !self.progress.isCourseLessonComplete(id: entityId){
+                            await self.progress.update(100.0)
+                        }
+                    }
+                default:
+                    return
+                }
+            }
         }
     }
 
@@ -153,8 +166,14 @@ import AVKit
     /// Used to update the current time in the `MediaPlayerView`
     /// Used to update progress every 15 seconds
     private func addPlaybackIntervalObserver() {
+
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
+            // do not play media in-case of text media
+            if self.currentItem?.mediaType == .text {
+                self.pause()
+                return
+            }
             guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
             self.currentItem?.duration = duration.seconds
             self.currentPosition = time.seconds
@@ -182,25 +201,29 @@ import AVKit
     var shareUrl: String? = nil
     var entityId: String? = nil
     var entityType: EntityType? = nil
-    var mediaType: MediaType = .video
+    var mediaType: AVMediaType = .video
 
     init(playerItem: AVPlayerItem) {
         Task {
             do {
-                let metadata = playerItem.externalMetadata
+                let metadata = await playerItem.externalMetadata
                 let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
                 let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
                 let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
                 let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
                 let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
+                let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
 
                 if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
                 if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
                 if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
                 if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
                 if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String) }
-                
-                self.mediaType = playerItem.tracks.contains(where: { $0.assetTrack?.mediaType == .video }) ? .video : .audio
+
+                self.mediaType = await playerItem.tracks.first?.assetTrack?.mediaType ?? .video
+
+                if let mediaType = try await mediaTypeItems.first?.load(.value) { self.mediaType =  AVMediaType(rawValue: mediaType as! String) }
+
             } catch {}
         }
     }
@@ -214,7 +237,3 @@ enum PlayerMode {
     case hidden
 }
 
-enum MediaType {
-    case audio
-    case video
-}

@@ -66,60 +66,78 @@ struct CourseOutlineView: View {
     
     @ViewBuilder
     func buildLessonIcon(from lessonEntity: CourseEntity) -> some View {
-        let isPlaying = player.currentItem?.entityId == lessonEntity.slugId
-        let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.slugId)
         
-        if isPlaying {
-            @State var currentProgress: Double = {
-                guard player.currentItem?.duration ?? 0 > 1 else { return 0 }
-                return player.currentPosition / player.currentItem!.duration
-            }()
+        if lessonEntity.assets?.items.first?.locator == nil {
+            // text media case
+            ZStack {
+                // Background circle
+                Circle()
+                    .fill(.blue.opacity(0.2))
+                
+                // SF Symbol in the center
+                Image(systemName: "doc.plaintext")
+                    .font(.system(size: 12))
+                    .foregroundColor(.blue)
+            }
+            .frame(width: 30, height: 30)
             
-            ZStack {
-                // Background circle
-                Circle()
-                    .fill(.blue.opacity(0.2))
+        }else{
+            
+            let isPlaying = player.currentItem?.entityId == lessonEntity.slugId
+            let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.slugId)
+            
+            if isPlaying {
+                @State var currentProgress: Double = {
+                    guard player.currentItem?.duration ?? 0 > 1 else { return 0 }
+                    return player.currentPosition / player.currentItem!.duration
+                }()
                 
-                // Progress circle
-                Circle()
-                    .trim(from: 0.0, to: currentProgress)
-                    .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                
-                // SF Symbol in the center
-                Image(systemName: "pause.fill")
-                    .font(.system(size: 12))
-                    .foregroundColor(.blue)
+                ZStack {
+                    // Background circle
+                    Circle()
+                        .fill(.blue.opacity(0.2))
+                    
+                    // Progress circle
+                    Circle()
+                        .trim(from: 0.0, to: currentProgress)
+                        .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    
+                    // SF Symbol in the center
+                    Image(systemName: "pause.fill")
+                        .font(.system(size: 12))
+                        .foregroundColor(.blue)
+                }
+                .frame(width: 30, height: 30)
             }
-            .frame(width: 30, height: 30)
-        }
-        
-        if !isPlaying && !isComplete {
-            let currentProgress = player.progress.forCourseLesson(id: lessonEntity.slugId)
-            ZStack {
-                // Background circle
-                Circle()
-                    .fill(.blue.opacity(0.2))
-                
-                // Progress stroke
-                Circle()
-                    .trim(from: 0.0, to: currentProgress)
-                    .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                
-                // SF Symbol in the center
-                Image(systemName: "play.fill")
-                    .font(.system(size: 12))
-                    .foregroundColor(.blue)
+            
+            if !isPlaying && !isComplete {
+                let currentProgress = player.progress.forCourseLesson(id: lessonEntity.slugId)
+                ZStack {
+                    // Background circle
+                    Circle()
+                        .fill(.blue.opacity(0.2))
+                    
+                    // Progress stroke
+                    Circle()
+                        .trim(from: 0.0, to: currentProgress)
+                        .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    
+                    // SF Symbol in the center
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 12))
+                        .foregroundColor(.blue)
+                }
+                .frame(width: 30, height: 30)
             }
-            .frame(width: 30, height: 30)
-        }
-        
-        if !isPlaying && isComplete {
-            Image(systemName: "checkmark.circle.fill")
-                .symbolRenderingMode(.monochrome)
-                .foregroundStyle(.green)
-                .font(.system(size: 28))
+            
+            if !isPlaying && isComplete {
+                Image(systemName: "checkmark.circle.fill")
+                    .symbolRenderingMode(.monochrome)
+                    .foregroundStyle(.green)
+                    .font(.system(size: 28))
+            }
         }
     }
     

@@ -20,7 +20,7 @@ class CourseLesson: Searchable, Playable {
         }
         return nil
     }
-
+    
     init(from entity: EntityWithoutChildren) {
         self.id = entity.slugId
         self.slugId = entity.slugId
@@ -48,7 +48,46 @@ class CourseLesson: Searchable, Playable {
         self.visibility = entity.visibility
         self.playbackPercentage = playbackPercentage
     }
+    
+    func getPlaybackUrl() -> URL? {
+        if let locator = assets?.items.first?.locator {
+            let urlString = "https://fast.wistia.com/embed/medias/\(locator).m3u8"
+            return URL(string: urlString)
+        } else {
+            let placeholderUrlString = "https://growthday-static-assets.s3.amazonaws.com/placeholder.mp3"
+            return URL(string: placeholderUrlString)
+        }
+    }
 
+    func getMetadata(isTextMedia: Bool) -> [AVMetadataItem] {
+        var metadata = defaultMetadata()
+        
+        if isTextMedia {
+            let mediaTypeMetadataItem = AVMutableMetadataItem()
+            mediaTypeMetadataItem.key = "mediaType" as (NSCopying & NSObjectProtocol)?
+            mediaTypeMetadataItem.keySpace = .common
+            mediaTypeMetadataItem.value = "text" as (NSCopying & NSObjectProtocol)?
+            mediaTypeMetadataItem.locale = Locale.current
+           
+            metadata.append(mediaTypeMetadataItem)
+          
+        }
+        
+        return metadata
+    }
+
+    /// Get AVPlayerItems for the current model.
+    func asAVPlayerItem() -> AVPlayerItem? {
+        guard let itemUrl = getPlaybackUrl() else { return nil }
+        
+        let playerItem = AVPlayerItem(url: itemUrl)
+        let isTextMedia = itemUrl.absoluteString.contains("placeholder.mp3")
+        
+        let metadata = getMetadata(isTextMedia: isTextMedia)
+        playerItem.externalMetadata = metadata
+        return playerItem
+    }
+    
     func action(context: SearchContext) async {
         if let player = context.player, let id = rootSlugId {
             /// Trigger player animation to load state
