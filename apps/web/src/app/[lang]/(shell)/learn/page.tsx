@@ -13,9 +13,12 @@ import { Suspense } from 'react';
 import { getRecentlyPlayed } from './api/recently-played/get-recently-played';
 import { ChallengeCard } from './components/challenges/challenge-card';
 import { EntityCarousel } from './components/entities/entity-carousel';
+import { RecommendationsEntityCarousel } from './components/entities/recommendations-entity-carousel';
+import { SuspenseCarousel } from './components/entities/suspense-carousel';
 import LiveInlinePlayback from './components/playback/live-inline-playback';
 import { RecentlyPlayedCarousel } from './components/recently-played/recently-played-carousel';
 
+const NUMBER_OF_ITEMS = 16;
 export default async function LearnPage(
   props: PageProps & {
     params?: { lang?: string };
@@ -43,12 +46,6 @@ export default async function LearnPage(
       sortDirection: 'DESC'
     })
   );
-  queryClient.prefetchQuery(
-    browseEntities(graphqlClient, EntityType.CHALLENGE, {
-      sortField: 'publishAt',
-      sortDirection: 'DESC'
-    })
-  );
 
   return (
     <Box display="flex" flexDirection="column" gap={2}>
@@ -59,9 +56,10 @@ export default async function LearnPage(
       <PageLayout
         PageTitleProps={{ title: <Trans id="learn.title">Learn</Trans> }}
       >
-        <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-          <PageLayout StackProps={{ spacing: 4 }}>
-            <RecentlyPlayedCarousel
+        <PageLayout StackProps={{ spacing: 4 }}>
+          <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+            <SuspenseCarousel
+              component={RecentlyPlayedCarousel}
               data-testid="recently-played-carousel"
               title={
                 <Trans id="learn.continueLearningTitle">
@@ -69,15 +67,17 @@ export default async function LearnPage(
                 </Trans>
               }
             />
-            <EntityCarousel
+            <SuspenseCarousel
+              component={EntityCarousel}
+              title={<Trans id="learn.courseTitle">Courses</Trans>}
               data-testid="courses-carousel"
               path="/learn/courses"
-              title={<Trans id="learn.courseTitle">Courses</Trans>}
               entityType={EntityType.COURSE}
               sortField="publishAt"
               sortDirection="DESC"
             />
-            <EntityCarousel
+            <SuspenseCarousel
+              component={EntityCarousel}
               data-testid="replays-carousel"
               path="/learn/replays"
               title={<Trans id="learn.latestClasses">Latest Classes</Trans>}
@@ -85,7 +85,32 @@ export default async function LearnPage(
               sortField="publishAt"
               sortDirection="DESC"
             />
-            <EntityCarousel
+            <SuspenseCarousel
+              component={RecommendationsEntityCarousel}
+              data-testid="top-pics-recs"
+              recommenderType={'TOP_PICKS'}
+              entityTypes={[]}
+              numItems={NUMBER_OF_ITEMS}
+              title={<Trans id="learn.topPicks">Top Picks For You</Trans>}
+            />
+            <SuspenseCarousel
+              component={RecommendationsEntityCarousel}
+              data-testid="trending-recs"
+              recommenderType={'TRENDING_NOW'}
+              entityTypes={[]}
+              numItems={NUMBER_OF_ITEMS}
+              title={<Trans id="learn.trending">Trending</Trans>}
+            />
+            <SuspenseCarousel
+              component={RecommendationsEntityCarousel}
+              data-testid="popular-recs"
+              recommenderType={'MOST_POPULAR'}
+              entityTypes={[]}
+              numItems={NUMBER_OF_ITEMS}
+              title={<Trans id="learn.popular">Popular</Trans>}
+            />
+            <SuspenseCarousel
+              component={EntityCarousel}
               data-testid="challenges-carousel"
               path="/learn/challenges/active"
               title={<Trans id="learn.challenges">Challenges</Trans>}
@@ -94,8 +119,8 @@ export default async function LearnPage(
               sortField="publishAt"
               sortDirection="DESC"
             />
-          </PageLayout>
-        </HydrationBoundary>
+          </HydrationBoundary>
+        </PageLayout>
       </PageLayout>
     </Box>
   );

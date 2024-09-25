@@ -624,8 +624,7 @@
     "tabOutline": "Esquema",
     "title": "Aprenda",
     "viewAll": "Ver todos",
-    "live": "En vivo",
-    "join-event": "Unirse al evento"
+    "topPicks": "Las mejores opciones para ti"
   },
   "left-nav": {
     "aria": {
@@ -781,8 +780,7 @@
     "score-button": "Botón de puntuación",
     "scores-button-group": "Grupo de botones Puntuaciones",
     "title": "Puntuaciones de vida",
-    "write-journal": "Escribir entrada en el diario",
-    "recommendations": "Recomendado para ti"
+    "write-journal": "Escribir entrada en el diario"
   },
   "lifescore": {
     "recommedations": "Recomendado para ti"

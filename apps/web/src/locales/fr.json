@@ -624,8 +624,7 @@
     "tabOutline": "Schéma",
     "title": "Apprenez",
     "viewAll": "Afficher tout",
-    "live": "En direct",
-    "join-event": "Participer à l'événement"
+    "topPicks": "Les meilleurs choix pour vous"
   },
   "left-nav": {
     "aria": {
@@ -781,8 +780,7 @@
     "score-button": "Bouton Score",
     "scores-button-group": "Groupe de boutons Scores",
     "title": "Scores de vie",
-    "write-journal": "Écrire une entrée de journal",
-    "recommendations": "Recommandé pour vous"
+    "write-journal": "Écrire une entrée de journal"
   },
   "lifescore": {
     "recommedations": "Recommandé pour vous"

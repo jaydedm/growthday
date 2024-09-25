@@ -156,7 +156,7 @@ async function getRecommendationsFromPersonalize(
   }
 
   const entityTypeFilter =
-    entityTypes.length > 0
+    entityTypes && entityTypes.length > 0
       ? entityTypes.map((type) => `"${type}"`).join(',')
       : '"COURSE","COURSE_LESSON","GROWTH_REC","REPLAY"';
 

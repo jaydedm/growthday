@@ -39,7 +39,7 @@ export function getRecommendations(
 
       if (errors && errors.length) {
         console.error('Error calling getRecommendations: ', errors);
-        throw new Error(errors.join(', '));
+        return null;
       }
 
       return data;
