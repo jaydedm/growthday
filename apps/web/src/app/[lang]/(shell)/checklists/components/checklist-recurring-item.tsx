@@ -40,8 +40,6 @@ import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
-import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
-import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
 import {
   CHECKLIST_ITEM_ACTIVE_MIN,
   CHECKLIST_ITEM_CELEBRATION_MIN
@@ -72,7 +70,9 @@ export function ChecklistRecurringItem({
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [textInputDisabled, setTextInputDisabled] = useState<boolean>(false);
   const [title, setTitle] = useState<string>(item.title);
-  const [deleteAnchorEl, setDeleteAnchorEl] = useState<null | HTMLElement>(
+  const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
+  const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(
     null
   );
   const { i18n } = useLingui();
@@ -272,7 +272,7 @@ export function ChecklistRecurringItem({
       event.preventDefault();
       if (isCurrentDay) {
         // if on the current day, show save options dialog
-        checklistEditDialogStore.set.isOpen(true);
+        setEditDialogOpen(true);
       } else {
         // if not on the current day, soft delete and create new instance
         // await handleTitleChange();
@@ -337,13 +337,12 @@ export function ChecklistRecurringItem({
       element_id: 'checklist-item-delete-button',
       type: 'BUTTON'
     });
-    setDeleteAnchorEl(null);
+    setMenuAnchorEl(null);
     if (isCurrentDay) {
       // if on the current day, show delete options dialog
-      checklistDeleteDialogStore.set.isOpen(true);
+      setDeleteDialogOpen(true);
     } else {
       // if not on the current day, soft delete and create new instance
-      // await handleTitleChange();
       await softDeleteRecurrence();
     }
   }
@@ -436,7 +435,7 @@ export function ChecklistRecurringItem({
                   element_id: 'checklist-item-menu-button',
                   type: 'BUTTON'
                 });
-                setDeleteAnchorEl(event.currentTarget);
+                setMenuAnchorEl(event.currentTarget);
               }}
             >
               <MoreHorizIcon />
@@ -448,9 +447,9 @@ export function ChecklistRecurringItem({
 
       <Menu
         id="checklist-item-options-menu"
-        anchorEl={deleteAnchorEl}
-        open={Boolean(deleteAnchorEl)}
-        onClose={() => setDeleteAnchorEl(null)}
+        anchorEl={menuAnchorEl}
+        open={Boolean(menuAnchorEl)}
+        onClose={() => setMenuAnchorEl(null)}
         anchorOrigin={{
           vertical: 'top',
           horizontal: 'left'
@@ -472,8 +471,16 @@ export function ChecklistRecurringItem({
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>
-      <ChecklistEditDialog onSave={handleEditDialogSave} />
-      <ChecklistDeleteDialog onSave={handleDeleteDialogSave} />
+      <ChecklistEditDialog
+        isOpen={editDialogOpen}
+        onSave={handleEditDialogSave}
+        onClose={() => setEditDialogOpen(false)}
+      />
+      <ChecklistDeleteDialog
+        isOpen={deleteDialogOpen}
+        onSave={handleDeleteDialogSave}
+        onClose={() => setDeleteDialogOpen(false)}
+      />
     </>
   );
 }

@@ -25,7 +25,6 @@ import {
   useUpdateChecklistItem,
 } from '@/api/checklists/use-checklist-item';
 import {
-  useCreateChecklist,
   useUpdateChecklist,
   useGetChecklist
 } from '@/api/checklists/use-checklist';
@@ -38,8 +37,6 @@ import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
-import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
-import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
 import { ChecklistEditDialog } from './checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
@@ -68,17 +65,15 @@ export function ChecklistListItem({
   const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
   const [title, setTitle] = useState<string>(item.title);
   const [isFocused, setIsFocused] = useState<boolean>(false);
-  const [recurrenceAnchorEl, setRecurrenceAnchorEl] =
+  const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
+  const [menuAnchorEl, setMenuAnchorEl] =
     useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
-  const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
   const { mutateAsync: updateChecklistItem } = useUpdateChecklistItem();
-  const {
-    data: checklistData,
-    isLoading: checklistLoading
-  } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
+  const { data: checklistData } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
   const checklist = checklistData ? checklistData[0] : undefined;
   const checklistChildItem = checklist ? checklist.items.find(childItem => childItem.itemId === item.id) : undefined;
 
@@ -153,7 +148,7 @@ export function ChecklistListItem({
    * Handle change of checklist item recurrence between daily recurrence and no recurrence.
    */
   const handleChangeRecurrence = async (frequency: ItemFrequency) => {
-    setRecurrenceAnchorEl(null);
+    setMenuAnchorEl(null);
     if (item) {
       if ([ItemFrequency.NONE, ItemFrequency.DAILY].includes(frequency)) {
         await updateChecklistItem({
@@ -183,10 +178,11 @@ export function ChecklistListItem({
       element_id: 'checklist-item-delete-button',
       type: 'BUTTON'
     });
-
+    setMenuAnchorEl(null);
     if (item.frequency === ItemFrequency.DAILY) {
       // open delete modal
-      checklistDeleteDialogStore.set.isOpen(true);
+      // checklistDeleteDialogStore.set.isOpen(true);
+      setDeleteDialogOpen(true);
     }
     if (item.frequency === ItemFrequency.NONE) {
       // soft delete checklist item
@@ -247,7 +243,7 @@ export function ChecklistListItem({
         (event.target as HTMLElement).blur();
       }
       if (item.frequency === ItemFrequency.DAILY) {
-        checklistEditDialogStore.set.isOpen(true);
+        setEditDialogOpen(true);
       }
     }
   };
@@ -306,6 +302,7 @@ export function ChecklistListItem({
     if (inputRef.current) {
       inputRef.current.blur();
     }
+    setDeleteDialogOpen(false);
   }
 
 
@@ -419,7 +416,7 @@ export function ChecklistListItem({
                   element_id: 'checklist-item-menu-button',
                   type: 'BUTTON'
                 });
-                setRecurrenceAnchorEl(event.currentTarget);
+                setMenuAnchorEl(event.currentTarget);
               }}
             >
               <MoreHorizIcon />
@@ -430,9 +427,9 @@ export function ChecklistListItem({
 
       <Menu
         id="checklist-item-options-menu"
-        anchorEl={recurrenceAnchorEl}
-        open={Boolean(recurrenceAnchorEl)}
-        onClose={() => setRecurrenceAnchorEl(null)}
+        anchorEl={menuAnchorEl}
+        open={Boolean(menuAnchorEl)}
+        onClose={() => setMenuAnchorEl(null)}
         anchorOrigin={{
           vertical: 'top',
           horizontal: 'left'
@@ -472,8 +469,16 @@ export function ChecklistListItem({
           <Trans id="checklist-item.delete">Delete</Trans>
         </MenuItem>
       </Menu>
-      <ChecklistEditDialog onSave={handleEditDialogSave} />
-      <ChecklistDeleteDialog onSave={handleDeleteDialogSave} />
+      <ChecklistEditDialog
+        isOpen={editDialogOpen}
+        onSave={handleEditDialogSave}
+        onClose={() => setEditDialogOpen(false)}
+      />
+      <ChecklistDeleteDialog
+        isOpen={deleteDialogOpen}
+        onSave={handleDeleteDialogSave}
+        onClose={() => setDeleteDialogOpen(false)}
+      />
     </>
   );
 }

@@ -1,5 +1,5 @@
 'use client';
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
@@ -12,34 +12,33 @@ import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
-import { checklistEditDialogStore } from '@/stores/checklist-edit-dialog-store';
 import { ChecklistDialogOption } from '../types';
 
 export type ChecklistEditDialogProps = {
+  isOpen: boolean;
   onSave: (option: ChecklistDialogOption) => void;
+  onClose: () => void;
 }
 
-export function ChecklistEditDialog({ onSave }: ChecklistEditDialogProps) {
-  const open = checklistEditDialogStore.use.isOpen();
-  const option = checklistEditDialogStore.use.option();
+export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDialogProps) {
+  const [option, setOption] = useState<ChecklistDialogOption>(ChecklistDialogOption.SINGLE_INSTANCE);
   const { i18n } = useLingui();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    checklistEditDialogStore.set.option(event.target.value as ChecklistDialogOption);
+    setOption(event.target.value as ChecklistDialogOption);
   };
 
   const handleClose = () => {
-    checklistEditDialogStore.set.reset();
+    onClose();
   }
 
   const handleSave = async () => {
     await onSave(option);
-    checklistEditDialogStore.set.reset();
   }
 
   return (
     <Dialog
-      open={open}
+      open={isOpen}
       onClose={handleClose}
       fullWidth
       maxWidth="sm"

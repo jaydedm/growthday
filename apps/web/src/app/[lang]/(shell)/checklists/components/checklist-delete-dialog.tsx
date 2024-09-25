@@ -1,5 +1,5 @@
 'use client';
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
@@ -12,34 +12,33 @@ import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
-import { checklistDeleteDialogStore } from '@/stores/checklist-delete-dialog-store';
 import { ChecklistDialogOption } from '../types';
 
 export type ChecklistDeleteDialogProps = {
+  isOpen: boolean;
   onSave: (option: ChecklistDialogOption) => void;
+  onClose: () => void;
 }
 
-export function ChecklistDeleteDialog({ onSave }: ChecklistDeleteDialogProps) {
-  const open = checklistDeleteDialogStore.use.isOpen();
-  const option = checklistDeleteDialogStore.use.option();
+export function ChecklistDeleteDialog({ isOpen, onSave, onClose }: ChecklistDeleteDialogProps) {
+  const [option, setOption] = useState<ChecklistDialogOption>(ChecklistDialogOption.SINGLE_INSTANCE);
   const { i18n } = useLingui();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    checklistDeleteDialogStore.set.option(event.target.value as ChecklistDialogOption);
+    setOption(event.target.value as ChecklistDialogOption);
   };
 
   const handleClose = () => {
-    checklistDeleteDialogStore.set.reset();
+    onClose();
   }
 
   const handleSave = async () => {
     await onSave(option);
-    checklistDeleteDialogStore.set.reset();
   }
 
   return (
     <Dialog
-      open={open}
+      open={isOpen}
       onClose={handleClose}
       fullWidth
       maxWidth="sm"
