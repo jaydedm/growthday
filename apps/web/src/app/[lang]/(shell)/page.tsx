@@ -1,5 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getDashboardCard } from '@/api/dashboard/get-server';
+import { DashboardStreakCard } from '@/app/[lang]/(shell)/components/dashboard/streak/dashboard-streak-card';
 import { DashboardCards } from './components/dashboard/dashboard-cards';
 import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
 import { DashboardTabs } from './components/dashboard/dashboard-tabs';
@@ -21,8 +22,10 @@ export default async function Dashboard() {
   const user = await getCurrentUserServer();
   const timezone = user?.zoneinfo ?? 'UTC';
   // const date = dayjs().tz(timezone).format('YYYY-MM-DD');
+  // const month = dayjs().tz(timezone).format('YYYY-MM');
 
   const date = '2024-09-02';
+  const month = '2024-09';
 
   try {
     const dashboardCard = await getDashboardCard(date);
@@ -65,6 +68,7 @@ export default async function Dashboard() {
           </Stack>
           <DashboardCards date={date} />
         </Stack>
+        <DashboardStreakCard month={month} />
       </PageLayout>
     </HydrationBoundary>
   );
