@@ -37,15 +37,17 @@ extension GraphQLRequest {
         )
     }
     
-    static func listRecurringItemsBy(frequency: ItemFrequency) async -> GraphQLRequest<Items<ChecklistItem>>{
+    static func listRecurringItemsBy(frequency: ItemFrequency, nextToken: String?) async -> GraphQLRequest<Items<ChecklistItem>>{
         let owner = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listChecklistItemByOwnerAndFrequencyAndWeekday"
         let frequencyString = frequency.rawValue
         let document = """
-            query ListRecurringItemsBy {
+            query ListRecurringItemsBy($nextToken: String = null) {
               \(operationName)(
                 owner: "\(owner)",
-                frequencyWeekday: {beginsWith: {frequency: \(frequencyString)}}
+                frequencyWeekday: {beginsWith: {frequency: \(frequencyString)}},
+                limit: 1000,
+                nextToken: $nextToken
             ) {
                 items {
                   date
@@ -56,13 +58,15 @@ extension GraphQLRequest {
                   title
                   weekday
                   createdAt
-                }
+                },
+                nextToken
               }
             }
         """
         
         return GraphQLRequest<Items<ChecklistItem>>(
             document: document,
+            variables: ["nextToken" : nextToken as Any],
             responseType: Items<ChecklistItem>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -90,7 +94,8 @@ extension GraphQLRequest {
                       id
                       title
                       weekday
-                    }
+                    },
+                    nextToken
                 }
             }
         """

@@ -50,10 +50,16 @@ class ChecklistViewModel {
                 return frequency1 < frequency2
             }
     }
-
-    func getDailyChecklistItems() async {
-        if let dailyItemsResponse = await GrowthDayAPI.query(request: .listRecurringItemsBy(frequency: .daily)) {
-            dailyChecklistItems = Dictionary(uniqueKeysWithValues: dailyItemsResponse.items.map { ($0.id, $0) })
+    
+    func getDailyChecklistItems(nextToken: String?) async {
+        if let dailyItemsResponse = await GrowthDayAPI.query(request: .listRecurringItemsBy(frequency: .daily, nextToken: nextToken)) {
+            let items = Dictionary(uniqueKeysWithValues: dailyItemsResponse.items.map { ($0.id, $0) })
+            dailyChecklistItems = dailyChecklistItems.merging(items) { (existing, new) in
+                existing
+            }
+            if dailyItemsResponse.nextToken != nil {
+                await getDailyChecklistItems(nextToken: dailyItemsResponse.nextToken)
+            }
         }
     }
 
@@ -212,7 +218,7 @@ class ChecklistViewModel {
     func initialize() {
         Task {
             isLoading = true
-            await getDailyChecklistItems()
+            await getDailyChecklistItems(nextToken: nil)
             await buildChecklistForDate()
             preparePlaceholderItems()
             isLoading = false
@@ -355,7 +361,7 @@ class ChecklistViewModel {
 
         let filteredDailyItems = dailyChecklistItems.values.filter { item in
             item.date <= dateString &&
-          (item.endDate == nil || (item.endDate.map { endDate in endDate > dateString }) == true)
+            (item.endDate == nil || (item.endDate.map { endDate in endDate > dateString }) == true)
         }
 
         let allItems = filteredDailyItems + checklistItems.values
