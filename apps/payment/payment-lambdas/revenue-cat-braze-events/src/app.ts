@@ -1,6 +1,6 @@
 import { RevenueCatEventType, RudderStackEvent } from './types-revenue-cat';
-import { BrazePurchase, BrazeTrackRequest } from './types-braze';
-import { mapToBrazePurchase } from './mapping';
+import { BrazeEvent, BrazeEventType, BrazeTrackRequest } from './types-braze';
+import { mapToBrazeCustomEvent, mapToBrazePurchase } from './mapping';
 import { postBrazeUserTrack } from './utils';
 import { SQSEvent } from 'aws-lambda';
 
@@ -20,15 +20,19 @@ export const lambdaHandler = async (sqsEvent: SQSEvent) => {
   try {
     const rudderStackEvents: RudderStackEvent[] = sqsEvent.Records.map((it) =>
       JSON.parse(it.body)
-    );
+    ).filter((it) => !!it);
 
-    const purchases: BrazePurchase[] = rudderStackEvents
-      .filter((it) => !!it)
-      .map((it) => toBrazePurchaseEvent(it))
+    const brazeEvents: BrazeEvent[] = rudderStackEvents
+      .map((it) => toBrazeEvent(it))
       .filter((it) => it !== null);
 
     const brazeRequest: BrazeTrackRequest = {
-      purchases
+      events: brazeEvents
+        .filter(it => it.type === BrazeEventType.EVENT)
+        .map(it => it.payload),
+      purchases: brazeEvents
+        .filter(it => it.type === BrazeEventType.PURCHASE)
+        .map(it => it.payload)
     };
 
     const response = await postBrazeUserTrack(brazeRequest);
@@ -48,9 +52,9 @@ export const lambdaHandler = async (sqsEvent: SQSEvent) => {
   }
 };
 
-function toBrazePurchaseEvent(
+function toBrazeEvent(
   rudderStackEvent: RudderStackEvent
-): BrazePurchase | null {
+): BrazeEvent | null {
   const revenueCatEvent = rudderStackEvent
     ? JSON.parse(rudderStackEvent.Detail)
     : null;
@@ -59,6 +63,17 @@ function toBrazePurchaseEvent(
     case RevenueCatEventType.INITIAL_PURCHASE:
     case RevenueCatEventType.RENEWAL:
       return mapToBrazePurchase(revenueCatEvent);
+    case RevenueCatEventType.TRIAL_STARTED:
+    case RevenueCatEventType.TRIAL_CONVERTED:
+    case RevenueCatEventType.TRIAL_CANCELLED:
+    case RevenueCatEventType.CANCELLATION:
+    case RevenueCatEventType.UNCANCELLATION:
+    case RevenueCatEventType.NON_SUBSCRIPTION_PURCHASE:
+    case RevenueCatEventType.SUBSCRIPTION_PAUSED:
+    case RevenueCatEventType.EXPIRATION:
+    case RevenueCatEventType.BILLING_ISSUE:
+    case RevenueCatEventType.PRODUCT_CHANGE:
+      return mapToBrazeCustomEvent(revenueCatEvent);
     default:
       console.log(`Skipping event type: ${revenueCatEvent.event}`);
       return null;

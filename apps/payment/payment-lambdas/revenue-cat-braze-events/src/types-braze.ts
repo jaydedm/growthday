@@ -7,6 +7,28 @@ export interface BrazeTrackRequest {
   purchases?: BrazePurchase[];
 }
 
+export enum BrazeEventType {
+  EVENT, PURCHASE
+}
+
+export interface BrazeEvent {
+  type: BrazeEventType,
+  payload: BrazePurchase | BrazeCustomEvent
+}
+
+/**
+ * Braze custom event object.
+ *
+ * @see {@link https://www.braze.com/docs/api/objects_filters/event_object}
+ */
+export interface BrazeCustomEvent {
+  name: string,
+  external_id?: string;
+  app_id?: string;
+  time: string,
+  properties?: BrazeProperties;
+}
+
 /**
  * Braze purchase object.
  *

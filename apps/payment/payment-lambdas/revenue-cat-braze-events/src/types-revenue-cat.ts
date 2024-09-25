@@ -53,6 +53,8 @@ export interface RevenueCatProperties {
   aliases: string[];
   appId: string;
   appUserId: string;
+  autoResumeAt?: string;
+  cancelReason?: string,
   commissionPercentage?: null | number;
   countryCode?: string;
   currency?: string;
@@ -61,8 +63,11 @@ export interface RevenueCatProperties {
   environment?: string;
   eventTimestampMs?: number;
   expirationAtMs?: number;
+  expirationReason?: string,
+  gracePeriodExpirationAt?: string,
   id: string;
   isFamilyShare?: boolean;
+  newProductId?: null | string;
   offerCode?: null | string;
   originalAppUserId?: string;
   originalTransactionId?: string;

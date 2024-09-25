@@ -76,9 +76,11 @@ Resources:
       EventPattern:
         source:
           - "rudderstack"
-        detailType:
-          - "revenue-cat-event"
         detail:
+          context:
+            integration:
+              name:
+                - "RevenueCat"
           properties:
             environment:
               - "SANDBOX"
