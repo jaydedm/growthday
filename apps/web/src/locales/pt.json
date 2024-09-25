@@ -625,7 +625,9 @@
     "tabOutline": "Esboço",
     "title": "Aprenda",
     "viewAll": "Ver Todos",
-    "topPicks": "Melhores escolhas para você"
+    "topPicks": "Melhores escolhas para você",
+    "trending": "Tendências",
+    "popular": "Popular"
   },
   "left-nav": {
     "aria": {

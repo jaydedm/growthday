@@ -625,7 +625,9 @@
     "tabOutline": "Outline",
     "title": "Learn",
     "topPicks": "Top Picks For You",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "trending": "Trending",
+    "popular": "Popular"
   },
   "left-nav": {
     "aria": {

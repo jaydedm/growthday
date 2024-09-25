@@ -11,11 +11,11 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ComponentType, ReactElement } from 'react';
-import { EntityCard } from './entity-card';
+import { EntityCard, EntityCardProps } from './entity-card';
 
 export type SearchHitEntity = Schema['searchHitEntity']['type'];
 
-export type EntityCarouselProps<T = SearchHitEntity> = {
+export type EntityCarouselProps<T = SearchHitEntity, P = {}> = {
   title: ReactElement;
   entityType: EntityType;
   liveState?: EntityLiveState | undefined;
@@ -23,11 +23,12 @@ export type EntityCarouselProps<T = SearchHitEntity> = {
   sortDirection?: 'ASC' | 'DESC' | undefined;
   numItems?: number;
   path?: string;
-  Component?: ComponentType<{ entity: T }>;
-  CarouselProps?: CarouselProps;
+  Component?: ComponentType<P>;
+  entityCardProps?: Omit<P, 'entity'>;
+  carouselProps?: CarouselProps;
 };
 
-export function EntityCarousel<T = SearchHitEntity>({
+export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
   title,
   entityType,
   liveState,
@@ -35,9 +36,10 @@ export function EntityCarousel<T = SearchHitEntity>({
   sortDirection,
   numItems = 12,
   path,
-  Component = EntityCard as ComponentType<{ entity: T }>,
-  CarouselProps
-}: EntityCarouselProps<T>) {
+  Component = EntityCard as ComponentType<P>,
+  entityCardProps,
+  carouselProps
+}: EntityCarouselProps<T, P>) {
   const graphqlClient = useGraphqlClient();
   const { data, error } = useSuspenseQuery(
     browseEntities(graphqlClient, entityType, {
@@ -69,11 +71,12 @@ export function EntityCarousel<T = SearchHitEntity>({
           <Trans id="learn.viewAll">View All</Trans>
         </Link>
       )}
-      <Carousel {...CarouselProps}>
+      <Carousel {...carouselProps}>
         {items.map((item) => (
           <Component
             key={(item as any)._source.slugId}
             entity={(item as any)._source}
+            {...(entityCardProps as P)}
           />
         ))}
       </Carousel>

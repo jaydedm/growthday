@@ -1,4 +1,4 @@
-import { EntityType } from '@/__generated__/API';
+import { EntityImageType, EntityType } from '@/__generated__/API';
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { browseEntities } from '@/api/entities/browse-entities';
 import { PageLayout } from '@/components/layouts/page-layout';
@@ -84,6 +84,19 @@ export default async function LearnPage(
               entityType={EntityType.REPLAY}
               sortField="publishAt"
               sortDirection="DESC"
+              carouselProps={{
+                slidesPerViewPerBreakpoint: 7
+              }}
+              entityCardProps={{
+                imageSelectionOrder: [
+                  EntityImageType.PORTRAIT,
+                  EntityImageType.THUMBNAIL,
+                  EntityImageType.TITLE,
+                  EntityImageType.LANDSCAPE,
+                  EntityImageType.BACKGROUND
+                ],
+                aspectRatio: [6, 7]
+              }}
             />
             <SuspenseCarousel
               component={RecommendationsEntityCarousel}

@@ -26,29 +26,32 @@ export type TrackingProps = {
 export type EntityCardProps = {
   entity: ListEntityItem | RecommendedItem;
   children?: ReactNode;
+  imageSelectionOrder?: EntityImageType[];
+  aspectRatio?: [number, number] | undefined;
   trackingProps?: TrackingProps;
 };
 
 export function EntityCard({
   entity,
   children,
+  imageSelectionOrder = [
+    EntityImageType.TITLE,
+    EntityImageType.BACKGROUND,
+    EntityImageType.THUMBNAIL,
+    EntityImageType.LANDSCAPE,
+    EntityImageType.PORTRAIT
+  ],
+  aspectRatio,
   trackingProps
 }: EntityCardProps) {
   const title = entity.title ?? 'Title';
 
   const entityImage = useMemo(() => {
-    const images = findEntityImages(
-      entity,
-      EntityImageType.TITLE,
-      EntityImageType.BACKGROUND,
-      EntityImageType.THUMBNAIL,
-      EntityImageType.LANDSCAPE,
-      EntityImageType.PORTRAIT
-    );
+    const images = findEntityImages(entity, ...imageSelectionOrder);
     return (
       (images[0] as EntityImage) || (entity?.images?.[0] as EntityImage) || null
     );
-  }, [entity]);
+  }, [entity, imageSelectionOrder]);
 
   const href = useMemo(
     () => (entity ? getEntityPath(entity) : undefined),
@@ -86,7 +89,7 @@ export function EntityCard({
         aria-label={title}
         onClick={handleClick}
       >
-        <AspectRatio sx={{ flexShrink: 0 }}>
+        <AspectRatio sx={{ flexShrink: 0 }} ratio={aspectRatio}>
           {entityImage ? (
             <Image
               placeholder="blur"
