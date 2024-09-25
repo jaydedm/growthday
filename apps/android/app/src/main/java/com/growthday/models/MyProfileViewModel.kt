@@ -23,6 +23,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+const val INSTAGRAM_BASE_URL = "instagram.com/"
+const val LINKEDIN_BASE_URL = "linkedin.com/in/"
+
 @HiltViewModel
 class MyProfileViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
@@ -186,11 +189,11 @@ class MyProfileViewModel @Inject constructor(
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
                     SocialMediaLinks.builder()
-                        .linkedin(getValidSocialUrlString(value))
+                        .linkedin(getValidSocialUrlString(value, LINKEDIN_BASE_URL))
                         .build()
                 } else {
                     it.copyOfBuilder()
-                        .linkedin(getValidSocialUrlString(value))
+                        .linkedin(getValidSocialUrlString(value, LINKEDIN_BASE_URL))
                         .build()
                 }
 
@@ -208,15 +211,16 @@ class MyProfileViewModel @Inject constructor(
     private fun onUpdateInstagram(value: String) {
         viewModelScope.launch {
             val profile = userProfile.value ?: return@launch
+            val valueReplaced = value.replace("@", "")
 
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
                     SocialMediaLinks.builder()
-                        .instagram(getValidSocialUrlString(value))
+                        .instagram(getValidSocialUrlString(valueReplaced, INSTAGRAM_BASE_URL))
                         .build()
                 } else {
                     it.copyOfBuilder()
-                        .instagram(getValidSocialUrlString(value))
+                        .instagram(getValidSocialUrlString(valueReplaced, INSTAGRAM_BASE_URL))
                         .build()
                 }
 
@@ -326,9 +330,13 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    private fun getValidSocialUrlString(input: String): String {
+    private fun getValidSocialUrlString(input: String, baseUrl: String? = null): String {
         return if (!input.startsWith("https://")) {
-            "https://$input"
+            baseUrl?.let {
+                "https://$it$input"
+            } ?: run {
+                "https://$input"
+            }
         } else {
             input
         }

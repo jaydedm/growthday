@@ -31,27 +31,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
 import com.growthday.models.PrivacyEditNameViewModel
-import com.growthday.models.state.EditSocialMediaBottomSheetType
-import com.growthday.models.state.PrivacyProfileState
-import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
 fun PrivacyEditNameScreen(
-    viewModel: PrivacyEditNameViewModel = hiltViewModel()
+    viewModel: PrivacyEditNameViewModel = hiltViewModel(),
 ) {
     val navigation = LocalYouScreenNavController.current
     val profileState by viewModel.state.collectAsState()
     val isUpdateComplete by viewModel.isUpdateComplete.collectAsState()
-    val initialNameValue = navigation.currentBackStackEntry?.arguments?.getString("initialName").orEmpty()
+    val initialNameValue =
+        navigation.currentBackStackEntry?.arguments?.getString("initialName").orEmpty()
     var textState by remember { mutableStateOf(initialNameValue) }
     val isSaveEnabled by remember(textState) {
         derivedStateOf { textState.isNotEmpty() && textState != initialNameValue }
@@ -106,13 +102,6 @@ fun PrivacyEditNameScreen(
             OutlinedTextField(
                 value = textState,
                 onValueChange = { textState = it },
-                placeholder = {
-                    Text(
-                        text = EditSocialMediaBottomSheetType.NAME.hint,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        fontSize = 16.sp
-                    )
-                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)

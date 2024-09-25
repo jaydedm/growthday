@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.growthday.R
+import com.growthday.models.INSTAGRAM_BASE_URL
+import com.growthday.models.LINKEDIN_BASE_URL
 import com.growthday.models.state.EditSocialMediaBottomSheetType
 import com.growthday.models.state.EditSocialMediaBottomSheetType.INSTAGRAM
 import com.growthday.models.state.EditSocialMediaBottomSheetType.LINKEDIN
@@ -47,7 +49,6 @@ import com.growthday.models.state.EditSocialMediaBottomSheetType.WEBSITE
 import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.isValidSocialInput
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,13 +82,27 @@ private fun EditProfileContent(
     navigateUp: () -> Unit,
     onSave: (String, EditSocialMediaBottomSheetType) -> Unit,
 ) {
-    val textState = remember { mutableStateOf(TextFieldValue(text = initialValue)) }
+    val text = when (type) {
+        INSTAGRAM -> initialValue
+            .replace("https://", "")
+            .replace(INSTAGRAM_BASE_URL, "")
+            .replace("@", "")
+
+        LINKEDIN -> initialValue
+            .replace("https://", "")
+            .replace(LINKEDIN_BASE_URL, "")
+
+        else -> initialValue.replace("https://", "")
+    }
+
+    val textState = remember {
+        mutableStateOf(TextFieldValue(text = text))
+    }
     val isSaveEnabled = remember { mutableStateOf(false) }
-    val invalidUsername = stringResource(R.string.invalid_username)
     val invalidLink = stringResource(R.string.invalid_link)
     val errorMessage = remember { mutableStateOf<String?>(null) }
 
-    isSaveEnabled.value = textState.value.text.isNotEmpty() && textState.value.text != initialValue
+    isSaveEnabled.value = textState.value.text.isNotEmpty() && textState.value.text != text
 
     Column(
         modifier = Modifier
@@ -140,14 +155,10 @@ private fun EditProfileContent(
 
             TextButton(
                 onClick = {
-                    if (isValidSocialInput(type, textState.value.text)) {
+                    if (textState.value.text.length > 1) {
                         onSave(textState.value.text, type)
                     } else {
-                        errorMessage.value = when (type) {
-                            INSTAGRAM -> invalidUsername
-                            LINKEDIN, WEBSITE -> invalidLink
-                            else -> null
-                        }
+                        errorMessage.value = invalidLink
                     }
                 },
                 enabled = isSaveEnabled.value,
@@ -194,12 +205,20 @@ private fun EditProfileContent(
                 textState.value = it
                 errorMessage.value = null
             },
-            placeholder = {
-                Text(
-                    text = type.hint,
-                    color = MaterialTheme.colorScheme.tertiary,
-                    fontSize = 16.sp
-                )
+            prefix = {
+                val prefix = when (type) {
+                    LINKEDIN -> LINKEDIN_BASE_URL
+                    WEBSITE -> "www."
+                    INSTAGRAM -> "@"
+                    else -> null
+                }
+                prefix?.let {
+                    Text(
+                        text = it,
+                        color = MaterialTheme.colorScheme.tertiary,
+                        fontSize = 16.sp
+                    )
+                }
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -218,7 +237,9 @@ private fun EditProfileContent(
                 text = it,
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 8.dp).fillMaxWidth()
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .fillMaxWidth()
             )
         }
 

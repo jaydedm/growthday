@@ -19,20 +19,16 @@ sealed interface ProfileState {
 
 enum class EditSocialMediaBottomSheetType(
     val title: String = "",
-    val hint: String = ""
 ) {
     NONE,
     INSTAGRAM(
         title = "Instagram",
-        hint = "@username"
     ),
     LINKEDIN(
         title = "Linkedin",
-        hint = "https://linkedin.com/"
     ),
     WEBSITE(
         title = "Website",
-        hint = "https://website.com"
     ),
     NAME
 }
