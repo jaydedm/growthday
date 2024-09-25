@@ -78,9 +78,11 @@ import com.growthday.models.CalendarViewModel
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
+import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SnackbarManager
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.getCurrentLocalDate
 import com.growthday.views.WeeklyCalendarView
 import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
@@ -92,14 +94,16 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckListScreen() {
+    val navController = LocalYouScreenNavController.current
+    val focusManager = LocalFocusManager.current
     val calendarViewModel: CalendarViewModel = viewModel()
     val checkListViewModel: ChecklistViewModel = viewModel()
+    val devOptionsModel = LocalDeveloperOptionsProvider.current
+    val futureDatesEnabled by devOptionsModel.checklistFutureDatesEnabled.collectAsState()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
-    val navController = LocalYouScreenNavController.current
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
     val isCelebrationModalPresented by checkListViewModel.isCelebrationModalPresented.collectAsState()
     val sheetState = rememberModalBottomSheetState()
-    val focusManager = LocalFocusManager.current
     val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
 
     LaunchedEffect(selectedDate) {
@@ -133,7 +137,7 @@ fun CheckListScreen() {
                         indication = null
                     ) { focusManager.clearFocus() }
             ) {
-                WeeklyCalendarView()
+                WeeklyCalendarView(futureDatesEnabled = futureDatesEnabled)
                 CheckListContent(checklistItems.values.toList())
                 confirmationDialog.value?.let {
                     ChecklistDialog(
@@ -202,7 +206,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val confirmationDialog = LocalDialogVariantProvider.current
-    val currentDate = CalendarViewModel.currentDate
+    val currentDate = getCurrentLocalDate()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val focusRequester = remember { FocusRequester() }
     var taskName by remember { mutableStateOf(item.checklistItem.title) }
@@ -494,7 +498,7 @@ private fun DeleteTaskButton(item: ChecklistItem, modifier: Modifier) {
     val focusManager = LocalFocusManager.current
     ActionButton(
         onClick = {
-            if (item.frequency == ItemFrequency.NONE || selectedDate < CalendarViewModel.currentDate) {
+            if (item.frequency == ItemFrequency.NONE || selectedDate < getCurrentLocalDate()) {
                 checklistViewModel.delete(item.id)
             } else {
                 checklistDialog.value = ChecklistDialogVariant.DeleteTaskConfirmation(

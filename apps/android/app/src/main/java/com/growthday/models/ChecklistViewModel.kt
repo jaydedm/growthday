@@ -10,6 +10,7 @@ import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.extensions.getLocalDate
 import com.growthday.extensions.getLocalEndDate
 import com.growthday.services.api.requests.CheckListRequests
+import com.growthday.utils.getCurrentLocalDate
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +24,11 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format
 
 class ChecklistViewModel : ViewModel() {
-    private val _selectedDate = MutableStateFlow(CalendarViewModel.currentDate)
+    companion object {
+        private val CURRENT_DATE = getCurrentLocalDate()
+    }
+
+    private val _selectedDate = MutableStateFlow(CURRENT_DATE)
     private val _checklistItems = MutableStateFlow<Map<String, ChecklistItem>>(emptyMap())
     private val _dailyChecklistItems = MutableStateFlow<Map<String, ChecklistItem>>(emptyMap())
     private val _checklist = MutableStateFlow<Checklist?>(null)

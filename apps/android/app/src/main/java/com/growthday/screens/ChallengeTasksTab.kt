@@ -54,6 +54,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.models.ChallengeTaskModel
+import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.requests.getPlaybackMedia
@@ -80,9 +81,11 @@ fun ChallengeTasksTab(
     coinSnackState: Boolean,
     onClearCoinSnackbar: () -> Unit
 ) {
+    val devOptionsModel = LocalDeveloperOptionsProvider.current
+    val futureDaysEnabled by devOptionsModel.challengeCompleteFutureDaysEnabled.collectAsState()
+
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
-
     val selectedDayStatus = dayStatusList?.getOrNull(selectedDayIndex)
     val hasCompletedPreviousDay = selectedDayStatus?.isEnabled ?: true
     val restrictionMessage = when {
