@@ -8,7 +8,7 @@ import { SwiperOptions } from 'swiper/types';
 /**
  * A mapping of MUI breakpoints to the number of slides displayed per view in the carousel.
  */
-const breakpointSlidesPerView: Record<Breakpoint, number> = {
+export const breakpointSlidesPerView: Record<Breakpoint, number> = {
   xl: 4,
   lg: 3,
   md: 2,

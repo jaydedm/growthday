@@ -94,3 +94,5 @@ export function getEntityVariables({ slugId }: GetEntityFilterInput) {
 export function getEntityQueryKey(variablesInput: GetEntityFilterInput) {
   return ['GetEntity', getEntityVariables(variablesInput)] as QueryKey;
 }
+
+export type GetEntityQueryKey = ReturnType<typeof getEntityQueryKey>;

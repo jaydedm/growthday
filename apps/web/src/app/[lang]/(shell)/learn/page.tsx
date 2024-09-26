@@ -57,7 +57,7 @@ export default async function LearnPage(
         PageTitleProps={{ title: <Trans id="learn.title">Learn</Trans> }}
       >
         <PageLayout StackProps={{ spacing: 4 }}>
-          <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+          <HydrationBoundary state={dehydrate(queryClient)}>
             <SuspenseCarousel
               component={RecentlyPlayedCarousel}
               data-testid="recently-played-carousel"
@@ -85,7 +85,12 @@ export default async function LearnPage(
               sortField="publishAt"
               sortDirection="DESC"
               carouselProps={{
-                slidesPerViewPerBreakpoint: 7
+                xs: { slidesPerView: 2 },
+                sm: { slidesPerView: 3 },
+                md: { slidesPerView: 6 },
+                lg: { slidesPerView: 7 },
+                xl: { slidesPerView: 7 },
+                skeletonAspectRatio: [6, 7]
               }}
               entityCardProps={{
                 imageSelectionOrder: [
@@ -123,6 +128,9 @@ export default async function LearnPage(
               title={<Trans id="learn.popular">Popular</Trans>}
             />
             <SuspenseCarousel
+              carouselProps={{
+                skeletonAspectRatio: [3, 4]
+              }}
               component={EntityCarousel}
               data-testid="challenges-carousel"
               path="/learn/challenges/active"

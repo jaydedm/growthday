@@ -150,7 +150,7 @@ export type EntityPlaybackProps = Pick<
   PlayerProps,
   'title' | 'subtitle' | 'className'
 > & {
-  parentEntity?: ParentEntityItem | EntityItem;
+  parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem;
 };
 

@@ -30,14 +30,12 @@ interface BrazeCardsCarouselProps {
  * ```
  */
 export function BrazeCardsCarousel({ cardType }: BrazeCardsCarouselProps) {
-  const { cards } = useBrazeCards({ type: cardType });
+  const { data: cards, isLoading } = useBrazeCards({ type: cardType });
 
   return (
     <Box position="relative">
-      <Carousel>
-        {cards.map((card) => (
-          <BrazeCard key={card.id} card={card} />
-        ))}
+      <Carousel isLoading={isLoading}>
+        {cards?.map((card) => <BrazeCard key={card.id} card={card} />)}
       </Carousel>
     </Box>
   );

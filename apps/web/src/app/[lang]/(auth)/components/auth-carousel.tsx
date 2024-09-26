@@ -33,9 +33,7 @@ export function AuthCarousel() {
       onSlidePrevTransitionEnd={handlePrev}
       loop
       spaceBetween={0}
-      xl={{ slidesPerView: 1 }}
-      lg={{ slidesPerView: 1 }}
-      md={{ slidesPerView: 1 }}
+      slidesPerViewPerBreakpoint={1}
       ContainerProps={{
         sx: {
           '&, & > div.swiper': {

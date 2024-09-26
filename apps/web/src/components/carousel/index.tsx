@@ -16,6 +16,7 @@ import Stack, { StackProps } from '@mui/material/Stack';
 import IconButton, { IconButtonProps } from '@mui/material/IconButton';
 import { useTheme, Breakpoint } from '@mui/material/styles';
 import { useLingui } from '@lingui/react';
+import { CarouselSkeleton } from './carousel-skeleton';
 
 import {
   Swiper,
@@ -43,6 +44,8 @@ export type CarouselProps = SwiperProps &
     ButtonProps?: IconButtonProps;
     slidesPerViewPerBreakpoint?: number;
     swiperRef?: MutableRefObject<SwiperRef>;
+    isLoading?: boolean;
+    skeletonAspectRatio?: [number, number];
   };
 
 type NavigationState = {
@@ -73,6 +76,8 @@ export function Carousel({
   ButtonProps,
   slidesPerViewPerBreakpoint,
   swiperRef,
+  isLoading,
+  skeletonAspectRatio,
   ...props
 }: CarouselProps) {
   const { i18n } = useLingui();
@@ -144,6 +149,23 @@ export function Carousel({
     ...defaultSwiperProps,
     ...props
   };
+
+  if (isLoading) {
+    return (
+      <CarouselSkeleton
+        {...{
+          xs,
+          sm,
+          md,
+          lg,
+          xl,
+          spaceBetween: props.spaceBetween,
+          slidesPerViewPerBreakpoint,
+          skeletonAspectRatio
+        }}
+      />
+    );
+  }
 
   return (
     <Box

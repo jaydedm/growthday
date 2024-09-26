@@ -1,13 +1,36 @@
 'use client';
 
 import { useListRecentlyPlayeds } from '@/app/[lang]/(shell)/learn/api/recently-played/list';
-import { RecentlyPlayedCarousel } from '@/app/[lang]/(shell)/learn/components/recently-played/recently-played-carousel';
+import { CarouselSkeleton } from '@/components/carousel/carousel-skeleton';
 import { StyledTab, StyledTabList } from '@/components/styled-tab';
-import { BrazeCardsCarousel } from '@/libs/braze/braze-cards-carousel';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
+
+const BrazeCardsCarousel = dynamic(
+  () =>
+    import('@/libs/braze/braze-cards-carousel').then(
+      (mod) => mod.BrazeCardsCarousel
+    ),
+  {
+    ssr: false,
+    loading: () => <CarouselSkeleton />
+  }
+);
+
+const RecentlyPlayedCarousel = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/recently-played/recently-played-carousel'
+    ).then((mod) => mod.RecentlyPlayedCarousel),
+  {
+    ssr: false,
+    suspense: true,
+    loading: () => <CarouselSkeleton />
+  }
+);
 
 export function DashboardTabs() {
   const [tab, setTab] = useState('recommended');

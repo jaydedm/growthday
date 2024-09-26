@@ -1,24 +1,28 @@
 'use client';
 
-import { ReactElement, Suspense } from 'react';
-import { SkeletonEntityCarousel } from './shadow-entity-carousel';
+import { CarouselSkeleton } from '@/components/carousel/carousel-skeleton';
+import { Stack, Typography } from '@mui/material';
+import { ReactElement, Suspense, ComponentType } from 'react';
 
 interface CarouselShelfProps {
-  component: React.ComponentType<any>;
+  component: ComponentType<any>;
   title: ReactElement;
-  fallbackRows?: number;
   [key: string]: any;
 }
 
 export const SuspenseCarousel = ({
   component: CarouselComponent,
   title,
-  fallbackRows = 1,
   ...props
 }: CarouselShelfProps) => {
   return (
     <Suspense
-      fallback={<SkeletonEntityCarousel title={title} rows={fallbackRows} />}
+      fallback={
+        <Stack position="relative" spacing={2} direction="column">
+          <Typography variant="h5">{title}</Typography>
+          <CarouselSkeleton {...props.carouselProps} />
+        </Stack>
+      }
     >
       <CarouselComponent title={title} {...props} />
     </Suspense>

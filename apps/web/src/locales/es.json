@@ -174,8 +174,8 @@
     "emptyStateTitle": "No se ha encontrado ningún curso"
   },
   "dashboard": {
-    "checklistTitle": "Lista de verificación de hoy",
     "checklistCommentsTitle": "Comentarios de Lista de verificación",
+    "checklistTitle": "Lista de verificación de hoy",
     "continueWatchingTab": "Seguir viendo",
     "dashboard-streak-title": "Tu racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
@@ -643,16 +643,17 @@
     "latestClasses": "Últimas clases",
     "live": "En vivo",
     "play": "Juega",
+    "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",
+    "tabChat": "Charla",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
     "tabOutline": "Esquema",
     "title": "Aprenda",
-    "viewAll": "Ver todos",
     "topPicks": "Las mejores opciones para ti",
     "trending": "Tendencias",
-    "popular": "Popular"
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "aria": {
@@ -1346,4 +1347,3 @@
     "required": "Necesario"
   }
 }
-

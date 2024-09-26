@@ -174,8 +174,8 @@
     "emptyStateTitle": "No courses found"
   },
   "dashboard": {
-    "checklistTitle": "Today's Checklist",
     "checklistCommentsTitle": "Today's Checklist Comments",
+    "checklistTitle": "Today's Checklist",
     "continueWatchingTab": "Continue Watching",
     "dashboard-streak-title": "Your daily growth streak",
     "journalTitle": "Fill out today's mindset prompt",
@@ -643,16 +643,17 @@
     "latestClasses": "Latest Classes",
     "live": "Live",
     "play": "Play",
+    "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completed",
     "resourcesTitle": "Resources",
+    "tabChat": "Chat",
     "tabComments": "Comments",
     "tabNotes": "Notes",
     "tabOutline": "Outline",
     "title": "Learn",
     "topPicks": "Top Picks For You",
-    "viewAll": "View All",
     "trending": "Trending",
-    "popular": "Popular"
+    "viewAll": "View All"
   },
   "left-nav": {
     "aria": {

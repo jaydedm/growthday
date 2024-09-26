@@ -1,5 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import lifescoresImage from '@/assets/images/lifescores.webp';
+import { CarouselSkeleton } from '@/components/carousel/carousel-skeleton';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getI18nServer } from '@/i18n/server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
@@ -7,12 +8,12 @@ import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { Stack, Typography } from '@mui/material';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getRecommendations } from '../learn/api/recommendations/get-recommendations';
 import { RecommendationsEntityCarousel } from '../learn/components/entities/recommendations-entity-carousel';
-import { SkeletonEntityCarousel } from '../learn/components/entities/shadow-entity-carousel';
 import { getLifescoreHistory } from './api/get-lifescore-history';
 import { lifescoreDayRanges } from './assessments/constants/labels';
 import { LifescoreHistorySummary } from './components/lifescore-history-summary';
@@ -109,12 +110,12 @@ export default async function LifescoresPage(
 
         <Suspense
           fallback={
-            <SkeletonEntityCarousel
-              title={
+            <Stack position="relative" spacing={2} direction="column">
+              <Typography variant="h5">
                 <Trans id="lifescore.recommedations">Recommended For You</Trans>
-              }
-              rows={1}
-            />
+              </Typography>
+              <CarouselSkeleton />
+            </Stack>
           }
         >
           <RecommendationsEntityCarousel

@@ -1,11 +1,13 @@
 'use client';
 
 import { Skeleton } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { DashboardCardProps } from './types';
 import {
-  useGetEntity,
-  useGetParentEntity
-} from '@/api/entities/use-get-entity';
+  getEntityQuery,
+  getParentEntityQuery
+} from '@/api/entities/get-entity';
 import { EntityPlayback } from '../../../learn/components/playback/entity-playback';
 import { useGetRecentlyPlayed } from '../../../learn/api/recently-played/get';
 import { useEffect } from 'react';
@@ -15,14 +17,17 @@ import { DashboardEntityWrapper } from './entity-wrapper';
 
 export function EntityCard({ card, onComplete }: DashboardCardProps) {
   const onStableComplete = useStableCallback(onComplete);
-  const { data: entity, isLoading: isEntityLoading } = useGetEntity({
-    slugId: card.entityId ?? ''
-  });
+  const graphqlClient = useGraphqlClient();
+  const { data: entity, isLoading: isEntityLoading } = useQuery(
+    getEntityQuery(graphqlClient, {
+      slugId: card.entityId ?? ''
+    })
+  );
 
-  const { data: parentEntity, isLoading: isParentLoading } = useGetParentEntity(
-    {
+  const { data: parentEntity, isLoading: isParentLoading } = useQuery(
+    getParentEntityQuery(graphqlClient, {
       slugId: entity?.rootSlugId ?? ''
-    }
+    })
   );
 
   const isLoading = isEntityLoading || isParentLoading;
@@ -44,10 +49,14 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
   return (
     <>
       {isLoading ? (
-        <Skeleton sx={{ height: 160 }} animation="wave" variant="rectangular" />
+        <Skeleton
+          sx={{ height: 160, opacity: 0.5 }}
+          animation="wave"
+          variant="rounded"
+        />
       ) : (
         entity && (
-          <DashboardEntityWrapper entity={entity} >
+          <DashboardEntityWrapper entity={entity}>
             <EntityPlayback entity={entity} parentEntity={parentEntity} />
           </DashboardEntityWrapper>
         )

@@ -1,7 +1,8 @@
 'use client';
 
 import { DashboardCardItemType } from '@/__generated__/API';
-import sortBy from 'lodash-es/sortBy';
+import { getDashboardProgressQuery } from '@/api/dashboard/get-dashboard';
+import { DashboardCardItem } from '@/api/dashboard/types';
 import { ComponentType, useCallback, useMemo } from 'react';
 import { DashboardTimelineItem } from './dashboard-timeline-item';
 import Timeline from '@mui/lab/Timeline';
@@ -12,12 +13,10 @@ import { LifescoreCard } from './cards/lifescore-card';
 import { DashboardCardProps } from './cards/types';
 import { useCreateDashboardProgress } from '@/api/dashboard/create-progress';
 import { useUpdateDashboardProgress } from '@/api/dashboard/update-progress';
-import {
-  useGetDashboardCard,
-  useGetDashboardProgress
-} from '@/api/dashboard/get';
 import { authStore } from '@/stores/auth-store';
 import { keyBy } from 'lodash-es';
+import { useQuery } from '@tanstack/react-query';
+import { useGraphqlClient } from '@/libs/amplify/client';
 
 const cardComponentMap: Record<
   DashboardCardItemType,
@@ -31,26 +30,23 @@ const cardComponentMap: Record<
 
 export type DashboardCardsProps = {
   date: string;
+  cards?: DashboardCardItem[];
 };
 
-export function DashboardCards({ date }: DashboardCardsProps) {
-  const { data: dashboardCard } = useGetDashboardCard(date);
+export function DashboardCards({ date, cards }: DashboardCardsProps) {
+  const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId() ?? '';
-
-  const { data: progress } = useGetDashboardProgress(userId, date);
+  const { data: progress } = useQuery(
+    getDashboardProgressQuery(graphqlClient, userId, date)
+  );
 
   const { mutateAsync: createProgress, isPending: createPending } =
-    useCreateDashboardProgress(userId, date);
+    useCreateDashboardProgress(userId, date, cards);
 
   const { mutateAsync: updateProgress, isPending: updatePending } =
     useUpdateDashboardProgress(date);
 
   const isPending = createPending || updatePending;
-
-  const sortedCards = useMemo(
-    () => sortBy(dashboardCard?.children, 'order').filter((card) => card.type),
-    [dashboardCard?.children]
-  );
 
   const progressMap = useMemo(
     () => keyBy(progress?.children, 'parentId'),
@@ -73,7 +69,7 @@ export function DashboardCards({ date }: DashboardCardsProps) {
   return (
     <div>
       <Timeline sx={{ px: 0, mt: 0, ml: { xs: 0, lg: -4 } }}>
-        {sortedCards.map((card) => {
+        {cards?.map((card) => {
           const Component = cardComponentMap[card.type!];
           const isComplete = !!progressMap[card.id]?.completeTime;
           return (

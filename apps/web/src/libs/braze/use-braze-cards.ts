@@ -1,7 +1,7 @@
 'use client';
 
-import { Card } from '@braze/web-sdk';
-import { useCallback, useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useBrazeSdk } from './use-braze-sdk';
 
 /**
@@ -27,7 +27,7 @@ export interface UseBrazeCardsProps {
  * @example
  * ```typescript
  * const MyComponent = () => {
- *   const cards = useBrazeCards({ type: 'promotion' });
+ *   const { data: cards } = useBrazeCards({ type: 'promotion' });
  *
  *   return (
  *     <div>
@@ -40,43 +40,56 @@ export interface UseBrazeCardsProps {
  * ```
  */
 export function useBrazeCards({ type }: UseBrazeCardsProps = {}) {
-  const [cards, setCards] = useState<Card[]>([]);
-  const { data: braze } = useBrazeSdk();
+  const { data: braze, isLoading, isPending } = useBrazeSdk();
+  const queryClient = useQueryClient();
 
-  const filterCards = useCallback(
-    (cards: Card[]) => {
-      if (type) {
-        return cards.filter((card) => card.extras['type'] === type);
-      }
-      return cards;
-    },
+  const queryKey = useMemo(
+    () => ['braze', 'cards', type ? { type } : {}] as const,
     [type]
   );
 
   useEffect(() => {
     if (braze) {
-      const cachedContent = braze.getCachedContentCards();
-      setCards(filterCards(cachedContent.cards));
-
       const subscriberId = braze.subscribeToContentCardsUpdates(
         (updatedContent) => {
-          setCards(filterCards(updatedContent.cards));
+          queryClient.setQueryData(queryKey, updatedContent.cards);
         }
       );
-
       return () => {
         if (subscriberId) {
           braze.removeSubscription(subscriberId);
         }
       };
     }
-  }, [braze, filterCards]);
+  }, [braze, queryClient, queryKey]);
 
-  const refresh = useCallback(() => {
+  const refetch = useCallback(() => {
     if (braze) {
       braze.requestContentCardsRefresh();
     }
   }, [braze]);
 
-  return { cards, refresh };
+  const results = useQuery({
+    queryKey,
+    queryFn: async () => braze?.getCachedContentCards(),
+    enabled: Boolean(braze),
+    staleTime: Infinity,
+    select: (data) => {
+      const cards = data?.cards ?? [];
+      if (type) {
+        return cards.filter((card) => card.extras['type'] === type);
+      }
+      return cards;
+    }
+  });
+
+  return useMemo(
+    () => ({
+      ...results,
+      refetch,
+      isLoading: results.isLoading || isLoading,
+      isPending: results.isPending || isPending
+    }),
+    [refetch, results, isLoading, isPending]
+  );
 }

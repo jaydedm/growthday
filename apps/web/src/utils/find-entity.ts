@@ -20,7 +20,8 @@ export function findEntityImages(
     | EntityItem
     | SearchEntityItem
     | RecommendedItem
-    | undefined,
+    | undefined
+    | null,
   ...imageTypes: EntityImageType[]
 ) {
   if (entity?.images && Array.isArray(entity.images)) {
@@ -35,7 +36,7 @@ export function findEntityImages(
 }
 
 export function findEntityAssets(
-  entity: EntityItem | undefined,
+  entity: EntityItem | undefined | null,
   ...assetTypes: AssetType[]
 ) {
   return findAssetTypes(entity?.assets as unknown as Asset[], ...assetTypes);

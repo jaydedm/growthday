@@ -1,11 +1,17 @@
 'use client';
 
+import { useOnUpdateDashboardStreak } from '@/api/dashboard/use-on-update-dashboard-streak';
+import { CurrentStreakCount } from './current-streak-count';
+import { authStore } from '@/stores/auth-store';
+import Skeleton from '@mui/material/Skeleton';
+import { usePopupState, bindDialog } from 'material-ui-popup-state/hooks';
+import { Suspense } from 'react';
 import {
   DashboardStreakDates,
   DashboardStreakDatesProps
 } from './dashboard-streak-dates';
 import { FireIcon } from '@/assets/icons/dashboard/fire-icon';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
+import Dialog from '@mui/material/Dialog';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
@@ -15,25 +21,26 @@ import { CloseButton } from '@/components/close-button';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import ChevronRightOutlined from '@mui/icons-material/ChevronRightOutlined';
-import { MouseEvent } from 'react';
-
-export type DashboardStreakModalProps = DialogProps & DashboardStreakDatesProps;
 
 export function DashboardStreakModal({
   date,
-  currentStreakCount,
-  weekDates,
-  streakDates,
-  ...dialogProps
-}: DashboardStreakModalProps) {
-  const handleClose = (event: MouseEvent<HTMLButtonElement>) =>
-    dialogProps.onClose?.(event, 'backdropClick');
+  weekDates
+}: DashboardStreakDatesProps) {
+  const dialogState = usePopupState({ variant: 'dialog' });
+  const userId = authStore.useTracked.userId() ?? '';
+  const startOfWeek = weekDates[0];
+
+  useOnUpdateDashboardStreak(userId, startOfWeek, (streak) => {
+    if (streak.lastActiveDate === date) {
+      dialogState.open();
+    }
+  });
 
   return (
-    <Dialog maxWidth="sm" fullWidth {...dialogProps}>
+    <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>
       <DialogContent>
         <CloseButton
-          onClick={handleClose}
+          onClick={dialogState.close}
           sx={{ position: 'absolute', top: 8, right: 8 }}
         />
         <Stack
@@ -53,18 +60,17 @@ export function DashboardStreakModal({
           </Box>
           <Stack direction="column">
             <Divider />
-            <DashboardStreakDates
-              date={date}
-              currentStreakCount={currentStreakCount}
-              weekDates={weekDates}
-              streakDates={streakDates}
-            />
+            <DashboardStreakDates date={date} weekDates={weekDates} />
             <Divider />
           </Stack>
           <Stack textAlign="center" direction="column">
             <Typography variant="h6" fontWeight={600}>
               <Trans id="dashboard.streak-celebration-title">
-                You hit a {currentStreakCount} Day Streak!
+                You hit a{' '}
+                <Suspense fallback={<Skeleton width={20} />}>
+                  <CurrentStreakCount date={date} weekDates={weekDates} />
+                </Suspense>{' '}
+                Day Streak!
               </Trans>
             </Typography>
             <Typography>
@@ -74,7 +80,7 @@ export function DashboardStreakModal({
             </Typography>
           </Stack>
           <Button
-            onClick={handleClose}
+            onClick={dialogState.close}
             size="large"
             fullWidth
             sx={{ maxWidth: 320 }}

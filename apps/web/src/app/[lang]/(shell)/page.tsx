@@ -1,50 +1,70 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { getDashboardCard } from '@/api/dashboard/get-server';
-import { DashboardStreakCard } from '@/app/[lang]/(shell)/components/dashboard/streak/dashboard-streak-card';
-import { DashboardCards } from './components/dashboard/dashboard-cards';
-import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
-import { DashboardTabs } from './components/dashboard/dashboard-tabs';
+import {
+  getDashboardCardQuery,
+  getDashboardProgressQuery
+} from '@/api/dashboard/get-dashboard';
+import { getDashboardStreakQuery } from '@/api/dashboard/get-streak';
+import { getEntityQuery } from '@/api/entities/get-entity';
 import { PageLayout } from '@/components/layouts/page-layout';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import compact from 'lodash-es/compact';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-
-import '@/libs/dayjs';
+import sortBy from 'lodash-es/sortBy';
+import { DashboardCards } from './components/dashboard/dashboard-cards';
+import { DashboardTabs } from './components/dashboard/dashboard-tabs';
+import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
+import { DashboardStreakCard } from './components/dashboard/streak/dashboard-streak-card';
+import { createWeekDates } from './components/dashboard/utils/week-dates';
 import dayjs from 'dayjs';
-import { getEntity } from '@/api/entities/get-server';
+import timezone from 'dayjs/plugin/timezone';
+
+dayjs.extend(timezone);
 
 // TODO: Metadata for shared urls for social sharing
 
 export default async function Dashboard() {
   const user = await getCurrentUserServer();
-  const timezone = user?.zoneinfo ?? 'UTC';
-  // const date = dayjs().tz(timezone).format('YYYY-MM-DD');
-  // const month = dayjs().tz(timezone).format('YYYY-MM');
+  const timezone = user?.zoneinfo || 'UTC';
+  const date = dayjs().tz(timezone).format('YYYY-MM-DD');
+  const month = dayjs(date).tz(timezone).format('YYYY-MM');
+  const weekDates = createWeekDates(date);
+  const startOfWeek = weekDates[0];
 
-  const date = '2024-09-02';
-  const month = '2024-09';
+  const graphqlClient = await getServerGraphqlClient();
+  const queryClient = getServerQueryClient();
 
-  try {
-    const dashboardCard = await getDashboardCard(date);
-
-    const entityIds = compact(
-      dashboardCard?.children?.map((child) => child.entityId)
+  if (user) {
+    queryClient.prefetchQuery(
+      getDashboardProgressQuery(graphqlClient, user.id, date)
     );
-
-    if (entityIds.length) {
-      await Promise.allSettled(
-        entityIds.map((slugId) => getEntity({ slugId }))
-      );
-    }
-  } catch (e) {
-    // silent failure, client side hydration would work on error
+    queryClient.prefetchQuery(
+      getDashboardStreakQuery(graphqlClient, user.id, startOfWeek)
+    );
   }
 
+  const dashboardCard = await queryClient.fetchQuery(
+    getDashboardCardQuery(graphqlClient, date)
+  );
+
+  if (dashboardCard) {
+    dashboardCard?.children?.forEach((card) => {
+      if (card.entityId) {
+        queryClient.prefetchQuery(
+          getEntityQuery(graphqlClient, { slugId: card.entityId })
+        );
+      }
+    });
+  }
+
+  const cards = sortBy(dashboardCard?.children, 'order').filter(
+    (card) => card.type
+  );
+
   return (
-    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+    <HydrationBoundary state={dehydrate(queryClient)}>
       <PageLayout>
         <DashboardTabs />
         <Stack direction="column" spacing={0.5}>
@@ -64,9 +84,9 @@ export default async function Dashboard() {
                 Your daily growth streak
               </Trans>
             </Typography>
-            <DashboardStreak date={date} />
+            <DashboardStreak weekDates={weekDates} date={date} />
           </Stack>
-          <DashboardCards date={date} />
+          <DashboardCards cards={cards} date={date} />
         </Stack>
         <DashboardStreakCard month={month} />
       </PageLayout>

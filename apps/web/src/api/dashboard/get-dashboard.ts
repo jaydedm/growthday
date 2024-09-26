@@ -1,10 +1,12 @@
-'use client';
-
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useQuery } from '@tanstack/react-query';
+import { GraphqlClient } from '@/libs/amplify/types';
+import type { DefaultError } from '@tanstack/query-core';
+import { useQuery, UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
   getDashboardProgressQueryKey,
-  getDashboardCardQueryKey
+  getDashboardCardQueryKey,
+  GetDashboardCardQueryKey,
+  GetDashboardProgressQueryKey
 } from './query-options';
 import {
   DashboardProgress,
@@ -12,11 +14,17 @@ import {
   dashboardCardSelectionSet
 } from './types';
 
-export function useGetDashboardCard(date: string) {
+export function getDashboardCardQuery(
+  graphqlClient: GraphqlClient,
+  date: string
+): UseSuspenseQueryOptions<
+  DashboardCard | null,
+  DefaultError,
+  DashboardCard | null,
+  GetDashboardCardQueryKey
+> {
   const queryKey = getDashboardCardQueryKey(date);
-  const graphqlClient = useGraphqlClient();
-
-  return useQuery({
+  return {
     queryKey,
     queryFn: async () => {
       const { data, errors } = await graphqlClient.models.DashboardCard.get(
@@ -28,16 +36,26 @@ export function useGetDashboardCard(date: string) {
       }
       return data as DashboardCard;
     }
-  });
+  };
 }
 
-export function useGetDashboardProgress(owner: string, date: string) {
+export function getDashboardProgressQuery(
+  graphqlClient: GraphqlClient,
+  owner: string,
+  date: string
+): UseSuspenseQueryOptions<
+  DashboardProgress | null,
+  DefaultError,
+  DashboardProgress | null,
+  GetDashboardProgressQueryKey
+> {
   const queryKey = getDashboardProgressQueryKey(date);
-  const graphqlClient = useGraphqlClient();
-
-  return useQuery({
+  return {
     queryKey,
     queryFn: async () => {
+      if (!owner) {
+        return null;
+      }
       const { data, errors } = await graphqlClient.models.DashboardProgress.get(
         { date, owner }
       );
@@ -45,7 +63,6 @@ export function useGetDashboardProgress(owner: string, date: string) {
         throw errors;
       }
       return data as DashboardProgress;
-    },
-    enabled: !!owner
-  });
+    }
+  };
 }

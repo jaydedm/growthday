@@ -9,7 +9,7 @@ import range from 'lodash-es/range';
  */
 export function createWeekDates(date: dayjs.ConfigType) {
   // Start date is the beginning of the week for the provided date
-  const startDate = dayjs(date).locale('en').startOf('week');
+  const startDate = dayjs.tz(date).locale('en').startOf('week');
 
   // Generate an array of 7 dates starting from `startDate`
   return range(7).map((index) =>

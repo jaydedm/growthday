@@ -174,8 +174,8 @@
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
   "dashboard": {
-    "checklistTitle": "Liste de contrôle du jour",
     "checklistCommentsTitle": "Commentaires sur la liste de contrôle",
+    "checklistTitle": "Liste de contrôle du jour",
     "continueWatchingTab": "Continuer à regarder",
     "dashboard-streak-title": "Votre cycle de croissance quotidien",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
@@ -643,16 +643,17 @@
     "latestClasses": "Les derniers cours",
     "live": "En direct",
     "play": "Jouez",
+    "popular": "Populaire",
     "recentlyPlayedProgress": "{playbackPercentage}% terminé",
     "resourcesTitle": "Ressources",
+    "tabChat": "Discuter",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
     "tabOutline": "Schéma",
     "title": "Apprenez",
-    "viewAll": "Afficher tout",
     "topPicks": "Les meilleurs choix pour vous",
     "trending": "Tendance",
-    "popular": "Populaire"
+    "viewAll": "Afficher tout"
   },
   "left-nav": {
     "aria": {
@@ -1346,4 +1347,3 @@
     "required": "Nécessaire"
   }
 }
-

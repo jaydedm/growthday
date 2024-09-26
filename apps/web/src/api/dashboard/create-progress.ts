@@ -1,14 +1,20 @@
 import type { Schema } from '@/schema';
-import { useGetDashboardCard } from './get';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { DashboardProgress, DashboardProgressItem } from './types';
+import {
+  DashboardCardItem,
+  DashboardProgress,
+  DashboardProgressItem
+} from './types';
 import { produce } from 'immer';
 import { getDashboardProgressQueryKey } from './query-options';
 import { markAsCompleted } from './utils';
 
-export function useCreateDashboardProgress(owner: string, date: string) {
-  const { data: dashboardCard } = useGetDashboardCard(date);
+export function useCreateDashboardProgress(
+  owner: string,
+  date: string,
+  cards?: DashboardCardItem[]
+) {
   const queryKey = getDashboardProgressQueryKey(date);
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
@@ -16,7 +22,7 @@ export function useCreateDashboardProgress(owner: string, date: string) {
   return useMutation({
     mutationFn: async (itemId: string) => {
       const children: DashboardProgressItem[] =
-        dashboardCard?.children.map((item) => ({
+        cards?.map((item) => ({
           completeTime: null,
           parentId: item.id
         })) ?? [];
