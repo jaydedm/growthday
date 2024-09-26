@@ -61,8 +61,13 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
         ) {
             if (currentMediaItem?.mediaId != null) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
+                    val id = if (meta.entityType== EntityType.CHALLENGE_TASK_ITEM) {
+                        meta.parentId
+                    } else {
+                        currentMediaItem!!.mediaId
+                    }
                     CommentListView(
-                        parentId = currentMediaItem!!.mediaId,
+                        parentId = id.orEmpty(),
                         navigateToPublicProfile = navigateToPublicProfile
                     )
                 }
@@ -82,8 +87,13 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
         ) {
             if (currentMediaItem?.mediaId != null) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
+                    val id = if (meta.entityType== EntityType.CHALLENGE_TASK_ITEM) {
+                        meta.parentId
+                    } else {
+                        currentMediaItem!!.mediaId
+                    }
                     MediaNote(
-                        entityId = currentMediaItem!!.mediaId,
+                        entityId = id.orEmpty(),
                         entityType = meta.entityType
                     )
                 }

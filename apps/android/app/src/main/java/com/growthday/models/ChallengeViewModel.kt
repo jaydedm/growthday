@@ -172,11 +172,11 @@ class ChallengeViewModel : ViewModel() {
                 }
 
             val isDayEnabled = when {
-                index == lastCompletedDayIndex + 1 || index <= lastCompletedDayIndex -> {
+                index == lastCompletedDayIndex + 1 && (remainingHours <= 0L && remainingMinutes <= 0L) -> {
                     true
                 }
 
-                remainingHours <= 0L && remainingMinutes <= 0L -> {
+                index <= lastCompletedDayIndex -> {
                     true
                 }
 
