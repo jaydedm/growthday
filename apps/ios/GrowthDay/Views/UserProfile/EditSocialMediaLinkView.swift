@@ -22,11 +22,18 @@ struct EditSocialMediaLinkView: View {
             }
             .padding()
             .toolbar {
-                Toolbars.editProfileToolbar(type.title, onSave: onSave, isDisabled: !isValid, dismiss: dismiss)
+                Toolbars.editProfileToolbar(type.title, onSave: onSaveAction, isDisabled: !isValid, dismiss: dismiss)
             }
         }
         .presentationDetents([.fraction(0.5)])
         .presentationDragIndicator(.visible)
+    }
+
+    private func onSaveAction() {
+        if type == .website {
+            socialMediaLink = ensureURLHasScheme(socialMediaLink) 
+        }
+        onSave()
     }
 
     private func validateInput(_ input: String) {
@@ -44,7 +51,7 @@ struct EditSocialMediaLinkView: View {
         if urlString.lowercased().hasPrefix("http://") || urlString.lowercased().hasPrefix("https://") {
             return urlString
         }
-        return "https://\(urlString)" // Default to https:// if no scheme is provided
+        return "https://\(urlString)"
     }
 
     private func isValidURL(_ urlString: String) -> Bool {
