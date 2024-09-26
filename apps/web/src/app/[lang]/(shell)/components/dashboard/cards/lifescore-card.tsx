@@ -24,8 +24,8 @@ import { useLifescoreState } from '@/app/[lang]/(shell)/life-scores/assessments/
 import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-scores/assessments/components/daily-assessment-top-section-container';
 import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
 import { DashboardCardWrapper } from './card-wrapper';
-import classes from './lifescore-card.module.scss';
 import { DashboardCardProps } from './types';
+import './lifescore-card.scss';
 
 type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
@@ -103,8 +103,7 @@ function LifescoreCreateCard({
       swiperRef={swiperRef}
       onSlideChange={onSlideChange}
       slidesPerViewPerBreakpoint={1}
-      pagination
-      className={classes.carousel}
+      pagination={{ el: `.swiper-pagination-${card.id}`, type: 'bullets' }}
       ButtonContainerProps={{
         justifyContent: 'space-between',
         sx: {
@@ -170,29 +169,28 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
     parentId
   );
 
+  const title = (
+    <Typography variant="h6" fontWeight={600}>
+      <Trans id="dashboard.lifescoreTitle">Evening Reflection</Trans>
+    </Typography>
+  );
+
   return (
     <DashboardCardWrapper
       parentId={parentId}
       parentType={CommentParentType.ENTITY}
-      commentsTitle={
-        <CardHeader
-          title={
-            <Typography variant="h6" fontWeight={600}>
-              <Trans id="dashboard.lifescoreTitle">
-                Score your day & capture gratitude
-              </Trans>
-            </Typography>
-          }
-        />
-      }
+      commentsTitle={<CardHeader title={title} />}
     >
       <CardHeader
-        title={
-          <Typography variant="h6" fontWeight={600}>
-            <Trans id="dashboard.lifescoreTitle">
-              Score your day & capture gratitude
-            </Trans>
-          </Typography>
+        className="lifescore-card-header"
+        title={title}
+        subheader={
+          <Trans id="dashboard.lifescoreSubheader">
+            Score your day & capture gratitude
+          </Trans>
+        }
+        action={
+          <div className={`swiper-pagination swiper-pagination-${card.id}`} />
         }
         sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
       />

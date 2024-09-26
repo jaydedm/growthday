@@ -21,7 +21,7 @@ import { createWeekDates } from './components/dashboard/utils/week-dates';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import { PageProps } from '@/types';
-import { canEditContent } from '@/utils/acl';
+import { isUserDev } from '@/utils/acl';
 import dynamic from 'next/dynamic';
 
 const DashboardDatepicker = dynamic(
@@ -42,10 +42,10 @@ export default async function Dashboard({
   const user = await getCurrentUserServer();
   const timezone = user?.zoneinfo || 'UTC';
 
-  const canEdit = canEditContent(user);
+  const isDevToolsEnabled = isUserDev(user);
 
   const date =
-    canEdit && searchParams?.date
+    isDevToolsEnabled && searchParams?.date
       ? dayjs(searchParams.date).tz(timezone).format('YYYY-MM-DD')
       : dayjs().tz(timezone).format('YYYY-MM-DD');
 
@@ -104,7 +104,7 @@ export default async function Dashboard({
                 Your daily growth streak
               </Trans>
             </Typography>
-            {canEdit && <DashboardDatepicker date={date} />}
+            {isDevToolsEnabled && <DashboardDatepicker date={date} />}
             <DashboardStreak weekDates={weekDates} date={date} />
           </Stack>
           <DashboardCards cards={cards} date={date} />

@@ -4,6 +4,7 @@ import { CardHeader, Stack, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { DashboardCardProps } from './types';
 import { useListJournalsByParentId } from '../../../journal/api/list';
+import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
 import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
 import { JournalEntry } from '@/app/[lang]/(shell)/journal/components/journal-entry';
 import { CommentParentType } from '@/__generated__/API';
@@ -39,31 +40,20 @@ export function ListJournalTaskEntries({
 
 export function JournalCard({ card, onComplete }: DashboardCardProps) {
   const parentId = `dashboard#${card.date}#${card.id}`;
+  const title = (
+    <Typography variant="h6" fontWeight={600}>
+      <Trans id="dashboard.journalTitle">
+        Fill out today&apos;s mindset prompt
+      </Trans>
+    </Typography>
+  );
   return (
     <DashboardCardWrapper
       parentId={parentId}
       parentType={CommentParentType.JOURNAL}
-      commentsTitle={
-        <CardHeader
-          title={
-            <Typography variant="h6" fontWeight={600}>
-              <Trans id="dashboard.journalTitle">
-                Fill out today&apos;s mindset prompt
-              </Trans>
-            </Typography>
-          }
-        />
-      }
+      commentsTitle={<CardHeader title={title} />}
     >
-      <CardHeader
-        title={
-          <Typography variant="h6" fontWeight={600}>
-            <Trans id="dashboard.journalTitle">
-              Fill out today&apos;s mindset prompt
-            </Trans>
-          </Typography>
-        }
-      />
+      <CardHeader title={title} action={<JournalPrivacy />} />
       <CreateJournal
         customPrompt={card.customPrompt}
         customPromptImage={card.image}
@@ -72,7 +62,8 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
         paperContainerStyles={{
           boxShadow: 'none',
           p: 2,
-          pt: 0
+          pt: 0,
+          pb: 1
         }}
         disableAutofocus
         hideJournalPrompts

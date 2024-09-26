@@ -1,0 +1,26 @@
+.lifescore-card-header {
+  --swiper-theme-color: var(--mui-palette-secondary-main);
+  --swiper-pagination-bullet-inactive-color: var(--mui-palette-action-active);
+
+  .MuiCardHeader-action {
+    align-self: center;
+    margin: 0;
+  }
+
+  .swiper-pagination {
+    position: static;
+
+    .swiper-pagination-bullet:has(
+        ~ .swiper-pagination-bullet.swiper-pagination-bullet-active
+      ) {
+      background: var(--swiper-theme-color);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .MuiCardHeader-action {
+      display: none;
+    }
+  }
+}

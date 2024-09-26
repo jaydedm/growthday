@@ -1,6 +1,10 @@
 'use client';
 
-import { Skeleton } from '@mui/material';
+import { EntityType } from '@/__generated__/API';
+import { ReadMore } from '@/components/read-more';
+import { RenderHTML } from '@/libs/editor/html';
+import { CardHeader, Skeleton } from '@mui/material';
+import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { DashboardCardProps } from './types';
@@ -58,6 +62,20 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
         entity && (
           <DashboardEntityWrapper entity={entity}>
             <EntityPlayback entity={entity} parentEntity={parentEntity} />
+            {entity.entityType !== EntityType.DAILYFIRE && (
+              <CardHeader
+                title={
+                  <Typography variant="h6" fontWeight={600}>
+                    {entity.title}
+                  </Typography>
+                }
+                subheader={
+                  <ReadMore>
+                    <RenderHTML>{entity.description}</RenderHTML>
+                  </ReadMore>
+                }
+              />
+            )}
           </DashboardEntityWrapper>
         )
       )}

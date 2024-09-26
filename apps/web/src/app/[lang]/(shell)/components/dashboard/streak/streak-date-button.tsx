@@ -23,7 +23,17 @@ export function StreakDateButton({
         height: 32,
         minWidth: 0,
         fontWeight: 'medium',
-        fontSize: 'medium'
+        fontSize: 'medium',
+        borderColor: isCurrentDate
+          ? isCompleted
+            ? 'secondary.dark'
+            : 'secondary.main'
+          : 'transparent',
+        borderStyle: 'solid',
+        borderWidth: 2,
+        '&:hover': {
+          borderWidth: 2
+        }
       }}
       size="small"
       variant={isCurrentDate && !isCompleted ? 'outlined' : 'contained'}

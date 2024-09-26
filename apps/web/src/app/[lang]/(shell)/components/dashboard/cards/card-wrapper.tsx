@@ -1,9 +1,8 @@
 'use client';
 
-import Stack from '@mui/material/Stack';
 import { ReactNode, useState } from 'react';
 import dynamic from 'next/dynamic';
-import CardToModalWrapper from './card-to-modal-wrapper';
+import { CardToModal } from './card-to-modal-wrapper';
 import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 
 const EntityComments = dynamic(
@@ -18,17 +17,16 @@ export type DashboardCardWrapperProps = {
   parentId: string;
   children?: ReactNode;
   commentsTitle?: ReactNode;
-  disableShowMore?: boolean
+  disableShowMore?: boolean;
   parentType: CommentSelectionSetResponse['parentType'];
 };
-
 
 export function DashboardCardWrapper({
   parentId,
   children,
   commentsTitle,
   disableShowMore = true,
-  parentType,
+  parentType
 }: DashboardCardWrapperProps) {
   const [showMoreComments, setShowMoreComments] = useState<boolean>(false);
 
@@ -36,20 +34,18 @@ export function DashboardCardWrapper({
   const closeBackDrop = () => setShowMoreComments(false);
 
   return (
-    <CardToModalWrapper isExpanded={showMoreComments} onClose={closeBackDrop} >
-      <Stack borderRadius="inherit" direction="column" px={0.5}>
-        {(showMoreComments) ? (commentsTitle) : (children)}
-        {!disableShowMore && (
-          <EntityComments
-            parentType={parentType}
-            parentId={parentId}
-            openBackDrop={openBackDrop}
-            showMoreComments={showMoreComments}
-            displayFirstComment
-            hideEditor
-          />
-        )}
-      </Stack>
-    </CardToModalWrapper>
+    <CardToModal isExpanded={showMoreComments} onClose={closeBackDrop}>
+      {showMoreComments ? commentsTitle : children}
+      {!disableShowMore && (
+        <EntityComments
+          parentType={parentType}
+          parentId={parentId}
+          openBackDrop={openBackDrop}
+          showMoreComments={showMoreComments}
+          displayFirstComment
+          hideEditor
+        />
+      )}
+    </CardToModal>
   );
 }

@@ -68,7 +68,7 @@ export function DashboardTimelineItem({
         </StyledTimelineDot>
         <StyledTimelineConnector />
       </TimelineSeparator>
-      <TimelineContent sx={{ maxWidth: 'calc(100% - 20px)', pr: 0 }}>
+      <TimelineContent sx={{ maxWidth: 'calc(100% - 20px)', pr: 0, py: 1 }}>
         {children}
       </TimelineContent>
     </StyledTimelineItem>

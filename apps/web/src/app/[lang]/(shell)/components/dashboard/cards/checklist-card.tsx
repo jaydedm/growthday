@@ -12,8 +12,7 @@ import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
-
-  const onCancel = () => { };
+  const onCancel = () => {};
 
   const { mutate: createComment } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -29,25 +28,21 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
       list = `${list}<li>${taskTitle}</li>`;
     });
     return (list = `${list}</ul>`);
-  }
+  };
 
-  const onShareClicked = useCallback(
-    () => {
-      const taskTitles = calendarStore.get.taskTitles();
-      const commentContent = createChecklistComment(taskTitles);
+  const onShareClicked = useCallback(() => {
+    const taskTitles = calendarStore.get.taskTitles();
+    const commentContent = createChecklistComment(taskTitles);
 
-      createComment({
-        content: commentContent,
-        parentId: parentId,
-        type: CommentType.COMMENT,
-        parentType: CommentParentType.CHECKLIST
-      });
-    },
-    [createComment, parentId],
-  )
+    createComment({
+      content: commentContent,
+      parentId: parentId,
+      type: CommentType.COMMENT,
+      parentType: CommentParentType.CHECKLIST
+    });
+  }, [createComment, parentId]);
 
   return (
-
     <>
       <DashboardCardWrapper
         parentId={parentId}
@@ -75,7 +70,14 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
             </Typography>
           }
         />
-        <Box sx={{ width: '100%', px: '1rem', display: 'flex', flexDirection: 'column' }}>
+        <Box
+          sx={{
+            width: '100%',
+            px: '1rem',
+            display: 'flex',
+            flexDirection: 'column'
+          }}
+        >
           <ChecklistList
             onComplete={onComplete}
             onShare={onShareClicked}
@@ -83,7 +85,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
             showShareButton
           />
         </Box>
-      </DashboardCardWrapper >
+      </DashboardCardWrapper>
     </>
   );
 }
