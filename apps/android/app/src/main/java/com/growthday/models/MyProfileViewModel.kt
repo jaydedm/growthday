@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-const val INSTAGRAM_BASE_URL = "instagram.com/"
-const val LINKEDIN_BASE_URL = "linkedin.com/in/"
+const val INSTAGRAM_BASE_URL = "http://instagram.com/"
+const val LINKEDIN_BASE_URL = "http://linkedin.com/in/"
 
 @HiltViewModel
 class MyProfileViewModel @Inject constructor(
@@ -162,11 +162,11 @@ class MyProfileViewModel @Inject constructor(
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
                     SocialMediaLinks.builder()
-                        .website(getValidSocialUrlString(value))
+                        .website(getValidSocialUrlString(value, true))
                         .build()
                 } else {
                     it.copyOfBuilder()
-                        .website(getValidSocialUrlString(value))
+                        .website(getValidSocialUrlString(value, true))
                         .build()
                 }
 
@@ -189,11 +189,11 @@ class MyProfileViewModel @Inject constructor(
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
                     SocialMediaLinks.builder()
-                        .linkedin(getValidSocialUrlString(value, LINKEDIN_BASE_URL))
+                        .linkedin(getValidSocialUrlString(value, false))
                         .build()
                 } else {
                     it.copyOfBuilder()
-                        .linkedin(getValidSocialUrlString(value, LINKEDIN_BASE_URL))
+                        .linkedin(getValidSocialUrlString(value, false))
                         .build()
                 }
 
@@ -217,11 +217,11 @@ class MyProfileViewModel @Inject constructor(
             profile.socialMediaLinks.let {
                 val socialMediaLinks = if (it == null) {
                     SocialMediaLinks.builder()
-                        .instagram(getValidSocialUrlString(valueReplaced, INSTAGRAM_BASE_URL))
+                        .instagram(getValidSocialUrlString(valueReplaced, false))
                         .build()
                 } else {
                     it.copyOfBuilder()
-                        .instagram(getValidSocialUrlString(valueReplaced, INSTAGRAM_BASE_URL))
+                        .instagram(getValidSocialUrlString(valueReplaced, false))
                         .build()
                 }
 
@@ -331,13 +331,9 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    private fun getValidSocialUrlString(input: String, baseUrl: String? = null): String {
-        return if (!input.startsWith("https://")) {
-            baseUrl?.let {
-                "https://$it$input"
-            } ?: run {
-                "https://$input"
-            }
+    private fun getValidSocialUrlString(input: String, isWeb: Boolean): String {
+        return if (isWeb) {
+            "https://$input"
         } else {
             input
         }

@@ -91,7 +91,7 @@ fun ChangePasswordScreen() {
                     SnackbarManager.show("Password changed successfully")
                 }
             } catch (error: AuthException) {
-                errorMessage = "Current password do not match"
+                errorMessage = "Current password does not match"
             } catch (error: Exception) {
                 errorMessage = "Something went wrong. Try again in a few seconds."
             }

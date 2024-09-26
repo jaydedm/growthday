@@ -54,6 +54,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.UserProfileImage
 import com.growthday.R
+import com.growthday.models.INSTAGRAM_BASE_URL
+import com.growthday.models.LINKEDIN_BASE_URL
 import com.growthday.models.MyProfileViewModel
 import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialMediaBottomSheetType
@@ -297,7 +299,8 @@ private fun SocialLinksComponent(
 ) {
     EditImageItem(
         iconRes = R.drawable.ic_instagram,
-        text = instagram?.replace("@", "") ?: stringResource(R.string.profile_screen_instagram_placeholder),
+        text = instagram?.let { "$INSTAGRAM_BASE_URL$it" }?.replace("@", "")
+            ?: stringResource(R.string.profile_screen_linkedin_placeholder),
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.INSTAGRAM)
         }
@@ -311,7 +314,8 @@ private fun SocialLinksComponent(
 
     EditImageItem(
         iconRes = R.drawable.ic_linkedin,
-        text = linkedin ?: stringResource(R.string.profile_screen_linkedin_placeholder),
+        text = linkedin?.let { "$LINKEDIN_BASE_URL$it" }
+            ?: stringResource(R.string.profile_screen_linkedin_placeholder),
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.LINKEDIN)
         }

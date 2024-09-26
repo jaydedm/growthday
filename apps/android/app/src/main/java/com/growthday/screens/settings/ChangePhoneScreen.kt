@@ -101,7 +101,7 @@ fun ChangePhoneScreen() {
             OutlinedTextField(
                 value = phoneNumber,
                 onValueChange = {
-                    phoneNumber = it.filter { char -> char.isDigit() }
+                    phoneNumber = it.filter { char -> char.isDigit() }.take(15)
                 },
                 label = {
                     Row(
