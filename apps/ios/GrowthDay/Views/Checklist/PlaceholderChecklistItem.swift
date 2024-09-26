@@ -8,7 +8,8 @@ struct PlaceholderCheckListItem: View {
     @Environment(ChecklistViewModel.self) var checklistModel
     var removeFocus: () -> Void
     var setFocus: () -> Void
-
+    @FocusState private var isfieldFocused: Bool
+    
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
             Checkbox
@@ -22,7 +23,7 @@ struct PlaceholderCheckListItem: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private var Checkbox: some View {
         RoundedRectangle(cornerRadius: 6)
@@ -30,16 +31,29 @@ struct PlaceholderCheckListItem: View {
             .fill(.neutral200)
             .frame(width: 24, height: 24)
     }
-
+    
     private var PlacholderTitle: some View {
         TextField("New Task", text: $title, axis: .vertical)
             .foregroundColor(.primary)
             .onChange(of: title) {
                 title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))
             }
-        .onTapGesture(perform: { setFocus() })
+            .focused($isfieldFocused)
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    if $isfieldFocused.wrappedValue {
+                        Spacer()
+                        Button {
+                            $isfieldFocused.wrappedValue = false
+                        } label: {
+                            Text("Done")
+                        }
+                    }
+                }
+            }
+            .onTapGesture(perform: { setFocus() })
     }
-
+    
     private func saveTask() {
         var checklistItem = placeholderItem
         checklistItem.title = title

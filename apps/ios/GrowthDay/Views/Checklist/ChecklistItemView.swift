@@ -12,7 +12,8 @@ struct ChecklistItemView: View {
     @State var isPresentingEditDialog = false
     @Environment(ChecklistViewModel.self) private var checklistModel
     @Environment(ChecklistSnackbarModel.self) private var snackbarModel
-    
+    @FocusState private var isfieldFocused: Bool
+
     var body: some View {
         HStack {
             HStack(alignment: .top, spacing: 16) {
@@ -152,6 +153,19 @@ struct ChecklistItemView: View {
         .foregroundColor(.textPrimary)
         .onChange(of: title) {
             title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))
+        }
+        .focused($isfieldFocused)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                if $isfieldFocused.wrappedValue {
+                    Spacer()
+                    Button {
+                        $isfieldFocused.wrappedValue = false
+                    } label: {
+                        Text("Done")
+                    }
+                }
+            }
         }
     }
     
