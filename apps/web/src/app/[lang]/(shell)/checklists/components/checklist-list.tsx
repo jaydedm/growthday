@@ -118,6 +118,7 @@ export function ChecklistList({
   const handleAddNew = () => {
     analytics.track('Click', {
       element_id: 'checklist-add-new-button',
+      parent_id: 'Checklists',
       type: 'BUTTON'
     });
     setNewChecklistItemCount((prev) => prev + 1);

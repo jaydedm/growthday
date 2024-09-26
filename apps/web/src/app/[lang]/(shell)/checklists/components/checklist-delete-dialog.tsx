@@ -25,19 +25,36 @@ export function ChecklistDeleteDialog({ isOpen, onSave, onClose }: ChecklistDele
   const { i18n } = useLingui();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    analytics.track('Click', {
+      element_id: event.target.value === ChecklistDialogOption.SINGLE_INSTANCE 
+        ? 'checklist-delete-dialog-option-single' : 'checklist-delete-dialog-option-future',
+      parent_id: 'Checklists',
+      type: 'RADIO'
+    });
     setOption(event.target.value as ChecklistDialogOption);
   };
 
   const handleClose = () => {
+    analytics.track('Click', {
+      element_id: 'checklist-delete-dialog-cancel-button',
+      parent_id: 'Checklists',
+      type: 'BUTTON'
+    });
     onClose();
-  }
+  };
 
   const handleSave = async () => {
+    analytics.track('Click', {
+      element_id: 'checklist-delete-dialog-save-button',
+      parent_id: 'Checklists',
+      type: 'BUTTON'
+    });
     await onSave(option);
   }
 
   return (
     <Dialog
+      id="checklist-delete-dialog"
       open={isOpen}
       onClose={handleClose}
       fullWidth
@@ -64,6 +81,7 @@ export function ChecklistDeleteDialog({ isOpen, onSave, onClose }: ChecklistDele
             onChange={handleChange}
           >
             <FormControlLabel
+              id="checklist-delete-dialog-option-single"
               value={ChecklistDialogOption.SINGLE_INSTANCE}
               control={<Radio />}
               label={
@@ -74,6 +92,7 @@ export function ChecklistDeleteDialog({ isOpen, onSave, onClose }: ChecklistDele
               }
             />
             <FormControlLabel
+              id="checklist-delete-dialog-option-future"
               value={ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES}
               control={<Radio />}
               label={

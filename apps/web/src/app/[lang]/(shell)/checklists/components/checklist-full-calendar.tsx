@@ -91,6 +91,7 @@ export function ChecklistFullCalendar(): JSX.Element {
           onClick={() => {
             analytics.track('Click', {
               element_id: 'checklist-full-calendar-menu-button',
+              parent_id: 'Checklists',
               type: 'BUTTON'
             });
             handleOpen();

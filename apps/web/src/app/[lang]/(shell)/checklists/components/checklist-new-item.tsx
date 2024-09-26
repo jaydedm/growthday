@@ -69,7 +69,14 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
       if (title.length > 0) {
         analytics.track('Click', {
           element_id: 'checklist-new-item-save-button',
-          type: 'BUTTON'
+          parent_id: 'Checklists',
+          type: 'BUTTON',
+          context: {
+            title,
+            selectedYear: selectedDate.format('YYYY'),
+            selectedMonth: selectedDate.format('MM'),
+            selectedDate: selectedDate.format('DD')
+          }
         });
         setTitle('');
         setChecked(false);
@@ -177,9 +184,16 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
           checked={checked}
           onChange={(event: ChangeEvent<HTMLInputElement>) => {
             analytics.track('Click', {
-              element_id: 'checklist-new-item-completed-checkbox',
+              element_id: 'checklist-item-completed-checkbox',
+              parent_id: 'Checklists',
               type: 'CHECKBOX',
-              checked: event.target.checked
+              context: {
+                checked: event.target.checked,
+                title,
+                selectedYear: selectedDate.format('YYYY'),
+                selectedMonth: selectedDate.format('MM'),
+                selectedDate: selectedDate.format('DD')
+              }
             });
             setChecked(event.target.checked);
           }}

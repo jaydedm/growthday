@@ -68,7 +68,13 @@ export function ChecklistCalendarDate({
 
     analytics.track('Click', {
       element_id: 'checklist-calendar-date',
-      type: 'BUTTON'
+      parent_id: 'Checklists',
+      type: 'BUTTON',
+      context: {
+        selectedYear: selectedDate.format('YYYY'),
+        selectedMonth: selectedDate.format('MM'),
+        selectedDate: selectedDate.format('DD')
+      }
     });
     calendarStore.set.selectedDate(date);
   };
@@ -82,9 +88,7 @@ export function ChecklistCalendarDate({
         spacing={0.5}
         tabIndex={isDisabled ? undefined : 0}
         role="button"
-        onKeyDown={(event) =>
-          handleKeyDown(event, () => calendarStore.set.selectedDate(date))
-        }
+        onKeyDown={(event) => handleKeyDown(event, handleClick)}
         onClick={handleClick}
         sx={{
           p: {

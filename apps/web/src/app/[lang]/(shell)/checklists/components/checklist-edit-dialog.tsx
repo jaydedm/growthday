@@ -25,12 +25,23 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
   const { i18n } = useLingui();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    analytics.track('Click', {
+      element_id: event.target.value === ChecklistDialogOption.SINGLE_INSTANCE 
+        ? 'checklist-edit-dialog-option-single' : 'checklist-edit-dialog-option-future',
+      parent_id: 'Checklists',
+      type: 'RADIO'
+    });
     setOption(event.target.value as ChecklistDialogOption);
   };
 
   const handleClose = () => {
+    analytics.track('Click', {
+      element_id: 'checklist-edit-dialog-cancel-button',
+      parent_id: 'Checklists',
+      type: 'BUTTON'
+    });
     onClose();
-  }
+  };
 
   const handleSave = async () => {
     await onSave(option);
@@ -38,6 +49,7 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
 
   return (
     <Dialog
+      id="checklist-edit-dialog"
       open={isOpen}
       onClose={handleClose}
       fullWidth
@@ -64,6 +76,7 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
             onChange={handleChange}
           >
             <FormControlLabel
+              id="checklist-edit-dialog-option-single"
               value={ChecklistDialogOption.SINGLE_INSTANCE}
               control={<Radio />}
               label={
@@ -74,6 +87,7 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
               }
             />
             <FormControlLabel
+              id="checklist-edit-dialog-option-future"
               value={ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES}
               control={<Radio />}
               label={
@@ -90,6 +104,7 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
 
       <DialogActions>
         <Button
+          id="checklist-edit-dialog-cancel-button"
           variant="text"
           sx={{
             color: 'text.secondary'
@@ -99,6 +114,7 @@ export function ChecklistEditDialog({ isOpen, onSave, onClose }: ChecklistEditDi
           <Trans id="common.cancel">Cancel</Trans>
         </Button>
         <Button
+          id="checklist-edit-dialog-save-button"
           variant="text"
           onClick={handleSave}
         >

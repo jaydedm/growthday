@@ -94,7 +94,18 @@ export function ChecklistRecurringItem({
     const userId = authStore.get.userId();
     const selectedDate = calendarStore.get.selectedDate();
     if (userId) {
-
+      analytics.track('Click', {
+        element_id: 'checklist-item-completed-checkbox',
+        parent_id: 'Checklists',
+        type: 'CHECKBOX',
+        context: {
+          checked: event.target.checked,
+          title,
+          selectedYear: selectedDate.format('YYYY'),
+          selectedMonth: selectedDate.format('MM'),
+          selectedDate: selectedDate.format('DD')
+        }
+      });
       if (!checklist) {
         // create checklist with reference to origin checklist item
         await createChecklist({
@@ -160,6 +171,11 @@ export function ChecklistRecurringItem({
           ) {
             updatedChecklist.completed = true;
             checklistCelebrationDialogStore.set.isOpen(true);
+            analytics.track('Element Visible', {
+              element_id: `checklist-celebration-dialog`,
+              parent_id: 'Checklists',
+              type: 'MODAL'
+            });
           } else {
             snackbarStore.set.create(
               'success',
@@ -273,6 +289,11 @@ export function ChecklistRecurringItem({
       if (isCurrentDay) {
         // if on the current day, show save options dialog
         setEditDialogOpen(true);
+        analytics.track('Element Visible', {
+          element_id: `checklist-edit-dialog`,
+          parent_id: 'Checklists',
+          type: 'MODAL'
+        });
       } else {
         // if not on the current day, soft delete and create new instance
         // await handleTitleChange();
@@ -335,12 +356,24 @@ export function ChecklistRecurringItem({
   const handleDelete = async () => {
     analytics.track('Click', {
       element_id: 'checklist-item-delete-button',
-      type: 'BUTTON'
+      parent_id: 'Checklists',
+      type: 'BUTTON',
+      context: {
+        title,
+        selectedYear: selectedDate.format('YYYY'),
+        selectedMonth: selectedDate.format('MM'),
+        selectedDate: selectedDate.format('DD')
+      }
     });
     setMenuAnchorEl(null);
     if (isCurrentDay) {
       // if on the current day, show delete options dialog
       setDeleteDialogOpen(true);
+      analytics.track('Element Visible', {
+        element_id: `checklist-delete-dialog`,
+        parent_id: 'Checklists',
+        type: 'MODAL'
+      });
     } else {
       // if not on the current day, soft delete and create new instance
       await softDeleteRecurrence();
@@ -433,6 +466,7 @@ export function ChecklistRecurringItem({
               onClick={(event: MouseEvent<HTMLElement>) => {
                 analytics.track('Click', {
                   element_id: 'checklist-item-menu-button',
+                  parent_id: 'Checklists',
                   type: 'BUTTON'
                 });
                 setMenuAnchorEl(event.currentTarget);

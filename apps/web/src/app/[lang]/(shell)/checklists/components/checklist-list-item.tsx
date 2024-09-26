@@ -82,6 +82,19 @@ export function ChecklistListItem({
    */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     if (checklist && checklistChildItem) {
+      analytics.track('Click', {
+        element_id: 'checklist-item-completed-checkbox',
+        parent_id: 'Checklists',
+        type: 'CHECKBOX',
+        context: {
+          checked: event.target.checked,
+          title,
+          selectedYear: selectedDate.format('YYYY'),
+          selectedMonth: selectedDate.format('MM'),
+          selectedDate: selectedDate.format('DD')
+        }
+      });
+      
       // create an updated checklist items array element
       const updatedListItem: ChecklistChildItem = {
         ...checklistChildItem,
@@ -120,6 +133,11 @@ export function ChecklistListItem({
         ) {
           updatedList.completed = true;
           checklistCelebrationDialogStore.set.isOpen(true);
+          analytics.track('Element Visible', {
+            element_id: `checklist-celebration-dialog`,
+            parent_id: 'Checklists',
+            type: 'MODAL'
+          });
         } else {
           snackbarStore.set.create(
             'success',
@@ -176,13 +194,24 @@ export function ChecklistListItem({
   const handleDelete = async () => {
     analytics.track('Click', {
       element_id: 'checklist-item-delete-button',
-      type: 'BUTTON'
+      parent_id: 'Checklists',
+      type: 'BUTTON',
+      context: {
+        title,
+        selectedYear: selectedDate.format('YYYY'),
+        selectedMonth: selectedDate.format('MM'),
+        selectedDate: selectedDate.format('DD')
+      }
     });
     setMenuAnchorEl(null);
     if (item.frequency === ItemFrequency.DAILY) {
       // open delete modal
-      // checklistDeleteDialogStore.set.isOpen(true);
       setDeleteDialogOpen(true);
+      analytics.track('Element Visible', {
+        element_id: `checklist-delete-dialog`,
+        parent_id: 'Checklists',
+        type: 'MODAL'
+      });
     }
     if (item.frequency === ItemFrequency.NONE) {
       // soft delete checklist item
@@ -244,6 +273,11 @@ export function ChecklistListItem({
       }
       if (item.frequency === ItemFrequency.DAILY) {
         setEditDialogOpen(true);
+        analytics.track('Element Visible', {
+          element_id: `checklist-edit-dialog`,
+          parent_id: 'Checklists',
+          type: 'MODAL'
+        });
       }
     }
   };
@@ -414,6 +448,7 @@ export function ChecklistListItem({
               onClick={(event: MouseEvent<HTMLElement>) => {
                 analytics.track('Click', {
                   element_id: 'checklist-item-menu-button',
+                  parent_id: 'Checklists',
                   type: 'BUTTON'
                 });
                 setMenuAnchorEl(event.currentTarget);
@@ -442,11 +477,19 @@ export function ChecklistListItem({
       >
         {isCurrentDay && (
           <MenuItem
-            id="checklist-item-daily-recurrence-button"
+            id="checklist-item-recurrence-button"
             onClick={async () => {
               analytics.track('Click', {
-                element_id: 'checklist-item-daily-recurrence-button',
-                type: 'BUTTON'
+                element_id: 'checklist-item-recurrence-button',
+                parent_id: 'Checklists',
+                type: 'BUTTON',
+                context: {
+                  frequency: item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY,
+                  title,
+                  selectedYear: selectedDate.format('YYYY'),
+                  selectedMonth: selectedDate.format('MM'),
+                  selectedDate: selectedDate.format('DD')
+                }
               });
               await handleChangeRecurrence(
                 item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY

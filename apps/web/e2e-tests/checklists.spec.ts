@@ -169,7 +169,7 @@ test.describe('Checklists', () => {
 
     await test.step('should change task recurrence from none to daily', async () => {
       await page.locator('#checklist-item-menu-button').click();
-      await page.locator('#checklist-item-daily-recurrence-button').click();
+      await page.locator('#checklist-item-recurrence-button').click();
       await page.waitForEvent('response');
       await expect(page.locator('.daily-recurrence-chip').nth(0)).toBeVisible();
     });

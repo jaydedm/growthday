@@ -44,6 +44,7 @@ export function ChecklistCalendar() {
           onClick={() => {
             analytics.track('Click', {
               element_id: 'checklist-calendar-previous-button',
+              parent_id: 'Checklists',
               type: 'BUTTON'
             });
             calendarStore.set.previousPage();
@@ -54,6 +55,7 @@ export function ChecklistCalendar() {
       </Tooltip>
       <Box flexGrow={1} sx={{ px: 2 }}>
         <Box
+          id="checklist-calendar-date-wrapper"
           display="flex"
           flexGrow={1}
           justifyContent="space-between"
@@ -71,6 +73,7 @@ export function ChecklistCalendar() {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'checklist-calendar-next-button',
+                parent_id: 'Checklists',
                 type: 'BUTTON'
               });
               calendarStore.set.nextPage();

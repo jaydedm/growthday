@@ -17,6 +17,7 @@ export function ChecklistCelebrationDialog() {
 
   return (
     <Dialog
+      id="checklist-celebration-dialog"
       open={open}
       onClose={() => checklistCelebrationDialogStore.set.isOpen(false)}
       aria-labelledby="checklist-celebration-dialog-title"
@@ -61,9 +62,17 @@ export function ChecklistCelebrationDialog() {
         }}
       >
         <Button
+          id="checklist-celebration-dialog-continue-button"
           variant="contained"
           color="primary"
-          onClick={() => checklistCelebrationDialogStore.set.isOpen(false)}
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'checklist-celebration-dialog-continue-button',
+              parent_id: 'Checklists',
+              type: 'BUTTON'
+            });
+            checklistCelebrationDialogStore.set.isOpen(false)
+          }}
           sx={{ width: '326px' }}
         >
           <Trans id="common.continue">Continue</Trans>
