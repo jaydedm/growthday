@@ -68,11 +68,12 @@ struct MediaPlayerView: View {
                                 get: { player.currentItem?.description ?? "" },
                                 set: { _ in }
                             ), foregroundColor: .white)
+                            .background(.black)
                             .padding(.horizontal, 4)
                             .truncationMode(.tail)
                             .typography(.caption)
                         }
-                        .zIndex(2)
+                        .zIndex(3)
                     }
 
                     MiniplayerControls()
