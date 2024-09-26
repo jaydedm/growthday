@@ -138,12 +138,7 @@ export function ImageUploadItem({ imageFile, ...rest }: ImageUploadItemProps) {
   return (
     <ImageUpload imageFile={imageFile} {...rest}>
       {({ uploadTask, remove, retry, progress }) => (
-        <ImageItem
-          onRemove={remove}
-          height={imageFile.height}
-          width={imageFile.width}
-          src={imageFile.url}
-        >
+        <ImageItem onRemove={remove} src={imageFile.url}>
           <Backdrop
             open
             sx={{

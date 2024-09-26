@@ -116,12 +116,7 @@ export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
               })
             }
           >
-            <Box
-              sx={{
-                height: 100,
-                width: { xs: '100%', md: 280 }
-              }}
-            >
+            <Box>
               <Button
                 {...buttonProps}
                 color={isDragActive ? 'primary' : 'inherit'}
@@ -130,25 +125,16 @@ export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
                 sx={{
                   color: isDragActive ? 'primary.main' : 'text.secondary',
                   borderRadius: 1,
-                  borderWidth: 1,
-                  borderColor: isDragActive ? 'primary.main' : 'divider',
-                  borderStyle: isDragActive ? 'dashed' : 'solid',
-                  height: '100%'
+                  height: '100%',
+                  px: 2,
+                  py: 1.5
                 }}
                 startIcon={
                   <AddPhotoAlternateOutlined sx={{ color: 'inherit' }} />
                 }
               >
                 <Trans id="image-upload.placeholder">
-                  Drag and drop, or&nbsp;
-                  <Typography
-                    component="span"
-                    variant="inherit"
-                    color="inherit"
-                    sx={{ textDecoration: 'underline' }}
-                  >
-                    browse
-                  </Typography>
+                  Drop your image here, or Browse
                 </Trans>
               </Button>
             </Box>

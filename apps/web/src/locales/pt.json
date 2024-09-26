@@ -236,9 +236,6 @@
     "menuButtonOrderedList": {
       "tooltipLabel": "Lista ordenada"
     },
-    "menuButtonRemoveFormatting": {
-      "tooltipLabel": "Remover a formatação"
-    },
     "menuButtonUnderline": {
       "tooltipLabel": "Sublinhar"
     },
@@ -251,8 +248,7 @@
       "heading4": "Título 4",
       "heading5": "Título 5",
       "heading6": "Título 6",
-      "paragraph": "Parágrafo",
-      "tooltipTitle": "Estilos"
+      "paragraph": "Parágrafo"
     }
   },
   "entity-comment": {
@@ -394,7 +390,7 @@
   },
   "image-upload": {
     "max-limit": "Você só pode fazer upload de um total de {maxFiles} imagens",
-    "placeholder": "Arraste e solte ou <0>navegue</0>"
+    "placeholder": "Coloque sua imagem aqui ou navegue"
   },
   "imageUpload": {
     "error": "Falha ao carregar",
@@ -553,7 +549,6 @@
     "privacyDescription": "Levamos a sua privacidade a sério. É por isso que construímos o GrowthDay com uma segurança sólida para garantir que as suas informações pessoais são apenas suas.",
     "privacyLink": "Como protegemos as suas informações",
     "privacyTitle": "100% privado",
-    "reset": "Redefinir",
     "searchPlaceholder": "Pesquisa",
     "share": {
       "description": "Deixe-nos guiá-lo para o sucesso com mais de 100 dicas de diário apoiadas por pesquisas para maior autoconsciência, positividade e crescimento!",

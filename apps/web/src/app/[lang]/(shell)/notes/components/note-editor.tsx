@@ -43,11 +43,11 @@ export function NoteEditor({
         sx={
           fill
             ? {
-                backgroundColor: 'transparent'
+                backgroundColor: 'background.paper'
               }
             : {}
         }
-        RichTextFieldProps={{ variant: 'standard' }}
+        noBorder
         ref={editorRef}
         autofocus={autoFocus}
         editable={!readOnly}

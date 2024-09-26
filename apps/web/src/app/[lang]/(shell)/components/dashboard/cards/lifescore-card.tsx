@@ -27,7 +27,6 @@ import { DashboardCardWrapper } from './card-wrapper';
 import classes from './lifescore-card.module.scss';
 import { DashboardCardProps } from './types';
 
-
 type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
   parentId: string;
@@ -175,15 +174,18 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
     <DashboardCardWrapper
       parentId={parentId}
       parentType={CommentParentType.ENTITY}
-      commentsTitle={<CardHeader
-        title={
-          <Typography variant="h6" fontWeight={600}>
-            <Trans id="dashboard.lifescoreTitle">
-              Score your day & capture gratitude
-            </Trans>
-          </Typography>
-        } />
-      }>
+      commentsTitle={
+        <CardHeader
+          title={
+            <Typography variant="h6" fontWeight={600}>
+              <Trans id="dashboard.lifescoreTitle">
+                Score your day & capture gratitude
+              </Trans>
+            </Typography>
+          }
+        />
+      }
+    >
       <CardHeader
         title={
           <Typography variant="h6" fontWeight={600}>
@@ -194,7 +196,7 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
         }
         sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
       />
-      <CardContent >
+      <CardContent>
         {isLoading ? (
           <Box py={8} position="relative">
             <Loading />

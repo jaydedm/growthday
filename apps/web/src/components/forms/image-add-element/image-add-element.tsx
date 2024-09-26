@@ -1,12 +1,5 @@
 import { Controller } from 'react-hook-form-mui';
-import {
-  Box,
-  Button,
-  FormControl,
-  FormHelperText,
-  InputLabel,
-  Typography
-} from '@mui/material';
+import { Button, FormControl, FormHelperText, InputLabel } from '@mui/material';
 import {
   UploadResizeImage,
   UploadResizeImageProps
@@ -79,8 +72,7 @@ export function ImageAddElement({
                   index={0}
                 />
                 <ImageItem
-                  height={image.height}
-                  width={image.width}
+                  ratio={[16, 9]}
                   src={image.url}
                   onRemove={() => field.onChange(null)}
                   onClick={openLightbox}
@@ -99,28 +91,20 @@ export function ImageAddElement({
                       {...buttonProps}
                       color={isDragActive ? 'primary' : 'inherit'}
                       variant="text"
+                      fullWidth
                       sx={{
                         color: isDragActive ? 'primary.main' : 'text.secondary',
                         borderRadius: 1,
-                        borderWidth: 1,
-                        borderColor: isDragActive ? 'primary.main' : 'divider',
-                        borderStyle: isDragActive ? 'dashed' : 'solid',
-                        height: 100
+                        height: '100%',
+                        px: 2,
+                        py: 1.5
                       }}
                       startIcon={
                         <AddPhotoAlternateOutlined sx={{ color: 'inherit' }} />
                       }
                     >
                       <Trans id="image-upload.placeholder">
-                        Drag and drop, or&nbsp;
-                        <Typography
-                          component="span"
-                          variant="inherit"
-                          color="inherit"
-                          sx={{ textDecoration: 'underline' }}
-                        >
-                          browse
-                        </Typography>
+                        Drop your image here, or Browse
                       </Trans>
                     </Button>
                   );

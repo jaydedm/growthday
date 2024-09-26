@@ -16,7 +16,6 @@ import {
   MenuButtonHorizontalRule,
   MenuButtonItalic,
   MenuButtonOrderedList,
-  MenuButtonRemoveFormatting,
   MenuButtonUnderline,
   MenuControlsContainer,
   MenuSelectHeading
@@ -26,6 +25,7 @@ import { extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
+import { TitleOutlined } from '@mui/icons-material';
 
 export function InitializeEditor({
   editorRef,
@@ -55,12 +55,15 @@ export function InitializeEditor({
             message: 'Text headings'
           })}
           tooltipTitle={i18n.t({
-            id: 'editor.menuSelectHeading.tooltipTitle',
-            message: 'Styles'
+            id: 'editor.menuSelectHeading.ariaLabel',
+            message: 'Text headings'
           })}
           labels={menuSelectHeadingLabels}
           onOpen={() => setIsPopupOpen(true)}
           onClose={() => setIsPopupOpen(false)}
+          renderValue={() => <TitleOutlined />}
+          IconComponent={() => null}
+          className="editor-select-heading"
         />
         <MenuButtonBold
           tooltipLabel={i18n.t({
@@ -102,12 +105,6 @@ export function InitializeEditor({
           tooltipLabel={i18n.t({
             id: 'editor.menuButtonHorizontalRule.tooltipLabel',
             message: 'Horizontal line'
-          })}
-        />
-        <MenuButtonRemoveFormatting
-          tooltipLabel={i18n.t({
-            id: 'editor.menuButtonRemoveFormatting.tooltipLabel',
-            message: 'Remove formatting'
           })}
         />
       </MenuControlsContainer>

@@ -236,9 +236,6 @@
     "menuButtonOrderedList": {
       "tooltipLabel": "Liste ordonnée"
     },
-    "menuButtonRemoveFormatting": {
-      "tooltipLabel": "Supprimer le formatage"
-    },
     "menuButtonUnderline": {
       "tooltipLabel": "Souligner"
     },
@@ -251,8 +248,7 @@
       "heading4": "Rubrique 4",
       "heading5": "Rubrique 5",
       "heading6": "Rubrique 6",
-      "paragraph": "Paragraphe",
-      "tooltipTitle": "Styles"
+      "paragraph": "Paragraphe"
     }
   },
   "entity-comment": {
@@ -394,7 +390,7 @@
   },
   "image-upload": {
     "max-limit": "Vous ne pouvez télécharger qu'un total d'images {maxFiles}",
-    "placeholder": "Faites glisser et déposez ou <0>parcourez</0>"
+    "placeholder": "Déposez votre image ici, ou parcourez"
   },
   "imageUpload": {
     "error": "Échec du chargement",
@@ -553,7 +549,6 @@
     "privacyDescription": "Nous prenons très au sérieux le respect de votre vie privée. C'est pourquoi nous avons conçu GrowthDay avec une sécurité à toute épreuve afin de garantir que vos informations personnelles ne vous appartiennent qu'à vous.",
     "privacyLink": "Comment nous protégeons vos informations",
     "privacyTitle": "100% privé",
-    "reset": "Réinitialiser",
     "searchPlaceholder": "Rechercher",
     "share": {
       "description": "Laissez-nous vous guider vers le succès grâce à plus de 100 conseils de journalisation étayés par la recherche pour une meilleure conscience de soi, une plus grande positivité et une meilleure croissance!",

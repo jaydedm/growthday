@@ -1,9 +1,9 @@
 import { ImageItem } from '@/components/image-upload-list/image-item';
 import { useResponsiveValues } from '@/hooks/use-responsive-values';
 import { ImageFile } from '@/utils/compress-image';
-import { ImageList, ImageListItem, Box } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import dynamic from 'next/dynamic';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { ImageAddItem } from './image-add';
 import { ImageUploadItem, UploadedImage } from './image-upload-item';
@@ -23,6 +23,7 @@ export type ImageUploadListProps = {
   ) => void;
   skipDelete?: boolean;
   maxFiles?: number;
+  children?: ReactNode;
 };
 
 export function ImageUploadList({
@@ -31,7 +32,8 @@ export function ImageUploadList({
   value,
   onChange,
   skipDelete,
-  maxFiles
+  maxFiles,
+  children
 }: ImageUploadListProps) {
   const {
     value: isLightBoxOpen,
@@ -84,62 +86,56 @@ export function ImageUploadList({
   const currentFiles = value.length + imageFiles.length;
 
   return (
-    <Box
-      display="flex"
-      alignItems="flex-start"
-      flexDirection={{ xs: 'column', md: 'row' }}
-      gap={2}
-      width="100%"
-    >
-      {!readOnly && (
-        <ImageAddItem
-          maxFiles={maxFiles}
-          currentFiles={currentFiles}
-          onAdd={handleAddImageFile}
-        />
-      )}
-      <ImageList
-        sx={{ py: 0.5, flex: 1, my: 0, width: '100%' }}
-        variant="masonry"
-        cols={cols}
-        gap={12}
-      >
-        {value.map((image, index) => (
-          <ImageListItem key={image.s3Key}>
-            <ImageItem
-              onClick={() => {
-                setImageIndex(index);
-                openLightbox();
-              }}
-              s3Key={image.s3Key}
-              key={image.s3Key}
-              height={image.height}
-              width={image.width}
-              {...(!readOnly && { onRemove: () => handleRemove(image) })}
+    <>
+      {(value.length > 0 || imageFiles.length > 0) && (
+        <>
+          <Box display="flex" gap={1.5} flexWrap="wrap">
+            {value.map((image, index) => (
+              <ImageItem
+                onClick={() => {
+                  setImageIndex(index);
+                  openLightbox();
+                }}
+                s3Key={image.s3Key}
+                key={image.s3Key}
+                {...(!readOnly && { onRemove: () => handleRemove(image) })}
+              />
+            ))}
+            {imageFiles.map((imageFile) => (
+              <ImageUploadItem
+                feature={feature}
+                access={access}
+                key={imageFile.id}
+                imageFile={imageFile}
+                onUpload={handleUpload}
+                onRemove={() => handleRemoveImageFile(imageFile.id)}
+              />
+            ))}
+          </Box>
+          {value.length > 0 && isLightBoxOpen && (
+            <ImageLightbox
+              images={value}
+              open={isLightBoxOpen}
+              close={closeLightBox}
+              index={imageIndex}
             />
-          </ImageListItem>
-        ))}
-        {imageFiles.map((imageFile) => (
-          <ImageListItem key={imageFile.id}>
-            <ImageUploadItem
-              feature={feature}
-              access={access}
-              key={imageFile.id}
-              imageFile={imageFile}
-              onUpload={handleUpload}
-              onRemove={() => handleRemoveImageFile(imageFile.id)}
-            />
-          </ImageListItem>
-        ))}
-      </ImageList>
-      {value.length > 0 && isLightBoxOpen && (
-        <ImageLightbox
-          images={value}
-          open={isLightBoxOpen}
-          close={closeLightBox}
-          index={imageIndex}
-        />
+          )}
+        </>
       )}
-    </Box>
+      {(!readOnly || children) && (
+        <Stack alignItems="center" justifyContent="space-between">
+          <div>
+            {!readOnly && (
+              <ImageAddItem
+                maxFiles={maxFiles}
+                currentFiles={currentFiles}
+                onAdd={handleAddImageFile}
+              />
+            )}
+          </div>
+          {children}
+        </Stack>
+      )}
+    </>
   );
 }

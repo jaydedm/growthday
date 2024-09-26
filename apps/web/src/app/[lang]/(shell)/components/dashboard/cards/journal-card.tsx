@@ -43,15 +43,18 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
     <DashboardCardWrapper
       parentId={parentId}
       parentType={CommentParentType.JOURNAL}
-      commentsTitle={<CardHeader
-        title={
-          <Typography variant="h6" fontWeight={600}>
-            <Trans id="dashboard.journalTitle">
-              Fill out today&apos;s mindset prompt
-            </Trans>
-          </Typography>
-        } />
-      } >
+      commentsTitle={
+        <CardHeader
+          title={
+            <Typography variant="h6" fontWeight={600}>
+              <Trans id="dashboard.journalTitle">
+                Fill out today&apos;s mindset prompt
+              </Trans>
+            </Typography>
+          }
+        />
+      }
+    >
       <CardHeader
         title={
           <Typography variant="h6" fontWeight={600}>
@@ -66,9 +69,14 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
         customPromptImage={card.image}
         parentId={parentId}
         onCreate={onComplete}
-        paperContainerStyles={{ boxShadow: 'none', p: 2, pt: 0 }}
+        paperContainerStyles={{
+          boxShadow: 'none',
+          p: 2,
+          pt: 0
+        }}
         disableAutofocus
         hideJournalPrompts
+        hideImageUpload
       />
       <ListJournalTaskEntries parentId={parentId} />
     </DashboardCardWrapper>

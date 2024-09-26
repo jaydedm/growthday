@@ -1,7 +1,9 @@
 'use client';
 
-import { Loading } from '@/components/loading';
+import { TOOLBAR_HEIGHT, EXTRA_PADDING, LINE_HEIGHT } from './styled';
+import { absoluteFill } from '@/utils/styles';
 import Box, { BoxProps } from '@mui/material/Box';
+import Skeleton from '@mui/material/Skeleton';
 import dynamic from 'next/dynamic';
 import { forwardRef } from 'react';
 import { EditorProps, EditorRef } from './types';
@@ -10,13 +12,21 @@ const InitializeEditor = dynamic(
   () => import('./editor').then((mod) => mod.InitializeEditor),
   {
     ssr: false,
-    loading: () => <Loading fill />
+    loading: () => (
+      <Skeleton
+        variant="rounded"
+        animation="wave"
+        sx={[absoluteFill, { opacity: 0.5 }]}
+      />
+    )
   }
 );
 
-const LINE_HEIGHT = 24;
-const TOOLBAR_HEIGHT = 46;
-const EXTRA_PADDING = 12 * 2;
+function calculateHeight(rows?: number, expand?: boolean) {
+  return rows
+    ? (expand ? 0 : TOOLBAR_HEIGHT) + EXTRA_PADDING * 2 + rows * LINE_HEIGHT
+    : undefined;
+}
 
 export const Editor = forwardRef<
   EditorRef,
@@ -29,8 +39,13 @@ export const Editor = forwardRef<
   <Box
     component="div"
     position="relative"
-    minHeight={minRows ? TOOLBAR_HEIGHT + EXTRA_PADDING + minRows * LINE_HEIGHT : undefined }
-    maxHeight={maxRows ? TOOLBAR_HEIGHT + EXTRA_PADDING + maxRows * LINE_HEIGHT : undefined}
+    sx={(theme) => ({
+      transition: theme.transitions.create(['min-height', 'max-height'], {
+        duration: theme.transitions.duration.shortest
+      })
+    })}
+    minHeight={calculateHeight(minRows, props.autoExpandToolbar)}
+    maxHeight={calculateHeight(maxRows)}
     {...ContainerProps}
   >
     <InitializeEditor editorRef={ref} {...props} />

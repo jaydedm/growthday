@@ -1,6 +1,8 @@
 'use client';
 
 import { Journal, JournalType } from '@/__generated__/API';
+import { Theme } from '@mui/material/styles';
+import { SxProps } from '@mui/system';
 import { JournalEditor } from './journal-editor';
 import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
 import { EditorRef } from '@/libs/editor/types';
@@ -31,8 +33,11 @@ import { absoluteFill } from '@/utils/styles';
 type CreateJournalProps = {
   isLoading?: boolean;
   hideJournalPrompts?: boolean;
-  paperContainerStyles?: Record<string, string | number>;
+  hideImageUpload?: boolean;
+  paperContainerStyles?: SxProps<Theme>;
+  editorContainerStyles?: SxProps<Theme>;
   disableAutofocus?: boolean;
+  compact?: boolean;
   parentId?: NonNullable<Journal['parentId']>;
   onCreate?(): void;
   onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
@@ -44,8 +49,11 @@ type CreateJournalProps = {
 export function CreateJournal({
   isLoading,
   hideJournalPrompts,
+  hideImageUpload,
   disableAutofocus,
   paperContainerStyles = {},
+  editorContainerStyles = {},
+  compact,
   parentId,
   onCreate,
   // Make editor readonly and disable submit
@@ -197,8 +205,20 @@ export function CreateJournal({
     200
   );
 
+  const submitButton = (
+    <LoadingButton
+      {...((disabledState || !isValid) && {
+        disabled: true
+      })}
+      loading={isPending}
+      onClick={handleSave}
+    >
+      <Trans id="journal.createSubmit">Submit</Trans>
+    </LoadingButton>
+  );
+
   return (
-    <Stack direction="column">
+    <Stack spacing={2} direction="column">
       {!hideJournalPrompts && (
         <StyledTabs
           value={journalType}
@@ -219,17 +239,27 @@ export function CreateJournal({
             ))}
         </StyledTabs>
       )}
-      <Paper sx={{ p: 3, position: 'relative', ...paperContainerStyles }}>
+      <Paper
+        sx={[
+          {
+            p: 1.5,
+            position: 'relative'
+          },
+          ...(Array.isArray(paperContainerStyles)
+            ? paperContainerStyles
+            : [paperContainerStyles])
+        ]}
+      >
         {!hideJournalPrompts && journalType !== JournalType.CUSTOM && (
           <Button
-            sx={{ position: 'absolute', top: 16, right: 16 }}
+            sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}
             variant="text"
             onClick={() => handleTabChange(JournalType.CUSTOM)}
           >
             <Trans id="journal.clearPrompt">Clear Prompt</Trans>
           </Button>
         )}
-        <Stack direction="column" spacing={3}>
+        <Stack direction="column" spacing={2} position="relative">
           {customPrompt && (
             <Box
               sx={{
@@ -264,60 +294,60 @@ export function CreateJournal({
               </Typography>
             </Box>
           )}
-          {questions.map((question, index, array) => {
-            const prompt = i18n.t(question).trim();
-            return (
-              <Stack key={`${journalType}-${index}`} direction="column">
-                {prompt && (
-                  <Typography
-                    sx={index === 0 ? { pr: 12 } : {}}
-                    variant="body2"
-                    fontWeight={600}
-                  >
-                    {prompt}
-                  </Typography>
-                )}
-                <JournalEditor
-                  onValidate={(params) => setIsValid(params.isValid)}
-                  promptCount={array.length}
-                  autofocus={!disableAutofocus && index === 0}
-                  editorRef={(ref) => {
-                    editorRefMap.current[index] = ref;
-                  }}
-                  editable={!isPending && !readOnly}
-                  content={responses?.[index]}
-                  onChange={(response) => handleChange(index, response)}
-                  onSubmit={handleSave}
-                />
-              </Stack>
-            );
-          })}
-
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            sx={{
-              width: '100%',
-              alignItems: 'end',
-              justifyContent: 'space-between'
-            }}
+          <Box
+            sx={[
+              compact ? { mt: '-8px!important', mx: '-8px!important' } : {},
+              ...(Array.isArray(editorContainerStyles)
+                ? editorContainerStyles
+                : [editorContainerStyles])
+            ]}
           >
+            {questions.map((question, index, array) => {
+              const prompt = i18n.t(question).trim();
+              return (
+                <div key={`${journalType}-${index}`}>
+                  {prompt && (
+                    <Typography mt={2} mb={1} variant="body2" fontWeight={600}>
+                      {prompt}
+                    </Typography>
+                  )}
+                  <JournalEditor
+                    onValidate={(params) => setIsValid(params.isValid)}
+                    promptCount={array.length}
+                    autofocus={!disableAutofocus && index === 0}
+                    editorRef={(ref) => {
+                      editorRefMap.current[index] = ref;
+                    }}
+                    editable={!isPending && !readOnly}
+                    content={responses?.[index]}
+                    onChange={(response) => handleChange(index, response)}
+                    onSubmit={handleSave}
+                  />
+                </div>
+              );
+            })}
+          </Box>
+
+          {hideImageUpload ? (
+            <Box
+              sx={
+                questions.length === 1
+                  ? { position: 'absolute', bottom: 8, right: 8 }
+                  : {}
+              }
+            >
+              {submitButton}
+            </Box>
+          ) : (
             <ImageUploadList
               feature="journal"
               value={images}
               onChange={handleImageChange}
               maxFiles={10}
-            />
-            <LoadingButton
-              {...((disabledState || !isValid) && {
-                disabled: true
-              })}
-              loading={isPending}
-              onClick={handleSave}
-              size="large"
             >
-              <Trans id="journal.createSubmit">Submit</Trans>
-            </LoadingButton>
-          </Stack>
+              {submitButton}
+            </ImageUploadList>
+          )}
         </Stack>
       </Paper>
     </Stack>

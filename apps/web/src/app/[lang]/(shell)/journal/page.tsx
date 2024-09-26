@@ -60,7 +60,7 @@ export default async function JournalPage({ params }: PageProps) {
               <JournalPrivacy />
             </Stack>
           </Stack>
-          <CreateJournal />
+          <CreateJournal compact />
           <JournalHistory />
         </Stack>
       </PageLayout>

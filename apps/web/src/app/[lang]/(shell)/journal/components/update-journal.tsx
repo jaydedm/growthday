@@ -4,7 +4,6 @@ import { JournalImageInput } from '@/__generated__/API';
 import { JournalEditor } from './journal-editor';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
-import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
 import { journalStore } from '@/stores/journal-store';
 import { remove } from '@aws-amplify/storage';
 import differenceBy from 'lodash-es/differenceBy';
@@ -127,16 +126,6 @@ export function UpdateJournal({
     200
   );
 
-  // Reset to existing journal responses
-  const handleReset = () => {
-    setUpdateResponses(id, existingResponses);
-    try {
-      existingResponses.forEach((response, index) => {
-        setEditorContent(editorRefMap.current[index]?.editor, response);
-      });
-    } catch {}
-  };
-
   // Clear localstorage if user response haven't changed
   useEffect(
     () => () => {
@@ -180,34 +169,26 @@ export function UpdateJournal({
         value={images}
         onChange={setImages}
         maxFiles={10}
-      />
-      <Stack justifyContent="flex-end">
-        <Button
-          disabled={isPending}
-          variant="outlined"
-          onClick={handleReset}
-          color="inherit"
-          size="small"
-        >
-          <Trans id="journal.reset">Reset</Trans>
-        </Button>
-        <Button
-          disabled={isPending}
-          variant="text"
-          onClick={handleCancel}
-          color="inherit"
-          size="small"
-        >
-          <Trans id="journal.cancel">Cancel</Trans>
-        </Button>
-        <LoadingButton
-          {...((isEmptyResponse || !isValid) && { disabled: true })}
-          loading={isPending}
-          onClick={handleUpdate}
-        >
-          <Trans id="journal.update">Update</Trans>
-        </LoadingButton>
-      </Stack>
+      >
+        <Stack>
+          <Button
+            disabled={isPending}
+            variant="text"
+            onClick={handleCancel}
+            color="inherit"
+            size="small"
+          >
+            <Trans id="journal.cancel">Cancel</Trans>
+          </Button>
+          <LoadingButton
+            {...((isEmptyResponse || !isValid) && { disabled: true })}
+            loading={isPending}
+            onClick={handleUpdate}
+          >
+            <Trans id="journal.update">Update</Trans>
+          </LoadingButton>
+        </Stack>
+      </ImageUploadList>
     </Stack>
   );
 }

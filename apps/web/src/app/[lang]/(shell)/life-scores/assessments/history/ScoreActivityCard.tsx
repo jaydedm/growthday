@@ -198,8 +198,9 @@ export function ScoreActivityCard({
 
           {showJournalEditor && (
             <CreateJournal
-              hideJournalPrompts={true}
-              paperContainerStyles={{ p: 0 }}
+              parentId={lifescore.id}
+              hideJournalPrompts
+              paperContainerStyles={{ p: 0, boxShadow: 'none' }}
             />
           )}
         </AccordionDetails>

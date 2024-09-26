@@ -25,7 +25,10 @@ export type EditorProps = Partial<RichTextEditorProps> &
     }) => void;
     maxLength?: number;
     error?: ReactNode;
-    autohideToolbar?: boolean;
+    autoHideToolbar?: boolean;
+    autoHidePlaceholder?: boolean;
+    autoExpandToolbar?: boolean;
+    noBorder?: boolean;
   };
 
 export type EditorRef = RichTextEditorRef;
