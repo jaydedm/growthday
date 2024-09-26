@@ -16,6 +16,8 @@ export type LeaderboardSelectedSet = SelectionSet<
     'totalStreaksCount',
     'highestStreakCount',
     'totalCoinsCount',
+    'totalReferralsCount',
+    'totalLeadsCount',
     'ranking',
     'userProfileId',
     'dashboardStreaks.dashboardStreak.id',
@@ -30,3 +32,11 @@ export type UserProfileSelectedSet = SelectionSet<
   Schema['UserProfile']['type'],
   ['owner', 'totalCoinsCount']
 >;
+
+export enum FirstPromoterEvent {
+  FULFILMENT_PENDING = 'fulfilment_pending',
+  LEAD_BECOMES_REFERRAL = 'lead_becomes_referral',
+  LEAD_SIGNUP = 'lead_signup',
+  PROMOTER_ACCEPTED = 'promoter_accepted',
+  REWARD_CREATED = 'reward_created'
+}

@@ -8,7 +8,7 @@ import {
   updateLeaderboard,
   getUserProfile,
   updateUserProfile
-} from './graphql';
+} from '../graphql';
 
 import utc from 'dayjs/plugin/utc';
 
@@ -42,7 +42,9 @@ async function updateMonthlyLeaderboardCoins(
         month,
         totalCoinsCount:
           (currentMonthLeaderboard.totalCoinsCount ?? 0) + coinsAdded,
-        highestStreakCount: currentMonthLeaderboard.highestStreakCount
+        highestStreakCount: currentMonthLeaderboard.highestStreakCount,
+        totalReferralsCount: currentMonthLeaderboard.totalReferralsCount,
+        totalLeadsCount: currentMonthLeaderboard.totalLeadsCount
       },
       logger
     );
@@ -59,6 +61,8 @@ async function updateMonthlyLeaderboardCoins(
         userProfileId: owner,
         totalStreaksCount: 0,
         highestStreakCount: 0,
+        totalReferralsCount: 0,
+        totalLeadsCount: 0,
         totalCoinsCount: coinsAdded
       },
       logger

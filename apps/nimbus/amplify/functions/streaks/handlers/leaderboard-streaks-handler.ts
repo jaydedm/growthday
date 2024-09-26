@@ -7,10 +7,10 @@ import {
   createLeaderboardDashboardStreak,
   getCurrentMonthLeaderboard,
   updateLeaderboard
-} from './graphql';
+} from '../graphql';
 
 import utc from 'dayjs/plugin/utc';
-import { LeaderboardSelectedSet } from './types';
+import { LeaderboardSelectedSet } from '../types';
 
 dayjs.extend(utc);
 
@@ -172,7 +172,9 @@ export const handler: DynamoDBStreamHandler = async (event) => {
             month,
             totalStreaksCount,
             highestStreakCount,
-            totalCoinsCount: currentMonthLeaderboard.totalCoinsCount
+            totalCoinsCount: currentMonthLeaderboard.totalCoinsCount,
+            totalReferralsCount: currentMonthLeaderboard.totalReferralsCount,
+            totalLeadsCount: currentMonthLeaderboard.totalLeadsCount
           },
           logger
         );
@@ -190,7 +192,9 @@ export const handler: DynamoDBStreamHandler = async (event) => {
               userProfileId: owner,
               totalStreaksCount: count,
               highestStreakCount: count,
-              totalCoinsCount: 0
+              totalCoinsCount: 0,
+              totalReferralsCount: 0,
+              totalLeadsCount: 0
             },
             logger
           ),

@@ -6,7 +6,7 @@ import {
   createDashboardStreak,
   getActiveDashboardStreak,
   updateDashboardStreak
-} from './graphql';
+} from '../graphql';
 
 import utc from 'dayjs/plugin/utc';
 

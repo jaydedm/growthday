@@ -70,6 +70,8 @@ export const getLeaderboardQuery = /* GraphQL */ `
       totalStreaksCount
       highestStreakCount
       totalCoinsCount
+      totalReferralsCount
+      totalLeadsCount
       ranking
       userProfileId
       dashboardStreaks {
@@ -97,6 +99,8 @@ export const createLeaderboardMutation = /* GraphQL */ `
       totalStreaksCount
       highestStreakCount
       totalCoinsCount
+      totalReferralsCount
+      totalLeadsCount
       ranking
       userProfileId
     }
@@ -124,6 +128,8 @@ export const updateLeaderboardMutation = /* GraphQL */ `
       totalStreaksCount
       highestStreakCount
       totalCoinsCount
+      totalReferralsCount
+      totalLeadsCount
       ranking
       userProfileId
     }

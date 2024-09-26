@@ -6,6 +6,8 @@ export const leaderboardSchema = {
       totalStreaksCount: a.integer().required(),
       highestStreakCount: a.integer().required(),
       totalCoinsCount: a.integer().required(),
+      totalReferralsCount: a.integer().required(),
+      totalLeadsCount: a.integer().default(0),
       month: a.string().required(),
       ranking: a.integer(),
       owner: a.string().required(),
@@ -19,7 +21,8 @@ export const leaderboardSchema = {
     .identifier(['owner', 'month'])
     .secondaryIndexes((index) => [
       index('month').sortKeys(['highestStreakCount', 'totalCoinsCount']),
-      index('month').sortKeys(['totalCoinsCount'])
+      index('month').sortKeys(['totalCoinsCount']),
+      index('month').sortKeys(['totalReferralsCount'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
