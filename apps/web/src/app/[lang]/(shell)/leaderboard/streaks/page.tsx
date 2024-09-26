@@ -1,6 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { getLeaderboardQuery } from '@/api/dashboard/get-leaderboard';
-import { listLeaderboardStreaksQuery } from '@/api/dashboard/list-leaderboard';
+import { getLeaderboardQuery } from '@/api/leaderboard/get-leaderboard';
+import { listLeaderboardStreaksQuery } from '@/api/leaderboard/list-leaderboard';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { LeaderboardStreakSummary } from './components/leaderboard-streak-summary';

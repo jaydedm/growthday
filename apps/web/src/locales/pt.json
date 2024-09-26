@@ -184,7 +184,12 @@
     "streak-celebration-continue": "Continuar",
     "streak-celebration-subtitle": "Continue criando o ímpeto",
     "streak-celebration-title": "Você atingiu uma sequência de dias de {currentStreakCount}!",
-    "streak-celebration-visit-leaderboard": "Exibir tabela de classificação"
+    "streak-celebration-visit-leaderboard": "Exibir tabela de classificação",
+    "streakCard": {
+      "completeTasks": "Complete sua próxima sequência diária de crescimento!",
+      "highestStreak": "Maior sequência deste mês",
+      "title": "Sequências e tabela de classificação"
+    }
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",
@@ -578,6 +583,26 @@
     }
   },
   "leaderboard": {
+    "ambassador": {
+      "ambassadorLinkLabel": "Link do embaixador",
+      "copyLink": "Copiar link",
+      "guidelineDescription": "Ganhe 40% de comissão por indicar alguém para o GrowthDay por meio do seu link! <0/>Você precisará de uma conta Paypal para receber comissões. Digite-o abaixo.",
+      "guidelineLink": "Diretrizes e estatísticas",
+      "leads": "Conduz",
+      "link-copied": "Link copiado para sua prancheta!",
+      "nextPayout": "Próximo pagamento",
+      "paidSubscribers": "Assinantes pagos",
+      "payoutDate": "Data de pagamento",
+      "paypalEmailLabel": "E-mail do Paypal",
+      "paypalEmailPlaceholder": "Digite o endereço de e-mail do PayPal",
+      "save": "Salvar",
+      "table": {
+        "emptyStateSubtitleCurrent": "Levante-se e brilhe! É o primeiro dia do mês — hora de compartilhar o GrowthDay e abrir seu caminho para o sucesso! Mês fresco, novo impulso! Lidere com o GrowthDay, inspire outras pessoas e veja seu impacto (e ganhos) crescerem!",
+        "name": "Nome"
+      },
+      "thisMonth": "Este mês",
+      "update": "Atualizar"
+    },
     "coins": {
       "message": "<0>Para receber moedas no GrowthDay, basta preencher entradas de diário, desafios e cursos. Você também recebe uma moeda por participar de nossos workshops oficiais.</0> Essas moedas são importantes porque podem desempatar recompensas e presentes do Streak.",
       "since": "Desde <0/>",
@@ -779,7 +804,6 @@
     "page-description": "Acompanhe e avalie sua mentalidade, hábitos e humor. As pontuações de vida diárias e semanais oferecem recomendações que mudam sua vida!",
     "page-title": "Ferramentas poderosas para medir seus hábitos, humor e produtividade",
     "progress-bar": "Barra de progresso para Lifescore",
-    "recommendations": "Recomendado para você",
     "score-button": "Botão de pontuação",
     "scores-button-group": "Grupo de botões de pontuações",
     "title": "Pontuações de vida",
@@ -1322,3 +1346,4 @@
     "required": "Obrigatório"
   }
 }
+

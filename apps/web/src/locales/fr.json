@@ -184,7 +184,12 @@
     "streak-celebration-continue": "Continuer",
     "streak-celebration-subtitle": "Continuez sur cette lancée",
     "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
-    "streak-celebration-visit-leaderboard": "Afficher le classement"
+    "streak-celebration-visit-leaderboard": "Afficher le classement",
+    "streakCard": {
+      "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
+      "highestStreak": "Série la plus élevée du mois",
+      "title": "Séries et classement"
+    }
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
@@ -578,6 +583,26 @@
     }
   },
   "leaderboard": {
+    "ambassador": {
+      "ambassadorLinkLabel": "Ambassadeur Link",
+      "copyLink": "Copier le lien",
+      "guidelineDescription": "Recevez une commission de 40% en référant quelqu'un à GrowthDay via votre lien ! <0/>Vous aurez besoin d'un compte Paypal pour recevoir des commissions. Entrez-le ci-dessous.",
+      "guidelineLink": "Directives et statistiques",
+      "leads": "Profils",
+      "link-copied": "Lien copié dans votre presse-papiers!",
+      "nextPayout": "Prochain versement",
+      "paidSubscribers": "Abonnés payants",
+      "payoutDate": "Date de versement",
+      "paypalEmailLabel": "E-mail Paypal",
+      "paypalEmailPlaceholder": "Entrez votre adresse e-mail PayPal",
+      "save": "Enregistrer",
+      "table": {
+        "emptyStateSubtitleCurrent": "Levez-vous et brillez! C'est le premier jour du mois : c'est le moment de partager GrowthDay et de vous lancer sur la voie du succès ! Un nouveau mois, un nouvel élan ! Dirigez-vous avec GrowthDay, inspirez les autres et regardez votre impact (et vos revenus) augmenter !",
+        "name": "Nom"
+      },
+      "thisMonth": "Ce mois-ci",
+      "update": "Mettre à jour"
+    },
     "coins": {
       "message": "<0>Pour recevoir des pièces dans GrowthDay, il vous suffit de remplir des entrées de journal, de relever des défis et de suivre des cours. Vous recevez également une pièce si vous participez à nos ateliers officiels.</0> Ces pièces sont importantes car elles peuvent vous permettre de remporter des récompenses et des cadeaux Streak.",
       "since": "Depuis <0/>",
@@ -779,7 +804,6 @@
     "page-description": "Suivez et notez votre état d'esprit, vos habitudes et votre humeur. Les scores de vie quotidiens et hebdomadaires vous donnent des recommandations qui changeront votre vie!",
     "page-title": "Des outils puissants pour mesurer vos habitudes, votre humeur et votre productivité",
     "progress-bar": "Barre de progression pour Lifescore",
-    "recommendations": "Recommandé pour vous",
     "score-button": "Bouton Score",
     "scores-button-group": "Groupe de boutons Scores",
     "title": "Scores de vie",
@@ -1322,3 +1346,4 @@
     "required": "Nécessaire"
   }
 }
+

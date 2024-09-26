@@ -1,6 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { getLeaderboardQuery } from '@/api/dashboard/get-leaderboard';
-import { listLeaderboardCoinsQuery } from '@/api/dashboard/list-leaderboard';
+import { getLeaderboardQuery } from '@/api/leaderboard/get-leaderboard';
+import { listLeaderboardCoinsQuery } from '@/api/leaderboard/list-leaderboard';
 import { getUserProfileQuery } from '@/api/user-profile/get';
 import Stack from '@mui/material/Stack';
 import { LeaderboardTotalCoinsCard } from './components/leaderboard-total-coins-card';

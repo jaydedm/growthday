@@ -1,4 +1,4 @@
-import { ListLeaderboard } from '@/api/dashboard/types';
+import { ListLeaderboard } from '@/api/leaderboard/types';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { EmptyState } from '@/components/empty-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
@@ -77,7 +77,12 @@ export function LeaderboardCoinTable({
               <TableCell padding="none" colSpan={3}>
                 <EmptyState
                   elevation={0}
-                  sx={{ py: 8, maxWidth: 'sm', margin: 'auto' }}
+                  sx={{
+                    py: 8,
+                    maxWidth: 'sm',
+                    margin: 'auto',
+                    backgroundColor: 'transparent'
+                  }}
                   icon={<GrowthCoinIcon faded sx={{ fontSize: 56 }} />}
                   subtitle={
                     <Trans id="leaderboard.coins.table.emptyStateSubtitleCurrent">

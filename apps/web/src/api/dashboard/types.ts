@@ -39,24 +39,3 @@ export type DashboardStreak = SelectionSet<
   Schema['DashboardStreak']['type'],
   typeof dashboardStreakSelectionSet
 >;
-
-export const getLeaderboardSelectionSet = [
-  'highestStreakCount',
-  'totalCoinsCount'
-] as const;
-
-export type GetLeaderboard = SelectionSet<
-  Schema['Leaderboard']['type'],
-  typeof getLeaderboardSelectionSet
->;
-
-export const listLeaderboardSelectionSet = [
-  'highestStreakCount',
-  'totalCoinsCount',
-  'profile.displayName'
-] as const;
-
-export type ListLeaderboard = SelectionSet<
-  Schema['Leaderboard']['type'],
-  typeof listLeaderboardSelectionSet
->;

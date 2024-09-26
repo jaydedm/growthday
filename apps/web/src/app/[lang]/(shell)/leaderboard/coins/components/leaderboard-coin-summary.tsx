@@ -1,6 +1,6 @@
 'use client';
 
-import { listLeaderboardCoinsQuery } from '@/api/dashboard/list-leaderboard';
+import { listLeaderboardCoinsQuery } from '@/api/leaderboard/list-leaderboard';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { LeaderboardCoinTable } from './leaderboard-coin-table';

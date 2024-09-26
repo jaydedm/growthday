@@ -1,6 +1,6 @@
 'use client';
 
-import { getLeaderboardQuery } from '@/api/dashboard/get-leaderboard';
+import { getLeaderboardQuery } from '@/api/leaderboard/get-leaderboard';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useSuspenseQuery } from '@tanstack/react-query';

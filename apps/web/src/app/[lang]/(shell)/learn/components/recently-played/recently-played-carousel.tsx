@@ -131,7 +131,7 @@ export function RecentlyPlayedCarousel({
                 <StyledLinearProgress
                   aria-label={i18n.t({
                     id: 'learn.recentlyPlayedProgress',
-                    message: `${playbackPercentage}% completed`,
+                    message: '{playbackPercentage}% completed',
                     values: { playbackPercentage }
                   })}
                   variant="determinate"

@@ -1,4 +1,4 @@
-import { ListLeaderboard } from '@/api/dashboard/types';
+import { ListLeaderboard } from '@/api/leaderboard/types';
 import { FireIcon } from '@/assets/icons/dashboard/fire-icon';
 import { EmptyState } from '@/components/empty-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
@@ -108,7 +108,12 @@ export function LeaderboardStreakTable({
               <TableCell padding="none" colSpan={3}>
                 <EmptyState
                   elevation={0}
-                  sx={{ py: 8, maxWidth: 'sm', margin: 'auto' }}
+                  sx={{
+                    py: 8,
+                    maxWidth: 'sm',
+                    margin: 'auto',
+                    backgroundColor: 'transparent'
+                  }}
                   icon={<FireIcon faded sx={{ fontSize: 56 }} />}
                   subtitle={
                     <Trans id="leaderboard.streaks.table.emptyStateSubtitleCurrent">

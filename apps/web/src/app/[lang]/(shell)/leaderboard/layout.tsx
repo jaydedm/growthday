@@ -6,7 +6,6 @@ import { Trans } from '@lingui/macro';
 import ChevronLeftOutlined from '@mui/icons-material/ChevronLeftOutlined';
 import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
-import { ReactNode } from 'react';
 
 export default async function LeaderboardLayout({
   params,

@@ -184,7 +184,12 @@
     "streak-celebration-continue": "Continue",
     "streak-celebration-subtitle": "Keep building the momentum",
     "streak-celebration-title": "You hit a {currentStreakCount} Day Streak!",
-    "streak-celebration-visit-leaderboard": "View Leaderboard"
+    "streak-celebration-visit-leaderboard": "View Leaderboard",
+    "streakCard": {
+      "completeTasks": "Complete your next daily growth streak!",
+      "highestStreak": "Highest Streak This Month",
+      "title": "Streaks and Leaderboard"
+    }
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
@@ -578,6 +583,26 @@
     }
   },
   "leaderboard": {
+    "ambassador": {
+      "ambassadorLinkLabel": "Ambassador Link",
+      "copyLink": "Copy Link",
+      "guidelineDescription": "Get 40% commission for referring anyone to GrowthDay via your link!<0/>You will need a Paypal account to receive commissions. Enter it below.",
+      "guidelineLink": "Guidelines and Stats",
+      "leads": "Leads",
+      "link-copied": "Link copied to your clipboard!",
+      "nextPayout": "Next Payout",
+      "paidSubscribers": "Paid Subscribers",
+      "payoutDate": "Payout Date",
+      "paypalEmailLabel": "Paypal Email",
+      "paypalEmailPlaceholder": "Enter paypal email address",
+      "save": "Save",
+      "table": {
+        "emptyStateSubtitleCurrent": "Rise and shine! It's the first of the month—time to share GrowthDay and spark your path to success! Fresh month, fresh momentum! Lead with GrowthDay, inspire others, and watch your impact (and earnings) grow!",
+        "name": "Name"
+      },
+      "thisMonth": "This Month",
+      "update": "Update"
+    },
     "coins": {
       "message": "<0>To receive Coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops.</0> These coins are important because they can become tie-breakers for Streak rewards and gifts.",
       "since": "Since <0/>",
@@ -779,7 +804,6 @@
     "page-description": "Track and score your mindset, habits, and mood. Daily and weekly life scores give you recommendations that change your life!",
     "page-title": "Powerful Tools to Measure Your Habits, Mood, and Productivity",
     "progress-bar": "Progress bar for Lifescore",
-    "recommendations": "Recommended For You",
     "score-button": "Score button",
     "scores-button-group": "Scores button group",
     "title": "Life Scores",

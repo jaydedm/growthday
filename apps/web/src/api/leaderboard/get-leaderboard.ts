@@ -29,7 +29,7 @@ export function getLeaderboardQuery(
         { selectionSet: getLeaderboardSelectionSet }
       );
       if (errors?.length) {
-        throw errors;
+        console.error(errors);
       }
       return data as GetLeaderboard;
     }

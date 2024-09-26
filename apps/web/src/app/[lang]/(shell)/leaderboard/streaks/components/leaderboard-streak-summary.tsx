@@ -1,6 +1,6 @@
 'use client';
 
-import { listLeaderboardStreaksQuery } from '@/api/dashboard/list-leaderboard';
+import { listLeaderboardStreaksQuery } from '@/api/leaderboard/list-leaderboard';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { LeaderboardStreakTable } from './leaderboard-streak-table';
