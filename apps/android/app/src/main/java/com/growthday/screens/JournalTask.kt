@@ -152,7 +152,6 @@ fun JournalBottomSheet(
         Box(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
-                .height(300.dp)
                 .verticalScroll(rememberScrollState())
         ) {
             HtmlTextComponent(html = question.orEmpty(), isBold = true)
@@ -167,10 +166,10 @@ fun JournalBottomSheet(
                     .padding(16.dp)
                     .fillMaxWidth(),
             )
-            Spacer(modifier = Modifier.height(300.dp))
+            Spacer(modifier = Modifier.height(200.dp))
         } ?: kotlin.run {
             CreateJournal(
-                modifier = Modifier.fillMaxHeight(0.8f),
+                modifier = Modifier.fillMaxHeight(0.65f),
                 viewModel = viewModel,
                 isPromptSelected = false,
                 onJournalCreated = onJournalCreated

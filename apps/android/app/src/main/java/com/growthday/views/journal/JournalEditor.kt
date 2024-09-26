@@ -50,7 +50,8 @@ fun JournalEditor(
     currentQuestionIndex: Int,
     setCurrentQuestionIndex: (Int) -> Unit,
     maxImageCount: Int,
-    containerModifier: Modifier? = Modifier
+    containerModifier: Modifier? = Modifier,
+    isPromptSelected: Boolean = true
 ) {
     var focusedEditorIndex by remember { mutableIntStateOf(-1) }
     val defaultContainerModifier = Modifier
@@ -81,7 +82,13 @@ fun JournalEditor(
                             Text(
                                 stringResource(R.string.journals_write_placeholder),
                                 style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.padding(vertical = 10.dp)
+                                modifier = Modifier.then(
+                                    if (!isPromptSelected) {
+                                        Modifier
+                                    } else {
+                                        Modifier.padding(vertical = 10.dp)
+                                    }
+                                )
                             )
                         }
                         RichTextEditor(

@@ -43,7 +43,12 @@ fun TaskDailyFirePlayer(
 ) {
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
+    val item by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
+
+    val currentMediaDuration = if (item?.mediaMetadata?.title == task.title) mediaItemDuration else 0
+    val currentMediaPosition = if (item?.mediaMetadata?.title == task.title) currentPosition else 0
+    val isCurrentTaskPlaying = item?.mediaMetadata?.title == task.title && isPlaying
 
     Column {
         Row(
@@ -51,8 +56,8 @@ fun TaskDailyFirePlayer(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
-            PlayPauseButton(isPlaying, task, mediaItemDuration, isEnabled)
-            DurationIndicator(mediaItemDuration, currentPosition)
+            PlayPauseButton(isCurrentTaskPlaying, task, currentMediaDuration, isEnabled)
+            DurationIndicator(currentMediaDuration, currentMediaPosition)
         }
         Spacer(modifier = Modifier.height(8.dp))
         PlaybackProgressIndicator(
@@ -66,10 +71,15 @@ private fun PlayPauseButton(
     isPlaying: Boolean,
     task: ChallengeTaskModel,
     mediaItemDuration: Long,
-    isEnabled: Boolean,
+    isEnabled: Boolean
 ) {
     val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
+
+    fun resetPlayer() {
+        MediaPlayerUIState.isVisible.value = false
+        playerModel.stop()
+    }
 
     fun handlePlayPause() {
         if (isEnabled) {
@@ -78,6 +88,7 @@ private fun PlayPauseButton(
                     playerModel.play()
                 } else {
                     task.apply {
+                        resetPlayer()
                         getMediaItem().let {
                             playerModel.initialize()
                             playerModel.add(listOf(it))

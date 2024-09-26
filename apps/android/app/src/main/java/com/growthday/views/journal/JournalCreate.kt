@@ -64,14 +64,13 @@ fun CreateJournal(
             )
         }
 
-        if (isPromptSelected) {
-            JournalTypeSelector(
-                localSelectedJournalType = localSelectedJournalType,
-                onJournalTypeChange = {
-                    createJournalViewModel.handleJournalTypeChange(context, it)
-                }
-            )
-        }
+        JournalTypeSelector(
+            isPromptSelected = isPromptSelected,
+            localSelectedJournalType = localSelectedJournalType,
+            onJournalTypeChange = {
+                createJournalViewModel.handleJournalTypeChange(context, it)
+            }
+        )
 
         if (localSelectedJournalType != JournalType.CUSTOM) {
             ClearPromptText { createJournalViewModel.handleJournalTypeChange(context, it) }
@@ -84,6 +83,7 @@ fun CreateJournal(
             )
 
             JournalEditor(
+                isPromptSelected = isPromptSelected,
                 questions = questions,
                 responses = responses,
                 onTextChanged = { index, newValue ->
