@@ -15,7 +15,7 @@ struct ChecklistItemView: View {
     
     var body: some View {
         HStack {
-            HStack(spacing: 16) {
+            HStack(alignment: .top, spacing: 16) {
                 Checkbox
                 TaskTitle
             }
@@ -179,7 +179,7 @@ struct ChecklistItemView: View {
             RoundedRectangle(cornerRadius: 6)
                 .fill(complete ? .blue : Color.clear)
                 .stroke(complete ? .clear : .textPrimary, lineWidth: 1)
-                .frame(width: 25, height: 25)
+                .frame(width: 24, height: 24)
                 .foregroundColor(.textPrimary)
 
             if complete {

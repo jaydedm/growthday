@@ -9,21 +9,20 @@ struct WeekView: View {
     var body: some View {
         HStack(spacing: .none) {
             ForEach(calendarModel.selectedWeek?.days ?? [], id: \.self) { date in
-                Spacer()
                 DayView(
                     date: date,
                     selectedDate: calendarModel.selectedDate
                 ) { newDate in
                     calendarModel.selectDate(date: newDate)
                 }
-                Spacer()
             }
         }
         .contentShape(Rectangle())
         .gesture(
             DragGesture()
                 .onChanged { value in
-                    if canViewNextWeek(value) {
+                    if (value.translation.width < 0 && canViewNextWeek) || 
+                        value.translation.width > 0 {
                         isDragging = true
                         offset = value.translation.width
                     }
@@ -47,23 +46,13 @@ struct WeekView: View {
         .background(Color(.systemGray5))
     }
     
-    private func canViewNextWeek(_ value: DragGesture.Value) -> Bool {
-        if value.translation.width > 0 {
-            return true
-        }
-        
-        if DeveloperFeatureFlag.isEnabled(.futureChecklists) {
-            return true
-        }
-        
+    private var canViewNextWeek: Bool {
         guard let currentWeekStart = calendarModel.currentWeek?.weekStart else {
             return false
         }
-        
         guard let selectedWeekStart = calendarModel.selectedWeek?.weekStart else {
             return false
         }
-        
         return !Calendar.current.isDate(currentWeekStart, inSameDayAs: selectedWeekStart)
     }
 }

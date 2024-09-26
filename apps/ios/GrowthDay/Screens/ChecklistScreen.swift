@@ -15,7 +15,7 @@ struct ChecklistScreen: View {
         }
         .padding(.top)
         .toolbar {
-            Toolbars.checklistToolbar("Checklist", dismiss: dismiss)
+            Toolbars.checklistToolbar("Checklist", month: calendarModel.selectedWeek?.weekStart.formattedAsMMMYYYY() ?? "", dismiss: dismiss)
         }
         .frame(
           alignment: .topLeading

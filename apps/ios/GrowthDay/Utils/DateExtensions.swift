@@ -6,6 +6,15 @@ extension Date {
     func startOfDayUTC() -> Date {
         return Calendar.current.startOfDay(for: self)
     }
+    
+    func formattedAsMMMYYYY() -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "MMM, yyyy"
+
+        return dateFormatter.string(from: self)
+    }
+    
+    
 }
 
 extension Temporal.Date {

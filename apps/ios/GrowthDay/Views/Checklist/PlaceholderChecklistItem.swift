@@ -10,7 +10,7 @@ struct PlaceholderCheckListItem: View {
     var setFocus: () -> Void
 
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(alignment: .top, spacing: 16) {
             Checkbox
             PlacholderTitle
         }
@@ -28,7 +28,7 @@ struct PlaceholderCheckListItem: View {
         RoundedRectangle(cornerRadius: 6)
             .stroke(lineWidth: 2)
             .fill(.neutral200)
-            .frame(width: 25, height: 25)
+            .frame(width: 24, height: 24)
     }
 
     private var PlacholderTitle: some View {

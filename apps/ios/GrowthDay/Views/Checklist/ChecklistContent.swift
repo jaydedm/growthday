@@ -31,7 +31,6 @@ struct ChecklistContent: View {
                 AddNewItemButton
             }
         }
-        .padding()
         .onChange(of: calendarModel.selectedDate) {
             checklistModel.onSelectedDateChange(newDate: calendarModel.selectedDate)
         }
@@ -54,6 +53,7 @@ struct ChecklistContent: View {
             )
                 .focused($focusedChecklistItem, equals: item.checklistItem.id)
                 .id(item.checklistItem.id)
+                .listRowSeparator(.hidden)
         }
     }
 
@@ -69,6 +69,8 @@ struct ChecklistContent: View {
                 }
             )
             .focused($focusedChecklistItem, equals: item.id)
+            .listRowSeparator(.hidden)
+
         }
     }
     
