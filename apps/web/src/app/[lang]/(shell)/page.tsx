@@ -20,15 +20,35 @@ import { DashboardStreakCard } from './components/dashboard/streak/dashboard-str
 import { createWeekDates } from './components/dashboard/utils/week-dates';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
+import { PageProps } from '@/types';
+import { canEditContent } from '@/utils/acl';
+import dynamic from 'next/dynamic';
+
+const DashboardDatepicker = dynamic(
+  () =>
+    import('./components/dashboard/devtools/dashboard-datepicker').then(
+      (mod) => mod.DashboardDatepicker
+    ),
+  { ssr: false }
+);
 
 dayjs.extend(timezone);
 
 // TODO: Metadata for shared urls for social sharing
 
-export default async function Dashboard() {
+export default async function Dashboard({
+  searchParams
+}: PageProps<{}, { date?: string }>) {
   const user = await getCurrentUserServer();
   const timezone = user?.zoneinfo || 'UTC';
-  const date = dayjs().tz(timezone).format('YYYY-MM-DD');
+
+  const canEdit = canEditContent(user);
+
+  const date =
+    canEdit && searchParams?.date
+      ? dayjs(searchParams.date).tz(timezone).format('YYYY-MM-DD')
+      : dayjs().tz(timezone).format('YYYY-MM-DD');
+
   const month = dayjs(date).tz(timezone).format('YYYY-MM');
   const weekDates = createWeekDates(date);
   const startOfWeek = weekDates[0];
@@ -84,6 +104,7 @@ export default async function Dashboard() {
                 Your daily growth streak
               </Trans>
             </Typography>
+            {canEdit && <DashboardDatepicker date={date} />}
             <DashboardStreak weekDates={weekDates} date={date} />
           </Stack>
           <DashboardCards cards={cards} date={date} />

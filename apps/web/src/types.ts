@@ -28,6 +28,7 @@ export type OverridePathToArray<
 export type User = {
   // identification attributes
   'cognito:username': string;
+  'cognito:groups'?: UserRole[];
   id: string;
   sub: string;
 
@@ -70,3 +71,9 @@ export type User = {
     userId: string;
   }>;
 };
+
+export enum UserRole {
+  Admin = 'admin',
+  Dev = 'dev',
+  Content = 'content'
+}
