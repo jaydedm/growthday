@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -445,7 +446,12 @@ private fun EditableTaskTitle(
 ) {
     val maxChars = 300
     var shouldShowPlaceholder by remember { mutableStateOf(true) }
-    Box {
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+    ) {
         BasicTextField(
             value = value,
             onValueChange = { newVal ->
@@ -462,7 +468,10 @@ private fun EditableTaskTitle(
                     shouldShowPlaceholder = !it.isFocused && value.isEmpty()
                     onFocusChanged(it.isFocused)
                 }
+                .fillMaxWidth()
+                .wrapContentHeight()
         )
+
         if (placeholder != null && shouldShowPlaceholder) {
             Text(text = placeholder)
         }
