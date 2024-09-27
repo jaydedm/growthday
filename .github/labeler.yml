@@ -15,4 +15,4 @@ Payment:
     - any-glob-to-any-file: ['apps/payment/**']
 DevOps:
   - changed-files:
-    - any-glob-to-any-file: ['apps/devops/**']
+    - any-glob-to-any-file: ['apps/shared/**', 'pipeline-infrastructure/**', '.github/workflows/**']
