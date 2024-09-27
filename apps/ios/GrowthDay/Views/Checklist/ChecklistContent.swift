@@ -19,6 +19,12 @@ struct ChecklistContent: View {
                         ChecklistItems
                         PlaceholderItems
                     }
+                    .scrollIndicators(.hidden)
+                    .refreshable {
+                        Task {
+                            await checklistModel.refreshChecklistItems()                            
+                        }
+                    }
                     .onChange(of: scrollTarget) {
                         if let target = scrollTarget {
                             withAnimation {

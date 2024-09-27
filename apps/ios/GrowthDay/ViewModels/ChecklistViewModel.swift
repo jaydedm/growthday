@@ -205,17 +205,6 @@ class ChecklistViewModel {
             }
         }
     }
-  
-    /// Initializes the model with all recurring ChecklistItems and ChecklistItems for the current date, prepares placeholder items
-    func initialize() {
-        Task {
-            isLoading = true
-            await getDailyChecklistItems(nextToken: nil)
-            await buildChecklistForDate()
-            preparePlaceholderItems()
-            isLoading = false
-        }
-    }
     
     /// Gets placeholder ChecklistItems ready for use in ChecklistContent.swift.
     ///
@@ -233,14 +222,21 @@ class ChecklistViewModel {
         }
     }
     
-    func onSelectedDateChange(newDate: Date) {
-        Task {
+    func refreshChecklistItems() async {
+        Task { @MainActor in
             isLoading = true
-            placeholderItems.removeAll()
-            selectedDate = newDate
+            await getDailyChecklistItems(nextToken: nil)
             await buildChecklistForDate()
             preparePlaceholderItems()
             isLoading = false
+        }
+    }
+    
+    func onSelectedDateChange(newDate: Date) {
+        Task {
+            placeholderItems.removeAll()
+            selectedDate = newDate
+            await refreshChecklistItems()
         }
     }
     

@@ -20,7 +20,6 @@ struct ChecklistScreen: View {
         .frame(
           alignment: .topLeading
         )
-        .onAppear { checklistModel.initialize() }
         .environment(checklistModel)
         .environment(calendarModel)
         .environment(snackbarModel)

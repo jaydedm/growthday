@@ -47,7 +47,6 @@ class ChecklistViewModel : ViewModel() {
     init {
         observeSelectedDate()
         getDailyChecklistItems()
-
     }
 
     /**
@@ -123,6 +122,7 @@ class ChecklistViewModel : ViewModel() {
             _selectedDate.collect {
                 isLoading.value = true
                 resetNewItemCount()
+                getDailyChecklistItems()
                 getChecklistItemsBy(it).await()
                 getChecklistBy(it).await()
                 isLoading.value = false
