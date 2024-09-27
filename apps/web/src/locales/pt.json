@@ -974,6 +974,10 @@
       "password-visibility-toggle": "Alternar a visibilidade da senha"
     }
   },
+  "pinned-chat": {
+    "close": "Veja menos",
+    "open": "Exibir mensagens fixadas"
+  },
   "player": {
     "accessibility": "Acessibilidade",
     "airPlay": "AirPlay",

@@ -11,6 +11,7 @@ import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useEffect, useState } from 'react';
 import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
 import { useGetEntity } from '@/api/entities/use-get-entity';
+import { LiveChat } from '../chat/chat';
 
 const EntityNote = dynamic(
   () => import('../notes/entity-note').then((mod) => mod.EntityNote),
@@ -79,6 +80,9 @@ export function KeynoteSidebar({ entity }: KeynoteSidebarProps) {
 
       <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.NOTES}>
         <EntityNote fill entity={entity} />
+      </TabPanel>
+      <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.CHAT}>
+        <LiveChat />
       </TabPanel>
     </TabContext>
   );

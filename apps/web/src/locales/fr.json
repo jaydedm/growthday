@@ -974,6 +974,10 @@
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
     }
   },
+  "pinned-chat": {
+    "close": "Afficher moins",
+    "open": "Afficher les messages épinglés"
+  },
   "player": {
     "accessibility": "Accessibilité",
     "airPlay": "AirPlay",
