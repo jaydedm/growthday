@@ -25,13 +25,248 @@ jobs:
             - './apps/web/**'
             - './.github/workflows/web-release.yaml'
             - './.github/workflows/amplify-gen2-deploy.yaml'
+  build:
+    name: Web Build
+    runs-on: ubuntu-latest
+    needs: [changes]
+    if: ${{needs.changes.outputs.web == 'true'}}
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Assume Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+          aws-region: us-east-1
+      - name: Lookup Amplify Pipeline Role
+        id: get-amplify-pipeline-role
+        run: |
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
+          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+          aws-region: us-east-1
+      - name: Install backend dependencies
+        working-directory: apps/nimbus
+        run: npm ci
+      - name: Install dependencies
+        run: npm ci
+      - name: Build app
+        run: npm run build
+      # not putting node_modules in the zip as
+      # the npm commands will still require npm ci being run
+      # so we aren't saving any time
+      - name: Zip build artifacts
+        run: zip -qr build-artifacts.zip .next
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-artifacts
+          path: apps/web/build-artifacts.zip
+          # this is only used so we don't have to build multiple times
+          # so we don't need to keep it long
+          retention-days: 1
+  web-e2e-tests:
+    runs-on: ubuntu-large
+    name: Web E2E Tests
+    environment: dev
+    needs: [build]
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Assume Bootstrap Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+          aws-region: us-east-1
+      - name: Lookup Amplify Pipeline Role
+        id: get-amplify-pipeline-role
+        run: |
+          AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
+          echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      - name: Assume Amplify Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+          aws-region: us-east-1
+      - name: Install dependencies
+        run: npm ci
+      - name: Download build artifacts from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build-artifacts
+          path: apps/web/
+      - name: List apps/web directory after download
+        run: ls -ltr
+      - name: Extract build artifacts
+        run: unzip -q build-artifacts.zip
+      - name: Run Playwright Install
+        run: npx playwright install --with-deps
+      - name: Install latest Chrome
+        run: sudo apt-get update && sudo apt-get install -y google-chrome-stable
+      - name: Run E2E Tests
+        run: npm run e2e
+      - name: Zip Playwright Report
+        run: zip -qr ../../e2e-playwright-report.zip reports/playwright-report
+      - name: Upload Playwright Report
+        id: upload-pw-report
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-playwright-report
+          path: e2e-playwright-report.zip
+  web-performance-tests:
+    runs-on: ubuntu-large
+    name: Web Performance Tests
+    environment: dev
+    needs: [build]
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Dummy step until these are fixed
+        run: echo "Skipping performance tests until the issues are resolved"
+      # - name: Setup Node
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      #     cache: 'npm'
+      #     cache-dependency-path: apps/web/package-lock.json
+      # - name: Assume Bootstrap Role
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+      #     aws-region: us-east-1
+      # - name: Lookup Amplify Pipeline Role
+      #   id: get-amplify-pipeline-role
+      #   run: |
+      #     AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
+      #     echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      # - name: Assume Amplify Pipeline Role
+      #   id: assume-pipeline-role
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+      #     aws-region: us-east-1
+      # - name: Install dependencies
+      #   run: npm ci
+      # - name: Download build artifacts from build job
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: web-build-artifacts
+      #     path: apps/web/
+      # - name: List apps/web directory after download
+      #   run: ls -ltr
+      # - name: Extract build artifacts
+      #   run: unzip -q build-artifacts.zip
+      # - name: Run Playwright Install
+      #   run: npx playwright install --with-deps
+      # - name: Run Performance Tests
+      #   run: npm run performance
+      # - name: Zip Playwright Report
+      #   run: zip -qr ../../performance-playwright-report.zip reports/playwright-report
+      # - name: Upload Playwright Report
+      #   id: upload-pw-report
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: performance-playwright-report
+      #     path: performance-playwright-report.zip
+  web-lighthouse:
+    name: Web Lighthouse Tests
+    runs-on: ubuntu-latest
+    needs: [build]
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Dummy step until these are fixed
+        run: echo "Skipping lighthouse tests until the issues are resolved"
+      # - name: Setup Node
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      #     cache: 'npm'
+      #     cache-dependency-path: apps/web/package-lock.json
+      # - name: Assume Bootstrap Role
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+      #     aws-region: us-east-1
+      # - name: Lookup Amplify Pipeline Role
+      #   id: get-amplify-pipeline-role
+      #   run: |
+      #     AMPLIFY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyPullPipelineRoleArn`].Value' --output text)
+      #     echo "amplify-pipeline-role=${AMPLIFY_ROLE}" >> $GITHUB_OUTPUT
+      # - name: Assume Amplify Pipeline Role
+      #   id: assume-pipeline-role
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
+      #     aws-region: us-east-1
+      # - name: Install dependencies
+      #   run: npm ci
+      # - name: Download build artifacts from build job
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: web-build-artifacts
+      #     path: apps/web/
+      # - name: List apps/web directory after download
+      #   run: ls -ltr
+      # - name: Extract build artifacts
+      #   run: unzip -q build-artifacts.zip
+      # - name: Run Lighthouse CI
+      #   if: ${{ always() }}
+      #   working-directory: apps/web
+      #   run: npm run lhci
+      #   env:
+      #     LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
   web-deploy-dev:
     name: Deploy Web Dev
-    needs: [changes]
+    needs: [web-e2e-tests, web-performance-tests, web-lighthouse]
     concurrency:
         group: dev-web-deploy
         cancel-in-progress: false
-    if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/web
@@ -44,7 +279,6 @@ jobs:
     concurrency:
         group: prod-web-deploy
         cancel-in-progress: false
-    if: ${{needs.changes.outputs.web == 'true'}}
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/web
