@@ -1,10 +1,10 @@
+import { Logger } from '@aws-lambda-powertools/logger';
 import pluralize from 'pluralize';
 import { coerceArray } from '../../../utils/coerce-array';
 import { keyBy } from '../../../utils/key-by';
+import { AppSyncModel, Relationships } from './types';
 import { generateGraphQLQuery } from './utils/generate-graphql-query';
 import { runGraphqlQuery } from './utils/run-graphql-query';
-import { AppSyncModel, Relationships } from './types';
-import { Logger } from '@aws-lambda-powertools/logger';
 
 export class SyncHandler {
   logger: Logger = new Logger({ serviceName: 'SyncHandler' });
@@ -20,7 +20,7 @@ export class SyncHandler {
     this.relationships = relationships;
   }
 
-  transformRawEntry(entry: any): any {
+  async transformRawEntry(entry: any): Promise<any> {
     return entry;
   }
 
@@ -51,7 +51,7 @@ export class SyncHandler {
   async delete(rawEntryInput: any, ignoreTransform?: boolean) {
     const rawEntry = ignoreTransform
       ? rawEntryInput
-      : this.transformRawEntry(rawEntryInput);
+      : await this.transformRawEntry(rawEntryInput);
     const transformedEntry = ignoreTransform
       ? { ...rawEntryInput }
       : { ...this.transform(rawEntry) };
@@ -164,7 +164,7 @@ export class SyncHandler {
   }
 
   async upsert(rawEntryInput: any, extraProps: any = {}) {
-    const rawEntry = this.transformRawEntry(rawEntryInput);
+    const rawEntry = await this.transformRawEntry(rawEntryInput);
     const transformedEntry = {
       ...this.transform(rawEntry),
       ...extraProps

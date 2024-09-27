@@ -1,11 +1,12 @@
+import dayjs from 'dayjs';
 import fs from 'fs';
 import path from 'path';
 import {
   EnumImprovementRecommendationsImprovementType,
   IImprovementRecommendations
 } from '../strapi';
+import { WistiaResponse } from '../utils/wistia-types';
 import { ImprovementRecommendationHandler } from './improvement-recommendation';
-import dayjs from 'dayjs';
 
 export function loadRecommendationFromJSON(
   filename: string
@@ -49,20 +50,30 @@ describe('ImprovementRecommendationHandler', () => {
     jest.clearAllMocks();
   });
 
-  it('should correctly handle raw entry transformation', () => {
+  it('should correctly handle raw entry transformation', async () => {
     const sampleRecommendation: IImprovementRecommendations =
       loadRecommendationFromJSON('improvement-recommendation.json');
+    handler.fetchWistiaData = jest.fn().mockResolvedValue({
+      hlsUrls: ['http://wistia.com/hls1'],
+      images: ['image1.jpg', 'image2.jpg'],
+      duration: 120,
+      stats: { views: 100 }
+    });
 
-    const transformedEntry = handler.transformRawEntry(sampleRecommendation);
+    const transformedEntry =
+      await handler.transformRawEntry(sampleRecommendation);
 
     expect(transformedEntry.assets).toBeDefined();
-    expect(transformedEntry.assets.length).toBe(1);
+    expect(transformedEntry.assets.length).toBe(2);
 
-    const entityInput = handler.transform(sampleRecommendation);
+    const entityInput = handler.transform(transformedEntry);
     expect(entityInput.slugId).toBe('secrets-to-happiness-285');
     expect(entityInput.entityType).toBe('GROWTH_REC');
     expect(entityInput.visibility).toBe('PUBLIC');
     expect(entityInput.title).toBe('Secrets to Happiness');
+    expect(entityInput.images).toBeDefined();
+    expect(entityInput.images?.length).toBe(2);
+    expect(entityInput.duration).toBe(120);
     expect(entityInput.publishAt).toBe(dayjs().format('YYYY-MM-DD'));
   });
 });
@@ -204,39 +215,170 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
 
     expect(assets).toHaveLength(0);
   });
+});
+describe('ImprovementRecommendationHandler - transform', () => {
+  let handler: ImprovementRecommendationHandler;
 
-  describe('ImprovementRecommendationHandler - transform', () => {
-    let handler: ImprovementRecommendationHandler;
+  beforeEach(() => {
+    handler = new ImprovementRecommendationHandler();
+  });
 
-    beforeEach(() => {
-      handler = new ImprovementRecommendationHandler();
+  it('should have a valid CreateEntityInput when no title is sent', async () => {
+    const entry: IImprovementRecommendations = {
+      id: 697,
+      improvementTypeOrder: 1,
+      improvementType: EnumImprovementRecommendationsImprovementType.Video,
+      improvementTypeLink: 'https://www.youtube.com/watch?v=uLBYm01P2J8',
+      improvementDescription: 'My Event Routines (and Recovery!)'
+    };
+
+    const result = await handler.transform(entry);
+    expect(result.title).toBe('My Event Routines (and Recovery!)');
+    expect(mockLogger.info).toHaveBeenCalled();
+  });
+
+  it('should have a valid CreateEntityInput when no title is sent', async () => {
+    const entry: IImprovementRecommendations = {
+      id: 697,
+      improvementTypeOrder: 1,
+      improvementType: EnumImprovementRecommendationsImprovementType.Video,
+      improvementTypeLink: 'https://www.youtube.com/watch?v=uLBYm01P2J8'
+    };
+
+    const result = await handler.transform(entry);
+    expect(result.title).toBe('Untitled');
+    expect(mockLogger.info).toHaveBeenCalled();
+  });
+});
+
+describe('ImprovementRecommendationHandler - extractMediaData', () => {
+  // Sample Wistia JSON response
+  const sampleResponse: WistiaResponse = {
+    media: {
+      assets: [
+        {
+          type: 'still_image',
+          ext: 'jpg',
+          url: 'https://embed-ssl.wistia.com/deliveries/484f26d6586d3ff0eaeb891cc480abdba0855b64.bin',
+          width: 1920,
+          height: 1080
+        },
+        {
+          type: 'mp4_video',
+          ext: 'mp4',
+          url: 'https://embed-ssl.wistia.com/deliveries/57e3c0c09fec9855f2df876291364c35f86f6365.bin',
+          width: 1280,
+          height: 720,
+          bitrate: 1316
+        }
+      ],
+      seoDescription: 'a Kajabi Site 10 video',
+      duration: 539.749,
+      hashedId: '7iqjvc4k79',
+      stats: {
+        loadCount: 7367,
+        playCount: 7566,
+        uniqueLoadCount: 4730,
+        uniquePlayCount: 4977,
+        averageEngagement: 0.542397
+      }
+    }
+  };
+
+  let handler: ImprovementRecommendationHandler;
+
+  beforeEach(() => {
+    handler = new ImprovementRecommendationHandler();
+  });
+  it('should extract the correct media description and duration', () => {
+    const result = handler.extractMediaData(sampleResponse);
+
+    expect(result.description).toBe('a Kajabi Site 10 video');
+    expect(result.duration).toBe(539.749);
+  });
+
+  it('should extract the correct still image data', () => {
+    const result = handler.extractMediaData(sampleResponse);
+
+    expect(result.images).toEqual([
+      {
+        ext: 'jpg',
+        url: 'https://embed-ssl.wistia.com/deliveries/484f26d6586d3ff0eaeb891cc480abdba0855b64.bin',
+        width: 1920,
+        height: 1080
+      }
+    ]);
+  });
+
+  it('should extract the correct MP4 URL data', () => {
+    const result = handler.extractMediaData(sampleResponse);
+
+    expect(result.mp4Urls).toEqual([
+      {
+        url: 'https://embed-ssl.wistia.com/deliveries/57e3c0c09fec9855f2df876291364c35f86f6365.bin',
+        width: 1280,
+        height: 720,
+        bitrate: 1316
+      }
+    ]);
+  });
+
+  it('should extract the correct HLS URL', () => {
+    const result = handler.extractMediaData(sampleResponse);
+
+    expect(result.hlsUrls).toEqual([
+      'https://fast.wistia.com/embed/medias/7iqjvc4k79.m3u8'
+    ]);
+  });
+
+  it('should extract the correct stats data', () => {
+    const result = handler.extractMediaData(sampleResponse);
+
+    expect(result.stats).toEqual({
+      loadCount: 7367,
+      playCount: 7566,
+      uniqueLoadCount: 4730,
+      uniquePlayCount: 4977,
+      averageEngagement: 0.542397
     });
+  });
 
-    it('should have a valid CreateEntityInput when no title is sent', () => {
-      const entry: IImprovementRecommendations = {
-        id: 697,
-        improvementTypeOrder: 1,
-        improvementType: EnumImprovementRecommendationsImprovementType.Video,
-        improvementTypeLink: 'https://www.youtube.com/watch?v=uLBYm01P2J8',
-        improvementDescription: 'My Event Routines (and Recovery!)'
-      };
+  it('should return empty arrays for images and mp4Urls if none exist', () => {
+    const emptyResponse = {
+      media: {
+        assets: [],
+        seoDescription: 'No media',
+        duration: 0,
+        hashedId: 'emptyHashedId',
+        stats: {
+          loadCount: 0,
+          playCount: 0,
+          uniqueLoadCount: 0,
+          uniquePlayCount: 0,
+          averageEngagement: 0
+        }
+      }
+    };
 
-      const result = handler.transform(entry);
-      expect(result.title).toBe('My Event Routines (and Recovery!)');
-      expect(mockLogger.info).toHaveBeenCalled();
-    });
+    const result = handler.extractMediaData(emptyResponse);
 
-    it('should have a valid CreateEntityInput when no title is sent', () => {
-      const entry: IImprovementRecommendations = {
-        id: 697,
-        improvementTypeOrder: 1,
-        improvementType: EnumImprovementRecommendationsImprovementType.Video,
-        improvementTypeLink: 'https://www.youtube.com/watch?v=uLBYm01P2J8'
-      };
+    expect(result.images).toEqual([]);
+    expect(result.mp4Urls).toEqual([]);
+    expect(result.hlsUrls).toEqual([
+      'https://fast.wistia.com/embed/medias/emptyHashedId.m3u8'
+    ]);
+  });
 
-      const result = handler.transform(entry);
-      expect(result.title).toBe('Untitled');
-      expect(mockLogger.info).toHaveBeenCalled();
-    });
+  it('should return undefined duration & description when undefined', () => {
+    const emptyResponse = {
+      media: {
+        hashedId: 'emptyHashedId'
+      }
+    };
+
+    const result = handler.extractMediaData(emptyResponse);
+
+    expect(result.duration).toBeUndefined();
+    expect(result.description).toBeUndefined();
   });
 });

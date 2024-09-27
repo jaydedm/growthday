@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { Slugify } from '../../../../utils/slugify';
@@ -7,10 +8,19 @@ import {
   IImprovementRecommendations
 } from '../strapi';
 import { SyncHandler } from '../sync-handler';
-import { CreateEntityInput } from '../types';
+import { CreateEntityInput, EntityImageInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { Stats, WistiaResponse } from '../utils/wistia-types';
 import { AssetHandler } from './asset';
-import dayjs from 'dayjs';
+
+interface ExtractedData {
+  description?: string;
+  duration?: number;
+  images: { url: string; width: number; height: number }[];
+  mp4Urls: { url: string; width: number; height: number; bitrate?: number }[];
+  hlsUrls: string[];
+  stats?: Stats;
+}
 
 export class ImprovementRecommendationHandler extends SyncHandler {
   constructor() {
@@ -94,19 +104,111 @@ export class ImprovementRecommendationHandler extends SyncHandler {
     }
   }
 
+  extractMediaData(response: WistiaResponse): ExtractedData {
+    const media = response.media;
+    const stats = media?.stats;
+
+    // Extract images
+    const images =
+      media?.assets
+        ?.filter((asset) => asset.type === 'still_image')
+        .map((asset) => ({
+          ext: asset.ext ?? '',
+          url: asset.url ?? '',
+          width: asset.width ?? 0,
+          height: asset.height ?? 0
+        })) ?? [];
+
+    // Extract MP4 URLs
+    const mp4Urls =
+      media?.assets
+        ?.filter((asset) => asset.ext === 'mp4')
+        .map((asset) => ({
+          url: asset.url ?? '',
+          width: asset.width ?? 0,
+          height: asset.height ?? 0,
+          bitrate: asset.bitrate ?? 0
+        })) ?? [];
+
+    // Return the extracted data
+    return {
+      description: media?.seoDescription,
+      duration: media?.duration,
+      images: images,
+      mp4Urls: mp4Urls,
+      hlsUrls: [`https://fast.wistia.com/embed/medias/${media.hashedId}.m3u8`],
+      stats: {
+        loadCount: stats?.loadCount,
+        playCount: stats?.playCount,
+        uniqueLoadCount: stats?.uniqueLoadCount,
+        uniquePlayCount: stats?.uniquePlayCount,
+        averageEngagement: stats?.averageEngagement
+      }
+    };
+  }
+
+  async fetchWistiaData(
+    entry: IImprovementRecommendations
+  ): Promise<ExtractedData | undefined> {
+    // If a Wistia link is present, fetch and extract the media data
+    if (entry.wistiaLink) {
+      try {
+        // Fetch the Wistia JSON data
+        const response = await fetch(
+          `https://fast.wistia.com/embed/medias/${entry.wistiaLink}.json`
+        );
+        this.logger.debug(`Wistia Response: ${response}`);
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch Wistia data: ${response.statusText}`
+          );
+        }
+
+        const data = await response.json();
+        this.logger.info(`Wistia data: ${data}`);
+        return this.extractMediaData(data);
+      } catch (error) {
+        this.logger.error('Error fetching or extracting Wistia data', {
+          error
+        });
+      }
+    }
+  }
+
   /**
    * Transforms the raw entry by adding assets.
    *
    * @param entry - The entry object.
    * @returns The transformed entry.
    */
-  transformRawEntry(entry: IImprovementRecommendations): any {
+  async transformRawEntry(entry: IImprovementRecommendations): Promise<any> {
     super.transformRawEntry(entry);
     const assets: any[] = [];
     const slugId = this.getSlugId(entry);
     this.getMediaAssets(entry, assets, slugId);
 
-    const transformedEntry = { ...entry, slugId, assets };
+    const data = await this.fetchWistiaData(entry);
+
+    // Add the hlsUrls to the asset array
+    if (data) {
+      for (const hlsUrl of data.hlsUrls) {
+        assets.push({
+          url: hlsUrl,
+          parentId: slugId,
+          entryType: 'VIDEO_URL'
+        });
+      }
+    }
+
+    const transformedEntry = {
+      ...entry,
+      slugId,
+      images: data?.images,
+      duration: data?.duration,
+      stats: data?.stats,
+      assets
+    };
     this.logger.info('Transformed entry', { transformedEntry });
     return transformedEntry;
   }
@@ -117,25 +219,21 @@ export class ImprovementRecommendationHandler extends SyncHandler {
    * @param entry - The entry object.
    * @returns The transformed entry.
    */
-  transform(entry: IImprovementRecommendations): CreateEntityInput {
+  transform(entry: any): CreateEntityInput {
     super.transform(entry);
-    /*
-TODO: Get the images from Wistia.
-    const images = [
-      ...(entry.banner?.formats?.large
-        ? [toEntityImage(entry.banner.formats.large, 'BANNER')]
-        : []),
-      ...(entry.banner?.formats?.thumbnail
-        ? [toEntityImage(entry.banner.formats.thumbnail, 'THUMBNAIL')]
-        : []),
-      ...(entry.endedBanner
-        ? [toEntityImage(entry.endedBanner, 'ENDED_BANNER')]
-        : []),
-      ...(entry.replayBanner
-        ? [toEntityImage(entry.replayBanner, 'REPLAY_BANNER')]
-        : [])
-    ];
-*/
+    const images: EntityImageInput[] = [];
+
+    if (entry.images) {
+      for (const image of entry.images) {
+        images.push({
+          url: image.url,
+          imageType: 'BANNER',
+          height: image.height,
+          width: image.width
+        });
+      }
+    }
+
     let title = entry.improvementTitle;
     // Check for some error cases
     // if the title is empty we need to find a title for it.
@@ -157,6 +255,8 @@ TODO: Get the images from Wistia.
       description: toHTML(entry.improvementDescription),
       shareContent: null,
       visibility: 'PUBLIC',
+      duration: entry.duration,
+      images,
       publishAt:
         entry.publishedAt === null
           ? null

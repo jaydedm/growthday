@@ -13,7 +13,7 @@ export const searchableTableMappings: Record<
     publishAt: { type: 'date' },
     liveState: { type: 'keyword' },
     startTime: { type: 'date' },
-    duration: { type: 'integer' },
+    duration: { type: 'double' },
     validUntil: { type: 'date' },
     visibility: { type: 'keyword' },
     slugId: { type: 'keyword' },

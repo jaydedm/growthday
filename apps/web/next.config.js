@@ -27,6 +27,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'cdn.growthday.com',
         port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: 'embed-ssl.wistia.com',
+        port: ''
       }
     ]
   },

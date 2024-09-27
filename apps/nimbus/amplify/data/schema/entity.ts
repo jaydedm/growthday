@@ -63,7 +63,7 @@ export const entitySchema = {
       validUntil: a.datetime(),
       liveState: a.ref('EntityLiveState'),
       startTime: a.datetime(),
-      duration: a.integer(),
+      duration: a.float(),
       redirectId: a.id(),
       visibility: a.ref('EntityVisibility').required(),
       shareContent: a.ref('EntityShareContent'),
@@ -78,7 +78,7 @@ export const entitySchema = {
       parent: a.belongsTo('EntityRelations', 'parentId'),
       // Creator of the entity. Can be used to find the host for meetups
       // No relationship since entities can be cached
-      authorPublicProfileId: a.string(),
+      authorPublicProfileId: a.string()
     })
     .identifier(['slugId'])
     .authorization((allow) => [
@@ -138,7 +138,7 @@ export const entitySchema = {
       description: a.string(),
       liveState: a.ref('EntityLiveState'),
       startTime: a.datetime(),
-      duration: a.integer(),
+      duration: a.float(),
       title: a.string(),
       parentId: a.string(),
       order: a.integer(),
@@ -226,7 +226,7 @@ export const entitySchema = {
     description: a.string(),
     liveState: a.ref('EntityLiveState'),
     startTime: a.datetime(),
-    duration: a.integer(),
+    duration: a.float(),
     title: a.string(),
     parentId: a.string(),
     order: a.integer(),
@@ -266,13 +266,13 @@ export const entitySchema = {
       title: a.string().required(),
       description: a.string(),
       startTime: a.datetime().required(),
-      duration: a.integer().required(),
+      duration: a.float().required(),
       authorPublicProfileId: a.string().required(),
       visibility: a.enum(['PUBLIC', 'PRIVATE']),
       // Cannot have custom types in mutation arguments
       thumbnailUrl: a.string(),
       thumbnailHeight: a.integer(),
-      thumbnailWidth: a.integer(),
+      thumbnailWidth: a.integer()
     })
     .returns(a.ref('CreateMeetupResponse'))
     .handler(a.handler.function(createMeetupHandler))
