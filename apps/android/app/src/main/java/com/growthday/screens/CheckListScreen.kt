@@ -60,6 +60,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -381,6 +382,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
 @Composable
 private fun PlaceholderCheckListItem(shouldRequestFocus: Boolean, onFocusHandled: () -> Unit) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
+    val placeholderString = stringResource(R.string.checklist_item_placeholder)
     var taskName by remember { mutableStateOf("") }
     var isEditing by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
@@ -404,7 +406,6 @@ private fun PlaceholderCheckListItem(shouldRequestFocus: Boolean, onFocusHandled
             )
         },
         headlineContent = {
-            val placeholderString = "New Task"
             EditableTaskTitle(
                 value = taskName,
                 onValueChange = { taskName = it },
@@ -473,7 +474,11 @@ private fun EditableTaskTitle(
         )
 
         if (placeholder != null && shouldShowPlaceholder) {
-            Text(text = placeholder)
+            Text(
+                text = placeholder,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.alpha(0.5f)
+            )
         }
     }
 }
