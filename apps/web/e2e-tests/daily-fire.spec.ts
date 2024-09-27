@@ -12,13 +12,7 @@ test.describe('Daily Fire', () => {
 
     await test.step("check for presence of Daily Fire and it's elements", async () => {
       // flaking
-      await expect(
-        page
-          .locator(
-            '.MuiTypography-root > .MuiBox-root > .MuiBox-root > .MuiStack-root > .MuiBox-root > div'
-          )
-          .first()
-      ).toBeVisible();
+      await expect(page.locator('.daily-fire-player').first()).toBeVisible();
 
       await expect(page.getByLabel('Audio Player')).toBeVisible();
       await expect(page.getByLabel('Audio Player')).toContainText('Daily Fire');
