@@ -1,4 +1,3 @@
-# trigger build
 # AWS_ACCOUNT_ID below is set via a variable in each
 # environment configured in the repo
 name: Nimbus Release Pipeline
