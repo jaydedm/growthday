@@ -14,8 +14,10 @@ import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -89,6 +92,9 @@ import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,6 +111,8 @@ fun CheckListScreen() {
     val isCelebrationModalPresented by checkListViewModel.isCelebrationModalPresented.collectAsState()
     val sheetState = rememberModalBottomSheetState()
     val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
+    val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
+    val monthFormatter = remember { DateTimeFormatter.ofPattern("MMM, yyyy", Locale.getDefault()) }
 
     LaunchedEffect(selectedDate) {
         checkListViewModel.setDate(selectedDate)
@@ -119,12 +127,19 @@ fun CheckListScreen() {
         Scaffold(
             modifier = Modifier
                 .fillMaxSize()
+                .consumeWindowInsets(PaddingValues(bottom = (120).dp))
                 .imePadding(),
             topBar = {
                 ToolBar(
                     title = stringResource(R.string.checklists),
                     isVisible = true,
-                    onBackClick = { navController.popBackStack() }
+                    onBackClick = { navController.popBackStack() },
+                    actions = {
+                        Text(
+                            text = monthFormatter.format(selectedWeek.sundayStart.toJavaLocalDate()),
+                            style = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface)
+                        )
+                    }
                 )
             }
         ) { innerPadding ->
@@ -165,20 +180,23 @@ private fun CheckListContent(
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val placeholderItemCount by checklistViewModel.placeholderItemCount.collectAsState()
     val isLoading by checklistViewModel.isLoading.collectAsState()
+    var shouldRequestFocus by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 12.dp, vertical = 12.dp)
     ) {
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier
                     .weight(1f)
                     .align(Alignment.CenterHorizontally)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
             )
         } else {
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
@@ -186,11 +204,26 @@ private fun CheckListContent(
                 items(checklistItems, key = { it.checklistItem.id }) { item ->
                     CheckListItem(item)
                 }
-                items(placeholderItemCount) {
-                    PlaceholderCheckListItem()
+                items(placeholderItemCount) { index ->
+                    PlaceholderCheckListItem(
+                        shouldRequestFocus = index == placeholderItemCount - 1 && shouldRequestFocus,
+                        onFocusHandled = { shouldRequestFocus = false }
+                    )
                 }
             }
-            AddChecklistItemButton()
+            AddChecklistItemButton(
+                onAddClicked = {
+                    checklistViewModel.incrementNewItemCount()
+                    shouldRequestFocus = true
+
+                }
+            )
+        }
+    }
+
+    LaunchedEffect(placeholderItemCount) {
+        if (shouldRequestFocus) {
+            listState.animateScrollToItem(checklistItems.size + placeholderItemCount - 1)
         }
     }
 }
@@ -340,12 +373,18 @@ private fun CheckListItem(item: CompletableChecklistItem) {
 }
 
 @Composable
-private fun PlaceholderCheckListItem() {
+private fun PlaceholderCheckListItem(shouldRequestFocus: Boolean, onFocusHandled: () -> Unit) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
     var taskName by remember { mutableStateOf("") }
     var isEditing by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
 
+    LaunchedEffect(shouldRequestFocus) {
+        if (shouldRequestFocus) {
+            focusRequester.requestFocus() // Request focus on this item
+            onFocusHandled()
+        }
+    }
     ListItem(
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -564,8 +603,7 @@ private fun ActionButton(
 }
 
 @Composable
-private fun AddChecklistItemButton() {
-    val checklistViewModel = LocalCheckListViewModelProvider.current
+private fun AddChecklistItemButton(onAddClicked: () -> Unit) {
     ListItem(
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -573,7 +611,7 @@ private fun AddChecklistItemButton() {
         modifier = Modifier
             .heightIn(min = 40.dp)
             .clickable {
-                checklistViewModel.incrementNewItemCount()
+                onAddClicked()
             },
         leadingContent = {
             Icon(
