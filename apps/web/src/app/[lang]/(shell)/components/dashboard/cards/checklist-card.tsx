@@ -3,7 +3,6 @@
 import { useCallback } from 'react';
 import { CardHeader, Typography, Box } from '@mui/material';
 import { Trans } from '@lingui/macro';
-import dayjs from 'dayjs';
 import { calendarStore } from '@/stores/calendar-store';
 import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
@@ -19,8 +18,6 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   });
 
   const parentId = `dashboard#${card.date}#${card.id}`;
-  // since the calendar store always get
-  const currentDate = dayjs().format('YYYY-MM-DD');
 
   const createChecklistComment = (checklistTitles: Array<string> = []) => {
     let list = `<ul>`;
@@ -81,7 +78,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
           <ChecklistList
             onComplete={onComplete}
             onShare={onShareClicked}
-            todayDate={currentDate}
+            todayDate={card.date}
             showShareButton
           />
         </Box>
