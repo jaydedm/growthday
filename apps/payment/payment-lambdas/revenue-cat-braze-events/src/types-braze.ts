@@ -8,12 +8,13 @@ export interface BrazeTrackRequest {
 }
 
 export enum BrazeEventType {
-  EVENT, PURCHASE
+  EVENT = 'EVENT',
+  PURCHASE = 'PURCHASE'
 }
 
 export interface BrazeEvent {
-  type: BrazeEventType,
-  payload: BrazePurchase | BrazeCustomEvent
+  type: BrazeEventType;
+  payload: BrazePurchase | BrazeCustomEvent;
 }
 
 /**
@@ -22,10 +23,10 @@ export interface BrazeEvent {
  * @see {@link https://www.braze.com/docs/api/objects_filters/event_object}
  */
 export interface BrazeCustomEvent {
-  name: string,
+  name: string;
   external_id?: string;
   app_id?: string;
-  time: string,
+  time: string;
   properties?: BrazeProperties;
 }
 

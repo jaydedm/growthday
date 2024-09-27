@@ -3,6 +3,13 @@ import { BrazeEvent, BrazeEventType, BrazeTrackRequest } from './types-braze';
 import { mapToBrazeCustomEvent, mapToBrazePurchase } from './mapping';
 import { postBrazeUserTrack } from './utils';
 import { SQSEvent } from 'aws-lambda';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+
+const logger = new Logger({
+  serviceName: 'UserMigrationTrigger',
+  logLevel: process.env.LOG_LEVEL as LogLevel
+});
 
 /**
  * Lambda handler that integrates RevenueCat with Braze.
@@ -14,8 +21,9 @@ import { SQSEvent } from 'aws-lambda';
  * Note: Lambda Batch Size must be configured to max 75, which represents the
  * maximum number of objects (attributes/events/purchases) per one Braze request.
  */
-export const lambdaHandler = async (sqsEvent: SQSEvent) => {
-  console.log(`Received ${sqsEvent.Records.length} events`, sqsEvent);
+export const handler = async (sqsEvent: SQSEvent) => {
+  logger.info(`Received ${sqsEvent.Records.length} records`);
+  logger.debug(`SQS event`, sqsEvent as any);
 
   try {
     const rudderStackEvents: RudderStackEvent[] = sqsEvent.Records.map((it) =>
@@ -28,16 +36,20 @@ export const lambdaHandler = async (sqsEvent: SQSEvent) => {
 
     const brazeRequest: BrazeTrackRequest = {
       events: brazeEvents
-        .filter(it => it.type === BrazeEventType.EVENT)
-        .map(it => it.payload),
+        .filter((it) => it.type === BrazeEventType.EVENT)
+        .map((it) => it.payload),
       purchases: brazeEvents
-        .filter(it => it.type === BrazeEventType.PURCHASE)
-        .map(it => it.payload)
+        .filter((it) => it.type === BrazeEventType.PURCHASE)
+        .map((it) => it.payload)
     };
+
+    logger.info('Braze request /users/track', toLogPayload(brazeRequest));
+    logger.debug('Braze request payload', brazeRequest as any);
 
     const response = await postBrazeUserTrack(brazeRequest);
 
-    console.log('Braze response:', response);
+    logger.info(`Braze response status: ${response.status}`);
+    logger.debug('Braze response', response.data);
 
     return {
       statusCode: 200,
@@ -46,18 +58,19 @@ export const lambdaHandler = async (sqsEvent: SQSEvent) => {
         brazeResponse: response.data
       })
     };
-  } catch (error) {
-    console.error('Error:', error);
+  } catch (error: any) {
+    logger.error('Error while processing RevenueCat event', error);
     throw error;
   }
 };
 
-function toBrazeEvent(
-  rudderStackEvent: RudderStackEvent
-): BrazeEvent | null {
-  const revenueCatEvent = rudderStackEvent
-    ? JSON.parse(rudderStackEvent.Detail)
-    : null;
+function toBrazeEvent(rudderStackEvent: RudderStackEvent): BrazeEvent | null {
+  const revenueCatEvent = rudderStackEvent?.detail;
+
+  if (!revenueCatEvent) {
+    logger.error('Empty RevenueCat event');
+    return null;
+  }
 
   switch (revenueCatEvent?.event) {
     case RevenueCatEventType.INITIAL_PURCHASE:
@@ -75,7 +88,26 @@ function toBrazeEvent(
     case RevenueCatEventType.PRODUCT_CHANGE:
       return mapToBrazeCustomEvent(revenueCatEvent);
     default:
-      console.log(`Skipping event type: ${revenueCatEvent.event}`);
+      logger.info(`Skipping event type: ${revenueCatEvent.event}`);
       return null;
   }
+}
+
+function toLogPayload(request: BrazeTrackRequest): any {
+  return {
+    events: request.events?.map((it) => {
+      return {
+        name: it.name,
+        external_id: it.external_id
+      };
+    }),
+    purchases: request.purchases?.map((it) => {
+      return {
+        external_id: it.external_id,
+        price: it.price,
+        product_id: it.product_id,
+        quantity: it.quantity
+      };
+    })
+  };
 }

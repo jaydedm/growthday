@@ -188,6 +188,19 @@ Resources:
         - Key: repo
           Value: https://github.com/GrowthDay/client
 
+  RevenueCatBrazeEventsDevQueuePolicy:
+    Type: AWS::SQS::QueueInlinePolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: sqs:SendMessage
+            Resource: !GetAtt RevenueCatBrazeEventsDevQueue.Arn
+            Principal:
+              Service: events.amazonaws.com
+      Queue: !Ref RevenueCatBrazeEventsDevQueue
+
   StripePaymentRevenueCatEventsQueue:
     Type: AWS::SQS::Queue
     Properties:
@@ -281,14 +294,18 @@ Resources:
             Queue: !GetAtt ApplePaymentRevenueCatEventsQueue.Arn
             BatchSize: 10
 
+  # Function: revenue-cat-braze-events-dev
+  # Currently we process RevenueCat PROD event to Braze DEV. Once RevenueCat is finalized,
+  # we need to add a new set of resources for PROD env, including new Event bus rule.
   RevenueCatBrazeEventsDevFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: revenue-cat-braze-events/
       Environment:
         Variables:
-          ENV: 'DEV'
+          ENV: 'dev'
       FunctionName: revenue-cat-braze-events-dev
+      Handler: app.handler
       Policies:
         - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
         - SQSPollerPolicy:

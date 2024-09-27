@@ -20,11 +20,10 @@ export enum RevenueCatEventType {
 }
 
 export interface RudderStackEvent {
-  DetailType: string;
-  Detail: string;
-  EventBusName: string;
-  Source: string;
-  Time: string;
+  'detail-type': string;
+  detail: RevenueCatEvent;
+  source: string;
+  time: string;
 }
 
 export interface RevenueCatEvent {
@@ -54,7 +53,7 @@ export interface RevenueCatProperties {
   appId: string;
   appUserId: string;
   autoResumeAt?: string;
-  cancelReason?: string,
+  cancelReason?: string;
   commissionPercentage?: null | number;
   countryCode?: string;
   currency?: string;
@@ -63,8 +62,8 @@ export interface RevenueCatProperties {
   environment?: string;
   eventTimestampMs?: number;
   expirationAtMs?: number;
-  expirationReason?: string,
-  gracePeriodExpirationAt?: string,
+  expirationReason?: string;
+  gracePeriodExpirationAt?: string;
   id: string;
   isFamilyShare?: boolean;
   newProductId?: null | string;

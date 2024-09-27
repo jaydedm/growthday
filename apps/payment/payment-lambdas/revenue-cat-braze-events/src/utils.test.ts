@@ -1,43 +1,33 @@
-import { getSSMParameter } from './utils';
 import axios from 'axios';
-import mocked = jest.mocked;
+import { postBrazeUserTrack } from './utils';
 
 jest.mock('axios');
+jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
+  return {
+    SSMProvider: jest.fn(() => {
+      return {
+        get: jest
+          .fn()
+          .mockReturnValueOnce('https://braze')
+          .mockResolvedValueOnce('api-key')
+      };
+    })
+  };
+});
 
-const originalEnv = process.env;
+describe('postBrazeUserTrack', () => {
+  it('calls /users/track', async () => {
+    await postBrazeUserTrack({ events: [] });
 
-describe('getSSMParameter', () => {
-  beforeEach(() => {
-    jest.resetModules();
-    mockAwsSession();
-  });
-
-  it('returns the correct SSM parameter', async () => {
-    const paramKey = '/param/key';
-    const paramValue = 'value';
-    const mockResponse = { data: { Parameter: { Value: paramValue } } };
-
-    mocked(axios.get).mockResolvedValueOnce(mockResponse);
-
-    const result = await getSSMParameter(paramKey);
-    expect(result).toEqual(paramValue);
-
-    expect(axios.get).toHaveBeenCalledWith(
-      'http://localhost:2773/systemsmanager/parameters/get?name=%2Fparam%2Fkey',
+    expect(axios.post).toHaveBeenCalledWith(
+      'https://braze/users/track',
+      { events: [] },
       {
-        headers: { 'X-Aws-Parameters-Secrets-Token': 'session-token' }
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer api-key'
+        }
       }
     );
   });
-
-  afterEach(() => {
-    process.env = originalEnv;
-  });
 });
-
-function mockAwsSession() {
-  process.env = {
-    ...originalEnv,
-    AWS_SESSION_TOKEN: 'session-token'
-  };
-}

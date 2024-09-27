@@ -1,13 +1,16 @@
 import axios from 'axios';
 import { BrazeTrackRequest } from './types-braze';
+import { SSMProvider } from '@aws-lambda-powertools/parameters/ssm';
 
-// Local URL for SSM lambda extension
-const SSM_LOCAL_URL = 'http://localhost:2773/systemsmanager/parameters/get';
+const CACHE_10_MINUTES = 10 * 60;
+
+const ssmProvider = new SSMProvider();
 
 export async function postBrazeUserTrack(request: BrazeTrackRequest) {
   const env = (process.env.ENV ?? '').toLowerCase();
-  const brazeUrl = getSSMParameter(`/config/growthday_${env}/braze.url`);
-  const brazeApiKey = getSSMParameter(`/config/growthday_${env}/braze.api.key`);
+  const paramKeyPrefix = `/config/growthday_${env}`;
+  const brazeUrl = await getSSMParameter(`${paramKeyPrefix}/braze.url`);
+  const brazeApiKey = await getSSMParameter(`${paramKeyPrefix}/braze.api.key`);
 
   return await axios.post(`${brazeUrl}/users/track`, request, {
     headers: {
@@ -18,17 +21,21 @@ export async function postBrazeUserTrack(request: BrazeTrackRequest) {
 }
 
 /**
- * Get SSM parameter value by using AWS lambda extension. The extension
- * retrieves parameter values and caches them, so this method can be called
- * from every lambda invocation.
+ * Retrieves a parameter value from SSM and cache the value for 10 mins.
  *
- * @param {string} paramKey - The key of the parameter to retrieve.
- * @return {Promise<string>} A promise that resolves to the parameter value as a string.
+ * @param {string} paramKey - The key of the parameter to retrieve from SSM.
+ * @return {Promise<string>} - A promise that resolves to the parameter value.
+ * @throws {Error} - Throws an error if the parameter value is not set in SSM.
  */
 export async function getSSMParameter(paramKey: string): Promise<string> {
-  const url = `${SSM_LOCAL_URL}?name=${encodeURIComponent(paramKey)}`;
-  const response = await axios.get(url, {
-    headers: { 'X-Aws-Parameters-Secrets-Token': process.env.AWS_SESSION_TOKEN }
+  const paramValue = await ssmProvider.get(paramKey, {
+    decrypt: true,
+    maxAge: CACHE_10_MINUTES
   });
-  return response.data['Parameter']['Value'];
+
+  if (!paramValue) {
+    throw new Error(`SSM param: ${paramKey} not set`);
+  }
+
+  return paramValue;
 }

@@ -1,4 +1,4 @@
-import { lambdaHandler } from './app';
+import { handler } from './app';
 import { SQSEvent } from 'aws-lambda';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -14,7 +14,7 @@ jest.mock('./utils', () => {
   };
 });
 
-describe('lambdaHandler', () => {
+describe('handler', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -24,7 +24,7 @@ describe('lambdaHandler', () => {
     async ({ rcEventType }) => {
       const sqsEvent = mockSqsEvent(rcEventType);
 
-      const response = await lambdaHandler(sqsEvent);
+      const response = await handler(sqsEvent);
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith({
         events: [],
@@ -59,7 +59,7 @@ describe('lambdaHandler', () => {
     async ({ rcEventType }) => {
       const sqsEvent = mockSqsEvent(rcEventType);
 
-      const response = await lambdaHandler(sqsEvent);
+      const response = await handler(sqsEvent);
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith({
         events: [
@@ -90,10 +90,11 @@ function mockSqsEvent(rcEventType: string): any {
   const rudderStackEvent: RudderStackEvent = jsonFromFile(
     'rudder-stack-event.json'
   );
+
   const sqsEvent: SQSEvent = jsonFromFile('sqs-event.json');
 
   revenueCatEvent.event = rcEventType;
-  rudderStackEvent.Detail = JSON.stringify(revenueCatEvent);
+  rudderStackEvent.detail = revenueCatEvent;
   sqsEvent.Records[0].body = JSON.stringify(rudderStackEvent);
 
   return sqsEvent;
