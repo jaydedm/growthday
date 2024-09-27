@@ -299,8 +299,11 @@ private fun SocialLinksComponent(
 ) {
     EditImageItem(
         iconRes = R.drawable.ic_instagram,
-        text = instagram?.let { "$INSTAGRAM_BASE_URL$it" }?.replace("@", "")
-            ?: stringResource(R.string.profile_screen_linkedin_placeholder),
+        text = if (!instagram.isNullOrEmpty()) {
+            "$INSTAGRAM_BASE_URL${instagram.replace("@", "")}"
+        } else {
+            stringResource(R.string.profile_screen_instagram_placeholder)
+        },
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.INSTAGRAM)
         }
@@ -314,8 +317,11 @@ private fun SocialLinksComponent(
 
     EditImageItem(
         iconRes = R.drawable.ic_linkedin,
-        text = linkedin?.let { "$LINKEDIN_BASE_URL$it" }
-            ?: stringResource(R.string.profile_screen_linkedin_placeholder),
+        text = if (!linkedin.isNullOrEmpty()) {
+            "$LINKEDIN_BASE_URL$linkedin"
+        } else {
+            stringResource(R.string.profile_screen_linkedin_placeholder)
+        },
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.LINKEDIN)
         }
@@ -329,7 +335,11 @@ private fun SocialLinksComponent(
 
     EditImageItem(
         iconRes = R.drawable.ic_globe,
-        text = website ?: stringResource(R.string.profile_screen_website_placeholder),
+        text = if (!website.isNullOrEmpty()) {
+            website
+        } else {
+            stringResource(R.string.profile_screen_website_placeholder)
+        },
         onClick = {
             onOpenBottomSheet(EditSocialMediaBottomSheetType.WEBSITE)
         }

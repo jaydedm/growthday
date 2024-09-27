@@ -99,10 +99,9 @@ private fun EditProfileContent(
         mutableStateOf(TextFieldValue(text = text))
     }
     val isSaveEnabled = remember { mutableStateOf(false) }
-    val invalidLink = stringResource(R.string.invalid_link)
     val errorMessage = remember { mutableStateOf<String?>(null) }
 
-    isSaveEnabled.value = textState.value.text.isNotEmpty() && textState.value.text != text
+    isSaveEnabled.value =  textState.value.text != text
 
     Column(
         modifier = Modifier
@@ -155,11 +154,7 @@ private fun EditProfileContent(
 
             TextButton(
                 onClick = {
-                    if (textState.value.text.length > 1) {
                         onSave(textState.value.text, type)
-                    } else {
-                        errorMessage.value = invalidLink
-                    }
                 },
                 enabled = isSaveEnabled.value,
                 modifier = Modifier.constrainAs(saveButton) {
@@ -208,7 +203,7 @@ private fun EditProfileContent(
             prefix = {
                 val prefix = when (type) {
                     LINKEDIN -> LINKEDIN_BASE_URL
-                    WEBSITE -> "www."
+                    WEBSITE -> "https://"
                     INSTAGRAM -> "@"
                     else -> null
                 }
