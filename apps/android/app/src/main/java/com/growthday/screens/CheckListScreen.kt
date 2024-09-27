@@ -178,10 +178,12 @@ private fun CheckListContent(
     checklistItems: List<CompletableChecklistItem>
 ) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
+    val calendarViewModel = LocalCalendarViewModelProvider.current
     val placeholderItemCount by checklistViewModel.placeholderItemCount.collectAsState()
     val isLoading by checklistViewModel.isLoading.collectAsState()
     var shouldRequestFocus by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    val selectedDate by calendarViewModel.selectedDate.collectAsState()
 
     Column(
         modifier = Modifier
@@ -202,7 +204,10 @@ private fun CheckListContent(
                     .fillMaxWidth()
             ) {
                 items(checklistItems, key = { it.checklistItem.id }) { item ->
-                    CheckListItem(item)
+                    val isTodayOrFuture = LocalDate.parse(item.checklistItem.date) <= selectedDate
+                    if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
+                        CheckListItem(item = item)
+                    }
                 }
                 items(placeholderItemCount) { index ->
                     PlaceholderCheckListItem(
