@@ -1,6 +1,7 @@
 package com.growthday
 
 import android.app.Application
+import android.util.Log
 import com.growthday.services.DataDogService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
@@ -17,6 +18,9 @@ class MainApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            Log.e("GlobalExceptionHandler", "Uncaught exception: ", throwable)
+        }
         AmplifyConfig.initialize(this)
 
         CoroutineScope(Dispatchers.Default).launch {

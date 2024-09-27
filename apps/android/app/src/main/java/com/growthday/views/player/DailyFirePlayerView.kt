@@ -152,7 +152,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
                         entityLikesViewModel,
                         EntityLikesThemeVariant.White
                     )
-                    CommentButton()
+                    CommentButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -361,11 +361,36 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
 }
 
 @Composable
-private fun CommentButton() {
+private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
+    val scope = rememberCoroutineScope()
+    val playerModel = rememberPlayerViewModel()
+    val dailyFire = LocalDailyFire.current
+
+    suspend fun expand() {
+        if (mediaItemType == EntityType.DAILYFIRE && isPlaying) {
+            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+            MediaPlayerUIState.isVisible.value = true
+            return
+        }
+        if (mediaItemType != EntityType.DAILYFIRE) {
+            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+            MediaPlayerUIState.isVisible.value = true
+            dailyFire?.apply {
+                getMediaItems().let {
+                    playerModel.initialize()
+                    playerModel.add(it)
+                }
+            }
+            return
+        }
+    }
+
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = { /*TODO*/ }) {
+        IconButton(onClick = {  scope.launch {
+            expand()
+        } }) {
             Icon(
                 painterResource(id = R.drawable.comment),
                 contentDescription = "Comment on Daily Fire Icon",
