@@ -109,7 +109,7 @@ fun CheckListScreen() {
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
     val isCelebrationModalPresented by checkListViewModel.isCelebrationModalPresented.collectAsState()
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
     val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMM, yyyy", Locale.getDefault()) }
