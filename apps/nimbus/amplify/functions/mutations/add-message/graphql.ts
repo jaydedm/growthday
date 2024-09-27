@@ -11,8 +11,9 @@ export const getChatRoom = `
 `;
 
 export const createMessage = `
-mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageType = TEXT, $metadata: String = "") {
-  createMessage(input: {content: $content, roomId: $roomId, type: $type, metadata: $metadata}) {
+mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageType = TEXT, mediaPosition: Int = 0, $metadata: String = "") {
+  createMessage(input: {content: $content, roomId: $roomId, type: $type, mediaPosition: $mediaPosition, metadata: $metadata }){
+    mediaPosition
     content
     createdAt
     id
@@ -22,5 +23,13 @@ mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageTy
     roomId
     type
     updatedAt
-  }
+    authorId {
+      displayName
+      publicProfileId
+      profileImage {
+        height
+        s3Key
+        width
+      }
+    }
 }`;

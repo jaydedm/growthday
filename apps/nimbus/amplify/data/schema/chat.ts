@@ -6,6 +6,7 @@ export const chatSchema = {
   Message: a
     .model({
       content: a.string().required(),
+      mediaPosition: a.integer().required(),
       // Non-visible content associated with the message type
       metadata: a.string(),
       roomId: a.id().required(),
@@ -18,14 +19,12 @@ export const chatSchema = {
           allow.owner().to(['create', 'read', 'delete']),
           allow.authenticated().to(['read'])
         ]),
-      authorId: a.belongsTo('UserProfile', 'owner'),
+      author: a.belongsTo('UserProfile', 'owner'),
       createdAt: a.datetime()
     })
     .secondaryIndexes((index) => [
-      index('roomId')
-        .sortKeys(['createdAt'])
-        .name('byRoom')
-        .queryField('listMessagesByRoom')
+      index('roomId').sortKeys(['createdAt']),
+      index('roomId').sortKeys(['mediaPosition'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
@@ -57,6 +56,7 @@ export const chatSchema = {
       roomId: a.id().required(),
       type: a.string().required(),
       content: a.string().required(),
+      mediaPosition: a.integer().required(),
       metadata: a.string()
     })
     .returns(a.ref('Message'))

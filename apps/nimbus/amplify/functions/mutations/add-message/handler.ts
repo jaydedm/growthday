@@ -1,13 +1,13 @@
 import { env } from '$amplify/env/add-message';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { generateClient, GraphQLResult } from 'aws-amplify/api';
+import { GraphQLResult } from 'aws-amplify/api';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+import { appsyncClient } from '../../utils/appsync-client';
 import { assertAuthValidation } from '../../utils/validations';
 import { createMessage, getChatRoom } from './graphql';
-import { appsyncClient } from '../../utils/appsync-client';
 
 const logger = new Logger({
   serviceName: 'AddMessageHandler',
@@ -31,7 +31,7 @@ type ChatRoom = Schema['ChatRoom']['type'];
 export const handler = async (
   event: any
 ): Promise<Message | null | undefined> => {
-  const { roomId, type, content, metadata } = event.arguments;
+  const { roomId, type, content, mediaPosition, metadata } = event.arguments;
 
   if (!endpoint) {
     logger.error('Unable to find the GraphQL endpoint: ', process.env);
@@ -57,6 +57,7 @@ export const handler = async (
     // Create and return the new chat message.
     const message: Message = await createChatMessage(
       content,
+      mediaPosition,
       roomId,
       type,
       metadata ?? null,
@@ -103,6 +104,7 @@ async function fetchChatRoom(
  * @param {string} content - The content of the message.
  * @param {string} roomId - The ID of the chat room.
  * @param {string} type - The type of message.
+ * @param {integer} mediaPosition - The media position at the time of message.
  * @param {string | null} metadata - Optional metadata associated with the message.
  * @param {any} appsyncClient - The AppSync client to use for the request.
  * @returns {Promise<Message>} - A promise that resolves to the created Message object.
@@ -110,6 +112,7 @@ async function fetchChatRoom(
  */
 async function createChatMessage(
   content: string,
+  mediaPosition: number,
   roomId: string,
   type: string,
   metadata: string | null,
@@ -121,6 +124,7 @@ async function createChatMessage(
       content,
       roomId,
       type,
+      mediaPosition,
       metadata
     }
   })) as GraphQLResult<{ createMessage: Message }>;
