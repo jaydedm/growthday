@@ -34,17 +34,9 @@ class ChecklistViewModel {
                 }
                 
                 if frequency1 == frequency2 {
-                    let date1 = item1.checklistItem.date
-                    let date2 = item2.checklistItem.date
-                    
-                    if date1 == date2 {
-                        let title1 = item1.checklistItem.title
-                        let title2 = item2.checklistItem.title
-                        
-                        return title1 < title2
+                    if  let date1 = item1.checklistItem.createdAt, let date2 = item2.checklistItem.createdAt{
+                        return date1 < date2
                     }
-                    
-                    return date1 > date2
                 }
                 
                 return frequency1 < frequency2
@@ -279,7 +271,8 @@ class ChecklistViewModel {
                 title: newTitle,
                 frequency: .daily,
                 date: selectedDate.toYearMonthDay(),
-                weekday: .none
+                weekday: .none,
+                createdAt: originalChecklistItem.createdAt
             )
             
             // The ItemCompletion for the replacement item - used to retain completion status, order, etc

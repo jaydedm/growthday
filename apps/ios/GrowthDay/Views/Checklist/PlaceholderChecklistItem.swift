@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 import Foundation
 
 struct PlaceholderCheckListItem: View {
@@ -57,6 +58,7 @@ struct PlaceholderCheckListItem: View {
     private func saveTask() {
         var checklistItem = placeholderItem
         checklistItem.title = title
+        checklistItem.createdAt = Temporal.DateTime.now()
         title = ""
         checklistModel.add(placeholder: checklistItem)
     }
