@@ -310,6 +310,8 @@ Resources:
         - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
         - SQSPollerPolicy:
             QueueName: !GetAtt RevenueCatBrazeEventsDevQueue.QueueName
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_dev/*
       Events:
         SQSEvent:
           Type: SQS
