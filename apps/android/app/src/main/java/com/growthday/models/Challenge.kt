@@ -1,5 +1,6 @@
 package com.growthday.models
 
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.media3.common.MediaItem
@@ -9,6 +10,7 @@ import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.amplifyframework.datastore.generated.model.SocialProof
+import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.asMediaItem
 import com.growthday.views.player.MediaPlayerUIState
@@ -30,7 +32,7 @@ data class Challenge(
 ) {
     fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
 
-    fun hasLockedMessage(): String? {
+    fun hasLockedMessage(context: Context): String? {
         return startTime?.let {
             val currentDateTime = OffsetDateTime.now()
             val challengeStartDateTime =
@@ -39,10 +41,41 @@ data class Challenge(
             val duration = ChronoUnit.MINUTES.between(currentDateTime, challengeStartDateTime)
 
             when {
-                duration >= 60 * 24 * 7 -> "Unlock in ${duration / (60 * 24 * 7)} weeks"
-                duration >= 60 * 24 -> "Unlock in ${duration / (60 * 24)} days"
-                duration >= 60 -> "Unlock in ${duration / 60} hours"
-                duration > 0 -> "Unlock in $duration minutes"
+                duration >= MINUTES_IN_WEEK -> {
+                    val weeks = duration / MINUTES_IN_WEEK
+                    context.resources.getQuantityString(
+                        R.plurals.unlock_in_weeks,
+                        weeks.toInt(),
+                        weeks
+                    )
+                }
+
+                duration >= MINUTES_IN_DAY -> {
+                    val days = duration / MINUTES_IN_DAY
+                    context.resources.getQuantityString(
+                        R.plurals.unlock_in_days,
+                        days.toInt(),
+                        days
+                    )
+                }
+
+                duration >= MINUTES_IN_HOUR -> {
+                    val hours = duration / MINUTES_IN_HOUR
+                    context.resources.getQuantityString(
+                        R.plurals.unlock_in_hours,
+                        hours.toInt(),
+                        hours
+                    )
+                }
+
+                duration > 0 -> {
+                    context.resources.getQuantityString(
+                        R.plurals.unlock_in_minutes,
+                        duration.toInt(),
+                        duration
+                    )
+                }
+
                 else -> null
             }
         }
@@ -58,6 +91,11 @@ data class Challenge(
     val days: List<ChallengeDayModel>
         get() = children?.entities?.sortedBy { it.order ?: 0 } ?: emptyList()
 
+    companion object {
+        const val MINUTES_IN_HOUR = 60
+        const val MINUTES_IN_DAY = 60 * 24
+        const val MINUTES_IN_WEEK = 60 * 24 * 7
+    }
 }
 
 data class ChallengeChildrenRelationship(

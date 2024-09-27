@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,9 +47,10 @@ fun ChallengeIntroductionTab(
     joinChallenge: () -> Unit,
     openDayTask: (Int) -> Unit,
 ) {
+    val context = LocalContext.current
     val challenge = uiState.challenge
     val challengeProgress = uiState.challengeProgress
-    val isChallengeLocked = challenge?.hasLockedMessage() != null
+    val isChallengeLocked = challenge?.hasLockedMessage(context) != null
 
     LazyColumn(
         modifier = Modifier

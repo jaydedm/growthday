@@ -3,7 +3,6 @@ package com.growthday.views.journal
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -72,9 +71,7 @@ fun JournalTypeSelector(
                 MaterialTheme.colorScheme.surfaceContainerLow
             ),
             shape = RoundedCornerShape(10),
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .offset(y = (-18).dp)
+            modifier = Modifier.padding(horizontal = 16.dp)
         ) {
             Icon(
                 imageVector = type.icon,

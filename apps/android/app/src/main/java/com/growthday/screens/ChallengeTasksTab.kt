@@ -83,14 +83,14 @@ fun ChallengeTasksTab(
 ) {
     val devOptionsModel = LocalDeveloperOptionsProvider.current
     val futureDaysEnabled by devOptionsModel.challengeCompleteFutureDaysEnabled.collectAsState()
-
+    val context = LocalContext.current
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
     val selectedDayStatus = dayStatusList?.getOrNull(selectedDayIndex)
     val hasCompletedPreviousDay = selectedDayStatus?.isEnabled ?: true
     val restrictionMessage = when {
         !isUserInChallenge -> stringResource(R.string.join_challenge_to_unlock)
-        uiState.challenge?.hasLockedMessage() != null -> uiState.challenge.hasLockedMessage()
+        uiState.challenge?.hasLockedMessage(context) != null -> uiState.challenge.hasLockedMessage(context)
         selectedDayStatus?.nextDayRestrictionMessage != null -> selectedDayStatus.nextDayRestrictionMessage
         !hasCompletedPreviousDay -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null

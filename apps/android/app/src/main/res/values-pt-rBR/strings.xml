@@ -320,4 +320,23 @@
   <string name="invalid_username">Nome de usuário inválido</string>
   <string name="invalid_link">Link inválido</string>
   <string name="phone_number">Número de telefone</string>
+  <string name="meetup_detail_label">Detalhes do encontro</string>
+  <string name="take_notes_label">Anote suas observações</string>
+  <string name="tasks_completed">Tarefas concluídas!</string>
+  <plurals name="unlock_in_weeks">
+    <item quantity="one">Desbloquear em %d semana</item>
+    <item quantity="other">Desbloquear em %d semanas</item>
+  </plurals>
+  <plurals name="unlock_in_days">
+    <item quantity="one">Desbloquear em %d dia</item>
+    <item quantity="other">Desbloquear em %d dias</item>
+  </plurals>
+  <plurals name="unlock_in_hours">
+    <item quantity="one">Desbloquear em %d hora</item>
+    <item quantity="other">Desbloquear em %d horas</item>
+  </plurals>
+  <plurals name="unlock_in_minutes">
+    <item quantity="one">Desbloquear em %d minuto</item>
+    <item quantity="other">Desbloquear em %d minutos</item>
+  </plurals>
 </resources>

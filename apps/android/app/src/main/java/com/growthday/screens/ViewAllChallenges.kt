@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -263,6 +264,7 @@ private fun NotStartedChallengeCard(
     challengeUiModel: ChallengeUiModel,
     handleClick: (String) -> Unit,
 ) {
+    val context = LocalContext.current
     Box(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
@@ -291,7 +293,7 @@ private fun NotStartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            challengeUiModel.challenge?.hasLockedMessage()?.let {
+            challengeUiModel.challenge?.hasLockedMessage(context)?.let {
                 LockedComponent(
                     message = it,
                     days = challengeUiModel.days,
@@ -312,6 +314,7 @@ private fun StartedChallengeCard(
     challengeUiModel: ChallengeUiModel,
     handleClick: (String) -> Unit,
 ) {
+    val context = LocalContext.current
     val progress = if (challengeUiModel.totalTasks > 0) {
         challengeUiModel.completedTasksCount / challengeUiModel.totalTasks.toFloat()
     } else {
@@ -350,7 +353,7 @@ private fun StartedChallengeCard(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            challengeUiModel.challenge?.hasLockedMessage()?.let {
+            challengeUiModel.challenge?.hasLockedMessage(context)?.let {
                 LockedComponent(
                     message = it,
                     days = challengeUiModel.days,
