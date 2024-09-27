@@ -1,5 +1,7 @@
 package com.growthday.utils
 
+import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.google.i18n.phonenumbers.Phonenumber
 import org.jetbrains.annotations.NonNls
 
 @NonNls
@@ -24,4 +26,15 @@ fun isValidZipCode(zipCode: String): Boolean {
 fun isValidFullName(fullName: String): Boolean {
     val fullNameRegex = "^[A-Za-z]+(?:\\s[A-Za-z]+){1,3}$"
     return fullName.matches(fullNameRegex.toRegex())
+}
+
+@NonNls
+fun isValidPhoneNumber(phoneNumber: String, regionCode: String): Boolean {
+    return try {
+        val phoneUtil = PhoneNumberUtil.getInstance()
+        val parsedNumber: Phonenumber.PhoneNumber = phoneUtil.parse(phoneNumber, regionCode)
+        phoneUtil.isValidNumber(parsedNumber)
+    } catch (e: Exception) {
+        false
+    }
 }

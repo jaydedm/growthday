@@ -35,6 +35,7 @@ import com.growthday.R
 import com.growthday.models.SnackbarManager
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.isValidPhoneNumber
 import com.hbb20.CountryCodePicker
 import kotlinx.coroutines.launch
 
@@ -44,17 +45,18 @@ fun ChangePhoneScreen() {
     val authSession = LocalAuthSession.current
     var phoneNumber by remember { mutableStateOf("") }
     var countryCode by remember { mutableStateOf("") }
+    var regionCode by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val successMessage = stringResource(id = R.string.phone_number_updated_successfully)
     val invalidMessage = stringResource(id = R.string.invalid_phone_number)
     val countryPickerColor = MaterialTheme.colorScheme.onSurface.toArgb()
+    val phoneWithCountryCode = "$countryCode$phoneNumber"
 
     suspend fun savePhoneNumber() {
-        val phone = "$countryCode$phoneNumber"
-        val response = authSession.updatePhoneNumber(phone)
+        val response = authSession.updatePhoneNumber(phoneWithCountryCode)
         if (response.nextStep.updateAttributeStep == AuthUpdateAttributeStep.DONE) {
-            authSession.phone.postValue(phone)
+            authSession.phone.postValue(phoneWithCountryCode)
             youNavController.popBackStack()
             SnackbarManager.show(successMessage)
         }
@@ -63,7 +65,7 @@ fun ChangePhoneScreen() {
     fun handleSave() {
         errorMessage = null
 
-        if (phoneNumber.isEmpty() || countryCode.isEmpty()) {
+        if (!isValidPhoneNumber(phoneWithCountryCode, regionCode)) {
             errorMessage = invalidMessage
             return
         }
@@ -117,8 +119,10 @@ fun ChangePhoneScreen() {
                                     setContentColor(countryPickerColor)
                                     setArrowColor(countryPickerColor)
                                     countryCode = selectedCountryCodeWithPlus
+                                    regionCode = selectedCountryNameCode
                                     setOnCountryChangeListener {
                                         countryCode = selectedCountryCodeWithPlus
+                                        regionCode = selectedCountryNameCode
                                     }
                                 }
                             },
