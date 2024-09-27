@@ -21,7 +21,7 @@ import {
   MenuSelectHeading
 } from 'mui-tiptap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { extensions, SubmitShortcut } from './config';
+import { extensions, SubmitShortcut, EscapeShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
@@ -34,6 +34,7 @@ export function InitializeEditor({
   onChange,
   onUpdate,
   onSubmit,
+  onEscape,
   onValidate,
   maxLength,
   error,
@@ -43,6 +44,7 @@ export function InitializeEditor({
   const [isValidState, setIsValidState] = useState<boolean>();
   const onValidateRef = useUpdatedValue(onValidate);
   const onSubmitRef = useUpdatedValue(onSubmit);
+  const onEscapeRef = useUpdatedValue(onEscape);
   const linguiContext = useLingui();
   const lastContentRef = useRef<string>('');
   const renderControls = useCallback(() => {
@@ -166,11 +168,18 @@ export function InitializeEditor({
             })
           ]
         : []),
+      ...(onEscapeRef.current
+        ? [
+            EscapeShortcut.configure({
+              onEscape: (editor: Editor) => onEscapeRef.current?.(editor)
+            })
+          ]
+        : []),
       Placeholder.configure({
         placeholder
       })
     ],
-    [onSubmitRef, placeholder]
+    [onSubmitRef, onEscapeRef, placeholder]
   );
 
   return (

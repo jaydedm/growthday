@@ -22,7 +22,7 @@ const InitializeEditor = dynamic(
   }
 );
 
-function calculateHeight(rows?: number, expand?: boolean) {
+export function calculateEditorHeight(rows?: number, expand?: boolean) {
   return rows
     ? (expand ? 0 : TOOLBAR_HEIGHT) + EXTRA_PADDING * 2 + rows * LINE_HEIGHT
     : undefined;
@@ -44,8 +44,8 @@ export const Editor = forwardRef<
         duration: theme.transitions.duration.shortest
       })
     })}
-    minHeight={calculateHeight(minRows, props.autoExpandToolbar)}
-    maxHeight={calculateHeight(maxRows)}
+    minHeight={calculateEditorHeight(minRows, props.autoExpandToolbar)}
+    maxHeight={calculateEditorHeight(maxRows)}
     {...ContainerProps}
   >
     <InitializeEditor editorRef={ref} {...props} />

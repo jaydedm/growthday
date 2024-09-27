@@ -29,13 +29,17 @@ type UpdateJournalProps = {
   onCancel?: () => void;
   onFinish?: () => void;
   onCancelOrFinish?: () => void;
+  hideJournalPrompt?: boolean;
+  hideImageUpload?: boolean;
 };
 
 export function UpdateJournal({
   journal,
   onFinish,
   onCancelOrFinish,
-  onCancel
+  onCancel,
+  hideJournalPrompt,
+  hideImageUpload
 }: UpdateJournalProps) {
   const [isValid, setIsValid] = useState(false);
   const { journalType, customPrompts, id } = journal;
@@ -46,7 +50,6 @@ export function UpdateJournal({
   const draftJournal = journalStore.useTracked.update()[id];
   const responses = draftJournal?.responses || existingResponses;
 
-  const setUpdateResponses = journalStore.set.setUpdateResponses;
   const resetUpdateResponses = journalStore.set.resetUpdateResponses;
 
   const responsesRef = useUpdatedValue<string[]>(responses ?? []);
@@ -140,16 +143,38 @@ export function UpdateJournal({
     []
   );
 
+  const actions = (
+    <Stack justifyContent="flex-end">
+      <Button
+        disabled={isPending}
+        variant="text"
+        onClick={handleCancel}
+        color="inherit"
+        size="small"
+      >
+        <Trans id="journal.cancel">Cancel</Trans>
+      </Button>
+      <LoadingButton
+        {...((isEmptyResponse || !isValid) && { disabled: true })}
+        loading={isPending}
+        onClick={handleUpdate}
+      >
+        <Trans id="journal.update">Update</Trans>
+      </LoadingButton>
+    </Stack>
+  );
+
   return (
     <Stack direction="column" spacing={3}>
       {questions.map((question, index, array) => (
         <Stack key={`${journalType}-${index}`} direction="column">
-          {question && (
+          {!hideJournalPrompt && question && (
             <Typography variant="body2" fontWeight={600}>
               {question}
             </Typography>
           )}
           <JournalEditor
+            onEscape={handleCancel}
             onValidate={(params) => setIsValid(params.isValid)}
             promptCount={array.length}
             editorRef={(ref) => {
@@ -163,32 +188,19 @@ export function UpdateJournal({
           />
         </Stack>
       ))}
-      <ImageUploadList
-        skipDelete
-        feature="journal"
-        value={images}
-        onChange={setImages}
-        maxFiles={10}
-      >
-        <Stack>
-          <Button
-            disabled={isPending}
-            variant="text"
-            onClick={handleCancel}
-            color="inherit"
-            size="small"
-          >
-            <Trans id="journal.cancel">Cancel</Trans>
-          </Button>
-          <LoadingButton
-            {...((isEmptyResponse || !isValid) && { disabled: true })}
-            loading={isPending}
-            onClick={handleUpdate}
-          >
-            <Trans id="journal.update">Update</Trans>
-          </LoadingButton>
-        </Stack>
-      </ImageUploadList>
+      {hideImageUpload ? (
+        actions
+      ) : (
+        <ImageUploadList
+          skipDelete
+          feature="journal"
+          value={images}
+          onChange={setImages}
+          maxFiles={10}
+        >
+          {actions}
+        </ImageUploadList>
+      )}
     </Stack>
   );
 }

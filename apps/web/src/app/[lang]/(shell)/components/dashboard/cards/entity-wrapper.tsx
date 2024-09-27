@@ -115,7 +115,9 @@ export function DashboardEntityWrapper({
 
   return (
     <CardToModal isExpanded={showMoreComments} onClose={closeBackDrop}>
-      <Box sx={{ zIndex: 1 }}>{children}</Box>
+      <Box zIndex={1} position="relative">
+        {children}
+      </Box>
       <TabContext value={value}>
         <TabList
           textColor="inherit"

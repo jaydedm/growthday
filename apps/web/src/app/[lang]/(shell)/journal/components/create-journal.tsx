@@ -26,9 +26,7 @@ import {
   journalPrompts
 } from '../constants/journal-prompts';
 import { ImageUploadList } from '@/components/image-upload-list';
-import { S3Image } from '@/components/s3-image';
 import Box from '@mui/material/Box';
-import { absoluteFill } from '@/utils/styles';
 
 type CreateJournalProps = {
   isLoading?: boolean;
@@ -43,7 +41,6 @@ type CreateJournalProps = {
   onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
   readOnly?: boolean;
   customPrompt?: string | null;
-  customPromptImage?: UploadedImage | null;
 };
 
 export function CreateJournal({
@@ -59,7 +56,6 @@ export function CreateJournal({
   // Make editor readonly and disable submit
   readOnly,
   customPrompt,
-  customPromptImage,
   onBeforeCreate
 }: CreateJournalProps) {
   const userId = authStore.useTracked.userId();
@@ -260,40 +256,6 @@ export function CreateJournal({
           </Button>
         )}
         <Stack direction="column" spacing={2} position="relative">
-          {customPrompt && (
-            <Box
-              sx={{
-                borderRadius: 1,
-                overflow: 'hidden',
-                backgroundColor: 'grey.900',
-                position: 'relative',
-                p: 3
-              }}
-            >
-              {customPromptImage?.s3Key && (
-                <>
-                  <S3Image
-                    s3Key={customPromptImage.s3Key}
-                    fill
-                    style={{ objectFit: 'cover', zIndex: 0 }}
-                  />
-                  <Box
-                    sx={[absoluteFill, { backgroundColor: 'rgba(0,0,0,0.5)' }]}
-                  />
-                </>
-              )}
-              {/* background is always going to be dark or image, thereby white text */}
-              <Typography
-                position="relative"
-                zIndex={2}
-                textAlign="center"
-                color="white"
-                fontWeight={600}
-              >
-                {customPrompt}
-              </Typography>
-            </Box>
-          )}
           <Box
             sx={[
               compact ? { mt: '-8px!important', mx: '-8px!important' } : {},

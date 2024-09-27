@@ -1,5 +1,7 @@
 'use client';
 
+import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import Stack from '@mui/material/Stack';
 import {
   MutableRefObject,
   useCallback,
@@ -11,8 +13,6 @@ import { SwiperClass, SwiperRef } from 'swiper/react';
 import { Trans } from '@lingui/macro';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
 import { DashboardCardItem } from '@/api/dashboard/types';
-import { ListJournalTaskEntries } from '@/app/[lang]/(shell)/components/dashboard/cards/journal-card';
-import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
 import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
 import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
 import { Loading } from '@/components/loading';
@@ -141,16 +141,13 @@ function LifescoreCreateCard({
       })}
       {card.customPrompt && (
         <Box p={{ xs: 0, sm: 2, md: 4 }}>
-          <CreateJournal
+          <JournalInlineEditor
             isLoading={isLoading}
+            parentId={parentId}
             customPrompt={card.customPrompt}
             customPromptImage={card.image}
-            parentId={parentId}
             onBeforeCreate={onBeforeJournalCreate}
             onCreate={onJournalCreate}
-            paperContainerStyles={{ boxShadow: 'none', p: 2, pt: 0 }}
-            disableAutofocus
-            hideJournalPrompts
           />
         </Box>
       )}
@@ -200,10 +197,17 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
             <Loading />
           </Box>
         ) : data ? (
-          <>
+          <Stack direction="column" spacing={3}>
             <LifescoreHistoryCard lifescoreType={lifescoreType} />
-            <ListJournalTaskEntries parentId={data.id} />
-          </>
+            <JournalInlineEditor
+              parentId={data.id}
+              customPrompt={card.customPrompt}
+              hideDate={false}
+              hideJournalPrompts={false}
+              hideJournalCustomPrompt
+              disableContentContainerStyles
+            />
+          </Stack>
         ) : (
           <LifescoreCreateCard
             lifescoreType={lifescoreType}

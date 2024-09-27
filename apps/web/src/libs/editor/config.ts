@@ -41,6 +41,23 @@ export const SubmitShortcut = Extension.create({
   }
 });
 
+export const EscapeShortcut = Extension.create({
+  name: 'EscapeShortcut',
+  addKeyboardShortcuts() {
+    return {
+      Escape: () => {
+        this.options.onEscape(this.editor);
+        return true;
+      }
+    };
+  },
+  addOptions() {
+    return {
+      onEscape: (editor: Editor) => {}
+    };
+  }
+});
+
 export const extensions = [
   // Blockquote must come after Bold, since we want the "Cmd+B" shortcut to
   // have lower precedence than the Blockquote "Cmd+Shift+B" shortcut.

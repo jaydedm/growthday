@@ -1,5 +1,6 @@
 'use client';
 
+import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import {
   Accordion,
   AccordionDetails,
@@ -197,11 +198,7 @@ export function ScoreActivityCard({
           </Box>
 
           {showJournalEditor && (
-            <CreateJournal
-              parentId={lifescore.id}
-              hideJournalPrompts
-              paperContainerStyles={{ p: 0, boxShadow: 'none' }}
-            />
+            <JournalInlineEditor hideDate={false} parentId={lifescore.id} />
           )}
         </AccordionDetails>
       </Accordion>

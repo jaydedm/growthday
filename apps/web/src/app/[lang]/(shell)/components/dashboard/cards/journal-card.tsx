@@ -1,42 +1,12 @@
 'use client';
 
-import { CardHeader, Stack, Typography } from '@mui/material';
+import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import { CardContent, CardHeader, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { DashboardCardProps } from './types';
-import { useListJournalsByParentId } from '../../../journal/api/list';
 import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
-import { CreateJournal } from '@/app/[lang]/(shell)/journal/components/create-journal';
-import { JournalEntry } from '@/app/[lang]/(shell)/journal/components/journal-entry';
 import { CommentParentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
-
-type ListJournalTaskEntriesProps = {
-  parentId: string;
-};
-
-export function ListJournalTaskEntries({
-  parentId
-}: ListJournalTaskEntriesProps) {
-  const { data: list } = useListJournalsByParentId({
-    parentId
-  });
-
-  if (list?.length) {
-    return (
-      <Stack direction="column">
-        {list.map((journal) => (
-          <JournalEntry
-            journal={journal}
-            key={journal.id}
-            cardProps={{ boxShadow: 'none' }}
-          />
-        ))}
-      </Stack>
-    );
-  }
-
-  return null;
-}
 
 export function JournalCard({ card, onComplete }: DashboardCardProps) {
   const parentId = `dashboard#${card.date}#${card.id}`;
@@ -54,22 +24,14 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
       commentsTitle={<CardHeader title={title} />}
     >
       <CardHeader title={title} action={<JournalPrivacy />} />
-      <CreateJournal
-        customPrompt={card.customPrompt}
-        customPromptImage={card.image}
-        parentId={parentId}
-        onCreate={onComplete}
-        paperContainerStyles={{
-          boxShadow: 'none',
-          p: 2,
-          pt: 0,
-          pb: 1
-        }}
-        disableAutofocus
-        hideJournalPrompts
-        hideImageUpload
-      />
-      <ListJournalTaskEntries parentId={parentId} />
+      <CardContent>
+        <JournalInlineEditor
+          parentId={parentId}
+          customPrompt={card.customPrompt}
+          customPromptImage={card.image}
+          onCreate={onComplete}
+        />
+      </CardContent>
     </DashboardCardWrapper>
   );
 }

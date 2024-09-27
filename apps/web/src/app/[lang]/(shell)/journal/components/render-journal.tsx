@@ -1,5 +1,6 @@
 import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
+import { SxProps, Theme } from '@mui/material/styles';
 import compact from 'lodash-es/compact';
 import {
   journalPromptQuestions,
@@ -10,12 +11,21 @@ import { useMemo } from 'react';
 import { JournalItem } from '../types';
 import Typography from '@mui/material/Typography';
 import { ImageUploadList } from '@/components/image-upload-list';
+import Box from '@mui/material/Box';
 
 export type RenderJournalProps = {
   journal: JournalItem;
+  hideJournalPrompt?: boolean;
+  contentContainerStyles?: SxProps<Theme>;
+  onClick?: () => void;
 };
 
-export function RenderJournal({ journal }: RenderJournalProps) {
+export function RenderJournal({
+  journal,
+  hideJournalPrompt,
+  contentContainerStyles,
+  onClick
+}: RenderJournalProps) {
   const { journalType, customPrompts, responses } = journal;
   const { i18n } = useLingui();
 
@@ -40,14 +50,32 @@ export function RenderJournal({ journal }: RenderJournalProps) {
     <Stack direction="column" spacing={3}>
       {responses?.map((response, index) =>
         response ? (
-          <Stack key={index} direction="column">
-            {questions[index] && (
+          <Box key={index}>
+            {!hideJournalPrompt && questions[index] && (
               <Typography variant="body2" fontWeight={600} gutterBottom>
                 {questions[index]}
               </Typography>
             )}
-            <RenderHTML>{response}</RenderHTML>
-          </Stack>
+            <RenderHTML
+              onClick={onClick}
+              sx={[
+                {
+                  cursor: 'text',
+                  borderRadius: 0.5,
+                  padding: '4px 6px',
+                  margin: '0 -6px',
+                  '&:hover': {
+                    backgroundColor: 'action.hover'
+                  }
+                },
+                ...(Array.isArray(contentContainerStyles)
+                  ? contentContainerStyles
+                  : [contentContainerStyles])
+              ]}
+            >
+              {response}
+            </RenderHTML>
+          </Box>
         ) : null
       )}
       <ImageUploadList feature="journal" value={compact(journal.images)} />

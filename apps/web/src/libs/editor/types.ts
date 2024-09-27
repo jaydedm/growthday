@@ -18,6 +18,7 @@ export type EditorProps = Partial<RichTextEditorProps> &
       | MutableRefObject<RichTextEditorRef>;
     onChange?: (content: string, editor: TipTapEditor) => void;
     onSubmit?: (content: string, editor: TipTapEditor) => void;
+    onEscape?: (editor: TipTapEditor) => void;
     onValidate?: (params: {
       isValid: boolean;
       length: number;

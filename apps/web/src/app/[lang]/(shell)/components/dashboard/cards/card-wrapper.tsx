@@ -4,6 +4,7 @@ import { ReactNode, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { CardToModal } from './card-to-modal-wrapper';
 import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import Box from '@mui/material/Box';
 
 const EntityComments = dynamic(
   () =>
@@ -35,7 +36,9 @@ export function DashboardCardWrapper({
 
   return (
     <CardToModal isExpanded={showMoreComments} onClose={closeBackDrop}>
-      {showMoreComments ? commentsTitle : children}
+      <Box zIndex={1} position="relative">
+        {showMoreComments ? commentsTitle : children}
+      </Box>
       {!disableShowMore && (
         <EntityComments
           parentType={parentType}

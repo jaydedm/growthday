@@ -1,7 +1,7 @@
-import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/challenge-task';
+import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import { ChallengeTaskProps } from './challenge-task';
 import { EntityType } from '@/__generated__/API';
-import { JournalChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/journal-challenge-task';
-import { ShareChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/share-challenge-task';
+import { ShareChallengeTask } from './share-challenge-task';
 import { useCompleteChallengeTask } from '@/api/challenges/complete';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -64,8 +64,10 @@ export function CustomChallengeTask({
   switch (task.entityType) {
     case EntityType.CHALLENGE_TASK_JOURNAL:
       return (
-        <JournalChallengeTask
-          isReadonly={isChallengeReadOnly}
+        <JournalInlineEditor
+          disableContentContainerStyles
+          hideDate={false}
+          readOnly={isChallengeReadOnly}
           parentId={parentId}
           onCreate={onComplete}
         />
