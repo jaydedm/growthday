@@ -1,6 +1,5 @@
 package com.growthday.services.api.requests
 
-import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.aws.ApiGraphQLRequestOptions
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
@@ -19,6 +18,7 @@ import com.growthday.models.AuthSessionModel
 import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.ModelSortDirection
+import java.time.Instant
 import java.util.UUID
 
 object CommentRequests {
@@ -44,7 +44,8 @@ object CommentRequests {
             .variable("input", "CreateCommentInput!", input)
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
             .selectionSet(
-                SelectionSet("",
+                SelectionSet(
+                    "",
                     hashSetOf(
                         SelectionSet("id"),
                         SelectionSet("content"),
@@ -56,23 +57,25 @@ object CommentRequests {
                         SelectionSet("updatedAt"),
                         SelectionSet("version"),
                         SelectionSet("visibility"),
-                        SelectionSet("author",
-                                hashSetOf(
-                                    SelectionSet("publicProfileId"),
-                                    SelectionSet("displayName"),
-                                    SelectionSet("owner"),
-                                    SelectionSet("bio"),
-                                    SelectionSet("createdAt"),
-                                    SelectionSet("updatedAt"),
-                                    SelectionSet("profileImage",
-                                        hashSetOf(
-                                            SelectionSet("s3Key"),
-                                            SelectionSet("height"),
-                                            SelectionSet("width"),
-                                        )
-                                    ),
+                        SelectionSet(
+                            "author",
+                            hashSetOf(
+                                SelectionSet("publicProfileId"),
+                                SelectionSet("displayName"),
+                                SelectionSet("owner"),
+                                SelectionSet("bio"),
+                                SelectionSet("createdAt"),
+                                SelectionSet("updatedAt"),
+                                SelectionSet(
+                                    "profileImage",
+                                    hashSetOf(
+                                        SelectionSet("s3Key"),
+                                        SelectionSet("height"),
+                                        SelectionSet("width"),
+                                    )
                                 ),
-                            )
+                            ),
+                        )
                     )
                 )
             )
@@ -94,35 +97,39 @@ object CommentRequests {
                     "",
                     hashSetOf(
                         SelectionSet("nextToken"),
-                        SelectionSet("items", hashSetOf(
-                            SelectionSet("content"),
-                            SelectionSet("id"),
-                            SelectionSet("createdAt"),
-                            SelectionSet("parentId"),
-                            SelectionSet("parentType"),
-                            SelectionSet("type"),
-                            SelectionSet("updatedAt"),
-                            SelectionSet("owner"),
-                            SelectionSet("version"),
-                            SelectionSet("visibility"),
-                            SelectionSet("author",
-                                hashSetOf(
-                                    SelectionSet("publicProfileId"),
-                                    SelectionSet("displayName"),
-                                    SelectionSet("owner"),
-                                    SelectionSet("bio"),
-                                    SelectionSet("createdAt"),
-                                    SelectionSet("updatedAt"),
-                                    SelectionSet("profileImage",
-                                        hashSetOf(
-                                            SelectionSet("s3Key"),
-                                            SelectionSet("height"),
-                                            SelectionSet("width"),
-                                        )
+                        SelectionSet(
+                            "items", hashSetOf(
+                                SelectionSet("content"),
+                                SelectionSet("id"),
+                                SelectionSet("createdAt"),
+                                SelectionSet("parentId"),
+                                SelectionSet("parentType"),
+                                SelectionSet("type"),
+                                SelectionSet("updatedAt"),
+                                SelectionSet("owner"),
+                                SelectionSet("version"),
+                                SelectionSet("visibility"),
+                                SelectionSet(
+                                    "author",
+                                    hashSetOf(
+                                        SelectionSet("publicProfileId"),
+                                        SelectionSet("displayName"),
+                                        SelectionSet("owner"),
+                                        SelectionSet("bio"),
+                                        SelectionSet("createdAt"),
+                                        SelectionSet("updatedAt"),
+                                        SelectionSet(
+                                            "profileImage",
+                                            hashSetOf(
+                                                SelectionSet("s3Key"),
+                                                SelectionSet("height"),
+                                                SelectionSet("width"),
+                                            )
+                                        ),
                                     ),
-                                ),
+                                )
                             )
-                        )),
+                        ),
                     )
                 )
             )
@@ -138,7 +145,8 @@ object CommentRequests {
             .variable("filter", "ModelSubscriptionCommentFilterInput", input)
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
             .selectionSet(
-                SelectionSet("",
+                SelectionSet(
+                    "",
                     hashSetOf(
                         SelectionSet("content"),
                         SelectionSet("id"),
@@ -150,14 +158,16 @@ object CommentRequests {
                         SelectionSet("owner"),
                         SelectionSet("version"),
                         SelectionSet("visibility"),
-                        SelectionSet("author",
+                        SelectionSet(
+                            "author",
                             hashSetOf(
                                 SelectionSet("displayName"),
                                 SelectionSet("bio"),
                                 SelectionSet("owner"),
                                 SelectionSet("publicProfileId"),
                                 SelectionSet("createdAt"),
-                                SelectionSet("profileImage",
+                                SelectionSet(
+                                    "profileImage",
                                     hashSetOf(
                                         SelectionSet("s3Key"),
                                         SelectionSet("height"),
@@ -181,21 +191,21 @@ data class CreateCommentInput(
     val type: CommentType,
     val parentType: CommentParentType,
     val visibility: CommentVisibility,
-    val owner: String
+    val owner: String,
 )
 
 data class CommentSubscriptionInput(
-    val parentId: BeginsWithFilter
+    val parentId: BeginsWithFilter,
 )
 
 data class BeginsWithFilter(
-    val beginsWith: String
+    val beginsWith: String,
 )
 
 data class ModelCommentByTypeInput(
-    val beginsWith: ParentIdHash
+    val beginsWith: ParentIdHash,
 )
 
 data class ParentIdHash(
-    val parentId: String
+    val parentId: String,
 )

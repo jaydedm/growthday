@@ -20,27 +20,55 @@ import kotlinx.coroutines.launch
 private const val TAG = "CommentsViewModel"
 
 class CommentViewModel : ViewModel() {
-    private val _comments = MutableStateFlow<List<Comment>?>(null)
-    val comments: StateFlow<List<Comment>?> = _comments
+    private val _comments = MutableStateFlow<List<Comment>>(emptyList())
+    val comments: StateFlow<List<Comment>> = _comments
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+
+    private var isFirstLoad = true
+
     private var onCreateSubscription: Job? = null
 
     fun getCommentList(parentId: String) {
         viewModelScope.launch {
-            CommentRequests.listCommentsByType(CommentType.COMMENT, parentId)?.let { comments ->
-                _comments.value = comments.toMutableList()
+            if (isFirstLoad) {
+                _isLoading.value = true
+            }
+
+            try {
+                CommentRequests.listCommentsByType(CommentType.COMMENT, parentId)?.let { comments ->
+                    _comments.value = comments.toMutableList()
+                }
+            } finally {
+                if (isFirstLoad) {
+                    _isLoading.value = false
+                    isFirstLoad = false
+                }
             }
         }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun subscribe(parentId: String) {
+        onCreateSubscription?.cancel()
+
         onCreateSubscription = viewModelScope.launch {
             val req = CommentRequests.onCreate(parentId)
             try {
                 Amplify.API.subscribe(req)
-                    .catch { Log.e("CommentViewModel", "Failed to process Subscription event", it) }
-                    .collect { comment ->
-                        _comments.value = _comments.value.orEmpty() + comment.data
+                    .catch { error ->
+                        Log.e(TAG, "Failed to process Subscription event", error)
+                    }
+                    .collect { response ->
+                        val newComment = response.data
+                        newComment?.let { comment ->
+                            if (_comments.value.none {
+                                    it.createdAt == comment.createdAt && it.content == comment.content
+                                }) {
+                                _comments.value += comment
+                            }
+                        }
                     }
             } catch (notEstablished: ApiException) {
                 Log.e(TAG, "Subscription not established", notEstablished)

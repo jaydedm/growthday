@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +62,8 @@ fun CommentListView(
 ) {
     val commentViewModel: CommentViewModel = viewModel()
     val comments by commentViewModel.comments.collectAsState()
+    val isLoading by commentViewModel.isLoading.collectAsState()
+
     val focusManager = LocalFocusManager.current
     var textState by remember { mutableStateOf(TextFieldValue("")) }
     val listState = rememberLazyListState()
@@ -72,7 +76,7 @@ fun CommentListView(
     }
 
     LaunchedEffect(comments) {
-        comments?.let { commentList ->
+        comments.let { commentList ->
             if (commentList.isNotEmpty()) {
                 listState.scrollToItem(commentList.size.minus(1))
             }
@@ -82,7 +86,7 @@ fun CommentListView(
     fun handleFocusChange() {
         scope.launch {
             delay(300)
-            comments?.let { commentList ->
+            comments.let { commentList ->
                 if (commentList.isNotEmpty()) {
                     listState.scrollToItem(commentList.size.minus(1))
                 }
@@ -105,62 +109,71 @@ fun CommentListView(
             .imePadding()
             .navigationBarsPadding()
     ) {
-        LazyColumn(
-            modifier = Modifier
-                .padding(bottom = commentInputHeight)
-                .fillMaxHeight(),
-            state = listState
-        ) {
-            comments?.forEach { comment ->
-                item {
-                    CommentView(
-                        comment = comment,
-                        navigateToPublicProfile = navigateToPublicProfile
-                    )
+        if (isLoading) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .padding(bottom = commentInputHeight)
+                    .fillMaxHeight(),
+                state = listState
+            ) {
+                comments.forEach { comment ->
+                    item {
+                        CommentView(
+                            comment = comment,
+                            navigateToPublicProfile = navigateToPublicProfile
+                        )
+                    }
                 }
             }
-        }
 
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .wrapContentHeight()
-        ) {
-            HorizontalDivider()
-            Row(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                    .align(Alignment.BottomCenter)
+                    .wrapContentHeight()
             ) {
-                TextField(
-                    value = textState.text,
-                    onValueChange = { newText ->
-                        textState = TextFieldValue(newText)
-                    },
+                HorizontalDivider()
+                Row(
                     modifier = Modifier
-                        .weight(.1f)
-                        .padding(horizontal = 12.dp)
-                        .onFocusChanged { handleFocusChange() },
-                    label = { Text("Add a comment...") },
-                    type = TextFieldType.Search
-                )
-                IconButton(
-                    onClick = { createComment() },
-                    modifier = Modifier
-                        .width(56.dp)
-                        .padding(bottom = 8.dp)
-                        .size(56.dp)
-                        .background(Color(0xFF4285F4), shape = MaterialTheme.shapes.medium)
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(vertical = 16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = "Send",
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
+                    TextField(
+                        value = textState.text,
+                        onValueChange = { newText ->
+                            textState = TextFieldValue(newText)
+                        },
+                        modifier = Modifier
+                            .weight(.1f)
+                            .padding(horizontal = 12.dp)
+                            .onFocusChanged { handleFocusChange() },
+                        label = { Text("Add a comment...") },
+                        type = TextFieldType.Search
                     )
+                    IconButton(
+                        onClick = { createComment() },
+                        modifier = Modifier
+                            .width(56.dp)
+                            .padding(bottom = 8.dp)
+                            .size(56.dp)
+                            .background(Color(0xFF4285F4), shape = MaterialTheme.shapes.medium)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.Send,
+                            contentDescription = "Send",
+                            tint = Color.White,
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
                 }
             }
         }
