@@ -5,30 +5,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'apps/nimbus/**'
+      - '.github/workflows/nimbus-release.yaml'
+      - '.github/workflows/amplify-gen2-deploy.yaml'
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    name: Get Changed Files
-    permissions:
-      contents: read
-    outputs:
-      nimbus: ${{ steps.filter.outputs.nimbus }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          # required to get the action to not use Github's API
-          token: ""
-          filters: |
-            nimbus:
-            - './apps/nimbus/**'
-            - './.github/workflows/nimbus-release.yaml'
-            - './.github/workflows/amplify-gen2-deploy.yaml'
   nimbus-deploy-dev:
     name: Dev Nimbus Deploy
-    needs: [changes]
-    if: ${{needs.changes.outputs.nimbus == 'true'}}
     concurrency:
         group: dev-nimbus-deploy
         cancel-in-progress: false
