@@ -71,7 +71,7 @@ jobs:
           role-to-assume: arn:aws:iam::${{steps.get-account-id.outputs.aws-account-id}}:role/deployment-roles/cloudformation-pipeline-execution-role
           aws-region: ${{inputs.aws-region}}
       - name: CDK Deploy
-        run: cdk deploy --tags billing=${{inputs.billing}},env=${{inputs.environment}} --require-approval=never --all --progress=events
+        run: cdk deploy --all --tags billing=${{inputs.billing}},env=${{inputs.environment}} --require-approval=never --all --progress=events
         env:
           CDK_DEFAULT_ACCOUNT: ${{steps.login-to-aws.outputs.aws-account-id}}
           CDK_DEFAULT_REGION: 'us-east-1'
