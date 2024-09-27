@@ -37,6 +37,7 @@ export class SharedResourcesStack extends cdk.Stack {
     const eventBus = new events.EventBus(this, 'EventBus', {
       eventBusName: 'custom-main',
     });
+    eventBus.applyRemovalPolicy(cdk.RemovalPolicy.RETAIN)
 
     cdk.Tags.of(eventBus).add('billing', billingTag.valueAsString);
     cdk.Tags.of(eventBus).add('stack', this.stackName);
@@ -60,7 +61,7 @@ export class SharedResourcesStack extends cdk.Stack {
       description: 'ARN of the custom-main event bus',
     });
 
-    const personalizeDatasetsBucket = new s3.Bucket(this, 'XXXXXXXXXXXXXXXXXXXXXXXXX', {
+    const personalizeDatasetsBucket = new s3.Bucket(this, 'PersonalizeDataSetBucket', {
       bucketName: `personalize-datasets-${this.account}-${this.region}`,
     });
 

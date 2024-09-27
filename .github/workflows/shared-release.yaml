@@ -24,3 +24,15 @@ jobs:
             shared:
             - './apps/shared/**'
             - './.github/workflows/shared-release.yaml'
+            - './.github/workflows/cdk-deploy.yaml'
+  deploy-shared:
+    needs: [changes]
+    if: ${{needs.changes.outputs.shared == 'true'}}
+    strategy:
+      matrix:
+        environment: [dev, prod]
+    uses: ./.github/workflows/cdk-deploy.yaml
+    with:             
+      environment: ${{matrix.environment}}
+      billing: 'GrowthDay 3.0'
+      working-directory: './apps/shared'
