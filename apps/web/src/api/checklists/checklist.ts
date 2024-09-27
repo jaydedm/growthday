@@ -56,22 +56,15 @@ export const createChecklistAPI = (
   },
 
   /* Get a checklist by date */
-  get: async (date: string) => {
-    // Note: beginsWith is necessary currently to deal with iOS amplify SDK bug adding Z to end of checklist.date
-    const response = await graphqlClient.models.Checklist.list({
-      owner: authStore.get.userId()!,
-      date: {
-        beginsWith: date
-      }
-    });
+  get: async (owner: string, date: string) => {
+    const response = await graphqlClient.models.Checklist.get({ owner, date });
     if (response.errors) throw response.errors;
     return response.data;
   },
 
   /** Update an existing checklist. */
   update: async (checklist: Checklist) => {
-    const { data, errors } =
-      await graphqlClient.models.Checklist.update(checklist);
+    const { data, errors } = await graphqlClient.models.Checklist.update(checklist);
     if (errors) throw errors;
     return data as Checklist;
   },

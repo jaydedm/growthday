@@ -1,6 +1,6 @@
 'use client';
 
-import { MouseEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -8,19 +8,14 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
-import { useGetChecklist } from '@/api/checklists/use-checklist';
-import {
-  useListAllChecklistItemsForSelectedDate,
-  useListAllDailyRecurringChecklistItems
-} from '@/api/checklists/use-checklist-item';
-import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
+import { ChecklistListItem } from './checklist-list-item';
 import { calendarStore } from '@/stores/calendar-store';
-import { ChecklistRecurringItem } from './checklist-recurring-item';
 import { Typography } from '@mui/material';
 import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
-import { ShareButton } from '@/components/social-share/share-button';
 import { CHECKLIST_ITEM_MIN } from '../constants';
+import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
+
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -31,91 +26,20 @@ type ChecklistListProps = {
   todayDate?: string;
 };
 
+/**
+ * The wrapper component surrounding checklist items.  
+ */
 export function ChecklistList({
   onComplete = (() => { }),
   onShare = (() => { }),
   showShareButton = false,
-  todayDate = '' }: ChecklistListProps) {
-
-  const selectedDate = calendarStore.use.selectedDate();
+  todayDate }: ChecklistListProps) {
+  // store the number of placeholder checklist items to show at the bottom of the list
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(CHECKLIST_ITEM_MIN);
-  const {
-    data: checklistData,
-    isLoading: checklistLoading
-  } = useGetChecklist(todayDate || selectedDate.format('YYYY-MM-DD'));
+  const { data: combinedChecklistItemsData, isLoading } = useCombinedChecklistItems(todayDate);
 
-  const {
-    data: checklistItemsData,
-    isLoading: checklistItemsLoading
-  } = useListAllChecklistItemsForSelectedDate();
-
-  const {
-    data: dailyChecklistItemsData,
-    isLoading: dailyChecklistItemsLoading
-  } = useListAllDailyRecurringChecklistItems();
-
-  const isLoading =
-    checklistLoading
-    || checklistItemsLoading
-    || dailyChecklistItemsLoading;
-
-  const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
-
-  const filteredChecklistItems = (checklistItemsData || [])
-    .map((checklistItem) => {
-      const listItem = (checklist?.items || []).find(
-        (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
-      );
-      const isSoftDeleted = listItem && listItem.deleted === true;
-      const isValid = !isSoftDeleted;
-      return isValid
-        ? { item: checklistItem }
-        : null;
-    })
-    .filter(checklistItem => checklistItem !== null);
-
-  const checklistItems = filteredChecklistItems
-    .map(({ item }) => {
-      return (
-        <ChecklistListItem
-          key={item.id}
-          item={item}
-        />
-      );
-    });
-
-  const filteredDailyTasks = (dailyChecklistItemsData || [])
-    .map((checklistItem) => {
-      const listItem = (checklist?.items || []).find(
-        (checklistChildItem) => checklistChildItem.itemId === checklistItem.id
-      );
-      const isSameOrBeforeCreatedDate = selectedDate.isSameOrBefore(dayjs.tz(checklistItem.date), 'day');
-      const isSoftDeleted = listItem && listItem.deleted === true;
-      const isAfterEndDate = !listItem && checklistItem.endDate
-        ? dayjs.tz(checklistItem.date).isBefore(dayjs.tz(checklistItem.endDate))
-        : false;
-      const isValid = !isSameOrBeforeCreatedDate && !isSoftDeleted && !isAfterEndDate;
-      return isValid
-        ? { item: checklistItem }
-        : null;
-    })
-    .filter(checklistItem => checklistItem !== null);
-
-  const dailyChecklistItems = filteredDailyTasks
-    .map(({ item }) => {
-      return (
-        <ChecklistRecurringItem
-          key={item.id}
-          item={item}
-        />
-      );
-    });
-
-  const newItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
-    <ChecklistNewItem key={`checklist-new-item-${i}`} order={i + 1} />
-  ));
-
-  const handleAddNew = () => {
+  // handle click of the add new checklist item button
+  const handleAddNewButtonClick = () => {
     analytics.track('Click', {
       element_id: 'checklist-add-new-button',
       parent_id: 'Checklists',
@@ -130,72 +54,89 @@ export function ChecklistList({
     }, 200);
   }
 
-  const handleShare = (event: MouseEvent<HTMLElement>) => {
-    event.preventDefault();
-    onShare?.();
+  // adjust the number of new checklist item placeholders according to
+  // the minumum minus the existing number of checklist item rows
+  const adjustNewItemCount = () => {
+    if (combinedChecklistItemsData) {
+      let newItemsNeeded = CHECKLIST_ITEM_MIN;
+      if (combinedChecklistItemsData) {
+        newItemsNeeded -= combinedChecklistItemsData.length;
+      }
+      if (newItemsNeeded < 0) {
+        newItemsNeeded = 0;
+      }
+      setNewChecklistItemCount(newItemsNeeded);
+    }
   }
 
+  const checklistItems = (combinedChecklistItemsData || []).map((checklistItem) => (
+    <ChecklistListItem key={checklistItem.id} item={checklistItem as any} />
+  ));
+
+  // new checklist item placeholders
+  const newChecklistItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
+    <ChecklistNewItem key={`checklist-new-item-${i}`} order={i + 1} />
+  ));
+
+  // set the new number of placeholder items when checklist items rows change
   useEffect(() => {
-    if (!isLoading) {
-      let newItemsNeeded = CHECKLIST_ITEM_MIN
-        - checklistItems.length
-        - dailyChecklistItems.length;
-      const newItemsToShow = newItemsNeeded < 0 ? 0 : newItemsNeeded;
-      setNewChecklistItemCount(newItemsToShow);
-    }
+    adjustNewItemCount();
   }, [
-    selectedDate,
-    isLoading,
-    checklistData,
-    checklistItemsData
+    combinedChecklistItemsData
   ]);
 
+  // used by dashboard to trigger completed dashboard checklist, meaning the checklist is in active status
   useEffect(() => {
-    const isActive = checklist?.items.some(item => item.completed);
+    const isActive = combinedChecklistItemsData?.some(item => item.completed);
     if (isActive) {
       onComplete();
     }
-  }, [checklist?.items, checklistData, onComplete]);
+  }, [combinedChecklistItemsData, onComplete]);
 
   // add task titles for selected date to state store for reuse in dashboard
   useEffect(() => {
-    const titles = [
-      ...filteredChecklistItems,
-      ...filteredDailyTasks
-    ].map(({ item }) => item.title);
-    calendarStore.set.taskTitles(titles);
-  }, [filteredChecklistItems, filteredDailyTasks])
+    if (combinedChecklistItemsData) {
+      const titles = combinedChecklistItemsData.map((item) => item.title);
+      calendarStore.set.taskTitles(titles);
+    }
+  }, [combinedChecklistItemsData]);
+
+  // just for dev logging
+  if (isLoading) {
+    return (
+      <Typography sx={{ mt: 1, ml: 1 }}>
+        <Trans id="checklist.loading">Loading Checklist...</Trans>
+      </Typography>
+    );
+  }
 
   return (
     <>
-      {isLoading && (
-        <Typography sx={{ mt: 1, ml: 1 }}>
-          <Trans id="checklist.loading">Loading Checklist...</Trans>
-        </Typography>
-      )}
-      {!isLoading && (
-        <Box id="checklist-list">
-          {dailyChecklistItems}
-          {checklistItems}
-          {newItems}
-          <Box sx={{
-            display: 'flex', justifyContent: 'space-between'
-          }}>
-            <Button
-              id="checklist-add-new-button"
-              variant="text"
-              startIcon={<AddIcon />}
-              onClick={handleAddNew}
-              sx={{ mt: 1 }}
-            >
-              <Trans id="checklist.add">Add New</Trans>
-            </Button>
+      <Box id="checklist-list">
+        {/* render combined checklist items */}
+        {checklistItems}
 
-            {showShareButton && <ShareButton isTextButton onClick={handleShare} />}
-          </Box>
+        {/* render new checklist item placeholders */}
+        {newChecklistItems}
+
+        {/* action buttons */}
+        <Box sx={{
+          display: 'flex', justifyContent: 'space-between'
+        }}>
+          <Button
+            id="checklist-add-new-button"
+            variant="text"
+            startIcon={<AddIcon />}
+            onClick={handleAddNewButtonClick}
+            sx={{ mt: 1 }}
+          >
+            <Trans id="checklist.add">Add New</Trans>
+          </Button>
         </Box>
-      )}
-      <ChecklistCelebrationDialog />
+
+        {/* dialogs */}
+        <ChecklistCelebrationDialog />
+      </Box>
     </>
   );
 }

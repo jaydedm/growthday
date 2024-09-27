@@ -210,9 +210,14 @@ export const createChecklistItemAPI = (
 
   /** Update an existing checklist item. */
   update: async (checklistItem: ChecklistItem) => {
+    const userId = authStore.get.userId() || '';
     const { data, errors } = await graphqlClient.models.ChecklistItem.update({
-      ...checklistItem,
-      owner: undefined
+      id: checklistItem.id,
+      owner: undefined,
+      title: checklistItem.title,
+      frequency: checklistItem.frequency,
+      weekday: DayOfWeek.NONE,
+      endDate: checklistItem.endDate
     });
     if (errors) throw errors;
     return data as ChecklistItem;

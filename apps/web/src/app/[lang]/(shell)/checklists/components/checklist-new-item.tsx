@@ -11,13 +11,8 @@ import Stack from '@mui/material/Stack';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { authStore } from '@/stores/auth-store';
 import { calendarStore } from '@/stores/calendar-store';
-import { useCreateChecklistItem } from '@/api/checklists/use-checklist-item';
-import {
-  useCreateChecklist,
-  useUpdateChecklist,
-  useGetChecklist
-} from '@/api/checklists/use-checklist';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
+import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
 
 /**
  * Extending the text field input properties to accept an additional maxlength property.
@@ -41,12 +36,8 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   const [title, setTitle] = useState<string>('');
   const [checked, setChecked] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
-  const { mutateAsync: createChecklistItem } = useCreateChecklistItem();
-  const { data: checklistData, isLoading } = useGetChecklist(selectedDate.format('YYYY-MM-DD'));
-  const { mutateAsync: createChecklist } = useCreateChecklist();
-  const { mutateAsync: updateChecklist } = useUpdateChecklist();
   const { i18n } = useLingui();
-  const checklist = checklistData && checklistData.length ? checklistData[0] : undefined;
+  const { create } = useCombinedChecklistItems();
 
   /**
    * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
@@ -65,69 +56,32 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
   } as const;
 
   const handleCreate = async () => {
-    try {
-      if (title.length > 0) {
-        analytics.track('Click', {
-          element_id: 'checklist-new-item-save-button',
-          parent_id: 'Checklists',
-          type: 'BUTTON',
-          context: {
-            title,
-            selectedYear: selectedDate.format('YYYY'),
-            selectedMonth: selectedDate.format('MM'),
-            selectedDate: selectedDate.format('DD')
-          }
-        });
-        setTitle('');
-        setChecked(false);
-
-        const userId = authStore.get.userId();
-
-        if (userId) {
-          const newChecklistItem = await createChecklistItem({
-            id: v4(),
-            owner: userId,
-            title,
-            date: selectedDate.format('YYYY-MM-DD'),
-            frequency: ItemFrequency.NONE,
-            weekday: DayOfWeek.NONE
-          });
-          if (newChecklistItem && !isLoading) {
-            if (checklist) {
-              const updatedItems = [
-                ...checklist.items,
-                {
-                  itemId: newChecklistItem.id,
-                  completed: false,
-                  deleted: false,
-                  order: 1
-                }
-              ];
-              await updateChecklist({
-                ...checklist,
-                items: updatedItems
-              });
-            } else {
-              await createChecklist({
-                owner: userId,
-                date: selectedDate.format('YYYY-MM-DD'),
-                items: [
-                  {
-                    itemId: newChecklistItem.id,
-                    completed: false,
-                    deleted: false,
-                    order: 1
-                  },
-                ],
-                started: false,
-                completed: false,
-              });
-            }
-          }
+    if (title.length > 0) {
+      analytics.track('Click', {
+        element_id: 'checklist-new-item-save-button',
+        parent_id: 'Checklists',
+        type: 'BUTTON',
+        context: {
+          title,
+          selectedYear: selectedDate.format('YYYY'),
+          selectedMonth: selectedDate.format('MM'),
+          selectedDate: selectedDate.format('DD')
         }
+      });
+      setTitle('');
+      setChecked(false);
+
+      const userId = authStore.get.userId();
+      if (userId) {
+        await create({
+          id: v4(),
+          owner: userId,
+          title,
+          date: selectedDate.format('YYYY-MM-DD'),
+          frequency: ItemFrequency.NONE,
+          weekday: DayOfWeek.NONE
+        });
       }
-    } catch (e) {
-      console.log('update error: ', e);
     }
   };
 
@@ -225,7 +179,6 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
             variant="contained"
             size="small"
             onClick={handleCreate}
-            disabled={isLoading}
           >
             <Trans id="checklist-new-item.save">Save</Trans>
           </Button>

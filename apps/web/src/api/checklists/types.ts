@@ -29,14 +29,19 @@ export interface Checklist {
 export interface ChecklistItem {
   id: string;
   date: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
   owner: string;
   title: string;
-  frequency?: ItemFrequency;
+  frequency: ItemFrequency;
   endDate?: string;
   weekday?: DayOfWeek;
 }
+
+/**
+ * The type for combining a ChecklistItem with the corresponding Checklist.item into a single object.
+ */
+export type CombinedChecklistItem = ChecklistItem & Omit<ChecklistChildItem, 'itemId'>;
 
 /**
  * The input for creating a new Checklist.

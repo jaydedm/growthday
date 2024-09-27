@@ -15,13 +15,13 @@ type CalendarStore = {
  * A local state store for calendar dates, used by checklist calendar.
  */
 export const calendarStore = createStore('calendar')<CalendarStore>({
-  selectedDate: dayjs().startOf('day'),
-  startDate: dayjs().startOf('week'),
+  selectedDate: dayjs.tz().startOf('day'),
+  startDate: dayjs.tz().startOf('week'),
   taskTitles: []
 }).extendActions((set, get) => ({
   resetState: () => {
-    set.selectedDate(dayjs().startOf('day'));
-    set.startDate(dayjs().startOf('week'));
+    set.selectedDate(dayjs.tz().startOf('day'));
+    set.startDate(dayjs.tz().startOf('week'));
     set.taskTitles([]);
   },
   previousPage: () => {

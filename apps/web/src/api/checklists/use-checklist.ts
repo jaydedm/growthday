@@ -15,6 +15,11 @@ import { calendarStore } from '@/stores/calendar-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklistAPI } from './checklist';
 import { Checklist, CreateChecklistInput } from './types';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Returns the active react query key for accesssing the checklist cache.
@@ -50,7 +55,7 @@ export function useCreateChecklist() {
       return response;
     },
     onMutate: (input: CreateChecklistInput) => {
-      const newChecklist = { ...input, createdAt: '', updatedAt: '' };
+      const newChecklist = { ...input, createdAt: dayjs.tz().toISOString(), updatedAt: dayjs.tz().toISOString() };
       // update list cache
       const previousListData = queryClient.getQueriesData<Checklist[]>(
         {
@@ -67,14 +72,10 @@ export function useCreateChecklist() {
         }
       });
       // update get cache
-      const previousGetData = queryClient.getQueriesData<Checklist[]>({ queryKey: getQueryKey });
+      const previousGetData = queryClient.getQueriesData<Checklist>({ queryKey: getQueryKey });
       previousGetData.forEach(([queryKey, previousData]) => {
         if (previousData) {
-          queryClient.setQueryData(queryKey, () => {
-            return produce(previousData ?? [], (draft) => {
-              draft.push(newChecklist);
-            });
-          });
+          queryClient.setQueryData(queryKey, newChecklist);
         }
       });
       return {
@@ -103,6 +104,9 @@ export function useCreateChecklist() {
           message: 'Error creating Checklist. Please try again later!'
         })
       );
+    },
+    onSuccess: async () => {
+      queryClient.invalidateQueries({ queryKey: getQueryKey });
     }
   });
 }
@@ -149,8 +153,9 @@ export function useGetChecklist(date: string) {
     queryKey,
     queryFn: async () => {
       try {
-        const result = await checklistAPI.get(`${date}`);
-        return (result as unknown as Checklist[]) || undefined;
+        const owner = authStore.get.userId() || "";
+        const result = await checklistAPI.get(owner, date);
+        return (result as unknown as Checklist) || null;
       } catch (e) {
         console.log('Error fetching Checklist: ', e);
         snackbarStore.set.create(
@@ -215,22 +220,12 @@ export function useUpdateChecklist() {
       });
 
       // update get cache
-      const previousGetData = queryClient.getQueriesData<Checklist[]>({
+      const previousGetData = queryClient.getQueriesData<Checklist>({
         queryKey: getQueryKey
       });
       previousGetData.forEach(([queryKey, previousData]) => {
         if (previousData) {
-          queryClient.setQueryData<Checklist[]>(queryKey, () => {
-            return produce(
-              previousData ?? [],
-              (draft) => {
-                draft.forEach((writable) => {
-                  if (writable.date.includes(input.date)) {
-                    assign(writable, input);
-                  }
-                });
-              });
-          });
+          queryClient.setQueryData<Checklist>(queryKey, input as Checklist);
         }
       });
 
@@ -301,7 +296,7 @@ export function useDeleteChecklist() {
 
       // update get cache
       const previousGetData = queryClient.getQueriesData<Checklist>({
-        queryKey: listQueryKey
+        queryKey: getQueryKey
       });
       previousGetData.forEach(([queryKey, previousData]) => {
         if (previousData) {

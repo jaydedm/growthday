@@ -1,7 +1,6 @@
 'use client';
 
 import { useLingui } from '@lingui/react';
-import dayjs from 'dayjs';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
@@ -17,6 +16,11 @@ import {
 } from './checklist-item';
 import { ItemFrequency, ModelSortDirection } from '@/__generated__/API';
 import { sortByDate } from '@/utils/sort-by-date';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * A hook that returns a react query mutation function for creating a new checklist item.
