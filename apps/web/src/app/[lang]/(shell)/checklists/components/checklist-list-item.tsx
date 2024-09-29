@@ -312,7 +312,7 @@ export function ChecklistListItem({
         }}
         elevation={2}
       >
-        {(
+        {isCurrentDay && (
           <MenuItem
             id="checklist-item-recurrence-button"
             onClick={async () => {
