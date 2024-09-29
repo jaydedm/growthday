@@ -78,9 +78,12 @@ export function useCombinedChecklistItems(
 
     const dailyChecklistItems = (dailyChecklistItemsData || [])
       .filter(checklistItem => {
-        const dateIsValid = dayjs.tz(date).isAfter(dayjs.tz(checklistItem.createdAt), 'day')
-          && dayjs.tz(date).isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day');
-        return dateIsValid;
+        const validStartRange = selectedDate.isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
+        const validEndRange = checklistItem.endDate ? selectedDate.isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day') : true;
+        const dateIsValid = validStartRange && validEndRange;
+        const duplicate = checklistItems.find(selectedDateChecklistItem => selectedDateChecklistItem.id === checklistItem.id);
+
+        return !duplicate && dateIsValid;
       });
 
     let combinedData = [...dailyChecklistItems, ...checklistItems]
