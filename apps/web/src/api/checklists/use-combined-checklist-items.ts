@@ -205,54 +205,71 @@ export function useCombinedChecklistItems(
 
       // check for the need to update the checklist
       const originalChildItem = checklistData?.items.find(childItem => childItem.itemId === input.id);
-      if (checklistData && originalChildItem) {
-        const childItemChanged = softDelete
-          || originalChildItem.completed !== input.completed;
+      // if the checklist item is in the checklist items array
+      if (checklistData) {
+        let updatedChecklistChildItems: ChecklistChildItem[] | undefined;
+        // get count of completed checklist items
+        let completedItemCount = (data || [])
+          .filter(checklistItem => checklistItem.completed).length;
 
-        if (childItemChanged) {
-          const newChildItems = checklistData.items.map(childItem => {
+        if (originalChildItem) {
+          // update the checklist item to match the input completed, deleted status
+          updatedChecklistChildItems = checklistData.items.map(childItem => {
             if (childItem.itemId === originalChildItem.itemId) {
               return { ...originalChildItem, completed: input.completed, deleted: softDelete };
             }
             return childItem;
           });
-          let completedItemCount = (data || [])
-            .filter(checklistItem => checklistItem.completed).length;
+          // if the existing status is completed, being changed to incomplete, subtract one from the count
           if (originalChildItem.completed && !input.completed) {
             completedItemCount--;
           }
+          // if the existing status is not complete, being changed to incomplete, add one to the count
           if (!originalChildItem.completed && input.completed) {
             completedItemCount++;
           }
-
-          const isActive = completedItemCount >= CHECKLIST_ITEM_ACTIVE_MIN;
-          const isCompleted = completedItemCount >= CHECKLIST_ITEM_CELEBRATION_MIN;
-
-          const completedForFirstTime = isCompleted && !checklistData.completed;
-
-          if (completedForFirstTime) {
-            checklistCelebrationDialogStore.set.isOpen(true);
-            analytics.track('Element Visible', {
-              element_id: `checklist-celebration-dialog`,
-              parent_id: 'Checklists',
-              type: 'MODAL'
-            });
-          } else if (!completedForFirstTime && isCompleted) {
-            snackbarStore.set.create(
-              'success',
-              i18n.t({
-                id: 'checklist-item.task-completed',
-                message: 'Awesome effort! Task completed!'
-              })
-            );
-          }
-          await updateChecklist({
-            ...checklistData,
-            items: newChildItems,
-            started: isActive,
-            completed: completedForFirstTime ? true : checklistData.completed
-          });
+        } else {
+          // add a new checklist.item to match the input completed, deleted status
+          const newChildItem: ChecklistChildItem = {
+            itemId: input.id,
+            completed: input.completed,
+            deleted: softDelete,
+            order: 1
+          };
+          updatedChecklistChildItems = [...checklistData.items, newChildItem];
+          // if no checklist.item exists, add one to the count
+          completedItemCount++;
         }
+
+        console.log('completed item count: ', completedItemCount, checklistData);
+        const isActive = completedItemCount >= CHECKLIST_ITEM_ACTIVE_MIN;
+        const isCompleted = completedItemCount >= CHECKLIST_ITEM_CELEBRATION_MIN;
+
+        const completedForFirstTime = isCompleted && !checklistData.completed;
+
+        if (completedForFirstTime) {
+          checklistCelebrationDialogStore.set.isOpen(true);
+          analytics.track('Element Visible', {
+            element_id: `checklist-celebration-dialog`,
+            parent_id: 'Checklists',
+            type: 'MODAL'
+          });
+        } else if (!completedForFirstTime && isCompleted) {
+          snackbarStore.set.create(
+            'success',
+            i18n.t({
+              id: 'checklist-item.task-completed',
+              message: 'Awesome effort! Task completed!'
+            })
+          );
+        }
+        await updateChecklist({
+          ...checklistData,
+          items: updatedChecklistChildItems,
+          started: isActive,
+          completed: completedForFirstTime ? true : checklistData.completed
+        });
+
       }
     }
   }
