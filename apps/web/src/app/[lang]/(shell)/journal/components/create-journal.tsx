@@ -237,6 +237,7 @@ export function CreateJournal({
                 onClick={(event) => handleTabChange(event, id)}
                 icon={<Icon />}
                 iconPosition="start"
+                data-testid={`journal-tab-${id}`}
                 label={
                   <>
                     {i18n.t(title)}
@@ -248,6 +249,7 @@ export function CreateJournal({
                       }
                     >
                       <CloseButton
+                        data-testid={`clear-prompt-${id}`}
                         onClick={(event) =>
                           handleTabChange(event, JournalType.CUSTOM)
                         }
@@ -303,6 +305,7 @@ export function CreateJournal({
                               size="small"
                               startIcon={<ShuffleOutlinedIcon />}
                               variant="text"
+                              data-testid="regenerate-prompt"
                               sx={{ flexShrink: 0, mt: -1, px: 1 }}
                               onClick={(event) =>
                                 handleTabChange(event, journalType)

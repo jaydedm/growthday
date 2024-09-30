@@ -1,3 +1,4 @@
+import { JournalType } from '@/__generated__/API';
 import { test, expect, Page, Response } from './fixtures-auth';
 
 test.describe('Journal', () => {
@@ -112,18 +113,18 @@ test.describe('Journal', () => {
   test('should allow selecting from five journal prompts and display relevant questions or categories', async ({
     page
   }) => {
-    // Prompt Buttons
-    const promptButtons = [
-      page.getByRole('tab', { name: 'Morning Mindset' }),
-      page.getByRole('tab', { name: 'Evening Review' }),
-      page.getByRole('tab', { name: 'Growth Prompts' }),
-      page.getByRole('tab', { name: 'Weekly Review' }),
-      page.getByRole('tab', { name: 'Monthly Review' })
+    const tabs = [
+      JournalType.MORNING_MINDSET,
+      JournalType.EVENING_REVIEW,
+      JournalType.GROWTH_PROMPT,
+      JournalType.WEEKLY_REVIEW,
+      JournalType.MONTHLY_REVIEW
     ];
-    const clearPromptBtn = page.getByRole('button', { name: 'Clear Prompt' });
-
-    // Loop through each prompt button and test it
-    for (const promptButton of promptButtons) {
+    // Loop through each tab and test it
+    for (const tab of tabs) {
+      // Prompt Button
+      const promptButton = page.getByTestId(`journal-tab-${tab}`);
+      const clearPromptBtn = page.getByTestId(`clear-prompt-${tab}`);
       await expect(promptButton).toBeVisible();
       await expect(promptButton).toHaveAttribute('aria-selected', 'false');
       await expect(clearPromptBtn).not.toBeVisible();
