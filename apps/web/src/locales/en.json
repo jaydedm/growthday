@@ -185,6 +185,7 @@
     "lifescoreTitle": "Evening Reflection",
     "recommendedTab": "Recommended for you",
     "streak-celebration-continue": "Continue",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Growth Coins}}",
     "streak-celebration-subtitle": "Keep building the momentum",
     "streak-celebration-title": "You hit a {currentStreakCount} Day Streak!",
     "streak-celebration-visit-leaderboard": "View Leaderboard",

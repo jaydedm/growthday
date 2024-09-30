@@ -185,6 +185,7 @@
     "lifescoreTitle": "Réflexion en soirée",
     "recommendedTab": "Recommandé pour vous",
     "streak-celebration-continue": "Continuer",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
     "streak-celebration-subtitle": "Continuez sur cette lancée",
     "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
     "streak-celebration-visit-leaderboard": "Afficher le classement",

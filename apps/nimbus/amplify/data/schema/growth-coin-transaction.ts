@@ -5,7 +5,8 @@ export const growthCoinTransactionSchema = {
     'LIFESCORE',
     'JOURNAL',
     'FEEDBACK',
-    'CHALLENGE'
+    'CHALLENGE',
+    'DASHBOARD'
   ]),
   GrowthCoinTransactionSourceEvent: a.enum([
     'DAILY_LIFESCORE_ASSESSMENT_COMPLETED',
@@ -13,7 +14,8 @@ export const growthCoinTransactionSchema = {
     'JOURNAL_CREATED',
     'ISSUE_REPORTED',
     'FEEDBACK_REPORTED',
-    'CHALLENGE_TASK_COMPLETED'
+    'CHALLENGE_TASK_COMPLETED',
+    'GROWTH_LOOP_COMPLETED'
   ]),
   GrowthCoinTransaction: a
     .model({

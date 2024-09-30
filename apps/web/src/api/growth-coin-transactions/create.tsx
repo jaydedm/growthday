@@ -24,6 +24,7 @@ type MutationData = {
   sourceEvent: GrowthCoinTransactionSourceEvent;
   analyticsElementId: string;
   shouldNotAddCoinsCallback?: ShouldNotAddCoinsCallback;
+  noSuccessMessage?: boolean;
 };
 
 export const useCreateGrowthCoinTransactionMutation = () => {
@@ -75,18 +76,20 @@ export const useCreateGrowthCoinTransactionMutation = () => {
     onSuccess: (data, variables) => {
       if (data?.shouldNotAddCoins) return;
 
-      snackbarStore.set.create(
-        'success',
-        <Plural
-          id="growth-coin.create"
-          value={variables.coinsAdded}
-          one="+# Growthcoin"
-          other="+# Growthcoins"
-        />,
-        {
-          icon: <GrowthCoinIcon />
-        }
-      );
+      if (!variables?.noSuccessMessage) {
+        snackbarStore.set.create(
+          'success',
+          <Plural
+            id="growth-coin.create"
+            value={variables.coinsAdded}
+            one="+# Growthcoin"
+            other="+# Growthcoins"
+          />,
+          {
+            icon: <GrowthCoinIcon />
+          }
+        );
+      }
 
       if (window.analytics) {
         window.analytics.track('Click', {

@@ -1,6 +1,8 @@
 'use client';
 
 import { useOnUpdateDashboardStreak } from '@/api/dashboard/use-on-update-dashboard-streak';
+import { GROWTH_COINS_DASHBOARD_STREAK } from '@/api/dashboard/utils';
+import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { CurrentStreakCount } from './current-streak-count';
 import { authStore } from '@/stores/auth-store';
 import Skeleton from '@mui/material/Skeleton';
@@ -18,10 +20,10 @@ import Typography from '@mui/material/Typography';
 import DialogContent from '@mui/material/DialogContent';
 import Box from '@mui/material/Box';
 import { CloseButton } from '@/components/close-button';
-import { Trans } from '@lingui/macro';
+import { Plural, Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import ChevronRightOutlined from '@mui/icons-material/ChevronRightOutlined';
-
+import Chip from '@mui/material/Chip';
 export function DashboardStreakModal({
   date,
   weekDates
@@ -79,6 +81,17 @@ export function DashboardStreakModal({
               </Trans>
             </Typography>
           </Stack>
+          <Chip
+            icon={<GrowthCoinIcon fontSize="small" />}
+            label={
+              <Plural
+                id="dashboard.streak-celebration-growth-coin"
+                value={GROWTH_COINS_DASHBOARD_STREAK}
+                one="+# Growth Coin"
+                other="+# Growth Coins"
+              />
+            }
+          />
           <Button
             onClick={dialogState.close}
             size="large"

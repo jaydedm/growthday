@@ -185,6 +185,7 @@
     "lifescoreTitle": "Reflexão noturna",
     "recommendedTab": "Recomendado para você",
     "streak-celebration-continue": "Continuar",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Moeda de crescimento} other {+# Moedas de crescimento}}",
     "streak-celebration-subtitle": "Continue criando o ímpeto",
     "streak-celebration-title": "Você atingiu uma sequência de dias de {currentStreakCount}!",
     "streak-celebration-visit-leaderboard": "Exibir tabela de classificação",
