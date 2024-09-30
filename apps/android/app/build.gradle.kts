@@ -85,9 +85,9 @@ datadog {
 
 dependencies {
 
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
-  val composeBom = platform("androidx.compose:compose-bom:2024.09.01")
-  val navVersion = "2.8.0"
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.1")
+  val composeBom = platform("androidx.compose:compose-bom:2024.09.02")
+  val navVersion = "2.8.1"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
 
@@ -104,7 +104,7 @@ dependencies {
   implementation("androidx.compose.ui:ui-tooling-preview")
   implementation("androidx.compose.ui:ui-text-google-fonts")
   implementation("androidx.compose.runtime:runtime-livedata")
-  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.5")
+  implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
   implementation("androidx.constraintlayout:constraintlayout-compose:1.0.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
@@ -115,11 +115,11 @@ dependencies {
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.2")
 
   // Amplify deps
-  implementation("com.amplifyframework:aws-api:2.21.1")
-  implementation("com.amplifyframework:aws-auth-cognito:2.21.1")
-  implementation("com.amplifyframework:aws-datastore:2.21.1")
-  implementation("com.amplifyframework:aws-storage-s3:2.21.1")
-  implementation("com.amplifyframework:core-kotlin:2.21.1")
+  implementation("com.amplifyframework:aws-api:2.23.0")
+  implementation("com.amplifyframework:aws-auth-cognito:2.23.0")
+  implementation("com.amplifyframework:aws-datastore:2.23.0")
+  implementation("com.amplifyframework:aws-storage-s3:2.23.0")
+  implementation("com.amplifyframework:core-kotlin:2.23.0")
 
   // Core deps
   implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
@@ -135,20 +135,20 @@ dependencies {
   implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
   implementation("androidx.activity:activity-compose:1.9.2")
   implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.5")
-  implementation("androidx.navigation:navigation-ui-ktx:2.8.0")
+  implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.6")
+  implementation("androidx.navigation:navigation-ui-ktx:2.8.1")
   implementation("com.rudderstack.android.sdk:core:1.25.0")
-  implementation("com.revenuecat.purchases:purchases:8.7.2")
-  implementation("com.revenuecat.purchases:purchases-ui:8.7.2")
+  implementation("com.revenuecat.purchases:purchases:8.8.0")
+  implementation("com.revenuecat.purchases:purchases-ui:8.8.0")
   implementation("com.github.statsig-io:android-sdk:4.35.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.13.1-debug")
-  implementation("com.datadoghq:dd-sdk-android-ndk:2.13.1-debug")
-  implementation("com.datadoghq:dd-sdk-android-logs:2.13.1-debug")
-  implementation("androidx.compose.material:material-icons-extended:1.7.1")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.14.0")
+  implementation("com.datadoghq:dd-sdk-android-ndk:2.14.0")
+  implementation("com.datadoghq:dd-sdk-android-logs:2.14.0")
+  implementation("androidx.compose.material:material-icons-extended:1.7.2")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")
-  implementation("com.googlecode.libphonenumber:libphonenumber:8.12.52")
+  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.46")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
