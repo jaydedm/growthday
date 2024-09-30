@@ -18,6 +18,7 @@ import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 import './entity-playback.scss';
 import { useLingui } from '@lingui/react';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -28,6 +29,7 @@ type EntityPlaybackChildProps = Pick<
   | 'poster'
   | 'locator'
   | 'assetType'
+  | 'onTimeUpdate'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -148,7 +150,7 @@ function EntityPlaybackChild({
 
 export type EntityPlaybackProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className'
+  'title' | 'subtitle' | 'className' | 'onTimeUpdate'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem;
