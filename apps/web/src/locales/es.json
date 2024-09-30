@@ -412,7 +412,6 @@
       "privacy-information": "Información sobre privacidad"
     },
     "cancel": "Cancelar",
-    "clearPrompt": "Borrar mensaje",
     "createSubmit": "Enviar",
     "custom": {
       "prompt1": " ",
@@ -553,6 +552,7 @@
     "privacyDescription": "Nos tomamos muy en serio su privacidad. Por eso hemos creado GrowthDay con una seguridad sólida como una roca para garantizar que su información personal sea únicamente suya.",
     "privacyLink": "Cómo protegemos su información",
     "privacyTitle": "100% privado",
+    "regenerate": "Regenerar",
     "searchPlaceholder": "Búsqueda",
     "share": {
       "description": "¡Permítanos guiarlo hacia el éxito con más de 100 consejos para llevar un diario respaldados por investigaciones para una mayor autoconciencia, positividad y crecimiento!",

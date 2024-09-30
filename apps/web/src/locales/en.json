@@ -412,7 +412,6 @@
       "privacy-information": "Privacy information"
     },
     "cancel": "Cancel",
-    "clearPrompt": "Clear Prompt",
     "createSubmit": "Submit",
     "custom": {
       "prompt1": " ",
@@ -553,6 +552,7 @@
     "privacyDescription": "We take your privacy seriously. That's why we've built GrowthDay with rock-solid security to ensure that your personal information is yours alone.",
     "privacyLink": "How we protect your information",
     "privacyTitle": "100% private",
+    "regenerate": "Regenerate",
     "searchPlaceholder": "Search",
     "share": {
       "description": "Let us guide you to success with over 100 research-backed journaling prompts for greater self-awareness, positivity and growth!",
