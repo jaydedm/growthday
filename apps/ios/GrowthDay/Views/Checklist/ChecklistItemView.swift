@@ -160,7 +160,7 @@ struct ChecklistItemView: View {
                 if $isfieldFocused.wrappedValue {
                     Spacer()
                     Button {
-                        $isfieldFocused.wrappedValue = false
+                        onSave()
                     } label: {
                         Text("Done")
                     }
@@ -171,18 +171,7 @@ struct ChecklistItemView: View {
     
     @ViewBuilder
     private var SaveTaskTitleButton: some View {
-        Button("Save", action: {
-            removeFocus()
-            if item.checklistItem.frequency != .none && canEditRecurringTask && item.checklistItem.endDate == nil {
-                isPresentingEditDialog.toggle()
-            } else {
-                snackbarModel.title = "Task saved"
-                checklistModel.changeTaskTitle(
-                    itemId:item.checklistItem.id,
-                    newTitle: title
-                )
-            }
-        })
+        Button("Save", action: onSave)
         .foregroundColor(.blue)
         .disabled(title.isEmpty)
     }
@@ -219,5 +208,18 @@ struct ChecklistItemView: View {
     
     private var canEditRecurringTask: Bool {
         return Calendar.current.isDate(checklistModel.selectedDate, inSameDayAs: Date())
+    }
+    
+    private func onSave() {
+        removeFocus()
+        if item.checklistItem.frequency != .none && canEditRecurringTask && item.checklistItem.endDate == nil {
+            isPresentingEditDialog.toggle()
+        } else {
+            snackbarModel.title = "Task saved"
+            checklistModel.changeTaskTitle(
+                itemId: item.checklistItem.id,
+                newTitle: title
+            )
+        }
     }
 }
