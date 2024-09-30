@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import android.util.Patterns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -99,9 +100,13 @@ private fun EditProfileContent(
         mutableStateOf(TextFieldValue(text = text))
     }
     val isSaveEnabled = remember { mutableStateOf(false) }
+    val invalidLink = stringResource(R.string.invalid_link)
     val errorMessage = remember { mutableStateOf<String?>(null) }
 
-    isSaveEnabled.value =  textState.value.text != text
+    // URL validation logic
+    fun isValidUrl(url: String): Boolean {
+        return url != initialValue && ( url.isEmpty() || Patterns.WEB_URL.matcher(url).matches())
+    }
 
     Column(
         modifier = Modifier
@@ -199,6 +204,18 @@ private fun EditProfileContent(
             onValueChange = {
                 textState.value = it
                 errorMessage.value = null
+                if (type == WEBSITE) {
+                    if (isValidUrl(it.text)) {
+                        isSaveEnabled.value = true
+                        errorMessage.value = null
+
+                    } else {
+                        isSaveEnabled.value = false
+                        errorMessage.value = invalidLink
+                    }
+                } else {
+                    isSaveEnabled.value = it.text != text
+                }
             },
             prefix = {
                 val prefix = when (type) {

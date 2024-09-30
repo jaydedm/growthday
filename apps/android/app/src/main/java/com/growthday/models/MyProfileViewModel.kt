@@ -1,5 +1,6 @@
 package com.growthday.models
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.SocialMediaLinks
@@ -174,9 +175,18 @@ class MyProfileViewModel @Inject constructor(
                     .socialMediaLinks(socialMediaLinks)
                     .build()
 
-                updateUserProfileUseCase.invoke(updatedProfile).collect { state ->
-                    userResponse.value = state
-                }
+                updateUserProfileUseCase.invoke(updatedProfile)
+                    .collect { state ->
+                        when (state) {
+                            is Response.Success -> {
+                                userResponse.value = state
+                            }
+                            is Response.Error -> {
+                                Log.e("UpdateProfile", "Error updating profile: ${state.exception.message}")
+                            }
+                            Response.Loading -> {}
+                        }
+                    }
             }
         }
     }
@@ -332,7 +342,7 @@ class MyProfileViewModel @Inject constructor(
     }
 
     private fun getValidSocialUrlString(input: String, isWeb: Boolean): String {
-        return if (isWeb) {
+        return if (input.isNotEmpty() && isWeb) {
             "https://$input"
         } else {
             input
