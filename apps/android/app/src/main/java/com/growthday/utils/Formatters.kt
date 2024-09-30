@@ -9,8 +9,8 @@ import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 import java.util.Date
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -73,7 +73,7 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Int?): String {
+    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Double?): String {
         if (startTime != null && durationMinutes != null) {
             val startDateTime = ZonedDateTime.parse(startTime.format())
             val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
@@ -92,7 +92,7 @@ object Formatters {
             return ""
         }
     }
-    
+
     fun Date?.toYearMonthDay(): String {
         return this?.let {
             val offsetDateTime = it.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()

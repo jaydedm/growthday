@@ -70,9 +70,9 @@ class ChecklistViewModel : ViewModel() {
                     (it.getLocalEndDate() == null ||
                         it.getLocalEndDate()?.let { endDate -> endDate > date } == true)
 
-            }.sortedByDescending { it.createdAt }
+            }.sortedBy { it.createdAt }
 
-            val sortedNonRecurringItems = items.values.sortedByDescending { it.createdAt }
+            val sortedNonRecurringItems = items.values.sortedBy { it.createdAt }
 
             // Create a map of CompletableChecklistItems with all ChecklistItems and their associated ItemCompletion
             // If an ItemCompletion isn't present for a ChecklistItem, build one for it.
