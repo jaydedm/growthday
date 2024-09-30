@@ -8,7 +8,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EntityView } from '../../components/entities/entity-view';
-import { KeynoteSidebar } from '../../components/entities/keynote-sidebar';
+import { LiveEventSidebar } from '../../components/entities/live-event-sidebar';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -51,7 +51,7 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
           ]
         }}
         SocialShareButtonProps={{ title, description }}
-        drawerContent={<KeynoteSidebar entity={event} />}
+        drawerContent={<LiveEventSidebar entity={event} />}
       >
         <EntityView entity={event} />
       </DrawerLayout>

@@ -20,27 +20,27 @@ const EntityNote = dynamic(
   }
 );
 
-export type KeynoteSidebarProps = {
+export type LiveEventSidebarProps = {
   entity: EntityItem | ParentEntityItem;
 };
 
-enum KeynoteTabsEnum {
+enum LiveEventTabsEnum {
   NOTES = 'notes',
   CHAT = 'chat'
 }
 
 /**
- * The right sidebar for keynote events.
+ * The right sidebar for live events.
  */
-export function KeynoteSidebar({ entity }: KeynoteSidebarProps) {
+export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
   const { data: event } = useGetEntity({ slugId: entity?.slugId });
-  const [value, setValue] = useState<KeynoteTabsEnum>(
+  const [value, setValue] = useState<LiveEventTabsEnum>(
     event && event.liveState === 'LIVE'
-      ? KeynoteTabsEnum.CHAT
-      : KeynoteTabsEnum.NOTES
+      ? LiveEventTabsEnum.CHAT
+      : LiveEventTabsEnum.NOTES
   );
 
-  const handleChange = (event: SyntheticEvent, newValue: KeynoteTabsEnum) => {
+  const handleChange = (event: SyntheticEvent, newValue: LiveEventTabsEnum) => {
     setValue(newValue);
   };
 
@@ -49,7 +49,7 @@ export function KeynoteSidebar({ entity }: KeynoteSidebarProps) {
   });
 
   useEffect(() => {
-    setValue(event && event.liveState === 'LIVE' ? KeynoteTabsEnum.CHAT : KeynoteTabsEnum.NOTES)
+    setValue(event && event.liveState === 'LIVE' ? LiveEventTabsEnum.CHAT : LiveEventTabsEnum.NOTES)
   }, [event]);
 
   return (
@@ -68,20 +68,20 @@ export function KeynoteSidebar({ entity }: KeynoteSidebarProps) {
           {event && event.liveState === 'LIVE' && (
             <Tab
               label={<Trans id="learn.tabChat">Chat</Trans>}
-              value={KeynoteTabsEnum.CHAT}
+              value={LiveEventTabsEnum.CHAT}
             />
           )}
           <Tab
             label={<Trans id="learn.tabNotes">Notes</Trans>}
-            value={KeynoteTabsEnum.NOTES}
+            value={LiveEventTabsEnum.NOTES}
           />
         </TabList>
       </Box>
 
-      <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.NOTES}>
+      <TabPanel sx={{ p: 0 }} value={LiveEventTabsEnum.NOTES}>
         <EntityNote fill entity={entity} />
       </TabPanel>
-      <TabPanel sx={{ p: 0 }} value={KeynoteTabsEnum.CHAT}>
+      <TabPanel sx={{ p: 0 }} value={LiveEventTabsEnum.CHAT}>
         <LiveChat />
       </TabPanel>
     </TabContext>
