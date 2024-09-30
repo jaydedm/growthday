@@ -11,6 +11,7 @@ struct GrowthDayApp: App {
         Task {
             DatadogService.configure()
             Analytics.configure()
+            BrazeService.configure()
         }
         
         try? AmplifyConfiguration.configure()

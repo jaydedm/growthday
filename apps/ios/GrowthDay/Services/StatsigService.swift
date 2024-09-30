@@ -14,4 +14,15 @@ struct StatsigService {
             options: StatsigOptions(environment: environment)
         )
     }
+    
+    static func store(for key: ParameterStoreKey) -> String {
+            let store = Statsig.getParameterStore("app_config")
+            return store.getValue(forKey: key.rawValue, defaultValue: "")
+        }
+}
+
+enum ParameterStoreKey: String {
+    case webSubscriptionManagementUrl
+    case brazeiOSAppApiKey = "brazeiOSAppApiKey"
+    case brazeSDKEndpoint = "brazeSDKEndpoint"
 }
