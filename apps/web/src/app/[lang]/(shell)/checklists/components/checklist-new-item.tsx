@@ -10,9 +10,9 @@ import Checkbox from '@mui/material/Checkbox';
 import Stack from '@mui/material/Stack';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { authStore } from '@/stores/auth-store';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
-import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
+import { ChecklistItem } from '@/api/checklists/types';
 
 /**
  * Extending the text field input properties to accept an additional maxlength property.
@@ -26,18 +26,18 @@ type InputPropsType = TextFieldProps['InputProps'] & {
  */
 type ChecklistNewItemProps = {
   order: number;
+  onCreate: (input: ChecklistItem) => void;
 };
 
 /**
  * A placeholder new checklist item.
  */
-export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
-  const selectedDate = calendarStore.use.selectedDate();
+export function ChecklistNewItem({ order, onCreate }: ChecklistNewItemProps) {
+  const selectedDate = checklistStore.use.selectedDate();
   const [title, setTitle] = useState<string>('');
   const [checked, setChecked] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const { i18n } = useLingui();
-  const { create } = useCombinedChecklistItems();
 
   /**
    * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
@@ -73,7 +73,7 @@ export function ChecklistNewItem({ order }: ChecklistNewItemProps) {
 
       const userId = authStore.get.userId();
       if (userId) {
-        await create({
+        await onCreate({
           id: v4(),
           owner: userId,
           title,

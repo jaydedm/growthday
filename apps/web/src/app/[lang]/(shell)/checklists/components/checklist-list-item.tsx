@@ -4,6 +4,7 @@ import { ChangeEvent, KeyboardEvent, MouseEvent, useState, useRef } from 'react'
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { v4 } from 'uuid';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -23,7 +24,7 @@ import {
   CombinedChecklistItem
 } from '@/api/checklists/types';
 import { authStore } from '@/stores/auth-store';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { ChecklistEditDialog } from './checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
@@ -45,7 +46,7 @@ export function ChecklistListItem({
   item,
 }: ChecklistListItemProps) {
   const inputRef = useRef<HTMLInputElement>();
-  const selectedDate = calendarStore.use.selectedDate();
+  const selectedDate = checklistStore.use.selectedDate();
   const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
   const [title, setTitle] = useState<string>(item.title);
   const [isChecked, setIsChecked] = useState<boolean>(item.completed);
@@ -55,17 +56,19 @@ export function ChecklistListItem({
   const [menuAnchorEl, setMenuAnchorEl] =
     useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
-  const { update, removeRecurrence, checklistData, addNewChecklist } = useCombinedChecklistItems();
+  const {
+    update,
+    create,
+    updateRecurringChecklistItem,
+    deleteRecurringChecklistItem
+  } = useCombinedChecklistItems();
 
   /**
    * Handle the checkbox checked/unchecked event.
    */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     setIsChecked(prev => !prev);
-    if (!checklistData) {
-      await addNewChecklist();
-    }
-    await update({...item, completed: event.target.checked});
+    await update({ ...item, completed: event.target.checked });
   };
 
   /**
@@ -80,7 +83,7 @@ export function ChecklistListItem({
    */
   const handleChangeRecurrence = async (frequency: ItemFrequency) => {
     setMenuAnchorEl(null);
-    update({...item, frequency});
+    update({ ...item, frequency });
   };
 
   /**
@@ -111,7 +114,7 @@ export function ChecklistListItem({
     if (item.frequency === ItemFrequency.NONE) {
       // soft delete checklist item
       // update checklist item with end date
-      await update({...item, endDate: selectedDate.format('YYYY-MM-DD')}, true);
+      await update({ ...item, endDate: selectedDate.subtract(1, 'day').format('YYYY-MM-DD') }, true);
     }
   };
 
@@ -125,7 +128,7 @@ export function ChecklistListItem({
       event.preventDefault();
       if (item.frequency === ItemFrequency.NONE) {
         // update checklist item
-        await update({...item, title});
+        await update({ ...item, title });
         (event.target as HTMLElement).blur();
       }
       if (item.frequency === ItemFrequency.DAILY) {
@@ -143,33 +146,15 @@ export function ChecklistListItem({
    * Handle click of the save button from within the delete dialog.
    */
   const handleDeleteDialogSave = async (option: ChecklistDialogOption) => {
-    switch (option) {
-      case ChecklistDialogOption.SINGLE_INSTANCE:
-        // soft delete current checklist item
-        await update(item, true);
-        break;
-      case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
-        // soft delete and set endDate on current checklist item
-        await update(item, true);
-        break;
-    }
+    await deleteRecurringChecklistItem(item, option);
+    setDeleteDialogOpen(false);
   }
 
   /**
-   * Handle the edit dialog save event.
+   * Handle the edit dialog save event. Work In Progress
    */
   const handleEditDialogSave = async (option: ChecklistDialogOption) => {
-    const userId = authStore.get.userId();
-    if (userId) {
-      switch (option) {
-        case ChecklistDialogOption.SINGLE_INSTANCE:
-          await removeRecurrence(item);
-          break;
-        case ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES:
-          await update({ ...item, title });
-          break;
-      }
-    }
+    await updateRecurringChecklistItem(item, title, option);
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -189,7 +174,7 @@ export function ChecklistListItem({
    */
   const handleBlur = async () => {
     setIsFocused(false);
-    if (title.length > 0) {
+    if (item.frequency !== ItemFrequency.DAILY && title.length > 0) {
       await saveTitle();
     }
   };

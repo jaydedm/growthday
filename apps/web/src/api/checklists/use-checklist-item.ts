@@ -27,6 +27,7 @@ dayjs.extend(timezone);
  */
 export function useCreateChecklistItem() {
   const listByDateQueryKey = listChecklistItemsByOwnerAndDateQueryKey();
+  const listDailyQueryKey = listDailyRecurringChecklistItemsQueryKey();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const checklistItemAPI = createChecklistItemAPI(graphqlClient);
@@ -39,7 +40,7 @@ export function useCreateChecklistItem() {
     },
     onMutate: (input) => {
       const now = dayjs.tz().toISOString();
-      const newChecklistItem = { ...input, createdAt: now, updatedAt: now };
+      const newChecklistItem = { ...input, createdAt: now, updatedAt: now, endDate: undefined };
       // update list by date cache
       const previousListByDateData = queryClient.getQueriesData<ChecklistItem[]>({
         queryKey: listByDateQueryKey
@@ -54,8 +55,31 @@ export function useCreateChecklistItem() {
           });
         }
       });
+      const listAllChecklistsQueryKey = ['ListAllChecklistItems', {}];
+      // update list all cache
+      const previousListAllData = queryClient.getQueriesData<ChecklistItem[]>({
+        queryKey: listAllChecklistsQueryKey
+      });
+      previousListAllData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, [...previousData, newChecklistItem]);
+        }
+      });
+      // update list all daily cache
+      const previousListDailyData = input.frequency === ItemFrequency.DAILY
+        ? queryClient.getQueriesData<ChecklistItem[]>({
+          queryKey: listDailyQueryKey
+        })
+        : [];
+      previousListDailyData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, [...previousData, newChecklistItem]);
+        }
+      });
       return {
-        previousListByDateData
+        previousListByDateData,
+        previousListAllData,
+        previousListDailyData
       }
     },
     /* The creation of a new checklist item failed */
@@ -63,6 +87,16 @@ export function useCreateChecklistItem() {
       console.error('Error creating ChecklistItem: ', error, input);
       // rollback list by date cache
       context?.previousListByDateData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
+      context?.previousListAllData.forEach(([queryKey, data]) => {
+        if (data) {
+          queryClient.setQueryData(queryKey, data);
+        }
+      });
+      context?.previousListDailyData.forEach(([queryKey, data]) => {
         if (data) {
           queryClient.setQueryData(queryKey, data);
         }
@@ -347,8 +381,21 @@ export function useDeleteChecklistItem() {
         }
       });
 
+      const listAllChecklistsQueryKey = ['ListAllChecklistItems', {}];
+      const previousListAllData = queryClient.getQueriesData<ChecklistItem[]>({
+        queryKey: listAllChecklistsQueryKey
+      });
+      previousListAllData.forEach(([queryKey, previousData]) => {
+        if (previousData) {
+          queryClient.setQueryData(queryKey, () => {
+            return previousData.filter(checklistItem => checklistItem.id !== id);
+          });
+        }
+      });
+
       return {
-        previousListData
+        previousListData,
+        previousListAllData,
       }
     },
     /* The deletion of an existing checklist item failed */
@@ -356,6 +403,11 @@ export function useDeleteChecklistItem() {
       console.error('Error deleting Checklist Item: ', error, input);
       // rollback list cache
       context?.previousListData.forEach(([queryKey, checklistItemData]) => {
+        if (checklistItemData) {
+          queryClient.setQueryData(queryKey, checklistItemData);
+        }
+      });
+      context?.previousListAllData.forEach(([queryKey, checklistItemData]) => {
         if (checklistItemData) {
           queryClient.setQueryData(queryKey, checklistItemData);
         }

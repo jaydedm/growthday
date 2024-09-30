@@ -1,6 +1,6 @@
 'use client';
 
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { checklistFormattedDate } from '@/utils/date';
@@ -9,7 +9,7 @@ import { checklistFormattedDate } from '@/utils/date';
  * Component for displaying the checklist calendar formatted date.
  */
 export function ChecklistDate() {
-  const startDate = calendarStore.use.startDate();
+  const startDate = checklistStore.use.startDate();
   const date = checklistFormattedDate(startDate);
 
   return (

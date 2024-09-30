@@ -9,7 +9,7 @@ import Tooltip from '@mui/material/Tooltip';
 import PreviousIcon from '@mui/icons-material/NavigateBefore';
 import NextIcon from '@mui/icons-material/NavigateNext';
 import { ChecklistCalendarDate } from './checklist-calendar-date';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { PaperIconButton } from './paper-icon-button';
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -18,11 +18,11 @@ dayjs.extend(timezone);
  * A weekly checklist calendar component.
  */
 export function ChecklistCalendar() {
-  const startDate = calendarStore.use.startDate();
+  const startDate = checklistStore.use.startDate();
   const { i18n } = useLingui();
 
   const calendarDates = Array.from({ length: 7 }, (_, i) => {
-    const date = calendarStore.use.startDate().add(i, 'days');
+    const date = checklistStore.use.startDate().add(i, 'days');
     return <ChecklistCalendarDate key={`calendar-date-${i}`} date={date} />;
   });
 
@@ -47,7 +47,7 @@ export function ChecklistCalendar() {
               parent_id: 'Checklists',
               type: 'BUTTON'
             });
-            calendarStore.set.previousPage();
+            checklistStore.set.previousPage();
           }}
         >
           <PreviousIcon />
@@ -76,7 +76,7 @@ export function ChecklistCalendar() {
                 parent_id: 'Checklists',
                 type: 'BUTTON'
               });
-              calendarStore.set.nextPage();
+              checklistStore.set.nextPage();
             }}
           >
             <NextIcon />

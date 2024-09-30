@@ -11,7 +11,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { PickersDay, PickersDayProps } from '@mui/x-date-pickers/PickersDay';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
@@ -64,7 +64,7 @@ const CustomPickersDay = styled((props: PickersDayProps<Dayjs>) => {
  * Component for displaying a checklist calendar with a modal for selecting dates.
  */
 export function ChecklistFullCalendar(): JSX.Element {
-  const selectedDate = calendarStore.use.selectedDate();
+  const selectedDate = checklistStore.use.selectedDate();
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Dayjs>(selectedDate);
   const { i18n } = useLingui();
@@ -75,8 +75,8 @@ export function ChecklistFullCalendar(): JSX.Element {
 
   // Handler for confirming the date selection
   const handleConfirm = () => {
-    calendarStore.set.selectedDate(date);
-    calendarStore.set.startDate(date.startOf('week'));
+    checklistStore.set.selectedDate(date);
+    checklistStore.set.startDate(date.startOf('week'));
     handleClose();
   };
 

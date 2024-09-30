@@ -2,7 +2,7 @@
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { GraphQLResult } from '@aws-amplify/api-graphql';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { ChecklistItem, CreateChecklistItemInput } from './types';
 import {
   ListChecklistItemByOwnerAndDateQueryVariables,
@@ -274,7 +274,7 @@ export function listChecklistItemsByOwnerAndDateQuery(nextToken?: string) {
 export function listChecklistItemsByOwnerAndDateQueryVariables() {
   const queryVariables = {
     owner: authStore.get.userId() || '',
-    date: calendarStore.get.selectedDate().format('YYYY-MM-DD'),
+    date: checklistStore.get.selectedDate().format('YYYY-MM-DD'),
   };
   return queryVariables;
 }
@@ -365,7 +365,7 @@ export function listWeeklyRecurringChecklistItemsQueryVariables() {
       DayOfWeek.THURSDAY,
       DayOfWeek.FRIDAY,
       DayOfWeek.SATURDAY
-    ][calendarStore.get.selectedDate().day()]
+    ][checklistStore.get.selectedDate().day()]
   };
   return queryVariables;
 }

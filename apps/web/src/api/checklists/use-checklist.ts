@@ -11,7 +11,7 @@ import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklistAPI } from './checklist';
 import { Checklist, CreateChecklistInput } from './types';
@@ -29,8 +29,8 @@ export function useListAllChecklistsQueryKey() {
     owner: authStore.use.userId(),
     date: {
       between: [
-        calendarStore.use.startDate().format('YYYY-MM-DD'),
-        calendarStore.use.startDate().add(1, 'week').format('YYYY-MM-DD')
+        checklistStore.use.startDate().format('YYYY-MM-DD'),
+        checklistStore.use.startDate().add(1, 'week').format('YYYY-MM-DD')
       ] as [string, string]
     }
   };
@@ -78,6 +78,9 @@ export function useCreateChecklist() {
           queryClient.setQueryData(queryKey, newChecklist);
         }
       });
+      // queryClient.setQueryData(getQueryKey, () => {
+      //   return newChecklist;
+      // });
       return {
         previousListData,
         previousGetData
@@ -105,8 +108,10 @@ export function useCreateChecklist() {
         })
       );
     },
-    onSuccess: async () => {
-      queryClient.invalidateQueries({ queryKey: getQueryKey });
+    onSuccess: async (data) => {
+      queryClient.setQueryData(getQueryKey, () => {
+        return data;
+      });
     }
   });
 }
@@ -191,8 +196,8 @@ export function useUpdateChecklist() {
 
       // Cancel any outgoing refetches
       // (so they don't overwrite our optimistic update)
-      await queryClient.cancelQueries({ queryKey: listQueryKey });
-      await queryClient.cancelQueries({ queryKey: getQueryKey });
+      // await queryClient.cancelQueries({ queryKey: listQueryKey });
+      // await queryClient.cancelQueries({ queryKey: getQueryKey });
 
       // update list cache
       const previousListData = queryClient.getQueriesData<Checklist[]>({
@@ -338,7 +343,7 @@ export function useDeleteChecklist() {
  * Returns the query key for the get checklist query.
  */
 export function getChecklistQueryKey(
-  date: string = calendarStore.get.selectedDate().format('YYYY-MM-DD')
+  date: string = checklistStore.get.selectedDate().format('YYYY-MM-DD')
 ) {
   const queryKey = ['GetChecklist', { date }];
   return queryKey;

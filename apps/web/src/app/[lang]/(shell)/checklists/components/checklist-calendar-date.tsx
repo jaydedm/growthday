@@ -8,7 +8,7 @@ import Tooltip from '@mui/material/Tooltip';
 import { CircleContainer } from './circle-container';
 import { DayOfWeek } from './day-of-week';
 import { DayOfMonth } from './day-of-month';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -25,7 +25,7 @@ export type ChecklistCalendarDateProps = {
 export function ChecklistCalendarDate({
   date
 }: ChecklistCalendarDateProps): JSX.Element {
-  const selectedDate = calendarStore.use.selectedDate();
+  const selectedDate = checklistStore.use.selectedDate();
   const isCurrentDay = date.isSame(dayjs.tz(), 'day');
   // Future days are disabled from selection
   const isDisabled = date.isAfter(dayjs.tz(), 'day');
@@ -76,7 +76,7 @@ export function ChecklistCalendarDate({
         selectedDate: selectedDate.format('DD')
       }
     });
-    calendarStore.set.selectedDate(date);
+    checklistStore.set.selectedDate(date);
   };
 
   return (

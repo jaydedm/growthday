@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 import { CardHeader, Typography, Box } from '@mui/material';
 import { Trans } from '@lingui/macro';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
 import { CommentParentType, CommentType } from '@/__generated__/API';
@@ -28,7 +28,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   };
 
   const onShareClicked = useCallback(() => {
-    const taskTitles = calendarStore.get.taskTitles();
+    const taskTitles = checklistStore.get.taskTitles();
     const commentContent = createChecklistComment(taskTitles);
 
     createComment({

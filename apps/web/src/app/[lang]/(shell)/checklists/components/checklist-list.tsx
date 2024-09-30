@@ -10,12 +10,11 @@ import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import { ChecklistNewItem } from './checklist-new-item';
 import { ChecklistListItem } from './checklist-list-item';
-import { calendarStore } from '@/stores/calendar-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { Typography } from '@mui/material';
 import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
 import { CHECKLIST_ITEM_MIN } from '../constants';
 import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
-
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -36,7 +35,7 @@ export function ChecklistList({
   todayDate }: ChecklistListProps) {
   // store the number of placeholder checklist items to show at the bottom of the list
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(CHECKLIST_ITEM_MIN);
-  const { data: combinedChecklistItemsData, isLoading } = useCombinedChecklistItems(todayDate);
+  const { data: combinedChecklistItemsData, isLoading, create } = useCombinedChecklistItems(todayDate);
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
@@ -75,7 +74,11 @@ export function ChecklistList({
 
   // new checklist item placeholders
   const newChecklistItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
-    <ChecklistNewItem key={`checklist-new-item-${i}`} order={i + 1} />
+    <ChecklistNewItem
+      key={`checklist-new-item-${i}`}
+      order={i + 1}
+      onCreate={input => create(input)}
+    />
   ));
 
   // set the new number of placeholder items when checklist items rows change
@@ -97,7 +100,7 @@ export function ChecklistList({
   useEffect(() => {
     if (combinedChecklistItemsData) {
       const titles = combinedChecklistItemsData.map((item) => item.title);
-      calendarStore.set.taskTitles(titles);
+      checklistStore.set.taskTitles(titles);
     }
   }, [combinedChecklistItemsData]);
 
