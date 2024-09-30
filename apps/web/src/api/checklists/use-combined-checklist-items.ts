@@ -490,6 +490,26 @@ export function useCombinedChecklistItems(
           completed: undefined
         } as ChecklistItem;
         await updateChecklistItem(updatedChecklistItem);
+        if (checklistData) {
+          const existingChildItem = checklistData.items.find(childItem => childItem.itemId === item.id);
+          if (existingChildItem) {
+            updatedChildItems = checklistData.items.map(childItem => {
+              return childItem.itemId === item.id ? softDeletedChildItem : childItem;
+            });
+          } else {
+            updatedChildItems = [...checklistData.items, softDeletedChildItem];
+          }
+          const updatedChecklist = { ...checklistData, items: updatedChildItems };
+          await updateChecklist(updatedChecklist);
+        } else {
+          await createChecklist({
+            date: selectedDate.format('YYYY-MM-DD'),
+            owner: userId,
+            completed: false,
+            items: [softDeletedChildItem],
+            started: false
+          })
+        }
       }
     }
   }
