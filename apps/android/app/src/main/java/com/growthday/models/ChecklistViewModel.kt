@@ -207,7 +207,12 @@ class ChecklistViewModel : ViewModel() {
             decrementNewItemCount()
 
             // Create the new ChecklistItem in the db
-            CheckListRequests.create(checkListItem)
+            val result = CheckListRequests.create(checkListItem)
+
+            // Add the new ChecklistItem to the local state
+            _checklistItems.value = _checklistItems.value.toMutableMap().apply {
+                this[checkListItem.id] = result ?: checkListItem
+            }
 
             // Conditionally, create a new checklist or update the selected checklist
             // with the ItemCompletion for the new ChecklistItem
@@ -406,7 +411,12 @@ class ChecklistViewModel : ViewModel() {
             }
         }
         viewModelScope.launch {
-            CheckListRequests.update(updatedNonRecurringItem)
+            val result = CheckListRequests.update(updatedNonRecurringItem)
+            _checklistItems.update { currentMap ->
+                currentMap.toMutableMap().apply {
+                    this[checklistItem.id] = result ?: updatedNonRecurringItem
+                }
+            }
         }
     }
 
