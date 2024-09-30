@@ -36,7 +36,13 @@ export function ChecklistCalendar() {
       flexGrow={1}
       justifyContent="space-evenly"
       alignItems="center"
-      sx={{ mt: 1 }}
+      sx={{
+        mt: 1,
+        minHeight: {
+          xs: '71px',
+          md: '95px',
+        }
+      }}
     >
       <Tooltip title={i18n.t('checklist-calendar.aria.previous-week')}>
         <PaperIconButton
