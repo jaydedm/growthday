@@ -55,7 +55,12 @@ export function useCreateChecklist() {
       return response;
     },
     onMutate: (input: CreateChecklistInput) => {
-      const newChecklist = { ...input, createdAt: dayjs.tz().toISOString(), updatedAt: dayjs.tz().toISOString() };
+      const today = checklistStore.get.today();
+      const now = dayjs.tz()
+        .set('year', today.year())
+        .set('month', today.month())
+        .set('date', today.date()).toISOString();
+      const newChecklist = { ...input, createdAt: now, updatedAt: now };
       // update list cache
       const previousListData = queryClient.getQueriesData<Checklist[]>(
         {

@@ -45,7 +45,7 @@ export default async function ChecklistsPage() {
       <ChecklistDate />
       <ChecklistCalendar />
       <ChecklistListWrapper />
-      <ChecklistDevTools />
+      {process.env.NODE_ENV !== 'production' && <ChecklistDevTools />}
     </PageLayout>
   );
 }

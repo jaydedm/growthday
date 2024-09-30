@@ -42,6 +42,9 @@ import {
   useDeleteChecklist,
   getChecklistQueryKey
 } from '@/api/checklists/use-checklist';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 
 type ChecklistItemArrayReferenceResult = {
   checklistItem: ChecklistItem;
@@ -357,6 +360,16 @@ export function ChecklistDevTools() {
                       Delete {(allChecklistItems || []).length} Checklist Items
                     </Button>
                   </Stack>
+                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DatePicker
+                      label="Set New Today"
+                      onChange={(date) => {
+                        if (date) {
+                          checklistStore.set.newToday(date);
+                        }
+                      }}
+                    />
+                  </LocalizationProvider>
                 </Stack>
               )}
             </Box>

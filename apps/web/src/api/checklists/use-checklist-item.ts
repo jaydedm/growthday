@@ -6,6 +6,7 @@ import assign from 'lodash-es/assign';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
+import { checklistStore } from '@/stores/checklist-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklistItemAPI } from './checklist-item';
 import { ChecklistItem, CreateChecklistItemInput } from './types';
@@ -39,7 +40,12 @@ export function useCreateChecklistItem() {
       return response as ChecklistItem;
     },
     onMutate: (input) => {
-      const now = dayjs.tz().toISOString();
+      const today = checklistStore.get.today();
+      const now = dayjs.tz()
+        .set('year', today.year())
+        .set('month', today.month())
+        .set('date', today.date()).toISOString();
+
       const newChecklistItem = { ...input, createdAt: now, updatedAt: now, endDate: undefined };
       // update list by date cache
       const previousListByDateData = queryClient.getQueriesData<ChecklistItem[]>({

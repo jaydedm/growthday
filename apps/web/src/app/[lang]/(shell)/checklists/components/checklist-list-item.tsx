@@ -46,8 +46,9 @@ export function ChecklistListItem({
   item,
 }: ChecklistListItemProps) {
   const inputRef = useRef<HTMLInputElement>();
+  const today = checklistStore.use.today();
   const selectedDate = checklistStore.use.selectedDate();
-  const isCurrentDay = selectedDate.isSame(dayjs.tz(), 'day');
+  const isCurrentDay = selectedDate.isSame(today, 'day');
   const [title, setTitle] = useState<string>(item.title);
   const [isChecked, setIsChecked] = useState<boolean>(item.completed);
   const [isFocused, setIsFocused] = useState<boolean>(false);

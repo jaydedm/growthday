@@ -7,6 +7,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 type ChecklistStore = {
+  today: Dayjs;
   /** The date selected on the checklist weekly calendar. */
   selectedDate: Dayjs;
   /** The starting day of the week shown on the checklist weekly calendar. */
@@ -33,6 +34,7 @@ type ChecklistStore = {
  * A local state store for checklists.
  */
 export const checklistStore = createStore('checklist')<ChecklistStore>({
+  today: dayjs.tz().startOf('day'),
   selectedDate: dayjs.tz().startOf('day'),
   startDate: dayjs.tz().startOf('week'),
   taskTitles: [],
@@ -48,6 +50,18 @@ export const checklistStore = createStore('checklist')<ChecklistStore>({
     set.checklist(undefined);
     set.selectedDateChecklistItems(undefined);
     set.dailyRecurringChecklistItems(undefined);
+  },
+  newToday: (date: Dayjs) => {
+    const selectedDate = get.selectedDate();
+    const selectedDateDiff = date.diff(selectedDate, 'days');
+    if (date.isBefore(selectedDate, 'day')) {
+      set.selectedDate(selectedDate.subtract(selectedDateDiff, 'days'));
+    }
+    if (date.isAfter(selectedDate, 'day')) {
+      set.selectedDate(selectedDate.add(selectedDateDiff, 'days'));
+    }
+    set.startDate(date.startOf('week'));
+    set.today(date);
   },
   previousPage: () => {
     set.startDate(get.startDate().subtract(1, 'week'));

@@ -25,10 +25,11 @@ export type ChecklistCalendarDateProps = {
 export function ChecklistCalendarDate({
   date
 }: ChecklistCalendarDateProps): JSX.Element {
+  const today = checklistStore.use.today();
   const selectedDate = checklistStore.use.selectedDate();
-  const isCurrentDay = date.isSame(dayjs.tz(), 'day');
+  const isCurrentDay = date.isSame(today, 'day');
   // Future days are disabled from selection
-  const isDisabled = date.isAfter(dayjs.tz(), 'day');
+  const isDisabled = date.isAfter(today, 'day');
 
   // Add a11y keyboard equivalent to the calendar date onClick event.
   const handleKeyDown = (

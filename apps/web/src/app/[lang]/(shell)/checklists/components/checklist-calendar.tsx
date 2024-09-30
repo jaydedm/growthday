@@ -18,6 +18,7 @@ dayjs.extend(timezone);
  * A weekly checklist calendar component.
  */
 export function ChecklistCalendar() {
+  const today = checklistStore.use.today();
   const startDate = checklistStore.use.startDate();
   const { i18n } = useLingui();
 
@@ -26,7 +27,7 @@ export function ChecklistCalendar() {
     return <ChecklistCalendarDate key={`calendar-date-${i}`} date={date} />;
   });
 
-  const isCurrentWeek = startDate.isSame(dayjs.tz(), 'week');
+  const isCurrentWeek = startDate.isSame(today, 'week');
 
   return (
     <Box

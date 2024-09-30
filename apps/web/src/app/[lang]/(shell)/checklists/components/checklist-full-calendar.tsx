@@ -27,14 +27,15 @@ dayjs.extend(timezone);
  */
 const CustomPickersDay = styled((props: PickersDayProps<Dayjs>) => {
   const { day, outsideCurrentMonth, ...other } = props;
-  const isFutureDate = day.isAfter(dayjs.tz(), 'day'); // Disable future dates
+  const today = checklistStore.use.today();
+  const isFutureDate = day.isAfter(today, 'day');
 
   return (
     <PickersDay
       {...other}
       day={day}
       outsideCurrentMonth={outsideCurrentMonth}
-      disabled={isFutureDate} // Disable future dates
+      disabled={isFutureDate}
     />
   );
 })(({ theme }) => ({
