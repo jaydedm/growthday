@@ -266,7 +266,7 @@ export function useCombinedChecklistItems(
             parent_id: 'Checklists',
             type: 'MODAL'
           });
-        } else if (!completedForFirstTime && isCompleted) {
+        } else if (!completedForFirstTime && isCompleted && input.completed) {
           snackbarStore.set.create(
             'success',
             i18n.t({
