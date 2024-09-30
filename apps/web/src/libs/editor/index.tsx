@@ -39,14 +39,26 @@ export const Editor = forwardRef<
   <Box
     component="div"
     position="relative"
-    sx={(theme) => ({
-      transition: theme.transitions.create(['min-height', 'max-height'], {
-        duration: theme.transitions.duration.shortest
-      })
-    })}
     minHeight={calculateEditorHeight(minRows, props.autoExpandToolbar)}
     maxHeight={calculateEditorHeight(maxRows)}
     {...ContainerProps}
+    sx={[
+      (theme) => ({
+        transition: theme.transitions.create(['min-height', 'max-height'], {
+          duration: theme.transitions.duration.shortest
+        })
+      }),
+      minRows
+        ? {
+            '& .tiptap.ProseMirror': {
+              minHeight: minRows * LINE_HEIGHT
+            }
+          }
+        : {},
+      ...(Array.isArray(ContainerProps?.sx)
+        ? ContainerProps?.sx
+        : [ContainerProps?.sx])
+    ]}
   >
     <InitializeEditor editorRef={ref} {...props} />
   </Box>

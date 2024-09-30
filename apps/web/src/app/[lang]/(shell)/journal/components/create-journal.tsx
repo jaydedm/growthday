@@ -13,12 +13,11 @@ import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, MouseEvent } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { CreateJournalInput, useCreateJournal } from '../api/create';
 import {
@@ -27,6 +26,10 @@ import {
 } from '../constants/journal-prompts';
 import { ImageUploadList } from '@/components/image-upload-list';
 import Box from '@mui/material/Box';
+import { CloseButton } from '@/components/close-button';
+import Collapse from '@mui/material/Collapse';
+import Button from '@mui/material/Button';
+import ShuffleOutlinedIcon from '@mui/icons-material/ShuffleOutlined';
 
 type CreateJournalProps = {
   isLoading?: boolean;
@@ -124,7 +127,11 @@ export function CreateJournal({
   );
 
   const handleTabChange = useCallback(
-    (newJournalType: JournalType) => {
+    (
+      event: MouseEvent<HTMLDivElement | HTMLButtonElement>,
+      newJournalType: JournalType
+    ) => {
+      event.stopPropagation();
       if (
         isEmptyResponse ||
         window.confirm(
@@ -227,10 +234,29 @@ export function CreateJournal({
               <StyledTab
                 key={id}
                 value={id}
-                onClick={() => handleTabChange(id)}
+                onClick={(event) => handleTabChange(event, id)}
                 icon={<Icon />}
                 iconPosition="start"
-                label={i18n.t(title)}
+                label={
+                  <>
+                    {i18n.t(title)}
+                    <Collapse
+                      sx={{ ml: 0.5, mr: -0.5, my: -1 }}
+                      orientation="horizontal"
+                      in={
+                        journalType !== JournalType.CUSTOM && id === journalType
+                      }
+                    >
+                      <CloseButton
+                        onClick={(event) =>
+                          handleTabChange(event, JournalType.CUSTOM)
+                        }
+                        component="span"
+                        sx={{ svg: { fontSize: '1.25rem' } }}
+                      />
+                    </Collapse>
+                  </>
+                }
               />
             ))}
         </StyledTabs>
@@ -246,15 +272,6 @@ export function CreateJournal({
             : [paperContainerStyles])
         ]}
       >
-        {!hideJournalPrompts && journalType !== JournalType.CUSTOM && (
-          <Button
-            sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}
-            variant="text"
-            onClick={() => handleTabChange(JournalType.CUSTOM)}
-          >
-            <Trans id="journal.clearPrompt">Clear Prompt</Trans>
-          </Button>
-        )}
         <Stack direction="column" spacing={2} position="relative">
           <Box
             sx={[
@@ -269,9 +286,33 @@ export function CreateJournal({
               return (
                 <div key={`${journalType}-${index}`}>
                   {prompt && (
-                    <Typography mt={2} mb={1} variant="body2" fontWeight={600}>
-                      {prompt}
-                    </Typography>
+                    <Stack
+                      alignItems="flex-start"
+                      justifyContent="space-between"
+                      mt={2}
+                      mb={1}
+                      pl={1}
+                    >
+                      <Typography variant="body2" fontWeight={600}>
+                        {prompt}
+                      </Typography>
+                      {journalType === JournalType.GROWTH_PROMPT &&
+                        index === 0 && (
+                          <div>
+                            <Button
+                              size="small"
+                              startIcon={<ShuffleOutlinedIcon />}
+                              variant="text"
+                              sx={{ flexShrink: 0, mt: -1, px: 1 }}
+                              onClick={(event) =>
+                                handleTabChange(event, journalType)
+                              }
+                            >
+                              <Trans id="journal.regenerate">Regenerate</Trans>
+                            </Button>
+                          </div>
+                        )}
+                    </Stack>
                   )}
                   <JournalEditor
                     onValidate={(params) => setIsValid(params.isValid)}
