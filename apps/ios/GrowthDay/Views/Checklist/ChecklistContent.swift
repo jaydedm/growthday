@@ -88,6 +88,7 @@ struct ChecklistContent: View {
             Label("Add New", systemImage: "plus").foregroundColor(.blue)
         }
         .buttonStyle(.inline)
+        .locked(for: .checklist)
         .padding(.horizontal)
         .padding(.vertical, 20)
         .frame(maxWidth: .infinity, alignment: .leading)

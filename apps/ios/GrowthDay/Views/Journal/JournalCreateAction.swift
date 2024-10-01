@@ -42,6 +42,7 @@ struct JournalCreateAction: View {
                     Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
                 }
                 .buttonStyle(.primarySmall, isDisabled: isDisabled)
+                .locked(for: .journal)
                 .disabled(isDisabled)
             }
             .padding(.horizontal, 4)

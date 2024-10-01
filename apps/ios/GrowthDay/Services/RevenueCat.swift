@@ -79,6 +79,9 @@ class RevenueCatService {
 enum OfferPlacement: String {
     case changeSubscription = "change-subscription"
     case onboarding = "onboarding"
+    case checklist
+    case lifescores
+    case journal
     case none = "default"
 }
 
